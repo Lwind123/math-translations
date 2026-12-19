@@ -1,0 +1,402 @@
+% 欧拉《积分学原理》卷三 第一部分第三节第三章
+% Caput III. De integratione aequationum homogenearum, ubi
+% singuli termini formulas differentiales eiusdem gradus continent
+% 《论齐次方程的积分，其中每一项都含有同阶的微分式》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书
+% p.378--388，§416--§429，问题 69--71。本章止于 p.388
+% §429 附注；其后为第二部分标题页与空白叶，第二部分
+% 第一章始于 p.391（无页码，次页 p.392）。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 dx、dy，偏微分之比作括弧式
+% (ddz/dx^2)、(d^3z/dx^3) 等，平方写作 xx、yy、uu、aa；
+% \Gamma{:}(y-\alpha x) 等表示括号内量之函数（冒号为原书
+% 函数记号），撇号表示对该变量求导，\surd 为根号，
+% l 为双曲对数（今自然对数），cos.、sin. 为余弦、正弦。
+% 原书疑似误印处照录并加译注，未默改（见 §420、§428）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论齐次方程的积分，其中每一项都含有同阶的微分式}
+% Caput III. De integratione aequationum homogenearum, ubi
+% singuli termini formulas differentiales eiusdem gradus continent.
+
+\noindent\emph{译者按：本章原书 p.378--388，§416--§429，
+共问题 69--71，本文件逐句全译；本章止于 p.388，其后为
+第二部分标题页与空白叶，第二部分第一章始于 p.391。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§416、§421、§425）：由齐次方程构成代数方程，
+  % 每一根给出一个任意函数；重根时乘以几何级数的项。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {二阶齐次方程（问题 69，§416）\\
+     $A\left(\dfrac{ddz}{dx^{2}}\right)
+     +B\left(\dfrac{ddz}{dx\,dy}\right)
+     +C\left(\dfrac{ddz}{dy^{2}}\right)=0$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {试一阶方程
+     $\left(\dfrac{dz}{dx}\right)
+     +\alpha\left(\dfrac{dz}{dy}\right)=\Delta$，
+     得 $A\alpha\alpha-B\alpha+C=0$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {代数方程 $Auu+Bu+C=A(u+\alpha)(u+\beta)$\\
+     $z=\Gamma{:}(y-\alpha x)+\Delta{:}(y-\beta x)$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {重根 $\beta=\alpha$ 时乘以 $x$（或 $y$）：\\
+     $z=\Gamma{:}(y-\alpha x)+x\Delta{:}(y-\alpha x)$
+     （§416--§417）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.1)
+    {三阶与任意 $\lambda$ 阶同理（问题 70--71）\\
+     每一根给出一个任意函数，重根乘 $1,x,x^{2}$ 等\\
+     （§421、§425）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.4)
+    {虚根时任意函数几乎失去用途（§420）；\\
+     幂、对数、指数函数可给出实在形式（§424）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 69}
+\textbf{416.} 求二阶齐次方程（\emph{aequatio homogenea}）
+\[
+A\left(\frac{ddz}{dx^{2}}\right)
++B\left(\frac{ddz}{dx\,dy}\right)
++C\left(\frac{ddz}{dy^{2}}\right)=0
+\]
+的积分，即探究函数 $z$ 的性质，其中字母 $A$、$B$、$C$
+表示任意常数量。
+
+\emph{解。} 我称这个方程为齐次的，因为它由二阶微分式
+构成，也不涉及其他含变量的量。为解它，观察它满足这种
+一阶齐次方程：
+\[
+\left(\frac{dz}{dx}\right)
++\alpha\left(\frac{dz}{dy}\right)=\Delta=\mathrm{Const.}
+\]
+因为它以两种方式分别对 $x$ 和 $y$ 微分，产生：
+\[
+\text{I.}\quad
+\left(\frac{ddz}{dx^{2}}\right)
++\alpha\left(\frac{ddz}{dx\,dy}\right)=0,
+\qquad
+\text{II.}\quad
+\left(\frac{ddz}{dx\,dy}\right)
++\alpha\left(\frac{ddz}{dy^{2}}\right)=0.
+\]
+今前者乘以 $A$，后者乘以 $\dfrac{C}{\alpha}$，相加将产生
+所提出的方程，若
+\[
+A\alpha+\frac{C}{\alpha}=B\qquad\text{即}\qquad
+A\alpha\alpha-B\alpha+C=0,
+\]
+由此得 $\alpha$ 的两个值，其中每一个借所设的方程都将
+给出所求函数 $z$ 的一部分。因既然
+$\left(\dfrac{dz}{dx}\right)
+=\Delta-\alpha\left(\dfrac{dz}{dy}\right)$，将有
+\[
+dz=\Delta dx+(dy-\alpha dx)\left(\frac{dz}{dy}\right),
+\]
+显然 $\left(\dfrac{dz}{dy}\right)$ 必须是 $y-\alpha x$ 本身的
+函数，设它 $=\Gamma'{:}(y-\alpha x)$，将有
+\[
+z=fx+\Gamma{:}(y-\alpha x),
+\]
+其中 $f$ 表示任意常数。因此所提出方程的解将如此进行。
+先构成代数方程：
+\[
+Auu+Bu+C=0,
+\]
+其简单因子设为 $u+\alpha$ 与 $u+\beta$，使
+\[
+Auu+Bu+C=A(u+\alpha)(u+\beta),
+\]
+则所求的积分将是
+\[
+z=fx+\Gamma{:}(y-\alpha x)+\Delta{:}(y-\beta x),
+\]
+其中既然第一部分 $fx$ 已经应被认为包含在两个不定函数
+之中，因为
+\[
+fx=\frac{f(y-\alpha x)-f(y-\beta x)}{\beta-\alpha},
+\]
+它将更简洁地表为
+\[
+z=\Gamma{:}(y-\alpha x)+\Delta{:}(y-\beta x),
+\]
+这因两个任意函数（\emph{functiones arbitrariae}）无疑应被
+视为完全的；唯独 $\beta=\alpha$ 的情形除外。对此情形
+我们设 $\beta=\alpha+d\alpha$，且既然
+\[
+\Delta{:}(y-(\alpha+d\alpha)x)
+=\Delta{:}(y-\alpha x)-xd\alpha\,\Delta'{:}(y-\alpha x),
+\]
+因为前一部分已包含在前一项中，而代替后一部分可以写
+$x\Delta{:}(y-\alpha x)$，对 $\beta=\alpha$ 即 $BB=4AC$
+的情形，积分将是
+\[
+z=\Gamma{:}(y-\alpha x)+x\Delta{:}(y-\alpha x).
+\]
+
+\section*{推论 1}
+\textbf{417.} 对 $\beta=\alpha$ 的情形，显然积分也可如此
+表出：
+\[
+z=\Gamma{:}(y-\alpha x)+y\Delta{:}(y-\alpha x),
+\]
+而这形式与那个并无不同。
+
+\section*{推论 2}
+\textbf{418.} 若 $C=0$，使
+\[
+A\left(\frac{ddz}{dx^{2}}\right)
++B\left(\frac{ddz}{dx\,dy}\right)=0,
+\]
+由此 $Auu+Bu=Au\left(u+\dfrac{B}{A}\right)$，设 $\alpha=0$
+且 $\beta=\dfrac{B}{A}$，积分是
+\[
+z=\Gamma{:}y+\Delta{:}\left(y-\frac{B}{A}x\right)
+=\Gamma{:}y+\Delta{:}(Ay-Bx);
+\]
+类似地，方程
+\[
+B\left(\frac{ddz}{dx\,dy}\right)
++C\left(\frac{ddz}{dy^{2}}\right)=0
+\]
+的积分是 $z=\Gamma{:}x+\Delta{:}(Cx-By)$。
+
+\section*{推论 3}
+\textbf{419.} 此外，这个方程
+\[
+aa\left(\frac{ddz}{dx^{2}}\right)
++2ab\left(\frac{ddz}{dx\,dy}\right)
++bb\left(\frac{ddz}{dy^{2}}\right)=0
+\]
+因 $aauu+2abu+bb=aa\left(u+\dfrac{b}{a}\right)^{2}$，
+其积分是
+\[
+z=\Gamma{:}(ay-bx)+x\Delta{:}(ay-bx).
+\]
+
+\section*{附注}
+\textbf{420.} 只要方程
+\[
+Auu+Bu+C=0
+\]
+有两个实根，无论不等还是相等，这些积分的形式便不带
+任何困难；而当这些根成为虚的，使
+\[
+\alpha=\mu+\nu\surd-1\qquad\text{且}\qquad
+\beta=\mu-\nu\surd 1,
+\]
+\emph{译注：原书 $\beta$ 式根号内作 $1$，按上文应作 $-1$；
+此处照录。}
+则任意函数几乎失去一切用途。因为即便函数 $\Gamma$ 与
+$\Delta$ 的性质由任意画出的曲线表示，使 $\Gamma{:}v$ 与
+$\Delta{:}v$ 表示其中与横坐标 $v$ 相应的纵坐标，也全然
+看不出值
+\[
+\Gamma{:}(p+q\surd-1)\qquad\text{与}\qquad
+\Delta{:}(p-q\surd 1)
+\]
+\emph{译注：原书后一式根号内作 $1$，按上文应作 $-1$；
+此处照录。}
+应如何展示，即便虚的部分互相抵消。在此看出连续函数
+（\emph{functiones continuae}）与不连续函数
+（\emph{functiones discontinuae}）之间的巨大区别，因为在
+前者中，总是如此表出的值
+\[
+\Gamma{:}(p+q\surd-1)+\Gamma{:}(p-q\surd-1)\qquad\text{与}\qquad
+\frac{\Delta{:}(p+q\surd-1)-\Delta{:}(p-q\surd-1)}{\surd-1}
+\]
+能实在地展示，而若 $\Gamma$ 与 $\Delta$ 表示不连续函数，
+这全然行不通。因此在这些情形，这里找到的通解似乎应被
+限制于仅连续函数，因为不连续函数与应用和执行相抵触。
+
+\section*{问题 70}
+\textbf{421.} 提出这个三阶齐次方程：
+\[
+A\left(\frac{d^{3}z}{dx^{3}}\right)
++B\left(\frac{d^{3}z}{dx^{2}dy}\right)
++C\left(\frac{d^{3}z}{dx\,dy^{2}}\right)
++D\left(\frac{d^{3}z}{dy^{3}}\right)=0,
+\]
+求其完全积分（\emph{integrale completum}）。
+
+\emph{解。} 如在前一个问题中，显然一阶简单微分方程也能
+满足这个方程，由此特积分（\emph{integrale particulare}）
+将有这种形式
+\[
+z=\Gamma{:}(y+nx),
+\]
+由此收集各个三阶微分式，它们是
+\[
+\begin{aligned}
+\left(\frac{d^{3}z}{dx^{3}}\right)
+&=+n^{3}\Gamma'''{:}(y+nx),&
+\left(\frac{d^{3}z}{dx^{2}dy}\right)
+&=n^{2}\Gamma'''{:}(y+nx),\\
+\left(\frac{d^{3}z}{dx\,dy^{2}}\right)
+&=+n\Gamma'''{:}(y+nx),&
+\left(\frac{d^{3}z}{dy^{3}}\right)
+&=\Gamma'''{:}(y+nx),
+\end{aligned}
+\]
+代入这些，因除以 $\Gamma'''{:}(y+nx)$ 可行，产生这个
+方程：
+\[
+An^{3}+Bn^{2}+Cn+D=0,
+\]
+其三根若为 $n=\alpha$、$n=\beta$、$n=\gamma$，显然这种
+形式满足所提出的方程
+\[
+z=\Gamma{:}(y+\alpha x)+\Delta{:}(y+\beta x)
++\Sigma{:}(y+\gamma x),
+\]
+它既然包含三个任意函数，无疑它就是完全积分。只须注意，
+若两根相等，譬如 $\gamma=\beta$，积分将是
+\[
+z=\Gamma{:}(y+\alpha x)+\Delta{:}(y+\beta x)
++x\Sigma{:}(y+\beta x);
+\]
+而若甚至三根全彼此相等，$\gamma=\beta=\alpha$，则所求的
+积分将是
+\[
+z=\Gamma{:}(y+\alpha x)+x\Delta{:}(y+\alpha x)
++xx\Sigma{:}(y+\alpha x).
+\]
+而若两根为虚的，应保持前面所观察的同样事项。
+
+\section*{推论 1}
+\textbf{422.} 三根相等的最后情形，由此也显然，因为若
+代替变量 $x$ 与 $y$ 引入两个新变量
+\[
+t=x\qquad\text{与}\qquad u=y+\alpha x,
+\]
+所提出的方程收缩为这种形式
+$\left(\dfrac{d^{3}z}{dt^{3}}\right)=0$，其积分显然是
+\[
+z=\Gamma{:}u+x\Delta{:}u+xx\Sigma{:}u.
+\]
+
+\section*{推论 2}
+\textbf{423.} 由此也理解，在更高阶的齐次方程中，若由此
+构成的代数方程有多个相等根，积分将如何构成。这样即使
+在相等根的情形，积分也不受任何困难阻碍。
+
+\section*{附注}
+\textbf{424.} 而两虚根（\emph{radices imaginariae}）的情形，
+其中任意函数就满足的连续函数而言似乎毫无用途，值得更
+充分的展开。因为在这些情形进入积分的式子总是可化为
+这种形式
+\[
+\Gamma{:}v(\mathrm{cos.}\,\Phi+\surd-1\,\mathrm{sin.}\,\Phi)
++\Delta{:}v(\mathrm{cos.}\,\Phi-\surd-1\,\mathrm{sin.}\,\Phi),
+\]
+由此首先，若函数是幂，收集到这种值
+\[
+Av^{n}\mathrm{cos.}\,n\Phi+Bv^{n}\mathrm{sin.}\,n\Phi
+\qquad\text{或}\qquad
+Av^{n}\mathrm{cos.}\,(n\Phi+\alpha),
+\]
+因为无论这种值有多少，常数 $A$、$n$ 与 $\alpha$ 都可任意
+改变而采用。其次，若函数表示对数，产生这种值
+\[
+Alv+B\Phi.
+\]
+第三，若函数是指数的，产生这些
+\[
+e^{v\,\mathrm{cos.}\,\Phi}
+\bigl(A\,\mathrm{cos.}\,(v\,\mathrm{sin.}\,\Phi)
++B\,\mathrm{sin.}\,(v\,\mathrm{sin.}\,\Phi)\bigr)
+=Ae^{v\,\mathrm{cos.}\,\Phi}
+\mathrm{cos.}\,(v\,\mathrm{sin.}\,\Phi+\alpha),
+\]
+更一般地
+\[
+Ae^{v^{n}\mathrm{cos.}\,n\Phi}
+\mathrm{cos.}\,(v^{n}\mathrm{sin.}\,n\Phi+\alpha).
+\]
+而许多其他这种式子可从虚数论（\emph{doctrina
+imaginariorum}）引出，它们无论如何与这些组合，都可代替
+由两虚根产生的积分部分而采用，由此产生无限多的函数，
+它们似乎冒充完全解，然而却不能同样被视为完全的，如
+所有根为实数的情形那样顺利。这里还应观察，尚未出现
+任何力学或物理问题依赖于这种情形。
+
+\section*{问题 71}
+\textbf{425.} 提出任意阶的这种齐次方程
+\[
+A\left(\frac{d^{\lambda}z}{dx^{\lambda}}\right)
++B\left(\frac{d^{\lambda}z}{dx^{\lambda-1}dy}\right)
++C\left(\frac{d^{\lambda}z}{dx^{\lambda-2}dy^{2}}\right)
++\text{etc.}=0,
+\]
+求其完全积分。
+
+\emph{解。} 由此构成 $\lambda$ 阶代数方程
+\[
+An^{\lambda}+Bn^{\lambda-1}+Cn^{\lambda-2}+\text{etc.}=0,
+\]
+其根数目为 $\lambda$，设
+\[
+n=\alpha,\qquad n=\beta,\qquad n=\gamma,\qquad
+n=\delta\ \text{etc.},
+\]
+若它们全不等，所提出方程的完全积分将是
+\[
+\begin{aligned}
+z={}&\Gamma{:}(y+\alpha x)+\Delta{:}(y+\beta x)
++\Sigma{:}(y+\gamma x)\\
+&+\Theta{:}(y+\delta x)\ \text{etc.},
+\end{aligned}
+\]
+这些不同函数的数目将 $=\lambda$。而若发生这些根中有两个
+或更多被发现相等，即 $\beta=\alpha$、$\gamma=\alpha$，则
+包含相等根的函数必须分别乘以这个几何级数
+$1$、$x$、$x^{2}$ etc.\ 或这个 $1$、$y$、$y^{2}$ etc.\ 的项，
+以免任意函数的数目减少。而关于虚根，应永远注意我们
+前面观察的事项，除非我们不愿排除虚式子的任意函数。
+
+\section*{推论 1}
+\textbf{426.} 相等根的情形用哪个几何级数都一样，只要
+函数不是仅 $x$ 的、也不是仅 $y$ 的。而若这些函数是仅
+$x$ 的或仅 $y$ 的，则必须用另一变量的不同几何级数。
+
+\section*{推论 2}
+\textbf{427.} 若代数方程中初始项 $A$、$B$、$C$ etc.\
+消失，使根的数目似乎小于指数 $\lambda$，则所缺的根应被
+视为无限大，与之相应的将是仅 $x$ 的函数，应引入积分。
+
+\section*{推论 3}
+\textbf{428.} 这样，若 $A=0$、$B=0$ 且 $C=0$，三根
+$\alpha$、$\beta$、$\gamma$ 应被认为增长到无限，由此将
+产生积分部分：
+\[
+\Gamma{:}x+y\Delta{:}x+y^{2}+\Sigma{:}x.
+\]
+\emph{译注：原书作 $+y^{2}+\Sigma{:}x$，按上文应作
+$+y^{2}\Sigma{:}x$；此处照录。}
+
+\section*{附注}
+\textbf{429.} 既然积分学的这一部分才刚开始培植，因此
+这类探究尚全然隐秘，关于这一节不许提出更多，因此我被
+迫以此结束本书第二卷的第一部分，它论述由微分的某种
+既定关系求二元函数。而关于本书的另一部分，只许提出
+少得多的内容，那里积分学被应用于三元函数，也正因此，
+把这一部分细分为节、更不用说触及以下各部分，都不值得
+费力。
+
+% 本文件止于 §429；全章 §416--§429 已全译。

@@ -1,0 +1,535 @@
+% 欧拉《积分学原理》卷三 第一部分（Sectio prima）第一节第三章
+% De resolutione aequationum, quibus binarum formularum
+% differentialium altera per alteram utcunque datur
+% 《论解这样的方程：其中两个微分式中的一个以任意方式由另一个给出》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.68--82（下一章始于 p.83），§73--§96，问题 10--14。
+% 本文件全译全章，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 dx、dy、dz，偏微分之比记作
+% (dz/dx)、(dz/dy)（括号式），平方写作 xx、yy、pp、qq；
+% f\colon u 表示 u 的函数，f'\colon u 表示其微分除以 du
+% 所得的量，即 d.f\colon u=du\,f'\colon u；
+% \surd 为根号，sin.、cos.、tang.、cot. 为正弦、余弦、
+% 正切、余切。原书疑似误印处照录并加译注（见 §86）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论解这样的方程：其中两个微分式中的一个以任意方式由另一个给出}
+% De resolutione aequationum, quibus binarum formularum
+% differentialium altera per alteram utcunque datur
+
+\noindent\emph{译者按：本章原书 p.68--82，§73--§96，
+共问题 10--14，本文件逐句全译。设 $z$ 为 $x$、$y$ 的函数，
+$dz=pdx+qdy$，即 $p=\left(\dfrac{dz}{dx}\right)$、
+$q=\left(\dfrac{dz}{dy}\right)$；本章处理 $p$ 与 $q$ 之间
+不含其余变量的关系。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法：先解 p=q 与 alpha p+beta q=gamma（§73、§79），
+  % 再由分部积分 z=px+qy-\int(xdp+ydq)（§82）处理
+  % pq=1、pp+qq=1 与 q 为 p 的给定函数（§83、§89、§93），
+  % 引入新变量 p，解以两条方程给出。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {设 $dz=pdx+qdy$，$p=\left(\dfrac{dz}{dx}\right)$，
+     $q=\left(\dfrac{dz}{dy}\right)$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.0)
+    {$p=q$（问题 10，§73）：$dz=p\,d(x+y)$，
+     $z=f\colon(x+y)$\\
+     $\alpha p+\beta q=\gamma$（问题 11，§79）：
+     $\beta z=\gamma y+f\colon(\beta x-\alpha y)$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {分部积分的原理（§82）\\
+     $z=px+qy-\int(xdp+ydq)$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.6)
+    {$pq=1$（问题 12，§83）、$pp+qq=1$（问题 13，§89）：\\
+     引入新变量 $p$（或 $r$、$\Phi$），积分须为 $p$ 的函数};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.3)
+    {$q$ 为 $p$ 的给定函数（问题 14，§93）：\\
+     $z=px+qy-f\colon p$，$x+ry=f'\colon p$（$dq=rdp$）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.6)
+    {任意函数 $f\colon$（连续或不连续皆可）给出解的普遍性；\\
+     一般情形下 $x$、$y$、$z$ 的显式方程不能展出，
+     解由含新变量的两条方程共同给出（§84--§88）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 10}
+\textbf{73.} 若 $z$ 应当是两个变量 $x$ 与 $y$ 的这样一个
+函数（\emph{functio}），使微分式（\emph{formulae
+differentiales}）$\left(\dfrac{dz}{dx}\right)$ 与
+$\left(\dfrac{dz}{dy}\right)$ 彼此相等，在一般情形下
+确定这个函数的性质。
+
+\emph{解。} 置 $\left(\dfrac{dz}{dx}\right)=p$ 与
+$\left(\dfrac{dz}{dy}\right)=q$，使 $dz=pdx+qdy$，而这个
+式子 $pdx+qdy$ 自行容许积分（\emph{integratio}）。既然
+因此要求 $q=p$，便有 $dz=p(dx+dy)$，并置 $x+y=u$，
+得 $dz=pdu$；这个式子既然应当自行可积分，就必须使
+$p$ 是量 $u$ 的函数，不再包含任何别的变量；由此积分，
+量 $z$ 本身将等于 $u$ 的一个函数，或者说将产生
+$z=f\colon u$，这个函数完全听任我们的任意，
+以致为 $z$ 取 $u$ 的任一函数，无论连续的
+（\emph{continua}）还是甚至不连续的（\emph{discontinua}），
+都将满足问题。因此既然 $u=x+y$，我们的问题的解
+将是 $z=f\colon(x+y)$。而为了使这个形式如何满足
+所规定的条件更容易显现，设 $d.f\colon u=duf'\colon u$，
+由此因 $u=x+y$ 有
+\[
+dz=(dx+dy)f'\colon(x+y)=dxf'\colon(x+y)+dyf'\colon(x+y),
+\]
+由此也有
+\[
+\left(\frac{dz}{dx}\right)=p=f'\colon(x+y)\quad\text{且}\quad
+\left(\frac{dz}{dy}\right)=q=f'\colon(x+y),
+\]
+并因此 $\left(\dfrac{dz}{dx}\right)
+=\left(\dfrac{dz}{dy}\right)$，即 $q=p$，完全如问题所要求。
+
+\section*{推论 1}
+\textbf{74.} 因此，量 $x+y$ 的任一函数无论怎样构成，
+只要为 $z$ 取它，就将具有所规定的性质，使
+$\left(\dfrac{dz}{dx}\right)=\left(\dfrac{dz}{dy}\right)$。
+而我们以记号 $f\colon(x+y)$ 指示这样一个函数，
+以致 $z=f\colon(x+y)$。
+
+\section*{推论 2}
+\textbf{75.} 这个解在几何上可以这样表述：画出轴上
+任一条曲线，无论规则的还是不规则的，若以 $x+y$
+表横坐标（\emph{abscissa}），所应用的纵坐标
+（\emph{applicata}）将始终展示函数 $z$ 的合适的值。
+
+\section*{推论 3}
+\textbf{76.} 这个经积分求出的解的普遍性
+（\emph{universalitas}）在于：我们为 $z$ 求得了
+量 $x+y$ 的任一函数，无论连续的还是甚至不连续的；
+它当然始终满足问题的条件。
+
+\section*{附注 1}
+\textbf{77.} 解的基础依靠这个原理：微分式 $pdu$
+不能可积分，除非量 $p$ 是 $u$ 的函数，或者反过来
+$u$ 是 $p$ 的函数，以致没有别的变量进入计算。
+甚至无论 $p$ 是 $u$ 的什么样的函数，即使积分
+不能实际展出，也始终可以设想它：因为若 $u$ 表示
+横坐标，$p$ 表示任一条无论规则还是不规则的曲线的
+纵坐标，$u$ 的任一函数在最宽广的意义下都可以由
+那条曲线表示，它的那条曲线的面积 $\int pdu$
+给出积分式 $\int pdu$ 的值，这个值又可以看作
+$u$ 的函数；由此反过来，$u$ 的任一函数都穷尽了
+积分式 $\int pdu$ 的性质。而量 $x+y$ 的任一函数
+为 $z$ 取来时满足条件，使在微分 $dz=pdx+qdy$ 中
+$p=q$，即 $\left(\dfrac{dz}{dx}\right)
+=\left(\dfrac{dz}{dy}\right)$，这是如此明显，
+以致不需要用例子来说明。因为若例如置
+\[
+z=aa+b(x+y)+(x+y)^{2}=aa+bx+by+xx+2xy+yy,
+\]
+微分将有
+\[
+\left(\frac{dz}{dx}\right)=b+2x+2y\quad\text{且}\quad
+\left(\frac{dz}{dy}\right)=b+2x+2y,
+\]
+这些值当然彼此相等。
+
+\section*{附注 2}
+\textbf{78.} 既然 $z$ 是两个变量 $x$ 与 $y$ 的函数，
+并置 $dz=pdx+qdy$，使
+$\left(\dfrac{dz}{dx}\right)=p$ 且
+$\left(\dfrac{dz}{dy}\right)=q$，在本章中要展开的
+就是这类问题：其中在 $p$ 与 $q$ 之间规定任一方程，
+其余变量 $x$、$y$ 与 $z$ 不进入其中。于是提出
+两个式子 $p$ 与 $q$ 之间的方程后，要问 $z$ 作为
+两个变量 $x$ 与 $y$ 的函数必须具有何种性质，
+使由此经微分产生的式子 $p=\left(\dfrac{dz}{dx}\right)$
+与 $q=\left(\dfrac{dz}{dy}\right)$ 符合那条所规定的
+条件。我们以最简单的例子 $p=q$ 开始了这一处理，
+它的解甚至可以由上面所阐明的原理完成。而用同一个
+原理，足以解下面这个范围更广的问题。
+
+\section*{问题 11}
+\textbf{79.} 若 $z$ 应当是两个变量 $x$ 与 $y$ 的这样一个
+函数，使 $\alpha\left(\dfrac{dz}{dx}\right)
++\beta\left(\dfrac{dz}{dy}\right)=\gamma$，
+在一般情形下确定这个函数 $z$ 的性质。
+
+\emph{解。} 置 $dz=pdx+qdy$，要求 $\alpha p+\beta q=\gamma$。
+由此既然 $q=\dfrac{\gamma-\alpha p}{\beta}$，便有
+\[
+dz=pdx+\frac{\gamma-\alpha p}{\beta}dy,\qquad\text{即}\qquad
+dz=\frac{\gamma}{\beta}dy+\frac{p}{\beta}(\beta dx-\alpha dy),
+\]
+这个式子必须可积分。而既然部分 $\dfrac{\gamma}{\beta}dy$
+自行可积分，另一部分也必须可积分；由此置
+$\beta x-\alpha y=u$，显然 $p$ 必须是 $u$ 的函数，
+由此积分本身也将是 $u=\beta x-\alpha y$ 的函数。
+因此我们置
+\[
+\int p(\beta dx-\alpha dy)=f\colon(\beta x-\alpha y),
+\]
+便有
+\[
+z=\frac{\gamma}{\beta}y+\frac{1}{\beta}f\colon(\beta x-\alpha y),
+\]
+即所求的、确定函数 $z$ 的性质的方程将是
+\[
+\beta z=\gamma y+f\colon(\beta x-\alpha y),
+\]
+其中记号 $f\colon$ 表示下标式 $\beta x-\alpha y$ 的
+任一函数，无论连续的还是不连续的。而以 $duf'\colon u$
+指示式子 $f\colon u$ 的微分，将有
+\[
+p=f'\colon(\beta x-\alpha y)\quad\text{且}\quad
+q=\frac{\gamma}{\beta}-\frac{\alpha}{\beta}f'\colon(\beta x-\alpha y),
+\]
+由此明显产生 $\alpha p+\beta q=\gamma$。
+
+\section*{推论 1}
+\textbf{80.} 若我们为 $p$ 代入它的值
+$p=\dfrac{\gamma-\beta q}{\alpha}$，同一个解便返回，
+由此得
+\[
+dz=\frac{\gamma}{\alpha}dx+\frac{q}{\alpha}(\alpha dy-\beta dx),
+\]
+由此以同样方式
+\[
+z=\frac{\gamma x}{\alpha}+\frac{1}{\alpha}f\colon(\alpha y-\beta x).
+\]
+因为即使这个形式看来与前一个不同，它也容易化归到
+前一个，只要在那里置
+\[
+f\colon(\beta x-\alpha y)
+=\frac{\gamma(\beta x-\alpha y)}{\alpha}
++\frac{\beta}{\alpha}\Phi\colon(\alpha y-\beta x),
+\]
+这个形式当然是 $\beta x-\alpha y$ 的函数。
+
+\section*{推论 2}
+\textbf{81.} 因此若在形式 $dz=pdx+qdy$ 中应当有
+$p+q=1$，因 $\alpha=1$、$\beta=1$ 与 $\gamma=1$，
+解归结为使
+\[
+z=y+f\colon(x-y).
+\]
+因此画出任一条曲线，若横坐标 $x-y$ 对应纵坐标 $v$，
+便有 $z=y+v$。
+
+\section*{附注}
+\textbf{82.} 若在 $p$ 与 $q$ 之间提出别的关系，
+用同一方法便不容许得到解；但必须使用另一个原理，
+它的真实性由积分学（\emph{calculus integralis}）的
+最初元素是明显的。也就是说，必须注意有
+\[
+\int pdx=px-\int xdp,
+\]
+并以类似方式
+\[
+\int qdy=qy-\int ydq,
+\]
+以致既然 $z=\int(pdx+qdy)$，将有
+\[
+z=px+qy-\int(xdp+ydq).
+\]
+而这个原理应当如何应用于解这类应归入本章的问题，
+将在下面的问题中教明。
+
+\section*{问题 12}
+\textbf{83.} 若 $z$ 应当是两个变量 $x$ 与 $y$ 的这样一个
+函数，使置 $dz=pdx+qdy$ 后有 $pq=1$，
+在一般情形下确定这个函数 $z$ 的性质。
+
+\emph{解。} 由上面确立的原理，我们注意将有
+\[
+z=px+qy-\int(xdp+ydq).
+\]
+既然现在因 $pq=1$ 有 $q=\dfrac{1}{p}$，便有
+\[
+z=px+\frac{y}{p}-\int\left(xdp-\frac{ydp}{pp}\right).
+\]
+因此这个形式 $\int dp\left(x-\dfrac{y}{pp}\right)$
+必须是可积分的；但在一般情形下，式子 $\int udp$
+不容许积分，除非 $u$ 是 $p$ 的函数。因此在我们的
+情形下，量 $x-\dfrac{y}{pp}$ 必须是 $p$ 本身的函数，
+由此积分 $\int dp\left(x-\dfrac{y}{pp}\right)$ 也将是
+$p$ 本身的函数，这个函数若以 $f\colon p$ 指示、
+其微分以 $dpf'\colon p$ 指示，便有
+\[
+z=px+\frac{y}{p}-f\colon p\quad\text{且}\quad
+x-\frac{y}{pp}=f'\colon p.
+\]
+因此为了解我们的问题，必须引入新变量 $p$，
+由它连同另一个 $y$ 一起，其余两个 $x$ 与 $z$
+被确定。也就是说，取变量 $p$ 及其任一函数
+$f\colon p$，以及由此经微分导出的 $f'\colon p$，
+首先取
+\[
+x=\frac{y}{pp}+f'\colon p,
+\]
+由此便有
+\[
+z=\frac{2y}{p}+pf'\colon p-f\colon p,
+\]
+这是所求的问题的一般解。
+
+\section*{推论 1}
+\textbf{84.} 因此这里所求的函数 $z$ 不能用变量
+$x$ 与 $y$ 本身显式地展出；因为量 $p$ 一般不能由
+方程 $x-\dfrac{y}{pp}=f'\colon p$ 用 $x$ 与 $y$ 确定。
+
+\section*{推论 2}
+\textbf{85.} 然而这个解仍应被看作合适的和完全的
+（\emph{completa}），因为引入新变量 $p$ 后，
+由两个彼此不依赖的 $y$ 与 $p$，其余两个 $x$ 与 $z$
+被确定。
+
+\section*{推论 3}
+\textbf{86.} 若我们取 $f'\colon p=\alpha+\dfrac{\beta}{pp}$，
+便有
+\[
+f\colon p=\alpha p-\frac{\beta}{p}\quad\text{且}\quad
+(x-\alpha)=\frac{\beta+y}{pp},
+\]
+由此 $p=\surd\dfrac{\beta+y}{x-\alpha}$；由此所求的
+函数 $z$ 将如此：
+\[
+z=\frac{2y\surd(x-\alpha)}{\surd(\beta+y)}
++\frac{\alpha y+\beta x}{\surd(x-\alpha)(\beta+y)}
+-\frac{\alpha y+\beta x-2\alpha\beta}
+{\surd(x-\alpha)(\beta+y)},
+\]
+即 $z=2\surd(x-\alpha)(y+\beta)$，这是一个特解
+（\emph{solutio particularis}），而最简单的是
+$z=2\surd xy$。
+\emph{译注：原书上式三项照录；按 §83 的
+$z=px+\dfrac{y}{p}-f\colon p$ 与本条的 $p$、$f\colon p$
+代入化简，应直接得 $z=2\surd(x-\alpha)(y+\beta)$，
+原书三项的写法与此化简不合，疑有误印。}
+
+\section*{附注 1}
+\textbf{87.} 正如这个问题的解是由另一个原理导出的，
+解的形式也与前面的不同，因为这里不能展出 $x$、$y$
+与 $z$ 之间的显式方程，而是引入新变量 $p$。
+因此既然以前一条方程在三个变量 $x$、$y$ 与 $z$
+之间就构成了问题后的解，现在新变量 $p$ 加入后，
+解要求在这四个变量之间有两条方程；这样为我们的
+情形我们求得
+\[
+z=px+\frac{y}{p}-f\colon p\quad\text{且}\quad
+x-\frac{y}{pp}=f'\colon p,
+\]
+其中 $d.f\colon p=dpf'\colon p$，而函数的未定记号
+$f\colon$，它也容许不连续函数，保证了解的普遍性。
+而若由此容许消去字母 $p$，便会得到在 $x$、$y$
+与 $z$ 之间展出的方程；但这种消去每当为 $f\colon p$
+取 $p$ 的代数函数时便成功，而在一般情形下
+绝不能指望它。然而问题仍可以用任取的曲线来构造；
+因为取任一条无论规则还是不规则的曲线，置横坐标
+$=p$，纵坐标 $f'\colon p=r$，便有 $f\colon p=\int rdp$
+为那条曲线的面积，这个面积若称为 $=s$，两条方程
+\[
+x-\frac{y}{pp}=r\quad\text{且}\quad z=px+\frac{y}{p}-s
+\]
+将提供问题的完全解。也就是说，为 $x$ 取任一值，
+便有 $y=pp(x-r)$，由此得 $z=2px-pr-s$，
+在这样一个解中，就实践而言无可再求。由此也清楚，
+甚至可以引入两个新变量，那时解包含在三条方程中；
+即使那时，也不会缺少任何实际用途所需的东西。
+
+\section*{附注 2}
+\textbf{88.} 当对于式子 $dz=pdx+qdy$ 要求 $pq=1$ 时，
+引入未定角 $\Phi$，可以抽出另一个更简洁的解。
+因为置 $p=\mathrm{tang.}\,\Phi$，便有
+$q=\mathrm{cot.}\,\Phi$，并因
+$dz=dx\,\mathrm{tang.}\,\Phi+dy\,\mathrm{cot.}\,\Phi$，
+经上面指明的化归将得
+\[
+z=x\,\mathrm{tang.}\,\Phi+y\,\mathrm{cot.}\,\Phi
+-\int d\Phi\left(\frac{x}{\mathrm{cos.}\,\Phi^{2}}
+-\frac{y}{\mathrm{sin.}\,\Phi^{2}}\right),
+\]
+由此清楚，式子
+$\dfrac{x}{\mathrm{cos.}\,\Phi^{2}}
+-\dfrac{y}{\mathrm{sin.}\,\Phi^{2}}$
+必须是 $\Phi$ 的函数，这个函数若置为 $f'\colon\Phi$，
+而积分式 $\int d\Phi.f'\colon\Phi=f\colon\Phi$，
+包含解的两条方程将是
+\[
+\frac{x}{\mathrm{cos.}\,\Phi^{2}}
+-\frac{y}{\mathrm{sin.}\,\Phi^{2}}=f'\colon\Phi
+\quad\text{且}\quad
+z=x\,\mathrm{tang.}\,\Phi+y\,\mathrm{cot.}\,\Phi-f\colon\Phi,
+\]
+由此现在可以任意消去 $x$ 或 $y$。甚至我们可以
+把两者都消去，并用两个变量 $z$ 与 $\Phi$ 把其余
+两个 $x$ 与 $y$ 这样表出：
+\[
+\begin{aligned}
+x&=\tfrac12 z\,\mathrm{cot.}\,\Phi
++\tfrac12\mathrm{cot.}\,\Phi.f\colon\Phi
++\tfrac12\mathrm{cos.}\,\Phi^{2}.f'\colon\Phi,\\
+y&=\tfrac12 z\,\mathrm{tang.}\,\Phi
++\tfrac12\mathrm{tang.}\,\Phi.f\colon\Phi
+-\tfrac12\mathrm{sin.}\,\Phi^{2}.f'\colon\Phi.
+\end{aligned}
+\]
+而若由此取微分，并置 $dy=0$，由后者将给出 $dz$
+与 $d\Phi$ 之间的关系，由此若把 $d\Phi$ 的值代入
+前者，必然产生 $dz=dx\,\mathrm{tang.}\,\Phi$；
+以类似方式若置 $dx=0$，由另一条将产生
+$dz=dy\,\mathrm{cot.}\,\Phi$。
+
+\section*{问题 13}
+\textbf{89.} 若 $z$ 应当是两个变量 $x$ 与 $y$ 的这样一个
+函数，使置 $dz=pdx+qdy$ 后有 $pp+qq=1$，
+在一般情形下探究这个函数 $z$ 的性质。
+
+\emph{解。} 既然经化归得
+\[
+z=px+qy-\int(xdp+ydq),
+\]
+为避免无理式，我们置
+\[
+p=\frac{1-rr}{1+rr}\quad\text{且}\quad q=\frac{2r}{1+rr},
+\]
+因为由此得 $pp+qq=1$。而将有
+\[
+dp=\frac{-4rdr}{(1+rr)^{2}}\quad\text{且}\quad
+dq=\frac{2dr(1-rr)}{(1+rr)^{2}},
+\]
+由此得
+\[
+z=\frac{(1-rr)x+2ry}{1+rr}
++2\int\frac{2xrdr-ydr(1-rr)}{(1+rr)^{2}},
+\]
+这个积分形式既然是 $r$ 的函数，设它 $=f\colon r$，
+其微分 $=drf'\colon r$，由此我们将得到
+\[
+\frac{2xr-y(1-rr)}{(1+rr)^{2}}=f'\colon r\quad\text{且}\quad
+z=\frac{(1-rr)x+2ry}{1+rr}+2f\colon r.
+\]
+由此若我们抽出
+\[
+x=\frac{(1-rr)y}{2r}+\frac{(1+rr)^{2}}{2r}f'\colon r,
+\]
+便有
+\[
+z=\frac{(1+rr)y}{2r}+\frac{1-r^{4}}{2r}f'\colon r+2f\colon r.
+\]
+
+\section*{推论 1}
+\textbf{90.} 若我们不惧无理式，因
+$q=\surd(1-pp)$ 且 $dq=\dfrac{-pdp}{\surd(1-pp)}$，
+便有
+\[
+z=px+y\surd(1-pp)-\int dp\left(x-\frac{py}{\surd(1-pp)}\right).
+\]
+因此置 $z=px+y\surd(1-pp)-f\colon p$，便有
+\[
+x-\frac{py}{\surd(1-pp)}=f'\colon p.
+\]
+
+\section*{推论 2}
+\textbf{91.} 最简单的解无疑由取 $f\colon p=0$ 产生，
+由此既然 $x=\dfrac{py}{\surd(1-pp)}$，便有
+\[
+p=\frac{x}{\surd(xx+yy)}\quad\text{且}\quad
+\surd(1-pp)=\frac{y}{\surd(xx+yy)},
+\]
+由此
+\[
+z=\frac{xx+yy}{\surd(xx+yy)}=\surd(xx+yy).
+\]
+由这个值得
+\[
+\left(\frac{dz}{dx}\right)=p=\frac{x}{\surd(xx+yy)}
+\quad\text{且}\quad
+\left(\frac{dz}{dy}\right)=\frac{y}{\surd(xx+yy)}=q,
+\]
+因此 $pp+qq=1$。
+
+\section*{推论 3}
+\textbf{92.} 若我们置 $p=\mathrm{sin.}\,\Phi$，
+便有 $q=\mathrm{cos.}\,\Phi$，由此
+\[
+z=x\,\mathrm{sin.}\,\Phi+y\,\mathrm{cos.}\,\Phi
+-\int d\Phi(x\,\mathrm{cos.}\,\Phi-y\,\mathrm{sin.}\,\Phi),
+\]
+这个积分将是 $=f\colon\Phi$，其微分
+$d\Phi f'\colon\Phi$。由此我们将有
+\[
+z=x\,\mathrm{sin.}\,\Phi+y\,\mathrm{cos.}\,\Phi-f\colon\Phi
+\quad\text{且}\quad
+x\,\mathrm{cos.}\,\Phi-y\,\mathrm{sin.}\,\Phi=f'\colon\Phi.
+\]
+
+\section*{问题 14}
+\textbf{93.} 若 $z$ 应当是两个变量 $x$ 与 $y$ 的这样一个
+函数，使置 $dz=pdx+qdy$ 后，量 $q$ 等于 $p$ 的一个
+给定函数，在一般情形下探究这个函数 $z$ 的性质。
+
+\emph{解。} 既然 $q$ 是 $p$ 的给定函数，置 $dq=rdp$，
+$r$ 也将是 $p$ 的给定函数。因此我们提供解的一般
+方程将取这种形式
+\[
+z=px+qy-\int dp(x+ry),
+\]
+由此清楚，积分 $\int dp(x+ry)$ 将是 $p$ 的函数，
+这个函数若在一般情形下以 $f\colon p$ 表出、
+其微分以 $dpf'\colon p$ 表出，我们将有
+\[
+z=px+qy-f\colon p\quad\text{且}\quad x+ry=f'\colon p,
+\]
+这两条方程以最普遍的方式包含问题的解，因为
+$f\colon p$ 可以表示 $p$ 的任一函数，无论连续的
+还是不连续的。
+
+\section*{推论 1}
+\textbf{94.} 既然 $q$ 是 $p$ 的给定函数，由此
+$r=\dfrac{dq}{dp}$，若 $p$ 的未定函数置为
+$f\colon p=P$，因 $f'\colon p=\dfrac{dP}{dp}$，
+解将包含在这些方程中
+\[
+z=px+qy-P\quad\text{且}\quad xdp+ydq=dP.
+\]
+
+\section*{推论 2}
+\textbf{95.} 若我们为构造使用任一条曲线，其中
+若横坐标取 $=p$，纵坐标是 $=f'\colon p$，
+那条曲线的面积将给出 $f\colon p$ 的值。
+但若纵坐标以 $f\colon p$ 指示，那时 $f'\colon p$
+将表示切线与轴所成角的正切。
+
+\section*{附注}
+\textbf{96.} 因此，以两种方式，任一条任意画出的
+曲线——无论它包含在某个解析方程中，还是以自由
+的手势任意描画——都可以用于问题的构造。也就是说，
+或者以 $p$ 指示横坐标，纵坐标可以取为 $f\colon p$
+或取来表示 $f'\colon p$，也不能轻易说哪一种对
+实践更方便。而当这类问题出现时，其余情形通常
+确定解，由此对每种情形都可以收集最合适的构造。
+而要求本部分积分学的力学问题，始终引向二阶
+微分式，它们的解看来甚至不能着手，除非一阶
+微分式的方法先被揭示。迄今为止，所提出的问题
+确实容许绝对地解出；但现在，当所规定的条件
+以其余变量 $x$、$y$ 与 $z$ 定义式子
+$\left(\dfrac{dz}{dx}\right)$ 与
+$\left(\dfrac{dz}{dy}\right)$ 之间的关系时，
+事情在一般情形下不再成功，除非所规定的关系
+只把一个变量与两个微分式联结起来。
+
+% 本文件止于 §96；全章 §73--§96 已全译，
+% 问题 10--14，原书 p.68--82，下一章始于 p.83。

@@ -1,0 +1,1461 @@
+% 欧拉《积分学原理》卷三 第一部分（Pars prima）第二节（Sectio secunda）第三章
+% Si duae vel omnes formulae secundi gradus per reliquas
+% quantitates determinantur
+% 《论二阶微分式中的两个或全部由其余量确定时》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书 p.234--261，
+% §296--§321，问题 48--51（下一章 p.262，问题 52、§322）。
+% 本文件逐句全译全章。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 dx、dy、dz，偏微分之比作
+% (dz/dx)、(ddz/dx^2) 等括弧式，平方写作 xx、yy、PP；
+% l 为双曲对数（今自然对数），\surd 为根号，
+% f\colon x、F\colon x 等表示 x 的函数，f'、f'' 为其导函数；
+% cos.、sin. 为余弦、正弦。
+% 原书疑似误印处照录并加译注，未默改（见 §302、§307、§308、
+% §310、§312、§319）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论二阶微分式中的两个或全部由其余量确定时}
+% Si duae vel omnes formulae secundi gradus per reliquas
+% quantitates determinantur
+
+\noindent\emph{译者按：本章原书 p.234--261，§296--§321，
+共问题 48--51，本文件逐句全译。章题中「二阶式」
+（\emph{formulae secundi gradus}）指
+$\left(\dfrac{ddz}{dx^{2}}\right)$、
+$\left(\dfrac{ddz}{dx\,dy}\right)$、
+$\left(\dfrac{ddz}{dy^{2}}\right)$ 三个二阶偏微分之比；
+全章的方法是引入两个新变量 $t$、$u$，使其中两个二阶式
+从计算中消失，只剩混合式
+$\left(\dfrac{ddz}{dt\,du}\right)$，再按前章的情形积分。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§296、§302、§312、§319）：引入新变量 t、u，
+  % 定其与 x、y 的关系使两个纯二阶式消失，
+  % 只剩混合式，再消去一个一阶式逐次积分。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {所给二阶方程（§296）\\
+     $\left(\dfrac{ddz}{dy^{2}}\right)
+     =aa\left(\dfrac{ddz}{dx^{2}}\right)$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {引入新变量 $t=x+ay$、$u=x-ay$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {两个纯二阶式消失，只剩\\
+     $\left(\dfrac{ddz}{dt\,du}\right)=0$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {逐次积分：$z=f\colon t+F\colon u$};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {完全积分 $z=f\colon(x+ay)+F\colon(x-ay)$\\
+     （$f$、$F$ 为任意函数，甚至可不连续）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {问题 49 把 $aa$ 换成变量的函数 $PP$（§302），\\
+     问题 50 再添一阶项 $Q\left(\dfrac{dz}{dy}\right)
+     +R\left(\dfrac{dz}{dx}\right)$（§312），\\
+     问题 51 处理最一般的二阶方程并化归前章（§319--§321）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 48}
+\textbf{296.} 若 $z$ 须是 $x$ 与 $y$ 的这样一个函数，使
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=aa\left(\dfrac{ddz}{dx^{2}}\right)$，
+确定函数 $z$ 的性质。
+
+\emph{解。} 引入两个新变量 $t$ 与 $u$，使
+$t=\alpha x+\beta y$ 且 $u=\gamma x+\delta y$，
+于是由 §231，全部微分式将经历如下变化：
+\[
+\begin{aligned}
+\left(\frac{dz}{dx}\right)
+&=\alpha\left(\frac{dz}{dt}\right)
++\gamma\left(\frac{dz}{du}\right);\\
+\left(\frac{dz}{dy}\right)
+&=\beta\left(\frac{dz}{dt}\right)
++\delta\left(\frac{dz}{du}\right)\\
+\left(\frac{ddz}{dx^{2}}\right)
+&=\alpha\alpha\left(\frac{ddz}{dt^{2}}\right)
++2\alpha\gamma\left(\frac{ddz}{dt\,du}\right)
++\gamma\gamma\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dx\,dy}\right)
+&=\alpha\beta\left(\frac{ddz}{dt^{2}}\right)
++(\alpha\delta+\beta\gamma)
+\left(\frac{ddz}{dt\,du}\right)
++\gamma\delta\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=\beta\beta\left(\frac{ddz}{dt^{2}}\right)
++2\beta\delta\left(\frac{ddz}{dt\,du}\right)
++\delta\delta\left(\frac{ddz}{du^{2}}\right),
+\end{aligned}
+\]
+由此我们的方程将化为
+\[
+\begin{aligned}
+&(\beta\beta-\alpha\alpha aa)
+\left(\frac{ddz}{dt^{2}}\right)
++2(\beta\delta-\alpha\gamma aa)
+\left(\frac{ddz}{dt\,du}\right)\\
+&\qquad+(\delta\delta-\gamma\gamma aa)
+\left(\frac{ddz}{du^{2}}\right)=0.
+\end{aligned}
+\]
+于是置 $\beta\beta=\alpha\alpha aa$ 且
+$\delta\delta=\gamma\gamma aa$，即
+$\alpha=1$；$\gamma=1$；$\beta=a$ 且 $\delta=-a$，
+使两端的两个式消失；这由置
+\[
+t=x+ay\quad\text{且}\quad u=x-ay
+\]
+做到，于是将有
+$-2(aa+aa)\left(\dfrac{ddz}{dt\,du}\right)=0$，
+即 $\left(\dfrac{ddz}{dt\,du}\right)=0$，
+由此由 §169 得到完全积分（\emph{integrale completum}）
+$z=f\colon t+F\colon u$，
+而把 $t$ 与 $u$ 的值代回：
+\[
+z=f\colon(x+ay)+F\colon(x-ay),
+\]
+这个形式显然满足方程，因为
+\[
+\begin{aligned}
+\left(\frac{dz}{dx}\right)
+&=f'\colon(x+ay)+F'\colon(x-ay);\\
+\left(\frac{dz}{dy}\right)
+&=af'\colon(x+ay)-aF'\colon(x-ay)\\
+\left(\frac{ddz}{dx^{2}}\right)
+&=f''\colon(x+ay)+F''\colon(x-ay);\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=aaf''\colon(x+ay)+aaF''\colon(x-ay).
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{297.} 因此 $z$ 的值等于两个任意函数的和，
+一个是 $x+ay$ 的函数，另一个是 $x-ay$ 的函数，
+而且这两个函数可以任意地描绘，以致甚至可以
+用不连续函数（\emph{functiones discontinuae}）代替它们。
+
+\section*{推论 2}
+\textbf{298.} 因此任意两条曲线，哪怕是用手自由画出的，
+都可以用于这个目的。也就是说，若在一条曲线上
+取横坐标（\emph{abscissa}）$=x+ay$，在另一条上
+取横坐标 $=x-ay$，则纵坐标（\emph{applicatae}）之和
+总会给出函数 $z$ 的一个合适的值。
+
+\section*{附注 1}
+\textbf{299.} 这几乎是这种新计算中出现的第一个
+需要求解的问题；而弦的振动问题
+（\emph{problema de chordis vibrantibus}）的一般解
+曾导致我们这里所处理的正是这个方程。
+著名学者达朗贝尔（\emph{Celeb.\ Alembertus}）
+第一个成功地着手这个问题，他用一种独特的方法
+积分了这个方程；也就是说，既然须有
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=a^{2}\left(\dfrac{ddz}{dx^{2}}\right)$，
+置 $dz=p\,dx+q\,dy$，由此
+$dp=r\,dx+s\,dy$ 且 $dq=s\,dx+t\,dy$，
+那个方程要求 $t=aar$。再考察那两个方程
+\[
+\begin{gathered}
+\begin{aligned}
+dp&=r\,dx+s\,dy\\
+dq&=s\,dx+t\,dy
+\end{aligned}\\
+\text{组合可得}\qquad
+\begin{aligned}
+a\,dp+dq&=ar(dx+a\,dy)+s(a\,dy+dx)\\
+\text{即}\quad a\,dp+dq&=(ar+s)(dx+a\,dy),
+\end{aligned}
+\end{gathered}
+\]
+由此可见 $ar+s$ 须等于 $x+ay$ 的一个函数，
+由此 $ap+q$ 也等于这样一个函数。而因为 $a$
+可以同样取负值和正值，便得到两个这样的方程：
+\[
+ap+q=2af'\colon(x+ay)\quad\text{且}\quad
+q-ap=2aF'\colon(x-ay),
+\]
+由此得到
+\[
+q=af'\colon(x+ay)+aF'\colon(x-ay)\quad\text{且}\quad
+p=f'\colon(x+ay)-F'\colon(x-ay),
+\]
+由此方程 $dz=p\,dx+q\,dy$ 自行积分，成为
+\[
+z=f\colon(x+ay)-F\colon(x-ay).
+\]
+这位极敏锐的学者用这种方式得到了完全积分，
+但他没有注意到，在所引入的这些函数的位置上，
+不仅可以取各种连续函数，而且可以取
+完全不受任何连续性规律约束的函数。
+
+\section*{附注 2}
+\textbf{300.} 由于在这种新计算中尽可能追踪
+尽可能多的方法极为重要，另一些人曾这样尝试
+解我们的方程：置
+$\left(\dfrac{dz}{dy}\right)=k\left(\dfrac{dz}{dx}\right)$，
+由此先得
+$\left(\dfrac{ddz}{dx\,dy}\right)
+=k\left(\dfrac{ddz}{dx^{2}}\right)$，
+再得
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=k\left(\dfrac{ddz}{dx\,dy}\right)$，
+由此得到
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=kk\left(\dfrac{ddz}{dx^{2}}\right)$。
+因此显然在我们的情形须取 $kk=aa$，即 $k=\pm a$。
+于是设 $k=a$，并因
+$\left(\dfrac{dz}{dy}\right)=a\left(\dfrac{dz}{dx}\right)$，
+将有
+\[
+dz=dx\left(\frac{dz}{dx}\right)
++dy\left(\frac{dz}{dy}\right)
+=\left(\frac{dz}{dx}\right)(dx+a\,dy),
+\]
+由此显然将有 $z=f\colon(x+ay)$，而由于 $a$ 的
+正负不定，既然两个值分别满足方程、合在一起
+也将满足，便断定解本身已经找到。
+事情也可以用这种方式完成。置
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=aa\left(\frac{ddz}{dx^{2}}\right)
+=\left(\frac{ddv}{dx\,dy}\right),
+\]
+于是将有
+$\left(\dfrac{dz}{dy}\right)=\left(\dfrac{dv}{dx}\right)$
+且 $aa\left(\dfrac{dz}{dx}\right)
+=\left(\dfrac{dv}{dy}\right)$。
+现在一阶式 $\left(\dfrac{dv}{dx}\right)$ 与
+$\left(\dfrac{dv}{dy}\right)$ 已经求得，
+由于 $dv=dx\left(\dfrac{dv}{dx}\right)
++dy\left(\dfrac{dv}{dy}\right)$，
+我们将有这样两个方程：
+\[
+dz=dx\left(\frac{dz}{dx}\right)
++dy\left(\frac{dz}{dy}\right)\quad\text{且}\quad
+dv=dx\left(\frac{dz}{dy}\right)
++aa\,dy\left(\frac{dz}{dx}\right),
+\]
+把它们组合起来得到：
+\[
+dv+a\,dz=(dx+a\,dy)
+\left(\left(\frac{dz}{dy}\right)
++a\left(\frac{dz}{dx}\right)\right),
+\]
+由此
+$v+az=f\colon(x+ay)$ 且 $v-az=F\colon(x-ay)$，
+这样 $z$ 的同一形式又出现了。而我在求解中
+所遵循的方法，似乎更适合事情的本性，
+因为它在其他更复杂的问题中也能带来显著的用处。
+
+\section*{附注 3}
+\textbf{301.} 然而我们的解有这样一个不便之处：
+对于方程
+$\left(\dfrac{ddz}{dy^{2}}\right)
++aa\left(\dfrac{ddz}{dx^{2}}\right)=0$，
+它导致一个虚的表达式，即：
+\[
+z=f\colon(x+ay\surd-1)+F\colon(x-ay\surd-1).
+\]
+但只要函数 $f$ 与 $F$ 是连续的，无论它们
+是什么性质，它们的值总可以化为
+$P+Q\surd-1$ 的形式，因此下面这个由它
+容易导出的形式总会给出实的值：
+\[
+\begin{aligned}
+z={}&\tfrac12 f\colon(x+ay\surd-1)
++\tfrac12 f\colon(x-ay\surd-1)
++\frac{1}{2\surd-1}F\colon(x+ay\surd-1)\\
+&-\frac{1}{2\surd-1}F\colon(x-ay\surd-1),
+\end{aligned}
+\]
+为了把它化为实的形式，记下下面这一点会有帮助：
+置 $x=s\cos\Phi$ 且 $ay=s\sin\Phi$，将有：
+\[
+(x\pm ay\surd-1)^{n}
+=s^{n}(\cos n\Phi\pm\surd-1\sin n\Phi).
+\]
+因此，只要所提出的函数是由解析运算
+（\emph{operationes analyticae}）构成的，
+即是连续的，它们的值就可以用 $\Phi$ 的
+倍角的余弦和正弦实在地表示出来。
+但当那些函数是不连续的时候，这样的化简
+绝无可能，尽管似乎可以肯定，那时所给出的
+形式也将取得实的值。然而，谁能在一条
+用手自由画出的任意曲线上，在心中想象出
+与横坐标 $x+ay\surd-1$ 和 $x-ay\surd-1$
+相对应的纵坐标，并指定它们实数的和呢？
+或者指定它们的差——它除以 $\surd-1$
+也将是实数——呢？因此这里显出计算的一个
+不小的缺陷，至今还无法用任何方式弥补；
+而正由于这个缺陷，这类普遍解大大丧失了
+它们的力量。
+
+\section*{问题 49}
+\textbf{302.} 提出方程
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=PP\left(\dfrac{ddz}{dx^{2}}\right)$，
+探究可以为 $P$ 取 $x$ 与 $y$ 的什么样的函数，
+使积分借化归（\emph{reductio}）得以成功。
+
+\emph{解。} 我假设这个化归这样进行：
+用另外两个变量 $t$ 与 $u$ 代替 $x$ 与 $y$，
+按 §231 一般地作了这个代换之后，
+便得出这个方程：
+\[
+\left.
+\begin{aligned}
+&+\left(\frac{ddt}{dy^{2}}\right)\left(\frac{dz}{dt}\right)
++\left(\frac{ddu}{dy^{2}}\right)\left(\frac{dz}{du}\right)
++\left(\frac{dt}{dy}\right)^{2}
+\left(\frac{ddz}{dt^{2}}\right)\\
+&\qquad+2\left(\frac{dt}{dy}\right)\left(\frac{du}{dy}\right)
+\left(\frac{ddz}{dt\,du}\right)
++\left(\frac{du}{dy}\right)^{2}
+\left(\frac{ddz}{du^{2}}\right)\\
+&-PP\left(\frac{ddt}{dx^{2}}\right)
+-PP\left(\frac{ddu}{dx^{2}}\right)
+-PP\left(\frac{dt}{dx}\right)^{2}\\
+&\qquad-2PP\left(\frac{dt}{dx}\right)\left(\frac{du}{dx}\right)
+-PP\left(\frac{du}{dx}\right)^{2}
+\end{aligned}
+\right\}=0
+\]
+（译注：原书此式第二行各项后漏印了应乘的
+$\left(\dfrac{dz}{dt}\right)$、
+$\left(\dfrac{dz}{du}\right)$、
+$\left(\dfrac{ddz}{dt^{2}}\right)$、
+$\left(\dfrac{ddz}{dt\,du}\right)$、
+$\left(\dfrac{ddz}{du^{2}}\right)$诸因子，
+今照录原式并在此注明。）
+现在把两个变量 $t$、$u$ 与先前的 $x$、$y$
+之间的关系定成这样，使两个式
+$\left(\dfrac{ddz}{dt^{2}}\right)$ 与
+$\left(\dfrac{ddz}{du^{2}}\right)$ 从计算中退出，
+这由置
+\[
+\left(\frac{dt}{dy}\right)+P\left(\frac{dt}{dx}\right)=0
+\quad\text{且}\quad
+\left(\frac{du}{dy}\right)-P\left(\frac{du}{dx}\right)=0
+\]
+做到。于是将有
+\[
+\left(\frac{ddt}{dy^{2}}\right)
+=-P\left(\frac{ddt}{dx\,dy}\right)
+-\left(\frac{dP}{dy}\right)\left(\frac{dt}{dx}\right),
+\]
+而由于在那里
+\[
+\left(\frac{ddt}{dx\,dy}\right)
+=-P\left(\frac{ddt}{dx^{2}}\right)
+-\left(\frac{dP}{dx}\right)\left(\frac{dt}{dx}\right),
+\]
+将有
+\[
+\left(\frac{ddt}{dy^{2}}\right)
+=PP\left(\frac{ddt}{dx^{2}}\right)
++P\left(\frac{dP}{dx}\right)\left(\frac{dt}{dx}\right)
+-\left(\frac{dP}{dy}\right)\left(\frac{dt}{dx}\right),
+\]
+同样地，把 $P$ 取为负的，
+\[
+\left(\frac{ddu}{dy^{2}}\right)
+=PP\left(\frac{ddu}{dx^{2}}\right)
++P\left(\frac{dP}{dx}\right)\left(\frac{du}{dx}\right)
++\left(\frac{dP}{dy}\right)\left(\frac{du}{dx}\right).
+\]
+把这些代入，我们的方程将取这个形式：
+\[
+\begin{aligned}
+&\left[P\left(\frac{dP}{dx}\right)
+-\left(\frac{dP}{dy}\right)\right]
+\left(\frac{dt}{dx}\right)\left(\frac{dz}{dt}\right)
++\left[P\left(\frac{dP}{dx}\right)
++\left(\frac{dP}{dy}\right)\right]
+\left(\frac{du}{dx}\right)\left(\frac{dz}{du}\right)\\
+&\qquad-4PP\left(\frac{dt}{dx}\right)
+\left(\frac{du}{dx}\right)
+\left(\frac{ddz}{dt\,du}\right)=0,
+\end{aligned}
+\]
+它既然只含一个二阶式
+$\left(\dfrac{ddz}{dt\,du}\right)$，
+只要 $\left(\dfrac{dz}{dt}\right)$ 或
+$\left(\dfrac{dz}{du}\right)$ 有一个从计算中退出，
+便容许积分。因此再置
+\[
+P\left(\frac{dP}{dx}\right)-\left(\frac{dP}{dy}\right)=0,
+\]
+所求函数 $P$ 的性质由这个方程确定；
+这样做之后，待积分的方程除以
+$2P\left(\dfrac{du}{dx}\right)$ 将是
+\[
+\left(\frac{dP}{dx}\right)\left(\frac{dz}{du}\right)
+-2P\left(\frac{dt}{dx}\right)
+\left(\frac{ddz}{dt\,du}\right)=0,
+\]
+它的积分，置 $\left(\dfrac{dz}{du}\right)=v$，成为
+\[
+2\,l v=\int\frac{dt\left(\dfrac{dP}{dx}\right)}
+{P\left(\dfrac{dt}{dx}\right)}
+=l\left(\frac{dz}{du}\right).
+\]
+（译注：原书末端作 $l\left(\dfrac{dz}{du}\right)$，
+按上文 $v=\left(\dfrac{dz}{du}\right)$ 应为
+$2\,l\left(\dfrac{dz}{du}\right)$，今照录并注明。）
+但须先用 $x$ 与 $y$ 确定函数 $P$ 本身。
+由于 $\left(\dfrac{dP}{dy}\right)
+=P\left(\dfrac{dP}{dx}\right)$，将有
+\[
+dP=dx\left(\frac{dP}{dx}\right)
++P\,dy\left(\frac{dP}{dx}\right),
+\]
+由此，为简便置 $\left(\dfrac{dP}{dx}\right)=p$，成为
+\[
+dx=\frac{dP}{p}-P\,dy,\qquad\text{以及}\qquad
+x=-Py+\int dP\left(y+\frac1p\right).
+\]
+于是置 $y+\dfrac1p=f'\colon P$，便求得
+\[
+x+Py=f\colon P\quad\text{且}\quad
+p=\left(\frac{dP}{dx}\right)=\frac{1}{f'\colon P-y},
+\]
+以及 $\left(\dfrac{dP}{dy}\right)
+=\dfrac{P}{f'\colon P-y}$，
+由此量 $P$ 由 $x$ 与 $y$ 确定的方式便确定了。
+而对于新变量 $t$ 与 $u$，由于
+$\left(\dfrac{dt}{dy}\right)
+=-P\left(\dfrac{dt}{dx}\right)$，将有
+\[
+dt=\left(\frac{dt}{dx}\right)(dx-P\,dy),
+\]
+而由于 $x=-Py+f\colon P$，成为
+\[
+\begin{aligned}
+dt&=\left(\frac{dt}{dx}\right)
+(dP f'\colon P-2P\,dy-y\,dP)\\
+&=P^{\frac12}\left(\frac{dt}{dx}\right)
+\left(\frac{dP}{\surd P}f'\colon P
+-2\,dy\surd P-\frac{y\,dP}{\surd P}\right),
+\end{aligned}
+\]
+由于最后这个式的积分是
+$\int\dfrac{dP}{\surd P}f'\colon P-2y\surd P$，
+将有
+\[
+t=F\colon\left(\int\frac{dP}{\surd P}f'\colon P
+-2y\surd P\right).
+\]
+其次，由于 $\left(\dfrac{du}{dy}\right)
+=P\left(\dfrac{du}{dx}\right)$，得到
+\[
+du=\left(\frac{du}{dx}\right)(dx+P\,dy)
+=\left(\frac{du}{dx}\right)(dP f'\colon P-y\,dP),
+\]
+因此
+\[
+du=\left(\frac{du}{dx}\right)(f'\colon P-y)\,dP;
+\]
+所以 $u$ 将等于 $P$ 的一个函数。而在这件事中
+可以取任意的函数，因为解的普遍性
+（\emph{universalitas solutionis}）要到
+下一步积分才获得。因此置：
+\[
+t=\int\frac{dP}{\surd P}f'\colon P-2y\surd P
+\quad\text{且}\quad u=P,\qquad
+\text{而}\quad x+Py=f\colon P.
+\]
+最后，为了求积分本身，由于
+\[
+2\,l\left(\frac{dz}{du}\right)
+=\int\frac{dt\left(\dfrac{dP}{dx}\right)}
+{P\left(\dfrac{dt}{dx}\right)},
+\]
+在这次积分中 $u$ 即 $P$ 取为常量，由上文有
+\[
+\frac{dt}{\left(\dfrac{dt}{dx}\right)}
+=dP f'\colon P-2P\,dy-y\,dP=-2P\,dy
+\]
+（因为 $P$ 是常量），且
+$\left(\dfrac{dP}{dx}\right)=\dfrac{1}{f'\colon P-y}$，
+由此成为
+\[
+\begin{aligned}
+2\,l\left(\frac{dz}{dP}\right)
+&=\int\frac{-2\,dy}{f'\colon P-y}
+=2\,l(f'\colon P-y)+2\,lF\colon P,\\
+\text{即}\quad
+\left(\frac{dz}{dP}\right)&=(f'\colon P-y)F\colon P,
+\end{aligned}
+\]
+由此进一步
+\[
+z=\int dP\,(f'\colon P-y)F\colon P,
+\]
+这里取 $t$ 为常量。于是由于
+\[
+y=+\frac{1}{2\surd P}\int\frac{dP}{\surd P}f'\colon P
+-\frac{t}{2\surd P},
+\]
+因此
+\[
+f'\colon P-y=f'\colon P
+-\frac{1}{2\surd P}\int\frac{dP}{\surd P}f'\colon P
++\frac{t}{2\surd P},
+\]
+由此得到
+\[
+\begin{aligned}
+z={}&\int dP\left(f'\colon P
+-\frac{1}{2\surd P}\int\frac{dP}{\surd P}f'\colon P\right)
+F\colon P\\
+&+\left(\tfrac12\int\frac{dP}{\surd P}f'\colon P
+-y\surd P\right)\int\frac{dP}{\surd P}F\colon P\\
+&+\Phi\colon\left(\int\frac{dP}{\surd P}f'\colon P
+-2y\surd P\right),
+\end{aligned}
+\]
+这个表达式含有两个任意函数 $F$ 与 $\Phi$。
+
+\section*{推论 1}
+\textbf{303.} 这个形式的第一项可以这样变换：
+\[
+\int\frac{dP}{\surd P}
+\left(\surd P\cdot f'\colon P
+-\tfrac12\int\frac{dP}{\surd P}f'\colon P\right)F\colon P,
+\]
+而
+\[
+\surd P\cdot f'\colon P
+-\tfrac12\int\frac{dP}{\surd P}f'\colon P
+=\int dP\surd P\cdot f''\colon P,
+\]
+由此第一项将是
+\[
+\int\frac{dP}{\surd P}F\colon P\cdot
+\int dP\surd P\cdot f''\colon P.
+\]
+
+\section*{推论 2}
+\textbf{304.} 而由于这第一项是 $P$ 的一个
+不定函数（\emph{functio indefinita}），
+若用 $\Pi\colon P$ 表示它，将有
+\[
+\frac{dP}{\surd P}F\colon P
+=\frac{dP\,\Pi'\colon P}
+{\int dP\surd P\cdot f''\colon P},
+\]
+由此积分的形式成为
+\[
+\begin{aligned}
+z={}&\Pi\colon P
++\Phi\colon\left(\int\frac{dP}{\surd P}f'\colon P
+-2y\surd P\right)\\
+&+\left(\int\frac{dP}{\surd P}f'\colon P
+-2y\surd P\right)
+\int\frac{dP\,\Pi'\colon P}
+{2\int dP\surd P\cdot f''\colon P}.
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{305.} 取 $\Pi\colon P=0$ 便产生一个
+更特殊的解，由此 $z$ 将等于量
+$\int\dfrac{dP}{\surd P}f'\colon P-2y\surd P$
+的任意函数，这个量由于 $x+Py=f\colon P$，
+应看作由 $x$ 与 $y$ 表示的。
+
+\section*{附注}
+\textbf{306.} 虽然我在这里用了与前一个问题
+相同的方法，然而看似奇怪的是，前一个问题中
+$P=a$ 的情形并不包含在这个解里。
+这个悖论（\emph{paradoxum}）的原因在于
+方程 $\left(\dfrac{dP}{dy}\right)
+=P\left(\dfrac{dP}{dx}\right)$ 的求解：
+值 $P=a$ 显然满足它，尽管它不包含在
+由此导出的形式 $x+Py=f\colon P$ 之中。
+也就是说，这里发生了一件类似的事情，
+我们上面已经观察到：一个值常常能满足
+一个微分方程，却不包含在它的积分里，
+例如我们看到值 $x=a$ 满足方程
+$dy\surd(a-x)=dx$，而积分
+$y=C-2\surd(a-x)$ 却把它排除在外。
+因此在我们的情形，值 $P=a$ 也要求
+单独展开，这已在前一个问题中完成；
+至于其余情形，其中为 $f\colon P$ 取
+$P$ 的某个确定的函数，我们来展开几个例子。
+
+\section*{例 1}
+\textbf{307.} 取 $f\colon P=0$，使 $P=-\dfrac{x}{y}$，
+求这个方程的完全积分：
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\frac{xx}{yy}\left(\frac{ddz}{dx^{2}}\right).
+\]
+由于 $f'\colon P=0$，所求得的解由于
+$\int\dfrac{dP}{\surd P}f'\colon P=C$ 给出
+\[
+z=-\frac{C}{2}\int\frac{dP}{\surd P}F\colon P
++\left(\tfrac12 C-y\surd P\right)
+\int\frac{dP}{\surd P}F\colon P
++\Phi\colon(C-2y\surd P).
+\]
+置 $\int\dfrac{dP}{\surd P}F\colon P=\Pi\colon P$，
+便得出：
+\[
+z=-y\surd P\cdot\Pi\colon P+\Phi\colon y\surd P.
+\]
+把 $P$ 的值 $-\dfrac{x}{y}$ 代回，并由于
+$y\surd P=\surd-xy$，把虚量 $\surd-1$
+并入函数之中，将有：
+\[
+z=\surd xy\cdot\Pi\colon\frac{x}{y}
++\Phi\colon\surd xy,
+\]
+这个形式容易化为：
+\[
+z=x\Gamma\colon\frac{x}{y}+\Theta\colon xy,
+\]
+其中 $x\Gamma\colon\dfrac{x}{y}$ 表示 $x$ 与 $y$ 的
+任意一个一次齐次函数
+（\emph{functio homogenea unius dimensionis}）。
+而求解将这样进行：用新变量 $t$ 与 $u$
+代替 $x$ 与 $y$，使 $t=C-2\surd-xy$ 且
+$u=-\dfrac{x}{y}$，或者更简单地
+$t=2\surd xy$ 且 $u=\dfrac{x}{y}$，由此成为：
+\[
+\begin{aligned}
+\left(\frac{dt}{dx}\right)&=\frac{\surd y}{\surd x};&
+\left(\frac{dt}{dy}\right)&=\frac{\surd x}{\surd y};&
+\left(\frac{ddt}{dx^{2}}\right)
+&=\frac{-\surd y}{2x\surd x};&
+\left(\frac{ddt}{dy^{2}}\right)
+&=\frac{-\surd x}{2y\surd y}.\\
+\left(\frac{du}{dx}\right)&=\frac1y;&
+\left(\frac{du}{dy}\right)&=\frac{-x}{yy};&
+\left(\frac{ddu}{dx^{2}}\right)&=0;&
+\left(\frac{ddu}{dy^{2}}\right)&=\frac{2x}{y^{3}}.
+\end{aligned}
+\]
+而由于 $PP=\dfrac{xx}{yy}$，所提出的方程
+取这个形式：
+\[
+0\left(\frac{dz}{dt}\right)
++\frac{2x}{y^{3}}\left(\frac{dz}{du}\right)
+-\frac{4x\surd x}{yy\surd y}
+\left(\frac{ddz}{dt\,du}\right)=0.
+\]
+（译注：原书 p.247 页眉误作 CAPVT II，
+应为 CAPVT III，今在此注明。）
+现在由于 $ttu=4xx$，且 $x=\tfrac12 t\surd u$，
+以及 $y=\dfrac{t}{2\surd u}$，我们将有：
+\[
+\frac{8uu}{tt}\left(\frac{dz}{du}\right)
+-\frac{8uu}{t}\left(\frac{ddz}{dt\,du}\right)=0,
+\qquad\text{即}\qquad
+\left(\frac{dz}{du}\right)
+=t\left(\frac{ddz}{dt\,du}\right).
+\]
+设 $\left(\dfrac{dz}{du}\right)=v$，使
+$v=t\left(\dfrac{dv}{dt}\right)$，
+并取 $u$ 为常量，$\dfrac{dt}{t}=\dfrac{dv}{v}$，
+因此 $v=\left(\dfrac{dz}{du}\right)=tf'\colon u$。
+现在取 $t$ 为常量，便成为
+\[
+z=tf\colon u+F\colon t
+=2\surd xy\cdot f\colon\frac{x}{y}
++F\colon\surd xy,
+\]
+如前。
+
+\section*{推论}
+\textbf{308.} 而所求得的表达式
+$z=x\Gamma\colon\dfrac{x}{y}+\Theta\colon xy$
+如何满足方程，正确地取微分便可看出：
+\[
+\begin{aligned}
+\left(\frac{dz}{dx}\right)
+&=\Gamma\colon\frac{x}{y}
++\frac{x}{y}F'\colon\frac{x}{y}
++y\Theta'\colon xy;\\
+\left(\frac{dz}{dy}\right)
+&=\frac{-xx}{yy}\Gamma'\colon\frac{x}{y}
++x\Theta'\colon xy,
+\end{aligned}
+\]
+（译注：原书第一式第二项作
+$F'\colon\dfrac{x}{y}$，按上下文应为
+$\Gamma'\colon\dfrac{x}{y}$，今照录并注明。）
+由此进一步成为：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=\frac{2}{y}\Gamma'\colon\frac{x}{y}
++\frac{x}{yy}\Gamma''\colon\frac{x}{y}
++yy\Theta''\colon xy\quad\text{且}\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=\frac{2xx}{y^{3}}\Gamma'\colon\frac{x}{y}
++\frac{x^{3}}{y^{4}}\Gamma''\colon\frac{x}{y}
++xx\Theta''\colon xy.
+\end{aligned}
+\]
+
+\section*{例 2}
+\textbf{309.} 取 $f\colon P=\dfrac{PP}{2a}$，并设
+$PP=2aPy+2ax$ 且 $P=ay+\surd(aayy+2ax)$，
+求这个方程的完全积分
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=(2aayy+2ax+2ay\surd(aayy+2ax))
+\left(\frac{ddz}{dx^{2}}\right).
+\]
+由于 $f\colon P=\dfrac{PP}{2a}$，将有
+\[
+f'\colon P=\frac{P}{a},\qquad\text{且}\qquad
+\int\frac{dP}{\surd P}f'\colon P
+=\int\frac1a\,dP\surd P=\frac{2}{3a}P\surd P,
+\]
+由此上面求得的一般形式化为
+\[
+\begin{aligned}
+z={}&\int dP\cdot\frac{2P}{3a}F\colon P
++\left(\frac{P\surd P}{3a}-y\surd P\right)
+\int\frac{dP}{\surd P}F\colon P\\
+&+\Phi\colon\left(\frac{2}{3a}P\surd P-2y\surd P\right).
+\end{aligned}
+\]
+置 $\int\dfrac{dP}{\surd P}F\colon P=\Pi\colon P$，
+将有
+\[
+dP\cdot F\colon P=dP\surd P\cdot\Pi'\colon P,
+\]
+以及
+\[
+\begin{aligned}
+z={}&\frac{2}{3a}\int P^{\frac32}\,dP\cdot\Pi'\colon P
++\left(\frac{P\surd P}{3a}-y\surd P\right)\Pi\colon P\\
+&+\Phi\colon\left(\frac{P\surd P}{3a}-y\surd P\right).
+\end{aligned}
+\]
+而
+\[
+\frac{P}{3a}-y=-\frac{2y}{3}
++\frac13\surd\left(yy+\frac{2x}{a}\right);
+\]
+展开这些式会导致过于繁复的表达式。
+而导向目的的代换是
+\[
+t=\frac{2}{3a}P\surd P-2y\surd P\quad\text{且}\quad u=P.
+\]
+
+\section*{推论}
+\textbf{310.} 若为一个更受限制的解置
+$\Pi\colon P=P^{\,n-\frac12}$，将有
+\[
+\Pi'\colon P=\left(n-\tfrac12\right)P^{\,n-\frac32},
+\]
+由此得到
+\[
+z=\frac{n}{(n+1)a}P^{\,n+1}-P^{n}y
++\Phi\colon\left(\frac{P\surd P}{3a}-y\surd P\right).
+\]
+设 $n=1$ 且函数 $\Phi$ 消失，将有
+\[
+z=\frac{1}{2a}PP-Py=x,
+\]
+而情形 $n=2$ 给出
+\[
+\begin{aligned}
+z&=\frac{2}{3a}P^{3}-P^{2}y
+=\tfrac23 axy+\tfrac23 P(2x+ayy),\qquad\text{即}\\
+z&=aay^{3}+3axy+(ayy+2x)\surd(aayy+2ax).
+\end{aligned}
+\]
+（译注：原书最后一式右端各项似漏了因子
+$\dfrac23$；按前一式应为
+$\dfrac23 aay^{3}+2axy
++\dfrac23(ayy+2x)\surd(aayy+2ax)$，
+今照录原式并在此注明。）
+
+\section*{附注}
+\textbf{311.} 所求得的积分形式可以用下面的
+方式变得更简单：置
+$\int\dfrac{dP}{\surd P}F\colon P=\Pi\colon P$，
+将有
+\[
+F\colon P=\surd P\cdot\Pi'\colon P,
+\]
+于是，略去最后一项
+$\Phi\left(\int\dfrac{dP}{\surd P}f'\colon P
+-2y\surd P\right)$（它不需要任何化简），
+\[
+\begin{aligned}
+z={}&\int dP\left(\surd P\cdot f'\colon P
+-\tfrac12\int\frac{dP}{\surd P}f'\colon P\right)
+\Pi'\colon P\\
+&+\tfrac12\Pi\colon P\int\frac{dP}{\surd P}f'\colon P
+-y\surd P\cdot\Pi\colon P,
+\end{aligned}
+\]
+而
+\[
+\begin{aligned}
+&\tfrac12\Pi\colon P\int\frac{dP}{\surd P}f'\colon P\\
+&\qquad=\int\left(\tfrac12 dP\,\Pi'\colon P
+\int\frac{dP}{\surd P}f'\colon P
++\tfrac12\frac{dP}{\surd P}\Pi\colon P\cdot f'\colon P\right),
+\end{aligned}
+\]
+由此成为
+\[
+z=\int\Pi'\colon P\cdot dP\surd P f'\colon P
++\tfrac12\int\Pi\colon P\cdot\frac{dP}{\surd P}f'\colon P
+-y\surd P\cdot\Pi\colon P.
+\]
+其次，
+\[
+\begin{aligned}
+&\int dP\cdot\Pi'\colon P\cdot\surd P\cdot f'\colon P\\
+&\qquad=\Pi\colon P\cdot\surd P\cdot f'\colon P
+-\int\Pi\colon P\left(\frac{dP}{2\surd P}f'\colon P
++dP\surd P f''\colon P\right),
+\end{aligned}
+\]
+因此
+\[
+z=\Pi\colon P\cdot\surd P\cdot f'\colon P
+-\int dP\cdot\Pi\colon P\cdot\surd P\cdot f''\colon P
+-y\surd P\cdot\Pi\colon P.
+\]
+再置
+\[
+\int dP\cdot\Pi\colon P\cdot\surd P\cdot f''\colon P
+=\Theta\colon P,
+\]
+将有
+\[
+\Pi\colon P=\frac{\Theta'\colon P}
+{\surd P\cdot f''\colon P}\quad\text{且}\quad
+\begin{aligned}
+z={}&\frac{\Theta'\colon P}{f''\colon P}(f'\colon P-y)
+-\Theta\colon P\\
+&+\Phi\left(\int\frac{dP}{\surd P}f'\colon P
+-2y\surd P\right),
+\end{aligned}
+\]
+这个形式无疑比最初求得的简单得多。
+
+\section*{问题 50}
+\textbf{312.} 提出方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+-PP\left(\frac{ddz}{dx^{2}}\right)
++Q\left(\frac{dz}{dy}\right)
++R\left(\frac{dz}{dx}\right)=0,
+\]
+求量 $P$、$Q$、$R$ 的这样一些情形，
+在其中积分借前面所用的化归得以成功。
+
+\emph{解。} 引入两个新变量 $t$ 与 $u$，我们将有：
+\[
+\begin{aligned}
+0={}&\left(\frac{ddt}{dy^{2}}\right)\left(\frac{dz}{dt}\right)
++\left(\frac{ddu}{dy^{2}}\right)\left(\frac{dz}{du}\right)
++\left(\frac{dt}{dy}\right)^{2}
+\left(\frac{ddz}{dt^{2}}\right)\\
+&+2\left(\frac{dt}{dy}\right)\left(\frac{du}{dy}\right)
+\left(\frac{ddz}{dt\,du}\right)
++\left(\frac{du}{dy}\right)^{2}
+\left(\frac{ddz}{du^{2}}\right)\\
+&-PP\left(\frac{ddt}{dx^{2}}\right)
+-PP\left(\frac{ddu}{dx^{2}}\right)
+-PP\left(\frac{dt}{dx}\right)^{2}\\
+&\qquad-2PP\left(\frac{dt}{dx}\right)\left(\frac{du}{dx}\right)
+-PP\left(\frac{du}{dx}\right)^{2}\\
+&+Q\left(\frac{dt}{dy}\right)
++Q\left(\frac{du}{dy}\right)\\
+&+R\left(\frac{dt}{dx}\right)
++R\left(\frac{du}{dx}\right).
+\end{aligned}
+\]
+（译注：原书此式自第二行起各项后漏印了
+应乘的 $\left(\dfrac{dz}{dt}\right)$、
+$\left(\dfrac{dz}{du}\right)$、
+$\left(\dfrac{ddz}{dt^{2}}\right)$、
+$\left(\dfrac{ddz}{dt\,du}\right)$、
+$\left(\dfrac{ddz}{du^{2}}\right)$诸因子，
+今照录原式并在此注明。）
+于是如前置
+\[
+\left(\frac{dt}{dy}\right)=P\left(\frac{dt}{dx}\right)
+\quad\text{且}\quad
+\left(\frac{du}{dy}\right)=-P\left(\frac{du}{dx}\right),
+\]
+由此成为
+\[
+\begin{aligned}
+\left(\frac{ddt}{dx\,dy}\right)
+&=P\left(\frac{ddt}{dx^{2}}\right)
++\left(\frac{dP}{dx}\right)\left(\frac{dt}{dx}\right)
+\quad\text{且}\\
+\left(\frac{ddt}{dy^{2}}\right)
+&=PP\left(\frac{ddt}{dx^{2}}\right)
++P\left(\frac{dP}{dx}\right)\left(\frac{dt}{dx}\right)
++\left(\frac{dP}{dy}\right)\left(\frac{dt}{dx}\right),
+\end{aligned}
+\]
+以及
+\[
+\left(\frac{ddu}{dy^{2}}\right)
+=PP\left(\frac{ddu}{dx^{2}}\right)
++P\left(\frac{dP}{dx}\right)\left(\frac{du}{dx}\right)
+-\left(\frac{dP}{dy}\right)\left(\frac{du}{dx}\right),
+\]
+而待解的方程将是：
+\[
+\begin{aligned}
+0={}&\left(P\left(\frac{dP}{dx}\right)
++\left(\frac{dP}{dy}\right)+PQ+R\right)
+\left(\frac{dt}{dx}\right)\left(\frac{dz}{dt}\right)\\
+&-4PP\left(\frac{dt}{dx}\right)\left(\frac{du}{dx}\right)
+\left(\frac{ddz}{dt\,du}\right)\\
+&+\left(P\left(\frac{dP}{dx}\right)
+-\left(\frac{dP}{dy}\right)-PQ+R\right)
+\left(\frac{du}{dx}\right)\left(\frac{dz}{du}\right).
+\end{aligned}
+\]
+现在显然，若两个式
+$\left(\dfrac{dz}{dt}\right)$ 与
+$\left(\dfrac{dz}{du}\right)$ 中有一个
+从计算中退出，积分便可以进行。
+因此置
+\[
+P\left(\frac{dP}{dx}\right)
+-\left(\frac{dP}{dy}\right)-PQ+R=0,\qquad\text{即}\qquad
+R=PQ+\left(\frac{dP}{dy}\right)
+-P\left(\frac{dP}{dx}\right),
+\]
+而所得方程除以 $\left(\dfrac{dt}{dx}\right)$ 成为
+\[
+0=2\left(PQ+\left(\frac{dP}{dy}\right)\right)
+\left(\frac{dz}{dt}\right)
+-4PP\left(\frac{du}{dx}\right)
+\left(\frac{ddz}{dt\,du}\right).
+\]
+设 $\left(\dfrac{dz}{dt}\right)=v$，将有
+\[
+\left(PQ+\left(\frac{dP}{dy}\right)\right)v
+-2PP\left(\frac{du}{dx}\right)
+\left(\frac{dv}{du}\right)=0,
+\]
+取 $t$ 为常量，使
+\[
+\frac{dv}{v}
+=\frac{\left(PQ+\left(\dfrac{dP}{dy}\right)\right)du}
+{2PP\left(\dfrac{du}{dx}\right)},
+\]
+这里必须把量 $P$、$Q$、
+$\left(\dfrac{dP}{dy}\right)$ 与
+$\left(\dfrac{du}{dx}\right)$ 用新变量
+$t$ 与 $u$ 表示出来。因此须先确定它们。
+由于
+\[
+\left(\frac{dt}{dy}\right)=P\left(\frac{dt}{dx}\right)
+\quad\text{且}\quad
+\left(\frac{du}{dy}\right)=-P\left(\frac{du}{dx}\right),
+\]
+将有
+\[
+dt=\left(\frac{dt}{dx}\right)(dx+P\,dy)
+\quad\text{且}\quad
+du=\left(\frac{du}{dx}\right)(dx-P\,dy),
+\]
+因此 $\left(\dfrac{dt}{dx}\right)$ 与
+$\left(\dfrac{du}{dx}\right)$ 是使式
+$dx+P\,dy$ 与 $dx-P\,dy$ 成为可积分的
+因子（\emph{factores integrabiles}），
+因为并不需要由此把 $t$ 与 $u$ 的值
+以最一般的方式确定。设 $p$ 与 $q$ 是
+这样的乘子（\emph{multiplicatores}），
+由 $x$ 与 $y$ 给出，于是将有
+\[
+t=\int p(dx+P\,dy)\quad\text{且}\quad
+u=\int q(dx-P\,dy),
+\]
+由此上面的积分成为
+\[
+\frac{dv}{v}
+=\frac{\left(PQ+\left(\dfrac{dP}{dy}\right)\right)du}
+{2PPq},
+\]
+在这次积分中量 $t=\int p(dx+P\,dy)$
+应看作常量。或者，由于 $du=q(dx-P\,dy)$，将有
+\[
+\frac{dv}{v}
+=\frac{\left(PQ+\left(\dfrac{dP}{dy}\right)\right)
+(dx-P\,dy)}{2PP}.
+\]
+但由于 $dt=0$，有 $dx=-P\,dy$，于是得出
+\[
+\frac{dv}{v}
+=-\frac{dy}{P}
+\left(PQ+\left(\frac{dP}{dy}\right)\right),
+\]
+这里由于 $t$ 是常量且由 $x$ 与 $y$ 给出，
+可以把用 $y$ 与 $t$ 表示的 $x$ 的值代入，
+使只有 $y$ 是变量，而求得积分
+\[
+-\int\frac{dy}{P}
+\left(PQ+\left(\frac{dP}{dy}\right)\right)=lV
+\]
+之后，将有 $v=Vf\colon t=\left(\dfrac{dz}{dt}\right)$。
+现在置 $u$ 为常量，将有
+\[
+z=\int V\,dt\,f\colon t+F\colon u.
+\]
+而这个积分得以成立的条件要求
+\[
+R=PQ+\left(\frac{dP}{dy}\right)
+-P\left(\frac{dP}{dx}\right).
+\]
+
+\section*{推论 1}
+\textbf{313.} 同样地，若
+\[
+R=-PQ-\left(\frac{dP}{dy}\right)
+-P\left(\frac{dP}{dx}\right),
+\]
+所提出的方程也将容许求解；
+而仍如前
+\[
+t=\int p(dx+P\,dy)\quad\text{且}\quad
+u=\int q(dx-P\,dy).
+\]
+这时则成为：
+\[
+0=-\left(PQ+\left(\frac{dP}{dy}\right)\right)
+\left(\frac{dz}{du}\right)
+-2PP\left(\frac{dt}{dx}\right)
+\left(\frac{ddz}{dt\,du}\right),
+\]
+它置 $\left(\dfrac{dz}{du}\right)=v$、
+并取 $u$ 为常量，给出
+\[
+\frac{dv}{v}
+=\frac{-\left(PQ+\left(\dfrac{dP}{dy}\right)\right)dt}
+{2PP\left(\dfrac{dt}{dx}\right)}
+=\frac{-\left(PQ+\left(\dfrac{dP}{dy}\right)\right)
+(dx+P\,dy)}{2PP}.
+\]
+
+\section*{推论 2}
+\textbf{314.} 若再注意到
+$u=\int q(dx-P\,dy)$ 是常量且 $dx=P\,dy$，
+置
+\[
+\int-\frac{dy\left(PQ+\left(\dfrac{dP}{dy}\right)\right)}{P}
+=lV,
+\]
+将有
+\[
+v=Vf\colon u=\left(\frac{dz}{du}\right),
+\]
+由此最后，现在取
+$t=\int p(dx+P\,dy)$，便得到：
+\[
+z=\int V\,du\,f\colon u+F\colon t.
+\]
+
+\section*{例 1}
+\textbf{315.} 若取 $P=a$，且 $R=aQ$，
+无论 $Q$ 是 $x$ 与 $y$ 的什么函数，
+积分方程：
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+-aa\left(\frac{ddz}{dx^{2}}\right)
++Q\left(\frac{dz}{dy}\right)
++aQ\left(\frac{dz}{dx}\right)=0.
+\]
+由于这里 $P=a$，将有 $p=1$；$q=1$ 且
+$t=x+ay$ 以及 $u=x-ay$，由此置
+$\left(\dfrac{dz}{dt}\right)=v$，成为
+\[
+\frac{dv}{v}=\frac{aQ\,du}{2aa}=\frac{Q\,du}{2a}.
+\]
+于是由于
+\[
+x=\frac{t+u}{2}\quad\text{且}\quad y=\frac{t-u}{2a},
+\]
+把这些值代入，$Q$ 成为 $t$ 与 $u$ 的函数，
+而把 $t$ 看作常量，将有
+\[
+l v=\frac{1}{2a}\int Q\,du+l f\colon t,\qquad\text{即}\qquad
+\left(\frac{dz}{dt}\right)
+=e^{\frac{1}{2a}\int Q\,du}f\colon t,
+\]
+而现在取 $u$ 为常量，
+\[
+z=\int e^{\frac{1}{2a}\int Q\,du}\,dt\,f\colon t
++F\colon u.
+\]
+
+\section*{推论 1}
+\textbf{316.} 若 $Q$ 是常量 $=2ab$，
+这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+-aa\left(\frac{ddz}{dx^{2}}\right)
++2ab\left(\frac{dz}{dy}\right)
++2aab\left(\frac{dz}{dx}\right)=0
+\]
+的积分将是：
+\[
+z=e^{bu}f\colon t+F\colon u
+=e^{b(x-ay)}f\colon(x+ay)+F\colon(x-ay),
+\]
+或者
+\[
+z=e^{b(x-ay)}(f\colon(x+ay)+F\colon(x-ay)).
+\]
+
+\section*{推论 2}
+\textbf{317.} 若 $Q=\dfrac{a}{x}$，
+这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+-aa\left(\frac{ddz}{dx^{2}}\right)
++\frac{a}{x}\left(\frac{dz}{dy}\right)
++\frac{aa}{x}\left(\frac{dz}{dx}\right)=0
+\]
+的积分，由于
+$\int Q\,du=\int\dfrac{a\,du}{x}
+=\int\dfrac{2a\,du}{t+u}=2a\,l(t+u)$，将是
+\[
+z=\int(t+u)\,dt\,f\colon t+F\colon u
+=\int t\,dt\,f\colon t+u\int dt\,f\colon t+F\colon u.
+\]
+或者设 $f\colon t=\Pi''\colon t$，将有
+\[
+\begin{aligned}
+\int dt\,f\colon t&=\Pi'\colon t\quad\text{且}\\
+\int t\,dt\,f\colon t
+&=\int t\,d\cdot\Pi'\colon t
+=t\Pi'\colon t-\int dt\cdot\Pi'\colon t\\
+&=t\Pi'\colon t-\Pi\colon t,
+\end{aligned}
+\]
+因此
+\[
+\begin{aligned}
+z&=(t+u)\Pi'\colon t-\Pi\colon t+F\colon u,
+\qquad\text{即}\\
+z&=2x\Pi'\colon(x+ay)-\Pi\colon(x+ay)+F\colon(x-ay).
+\end{aligned}
+\]
+
+\section*{例 2}
+\textbf{318.} 设 $P=\dfrac{x}{y}$，且
+$R=-\dfrac{x}{y}Q+\dfrac{x}{yy}-\dfrac{x}{yy}
+=-\dfrac{x}{y}Q$，
+并取 $Q=\dfrac1x$，使 $R=-\dfrac1y$，
+而须积分这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+-\frac{xx}{yy}\left(\frac{ddz}{dx^{2}}\right)
++\frac1x\left(\frac{dz}{dy}\right)
+-\frac1y\left(\frac{dz}{dx}\right)=0.
+\]
+于是由于
+\[
+t=\int p\left(dx+\frac{x\,dy}{y}\right)
+\quad\text{且}\quad
+u=\int q\left(dx-\frac{x\,dy}{y}\right),
+\]
+取 $p=y$ 且 $q=\dfrac1y$，使 $t=xy$ 且
+$u=\dfrac{x}{y}$。现在置
+$\left(\dfrac{dz}{du}\right)=v$、并取 $u$ 为常量，
+由推论 1 成为：
+\[
+\frac{dv}{v}
+=\frac{-\left(\dfrac1y-\dfrac{x}{yy}\right)dt}
+{\dfrac{2xx}{yy}\cdot y}
+=\frac{-(y-x)dt}{2xxy}.
+\]
+而 $tu=xx$，由此 $x=\surd tu$ 且
+$y=\surd\dfrac{t}{u}$，以及 $2xxy=2t\surd tu$，
+由此成为
+\[
+\frac{dv}{v}
+=\frac{\left(\surd tu-\surd\dfrac{t}{u}\right)dt}
+{2t\surd tu}
+=\frac{dt}{2t}-\frac{dt}{2tu},
+\]
+而由于 $u$ 是常量，
+\[
+l v=\tfrac12 l t-\frac{1}{2u}l t,\qquad\text{因此}\qquad
+\left(\frac{dz}{du}\right)
+=t^{\frac12-\frac{1}{2u}}f\colon u.
+\]
+所以现在取 $t$ 为常量，将有
+\[
+z=t^{\frac12}\int t^{-\frac{1}{2u}}\,du\,f\colon u
++F\colon t.
+\]
+或者置 $-\dfrac{1}{2u}=s$，使
+$s=-\dfrac{y}{2x}$，于是将有
+\[
+z=t^{\frac12}\int t^{s}\,ds\,f\colon s+F\colon t.
+\]
+在这次积分 $\int t^{s}\,ds\,f\colon s$ 中
+只有 $s$ 是变量，而最后在取了积分之后，
+须把 $t=xy$ 且 $s=-\dfrac{y}{2x}$ 代回。
+此外，显然 $xy$ 的任意函数都特别地满足方程。
+
+\section*{问题 51}
+\textbf{319.} 提出一般方程
+\[
+\begin{aligned}
+&\left(\frac{ddz}{dy^{2}}\right)
+-2P\left(\frac{ddz}{dx\,dy}\right)
++(PP-QQ)\left(\frac{ddz}{dx^{2}}\right)
++R\left(\frac{dz}{dy}\right)\\
+&\qquad+S\left(\frac{dz}{dx}\right)+Tz+V=0,
+\end{aligned}
+\]
+求量 $P$、$Q$、$R$、$S$、$T$、$V$ 的条件，
+使积分借所用的化归得以成功。
+
+\emph{解。} 作了同样的代换，引入两个新变量
+$t$ 与 $u$，我们的方程将取下面的形式：
+\[
+\left.
+\begin{aligned}
+&V+Tz+\left(\frac{ddt}{dy^{2}}\right)
+\left(\frac{dz}{dt}\right)
++\left(\frac{ddu}{dy^{2}}\right)\left(\frac{dz}{du}\right)
++\left(\frac{dt}{dy}\right)^{2}
+\left(\frac{ddz}{dt^{2}}\right)\\
+&\qquad+2\left(\frac{dt}{dy}\right)\left(\frac{du}{dy}\right)
+\left(\frac{ddz}{dt\,du}\right)
++\left(\frac{du}{dy}\right)^{2}
+\left(\frac{ddz}{du^{2}}\right)\\
+&-2P\left(\frac{ddt}{dx\,dy}\right)
+-2P\left(\frac{ddu}{dx\,dy}\right)
+-2P\left(\frac{dt}{dx}\right)\left(\frac{dt}{dy}\right)\\
+&\qquad-2P\left(\frac{dt}{dx}\right)\left(\frac{du}{dy}\right)
+-2P\left(\frac{du}{dx}\right)\left(\frac{du}{dy}\right)\\
+&+(PP-QQ)\left(\frac{ddt}{dx^{2}}\right)
++(PP-QQ)\left(\frac{ddu}{dx^{2}}\right)
++(PP-QQ)\left(\frac{dt}{dx}\right)^{2}\\
+&\qquad-2P\left(\frac{du}{dx}\right)\left(\frac{dt}{dy}\right)
++(PP-QQ)\left(\frac{du}{dx}\right)^{2}\\
+&\qquad\qquad\qquad\qquad
++2(PP-QQ)\left(\frac{dt}{dx}\right)
+\left(\frac{du}{dx}\right)\\
+&+R\left(\frac{dt}{dy}\right)
++R\left(\frac{du}{dy}\right)\\
+&+S\left(\frac{dt}{dx}\right)
++S\left(\frac{du}{dx}\right)
+\end{aligned}
+\right\}=0
+\]
+（译注：原书此式自第二行起各项后漏印了
+应乘的 $\left(\dfrac{dz}{dt}\right)$、
+$\left(\dfrac{dz}{du}\right)$、
+$\left(\dfrac{ddz}{dt^{2}}\right)$、
+$\left(\dfrac{ddz}{dt\,du}\right)$、
+$\left(\dfrac{ddz}{du^{2}}\right)$诸因子，
+今照录原式并在此注明。）
+现在把这两个新变量 $t$ 与 $u$ 用 $x$ 与 $y$
+定成这样，使式 $\left(\dfrac{ddz}{dt^{2}}\right)$ 与
+$\left(\dfrac{ddz}{du^{2}}\right)$ 消失：
+须有
+\[
+\left(\frac{dt}{dy}\right)=(P+Q)\left(\frac{dt}{dx}\right)
+\quad\text{且}\quad
+\left(\frac{du}{dy}\right)=(P-Q)\left(\frac{du}{dx}\right),
+\]
+由此可见这些变量须以下面的方式确定：
+\[
+t=\int p(dx+(P+Q)dy)\quad\text{且}\quad
+u=\int q(dx+(P-Q)dy),
+\]
+取 $p$ 与 $q$ 使这些式容许积分。
+现在由于
+\[
+\begin{aligned}
+\left(\frac{ddt}{dx\,dy}\right)
+&=(P+Q)\left(\frac{ddt}{dx^{2}}\right)
++\left[\left(\frac{dP}{dx}\right)
++\left(\frac{dQ}{dx}\right)\right]
+\left(\frac{dt}{dx}\right)\\
+\left(\frac{ddt}{dy^{2}}\right)
+&=(P+Q)^{2}\left(\frac{ddt}{dx^{2}}\right)
++(P+Q)\left[\left(\frac{dP}{dx}\right)
++\left(\frac{dQ}{dx}\right)\right]
+\left(\frac{dt}{dx}\right)\\
+&\qquad+\left[\left(\frac{dP}{dy}\right)
++\left(\frac{dQ}{dy}\right)\right]
+\left(\frac{dt}{dx}\right)\\
+\left(\frac{ddu}{dx\,dy}\right)
+&=(P-Q)\left(\frac{ddu}{dx^{2}}\right)
++\left[\left(\frac{dP}{dx}\right)
+-\left(\frac{dQ}{dx}\right)\right]
+\left(\frac{du}{dx}\right)\\
+\left(\frac{ddu}{dy^{2}}\right)
+&=(P-Q)^{2}\left(\frac{ddu}{dx^{2}}\right)
++(P-Q)\left[\left(\frac{dP}{dx}\right)
+-\left(\frac{dQ}{dx}\right)\right]
+\left(\frac{du}{dx}\right)\\
+&\qquad+\left[\left(\frac{dP}{dy}\right)
+-\left(\frac{dQ}{dy}\right)\right]
+\left(\frac{du}{dx}\right).
+\end{aligned}
+\]
+由此求得式 $2\left(\dfrac{ddz}{dt\,du}\right)$
+的系数：$-2QQ\left(\dfrac{dt}{dx}\right)
+\left(\dfrac{du}{dx}\right)$；
+项 $\left(\dfrac{dz}{dt}\right)$ 的系数：
+\[
+\left[-(P-Q)\left(\frac{dP+dQ}{dx}\right)
++\left(\frac{dP+dQ}{dy}\right)
++R(P+Q)+S\right]\left(\frac{dt}{dx}\right);
+\]
+而项 $\left(\dfrac{dz}{du}\right)$ 的系数：
+\[
+\left[-(P+Q)\left(\frac{dP-dQ}{dx}\right)
++\left(\frac{dP-dQ}{dy}\right)
++R(P-Q)+S\right]\left(\frac{du}{dx}\right).
+\]
+而 $\left(\dfrac{dt}{dx}\right)=p$ 且
+$\left(\dfrac{du}{dx}\right)=q$：
+因此若为简便称：
+\[
+\begin{aligned}
+S+R(P+Q)+\left(\frac{dP+dQ}{dy}\right)
+-(P-Q)\left(\frac{dP+dQ}{dx}\right)&=M\quad\text{且}\\
+S+R(P-Q)+\left(\frac{dP-dQ}{dy}\right)
+-(P+Q)\left(\frac{dP-dQ}{dx}\right)&=N,
+\end{aligned}
+\]
+我们待解的方程将是
+\[
+0=V+Tz+Mp\left(\frac{dz}{dt}\right)
++Nq\left(\frac{dz}{du}\right)
+-4QQpq\left(\frac{ddz}{dt\,du}\right),
+\]
+即，为了能与上面 §294 与 §295 所给出的
+形式比较：
+\[
+\left(\frac{ddz}{dt\,du}\right)
+-\frac{M}{4QQq}\left(\frac{dz}{dt}\right)
+-\frac{N}{4QQp}\left(\frac{dz}{du}\right)
+-\frac{T}{4QQpq}z-\frac{V}{4QQpq}=0,
+\]
+它若再为简便置
+\[
+\frac{M}{4QQq}=K\quad\text{且}\quad
+\frac{N}{4QQp}=L,
+\]
+便在两种情形下容许积分：一种是若
+\[
+-\frac{T}{4QQpq}=+KL-\left(\frac{dL}{du}\right),
+\qquad\text{即}\qquad
+T=4QQpq\left(\frac{dL}{du}\right)-\frac{MN}{4QQ};
+\]
+另一种是若
+\[
+-\frac{T}{4QQpq}=KL-\left(\frac{dK}{dt}\right),
+\qquad\text{即}\qquad
+T=4QQpq\left(\frac{dK}{dt}\right)-\frac{MN}{4QQ}.
+\]
+而由于 $K$ 与 $L$ 由 $x$ 与 $y$ 给出，
+那两个式 $\left(\dfrac{dK}{dt}\right)$ 与
+$\left(\dfrac{dL}{du}\right)$ 可以这样化简，
+使
+\[
+\begin{aligned}
+\left(\frac{dK}{dt}\right)
+&=\frac{Q-P}{2Qp}\left(\frac{dK}{dx}\right)
++\frac{1}{2Qp}\left(\frac{dK}{dy}\right)
+\quad\text{且}\\
+\left(\frac{dL}{du}\right)
+&=\frac{P+Q}{2Qq}\left(\frac{dL}{dx}\right)
+-\frac{1}{2Qq}\left(\frac{dL}{dy}\right).
+\end{aligned}
+\]
+而在这些情形下积分本身应如何求得，
+上面已经说明了：因此在这里重复那些
+繁琐的计算将是多余的，因为无论出现
+什么情形，都可以从那里求得解。
+
+\section*{附注 1}
+\textbf{320.} 至于这些式的化简，它以下面的
+方式进行：由于一般地
+\[
+dz=dx\left(\frac{dz}{dx}\right)
++dy\left(\frac{dz}{dy}\right),
+\]
+由式 $dt=p\,dx+p(P+Q)dy$ 且
+$du=q\,dx+q(P-Q)dy$，将有
+$q\,dt-p\,du=2pqQ\,dy$，即
+$dy=\dfrac{q\,dt-p\,du}{2Qpq}$，
+且 $q(P-Q)dt-p(P+Q)du=-2Qpq\,dx$，即
+$dx=\dfrac{p(P+Q)du-q(P-Q)dt}{2Qpq}$。
+把这些值代入，便得到：
+\[
+\begin{aligned}
+dz={}&\left(\frac{(P+Q)du}{2Qq}
+-\frac{(P-Q)dt}{2Qp}\right)
+\left(\frac{dz}{dx}\right)\\
+&+\left(\frac{dt}{2Qp}-\frac{du}{2Qq}\right)
+\left(\frac{dz}{dy}\right),
+\end{aligned}
+\]
+这样 $dz$ 便用微分 $dt$ 与 $du$ 表示出来。
+因此置 $u$ 为常量且 $du=0$，将有
+\[
+\left(\frac{dz}{dt}\right)
+=\frac{Q-P}{2Qp}\left(\frac{dz}{dx}\right)
++\frac{1}{2Qp}\left(\frac{dz}{dy}\right),
+\]
+而置 $t$ 为常量且 $dt=0$，将有
+\[
+\left(\frac{dz}{du}\right)
+=\frac{P+Q}{2Qq}\left(\frac{dz}{dx}\right)
+-\frac{1}{2Qq}\left(\frac{dz}{dy}\right).
+\]
+
+\section*{附注 2}
+\textbf{321.} 因此，本章所讲的方法在于：
+借引入两个新变量 $t$ 与 $u$，把这类方程
+化归为这个形式
+\[
+\left(\frac{ddz}{dt\,du}\right)
++P\left(\frac{dz}{dt}\right)
++Q\left(\frac{dz}{du}\right)+Rz+S=0,
+\]
+关于它，我们在前一章已经看到，
+在什么情形下它可以积分：因此，
+一切容许化归为这种形式的方程，
+也将在同样的情形下容许积分。
+而同一种形式有一个极其特殊的情形，
+它的积分可以完成，由此又产生无穷多
+其他方程，它们既然可以化归到那里，
+便同样容许积分。因此我们要在下一章
+更仔细地展开这个情形。

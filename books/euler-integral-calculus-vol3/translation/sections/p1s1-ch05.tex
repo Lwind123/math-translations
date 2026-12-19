@@ -1,0 +1,1035 @@
+% 欧拉《积分学原理》卷三 第一部分（Sectio prima）第一节
+% 第五章
+% De resolutione aequationum, quibus relatio inter quantitates
+% (dz/dx), (dz/dy), et binas trium variabilium x, y, z
+% quaecunque datur
+% 《论方程的解，其中在量 (dz/dx)、(dz/dy) 与三个变量
+% x、y、z 中的两个之间任意给出关系》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书
+% p.113--141，§138--§173，问题 21--29；下一章（第六章）
+% 始于原书 p.142（§174）。本文件全译全章，未跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 dx、dy、dz，p=(dz/dx)、q=(dz/dy)
+% （括弧式表示取另一变量为常量时的偏微分之比），
+% 平方写作 xx、yy、aa，l 为双曲对数（今自然对数），
+% \surd 为根号，f\colon v 表示 v 的函数，
+% f'\colon v、f''\colon v 为其逐次微分系数（见 §138）；
+% 指数中的冒号如 m:\mu 表示 m/\mu，照录原书。
+% 原书疑似误印或记号相混处照录并加译注，未默改（见 §173）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论方程的解，其中在量 $(dz/dx)$、$(dz/dy)$ 与三个变量 $x$、$y$、$z$ 中的两个之间任意给出关系}
+% De resolutione aequationum, quibus relatio inter quantitates
+% (dz/dx), (dz/dy), et binas trium variabilium x, y, z
+% quaecunque datur
+
+\noindent\emph{译者按：本章原书 p.113--141，§138--§173，
+共问题 21--29，本文件逐句全译。章题以底本为准：关系在
+$(dz/dx)$、$(dz/dy)$ 与 $x$、$y$、$z$ 三者中的两个之间
+给出。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§138、§142、§146、§161）：置 dz=pdx+qdy，
+  % 由所给关系把 dz 化为乘子可积分的形式，或分离变量，
+  % 得含任意函数的 z。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {置 $dz=pdx+qdy$，$p=\left(\dfrac{dz}{dx}\right)$、
+     $q=\left(\dfrac{dz}{dy}\right)$（§138）};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {关系只含 $p,q$ 与两个变量\\
+     $px+qy=0$（问题 21）、$\dfrac{q}{p}=V$（问题 22）};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {求乘子 $M$ 使 $M(dx+Vdy)=dS$（§142、§146）\\
+     $q=pV+U$ 时再积分 $T=\int Udy$（$S$ 为常量）};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {互换 $p\leftrightarrow x$、$q\leftrightarrow y$\\
+     得问题 24--26（§156--§158）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {分离：$P(p,x)=Q(q,y)=v$（问题 27，§161）\\
+     及新变量 $v$、含 $z$ 的关系（问题 28、29）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {解恒含任意函数 $f\colon S$ 或 $f\colon v$，\\
+     如 $z=f\colon\dfrac{x}{y}$（§138）、
+     $z=T+f\colon S$（§146）、$z=R+S-f\colon v$（§161）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 21}
+\textbf{138.} 若置 $dz=pdx+qdy$，且必须有 $px+qy=0$，
+求函数 $z$ 由 $x$ 与 $y$ 表示的一般性质
+（\emph{indoles}）。
+
+\emph{解。} 因 $q=-\dfrac{px}{y}$，将有
+\[
+dz=pdx-\frac{pxdy}{y}=px\left(\frac{dx}{x}-\frac{dy}{y}\right)
+\quad\text{即}\quad
+dz=py\left(\frac{dx}{x}-\frac{dy}{y}\right)=pyd.\frac{x}{y}.
+\]
+由此可见 $py$ 必须是 $\dfrac{x}{y}$ 的函数；若置
+$py=f'\colon\dfrac{x}{y}$，便有 $z=f\colon\dfrac{x}{y}$。
+我们将始终在记号函数时遵循这一规则，即
+\[
+d.f\colon v=dvf'\colon v,
+\]
+如此等等：
+\[
+d.f'\colon v=dvf''\colon v\quad\text{且}\quad
+d.f''\colon v=dvf'''\colon v\ \text{等等。}
+\]
+而 $f\colon\dfrac{x}{y}$ 表示 $x$ 与 $y$ 的任一零维齐次
+函数（\emph{functio homogenea nullius dimensionis}），
+且若 $z$ 是这样的任一函数，则微分得出 $dz=pdx+qdy$ 时，
+恒有 $px+qy=0$。
+
+\section*{推论 1}
+\textbf{139.} 因此若 $z$ 是 $x$ 与 $y$ 的零维齐次函数，
+因 $p=\left(\dfrac{dz}{dx}\right)$ 且
+$q=\left(\dfrac{dz}{dy}\right)$，将有
+\[
+x\left(\frac{dz}{dx}\right)+y\left(\frac{dz}{dy}\right)=0,
+\]
+这一真理我们上面已经引出过。
+
+\section*{推论 2}
+\textbf{140.} 而因
+$p=\dfrac{1}{y}f'\colon\dfrac{x}{y}$ 且
+$q=-\dfrac{x}{yy}f'\colon\dfrac{x}{y}$，
+$p$ 将是 $x$ 与 $y$ 的 $-1$ 维齐次函数，且若
+$q=-\dfrac{px}{y}$，函数 $z$ 本身由积分求得为
+$z=\int pyd.\dfrac{x}{y}$。
+
+\section*{附注}
+\textbf{141.} 若置 $dz=pdx+qdy$，且必须有 $mpx+nqy=a$，
+问题也可用类似的方法解决。因为这时因
+$q=\dfrac{a}{ny}-\dfrac{mpx}{ny}$，将有
+\[
+dz=\frac{ady}{ny}+pdx-\frac{mpxdy}{ny}\quad\text{即}
+\]
+\[
+dz=\frac{ady}{ny}+\frac{px}{n}
+\left(\frac{ndx}{x}-\frac{mdy}{y}\right)
+=\frac{ady}{ny}+\frac{py^{m}}{nx^{m-1}}d.\frac{x^{n}}{y^{m}};
+\]
+由此解给出
+\[
+\frac{py^{m}}{nx^{m-1}}=f'\colon\frac{x^{n}}{y^{m}}
+\quad\text{且}\quad
+z=\frac{a}{n}ly+f\colon\frac{x^{n}}{y^{m}}.
+\]
+甚至这个更一般的问题也能解决：必须有 $pX+qY=A$，其中
+$X$ 是 $x$ 的函数，$Y$ 是 $y$ 的函数。因为由此
+$q=\dfrac{A}{Y}-\dfrac{pX}{Y}$，将有
+\[
+dz=\frac{Ady}{Y}+pdx-\frac{pXdy}{Y}
+=\frac{Ady}{Y}+pX\left(\frac{dx}{X}-\frac{dy}{Y}\right).
+\]
+因此必须置
+\[
+pX=f'\colon\left(\int\frac{dx}{X}-\int\frac{dy}{Y}\right),
+\]
+由此得
+\[
+z=A\int\frac{dy}{Y}
++f\colon\left(\int\frac{dx}{X}-\int\frac{dy}{Y}\right).
+\]
+
+\section*{问题 22}
+\textbf{142.} 若置 $dz=pdx+qdy$，且 $\dfrac{q}{p}$ 必须
+等于 $x$ 与 $y$ 的任一给定函数，求函数 $z$ 的一般性质。
+
+\emph{解。} 设 $V$ 是 $x$ 与 $y$ 的那个给定函数，使
+$q=pV$，便有 $dz=p(dx+Vdy)$。将给出同样是 $x$ 与 $y$ 的
+函数的乘子（\emph{multiplicator}）$M$，使
+$M(dx+Vdy)$ 变为可积分的。置
+$M(dx+Vdy)=dS$，也将给出 $x$ 与 $y$ 的函数 $S$。于是因
+$dz=\dfrac{pdS}{M}$，显然 $\dfrac{p}{M}$ 必须等于 $S$ 的
+函数，因此若置 $\dfrac{p}{M}=f'\colon S$，便有
+$z=f\colon S$，由此得
+\[
+p=Mf'\colon S\quad\text{且}\quad q=MVf'\colon S.
+\]
+
+\section*{推论 1}
+\textbf{143.} 因此在这种情形下，所求的函数 $z$ 立刻由
+$x$ 与 $y$ 表出，因为 $S$ 由 $x$ 与 $y$ 给出。但可能发生
+$S$ 产生超越量（\emph{quantitas transcendens}）的情形；
+因为乘子 $M$ 本身也未必能用已知方法求得。
+
+\section*{推论 2}
+\textbf{144.} 若 $V$ 是 $x$ 与 $y$ 的零维齐次函数，将有
+$M=\dfrac{1}{x+V y}$。即置 $x=vy$，设 $V$ 是 $v$ 的函数，
+且
+\[
+dS=M(ydv+vdy+Vdy).
+\]
+取 $M=\dfrac{1}{y(v+V)}$，将有
+\[
+dS=\frac{dy}{y}+\frac{dv}{v+V};
+\]
+由此求得
+\[
+z=f\colon\left(ly+\int\frac{dv}{v+V}\right).
+\]
+
+\section*{附注}
+\textbf{145.} 由于 $p$ 与 $x$、同样 $q$ 与 $y$ 之间可以
+互换，下列问题也可用类似的方法解决：
+
+I. 若必须有 $q=xV$，其中 $V$ 是 $p$ 与 $y$ 的任一函数，
+考虑这种形式
+\[
+z=px+\int(qdy-xdp)=px+\int x(Vdy-dp).
+\]
+求乘子 $M$，使
+\[
+M(Vdy-dp)=dS,
+\]
+$S$ 将是 $p$ 与 $y$ 的函数，且
+\[
+z=px+\int\frac{xdS}{M};
+\]
+由此收集到这一解
+\[
+\frac{x}{M}=f'\colon S\quad\text{且}\quad
+z=px+Mf'\colon S+f\colon S.
+\]
+
+II. 若必须有 $y=pV$，其中 $V$ 是 $x$ 与 $q$ 的任一函数。
+考虑这种形式
+\[
+z=qy+\int(pdx-ydq)=qy+\int p(dx-Vdq).
+\]
+求乘子 $M$，使
+\[
+M(dx-Vdq)=dS,
+\]
+$S$ 将是 $x$ 与 $q$ 的函数，且
+\[
+z=qy+\int\frac{pdS}{M}.
+\]
+因此置
+\[
+\frac{p}{M}=f'\colon S\quad\text{且}\quad z=qy+f\colon S,
+\]
+即因 $p=\dfrac{y}{V}$，将有
+\[
+y=MVf'\colon S\quad\text{且}\quad z=qMVf'\colon S+f\colon S.
+\]
+
+III. 若必须有 $y=xV$，其中 $V$ 是 $p$ 与 $q$ 的任一函数，
+考虑这种形式：
+\[
+z=px+qy-\int(xdp+ydq)=px+qy-\int x(dp+Vdq).
+\]
+求乘子 $M$，使
+\[
+M(dp+Vdq)=dS,
+\]
+$S$ 将是 $p$ 与 $q$ 的函数，且
+\[
+z=px+qy-\int\frac{xdS}{M},
+\]
+由此产生这一解
+\[
+\frac{x}{M}=f'\colon S\quad\text{且}\quad
+z=px+qy-Mf'\colon S-f\colon S.
+\]
+所有这些情形都归结为：四个量 $p$、$x$、$q$、$y$ 中，
+或 $\dfrac{q}{p}$、或 $\dfrac{q}{x}$、或 $\dfrac{y}{p}$、
+或 $\dfrac{y}{x}$ 等于其余两个量的任一函数。
+
+\section*{问题 23}
+\textbf{146.} 若置 $dz=pdx+qdy$，且要求
+$q=pV+U$，其中 $V$ 与 $U$ 都是两个变量 $x$ 与 $y$ 的任一
+函数，求函数 $z$ 的一般性质。
+
+\emph{解。} 因由 $q=pV+U$ 得
+\[
+dz=p(dx+Vdy)+Udy
+\]
+先求使式子 $dx+Vdy$ 变为可积分的乘子 $M$，并设
+\[
+M(dx+Vdy)=dS,
+\]
+$M$ 与 $S$ 将是 $x$ 与 $y$ 的函数，且
+\[
+dz=\frac{pdS}{M}+Udy.
+\]
+而既然 $S$ 是 $x$ 与 $y$ 的函数，由此 $x$ 可由 $y$ 与 $S$
+确定，代入这个值后，$U$ 与 $M$ 将成为 $y$ 与 $S$ 的函数。
+现在取 $S$ 为常量，积分式子 $Udy$，并设
+\[
+\int Udy=T+f\colon S,
+\]
+且置
+\[
+dT=Udy+WdS,
+\]
+将有
+\[
+\frac{p}{M}=W+f'\colon S\quad\text{且}\quad z=T+f\colon S,
+\]
+这样一切都由两个变量 $y$ 与 $S$ 表出。
+
+\section*{推论 1}
+\textbf{147.} 因此，给定两个变量 $x$ 与 $y$ 的函数 $V$ 与
+$U$，使 $q=pV+U$，问题的解首先要求求出使式子 $dx+Vdy$
+变为可积分的乘子 $M$，求得它之后，将有同一变量 $x$ 与
+$y$ 的函数 $S$，使
+\[
+S=\int M(dx+Vdy).
+\]
+
+\section*{推论 2}
+\textbf{148.} 为此目的，适宜考虑微分方程 $dx+Vdy=0$，
+因为若它能积分，便可同时由此收集到乘子 $M$，使式子
+$M(dx+Vdy)$ 成为某个函数 $S$ 的真正微分
+（\emph{verum differentiale}），这个 $S$ 也因此被求得。
+
+\section*{推论 3}
+\textbf{149.} 进一步，求得这个函数 $S$ 之后，量 $x$ 必须
+由 $y$ 与 $S$ 表出，即 $x$ 等于 $y$ 与 $S$ 的函数，把这个
+值代入量 $U$ 后，求积分 $\int Udy=T$，其中把 $S$ 看作
+常量，这样 $T$ 将得到为 $y$ 与 $S$ 的函数。
+
+\section*{推论 4}
+\textbf{150.} 最后，求得这个函数 $T$ 之后，置
+$W=\left(\dfrac{dT}{dS}\right)$，由此最终收集到问题的解，
+包含在这两个公式中：
+\[
+\frac{p}{M}=W+f'\colon S\quad\text{且}\quad z=T+f\colon S,
+\]
+其中因 $S$ 是 $x$ 与 $y$ 的函数，$z$ 立刻求得为 $x$ 与 $y$
+的函数。
+
+\section*{推论 5}
+\textbf{151.} 若 $U$ 只是 $y$ 的函数，就不需要那个用 $y$
+与 $S$ 表出 $x$ 的式子，而 $T=\int Udy$ 也将只是 $y$ 的
+函数，由此 $W=\left(\dfrac{dT}{dS}\right)=0$。而这一情形
+显然可化归到前一个问题，只须以 $z-\int Udy$ 代替 $z$。
+
+\section*{例 1}
+\textbf{152.} 若置 $dz=pdx+qdy$，且必须有
+$q=\dfrac{px}{y}+\dfrac{y}{x}$，求函数 $z$ 的性质。
+
+这里因此 $V=\dfrac{x}{y}$ 且 $U=\dfrac{y}{x}$；由此因
+\[
+dx+Vdy=dx+\frac{xdy}{y}
+\]
+乘子将是 $M=y$，且 $dS=ydx+xdy$，由此 $S=xy$，这样将有
+\[
+x=\frac{S}{y}\quad\text{且}\quad U=\frac{yy}{S}.
+\]
+现在将有
+\[
+T=\int Udy=\int\frac{yydy}{S}=\frac{y^{3}}{3S}
+\quad\text{且}\quad W=-\frac{y^{3}}{3SS}.
+\]
+因此对于这个例子的解，我们将有
+\[
+\frac{p}{y}=-\frac{y^{3}}{3SS}+f'\colon S
+\quad\text{且}\quad z=\frac{y^{3}}{3S}+f\colon S,
+\]
+即因 $S=xy$，将有
+\[
+z=\frac{yy}{3x}+f\colon xy.
+\]
+
+\section*{例 2}
+\textbf{153.} 若置 $dz=pdx+qdy$，且必须有
+$px+qy=a\surd(xx+yy)$，求函数 $z$ 的性质。
+
+因这里 $q=-\dfrac{px}{y}+\dfrac{n}{y}\surd(xx+yy)$，将有
+\[
+V=-\frac{x}{y}\quad\text{且}\quad
+U=\frac{n}{y}\surd(xx+yy).
+\]
+因此 $dS=M\left(dx-\dfrac{xdy}{y}\right)$，于是取
+$M=\dfrac{1}{y}$，使
+\[
+dS=\frac{dx}{y}-\frac{xdy}{yy}\quad\text{且}\quad S=\frac{x}{y}.
+\]
+由此产生
+\[
+x=Sy\quad\text{且}\quad U=n\surd(1+SS);
+\]
+因此置 $S$ 为常量，将有
+\[
+T=\int Udy=ny\surd(1+SS)\quad\text{且}\quad
+W=\left(\frac{dT}{dS}\right)=\frac{nyS}{\surd(1+SS)};
+\]
+这样我们的问题的解是
+\[
+py=\frac{nyS}{\surd(1+SS)}+f'\colon S
+\quad\text{且}\quad z=ny\surd(1+SS)+f\colon S.
+\]
+于是因 $S=\dfrac{x}{y}$，将有
+\[
+z=n\surd(xx+yy)+f\colon\frac{x}{y},
+\]
+其中 $f\colon\dfrac{x}{y}$ 表示 $x$ 与 $y$ 的任一零维函数。
+
+\section*{例 3}
+\textbf{154.} 若置 $dz=pdx+qdy$，且必须有
+$pxx+qyy=nxy$，求函数 $z$ 的性质。
+
+因 $q=-\dfrac{pxx}{yy}+\dfrac{nx}{y}$，将有
+\[
+V=-\frac{xx}{yy}\quad\text{且}\quad U=\frac{nx}{y}.
+\]
+因此因 $dS=M\left(dx-\dfrac{xxdy}{yy}\right)$，取
+$M=\dfrac{1}{xx}$，使
+$S=\dfrac{1}{y}-\dfrac{1}{x}=\dfrac{x-y}{xy}$。由此将有
+\[
+\frac{1}{x}=\frac{1}{y}-S\quad\text{且}\quad
+x=\frac{y}{1-Sy},
+\]
+因此 $U=\dfrac{n}{1-Sy}$。于是取 $S$ 为常量，我们将有
+\[
+T=\int\frac{ndy}{1-Sy}=-\frac{n}{S}l(1-Sy)\quad\text{且}\quad
+W=+\frac{n}{SS}l(1-Sy)+\frac{ny}{S(1-Sy)}.
+\]
+相应地，因
+\[
+S=\frac{x-y}{xy}\quad\text{且}\quad 1-Sy=\frac{y}{x},
+\]
+解给出
+\[
+z=-\frac{nxy}{x-y}l\frac{y}{x}+f\colon\frac{x-y}{xy}.
+\]
+
+\section*{附注}
+\textbf{155.} 由这个问题的解，下面这个范围更广的问题
+也能解决。设 $P$、$Q$ 以及 $V$、$U$ 是 $x$ 与 $y$ 的任一
+给定函数，且要求求函数 $z$，使
+\[
+dz=Pdx+Qdy+L(Vdx+Udy),
+\]
+即——这归结为同一回事——必须求函数 $L$，使这个微分式子
+容许积分。为此，先求使式子 $Vdx+Udy$ 变为可积分的乘子
+$M$，并置 $dS=M(Vdx+Udy)$，由此函数 $S$ 将求得为由 $x$
+与 $y$ 表出。由它求 $x$ 用 $y$ 与 $S$ 表出的值；且因
+\[
+dz=Pdx+Qdy+\frac{LdS}{M},
+\]
+在这里处处代入 $x$ 的那个值；由此也将知道 $E$ 与 $F$，
+使 $dx=Edy+FdS$，且将有
+\[
+dz=EPdy+Qdy+FPdS+\frac{LdS}{M}.
+\]
+把量 $S$ 取作常量，并设
+\[
+T=\int(EP+Q)dy,\qquad z=T+f\colon S,
+\]
+这固然足以给出解；但为了得到 $L$，微分这个式子：
+\[
+dz=(EP+Q)dy+dS.\left(\frac{dT}{dS}\right)+dSf'\colon S,
+\]
+且必须有
+\[
+FP+\frac{L}{M}=\left(\frac{dT}{dS}\right)+f'\colon S,
+\]
+因此
+\[
+L=-FMP+M\left(\frac{dT}{dS}\right)+Mf'\colon S.
+\]
+此外，由于 $p$ 与 $x$、$q$ 与 $y$ 之间可以互换，由此
+下列问题也能解决，我将因此简略地逐一论述它们。
+
+\section*{问题 24}
+\textbf{156.} 若置 $dz=pdx+qdy$，且要求 $q=Vx+U$，其中
+$V$ 与 $U$ 都是 $p$ 与 $y$ 的任一函数，求所求函数 $z$ 的
+性质。
+
+\emph{解。} 我们使用公式
+\[
+z=px+\int(qdy-xdp),
+\]
+且代入 $q$ 的值后，
+\[
+\int(qdy-xdp)=\int(Vxdy-xdp+Udy),
+\]
+这个式子必须变为可积分的。为简短起见，设它为 $\mathfrak{v}$，
+且因
+\[
+d\mathfrak{v}=x(Vdy-dp)+Udy,
+\]
+先求使式子 $Vdy-dp$ 变为可积分的乘子 $M$，并置
+\[
+M(Vdy-dp)=dS,
+\]
+这样 $S$ 将由 $y$ 与 $p$ 给出；由此引出 $p$ 用 $y$ 与 $S$
+表出的值，代入这个值后将有
+\[
+d\mathfrak{v}=\frac{xdS}{M}+Udy.
+\]
+现在取 $S$ 为常量，求积分 $\int Udy=T+f\colon S$，将有
+\[
+\frac{x}{M}=\left(\frac{dT}{dS}\right)+f'\colon S
+\quad\text{且}\quad \mathfrak{v}=T+f\colon S.
+\]
+因此解用两个变量 $y$ 与 $S$ 表示如下：
+\[
+x=M\left(\frac{dT}{dS}\right)+Mf'\colon S
+\quad\text{且}\quad z=px+T+f\colon S,
+\]
+其中现在 $S$ 由 $p$ 与 $y$ 给出。
+
+\section*{问题 25}
+\textbf{157.} 若置 $dz=pdx+qdy$，且要求 $p=Vy+U$，其中
+$V$ 与 $U$ 是 $x$ 与 $q$ 的给定函数，求函数 $z$ 的性质。
+
+\emph{解。} 现在我们使用这种形式
+\[
+z=qy+\int(pdx-ydq),
+\]
+并置要化归为积分的式子 $\int(pdx-ydq)=\mathfrak{v}$。
+由此，代入 $p$ 所取的值后，将有
+\[
+d\mathfrak{v}=Vydx+Udx-ydq=y(Vdx-dq)+Udx.
+\]
+我们求乘子 $M$，使
+\[
+M(Vdx-dq)=dS,
+\]
+$M$ 与 $S$ 都将是 $x$ 与 $q$ 的函数，由后者引出 $q$ 用
+$x$ 与 $S$ 表出的值，要代入下面的运算中。即因现在
+\[
+d\mathfrak{v}=\frac{ydS}{M}+Udx,
+\]
+取 $S$ 为常量，求 $T=\int Udx$，并设
+\[
+\mathfrak{v}=T+f\colon S,
+\]
+由此收集到
+\[
+\frac{y}{M}=\left(\frac{dT}{dS}\right)+f'\colon S
+\quad\text{且}\quad z=qy+T+f\colon S,
+\]
+而现在可以把 $S$ 的值用 $x$ 与 $q$ 代回。
+
+\section*{问题 26}
+\textbf{158.} 若置 $dz=pdx+qdy$，且要求 $y=Vx+U$，其中
+$V$ 与 $U$ 是 $p$ 与 $q$ 的任一给定函数，求函数 $z$ 的
+一般性质。
+
+\emph{解。} 这里必须使用公式
+\[
+z=px+qy-\int(xdp+ydq),
+\]
+置 $\int(xdp+ydq)=\mathfrak{v}$，且代入 $y$ 所规定的值后，
+将有
+\[
+d\mathfrak{v}=xdp+Vxdq+Udq.
+\]
+现在求使式子 $dp+Vdq$ 变为可积分的乘子 $M$，并设
+\[
+M(dp+Vdq)=dS,
+\]
+其中 $M$ 与 $S$ 将由 $p$ 与 $q$ 给出；且由后者引出 $p$ 用
+$q$ 与 $S$ 表出的值，此后必须使用它。即因
+\[
+d\mathfrak{v}=\frac{xdS}{M}+Udq,
+\]
+取 $S$ 为常量，积分式子 $Udq$，并设
+$T=\int Udq$，将有 $\mathfrak{v}=T+f\colon S$，由此
+\[
+\frac{x}{M}=\left(\frac{dT}{dS}\right)+f'\colon S
+\quad\text{且}\quad z=px+qy-T-f\colon S.
+\]
+因此一切都由 $p$ 与 $q$ 给出，由此 $M$、$S$ 与 $T$ 连同
+$\left(\dfrac{dT}{dS}\right)$ 将被确定为
+\[
+x=M\left(\frac{dT}{dS}\right)+Mf'\colon S;\qquad
+y=Vx+U\quad\text{且}\quad
+z=px+qy-T-f\colon S.
+\]
+
+\section*{例}
+\textbf{159.} 若置 $dz=pdx+qdy$，且必须有
+$px+qy=apq$，求函数 $z$ 的性质。
+
+因于是 $y=-\dfrac{px}{q}+ap$，将有
+\[
+V=-\frac{p}{q}\quad\text{且}\quad U=ap.
+\]
+因现在必须有
+\[
+M\left(dp-\frac{pdq}{q}\right)=dS,
+\]
+取 $M=\dfrac{1}{q}$，并设
+\[
+S=\frac{p}{q}\quad\text{且}\quad p=Sq.
+\]
+由此 $U=aSq$，且取 $S$ 为常量，
+\[
+T=\int Udq=\frac{1}{2}aSqq,
+\]
+因此 $\left(\dfrac{dT}{dS}\right)=\dfrac{1}{2}aqq$。
+
+因此对于解，我们将有：
+\[
+x=\frac{1}{2}aq+\frac{1}{q}f'\colon\frac{p}{q};\qquad
+y=\frac{1}{2}ap-\frac{p}{qq}f'\colon\frac{p}{q}\quad\text{且}
+\]
+\[
+z=px+qy-\frac{1}{2}apq-f\colon\frac{p}{q}
+=\frac{1}{2}apq-f\colon\frac{p}{q}.
+\]
+而借上面所给的化归，我们将有：
+\[
+y=(aq-x)F'\colon\left(qx-\frac{1}{2}aqq\right)\quad\text{且}\quad
+z=qy+F\colon\left(qx-\frac{1}{2}aqq\right).
+\]
+
+\section*{附注}
+\textbf{160.} 这四个问题合在一起考虑，范围非常广，并且
+对于式子 $dz=pdx+qdy$，它们包含 $p$、$q$、$x$ 与 $y$
+之间的一切关系，在这些关系中，或 $x$ 与 $y$、或 $p$ 与
+$y$、或 $x$ 与 $q$、或 $p$ 与 $q$ 从不超过一个维数，
+以致同一问题能借这四个问题中的多数来解决；正如在这个
+最后的例子中所发生的，在那里不仅 $x$ 与 $y$，而且 $x$ 与
+$q$、同样 $p$ 与 $y$ 也从不超过一个维数，因此它可以归到
+前面三个问题，而这个条件只对第一个问题不利。但若在
+$p$、$q$、$x$、$y$ 之间规定这样一个关系，必须有
+\[
+\alpha px+\beta qy+\alpha p+\beta q+mx+ny+c=0,
+\]
+则对于所有四个问题，解决都可以同样地进行。然而即使由此
+产生的解形式不同，它们仍可借前面所展示的化归被带到一致。
+而下面这个范围最广的情形也容许解决，因此应当把它展开。
+
+\section*{问题 27}
+\textbf{161.} 若置 $dz=pdx+qdy$，且在 $p$、$q$ 与 $x$、$y$
+之间给出这样一个关系：$p$ 与 $x$ 的某个函数等于 $q$ 与
+$y$ 的某个函数，求函数 $z$ 的一般性质。
+
+\emph{解。} 设 $P$ 是 $p$ 与 $x$ 的那个函数，$Q$ 是 $q$ 与
+$y$ 的那个函数，它们必须彼此相等。于是因 $P=Q$，置两者
+都等于 $v$，使 $P=v$ 且 $Q=v$。因此由前者，$p$ 将能由
+$x$ 与 $v$ 确定，而由后者，$q$ 将能由 $y$ 与 $v$ 确定；
+这样做之后，在式子 $dz=pdx+qdy$ 中，因 $p$ 是 $x$ 与 $v$
+的函数，取 $v$ 为常量积分部分 $pdx$，并设 $\int pdx=R$，
+同样，因 $q$ 是 $y$ 与 $v$ 的函数，也积分另一部分 $qdy$，
+取 $v$ 为常量，并设 $\int qdy=S$；因此 $R$ 将是 $x$ 与 $v$
+的函数，$S$ 将是 $y$ 与 $v$ 的函数。而也取 $v$ 为变量时，设
+\[
+dR=pdx+Vdv\quad\text{且}\quad dS=qdy+Udv,
+\]
+由此收集到
+\[
+dz=dR+dS-dv(V+U),
+\]
+这个形式因必须是可积分的，就必须有 $V+U=f'\colon v$。
+因此问题的解将包含在这两个方程中：
+\[
+V+U=f'\colon v\quad\text{且}\quad z=R+S-f\colon v.
+\]
+即，$p$、$R$ 与 $V$ 由 $x$ 与 $v$ 给出；且 $q$、$S$ 与 $U$
+由 $y$ 与 $v$ 给出，而借前一个方程，$v$ 由 $x$ 与 $y$
+确定，这个值代入另一个方程后，将确定所求的函数 $z$ 由
+$x$ 与 $y$ 表示。
+
+\section*{推论 1}
+\textbf{162.} 因此，每当 $q$ 能与 $p$、$x$、$y$ 的这样一个
+函数相等，以致由此形成的方程的一边只出现两个字母 $x$ 与
+$p$，另一边只出现其余的 $y$ 与 $q$，问题就能解决。
+
+\section*{推论 2}
+\textbf{163.} 若两个字母 $p$ 与 $x$ 的那个函数，我称之为
+$P$，必须这样与 $v$ 相等，以致置它等于 $v$ 后，$x$ 能更
+容易地由 $p$ 与 $v$ 确定；这时适宜使用公式
+\[
+z=px+\int(qdy-xdp),
+\]
+而展开将与前面一样。
+
+\section*{推论 3}
+\textbf{164.} 同样，若由另一个函数 $Q=v$，量 $y$ 能更容易
+地由 $q$ 与 $v$ 确定，解就应当由这种形式求得
+\[
+z=qy+\int(pdx-ydq).
+\]
+但若两种情形都发生，以致 $x$ 既由 $p$ 与 $v$、$y$ 也由
+$q$ 与 $v$ 确定，就必须使用公式：
+\[
+z=px+qy-\int(xdp+ydq).
+\]
+
+\section*{附注}
+\textbf{165.} 这个问题包含无数未被包含在前面问题中的
+情形；并且它的解也依靠不同的基础。然而我们距离这个
+一般问题的解决还非常遥远，这个一般问题是这样确定的：
+若在四个量 $p$、$q$、$x$、$y$ 之间提出任一关系，
+要求求出 $z$；而这个解就其一般性而言，似乎因分析
+（\emph{Analysis}）的缺陷而不能指望。因此我们满足于
+学会解决尽可能多的情形。而为了更清楚地洞察这个问题的
+力量，我们加上几个例子。
+
+\section*{例 1}
+\textbf{166.} 若置 $dz=pdx+qdy$，且必须有
+$q=\dfrac{xxyy}{a^{4}}$，求函数 $z$ 的性质。
+
+因这里可以把 $p$、$x$ 与 $q$、$y$ 分开，因
+$\dfrac{aaq}{yy}=\dfrac{xx}{aap}$，置
+$\dfrac{xx}{aap}=v=\dfrac{aaq}{yy}$，由此 $p$ 由 $x$ 与
+$v$、$q$ 由 $y$ 与 $v$ 这样确定：
+\[
+p=\frac{xx}{aav}\quad\text{且}\quad q=\frac{vyy}{aa},
+\]
+因此
+\[
+dz=\frac{xxdx}{aav}+\frac{vyydy}{aa}.
+\]
+由此我们收集到
+\[
+z=\frac{x^{3}}{3aav}+\frac{vy^{3}}{3aa}
++\frac{1}{3aa}\int\left(\frac{x^{3}dv}{vv}-y^{3}dv\right),
+\]
+这样 $\dfrac{x^{3}}{vv}-y^{3}$ 必须是 $v$ 的函数。而置
+$\dfrac{x^{3}}{vv}-y^{3}=f'\colon v$，即
+$y^{3}=\dfrac{x^{3}}{vv}-f'\colon v$，将有
+\[
+z=\frac{1}{3aa}\left(\frac{x^{3}}{v}+vy^{3}+f\colon v\right).
+\]
+
+\section*{推论}
+\textbf{167.} 由此 $v$ 极容易被消去，若置
+$f'\colon v=\dfrac{b^{3}}{vv}-c^{3}$，由此
+$f\colon v=-\dfrac{b^{3}}{v}-c^{3}v$。现在前一个方程给出
+$y^{3}-c^{3}=\dfrac{x^{3}-b^{3}}{vv}$，由此
+$vv=\dfrac{x^{3}-b^{3}}{y^{3}-c^{3}}$，且因
+\[
+3aaz=\frac{x^{3}+vy^{3}-b^{3}-c^{3}v}{v}=2v(y^{3}-c^{3}),
+\]
+将有
+\[
+z=\frac{2}{3aa}\surd(x^{3}-b^{3})(y^{3}-c^{3}).
+\]
+
+\section*{例 2}
+\textbf{168.} 若置 $dz=pdx+qdy$，且必须有
+$q=\dfrac{1}{b}\surd(xx+yy-aapp)$，求函数 $z$ 的性质。
+
+所规定的条件归结为
+\[
+bbqq-yy=xx-aapp=v,
+\]
+由此我们引出
+\[
+q=\frac{1}{b}\surd(yy+v)\quad\text{且}\quad
+p=\frac{1}{a}\surd(xx-v).
+\]
+而现在有
+\[
+\begin{aligned}
+\int pdx&=\frac{1}{a}\int dx\surd(xx-v)
+=\frac{1}{2a}x\surd(xx-v)-\frac{v}{2a}\int\frac{dx}{\surd(xx-v)}\\
+&=\frac{1}{2a}x\surd(xx-v)
+-\frac{v}{2a}l(x+\surd(xx-v))=R;
+\end{aligned}
+\]
+同样有
+\[
+\int qdy=\frac{1}{b}\int dy\surd(yy+v)
+=\frac{y}{2b}\surd(yy+v)
++\frac{v}{2b}l(y+\surd(yy+v))=S.
+\]
+因此因
+\[
+\begin{aligned}
+V=\left(\frac{dR}{dv}\right)
+={}&\frac{-x}{4a\surd(xx-v)}
+-\frac{1}{2a}l(x+\surd(xx-v))\\
+&+\frac{v}{2a(x+\surd(xx-v))\surd(xx-v)},
+\end{aligned}
+\]
+它化为
+\[
+V=-\frac{1}{4a}-\frac{1}{2a}l(x+\surd(xx-v)),
+\]
+同样
+\[
+U=\left(\frac{dS}{dv}\right)
+=+\frac{1}{4b}+\frac{1}{2b}l(y+\surd(yy+v)),
+\]
+其中因 $V+U=f'\colon v$，将有
+\[
+\frac{a-b}{4ab}
++l.\frac{(y+\surd(yy+v))^{1:2b}}{(x+\surd(xx-v))^{1:2a}}
+=f'\colon v,
+\]
+由此 $v$ 的值由 $x$ 与 $y$ 确定。由此最终收集到：
+\[
+z=\frac{x}{2a}\surd(xx-v)+\frac{y}{2b}\surd(yy+v)
++vl.\frac{(y+\surd(yy+v))^{1:2b}}{(x+\surd(xx-v))^{1:2a}}
+-f\colon v,
+\]
+即
+\[
+z=\frac{x}{2a}\surd(xx-v)+\frac{y}{2b}\surd(yy+v)
+-\frac{(a-b)v}{4ab}+vf'\colon v-f\colon v.
+\]
+
+\section*{附注}
+\textbf{169.} 这个解可以用这种方式摆脱对数式子
+（\emph{formulae logarithmicae}）。置
+\[
+f'\colon v=lt+\frac{a-b}{4ab},
+\]
+使
+\[
+t^{2ab}=\frac{(y+\surd(yy+v))^{a}}{(x+\surd(xx-v))^{b}},
+\]
+由此 $v$ 由 $t$ 给出。而这时设 $v=tF'\colon t$，且因
+$dvf''\colon v=\dfrac{dt}{t}$，将有
+\[
+\int vdvf''\colon v=vf'\colon v-f\colon v
+=\int\frac{vdt}{t}=F\colon t,
+\]
+这样将有
+\[
+z=\frac{x}{2a}\surd(xx-v)+\frac{y}{2b}\surd(yy+v)
+-\frac{(a-b)v}{4ab}+F\colon t,
+\]
+其中
+\[
+v=tF'\colon t\quad\text{且}\quad
+t^{2ab}=\frac{(y+\surd(yy+v))^{a}}{(x+\surd(xx-v))^{b}},
+\]
+由此 $t$ 与 $v$ 能由 $x$ 与 $y$ 确定。由此立刻可见，若取
+$F'\colon t=0$，便有 $v=0$、$F\colon t=0$，且
+$z=\dfrac{xx}{2a}+\dfrac{yy}{2b}$；由此 $p=\dfrac{x}{a}$
+且 $q=\dfrac{y}{b}$，这样所规定的条件得到满足。此外，
+这种消去对数量的方法极值得注意，并且在其他情形中也能有
+最广泛的用途。
+
+\section*{例 3}
+\textbf{170.} 若置 $dz=pdx+qdy$，且必须有
+$x^{m}y^{n}=Ap^{\mu}q^{\nu}$，求函数 $z$ 的性质。
+
+因此置
+\[
+\frac{x^{m}}{p^{\mu}}=\frac{Aq^{\nu}}{y^{n}}=v^{\mu},
+\]
+由此引出
+\[
+p=\frac{x^{m:\mu}}{v}\quad\text{且}\quad
+q=\frac{1}{a}y^{n:\nu}v^{\mu:\nu},
+\]
+置 $A=a^{\nu}$。由此我们将有
+\[
+\int pdx=\frac{\mu x^{(m+\mu):\mu}}{(m+\mu)v}
++\frac{\mu}{m+\mu}\int\frac{x^{(m+\mu):\mu}dv}{vv}
+\quad\text{且}
+\]
+\[
+\int qdy=\frac{\nu y^{(n+\nu):\nu}v^{\mu:\nu}}{(n+\nu)a}
+-\frac{\mu\nu}{(n+\nu)a}
+\int y^{(n+\nu):\nu}v^{\mu:\nu-1}dv.
+\]
+因此将有
+\[
+\begin{aligned}
+z={}&\frac{\mu x^{(m+\mu):\mu}}{(m+\mu)v}
++\frac{\nu y^{(n+\nu):\nu}v^{\mu:\nu}}{(n+\nu)a}
++\frac{\mu\nu}{(m+\mu)(n+\nu)a}\\
+&\times\int dv\left(
+\frac{(n+\nu)ax^{(m+\mu):\mu}}{v^{2}}
+-(m+\mu)y^{(n+\nu):\nu}v^{\mu:\nu-1}\right),
+\end{aligned}
+\]
+这样若我们置
+\[
+\frac{x^{(m+\mu):\mu}}{(m+\mu)vv}
+-\frac{y^{(n+\nu):\nu}v^{\mu:\nu-1}}{(n+\nu)a}
+=f'\colon v,
+\]
+便有
+\[
+z=\frac{\mu x^{(m+\mu):\mu}}{(m+\mu)v}
++\frac{\nu y^{(n+\nu):\nu}v^{\mu:\nu}}{(n+\nu)a}
++\mu\nu f\colon v.
+\]
+对于最简单的情形，我们置 $f'\colon v=0$ 且 $f\colon v=0$，
+将有
+\[
+y^{(n+\nu):\nu}v^{(\mu+\nu):\nu}
+=\frac{(n+\nu)a}{m+\mu}x^{(m+\mu):\mu}
+\quad\text{且}\quad
+v=\left(\frac{(n+\nu)ax^{(m+\mu):\mu}}
+{(m+\mu)y^{(n+\nu):\nu}}\right)^{\nu:(\mu+\nu)},
+\]
+而这时
+\[
+z=\frac{1}{v}\left(\frac{\mu}{m+\mu}x^{(m+\mu):\mu}
++\frac{\nu}{(n+\nu)a}y^{(n+\nu):\nu}v^{(\mu+\nu):\nu}\right)
+\quad\text{即}
+\]
+\[
+z=\frac{(\mu+\nu)x^{(m+\mu):\mu}}{(m+\mu)v}
+=(\mu+\nu)\left(
+\frac{x^{m+\mu}y^{n+\nu}}{(m+\mu)^{\mu}(n+\nu)^{\nu}A}
+\right)^{1:(\mu+\nu)}.
+\]
+
+\section*{问题 28}
+\textbf{171.} 若置 $dz=pdx+qdy$，且在 $p$、$q$ 与 $x$、$y$
+之间给出这样一个关系：$p$ 与 $q$ 等于 $x$、$y$ 与一个新
+变量 $v$ 的某些函数，探查在哪些情形中可以求函数 $z$ 的
+性质。
+
+\emph{解。} 因 $p$ 是 $x$、$y$ 与 $v$ 的函数，把 $y$ 与 $v$
+看作常量，求积分 $\int pdx=P$，并设取一切为变量时
+\[
+dP=pdx+Rdy+Mdv,
+\]
+由此若代入 $pdx$ 的值，将有
+\[
+dz=dP+(q-R)dy-Mdv.
+\]
+而若恰好 $q-R$ 只是 $y$ 与 $v$ 的函数、排除了 $x$，取
+$v$ 为常量，求 $\int(q-R)dy=T$，并进而设
+\[
+dT=(q-R)dy+Vdv.
+\]
+由此把 $(q-R)dy$ 的值代入那里，将给出
+\[
+dz=dP+dT-(M+V)dv,
+\]
+这个形式因必须是可积分的，就置
+$M+V=f'\colon v$，将有 $z=P+T-f\colon v$。
+而由所进行的运算，$P$、$R$、$M$ 由 $x$、$y$ 与 $v$ 给出，
+而 $T$ 与 $V$ 只由 $y$ 与 $v$ 给出；
+且解成功，只要在形式 $q-R$ 中不再包含 $x$。用同样的道理，
+若 $M$ 只由 $y$ 与 $v$ 给出，解也将成功；因为这时取 $y$
+为常量，求 $\int Mdv=L$，并设
+\[
+dL=Mdv+Ndy,\qquad dz=dP+(q-R+N)dy-dL,
+\]
+并适宜地置
+\[
+q-R+N=f'\colon y,
+\]
+使
+\[
+z=P-L+f\colon y.
+\]
+同样可以从另一边 $\int qdy$ 开始计算并继续进行。
+
+而引入 $x$、$y$ 与 $v$ 的一个未定函数 $K$，事情可以更
+一般地完成。设
+\[
+dK=Fdx+Gdy+Hdv,
+\]
+并考虑这种形式：
+\[
+dz+dK=(p+F)dx+(q+G)dy+Hdv.
+\]
+现在取 $y$ 与 $v$ 为常量，求
+\[
+\int(p+F)dx=P,
+\]
+并设
+\[
+dP=(p+F)dx+Rdy+Mdv,
+\]
+由此有
+\[
+dz+dK=dP+(q+G-R)dy+(H-M)dv.
+\]
+而若现在恰好或 $q+G-R$、或 $H-M$ 只包含两个变量 $y$ 与
+$v$、排除了 $x$，解便能如前所示完成。
+
+\section*{问题 29}
+\textbf{172.} 若置 $dz=pdx+qdy$，且在两个微分式子 $p$、$q$
+与两个变量 $x$ 与 $z$、或 $y$ 与 $z$ 之间给出一个关系，
+就其所能做到的而言，完成这个问题的解决。
+
+\emph{解。} 我们设关系在 $p$、$q$ 与 $x$、$z$ 之间给出；
+而这一情形容易化归到前一个情形。因为考虑由主式子引出的
+这个式子
+\[
+dy=\frac{dz-pdx}{q};
+\]
+并称
+\[
+\frac{1}{q}=m\quad\text{且}\quad\frac{p}{q}=-n,
+\]
+使有
+\[
+dy=mdz+ndx;\qquad\text{且因}\qquad
+q=\frac{1}{m}\quad\text{且}\quad p=-\frac{n}{m},
+\]
+所提出的关系将在四个量 $m$、$n$、$z$ 与 $x$ 之间进行，
+因此问题与我们前面所处理的那些完全类似，只有一个区别：
+这里确定的是量 $y$，而前面所求的是 $z$。而既然确定是借
+方程完成的，最终从那里引出 $z$ 还是 $y$，都是一样。因此
+若作了这种化归后，问题落入前面所处理的情形中，它也能借
+所展示的方法解决。
+
+\section*{例}
+\textbf{173.} 若置 $dz=pdx+qdy$，且必须有
+$qxz=aap$，求函数 $z$ 的性质。
+
+考虑式子 $dy=\dfrac{dz}{q}-\dfrac{pdx}{q}$。现在因
+$\dfrac{p}{q}=\dfrac{xz}{aa}$，将有
+\[
+dy=\frac{dz}{q}-\frac{xzdx}{aa}
+\quad\text{且}\quad
+y=\int\left(\frac{dz}{q}-\frac{xzdx}{aa}\right);
+\]
+而因
+\[
+\int\frac{xzdx}{aa}=\frac{xxz}{2aa}-\int\frac{xxdz}{2aa},
+\]
+因此
+\[
+y=\int dz\left(\frac{1}{q}+\frac{xx}{2aa}\right)
+-\frac{xxz}{2aa}.
+\]
+置
+\[
+\frac{1}{q}+\frac{xx}{2aa}=f'\colon z,
+\]
+将有 $y=-\dfrac{xxz}{2aa}+f\colon z$，由这个方程，$z$
+当然由 $x$ 与 $y$ 确定。若为更简单的情形，我们置
+$f\colon z=b+az$，将有
+\[
+y-b=\left(a-\frac{xx}{2aa}\right)z
+\quad\text{且}\quad
+z=\frac{2aa(y-b)}{2aaa-xx},
+\]
+且取 $a=0$ 与 $b=0$，对于最简单的情形，将有
+$z=-\dfrac{2aay}{xx}$。由此而有
+\[
+p=+\frac{4aay}{x^{3}}\quad\text{且}\quad
+q=-\frac{2aa}{xx}.
+\]
+因此
+\[
+\frac{p}{q}=-\frac{2y}{x}\quad\text{且}\quad
+\frac{xz}{aa}=-\frac{2y}{x}.
+\]
+\emph{译注：原书此处 $a$ 兼作常数与 $f\colon z=b+az$ 的
+系数，取 $a=0$ 后末式仍保留 $aa$，记号相混；此处照录
+其意，未默改。}
+
+% 本文件止于 §173；全章 §138--§173 已全译，
+% 原书 p.113--141，下一章（第六章）始于 p.142（§174）。

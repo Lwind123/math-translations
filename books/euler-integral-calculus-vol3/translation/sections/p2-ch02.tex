@@ -1,0 +1,746 @@
+% 欧拉《积分学原理》卷三 第二部分（Pars altera）第二章
+% Caput II. De inventione functionum trium variabilium
+% ex dato cuiuspiam formulae differentialis valore
+% 《论由某个微分式的给定值求三元函数》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.403--422（下一章第三章始于 p.423，§469，
+% 问题 79），§445--§468，问题 74--78。
+% 底本扫描 p.403--422 连续，无缺页、无重复叶
+% （PDF 第 415--434 页与原书 p.403--422 一一对应；
+% 本章止于 p.422 上半页，其下为空白）。
+% 本文件全译全章，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号照录原书：三元函数记作 v，微分记作 dx、dy、dz，
+% 偏微分之比记作括弧式 (dv/dx)、(ddv/dx^2)、
+% (d^3v/dx^3) 等；T\colon(y et z)、\Gamma\colon(y et z)、
+% \Delta\colon(x et z)、\Sigma\colon(x et y) 表示括号内
+% 两个变量的任一函数（et 为拉丁文“与”，照录）；
+% \int Sdx 表示只以 x 为变量积分，\int^3 Sdx^2dy 等
+% 表示三重积分（指数照录原书）；平方写作 xx、yy、aa；
+% \surd 为根号。原书记号相混或底本漫漶处照录并加
+% 译注，未默改（见 §451、§468）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论由某个微分式的给定值求三元函数}
+% De inventione functionum trium variabilium ex dato
+% cuiuspiam formulae differentialis valore
+
+\noindent\emph{译者按：本章原书 p.403--422，§445--§468，
+共问题 74--78，本文件逐句全译。设 $v$ 为 $x$、$y$、$z$
+的函数，本章处理它的某一个微分式等于给定量 $S$ 的情形：
+每积分一次，便引入一个以其余两个变量为自变量的任意函数，
+积分几次，任意函数的个数便有几个（§446、§455、§458）；
+末尾问题 77、78 再把只含一个或两个变量的微分式的方程
+化归到前面的部分。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法：一个微分式 = S，逐次只对一个变量积分，
+  % 每积分一次添一个二元任意函数（§445--§460）；
+  % 再化归只含 x 的微分式（问题 77）与只含 x、y 的
+  % 微分式（问题 78）的方程。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.8)
+    {一阶（问题 74，§445）：$\left(\dfrac{dv}{dx}\right)=S$ 给出\\
+     $v=\int Sdx+\mathrm{T}\colon(y\ \mathrm{et}\ z)$，
+     常量换成二元任意函数};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.1)
+    {二阶（问题 75，§452）：积分两次，添两个二元任意函数\\
+     $\left(\dfrac{ddv}{dxdy}\right)=S$ 给出
+     $v=\int\!\!\int Sdxdy+\Gamma\colon(y\ \mathrm{et}\ z)
+      +\Delta\colon(x\ \mathrm{et}\ z)$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.3)
+    {三阶（问题 76，§457）：积分三次，添三个二元任意函数\\
+     $\left(\dfrac{d^{3}v}{dxdydz}\right)=S$ 给出
+     $v=\int^{3}Sdxdydz+\Gamma\colon(y\ \mathrm{et}\ z)
+      +\Delta\colon(x\ \mathrm{et}\ z)
+      +\Sigma\colon(x\ \mathrm{et}\ y)$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.7)
+    {化归一（问题 77，§461）：方程只含
+     $\left(\dfrac{dv}{dx}\right)$、$\left(\dfrac{ddv}{dx^{2}}\right)$ 等\\
+     把 $y$、$z$ 看作常量，按第一卷积分，
+     常量换成 $y$、$z$ 的任意函数};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.5)
+    {化归二（问题 78，§465）：方程只含 $x$、$y$ 的微分式，
+     $dz$ 不出现\\
+     把 $z$ 看作常量，按前一部分积分，
+     一元任意函数 $\Gamma\colon t$ 换成
+     $\Gamma\colon(t\ \mathrm{et}\ z)$};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.9)
+    {任意二元函数可用任意曲面表示（§449），
+     自变量换成 $x$、$y$ 的函数后仍只是二元任意函数（§450）；\\
+     任意函数的个数与积分次数相符，
+     是积分完全的判据（§455、§458）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 74}
+\textbf{445.} 给定某个一阶微分式（\emph{formula
+differentialis primi gradus}）的值，求出产生这个
+微分式的那个三元函数（\emph{functio trium
+variabilium}）本身。
+
+\emph{解。} 设 $v$ 为所求的三元函数 $x$、$y$ 与 $z$ 的
+函数，$S$ 为同一批变量的任一给定函数，微分式
+$\left(\dfrac{dv}{dx}\right)$ 应当等于它。于是既然
+$\left(\dfrac{dv}{dx}\right)=S$，只把量 $x$ 看作变量、
+其余两个 $y$ 与 $z$ 则看作常量（\emph{constantes}），
+便有 $dv=Sdx$，因此
+\[
+v=\int Sdx+\mathrm{Const.}
+\]
+这里要注意，在式子 $Sdx$ 的积分（\emph{integratio}）中，
+两个量 $y$ 与 $z$ 都被当作常量，代替 $\mathrm{Const.}$
+应当写 $y$ 与 $z$ 本身的任一函数，由此所求函数可以
+这样展出：
+\[
+v=\int Sdx+\mathrm{T}\colon(y\ \mathrm{et}\ z),
+\]
+这里 $\mathrm{T}\colon(y\ \mathrm{et}\ z)$ 表示由两个量
+$y$ 与 $z$ 连同常量以任意方式构成的任一量。
+以同样方式，若提出 $\left(\dfrac{dv}{dy}\right)=S$，便有
+\[
+v=\int Sdy+\mathrm{T}\colon(x\ \mathrm{et}\ z),
+\]
+而方程 $\left(\dfrac{dv}{dz}\right)=S$ 积分后给出
+\[
+v=\int Sdz+\mathrm{T}\colon(x\ \mathrm{et}\ y).
+\]
+
+\section*{推论 1}
+\textbf{446.} 这里已经充分看出，这类函数的积分代替
+常量引入了一个二元任意函数，因此这类积分的特征
+应当就定在这里。
+
+\section*{推论 2}
+\textbf{447.} 因此我们在这里解了这样一个问题：
+求三元函数 $v$（变量为 $x$、$y$、$z$），置
+\[
+dv=pdx+qdy+rdz,
+\]
+使或者 $p=S$，或者 $q=S$，或者 $r=S$，其中 $S$ 是
+一个给定的任意函数，牵涉同一批变量，或者两个，
+或者仅仅一个。
+
+\section*{推论 3}
+\textbf{448.} 因此，若应当有
+$\left(\dfrac{dv}{dx}\right)=0$，即 $p=0$，所求函数将是
+$v=\Gamma\colon(y\ \mathrm{et}\ z)$；而要使
+$\left(\dfrac{dv}{dy}\right)=0$，便有
+$v=\Gamma\colon(x\ \mathrm{et}\ z)$；再要使
+$\left(\dfrac{dv}{dz}\right)=0$，就必须有
+$v=\Gamma\colon(x\ \mathrm{et}\ y)$。
+
+\section*{附注 1}
+\textbf{449.} 正如在前一部分中，一元任意函数可以用
+任意曲线的纵坐标（\emph{applicatae}）来表示，无论
+规则的还是甚至不规则的，在这一部分中，二元任意函数
+可以用任意描画的曲面（\emph{superficies}）来表示。
+也就是说，在一个平面上，以通常方式取两个坐标
+（\emph{coordinatae}）$x$ 与 $y$，设想一张任意展开的
+曲面，第三个坐标标示曲面上任一点到那个平面的距离，
+它将表示 $x$ 与 $y$ 的任一二元函数。也正是用这种
+方式，这类函数的真正观念似乎最恰当地确立起来，
+因为由此不仅看出这类规则函数的道理，也看出
+不规则函数的道理。
+
+\section*{附注 2}
+\textbf{450.} 这里也应当注意，这类二元函数可以用
+无穷多种不同的方式标示。因为把上面提到的平面中的
+两个坐标 $x$ 与 $y$ 换成另外两个 $t$ 与 $u$，使
+$t=\alpha x+\beta y$ 且 $u=\gamma x+\delta y$，显然
+二元函数 $\Gamma\colon(t\ \mathrm{et}\ u)$ 与 $x$、$y$
+本身的函数、即 $\Gamma\colon(x\ \mathrm{et}\ y)$ 相合；
+因为若代替 $t$ 与 $u$ 把那些值代入 $x$ 与 $y$，
+无疑产生一个只牵涉两个变量 $x$ 与 $y$ 的函数。
+而更一般得多地，若 $t$ 等于 $x$ 与 $y$ 本身的某个
+给定函数，$u$ 也同样等于另一个这样的函数，那么
+$\Gamma\colon(t\ \mathrm{et}\ u)$ 作了代换之后将变为
+$x$ 与 $y$ 本身的函数，应当这样表出：
+$\Delta\colon(x\ \mathrm{et}\ y)$；因为既然这里
+一般地论的是任一函数，两处那个仿佛标示构成方式的
+记号 $\Gamma$ 就没有必要是同一个。因此，若在下文中
+也许出现这类函数：
+\[
+\Gamma\colon(ax+by\ \mathrm{et}\ fxx+gyy),\quad\text{或}\quad
+\Gamma\colon\bigl(\surd(xx+yy)\ \mathrm{et}\ \tfrac{x}{y}\bigr)
+\quad\text{等等，}
+\]
+代替它们，始终可以写这个简单的形式
+$\Gamma\colon(x\ \mathrm{et}\ y)$。
+
+\section*{附注 3}
+\textbf{451.} 考察我们所给出的解，给我们提供以下的
+思考。首先置
+\[
+dv=pdx+qdy+rdz,
+\]
+若应当有 $p=\left(\dfrac{dv}{dx}\right)=0$，便有
+\[
+dv=qdy+rdz,
+\]
+由此看出 $v$ 是这样一个量，它的微分将具有
+$qdy+rdz$ 这种形式；这不可能发生，除非量 $v$ 是
+仅仅两个变量 $y$ 与 $z$ 的函数，第三个 $x$ 完全
+被排除；而因为关于量 $q$ 与 $r$ 没有规定任何条件，
+我们正确地断言，代替量 $v$ 可以取 $y$ 与 $z$ 的
+任一二元函数，即 $v=\Gamma\colon(y\ \mathrm{et}\ z)$，
+考察式子 $\left(\dfrac{dv}{dx}\right)=0$ 也提示了
+同一个解。其次，若更一般地应当有
+$\left(\dfrac{dv}{dx}\right)=p=S$，其中 $S$ 表示由
+变量 $x$、$y$、$z$ 构成的任一量，我们将有
+\[
+dv=Sdx+qdy+rdz,
+\]
+这个方程这样解。先求式子 $Sdx$ 的积分，只把量 $x$
+看作变量，设它 $=V$；而这个量对全部三个变量微分后
+给出
+\[
+dV=Sdx+Qdy+Rdz,
+\]
+由此既然 $Sdx=dV-Qdy-Rdz$，便有
+\[
+dv=dV+(q-Q)dy+(r-R)dz,\quad\text{即}\quad
+d.(v-V)=(q-Q)dy+(r-R)dz,
+\]
+由此如前看出，量 $v-V$ 可以等于 $y$ 与 $z$ 的任一
+二元函数。因此因 $V=\int Sdx$，如前产生
+\[
+v=\int Sdx+\Gamma\colon(y\ \mathrm{et}\ z);
+\]
+而我们借以到达这里的这个推理，值得仔细注意，
+因为它在第一部分中也能提供卓越的用处。因为提出
+方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=aa\left(\frac{ddz}{dx^{2}}\right),
+\]
+既然有
+\[
+d.\left(\frac{dz}{dx}\right)
+=dx\left(\frac{ddz}{dx^{2}}\right)
++dy\left(\frac{ddz}{dxdy}\right)\quad\text{且}\quad
+d.\left(\frac{dz}{dy}\right)
+=dx\left(\frac{ddz}{dxdy}\right)
++dy\left(\frac{ddz}{dy^{2}}\right),
+\]
+便有
+\[
+a\,d.\left(\frac{dz}{dx}\right)
++d.\left(\frac{dz}{dy}\right)
+=\left(\frac{ddz}{dx^{2}}\right)(adx+aady)
++\left(\frac{ddz}{dxdy}\right)(ady+dx),
+\]
+即
+\[
+a\,d.\left(\frac{dz}{dx}\right)
++d.\left(\frac{dz}{dy}\right)
+=(dx+ady)\left(a\left(\frac{ddz}{dx^{2}}\right)
++\left(\frac{ddz}{dxdy}\right)\right),
+\]
+其后一成员的积分显然是 $\mathrm{F}\colon(x+ay)$，
+由此
+\[
+\left(\frac{dz}{dy}\right)
+=-a\left(\frac{dz}{dx}\right)+a\Gamma'\colon(x+ay),
+\]
+借此应当认为一次积分已经完成。因此既然
+\[
+dz=dx\left(\frac{dz}{dx}\right)+dy\left(\frac{dz}{dy}\right),
+\]
+将有
+\[
+dz=\left(\frac{dz}{dx}\right)(dx-ady)
++ady\,\Gamma'\colon(x+ay).
+\]
+设 $\left(\dfrac{dz}{dx}\right)=p$ 且 $x-ay=t$，使
+\[
+dz=pdt+ady\,\Gamma'\colon(t+2ay),
+\]
+就两个变量 $t$ 与 $y$ 而言，由此
+\[
+z=\tfrac12\Gamma\colon(t+2ay)
++\int dt\bigl(p-\tfrac12\Gamma'\colon(t+2ay)\bigr)
+=\Gamma\colon(x+ay)+\Delta\colon(x-ay),
+\]
+因为 $\Delta\colon t=\Delta\colon(x-ay)$ 且
+$\Gamma\colon(t+2ay)=\Gamma\colon(x+ay)$。
+\emph{译注：原书先作 $\mathrm{F}\colon(x+ay)$，随即改用
+$\Gamma'\colon(x+ay)$，末式又把 $\tfrac12\Gamma$ 写成
+$\Gamma$；任意函数的字母与常数因子本可重新取定，
+此处照录原书记号。}
+
+\section*{问题 75}
+\textbf{452.} 探究三元函数（变量为 $x$、$y$、$z$）的
+性质，它的某个二阶微分式等于某个给定函数 $S$。
+
+\emph{解。} 以 $v$ 表示所求函数，而既然它的二阶
+微分式有六个，我们先设应当有
+$\left(\dfrac{ddv}{dx^{2}}\right)=S$，作一次积分后产生
+\[
+\left(\frac{dv}{dx}\right)
+=\int Sdx+\Gamma\colon(y\ \mathrm{et}\ z),
+\]
+再积分一次，
+\[
+v=\int dx\int Sdx+x\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(y\ \mathrm{et}\ z),
+\]
+这里在式子 $\int dx\int Sdx$ 的二重积分中，只把量
+$x$ 看作变量，正如上面已经反复叮嘱的。而方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)=S\quad\text{与}\quad
+\left(\frac{ddv}{dz^{2}}\right)=S
+\]
+的积分完全类似。对于其余的二阶微分式，只需解这一个
+$\left(\dfrac{ddv}{dxdy}\right)=S$；它先只对变量 $x$
+积分，将给出
+\[
+\left(\frac{dv}{dy}\right)
+=\int Sdx+f\colon(y\ \mathrm{et}\ z).
+\]
+然后再只对变量 $y$ 作第二次积分，收集得
+\[
+v=\int dy\int Sdx+\int dy\,f\colon(y\ \mathrm{et}\ z)
++\Delta\colon(x\ \mathrm{et}\ z),
+\]
+这里我首先注意，第一部分不顾两个变量 $x$ 与 $y$ 的
+次序，可以这样表出：$\int\!\!\int Sdxdy$。其次，
+$f\colon(y\ \mathrm{et}\ z)$ 无论是 $y$ 与 $z$ 本身的
+什么函数，若把它乘以 $dy$ 并把 $z$ 看作常量来积分，
+显然又产生 $y$ 与 $z$ 本身的函数，而因为它以任何
+方式都不被确定，这个函数也将是不确定的、因而是
+任意的，由此我们将可以置
+\[
+v=\int\!\!\int Sdxdy+\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(x\ \mathrm{et}\ z).
+\]
+
+\section*{推论 1}
+\textbf{453.} 这里我注意，通过积分式子
+$\int dy\,f\colon(y\ \mathrm{et}\ z)$，式子
+$\Delta\colon(x\ \mathrm{et}\ z)$ 已经自行被引入；
+因为在那里只把量 $y$ 看作变量，代替积分时应当
+添加的常量，可以写 $x$ 与 $z$ 本身的任一函数。
+
+\section*{推论 2}
+\textbf{454.} 若那个给定函数 $S$ 消失，将产生以下的
+积分：
+\[
+\begin{aligned}
+\text{若}\ \left(\frac{ddv}{dx^{2}}\right)=0,\quad&
+\text{便有}\ v=x\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(y\ \mathrm{et}\ z);\\
+\text{若}\ \left(\frac{ddv}{dy^{2}}\right)=0,\quad&
+\text{便有}\ v=y\Gamma\colon(x\ \mathrm{et}\ z)
++\Delta\colon(x\ \mathrm{et}\ z);\\
+\text{若}\ \left(\frac{ddv}{dz^{2}}\right)=0,\quad&
+\text{便有}\ v=z\Gamma\colon(x\ \mathrm{et}\ y)
++\Delta\colon(x\ \mathrm{et}\ y);\\
+\text{若}\ \left(\frac{ddv}{dxdy}\right)=0,\quad&
+\text{便有}\ v=\Gamma\colon(x\ \mathrm{et}\ z)
++\Delta\colon(y\ \mathrm{et}\ z);\\
+\text{若}\ \left(\frac{ddv}{dxdz}\right)=0,\quad&
+\text{便有}\ v=\Gamma\colon(x\ \mathrm{et}\ y)
++\Delta\colon(y\ \mathrm{et}\ z);\\
+\text{若}\ \left(\frac{ddv}{dydz}\right)=0,\quad&
+\text{便有}\ v=\Gamma\colon(x\ \mathrm{et}\ y)
++\Delta\colon(x\ \mathrm{et}\ z).
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{455.} 因为这里需要二重积分，而两个二元任意
+函数也都被引入计算；这是所求得的积分是完全的
+（\emph{completa}）最可靠的判据（\emph{criterium}）。
+
+\section*{附注}
+\textbf{456.} 这些同样的积分也可以用上面阐明的
+另一种方法求得，它依靠上面（§451）指明的原理：
+若
+\[
+dv=Sdx+qdy+rdz,
+\]
+便有
+\[
+v=\int Sdx+f\colon(y\ \mathrm{et}\ z).
+\]
+因此按这个原理，若
+$\left(\dfrac{ddv}{dx^{2}}\right)=S$，便有
+\[
+d.\left(\frac{dv}{dx}\right)
+=Sdx+dy\left(\frac{ddv}{dxdy}\right)
++dz\left(\frac{ddv}{dxdz}\right),
+\]
+把这种形式与那种形式对照，代替 $v$ 我们有
+$\left(\dfrac{dv}{dx}\right)$，代替 $q$ 与 $r$ 有
+这些式子
+\[
+\left(\frac{ddv}{dxdy}\right)\quad\text{与}\quad
+\left(\frac{ddv}{dxdz}\right),
+\]
+由此积分将是
+\[
+\left(\frac{dv}{dx}\right)
+=\int Sdx+f\colon(y\ \mathrm{et}\ z).
+\]
+而既然进一步
+\[
+dv=\left(\frac{dv}{dx}\right)dx
++\left(\frac{dv}{dy}\right)dy
++\left(\frac{dv}{dz}\right)dz,
+\]
+便有
+\[
+dv=dx\int Sdx+dx\,f\colon(y\ \mathrm{et}\ z)
++dy\left(\frac{dv}{dy}\right)
++dz\left(\frac{dv}{dz}\right),
+\]
+由此同样显然得出
+\[
+v=\int dx\int Sdx+x\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(y\ \mathrm{et}\ z).
+\]
+对于方程 $\left(\dfrac{ddv}{dxdy}\right)=S$，操作
+应当以同样方式进行；因为由此有
+\[
+d.\left(\frac{dv}{dy}\right)
+=Sdx+dy\left(\frac{ddv}{dy^{2}}\right)
++dz\left(\frac{ddv}{dydz}\right),
+\]
+它的积分是
+\[
+\left(\frac{dv}{dy}\right)
+=\int Sdx+f\colon(y\ \mathrm{et}\ z);
+\]
+第二次积分在这种形式中进行：
+\[
+dv=dy\int Sdx+dy\,f\colon(y\ \mathrm{et}\ z)
++dx\left(\frac{dv}{dx}\right)
++dz\left(\frac{dv}{dz}\right),
+\]
+由此因 $\int dy\,f\colon(y\ \mathrm{et}\ z)
+=\Gamma\colon(y\ \mathrm{et}\ z)$，如前得到
+\[
+v=\int\!\!\int Sdxdy+\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(x\ \mathrm{et}\ z).
+\]
+
+\section*{问题 76}
+\textbf{457.} 探究三元函数（变量为 $x$、$y$ 与 $z$）的
+性质，它的某个三阶微分式等于由那些变量与常量以
+任意方式构成的某个给定量 $S$。
+
+\emph{解。} 置所求函数 $=v$，我们不逐个遍历它的
+三阶微分式，而是遍历那些道理不同的。于是先设
+$\left(\dfrac{d^{3}v}{dx^{3}}\right)=S$，第一次积分
+立刻给出
+\[
+\left(\frac{ddv}{dx^{2}}\right)
+=\int Sdx+2\Gamma\colon(y\ \mathrm{et}\ z),
+\]
+然后第二次积分给出
+\[
+\left(\frac{dv}{dx}\right)
+=\int dx\int Sdx+2x\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(y\ \mathrm{et}\ z),
+\]
+由此最后收集得
+\[
+v=\int dx\int dx\int Sdx+xx\Gamma\colon(y\ \mathrm{et}\ z)
++x\Delta\colon(y\ \mathrm{et}\ z)
++\Sigma\colon(y\ \mathrm{et}\ z).
+\]
+其次设 $\left(\dfrac{d^{3}v}{dx^{2}dy}\right)=S$，
+前两次积分如前给出
+\[
+\left(\frac{dv}{dy}\right)
+=\int dx\int Sdx+x\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(y\ \mathrm{et}\ z),
+\]
+因为现在如我们所见，代替
+$\int dy\,\Gamma\colon(y\ \mathrm{et}\ z)$ 可以写
+$\Gamma\colon(y\ \mathrm{et}\ z)$，通过第三次积分
+我们求得
+\[
+v=\int^{3}Sdx^{2}dy+x\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(y\ \mathrm{et}\ z)
++\Sigma\colon(x\ \mathrm{et}\ z).
+\]
+而在这两种情形中，置换变量，便包含全部三阶微分式，
+只除去最后这一个
+$\left(\dfrac{d^{3}v}{dxdydz}\right)$，因此必须把它
+单独处理。于是设
+$\left(\dfrac{d^{3}v}{dxdydz}\right)=S$，只对变量 $x$
+作第一次积分，得到
+\[
+\left(\frac{ddv}{dydz}\right)
+=\int Sdx+f\colon(y\ \mathrm{et}\ z);
+\]
+现在其次只对变量 $y$ 积分，将求得
+\[
+\left(\frac{dv}{dz}\right)
+=\int\!\!\int Sdxdy+\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(x\ \mathrm{et}\ z),
+\]
+由此最后对 $z$ 的第三次积分将给出
+\[
+v=\int^{3}Sdxdydz+\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(x\ \mathrm{et}\ z)
++\Sigma\colon(x\ \mathrm{et}\ y),
+\]
+这样问题便完全解了。
+
+\section*{推论 1}
+\textbf{458.} 因为这里需要三重积分，求得的积分也
+包含三个任意函数，而且每一个都是二元的，正如
+完全积分（\emph{integralia completa}）的性质所要求。
+
+\section*{推论 2}
+\textbf{459.} 若给定量 $S$ 消失，这些积分将如下：
+\[
+\begin{aligned}
+\text{若}\ \left(\frac{d^{3}v}{dx^{3}}\right)=0,\quad&
+\text{便有}\
+v=xx\Gamma\colon(y\ \mathrm{et}\ z)
++x\Delta\colon(y\ \mathrm{et}\ z)
++\Sigma\colon(y\ \mathrm{et}\ z);\\
+\text{若}\ \left(\frac{d^{3}v}{dx^{2}dy}\right)=0,\quad&
+\text{便有}\
+v=x\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(y\ \mathrm{et}\ z)
++\Sigma\colon(x\ \mathrm{et}\ z);\\
+\text{若}\ \left(\frac{d^{3}v}{dxdydz}\right)=0,\quad&
+\text{便有}\
+v=\Gamma\colon(y\ \mathrm{et}\ z)
++\Delta\colon(x\ \mathrm{et}\ z)
++\Sigma\colon(x\ \mathrm{et}\ y).
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{460.} 这些同样的积分也可以用上面阐明的
+另一种方法求得，在这里把每一个操作都摆出来将是
+多余的。而把这些探究推进到更高阶的微分式，也
+同样没有必要，因为构成积分各部分的任意函数的
+递进规律，无论就其本身，还是通过上面所阐明的，
+都已经足够明显。因此，本章——其中某个微分式
+应当等于给定量——已经完全得到满足。而在我进一步
+前进之前，我还要提出两个范围相当广的情形，
+它们的解容易化归到积分学中前面已经处理过的部分，
+因此在这里可以把它们当作已经承认的来假定，
+因为其中出现的困难不应归到当前的计划上来。
+
+\section*{问题 77}
+\textbf{461.} 若在所提出的关系中——三元函数 $v$
+（变量为 $x$、$y$ 与 $z$）的性质必须由它确定——
+没有别的微分式进入，只有那些由单一变量 $x$ 产生的，
+即
+\[
+\left(\frac{dv}{dx}\right),\quad
+\left(\frac{ddv}{dx^{2}}\right),\quad
+\left(\frac{d^{3}v}{dx^{3}}\right)\quad\text{等等，}
+\]
+求所求函数。
+
+\emph{解。} 因为在包含所提出关系的待解方程中，
+除了所提到的式子外不包含别的微分式，在其中
+两个量 $y$ 与 $z$ 被当作常量，因此在每一次积分中
+它们也可以被当作常量来处理。由此，所提出的方程
+应当被看作只牵涉两个量 $x$ 与 $v$，去掉微分式的
+括弧（\emph{vincula}）之后，将得到一个应当归到
+第一卷的微分方程，其中若它上升到更高阶，元素
+$dx$ 应当取作常量。因此，若凭借那里所传授的规则
+这个方程可以积分，那么代替通过每一次积分进入的
+常量，代入 $y$ 与 $z$ 两个变量的任意函数，
+如 $\Gamma\colon(y\ \mathrm{et}\ z)$、
+$\Delta\colon(y\ \mathrm{et}\ z)$ 等等，这样便将得到
+所提出问题的完全解。
+
+\section*{推论 1}
+\textbf{462.} 因此，除了第一卷中阐明的许多可积
+情形之外，以下微分方程无论阶多高，也容许求解：
+\[
+\begin{aligned}
+&S=Av+B\left(\frac{dv}{dx}\right)
++C\left(\frac{ddv}{dx^{2}}\right)
++D\left(\frac{d^{3}v}{dx^{3}}\right)+\text{等等，且}\\
+&S=Av+Bx\left(\frac{dv}{dx}\right)
++Cx^{2}\left(\frac{ddv}{dx^{2}}\right)
++Dx^{3}\left(\frac{d^{3}v}{dx^{3}}\right)+\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{463.} 因为去掉括弧之后，得到这样的微分
+方程，如我们在第一卷最后几章中教过积分的。
+只需要代替通过积分进入的常量，写这样的函数：
+\[
+\Gamma\colon(y\ \mathrm{et}\ z);\quad
+\Delta\colon(y\ \mathrm{et}\ z);\quad
+\Sigma\colon(y\ \mathrm{et}\ z)\quad\text{等等，}
+\]
+以便用这种方式得到完全积分。
+
+\section*{附注}
+\textbf{464.} 这类所提出的关系也可以归到这里，
+其中牵涉两个元素 $dx$ 与 $dy$ 的微分式以这种方式
+被包含：这个 $dy$ 处处具有同样的维数
+（\emph{dimensionum numerus}），这类式子是
+\[
+\left(\frac{dv}{dy}\right);\quad
+\left(\frac{ddv}{dxdy}\right);\quad
+\left(\frac{d^{3}v}{dx^{2}dy}\right);\quad
+\left(\frac{d^{4}v}{dx^{3}dy}\right)\quad\text{等等，或}
+\]
+\[
+\left(\frac{ddv}{dy^{2}}\right);\quad
+\left(\frac{d^{3}v}{dxdy^{2}}\right);\quad
+\left(\frac{d^{4}v}{dx^{2}dy^{2}}\right);\quad
+\left(\frac{d^{5}v}{dx^{3}dy^{2}}\right)\quad\text{等等，}
+\]
+而量 $v$ 本身那时则处处不出现。因为那时若对前一种
+情形置 $\left(\dfrac{dv}{dy}\right)=u$，对后一种情形
+则置 $\left(\dfrac{ddv}{dy^{2}}\right)=u$，关系将化归到
+本问题的情形，它不包含别的微分式，只有
+\[
+\left(\frac{du}{dx}\right),\quad
+\left(\frac{ddu}{dx^{2}}\right),\quad
+\left(\frac{d^{3}u}{dx^{3}}\right)\quad\text{等等，}
+\]
+以及也许函数 $u$ 本身。因此，若按照上面传授的规则
+积分方程并在其中确定函数 $u$，然后代替 $u$ 代回
+$\left(\dfrac{dv}{dy}\right)$ 或
+$\left(\dfrac{ddv}{dy^{2}}\right)$，使
+$\left(\dfrac{dv}{dy}\right)=S$ 或
+$\left(\dfrac{ddv}{dy^{2}}\right)=S$，由此按照本章的
+规则，函数 $v$ 本身也将被确定。甚至用这种方式，
+这类只包含以下微分式的方程也能解：
+\[
+\left(\frac{d^{\mu+\nu}v}{dy^{\mu}dz^{\nu}}\right);\quad
+\left(\frac{d^{\mu+\nu+1}v}{dx\,dy^{\mu}dz^{\nu}}\right);\quad
+\left(\frac{d^{\mu+\nu+2}v}{dx^{2}dy^{\mu}dz^{\nu}}\right)
+\quad\text{等等，}
+\]
+其中全部三个元素 $dx$、$dy$、$dz$ 都出现；
+因为置
+$\left(\dfrac{d^{\mu+\nu}v}{dy^{\mu}dz^{\nu}}\right)=u$，
+整个方程将不包含别的式子，只有
+\[
+\left(\frac{du}{dx}\right),\quad
+\left(\frac{ddu}{dx^{2}}\right),\quad
+\left(\frac{d^{3}u}{dx^{3}}\right)\quad\text{等等，}
+\]
+连同函数 $u$ 本身，这样它将应当归到本问题的情形，
+若由它的解产生
+$u=S=\left(\dfrac{d^{\mu+\nu}v}{dy^{\mu}dz^{\nu}}\right)$，
+而 $S$ 现在已经是已知函数，那么求函数 $v$ 本身
+便不再有任何困难。而此外还有另一个可以化归到
+第二卷前一部分的情形。
+
+\section*{问题 78}
+\textbf{465.} 若在所提出的关系中——三元函数 $v$
+（变量为 $x$、$y$、$z$）必须由它确定——没有别的
+微分式进入，只有那些仅仅由两个变量 $x$ 与 $y$ 的
+可变性产生的，第三个元素 $dz$ 完全被排除，
+求函数 $v$。
+
+\emph{解。} 因为在待解的方程中——所提出的关系
+包含在其中——量 $z$ 不作为变量进入，无论要作
+多少次积分，在其中量 $z$ 都应当被当作仿佛是常量
+来处理。因此这个方程的解应当归到前一部分，
+因为那里要由微分式的给定关系求仅仅两个变量
+$x$ 与 $y$ 的函数；因此，若这件事成功、积分被
+求得，在其中将出现同样多个一元任意函数，它们
+以某种确定的方式由 $x$ 与 $y$ 构成，正如需要
+多少次积分；设 $\Gamma\colon t$ 是这样一个函数，
+其中假定 $t$ 由 $x$ 与 $y$ 给出：而现在为了使这个
+解适合当前的计划——其中量 $z$ 被算在变量之列——
+代替每一个任意函数 $\Gamma\colon t$，在这里写
+$\Gamma\colon(t\ \mathrm{et}\ z)$，即两个变量的函数。
+
+\section*{推论 1}
+\textbf{466.} 因此，若所提出的是这个方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=aa\left(\frac{ddv}{dx^{2}}\right),
+\]
+因为在前一部分中我们求得
+\[
+v=\Gamma\colon(x+ay)+\Delta\colon(x-ay),
+\]
+对于当前的情形——其中 $v$ 应当是三元函数，
+变量为 $x$、$y$ 与 $z$——积分将如下：
+\[
+v=\Gamma\colon(\overline{x+ay}\ \mathrm{et}\ z)
++\Delta\colon(\overline{x-ay}\ \mathrm{et}\ z).
+\]
+
+\section*{推论 2}
+\textbf{467.} 这里当然应当记住，形式
+\[
+\Gamma\colon(\overline{x+ay}\ \mathrm{et}\ z)
+\]
+表示两个变量的任一函数，其中一个是 $=x+ay$，
+另一个则是 $=z$；由此将可以用与某张曲面相关的
+纵坐标来表示这个函数本身。
+
+\section*{附注}
+\textbf{468.} 然而，不仅问题中描述的方程可以化归到
+积分学的前一部分，而且还有无数别的方程，作了
+某种代换（\emph{substitutio}）之后可以化归到那种
+形式；若在所提出的方程中没有别的微分式出现，
+只有那些其中全部都只含一个维度的，即这类式子：
+\[
+\left(\frac{dv}{dz}\right);\quad
+\left(\frac{ddv}{dxdz}\right);\quad
+\left(\frac{ddv}{dydz}\right);\quad
+\left(\frac{d^{3}v}{dx^{2}dz}\right);\quad
+\left(\frac{d^{3}v}{dxdydz}\right);\quad
+\left(\frac{d^{3}v}{dy^{2}dz}\right)\quad\text{等等，}
+\]
+显然，置 $\left(\dfrac{dv}{dz}\right)=u$，那个方程
+将变换成另一个方程，其中现在应当求函数 $u$，
+而它应当归到问题中阐明的情形。因此，若由此
+函数 $u$ 的性质可以确定，使 $u=S$，便剩下解这个
+方程 $\left(\dfrac{dv}{dz}\right)=S$，由此如我们
+前面所见，有
+\[
+v=\int Sdz+\Gamma\colon(x\ \mathrm{et}\ y).
+\]
+若所提出的方程凭借代换
+\[
+\left(\frac{ddv}{dz^{2}}\right)=u\quad\text{或}\quad
+\left(\frac{d^{3}v}{dz^{3}}\right)=u\quad\text{等等}
+\]
+可以化归到本问题的情形，也应当这样理解。
+甚至本身就很清楚，若凭借任何变换
+（\emph{transformatio}），所提出的方程可以化归到
+本问题的情形；而这类变换我在上面已经阐明了许多，
+当或者代替所求函数 $v$ 引入另一个 $u$，置 $v=Su$，
+或者变量 $x$、$y$、$z$ 本身换成另外的 $p$、$q$、$r$，
+它们与前者保持某种确定的关系，这件事对于二元的
+情形我在上面已经更充分地解释过；而且这如此清楚，
+以致类似的化归可以容易地适合三元的这个情形。
+然而在下文中也许会出现这一类变换；因此我进到
+其他情形，几乎不再把事情推向更远。
+\emph{译注：底本 p.421 本条开头数行与 p.422 末句
+数词墨迹漫漶并有透印，上文按可辨字与上下文译出，
+未臆补具体字句。}
+
+% 本文件止于 §468；全章 §445--§468 已全译，
+% 问题 74--78，原书 p.403--422，下一章始于 p.423。

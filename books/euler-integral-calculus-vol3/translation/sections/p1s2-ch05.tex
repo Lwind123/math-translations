@@ -1,0 +1,2265 @@
+% 欧拉《积分学原理》卷三 第一部分第二节第五章
+% Transformatio singularis earundem aequationum
+% 《同一类方程的特殊变换》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书 p.292--344
+% （正文止于 p.342 §378；p.343 为第三节标题页、p.344 为
+% 空白页，第三节第一章始于 p.345），问题 56--60。本文件全译全章。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 dx、dy，偏微分之比作
+% (ddz/dy^2)、(dz/dx) 等括弧式，平方常写作 xx、ss；
+% l 为双曲对数（今自然对数），\surd 为根号，
+% f\colon t 表示 t 的函数，\Phi\colon t、\Phi'\colon t 等
+% 表示任意函数及其微分之比。原书疑似误印处照录并加译注，
+% 未默改（见正文各译注）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{同一类方程的特殊变换}
+% Transformatio singularis earundem aequationum
+
+\noindent\emph{译者按：本章原书 p.292--344，逐句全译。
+本章所谓「同一类方程」，指形如
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=P\left(\dfrac{ddz}{dx^{2}}\right)
++Q\left(\dfrac{dz}{dx}\right)+Rz$ 的方程，
+其中系数只是 $x$ 的函数；特殊变换（\emph{transformatio
+singularis}）指借 $z=M\left(\dfrac{dv}{dx}\right)+Nv$
+一类代换，把一个这样的方程化为另一个同形的方程。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.4)
+    {已知可解的同形方程（§349）\\
+     $\left(\dfrac{ddv}{dy^{2}}\right)
+     =F\left(\dfrac{ddv}{dx^{2}}\right)
+     +G\left(\dfrac{dv}{dx}\right)+Hv$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.7)
+    {特殊变换 $z=M\left(\dfrac{dv}{dx}\right)+Nv$，
+     $M$、$N$ 只是 $x$ 的函数};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.0)
+    {比较 $\left(\dfrac{d^{3}v}{dx^{3}}\right)$、
+     $\left(\dfrac{ddv}{dx^{2}}\right)$、
+     $\left(\dfrac{dv}{dx}\right)$、$v$ 的系数};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.7)
+    {定出新方程的 $P$、$Q$、$R$，
+     并得 $s=\dfrac{N}{M}$ 所满足的黎卡提型方程};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.4)
+    {由此由一个可解方程生成无穷多个同形可解方程，\\
+     积分中出现 $\Phi\colon t$、$\Phi'\colon t$ 等任意函数};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 56}
+\textbf{349.} 设所提出的是这样一个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=P\left(\frac{ddz}{dx^{2}}\right)
++Q\left(\frac{dz}{dx}\right)+Rz,
+\]
+其中 $P$、$Q$、$R$ 只是 $x$ 的函数；借代换
+（\emph{substitutio}）
+\[
+z=M\left(\frac{dv}{dx}\right)+Nv,
+\]
+其中 $M$ 与 $N$ 也只是 $x$ 的函数，把它变换
+（\emph{transmutare}）为另一个同形的方程，使产生
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=F\left(\frac{ddv}{dx^{2}}\right)
++G\left(\frac{dv}{dx}\right)+Hv,
+\]
+其中 $F$、$G$、$H$ 只是 $x$ 的函数。
+
+\emph{解。} 因为量 $M$ 与 $N$ 不受 $y$ 的影响，将有
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=M\left(\frac{d^{3}v}{dx\,dy^{2}}\right)
++N\left(\frac{ddv}{dy^{2}}\right),
+\]
+这一形式借我们最后所假定的那个方程，化为下面这一形式：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dy^{2}}\right)
+={}&MF\left(\frac{d^{3}v}{dx^{3}}\right)
++\left(\frac{M\,dF}{dx}+MG+NF\right)
+\left(\frac{ddv}{dx^{2}}\right)\\
+&+\left(\frac{M\,dG}{dx}+MH+NG\right)
+\left(\frac{dv}{dx}\right)
++\left(\frac{M\,dH}{dx}+NH\right)v.
+\end{aligned}
+\]
+其次，为所提出方程的另一边，我们的代换给出
+\[
+\left(\frac{dz}{dx}\right)
+=M\left(\frac{ddv}{dx^{2}}\right)
++\left(\frac{dM}{dx}+N\right)\left(\frac{dv}{dx}\right)
++\frac{dN}{dx}v,
+\]
+由此进而
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+={}&M\left(\frac{d^{3}v}{dx^{3}}\right)
++\left(\frac{2dM}{dx}+N\right)
+\left(\frac{ddv}{dx^{2}}\right)\\
+&+\left(\frac{ddM}{dx^{2}}+\frac{2dN}{dx}\right)
+\left(\frac{dv}{dx}\right)
++\frac{ddN}{dx^{2}}v.
+\end{aligned}
+\]
+既然现在由假设
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=P\left(\frac{ddz}{dx^{2}}\right)
++Q\left(\frac{dz}{dx}\right)+Rz,
+\]
+若在此代入刚求得的值，并把
+$\left(\dfrac{d^{3}v}{dx^{3}}\right)$、
+$\left(\dfrac{ddv}{dx^{2}}\right)$、
+$\left(\dfrac{dv}{dx}\right)$ 与 $v$ 的各项分别化为零，
+便产生下面四个方程，即由
+\[
+\begin{array}{r|l}
+\left(\dfrac{d^{3}v}{dx^{3}}\right) &
+\text{收集得方程}\quad MF=MP,\\[4pt]
+\left(\dfrac{ddv}{dx^{2}}\right) &
+\dfrac{M\,dF}{dx}+MG+NF
+=\left(\dfrac{2dM}{dx}+N\right)P+MQ,\\[6pt]
+\left(\dfrac{dv}{dx}\right) &
+\dfrac{M\,dG}{dx}+MH+NG
+=\left(\dfrac{ddM}{dx^{2}}+\dfrac{2dN}{dx}\right)P
++\left(\dfrac{dM}{dx}+N\right)Q+MR,\\[6pt]
+v &
+\dfrac{M\,dH}{dx}+NH
+=\dfrac{ddN}{dx^{2}}P+\dfrac{dN}{dx}Q+NR,
+\end{array}
+\]
+由这些方程最方便地先求 $P$、$Q$ 与 $R$。但第一个立刻
+给出 $P=F$，由此第二个给出
+\[
+\frac{N\,dF}{M\,dx}+G=Q.
+\]
+\emph{译注：原书此式如此印；按上列第二个方程与 $P=F$
+化简，应作 $\dfrac{dF}{dx}
+-\dfrac{2F\,dM}{M\,dx}+G=Q$，下文 II 式亦然；
+此处照录。}
+而由最后两个方程消去 $R$，收集得
+\[
+\begin{aligned}
+&\frac{M(N\,dG-M\,dH)}{dx}+NNG\\
+&\qquad=\left(\frac{N\,ddM-M\,ddN}{dx^{2}}
++\frac{2N\,dN}{dx}\right)F
++\left(\frac{N\,dM-M\,dN}{dx}+NN\right)Q,
+\end{aligned}
+\]
+并在此代入 $Q$ 的那个值：
+\[
+\begin{aligned}
+0={}&\frac{MN\,dH}{M\,dx}-\frac{MN\,dG}{dx}
++\frac{(N\,ddM-M\,ddN)F}{dx^{2}}
++\frac{2NF\,dM}{dx}\\
+&+\frac{N\,dM-M\,dN}{dx}G
++\frac{(N\,dM-M\,dN)dF}{dx^{2}}
++\frac{NN\,dF}{dx}\\
+&-\frac{2F\,dM(N\,dM-M\,dN)}{M\,dx^{2}}
+-\frac{2NNF\,dM}{M\,dx},
+\end{aligned}
+\]
+这个方程乘以 $\dfrac{dx}{MM}$ 后方便地变为可积分的，
+求得其积分
+\[
+C=H-\frac{N}{M}G
++\frac{N\,dM-M\,dN}{MM\,dx}F+\frac{NNF}{MM}.
+\]
+因此若为简短起见我们置 $N=Ms$，将有
+\[
+C=H-Gs-F\frac{ds}{dx}+Fss,
+\qquad\text{即}\qquad
+ds+\frac{G}{F}s\,dx-ss\,dx+\frac{(C-H)dx}{F}=0.
+\]
+无论现在量 $s=\dfrac{N}{M}$ 由此定义，还是函数
+$F$、$G$ 与 $H$ 中的一个由所提出的方程定义，
+字母 $P$、$Q$ 与 $R$ 都将这样确定，使
+\[
+\text{I.}\quad P=F,\qquad
+\text{II.}\quad Q=G+\frac{dF}{dx}-\frac{2F\,dM}{M\,dx},
+\]
+而由最后一个方程导出
+\[
+R=H+\frac{N\,dH}{N\,dx}
+-\frac{F\,ddN}{N\,dx^{2}}
+-\frac{dN}{N\,dx}
+\left(G+\frac{dF}{dx}-\frac{2F\,dM}{M\,dx}\right),
+\]
+这一值因 $N=Ms$ 而成为
+\[
+\begin{aligned}
+R={}&H+\frac{dH}{s\,dx}-\frac{G\,ds}{s\,dx}
+-\frac{C\,dM}{M\,dx}-\frac{F\,dds}{s\,dx^{2}}
+-\frac{F\,ds\,dM}{M\,dx^{2}}
++\frac{2F\,ds^{2}}{s\,dx^{2}},
+\end{aligned}
+\]
+而当所求得的方程微分时，即
+\[
+0=dH-G\,ds-s\,dG-\frac{F\,dds}{dx}
+-\frac{dF\,ds}{dx}+2Fs\,ds+ss\,dF,
+\]
+我们将得到
+\[
+\begin{aligned}
+\text{III.}\quad
+R={}&H-\frac{G\,dM}{M\,dx}+\frac{dG}{dx}
+-\frac{F\,ddM}{M\,dx^{2}}-\frac{2F\,ds}{dx}
++\frac{2F\,dM^{2}}{MM\,dx^{2}}\\
+&-\frac{s\,dF}{dx}-\frac{dF\,dM}{M\,dx^{2}}.
+\end{aligned}
+\]
+因此若方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=F\left(\frac{ddv}{dx^{2}}\right)
++G\left(\frac{dv}{dx}\right)+Hv
+\]
+容许求解（\emph{resolutio}），这个方程的求解也将成功
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=P\left(\frac{ddz}{dx^{2}}\right)
++Q\left(\frac{dz}{dx}\right)+Rz,
+\]
+其中
+\[
+z=M\left(\frac{dv}{dx}\right)+Nv
+=M\left(sv+\left(\frac{dv}{dx}\right)\right).
+\]
+
+\section*{推论 1}
+\textbf{350.} 若置 $M=1$，使
+$z=sv+\left(\dfrac{dv}{dx}\right)$，将有
+\[
+P=F,\qquad Q=G+\frac{dF}{dx};\qquad
+\text{且}\qquad
+R=H+\frac{dG}{dx}-\frac{2F\,ds+s\,dF}{dx},
+\]
+而且这种化归（\emph{reductio}）的用处并不以这种方式
+为限；因为若其次以 $Mz$ 代替 $z$，由此产生的方程的
+求解也已在手边。
+
+\section*{推论}
+\textbf{351.} \emph{译注：原书此条未印条目号，下文 §360 引作 §351；此处补标。}
+若方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=F\left(\frac{ddv}{dx^{2}}\right)
++G\left(\frac{dv}{dx}\right)+Hv
+\]
+的求解在我们掌握之中，则只要常常这个方程的求解也
+成功：
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=F\left(\frac{ddz}{dx^{2}}\right)
++\left(G+\frac{dF}{dx}\right)\left(\frac{dz}{dx}\right)
++\left(H+\frac{dG}{dx}
+-\frac{2F\,ds+s\,dF}{dx}\right)z,
+\]
+只要从这个方程取 $s$
+\[
+F\,ds+Gs\,dx-Fss\,dx+(C-H)dx=0,
+\]
+这时便有 $z=sv+\left(\dfrac{dv}{dx}\right)$。而字母
+$F$、$G$、$H$ 只是 $x$ 的函数。
+
+\section*{附注}
+\textbf{352.} 这种化归看来提供了最自然的方法，来完成
+这类积分，其中同时涉及函数的微分。因为若方程对 $v$
+的积分是 $v=\Phi\colon t$，其中 $t$ 是 $x$ 与 $y$ 的
+函数，则因 $dv=dt\,\Phi'\colon t$，将有
+$\left(\dfrac{dv}{dx}\right)
+=\left(\dfrac{dt}{dx}\right)\Phi'\colon t$，
+为由此导出的方程对 $z$ 我们将有
+\[
+z=s\Phi\colon t+\left(\frac{dt}{dx}\right)\Phi'\colon t.
+\]
+其次若更一般地 $v=u\Phi\colon t$，将有
+\[
+z=su\Phi\colon t
++\left(\frac{du}{dx}\right)\Phi\colon t
++u\left(\frac{dt}{dx}\right)\Phi'\colon t,
+\]
+由此看出通向这类方程的道路，它们的积分除函数
+$\Phi\colon t$ 之外，还包含由它的微分产生的函数
+$\Phi'\colon t$，甚至也包含随后的
+$\Phi''\colon t$ 等。因此值得把这种化归更仔细地
+展开。
+
+\section*{问题 57}
+\textbf{353.} 已知这个方程的求解：
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dv}{dx}\right)+\frac{n}{xx}v,
+\]
+求另一个这种形式的方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=P\left(\frac{ddz}{dx^{2}}\right)
++Q\left(\frac{dz}{dx}\right)+Rz,
+\]
+对它有 $z=sv+\left(\dfrac{dv}{dx}\right)$。
+
+\emph{解。} 与前一个问题比较，我们有
+$F=1$、$G=\dfrac{m}{x}$ 且 $H=\dfrac{n}{xx}$，
+由此量 $s$ 必须由这个方程定义
+\[
+ds+\frac{ms\,dx}{x}-ss\,dx
++\left(f-\frac{n}{xx}\right)dx=0,
+\]
+求得它之后，因 $\dfrac{dG}{dx}=-\dfrac{m}{xx}$，
+所求方程将是
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dz}{dx}\right)
++\left(\frac{n-m}{xx}-\frac{2ds}{dx}\right)z,
+\]
+即在此代入由上式得到的 $ds$ 的值：
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dz}{dx}\right)
++\left(2f-\frac{m+n}{xx}+\frac{2ms}{x}-2ss\right)z,
+\]
+对它有 $z=sv+\left(\dfrac{dv}{dx}\right)$。
+
+I. 首先我们置常量 $f=0$，使
+\[
+ds+\frac{ms\,dx}{x}-ss\,dx-\frac{n\,dx}{xx}=0,
+\]
+它的一个特积分是 $s=\dfrac{\alpha}{x}$，其中
+\[
+-\alpha+m\alpha-\alpha\alpha-n=0,
+\qquad\text{即}\qquad
+\alpha\alpha-(m-1)\alpha+n=0,
+\]
+由此因 $\dfrac{ds}{dx}=-\dfrac{\alpha}{xx}$，
+产生这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dz}{dx}\right)
++\frac{2\alpha-m+n}{xx}z,
+\]
+对它有 $z=\dfrac{\alpha}{x}v
++\left(\dfrac{dv}{dx}\right)$；
+即消去 $n=\alpha(m-1-\alpha)$，若已知这个方程的求解：
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dv}{dx}\right)
++\frac{\alpha(m-1-\alpha)}{xx}v,
+\]
+对这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dz}{dx}\right)
++\frac{(\alpha-1)(m-\alpha)}{xx}z
+\]
+将有 $z=\dfrac{\alpha}{x}v+\left(\dfrac{dv}{dx}\right)$。
+
+II. 仍令 $f=0$，我们求 $s$ 的完全值，置
+$s=\dfrac{\alpha}{x}+\dfrac{1}{t}$，因
+$n=(m-1)\alpha-\alpha\alpha$，将有
+\[
+dt+\frac{(2\alpha-m)t\,dx}{x}+dx=0,
+\]
+它乘以 $x^{2\alpha-m}$ 并积分后给出
+\[
+t=\frac{cx^{m-2\alpha}}{2\alpha-m+1}
+-\frac{x}{2\alpha-m+1},
+\]
+由此
+\[
+s=\frac{\alpha cx^{m-2\alpha-1}+\alpha-m+1}
+{x(cx^{m-2\alpha-1}-1)}
+=\frac{\alpha}{x}
++\frac{2\alpha-m+1}{x(cx^{m-2\alpha-1}-1)},
+\]
+由此
+\[
+\begin{aligned}
+\frac{ds}{dx}={}&-\frac{\alpha}{xx}
++\frac{(m-2\alpha-1)(m-2\alpha)}
+{xx(cx^{m-2\alpha-1}-1)}\\
+&+\frac{(m-2\alpha-1)^{2}}
+{xx(cx^{m-2\alpha-1}-1)^{2}}.
+\end{aligned}
+\]
+此处尤其应注意情形 $c=0$，这时
+$s=\dfrac{m-\alpha-1}{x}$ 且
+$\dfrac{ds}{dx}=\dfrac{-m+\alpha+1}{xx}$，
+这样，给定方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dv}{dx}\right)
++\frac{\alpha(m-1-\alpha)}{xx}v,
+\]
+对这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dz}{dx}\right)
++\frac{(\alpha+1)(m-\alpha-2)}{xx}z
+\]
+将有 $z=\dfrac{m-\alpha-1}{x}v
++\left(\dfrac{dv}{dx}\right)$。
+
+而对一般值，设 $m-2\alpha-1=\beta$，使有
+\[
+s=\frac{\alpha}{x}-\frac{\beta}{x(cx^{\beta}-1)}
+\qquad\text{且}\qquad
+\frac{ds}{dx}=-\frac{\alpha}{xx}
++\frac{\beta(\beta+1)}{xx(cx^{\beta}-1)}
++\frac{\beta\beta}{xx(cx^{\beta}-1)^{2}},
+\]
+由此若给出这个方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
++\frac{2\alpha+\beta+1}{x}\left(\frac{dv}{dx}\right)
++\frac{\alpha(\alpha+\beta)}{xx}v,
+\]
+借它的帮助，这个方程将被求解：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dy^{2}}\right)
+={}&\left(\frac{ddz}{dx^{2}}\right)
++\frac{2\alpha+\beta+1}{x}\left(\frac{dz}{dx}\right)\\
+&+\left((\alpha-1)(\alpha+\beta+1)
+-\frac{2\beta(\beta+1)}{cx^{\beta}-1}
+-\frac{2\beta\beta}{(cx^{\beta}-1)^{2}}\right)\frac{z}{xx},
+\end{aligned}
+\]
+其中
+$z=\left(\alpha-\dfrac{\beta}{cx^{\beta}-1}\right)
+\dfrac{v}{x}+\left(\dfrac{dv}{dx}\right)$。
+
+III. 我们也考虑常量 $f$，置 $f=\dfrac{1}{aa}$，
+使作了 $n=\alpha(m-1-\alpha)$ 后，我们有
+\[
+ds+\frac{ms\,dx}{x}-ss\,dx
+-\frac{\alpha(m-1-\alpha)dx}{xx}+\frac{dx}{aa}=0,
+\]
+它置 $s=\dfrac{\alpha}{x}+\dfrac{1}{t}$ 后化为
+\[
+dt-\frac{(m-2\alpha)t\,dx}{x}+dx=\frac{tt\,dx}{aa}.
+\]
+设 $m-2\alpha=\gamma$，使所给方程是
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
++\frac{2\alpha+\gamma}{x}\left(\frac{dv}{dx}\right)
++\frac{\alpha(\alpha+\gamma-1)}{xx}v,
+\]
+而求得量 $s$ 后，产生这个方程：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dy^{2}}\right)
+={}&\left(\frac{ddz}{dx^{2}}\right)
++\frac{2\alpha+\gamma}{x}\left(\frac{dz}{dx}\right)\\
+&+\left(\frac{\alpha\alpha-3\alpha+\alpha\gamma-\gamma}{xx}
+-\frac{2ds}{dx}\right)z,
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+\left(\frac{ddz}{dy^{2}}\right)
+={}&\left(\frac{ddz}{dx^{2}}\right)
++\frac{2\alpha+\gamma}{x}\left(\frac{dz}{dx}\right)\\
+&+\left(\frac{(\alpha-1)(\alpha+\gamma)}{xx}
++\frac{2dt}{tt\,dx}\right)z,
+\end{aligned}
+\]
+对它有
+$z=\left(\dfrac{\alpha}{x}+\dfrac{1}{t}\right)v
++\left(\dfrac{dv}{dx}\right)$，
+其中全部事情归结为由方程
+\[
+dt-\frac{\gamma t\,dx}{x}+dx=\frac{tt\,dx}{aa}
+\]
+求量 $t$。为此置
+$t=a-\dfrac{aa\,du}{u\,dx}$，求得
+\[
+\frac{ddu}{dx^{2}}-\frac{\gamma\,du}{x\,dx}
+-\frac{2du}{a\,dx}+\frac{\gamma u}{ax}=0,
+\]
+它的二重求解这样给出：一个置
+\[
+u=A+Bx+Cx^{2}+Dx^{3}+Ex^{4}+Fx^{5}\ \text{等},
+\]
+其中
+\[
+\begin{gathered}
+B=\frac{\gamma A}{\gamma a};\qquad
+C=\frac{(\gamma-2)B}{2(\gamma-1)a};\qquad
+D=\frac{(\gamma-4)C}{3(\gamma-2)a};\\
+E=\frac{(\gamma-6)D}{4(\gamma-3)a}\ \text{等};
+\end{gathered}
+\]
+另一个置
+\[
+u=Ax^{\gamma+1}+Bx^{\gamma+2}+Cx^{\gamma+3}
++Dx^{\gamma+4}+Ex^{\gamma+5}\ \text{等},
+\]
+其中
+\[
+\begin{gathered}
+B=\frac{(\gamma+2)A}{(\gamma+2)a};\qquad
+C=\frac{(\gamma+4)B}{2(\gamma+3)a};\qquad
+D=\frac{(\gamma+6)C}{3(\gamma+4)a};\\
+E=\frac{(\gamma+8)D}{4(\gamma+5)a}\ \text{等},
+\end{gathered}
+\]
+其中前者在 $\gamma$ 为正偶整数时中断，后者则在
+$\gamma$ 为负数时中断。这些值虽是特值，然而上面
+我们已经表明，如何由此抽出完全值。
+
+\section*{推论 1}
+\textbf{354.} 而上面我们看到（§333），这个方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
++\frac{2m}{x}\left(\frac{dv}{dx}\right)
++\frac{(m+1)(m-i-1)}{xx}v
+\]
+若 $i$ 为任一整数便是可积分的，由此我们收集到，
+这个方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dv}{dx}\right)
++\frac{\alpha(m-1-\alpha)}{xx}v
+\]
+只要或 $\alpha=\dfrac{1}{2}m+i$ 或
+$\alpha=\dfrac{1}{2}m-i-1$，即 $m-2\alpha$ 为偶整数，
+无论正负，便容许积分；这些情形因 $m-2\alpha=\gamma$
+而与为求 $s$ 的一般值而得的可积性情形相合。
+
+\section*{推论 2}
+\textbf{355.} 而当由这个方程可以定义函数 $v$ 时，
+下面两个与它相似的方程也将能被求解：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dy^{2}}\right)
+&=\left(\frac{ddz}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dz}{dx}\right)
++\frac{(\alpha-1)(m-\alpha)}{xx}z\quad\text{与}\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=\left(\frac{ddz}{dx^{2}}\right)
++\frac{m}{x}\left(\frac{dz}{dx}\right)
++\frac{(\alpha+1)(m-\alpha-2)}{xx}z,
+\end{aligned}
+\]
+其中对前者有
+$z=\dfrac{\alpha}{x}v+\left(\dfrac{dv}{dx}\right)$，
+对后者则有
+$z=\dfrac{m-\alpha-1}{x}v+\left(\dfrac{dv}{dx}\right)$。
+
+\section*{推论 3}
+\textbf{356.} 此外，其他种类的方程，其中末项不是
+$\dfrac{nz}{xx}$ 的形式，也能被求解，只要求量 $s$
+的一般值，并从而考虑常量 $f$。
+
+\section*{例 1}
+\textbf{357.} 设所提出的是方程
+$\left(\dfrac{ddv}{dy^{2}}\right)
+=\left(\dfrac{ddv}{dx^{2}}\right)$，
+对它有
+$v=\pi\colon(x+y)+\Phi\colon(x-y)$；
+求更复杂的方程，它们能借它的帮助积分。
+
+因为此处 $F=1$、$G=0$ 且 $H=0$，解这个方程
+\[
+ds-ss\,dx+Cdx=0,
+\]
+这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)-\frac{2ds}{dx}z
+\]
+的积分将是 $z=sv+\left(\dfrac{dv}{dx}\right)$。
+而首先取常量 $C=0$，有 $\dfrac{ds}{dx}=ss$ 且
+$\dfrac{1}{s}=c-x$，即 $s=\dfrac{1}{c-x}$，
+以及 $\dfrac{ds}{dx}=\dfrac{1}{(c-x)^{2}}$，
+其中固然可以毫无限制地置 $c=0$，使这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)-\frac{2z}{xx}
+\]
+的积分是
+\[
+z=-\frac{1}{x}
+\bigl(\pi\colon(x+y)+\Phi\colon(x-y)\bigr)
++\pi'\colon(x+y)+\Phi'\colon(x-y).
+\]
+其次设 $C=aa$，因 $ds=dx(ss-aa)$，将有
+$x=\dfrac{1}{2a}l\,\dfrac{s-a}{s+a}$，由此
+$\dfrac{s-a}{s+a}=Ae^{2ax}$ 且
+$s=\dfrac{a(1+Ae^{2ax})}{1-Ae^{2ax}}$，由此
+$\dfrac{ds}{dx}=\dfrac{4Aaae^{2ax}}{(1-Ae^{2ax})^{2}}$，
+方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
+-\frac{8Aaae^{2ax}}{(1-Ae^{2ax})^{2}}z
+\]
+的积分是
+$z=\dfrac{a(1+Ae^{2ax})}{1-Ae^{2ax}}v
++\left(\dfrac{dv}{dx}\right)$。
+最后设 $C=-aa$，因 $ds=dx(aa+ss)$，有
+$ax+b=\mathrm{Ang.\ tang.}\,\dfrac{s}{a}$，
+由此 $s=a\,\mathrm{tang.}\,(ax+b)$ 且
+$\dfrac{ds}{dx}=\dfrac{aa}{\mathrm{cos.}\,(ax+b)^{2}}$，
+因此这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
+-\frac{2aa}{\mathrm{cos.}\,(ax+b)^{2}}z
+\]
+的积分是
+$z=\dfrac{a\,\mathrm{sin.}\,(ax+b)}
+{\mathrm{cos.}\,(ax+b)}v
++\left(\dfrac{dv}{dx}\right)$。
+\emph{译注：原书此处无条目号，下一条为 §359；
+§358 在底本中缺号。}
+
+\section*{例 2}
+\textbf{359.} 设所提出的是方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)-\frac{2v}{xx},
+\]
+它的积分已知；求其他能借它的帮助积分的方程。
+
+对这种情形我们有
+\[
+ds-ss\,dx+\left(C+\frac{2}{xx}\right)dx=0,
+\]
+解了它之后，这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
+-2\left(\frac{1}{xx}+\frac{ds}{dx}\right)z
+\]
+的积分将是 $z=sv+\left(\dfrac{dv}{dx}\right)$。
+
+I. 首先设 $C=0$，由方程
+$ds-ss\,dx+\dfrac{2dx}{xx}=0$
+特地有 $s=\dfrac{1}{x}$ 或 $s=-\dfrac{2}{x}$。
+因此置 $s=\dfrac{1}{x}+\dfrac{1}{t}$，将有
+\[
+dt+\frac{2t\,dx}{x}+dx=0,
+\]
+由此 $txx+\dfrac{1}{3}x^{3}=\dfrac{1}{3}a^{3}$。
+因此 $t=\dfrac{a^{3}-x^{3}}{3xx}$ 且
+$s=\dfrac{1}{x}+\dfrac{3xx}{a^{3}-x^{3}}
+=\dfrac{a^{3}+2x^{3}}{x(a^{3}-x^{3})}$；
+因此
+$\dfrac{ds}{dx}+\dfrac{1}{xx}
+=\dfrac{3x(2a^{3}+x^{3})}{(a^{3}-x^{3})^{2}}$，
+由此这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
+-\frac{6x(2a^{3}+x^{3})}{(a^{3}-x^{3})^{2}}z
+\]
+的积分是
+$z=\dfrac{a^{3}+2x^{3}}{x(a^{3}-x^{3})}v
++\left(\dfrac{dv}{dx}\right)$。
+
+II. 设 $C=\dfrac{1}{cc}$，置
+$s=\dfrac{1}{x}+\dfrac{1}{t}$ 后有
+\[
+dt+\frac{2t\,dx}{x}+dx=\frac{tt\,dx}{cc},
+\]
+$t=c+\dfrac{cc}{x}$ 特地满足它；这样
+$s=\dfrac{cc+cx+xx}{cx(c+x)}$ 且
+$\dfrac{ds}{dx}+\dfrac{1}{xx}=\dfrac{1}{(c+x)^{2}}$，
+这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)-\frac{2z}{(c+x)^{2}}
+\]
+的积分是
+$z=\dfrac{cc+cx+xx}{cx(c+x)}v
++\left(\dfrac{dv}{dx}\right)$。
+而为求 $t$ 的完全积分，置
+$t=c+\dfrac{cc}{x}+\dfrac{1}{u}$，
+将有
+$du+\dfrac{2u\,dx}{c}+\dfrac{dx}{cc}=0$，
+即 $dx=-\dfrac{cc\,du}{1+2cu}$，
+由此 $x=b-\dfrac{c}{2}l(1+2cu)$，
+因此 $u=\dfrac{e^{2(b-x)/c}-1}{2c}$，
+由此
+\[
+t=c+\frac{cc}{x}
++\frac{2c}{e^{2(b-x)/c}-1}\qquad\text{且}\qquad
+s=\frac{1}{x}
++\frac{x(e^{2(b-x)/c}-1)}
+{c((c+x)e^{2(b-x)/c}+c-x)},
+\]
+以及
+\[
+\frac{ds}{dx}+\frac{1}{xx}
+=-\frac{dt}{tt\,dx}
+=\frac{1}{tt}\left(1+\frac{2t}{x}-\frac{tt}{cc}\right)
+=\frac{1}{tt}\left(\frac{cc}{xx}
+-\frac{4e^{2(b-x)/c}}{(e^{2(b-x)/c}-1)^{2}}\right).
+\]
+
+\section*{附注}
+\textbf{359.} \emph{译注：原书此条又作 §359，
+与上条重号；此处照录。}
+因为上面我们求得这个方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
+-\frac{i(i+1)v}{xx}
+\]
+容许积分，因为这种情形由一般形式（§354）取
+$m=0$ 产生，把问题移到这里，将有
+\[
+ds-ss\,dx+\left(f+\frac{i(i+1)}{xx}\right)dx=0,
+\]
+由此求得量 $s$ 后，这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
++\left(2f+\frac{i(i+1)}{xx}-2ss\right)z
+\]
+的积分将是 $z=sv+\left(\dfrac{dv}{dx}\right)$。
+
+I. 若现在我们取 $f=0$，特地将有
+$s=\dfrac{i}{x}$ 或 $s=\dfrac{-i-1}{x}$，
+由此固然可积方程的形式不变。而作了
+$s=\dfrac{i}{x}+\dfrac{1}{t}$ 后产生
+\[
+dt+\frac{2it\,dx}{x}+dx=0,
+\]
+它的积分是
+$x^{2i}t+\dfrac{1}{2i+1}x^{2i+1}=\dfrac{g}{2i+1}$，
+因此
+$s=\dfrac{ig+(i+1)x^{2i+1}}{x(g-x^{2i+1})}$，
+可积方程成为
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
+-\frac{i(i-1)gg+6i(i+1)gx^{2i+1}
++(i+1)(i+2)x^{4i+2}}
+{xx(g-x^{2i+1})^{2}}z.
+\]
+
+II. 而不舍去 $f$，有 $s=\dfrac{i}{x}+u$，
+将有
+\[
+-du+\frac{2iu\,dx}{x}+uu\,dx=fdx,
+\]
+为把它化为容易借级数求解的二阶微分方程，置
+\[
+u=\surd f-\frac{i}{x}-\frac{dr}{r\,dx},
+\]
+产生
+\[
+\frac{ddr}{dx^{2}}-\frac{2dr\surd f}{dx}
+-\frac{i(i+1)r}{xx}=0.
+\]
+设 $\surd f=a$，置
+$r=Ax^{i+1}+Bx^{i+2}+Cx^{i+3}+Dx^{i+4}$ 等，
+求得
+\[
+\begin{gathered}
+B=\frac{2(i+1)a}{1(2i+2)}A;\qquad
+C=\frac{2(i+2)a}{2(2i+3)}B;\\
+D=\frac{2(i+3)a}{3(2i+4)}C;\qquad
+E=\frac{2(i+4)a}{4(2i+5)}D\ \text{等},
+\end{gathered}
+\]
+它只要 $i$ 为负整数便中断。而若置
+$r=Ax^{-i}+Bx^{-i+1}+Cx^{-i+2}+Dx^{-i+3}$ 等，
+产生下面的关系
+\[
+\begin{gathered}
+B=\frac{2ia}{2i}A;\qquad
+C=\frac{2(i-1)a}{2(2i-1)}B;\\
+D=\frac{2(i-2)a}{3(2i-2)}C;\qquad
+E=\frac{2(i-3)a}{4(2i-3)}D\ \text{等},
+\end{gathered}
+\]
+它只要 $i$ 为正整数便中断。
+
+\section*{问题 58}
+\textbf{360.} 设所提出的是方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
+-\frac{2aa\,v}{\mathrm{cos.}\,(ax+b)^{2}},
+\]
+它的积分是
+\[
+\begin{aligned}
+v={}&a\,\mathrm{tang.}\,(ax+b)
+\bigl(\pi\colon(x+y)+\Phi\colon(x-y)\bigr)\\
+&+\pi'\colon(x+y)+\Phi'\colon(x-y);
+\end{aligned}
+\]
+借这里所传授的变换，求其他能借它的帮助积分的方程。
+
+\emph{解。} 为简短起见我们置角 $ax+b=\omega$，
+使 $d\omega=a\,dx$；由 §351，因 $F=1$、$G=0$、
+$H=-\dfrac{2aa}{\mathrm{cos.}\,\omega^{2}}$，
+由这个方程求量 $s$
+\[
+ds-ss\,dx
++\left(C+\frac{2aa}{\mathrm{cos.}\,\omega^{2}}\right)dx=0,
+\]
+这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
+-\left(\frac{2aa}{\mathrm{cos.}\,\omega^{2}}
++\frac{2ds}{dx}\right)z
+\]
+的积分将是 $z=sv+\left(\dfrac{dv}{dx}\right)$，即
+\[
+\begin{aligned}
+z={}&as\,\mathrm{tang.}\,\omega
+\bigl(\pi\colon(x+y)+\Phi\colon(x-y)\bigr)
++s\bigl(\pi'\colon(x+y)+\Phi'\colon(x-y)\bigr)\\
+&+\frac{aa}{\mathrm{cos.}\,\omega^{2}}
+\bigl(\pi\colon(x+y)+\Phi\colon(x-y)\bigr)
++a\,\mathrm{tang.}\,\omega
+\bigl(\pi'\colon(x+y)+\Phi'\colon(x-y)\bigr)\\
+&+\pi''\colon(x+y)+\Phi''\colon(x-y).
+\end{aligned}
+\]
+因此全部事情归结为求量 $s$，为此我们置
+$s=\alpha\,\mathrm{tang.}\,\omega-\dfrac{du}{u\,dx}$，
+将有
+\[
+\frac{ds}{dx}
+=\frac{\alpha a}{\mathrm{cos.}\,\omega^{2}}
+-\frac{ddu}{u\,dx^{2}}+\frac{du^{2}}{u^{2}dx^{2}},
+\]
+作了代换后产生
+\[
+\begin{aligned}
+&\frac{\alpha a}{\mathrm{cos.}\,\omega^{2}}
+-\frac{ddu}{u\,dx^{2}}
++\frac{2\alpha\,du}{u\,dx}\mathrm{tang.}\,\omega
+-\alpha\alpha\,\mathrm{tang.}\,\omega^{2}\\
+&\qquad+C+\frac{2aa}{\mathrm{cos.}\,\omega^{2}}=0.
+\end{aligned}
+\]
+现在因
+$-\dfrac{\alpha\alpha\,\mathrm{sin.}\,\omega^{2}}
+{\mathrm{cos.}\,\omega^{2}}
+=-\dfrac{\alpha\alpha}{\mathrm{cos.}\,\omega^{2}}
++\alpha\alpha$，
+取 $\alpha$ 使
+$-\alpha\alpha+\alpha a+2aa=0$。
+因此取 $\alpha=-a$，使
+$s=-a\,\mathrm{tang.}\,\omega-\dfrac{du}{u\,dx}$，
+为求量 $u$ 有这个方程
+\[
+\frac{ddu}{u\,dx^{2}}
++\frac{2a\,du}{u\,dx}\mathrm{tang.}\,\omega+naa=0,
+\]
+其中置 $C=-aa-naa$，即
+\[
+\frac{ddu}{d\omega^{2}}
++\frac{2du}{d\omega}\mathrm{tang.}\,\omega+nu=0,
+\qquad\text{因}\qquad dx=\frac{d\omega}{a},
+\]
+它的求解看来颇为艰难，而在处理它的许多方法中，
+下面这个看来最合于本旨。设想
+\[
+u=A\,\mathrm{cos.}\,\lambda\omega
++B\,\mathrm{cos.}\,(\lambda+2)\omega
++C\,\mathrm{cos.}\,(\lambda+4)\omega\ \text{等},
+\]
+将有
+\[
+\begin{aligned}
+\frac{du}{d\omega}={}&
+-\lambda A\,\mathrm{sin.}\,\lambda\omega
+-(\lambda+2)B\,\mathrm{sin.}\,(\lambda+2)\omega\\
+&-(\lambda+4)C\,\mathrm{sin.}\,(\lambda+4)\omega
+\ \text{等},\\
+\frac{ddu}{d\omega^{2}}={}&
+-\lambda\lambda A\,\mathrm{cos.}\,\lambda\omega
+-(\lambda+2)^{2}B\,\mathrm{cos.}\,(\lambda+2)\omega\\
+&-(\lambda+4)^{2}C\,\mathrm{cos.}\,(\lambda+4)\omega
+\ \text{等},
+\end{aligned}
+\]
+方程以这种形式表示
+\[
+\frac{ddu}{d\omega^{2}}\mathrm{cos.}\,\omega
++\frac{2du}{d\omega}\mathrm{sin.}\,\omega
++nu\,\mathrm{cos.}\,\omega=0
+\]
+将给出
+\[
+\begin{array}{r@{\quad}r@{\quad}r}
+-\lambda\lambda A\,\mathrm{cos.}\,(\lambda-1)\omega
+&-(\lambda+2)^{2}B\,\mathrm{cos.}\,(\lambda+1)\omega
+&-(\lambda+4)^{2}C\,\mathrm{cos.}\,(\lambda+3)\omega
+\ \text{等}\\
+&-\lambda\lambda A& -(\lambda+2)^{2}B\\
+-2\lambda A&-2(\lambda+2)B&-2(\lambda+4)C\\
+&+2\lambda A&+2(\lambda+2)B\\
++nA&+nB&+nC\\
+&+nA&+nB
+\end{array}
+\]
+由此必须这样取，使
+$\lambda\lambda+2\lambda=n$，即
+$\lambda=-1\pm\surd(n+1)$，
+$\lambda$ 有二重值。此外，第二项因
+$n=\lambda\lambda+2\lambda$ 给出
+$B=\dfrac{\lambda}{\lambda+2}A$，
+第三项则方便地给出 $C=0$，由此随后的各项也都消失。
+
+我们取 $n=mm-1$，使 $\lambda=-1+m$ 且
+$B=\dfrac{m-1}{m+1}A$；完全积分看来由此得出
+\[
+\begin{aligned}
+u={}&A\left(\mathrm{cos.}\,(m-1)\omega
++\frac{m-1}{m+1}\mathrm{cos.}\,(m+1)\omega\right)\\
+&+\mathfrak{A}\left(\mathrm{cos.}\,(m+1)\omega
++\frac{m+1}{m-1}\mathrm{cos.}\,(m-1)\omega\right).
+\end{aligned}
+\]
+设 $A=(m+1)B$ 且 $\mathfrak{A}=(m-1)\mathfrak{B}$，
+将有
+\[
+u=(m+1)(B+\mathfrak{B})\mathrm{cos.}\,(m-1)\omega
++(m-1)(B+\mathfrak{B})\mathrm{cos.}\,(m+1)\omega,
+\]
+其中两个常数合并为一个，这个积分只是特积分，
+由此随后才能抽出完全积分。因为于是
+\[
+\frac{du}{d\omega}
+=-(mm-1)(B+\mathfrak{B})
+\bigl(\mathrm{sin.}\,(m-1)\omega
++\mathrm{sin.}\,(m+1)\omega\bigr)
+\]
+且
+\[
+\frac{s}{a}=-\mathrm{tang.}\,\omega
++\frac{(mm-1)
+\bigl(\mathrm{sin.}\,(m-1)\omega
++\mathrm{sin.}\,(m+1)\omega\bigr)}
+{(m+1)\mathrm{cos.}\,(m-1)\omega
++(m-1)\mathrm{cos.}\,(m+1)\omega},
+\]
+对这个方程
+\[
+\frac{ds}{dx}-ss-mmaa
++\frac{2aa}{\mathrm{cos.}\,\omega^{2}}=0,
+\qquad\text{因}\qquad
+C=-(n+1)aa=-mmaa.
+\]
+而所求得的那个积分化归为这种形式
+\[
+\frac{s}{a}=-\mathrm{tang.}\,\omega
++\frac{(mm-1)\mathrm{tang.}\,m\omega}
+{m+\mathrm{tang.}\,m\omega\,\mathrm{tang.}\,\omega},
+\]
+这个式子代入那个方程后，发现极好地满足它。
+我们以 $\Theta$ 代替它，为抽出完全积分置
+$\dfrac{s}{a}=\Theta+\dfrac{1}{t}$，将产生
+\[
+-\frac{dt}{tt\,d\omega}-\frac{2\Theta}{t}
+-\frac{1}{tt}=0,
+\qquad\text{即}\qquad
+dt+2\Theta t\,d\omega+d\omega=0.
+\]
+而刚才有
+$\Theta=\dfrac{s}{a}
+=-\mathrm{tang.}\,\omega-\dfrac{du}{u\,d\omega}$，
+由此
+$\int\Theta\,d\omega=l\,\mathrm{cos.}\,\omega-lu$
+且 $e^{2\int\Theta d\omega}
+=\dfrac{\mathrm{cos.}\,\omega^{2}}{uu}$，
+它是对那个方程的乘子，这样
+\[
+\frac{t\,\mathrm{cos.}\,\omega^{2}}{uu}
+=C-\int\frac{d\omega\,\mathrm{cos.}\,\omega^{2}}{uu},
+\]
+而 $u=2m\,\mathrm{cos.}\,m\omega\,\mathrm{cos.}\,\omega
++2\,\mathrm{sin.}\,m\omega\,\mathrm{sin.}\,\omega$，
+因此
+\[
+\frac{t}
+{(m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega)^{2}}
+=A-\int\frac{d\omega}
+{(m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega)^{2}},
+\]
+其中末项的积分发现是
+\[
+\begin{aligned}
+&\frac{-m\,\mathrm{tang.}\,m\omega
++\mathrm{tang.}\,\omega}
+{m(mm-1)(m+\mathrm{tang.}\,m\omega\,
+\mathrm{tang.}\,\omega)}\\
+&\qquad=
+\frac{-m\,\mathrm{sin.}\,m\omega
++\mathrm{tang.}\,\omega\,\mathrm{cos.}\,m\omega}
+{m(mm-1)(m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega)},
+\end{aligned}
+\]
+这样
+\[
+\begin{aligned}
+&\frac{t}
+{(m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega)^{2}}\\
+&\qquad=A+
+\frac{\mathrm{cos.}\,m\omega\,\mathrm{tang.}\,\omega
+-m\,\mathrm{sin.}\,m\omega}
+{m(mm-1)(m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega)},
+\end{aligned}
+\]
+即
+\[
+\frac{1}{t}
+=\frac{m(mm-1)}
+{\bigl(C(m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega)
++\mathrm{cos.}\,m\omega\,\mathrm{tang.}\,\omega
+-m\,\mathrm{sin.}\,m\omega\bigr)
+(m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega)},
+\]
+给它加上
+$\Theta=-\mathrm{tang.}\,\omega
++\dfrac{(mm-1)\mathrm{sin.}\,m\omega}
+{m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega}$，
+使产生 $\dfrac{s}{a}$，将有
+\[
+\begin{aligned}
+\frac{s}{a}={}&-\mathrm{tang.}\,\omega
++\frac{(mm-1)\mathrm{sin.}\,m\omega}
+{m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega}\\
+&+\frac{m(mm-1)}
+{\bigl(C(m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega)
++\mathrm{cos.}\,m\omega\,\mathrm{tang.}\,\omega
+-m\,\mathrm{sin.}\,m\omega\bigr)
+(m\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{tang.}\,\omega)}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{361.} 此处尤其应注意，这个方程
+\[
+\frac{ddu}{d\omega^{2}}
++\frac{2du}{d\omega}\mathrm{tang.}\,\omega
++(mm-1)u=0
+\]
+的一个特积分是
+$u=m\,\mathrm{cos.}\,\omega\,\mathrm{cos.}\,m\omega
++\mathrm{sin.}\,m\omega\,\mathrm{sin.}\,\omega$，
+另一个特积分以类似方式求得：
+$u=m\,\mathrm{sin.}\,m\omega\,\mathrm{cos.}\,\omega
+-\mathrm{cos.}\,m\omega\,\mathrm{sin.}\,\omega$，
+由此得出完全积分
+\[
+\begin{aligned}
+u={}&A\bigl(m\,\mathrm{cos.}\,m\omega\,
+\mathrm{cos.}\,\omega
++\mathrm{sin.}\,m\omega\,\mathrm{sin.}\,\omega\bigr)\\
+&+B\bigl(m\,\mathrm{sin.}\,m\omega\,
+\mathrm{cos.}\,\omega
+-\mathrm{cos.}\,m\omega\,\mathrm{sin.}\,\omega\bigr).
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{362.} 若此处置
+$A=C\,\mathrm{cos.}\,\alpha$ 且
+$B=-C\,\mathrm{sin.}\,\alpha$，
+这个完全积分化归为这种形式：
+\[
+u=C\bigl(m\,\mathrm{cos.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega
++\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{sin.}\,\omega\bigr),
+\]
+它固然从最初求得的特积分立刻就能得出，
+因为在那里可以以 $m\omega+\alpha$ 代替角 $m\omega$。
+
+\section*{推论 3}
+\textbf{363.} 由此容易得多地求得值
+$\dfrac{s}{a}
+=-\mathrm{tang.}\,\omega-\dfrac{du}{u\,d\omega}$，
+因为
+$\dfrac{du}{d\omega}
+=-C(mm-1)\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega$，
+将有
+\[
+\frac{s}{a}=-\mathrm{tang.}\,\omega
++\frac{(mm-1)\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega}
+{m\,\mathrm{cos.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega
++\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{sin.}\,\omega},
+\]
+由此
+\[
+\begin{aligned}
+\frac{ds}{a\,d\omega}=\frac{ds}{aa\,dx}
+={}&-\frac{1}{\mathrm{cos.}\,\omega^{2}}\\
+&+\frac{(mm-1)\bigl(mm\,\mathrm{cos.}\,\omega^{2}
+-\mathrm{sin.}\,(m\omega+\alpha)^{2}\bigr)}
+{\bigl(m\,\mathrm{cos.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega
++\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{sin.}\,\omega\bigr)^{2}},
+\end{aligned}
+\]
+我们求得其积分的方程将是
+\[
+\begin{aligned}
+\left(\frac{ddz}{dy^{2}}\right)
+={}&\left(\frac{ddz}{dx^{2}}\right)\\
+&-\frac{2aa(mm-1)
+\bigl(mm\,\mathrm{cos.}\,\omega^{2}
+-\mathrm{sin.}\,(m\omega+\alpha)^{2}\bigr)}
+{\bigl(m\,\mathrm{cos.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega
++\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{sin.}\,\omega\bigr)^{2}}z,
+\end{aligned}
+\]
+它的积分收集为
+\[
+\begin{aligned}
+z={}&\frac{maa\bigl(\mathrm{cos.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega
++m\,\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{sin.}\,\omega\bigr)}
+{m\,\mathrm{cos.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega
++\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{sin.}\,\omega}
+\bigl(\pi\colon(x+y)+\Phi\colon(x-y)\bigr)\\
+&+\frac{(mm-1)a\,\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega}
+{m\,\mathrm{cos.}\,(m\omega+\alpha)
+\mathrm{cos.}\,\omega
++\mathrm{sin.}\,(m\omega+\alpha)
+\mathrm{sin.}\,\omega}
+\bigl(\pi'\colon(x+y)+\Phi'\colon(x-y)\bigr)\\
+&+\bigl(\pi''\colon(x+y)+\Phi''\colon(x-y)\bigr),
+\end{aligned}
+\]
+其中 $\omega=ax+b$。
+
+\section*{附注 1}
+\textbf{364.} 这个方程的积分完全值得记述
+\[
+\frac{ddu}{d\omega^{2}}
++\frac{2du}{d\omega}\mathrm{tang.}\,\omega
++(mm-1)u=0,
+\]
+由此我抓住机会处理这个更一般的方程：
+\[
+\frac{ddu}{d\omega^{2}}
++\frac{2f\,du}{d\omega}\mathrm{tang.}\,\omega+gu=0,
+\]
+我首先注意，置
+$\dfrac{du}{u}=-(2f+1)d\omega\,\mathrm{tang.}\,\omega
++\dfrac{dv}{v}$，
+使 $u=v\,\mathrm{cos.}\,\omega^{2f+1}$，
+它化为这种形式：
+\[
+\frac{ddv}{d\omega^{2}}
+-\frac{2(f+1)dv}{d\omega}\mathrm{tang.}\,\omega
++(g-2f-1)v=0,
+\]
+这样，若前者在情形 $f=n$ 时可积，则在情形
+$f=-n-1$ 时也可积。现在对前一个方程置
+\[
+\begin{aligned}
+u={}&A\,\mathrm{sin.}\,\lambda\omega
++B\,\mathrm{sin.}\,(\lambda+2)\omega
++C\,\mathrm{sin.}\,(\lambda+4)\omega\\
+&+D\,\mathrm{sin.}\,(\lambda+6)\omega\ \text{等},
+\end{aligned}
+\]
+在方程
+$\dfrac{ddu}{d\omega^{2}}\mathrm{cos.}\,\omega
++\dfrac{2f\,du}{d\omega}\mathrm{sin.}\,\omega
++gu\,\mathrm{cos.}\,\omega=0$
+中作了代换后，求得
+\[
+\begin{array}{r@{\quad}r@{\quad}r@{\quad}r}
+-\lambda\lambda A\,\mathrm{sin.}\,(\lambda-1)\omega
+&-(\lambda+2)^{2}B\,\mathrm{sin.}\,(\lambda+1)\omega
+&-(\lambda+4)^{2}C\,\mathrm{sin.}\,(\lambda+3)\omega
+&-(\lambda+6)^{2}D\,\mathrm{sin.}\,(\lambda+5)\omega\\
+-2\lambda Af&-\lambda\lambda A&-(\lambda+2)^{2}B
+&-(\lambda+4)^{2}C\\
++Ag&+2\lambda Af&+2(\lambda+2)Bf&+2(\lambda+4)Cf\\
+&-2(\lambda+2)Bf&-2(\lambda+4)Cf&-2(\lambda+6)Df\\
+&+Ag&+Bg&+Cg\\
+&+Bg&+Cg&+Dg
+\end{array}
+\]
+因此必须有 $g=\lambda\lambda+2\lambda f$，
+而所设系数这样确定：
+\[
+\begin{gathered}
+B=\frac{\lambda fA}{\lambda+f+1};\qquad
+C=\frac{(\lambda+1)(f-1)B}{2(\lambda+f+2)};\\
+D=\frac{(\lambda+2)(f-2)C}{3(\lambda+f+3)}
+\ \text{等}.
+\end{gathered}
+\]
+因此我们置 $g=mm-ff$，使 $\lambda=m-f$，
+我们的方程是
+\[
+\begin{aligned}
+\frac{ddu}{d\omega^{2}}
++\frac{2f\,du}{d\omega}\mathrm{tang.}\,\omega
++(mm-ff)u&=0\quad\text{与}\\
+\frac{ddv}{d\omega^{2}}
+-\frac{2(f+1)dv}{d\omega}\mathrm{tang.}\,\omega
++\bigl(mm-(f+1)^{2}\bigr)v&=0,
+\end{aligned}
+\]
+其中 $u=v\,\mathrm{cos.}\,\omega^{2f+1}$，
+即 $v=\dfrac{u}{\mathrm{cos.}\,\omega^{2f+1}}$。
+因为现在只要 $f$ 为整数，我们的级数便中断，
+我们遍历较简单的情形。
+
+I. 设 $f=0$，将有 $\lambda=m$ 且 $B=0$、$C=0$ 等，
+因此 $u=A\,\mathrm{sin.}\,m\omega$ 且
+$v=\dfrac{A\,\mathrm{sin.}\,m\omega}
+{\mathrm{cos.}\,\omega}$。
+
+II. 设 $f=1$，将有 $\lambda=m-1$ 且
+$B=\dfrac{(m-1)A}{m+1}$、$C=0$ 等。因此
+\[
+\frac{u}{a}=(m+1)\mathrm{sin.}\,(m-1)\omega
++(m-1)\mathrm{sin.}\,(m+1)\omega
+\quad\text{且}\quad
+v=\frac{u}{\mathrm{cos.}\,\omega^{3}},
+\]
+即 $\dfrac{u}{2a}
+=m\,\mathrm{sin.}\,m\omega\,\mathrm{cos.}\,\omega
+-\mathrm{cos.}\,m\omega\,\mathrm{sin.}\,\omega$。
+
+III. 设 $f=2$，将有 $\lambda=m-2$，且
+$B=\dfrac{2(m-2)A}{m+1}$；
+$C=\dfrac{(m-1)B}{2(m+2)}
+=\dfrac{(m-1)(m-2)A}{(m+1)(m+2)}$；$D=0$ 等。
+由此
+\[
+\begin{aligned}
+\frac{u}{a}={}&(m+1)(m+2)\mathrm{sin.}\,(m-2)\omega
++2(m-2)(m+2)\mathrm{sin.}\,m\omega\\
+&+(m-1)(m-2)\mathrm{sin.}\,(m+2)\omega,
+\end{aligned}
+\]
+由此 $v=\dfrac{u}{\mathrm{cos.}\,\omega^{5}}$，即
+\[
+\begin{aligned}
+\frac{u}{2a}={}&(mm+2)\mathrm{sin.}\,m\omega\,
+\mathrm{cos.}\,2\omega
++2(mm-4)\mathrm{sin.}\,m\omega\\
+&-3m\,\mathrm{cos.}\,m\omega\,
+\mathrm{sin.}\,2\omega.
+\end{aligned}
+\]
+
+IV. 设 $f=3$，将有 $\lambda=m-3$ 且
+$B=\dfrac{3(m-3)A}{m+1}$；
+$C=\dfrac{2(m-2)B}{2(m+2)}$ 且
+$D=\dfrac{(m-1)C}{3(m+3)}$；$E=0$ 等。因此
+\[
+\begin{aligned}
+\frac{u}{a}={}&(m+1)(m+2)(m+3)
+\mathrm{sin.}\,(m-3)\omega
++3(m+2)(mm-9)\mathrm{sin.}\,(m-1)\omega\\
+&+(m-1)(m-2)(m-3)\mathrm{sin.}\,(m+3)\omega
++3(m-2)(mm-9)\mathrm{sin.}\,(m+1)\omega,
+\end{aligned}
+\]
+其中 $v=\dfrac{u}{\mathrm{cos.}\,\omega^{7}}$。
+
+V. 设 $f=4$，将有 $\lambda=m-4$，求得
+\[
+\begin{aligned}
+\frac{u}{a}={}&(m+1)(m+2)(m+3)(m+4)
+\mathrm{sin.}\,(m-4)\omega\\
+&+4(m+3)(m+2)(mm-16)\mathrm{sin.}\,(m-2)\omega\\
+&+(m-1)(m-2)(m-3)(m-4)
+\mathrm{sin.}\,(m+4)\omega\\
+&+4(m-2)(m-3)(mm-16)\mathrm{sin.}\,(m+2)\omega\\
+&+6(mm-9)(mm-16)\mathrm{sin.}\,m\omega,
+\end{aligned}
+\]
+其中 $v=\dfrac{u}{\mathrm{cos.}\,\omega^{9}}$，
+由此级数的规律本身是明显的。而应注意，
+若我们曾置
+$u=A\,\mathrm{cos.}\,\lambda\omega
++B\,\mathrm{cos.}\,(\lambda+2)\omega
++C\,\mathrm{cos.}\,(\lambda+4)\omega$ 等，
+同样的系数确定将会产生，由此这两个值结合起来
+将展现完全积分；这也从所求得的形式收集得到，
+只要以 $m\omega+\alpha$ 更一般地代替角 $m\omega$。
+
+\section*{附注 2}
+\textbf{365.} 而同一个方程
+$\dfrac{ddu}{d\omega^{2}}
++\dfrac{2f\,du}{d\omega}\mathrm{tang.}\,\omega
++gu=0$
+还能以许多其他方式处理，它的积分能借级数表出，
+由此得到其他可积性情形。为此首先注意，
+置 $u=\mathrm{sin.}\,\omega^{\lambda}$，将有
+$\dfrac{du}{d\omega}
+=\lambda\,\mathrm{sin.}\,\omega^{\lambda-1}
+\mathrm{cos.}\,\omega$，由此
+$\dfrac{du}{d\omega}\mathrm{tang.}\,\omega
+=\lambda\,\mathrm{sin.}\,\omega^{\lambda}$ 且
+\[
+\begin{aligned}
+\frac{ddu}{d\omega^{2}}
+&=\lambda(\lambda-1)
+\mathrm{sin.}\,\omega^{\lambda-2}
+\mathrm{cos.}\,\omega^{2}
+-\lambda\,\mathrm{sin.}\,\omega^{\lambda}\\
+&=\lambda(\lambda-1)
+\mathrm{sin.}\,\omega^{\lambda-2}
+-\lambda\lambda\,\mathrm{sin.}\,\omega^{\lambda}.
+\end{aligned}
+\]
+由此若我们置
+$u=A\,\mathrm{sin.}\,\omega^{\lambda}
++B\,\mathrm{sin.}\,\omega^{\lambda+2}
++C\,\mathrm{sin.}\,\omega^{\lambda+4}
++D\,\mathrm{sin.}\,\omega^{\lambda+6}$ 等，
+作了代换后得到
+\[
+\begin{array}{r@{\quad}r@{\quad}r}
+0=\lambda(\lambda-1)A\,
+\mathrm{sin.}\,\omega^{\lambda-2}
+&+(\lambda+2)(\lambda+1)B\,
+\mathrm{sin.}\,\omega^{\lambda}
+&+(\lambda+4)(\lambda+3)C\,
+\mathrm{sin.}\,\omega^{\lambda+2}\ \text{等}\\
+-\lambda\lambda A&-(\lambda+2)^{2}B&\\
++2\lambda fA&+2(\lambda+2)fB&\\
++gA&+gB&
+\end{array}
+\]
+由此必须取或 $\lambda=0$ 或 $\lambda=1$，
+而这时将有
+\[
+\begin{gathered}
+B=\frac{\lambda\lambda-2\lambda f-g}
+{(\lambda+2)(\lambda+1)}A;\\
+C=\frac{(\lambda+2)^{2}-2(\lambda+2)f-g}
+{(\lambda+4)(\lambda+3)}B\ \text{等},
+\end{gathered}
+\]
+由此应展开两种情形：
+\[
+\begin{array}{l|l}
+\qquad\lambda=0&\qquad\lambda=1\\[2pt]
+B=-\dfrac{g}{1\cdot2}A&
+B=\dfrac{1-2f-g}{2\cdot3}A\\[6pt]
+C=\dfrac{4-4f-g}{3\cdot4}B&
+C=\dfrac{9-6f-g}{4\cdot5}B\\[6pt]
+D=\dfrac{16-12f-g}{5\cdot6}C&
+D=\dfrac{25-10f-g}{6\cdot7}C\\[6pt]
+E=\dfrac{36-24f-g}{7\cdot8}D&
+E=\dfrac{49-14f-g}{8\cdot9}D\\
+\qquad\text{等}&\qquad\text{等}
+\end{array}
+\]
+因此只要 $g=ii-2if$，积分便成功，其中 $i$ 表示
+正整数。因此，置 $u=v\,\mathrm{cos.}\,\omega^{2f+1}$
+后变换成的方程是
+\[
+\frac{ddv}{d\omega^{2}}
+-\frac{2(f+1)dv}{d\omega}\mathrm{tang.}\,\omega
++(g-2f-1)v=0,
+\]
+因此它和前者只要
+$g=(i+1)^{2}+2(i+1)f$ 便可积；
+这两种情形可以这样合并为一，使只要
+$g=ii\pm2if$，积分便成功。
+
+\section*{附注 3}
+\textbf{366.} 仍停留在同一个方程上，
+置 $u=\mathrm{cos.}\,\omega^{\lambda}$ 后有
+$\dfrac{du}{d\omega}
+=-\lambda\,\mathrm{cos.}\,\omega^{\lambda-1}
+\mathrm{sin.}\,\omega$，
+因此
+$\dfrac{du}{d\omega}\mathrm{tang.}\,\omega
+=-\lambda\,\mathrm{cos.}\,\omega^{\lambda-2}
++\lambda\,\mathrm{cos.}\,\omega^{\lambda}$ 且
+$\dfrac{ddu}{d\omega^{2}}
+=\lambda(\lambda-1)
+\mathrm{cos.}\,\omega^{\lambda-2}
+-\lambda\lambda\,\mathrm{cos.}\,\omega^{\lambda}$；
+我置
+$u=A\,\mathrm{cos.}\,\omega^{\lambda}
++B\,\mathrm{cos.}\,\omega^{\lambda+2}
++C\,\mathrm{cos.}\,\omega^{\lambda+4}
++D\,\mathrm{cos.}\,\omega^{\lambda+6}$ 等，
+作了代换后将产生
+\[
+\begin{array}{r@{\quad}r@{\quad}r}
+0=\lambda(\lambda-1)A\,
+\mathrm{cos.}\,\omega^{\lambda-2}
+&+(\lambda+2)(\lambda+1)B\,
+\mathrm{cos.}\,\omega^{\lambda}
+&+(\lambda+4)(\lambda+3)C\,
+\mathrm{cos.}\,\omega^{\lambda+2}\ \text{等}\\
+-2\lambda fA&-\lambda\lambda A&-(\lambda+2)^{2}B\\
+&-2(\lambda+2)fB&-2(\lambda+4)fC\\
++2\lambda fA&+2(\lambda+2)fB&\\
++gA&+gB&
+\end{array}
+\]
+因此必须或 $\lambda=0$ 或 $\lambda=2f+1$，
+而这时
+\[
+\begin{gathered}
+B=\frac{\lambda\lambda-2\lambda f-g}
+{(\lambda+2)(\lambda+1-2f)}A;\\
+C=\frac{(\lambda+2)^{2}-2(\lambda+2)f-g}
+{(\lambda+4)(\lambda+3-2f)}B\ \text{等},
+\end{gathered}
+\]
+两种情形如下：
+\[
+\begin{array}{l|l}
+\qquad\lambda=0&\qquad\lambda=2f+1\\[2pt]
+B=-\dfrac{g}{2(1-2f)}A&
+B=\dfrac{1+2f-g}{2(2f+3)}A\\[6pt]
+C=\dfrac{4-4f-g}{4(3-2f)}B&
+C=\dfrac{9+6f-g}{4(2f+5)}B\\[6pt]
+D=\dfrac{16-12f-g}{6(5-2f)}C&
+D=\dfrac{25+10f-g}{6(2f+7)}C\\
+\qquad\text{等}&\qquad\text{等}
+\end{array}
+\]
+由前者，若 $g=4ii-4if$，积分成功；
+由后者，若 $g=(2i+1)^{2}+2(2i+1)f$，积分成功；
+这些情形与由变换式产生的情形结合起来，
+回到上一节所求得的情形。因此迄今求得的全部
+可积性情形归结为：置 $g=mm-ff$ 后，或 $f=\pm i$
+或 $m=i+f$，即或 $f=\pm i$ 或 $f=-i+m$。
+此外，后面的情形也由第一次求解（§364）得出，
+在那里只要 $\lambda=-i$，级数也中断，
+因此 $g=mm-ff=ii-2if$，故 $i-f=\pm m$，
+并借变换式之助 $f=\pm i+m$。
+反之，最初求得的情形在后面的求解中不出现。
+
+\section*{问题 59}
+\textbf{367.} 已知这个方程的积分
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=F\left(\frac{ddv}{dx^{2}}\right)
++G\left(\frac{dv}{dx}\right)+Hv,
+\]
+求这种形式的方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=P\left(\frac{ddz}{dx^{2}}\right)
++Q\left(\frac{dz}{dx}\right)+Rz,
+\]
+对它有
+$z=\left(\dfrac{ddv}{dx^{2}}\right)
++r\left(\dfrac{dv}{dx}\right)+sv$，
+其中 $F$、$G$、$H$；$P$、$Q$、$R$；以及 $r$、$s$
+都只是 $x$ 的函数。
+
+\emph{解。} 因为
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{d^{4}v}{dx^{2}dy^{2}}\right)
++r\left(\frac{d^{3}v}{dx\,dy^{2}}\right)
++s\left(\frac{ddv}{dy^{2}}\right),
+\]
+因
+$\left(\dfrac{ddv}{dy^{2}}\right)
+=F\left(\dfrac{ddv}{dx^{2}}\right)
++G\left(\dfrac{dv}{dx}\right)+Hv$，
+将有
+\[
+\begin{aligned}
+\left(\frac{d^{3}v}{dx\,dy^{2}}\right)
+={}&F\left(\frac{d^{3}v}{dx^{3}}\right)
++\left(\frac{dF}{dx}+G\right)
+\left(\frac{ddv}{dx^{2}}\right)\\
+&+\left(\frac{dG}{dx}+H\right)
+\left(\frac{dv}{dx}\right)+\frac{dH}{dx}v,\\
+\left(\frac{d^{4}v}{dx^{2}dy^{2}}\right)
+={}&F\left(\frac{d^{4}v}{dx^{4}}\right)
++\left(\frac{2dF}{dx}+G\right)
+\left(\frac{d^{3}v}{dx^{3}}\right)\\
+&+\left(\frac{ddF}{dx^{2}}+\frac{2dG}{dx}+H\right)
+\left(\frac{ddv}{dx^{2}}\right)\\
+&+\left(\frac{ddG}{dx^{2}}+\frac{2dH}{dx}\right)
+\left(\frac{dv}{dx}\right)+\frac{ddH}{dx^{2}}v.
+\end{aligned}
+\]
+其次，因
+$z=\left(\dfrac{ddv}{dx^{2}}\right)
++r\left(\dfrac{dv}{dx}\right)+sv$，
+有
+\[
+\begin{aligned}
+\left(\frac{dz}{dx}\right)
+={}&\left(\frac{d^{3}v}{dx^{3}}\right)
++r\left(\frac{ddv}{dx^{2}}\right)
++\left(\frac{dr}{dx}+s\right)
+\left(\frac{dv}{dx}\right)+\frac{ds}{dx}v,\\
+\left(\frac{ddz}{dx^{2}}\right)
+={}&\left(\frac{d^{4}v}{dx^{4}}\right)
++r\left(\frac{d^{3}v}{dx^{3}}\right)
++\left(\frac{2dr}{dx}+s\right)
+\left(\frac{ddv}{dx^{2}}\right)\\
+&+\left(\frac{ddr}{dx^{2}}+\frac{2ds}{dx}\right)
+\left(\frac{dv}{dx}\right)+\frac{dds}{dx^{2}}v.
+\end{aligned}
+\]
+现在代入这些之后，必须使被
+$\left(\dfrac{d^{4}v}{dx^{4}}\right)$、
+$\left(\dfrac{d^{3}v}{dx^{3}}\right)$、
+$\left(\dfrac{ddv}{dx^{2}}\right)$、
+$\left(\dfrac{dv}{dx}\right)$ 与 $v$
+所影响的各项分别消失，由此产生下面的方程：
+\[
+\begin{array}{r|l}
+\text{由 }\left(\dfrac{d^{4}v}{dx^{4}}\right)&
+\text{I.}\quad F=P,\\[4pt]
+\left(\dfrac{d^{3}v}{dx^{3}}\right)&
+\text{II.}\quad G+\dfrac{2dF}{dx}+Fr=Pr+Q,\\[6pt]
+\left(\dfrac{ddv}{dx^{2}}\right)&
+\text{III.}\quad H+\dfrac{2dG}{dx}
++\dfrac{ddF}{dx^{2}}+Gr+\dfrac{r\,dF}{dx}+Fs
+=P\left(s+\dfrac{2dr}{dx}\right)+Qr+R,\\[6pt]
+\left(\dfrac{dv}{dx}\right)&
+\text{IV.}\quad \dfrac{2dH}{dx}
++\dfrac{ddG}{dx^{2}}+Hr+\dfrac{r\,dG}{dx}+Gs
+=P\left(\dfrac{2ds}{dx}+\dfrac{ddr}{dx^{2}}\right)
++Q\left(s+\dfrac{dr}{dx}\right)+Rr,\\[6pt]
+v&
+\text{V.}\quad \dfrac{ddH}{dx^{2}}
++\dfrac{r\,dH}{dx}+Hs
+=P\dfrac{dds}{dx^{2}}+Q\dfrac{ds}{dx}+Rs.
+\end{array}
+\]
+由第一个有 $P=F$，由第二个
+$Q=G+\dfrac{2dF}{dx}$，由第三个
+$R=H+\dfrac{2dG}{dx}+\dfrac{ddF}{dx^{2}}
+-\dfrac{r\,dF+2F\,dr}{dx}$；
+把这些值代入最后两个方程，给出
+\[
+\begin{aligned}
+&\frac{2dH}{dx}+\frac{ddG}{dx^{2}}
+-\frac{r\,dG+G\,dr}{dx}
+-\frac{r\,ddF}{dx^{2}}-\frac{2dF\,dr}{dx^{2}}
+-\frac{2s\,dF+2F\,ds}{dx}\\
+&\qquad+\frac{rr\,dF+2Fr\,dr}{dx}
+-\frac{F\,ddr}{dx^{2}}=0\quad\text{与}\\
+&\frac{ddH}{dx^{2}}+\frac{r\,dH}{dx}
+-\frac{s\,ddF+2dF\,ds+F\,dds}{dx^{2}}
+-\frac{2s\,dG+G\,ds}{dx}
++\frac{s(r\,dF+2F\,dr)}{dx}=0,
+\end{aligned}
+\]
+其中前者自行可积分，给出
+\[
+2H+\frac{dG}{dx}-Gr-\frac{r\,dF+F\,dr}{dx}
+-2Fs+Frr=A,
+\]
+其次，把那两个方程这样表示
+\[
+\begin{aligned}
+&-\frac{dd.Fr}{dx^{2}}-\frac{2d.Fs}{dx}
++\frac{d.Frr}{dx}+\frac{ddG}{dx^{2}}
+-\frac{d.Gr}{dx}+\frac{2dH}{dx}=0,\\
+&-\frac{dd.Fs}{dx^{2}}
++\frac{s}{r}\cdot\frac{d.Frr}{dx}
+-\frac{2s\,dG+G\,ds}{dx}
++\frac{r\,dH}{dx}+\frac{ddH}{dx^{2}}=0,
+\end{aligned}
+\]
+或甚至以这种方式
+\[
+\begin{aligned}
+\frac{dd.(G-Fr)}{dx}-d.r(G-Fr)+2d.(H-Fs)&=0,\\
+\frac{dd.(H-Fs)}{dx}+2Fs\,dr+rs\,dF
+-G\,ds-2s\,dG+r\,dH&=0,
+\end{aligned}
+\]
+最后这个方程还可以这样表示
+\[
+\frac{dd.(H-Fs)}{dx}-2s\,d.(G-Fr)
+-ds(G-Fr)+r\,d(H-Fs)=0.
+\]
+若现在前者乘以 $H-Fs$，后者乘以 $-(G-Fr)$，
+其和成为
+\[
+\begin{aligned}
+&\frac{(H-Fs)dd.(G-Fr)-(G-Fr)dd.(H-Fs)}{dx}
+-(G-Fr)(H-Fs)dr\\
+&\qquad+2(H-Fs)d.(H-Fs)
+-r(H-Fs)d.(G-Fr)\\
+&\qquad+2s(G-Fr)d.(G-Fr)+(G-Fr)^{2}ds
+-r(G-Fr)d.(H-Fs)=0,
+\end{aligned}
+\]
+它的积分显然是
+\[
+\begin{aligned}
+&\frac{(H-Fs)d.(G-Fr)-(G-Fr)d.(H-Fs)}{dx}
++(H-Fs)^{2}+(G-Fr)^{2}s\\
+&\qquad-(G-Fr)(H-Fs)r=B.
+\end{aligned}
+\]
+而先前求得的积分是
+\[
+\frac{d.(G-Fr)}{dx}-(G-Fr)r+2(H-Fs)=A,
+\]
+它乘以 $H-Fs$ 并从前式减去，剩下
+\[
+-\frac{(G-Fr)d.(H-Fs)}{dx}
+-(H-Fs)^{2}+(G-Fr)^{2}s=B-A(H-Fs),
+\]
+这样便有两个一阶微分方程，必须由它们定义两个量
+$r$ 与 $s$，知道它们之后，函数 $P$、$Q$ 与 $R$
+也便得知。
+
+\section*{推论 1}
+\textbf{368.} 若 $F=1$、$G=0$ 且 $H=0$，
+所求得的方程将是
+\[
+-\frac{dr}{dx}+rr-2s=a
+\qquad\text{且}\qquad
+\frac{s\,dr-r\,ds}{dx}+ss=b;
+\]
+由此消去 $dx$，有
+\[
+\frac{r\,ds-s\,dr}{dr}=\frac{b-ss}{a+2s-rr},
+\qquad\text{即}\qquad
+\frac{r\,ds}{dr}
+=\frac{b+as+ss-rrs}{a+2s-rr},
+\]
+它的求解在一般情形下看来几乎不能着手。
+而取常数 $a=0$ 与 $b=0$，方程
+$\dfrac{r\,ds}{dr}=\dfrac{ss-rrs}{2s-rr}$
+置 $s=rrt$ 后化为
+\[
+\frac{r\,dt+2t\,dr}{dr}=\frac{tt-t}{2t-1},
+\qquad\text{即}\qquad
+\frac{r\,dt}{dr}=-\frac{3tt-t}{2t-1},
+\]
+由此
+\[
+\frac{dr}{r}=\frac{dt(1-2t)}{t(3t-1)}
+=-\frac{dt}{t}+\frac{dt}{3t-1},
+\qquad\text{且}\qquad
+r=\frac{a\sqrt[3]{3t-1}}{t},
+\]
+由此 $s=\dfrac{aa\sqrt[3]{(3t-1)^{2}}}{t}$。
+
+\section*{推论 2}
+\textbf{369.} 对同一个特殊情形，我们置
+$3t-1=u^{3}$，使
+$r=\dfrac{3au}{1+u^{3}}$ 且
+$s=\dfrac{3aauu}{1+u^{3}}$。
+现在因 $a=0$，有
+\[
+dx=\frac{dr}{rr-2s}
+=\frac{dr}{rr(1-2t)}
+=\frac{3dr}{rr(1-2u^{3})},
+\]
+而
+$\dfrac{dr}{rr}
+=\dfrac{du}{3auu}-\dfrac{3u\,du}{3a}
+=\dfrac{du(1-2u^{3})}{3auu}$，
+这样 $dx=\dfrac{du}{auu}$，由此
+$\dfrac{1}{u}=\beta-\alpha x$ 且
+$u=\dfrac{1}{\beta-\alpha x}$；
+其中固然可以不失一般性地取 $\beta=0$ 且
+$u=-\dfrac{1}{\alpha x}$，由此
+$r=-\dfrac{3xx}{x^{3}+c^{3}}$，
+其中作 $a=-\dfrac{1}{c}$，且
+$s=\dfrac{3x}{x^{3}+c^{3}}$。
+因此最后收集得
+$P=1$、$Q=0$ 且
+$R=-\dfrac{2dr}{dx}
+=\dfrac{6x(2c^{3}-x^{3})}{(c^{3}+x^{3})^{2}}$。
+
+\section*{推论 3}
+\textbf{370.} 因此，设所提出的是方程
+$\left(\dfrac{ddv}{dy^{2}}\right)
+=\left(\dfrac{ddv}{dx^{2}}\right)$，
+它的积分是
+$v=\Gamma\colon(x+y)+\Delta\colon(x-y)$，
+这个方程的积分将能给出：
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
++\frac{6x(2c^{3}-x^{3})}{(c^{3}+x^{3})^{2}}z,
+\]
+因为
+$z=\left(\dfrac{ddv}{dx^{2}}\right)
+-\dfrac{3xx}{c^{3}+x^{3}}\left(\dfrac{dv}{dx}\right)
++\dfrac{3x}{c^{3}+x^{3}}v$。
+
+\section*{附注 1}
+\textbf{371.} 这些对情形 $F=1$、$G=0$ 且 $H=0$
+可以容易得多也一般得多地计算，
+对量 $a$ 的任一值，只要 $b=0$，
+因为这时另一个方程立刻给出
+$dx=\dfrac{r\,ds+s\,dr}{ss}$，由此
+$x=-\dfrac{r}{s}$ 且 $s=-\dfrac{r}{x}$，
+由此第一个方程取这种形式
+$\dfrac{dr}{dx}-rr-\dfrac{2r}{x}+a=0$。
+我们置 $r=\dfrac{1}{t}$，将有
+$dt+\dfrac{2t\,dx}{x}+dx-a tt\,dx=0$，
+$t=\surd a+\dfrac{1}{x}$ 特地满足它。
+因此置 $t=\surd a+\dfrac{1}{x}+\dfrac{1}{u}$，
+产生 $du+dx+2u\,dx\surd a=0$，
+它乘以 $e^{2x\surd a}$ 并积分后给出
+$e^{2x\surd a}u+\dfrac{1}{2\surd a}e^{2x\surd a}
+=\dfrac{n}{2\surd a}$，
+因此
+$\dfrac{1}{u}
+=\dfrac{2e^{2x\surd a}\surd a}{n-e^{2x\surd a}}
+=\dfrac{2\surd a}{ne^{-2x\surd a}-1}$ 且
+\[
+t=\frac{1}{x}
++\frac{ne^{-2x\surd a}+1}{ne^{-2x\surd a}-1}\surd a
+=\frac{1}{x}+\frac{n+e^{2x\surd a}}{n-e^{2x\surd a}}\surd a
+\]
+且
+$r=\dfrac{ax(n-e^{2x\surd a})}
+{n(x\surd a+1)+e^{2x\surd a}(x\surd a-1)}$，
+因此
+$s=\dfrac{-a(n-e^{2x\surd a})}
+{n(x\surd a+1)+e^{2x\surd a}(x\surd a-1)}$，
+而最后 $P=1$、$Q=0$ 且
+$R=-\dfrac{2dr}{dx}=-2rr-\dfrac{4r}{x}+2a$，即
+\[
+\begin{aligned}
+R&=\frac{-2a\bigl(nn-4naxxe^{2x\surd a}
+-2ne^{2x\surd a}+e^{4x\surd a}\bigr)}
+{\bigl(n(x\surd a+1)
++e^{2x\surd a}(x\surd a-1)\bigr)^{2}}\\
+&=\frac{-2a(n-e^{2x\surd a})^{2}
++8naaxxe^{2x\surd a}}
+{\bigl(n(x\surd a+1)
++e^{2x\surd a}(x\surd a-1)\bigr)^{2}}.
+\end{aligned}
+\]
+若现在取 $a$ 为消失的量且
+$n=1+\dfrac{2}{3}c^{3}a\surd a$，
+先前求得的公式便产生。而若 $a$ 为负量，
+比如 $a=-mm$，并取
+$n=\dfrac{\alpha\surd{-1}+\beta}
+{\alpha\surd{-1}-\beta}$，
+求得
+\[
+\begin{aligned}
+r&=\frac{-mmx\bigl(\beta\,\mathrm{cos.}\,mx
++\alpha\,\mathrm{sin.}\,mx\bigr)}
+{\beta\,\mathrm{cos.}\,mx+\alpha\,\mathrm{sin.}\,mx
+-mx\bigl(\alpha\,\mathrm{cos.}\,mx
+-\beta\,\mathrm{sin.}\,mx\bigr)}\\
+&=\frac{-mmx\,\mathrm{cos.}\,(mx+\gamma)}
+{\mathrm{cos.}\,(mx+\gamma)
+-mx\,\mathrm{sin.}\,(mx+\gamma)}
+\end{aligned}
+\]
+且
+$s=\dfrac{mm\,\mathrm{cos.}\,(mx+\gamma)}
+{\mathrm{cos.}\,(mx+\gamma)
+-mx\,\mathrm{sin.}\,(mx+\gamma)}$，
+由此
+$R=\dfrac{2mm\bigl(\mathrm{cos.}\,(mx+\gamma)^{2}
++mmxx\bigr)}
+{\bigl(\mathrm{cos.}\,(mx+\gamma)
+-mx\,\mathrm{sin.}\,(mx+\gamma)\bigr)^{2}}$。
+量 $R$ 化归为这一形式
+\[
+R=\frac{8naaxx-2a(ne^{-x\surd a}-e^{x\surd a})^{2}}
+{\bigl(n(1+x\surd a)e^{-x\surd a}
+-(1-x\surd a)e^{x\surd a}\bigr)^{2}},
+\]
+这一形式在取 $a$ 很小时化为
+\[
+R=\frac{8naaxx-2a\bigl(n-1-(n+1)x\surd a
++\frac{n-1}{2}axx-\frac{n+1}{6}ax^{3}\surd a
++\text{等}\bigr)^{2}}
+{\bigl(n-1-\frac{1}{2}(n-1)axx
++\frac{1}{3}(n+1)ax^{3}\surd a\bigr)^{2}}.
+\]
+置 $n=1+\beta a\surd a$，使
+$n-1=\beta a\surd a$ 且 $n+1=2+\beta a\surd a$，
+将有
+\[
+R=\frac{8naaxx-2a\bigl(\beta a\surd a-2x\surd a
+-\beta aax+\frac{\beta aaxx\surd a}{2}
+-\frac{1}{3}ax^{3}\surd a\bigr)^{2}}
+{\bigl(\beta a\surd a
+-\frac{1}{2}\beta aaxx\surd a
++\frac{2}{3}ax^{3}\surd a\bigr)^{2}},
+\]
+其中分子成为
+\[
+\begin{aligned}
+&8aaxx+8\beta a^{3}xx\surd a
+-2a\bigl(\beta\beta a^{3}-4\beta aax
+-2\beta\beta a^{4}x\surd a\bigr)\\
+&\qquad+4aaxx+\frac{4}{3}aax^{4},
+\end{aligned}
+\]
+其中被 $aa$ 影响的项互相消去，只保留被 $a^{3}$
+影响的项，在分母中也作同样观察，将有
+\[
+R=\frac{8\beta a^{3}x-\frac{8}{3}a^{3}x^{4}}
+{a^{3}\bigl(\beta+\frac{2}{3}x^{3}\bigr)^{2}}
+=\frac{8x\bigl(\beta-\frac{1}{3}x^{3}\bigr)}
+{\bigl(\beta+\frac{2}{3}x^{3}\bigr)^{2}},
+\]
+它现在容易化归为形式
+$R=\dfrac{6x(2c^{3}-x^{3})}{(c^{3}+x^{3})^{2}}$，
+只要取 $3\beta=2c^{3}$，使 $\beta=\dfrac{2}{3}c^{3}$。
+因此这种情形在取 $a$ 为消失的量且
+$n=1+\dfrac{2}{3}c^{3}a\surd a$ 时产生。
+
+\section*{附注 2}
+\textbf{372.} 因为所求得的求解的展开极其困难，
+而且看不到任何道路，能由所抽出的两个方程定义
+两个未知量 $r$ 与 $s$，所以注意到同一问题借重复
+本章第一个问题中的变换也能求解，也就是按次序
+使用它们、把这两个求解互相比较，对科学的增进
+将大有帮助。因此，设所提出的是方程
+\[
+\left(\frac{ddv}{dy^{2}}\right)
+=F\left(\frac{ddv}{dx^{2}}\right)
++G\left(\frac{dv}{dx}\right)+Hv,
+\]
+我们首先置 $u=\left(\dfrac{dv}{dx}\right)+pv$，
+$p$ 由这个方程确定：
+\[
+F\,dp+Gp\,dx-Fpp\,dx+(C-H)dx=0,
+\]
+这时将产生这个方程
+\[
+\begin{aligned}
+\left(\frac{ddu}{dy^{2}}\right)
+={}&F\left(\frac{ddu}{dx^{2}}\right)
++\left(G+\frac{dF}{dx}\right)\left(\frac{du}{dx}\right)\\
+&+\left(H+\frac{dG}{dx}
+-\frac{2F\,dp+p\,dF}{dx}\right)u.
+\end{aligned}
+\]
+现在为进一步变换这个方程，我们以类似方式置
+$z=\left(\dfrac{du}{dx}\right)+qu$，
+这样也有
+$z=\left(\dfrac{ddv}{dx^{2}}\right)
++(p+q)\left(\dfrac{dv}{dx}\right)
++\left(\dfrac{dp}{dx}+pq\right)v$，
+量 $q$ 由这个方程定义
+\[
+\begin{aligned}
+&F\,dq+\left(G+\frac{dF}{dx}\right)q\,dx-Fqq\,dx\\
+&\qquad+\left(D-H-\frac{dG}{dx}
++\frac{2F\,dp+p\,dF}{dx}\right)dx=0,
+\end{aligned}
+\]
+将产生这个方程：
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=P\left(\dfrac{ddz}{dx^{2}}\right)
++Q\left(\dfrac{dz}{dx}\right)+Rz$，
+其中量 $P$、$Q$、$R$ 如下：
+$P=F$；$Q=G+\dfrac{2dF}{dx}$ 且
+\[
+R=H+\frac{2dG}{dx}
+-\frac{2F\,dp+p\,dF}{dx}
++\frac{ddF}{dx^{2}}-\frac{2F\,dq+q\,dF}{dx}.
+\]
+把这个求解与最后的问题所提供的求解比较，
+在那里我们立刻置了
+$z=\left(\dfrac{ddv}{dx^{2}}\right)
++r\left(\dfrac{dv}{dx}\right)+sv$，
+固然将有 $r=p+q$ 且 $s=\dfrac{dp}{dx}+pq$，
+由此 $P$、$Q$ 与 $R$ 的值固然立刻明显地产生相同。
+然而，若以 $p$ 与 $q$ 表示的这些值代入 $r$ 与 $s$，
+则那两个方程
+\[
+\begin{aligned}
+&\frac{d.(G-Fr)}{dx}-(G-Fr)r+2(H-Fs)=A\quad\text{与}\\
+&\frac{(G-Fr)d.(H-Fs)}{dx}+(H-Fs)^{2}
+-(G-Fr)^{2}s-A(H-Fs)=B
+\end{aligned}
+\]
+化归为我们先前求得的方程，就远不那么明显了：
+\[
+\begin{aligned}
+&\frac{F\,dp}{dx}+Gp-Fpp-H+C=0\quad\text{与}\\
+&\frac{F\,dq}{dx}
++\left(G+\frac{dF}{dx}\right)q-Fqq-H-\frac{dG}{dx}
++\frac{2F\,dp+p\,dF}{dx}+D=0,
+\end{aligned}
+\]
+这样这些常数 $C$ 与 $D$ 对 $A$ 与 $B$ 保持确定的关系。
+同时明显的是，后面的方程简单得多，
+因为前者只包含两个变量 $p$ 与 $x$，
+由此 $p$ 必须由 $x$ 确定，
+$F$、$G$ 与 $H$ 是 $x$ 的已知函数；
+求得它之后，量 $q$ 必须以类似方式由另一个方程抽出。
+而在上面两个方程中，两个变量 $r$ 与 $s$ 互相混合，
+以致没有方法只达到一个变量。因此，既然确定的是，
+极难求解的前者借所给出的代换能化归为容易得多的后者，
+毫无疑问，实现这种化归的方法看来将给分析学
+带来不可轻视的帮助。
+
+\section*{附注 3}
+\textbf{373.} 因为这两个求解的一致如此隐蔽，
+更仔细地考察一个特殊情形将是有益的。
+因此设 $F=1$、$G=0$ 且 $H=0$，
+$r$ 与 $s$ 之间的两个先前的方程取这种形式：
+\[
+\text{I.}\quad -\frac{dr}{dx}+rr-2s=A
+\qquad\text{且}\qquad
+\text{II.}\quad \frac{r\,ds}{dx}+ss-rrs+As=B,
+\]
+后面的方程则取这种形式：
+\[
+\text{III.}\quad \frac{dp}{dx}-pp+C=0
+\qquad\text{且}\qquad
+\text{IV.}\quad \frac{dq}{dx}-qq+\frac{2dp}{dx}+D=0,
+\]
+它们与前者确定地这样相连，使
+$r=p+q$ 且 $s=\dfrac{dp}{dx}+pq$。
+为至少从后面认识一致，设 $C=-mm$，
+第三个方程给出
+$x=\dfrac{1}{m}\mathrm{Ang.\ tang.}\,\dfrac{p}{m}$
+且 $p=m\,\mathrm{tang.}\,mx$。
+由此，因 $\dfrac{dp}{dx}=mm+pp$，将有
+$s=mm+pp+pq=mm+pr=m(m+r\,\mathrm{tang.}\,mx)$，
+把这个值代入 I，给出
+$-\dfrac{dr}{dx}+rr-2mr\,\mathrm{tang.}\,mx-2mm=A$，
+即
+$\dfrac{dr}{dx}
+=rr-2mr\,\mathrm{tang.}\,mx-2mm-A$；
+第二个方程则因
+$\dfrac{ds}{dx}
+=m\dfrac{dr}{dx}\mathrm{tang.}\,mx
++\dfrac{mmr}{\mathrm{cos.}\,mx^{2}}$
+化为
+\[
+\begin{aligned}
+&mr\frac{dr}{dx}\mathrm{tang.}\,mx
+=mr^{2}\mathrm{tang.}\,mx
+-2mmr\,\mathrm{tang.}\,mx^{2}\\
+&\qquad-m(A+2mm)\mathrm{tang.}\,mx
+-m^{3}-Amm+B,
+\end{aligned}
+\]
+由这些消去 $dr$，有 $B=Amm+m^{4}$。
+而对第四个方程，因 $q=r-p=r-m\,\mathrm{tang.}\,mx$，
+产生
+$\dfrac{dr}{dx}
+=rr-2mr\,\mathrm{tang.}\,mx-mm-D$，
+这样 $D=mm+A$。
+因此我们的方程的一致在于常数的这种关系：
+因 $mm=-C$，有 $D=A-C$ 且 $B=-C(A-C)=-CD$。
+而在一般情形下，同样的关系也成立，
+因为若把 III 与 IV 合并为一个和，
+因 $C+D=A$ 且 $p+q=r$，将有
+\[
+\frac{F\,dp}{dx}+Gp+\frac{r\,dF}{dx}
+-Fpp-Fqq-2H-\frac{dG}{dx}
++\frac{2F\,ds}{dx}+A=0,
+\]
+而因 $\dfrac{ds}{dx}=s-pq$，有
+\[
+\frac{F\,dr+r\,dF-dG}{dx}
++Gr-Frr-2H+2Fs+A=0,
+\]
+即
+$\dfrac{d.(G-Fr)}{dx}-(G-Fr)r+2(H-Fs)=A$，
+这正是第一个方程。此外，方程 III 因
+$\dfrac{dp}{dx}=s-pq$ 给出
+$Fs-Fpq+Gp-H+C=0$，
+即 $C=H-Fs-p(G-Fr)$；
+第四个方程则化归为这种形式：
+\[
+\frac{F\,dq}{dx}+Gq+\frac{q\,dF}{dx}
+-Fqq-H-\frac{dG}{dx}+Fs-Fpq
++\frac{2F\,dp}{dx}+D=0,
+\]
+即
+$\dfrac{d.(Fr-G)}{dx}+q(G-Fr)-H+Fs+D=0$，
+由此
+$D=\dfrac{d.(G-Fr)}{dx}-q(G-Fr)+H-Fs$，
+由这些得出
+\[
+\begin{aligned}
+CD={}&\frac{(H-Fs)d.(G-Fr)}{dx}
+-q(G-Fr)(H-Fs)+(H-Fs)^{2}\\
+&-\frac{p(G-Fr)d.(G-Fr)}{dx}
++pq(G-Fr)^{2}-p(G-Fr)(H-Fs).
+\end{aligned}
+\]
+而由第二个方程我们有
+\[
+\begin{aligned}
+B={}&\frac{(G-Fr)d.(H-Fs)}{dx}
+-\frac{(H-Fs)d.(G-Fr)}{dx}-(H-Fs)^{2}\\
+&+(G-Fr)(H-Fs)r-(G-Fr)^{2}s,
+\end{aligned}
+\]
+把这些式子结合起来，有
+\[
+\frac{CD+B}{G-Fr}
+=\frac{d.(H-Fs)}{dx}
+-\frac{p\,d.(G-Fr)}{dx}
+-\frac{d.p(G-Fr)}{dx}
+=\frac{d.(H-Fs)-d.p(G-Fr)}{dx}=0,
+\]
+因为 $C=H-Fs-p(G-Fr)$，
+由此在一般情形下也有 $B=-CD$ 且 $A=C+D$。
+同时由此仍看不出，如何由方程 I 与 II
+导出其余两个方程 III 与 IV。
+
+\section*{附注 4}
+\textbf{374.} 仔细权衡所有这些之后，
+将明显看出，全部事情借一个相当简单的代换
+便能完成。为更容易地表明这一点，
+为简短起见我们置 $G-Fr=R$ 且 $H-Fs=S$，
+使有这两个方程：
+\[
+\begin{aligned}
+\text{I.}\quad
+A&=\frac{dR}{dx}-\frac{GR}{F}+\frac{RR}{F}+2S,\\
+\text{II.}\quad
+B&=\frac{R\,dS-S\,dR}{dx}
+-\frac{HRR}{F}+\frac{GRS}{F}-SS,
+\end{aligned}
+\]
+必须由它们抽出两个量 $R$ 与 $S$，
+其中 $F$、$G$、$H$ 是 $x$ 的任一函数，
+而 $A$ 与 $B$ 是常量。为此采用这个代换
+$S=C+Rp$，把它安排得使那两个方程合并为一个，
+其中除 $x$ 外只含一个新变量 $p$，
+随后借已知方法探究。由此，因 $dS=R\,dp+p\,dR$，
+将有
+\[
+\begin{aligned}
+\text{I.}\quad
+A&=\frac{dR}{dx}-\frac{GR}{F}+\frac{RR}{F}+2C+2Rp,\\
+\text{II.}\quad
+B&=\frac{RR\,dp-C\,dR}{dx}
+-\frac{HRR}{F}+\frac{CCR}{F}+\frac{GRp}{F}\\
+&\qquad-CC-2CRp-RRpp,
+\end{aligned}
+\]
+由此首先消去 $dR$，得出
+\[
+B+AC=\frac{RR\,dp}{dx}+\frac{CRA}{F}
++CC-\frac{HRR}{F}-RRpp.
+\]
+因此只要我们这样取常数 $C$，使 $CC=B+AC$，
+借除法量 $R$ 本身也将被去掉，
+将产生这个方程
+\[
+0=\frac{dp}{dx}+\frac{C}{F}-\frac{H}{F}-pp,
+\]
+它的求解属于较已知的方法。因此，既然这种方法
+极其重要，下面的问题即使应归入积分学的第一部分，
+看来也值得加在这里。
+
+\section*{问题 60}
+\textbf{375.} 设所提出的是这样两个微分方程：
+\[
+\begin{aligned}
+\text{I.}\quad
+0&=\frac{dy}{dx}+F+Gy+Hz+Iyy+Kyz+Lzz,\\
+\text{II.}\quad
+0&=\frac{y\,dz-z\,dy}{dx}
++P+Qy+Rz+Syy+Tyz+Vzz,
+\end{aligned}
+\]
+其中 $F$、$G$、$H$ 等，$P$、$Q$、$R$ 等
+是 $x$ 的函数；阐述求解这些方程的方法，
+如果可能的话。
+
+\emph{解。} 所指出的方法在于，
+借代换 $z=a+yv$，能从那些方程中抽出一个方程，
+它只包含两个变量 $x$ 与 $v$。
+因为于是有 $y\,dz-z\,dy=yy\,dv-a\,dy$，
+由 I$\cdot a+$II 产生这个方程：
+\[
+\begin{aligned}
+0={}&\frac{yy\,dv}{dx}+P+Qy+Rz+Syy+Tyz+Vzz\\
+&+aF+aGy+aHz+aIyy+aKyz+aLzz,
+\end{aligned}
+\]
+以 $a+yv$ 代替 $z$ 后，它按 $y$ 的幂这样表示：
+\[
+\begin{aligned}
+0={}&\frac{yy\,dv}{dx}
++y^{0}\bigl(P+aF+a(R+aH)+aa(V+aL)\bigr)\\
+&+y^{1}\bigl(Q+aG+v(R+aH)+a(T+aK)
++2av(V+aL)\bigr)\\
+&+y^{2}\bigl(S+aI+v(T+aK)+vv(V+aL)\bigr).
+\end{aligned}
+\]
+现在必须使整个方程能被 $yy$ 除，
+因此被 $y^{0}$ 与 $y^{1}$ 影响的部分消失。
+因此由 $y^{0}$ 部分必须产生
+$P+aF+a(R+aH)+aa(V+aL)=0$；
+而由 $y^{1}$ 部分，因为 $v$ 是引入计算的新变量，
+产生这两个条件：
+$Q+aG+a(T+aK)=0$ 与 $R+aH+2a(V+aL)=0$，
+由此前者将给出 $P+aF-aa(V+aL)=0$。
+这种化归所需要的条件是这三个：
+\[
+\begin{aligned}
+\text{I.}\quad&P+aF-aa(V+aL)=0,\\
+\text{II.}\quad&Q+aG+a(T+aK)=0,\\
+\text{III.}\quad&R+aH+2a(V+aL)=0,
+\end{aligned}
+\]
+由此或 $P$、$Q$ 与 $R$，或 $F$、$G$ 与 $H$
+方便地被定义。
+
+而确立这些条件之后，全部事情归结为求解这个方程：
+\[
+0=\frac{dv}{dx}+S+aI+v(T+aK)+vv(V+aL),
+\]
+它只包含两个变量 $x$ 与 $v$，
+必须由它以 $x$ 确定 $v$。
+其次，置 $z=a+yv$ 后，第一个方程取这种形式：
+\[
+\begin{aligned}
+0={}&\frac{dy}{dx}+F+aH+aaL
++y(G+Hv+aK+2aLv)\\
+&+yy(I+Kv+Lvv),
+\end{aligned}
+\]
+第二个方程则取这种形式：
+\[
+\begin{aligned}
+0={}&\frac{yy\,dv}{dx}-\frac{a\,dy}{dx}
++P+aR+aaV\\
+&+y(Q+Rv+aT+2aVv)+yy(S+Tv+Vvv),
+\end{aligned}
+\]
+即由此减去乘以 $yy$ 的前者：
+\[
+\begin{aligned}
+0={}&-\frac{a\,dy}{dx}+P+aR+aaV
++y(Q+Rv+aT+2aVv)\\
+&-yy(Ia+aKv+aLvv),
+\end{aligned}
+\]
+它固然与前者相合，如事情的性质所要求。
+
+\section*{推论 1}
+\textbf{373.} \emph{译注：原书此条又作 §373，
+与 §373 附注 3 重号，§376 缺号；此处照录。}
+因此若所提出的是这样两个方程
+\[
+\begin{aligned}
+0={}&\frac{dy}{dx}+F+Gy+Hz+Iyy+Kyz+Lzz,\\
+0={}&\frac{y\,dz-z\,dy}{dx}
+-aF-aGy-aHz+Syy+Tyz+Vzz\\
+&+a^{2}L-aaKy-2aaLz+aaV-aTy-2aVz,
+\end{aligned}
+\]
+作了 $z=a+yv$ 后，首先必须求解这个方程：
+\[
+0=\frac{dv}{dx}+S+aI+v(T+aK)+vv(V+aL),
+\]
+由此以 $x$ 定义 $v$ 后，必须处理这个方程：
+\[
+\begin{aligned}
+0={}&\frac{dy}{dx}+F+aH+aaL+y(G+aK)\\
+&+yy(I+Kv+Lvv)+vy(H+2aL),
+\end{aligned}
+\]
+做到之后，也将有 $z=a+vy$。
+
+\section*{推论 2}
+\textbf{377.} 若 $F=A$、$K=0$、$L=0$、$H=-2b$、
+$V=b$ 且 $T=-G$，上面 §374 所处理的情形将产生，
+对这些方程：
+\[
+\begin{aligned}
+0&=\frac{dy}{dx}+A+Gy-2bz+Iyy,\\
+0&=\frac{y\,dz-z\,dy}{dx}-aA+Syy-Gz+bzz+aab,
+\end{aligned}
+\]
+其中 $G$、$I$ 与 $S$ 是 $x$ 的任一函数，
+求解如下：置 $z=a+yv$ 后，
+这些方程必须相继解开：
+\[
+0=\frac{dv}{dx}+S+aI-Gv+bvv
+\qquad\text{且}\qquad
+0=\frac{dy}{dx}+A-2ab+y(G-2bv)+Iyy.
+\]
+
+\section*{推论 3}
+\textbf{378.} 显然，最后一个方程即使在一般情形下
+只要 $F+aH+aaL=0$ 便毫无困难，
+而前一个方程的求解只要或 $S+aT=0$ 或 $V+aL=0$
+便已在手边。
+
+% 本文件止于 §378（原书 p.342）；原书 p.343 为
+% 第三节标题页、p.344 为空白页，第三节第一章始于 p.345。
+% 全章 §349--§378 已全译；原书 §351 未印条目号、
+% §358 与 §376 缺号、§359 与 §373 各重号一次，
+% 均已在正文加译注。

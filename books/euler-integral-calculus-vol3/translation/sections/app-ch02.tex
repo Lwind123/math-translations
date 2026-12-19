@@ -1,0 +1,793 @@
+% 欧拉《积分学原理》卷三 附录（Appendix de calculo variationum）
+% 第二章
+% De variatione formularum differentialium duas variabiles
+% involventium
+% 《论含两个变量的微分式的变分》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.482--503（下一章始于 p.504），§37--§69，
+% 定理 1、问题 1--5、例 1--3。底本此段逐页连续，
+% 无缺页、无重复叶（PDF 第 509--530 页与原书
+% p.482--503 一一对应）。
+% 本文件全译全章，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号照录原书：微分号作 d，变分号作 \delta，
+% 如 \delta V、\delta dx、d\delta x、\delta p；
+% 高阶微分作 ddV、d^3V、d^4V 等，平方常写作 pp、qq，
+% 根号作 \surd。原书疑似误印处照录并加译注
+% （见 §50、§64）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论含两个变量的微分式的变分}
+% De variatione formularum differentialium duas variabiles
+% involventium
+
+\noindent\emph{译者按：本章为附录第二章，原书
+p.482--503，§37--§69，本文件逐句全译。变分
+（\emph{variatio}）记号照录原书作 $\delta$，微分
+记号作 $d$；本章先证明 $\delta dV=d\delta V$
+（定理 1，§37），再由此求 $p=\dfrac{dy}{dx}$、
+$q=\dfrac{dp}{dx}$ 等微分之比的变分（问题 1--3，
+§45--§61），进而求含两个变量及其任意阶微分的
+有限式 $V$ 与无穷小式 $Vdx^{n}$ 的变分
+（问题 4--5，§62--§69）。原书图 3、图 4、图 5
+在本章文字中被引用（§42、§43、§49、§54--§55）；
+下图为译者示意图，说明 §42 的交换关系。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 译者示意图：先微分后变分与先变分后微分同到 y'（§42），
+  % 故 \delta dx=d\delta x、\delta dy=d\delta y（§37--§44）；
+  % 由此 \delta p=(d\delta y-p\,d\delta x)/dx 等（§45--§56），
+  % 并推广到有限式 V 与 Vdx^n（§62--§69）。
+  \node[box,draw=deepblue,fill=lightblue] (y0) at (-3.2,3.4)
+    {主曲线上的点 $Y$\\$AX=x$，$XY=y$};
+  \node[box,draw=softorange,fill=lightorange] (y1) at (3.2,3.4)
+    {微分到下一点 $Y'$\\$AX'=x+dx$，$X'Y'=y+dy$};
+  \node[box,draw=softgreen,fill=lightgreen] (v0) at (-3.2,0.6)
+    {变分到邻近曲线上的点 $y$\\$Ax=x+\delta x$，$xy=y+\delta y$};
+  \node[box,draw=softpurple,fill=lightpurple] (v1) at (3.2,0.6)
+    {同一点 $y'$\\先微分后变分 $=$ 先变分后微分};
+  \draw[->,very thick,deepblue] (y0) -- node[above,font=\small]
+    {微分 $d$} (y1);
+  \draw[->,very thick,softgreen] (y0) -- node[left,font=\small]
+    {变分 $\delta$} (v0);
+  \draw[->,very thick,softorange] (y1) -- node[right,font=\small]
+    {变分 $\delta$} (v1);
+  \draw[->,very thick,softpurple] (v0) -- node[below,font=\small]
+    {微分 $d$} (v1);
+  \node[box,draw=softred,fill=lightred] (f) at (0,-1.7)
+    {$\delta dV=d\delta V$（§37），$\delta dx=d\delta x$，
+     $\delta dy=d\delta y$\\
+     $dy=pdx$，$dp=qdx$，$dq=rdx$，$dr=sdx$ 时：
+     $\delta p=\dfrac{d\delta y-p\,d\delta x}{dx}$，
+     $\delta q=\dfrac{d\delta p-q\,d\delta x}{dx}$，余类推};
+  \draw[->,very thick,softred] (v1) -- (f);
+  \node[align=center,font=\small] at (0,-3.5)
+    {有限式 $V$：$\delta V=M\delta x+N\delta y+P\delta p
+     +Q\delta q+R\delta r+\text{等等}$（§62）；\\
+     只变分一点会破坏连续性，须给曲线各点都赋变分（§54--§55）};
+\end{tikzpicture}
+\end{center}
+
+\section*{定理 1}
+\textbf{37.} 微分的变分始终等于变分的微分，即
+$\delta dV=d\delta V$，无论量 $V$ 是什么量，
+它在因微分而增长的同时，也接受变分。
+
+\emph{证明}（\emph{Demonstratio}）。变量 $V$ 可以
+看作某条曲线的纵坐标（\emph{applicata}），它以其
+微分沿同一条曲线前进，却以其变分跳到另一条与之
+最邻近的曲线上。而当它在同一条曲线上推进到最邻近
+的点时，它的值成为 $=V+dV$，这个值若记作 $=V'$，
+便有 $dV=V'-V$；由此 $dV$ 本身的变分，即
+$\delta dV$，将是 $=\delta V'-\delta V$。但
+$\delta V'$ 是最邻近的值，$\delta V$ 以其微分
+增长而进入这个值，因此 $\delta V'=\delta V+d\delta V$，
+即 $\delta V'-\delta V=d\delta V$，由此明显
+$\delta dV=d\delta V$，即微分的变分等于变分的
+微分，完全如定理所断言。
+
+\section*{推论 1}
+\textbf{38.} 由此二阶微分 $ddV$ 的变分如此定义，
+使 $\delta ddV=d\delta.dV$，但既然
+$\delta dV=d\delta V$，这些式子之间便有等式：
+\[
+\delta ddV=d\delta dV=dd\delta V.
+\]
+
+\section*{推论 2}
+\textbf{39.} 以同样方式，对于三阶微分将有
+\[
+\delta d^{3}V=d\delta ddV=dd\delta dV=d^{3}\delta V,
+\]
+而对于四阶微分，变分将如此：
+\[
+\delta d^{4}V=d\delta d^{3}V=dd\delta ddV
+=d^{3}\delta dV=d^{4}\delta V,
+\]
+对于更高阶也以类似方式。
+
+\section*{推论 3}
+\textbf{40.} 因此，若要求任意阶微分的变分，
+变分号 $\delta$ 可以任意插入微分号 $d$ 之间；
+而放在最后位置时，它表明：任意阶微分的变分
+等于该变分本身的同阶微分。
+
+\section*{推论 4}
+\textbf{41.} 因此，既然 $\delta d^{n}V=d^{n}\delta V$，
+事情始终化归为：可以取量 $V$ 的变分即 $\delta V$
+本身的任意阶微分；而这一新演算
+（\emph{calculus}）的主要力量，就应当建立在
+这种化归上。
+
+\section*{附注 1}
+\textbf{42.} 证明的力量主要在于：若量 $V$ 以其
+微分增长，$\delta V$ 就进入 $\delta V'$；这由
+微分的性质本身固然明显，但用几何来阐明仍将
+有所帮助。设任一条曲线 $EF$ 的坐标
+（\emph{coordinatae}）为 $AX=x$ 与 $XY=y$（图 3），
+在这条曲线上若以无穷小间隔 $YY'$ 前进，便有
+\[
+AX'=x+dx\quad\text{且}\quad X'Y'=y+dy,
+\]
+因此
+\[
+dx=AX'-AX\quad\text{且}\quad dy=X'Y'-XY.
+\]
+现在设想另一条与之最邻近的曲线 $ef$，它的点
+$y$ 与 $y'$ 与那条曲线的点 $Y$ 与 $Y'$ 相对应，
+因此是经变分转移到它们那里去的；并且以类似方式
+取坐标，便有
+\[
+Ax=x+\delta x\quad\text{且}\quad xy=y+\delta y,
+\]
+因此
+\[
+\delta x=Ax-AX\quad\text{且}\quad \delta y=xy-XY,
+\]
+而另一方面将有
+\[
+Ax'=x+dx+\delta(x+dx)\quad\text{且}\quad
+x'y'=y+dy+\delta(y+dy),
+\]
+因为我们是从点 $Y'$ 经变分跳到点 $y'$。但从点
+$y$ 经微分也到达同一点 $y'$，由此推得：
+\[
+Ax'=x+\delta x+d(x+\delta x)\quad\text{且}\quad
+x'y'=y+\delta y+d(y+\delta y).
+\]
+把这些值与前面的值相比较，便产生
+\[
+x+dx+\delta x+\delta dx=x+\delta x+dx+d\delta x
+\quad\text{且}\quad
+y+dy+\delta y+\delta dy=y+\delta y+dy+d\delta y,
+\]
+由此明显推得将有：
+\[
+\delta dx=d\delta x\quad\text{且}\quad \delta dy=d\delta y.
+\]
+若更仔细地考察这些，我们便发现证明所依据的原理
+归结为：如果一个变量先经微分、再经变分而推进，
+所得到的结果，与次序颠倒、先经变分再经微分推进
+时相同。例如在图中，从点 $Y$ 先经微分到达 $Y'$，
+再从这里经变分到达 $y'$；而次序颠倒时，从点 $Y$
+先经变分到达 $y$，再从这里经微分到达点 $y'$，
+与先前相同。
+
+\section*{附注 2}
+\textbf{43.} 这个定理适用范围极广，因为它并不
+只限于两个变量的情形，而且无论有多少变量进入
+演算，它都与真理相符；因为在证明中，只考虑了
+那个变量本身的微分与变分，不涉及对其余变量的
+任何关系。而为了在这里不留任何疑问的余地，
+让我们考虑任一曲面（\emph{superficies}）（图 4），
+它的任一点 $Z$ 由三条坐标 $AX=x$、$XY=y$ 与
+$YZ=z$ 定义，从这个点若在同一曲面上前进到另一个
+最邻近的点 $Z'$，这些坐标便以其微分增长。然后
+再设想任一另一个最邻近的曲面，它的点 $z$ 与 $z'$
+与那些点 $Z$ 与 $Z'$ 相对应，这经变分而发生。
+这样设定后，显然可以以两种方式到达点 $z'$，
+一种是经变分从点 $Z'$ 出发，另一种是经微分从点
+$z$ 出发，于是将有：
+\[
+\begin{aligned}
+Ax'&=AX'+\delta.AX'=Ax+d.Ax,\\
+x'y'&=X'Y'+\delta.X'Y'=xy+d.xy,\\
+y'z'&=Y'Z'+\delta.Y'Z'=yz+d.yz,
+\end{aligned}
+\]
+这对于与这些点有关的其他一切变量也成立。由此
+清楚地推得将有
+\[
+\delta dx=d\delta x,\quad \delta dy=d\delta y,\quad
+\delta dz=d\delta z.
+\]
+
+\section*{附注 3}
+\textbf{44.} 完全值得注意的是：在高阶微分的
+情形，变分号 $\delta$ 可以任意插入微分号 $d$
+之间；由此也可以理解，这种可交换性
+（\emph{permutabilitas}）甚至在变分号 $\delta$
+像微分号 $d$ 一样多次重复时也将成立，这或许在
+别的考察中能派上用场。但在当前的计划中，变分的
+重复决不能有位置，因为我们只把一条线或一个曲面
+与另一条与之最邻近的线或曲面相比较；因为即使
+这条最邻近的线或曲面在自身中包含一切可能的
+最邻近者，它仍被看作唯一的一条，也决不允许从
+主线或主曲面跳到最邻近者之后，再作新的跳跃。
+因此，这类要寻求变分的变分的考察，完全被排除。
+反过来，这里却必须容许变分的任意阶微分；并且
+既然在微分式（\emph{formulae differentiales}）中，
+这些微分式固然有有限的意义，只考察微分之比
+（\emph{ratio differentialium}），如果两个变量是
+$x$ 与 $y$，这些微分之比通常借如下设定
+\[
+dy=pdx,\quad dp=qdx,\quad dq=rdx\quad\text{等等}
+\]
+化归为有限形式，那么最主要必须指定的，就是这些
+量 $p$、$q$、$r$ 等等的变分。
+
+\section*{问题 1}
+\textbf{45.} 给定两个变量 $x$ 与 $y$ 的变分
+$\delta x$ 与 $\delta y$，确定微分式
+$p=\dfrac{dy}{dx}$ 的变分。
+
+\emph{解}（\emph{Solutio}）。既然
+$\delta dy=d\delta y$ 与 $\delta dx=d\delta x$，
+所求的变分 $\delta p$ 就按已知的微分规则求得，
+只要用变分号 $\delta$ 代替微分号 $d$ 来写，
+由此既然产生
+\[
+\delta p=\frac{dx\,\delta dy-dy\,\delta dx}{dx^{2}},
+\]
+经上面证明的交换，便有：
+\[
+\delta p=\frac{dx\,d\delta y-dy\,d\delta x}{dx^{2}},
+\]
+这里既然 $\delta x$ 与 $\delta y$ 是 $x$ 与 $y$
+本身的变分，由此 $\delta x+d\delta x$ 与
+$\delta y+d\delta y$ 是 $x+dx$ 与 $y+dy$ 的变分，
+就应当注意，如我们已经观察到的，将有：
+\[
+d\delta x=\delta(x+dx)-\delta x\quad\text{且}\quad
+d\delta y=\delta(y+dy)-\delta y.
+\]
+从最初的原理也求得同样的结果：因为既然 $p$ 本身
+变分后的值是 $p+\delta p$，而这个值在以 $x$ 与 $y$
+的变分后的值即 $x+\delta x$ 与 $y+\delta y$ 代替
+它们时产生，便有
+\[
+p+\delta p=\frac{d(y+\delta y)}{d(x+\delta x)}
+=\frac{dy+d\delta y}{dx+d\delta x},
+\]
+由此因 $p=\dfrac{dy}{dx}$，有
+\[
+\delta p=\delta.\frac{dy}{dx}
+=\frac{dy+d\delta y}{dx+d\delta x}-\frac{dy}{dx}
+=\frac{dx\,d\delta y-dy\,d\delta x}{dx^{2}},
+\]
+因为在分母中，项 $dx\,d\delta x$ 与 $dx^{2}$ 相比
+消失。
+
+\section*{推论 1}
+\textbf{46.} 如果在经微分前进时，我们把连续
+增长的变量 $x$ 与 $y$ 记作 $x'$、$x''$、$x'''$
+等等，$y'$、$y''$、$y'''$ 等等，使
+\[
+x'=x+dx\quad\text{且}\quad y'=y+dy,
+\]
+便有
+\[
+d\delta x=\delta x'-\delta x\quad\text{且}\quad
+d\delta y=\delta y'-\delta y,
+\]
+由此
+\[
+\delta p=\delta.\frac{dy}{dx}
+=\frac{dx(\delta y'-\delta y)-dy(\delta x'-\delta x)}
+{dx^{2}}.
+\]
+
+\section*{推论 2}
+\textbf{47.} 既然两个变量 $x$ 与 $y$ 的变分彼此
+决不依赖，而是完全听任我们的任意，如果我们给
+$x$ 本身赋予零变分，使
+\[
+\delta x=0\quad\text{且}\quad \delta x'=0,
+\]
+便有
+\[
+\delta p=\frac{d\delta y}{dx}=\frac{\delta y'-\delta y}{dx}.
+\]
+
+\section*{推论 3}
+\textbf{48.} 如果此外只给唯一的变量 $y$ 赋予
+变分 $\delta y$，使 $\delta y'=0$，便有
+$\delta p=-\dfrac{\delta y}{dx}$；这个假设决不与
+事物的性质相抵触，因为可以取最邻近的曲线与主曲线
+如此重合，以致它只在一个唯一的点上与主曲线不同。
+
+\section*{附注}
+\textbf{49.} 通常在解等周问题
+（\emph{problemata isoperimetrica}）以及属于这一类的
+其他问题时，变分后的曲线被设定为如此重合，以致
+它只在一个元素（\emph{elementum}）上不同。例如，
+若所求的曲线 $EF$（图 5）具有某种极大或极小的
+性质，通常只把唯一的一点 $Y$ 转移到最邻近的位置
+$y$，使变分后的曲线 $EMyY'F$ 只在最小的间隔
+$MyY'$ 上偏离所求的曲线，于是置
+\[
+AX=x\quad\text{且}\quad XY=y,
+\]
+对于变分后的曲线便有
+\[
+Ax=x+\delta x\quad\text{且}\quad xy=y+\delta y,
+\quad\text{即}\quad
+\delta x=Ax-AX\quad\text{且}\quad \delta y=xy-XY,
+\]
+而对于随后的点，微分处处引向这些点，便处处有
+\[
+\delta x'=0,\quad \delta y'=0,\quad
+\delta x''=0,\quad \delta y''=0,\quad\text{等等},
+\]
+对于先前的点也同样。甚至为了演算的方便，通常
+取变分 $Xx=\delta x$ 为零，使全部变分归结为唯一
+的元素 $\delta y$，在这种情形下处处有
+$\delta p=-\dfrac{\delta y}{dx}$，而这唯一的变分
+处处足以解决这类已被处理过的问题。但如果像我们
+在这里所计划的那样，把这些问题推广得更宽，使
+所求的曲线在开头与结尾附近接受确定的规定，
+就必须把变分演算尽可能普遍地完成，并在曲线的
+一切点上给坐标赋予不定的变分。如果我们想把这类
+探究应用于不连续的曲线，这也是极其必要的。
+
+\section*{问题 2}
+\textbf{50.} 给定两个变量 $x$ 与 $y$ 的变分
+$\delta x$ 与 $\delta y$，若置 $dy=pdx$ 与
+$dp=qdx$，求量 $q$ 的变分，即 $\delta q$ 的值。
+
+\emph{解。} 既然 $q=\dfrac{dp}{dx}$，对于变分后的
+值便有
+\[
+q+\delta q=\frac{d(p+\delta p)}{d(x+\delta x)}
+=\frac{dp+d\delta p}{dx+d\delta x},
+\]
+由此减去量 $p$，余下
+\[
+\delta q=\frac{dx\,d\delta p-dp\,d\delta x}{dx^{2}},
+\]
+\emph{译注：原书此处作``减去量 $p$''，照录；
+按上下文应作``减去量 $q$''，疑为误印。}
+因此这个变分也由式子 $q=\dfrac{dp}{dx}$ 的微分
+产生，如果按通常的方式进行微分，但用变分号
+$\delta$ 代替微分号 $d$ 来写；这里记住
+\[
+\delta dx=d\delta x\quad\text{且}\quad \delta dp=d\delta p
+\]
+将是有帮助的。而在上面我们求得，因
+$p=\dfrac{dy}{dx}$，有
+\[
+\delta p=\frac{dx\,d\delta y-dy\,d\delta x}{dx^{2}},
+\]
+由此再经通常的微分，收集 $\delta p$ 本身的微分
+即 $d\delta p$ 的值。
+
+\section*{推论 1}
+\textbf{51.} 既然 $\dfrac{dy}{dx}=p$ 与
+$\dfrac{dp}{dx}=q$，首先便有：
+\[
+\delta p=\frac{d\delta y}{dx}-\frac{p\,d\delta x}{dx},
+\]
+然后有
+\[
+\delta q=\frac{d\delta p}{dx}-\frac{q\,d\delta x}{dx}.
+\]
+而为了今后的使用，这里宁可保留项 $d\delta p$，
+而不从前面的式子求出它的值。
+
+\section*{推论 2}
+\textbf{52.} 然而同时，既然前一个式子经微分给出
+\[
+d\delta p=\frac{dd\delta y}{dx}
+-\frac{ddx\,d\delta y}{dx^{2}}
+-\frac{p\,dd\delta x}{dx}-q\,d\delta x
++\frac{p\,ddx\,d\delta x}{dx^{2}},
+\]
+代入这个值，便产生
+\[
+\delta q=\frac{dd\delta y}{dx^{2}}
+-\frac{ddx\,d\delta y}{dx^{3}}
+-\frac{p\,dd\delta x}{dx^{2}}
+-\frac{2q\,d\delta x}{dx}
++\frac{p\,ddx\,d\delta x}{dx^{3}}.
+\]
+
+\section*{推论 3}
+\textbf{53.} 而如果只给变量 $y$ 赋予变分，使项
+$\delta x$ 以及由此导出的项消失，我们便有
+\[
+\delta p=\frac{d\delta y}{dx}\quad\text{且}\quad
+\delta q=\frac{d\delta p}{dx}
+=\frac{dd\delta y}{dx^{2}}-\frac{ddx\,d\delta y}{dx^{3}},
+\]
+而如果取微分 $dx$ 为常量，便有
+$\delta q=\dfrac{dd\delta y}{dx^{2}}$。
+
+\section*{附注 1}
+\textbf{54.} 为了使这些更容易理解，让我们在曲线
+$EF$ 中（图 5），按变量 $AX=x$ 与 $XY=y$ 之间的
+关系，考虑按微分连续推进的多个点 $Y$、$Y'$、
+$Y''$ 等等，使：
+\[
+\begin{aligned}
+AX&=x;\quad AX'=x+dx;\quad AX''=x+2dx+ddx;\\
+AX'''&=x+3dx+3ddx+d^{3}x;\\
+XY&=y;\quad X'Y'=y+dy;\quad X''Y''=y+2dy+ddy;\\
+X'''Y'''&=y+3dy+3ddy+d^{3}y,
+\end{aligned}
+\]
+这些任意阶微分指示着它们，为简短起见如此表示：
+\[
+\begin{aligned}
+AX&=x;\quad AX'=x';\quad AX''=x'';\quad
+AX'''=x'''\quad\text{等等},\\
+XY&=y;\quad X'Y'=y';\quad X''Y''=y'';\quad
+X'''Y'''=y'''\quad\text{等等},
+\end{aligned}
+\]
+设想给它们各自赋予彼此决不依赖的变分，于是所有
+这些变分：
+\[
+\begin{aligned}
+&\delta x,\ \delta x',\ \delta x'',\ \delta x'''\quad\text{等等},\\
+&\delta y,\ \delta y',\ \delta y'',\ \delta y'''\quad\text{等等},
+\end{aligned}
+\]
+都可以看作听任我们任意的已知量。这样设定后，
+任意阶变分的微分将以这种方式表示，使
+\[
+\begin{aligned}
+d\delta x&=\delta x'-\delta x;\quad
+dd\delta x=\delta x''-2\delta x'+\delta x;\\
+d^{3}\delta x&=\delta x'''-3\delta x''+3\delta x'-\delta x;\\
+d\delta y&=\delta y'-\delta y;\quad
+dd\delta y=\delta y''-2\delta y'+\delta y;\\
+d^{3}\delta y&=\delta y'''-3\delta y''+3\delta y'-\delta y.
+\end{aligned}
+\]
+而如果我们取曲线的唯一一点 $Y$ 来变分，便有
+\[
+\begin{aligned}
+d\delta x&=-\delta x;\quad dd\delta x=+\delta x;\quad
+d^{3}\delta x=-\delta x\quad\text{等等},\\
+d\delta y&=-\delta y;\quad dd\delta y=+\delta y;\quad
+d^{3}\delta y=-\delta y\quad\text{等等},
+\end{aligned}
+\]
+由此
+\[
+\delta p=-\frac{\delta y}{dx}+\frac{p\,\delta x}{dx}
+\quad\text{且}\quad
+\delta q=\frac{\delta y}{dx^{2}}
++\frac{ddx\,\delta y}{dx^{3}}
+-\frac{p\,\delta x}{dx^{2}}
++\frac{2q\,\delta x}{dx}
+-\frac{p\,ddx\,\delta x}{dx^{3}},
+\]
+这里略去与其余项相比消失的项，便有
+\[
+\delta q=\delta y\cdot\frac{1}{dx^{2}}
+-\delta x\cdot\frac{p}{dx^{2}}.
+\]
+最后，如果只给纵坐标 $XY=y$ 赋予变分，便有：
+\[
+\delta p=-\frac{1}{dx}\delta y\quad\text{且}\quad
+\delta q=\frac{1}{dx^{2}}\delta y.
+\]
+
+\section*{附注 2}
+\textbf{55.} 由此清楚：如果只在曲线的一个点上
+设定变分，就显著地违背了已接受的微分原理，
+因为变分的高阶微分决不与低阶微分相比消失，
+而是始终保持同样的值，以致量 $p$ 与 $q$ 的变分
+甚至增长到无穷，如果无穷小的 $\delta x$ 与
+$\delta y$ 按与微分 $dx$ 与 $dy$ 相同的阶来取的话。
+甚至由此在演算中必须极其小心，以免陷入巨大的
+错误，因为演算的规则建立在连续性法则
+（\emph{lex continuitatis}）之上，凭这条法则，
+曲线被设想为由点的连续流动描画出来，以致在它们
+的曲率中决不承认任何跳跃。而如果曲线的唯一一点
+$Y$ 被拉到 $y$（图 5），曲线的其余部分除了两个
+元素 $My$ 与 $yY'$ 之外保持不变，显然曲率中就
+引入了巨大的不规则性，以致通常的演算规则不能再
+应用。为了避免这个不便，最稳妥的补救办法是：
+至少在思想中给曲线的各点赋予变分，并且在一切
+微分与积分完成之前，不在演算中容许任何不规则性；
+这样至少在演算中保持连续性的表象。因此，虽然在
+所作的假设下，变分的微分
+\[
+d\delta y,\ dd\delta y,\ d^{3}\delta y\quad\text{等等},
+\quad\text{同样}\quad
+d\delta x,\ dd\delta x,\ d^{3}\delta x\quad\text{等等}
+\]
+或许可以化归为简单的变分，但在演算中保留那些
+形式、并使随后的积分与之相适应，仍是有益的；
+我从前在处理寻求具有极大或极小性质的曲线的同一
+课题时所教的那些运算，也归结到这里。
+
+\section*{问题 3}
+\textbf{56.} 给定两个变量 $x$ 与 $y$ 的变分
+$\delta x$ 与 $\delta y$，探究任意阶微分之比的
+变分。
+
+\emph{解。} 问题归结为：连续置
+\[
+dy=pdx,\quad dp=qdx,\quad dq=rdx,\quad dr=sdx
+\quad\text{等等},
+\]
+指定量 $p$、$q$、$r$、$s$ 等等的变分，因为一切
+任意阶微分之比，只要它们化归为有限值，都包含在
+这些量中。而关于其中头两个 $p$ 与 $q$，我们已经
+看到有
+\[
+\delta p=\frac{d\delta y}{dx}-\frac{p\,d\delta x}{dx}
+\quad\text{且}\quad
+\delta q=\frac{d\delta p}{dx}-\frac{q\,d\delta x}{dx}.
+\]
+因此，既然此外有
+\[
+r=\frac{dq}{dx}\quad\text{且}\quad s=\frac{dr}{dx}
+\quad\text{等等},
+\]
+它们的变分以类似方式按微分规则求得：
+\[
+\delta r=\frac{d\delta q}{dx}-\frac{r\,d\delta x}{dx},
+\qquad
+\delta s=\frac{d\delta r}{dx}-\frac{s\,d\delta x}{dx}
+\quad\text{等等},
+\]
+这里如果愿意，可以用前面求得的变分 $\delta p$、
+$\delta q$、$\delta r$ 等等的微分，代替
+$d\delta p$、$d\delta q$、$d\delta r$ 等等。
+但这不仅会引入过于冗长的式子，而且如从下文将
+清楚的，也不是必要的，因为由此可以容易得多地
+进行所需的一切化归。
+
+\section*{推论 1}
+\textbf{57.} 如果只给变量 $y$ 赋予变分，即横坐标
+$x$ 保持不变、只有纵坐标 $y$ 以其变分增长，
+我们便有：
+\[
+\delta p=\frac{d\delta y}{dx};\quad
+\delta q=\frac{d\delta p}{dx};\quad
+\delta r=\frac{d\delta q}{dx};\quad
+\delta s=\frac{d\delta r}{dx}.
+\]
+
+\section*{推论 2}
+\textbf{58.} 而如果此外取 $x$ 本身的一切增量
+$dx$ 相等，即设定元素 $dx$ 为常量，代入前面式子
+的微分，便得到：
+\[
+\delta p=\frac{d\delta y}{dx};\quad
+\delta q=\frac{dd\delta y}{dx^{2}};\quad
+\delta r=\frac{d^{3}\delta y}{dx^{3}};\quad
+\delta s=\frac{d^{4}\delta y}{dx^{4}}\quad\text{等等}.
+\]
+
+\section*{推论 3}
+\textbf{59.} 如果只给横坐标 $x$ 赋予变分，使变分
+$\delta y$ 连同一切导出的量消失，同时取元素 $dx$
+为常量，各变分将如此：
+\[
+\begin{aligned}
+\delta p&=-\frac{p\,d\delta x}{dx};\qquad
+\delta q=-\frac{p\,dd\delta x}{dx^{2}}
+-\frac{2q\,d\delta x}{dx},\\
+\delta r&=-\frac{p\,d^{3}\delta x}{dx^{3}}
+-\frac{3q\,dd\delta x}{dx^{2}}
+-\frac{3r\,d\delta x}{dx},\\
+\delta s&=-\frac{p\,d^{4}\delta x}{dx^{4}}
+-\frac{4q\,d^{3}\delta x}{dx^{3}}
+-\frac{6r\,dd\delta x}{dx^{2}}
+-\frac{4s\,d\delta x}{dx},\\
+&\text{等等}.
+\end{aligned}
+\]
+
+\section*{推论 4}
+\textbf{60.} 因此，即使在这种情形下取元素 $dx$
+为常量，这里仍出现变分 $\delta x$ 的任意阶微分；
+其原因在于：连续推进的 $x$ 本身的值 $x'$、$x''$
+等等的变分，被设定为决不依赖于微分。
+
+\section*{附注}
+\textbf{61.} 而当愿意只给唯一的变量 $x$ 赋予变分
+时，那时完全宁可把变量 $x$ 与 $y$ 彼此交换，
+并使用这样的设定
+\[
+dx=pdy,\quad dp=qdy,\quad dq=rdy\quad\text{等等},
+\]
+凭这些设定消去微分的表象；然后取元素 $dy$ 为
+常量，就求得与推论 2 类似的、更简单的量 $p$、
+$q$、$r$ 等等的变分式子。而为了使演算能适应一切
+情形，始终有益的是给两个变量都赋予它们的变分；
+因为虽然这样产生的形式要复杂得多，尤其是如果
+展开的话，然而在继续演算时会出现如此出色的简化，
+以致在最后演算几乎不会变得更费力，也不必为这种
+冗长而烦恼。因此，让我们进到属于本章的更普遍的
+问题。
+
+\section*{问题 4}
+\textbf{62.} 给定两个变量 $x$ 与 $y$ 的变分
+$\delta x$ 与 $\delta y$，求任一有限式 $V$ 的变分，
+这个式子由那些变量本身以及它们的任意阶微分构成。
+
+\emph{解。} 既然 $V$ 是具有有限值的量，置
+\[
+dy=pdx,\quad dp=qdx,\quad dq=rdx,\quad dr=sdx
+\quad\text{等等},
+\]
+由此消去微分，于是对于 $V$ 产生一个由有限量
+$x$、$y$、$p$、$q$、$r$、$s$ 等等构成的函数。
+因此，无论它的构成之比如何，它的微分始终将有
+这样的形式
+\[
+dV=Mdx+Ndy+Pdp+Qdq+Rdr+Sds\quad\text{等等},
+\]
+这些项的数目越大，进入 $V$ 的微分就越高。而如果
+要探究这个式子 $V$ 的变分 $\delta V$，它就在
+以那些变量 $x$、$y$、$p$、$q$、$r$ 等等以其变分
+增长后的值代替它们、并从产生的形式中减去量 $V$
+本身时得到，由此可以理解：变分借通常的微分求得，
+只要把微分号 $d$ 换成变分号 $\delta$。因此，既然
+微分在上面已经展出，我们便得到所求的变分：
+\[
+\delta V=M\delta x+N\delta y+P\delta p+Q\delta q
++R\delta r+S\delta s\quad\text{等等},
+\]
+而变分 $\delta p$、$\delta q$、$\delta r$、
+$\delta s$ 等等如何由所取的变分 $\delta x$ 与
+$\delta y$ 确定，在上面已经说明。
+
+\section*{推论 1}
+\textbf{63.} 如果在这里代入前面求得的值，我们
+便得到所求的变分如此表示：
+\[
+\begin{aligned}
+\delta V={}&M\delta x+N\delta y
++\frac{1}{dx}\bigl(Pd\delta y+Qd\delta p+Rd\delta q
++Sd\delta r+\text{等等}\bigr)\\
+&-\frac{d\delta x}{dx}
+\bigl(Pp+Qq+Rr+Ss+\text{等等}\bigr).
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{63.} 如果给变量 $x$ 完全不赋予变分，
+并且此外取元素 $dx$ 为常量，那么所提出的量 $V$
+的变分将如此产生表示：
+\[
+\delta V=N\delta y+\frac{Pd\delta y}{dx}
++\frac{Qdd\delta y}{dx^{2}}
++\frac{Rd^{3}\delta y}{dx^{3}}
++\frac{Sd^{4}\delta y}{dx^{4}}+\text{等等}.
+\]
+\emph{译注：原书本条条目号误印作 63，与上一条
+重复，照录；按次序应为 64。}
+
+\section*{附注}
+\textbf{65.} 在这些形式中，至少在微分中考察了
+齐次性（\emph{homogeneitas}）的表象，因为
+$\delta x$ 与 $\delta y$ 被归到微分的阶；如果在
+只变分曲线的一个点的情形下，我们立刻想用上面
+（§54）展出的值代替微分，情况就会大不相同，
+因为这样一来，这些式子随后所需的积分的观念就
+被排除了。此外，清楚的是：变分的求得如何化归为
+通常的微分，因为全部区别只在于：代替变分
+$\delta p$、$\delta q$、$\delta r$ 等等，代入
+已经在前面指定的值，而这些值本身也是我们借通常
+的微分求出的。但适宜用几个例子来阐明这一运算，
+以便更清楚地领会整个这一处理的性质。
+
+\section*{例 1}
+\textbf{66.} 求表示次切线（\emph{subtangens}）的
+式子 $\dfrac{y\,dx}{dy}$ 的变分。
+
+因 $dy=pdx$，这个式子成为 $\dfrac{y}{p}$，由此
+它的变分是 $\dfrac{\delta y}{p}-\dfrac{y\,\delta p}{pp}$，
+这里代入 $\delta p$ 的值代替 $\delta p$，它成为：
+\[
+\frac{\delta y}{p}-\frac{y\,d\delta y}{pp\,dx}
++\frac{y\,d\delta x}{p\,dx}
+=\frac{dx}{dy}\cdot\delta y
+-\frac{y\,dx}{dy^{2}}\cdot d\delta y
++\frac{y}{dy}d\delta x,
+\]
+而最后这个形式直接由所提出的式子的微分产生。
+
+\section*{例 2}
+\textbf{67.} 求表示切线本身（\emph{tangens}）的
+式子 $\dfrac{y\surd(dx^{2}+dy^{2})}{dy}$ 的变分。
+
+设定 $dy=pdx$ 给出这个有限形式
+$\dfrac{y}{p}\surd(1+pp)$，由此所求的变分是：
+\[
+\frac{\delta y}{p}\surd(1+pp)
+-\frac{y\,\delta p}{pp\surd(1+pp)},
+\]
+它变换为这个形式
+\[
+\frac{\surd(dx^{2}+dy^{2})}{dy}\delta y
+-\frac{y\,dx}{dy^{2}\surd(dx^{2}+dy^{2})}
+\bigl(dx\,d\delta y-dy\,d\delta x\bigr).
+\]
+
+\section*{例 3}
+\textbf{68.} 确定表示曲率半径
+（\emph{radius curvedinis}）的式子
+$\dfrac{(dx^{2}+dy^{2})^{\frac{3}{2}}}{dx\,ddy}$
+的变分。
+
+置 $dy=pdx$ 与 $dp=qdx$，这个式子过渡为这个
+形式 $\dfrac{(1+pp)^{\frac{3}{2}}}{q}$，因此它的
+变分是
+\[
+\frac{3p\,\delta p}{q}\surd(1+pp)
+-\frac{\delta q}{qq}(1+pp)^{\frac{3}{2}},
+\]
+这里我确实不在前面求得的值的代入上停留。
+
+\section*{问题 5}
+\textbf{69.} 给定两个变量 $x$ 与 $y$ 的变分
+$\delta x$ 与 $\delta y$，探究由那些变量以及
+它们的任意阶微分构成的式子的变分，无论这个式子
+是无穷大还是无穷小。
+
+\emph{解。} 如迄今为止置 $dy=pdx$、$dp=qdx$、
+$dq=rdx$ 等等，式子始终化归为这样的形式
+$Vdx^{n}$，这里 $V$ 是量 $x$、$y$、$p$、$q$、$r$
+等等的有限函数，而指数 $n$ 或为正或为负，于是
+在前一种情形下式子是无穷小，在后一种情形下是
+无穷大。因此让我们设定通常的微分给出
+\[
+dV=Mdx+Ndy+Pdp+Qdq+Rdr+\text{等等},
+\]
+由此同时得到它的变分。于是，既然所提出的式子的
+变分是
+\[
+nVdx^{n-1}d\delta x+dx^{n}\delta V,
+\]
+这无疑将是我们所求的变分：
+\[
+nVdx^{n-1}d\delta x
++dx^{n}\bigl(M\delta x+N\delta y+P\delta p+Q\delta q
++R\delta r+\text{等等}\bigr),
+\]
+这里必须从上文代入这些值：
+\[
+\begin{aligned}
+\delta p&=\frac{d\delta y-p\,d\delta x}{dx};\qquad
+\delta q=\frac{d\delta p-q\,d\delta x}{dx};\\
+\delta r&=\frac{d\delta q-r\,d\delta x}{dx};\qquad
+\delta s=\frac{d\delta r-s\,d\delta x}{dx};\\
+&\text{等等},
+\end{aligned}
+\]
+这些既然本身清楚，就不需要更进一步的说明；
+同时本章看来也完全结束了。
+
+% 本文件止于 §69；全章 §37--§69 已全译，
+% 定理 1、问题 1--5、例 1--3，
+% 原书 p.482--503，下一章（第三章）始于 p.504（§70）。

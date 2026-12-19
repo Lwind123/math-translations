@@ -1,0 +1,744 @@
+% 欧拉《积分学原理》卷三 第二部分（Pars posterior）第四章
+% De aequationum differentialium homogenearum resolutione
+% 《论齐性微分方程的求解》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.442--458（附录标题页在 p.458 之后，附录第一章
+% 始于 p.461），§492--§510，问题 85--88。
+% 本文件全译全章，不跳节，译至附录标题页前。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分式作 (dv/dx)、(ddv/dx^2)、
+% (d^3v/dx^2dy) 等括号式；平方写作 xx、yy、zz、tt，
+% 亦写作 x^2、y^2、z^2；\Gamma\colon、\Delta\colon、
+% \Sigma\colon 表示任意函数，其后括弧内以 et（和）联结
+% 两个自变量；\surd 为根号，其后括弧内为被开方量。
+% 原书疑似误印处照录并加译注（见 §502）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论齐性微分方程的求解}
+% De aequationum differentialium homogenearum resolutione
+
+\noindent\emph{译者按：本章原书 p.442--458，§492--§510，
+共问题 85--88，本文件逐句全译。设 $v$ 为三个变量
+$x$、$y$、$z$ 的函数；所谓齐性（\emph{homogenea}）方程，
+是指只由同一阶的微分式各乘以常数再相加而成的方程
+（§494）。本章只处理能以两个新变量
+$t=\alpha x+\beta z$、$u=\gamma y+\delta z$ 的任意函数
+$\Gamma\colon(t\ \text{et}\ u)$ 满足的情形。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法：先算 v=Gamma:(t et u) 的各阶微分式（§492），
+  % 代入齐性方程后令 dt、du 的各微分式系数分别
+  % 为零，定出比 beta/alpha 与 delta/gamma（§494）；
+  % 一阶恒可解（§495），二阶须代数式可分解为
+  % 两个一次因子（§499），三阶须分解为三个（§505）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {设 $v=\Gamma\colon(t\ \text{et}\ u)$，
+     $t=\alpha x+\beta z$，$u=\gamma y+\delta z$（问题 85，§492）\\
+     算出各阶微分式，代入齐性方程，\\
+     令 $dt$、$du$ 的各微分式系数分别为零（§494）};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {一阶（问题 86，§495）：恒可解\\
+     $v=\Gamma\colon(Cx-Az\ \text{et}\ Cy-Bz)$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.1)
+    {二阶（问题 87，§499）：须
+     $AFF+BEE+CDD=ABC+2DEF$\\
+     即 $Axx+Byy+Czz+2Dxy+2Exz+2Fyz$\\
+     可分解为两个一次因子，每因子给一个任意函数};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.9)
+    {三阶（问题 88，§505）：代数式须分解为\\
+     三个一次因子，每因子给一个二元任意函数；\\
+     两因子或三因子相等时须乘以 $x$、$xx$ 修正（§507）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.7)
+    {不可分解者被排除，如
+     $\left(\dfrac{ddv}{dxdy}\right)
+     =\left(\dfrac{ddv}{dz^{2}}\right)$（§504）；\\
+     流体理论的方程完全积分须含两个三元任意函数（§510）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-4.0)
+    {译者示意图：本章的判别归结为相应代数式能否\\
+     分解为与方程阶数相同个数的一次因子（§509）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 85}
+\textbf{492.} 若 $v$ 等于两个量 $t$ 与 $u$ 的任一函数
+（\emph{functio}），而这两个量由三个变量 $x$、$y$ 与
+$z$ 这样确定，使
+\[
+t=\alpha x+\beta z\quad\text{且}\quad u=\gamma y+\delta z,
+\]
+由此确定它的各阶微分式（\emph{formulae differentiales}）。
+
+\emph{解。} 既然 $v$ 是量
+\[
+t=\alpha x+\beta z\quad\text{且}\quad u=\gamma y+\delta z
+\]
+的函数，它的微分式将由这两个变量产生而为人所知，即：
+\[
+\left(\frac{dv}{dt}\right);\quad
+\left(\frac{dv}{du}\right);\quad
+\left(\frac{ddv}{dt^{2}}\right);\quad
+\left(\frac{ddv}{dtdu}\right);\quad
+\left(\frac{ddv}{du^{2}}\right)\quad\text{等等，}
+\]
+而由此我们立刻推得：
+\[
+\left(\frac{dv}{dx}\right)=\alpha\left(\frac{dv}{dt}\right);\quad
+\left(\frac{dv}{dy}\right)=\gamma\left(\frac{dv}{du}\right);\quad
+\left(\frac{dv}{dz}\right)=\beta\left(\frac{dv}{dt}\right)
++\delta\left(\frac{dv}{du}\right),
+\]
+即一阶微分式。而对于二阶微分式，我们得到：
+\[
+\begin{aligned}
+\left(\frac{ddv}{dx^{2}}\right)
+&=\alpha\alpha\left(\frac{ddv}{dt^{2}}\right);&
+\left(\frac{ddv}{dy^{2}}\right)
+&=\gamma\gamma\left(\frac{ddv}{du^{2}}\right),\\
+\left(\frac{ddv}{dz^{2}}\right)
+&=\beta\beta\left(\frac{ddv}{dt^{2}}\right)
++2\beta\delta\left(\frac{ddv}{dtdu}\right)
++\delta\delta\left(\frac{ddv}{du^{2}}\right),\\
+\left(\frac{ddv}{dxdy}\right)
+&=\alpha\gamma\left(\frac{ddv}{dtdu}\right);&
+\left(\frac{ddv}{dxdz}\right)
+&=\alpha\beta\left(\frac{ddv}{dt^{2}}\right)
++\alpha\delta\left(\frac{ddv}{dtdu}\right),\\
+\text{且}\quad\left(\frac{ddv}{dydz}\right)
+&=\beta\gamma\left(\frac{ddv}{dtdu}\right)
++\gamma\delta\left(\frac{ddv}{du^{2}}\right).
+\end{aligned}
+\]
+以类似方式我们上升到三阶：
+\[
+\begin{aligned}
+\left(\frac{d^{3}v}{dx^{3}}\right)
+&=\alpha^{3}\left(\frac{d^{3}v}{dt^{3}}\right);&
+\left(\frac{d^{3}v}{dy^{3}}\right)
+&=\gamma^{3}\left(\frac{d^{3}v}{du^{3}}\right),\\
+\left(\frac{d^{3}v}{dz^{3}}\right)
+&=\beta^{3}\left(\frac{d^{3}v}{dt^{3}}\right)
++3\beta^{2}\delta\left(\frac{d^{3}v}{dt^{2}du}\right)
++3\beta\delta^{2}\left(\frac{d^{3}v}{dtdu^{2}}\right)
++\delta^{3}\left(\frac{d^{3}v}{du^{3}}\right),\\
+\left(\frac{d^{3}v}{dx^{2}dy}\right)
+&=\alpha\alpha\gamma\left(\frac{d^{3}v}{dt^{2}du}\right);&
+\left(\frac{d^{3}v}{dxdy^{2}}\right)
+&=\alpha\gamma\gamma\left(\frac{d^{3}v}{dtdu^{2}}\right),\\
+\left(\frac{d^{3}v}{dx^{2}dz}\right)
+&=\alpha\alpha\beta\left(\frac{d^{3}v}{dt^{3}}\right)
++\alpha\alpha\delta\left(\frac{d^{3}v}{dt^{2}du}\right),\\
+\left(\frac{d^{3}v}{dy^{2}dz}\right)
+&=\beta\gamma\gamma\left(\frac{d^{3}v}{dtdu^{2}}\right)
++\gamma\gamma\delta\left(\frac{d^{3}v}{du^{3}}\right),\\
+\left(\frac{d^{3}v}{dxdz^{2}}\right)
+&=\alpha\beta\beta\left(\frac{d^{3}v}{dt^{3}}\right)
++2\alpha\beta\delta\left(\frac{d^{3}v}{dt^{2}du}\right)
++\alpha\delta\delta\left(\frac{d^{3}v}{dtdu^{2}}\right),\\
+\left(\frac{d^{3}v}{dydz^{2}}\right)
+&=\beta\beta\gamma\left(\frac{d^{3}v}{dt^{2}du}\right)
++2\beta\gamma\delta\left(\frac{d^{3}v}{dtdu^{2}}\right)
++\gamma\delta\delta\left(\frac{d^{3}v}{du^{3}}\right),\\
+\left(\frac{d^{3}v}{dxdydz}\right)
+&=\alpha\beta\gamma\left(\frac{d^{3}v}{dt^{2}du}\right)
++\alpha\gamma\delta\left(\frac{d^{3}v}{dtdu^{2}}\right),
+\end{aligned}
+\]
+由此容易看出，这些微分式应当如何向更高阶延续。
+
+\section*{附注 1}
+\textbf{493.} 这个问题也许看来应当设想得更一般，
+把量 $t$ 与 $u$ 由三个变量 $x$、$y$、$z$ 这样定义，
+使
+\[
+t=\alpha x+\beta y+\gamma z\quad\text{且}\quad
+u=\delta x+\varepsilon y+\zeta z,
+\]
+然而，既然这个假设只是为了这个目的而作的，即
+$v$ 成为 $t$ 与 $u$ 本身的函数，那么显然，
+$v$ 那时也可以看作这两个量
+$\varepsilon t-\beta u$ 与 $\delta t-\alpha u$ 的函数，
+其中前者将不含 $y$，后者则不含 $x$。因此，
+所取的假设应被认为是最广泛的；不过由此也许看来
+应当容许一个例外，如果
+$t=x+z$ 且 $u=x-z$，因为这里 $u$ 本身的值不被包含；
+然而即使在这种情形下，量 $v$ 作为 $t+u$ 与 $t-u$
+本身的函数来看，也将成为 $x$ 与 $z$ 本身的函数，
+这种情形当然包含在假设中，只要取 $\beta=0$ 且
+$\gamma=0$。
+
+\section*{附注 2}
+\textbf{494.} 我之所以预先提出这个问题，是因为
+我在这里不打算处理别的微分方程，只处理那些能以
+这样一个值满足的方程：$v$ 等于两个新变量 $t$ 与 $u$
+的任一函数，而这两个变量这样依赖于主要的变量
+$x$、$y$、$z$，使如我所取的那样
+\[
+t=\alpha x+\beta z\quad\text{且}\quad u=\gamma y+\delta z.
+\]
+而容易看出，能以这种方式满足的这类方程是齐性的
+（\emph{homogeneae}），即待解的方程只由同一阶的
+微分式构成，各乘以常数（\emph{constantes quantitates}）
+并彼此相加；齐性方程这个名称，我在前一部分中已经
+使用过。因此，提出这样一个齐性方程后，对于由元素
+$dx$、$dy$、$dz$ 构成的各个微分式，应当代入这里
+求得的、由元素 $dt$ 与 $du$ 构成的值，然后各个项，
+就其包含某个由元素 $dt$ 与 $du$ 产生的确定微分式
+而言，应当分别化为零；由此比
+$\dfrac{\beta}{\alpha}$ 与 $\dfrac{\delta}{\gamma}$
+将被确定；因为问题与其说是关于这些量本身，
+不如说是关于它们的比。因此，既然只剩下两件事
+供探究，如果必须满足更多的方程，这类齐性方程
+便不能以这种方式求解，除非在某种情形下，那些
+较多的方程归结为仅有的两个，这一点在下文中将
+更清楚地阐明。
+
+\section*{问题 86}
+\textbf{495.} 提出一阶齐性方程：
+\[
+A\left(\frac{dv}{dx}\right)+B\left(\frac{dv}{dy}\right)
++C\left(\frac{dv}{dz}\right)=0,
+\]
+探究三个变量 $x$、$y$ 与 $z$ 的函数 $v$ 的性质。
+
+\emph{解。} 设想 $v=\Gamma\colon(t\ \text{et}\ u)$，
+其中
+\[
+t=\alpha x+\beta z\quad\text{且}\quad u=\gamma y+\delta z,
+\]
+并按前一问题作代换，我们的方程将分成两部分：
+\[
+\left(\frac{dv}{dt}\right)(A\alpha+C\beta)
++\left(\frac{dv}{du}\right)(B\gamma+C\delta)=0,
+\]
+其中每一部分分别化为零，给出
+\[
+\frac{\beta}{\alpha}=\frac{-A}{C}\quad\text{且}\quad
+\frac{\delta}{\gamma}=\frac{-B}{C},
+\]
+由此得
+\[
+t=Cx-Az\quad\text{且}\quad u=Cy-Bz.
+\]
+因此，所提出的方程的完全积分
+（\emph{integrale completum}）将是
+\[
+v=\Gamma\colon(\overline{Cx-Az}\ \text{et}\ \overline{Cy-Bz}),
+\]
+它也可以更简洁地这样展出：
+\[
+v=\Gamma\colon\left(\frac{x}{A}-\frac{z}{C}\ \text{et}\
+\frac{y}{B}-\frac{z}{C}\right).
+\]
+
+\section*{推论 1}
+\textbf{496.} 显然，交换变量，这个积分也可以
+这样表示
+\[
+v=\Gamma\colon\left(\frac{x}{A}-\frac{y}{B}\ \text{et}\
+\frac{y}{B}-\frac{z}{C}\right)\quad\text{或}\quad
+v=\Gamma\colon\left(\frac{x}{A}-\frac{y}{B}\ \text{et}\
+\frac{x}{A}-\frac{z}{C}\right),
+\]
+因为有
+\[
+\frac{x}{A}-\frac{y}{B}
+=\left(\frac{x}{A}-\frac{z}{C}\right)
+-\left(\frac{y}{B}-\frac{z}{C}\right).
+\]
+
+\section*{推论 2}
+\textbf{497.} 甚至，由所提出的方程构成这三个式子：
+\[
+\frac{x}{A}-\frac{y}{B};\qquad
+\frac{x}{A}-\frac{z}{C};\qquad
+\frac{y}{B}-\frac{z}{C},
+\]
+由它们以任意方式构成的任一函数，都将为 $v$ 提供
+合适的值。因为既然这些式子中的每一个都是其余
+两个之差，这样一个函数应被认为只包含两个变量。
+
+\section*{推论 3}
+\textbf{498.} 用这三种积分形式中的哪一种，是
+无所谓的；然而当两个新变量 $t$ 与 $u$ 彼此相等时，
+那时应当使用另一种。例如，如果 $C=0$，第一种形式
+$v=\Gamma\colon(z\ \text{et}\ z)$，作为仅是 $z$ 的函数，
+将是无用的，而完全积分将是：
+\[
+v=\Gamma\colon\left(\frac{x}{A}-\frac{y}{B}\ \text{et}\ z\right)
+\quad\text{即}\quad
+v=\Gamma\colon(\overline{Bx-Ay}\ \text{et}\ z).
+\]
+
+\section*{问题 87}
+\textbf{499.} 提出二阶齐性方程
+\[
+\begin{aligned}
+A\left(\frac{ddv}{dx^{2}}\right)
++B\left(\frac{ddv}{dy^{2}}\right)
++C\left(\frac{ddv}{dz^{2}}\right)
++2D\left(\frac{ddv}{dxdy}\right)
++2E\left(\frac{ddv}{dxdz}\right)
++2F\left(\frac{ddv}{dydz}\right)=0,
+\end{aligned}
+\]
+探究那些情形，其中它的积分能以这种形式
+$\Gamma\colon(t\ \text{et}\ u)$ 表示，其中
+\[
+t=\alpha x+\beta z\quad\text{且}\quad u=\gamma y+\delta z.
+\]
+
+\emph{解。} 按问题 85 中给出的式子作代换，
+所提出的方程将分解为以下三项
+\[
+\left.
+\begin{aligned}
+&\left(\frac{ddv}{dt^{2}}\right)
+(A\alpha\alpha+C\beta\beta+2E\alpha\beta)\\
++&\left(\frac{ddv}{dtdu}\right)
+(2C\beta\delta+2D\alpha\gamma+2E\alpha\delta
++2F\beta\gamma)\\
++&\left(\frac{ddv}{du^{2}}\right)
+(B\gamma\gamma+C\delta\delta+2F\gamma\delta)
+\end{aligned}
+\right\}=0,
+\]
+其中每一项都应当分别等于零。而第一项给出
+\[
+\frac{\beta}{\alpha}
+=\frac{-E+\surd(EE-AC)}{C},
+\]
+最后一项则给出
+\[
+\frac{\delta}{\gamma}
+=\frac{-F+\surd(FF-BC)}{C},
+\]
+把这些值代入中间一项，它这样表述
+\[
+\frac{C\beta\delta}{\alpha\gamma}+D
++\frac{E\delta}{\gamma}+\frac{F\beta}{\alpha}=0,
+\]
+便提供这个方程：
+\[
+EF-CD=\surd(EE-AC)(FF-BC),
+\]
+这个方程包含系数（\emph{coefficientes}）
+$A$、$B$、$C$、$D$、$E$、$F$ 之间的条件，
+以便这里所应用的解能够成立。而这个方程展开后给出
+\[
+CCDD-2CDEF+BCEE+ACFF-ABCC=0,
+\]
+由此得
+\[
+C=\frac{2DEF-BEE-AFF}{DD-AB},
+\]
+因为因子 $C$ 是通过乘法进入的。每当这个条件成立，
+使
+\[
+AFF+BEE+CDD=ABC+2DEF,
+\]
+由所提出的方程构成的这个代数式
+\[
+Axx+Byy+Czz+2Dxy+2Exz+2Fyz
+\]
+便能分解为两个因子（\emph{factores}），而在其他
+情形下，这里所用的解便不能成立。因此，为了
+正确地展开容许解的这些情形，设这种形式的因子为：
+\[
+(ax+by+cz)(fx+gy+hz),
+\]
+这将在下述情形下发生，如果
+\[
+\begin{aligned}
+A&=af;& B&=bg;& C&=ch;\\
+2D&=ag+bf;& 2E&=ah+cf;& 2F&=bh+cg,
+\end{aligned}
+\]
+由此当然得
+\[
+AFF+BEE+CDD=ABC+2DEF.
+\]
+而由此对于解推得：
+\[
+\text{或}\quad\frac{\beta}{\alpha}=\frac{-a}{c}
+\quad\text{或}\quad\frac{\beta}{\alpha}=\frac{-f}{h}
+\quad\text{且}\quad
+\text{或}\quad\frac{\delta}{\gamma}=\frac{-b}{c}
+\quad\text{或}\quad\frac{\delta}{\gamma}=\frac{-g}{h},
+\]
+在这里应当注意，对于分式 $\dfrac{\beta}{\alpha}$ 与
+$\dfrac{\delta}{\gamma}$，应当把写在它们下面的值
+结合起来，以致
+\[
+\begin{aligned}
+\text{或}\quad t&=cx-az\quad\text{且}\quad u=cy-bz,\\
+\text{或}\quad t&=hx-fz\quad\text{且}\quad u=hy-gz.
+\end{aligned}
+\]
+因此，对于这些容许解的情形，完全积分将是
+\[
+v=\Gamma\colon(\overline{cx-az}\ \text{et}\ \overline{cy-bz})
++\Delta\colon(\overline{hx-fz}\ \text{et}\ \overline{hy-gz}),
+\]
+即
+\[
+v=\Gamma\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right)
++\Delta\colon\left(\frac{x}{f}-\frac{z}{h}\ \text{et}\
+\frac{y}{g}-\frac{z}{h}\right).
+\]
+
+\section*{推论 1}
+\textbf{500.} 因此，以这种方式，别的二阶齐性方程
+不能求解，只有包含在这种形式中的才能：
+\[
+\begin{aligned}
+&af\left(\frac{ddv}{dx^{2}}\right)
++bg\left(\frac{ddv}{dy^{2}}\right)
++ch\left(\frac{ddv}{dz^{2}}\right)
++(ag+bf)\left(\frac{ddv}{dxdy}\right)\\
+&\qquad+(ah+cf)\left(\frac{ddv}{dxdz}\right)
++(bh+cg)\left(\frac{ddv}{dydz}\right)=0,
+\end{aligned}
+\]
+那时完全积分将是
+\[
+v=\Gamma\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right)
++\Delta\colon\left(\frac{x}{f}-\frac{z}{h}\ \text{et}\
+\frac{y}{g}-\frac{z}{h}\right).
+\]
+
+\section*{推论 2}
+\textbf{501.} 而为了更容易辨认，任一所提出的方程：
+\[
+\begin{aligned}
+A\left(\frac{ddv}{dx^{2}}\right)
++B\left(\frac{ddv}{dy^{2}}\right)
++C\left(\frac{ddv}{dz^{2}}\right)
++2D\left(\frac{ddv}{dxdy}\right)
++2E\left(\frac{ddv}{dxdz}\right)
++2F\left(\frac{ddv}{dydz}\right)=0
+\end{aligned}
+\]
+能否归结到那里？由它构成这个代数形式
+\[
+Axx+Byy+Czz+2Dxy+2Exz+2Fyz,
+\]
+如果它容许分解为两个有理因子
+（\emph{factores rationales}）
+\[
+(ax+by+cz)(fx+gy+hz),
+\]
+它的完全积分便能由此立刻展出。
+
+\section*{推论 3}
+\textbf{502.} 只有一个情形要求例外，即这两个因子
+彼此相等时，因为那时所求得的两个函数将合并为一个。
+然而由上面的论述推得，如果发生这种情形，使
+$f=a$、$b=g$ 且 $h=c$，完全积分这样表示
+\[
+z=x\Gamma\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right)
++\Delta\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right).
+\]
+\emph{译注：原书左端照录作 $z$；按上下文，此处
+完全积分的左端应为 $v$，疑为误印。}
+
+\section*{附注 1}
+\textbf{503.} 因此，在那些二阶齐性方程容许求解的
+情形中，它也在自身中包含两个一阶齐性方程
+\[
+a\left(\frac{dv}{dx}\right)+b\left(\frac{dv}{dy}\right)
++c\left(\frac{dv}{dz}\right)=0\quad\text{且}\quad
+f\left(\frac{dv}{dx}\right)+g\left(\frac{dv}{dy}\right)
++h\left(\frac{dv}{dz}\right)=0,
+\]
+因为它们中的每一个都满足它，而把它们的完全积分
+结合起来，便提供它的完全积分。由此开辟了另一条
+求二阶齐性方程积分的道路：设想一个满足它们的一阶
+方程：
+\[
+a\left(\frac{dv}{dx}\right)+b\left(\frac{dv}{dy}\right)
++c\left(\frac{dv}{dz}\right)=0,
+\]
+然后由此通过三重微分构成三个新方程：
+\[
+\begin{aligned}
+a\left(\frac{ddv}{dx^{2}}\right)
++b\left(\frac{ddv}{dxdy}\right)
++c\left(\frac{ddv}{dxdz}\right)&=0,\\
+a\left(\frac{ddv}{dxdy}\right)
++b\left(\frac{ddv}{dy^{2}}\right)
++c\left(\frac{ddv}{dydz}\right)&=0,\\
+a\left(\frac{ddv}{dxdz}\right)
++b\left(\frac{ddv}{dydz}\right)
++c\left(\frac{ddv}{dz^{2}}\right)&=0,
+\end{aligned}
+\]
+其中第一个乘以 $f$、第二个乘以 $g$、第三个乘以 $h$，
+并收集成一个总和，便产生上面我们展出了其积分的
+那个一般方程本身。因此，它可以看作仿佛是两个一阶
+齐性方程的乘积，由它们结合起来构成完全积分。
+
+\section*{附注 2}
+\textbf{504.} 因此，无穷多个二阶齐性方程在这里
+被排除，它们以这种方式拒绝积分，或者说不能归结为
+一阶方程；所有被排除的情形都由这个判别标准
+（\emph{criterium}）认出，如果没有
+\[
+AFF+BEE+CDD=ABC+2DEF.
+\]
+这一类中有这个方程
+$\left(\dfrac{ddv}{dxdy}\right)
+=\left(\dfrac{ddv}{dz^{2}}\right)$，
+它因此不容许我们在这里所取的这样一个积分，
+也没有别的道路显现出来，可以探究它的完全积分。
+然而特积分（\emph{integralia particularia}）容易
+展出无穷多个，它们甚至包含任意函数，但只是
+一个变量的任意函数，在目前的计划中，它们只应被
+认为构成特积分。因为如果设
+\[
+v=\Gamma\colon(\alpha x+\beta y+\gamma z),
+\]
+作代换后必须有 $\alpha\beta=\gamma\gamma$，或者取
+$\gamma=1$，必须有 $\alpha\beta=1$；因此，甚至
+无穷多个这类式子结合起来也满足，以致
+\[
+\begin{aligned}
+v=\Gamma\colon\left(\frac{\alpha}{\beta}x
++\frac{\beta}{\alpha}y+z\right)
+&+\Delta\colon\left(\frac{\gamma}{\delta}x
++\frac{\delta}{\gamma}y+z\right)\\
+&+\Sigma\colon\left(\frac{\varepsilon}{\zeta}x
++\frac{\zeta}{\varepsilon}y+z\right)\quad\text{等等，}
+\end{aligned}
+\]
+在这里，对于 $\alpha$、$\beta$、$\gamma$、$\delta$ 等等，
+可以取任意的数；然而，尽管无穷多个这类不同的式子
+结合起来，积分也只能被看作特积分。由此可以理解，
+那个方程
+$\left(\dfrac{ddv}{dxdy}\right)
+=\left(\dfrac{ddv}{dz^{2}}\right)$
+的完全积分是极其重要的，而达到它的道路将
+不小地推进分析学（\emph{analysis}）的界限。
+而三阶齐性方程要求大得多的限制，以便完全积分
+以这种方式成功，如下一个问题将表明的那样。
+
+\section*{问题 88}
+\textbf{505.} 确定三阶齐性方程的那些情形，其中
+完全积分能以所取的形式展出，或者说能归结为
+一阶齐性方程的形式。
+
+\emph{解。} 在三阶齐性方程中，设想包含这个一阶
+方程
+\[
+a\left(\frac{dv}{dx}\right)+b\left(\frac{dv}{dy}\right)
++c\left(\frac{dv}{dz}\right)=0,
+\]
+它为了满足三阶方程：
+\[
+\left.
+\begin{aligned}
+&A\left(\frac{d^{3}v}{dx^{3}}\right)
++B\left(\frac{d^{3}v}{dy^{3}}\right)
++C\left(\frac{d^{3}v}{dz^{3}}\right)
++D\left(\frac{d^{3}v}{dx^{2}dy}\right)
++E\left(\frac{d^{3}v}{dxdy^{2}}\right)\\
+&\qquad+F\left(\frac{d^{3}v}{dx^{2}dz}\right)
++G\left(\frac{d^{3}v}{dxdz^{2}}\right)\\
+&\qquad+H\left(\frac{d^{3}v}{dy^{2}dz}\right)
++I\left(\frac{d^{3}v}{dydz^{2}}\right)\\
+&\qquad\qquad+K\left(\frac{d^{3}v}{dxdydz}\right)
+\end{aligned}
+\right\}=0,
+\]
+必须使这个代数式：
+\[
+\begin{aligned}
+&Ax^{3}+By^{3}+Cz^{3}+Dxxy+Fxxz+Hyyz+Kxyz\\
+&\qquad+Exyy+Gxzz+Iyzz
+\end{aligned}
+\]
+具有因子 $ax+by+cz$；然而，如果另一个因子不能
+再分解为两个一次因子，它将归结为一个拒绝求解的
+二阶齐性方程。因此，为了使完全积分成功，
+必须使那个式子由三个一次因子构成，它们是
+\[
+(ax+by+cz)(fx+gy+hz)(kx+my+nz),
+\]
+由此，一般方程的系数将这样：
+\[
+\begin{aligned}
+A&=afk;& D&=afm+agk+bfk;& H&=bgn+bhm+cgm,\\
+B&=bgm;& E&=agm+bfm+bgk;& I&=bhn+cgn+chm,\\
+C&=chn;& F&=afn+ahk+cfk;& K&=agn+ahm+bfn\\
+&& G&=ahn+cfn+chk;&&\qquad+bhk+cfm+cgk,
+\end{aligned}
+\]
+而那时完全积分将是
+\[
+\begin{aligned}
+v=\Gamma\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right)
+&+\Delta\colon\left(\frac{x}{f}-\frac{z}{h}\ \text{et}\
+\frac{y}{g}-\frac{z}{h}\right)\\
+&+\Sigma\colon\left(\frac{x}{k}-\frac{z}{n}\ \text{et}\
+\frac{y}{m}-\frac{z}{n}\right),
+\end{aligned}
+\]
+即每一个一次因子都提供一个两个变量的任意函数。
+
+\section*{推论 1}
+\textbf{506.} 在这些函数中的每一个里，可以把变量
+$x$、$y$、$z$ 彼此交换；甚至，每一个都可以看作
+仿佛由三个变量构成，第一个即由这些量构成：
+\[
+\frac{x}{a}-\frac{y}{b};\qquad
+\frac{y}{b}-\frac{z}{c};\qquad\text{且}\qquad
+\frac{z}{c}-\frac{x}{a},
+\]
+其余的也以类似方式。
+
+\section*{推论 2}
+\textbf{507.} 如果两个因子相等，$f=a$、$g=b$、
+$h=c$，在这种情形下，前两个函数将合并为一个，
+代替它们应当写
+\[
+x\Gamma\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right)
++\Delta\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right),
+\]
+而如果全部三个都相等，以致此外还有 $k=a$、$m=b$、
+$n=c$，完全积分将是：
+\[
+\begin{aligned}
+v=xx\Gamma\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right)
+&+x\Delta\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right)\\
+&+\Sigma\colon\left(\frac{x}{a}-\frac{z}{c}\ \text{et}\
+\frac{y}{b}-\frac{z}{c}\right).
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{508.} 正如我们在这里把前两部分乘以 $xx$ 与
+$x$，我们也可以把它们乘以 $yy$ 与 $y$，同样乘以
+$zz$ 与 $z$；因为在这里用哪一个变量是无所谓的，
+只要它不是那个也许单独出现在函数记号之后的变量；
+即，如果 $a=0$，而必须取量 $x$ 与
+$\dfrac{y}{b}-\dfrac{z}{c}$ 的函数，那时乘子 $xx$ 与
+$x$ 应当被排除。
+
+\section*{附注 1}
+\textbf{509.} 以类似方式显然，四阶齐性方程不能
+以这种方法求解，除非它们能分解为四个这类一次方程，
+并能看作仿佛是它们的乘积。即使在这里实际上
+并不发生因子分解，由所举的例子也清楚地看出，
+由任意阶的齐性微分方程，应当如何构成一个包含
+三个变量 $x$、$y$、$z$ 的同阶代数式；如果它能分解为
+$ax+by+cz$ 形式的一次因子，同时由此，微分方程的
+完全积分也将容易展出，因为每一个因子都提供一个
+构成积分一部分的二元函数；以致这一部分单独取来
+也满足微分方程，并能被看作特积分。而如果那个
+代数式是这样构成的，使它固然具有一次因子，
+但数目没有维数那么多，各个因子固然将提供特积分，
+但结合起来取时，将不提供完全积分。例如，提出
+这个三阶微分方程：
+\[
+a\left(\frac{d^{3}v}{dx^{2}dy}\right)
++b\left(\frac{d^{3}v}{dxdy^{2}}\right)
+-a\left(\frac{d^{3}v}{dxdz^{2}}\right)
+-b\left(\frac{d^{3}v}{dydz^{2}}\right)=0,
+\]
+因为代数形式 $axxy+bxyy-axzz-byzz$ 具有一次因子
+$ax+by$，值
+\[
+v=\Gamma\colon\left(\frac{x}{a}-\frac{y}{b}\ \text{et}\ z\right)
+\]
+当然将满足它；然而对于完全积分，还缺少两个任意
+函数，它们包含这个方程
+$\left(\dfrac{ddv}{dxdy}\right)
+-\left(\dfrac{ddv}{dz^{2}}\right)=0$
+的完全积分，因为那个式子的另一个因子 $xy-zz$
+正是从它产生的。因此，每当这些由更高阶齐性微分
+方程构成的代数式容许分解为因子，即使不是一次
+因子时，由此我们至少得知，它们的积分如何能归结为
+较低阶的方程，这在这样艰难的探究中无疑是极其
+重要的。
+
+\section*{附注 2}
+\textbf{510.} 这些就是我关于由微分之间的某种给定
+关系探究三个变量的函数所能提出的内容，其中当然
+只包含这门科学的最初元素，它们的进一步展开，
+应当以最大的热忱推荐给几何学家们
+（\emph{Geometrae}）的敏锐。因为这些思索远不是
+应当被看作无益的，恰恰相反，在流体运动理论
+（\emph{Theoria motus fluidorum}）中至今所缺少的
+大部分东西，都应当归到分析学的这些更高部分，
+因此，它们的用处看来绝不应当排在积分学的
+前一部分之后。这些后一部分更值得耕耘，因为
+流体理论甚至围绕着四个变量的函数展开，
+它们的性质应当由二阶微分方程来探究；
+由于材料的匮乏，我甚至不愿触及这一部分。
+而在这个理论中，求解这个方程：
+\[
+\left(\frac{ddv}{dt^{2}}\right)
+=\left(\frac{ddv}{dx^{2}}\right)
++\left(\frac{ddv}{dy^{2}}\right)
++\left(\frac{ddv}{dz^{2}}\right)
+\]
+是极其重要的，其中字母 $x$、$y$、$z$ 表示三个坐标，
+$t$ 则表示流逝的时间，并且寻求这四个变量的函数，
+它代替 $v$ 代入后满足那个方程。而由迄今所提出的
+内容容易推得，这个方程的完全积分应当包含两个
+任意函数，它们中的每一个都是三个变量的函数，
+而一切范围不那么广泛的别的解，都应当被看作
+不完全的。而展出无穷多个特解是很容易的，例如，
+如果我们设
+$v=\Gamma\colon(\alpha x+\beta y+\gamma z+\delta t)$，
+便求得 $\delta\delta=\alpha\alpha+\beta\beta+\gamma\gamma$，
+这既然能以无穷多种方式发生，无穷多个这类所举的
+函数便将为 $v$ 展出合适的值。其次，这些值也满足：
+\[
+\begin{aligned}
+v&=\frac{\Gamma\colon(t\pm\surd(xx+yy+zz))}
+{\surd(xx+yy+zz)},\\
+v&=\frac{\Gamma\colon(x\pm\surd(tt-yy-zz))}
+{\surd(tt-yy-zz)},\\
+v&=\frac{\Gamma\colon(y\pm\surd(tt-xx-zz))}
+{\surd(tt-xx-zz)},\\
+v&=\frac{\Gamma\colon(z\pm\surd(tt-xx-yy))}
+{\surd(tt-xx-yy)},
+\end{aligned}
+\]
+对它们的探究固然已经比较困难。然而，既然这些
+函数只是单个变量的函数，它们展出的是极其特殊的
+积分；甚至，如果为 $v$ 取的是两个变量的函数，
+它们也仍然会是特积分，而这类函数甚至连猜想都
+不容许。因此，既然完全积分甚至应当包含两个
+三个变量的任意函数，便容易理解，我们离这个目标
+还有多远。
+
+% 本文件止于 §510；全章 §492--§510 已全译，
+% 问题 85--88，原书 p.442--458，
+% 附录标题页在 p.458 之后（底本 PDF 第 486 页），
+% 附录第一章始于 p.461。

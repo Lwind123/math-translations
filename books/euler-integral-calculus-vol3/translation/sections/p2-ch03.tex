@@ -1,0 +1,731 @@
+% 欧拉《积分学原理》卷三 第二部分（Pars altera）第三章
+% De resolutione aequationum differentialium primi gradus
+% 《论一阶微分方程的解法》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.423--441（下一章始于 p.442），§469--§491，问题 79--84。
+% 本文件全译全章，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 底本扫描缺原书 p.432 一页（§481 末尾与 §482 问题 82）；
+% 该页据另一部 1770 年拉丁原文印本（Internet Archive
+% bub_gb_vYKfN9Den84C）同页补读，该印本此页页眉误印作 342。
+% 记号从原书：dv=pdx+qdy+rdz，p=(dv/dx) 等偏微分之比
+% 作括号式；\Gamma\colon(t\ \text{et}\ u) 表示 t、u 的任意函数，
+% \Delta\colon 亦然；l 表示对数（logarithmus），如 lv、lx；
+% \surd 为平方根号，三次根原书作带 3 的根号，今作 \sqrt[3]{}；
+% 平方写作 xx、yy 等。原书疑似误印处照录并加译注
+% （见 §475、§483、§490）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论一阶微分方程的解法}
+% De resolutione aequationum differentialium primi gradus
+
+\noindent\emph{译者按：本章原书 p.423--441，§469--§491，
+共问题 79--84，本文件逐句全译。底本扫描缺 p.432，
+该页（§481 结尾与问题 82）据另一部 1770 年拉丁原文
+印本同页补读，详见文件头注释。设 $v$ 为三变量
+$x$、$y$、$z$ 的函数，$dv=pdx+qdy+rdz$，即
+$p=\left(\dfrac{dv}{dx}\right)$、$q=\left(\dfrac{dv}{dy}\right)$、
+$r=\left(\dfrac{dv}{dz}\right)$；本章处理 $p$、$q$、$r$
+之间的一阶关系。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章路线：线性条件 alpha p+beta q+gamma r=0（§469）化为
+  % 两变量任意函数；px+qy+rz=nv（§472）给出 n 次齐次函数，
+  % 加给定 S（§477）多一特解项；pL+qM+rN=0（§482）以
+  % t、u 为积分之差；pqr=1（§485）与 p、q、r 的任意方程
+  % （§489）用分部积分引入任意函数 S、V；末以对数化归
+  % pqr=v^3/(xyz)（§490）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.8)
+    {设 $dv=pdx+qdy+rdz$，$p=\left(\dfrac{dv}{dx}\right)$，
+     $q=\left(\dfrac{dv}{dy}\right)$，$r=\left(\dfrac{dv}{dz}\right)$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.2)
+    {$\alpha p+\beta q+\gamma r=0$（问题 79，§469）：\\
+     $v=\Gamma\colon(\gamma x-\alpha z\ \text{et}\ \gamma y-\beta z)$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.5)
+    {$px+qy+rz=nv$（问题 80，§472）：$v$ 为 $n$ 次齐次函数\\
+     $px+qy+rz=nv+S$（问题 81，§477）：再加一项 $Vz^{n}$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.2)
+    {$pL+qM+rN=0$（问题 82，§482）：$v=\Gamma\colon(t\ \text{et}\ u)$，\\
+     $t=\int\dfrac{dx}{L}-\int\dfrac{dz}{N}$，
+     $u=\int\dfrac{dy}{M}-\int\dfrac{dz}{N}$};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-1.9)
+    {$pqr=1$（问题 83，§485）及 $p$、$q$、$r$ 的任意方程
+     （§489）：\\
+     分部积分 $v=px+qy+rz-S$，任意函数定解};
+  \node[box,draw=deepblue,fill=lightblue] (f) at (0,-3.5)
+    {$pqr=\dfrac{v^{3}}{xyz}$（问题 84，§490）：\\
+     取对数 $lv=V$、$lx=X$、$ly=Y$、$lz=Z$ 化归前题};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \draw[->,very thick,softred] (e) -- (f);
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 79}
+\textbf{469.} 若对于三变量 $x$、$y$、$z$ 的函数
+（\emph{functio}）$v$，置
+\[
+dv=pdx+qdy+rdz
+\]
+后有
+\[
+\alpha p+\beta q+\gamma r=0,
+\]
+确定函数 $v$ 的性质。
+
+\emph{解。} 既然
+$\gamma dv=\gamma pdx+\gamma qdy-(\alpha p+\beta q)dz$，
+便有
+\[
+\gamma dv=p(\gamma dx-\alpha dz)+q(\gamma dy-\beta dz),
+\]
+因此置
+\[
+\gamma x-\alpha z=t\quad\text{且}\quad\gamma y-\beta z=u,
+\]
+将有
+\[
+\gamma dv=pdt+qdu,
+\]
+由此清楚，量 $v$ 等于两变量 $t$ 与 $u$ 的任一函数，
+以致
+\[
+v=\Gamma\colon(t\ \text{et}\ u),
+\]
+代回所取的值，
+\[
+v=\Gamma\colon(\gamma x-\alpha z\ \text{et}\ \gamma y-\beta z).
+\]
+因此这就是问题的解：若在微分式（\emph{formulae
+differentiales}）之间提出这个条件，使
+\[
+\alpha\left(\frac{dv}{dx}\right)
++\beta\left(\frac{dv}{dy}\right)
++\gamma\left(\frac{dv}{dz}\right)=0,
+\]
+这条方程的积分便更清楚地这样展出：
+\[
+v=\Gamma\colon\left(\frac{x}{\alpha}-\frac{z}{\gamma}\
+\text{et}\ \frac{y}{\beta}-\frac{z}{\gamma}\right).
+\]
+
+\section*{推论 1}
+\textbf{470.} 明显，这个积分也可以这样表出：
+\[
+v=\Gamma\colon\left(\frac{x}{\alpha}-\frac{y}{\beta}\
+\text{et}\ \frac{y}{\beta}-\frac{z}{\gamma}\right),
+\]
+因为在一般情形下，正如我们在上面已经观察到的，
+\[
+\Gamma\colon(x\ \text{et}\ y)=\Delta\colon(t\ \text{et}\ u),
+\]
+只要 $t$ 与 $u$ 以任意方式由 $x$ 与 $y$ 确定。
+
+\section*{推论 2}
+\textbf{471.} 甚至可以断言，构成这三个式子
+\[
+\frac{x}{\alpha}-\frac{y}{\beta};\qquad
+\frac{y}{\beta}-\frac{z}{\gamma};\qquad
+\frac{z}{\gamma}-\frac{x}{\alpha},
+\]
+量 $v$ 是这三个式子的任一函数；因为其中每一个
+已经由其余两个给出，所以 $v$ 仍然等于仅仅两个
+变量量的函数。
+
+\section*{问题 80}
+\textbf{472.} 若置
+\[
+dv=pdx+qdy+rdz
+\]
+后要求这个条件，使
+\[
+px+qy+rz=nv\quad\text{或}\quad
+nv=x\left(\frac{dv}{dx}\right)+y\left(\frac{dv}{dy}\right)
++z\left(\frac{dv}{dz}\right),
+\]
+探究这个函数 $v$ 的性质。
+
+\emph{解。} 由所规定的条件取 $r=\dfrac{nv-px-qy}{z}$ 的值，
+代入后得
+\[
+dv-\frac{nvdz}{z}
+=p\left(dx-\frac{xdz}{z}\right)
++q\left(dy-\frac{ydz}{z}\right)\quad\text{或}\quad
+dv-\frac{nvdz}{z}=pzd.\frac{x}{z}+qzd.\frac{y}{z}.
+\]
+为了使第一项成为可积分的，乘以 $\dfrac{1}{z^{n}}$，
+这样我们现在便有：
+\[
+d.\frac{v}{z^{n}}
+=\frac{pz}{z^{n}}d.\frac{x}{z}
++\frac{qz}{z^{n}}d.\frac{y}{z}.
+\]
+既然现在量 $p$ 与 $q$ 并未被确定，因为在一般情形下
+由这样一条方程
+\[
+dV=PdX+QdY
+\]
+得出
+\[
+V=\Gamma\colon(X\ \text{et}\ Y),
+\]
+对于我们的情形我们推得
+\[
+\frac{v}{z^{n}}
+=\Gamma\colon\left(\frac{x}{z}\ \text{et}\ \frac{y}{z}\right)
+\quad\text{或}\quad
+v=z^{n}\Gamma\colon\left(\frac{x}{z}\ \text{et}\ \frac{y}{z}\right).
+\]
+也就是说，若把两量 $\dfrac{x}{z}$ 与 $\dfrac{y}{z}$ 的
+任一函数乘以 $z^{n}$，或者（这归结为同一件事）
+乘以 $x^{n}$ 或 $y^{n}$，便产生一个适合于满足
+所规定条件的函数 $v$ 的值。
+
+\section*{推论 1}
+\textbf{473.} 然而清楚，形式
+$\Gamma\colon\left(\dfrac{x}{z}\ \text{et}\ \dfrac{y}{z}\right)$
+表出这样一个函数，其中三变量 $x$、$y$、$z$ 处处
+构成零维数（\emph{nullus dimensionum numerus}）；
+反过来，一切这样的函数都包含在那个形式之中。
+
+\section*{推论 2}
+\textbf{474.} 而再乘以 $z^{n}$，便产生三变量
+$x$、$y$、$z$ 的齐次函数（\emph{functio homogenea}），
+它的维数等于 $n$；由此我们的问题的解可以这样
+表述：所求的量 $v$ 是三变量 $x$、$y$ 与 $z$ 的
+齐次函数，其维数等于 $n$。
+
+\section*{推论 3}
+\textbf{475.} 因此若所规定的条件是
+\[
+px+qy+rz=0\quad\text{或}\quad
+x\left(\frac{dv}{dx}\right)+y\left(\frac{dv}{dy}\right)
++x\left(\frac{dv}{dz}\right)=0,
+\]
+量 $v$ 将是三变量 $x$、$y$ 与 $z$ 的零维数齐次函数。
+\emph{译注：原书上式第三项照录作
+$x\left(\dfrac{dv}{dz}\right)$，按 $px+qy+rz$ 应作
+$z\left(\dfrac{dv}{dz}\right)$，疑为误印。}
+
+\section*{附注}
+\textbf{476.} 以类似方式，若所规定的条件要求
+\[
+\alpha px+\beta qy+\gamma rz=nv\quad\text{或}\quad
+\alpha x\left(\frac{dv}{dx}\right)
++\beta y\left(\frac{dv}{dy}\right)
++\gamma z\left(\frac{dv}{dz}\right)=nv,
+\]
+解也成功；因为这时因
+$r=\dfrac{nv-\alpha px-\beta qy}{\gamma z}$，有
+\[
+dv-\frac{nvdz}{z}
+=p\left(dx-\frac{\alpha xdz}{\gamma z}\right)
++q\left(dy-\frac{\beta ydz}{\gamma z}\right),
+\]
+这条方程以下面的形式展出：
+\[
+\frac{\gamma dv}{v}-\frac{ndz}{z}
+=\frac{px}{v}\left(\frac{\gamma dx}{x}-\frac{\alpha dz}{z}\right)
++\frac{qy}{v}\left(\frac{\gamma dy}{y}-\frac{\beta dz}{z}\right),
+\]
+由此我们推得，第一项的积分 $\gamma lv-nlz$ 等于
+两量 $\gamma lx-\alpha lz$ 与 $\gamma ly-\beta lz$ 的
+任一函数，取对数的数（\emph{logarithmorum numeri}）
+后将有
+\[
+\frac{v^{\gamma}}{z^{n}}
+=\Gamma\colon\left(\frac{x^{\gamma}}{z^{\alpha}}\
+\text{et}\ \frac{y^{\gamma}}{z^{\beta}}\right).
+\]
+我们置 $\alpha=\dfrac{1}{\lambda}$、$\beta=\dfrac{1}{\mu}$
+与 $\gamma=\dfrac{1}{\nu}$，使所规定的条件是
+\[
+\frac{px}{\lambda}+\frac{qy}{\mu}+\frac{rz}{\nu}=nv,
+\]
+解便化归为这个形式：
+\[
+v=z^{\nu n}\Delta\colon\left(\frac{x^{\lambda}}{z^{\nu}}\
+\text{et}\ \frac{y^{\mu}}{z^{\nu}}\right).
+\]
+而若再写 $x^{\lambda}=X$、$y^{\mu}=Y$ 与 $z^{\nu}=Z$，
+便有
+\[
+v=Z^{n}\Delta\colon\left(\frac{X}{Z}\ \text{et}\ \frac{Y}{Z}\right),
+\]
+因此所求的量 $v$ 是齐次函数，其中三变量 $X$、$Y$
+与 $Z$ 处处满足同一个维数 $n$。
+
+\section*{问题 81}
+\textbf{477.} 若置
+\[
+dv=pdx+qdy+rdz
+\]
+后规定这个条件，使
+\[
+px+qy+rz=nv+S,
+\]
+其中 $S$ 是变量 $x$、$y$、$z$ 的任一给定函数，
+探究所求函数 $v$ 的性质。
+
+\emph{解。} 既然所规定的条件给出
+$r=\dfrac{nv+S-px-qy}{z}$，便有
+\[
+dv-\frac{nvdz}{z}-\frac{Sdz}{z}
+=p\left(dx-\frac{xdz}{z}\right)
++q\left(dy-\frac{ydz}{z}\right)\quad\text{或}\quad
+d.\frac{v}{z^{n}}
+=\frac{Sdz}{z^{n+1}}
++\frac{p}{z^{n-1}}d.\frac{x}{z}
++\frac{q}{z^{n-1}}d.\frac{y}{z}.
+\]
+设 $x=tz$ 与 $y=uz$，使 $S$ 现在成为三变量 $t$、$u$
+与 $z$ 的函数，而微分式 $\dfrac{Sdz}{z^{n+1}}$ 这样
+积分：把量 $t$ 与 $u$ 看作常数；这个积分置为 $=V$，
+便有
+\[
+v=Vz^{n}+z^{n}\Gamma\colon\left(\frac{x}{z}\
+\text{et}\ \frac{y}{z}\right),
+\]
+其中后一部分表示三变量 $x$、$y$、$z$ 的齐次函数，
+其维数等于 $n$。
+
+\section*{推论 1}
+\textbf{478.} 若 $S$ 是常数 $=C$，便有
+\[
+V=\int\frac{Cdz}{z^{n+1}}=-\frac{C}{nz^{n}},
+\]
+由此积分的第一项：
+\[
+Vz^{n}=-\frac{C}{n};
+\]
+由此清楚，交换量 $x$、$y$、$z$ 彼此的位置，
+也会产生同一个值。
+
+\section*{推论 2}
+\textbf{479.} 若 $S$ 是 $x$、$y$、$z$ 本身的齐次函数，
+其维数等于 $m$，因为这时置 $x=tz$ 与 $y=uz$ 后
+有 $S=Mz^{m}$，以致 $M$ 只包含量 $t$ 与 $u$，
+因此应当看作常数：产生
+\[
+V=\int Mz^{m-n-1}dz
+=\frac{Mz^{m-n}}{m-n}
+=\frac{S}{(m-n)z^{n}},
+\]
+这样积分的第一项将是 $=\dfrac{S}{m-n}$。
+
+\section*{推论 3}
+\textbf{480.} 而若在这个情形下 $m=n$，便有
+\[
+V=Mlz+C=Mlaz,
+\]
+积分的第一项
+\[
+=Mz^{n}laz=Slaz.
+\]
+而以同样的权利，它也将是
+\[
+=Slby\quad\text{或}\quad Slax,
+\]
+这是足够明显的，因为这些值的差成为 $n$ 维数的
+齐次函数，因此包含在积分的另一项之中。
+
+\section*{附注}
+\textbf{481.} 这个解的原理包含在这个范围极广的
+引理（\emph{lemma}）之中：若有
+\[
+dV=SdZ+PdX+QdY,
+\]
+其中 $S$ 表示给定函数，而 $P$ 与 $Q$ 表示未定函数，
+将有
+\[
+V=\int SdZ+\Gamma\colon(X\ \text{et}\ Y),
+\]
+而这里指出在式子 $SdZ$ 的积分中只有量 $Z$ 被看作
+变量，这还不够；此外还应当注意，两量 $X$ 与 $Y$
+必须当作常数来处理。因此若 $S$ 恰好是另外三变量
+$x$、$y$、$z$ 的所提出函数，由它们以某种确定的
+方式产生这三个 $X$、$Y$、$Z$——我们在这里必须
+考虑它们的关系——，就必须先把这三个 $X$、$Y$
+与 $Z$ 代入 $x$、$y$、$z$ 的位置，使 $S$ 成为这三个
+$X$、$Y$ 与 $Z$ 的函数；然后才把两量 $X$ 与 $Y$
+取作常数、只把 $Z$ 取作变量，取积分 $\int SdZ$。
+这样，在问题所说的情形下，对于积分
+$\int\dfrac{Sdz}{z^{n+1}}$，量 $\dfrac{x}{z}$ 与
+$\dfrac{y}{z}$ 应当看作常数，只把 $z$ 取作变量；
+由此在函数 $S$ 中必须置 $x=tz$ 与 $y=uz$，使 $S$
+成为 $z$ 本身、$t=\dfrac{x}{z}$ 与 $u=\dfrac{y}{z}$
+的函数，其中后两个应当看作常数。因此在这个
+情形下，若有人取 $z$ 为变量、想把其余的 $x$ 与 $y$
+当作常数处理，就会犯显著的错误，因为 $x$ 与 $y$
+两者都应当被看作也包含变量 $z$。而交换变量后，
+积分的第一项必须产生同一个结果，使
+\[
+z^{n}\int\frac{Sdz}{z^{n+1}}
+=x^{n}\int\frac{Sdx}{x^{n+1}},
+\]
+由此清楚：置 $x=tz$ 与 $dx=tdz$ 后，因 $t$ 应当
+取作常数，有
+\[
+x^{n}\int\frac{Sdx}{x^{n+1}}
+=t^{n}z^{n}\int\frac{Stdz}{t^{n+1}z^{n+1}}
+=z^{n}\int\frac{Sdz}{z^{n+1}};
+\]
+因为在两次积分中，变量的比 $\dfrac{x}{z}$、
+$\dfrac{y}{z}$、$\dfrac{x}{y}$ 都应当看作常数，
+由此在所作的化归中，量 $t=\dfrac{x}{z}$ 正确地
+被看作常数。
+
+\section*{问题 82}
+\textbf{482.} 若置
+\[
+dv=pdx+qdy+rdz
+\]
+后规定这个条件，使应当有
+\[
+pL+qM+rN=0,
+\]
+其中 $L$、$M$、$N$ 分别是变量 $x$、$y$ 与 $z$ 的
+给定函数，即 $L$ 只是 $x$ 本身的、$M$ 只是 $y$
+本身的、$N$ 只是 $z$ 本身的函数，确定所求函数
+$v$ 的性质。
+
+\emph{解。} 因 $r=\dfrac{-pL-qM}{N}$，主方程成为
+\[
+dv=p\left(dx-\frac{Ldz}{N}\right)
++q\left(dy-\frac{Mdz}{N}\right)\quad\text{或}\quad
+dv=pL\left(\frac{dx}{L}-\frac{dz}{N}\right)
++qM\left(\frac{dy}{M}-\frac{dz}{N}\right).
+\]
+置
+\[
+t=\int\frac{dx}{L}-\int\frac{dz}{N}\quad\text{且}\quad
+u=\int\frac{dy}{M}-\int\frac{dz}{N},
+\]
+使有
+\[
+dv=pLdt+qMdu,
+\]
+并且明显，量 $v$ 应当等于两变量 $t$ 与 $u$ 的任一
+函数，这两个变量也可以这样描述：置三个积分式
+$\int\dfrac{dx}{L}$、$\int\dfrac{dy}{M}$ 与
+$\int\dfrac{dz}{N}$，为 $t$ 与 $u$ 必须取它们中
+两个之间的差。
+
+\section*{附注 1}
+\textbf{483.} 只要 $\dfrac{L}{N}$ 是 $x$ 与 $z$ 本身的
+函数、$\dfrac{M}{N}$ 只是 $y$ 与 $z$ 本身的函数，
+解也还会成功；因为这时就必须求适合于积分的
+乘数（\emph{multiplicatores}）$P$ 与 $Q$，使
+\[
+P\left(dx-\frac{Ldz}{N}\right)=dt\quad\text{且}\quad
+Q\left(dy-\frac{Mdz}{N}\right)=du,
+\]
+并因
+\[
+dv=\frac{pdt}{P}+\frac{qdu}{Q},
+\]
+便有
+\[
+v=\Gamma\colon(t\ \text{et}\ u).
+\]
+而交换变量 $x$、$y$ 与 $z$，还产生其他可解的
+情形。然而当量 $L$、$M$、$N$ 以别的方式构成时，
+通向解的确定道路并不显现，而这条道路确实看来
+绝非不深奥，因为对于这个足够简单的情形
+\[
+(y+z)p+(x+z)q+(x+y)z=0,
+\]
+\emph{译注：原书上式照录，末项按 $pL+qM+rN=0$ 与
+下文 $L=y+z$、$M=x+z$、$N=x+y$ 应作 $(x+y)r$，
+疑为误印。}
+我经过许多曲折才最终到达这个解：置
+\[
+t=(x+y+z)(x-z)^{2}\quad\text{且}\quad
+u=(x+y+z)(y-z)^{2},
+\]
+便有 $v=\Gamma\colon(t\ \text{et}\ u)$；因此既然两个
+量 $t$ 与 $u$——它们的任一函数代替 $v$ 置入便
+满足条件——在这个情形下如此复杂，在一般情形下
+就更不能指望解了。
+
+\section*{附注 2}
+\textbf{484.} 然而解可以推广到许多其他情形。
+若给定函数 $L$、$M$、$N$ 这样构成，使可以找到
+另外的 $E$、$F$、$G$、$H$，由它们有：
+\[
+E\left(dx-\frac{Ldz}{N}\right)
++F\left(dy-\frac{Mdz}{N}\right)=dt\quad\text{且}\quad
+G\left(dx-\frac{Ldz}{N}\right)
++H\left(dy-\frac{Mdz}{N}\right)=du,
+\]
+因为这时置
+\[
+p=PE+QG\quad\text{且}\quad q=PF+QH,
+\]
+便有
+\[
+dv=Pdt+Qdu,
+\]
+其中 $P$ 与 $Q$ 是代替 $p$ 与 $q$ 引入的未定函数，
+量 $v$ 将等于两变量 $t$ 与 $u$ 的任一函数，或者说
+将有
+\[
+v=\Gamma\colon(t\ \text{et}\ u).
+\]
+因此全部事情归结为：对于给定函数 $L$、$M$、$N$，
+找出函数 $E$、$F$ 与 $G$、$H$，这确实看来总是
+可以做到，但这个问题本身大多比所提出的问题
+更难。只求出两个这样的函数 $E$ 与 $F$、由此求出
+量 $t$，就足够了；因为此后交换变量 $x$、$y$、$z$
+连同相应的函数 $L$、$M$、$N$，$u$ 的合适值便
+自行引出。这样，在上面所举的例子中
+\[
+L=y+z,\qquad M=x+z,\qquad N=x+y,
+\]
+在我们求得
+\[
+t=(x+y+z)(x-z)^{2}
+\]
+之后，仅仅交换便立即给出
+\[
+u=(x+y+z)(y-z)^{2}
+\]
+或者甚至
+\[
+u=(x+y+z)(x-y)^{2},
+\]
+因为用哪一个值都一样。
+
+\section*{问题 83}
+\textbf{485.} 若置
+\[
+dv=pdx+qdy+rdz
+\]
+后规定这个条件，使 $pqr=1$，探究函数 $v$ 的性质。
+
+\emph{解。} 因 $r=\dfrac{1}{pq}$，便有
+\[
+dv=pdx+qdy+\frac{dz}{pq},
+\]
+由此我们推得
+\[
+v=px+qy+\frac{z}{pq}
+-\int\left(xdp+ydq-\frac{zdp}{ppq}-\frac{zdq}{pqq}\right),
+\]
+通过这个变换我们达到了这一点：积分式只包含
+两个微分 $dp$ 与 $dq$。因此把它们引入主要量
+的位置，我们推得，那个积分式应当等于两变量
+$p$ 与 $q$ 的任一函数。设 $S$ 是这样的函数，使
+\[
+v=px+qy+\frac{z}{pq}-S,
+\]
+而现在既然在计算中保留字母 $p$ 与 $q$、其余两个
+被消去，由此应当求得的是，有
+\[
+dS=\left(x-\frac{z}{ppq}\right)dp
++\left(y-\frac{z}{pqq}\right)dq,
+\]
+因此
+\[
+x-\frac{z}{ppq}=\left(\frac{dS}{dp}\right)\quad\text{且}\quad
+y-\frac{z}{pqq}=\left(\frac{dS}{dq}\right).
+\]
+因此现在解将是这样。引入这三个变量 $p$、$q$ 与
+$z$，并取两量 $p$ 与 $q$ 的任一函数 $S$，取：
+\[
+x=\frac{z}{ppq}+\left(\frac{dS}{dp}\right)\quad\text{且}\quad
+y=\frac{z}{pqq}+\left(\frac{dS}{dq}\right),
+\]
+于是所求函数 $v$ 这样确定，使
+\[
+v=\frac{3z}{pq}+p\left(\frac{dS}{dp}\right)
++q\left(\frac{dS}{dq}\right)-S.
+\]
+或者若我们宁愿用三个变量 $x$、$y$、$z$ 本身
+表出 $v$，由两条方程：
+\[
+x=\frac{z}{ppq}+\left(\frac{dS}{dp}\right)\quad\text{且}\quad
+y=\frac{z}{pqq}+\left(\frac{dS}{dq}\right)
+\]
+求出 $p$ 与 $q$ 本身的值，把它们代入函数 $S$，
+便有
+\[
+v=px+qy+\frac{z}{pq}-S,
+\]
+这样便满足了所求。
+
+\section*{推论 1}
+\textbf{486.} 若函数 $S$ 取作常数 $C$，因
+$ppq=\dfrac{z}{x}$ 与 $pqq=\dfrac{z}{y}$，便有
+\[
+pq=\sqrt[3]{\frac{zz}{xy}},
+\]
+由此
+\[
+p=\sqrt[3]{\frac{yz}{xx}}\quad\text{且}\quad
+q=\sqrt[3]{\frac{xz}{yy}};
+\]
+由此有
+\[
+v=3\sqrt[3]{xyz}-C,
+\]
+这是满足问题的一个特值。
+
+\section*{推论 2}
+\textbf{487.} 既然在所规定的条件
+\[
+pqr=1\quad\text{或}\quad
+\left(\frac{dv}{dx}\right)\left(\frac{dv}{dy}\right)
+\left(\frac{dv}{dz}\right)=1
+\]
+中只出现三变量 $x$、$y$ 与 $z$ 的微分式，
+可以把这些量以任一常数增大，由此产生一个
+范围稍广的解
+\[
+v=3\sqrt[3]{(x+a)(y+b)(z+c)}-C.
+\]
+
+\section*{附注 1}
+\textbf{488.} 此外还有另一个容许容易展开的情形，
+置 $S=2c\surd pq$，由此推得
+\[
+p=\frac{\surd c}{\surd x}
+\sqrt[3]{\frac{z}{\surd xy-c}}\quad\text{且}\quad
+q=\frac{\surd c}{\surd y}
+\sqrt[3]{\frac{z}{\surd xy-c}},
+\]
+因此 $S=2c\sqrt[3]{\dfrac{z}{\surd xy-c}}$。
+因此我们得到
+\[
+v=3\sqrt[3]{z(\surd xy-c)^{2}};
+\]
+交换变量，以类似方式我们将有：
+\[
+v=3\sqrt[3]{y(\surd xz-b)^{2}}\quad\text{且}\quad
+v=3\sqrt[3]{x(\surd yz-a)^{2}},
+\]
+其中还可以为 $x$、$y$、$z$ 写 $x+f$、$y+g$、$z+h$。
+此外清楚，一般解由此同样成功：若量 $r$ 应当等于
+$p$ 与 $q$ 本身的任一函数，或者说若在 $p$、$q$、$r$
+之间提出任一方程。
+
+\section*{附注 2}
+\textbf{489.} 因为若置
+\[
+dv=pdx+qdy+rdz
+\]
+后，在三个式子
+\[
+p=\left(\frac{dv}{dx}\right),\qquad
+q=\left(\frac{dv}{dy}\right),\qquad
+r=\left(\frac{dv}{dz}\right)
+\]
+之间提出任一方程，它微分后给出：
+\[
+Pdp+Qdq+Rdr=0;
+\]
+这时置
+\[
+S=\int(xdp+ydq+zdr),
+\]
+使
+\[
+v=px+qy+rz-S,
+\]
+取三量 $p$、$q$、$r$ 的任一函数，它是 $V$，
+它微分后给出
+\[
+dV=Ldp+Mdq+Ndr,
+\]
+而这时有
+\[
+0=Pudp+Qudq+Rudr,
+\]
+因此
+\[
+dV=(L+Pu)dp+(M+Qu)dq+(N+Ru)dr,
+\]
+这个形式由于引入的新变量 $u$ 而范围极广。
+现在置 $S=V$，便有
+\[
+x=L+Pu;\qquad y=M+Qu;\qquad z=N+Ru,
+\]
+以致现在除了变量 $p$、$q$、$r$——其中一个由
+其余两个给出——之外，还有一个新量 $u$，由它们
+现在确定这三个 $x$、$y$ 与 $z$，使反过来由它们
+确定 $p$、$q$、$r$ 与 $u$，而这时将有
+\[
+v=px+qy+rz-V.
+\]
+因此，为 $V$ 取三量 $p$、$q$、$r$ 的任一函数，
+在它们之间规定这样一个条件，使
+\[
+Pdp+Qdq+Rdr=0,
+\]
+取：
+\[
+x=Pu+\left(\frac{dV}{dp}\right);\qquad
+y=Qu+\left(\frac{dV}{dq}\right);\qquad
+z=Ru+\left(\frac{dV}{dr}\right),
+\]
+便有：
+\[
+v=(Pp+Qq+Rr)u+p\left(\frac{dV}{dp}\right)
++q\left(\frac{dV}{dq}\right)+r\left(\frac{dV}{dr}\right)-V,
+\]
+这个解因此比前一个更可取，因为三个量 $p$、$q$、$r$
+以同等的方式进入这个解。
+
+\section*{问题 84}
+\textbf{490.} 若置
+\[
+dv=pdx+qdy+rdz
+\]
+后规定这个条件，使应当有 $pqr=\dfrac{v^{3}}{xyz}$，
+确定函数 $v$ 的性质。
+
+\emph{解。} 我们置 $p=\dfrac{Pv}{x}$、$q=\dfrac{Qv}{y}$、
+$r=\dfrac{Rv}{z}$，并因所规定的条件，必须有
+$PQR=1$；而这时便有
+\[
+\frac{dv}{v}=\frac{Pdx}{x}+\frac{Qdy}{y}+\frac{Rdz}{z}.
+\]
+现在置
+\[
+lv=V;\qquad lx=X;\qquad ly=Y;\qquad lz=Z,
+\]
+我们将有这条方程
+\[
+dV=PdX+Qdy+RdZ,
+\]
+\emph{译注：原书上式照录作 $Qdy$，按 $ly=Y$ 应作
+$QdY$，疑为误印。}
+对于它必须有 $PQR=1$，这个问题既然与前一个问题
+没有区别，同样的解也极容易转移到这里。
+
+\section*{附注}
+\textbf{491.} 许多情形——也许可以在本章中展开
+它们——我在这里不展开，一则因为用处尚未看清，
+再则尤其因为我决定只勾勒积分学这一部分（它
+完全还不为人所知）的最初原理。而对于进入所规定
+条件的高阶微分式，几乎不能提出什么，除了某些
+关于齐次方程的观察；因此我将以它们结束积分学的
+这一部分，同时也给全书作结。
+
+% 本文件止于 §491；全章 §469--§491 已全译，
+% 问题 79--84，原书 p.423--441，下一章始于 p.442。
+% 底本缺 p.432，该页据另一部 1770 年拉丁原文印本补读。

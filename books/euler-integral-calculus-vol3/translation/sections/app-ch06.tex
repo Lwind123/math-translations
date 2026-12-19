@@ -1,0 +1,614 @@
+% 欧拉《积分学原理》卷三 附录（Appendix de calculo variationum）第六章
+% De variatione formularum differentialium tres variabiles
+% involventium, quarum relatio unica aequatione continetur
+% 《论涉及三个变量的微分式的变分，其关系包含于一条方程中》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.565--580（下一章始于 p.581），§141--§158，
+% 问题 15--18。本文件全译全章，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：变分（variatio）记作 δx、δy、δz，微分记作
+% dx、dy、dz，偏微分之比记作 (dz/dx)、(dz/dy)（括号式，
+% 表示其余变量视为常数时的比），二阶式写作 (ddz/dx^2)、
+% (ddz/dxdy)、(ddz/dy^2)，三阶式写作 (d^3z/dx^3) 等，
+% p、p' 为一阶式，q、q'、q'' 为二阶式，r、r'、r''、r'''
+% 为三阶式；§154 起以 ω 代 δz。原书 §146 边注 Fig.4、
+% §157 边注 Fig.6，图版不在本章正文页内，边注照录。
+% 原书疑似误印处照录并加译注（见 §144、§150、§154，
+% 及 p.577 页眉）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论涉及三个变量的微分式的变分，其关系包含于一条方程中}
+% De variatione formularum differentialium tres variabiles
+% involventium, quarum relatio unica aequatione continetur
+
+\noindent\emph{译者按：本章原书 p.565--580，§141--§158，
+共问题 15--18，本文件逐句全译。三变量 $x$、$y$、$z$
+由一条方程相联系，先把 $z$ 看作 $x$、$y$ 的函数，
+$p=\left(\dfrac{dz}{dx}\right)$、$p'=\left(\dfrac{dz}{dy}\right)$；
+问题 15、16 允许 $\delta x$、$\delta y$、$\delta z$
+任意变分，由此 $\delta q'$ 的两个值不一致（§147--§148），
+于是自 §149 起只给 $z$ 以变分、令 $\delta x=\delta y=0$，
+问题 17、18 在此约定下给出各阶微分式及任意复合量 $V$
+的变分。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章路线：问题15 一阶式变分（§141），问题16 二阶式
+  % 变分及 delta q' 不一致之源（§147--§148），§149 改令
+  % dx、dy 不变分，问题17 各阶式变分（§150），
+  % 问题18 复合量 V 的变分（§154）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {一条方程联系 $x$、$y$、$z$，$z$ 看作 $x$、$y$ 的函数\\
+     $p=\left(\dfrac{dz}{dx}\right)$（$y$ 常数），
+     $p'=\left(\dfrac{dz}{dy}\right)$（$x$ 常数）};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.0)
+    {问题 15（§141）：$\delta x$、$\delta y$、$\delta z$ 任意\\
+     $\delta p=\left(\dfrac{d\delta z}{dx}\right)
+      -p\left(\dfrac{d\delta x}{dx}\right)$，$\delta p'$ 类似};
+  \node[box,draw=softred,fill=lightred] (c) at (0,1.2)
+    {问题 16（§147）：二阶式 $q$、$q'$、$q''$ 的变分\\
+     $\delta q'$ 由 $q'=\left(\dfrac{dp}{dy}\right)
+      =\left(\dfrac{dp'}{dx}\right)$ 得两值，不一致（§148）};
+  \node[box,draw=softgreen,fill=lightgreen] (d) at (0,-0.6)
+    {改约定（§149）：只变分 $z$，$\delta x=0$、$\delta y=0$\\
+     $\delta z$ 为 $x$、$y$ 的任意函数，连续或不连续皆可};
+  \node[box,draw=softpurple,fill=lightpurple] (e) at (0,-2.3)
+    {问题 17（§150）：$\delta p=\left(\dfrac{d\delta z}{dx}\right)$，
+     $\delta q=\left(\dfrac{dd\delta z}{dx^2}\right)$，余类推\\
+     问题 18（§154）：$\delta z=\omega$，
+     $\delta V=N\omega+P\left(\dfrac{d\omega}{dx}\right)+\cdots$};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softred] (c) -- (d);
+  \draw[->,very thick,softgreen] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.6)
+    {几何图景（§146、§157）：$AX=x$、$XY=y$、$YZ=z$ 为曲面坐标，\\
+     变分即换到无限接近的另一曲面；只变分 $z$ 即只动纵坐标 $YZ$};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 15}
+\textbf{141.} 设在三个变量 $x$、$y$ 与 $z$ 之间提出
+一条方程（\emph{aequatio}），并给它们以任意的变分
+（\emph{variationes}）$\delta x$、$\delta y$、$\delta z$，
+确定一阶微分式（\emph{formulae differentiales primi
+gradus}）
+\[
+p=\left(\frac{dz}{dx}\right)\quad\text{与}\quad
+p'=\left(\frac{dz}{dy}\right)
+\]
+的变分。
+
+\emph{解。} 既然设定在三个变量之间给出一条唯一的
+方程，它们中的每一个都可以看作其余两个的函数
+（\emph{functio}）。因此 $z$ 将是 $x$ 与 $y$ 的函数，
+而这里必须记住，表达式 $\left(\dfrac{dz}{dx}\right)=p$
+表示 $z$ 与 $x$ 本身的微分之比，如果在那条给定的
+方程中只有这两个被当作变量来处理，第三个 $y$ 被
+看作常数（\emph{constans}）；对于另一个式子
+$p'=\left(\dfrac{dz}{dy}\right)$ 也必须如此理解。
+以类似方式，变分 $\delta x$、$\delta y$、$\delta z$
+本身也可以看作两个变量 $x$ 与 $y$ 的无限小的函数，
+因为即使它们也依赖于第三个 $z$，这 $z$ 本身也是
+$x$ 与 $y$ 的函数；由此同时可以理解这些式子
+\[
+\left(\frac{d\delta z}{dx}\right);\ 
+\left(\frac{d\delta z}{dy}\right),\quad\text{以及}\quad
+\left(\frac{d\delta x}{dx}\right);\ 
+\left(\frac{d\delta x}{dy}\right)\ \text{与}\ 
+\left(\frac{d\delta y}{dx}\right);\ 
+\left(\frac{d\delta y}{dy}\right)
+\]
+表示什么。因此，既然式子 $\left(\dfrac{dz}{dx}\right)=p$
+变分后的值是
+$p+\delta p=\left(\dfrac{d(z+\delta z)}{d(x+\delta x)}\right)$，
+当然这里取变量 $y$ 为常数，遵守这个条件便有
+\[
+p+\delta p=\left(\frac{dz+d\delta z}{dx+d\delta x}\right)
+=\left(\frac{dz}{dx}+\frac{d\delta z}{dx}
+-\frac{dz\,d\delta x}{dx^2}\right),
+\]
+因为变分 $\delta x$ 与 $\delta z$ 相对于 $x$ 与 $z$
+消失。由此因 $\left(\dfrac{dz}{dx}\right)=p$，
+便得到所求的变分：
+\[
+\delta p=\left(\frac{d\delta z}{dx}\right)
+-\left(\frac{dz}{dx}\cdot\frac{d\delta x}{dx}\right)
+=\left(\frac{d\delta z}{dx}\right)
+-p\left(\frac{d\delta x}{dx}\right),
+\]
+这些式子的意义，既然 $\delta z$ 与 $\delta x$ 都是
+$x$ 与 $y$ 的函数，而这里 $y$ 被看作常数，
+本身是明显的。而以类似方式将求得
+\[
+\delta p'=\left(\frac{d\delta z}{dy}\right)
+-p'\left(\frac{d\delta y}{dy}\right),
+\]
+这里现在变量 $x$ 被看作常数。
+
+\section*{推论 1}
+\textbf{142.} 这里一切都归结到了两个变量 $x$ 与 $y$，
+并且不仅第三个 $z$、而且全部三个变分 $\delta x$、
+$\delta y$、$\delta z$ 都被看作它们的函数；但显然，
+这三个变量可以任意彼此置换。
+
+\section*{推论 2}
+\textbf{143.} 但对于一阶微分式，用这两个式子就足够了，
+因为其余的可以归结到它们，既然有
+\[
+\left(\frac{dx}{dz}\right)=\frac{1}{p};\quad
+\left(\frac{dy}{dz}\right)=\frac{1}{p'},\quad\text{与}\quad
+\left(\frac{dy}{dx}\right)=-\frac{p}{p'};\quad\text{与}\quad
+\left(\frac{dx}{dy}\right)=-\frac{p'}{p},
+\]
+这里 $p$ 与 $p'$ 是两个变量 $x$ 与 $y$ 的函数。
+
+\section*{推论 3}
+\textbf{144.} 因此求得了这两个式子
+\[
+p=\left(\frac{dz}{dx}\right)\quad\text{与}\quad
+p'=\left(\frac{dz}{dy}\right)
+\]
+的变分之后，刚才提到的其余式子的变分便可由此
+容易求得。因为将有：
+\begin{align*}
+\delta\left(\frac{dx}{dz}\right)
+&=-\frac{\delta p}{pp}
+=-\frac{1}{pp}\left(\frac{d\delta z}{dx}\right)
++\frac{1}{p}\left(\frac{d\delta x}{dx}\right),\\
+\delta\left(\frac{dy}{dz}\right)
+&=-\frac{\delta p'}{p'p'}
+=-\frac{1}{p'p'}\left(\frac{d\delta z}{dy}\right)
++\frac{1}{p'}\left(\frac{d\delta y}{dy}\right),\\
+\delta\left(\frac{dy}{dx}\right)
+&=-\frac{\delta p}{p'}+\frac{p\,\delta p'}{p'p'}
+=-\frac{1}{p'}\left(\frac{d\delta z}{dx}\right)
++\frac{p}{p'}\left(\frac{d\delta x}{dx}\right)
++\frac{p}{p'p'}\left(\frac{d\delta z}{dy}\right)
+-\frac{p}{p'}\left(\frac{d\delta y}{dy}\right).
+\end{align*}
+\emph{译注：原书此处只列以上三式，未列
+$\delta\left(\dfrac{dx}{dy}\right)$ 一式，照录。}
+
+\section*{附注 1}
+\textbf{145.} 这里我首先指出：微分式不能有确定的值，
+除非两个微分彼此这样比较，使第三个变量——如果有
+三个的话——或者其余全部变量——如果有更多的话——
+被取作常数。这样，在三个变量 $x$、$y$ 与 $z$ 之间
+给出一条唯一方程、或者至少设想给出一条方程的情形下，
+式子 $\dfrac{dz}{dx}$ 完全没有任何意义，除非第三个
+变量 $y$ 被取作常数；人们习惯于把这个式子括在括号
+（\emph{vincula}）中来暗示这个条件，即使括号本可以
+安全地略去，因为否则连任何意义都不会有。为了使这
+一点更加清楚：无论在三个变量 $x$、$y$、$z$ 之间
+提出什么方程，设想从中抽出 $z$ 本身的值，使 $z$
+等于 $x$ 与 $y$ 的某个确定函数，取它的微分便产生
+$dz=pdx+p'dy$，这里 $p$ 与 $p'$ 又将是 $x$ 与 $y$ 的
+确定函数，并且是这样的函数，使
+$\left(\dfrac{dp}{dy}\right)=\left(\dfrac{dp'}{dx}\right)$。
+现在取 $y$ 为常数，便有 $dz=pdx$，或者
+$p=\left(\dfrac{dz}{dx}\right)$；而取 $x$ 为常数，
+便产生 $p'=\left(\dfrac{dz}{dy}\right)$。但那时也
+显然，取 $z$ 为常数将有 $\dfrac{dy}{dx}=-\dfrac{p}{p'}$；
+然而当我们把 $z$ 以及变分 $\delta x$、$\delta y$ 与
+$\delta z$ 都表示为 $x$ 与 $y$ 的函数时，这类式子
+应当排除。
+
+\section*{附注 2}
+\textbf{146.} 这一论题可以用几何（\emph{Geometria}）
+来阐明得清楚得多。因为设我们的三个变量 $x$、$y$、$z$
+表示三条坐标（\emph{coordinatae}）$AX$、$XY$、$YZ$
+（边注：Fig. 4），它们之间所提出的方程将指定某个
+确定的曲面（\emph{superficies}），纵坐标
+（\emph{ordinata}）$YZ=z$ 将终止于其上；它当然可以
+看作其余两条 $AX=x$ 与 $XY=y$ 的某个确定函数，
+以致任意取定这两个 $x$ 与 $y$ 之后，第三条 $YZ=z$
+便由所提出的方程确定。而如果现在设想任何另一个
+与此曲面无限少地相异的曲面，并把它这样与此曲面
+比较，使它的任一点 $z$ 与所提出曲面的点 $Z$ 相对照，
+但使间隔 $Zz$ 始终无限小，变分便这样表示出来，
+使
+\[
+\delta x=Ax-AX=Xx;\quad
+\delta y=xy-XY\quad\text{与}\quad
+\delta z=yz-YZ;
+\]
+而既然这些变分完全听任我们的任意、并且以任何方式
+都不彼此依赖，它们也可以看作两个变量 $x$ 与 $y$ 的
+函数，并且是这样的函数，使其中没有一个依赖于其余的，
+而每一个都可以任意设想。甚至由此还可以理解：
+既然与所提出曲面最接近的曲面应当与它相异，
+绝不会有
+\[
+\delta z=p\delta x+p'\delta y,
+\]
+因为对于所提出的曲面曾有
+\[
+dz=pdx+p'dy;
+\]
+否则点 $z$ 就会在同一曲面上；由此，三个函数
+$\delta x$、$\delta y$ 与 $\delta z$——它们是 $x$ 与 $y$
+的函数、用作变分——完全必须这样构成，使不是
+\[
+\delta z=p\delta x+p'\delta y,
+\]
+而是宁可与这个值以某种方式相异；这里尤其应当
+指出：这些函数范围如此之广，以致不连续的
+（\emph{discontinuae}）函数也不被排除，甚至变分
+可以任意地只在唯一一个点上、或者至少只在一个
+很小的空间中构成。为了使这里不留下任何疑问的
+余地：很好地注意到，$z$ 是 $x$ 与 $y$ 的这样一个
+函数，使
+\[
+dz=pdx+p'dy,
+\]
+由此绝不能推出也有
+\[
+\delta z=p\delta x+p'\delta y,
+\]
+正如我们在上面所假定的，因为这里我们给 $z$ 本身
+赋予它自己的变分，这变分绝不依赖于 $x$ 与 $y$
+本身的变分。
+
+\section*{问题 16}
+\textbf{147.} 设在三个变量 $x$、$y$、$z$ 之间提出
+一条方程，并给它们以任意的变分 $\delta x$、
+$\delta y$、$\delta z$，探究二阶微分式
+\[
+q=\left(\frac{ddz}{dx^2}\right);\quad
+q'=\left(\frac{ddz}{dxdy}\right)\quad\text{与}\quad
+q''=\left(\frac{ddz}{dy^2}\right)
+\]
+的变分。
+
+\emph{解。} 这里 $z$ 又被看作 $x$ 与 $y$ 的函数，
+三个变分 $\delta x$、$\delta y$、$\delta z$ 也是
+它们的函数，以任何方式都不彼此依赖。既然在前一
+问题中我们置
+\[
+p=\left(\frac{dz}{dx}\right)\quad\text{与}\quad
+p'=\left(\frac{dz}{dy}\right),
+\]
+借助这些式子我们将有
+\[
+q=\left(\frac{dp}{dx}\right);\quad
+q'=\left(\frac{dp}{dy}\right)=\left(\frac{dp'}{dx}\right)
+\quad\text{与}\quad
+q''=\left(\frac{dp'}{dy}\right),
+\]
+而这里必须考虑变分 $\delta p$ 与 $\delta p'$ 的
+关系，我们求得它们是：
+\[
+\delta p=\left(\frac{d\delta z}{dx}\right)
+-p\left(\frac{d\delta x}{dx}\right)\quad\text{与}\quad
+\delta p'=\left(\frac{d\delta z}{dy}\right)
+-p'\left(\frac{d\delta y}{dy}\right).
+\]
+因此以类似方式进行计算，我们首先将求得：
+\[
+\delta q=\left(\frac{d\delta p}{dx}\right)
+-q\left(\frac{d\delta x}{dx}\right);
+\]
+这里 $\left(\dfrac{d\delta p}{dx}\right)$ 这样求得：
+把 $\delta p$ 的值在取 $y$ 为常数时微分，并把微分
+除以 $dx$，由此产生
+\[
+\left(\frac{d\delta p}{dx}\right)
+=\left(\frac{dd\delta z}{dx^2}\right)
+-q\left(\frac{d\delta x}{dx}\right)
+-p\left(\frac{dd\delta x}{dx^2}\right),
+\qquad\text{因为}\quad
+q=\left(\frac{dp}{dx}\right),
+\]
+由此我们断定：
+\[
+\delta q=\left(\frac{dd\delta z}{dx^2}\right)
+-2q\left(\frac{d\delta x}{dx}\right)
+-p\left(\frac{dd\delta x}{dx^2}\right).
+\]
+以同样方式，因为 $q'=\left(\dfrac{dp}{dy}\right)$，
+将有
+\[
+\delta q'=\left(\frac{d\delta p}{dy}\right)
+-q'\left(\frac{d\delta y}{dy}\right),\qquad\text{但}\qquad
+\left(\frac{d\delta p}{dy}\right)
+=\left(\frac{dd\delta z}{dxdy}\right)
+-q'\left(\frac{d\delta x}{dx}\right)
+-p\left(\frac{dd\delta x}{dxdy}\right),
+\]
+因此
+\[
+\delta q'=\left(\frac{dd\delta z}{dxdy}\right)
+-q'\left(\frac{d\delta x}{dx}\right)
+-q'\left(\frac{d\delta y}{dy}\right)
+-p\left(\frac{dd\delta x}{dxdy}\right).
+\]
+而另一个值 $q'=\left(\dfrac{dp'}{dx}\right)$ 以类似
+方式处理后给出：
+\[
+\delta q'=\left(\frac{dd\delta z}{dxdy}\right)
+-q'\left(\frac{d\delta x}{dx}\right)
+-q'\left(\frac{d\delta y}{dy}\right)
+-p'\left(\frac{dd\delta y}{dxdy}\right),
+\]
+这个值与前一个值之间的不一致
+（\emph{discrepantia}）包含着一种不便，须随即更
+准确地加以考察。而从第三个式子
+$q''=\left(\dfrac{dp'}{dy}\right)$ 抽出：
+\[
+\delta q''=\left(\frac{dd\delta z}{dy^2}\right)
+-2q''\left(\frac{d\delta y}{dy}\right)
+-p'\left(\frac{dd\delta y}{dy^2}\right).
+\]
+
+\section*{附注 1}
+\textbf{148.} 在探究变分 $\delta q'$ 的不一致的起源时，
+这不一致产生于双重的值
+\[
+q'=\left(\frac{dp}{dy}\right)=\left(\frac{dp'}{dx}\right),
+\]
+我指出：在这些表示变分的式子中，或者量 $x$ 或者
+量 $y$ 被看作常数，视每一项的分母所表明的而定。
+但如果我们取量 $x$ 为保持常数，无论其间另一个
+$y$ 如何是可变的，事情的性质都要求：$x$ 本身的
+变分也不遭受任何改变；而如果变分 $\delta x$ 也
+依赖于量 $y$，情形便相反；对于另一个变量 $y$、
+当它被置为常数时，也必须如此理解。由此显然：
+如果取变分 $\delta x$ 与 $\delta y$ 同时依赖于
+两个变量 $x$ 与 $y$，这就与那个假设相违背，
+在那个假设中两个变量中的一个始终被置为常数。
+因此这种不便不能以别的方式避免，除非我们规定：
+$x$ 本身的变分完全不依赖于另一个变量 $y$，
+$y$ 的变分也不依赖于另一个 $x$。而如果 $\delta x$
+只由 $x$ 本身确定、$\delta y$ 只由 $y$ 本身确定，
+以致既有
+\[
+\left(\frac{d\delta x}{dy}\right)=0\quad\text{与}\quad
+\left(\frac{d\delta y}{dx}\right)=0,
+\]
+也将有
+\[
+\left(\frac{dd\delta x}{dxdy}\right)=0\quad\text{与}\quad
+\left(\frac{dd\delta y}{dxdy}\right)=0,
+\]
+这样，为 $\delta q'$ 求得的那两个不一致的值便被
+带到一致了。
+
+\section*{附注 2}
+\textbf{149.} 但如果我们只给唯一的量 $z$ 赋予变分，
+其余两个 $x$ 与 $y$ 完全保持不变，以致既有
+$\delta x=0$ 也有 $\delta y=0$，我们便将最顺利地
+迎击这一探究中的一切疑问；这样不仅为计算着想，
+而且这种变分演算（\emph{calculus variationum}）
+的用处也几乎不受限制。因为如果我们把任一曲面与
+另一个与它最接近的曲面比较，没有什么妨碍我们
+把所提出曲面的各个点归到那最接近曲面的这样一些
+点上：它们对应着同样的两条坐标 $x$ 与 $y$，
+只有第三条 $z$ 遭受变分。甚至这个假设，当我们
+进到积分式（\emph{formulae integrales}）时，
+就越发必要，因为整个事情始终归结到这样一类
+积分式：它们要求二重积分（\emph{duplex
+integratio}），其中一个积分只把 $x$、另一个只把
+$y$ 当作变量来处理；因此除非设定这两者的变分
+为零，否则由此将给计算带来极大的不便；这计算
+本身多半已经极其困难，看来最不明智的莫过于
+从这一方面再使困难倍增。因此我将这样安排这一
+处理：今后始终完全不给两个变量 $x$ 与 $y$ 赋予
+任何变分，只假定第三个 $z$ 被任意的变分 $\delta z$
+所增大，这里 $\delta z$ 将被看作 $x$ 与 $y$ 的任一
+函数，无论连续的还是不连续的。
+
+\section*{问题 17}
+\textbf{150.} 如果 $z$ 是 $x$ 与 $y$ 的任一函数，
+并给它赋予同样以任意方式依赖于 $x$ 与 $y$ 的变分
+$\delta z$，探究任一阶的全部微分式的变分。
+
+\emph{解。} 对于一阶微分，有这两个式子
+\[
+p=\left(\frac{dz}{dx}\right)\quad\text{与}\quad
+p'=\left(\frac{dz}{dy}\right),
+\]
+它们的变分，既然设想 $x$ 与 $y$ 不遭受任何变分，
+由上面求得的将这样得出：
+\[
+\delta p=\left(\frac{d\delta z}{dx}\right)\quad\text{与}\quad
+\delta p'=\left(\frac{d\delta z}{dy}\right).
+\]
+对于二阶微分，有这三个式子：
+\[
+q=\left(\frac{ddz}{dx^2}\right);\quad
+q'=\left(\frac{ddz}{dxdy}\right)\quad\text{与}\quad
+q''=\left(\frac{ddz}{dy^2}\right),
+\]
+以致有
+\[
+q=\left(\frac{dp}{dx}\right);\quad
+q'=\left(\frac{dp}{dy}\right)=\left(\frac{dp'}{dx}\right)
+\quad\text{与}\quad
+q''=\left(\frac{dp'}{dy}\right),
+\]
+它们的变分由前一问题、因为 $\delta x=0$ 与
+$\delta y=0$，是：
+\[
+\delta q=\left(\frac{dd\delta z}{dx^2}\right);\quad
+\delta q'\left(\frac{dd\delta z}{dxdy}\right);\quad
+\delta q''\left(\frac{dd\delta z}{dy^2}\right).
+\]
+\emph{译注：原书上式 $\delta q'$、$\delta q''$ 后
+漏印等号，照录。}
+以类似方式，如果我们上升到三阶微分，出现这四个
+式子：
+\[
+r=\left(\frac{d^3z}{dx^3}\right);\quad
+r'=\left(\frac{d^3z}{dx^2dy}\right);\quad
+r''=\left(\frac{d^3z}{dxdy^2}\right);\quad
+r'''=\left(\frac{d^3z}{dy^3}\right),
+\]
+它们的变分显然将这样表示：
+\[
+\delta r=\left(\frac{d^3\delta z}{dx^3}\right);\quad
+\delta r'=\left(\frac{d^3\delta z}{dx^2dy}\right);\quad
+\delta r''=\left(\frac{d^3\delta z}{dxdy^2}\right);\quad
+\delta r'''=\left(\frac{d^3\delta z}{dy^3}\right),
+\]
+由此本身清楚，更高阶的微分式的变分应当如何表示。
+
+\section*{推论 1}
+\textbf{151.} 由此现在显然，一般地，对于任一阶的
+微分式 $\left(\dfrac{d^{\mu+\nu}z}{dx^\mu dy^\nu}\right)$，
+它的变分将是
+$=\left(\dfrac{d^{\mu+\nu}\delta z}{dx^\mu dy^\nu}\right)$，
+上面全部式子都包含在这个形式中。
+
+\section*{推论 2}
+\textbf{152.} 其次也清楚：引入字母 $p$、$p'$ 代替
+一阶微分，字母 $q$、$q'$、$q''$ 代替二阶微分，
+字母 $r$、$r'$、$r''$、$r'''$ 代替三阶微分，
+字母 $s$、$s'$、$s''$、$s'''$、$s^{\mathrm{IV}}$ 等
+代替四阶微分，微分的外形（\emph{species
+differentialium}）便被去掉，正如我们在上面也曾
+用这类字母去掉微分的外形一样。
+
+\section*{附注}
+\textbf{153.} 既然两个变量 $x$ 与 $y$ 完全不彼此
+依赖，以致一个甚至可以保持同一值、而另一个通过
+一切可能的值而变分，显然这样一个微分式
+$\dfrac{dz}{dx}$——它本不会有任何确定的意义——
+在演算中绝不能找到位置。相反，当量 $z$ 是 $x$ 与
+$y$ 的函数时，这些式子
+$\left(\dfrac{dz}{dx}\right)$、$\left(\dfrac{dz}{dy}\right)$
+以及我们上面考察过的其余全部式子，都有确定的
+意义，也没有任何别的式子可以进入演算。其次，
+既然与此有关的全部问题都可以归结到使 $z$ 可以
+看作两个变量 $x$ 与 $y$ 的函数，这类式子
+$\left(\dfrac{dy}{dx}\right)$——其中量 $z$ 本应被
+看作常数——便由此被完全排除，也不应认为除上面
+提到的那些以外还有任何别的式子可以容许进入
+演算；这样，一切不含积分式的表达式，除了变量
+$x$、$y$、$z$ 本身以外，将不牵涉别的微分式，
+只牵涉那些其变分已在这里指明的式子。
+\emph{译注：原书 p.577 页眉误作 ``CAPVT IV.''，
+应为 ``CAPVT VI.''，照录并注于此。}
+
+\section*{问题 18}
+\textbf{154.} 如果 $z$ 是 $x$ 与 $y$ 的函数，并给它
+赋予以任意方式依赖于 $x$ 与 $y$ 的变分 $\delta z$，
+而 $V$ 是以任何方式由三个变量 $x$、$y$、$z$ 及它们
+任一阶的微分复合而成的量，探究它的变分 $\delta V$。
+
+\emph{解。} 为了在表达式 $V$ 中去掉微分的外形，
+我们如迄今所做的那样置：
+\begin{align*}
+p&=\left(\frac{dz}{dx}\right);\quad
+p'=\left(\frac{dz}{dy}\right),\\
+q&=\left(\frac{ddz}{dx^2}\right);\quad
+q'=\left(\frac{ddz}{dxdy}\right);\quad
+q''=\left(\frac{ddz}{dy^2}\right),\\
+r&=\left(\frac{d^3z}{dx^3}\right);\quad
+r'=\left(\frac{d^3z}{dx^2dy}\right);\quad
+r''=\left(\frac{d^3z}{dxdy^2}\right);\quad
+r'''=\left(\frac{d^3z}{dy^3}\right),\\
+&\text{等等。}
+\end{align*}
+这些式子由 $z$ 本身的变分产生的变分，我们这样
+确定：为清楚起见，置这个变分 $\delta z=\omega$，
+它必须看作两个变量 $x$ 与 $y$ 的任一函数，便有
+\begin{align*}
+\delta p&=\left(\frac{d\omega}{dx}\right);\quad
+\delta p'=\left(\frac{d\omega}{dy}\right)',\\
+\delta q&=\left(\frac{dd\omega}{dx^2}\right);\quad
+\delta q'=\left(\frac{dd\omega}{dxdy}\right);\quad
+\delta q''=\left(\frac{dd\omega}{dy^2}\right),\\
+\delta r&=\left(\frac{d^3\omega}{dx^3}\right);\quad
+\delta r'=\left(\frac{d^3\omega}{dx^2dy}\right);\quad
+\delta r''=\left(\frac{d^3\omega}{dxdy^2}\right);\quad
+\delta r'''=\left(\frac{d^3\omega}{dy^3}\right),\\
+&\text{等等。}
+\end{align*}
+\emph{译注：原书上式 $\delta p'$ 一项撇号印在括号
+之外，作 $\left(\dfrac{d\omega}{dy}\right)'$，照录；
+按上下文应为 $\delta p'=\left(\dfrac{d\omega}{dy}\right)$。}
+做了这些代入之后，所提出的表达式 $V$ 将成为这些
+量 $x$、$y$、$z$、$p$、$p'$、$q$、$q'$、$q''$、
+$r$、$r'$、$r''$、$r'''$ 等等的函数。因此它的
+微分将采取这样的形式：
+\begin{align*}
+dV={}&Ldx+Mdy+Ndz+Pdp+Qdq+Rdr\\
+&+P'dp'+Q'dq'+R'dr'\\
+&+Q''dq''+R''dr''\\
+&+R'''dr'''\\
+&\text{等等。}
+\end{align*}
+既然现在式子 $V$ 只在构成它的那些量变分时才接受
+变分，而两个 $x$ 与 $y$ 被设定为不变的，我们所求
+的它的变分将是：
+\begin{align*}
+\delta V={}&N\delta z+P\delta p+Q\delta q+R\delta r\\
+&+P'\delta p'+Q'\delta q'+R'\delta r'\\
+&+Q''\delta q''+R''\delta r''\\
+&+R'''\delta r'''\\
+&\text{等等，}
+\end{align*}
+而如果代入上面求得的变分、并为变分 $\delta z$
+写作 $\omega$，我们将有：
+\begin{align*}
+\delta V={}&N\omega
++P\left(\frac{d\omega}{dx}\right)
++Q\left(\frac{dd\omega}{dx^2}\right)
++R\left(\frac{d^3\omega}{dx^3}\right)\\
+&+P'\left(\frac{d\omega}{dy}\right)
++Q'\left(\frac{dd\omega}{dxdy}\right)
++R'\left(\frac{d^3\omega}{dx^2dy}\right)\\
+&+Q''\left(\frac{dd\omega}{dy^2}\right)
++R''\left(\frac{d^3\omega}{dxdy^2}\right)\\
+&+R'''\left(\frac{d^3\omega}{dy^3}\right)\\
+&\text{等等，}
+\end{align*}
+它的构成，如果更高阶的微分也进入的话，本身是
+明显的。
+
+\section*{推论 1}
+\textbf{155.} 既然 $\omega$ 被看作两个变量 $x$ 与 $y$
+的函数，构成变分 $\delta V$ 的各个部分的意义是
+确定的，这个变分应当被看作完全确定的。
+
+\section*{推论 2}
+\textbf{156.} 无论表达式 $V$ 如何充满微分，既然它
+应当被看作指示一个确定的值，施行代入之后，
+它始终应当从微分的外形中解放出来。
+
+\section*{推论 3}
+\textbf{157.} 如果把我们的三个变量归到一个曲面上，
+使它的坐标是 $AX=x$、$XY=y$（边注：Fig. 6）、
+$YZ=z$，只有纵坐标 $YZ=z$ 到处被理解为接受无限小
+的增量 $Zz=\delta z=\omega$，以致点 $z$ 落在另一个
+与该曲面无限少地相异的曲面上。
+
+\section*{附注}
+\textbf{158.} 这里必须迎击一个由此产生的疑问：
+我们曾说量 $z$ 应当看作两个变量 $x$ 与 $y$ 的函数；
+因为既然我们不给 $x$ 与 $y$ 本身赋予任何变分，
+如果在表达式 $V$ 中以 $z$ 用 $x$ 与 $y$ 表示的值
+代入 $z$ 的位置，它本身就会变成 $x$ 与 $y$ 的纯粹
+函数，因而不会接受任何变分。但应当指出：尽管
+$z$ 被考虑为 $x$ 与 $y$ 的函数，它却多半是未知的，
+当然当它的性质必须最终从变分的条件中抽出时
+是这样；而如果它从一开始就是给定的，当寻求
+变分时，仍适宜把这个函数 $z$ 看作仿佛未知的，
+并且绝不容许以用 $x$ 与 $y$ 表示的值代替它的位置，
+直到变分——它只依赖于唯一的 $z$——被彻底探究
+清楚为止。
+
+% 本文件止于 §158；全章 §141--§158 已全译，
+% 问题 15--18，原书 p.565--580，下一章始于 p.581。

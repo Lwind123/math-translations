@@ -29,7 +29,8 @@ books/<书名>/
 - `books/spherical-trigonometry/` Isaac Todhunter《球面三角》（Project Gutenberg #19770，公版）
 - `books/calculus-made-easy/` Silvanus P. Thompson《微积分原来这么简单》（Project Gutenberg #33283，公版）
 - `books/euler-integral-calculus/` 欧拉《积分学原理》卷一全译本（拉丁原文公版，AJbook 排版）
-- `books/euler-integral-calculus-vol2/` 欧拉《积分学原理》卷二全译本（拉丁原文公版，AJbook 排版；卷三续译中）
+- `books/euler-integral-calculus-vol2/` 欧拉《积分学原理》卷二全译本（拉丁原文公版，AJbook 排版）
+- `books/euler-integral-calculus-vol3/` 欧拉《积分学原理》卷三全译本（拉丁原文公版，AJbook 排版，含变分法附录与补遗）
 
 译本 PDF 为二进制文件，无法经连接器 snapshot 推送；源码在此仓库，PDF 需手动上传到各书 `translation/` 目录（离散数学译本 PDF 已手动上传）。
 

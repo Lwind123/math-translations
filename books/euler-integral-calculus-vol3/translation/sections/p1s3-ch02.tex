@@ -1,0 +1,593 @@
+% 欧拉《积分学原理》卷三 第一部分（Pars prima）第三节
+% （Sectio tertia）第二章
+% De integratione aequationum altiorum per reductionem ad inferiores
+% 《论借化归为较低阶方程积分较高阶方程》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书 p.359--377，
+% §395--§415，问题 64--68（其中 §405 原书误印作问题 63、
+% §407 误印作问题 67，与 §404 重号，§411 续作问题 68；
+% 译文照录并加译注）。下一章（第三章）始于原书 p.378。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 dx、dy，偏微分之比作括弧式
+% (dz/dx)、(ddz/dx^2)、(d^3z/dx^3) 等（括号表示另一变量
+% 取常量）；平方写作 aa、bb、xx；l 为双曲对数（今自然对数），
+% cos.、sin. 为余弦、正弦，f\colon x、\Gamma\colon y、
+% \Delta\colon y、\Sigma\colon y 表示任意函数，
+% \Gamma'\colon s 表示其导函数。
+% 原书疑似误印处照录并加译注，未默改（见问题编号）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论借化归为较低阶方程积分较高阶方程}
+% De integratione aequationum altiorum per reductionem ad inferiores
+
+\noindent\emph{译者按：本章原书 p.359--377，§395--§415，
+共问题 64--68，本文件逐句全译。原书问题编号有误印：
+§405 作「问题 63」、§407 作「问题 67」（与 §404 重号），
+§411 续作「问题 68」；下文照录原编号并加译注。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法：设较低阶方程满足高阶方程，微分验证；
+  % 或代换 z=e^x v 消去低阶项，再置二阶偏微分为 u，
+  % 化归为一阶方程，借乘子求 s、w，最后积分回 z。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {所给高阶方程（§395、§403、§411）\\
+     $\left(\dfrac{d^{3}z}{dx^{3}}\right)=a^{3}z$，
+     $\left(\dfrac{d^{4}z}{dy^{4}}\right)=aa\left(\dfrac{ddz}{dx^{2}}\right)$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {设较低阶方程满足它，如
+     $\left(\dfrac{dz}{dx}\right)=nz$、
+     $\left(\dfrac{ddz}{dy^{2}}\right)=b\left(\dfrac{dz}{dx}\right)$，微分验证};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {或作代换 $z=e^{x}v$ 消去低阶项（§404、§405、§407），\\
+     再置 $\left(\dfrac{ddv}{dx^{2}}\right)=u$ 化归为一阶方程};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {借乘子（\emph{multiplicator}）使微分式可积分，\\
+     求出 $s$ 与特积分 $w$，得 $u=w\,\Gamma\colon s$（§410）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {对 $x$ 积分两次并添任意函数 $\Delta\colon y$、$\Sigma\colon y$，\\
+     得完全积分（\emph{integrale completum}）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {只含 $\left(\dfrac{dz}{dx}\right)$、
+     $\left(\dfrac{ddz}{dx^{2}}\right)$ 等的方程，
+     把 $y$ 看作常量，\\
+     归入卷一的方法，常量换成 $y$ 的任意函数（§398--§402）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 64}
+\textbf{395.} 设所提出的是这样一个三阶（\emph{tertius gradus}）
+方程
+\[
+\left(\frac{d^{3}z}{dx^{3}}\right)=a^{3}z,
+\]
+求函数（\emph{functio}）$z$ 的性质。
+
+\emph{解。} 设这个较简单的一阶方程满足所提出的方程：
+\[
+\left(\frac{dz}{dx}\right)=nz,
+\]
+由此经微分得到
+\[
+\left(\frac{ddz}{dx^{2}}\right)=n\left(\frac{dz}{dx}\right)=nnz,
+\]
+由此进而
+\[
+\left(\frac{d^{3}z}{dx^{3}}\right)
+=nn\left(\frac{dz}{dx}\right)=n^{3}z,
+\]
+显然只要 $n^{3}=a^{3}$，所求便得到满足，而这可以以三种方式
+发生：
+\[
+\text{I.}\quad n=a;\qquad
+\text{II.}\quad n=\frac{-1+\surd-3}{2}a;\qquad
+\text{III.}\quad n=\frac{-1-\surd-3}{2}a.
+\]
+于是对 $n$ 的每一个值，求方程 $\left(\dfrac{dz}{dx}\right)=nz$
+的完全积分（\emph{integrale completum}），这三个积分合在一起
+将给出所提出方程的完全积分。而在方程
+$\left(\dfrac{dz}{dx}\right)=nz$ 中，量 $y$ 取作常量，于是
+$dz=nzdx$，即 $\dfrac{dz}{z}=ndx$，由此
+$lz=nx+l\Gamma\colon y$，即 $z=e^{nx}\Gamma\colon y$。
+现在把三个值赋予 $n$ 本身，对所提出的方程便有
+\[
+z=e^{ax}\Gamma\colon y
++e^{\frac{-1+\surd-3}{2}ax}\Delta\colon y
++e^{\frac{-1-\surd-3}{2}ax}\Sigma\colon y.
+\]
+而既然 $e^{m\surd-1}=\mathrm{cos.}\,m+\surd-1\,\mathrm{sin.}\,m$，
+改变任意函数（\emph{functiones arbitrariae}）的形式，便有
+\[
+z=e^{ax}\Gamma\colon y
++e^{-\frac{1}{2}ax}\mathrm{cos.}\,\frac{ax\surd3}{2}\,\Delta\colon y
++e^{-\frac{1}{2}ax}\mathrm{sin.}\,\frac{ax\surd3}{2}\,\Sigma\colon y.
+\]
+
+\section*{推论 1}
+\textbf{396.} 这个积分也可以这样表出：
+\[
+z=e^{ax}\Gamma\colon y
++e^{-\frac{1}{2}ax}\Delta\colon y\cdot
+\mathrm{cos.}\left(\frac{ax\surd3}{2}+Y\right),
+\]
+其中 $Y$ 表示 $y$ 的任一函数。
+
+\section*{推论 2}
+\textbf{397.} 因为需要三次积分，且在每一次中 $y$ 都作为常量
+处理；按照卷一的法则解这个方程 $d^{3}z=a^{3}zdx^{3}$，
+并以 $y$ 的三个任意函数代替常量；由此引出同一个解。
+
+\section*{问题 65}
+\textbf{398.} 设所提出的是这样一个任意阶的方程：
+\[
+Pz+Q\left(\frac{dz}{dx}\right)+R\left(\frac{ddz}{dx^{2}}\right)
++S\left(\frac{d^{3}z}{dx^{3}}\right)
++T\left(\frac{d^{4}z}{dx^{4}}\right)+\text{etc.}=0,
+\]
+其中字母 $P$、$Q$、$R$、$S$、$T$ 等表示两个变量 $x$ 与 $y$
+的任一函数，求函数 $z$ 的性质。
+
+\emph{解。} 由于在进行一切积分时，量 $y$ 始终看作常量，
+这个方程应看作只在两个变量 $x$ 与 $z$ 之间成立。因此按照
+卷一的法则，要处理的将是方程
+\[
+Pz+\frac{Qdz}{dx}+\frac{Rddz}{dx^{2}}+\frac{Sd^{3}z}{dx^{3}}
++\frac{Td^{4}z}{dx^{4}}+\text{etc.}=0,
+\]
+它的求解若能成功，只需以 $y$ 的任一函数代替各次积分所
+引入的常量；这样便得到所求的积分，而且只要这个方程能
+完全积分，它就是完全的。
+
+\section*{推论 1}
+\textbf{399.} 因此，若字母 $P$、$Q$、$R$、$S$ 等是常量，
+或者只包含单个变量 $y$，积分总是成功，因为我们在卷一中
+已一般地讲授了这类方程。
+
+\section*{推论 2}
+\textbf{400.} 其次，这个方程的求解也成功：
+\[
+Az+Bx\left(\frac{dz}{dx}\right)+Cx^{2}\left(\frac{ddz}{dx^{2}}\right)
++Dx^{3}\left(\frac{d^{3}z}{dx^{3}}\right)+\text{etc.}=0,
+\]
+不论字母 $A$、$B$、$C$ 等是常量，还是只为 $y$ 的函数。
+
+\section*{推论 3}
+\textbf{401.} 而且，即使这些形式不等于零，而是等于
+$x$ 与 $y$ 的任一函数，求解也同样成功，这是根据卷一
+最后几章所阐明的道理。
+
+\section*{附注}
+\textbf{402.} 这些还可以推广得远得多，推广到一切这样的
+方程：其中除
+$\left(\dfrac{dz}{dx}\right)$、$\left(\dfrac{ddz}{dx^{2}}\right)$、
+$\left(\dfrac{d^{3}z}{dx^{3}}\right)$ 等只包含 $x$ 一个变量的
+微分式外，不出现别的微分式。因为不论这些式子与有限量
+$x$、$y$、$z$ 怎样复合，方程总应看作属于卷一；因为在进行
+一切积分时，量 $y$ 始终作为常量处理。积分完成之后，区别
+只在于：以 $y$ 的任意函数代替任意常数引入计算。此处无需
+提醒：关于两个变量之一 $y$ 所说的，也应理解为适用于
+另一个变量 $x$。
+
+\section*{问题 66}
+\textbf{403.} 设所提出的是这个方程
+\[
+\left(\frac{ddz}{dx^{2}}\right)+b\left(\frac{ddz}{dxdy}\right)
+-2a\left(\frac{dz}{dx}\right)-ab\left(\frac{dz}{dy}\right)+aaz=0,
+\]
+求函数 $z$ 的性质。
+
+\emph{解。} 容易看出，这个简单的方程
+$\left(\dfrac{dz}{dx}\right)=az$ 满足所提出的方程，由此
+$z=e^{ax}$；于是我们置 $z=e^{ax}v$，便有
+\[
+\left(\frac{dz}{dx}\right)=e^{ax}\left(av+\left(\frac{dv}{dx}\right)\right),
+\qquad
+\left(\frac{dz}{dy}\right)=e^{ax}\left(\frac{dv}{dy}\right),
+\]
+由此
+\[
+\left(\frac{ddz}{dx^{2}}\right)
+=e^{ax}\left(aav+2a\left(\frac{dv}{dx}\right)
++\left(\frac{ddv}{dx^{2}}\right)\right)
+\]
+与
+\[
+\left(\frac{ddz}{dxdy}\right)
+=e^{ax}\left(a\left(\frac{dv}{dy}\right)
++\left(\frac{ddv}{dxdy}\right)\right),
+\]
+代入这些值并以 $e^{ax}$ 除方程，我们将有
+\[
+\left(\frac{ddv}{dx^{2}}\right)+b\left(\frac{ddv}{dxdy}\right)=0.
+\]
+由于此处到处出现 $\left(\dfrac{dv}{dx}\right)$，我们置
+$\left(\dfrac{dv}{dx}\right)=u$，便有
+\[
+\left(\frac{du}{dx}\right)+b\left(\frac{du}{dy}\right)=0,
+\]
+它的积分是 $f\colon(y-bx)=u$。于是我们写
+$u=\left(\dfrac{dv}{dx}\right)=-b\Gamma\colon(y-bx)$，
+使之产生 $v=\Gamma\colon(y-bx)+\Delta\colon y$，因此所求的
+积分将是
+\[
+z=e^{ax}\bigl(\Gamma\colon(y-bx)+\Delta\colon y\bigr),
+\]
+这一形式因含两个任意函数，显然是完全积分。
+
+\section*{问题 67}
+\textbf{404.} 设所提出的是这个方程：
+\[
+\begin{aligned}
+0={}&(a+2b)z-(2a+3b)\left(\frac{dz}{dx}\right)
++c\left(\frac{dz}{dy}\right)+a\left(\frac{ddz}{dx^{2}}\right)
+-2c\left(\frac{ddz}{dxdy}\right)\\
+&+b\left(\frac{d^{3}z}{dx^{3}}\right)
++c\left(\frac{d^{3}z}{dx^{2}dy}\right),
+\end{aligned}
+\]
+求函数 $z$ 的性质。
+
+\emph{解。} 这个方程显然如此构成，以致 $z=e^{x}$ 满足它；
+于是我们置 $z=e^{x}v$，便有
+\[
+\begin{aligned}
+\left(\frac{dz}{dx}\right)&=e^{x}\left(v+\left(\frac{dv}{dx}\right)\right);
+&
+\left(\frac{dz}{dy}\right)&=e^{x}\left(\frac{dv}{dy}\right);\\
+\left(\frac{ddz}{dx^{2}}\right)
+&=e^{x}\left(v+2\left(\frac{dv}{dx}\right)
++\left(\frac{ddv}{dx^{2}}\right)\right);
+&
+\left(\frac{ddz}{dxdy}\right)
+&=e^{x}\left(\left(\frac{dv}{dy}\right)
++\left(\frac{ddv}{dxdy}\right)\right);\\
+\left(\frac{d^{3}z}{dx^{3}}\right)
+&=e^{x}\left(v+3\left(\frac{dv}{dx}\right)
++3\left(\frac{ddv}{dx^{2}}\right)
++\left(\frac{d^{3}v}{dx^{3}}\right)\right);\\
+\left(\frac{d^{3}z}{dx^{2}dy}\right)
+&=e^{x}\left(\left(\frac{dv}{dy}\right)
++2\left(\frac{ddv}{dxdy}\right)
++\left(\frac{d^{3}v}{dx^{2}dy}\right)\right),
+\end{aligned}
+\]
+代入这些值，便产生这个颇为简单的方程：
+\[
+0=(a+3b)\left(\frac{ddv}{dx^{2}}\right)
++b\left(\frac{d^{3}v}{dx^{3}}\right)
++c\left(\frac{d^{3}v}{dx^{2}dy}\right),
+\]
+其中方便地出现：每一项都含有式子
+$\left(\dfrac{ddv}{dx^{2}}\right)$，因此置
+$\left(\dfrac{ddv}{dx^{2}}\right)=u$，便产生这个一阶微分方程
+\[
+0=(a+3b)u+b\left(\frac{du}{dx}\right)+c\left(\frac{du}{dy}\right),
+\]
+由此看出，若置 $du=pdx+qdy$，必须有
+$(a+3b)u+bp+cq=0$，它这样求解。置 $a+3b=f$，便有
+$q=-\dfrac{bp}{c}-\dfrac{fu}{c}$，于是
+$du=pdx-\dfrac{bpdy}{c}-\dfrac{fudy}{c}$，即
+\[
+dx-\frac{bdy}{c}=\frac{1}{p}\left(du+\frac{fudy}{c}\right)
+=\frac{u}{p}\left(\frac{du}{u}+\frac{fdy}{c}\right),
+\]
+这样就必须使 $\dfrac{u}{p}$ 是 $x-\dfrac{by}{c}$ 的函数，
+由此 $lu+\dfrac{fy}{c}=f\colon(cx-by)$，且
+\[
+u=e^{-\frac{fy}{c}}\Gamma'''\colon\left(x-\frac{by}{c}\right)
+=\left(\frac{ddv}{dx^{2}}\right).
+\]
+现在由于 $y$ 应看作常量，第一次积分给出
+\[
+\left(\frac{dv}{dx}\right)
+=e^{-\frac{fy}{c}}\Gamma''\colon\left(x-\frac{by}{c}\right)
++\Delta\colon y,
+\]
+第二次积分给出
+\[
+v=e^{-\frac{fy}{c}}\Gamma\colon\left(x-\frac{by}{c}\right)
++x\Delta\colon y+\Sigma\colon y.
+\]
+因此置 $a+3b=f$，所提出方程的完全积分是
+\[
+z=e^{x-\frac{fy}{c}}\Gamma\colon\left(x-\frac{by}{c}\right)
++e^{x}x\Delta\colon y+e^{x}\Sigma\colon y.
+\]
+
+\section*{问题 63}
+\emph{译注：原书此处作「问题 63」，按次序应为问题 68；
+此处照录。}
+
+\textbf{405.} 设所提出的是这个三阶微分方程
+\[
+\begin{aligned}
+0={}&Pz-3P\left(\frac{dz}{dx}\right)
++3P\left(\frac{ddz}{dx^{2}}\right)
+-P\left(\frac{d^{3}z}{dx^{3}}\right)
++Q\left(\frac{dz}{dy}\right)\\
+&-2Q\left(\frac{ddz}{dxdy}\right)
++Q\left(\frac{d^{3}z}{dx^{2}dy}\right),
+\end{aligned}
+\]
+其中 $P$ 与 $Q$ 是 $x$ 与 $y$ 的任一函数，求函数 $z$ 的性质。
+
+\emph{解。} 作代换 $z=e^{x}v$，因为从所给形式容易看出，
+把 $e^{x}$ 代入 $z$ 的位置是满足的，便得到这个方程：
+\[
+-P\left(\frac{d^{3}v}{dx^{3}}\right)
++Q\left(\frac{d^{3}v}{dx^{2}dy}\right)=0,
+\]
+它进而置 $\left(\dfrac{ddv}{dx^{2}}\right)=u$，使
+$v=\int\!\!\int udx^{2}$，便化为这个方程
+\[
+-P\left(\frac{du}{dx}\right)+Q\left(\frac{du}{dy}\right)=0.
+\]
+我们置 $du=pdx+qdy$，便有 $Qq=Pp$，由此 $q=\dfrac{Pp}{Q}$，
+因此 $du=p\left(dx+\dfrac{Pdy}{Q}\right)$；由此看出，量 $p$
+必须如此构成，使式子 $dx+\dfrac{Pdy}{Q}$ 乘以它之后变为
+可积分的。于是求乘子（\emph{multiplicator}）$M$，使式子
+$Qdx+Pdy$ 可积分，即 $\int M(Qdx+Pdy)=s$；于是我假设
+$x$ 与 $y$ 的这个函数 $s$ 可以求得，而因
+$Qdx+Pdy=\dfrac{ds}{M}$，我们将有 $du=\dfrac{pds}{MQ}$，
+由此看出 $\dfrac{p}{MQ}$ 表示量 $s$ 的一个函数。于是置
+$\dfrac{p}{MQ}=\Gamma'\colon s$，立刻有 $u=\Gamma\colon s$，
+由此 $v=\int dx\int dx\,\Gamma\colon s$，其中两次积分中量
+$y$ 都看作常量。因此问题的求解将是这样：
+
+为微分式 $Qdx+Pdy$ 求乘子 $M$，使它可积分，即
+$M(Qdx+Pdy)=ds$，求得 $x$ 与 $y$ 的这个函数 $s$ 后，便有
+\[
+z=e^{x}\int dx\int dx\,\Gamma\colon s
++e^{x}x\Delta\colon y+e^{x}\Sigma\colon y.
+\]
+
+\section*{附注}
+\textbf{406.} 在这些方程中，这种方便的用法出现：作代换
+$z=e^{x}v$ 后，它们取这样一种形式，使它容易进而化归为
+第一节所考虑的那种简单形式；因为即使微分并未被消去，
+其余各项却因这一代换而退出计算，以致随后可以利用新的
+代换 $\left(\dfrac{ddv}{dx^{2}}\right)=u$，借它的帮助到达
+一阶微分方程。单单一次代换本可做到这一点，如果我们一开始
+就置 $z=e^{x}\int\!\!\int udx^{2}$。但愿我们有这样的法则，
+借它能容易辨认出这类代换！同时，最后一个问题借上面
+§209 所援引的、适用范围宽广得多的办法，仍可求解。
+
+\section*{问题 67}
+\emph{译注：原书此处作「问题 67」，与 §404 重号，按次序
+应为问题 69；此处照录。}
+
+\textbf{407.} 设所提出的是这个三阶微分方程：
+\[
+\begin{aligned}
+0={}&(P+Q)z-(2P+3Q)\left(\frac{dz}{dx}\right)
++(P+3Q)\left(\frac{ddz}{dx^{2}}\right)
+-Q\left(\frac{d^{3}z}{dx^{3}}\right)\\
+&-R\left(\frac{dz}{dy}\right)
++2R\left(\frac{ddz}{dxdy}\right)
+-R\left(\frac{d^{3}z}{dx^{2}dy}\right),
+\end{aligned}
+\]
+其中 $P$、$Q$ 与 $R$ 是 $x$ 与 $y$ 的已知函数，求函数 $z$
+的性质。
+
+\emph{解。} 采用我们迄今一直使用的同一个代换 $z=e^{x}v$，
+所提出的方程变换为下面这个方程：
+\[
+0=P\left(\frac{ddv}{dx^{2}}\right)
+-Q\left(\frac{d^{3}v}{dx^{3}}\right)
+-R\left(\frac{d^{3}v}{dx^{2}dy}\right),
+\]
+其中方便地出现：置 $\left(\dfrac{ddv}{dx^{2}}\right)=u$，
+便产生这个一阶微分方程
+\[
+0=Pu-Q\left(\frac{du}{dx}\right)-R\left(\frac{du}{dy}\right),
+\]
+由此须求 $u$ 是 $x$ 与 $y$ 的什么样的函数。我们设
+$du=pdx+qdy$，而既然那个条件已经给出 $Pu=Qp+Rq$，
+按照上面 §209 所用的技巧，我们由此构成下面三个方程：
+\[
+\begin{aligned}
+Ldu&=Lpdx+Lqdy,\\
+MPudx&=MQpdx+MRqdx,\\
+NPudy&=NQpdy+NRqdy,
+\end{aligned}
+\]
+它们合为一个总和将给出：
+\[
+Ldu+Pu(Mdx+Ndy)
+=p\bigl((L+MQ)dx+NQdy\bigr)
++q\bigl((L+NR)dy+MRdx\bigr),
+\]
+其中由于三个量 $L$、$M$、$N$ 取决于我们的任意选择，
+先在它们之间确立这样一种关系，使后一成员的两部分获得
+公共因子，即
+\[
+L+MQ:NQ=MR:L+NR,\qquad\text{即}\qquad L=-MQ-NR,
+\]
+我们将有
+\[
+-du(MQ+NR)+Pu(Mdx+Ndy)=(Mq-Np)(Rdx-Qdy).
+\]
+求乘子 $T$，使式子 $Rdx-Qdy$ 可积分，即 $T(Rdx-Qdy)=ds$，
+由此函数 $T$ 与 $s$ 都可看作已知，而既然现在我们有
+\[
+-du(MQ+NR)+Pu(Mdx+Ndy)=(Mq-Np)\frac{ds}{T},
+\]
+即
+\[
+\frac{du}{u}-\frac{P(Mdx+Ndy)}{MQ+NR}
+=\frac{Np-Mq}{u(MQ+NR)}\cdot\frac{ds}{T}.
+\]
+现在由于 $P$、$Q$、$R$ 是 $x$ 与 $y$ 的已知函数，应当
+注意：在尚未确定的两个量 $M$ 与 $N$ 之间，总是可以确立
+这样一种关系，使式子 $\dfrac{P(Mdx+Ndy)}{MQ+NR}$ 容许
+积分；于是设它的积分 $=lw$，即
+\[
+Mdx+Ndy=\frac{MQ+NR}{P}\cdot\frac{dw}{w},
+\qquad\text{且}\qquad
+\frac{du}{u}=\frac{dw}{w}
++\frac{Np-Mq}{Tu(MQ+NR)}ds.
+\]
+因此量 $p$ 与 $q$ 必须如此构成，使
+$\dfrac{Np-Mq}{Tu(MQ+NR)}=f'\colon s$，由此
+$lu=lw+f\colon s$。以 $l\Gamma\colon s$ 代替 $f\colon s$，
+使之产生 $u=w\Gamma\colon s$，并因此
+$v=\int dx\int wdx\,\Gamma\colon s+x\Delta\colon y+\Sigma\colon y$。
+从而
+\[
+z=e^{x}\int dx\int wdx\,\Gamma\colon s
++e^{x}x\Delta\colon y+e^{x}\Sigma\colon y.
+\]
+
+\section*{推论 1}
+\textbf{408.} 因此，为从所提出的形式立刻引出这一求解，
+先求 $x$ 与 $y$ 的这样一个函数，称之为 $s$，使
+$ds=T(Rdx-Qdy)$，这靠求乘子来办，借它微分式 $Rdx-Qdy$
+变为可积分的。
+
+\section*{推论 2}
+\textbf{409.} 此外还必须求量 $w$。为此目的，在量 $M$ 与
+$N$ 之间确立这样一种关系，使
+$\int\dfrac{P(Mdx+Ndy)}{MQ+NR}=lw$；这一求法当然总是
+可以容许的。
+
+\section*{附注}
+\textbf{410.} 由于全部事情立刻被推进到：函数 $u$ 须由这个
+方程确定
+\[
+Pu=Q\left(\frac{du}{dx}\right)+R\left(\frac{du}{dy}\right),
+\]
+不用我在求解中所用的那些迂回，求解便可用下面的方法
+容易得多地完成，这为第一节提供了一个显著的补充。
+置 $\left(\dfrac{du}{dx}\right)=LMu$ 与
+$\left(\dfrac{du}{dy}\right)=LNu$，首先便有
+$P=L(MQ+NR)$，由此 $L=\dfrac{P}{MQ+NR}$；其次因
+$du=dx\left(\dfrac{du}{dx}\right)+dy\left(\dfrac{du}{dy}\right)$，
+我们将有
+\[
+\frac{du}{u}=L(Mdx+Ndy)=\frac{P(Mdx+Ndy)}{MQ+NR},
+\]
+其中 $M$ 与 $N$ 必须如此取，使积分成功，而这既然可以以
+无数种方式做到，由此得到的求解应看作完全的。然而，
+当特积分的情形已经确立时，由此便可用下面的方法方便得多地
+引出完全求解。也就是说，置
+$\dfrac{dw}{w}=\dfrac{P(Mdx+Ndy)}{MQ+NR}$，
+使 $w$ 的值取作 $u$ 时已经特地满足，并有
+$Pw=Q\left(\dfrac{dw}{dx}\right)+R\left(\dfrac{dw}{dy}\right)$。
+我们为完全值置 $u=w\Gamma\colon s$，作代换后得到：
+\[
+\begin{aligned}
+Pw\Gamma\colon s
+={}&Q\left(\frac{dw}{dx}\right)\Gamma\colon s
++R\left(\frac{dw}{dy}\right)\Gamma\colon s\\
+&+Qw\left(\frac{ds}{dx}\right)\Gamma'\colon s
++Rw\left(\frac{ds}{dy}\right)\Gamma'\colon s,
+\end{aligned}
+\]
+这个方程立刻收缩为这个方程：
+$Q\left(\dfrac{ds}{dx}\right)+R\left(\dfrac{ds}{dy}\right)=0$，
+由此我们断定
+$\left(\dfrac{ds}{dx}\right)=TR$ 与
+$\left(\dfrac{ds}{dy}\right)=-TQ$，并因此
+$ds=T(Rdx-Qdy)$，由此看出，这个量 $s$ 由式子 $Rdx-Qdy$
+求得：先须为它求使它可积分的因子 $T$，然后取它的积分
+为 $s$。因此此处尤其应注意，我们何等简洁地引出了同一个
+求解，而我们曾经历了那么多迂回才到达它。
+
+\section*{问题 68}
+\textbf{411.} 设所提出的是这个四阶微分方程：
+\[
+\left(\frac{d^{4}z}{dy^{4}}\right)
+=aa\left(\frac{ddz}{dx^{2}}\right),
+\]
+至少把函数 $z$ 的求法化归为较简单方程的求解。
+
+\emph{解。} 较仔细地考察这个方程的人，很快便会看出，
+这样一个较简单的方程满足它：
+\[
+\left(\frac{ddz}{dy^{2}}\right)=b\left(\frac{dz}{dx}\right);
+\]
+因为由此对 $y$ 微分，便有
+$\left(\dfrac{d^{3}z}{dy^{3}}\right)
+=b\left(\dfrac{ddz}{dxdy}\right)$，
+再以同样方式，
+$\left(\dfrac{d^{4}z}{dy^{4}}\right)
+=b\left(\dfrac{d^{3}z}{dxdy^{2}}\right)$；
+而由所设方程本身对 $x$ 微分，产生
+$\left(\dfrac{d^{3}z}{dxdy^{2}}\right)
+=b\left(\dfrac{ddz}{dx^{2}}\right)$，
+把这个值代入那里，便收集到
+$\left(\dfrac{d^{4}z}{dy^{4}}\right)
+=bb\left(\dfrac{ddz}{dx^{2}}\right)$，
+这一形式与所提出的相合，只要 $bb=aa$，而这可以以两种
+方式发生，$b=+a$ 与 $b=-a$。在我们解出这些较简单的方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)-a\left(\frac{dz}{dx}\right)=0
+\quad\text{它给出}\quad z=P,
+\]
+\[
+\left(\frac{ddz}{dy^{2}}\right)+a\left(\frac{dz}{dx}\right)=0
+\quad\text{它给出}\quad z=Q,
+\]
+之后，对所提出的方程便有 $z=P+Q$，而由于 $P$ 与 $Q$ 都
+包含两个任意函数，这样求得的积分包含四个这类函数，
+因此它是完全的。
+
+\section*{推论 1}
+\textbf{412.} 无穷多个特解（\emph{solutiones particulares}）
+容易引出，只需置 $z=e^{\mu x+\nu y}$；因为作代换后必须有
+$\nu^{4}=\mu\mu aa$ 与 $\mu=\pm\dfrac{\nu^{2}}{a}$。
+设 $\nu=\lambda a$，便有 $\mu=\pm\lambda\lambda a$，
+满足的积分是 $z=e^{\lambda a(y\pm\lambda x)}$。
+
+\section*{推论 2}
+\textbf{413.} 也可以置 $z=e^{\mu x}\mathrm{cos.}\,(\nu y+\alpha)$，
+由此 $\nu^{4}=\mu\mu aa$，如前一样，这样特积分的另一种
+形式是 $z=e^{\pm\lambda\lambda ax}\mathrm{cos.}\,(\lambda ay+\alpha)$。
+这类无穷多个式子合在一起，应看作几乎穷尽了完全积分。
+
+\section*{推论 3}
+\textbf{414.} 同样的求解以更一般的方式求得，只需置
+$z=XY$，由此
+$X\dfrac{d^{4}Y}{dy^{4}}=aaY\dfrac{ddX}{dx^{2}}$，
+把这个方程这样表出：
+$\dfrac{d^{4}Y}{Ydy^{4}}=\dfrac{aaddX}{Xdx^{2}}$，
+两边必须等于同一个常量。
+
+\section*{附注}
+\textbf{415.} 而我们把全部事情化归到的那个方程
+$\left(\dfrac{ddz}{dy^{2}}\right)=b\left(\dfrac{dz}{dx}\right)$，
+属于这样一类方程：它们似乎全然不能一般地求解，以致我们
+必须满足于特解。而所提出的方程并不只置于纯粹思辨之中，
+而是当一般地研究弹性薄板（\emph{laminae elasticae}）的
+极小振动时，会到达这样一个四阶方程的求解；这也正是
+为什么这个问题不像振动弦（\emph{chordae vibrantes}）那样，
+至今还不能一般地求解。而以类似方式容易理解，这个四阶方程
+\[
+\left(\frac{d^{4}z}{dy^{4}}\right)
+=aa\left(\frac{ddz}{dx^{2}}\right)
++2ab\left(\frac{dz}{dx}\right)+bbz
+\]
+化归为这个成对的二阶方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\pm a\left(\frac{dz}{dx}\right)\pm bz,
+\]
+而且不难事后引出其他情形，其中这种化归为较低阶的办法
+可以成立。
+
+% 本文件止于 §415；全章 §395--§415 已全译。

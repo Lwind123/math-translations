@@ -1,0 +1,683 @@
+% 欧拉《积分学原理》卷三 附录（Appendix de calculo variationum）第五章
+% De variatione formularum integralium variabiles
+% involventium, et duplicem relationem implicantium
+% 《论涉及变量、且包含双重关系的积分式的变分》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.549--564（下一章始于 p.565），§123--§140，
+% 问题 12--14。本文件全译全章，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：变分记号作 \delta，微分记号作 d；
+% y 对 x 的逐阶微分之比记作拉丁字母 p、q、r、s 等，
+% z 对 x 的逐阶微分之比记作德文字母（\emph{litterae
+% germanicae}）\mathfrak{p}、\mathfrak{q}、\mathfrak{r}、
+% \mathfrak{s} 等，相应的系数亦分拉丁大写 M、N、P、Q、R、S
+% 与德文大写 \mathfrak{N}、\mathfrak{P}、\mathfrak{Q}、
+% \mathfrak{R}、\mathfrak{S} 两套；\omega=\delta y-p\delta x，
+% \mathfrak{w}=\delta z-\mathfrak{p}\delta x；二阶微分写作
+% dd\omega、ddx^{2} 一类形式，三阶、四阶写作 d^{3}、d^{4}；
+% 平方写作 xx、pp、\mathfrak{p}\mathfrak{p}；Const. 为常量项；
+% 问题 14 中 v=\int\mathfrak{B}dx，\mathfrak{B} 为德文字母 B，
+% 带撇号的 N'、\mathfrak{N}' 等与带零号上标的 N^{\circ}、
+% \mathfrak{N}^{\circ} 等均照录原书（零号并非指数，见 §136 末）。
+% 章题以底本为准：底本作 ``variabiles involventium''，
+% 章题中并无 duas 或 tres 字样，然本章内容实论三个变量
+% x、y、z 与其间的双重关系（见 §128、§134）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论涉及变量、且包含双重关系的积分式的变分}
+% De variatione formularum integralium variabiles
+% involventium, et duplicem relationem implicantium
+
+\noindent\emph{译者按：本章原书 p.549--564，§123--§140，
+共问题 12--14，本文件逐句全译。章题底本作
+``De variatione formularum integralium variabiles
+involventium, et duplicem relationem implicantium''，
+其中并无``两个''或``三个''字样；本章实论三个变量
+$x$、$y$、$z$，$y$ 与 $z$ 均看作 $x$ 的函数，
+即三者之间由双重关系（两条方程）相联结，与下一章
+只含一条关系的情形相对。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法：先以 d 改 \delta 求任意式 W 的变分（问题 12，§123），
+  % 分拉丁、德文两套字母记 y、z 对 x 的微分之比（§124--§126）；
+  % 再求 \int Vdx 的变分（问题 13，§129），分部积分后得两条
+  % 欧拉--拉格朗日型方程（§131、§134）；最后 V 再含积分式
+  % v=\int\mathfrak{B}dx 时（问题 14，§136），以 I=\int Ldx、
+  % A 与带零号的系数归结为同一形式。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {问题 12（§123）：式 $W(x,y,z,\ldots)$ 的变分 $\delta W$\\
+     把微分记号 $d$ 换成变分记号 $\delta$ 即得};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.0)
+    {两套字母（§124--§126）：$dy=pdx$，$dp=qdx$，$\ldots$；\\
+     $dz=\mathfrak{p}dx$，$d\mathfrak{p}=\mathfrak{q}dx$，$\ldots$\\
+     $\omega=\delta y-p\delta x$，$\mathfrak{w}=\delta z-\mathfrak{p}\delta x$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {问题 13（§129）：$\delta\int Vdx$ 的变分\\
+     分部积分后分为含 $\omega$ 与含 $\mathfrak{w}$ 的两类项};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.6)
+    {极大极小（§131、§134）：两条方程\\
+     $N-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^{2}}-\cdots=0$ 与
+     $\mathfrak{N}-\dfrac{d\mathfrak{P}}{dx}
+     +\dfrac{dd\mathfrak{Q}}{dx^{2}}-\cdots=0$};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.3)
+    {问题 14（§136）：$V$ 再含 $v=\int\mathfrak{B}dx$\\
+     置 $I=\int Ldx$、终点值 $A$，系数改记 $N^{\circ}$、
+     $\mathfrak{N}^{\circ}$ 等，归结为同一形式};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.6)
+    {双重关系定出空间曲线（$y$、$z$ 皆为 $x$ 的函数，§128）；\\
+     推广到任意多个变量时，每多一个变量便多一类项（§135）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 12}
+\textbf{123.} 提出任一涉及三个变量 $x$、$y$、$z$
+连同它们的任意阶微分的式子，确定它由这三个变量的
+全部变分（\emph{variationes}）所产生的变分。
+
+\emph{解。} 设 $W$ 为所提出的那个式子；先求它的
+变分后的值 $W+\delta W$，它这样产生：以 $x$、$y$、$z$
+各自变分后的值
+\[
+x+\delta x,\qquad y+\delta y,\qquad z+\delta z
+\]
+代替 $x$、$y$、$z$，对它们的微分也同样以
+\[
+dx+d\delta x,\qquad dy+d\delta y,\qquad dz+d\delta z
+\]
+代替，如此下去：从所得的值中减去式子 $W$ 本身，
+剩下的就是它的变分 $\delta W$。由此可知，这个变分
+用通常的微分法（\emph{differentiatio}）即可得到，
+只要以变分记号 $\delta$ 代替微分记号 $d$ 写出便可。
+只需指出这一点便有帮助：若须取微分的变分，
+变分记号 $\delta$ 放在微分记号之间的什么位置都
+没有关系，如我们上面所证明的；因此变分记号
+始终可以放在最后的位置，当我们进到积分式
+（\emph{formulae integrales}）时，这看来最为方便，
+正如从迄今为止所讲的涉及两个变量的积分式中
+已经足够清楚的那样。
+
+\section*{推论 1}
+\textbf{124.} 既然 $z$ 与 $y$ 一样可以看作 $x$ 的
+函数（\emph{functio}），若置
+\[
+\frac{dy}{dx}=p\quad\text{且}\quad
+\frac{dz}{dx}=\mathfrak{p},
+\]
+便有
+\[
+\delta p=\frac{d\delta y-pd\delta x}{dx}\quad\text{且}\quad
+\delta\mathfrak{p}=\frac{d\delta z-\mathfrak{p}d\delta x}{dx},
+\]
+由此导出的式子也以同样方式与前面的不相差异。
+
+\section*{推论 2}
+\textbf{125.} 我们置
+\[
+\delta y-p\delta x=\omega\quad\text{且}\quad
+\delta z-\mathfrak{p}\delta x=\mathfrak{w},
+\]
+便有
+\[
+d\delta y-pd\delta x-qdx\delta x=d\omega\quad\text{且}\quad
+d\delta z-\mathfrak{p}d\delta x-\mathfrak{q}dx\delta x
+=d\mathfrak{w},
+\]
+即若置
+\[
+\frac{dp}{dx}=q\quad\text{且}\quad
+\frac{d\mathfrak{p}}{dx}=\mathfrak{q},
+\]
+由此明显有
+\[
+\delta p-q\delta x=\frac{d\omega}{dx}\quad\text{且}\quad
+\delta\mathfrak{p}-\mathfrak{q}\delta x
+=\frac{d\mathfrak{w}}{dx}.
+\]
+
+\section*{推论 3}
+\textbf{126.} 若我们进一步置
+\[
+\frac{dq}{dx}=r;\qquad
+\frac{d\mathfrak{q}}{dx}=\mathfrak{r};\qquad
+\frac{dr}{dx}=s;\qquad
+\frac{d\mathfrak{r}}{dx}=\mathfrak{s}\quad\text{等等。}
+\]
+取 $dx$ 为常量，以类似方式便有
+\[
+\begin{aligned}
+\delta q-r\delta x&=\frac{dd\omega}{dx^{2}}; &
+\delta\mathfrak{q}-\mathfrak{r}\delta x
+&=\frac{dd\mathfrak{w}}{dx^{2}},\\
+\delta r-s\delta x&=\frac{d^{3}\omega}{dx^{3}}; &
+\delta\mathfrak{r}-\mathfrak{s}\delta x
+&=\frac{d^{3}\mathfrak{w}}{dx^{3}},
+\end{aligned}
+\]
+如此下去。
+
+\section*{附注 1}
+\textbf{127.} 因此，无论待变分的式子有有限的值、
+无穷的值，还是消失的值，借这些规则它的变分
+都可以和上面一样求出；因为这些规则与前面的
+并无差异，只是这里必须引入两种微分值，一种以
+拉丁字母（\emph{litterae latinae}）$p$、$q$、$r$、$s$
+等等表示，另一种以德文字母（\emph{litterae
+germanicae}）$\mathfrak{p}$、$\mathfrak{q}$、$\mathfrak{r}$、
+$\mathfrak{s}$ 等等表示，其理由在于：这里两个变量
+$y$ 与 $z$ 都可以看作 $x$ 的函数。而若在三个坐标
+（\emph{coordinatae}）之间只给出或只求一条方程，
+这里引入的字母 $p$ 与 $\mathfrak{p}$ 就不会有确定的值，
+因为在不违背那条方程的前提下，分式 $\dfrac{dy}{dx}$
+与 $\dfrac{dz}{dx}$ 可以取一切可能的值。然而，
+若略去这些字母、而把微分本身留在计算中，
+即使对这一情形，解中所阐明的规则也将说明变分。
+
+\section*{附注 2}
+\textbf{128.} 上面我已经指出，三个变量而其关系
+由双重方程（\emph{gemina aequatio}）确定的这一情形，
+必须小心地与关系被设想为由一条方程确定的情形
+区别开来。这一差别从几何学（\emph{Geometria}）中
+得到最清楚的说明，在那里三个变量起三个坐标的作用；
+而在计算中也必须采用同样多的变量，不仅当问题
+关乎曲面（\emph{superficies}）时如此，当要探究
+不在同一平面内的曲线（\emph{lineae curvae}）时
+也如此。而在后一种情形下，曲线的确定要求在
+三个坐标之间有两条方程，以致任意两个都可以看作
+第三个的函数。曲面的性质则已经由三个坐标之间的
+一条方程确定，以致每一个都可以看作其余两个的函数。
+由此在处理本身中产生巨大的差别。因此本章可以
+用于探究这样的曲线：它们不在同一平面内，
+而享有某种极大或极小的性质。
+
+\section*{问题 13}
+\textbf{129.} 若 $V$ 是三个变量 $x$、$y$、$z$ 的
+任一函数，还包含它们的任意阶微分，而这些变量
+接受任意的变分，求积分式 $\int Vdx$ 的变分。
+
+\emph{解。} 无论什么微分进入函数 $V$，作如下代换
+（\emph{substitutiones}）：
+\[
+\begin{aligned}
+dy&=pdx; & dp&=qdx; & dq&=rdx; & dr&=sdx\quad\text{等等。}\\
+dz&=\mathfrak{p}dx; & d\mathfrak{p}&=\mathfrak{q}dx; &
+d\mathfrak{q}&=\mathfrak{r}dx; &
+d\mathfrak{r}&=\mathfrak{s}dx\quad\text{等等。}
+\end{aligned}
+\]
+它们便被消去，而量 $V$ 将是有限量 $x$、$y$、$z$、
+$p$、$q$、$r$、$s$ 等等、$\mathfrak{p}$、$\mathfrak{q}$、
+$\mathfrak{r}$、$\mathfrak{s}$ 等等的函数。因此它的微分
+将有如下形式：
+\[
+\begin{aligned}
+dV={}&Mdx+Ndy+Pdp+Qdq+Rdr+Sds+\text{等等。}\\
+&+\mathfrak{N}dz+\mathfrak{P}d\mathfrak{p}
++\mathfrak{Q}d\mathfrak{q}+\mathfrak{R}d\mathfrak{r}
++\mathfrak{S}d\mathfrak{s}+\text{等等。}
+\end{aligned}
+\]
+由此，把微分记号 $d$ 同时换成 $\delta$，便得到变分
+$\delta V$。而由上面所证明的，即使对三个变量的
+这一情形也有
+\[
+\delta\int Vdx=\int(Vd\delta x+dx\delta V)
+=V\delta x+\int(dx\delta V-dV\delta x).
+\]
+而作代换后将有
+\[
+\begin{aligned}
+\frac{dx\delta V-dV\delta x}{dx}
+={}&M\delta x+N\delta y+P\delta p+Q\delta q+R\delta r
++\text{等等。}\\
+&+\mathfrak{N}\delta z+\mathfrak{P}\delta\mathfrak{p}
++\mathfrak{Q}\delta\mathfrak{q}
++\mathfrak{R}\delta\mathfrak{r}+\text{等等。}\\
+&-M\delta x-Np\delta x-Pq\delta x-Qr\delta x-Rs\delta x
+-\text{等等。}\\
+&-\mathfrak{N}\mathfrak{p}\delta x
+-\mathfrak{P}\mathfrak{q}\delta x
+-\mathfrak{Q}\mathfrak{r}\delta x
+-\mathfrak{R}\mathfrak{s}\delta x-\text{等等。}
+\end{aligned}
+\]
+现在若为简短起见我们置
+\[
+\delta y-p\delta x=\omega\quad\text{且}\quad
+\delta z-\mathfrak{p}\delta x=\mathfrak{w},
+\]
+取元素（\emph{elementum}）$dx$ 为常量，由 §125 与
+§126 便有
+\[
+\begin{aligned}
+\delta p-q\delta x&=\frac{d\omega}{dx}; &
+\delta\mathfrak{p}-\mathfrak{q}\delta x
+&=\frac{d\mathfrak{w}}{dx},\\
+\delta q-r\delta x&=\frac{dd\omega}{dx^{2}}; &
+\delta\mathfrak{q}-\mathfrak{r}\delta x
+&=\frac{dd\mathfrak{w}}{dx^{2}},\\
+\delta r-s\delta x&=\frac{d^{3}\omega}{dx^{3}}; &
+\delta\mathfrak{r}-\mathfrak{s}\delta x
+&=\frac{d^{3}\mathfrak{w}}{dx^{3}},
+\end{aligned}
+\]
+等等。由此所求的变分可以方便地表成如下形式
+\[
+\delta\int Vdx=V\delta x+\int dx
+\left\{\begin{array}{l}
+N\omega+P\dfrac{d\omega}{dx}
++Q\dfrac{dd\omega}{dx^{2}}
++R\dfrac{d^{3}\omega}{dx^{3}}+\text{等等。}\\[2ex]
+\mathfrak{N}\mathfrak{w}
++\mathfrak{P}\dfrac{d\mathfrak{w}}{dx}
++\mathfrak{Q}\dfrac{dd\mathfrak{w}}{dx^{2}}
++\mathfrak{R}\dfrac{d^{3}\mathfrak{w}}{dx^{3}}
++\text{等等。}
+\end{array}\right\}
+\]
+它如上面一样化归为如下形式：
+\[
+\begin{aligned}
+\delta\int Vdx
+={}&+\int\omega dx\left(N-\frac{dP}{dx}
++\frac{ddQ}{dx^{2}}-\frac{d^{3}R}{dx^{3}}
++\frac{d^{4}S}{dx^{4}}-\text{等等。}\right)\\
+&+\int\mathfrak{w}dx\left(\mathfrak{N}
+-\frac{d\mathfrak{P}}{dx}
++\frac{dd\mathfrak{Q}}{dx^{2}}
+-\frac{d^{3}\mathfrak{R}}{dx^{3}}
++\frac{d^{4}\mathfrak{S}}{dx^{4}}-\text{等等。}\right)\\
+&+V\delta x+\omega\left(P-\frac{dQ}{dx}
++\frac{ddR}{dx^{2}}-\frac{d^{3}S}{dx^{3}}
++\text{等等。}\right)\\
+&+\text{Const.}+\mathfrak{w}\left(\mathfrak{P}
+-\frac{d\mathfrak{Q}}{dx}
++\frac{dd\mathfrak{R}}{dx^{2}}
+-\frac{d^{3}\mathfrak{S}}{dx^{3}}+\text{等等。}\right)\\
+&\qquad+\frac{d\omega}{dx}\left(Q-\frac{dR}{dx}
++\frac{ddS}{dx^{2}}-\text{等等。}\right)\\
+&\qquad+\frac{d\mathfrak{w}}{dx}\left(\mathfrak{Q}
+-\frac{d\mathfrak{R}}{dx}
++\frac{dd\mathfrak{S}}{dx^{2}}-\text{等等。}\right)\\
+&\qquad+\frac{dd\omega}{dx^{2}}\left(R-\frac{dS}{dx}
++\text{等等。}\right)\\
+&\qquad+\frac{dd\mathfrak{w}}{dx^{2}}
+\left(\mathfrak{R}-\frac{d\mathfrak{S}}{dx}
++\text{等等。}\right)\\
+&\qquad+\frac{d^{3}\omega}{dx^{3}}(S-\text{等等。})\\
+&\qquad+\frac{d^{3}\mathfrak{w}}{dx^{3}}
+(\mathfrak{S}-\text{等等。})
+\end{aligned}
+\]
+它的性质从前面的内容已经足够清楚，关于常量的
+添加也应作同样的注意。
+
+\section*{推论 1}
+\textbf{130.} 在这个解中，两个变量 $y$ 与 $z$
+都看作 $x$ 的函数，无论它们已经是已知的，
+还是要由变分的性质来确定。积分式 $\int Vdx$
+也不会有确定的值，除非 $y$ 与 $z$ 都被设想为
+由 $x$ 确定。
+
+\section*{推论 2}
+\textbf{131.} 若式子 $Vdx$ 本身是可积分的
+（\emph{integrabilis}），在三个变量之间不假定
+任何关系，积分 $\int Vdx$ 的变分也不能包含
+任何积分式，因此那时必须有：
+\[
+\begin{aligned}
+&N-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}
+-\frac{d^{3}R}{dx^{3}}+\frac{d^{4}S}{dx^{4}}
+-\text{等等。}=0\\
+\text{且}\quad
+&\mathfrak{N}-\frac{d\mathfrak{P}}{dx}
++\frac{dd\mathfrak{Q}}{dx^{2}}
+-\frac{d^{3}\mathfrak{R}}{dx^{3}}
++\frac{d^{4}\mathfrak{S}}{dx^{4}}-\text{等等。}=0.
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{132.} 反过来，若这两条方程也成立，
+这将是微分式 $Vdx$ 本身容许积分的确定判据
+（\emph{criterium}），在变量之间不确立任何关系。
+
+\section*{例}
+\textbf{133.} 为了更说明这个判据，我们取这样一个
+本身可积分的式子，设
+\[
+\int Vdx=\frac{zdy}{xdz}=\frac{pz}{x\mathfrak{p}},
+\]
+由此有
+\[
+V=\frac{-pz}{xx\mathfrak{p}}+\frac{p}{x}
++\frac{zq}{x\mathfrak{p}}
+-\frac{zp\mathfrak{q}}{x\mathfrak{p}\mathfrak{p}}.
+\]
+由它的微分我们得出 $N=0$，且
+\[
+P=\frac{-z}{xx\mathfrak{p}}+\frac{1}{x}
+-\frac{z\mathfrak{q}}{x\mathfrak{p}\mathfrak{p}};\qquad
+Q=\frac{z}{x\mathfrak{p}},
+\]
+进而
+\[
+\mathfrak{N}=\frac{-p}{xx\mathfrak{p}}
++\frac{q}{x\mathfrak{p}}
+-\frac{p\mathfrak{q}}{x\mathfrak{p}\mathfrak{p}},
+\]
+\[
+\mathfrak{P}=\frac{pz}{xx\mathfrak{p}\mathfrak{p}}
+-\frac{zq}{x\mathfrak{p}\mathfrak{p}}
++\frac{2zp\mathfrak{q}}{x\mathfrak{p}^{3}}
+\quad\text{且}\quad
+\mathfrak{Q}=\frac{-zp}{x\mathfrak{p}\mathfrak{p}}.
+\]
+现在对第一条方程，因 $N=0$，必须有
+\[
+-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}=0
+\quad\text{即}\quad
+P-\frac{dQ}{dx}=\text{Const.},
+\]
+它的真实性由 $Q$ 本身的微分立刻变得清楚。
+对另一条方程
+\[
+\mathfrak{N}-\frac{d\mathfrak{P}}{dx}
++\frac{dd\mathfrak{Q}}{dx^{2}}=0,
+\]
+因为由此有
+\[
+\int\mathfrak{N}dx
+=\mathfrak{P}-\frac{d\mathfrak{Q}}{dx},
+\]
+首先必须使这个式子是可积分的：
+\[
+\mathfrak{N}dx=\frac{-pdx}{xx\mathfrak{p}}
++\frac{qdx}{x\mathfrak{p}}
+-\frac{p\mathfrak{q}dx}{x\mathfrak{p}\mathfrak{p}},
+\]
+由此因 $qdx=dp$，明显有
+\[
+\int\mathfrak{N}dx=\frac{p}{x\mathfrak{p}}.
+\]
+因此剩下须有
+\[
+\frac{d\mathfrak{Q}}{dx}
+=\mathfrak{P}-\int\mathfrak{N}dx
+=\frac{pz}{xx\mathfrak{p}\mathfrak{p}}
+-\frac{zq}{x\mathfrak{p}\mathfrak{p}}
++\frac{2zp\mathfrak{q}}{x\mathfrak{p}^{3}}
+-\frac{p}{x\mathfrak{p}}.
+\]
+而把 $\mathfrak{Q}=\dfrac{-zp}{x\mathfrak{p}\mathfrak{p}}$
+微分，两边便产生完全的相等。
+
+\section*{附注 1}
+\textbf{134.} 因此，若问题归结到要使积分式
+$\int Vdx$ 取得极大值或极小值，那么首先在它的
+变分中，两个积分部分必须各自等于零，因为无论
+变分怎样设定，变分 $\delta\int Vdx$ 始终必须消失，
+由此产生那两条方程
+\[
+\begin{aligned}
+&N-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}
+-\frac{d^{3}R}{dx^{3}}+\frac{d^{4}S}{dx^{4}}
+-\text{等等。}=0\quad\text{且}\\
+&\mathfrak{N}-\frac{d\mathfrak{P}}{dx}
++\frac{dd\mathfrak{Q}}{dx^{2}}
+-\frac{d^{3}\mathfrak{R}}{dx^{3}}
++\frac{d^{4}\mathfrak{S}}{dx^{4}}-\text{等等。}=0,
+\end{aligned}
+\]
+以它们在三个变量 $x$、$y$、$z$ 之间的双重关系
+（\emph{duplex relatio}）被这样表出，以致此后
+$y$ 与 $z$ 都可以正确地看作 $x$ 的函数。而当这些
+方程是微分方程、且是较高阶的时，两边引入计算的
+任意常量（\emph{constantes arbitrariae}）的个数，
+与两条方程各自的微分阶数相同。而这些常量此后
+必须这样确定，使为积分式 $\int Vdx$ 的积分的起点
+与终点所规定的条件都得到满足，这件事归结为：
+此外变分的绝对部分（\emph{partes absolutae}）须被
+化归为零。也就是说，首先常量项必须这样确定，
+使为起点所规定的条件得到满足，在那里由问题的
+性质，小部分 $\omega$、$\mathfrak{w}$、
+$\dfrac{d\omega}{dx}$、$\dfrac{d\mathfrak{w}}{dx}$、
+$\dfrac{dd\omega}{dx^{2}}$、
+$\dfrac{dd\mathfrak{w}}{dx^{2}}$ 等等通常取得确定的值。
+然后当同样的事在积分终点附近发生时，
+由每一个这样的条件，通过积分进入的常量
+将被确定。
+
+\section*{附注 2}
+\textbf{135.} 在这里指出这一点将大有帮助：
+表出变分 $\delta\int Vdx$ 的那些项自然地分成
+两类（\emph{classes}），在其中一类里只见到那些
+关乎 $y$ 本身的可变性、即它相对于 $x$ 的关系的
+字母，而且是这样，仿佛量 $z$ 被取作常量一样；
+另一类则包含只依赖于 $z$ 本身的可变性的类似字母，
+仿佛量 $y$ 是常量一样。由此可以推断，若再加上
+第四个变量 $v$，它可以看作 $x$ 的函数，那么在那
+两类之外还必须加上第三类，它包含只依赖于 $v$
+一者的可变性的类似项。因此这里给出的解可以看作
+推广到了任意多个变量，只要设想在它们之间给出
+同样多的方程，使它们全都可以看作一个变量的函数。
+因此，尽管本章表面上只涉及三个变量，却应理解为
+它关乎任意多个变量，只要提出这样的条件，
+使最后其余一切都由一个变量确定。而这种形式的
+积分式 $\int Vdx$ 必然包含这样的条件；因为无论
+多少变量进入量 $V$，表达式 $\int Vdx$ 都完全不能
+取得确定的值，除非一切变量都可以看作一个变量
+$x$ 的函数。而那些关乎两个或多个彼此完全不依赖的
+变量的积分式，其情形则大不相同。
+
+\section*{问题 14}
+\textbf{136.} 若函数 $V$ 除三个变量 $x$、$y$、$z$
+连同它们的任意阶微分之外，还包含积分式
+$v=\int\mathfrak{B}dx$，其中 $\mathfrak{B}$ 是同一些
+变量 $x$、$y$、$z$ 连同它们的微分的任一函数，
+探究积分式 $\int Vdx$ 的变分。
+
+\emph{解。} 为了至少把微分的种类从计算中除去，
+我们如前置：
+\[
+\begin{aligned}
+dy&=pdx, & dp&=qdx, & dq&=rdx, & dr&=sdx\quad\text{等等。}\\
+dz&=\mathfrak{p}dx, & d\mathfrak{p}&=\mathfrak{q}dx, &
+d\mathfrak{q}&=\mathfrak{r}dx, &
+d\mathfrak{r}&=\mathfrak{s}dx\quad\text{等等。}
+\end{aligned}
+\]
+把函数 $V$ 微分后，产生
+\[
+\begin{aligned}
+dV={}&Ldv+Mdx+Ndy+Pdp+Qdq+Rdr+\text{等等。}\\
+&+\mathfrak{N}dz+\mathfrak{P}d\mathfrak{p}
++\mathfrak{Q}d\mathfrak{q}
++\mathfrak{R}d\mathfrak{r}+\text{等等。}
+\end{aligned}
+\]
+然后因 $dv=\mathfrak{B}dx$，有
+\[
+\begin{aligned}
+d\mathfrak{B}={}&M'dx+N'dy+P'dp+Q'dq+R'dr+\text{等等。}\\
+&+\mathfrak{N}'dz+\mathfrak{P}'d\mathfrak{p}
++\mathfrak{Q}'d\mathfrak{q}
++\mathfrak{R}'d\mathfrak{r}+\text{等等。}
+\end{aligned}
+\]
+在这里因字母不够，我用同样的字母加撇号
+（\emph{accentus}）来区别。由此同时得到同一些量
+$V$ 与 $\mathfrak{B}$ 的变分。现在，既然所求的是
+变分 $\delta\int Vdx$，我们首先如前有
+\[
+\delta\int Vdx=V\delta x+\int(dx\delta V-dV\delta x),
+\]
+在这里，既然 $V$ 本身的值与前面的并无差异，
+只是这里在它的微分 $dV$ 上加上了部分
+$Ldv=L\mathfrak{B}dx$，在变分 $\delta V$ 上加上了
+这一部分 $L\delta v=L\delta\int\mathfrak{B}dx$；
+所求的变分 $\delta\int Vdx$ 也将以先前求得的形式
+表出，只要在它上面加上这一项：
+\[
+\int L(dx\delta\int\mathfrak{B}dx-\mathfrak{B}dx\delta x)
+=\int Ldx(\delta\int\mathfrak{B}dx-\mathfrak{B}\delta x).
+\]
+而因为积分式 $\int\mathfrak{B}dx$ 与在前一问题中
+处理过的相同，若我们如在那里所做的那样，置
+\[
+\delta y-p\delta x=\omega\quad\text{且}\quad
+\delta z-\mathfrak{p}\delta x=\mathfrak{w},
+\]
+取元素 $dx$ 为常量，便有
+\[
+\delta\int\mathfrak{B}dx-\mathfrak{B}\delta x
+=\int dx
+\left\{\begin{array}{l}
+N'\omega+P'\dfrac{d\omega}{dx}
++Q'\dfrac{dd\omega}{dx^{2}}
++R'\dfrac{d^{3}\omega}{dx^{3}}+\text{等等。}\\[2ex]
+\mathfrak{N}'\mathfrak{w}
++\mathfrak{P}'\dfrac{d\mathfrak{w}}{dx}
++\mathfrak{Q}'\dfrac{dd\mathfrak{w}}{dx^{2}}
++\mathfrak{R}'\dfrac{d^{3}\mathfrak{w}}{dx^{3}}
++\text{等等。}
+\end{array}\right\}
+\]
+现在我们置积分 $\int Ldx=I$，即这样取它，
+使它在积分的起点消失，而在积分的终点
+（\emph{terminus finalis}）有 $I=A$，这样做后，
+对积分的整个范围便有
+\[
+\int Ldx(\delta\int\mathfrak{B}dx-\mathfrak{B}\delta x)
+=\int(A-I)dx
+\left\{\begin{array}{l}
+N'\omega+P'\dfrac{d\omega}{dx}
++Q'\dfrac{dd\omega}{dx^{2}}+\text{等等。}\\[2ex]
+\mathfrak{N}'\mathfrak{w}
++\mathfrak{P}'\dfrac{d\mathfrak{w}}{dx}
++\mathfrak{Q}'\dfrac{dd\mathfrak{w}}{dx^{2}}
++\text{等等。}
+\end{array}\right\}
+\]
+因此现在我们引入如下缩写（\emph{abbreviationes}）
+\[
+\begin{aligned}
+N+(A-I)N'&=N^{\circ}; &
+\mathfrak{N}+(A-I)\mathfrak{N}'&=\mathfrak{N}^{\circ},\\
+P+(A-I)P'&=P^{\circ}; &
+\mathfrak{P}+(A-I)\mathfrak{P}'&=\mathfrak{P}^{\circ},\\
+Q+(A-I)Q'&=Q^{\circ}; &
+\mathfrak{Q}+(A-I)\mathfrak{Q}'&=\mathfrak{Q}^{\circ},\\
+R+(A-I)R'&=R^{\circ}; &
+\mathfrak{R}+(A-I)\mathfrak{R}'&=\mathfrak{R}^{\circ},\\
+&\text{等等。} & &\text{等等。}
+\end{aligned}
+\]
+而明显地，所求的变分将表成如下形式：
+\[
+\delta\int Vdx=V\delta x+\int dx
+\left\{\begin{array}{l}
+N^{\circ}\omega+P^{\circ}\dfrac{d\omega}{dx}
++Q^{\circ}\dfrac{dd\omega}{dx^{2}}
++R^{\circ}\dfrac{d^{3}\omega}{dx^{3}}+\text{等等。}\\[2ex]
+\mathfrak{N}^{\circ}\mathfrak{w}
++\mathfrak{P}^{\circ}\dfrac{d\mathfrak{w}}{dx}
++\mathfrak{Q}^{\circ}\dfrac{dd\mathfrak{w}}{dx^{2}}
++\mathfrak{R}^{\circ}\dfrac{d^{3}\mathfrak{w}}{dx^{3}}
++\text{等等。}
+\end{array}\right\}
+\]
+它也如前展开为如下形式：
+\[
+\begin{aligned}
+\delta\int Vdx
+={}&+\int\omega dx\left(N^{\circ}
+-\frac{dP^{\circ}}{dx}+\frac{ddQ^{\circ}}{dx^{2}}
+-\frac{d^{3}R^{\circ}}{dx^{3}}
++\frac{d^{4}S^{\circ}}{dx^{4}}-\text{等等。}\right)\\
+&+\int\mathfrak{w}dx\left(\mathfrak{N}^{\circ}
+-\frac{d\mathfrak{P}^{\circ}}{dx}
++\frac{dd\mathfrak{Q}^{\circ}}{dx^{2}}
+-\frac{d^{3}\mathfrak{R}^{\circ}}{dx^{3}}
++\frac{d^{4}\mathfrak{S}^{\circ}}{dx^{4}}
+-\text{等等。}\right)\\
+&+V\delta x+\omega\left(P^{\circ}
+-\frac{dQ^{\circ}}{dx}+\frac{ddR^{\circ}}{dx^{2}}
+-\frac{d^{3}S^{\circ}}{dx^{3}}+\text{等等。}\right)\\
+&+\text{Const.}+\mathfrak{w}\left(\mathfrak{P}^{\circ}
+-\frac{d\mathfrak{Q}^{\circ}}{dx}
++\frac{dd\mathfrak{R}^{\circ}}{dx^{2}}
+-\frac{d^{3}\mathfrak{S}^{\circ}}{dx^{3}}
++\text{等等。}\right)\\
+&\qquad+\frac{d\omega}{dx}\left(Q^{\circ}
+-\frac{dR^{\circ}}{dx}+\frac{ddS^{\circ}}{dx^{2}}
+-\text{等等。}\right)\\
+&\qquad+\frac{d\mathfrak{w}}{dx}\left(\mathfrak{Q}^{\circ}
+-\frac{d\mathfrak{R}^{\circ}}{dx}
++\frac{dd\mathfrak{S}^{\circ}}{dx^{2}}
+-\text{等等。}\right)\\
+&\qquad+\frac{dd\omega}{dx^{2}}\left(R^{\circ}
+-\frac{dS^{\circ}}{dx}+\text{等等。}\right)\\
+&\qquad+\frac{dd\mathfrak{w}}{dx^{2}}
+\left(\mathfrak{R}^{\circ}
+-\frac{d\mathfrak{S}^{\circ}}{dx}+\text{等等。}\right)\\
+&\qquad+\frac{d^{3}\omega}{dx^{3}}(S^{\circ}
+-\text{等等。})\\
+&\qquad+\frac{d^{3}\mathfrak{w}}{dx^{3}}
+(\mathfrak{S}^{\circ}-\text{等等。})
+\end{aligned}
+\]
+在这里，不要让附在字母后面的零号
+（\emph{signum nihili}）使任何人不快，因为它
+并不表示指数（\emph{exponens}），而只是用来把
+这些字母与同样的、光秃秃地写出的字母区别开来。
+
+\section*{推论 1}
+\textbf{137.} 因此，若积分式 $\int Vdx$ 应当有
+极大值或极小值，所求得的变分的前两项必须等于零，
+由此产生两条微分方程，两个变量 $y$ 与 $z$ 相对于
+$x$ 的未定关系以它们确定。
+
+\section*{推论 2}
+\textbf{138.} 尽管对积分的起点与终点也许提出的
+条件的考虑尚未被计入，它却已经暗中进入了计算，
+因为字母 $I$ 与 $A$ 关乎积分的端点
+（\emph{termini integrationis}）。然而，在微分方程
+本身的处理中，它们又从计算中被逐出；因为当积分式
+$\int Ldx=I$ 被消去时，常量 $A$ 同时也随之而去。
+
+\section*{推论 3}
+\textbf{139.} 而在把这两条微分方程解出、且以最
+普遍的方式解出，以致引入计算的任意常量的个数
+与必须进行的积分的次数相同之后，那时才必须注意
+积分式 $\int Vdx$ 的两个端点的条件，因为这些常量
+必须由此、从变分的其余绝对项中确定。
+
+\section*{附注}
+\textbf{140.} 这个问题的解是这样构成的，以致现在
+已经足够清楚，更复杂的式子应当如何处理，例如
+若函数 $V$ 包含多个积分式，或者函数 $\mathfrak{B}$
+也包含新的积分式。甚至现在已经明显，若这类
+积分式包含多于三个的变量，应当如何求变分，
+以致若我想更详尽地追随这一论题，不仅是冗长乏味的，
+而且也是多余的。因此我进到这一学说的另一部分，
+它要深奥得多，在那里，即使在变量之间确立了关系，
+仍在计算中留下两个或多个彼此完全不依赖的变量。
+
+% 本文件止于 §140；全章 §123--§140 已全译，
+% 问题 12--14，原书 p.549--564，下一章始于 p.565。

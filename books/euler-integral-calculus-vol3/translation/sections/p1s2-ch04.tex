@@ -1,0 +1,1466 @@
+% 欧拉《积分学原理》卷三 第一部分（Pars prima）第二节
+% （Sectio secunda）第四章
+% Alia methodus peculiaris huiusmodi aequationes integrandi
+% 《论以另一种特殊方法积分这类方程》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书 p.262--291，
+% §322--§348，问题 52--55；下一章（第五章）始于原书 p.292。
+% 本文件全译全章，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：偏微分之比作 (\frac{dz}{dx})、(\frac{ddz}{dxdy})
+% 等括弧式，平方写作 xx、yy、qq，l 为双曲对数（今自然对数），
+% \surd 为根号，f\colon x 表示 x 的函数，f'\colon x、f''\colon x
+% 等为其微分式（今导数），\mathfrak{A}、\mathfrak{B} 等为原书
+% 花体字母，cos.、sin. 为余弦、正弦。
+% 原书疑似误印处照录并加译注，未默改（见 §332）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论以另一种特殊方法积分这类方程}
+% Alia methodus peculiaris huiusmodi aequationes integrandi
+
+\noindent\emph{译者按：本章原书 p.262--291，§322--§348，
+共问题 52--55，本文件逐句全译。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§322、§330）：对 (x+y) 型方程试设含任意函数
+  % 及其微分式的级数，定出指数与系数；级数在
+  % n=(m+i)(m-i-1) 时截断为有限形式；再借新变量 t、u
+  % 把一般方程化归于此型（§330），并用于弦与声音传播等例。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {所给方程（§322）\\
+     $(x+y)^{2}\left(\dfrac{ddz}{dxdy}\right)
+     +m(x+y)\left(\dfrac{dz}{dx}\right)
+     +m(x+y)\left(\dfrac{dz}{dy}\right)+nz=0$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {试设级数 $z=A(x+y)^{\lambda}f\colon x
+     +B(x+y)^{\lambda+1}f'\colon x+\cdots$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {比较系数，定出 $\lambda$ 与 $B,C,D,\cdots$\\
+     $n+2m\lambda+\lambda\lambda-\lambda=0$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {$m+\lambda+i=0$ 时级数截断\\
+     即 $n=(m+i)(m-i-1)$，积分成有限形式（§327）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {借新变量 $t$、$u$ 化归一般方程（§330）\\
+     应用于弦的运动与声音传播（§342--§345）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {问题 53 给出可化归的一般形式与三类特例（§330--§341），\\
+     问题 54、55 写出两个物理方程在整数 $m$ 时的完全积分\\
+     （§343、§345），附注论与黎卡提方程的联系（§346--§348）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 52}
+\textbf{322.} 若所提出的方程（\emph{aequatio}）有这种形式：
+\[
+(x+y)^{2}\left(\frac{ddz}{dxdy}\right)
++m(x+y)\left(\frac{dz}{dx}\right)
++m(x+y)\left(\frac{dz}{dy}\right)+nz=0,
+\]
+求它的完全积分（\emph{integrale completum}）。
+
+\emph{解。} 既然这里两个变量 $x$ 与 $y$ 以同等的方式进入，
+先置
+\[
+\begin{aligned}
+z={}&A(x+y)^{\lambda}f\colon x+B(x+y)^{\lambda+1}f'\colon x
++C(x+y)^{\lambda+2}f''\colon x\\
+&+D(x+y)^{\lambda+3}f'''\colon x\ \text{等等。}
+\end{aligned}
+\]
+为使代入较为容易，注意：置 $v=(x+y)^{\mu}F\colon x$，则
+\[
+\begin{aligned}
+\left(\frac{dv}{dx}\right)
+&=\mu(x+y)^{\mu-1}F\colon x+(x+y)^{\mu}F'\colon x,\\
+\left(\frac{dv}{dy}\right)&=\mu(x+y)^{\mu-1}F\colon x,\\
+\left(\frac{ddv}{dxdy}\right)
+&=\mu(\mu-1)(x+y)^{\mu-2}F\colon x
++\mu(x+y)^{\mu-1}F'\colon x.
+\end{aligned}
+\]
+于是作了代入，我们将得到这个方程
+\[
+\begin{array}{llll}
+0={}&nA(x+y)^{\lambda}f\colon x
+&+nB(x+y)^{\lambda+1}f'\colon x
+&+nC(x+y)^{\lambda+2}f''\colon x+\text{等等}\\
+&+2m\lambda A &+mA &+mB\\
+&+\lambda(\lambda-1)A &+2m(\lambda+1)B &+2m(\lambda+2)C\\
+& &+\lambda A &+(\lambda+1)B\\
+& &+(\lambda+1)\lambda B &+(\lambda+2)(\lambda+1)C
+\end{array}
+\]
+其中全部事情归结为系数 $A,B,C,D$ 等等的确定；不过很容易
+预先看出，取了上面的形式之后，$(x+y)$ 本身的幂在各单个
+项中将是相等的：因此必须有
+\[
+\begin{aligned}
+&n+2m\lambda+\lambda\lambda-\lambda=0,\\
+&(n+2m\lambda+2m+\lambda\lambda+\lambda)B+(m+\lambda)A=0,\\
+&(n+2m\lambda+4m+\lambda\lambda+3\lambda+2)C
++(m+\lambda+1)B=0,\\
+&(n+2m\lambda+6m+\lambda\lambda+5\lambda+6)D
++(m+\lambda+2)C=0,\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+这些确定式借第一式 $n+2m\lambda+\lambda\lambda-\lambda=0$
+可以更方便地表出如下：
+\[
+\begin{array}{l|l}
+B=-\dfrac{(m+\lambda)A}{2(m+\lambda)}, &
+F=-\dfrac{(m+\lambda+4)E}{5(2m+2\lambda+4)},\\[8pt]
+C=-\dfrac{(m+\lambda+1)B}{2(2m+2\lambda+1)}, &
+G=-\dfrac{(m+\lambda+5)F}{6(2m+2\lambda+5)},\\[8pt]
+D=-\dfrac{(m+\lambda+2)C}{3(2m+2\lambda+2)}, &
+H=-\dfrac{(m+\lambda+6)G}{7(2m+2\lambda+6)},\\[8pt]
+E=-\dfrac{(m+\lambda+3)D}{4(2m+2\lambda+3)}, &
+\qquad\text{等等，}
+\end{array}
+\]
+由此递进的规律是明显的。而对于指数 $\lambda$，我们求得
+两个值
+\[
+\lambda=\tfrac12-m\pm\surd\!\left(\tfrac14-m-n+mm\right),
+\]
+二者中任一个都同样可以取作 $\lambda$。不过这里尤其应当
+注意那些所设级数中断的情形，这发生在每当 $m+\lambda+i=0$
+的时候，其中 $i$ 表示任一正整数，零也不除外。因此这发生
+在每当
+\[
+\tfrac12+i\pm\surd\!\left(\tfrac14-m-n+mm\right)=0
+\]
+的时候，这除非 $\tfrac14-m-n+mm$ 是一个平方数便不可能。
+而求得了这种级数——无论它是有限的还是伸展到无穷——之后，
+为 $y$ 的函数又求得一个类似的级数，由此 $z$ 本身的值将
+这样表出：
+\[
+\begin{aligned}
+z={}&A(x+y)^{\lambda}(f\colon x+F\colon y)
++B(x+y)^{\lambda+1}(f'\colon x+F'\colon y)\\
+&+C(x+y)^{\lambda+2}(f''\colon x+F''\colon y)
++D(x+y)^{\lambda+3}(f'''\colon x+F'''\colon y)\\
+&+E(x+y)^{\lambda+4}(f^{\mathrm{IV}}\colon x
++F^{\mathrm{IV}}\colon y)
++F(x+y)^{\lambda+5}(f^{\mathrm{V}}\colon x
++F^{\mathrm{V}}\colon y)\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+其中既然有两个任意函数（\emph{functiones arbitrariae}），
+这便是确切的标志：这个形式是所提出方程的完全积分。
+
+\section*{推论 1}
+\textbf{323.} 若 $\lambda=-m$，即 $n-mm+m=0$，或
+$n=mm-m$，积分将由唯一的一项构成，因为 $B=0$，积分将是
+\[
+z=A(x+y)^{-m}(f\colon x+F\colon y).
+\]
+
+\section*{推论 2}
+\textbf{324.} 而积分将包含两项，若 $\lambda=-m-1$，或
+$n=mm-m-2=(m+1)(m-2)$；这时 $B=-\tfrac12A$，积分将是
+\[
+z=(x+y)^{-m-1}(f\colon x+F\colon y)
+-\tfrac12(x+y)^{-m}(f'\colon x+F'\colon y).
+\]
+
+\section*{推论 3}
+\textbf{325.} 积分将由三项构成，若 $\lambda=-m-2$，或
+$n=(m+2)(m-3)$；这时
+\[
+B=-\tfrac12A;\qquad\text{且}\qquad
+C=-\tfrac16B=+\tfrac1{12}A;
+\]
+而积分是
+\[
+\begin{aligned}
+z={}&(x+y)^{-m-2}(f\colon x+F\colon y)
+-\tfrac12(x+y)^{-m-1}(f'\colon x+F'\colon y)\\
+&+\tfrac1{12}(x+y)^{-m}(f''\colon x+F''\colon y).
+\end{aligned}
+\]
+
+\section*{推论 4}
+\textbf{326.} 而积分将由四项构成，若 $\lambda=-m-3$，即
+$n=(m+3)(m-4)$；这时则有
+\[
+B=-\tfrac12A;\quad C=-\tfrac15B=+\tfrac1{10}A;\quad
+D=-\tfrac1{12}C=-\tfrac1{120}A,
+\]
+积分是：
+\[
+\begin{aligned}
+z={}&(x+y)^{-m-3}(f\colon x+F\colon y)
+-\tfrac12(x+y)^{-m-2}(f'\colon x+F'\colon y)\\
+&+\tfrac1{10}(x+y)^{-m-1}(f''\colon x+F''\colon y)
+-\tfrac1{120}(x+y)^{-m}(f'''\colon x+F'''\colon y).
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{327.} 若一般地我们置 $\lambda+m=-i$，则
+$n=(m+i)(m-i-1)$，而这时
+\[
+B=-\tfrac12A;\quad
+C=-\frac{(i-1)B}{2(2i-1)};\quad
+D=-\frac{(i-2)C}{3(2i-2)};\quad
+E=-\frac{(i-3)D}{4(2i-3)},
+\]
+由此把它们全都化归到第一项：
+\[
+\begin{aligned}
+&B=-\tfrac12A;\qquad
+C=\frac{(i-1)}{2\cdot2\cdot(2i-1)}A;\qquad
+D=\frac{-(i-2)}{2\cdot2\cdot2\cdot3(2i-1)}A;\\
+&E=\frac{+(i-2)(i-3)}
+{2\cdot2\cdot2\cdot3\cdot4(2i-1)(2i-3)}A;\qquad
+F=\frac{-(i-3)(i-4)}
+{2\cdot2\cdot2\cdot2\cdot3\cdot4\cdot5(2i-1)(2i-3)}A
+\ \text{等等，}
+\end{aligned}
+\]
+它们是这样：
+\[
+\begin{array}{l|cccccc}
+ & A & B & C & D & E & F\\\hline
+i=1 & 1 & -\frac12 & 0 & 0 & 0 & 0\\
+i=2 & 1 & -\frac12 & \frac1{12} & 0 & 0 & 0\\
+i=3 & 1 & -\frac12 & \frac2{20} & -\frac1{120} & 0 & 0\\
+i=4 & 1 & -\frac12 & \frac3{28} & -\frac2{7\cdot24}
+ & \frac{2\cdot1}{96\cdot7\cdot5} & 0\\
+i=5 & 1 & -\frac12 & \frac4{36} & -\frac3{9\cdot24}
+ & \frac{3\cdot2}{96\cdot9\cdot7}
+ & -\frac{2\cdot1}{960\cdot9\cdot7}\\
+i=6 & 1 & -\frac12 & \frac5{44} & -\frac4{11\cdot24}
+ & \frac{4\cdot3}{96\cdot11\cdot9}
+ & -\frac{3\cdot2}{960\cdot11\cdot9}
+\end{array}
+\]
+这样，这个方程：
+\[
+\left(\frac{ddz}{dxdy}\right)
++\frac{m}{x+y}\left(\frac{dz}{dx}\right)
++\frac{m}{x+y}\left(\frac{dz}{dy}\right)
++\frac{(m+i)(m-i-1)}{(x+y)^{2}}z=0
+\]
+的完全积分将是：
+\[
+\begin{aligned}
+z={}&+(x+y)^{-m-i}(f\colon x+F\colon y)\\
+&-\frac{i}{2i}(x+y)^{-m-i+1}(f'\colon x+F'\colon y)\\
+&+\frac{i(i-1)}{2i\cdot2(2i-1)}(x+y)^{-m-i+2}
+(f''\colon x+F''\colon y)\\
+&-\frac{i(i-1)(i-2)}{2i\cdot2(2i-1)\cdot3(2i-2)}
+(x+y)^{-m-i+3}(f'''\colon x+F'''\colon y)\\
+&+\frac{i(i-1)(i-2)(i-3)}
+{2i\cdot2(2i-1)\cdot3(2i-2)\cdot4(2i-3)}
+(x+y)^{-m-i+4}(f^{\mathrm{IV}}\colon x
++F^{\mathrm{IV}}\colon y)\\
+&-\frac{i(i-1)(i-2)(i-3)(i-4)}
+{2i\cdot2(2i-1)\cdot3(2i-2)\cdot4(2i-3)\cdot5(2i-4)}
+(x+y)^{-m-i+5}(f^{\mathrm{V}}\colon x
++F^{\mathrm{V}}\colon y)\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+这个形式每当 $i$ 是正整数，便由有限数目的项构成；否则
+便伸展到无穷。尤其是这一积分有这个奇特之处：它不但包含
+任意函数 $f\colon x$ 与 $F\colon y$ 本身，而且包含它们的
+微分式（\emph{formulas differentiales}）。
+
+\section*{例}
+\textbf{328.} 若出现这个方程
+\[
+\left(\frac{ddz}{dxdy}\right)
++\frac{m}{x+y}\left(\frac{dz}{dx}\right)
++\frac{m}{x+y}\left(\frac{dz}{dy}\right)=0,
+\]
+确定那些它的积分能以有限形式展出的情形。
+
+既然这里 $n=(m+i)(m-i-1)=0$，为 $i$ 取正整数，将有
+两列情形，其中积分成功：一列是 $m=-i$，另一列是
+$m=i+1$，这样一般说来，每当 $m$ 是整数——无论正的还是
+负的——有限积分便成立。于是首先，若 $m=-i$，将有
+\[
+\begin{aligned}
+z={}&1(f\colon x+F\colon y)
+-\frac{i}{2i}(x+y)(f'\colon x+F'\colon y)\\
+&+\tfrac12\cdot\frac{i(i-1)}{2i(2i-1)}(x+y)^{2}
+(f''\colon x+F''\colon y)\\
+&-\tfrac16\cdot\frac{i(i-1)(i-2)}{2i(2i-1)(2i-2)}
+(x+y)^{3}(f'''\colon x+F'''\colon y)\\
+&+\tfrac1{24}\cdot
+\frac{i(i-1)(i-2)(i-3)}{2i(2i-1)(2i-2)(2i-3)}
+(x+y)^{4}(f^{\mathrm{IV}}\colon x
++F^{\mathrm{IV}}\colon y)\\
+&\qquad\text{等等。}
+\end{aligned}
+\]
+其次，若 $m=i+1$，将有
+\[
+\begin{aligned}
+(x+y)^{2i+1}z={}&1(f\colon x+F\colon y)
+-\frac{i}{2i}(x+y)(f'\colon x+F'\colon y)\\
+&+\tfrac12\cdot\frac{i(i-1)}{2i(2i-1)}(x+y)^{2}
+(f''\colon x+F''\colon y)\\
+&-\tfrac16\cdot\frac{i(i-1)(i-2)}{2i(2i-1)(2i-2)}
+(x+y)^{3}(f'''\colon x+F'''\colon y)\\
+&+\tfrac1{24}\cdot
+\frac{i(i-1)(i-2)(i-3)}{2i(2i-1)(2i-2)(2i-3)}
+(x+y)^{4}(f^{\mathrm{IV}}\colon x
++F^{\mathrm{IV}}\colon y)\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+也就是说，两边有同一个表达式，前一情形中它等于量 $z$
+本身，后一情形中它等于量 $(x+y)^{2i+1}z$。为把这些情形
+逐个更分明地展开，我们置：
+\[
+\begin{aligned}
+A&=(f\colon x+F\colon y),\\
+B&=(f\colon x+F\colon y)-\tfrac12(x+y)(f'\colon x+F'\colon y),\\
+C&=(f\colon x+F\colon y)-\tfrac12(x+y)(f'\colon x+F'\colon y)
++\frac1{4\cdot3}(x+y)^{2}(f''\colon x+F''\colon y),\\
+D&=(f\colon x+F\colon y)-\tfrac12(x+y)(f'\colon x+F'\colon y)
++\frac3{6\cdot5}(x+y)^{2}(f''\colon x+F''\colon y)\\
+&\qquad-\frac1{6\cdot5\cdot4}(x+y)^{3}
+(f'''\colon x+F'''\colon y),\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+或者为简短起见置：
+\[
+\begin{aligned}
+\mathfrak{A}&=f\colon x+F\colon y;\\
+\mathfrak{B}&=(x+y)(f'\colon x+F'\colon y);\\
+\mathfrak{C}&=(x+y)^{2}(f''\colon x+F''\colon y);\\
+\mathfrak{D}&=(x+y)^{3}(f'''\colon x+F'''\colon y);\\
+\mathfrak{E}&=(x+y)^{4}(f^{\mathrm{IV}}\colon x
++F^{\mathrm{IV}}\colon y);\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+则
+\[
+\begin{aligned}
+A&=\mathfrak{A},\\
+B&=\mathfrak{A}-\tfrac12\mathfrak{B},\\
+C&=\mathfrak{A}-\tfrac12\mathfrak{B}
++\frac1{4\cdot3}\mathfrak{C},\\
+D&=\mathfrak{A}-\tfrac12\mathfrak{B}
++\frac3{6\cdot5}\mathfrak{C}
+-\frac1{6\cdot5\cdot4}\mathfrak{D},\\
+E&=\mathfrak{A}-\tfrac48\mathfrak{B}
++\frac6{8\cdot7}\mathfrak{C}
+-\frac4{8\cdot7\cdot6}\mathfrak{D}
++\frac1{8\cdot7\cdot6\cdot5}\mathfrak{E},\\
+F&=\mathfrak{A}-\tfrac5{10}\mathfrak{B}
++\frac{10}{10\cdot9}\mathfrak{C}
+-\frac{10}{10\cdot9\cdot8}\mathfrak{D}
++\frac5{10\cdot9\cdot8\cdot7}\mathfrak{E}
+-\frac1{10\cdot9\cdot8\cdot7\cdot6}\mathfrak{F},\\
+G&=\mathfrak{A}-\tfrac6{12}\mathfrak{B}
++\frac{15}{12\cdot11}\mathfrak{C}
+-\frac{20}{12\cdot11\cdot10}\mathfrak{D}
++\frac{15}{12\cdot11\cdot10\cdot9}\mathfrak{E}
+-\frac6{12\cdot11\cdot10\cdot9\cdot8}\mathfrak{F}\\
+&\qquad+\frac1{12\cdot11\cdot10\cdot9\cdot8\cdot7}
+\mathfrak{G},\\
+&\qquad\text{等等。}
+\end{aligned}
+\]
+求得了这些值之后，对于两列，将有：
+\[
+\begin{array}{ll||ll}
+\text{若} & \text{则} & \text{若} & \text{则}\\
+m=0; & z=A & m=1; & (x+y)z=A\\
+m=-1; & z=B & m=2; & (x+y)^{3}z=B\\
+m=-2; & z=C & m=3; & (x+y)^{5}z=C\\
+m=-3; & z=D & m=4; & (x+y)^{7}z=D\\
+m=-4; & z=E & m=5; & (x+y)^{9}z=E\\
+m=-5; & z=F & m=6; & (x+y)^{11}z=F\\
+m=-6; & z=G & m=7; & (x+y)^{13}z=G\\
+\text{等等。} & & \text{等等。} &
+\end{array}
+\]
+
+\section*{附注}
+\textbf{329.} 若为 $i$ 取一个负数，表达式便伸展到无穷。
+因为设 $i=-k$，则由第一个公式将有 $m=k$，因此
+\[
+z=\mathfrak{A}-\frac{k}{2k}\mathfrak{B}
++\tfrac12\cdot\frac{k(k+1)}{2k(2k+1)}\mathfrak{C}
+-\tfrac16\cdot\frac{k(k+1)(k+2)}{2k(2k+1)(2k+2)}
+\mathfrak{D}+\text{等等，}
+\]
+伸展到无穷。而对于同一情形 $m=k$，另一个形式因
+$i=k-1$ 给出
+\[
+\begin{aligned}
+(x+y)^{2k-1}z={}&\mathfrak{A}
+-\frac{(k-1)}{2k-2}\mathfrak{B}
++\tfrac12\cdot\frac{(k-1)(k-2)}{(2k-2)(2k-3)}
+\mathfrak{C}\\
+&-\tfrac16\cdot
+\frac{(k-1)(k-2)(k-3)}{(2k-2)(2k-3)(2k-4)}
+\mathfrak{D}+\text{等等，}
+\end{aligned}
+\]
+不过这两个形式不应被看作绝对相等，而是在后一个中函数
+$f\colon x$ 与 $F\colon y$ 将有别的形式，以致二者仍然
+同样满足。情形 $k=\tfrac12$ 时，二者完全一致：而我们置
+$k=0$，使前者给出
+\[
+z=\mathfrak{A}=f\colon x+F\colon y,
+\]
+而后者给出
+\[
+\frac{z}{x+y}=\mathfrak{A}-\tfrac12\mathfrak{B}
++\tfrac16\mathfrak{C}-\tfrac1{24}\mathfrak{D}
++\tfrac1{120}\mathfrak{E}-\text{等等。}
+\]
+为使二者的一致显现出来，在这后一个中设
+$f\colon x=ax^{3}$ 与 $F\colon y=by^{2}$，则：
+\[
+\begin{aligned}
+\mathfrak{A}&=ax^{3}+by^{2};\qquad
+\mathfrak{B}=(x+y)(3axx+2by);\\
+\mathfrak{C}&=(x+y)^{2}(6ax+2b);\qquad
+\mathfrak{D}=(x+y)^{3}6a,
+\end{aligned}
+\]
+而其余部分消失。于是我们将从后者得到
+\[
+\begin{aligned}
+z={}&(x+y)(ax^{3}+by^{2})
+-\tfrac12(x+y)^{2}(3axx+2by)\\
+&+\tfrac13(x+y)^{3}(3ax+b)-\tfrac14(x+y)^{4}a,
+\end{aligned}
+\]
+它展开后给出
+\[
+\tfrac14ax^{4}-\tfrac14ay^{4}
++\tfrac13bx^{3}+\tfrac13by^{3}=z,
+\]
+这个形式无论如何都包含在前者 $z=f\colon x+F\colon y$
+之中。因此这两个一般形式的一致就更加值得注意了。
+
+\section*{问题 53}
+\textbf{330.} 求那些情形，其中这个一般方程：
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+-QQ\left(\frac{ddz}{dx^{2}}\right)
++R\left(\frac{dz}{dy}\right)
++S\left(\frac{dz}{dx}\right)+Tz=0
+\]
+能化归为前面的形式，因而能在同样的情形下积分。
+
+\emph{解。} 引入两个新变量 $t$ 与 $u$，使之如 §319 所用
+的化归——其中 $P=0$ 与 $V=0$——所表明的那样：
+\[
+t=\int p(dx+Qdy)\qquad\text{且}\qquad
+u=\int q(dx-Qdy),
+\]
+若我们为缩写置：
+\[
+\begin{aligned}
+M&=S+QR+\left(\frac{dQ}{dy}\right)
++Q\left(\frac{dQ}{dx}\right),\\
+N&=S-QR-\left(\frac{dQ}{dy}\right)
++Q\left(\frac{dQ}{dx}\right),
+\end{aligned}
+\]
+将产生这个方程：
+\[
+\left(\frac{ddz}{dtdu}\right)
+-\frac{pM}{4QQq}\left(\frac{dz}{dt}\right)
+-\frac{N}{4QQp}\left(\frac{dz}{du}\right)
+-\frac{T}{4QQpq}z=0,
+\]
+因此必须把它化归为这个形式：
+\[
+\left(\frac{ddz}{dtdu}\right)
++\frac{m}{t+u}\left(\frac{dz}{dt}\right)
++\frac{m}{t+u}\left(\frac{dz}{du}\right)
++\frac{n}{(t+u)^{2}}z=0,
+\]
+它的可积分情形我们先前已经指出，即每当
+$n=(m+i)(m-i-1)$，其中 $i$ 表示任一正整数，零也不除外。
+因此为此必须有：
+\[
+M=\frac{-4mQQq}{t+u};\qquad
+N=\frac{-4mQQp}{t+u}\qquad\text{且}\qquad
+T=\frac{-4nQQpq}{(t+u)^{2}}.
+\]
+而既然这里必须顾及式子 $t$ 与 $u$ 的可积分性，我们取
+$Q=\dfrac{\Phi'\colon y}{\pi'\colon x}$，并设
+\[
+p=a\pi'\colon x\qquad\text{且}\qquad q=b\pi'\colon x,
+\]
+则将有
+\[
+t=a\pi\colon x+a\Phi\colon y\qquad\text{且}\qquad
+u=b\pi\colon x-b\Phi\colon y.
+\]
+由此有：
+\[
+\begin{aligned}
+M+N&=2S+2Q\left(\frac{dQ}{dx}\right)
+=\frac{-4m(a+b)QQ\pi'\colon x}{t+u}\quad\text{且}\\
+M-N&=2QR+2\left(\frac{dQ}{dy}\right)
+=\frac{4m(a-b)QQ\pi'\colon x}{t+u},
+\end{aligned}
+\]
+因此
+\[
+\begin{aligned}
+R&=\frac{2m(a-b)Q\pi'\colon x}{t+u}
+-\frac1Q\left(\frac{dQ}{dy}\right),\\
+S&=\frac{-2m(a+b)QQ\pi'\colon x}{t+u}
+-Q\left(\frac{dQ}{dx}\right)\quad\text{且}\\
+T&=\frac{-4nabQQ\pi'\colon x\cdot\pi'\colon x}{(t+u)^{2}}
+=\frac{-4nab\Phi'\colon y\cdot\Phi'\colon y}{(t+u)^{2}},
+\end{aligned}
+\]
+因为 $Q=\dfrac{\Phi'\colon y}{\pi'\colon x}$；由此有
+\[
+\left(\frac{dQ}{dy}\right)
+=\frac{\Phi''\colon y}{\pi'\colon x}\quad\text{且}\quad
+\left(\frac{dQ}{dx}\right)
+=\frac{-\pi''\colon x\cdot\Phi'\colon y}
+{\pi'\colon x\cdot\pi'\colon x}\quad\text{且}
+\]
+\[
+t+u=(a+b)\pi\colon x+(a-b)\Phi\colon y.
+\]
+因此我们将有：
+\[
+R=\frac{2m(a-b)\Phi'\colon y}{t+u}
+-\frac{\Phi''\colon y}{\Phi'\colon y}
+\qquad\text{且}\qquad
+\frac{S}{QQ}=\frac{-2m(a+b)\pi'\colon x}{t+u}
++\frac{\pi''\colon x}{\pi'\colon x}.
+\]
+为使方程变得较简单，尤其应当考虑两个情形：一是 $b=a$，
+一是 $b=-a$。前一情形中 $t+u=2a\pi\colon x$，我们的方程
+将是
+\[
+\begin{aligned}
+&\left(\frac{ddz}{dy^{2}}\right)
+-\frac{\Phi'\colon y\cdot\Phi'\colon y}
+{\pi'\colon x\cdot\pi'\colon x}
+\left(\frac{ddz}{dx^{2}}\right)
+-\frac{\Phi''\colon y}{\Phi'\colon y}
+\left(\frac{dz}{dy}\right)\\
+&\qquad+\left(\frac{\Phi'\colon y}{\pi'\colon x}\right)^{2}
+\left(\frac{\pi''\colon x}{\pi'\colon x}
+-\frac{2m\pi'\colon x}{\pi\colon x}\right)
+\left(\frac{dz}{dx}\right)
+-\frac{n\Phi'\colon y\cdot\Phi'\colon y}
+{\pi\colon x\cdot\pi\colon x}z=0.
+\end{aligned}
+\]
+而另一情形 $b=-a$，有 $t+u=2a\Phi\colon y$，且
+\[
+\begin{aligned}
+&\left(\frac{ddz}{dy^{2}}\right)
+-\left(\frac{\Phi'\colon y}{\pi'\colon x}\right)^{2}
+\left(\frac{ddz}{dx^{2}}\right)
++\left(\frac{2m\Phi'\colon y}{\Phi\colon y}
+-\frac{\Phi''\colon y}{\Phi'\colon y}\right)
+\left(\frac{dz}{dy}\right)\\
+&\qquad+\left(\frac{\Phi'\colon y}{\pi'\colon x}\right)^{2}
+\cdot\frac{\pi''\colon x}{\pi'\colon x}
+\left(\frac{dz}{dx}\right)
++\frac{n\Phi'\colon y\cdot\Phi'\colon y}
+{\Phi\colon y\cdot\Phi\colon y}z=0,
+\end{aligned}
+\]
+这两个方程都在 $n=(m+i)(m-i-1)$ 的情形下容许积分。
+
+\section*{推论 1}
+\textbf{331.} 最后求得的两个方程彼此并不不同，只是两个
+变量 $x$ 与 $y$ 互相交换，因此只考虑其中一个就够了。
+而前者借置
+\[
+t=\pi\colon x+\Phi\colon y\qquad\text{且}\qquad
+u=\pi\colon x-\Phi\colon y
+\]
+而变换；后者则借置
+\[
+t=\pi\colon x+\Phi\colon y\qquad\text{且}\qquad
+u=\Phi\colon y-\pi\colon x
+\]
+而变换。
+
+\section*{推论 2}
+\textbf{332.} 这些方程也可以用下面这种更清楚的形式表出，
+前者是
+\[
+\begin{aligned}
+&\frac1{(\Phi'\colon y)^{2}}
+\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{(\pi'\colon x)^{2}}
+\left(\frac{ddz}{dx^{2}}\right)
+-\frac{\Phi''\colon y}{(\Phi'\colon y)^{3}}
+\left(\frac{dz}{dy}\right)\\
+&\qquad+\left(\frac{\pi''\colon x}{(\pi'\colon x)^{3}}
+-\frac{2m}{\pi\colon x\cdot\pi'\colon x}\right)
+\left(\frac{dz}{dx}\right)
+-\frac{n}{(\pi\colon x)^{2}}z=0,
+\end{aligned}
+\]
+后者是
+\[
+\begin{aligned}
+&\frac1{(\Phi'\colon y)^{2}}
+\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{(\pi'\colon x)^{2}}
+\left(\frac{ddz}{dx^{2}}\right)
++\left(\frac{2m}{\Phi\colon y\cdot\Phi'\colon y}
+-\frac{\Phi''\colon y}{(\Phi'\colon y)^{3}}\right)
+\left(\frac{dz}{dy}\right)\\
+&\qquad+\frac{\pi''\colon x}{(\pi'\colon x)^{3}}
+\left(\frac{dz}{dx}\right)
++\frac{n}{(\Phi\colon y)^{2}}z=a.
+\end{aligned}
+\]
+\emph{译注：原书后一式末尾作 $z=a$，按上文应作 $z=0$；
+此处照录。}
+
+\section*{情形 1}
+\textbf{333.} 我们置 $\pi'\colon x=a$，且
+$\Phi'\colon y=b$，则 $\pi\colon x=ax$ 且
+$\Phi\colon y=by$，而这时 $\pi''\colon x=0$ 且
+$\Phi''\colon y=0$；由此前一形式将产生：
+\[
+\frac1{bb}\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{aa}\left(\frac{ddz}{dx^{2}}\right)
+-\frac{2m}{aax}\left(\frac{dz}{dx}\right)
+-\frac{n}{aaxx}z=0,
+\]
+它借置
+\[
+t=ax+by\qquad\text{且}\qquad u=ax-by
+\]
+而化归为上面已解的形式。而后一形式是
+\[
+\frac1{bb}\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{aa}\left(\frac{ddz}{dx^{2}}\right)
++\frac{2m}{bby}\left(\frac{dz}{dy}\right)
++\frac{n}{bbyy}z=0,
+\]
+它借置
+\[
+t=ax+by\qquad\text{且}\qquad u=by-ax
+\]
+而化归为上面已解的形式，二者都在
+\[
+n=(m+i)(m-i-1)
+\]
+的情形下可积分。因为作了化归到变量 $t$ 与 $u$ 之后，
+产生这个方程
+\[
+\left(\frac{ddz}{dtdu}\right)
++\frac{m}{t+u}\left(\frac{dz}{dt}\right)
++\frac{m}{t+u}\left(\frac{dz}{du}\right)
++\frac{n}{(t+u)^{2}}z=0.
+\]
+
+\section*{推论 1}
+\textbf{334.} 若取 $n=0$，这两个方程：
+\[
+\frac{aa}{bb}\left(\frac{ddz}{dy^{2}}\right)
+-\left(\frac{ddz}{dx^{2}}\right)
+-\frac{2m}{x}\left(\frac{dz}{dx}\right)=0
+\qquad\text{且}
+\]
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+-\frac{bb}{aa}\left(\frac{ddz}{dx^{2}}\right)
++\frac{2m}{y}\left(\frac{dz}{dy}\right)=0
+\]
+是可积分的，每当 $m$ 是整数，因而 $2m$ 是偶数。
+
+\section*{推论 2}
+\textbf{335.} 看哪，这些方程因其简单而值得注意，只由
+三项构成，却在无穷多情形下容许积分。而任一情形下的
+积分都容易由 §328 展出，只要在那里把 $x$ 与 $y$ 写成
+$t$ 与 $u$。
+
+\section*{情形 2}
+\textbf{336.} 设 $\pi'\colon x=ax^{\mu}$ 且
+$\Phi'\colon y=b$，则
+\[
+\pi\colon x=\frac1{\mu+1}ax^{\mu+1}
+\qquad\text{且}\qquad \Phi\colon y=by,
+\]
+而这时
+\[
+\pi''\colon x=\mu ax^{\mu-1}
+\qquad\text{且}\qquad \Phi''\colon y=0.
+\]
+由此前一形式产生
+\[
+\begin{aligned}
+&\frac1{bb}\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{aax^{2\mu}}\left(\frac{ddz}{dx^{2}}\right)
++\frac{\mu-2m\mu-2m}{aax^{2\mu+1}}
+\left(\frac{dz}{dx}\right)\\
+&\qquad-\frac{n(\mu+1)^{2}}{aax^{2\mu+2}}z=0,
+\end{aligned}
+\]
+它借置
+\[
+t=\frac1{\mu+1}ax^{\mu+1}+by
+\qquad\text{且}\qquad
+u=\frac1{\mu+1}ax^{\mu+1}-by
+\]
+而化归为上面已解的形式。而后一形式成为
+\[
+\begin{aligned}
+&\frac1{bb}\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{aax^{2\mu}}\left(\frac{ddz}{dx^{2}}\right)
++\frac{2m}{bby}\left(\frac{dz}{dy}\right)
++\frac{\mu}{aax^{2\mu+1}}\left(\frac{dz}{dx}\right)\\
+&\qquad+\frac{n}{bbyy}z=0,
+\end{aligned}
+\]
+它的化归借置
+\[
+t=\frac1{\mu+1}ax^{\mu+1}+by
+\qquad\text{且}\qquad
+u=by-\frac1{\mu+1}ax^{\mu+1}
+\]
+而完成。这两个方程都容许积分，每当
+$n=(m+i)(m-i-1)$。
+
+\section*{推论 1}
+\textbf{337.} 由前一形式产生一个最值得注意的情形，若取
+$m=\dfrac{\mu}{2\mu+2}$，且 $n=0$，因为这时将有
+\[
+\frac{aa}{bb}x^{2\mu}\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right),
+\]
+它是可积分的，每当 $\dfrac{\mu}{2\mu+2}$ 是整数 $m$——
+无论正的还是负的。
+
+\section*{推论 2}
+\textbf{338.} 或者，既然 $\mu=\dfrac{-2m}{2m-1}$，这个方程
+\[
+\frac{aa}{bb}x^{\frac{-4m}{2m-1}}
+\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddz}{dx^{2}}\right)
+\qquad\text{即}\qquad
+\left(\frac{ddz}{dy^{2}}\right)
+=\frac{bb}{aa}x^{\frac{4m}{2m-1}}
+\left(\frac{ddz}{dx^{2}}\right)
+\]
+将是可积分的，每当 $m$ 是整数——无论正的还是负的，
+而化归借置
+\[
+t=-(2m-1)ax^{\frac{-1}{2m-1}}+by\qquad\text{且}\qquad
+u=-(2m-1)ax^{\frac{-1}{2m-1}}-by
+\]
+而进行。
+
+\section*{情形 3}
+\textbf{339.} 设 $\pi'\colon x=ax^{\mu}$ 且
+$\Phi'\colon y=by^{\nu}$，则
+\[
+\pi\colon x=\frac1{\mu+1}ax^{\mu+1}
+\qquad\text{且}\qquad
+\Phi\colon y=\frac1{\nu+1}by^{\nu+1},
+\]
+而这时
+\[
+\pi''\colon x=\mu ax^{\mu-1}
+\qquad\text{且}\qquad
+\Phi''\colon y=\nu by^{\nu-1}.
+\]
+由此前一形式得出：
+\[
+\begin{aligned}
+&\frac1{bby^{2\nu}}\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{aax^{2\mu}}\left(\frac{ddz}{dx^{2}}\right)
+-\frac{\nu}{bby^{2\nu+1}}\left(\frac{dz}{dy}\right)\\
+&\qquad+\frac{\mu-2m\mu-2m}{aax^{2\mu+1}}
+\left(\frac{dz}{dx}\right)
+-\frac{n(\mu+1)^{2}}{aax^{2\mu+2}}z=0,
+\end{aligned}
+\]
+它借置
+\[
+t=\frac1{\mu+1}ax^{\mu+1}
++\frac1{\nu+1}by^{\nu+1}\qquad\text{且}\qquad
+u=\frac1{\mu+1}ax^{\mu+1}
+-\frac1{\nu+1}by^{\nu+1}
+\]
+而化归。而后一形式成为
+\[
+\begin{aligned}
+&\frac1{bby^{2\nu}}\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{aax^{2\mu}}\left(\frac{ddz}{dx^{2}}\right)
++\frac{2m\nu+2m-\nu}{bby^{2\nu+1}}
+\left(\frac{dz}{dy}\right)\\
+&\qquad+\frac{\mu}{aax^{2\mu+1}}\left(\frac{dz}{dx}\right)
++\frac{n(\nu+1)^{2}}{bby^{2\nu+2}}z=0,
+\end{aligned}
+\]
+它的化归借这个代换进行
+\[
+t=\frac1{\mu+1}ax^{\mu+1}
++\frac1{\nu+1}by^{\nu+1}\qquad\text{且}\qquad
+u=\frac{-1}{\mu+1}ax^{\mu+1}
++\frac1{\nu+1}by^{\nu+1}.
+\]
+或者，既然这里只有 $a$ 与 $b$ 之间的比进入计算，对于
+前者可以置：
+\[
+t=\tfrac12x^{\mu+1}
++\frac{(\mu+1)b}{2(\nu+1)a}y^{\nu+1}
+\qquad\text{且}\qquad
+u=\tfrac12x^{\mu+1}
+-\frac{(\mu+1)b}{2(\nu+1)a}y^{\nu+1},
+\]
+使 $t+u=x^{\mu+1}$，由此积分的表达式变得较简单。
+
+\section*{推论 1}
+\textbf{340.} 若在前一形式中置
+$\mu=\dfrac{-2m}{2m-1}$，它将减少一项，成为：
+\[
+\begin{aligned}
+&\frac1{bby^{2\nu}}\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{aa}x^{\frac{4m}{2m-1}}
+\left(\frac{ddz}{dx^{2}}\right)
+-\frac{\nu}{bby^{2\nu+1}}\left(\frac{dz}{dy}\right)\\
+&\qquad-\frac{n}{(2m-1)^{2}aa}
+x^{\frac2{2m-1}}z=0.
+\end{aligned}
+\]
+设 $a=b$，并也取 $\nu=\dfrac{-2m}{2m-1}$，使产生
+\[
+\begin{aligned}
+&y^{\frac{4m}{2m-1}}\left(\frac{ddz}{dy^{2}}\right)
+-x^{\frac{4m}{2m-1}}\left(\frac{ddz}{dx^{2}}\right)
++\frac{2m}{2m-1}y^{\frac{2m+1}{2m-1}}
+\left(\frac{dz}{dy}\right)\\
+&\qquad-\frac{n}{(2m-1)^{2}}
+x^{\frac2{2m-1}}z=0.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{341.} 再在前一形式中取 $\nu=\mu$，并使
+$\mu-2m\mu-2m=-\mu$，即 $m=\dfrac{\mu}{\mu+1}$，使产生
+\[
+\begin{aligned}
+&\frac1{bby^{2\mu}}\left(\frac{ddz}{dy^{2}}\right)
+-\frac1{aax^{2\mu}}\left(\frac{ddz}{dx^{2}}\right)
+-\frac{\mu}{bby^{2\mu+1}}\left(\frac{dz}{dy}\right)\\
+&\qquad-\frac{\mu}{aax^{2\mu+1}}\left(\frac{dz}{dx}\right)
+-\frac{n(\mu+1)^{2}}{aax^{2\mu+2}}z=0,
+\end{aligned}
+\]
+它是可积分的，每当
+\[
+n=-\frac{(\mu+(\mu+1)i)((\mu+1)i+1)}{(\mu+1)^{2}}
+\qquad\text{即}\qquad
+n=-\left(i+\frac{\mu}{\mu+1}\right)
+\left(i+\frac1{\mu+1}\right).
+\]
+
+\section*{附注}
+\textbf{342.} 因此由此供给我们极丰富的、相当整齐的方程，
+它们借这里所传授的方法可以积分。而这里尤其显出两个
+情形，其中一个
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\frac{bb}{aa}x^{\frac{4m}{2m-1}}
+\left(\frac{ddz}{dx^{2}}\right)
+\]
+是为确定具有不等粗细的弦（\emph{cordae}）的运动而
+求得的；另一个则以这个方程
+\[
+\frac{aa}{bb}\left(\frac{ddz}{dy^{2}}\right)
+-\left(\frac{ddz}{dx^{2}}\right)
+-\frac{2m}{x}\left(\frac{dz}{dx}\right)=0
+\]
+为满足，因而值得纪念，因为在为声音传播（\emph{soni
+propagatio}）所作的分析中，会到达这种形式。这两个方程
+比其余的更值得我们为可积分情形展出它们的积分。
+
+\section*{问题 54}
+\textbf{343.} 给出微分方程
+\[
+\frac{aa}{bb}\left(\frac{ddz}{dy^{2}}\right)
+-\left(\frac{ddz}{dx^{2}}\right)
+-\frac{2m}{x}\left(\frac{dz}{dx}\right)=0,
+\]
+在 $m$ 是整数——无论正的还是负的——的情形下，展出它的
+完全积分。
+
+\emph{解。} 作了代换 $t=\tfrac12x+\dfrac{b}{2a}y$ 与
+$u=\tfrac12x-\dfrac{b}{2a}y$ 之后，我们的方程取这种形式
+\[
+\left(\frac{ddz}{dtdu}\right)
++\frac{m}{t+u}\left(\frac{dz}{dt}\right)
++\frac{m}{t+u}\left(\frac{dz}{du}\right)=0.
+\]
+于是既然 $t+u=x$，若我们置：
+\[
+\begin{aligned}
+\mathfrak{A}&=f\colon\frac{ax+by}{2a}
++F\colon\frac{ax-by}{2a},\\
+\mathfrak{B}&=x\left(f'\colon\frac{ax+by}{2a}
++F'\colon\frac{ax-by}{2a}\right),\\
+\mathfrak{C}&=x^{2}\left(f''\colon\frac{ax+by}{2a}
++F''\colon\frac{ax-by}{2a}\right),\\
+\mathfrak{D}&=x^{3}\left(f'''\colon\frac{ax+by}{2a}
++F'''\colon\frac{ax-by}{2a}\right),\\
+\mathfrak{E}&=x^{4}\left(f^{\mathrm{IV}}\colon\frac{ax+by}{2a}
++F^{\mathrm{IV}}\colon\frac{ax-by}{2a}\right),\\
+\mathfrak{F}&=x^{5}\left(f^{\mathrm{V}}\colon\frac{ax+by}{2a}
++F^{\mathrm{V}}\colon\frac{ax-by}{2a}\right),\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+可积分情形将是这样，首先是负的
+\[
+\begin{aligned}
+\text{若}\ m=0;\quad&z=\mathfrak{A},\\
+\text{若}\ m=-1;\quad&z=\mathfrak{A}
+-\tfrac12\mathfrak{B},\\
+\text{若}\ m=-2;\quad&z=\mathfrak{A}
+-\tfrac24\mathfrak{B}+\frac1{4\cdot3}\mathfrak{C},\\
+\text{若}\ m=-3;\quad&z=\mathfrak{A}
+-\tfrac36\mathfrak{B}+\frac3{6\cdot5}\mathfrak{C}
+-\frac1{6\cdot5\cdot4}\mathfrak{D},\\
+\text{若}\ m=-4;\quad&z=\mathfrak{A}
+-\tfrac48\mathfrak{B}+\frac6{8\cdot7}\mathfrak{C}
+-\frac4{8\cdot7\cdot6}\mathfrak{D}
++\frac1{8\cdot7\cdot6\cdot5}\mathfrak{E},\\
+\text{若}\ m=-5;\quad&z=\mathfrak{A}
+-\tfrac5{10}\mathfrak{B}
++\frac{10}{10\cdot9}\mathfrak{C}
+-\frac{10}{10\cdot9\cdot8}\mathfrak{D}
++\frac5{10\cdot9\cdot8\cdot7}\mathfrak{E}\\
+&\qquad-\frac1{10\cdot9\cdot8\cdot7\cdot6}
+\mathfrak{F},\\
+&\qquad\text{等等。}
+\end{aligned}
+\]
+而对于 $m$ 的正值
+\[
+\begin{aligned}
+\text{若}\ m=1;\quad&xz=\mathfrak{A},\\
+\text{若}\ m=2;\quad&x^{3}z=\mathfrak{A}
+-\tfrac12\mathfrak{B},\\
+\text{若}\ m=3;\quad&x^{5}z=\mathfrak{A}
+-\tfrac24\mathfrak{B}+\frac1{4\cdot3}\mathfrak{C},\\
+\text{若}\ m=4;\quad&x^{7}z=\mathfrak{A}
+-\tfrac36\mathfrak{B}+\frac3{6\cdot5}\mathfrak{C}
+-\frac1{6\cdot5\cdot4}\mathfrak{D},\\
+\text{若}\ m=5;\quad&x^{9}z=\mathfrak{A}
+-\tfrac48\mathfrak{B}+\frac6{8\cdot7}\mathfrak{C}
+-\frac4{8\cdot7\cdot6}\mathfrak{D}
++\frac1{8\cdot7\cdot6\cdot5}\mathfrak{E},\\
+\text{若}\ m=6;\quad&x^{11}z=\mathfrak{A}
+-\tfrac5{10}\mathfrak{B}
++\frac{10}{10\cdot9}\mathfrak{C}
+-\frac{10}{10\cdot9\cdot8}\mathfrak{D}
++\frac5{10\cdot9\cdot8\cdot7}\mathfrak{E}\\
+&\qquad-\frac1{10\cdot9\cdot8\cdot7\cdot6}
+\mathfrak{F},\\
+&\qquad\text{等等。}
+\end{aligned}
+\]
+因此，在 $m=-i$ 的情形下 $z$ 的值等于哪个表达式，在
+$m=i+1$ 的情形下 $x^{2i+1}z$ 的值便等于同一个表达式。
+
+\section*{附注}
+\textbf{344.} $t$ 与 $u$ 本身的值在这里这样取，使
+$t+u=x$；而同样的值也应当用在函数中。因为即使
+$f\colon\dfrac{ax+by}{2a}$ 也是 $ax+by$ 本身的函数，
+然而由微分从中导出的函数却不同。因为若我们置
+\[
+f\colon\frac{ax+by}{2a}=\Phi\colon(ax+by),
+\]
+微分后将有
+\[
+\frac{(adx+bdy)}{2a}
+f'\colon\left(\frac{ax+by}{2a}\right)
+=(adx+bdy)\Phi'\colon(ax+by),
+\]
+由此将有
+\[
+f'\colon\frac{ax+by}{2a}=2a\Phi'\colon(ax+by),
+\]
+因此这些微分函数并不相等，即使主函数取为相等；以类似
+的方式将有
+\[
+f''\colon\frac{(ax+by)}{2a}
+=4aa\Phi''\colon(ax+by),\qquad\text{且}
+\]
+\[
+f'''\colon\frac{ax+by}{2a}
+=8a^{3}\Phi'''\colon(ax+by)\quad\text{等等，}
+\]
+如此下去。
+
+\section*{问题 55}
+\textbf{345.} 给出微分方程：
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\frac{bb}{aa}x^{\frac{4m}{2m-1}}
+\left(\frac{ddz}{dx^{2}}\right),
+\]
+在 $m$ 是整数——无论正的还是负的——的情形下，展出它的
+完全积分。
+
+\emph{解。} 引入新变量 $t$ 与 $u$，使
+\[
+t=\tfrac12x^{\frac{-1}{2m-1}}
+-\frac{b}{2(2m-1)a}y\qquad\text{且}\qquad
+u=\tfrac12x^{\frac{-1}{2m-1}}
++\frac{b}{2(2m-1)a}y,
+\]
+我们的方程取这种形式
+\[
+\left(\frac{ddz}{dtdu}\right)
++\frac{m}{t+u}\left(\frac{dz}{dt}\right)
++\frac{m}{t+u}\left(\frac{dz}{du}\right)=0,
+\]
+其中
+\[
+t+u=x^{\frac{-1}{2m-1}}.
+\]
+于是置：
+\[
+\begin{aligned}
+\mathfrak{A}&=f\colon t+F\colon u;\qquad
+\mathfrak{B}=x^{\frac{-1}{2m-1}}
+(f'\colon t+F'\colon u),\\
+\mathfrak{C}&=x^{\frac{-2}{2m-1}}
+(f''\colon t+F''\colon u);\qquad
+\mathfrak{D}=x^{\frac{-3}{2m-1}}
+(f'''\colon t+F'''\colon u),\\
+\mathfrak{E}&=x^{\frac{-4}{2m-1}}
+(f^{\mathrm{IV}}\colon t+F^{\mathrm{IV}}\colon u);\qquad
+\mathfrak{F}=x^{\frac{-5}{2m-1}}
+(f^{\mathrm{V}}\colon t+F^{\mathrm{V}}\colon u),\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+我们首先遍历那些 $m$ 自零经负数递减的情形。
+
+I. 若 $m=0$；方程
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}\left(\dfrac{ddz}{dx^{2}}\right)$ 的积分将是
+\[
+z=f\colon\left(\tfrac12x+\frac{b}{2a}y\right)
++F\colon\left(\tfrac12x-\frac{b}{2a}y\right).
+\]
+
+II. 若 $m=-1$；因
+$t=\tfrac12x^{1/3}+\dfrac{b}{6a}y$ 且
+$u=\tfrac12x^{1/3}-\dfrac{b}{6a}y$，方程
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}x^{4/3}
+\left(\dfrac{ddz}{dx^{2}}\right)$ 的积分将是
+\[
+z=f\colon t+F\colon u
+-\tfrac12x^{1/3}(f'\colon t+F'\colon u).
+\]
+
+III. 若 $m=-2$；因
+$t=\tfrac12x^{1/5}+\dfrac{b}{10a}y$ 且
+$u=\tfrac12x^{1/5}-\dfrac{b}{10a}y$，方程
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}x^{8/5}
+\left(\dfrac{ddz}{dx^{2}}\right)$ 的积分将是
+\[
+z=f\colon t+F\colon u
+-\tfrac24x^{1/5}(f'\colon t+F'\colon u)
++\frac1{4\cdot3}x^{2/5}(f''\colon t+F''\colon u).
+\]
+
+IV. 若 $m=-3$；因
+$t=\tfrac12x^{1/7}+\dfrac{b}{14a}y$ 且
+$u=\tfrac12x^{1/7}-\dfrac{b}{14a}y$，方程
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}x^{12/7}
+\left(\dfrac{ddz}{dx^{2}}\right)$ 的积分将是
+\[
+\begin{aligned}
+z={}&f\colon t+F\colon u
+-\tfrac36x^{1/7}(f'\colon t+F'\colon u)
++\frac3{6\cdot5}x^{2/7}(f''\colon t+F''\colon u)\\
+&-\frac1{6\cdot5\cdot4}x^{3/7}
+(f'''\colon t+F'''\colon u).
+\end{aligned}
+\]
+
+V. 若 $m=-4$；因
+$t=\tfrac12x^{1/9}+\dfrac{b}{18a}y$ 且
+$u=\tfrac12x^{1/9}-\dfrac{b}{18a}y$，方程
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}x^{16/9}
+\left(\dfrac{ddz}{dx^{2}}\right)$ 的积分将是
+\[
+\begin{aligned}
+z={}&f\colon t+F\colon u
+-\tfrac48x^{1/9}(f'\colon t+F'\colon u)
++\frac6{8\cdot7}x^{2/9}(f''\colon t+F''\colon u)\\
+&-\frac4{8\cdot7\cdot6}x^{3/9}
+(f'''\colon t+F'''\colon u)
++\frac1{8\cdot7\cdot6\cdot5}x^{4/9}
+(f^{\mathrm{IV}}\colon t+F^{\mathrm{IV}}\colon u),
+\end{aligned}
+\]
+如此下去。
+
+而对于另一情形，其中 $m$ 有正值，积分将以下面的方式
+表出：
+
+I. 若 $m=1$，即
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}x^{4}
+\left(\dfrac{ddz}{dx^{2}}\right)$，因
+$t=\tfrac12x^{-1}-\dfrac{b}{2a}y$ 且
+$u=\tfrac12x^{-1}+\dfrac{b}{2a}y$，积分将是
+\[
+x^{-1}z=f\colon t+F\colon u\qquad\text{即}\qquad
+z=x(f\colon t+F\colon u).
+\]
+
+II. 若 $m=2$，即
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}x^{8/3}
+\left(\dfrac{ddz}{dx^{2}}\right)$，因
+$t=\tfrac12x^{-1/3}-\dfrac{b}{6a}y$ 且
+$u=\tfrac12x^{-1/3}+\dfrac{b}{6a}y$，积分将是
+\[
+z=x(f\colon t+F\colon u)
+-\tfrac12x^{2/3}(f'\colon t+F'\colon u).
+\]
+
+III. 若 $m=3$，即
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}x^{12/5}
+\left(\dfrac{ddz}{dx^{2}}\right)$，因
+$t=\tfrac12x^{-1/5}-\dfrac{b}{10a}y$ 且
+$u=\tfrac12x^{-1/5}+\dfrac{b}{10a}y$，积分将是
+\[
+z=x(f\colon t+F\colon u)
+-\tfrac24x^{4/5}(f'\colon t+F'\colon u)
++\frac1{4\cdot3}x^{3/5}(f''\colon t+F''\colon u).
+\]
+
+IV. 若 $m=4$，即
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}x^{16/7}
+\left(\dfrac{ddz}{dx^{2}}\right)$，因
+$t=\tfrac12x^{-1/7}-\dfrac{b}{14a}y$ 且
+$u=\tfrac12x^{-1/7}+\dfrac{b}{14a}y$，积分将是
+\[
+\begin{aligned}
+z={}&x(f\colon t+F\colon u)
+-\tfrac36x^{6/7}(f'\colon t+F'\colon u)
++\frac3{6\cdot5}x^{5/7}(f''\colon t+F''\colon u)\\
+&-\frac1{6\cdot5\cdot4}x^{4/7}
+(f'''\colon t+F'''\colon u).
+\end{aligned}
+\]
+
+V. 若 $m=5$，即
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=\dfrac{bb}{aa}x^{20/9}
+\left(\dfrac{ddz}{dx^{2}}\right)$，因
+$t=\tfrac12x^{-1/9}-\dfrac{b}{18a}y$ 且
+$u=\tfrac12x^{-1/9}+\dfrac{b}{18a}y$，积分将是
+\[
+\begin{aligned}
+z={}&x(f\colon t+F\colon u)
+-\tfrac48x^{8/9}(f'\colon t+F'\colon u)
++\frac6{8\cdot7}x^{7/9}(f''\colon t+F''\colon u)\\
+&-\frac4{8\cdot7\cdot6}x^{6/9}
+(f'''\colon t+F'''\colon u)
++\frac1{8\cdot7\cdot6\cdot5}x^{5/9}
+(f^{\mathrm{IV}}\colon t+F^{\mathrm{IV}}\colon u),\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+由此借以继续这些表达式的规律本身是明显的。
+
+\section*{附注 1}
+\textbf{346.} 这些可积分情形与那些在所谓黎卡提方程
+（\emph{aequatio Riccatiana}）中发现的相合：我们知道
+这个方程
+\[
+dy+yydx=ax^{\frac{-4m}{2m-1}}dx
+\]
+每当 $m$ 是整数——无论正的还是负的——便可以积分。
+而这个方程与我们的形式有不轻的联系，这可以这样表明。
+给出一般形式
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=X\left(\frac{ddz}{dx^{2}}\right),
+\]
+为求特积分（\emph{integralia particularia}），设
+$z=e^{\alpha y}v$，使 $v$ 是只含 $x$ 本身的函数，则
+\[
+\left(\frac{dz}{dx}\right)=e^{\alpha y}\cdot\frac{dv}{dx}
+\qquad\text{且}\qquad
+\left(\frac{ddz}{dx^{2}}\right)
+=e^{\alpha y}\cdot\frac{ddv}{dx^{2}};
+\]
+而这时
+$\left(\dfrac{ddz}{dy^{2}}\right)=\alpha\alpha e^{\alpha y}v$，
+由此产生这个方程 $\alpha\alpha v
+=\dfrac{Xddv}{dx^{2}}$；其中若再设 $v=e^{\int pdx}$，
+产生 $\dfrac{\alpha\alpha dx}{X}=dp+ppdx$；而若
+$X=Ax^{\frac{4m}{2m-1}}$，如在我们的情形中，这个方程
+成为
+\[
+dp+ppdx=ax^{\frac{-4m}{2m-1}}dx.
+\]
+因此不应认为两个方程在同样的情形下容许积分是偶然的。
+不过同时出现一个值得注意之点：$m=\infty$ 的情形，
+它在黎卡提形式中变得最容易，在我们的方程中却绝不容许
+积分。因为有这个方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=\frac{bb}{aa}xx\left(\frac{ddz}{dx^{2}}\right),
+\]
+它借上面 §330 所用的化归并不成功。因为因
+\[
+Q=\frac{bx}{a},\quad R=0,\quad S=0\quad\text{且}\quad T=0,
+\]
+为新变量置
+\[
+t=\int p\left(dx+\frac{bxdy}{a}\right)
+\qquad\text{且}\qquad
+u=\int q\left(dx-\frac{bxdy}{a}\right);
+\]
+由此因 $M=\dfrac{bbx}{aa}=N$，产生这个方程
+\[
+\left(\frac{ddz}{dtdu}\right)
+-\frac{p}{4qx}\left(\frac{dz}{dt}\right)
+-\frac{q}{4px}\left(\frac{dz}{du}\right)=0,
+\]
+它取
+\[
+p=\frac1x\qquad\text{且}\qquad q=\frac1x,
+\]
+使
+\[
+t=lx+\frac{by}{a}\qquad\text{且}\qquad
+u=lx-\frac{by}{a},
+\]
+便过渡到
+\[
+\left(\frac{ddz}{dtdu}\right)
+-\tfrac14\left(\frac{dz}{dt}\right)
+-\tfrac14\left(\frac{dz}{du}\right)=0,
+\]
+它的积分并不显明。
+
+\section*{附注 2}
+\textbf{347.} 而方程
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=xx\left(\dfrac{ddz}{dx^{2}}\right)$ 的无穷多特积分却
+可以展出，包含在这种形式 $z=Ax^{\lambda}e^{\mu y}$ 中。
+因为由此有：
+\[
+\left(\frac{dz}{dy}\right)=\mu Ax^{\lambda}e^{\mu y}
+\qquad\text{且}\qquad
+\left(\frac{dz}{dx}\right)=\lambda Ax^{\lambda-1}e^{\mu y},
+\]
+则
+\[
+\mu\mu Ax^{\lambda}e^{\mu y}
+=\lambda(\lambda-1)Ax^{\lambda}e^{\mu y},
+\]
+因此 $\mu=\surd\lambda(\lambda-1)$，由此由为 $\lambda$
+取的任一数，产生 $\mu$ 的两个值，这样便有
+\[
+z=Ax^{\lambda}e^{y\surd\lambda(\lambda-1)}
++Bx^{\lambda}e^{-y\surd\lambda(\lambda-1)},
+\]
+而这种项的数目借改变 $\lambda$ 可以无穷地增多。不过
+同时这些单个的项还可以变得更一般。因为置
+$z=x^{\lambda}e^{\mu y}v$，我们来看 $v$ 是否必须必定
+是常量：由此则有
+\[
+\begin{aligned}
+\left(\frac{dz}{dy}\right)
+&=\mu x^{\lambda}e^{\mu y}v
++x^{\lambda}e^{\mu y}\left(\frac{dv}{dy}\right)
+\qquad\text{且}\\
+\left(\frac{dz}{dx}\right)
+&=\lambda x^{\lambda-1}e^{\mu y}v
++x^{\lambda}e^{\mu y}\left(\frac{dv}{dx}\right),
+\end{aligned}
+\]
+因此我们的方程除以 $x^{\lambda}e^{\mu y}$ 后给出
+\[
+\mu\mu v+2\mu\left(\frac{dv}{dy}\right)
++\left(\frac{ddv}{dy^{2}}\right)
+=\lambda(\lambda-1)v+2\lambda x\left(\frac{dv}{dx}\right)
++xx\left(\frac{ddv}{dx^{2}}\right).
+\]
+如前设 $\mu\mu=\lambda(\lambda-1)$，并设
+$v=\alpha lx+\beta y$，则
+\[
+2\beta\mu=2\alpha\lambda-\alpha\qquad\text{即}\qquad
+\frac{\alpha}{\beta}=\frac{2\mu}{2\lambda-1}
+=\frac{2\surd\lambda(\lambda-1)}{2\lambda-1},
+\]
+由此由数 $\lambda$ 产生的每一项的形式将是：
+\[
+\begin{aligned}
+z=x^{\lambda}\Bigl(&
+e^{y\surd\lambda(\lambda-1)}
+\left(A+\frac{2\surd\lambda(\lambda-1)}{B}lx
++\frac{2\lambda-1}{B}y\right)\\
+&+e^{-y\surd\lambda(\lambda-1)}
+\left(\mathfrak{A}
+-\frac{2\surd\lambda(\lambda-1)}{\mathfrak{B}}lx
++\frac{2\lambda-1}{\mathfrak{B}}y\right)\Bigr).
+\end{aligned}
+\]
+因此，无论不但指数 $\lambda$，而且量 $A$、$\mathfrak{A}$、
+$B$、$\mathfrak{B}$ 怎样改变，都可以构成无穷多这种项，
+它们合在一起取时，应被看作给出函数 $z$ 的完全值。
+甚至也可以为 $\lambda$ 取虚数（\emph{imaginaria}），
+因为置
+\[
+\lambda=a+b\surd-1\qquad\text{有}\qquad
+\mu=p+q\surd-1,
+\]
+其中
+\[
+pp-qq=aa-a-bb\qquad\text{且}
+\]
+\[
+pp+qq=\surd(aa+bb)(aa-2a+1+bb),
+\]
+而这时有
+\[
+x^{\lambda}=x^{a}(\mathrm{cos.}\,blx
++\surd-1\cdot\mathrm{sin.}\,blx)
+\qquad\text{且}
+\]
+\[
+e^{\mu y}=e^{py}(\mathrm{cos.}\,qy
++\surd-1\cdot\mathrm{sin.}\,qy),
+\]
+由此收集到实形式：
+\[
+\begin{aligned}
+z=x^{a}e^{py}\bigl(&
+A\mathrm{cos.}(blx+qy)
++B(2plx+(2a-1)y)\mathrm{cos.}(blx+qy)\\
+&-\mathfrak{B}(2qlx+2by)\mathrm{sin.}(blx+qy)\\
+&+\mathfrak{A}\mathrm{sin.}(blx+qy)
++\mathfrak{B}(2plx+(2a-1)y)\mathrm{sin.}(blx+qy)\\
+&+B(2qlx+2by)\mathrm{cos.}(blx+qy)\bigr),
+\end{aligned}
+\]
+其中量 $a$ 与 $b$ 可以任意取，由此 $p$ 与 $q$ 同时被
+确定。而若这里我们把字母 $b$ 与 $q$ 看作给定的，其余
+两个 $a$ 与 $p$ 由它们这样确定，使
+\[
+2a-1=q\surd\!\left(\frac1{qq-bb}-4\right)
+\qquad\text{且}\qquad
+p=\frac{b}{2}\surd\!\left(\frac1{qq-bb}-4\right),
+\]
+这里因此必须有 $qq>bb$ 且 $qq<bb+\tfrac14$，即 $qq$
+必须被包含在这两个狭窄的界限 $bb$ 与 $bb+\tfrac14$
+之间；设 $q=c$，且
+$\surd\!\left(\dfrac1{qq-bb}-4\right)=2f$，使
+\[
+\frac1{qq-bb}=4(1+ff)\qquad\text{即}\qquad\cdots
+\]
+而 $2a-1=2cf$ 且 $p=bf$，由此特积分的形式将是
+\[
+\begin{aligned}
+z=x^{cf+1/2}e^{bfy}\bigl(&
+A\mathrm{cos.}(blx+cy)
++2Bf(blx+cy)\mathrm{cos.}(blx+cy)\\
+&-2\mathfrak{B}(clx+by)\mathrm{sin.}(blx+cy)\\
+&+\mathfrak{A}\mathrm{sin.}(blx+cy)
++2\mathfrak{B}f(blx+cy)\mathrm{sin.}(blx+cy)\\
+&+2B(clx+by)\mathrm{cos.}(blx+cy)\bigr),
+\end{aligned}
+\]
+它为简短起见置角 $blx+cy=\Phi$，便变换为这个形式
+\[
+\begin{aligned}
+z=x^{cf+1/2}e^{bfy}\bigl(&
+A\mathrm{cos.}(\Phi+\alpha)
++Bf(blx+cy)\mathrm{sin.}(\Phi+\beta)\\
+&+B(clx+by)\mathrm{cos.}(\Phi+\beta)\bigr),
+\end{aligned}
+\]
+其中量 $b$、$c$、$A$、$B$、$\alpha$、$\beta$ 取决于
+我们的任意。
+
+\section*{附注 3}
+\textbf{348.} 因此方程
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=xx\left(\frac{ddz}{dx^{2}}\right)
+\]
+的解可以这样进行：设想
+\[
+z=x^{\lambda}e^{\mu y}(mlx+ny),
+\]
+由此有
+\[
+\begin{aligned}
+\left(\frac{dz}{dx}\right)
+&=\lambda x^{\lambda-1}e^{\mu y}(mlx+ny)
++mx^{\lambda-1}e^{\mu y}\qquad\text{且}\\
+\left(\frac{dz}{dy}\right)
+&=\mu x^{\lambda}e^{\mu y}(mlx+ny)
++nx^{\lambda}e^{\mu y},
+\end{aligned}
+\]
+由此再微分：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=x^{\lambda-2}e^{\mu y}
+\bigl(m(2\lambda-1)+\lambda(\lambda-1)mlx
++\lambda(\lambda-1)ny\bigr)\quad\text{且}\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=x^{\lambda}e^{\mu y}
+\bigl(2\mu n+\mu\mu mlx+\mu\mu ny\bigr).
+\end{aligned}
+\]
+由此首先收集到 $\mu=\surd\lambda(\lambda-1)$，其次
+$2n\surd\lambda(\lambda-1)=m(2\lambda-1)$，使
+$\dfrac{m}{n}=\dfrac{2\surd\lambda(\lambda-1)}{2\lambda-1}$，
+这样便产生与我们刚才给出的同一个积分。
+
+% 本文件止于 §348；全章 §322--§348 已全译，
+% 原书 p.262--291，问题 52--55。

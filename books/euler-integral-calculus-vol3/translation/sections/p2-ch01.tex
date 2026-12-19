@@ -1,0 +1,398 @@
+% 欧拉《积分学原理》卷三 第二部分（Pars altera）第一章
+% Caput I. De formulis differentialibus functionum tres
+% variabiles involventium
+% 《论三元函数的微分式》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.391--402（下一章始于 p.403），§430--§444，
+% 问题 72--73。第二部分标题页在 p.391 之前（无页码，
+% 次叶为空白）；第一章章题页无页码，次页为 p.392，
+% 故章题页即 p.391（目录作 392，与底本章题页不合）。
+% 本文件全译全章，不跳节；底本此段无缺页、无重复叶。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：三元函数记作 v，微分记作 dx、dy、dz，
+% 一阶微分式记作括号式 (dv/dx)、(dv/dy)、(dv/dz)，
+% 二阶作 (ddv/dx^2) 等，三阶作 (d^3v/dx^3) 等；
+% \Gamma{:}(x,y) 表示 x、y 的任一函数，
+% \Gamma{:}(\alpha x+\beta y) 表示 \alpha x+\beta y 的函数。
+% 原书疑似误印处照录并加译注（见 §440）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+% Calculi integralis liber posterior. Pars altera.
+% Investigatio functionum trium variabilium ex data
+% differentialium relatione.
+% （第二部分标题页原书无页码，在 p.391 之前，次叶为空白。）
+\chapter*{第二部分　由微分的既定关系求三元函数}
+\addcontentsline{toc}{chapter}{第二部分　由微分的既定关系求三元函数}
+
+\chapter{论三元函数的微分式}
+% Caput I. De formulis differentialibus functionum tres
+% variabiles involventium.
+
+\noindent\emph{译者按：本章原书 p.391--402，§430--§444，
+共问题 72--73，本文件逐句全译。设 $v$ 为三个变量
+$x$、$y$、$z$ 的函数，$dv=pdx+qdy+rdz$，即
+$p=\left(\dfrac{dv}{dx}\right)$、
+$q=\left(\dfrac{dv}{dy}\right)$、
+$r=\left(\dfrac{dv}{dz}\right)$；本章先立一阶及高阶
+微分式的记号与个数，再说明积分时引入二元任意函数，
+且微分式之间一条关系已足以确定问题。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章纲要：一阶微分式（§430），例子（§435--§437），
+  % 高阶微分式的个数（§440），积分引入二元任意函数
+  % （§439），一条关系已足、两条则过定（§444）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {$v$ 为 $x$、$y$、$z$ 的函数，$dv=pdx+qdy+rdz$\\
+     $p=\left(\dfrac{dv}{dx}\right)$，
+     $q=\left(\dfrac{dv}{dy}\right)$，
+     $r=\left(\dfrac{dv}{dz}\right)$（问题 72，§430）};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.0)
+    {例：$v=\alpha x+\beta y+\gamma z$ 时三式为常数\\
+     $v=x^{\lambda}y^{\mu}z^{\nu}$ 时三式仍为三元函数\\
+     $v$ 只含 $x$、$y$ 时 $\left(\dfrac{dv}{dz}\right)=0$，
+     $v=\Gamma{:}(x,y)$（§435--§438）};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {高阶微分式（问题 73，§440）：\\
+     一阶 3 个、二阶 6 个、三阶 10 个\\
+     四阶 15 个、五阶 21 个，依三角数递增};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.6)
+    {积分的判别标志（§439）：每积分一次，\\
+     引入一个二元任意函数，\\
+     正如二元函数情形引入一元任意函数};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.3)
+    {微分式之间一条关系已足以确定问题；\\
+     两条关系则使问题过定，一般无解（§444）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.6)
+    {本章只立记号、个数与处理次序（§443）：\\
+     先解给定某个微分式之值的情形，\\
+     再解微分式之间给定关系的情形};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 72}
+\textbf{430.} 若 $v$ 是三个变量量 $x$、$y$ 与 $z$ 的
+任一函数（\emph{functio}），展出它的一阶
+（\emph{primi gradus}）微分式（\emph{formulae
+differentiales}）。
+
+\emph{解。} 既然 $v$ 是三个变量 $x$、$y$ 与 $z$ 的
+函数，若按通常方式对它微分，它微分一般将这样
+表出：
+\[
+dv=pdx+qdy+rdz.
+\]
+也就是说，它将由三部分构成，其中第一部分 $pdx$
+是单独求得的：若在微分时只把量 $x$ 当作变量处理，
+其余两个 $y$ 与 $z$ 当作常数（\emph{constantes}）
+看待。同样，第二部分 $qdy$ 是这样得到的：把函数
+$v$ 的微分安排成只把量 $y$ 当作变量，其余两个
+$x$ 与 $z$ 则当作常数；关于第三部分 $rdz$ 也应
+这样理解，它是只顾及量 $z$ 的可变性时 $v$ 本身的
+微分。由此清楚，那些量 $p$、$q$ 与 $r$ 如何应
+通过微分单独求得，我在这里把它们称为函数 $v$ 的
+一阶微分式；而且为了不必把新字母引入计算，我将
+按它们的本性这样标示它们：
+\[
+p=\left(\frac{dv}{dx}\right);\qquad
+q=\left(\frac{dv}{dy}\right);\qquad
+r=\left(\frac{dv}{dz}\right).
+\]
+因此，三个变量 $x$、$y$ 与 $z$ 的任一函数 $v$ 都有
+三个一阶微分式，应这样标示：
+\[
+\left(\frac{dv}{dx}\right);\qquad
+\left(\frac{dv}{dy}\right);\qquad
+\left(\frac{dv}{dz}\right),
+\]
+其中每一个只顾及一个变量，其余两个当作常数看待；
+而且由于微分经除法消去，这些微分式应归入有限量
+（\emph{quantitates finitae}）一类。
+
+\section*{推论 1}
+\textbf{431.} 求得函数 $v$ 的三个微分式后，它按
+通常方式取的微分便这样构成，使有
+\[
+dv=dx\left(\frac{dv}{dx}\right)
++dy\left(\frac{dv}{dy}\right)
++dz\left(\frac{dv}{dz}\right),
+\]
+因此这个形式的积分反过来正是那个函数 $v$ 本身，
+或者也是同一个量加上或减去任一常数。
+
+\section*{推论 2}
+\textbf{432.} 若三个变量 $x$、$y$ 与 $z$ 的函数 $v$
+已经给出，它的各个微分式
+$\left(\dfrac{dv}{dx}\right)$、
+$\left(\dfrac{dv}{dy}\right)$、
+$\left(\dfrac{dv}{dz}\right)$
+又将是同一些变量 $x$、$y$ 与 $z$ 的确定函数，
+通过微分容易求得。然而其间也可能发生：一个或
+多个变量从这类微分式中完全退出。
+
+\section*{附注 1}
+\textbf{433.} 甚至没有任何东西妨碍把量 $v$ 看作
+三个变量 $x$、$y$ 与 $z$ 的函数，即使它也许只
+包含其中两个，只要组合的方式安排成第三个像是
+偶然被排除掉；这也不那么值得惊奇，因为在
+一元函数和二元函数中同样的事都可能发生。因为
+一元函数最方便地用某条曲线的纵坐标
+（\emph{applicatae}）来表示，既然按曲线的性质，
+它的纵坐标可以看作横坐标（\emph{abscissa}）$x$ 的
+确定函数；在曲线变成与轴平行的直线这一情形，
+即使那时纵坐标等于一个常数量，也绝不因此从那个
+一般观念中被排除——在那个观念里它被看作横坐标
+$x$ 的函数；因为若问：$x$ 的函数 $y$ 是什么样的？
+一个人若回答这个函数 $y$ 等于一个常数量，也不能
+认为他答得不恰当。至于二元变量 $x$ 与 $y$ 的函数，
+它们总是可以用某个曲面的各点到某个平面的距离
+来表示，这时两个变量 $x$ 与 $y$ 在这个平面上取；
+显然曲面完全可以安排成使那个函数只由 $x$ 或只由
+$y$ 确定。甚至若曲面是平的、且与那个平面平行，
+那个函数便甚至变成一个常数量；但它并不因此就
+更不应该被看作二元变量的函数。因此，当处理
+围绕三元函数进行时，在这一类中也包括这样的
+函数：它们只由三个变量 $x$、$y$ 与 $z$ 中的两个
+或一个确定，或者甚至本身就是常数量。
+
+\section*{附注 2}
+\textbf{434.} 在微分学（\emph{calculus
+differentialis}）中已经表明：包含多个变量的函数的
+微分这样求得——把每一个变量单独看作仿佛只有它
+是变量，并把由此产生的一切微分并入一个和。
+因此，若微分按这种方式安排，各个这样的运算
+只要删去微分，便给出微分式，我们用这些记号
+\[
+\left(\frac{dv}{dx}\right),\qquad
+\left(\frac{dv}{dy}\right)\quad\text{与}\quad
+\left(\frac{dv}{dz}\right)
+\]
+来标示它们；同时也就明白，包含四个或更多变量的
+函数的微分式也应如何求得。至于三个变量 $x$、$y$
+与 $z$ 的函数，让我们附上几个例子，用它们展出
+其三个微分式。
+
+\section*{例 1}
+\textbf{435.} 若三元函数是
+\[
+v=\alpha x+\beta y+\gamma z,
+\]
+它的微分式将是这样的。由于通过微分得
+\[
+dv=\alpha dx+\beta dy+\gamma dz,
+\]
+显然将有：
+\[
+\left(\frac{dv}{dx}\right)=\alpha;\qquad
+\left(\frac{dv}{dy}\right)=\beta;\qquad
+\left(\frac{dv}{dz}\right)=\gamma,
+\]
+这样，三个微分式全都是常数。
+
+\section*{例 2}
+\textbf{436.} 若三元函数是
+\[
+v=x^{\lambda}y^{\mu}z^{\nu},
+\]
+它的微分式将是这样的。按通常方式完成微分，得：
+\[
+dv=\lambda x^{\lambda-1}y^{\mu}z^{\nu}dx
++\mu x^{\lambda}y^{\mu-1}z^{\nu}dy
++\nu x^{\lambda}y^{\mu}z^{\nu-1}dz,
+\]
+由此清楚，微分式将是：
+\[
+\left(\frac{dv}{dx}\right)
+=\lambda x^{\lambda-1}y^{\mu}z^{\nu};\qquad
+\left(\frac{dv}{dy}\right)
+=\mu x^{\lambda}y^{\mu-1}z^{\nu};\qquad
+\left(\frac{dv}{dz}\right)
+=\nu x^{\lambda}y^{\mu}z^{\nu-1},
+\]
+因此它们每一个都是全部三个变量 $x$、$y$、$z$ 的
+新函数，除非指数 $\lambda$、$\mu$、$\nu$ 等于零
+或等于一。
+
+\section*{例 3}
+\textbf{437.} 若函数 $v$ 只包含两个变量 $x$ 与 $y$，
+第三个 $z$ 不进入它的组合，微分式将是这样的。
+因为函数 $v$ 只牵涉两个变量 $x$ 与 $y$，它的微分
+将取这种形式：
+\[
+dv=pdx+qdy+0dz,
+\]
+也就是说，由 $z$ 本身的可变性产生的第三部分
+消失，由此我们将有：
+\[
+\left(\frac{dv}{dx}\right)=p;\qquad
+\left(\frac{dv}{dy}\right)=q\quad\text{与}\quad
+\left(\frac{dv}{dz}\right)=0.
+\]
+
+\section*{推论}
+\textbf{438.} 因此反过来清楚：若
+$\left(\dfrac{dv}{dz}\right)=0$，那么 $v$ 将是两个
+变量 $x$ 与 $y$ 的任一函数，我们今后将这样标示它：
+\[
+v=\Gamma{:}(x,y),
+\]
+其中 $\Gamma{:}(x,y)$ 表示两个变量 $x$ 与 $y$ 的
+任一函数。
+
+\section*{附注}
+\textbf{439.} 我们很快将表明：当提出要由微分式的
+某种既定关系或条件（\emph{relatio seu conditio}）
+求三元函数时，每积分一次便引入一个二元的任意
+函数（\emph{functio arbitraria}），而且这一部分
+积分学（\emph{calculus integralis}）区别于前面
+各部分的判别标志（\emph{criterium}）正就在于此。
+因为正如当要由微分的既定条件求一元函数的性质时，
+每积分一次便把一个任意常数量引入计算；同样，
+在这第二卷的前一部分我们已经看到：若要由微分式
+的既定关系求二元函数，那么属于这种处理的本质的
+是：每积分一次，引入计算的不是常数量，而是一个
+完全任意的一元任意函数；因为即使这些函数大多
+像 $\Gamma{:}(\alpha x+\beta y)$ 那样牵涉两个变量
+$x$ 与 $y$，在那里整个量 $\alpha x+\beta y$ 仍被
+看作一个量，那个式子 $\Gamma{:}(\alpha x+\beta y)$
+表示它的函数。现在，当涉及三元函数时，应当
+好好注意：每积分一次，甚至把一个二元任意函数
+引入计算；由此同时也可以推知围绕多元函数的
+积分的性质。
+
+\section*{问题 73}
+\textbf{440.} 若 $v$ 是三个变量 $x$、$y$ 与 $z$ 的
+任一函数，展出它的二阶及更高阶微分式。
+
+\emph{解。} 既然它的一阶微分式有三个
+\[
+\left(\frac{dv}{dx}\right),\qquad
+\left(\frac{dv}{dy}\right),\qquad
+\left(\frac{dv}{dz}\right),
+\]
+把每一个看作一个新函数，它又将提供三个微分式；
+但由于
+\[
+\left(\frac{ddv}{dx\,dy}\right)
+=\left(\frac{ddv}{dy\,dx}\right),
+\]
+它们归结为下面六个：
+\[
+\left(\frac{ddv}{dx^{2}}\right);\quad
+\left(\frac{ddv}{dy^{2}}\right);\quad
+\left(\frac{ddv}{dz^{2}}\right);\quad
+\left(\frac{ddv}{dx\,dy}\right);\quad
+\left(\frac{ddv}{dy\,dz}\right);\quad
+\left(\frac{ddv}{dx\,dz}\right),
+\]
+从它们的分母可以明白，在两次微分的每一次中，
+三个量 $x$、$y$、$z$ 中的哪一个应被当作唯一的
+变量。同样，对任何人都是明显的：三阶微分式有
+下面十个：
+\[
+\begin{aligned}
+&\left(\frac{d^{3}v}{dx^{3}}\right);\quad
+\left(\frac{d^{3}v}{dx^{2}dy}\right);\quad
+\left(\frac{d^{3}v}{dx\,dy^{2}}\right)\\
+&\left(\frac{d^{3}v}{dy^{3}}\right);\quad
+\left(\frac{d^{3}v}{dy^{2}dz}\right);\quad
+\left(\frac{d^{3}v}{dy\,dz^{2}}\right);\quad
+\left(\frac{d^{3}v}{dx\,dy\,dz}\right)\\
+&\left(\frac{d^{3}v}{dz^{3}}\right);\quad
+\left(\frac{d^{3}v}{dz^{2}dx}\right);\quad
+\left(\frac{d^{3}v}{dz\,dx^{2}}\right).
+\end{aligned}
+\]
+\emph{译注：原书 p.398 末作 ``Simili modo cui-''，
+p.399 首作 ``evidens est''，跨页漏印一音节，
+应作 ``cuivis evidens est''；此处按应作之文译出。}
+此外，四阶微分式的个数是 15，五阶是 21，等等，
+依照三角数（\emph{numeri triangulares}）；同时从
+每一个的形式也清楚，它的值应如何由给定的函数
+$v$ 通过重复微分求出，在每一次微分中只考虑
+一个变量。
+
+\section*{推论 1}
+\textbf{441.} 因此，这就是各阶的一切微分式，
+它们可以由任一三元函数通过微分导出，并且还可以
+看作三元函数。
+
+\section*{推论 2}
+\textbf{442.} 因此，正如由这样给定的函数，借助
+微分学求得它的一切微分式；反过来，由某个给定的
+微分式，或由两个或多个微分式之间的某种关系，
+借助积分学，应当求出它们由之产生的那个函数
+本身。
+
+\section*{附注 1}
+\textbf{443.} 在微分学中，被微分的函数包含一个
+还是多个变量，关系不大，因为微分的规则对变量的
+任何个数都保持相同；也正因此，没有必要按函数的
+这种差别把微分学分成不同的部分。但在积分学中
+情形大不相同：积分学必须按函数的这种差别完全
+分成若干部分，因为这些部分无论就其固有性质
+还是就其规则而言，彼此都极不相同。因此，应当
+说明围绕三元函数的这一部分宜如何处理。首先，
+那些情形最方便地展开：其中给定所求函数的某个
+微分式的值，因为这种求法不费任何困难。其次，
+我将着手这类问题：其中提出两个或多个微分式
+之间的某种关系；这里它们是哪一阶的，关系很大，
+因为对一阶可以解决许多情形，而从更高阶至今
+几乎还提不出任何东西：因此在这种处理中我将
+遵守这个次序。
+
+\section*{附注 2}
+\textbf{444.} 这里似乎可以认为：为了确定三元
+函数，甚至可以容许微分式之间的两个条件或关系，
+而只规定一个，问题并未确定。因为若置
+\[
+dv=pdx+qdy+rdz,
+\]
+其中字母 $p$、$q$、$r$ 代替一阶微分式，提出
+条件使
+\[
+q=p\quad\text{与}\quad r=p,
+\]
+并因此
+\[
+dv=p(dx+dy+dz),
+\]
+显然可以给出解，也就是
+\[
+v=\Gamma{:}(x+y+z).
+\]
+但我对这个反对意见（\emph{obiectio}）这样回答：
+在这个例子中发生的情形是，两个条件可以同时
+成立；因为把其中一个稍加改变，使在仍有 $q=p$
+的同时必须有 $r=px$，并因此
+\[
+dv=p(dx+dy+xdz),
+\]
+便清楚：不能展出 $p$ 的任何值，使微分式
+$dx+dy+xdz$ 乘以它之后变得可积分；这一个例子
+就足以表明：规定两个条件，这类问题便变得
+过定（\emph{plusquam determinatae}），因此除了
+某些情形——在那些情形中一个条件仿佛已经包含在
+另一个条件之中——便不容许有解。因此，在微分式
+之间提出一条关系，总是完全足以确定问题；正因此，
+由于通过积分引入一个未定的任意函数，这个问题
+不应被看作未定的，正如普通积分学的问题不因其解
+引入任意常数而被看作未定一样。
+
+% 本文件止于 §444；全章 §430--§444 已全译，
+% 问题 72--73，原书 p.391--402，下一章始于 p.403。

@@ -1,0 +1,566 @@
+% 欧拉《积分学原理》卷三 第一部分第三节第一章
+% Sectio tertia: Investigatio duarum variabilium functionum
+% ex data differentialium tertii altiorumque graduum relatione
+% 《由三阶及更高阶微分的既定关系求二元函数》
+% Caput I. De resolutione aequationum simplicissimarum
+% unicam formulam differentialem involventium
+% 《论只含一个微分式的最简单方程的求解》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书
+% p.345--358（下一章 p.359），§379--§394，问题 61--63。
+% 第三节标题页在原书 p.345 之前（无页码，次叶为空白），
+% 本文件开头以 \chapter* 标出第三节，再接本章。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 dx、dy，偏微分之比作括弧式
+% (d^3z/dx^3) 等，平方写作 xx、yy，\Gamma{:}y 表示 y 的
+% 函数（冒号为原书函数记号），撇号表示对该变量求导；
+% \int^3 V\,dx^3 等表示对 x 重复积分三次（指数照录原书，
+% dx^3、dx^2dy 依此类推），l 为双曲对数（今自然对数）。
+% 原书本章未见明显误印；个别系数（如 \tfrac12xx 与 §392
+% 的 xx）系任意函数可吸收常数因子之故，照录未改。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter*{第三节　由三阶及更高阶微分的既定关系求二元函数}
+\addcontentsline{toc}{chapter}{第三节　由三阶及更高阶微分的既定关系求二元函数}
+% Sectio tertia. Investigatio duarum variabilium functionum
+% ex data differentialium tertii altiorumque graduum relatione.
+% （第三节标题页原书无页码，在 p.345 之前。）
+
+\chapter{论只含一个微分式的最简单方程的求解}
+% Caput I. De resolutione aequationum simplicissimarum
+% unicam formulam differentialem involventium.
+
+\noindent\emph{译者按：本章原书 p.345--358，§379--§394，
+共问题 61--63，本文件逐句全译。记号照录原书：
+$\Gamma{:}y$ 表示 $y$ 的函数，$\left(\dfrac{d^{3}z}{dx^{3}}\right)$
+等括弧式表示偏微分之比，$\int^{3}V\,dx^{3}$ 表示对 $x$
+重复积分三次。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§379、§385、§390）：单个高阶微分式等于零
+  % 或等于已知函数 V 时，按其所含 dx、dy 的次数逐次积分，
+  % 每积分一次引入一个任意函数。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.4)
+    {单个三阶微分式等于零（问题 61，§379）\\
+     $\left(\dfrac{d^{3}z}{dx^{3}}\right)=0$、
+     $\left(\dfrac{d^{3}z}{dx^{2}dy}\right)=0$、
+     $\left(\dfrac{d^{3}z}{dx\,dy^{2}}\right)=0$、
+     $\left(\dfrac{d^{3}z}{dy^{3}}\right)=0$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.7)
+    {逐次积分三次，每次引入一个任意函数\\
+     如 $z=\dfrac12xx\,\Gamma{:}y+x\Delta{:}y+\Sigma{:}y$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.0)
+    {线性代换 $t=\alpha x+\beta y$、$u=\gamma x+\delta y$ 下\\
+     高阶微分式的变换系数（附注 1--2，§383--§384）\\
+     由 $(\alpha+\gamma v)^{m}(\beta+\delta v)^{n}$ 的展开给出};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.9)
+    {推广到四阶及任意阶（问题 62，§385）\\
+     任意函数的个数等于积分的次数};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.6)
+    {微分式等于已知函数 $V$（问题 63，§390）\\
+     $z=\int^{m+n}V\,dx^{m}dy^{n}$ 已潜在地包含\\
+     $m+n$ 个任意函数（§393）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 61}
+\textbf{379.} 探究二元函数（\emph{functio binarum
+variabilium}）$x$ 与 $y$ 的性质，若它的某个三阶微分式
+（\emph{formula differentialis tertii gradus}）消失。
+
+\emph{解。} 设 $z$ 为所求的那个函数；既然它的三阶微分式
+有四个，即
+\[
+\left(\frac{d^{3}z}{dx^{3}}\right),\qquad
+\left(\frac{d^{3}z}{dx^{2}dy}\right),\qquad
+\left(\frac{d^{3}z}{dx\,dy^{2}}\right)\qquad\text{与}\qquad
+\left(\frac{d^{3}z}{dy^{3}}\right),
+\]
+视其中哪一个被置为等于零，我们便有同样数目的情形要展开。
+
+I. 于是先设 $\left(\dfrac{d^{3}z}{dx^{3}}\right)=0$，
+并取 $y$ 为常量，第一次积分给出
+\[
+\left(\frac{ddz}{dx^{2}}\right)=\Gamma{:}y;
+\]
+然后以同样的方式，第二次积分给出
+\[
+\left(\frac{dz}{dx}\right)=x\Gamma{:}y+\Delta{:}y,
+\]
+由此最后得
+\[
+z=\frac12xx\,\Gamma{:}y+x\Delta{:}y+\Sigma{:}y,
+\]
+其中 $\Gamma{:}y$、$\Delta{:}y$ 与 $\Sigma{:}y$ 表示 $y$ 的
+任意函数（\emph{functiones quaecunque ipsius $y$}），这样，
+由于三重积分，三个任意函数（\emph{functiones arbitrariae}）
+便进入了计算，正如事情的性质所要求的那样。
+
+II. 设 $\left(\dfrac{d^{3}z}{dx^{2}dy}\right)=0$，
+先只就 $x$ 的可变性积分两次，如前求得
+\[
+\left(\frac{dz}{dy}\right)=x\Gamma'{:}y+\Delta'{:}y;
+\]
+现在只把 $y$ 看作变量，我们得到
+\[
+z=x\Gamma{:}y+\Delta{:}y+\Sigma{:}x,
+\]
+因为加在函数记号上的撇号（\emph{apices}）在这里始终
+具有这样的意义，即
+\[
+\int dy\,\Gamma'{:}y=\Gamma{:}y\qquad\text{与}\qquad
+\int dy\,\Delta'{:}y=\Delta{:}y.
+\]
+
+III. 设 $\left(\dfrac{d^{3}z}{dx\,dy^{2}}\right)=0$；
+而既然这一情形与前一情形并无不同，只是两个变量 $x$ 与
+$y$ 彼此互换了，所求的积分便是
+\[
+z=y\Gamma{:}x+\Delta{:}x+\Sigma{:}y.
+\]
+
+IV. 设 $\left(\dfrac{d^{3}z}{dy^{3}}\right)=0$，
+由第一种情形经同样的互换便可明白将有
+\[
+z=\frac12yy\,\Gamma{:}x+y\Delta{:}x+\Sigma{:}x.
+\]
+
+\section*{推论 1}
+\textbf{380.} 这里通过三重积分进入的三个任意函数，
+或是只属于 $x$，或是只属于 $y$：在情形
+$\left(\dfrac{d^{3}z}{dx^{3}}\right)=0$ 中，三个全是只属于
+$y$ 的；在第四种情形
+$\left(\dfrac{d^{3}z}{dy^{3}}\right)=0$ 中，三个全是只属于
+$x$ 的；而在情形 $\left(\dfrac{d^{3}z}{dx^{2}dy}\right)=0$ 中，
+两个属于 $y$、一个属于 $x$；反之，在第三种情形
+$\left(\dfrac{d^{3}z}{dx\,dy^{2}}\right)=0$ 中，两个属于 $x$、
+一个属于 $y$。
+
+\section*{推论 2}
+\textbf{381.} 此外，留意这一点将是有益的：如果同一变量
+（例如 $x$）的两个或更多的任意函数出现，其中一个固然
+是绝对地置入的，另一个则乘以 $y$，而第三个若有的话，
+则乘以 $\dfrac12yy$，或与之等价地乘以 $yy$ 而加入。
+
+\section*{推论 3}
+\textbf{382.} 然而必须始终坚持：这些函数是如此任由任意
+而留下的，以致不连续函数（\emph{functiones discontinuae}）、
+或不受任何连续性规律约束的函数，也不被排除。也就是说，
+若以自由的手势画出任意一条曲线，对应于横坐标
+（\emph{abscissa}）$x$ 的纵坐标（\emph{applicata}）便表示
+这样一个函数 $\Gamma{:}x$。
+
+\section*{附注 1}
+\textbf{383.} 我认为，在这里不必多停留在更高阶微分式
+的变换（\emph{transformatio}）上——当代替两个变量 $x$ 与
+$y$ 而把其他任意变量引入计算时——因为在一般情形下，
+表达式会变得过于复杂，而且几乎不会有什么用处；而寻找
+这些变换的方法，上面（§229）已经相当清楚地讲授过了。
+我只把那个较简单的情形也适配到更高阶的微分式上，
+在其中代替 $x$ 与 $y$ 而引入的两个新变量 $t$ 与 $u$ 是这样
+取的，即
+\[
+t=\alpha x+\beta y\qquad\text{与}\qquad u=\gamma x+\delta y.
+\]
+于是既然我们已经看到，对于一阶微分式有
+\[
+\begin{aligned}
+\left(\frac{dz}{dx}\right)
+&=\alpha\left(\frac{dz}{dt}\right)
++\gamma\left(\frac{dz}{du}\right),\\
+\left(\frac{dz}{dy}\right)
+&=\beta\left(\frac{dz}{dt}\right)
++\delta\left(\frac{dz}{du}\right),
+\end{aligned}
+\]
+对于二阶微分式有
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=\alpha^{2}\left(\frac{ddz}{dt^{2}}\right)
++2\alpha\gamma\left(\frac{ddz}{dt\,du}\right)
++\gamma^{2}\left(\frac{ddz}{du^{2}}\right),\\
+\left(\frac{ddz}{dx\,dy}\right)
+&=\alpha\beta\left(\frac{ddz}{dt^{2}}\right)
++(\alpha\delta+\beta\gamma)
+\left(\frac{ddz}{dt\,du}\right)
++\gamma\delta\left(\frac{ddz}{du^{2}}\right),\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=\beta^{2}\left(\frac{ddz}{dt^{2}}\right)
++2\beta\delta\left(\frac{ddz}{dt\,du}\right)
++\delta^{2}\left(\frac{ddz}{du^{2}}\right),
+\end{aligned}
+\]
+对于三阶微分式将有
+\[
+\begin{aligned}
+\left(\frac{d^{3}z}{dx^{3}}\right)
+={}&\alpha^{3}\left(\frac{d^{3}z}{dt^{3}}\right)
++3\alpha^{2}\gamma\left(\frac{d^{3}z}{dt^{2}du}\right)
++3\alpha\gamma^{2}\left(\frac{d^{3}z}{dt\,du^{2}}\right)
++\gamma^{3}\left(\frac{d^{3}z}{du^{3}}\right),\\
+\left(\frac{d^{3}z}{dx^{2}dy}\right)
+={}&\alpha^{2}\beta\left(\frac{d^{3}z}{dt^{3}}\right)
++(\alpha^{2}\delta+2\alpha\beta\gamma)
+\left(\frac{d^{3}z}{dt^{2}du}\right)\\
+&+(\beta\gamma^{2}+2\alpha\gamma\delta)
+\left(\frac{d^{3}z}{dt\,du^{2}}\right)
++\gamma^{2}\delta\left(\frac{d^{3}z}{du^{3}}\right),\\
+\left(\frac{d^{3}z}{dx\,dy^{2}}\right)
+={}&\alpha\beta^{2}\left(\frac{d^{3}z}{dt^{3}}\right)
++(\beta^{2}\gamma+2\alpha\beta\delta)
+\left(\frac{d^{3}z}{dt^{2}du}\right)\\
+&+(\alpha\delta^{2}+2\beta\gamma\delta)
+\left(\frac{d^{3}z}{dt\,du^{2}}\right)
++\gamma\delta^{2}\left(\frac{d^{3}z}{du^{3}}\right),\\
+\left(\frac{d^{3}z}{dy^{3}}\right)
+={}&\beta^{3}\left(\frac{d^{3}z}{dt^{3}}\right)
++3\beta^{2}\delta\left(\frac{d^{3}z}{dt^{2}du}\right)
++3\beta\delta^{2}\left(\frac{d^{3}z}{dt\,du^{2}}\right)
++\delta^{3}\left(\frac{d^{3}z}{du^{3}}\right),
+\end{aligned}
+\]
+对于四阶微分式将有
+\[
+{\footnotesize\setlength{\arraycolsep}{2.5pt}
+\begin{array}{l|l|l|l|l}
+& \left(\dfrac{d^{4}z}{dt^{4}}\right)
+& \left(\dfrac{d^{4}z}{dt^{3}du}\right)
+& \left(\dfrac{d^{4}z}{dt^{2}du^{2}}\right)
+& \left(\dfrac{d^{4}z}{dt\,du^{3}}\right)
+\ \Big|\ \left(\dfrac{d^{4}z}{du^{4}}\right)\\[8pt]
+\left(\dfrac{d^{4}z}{dx^{4}}\right)=
+& \alpha^{4} & +4\alpha^{3}\gamma & +6\alpha^{2}\gamma^{2}
+& +4\alpha\gamma^{3}\quad +\gamma^{4}\\
+\left(\dfrac{d^{4}z}{dx^{3}dy}\right)=
+& \alpha^{3}\beta & \alpha^{3}\delta+3\alpha^{2}\beta\gamma
+& 3\alpha^{2}\gamma\delta+3\alpha\beta\gamma^{2}
+& 3\alpha\gamma^{2}\delta+\beta\gamma^{3}
+\quad +\gamma^{3}\delta\\
+\left(\dfrac{d^{4}z}{dx^{2}dy^{2}}\right)=
+& \alpha^{2}\beta^{2} & 2\alpha^{2}\beta\delta+2\alpha\beta^{2}\gamma
+& \alpha^{2}\delta^{2}+4\alpha\beta\gamma\delta+\beta^{2}\gamma^{2}
+& 2\alpha\gamma\delta^{2}+2\beta\gamma^{2}\delta
+\quad +\gamma^{2}\delta^{2}\\
+\left(\dfrac{d^{4}z}{dx\,dy^{3}}\right)=
+& \alpha\beta^{3} & 3\alpha\beta^{2}\delta+\beta^{3}\gamma
+& 3\alpha\beta\delta^{2}+3\beta^{2}\gamma\delta
+& \alpha\delta^{3}+3\beta\gamma\delta^{2}
+\quad +\gamma\delta^{3}\\
+\left(\dfrac{d^{4}z}{dy^{4}}\right)=
+& \beta^{4} & +4\beta^{3}\delta & +6\beta^{2}\delta^{2}
+& +4\beta\delta^{3}\quad +\delta^{4}
+\end{array}}
+\]
+由此同时显露出对于更高阶的规律：对于一般的微分式
+$\left(\dfrac{d^{m+n}z}{dx^{m}dy^{n}}\right)$，这些系数与
+从下述形式的展开（\emph{evolutio}）中产生的系数相同：
+\[
+(\alpha+\gamma v)^{m}(\beta+\delta v)^{n},
+\]
+只要各项按 $v$ 本身的幂（\emph{potestates ipsius $v$}）排列。
+
+\section*{附注 2}
+\textbf{384.} 我认为，把这一展开从前面确立的原理出发
+更准确地讲授一下，并非不相宜。于是设
+\[
+s=(\alpha+\gamma v)^{m}(\beta+\delta v)^{n},
+\]
+并置
+\[
+s=A+Bv+Cv^{2}+Dv^{3}+Ev^{4}+Fv^{5}+\text{等等},
+\]
+其中首先显然有 $A=\alpha^{m}\beta^{n}$；而为求其余的系数
+（\emph{coefficientes}），取对数（\emph{logarithmi}）的微分，
+\[
+\frac{ds}{s\,dv}=\frac{m\gamma}{\alpha+\gamma v}
++\frac{n\delta}{\beta+\delta v},
+\]
+因此
+\[
+\frac{ds}{dv}\bigl(\alpha\beta+(\alpha\delta+\beta\gamma)v
++\gamma\delta vv\bigr)
+-s\bigl(m\beta\gamma+n\alpha\delta+(m+n)\gamma\delta v\bigr)=0,
+\]
+其中若以所设的级数代替 $s$，将产生这个方程
+\[
+\begin{aligned}
+0={}&\alpha\beta B+2\alpha\beta Cv
++3\alpha\beta Dv^{2}+4\alpha\beta Ev^{3}
++5\alpha\beta Fv^{4}+\text{等等}\\
+&+\alpha\delta B+2\alpha\delta C
++3\alpha\delta D+4\alpha\delta E\\
+&+\beta\gamma B+2\beta\gamma C
++3\beta\gamma D+4\beta\gamma E\\
+&\qquad\qquad+\gamma\delta B+2\gamma\delta C+3\gamma\delta D\\
+&-m\beta\gamma A-m\beta\gamma B-m\beta\gamma C
+-m\beta\gamma D-m\beta\gamma E\\
+&-n\alpha\delta A-n\alpha\delta B-n\alpha\delta C
+-n\alpha\delta D-n\alpha\delta E\\
+&\qquad-(m+n)\gamma\delta A-(m+n)\gamma\delta B
+-(m+n)\gamma\delta C-(m+n)\gamma\delta D,
+\end{aligned}
+\]
+由此每一个系数由前面的系数这样确定：
+\[
+\begin{aligned}
+A&=\alpha^{m}\beta^{n},\\
+B&=\frac{m\beta\gamma+n\alpha\delta}{\alpha\beta}A,\\
+C&=\frac{(m-1)\beta\gamma+(n-1)\alpha\delta}{2\alpha\beta}B
++\frac{(m+n)\gamma\delta}{2\alpha\beta}A,\\
+D&=\frac{(m-2)\beta\gamma+(n-2)\alpha\delta}{3\alpha\beta}C
++\frac{(m+n-1)\gamma\delta}{3\alpha\beta}B,\\
+E&=\frac{(m-3)\beta\gamma+(n-3)\alpha\delta}{4\alpha\beta}D
++\frac{(m+n-2)\gamma\delta}{4\alpha\beta}C,\\
+&\text{等等。}
+\end{aligned}
+\]
+求得这些系数之后，若置
+\[
+t=\alpha x+\beta y\qquad\text{与}\qquad u=\gamma x+\delta y,
+\]
+任意一个微分式的变换将是这样，即
+\[
+\begin{aligned}
+\left(\frac{d^{m+n}z}{dx^{m}dy^{n}}\right)
+={}&A\left(\frac{d^{m+n}z}{dt^{m+n}}\right)
++B\left(\frac{d^{m+n}z}{dt^{m+n-1}du}\right)\\
+&+C\left(\frac{d^{m+n}z}{dt^{m+n-2}du^{2}}\right)
++\text{等等。}
+\end{aligned}
+\]
+
+\section*{问题 62}
+\textbf{385.} 探究二元函数 $x$ 与 $y$ 的性质，若它的某个
+任意阶的微分式消失。
+
+\emph{解。} 由我们在前一个问题中关于等于零的三阶微分式
+所指出的，相当清楚，本问题对于四阶微分式的解是这样的：
+
+I. 若 $\left(\dfrac{d^{4}z}{dx^{4}}\right)=0$，将有
+\[
+z=x^{3}\Gamma{:}y+x^{2}\Delta{:}y+x\Sigma{:}y+\Theta{:}y.
+\]
+
+II. 若 $\left(\dfrac{d^{4}z}{dx^{3}dy}\right)=0$，将有
+\[
+z=x^{2}\Gamma{:}y+x\Delta{:}y+\Sigma{:}y+\Theta{:}x.
+\]
+
+III. 若 $\left(\dfrac{d^{4}z}{dx^{2}dy^{2}}\right)=0$，将有
+\[
+z=x\Gamma{:}y+\Delta{:}y+y\Sigma{:}x+\Theta{:}x.
+\]
+
+IV. 若 $\left(\dfrac{d^{4}z}{dx\,dy^{3}}\right)=0$，将有
+\[
+z=\Gamma{:}y+y^{2}\Delta{:}x+y\Sigma{:}x+\Theta{:}x.
+\]
+
+V. 若 $\left(\dfrac{d^{4}z}{dy^{4}}\right)=0$，将有
+\[
+z=y^{3}\Gamma{:}x+y^{2}\Delta{:}x+y\Sigma{:}x+\Theta{:}x,
+\]
+由此同时，向更高阶的推进也是明显的。
+
+\section*{推论 1}
+\textbf{386.} 既然这里出现四个任意函数，也就是说，
+其数目与必须进行的积分的次数相同，那么在这一点本身
+便包含着完全积分（\emph{integratio completa}）的判据
+（\emph{criterium}）。
+
+\section*{推论 2}
+\textbf{387.} 而且反过来也容易表明，所求得的形式满足
+所提出的方程。于是，当我们对于第三种情形求得
+\[
+z=x\Gamma{:}y+\Delta{:}y+y\Sigma{:}x+\Theta{:}x
+\]
+时，由此微分，我们收集到：
+
+第一，$\left(\dfrac{dz}{dx}\right)
+=\Gamma{:}y+y\Sigma'{:}x+\Theta'{:}x$；
+
+其次，$\left(\dfrac{ddz}{dx^{2}}\right)
+=y\Sigma''{:}x+\Theta''{:}x$；
+
+第三，$\left(\dfrac{d^{3}z}{dx^{2}dy}\right)=\Sigma''{:}x$，
+以及
+
+第四，$\left(\dfrac{d^{4}z}{dx^{2}dy^{2}}\right)=0$，
+
+并且无论以什么次序进行微分——只取 $x$ 或只取 $y$ 为
+变量——都会到达同一个结果。
+
+\section*{附注 1}
+\textbf{388.} 迄今我们假定一个微分式等于零；然而计算
+同样行得通，若这样一个微分式被置为等于 $x$ 与 $y$ 本身
+的任意函数，正如我将在以下的问题中展示的那样。不过我
+认为，这里必须特别灌输这一点：如果 $V$ 是二元变量 $x$ 与
+$y$ 的任意函数，则 $\int Vdx$ 这一记号表示这样一个积分，
+它是在只把 $x$ 看作变量时得到的；而在式子 $\int Vdy$ 中，
+则只把 $y$ 看作变量：对于重复的积分也必须坚持同样的
+理解，例如 $\int dx\int Vdx$，其中在两次积分中都只取 $x$
+为变量；而在 $\int dy\int Vdx$ 中，则是在积分 $\int Vdx$
+已仅由 $x$ 本身的可变性求出之后，在另一次积分
+$\int dy\int Vdx$ 中只取 $y$ 为变量。而既然哪一次积分先
+进行是无所谓的，这一区别在记号方式上也可以消除，
+这个二重积分可以这样表示：$\int\!\!\int Vdxdy$；由此便
+可明白，像这样的式子
+\[
+\int\!\!\int\!\!\int Vdx^{2}dy\quad\text{或}\quad
+\int^{3}Vdx^{2}dy\qquad\text{与}\qquad
+\int^{m+n}Vdx^{m}dy^{n}
+\]
+应当如何理解；也就是说，在这里我们给积分号 $\int$ 加上
+指数（\emph{indices}），正如通常给微分号 $d$ 加上指数
+一样，因为它们指示积分应当重复多少次。
+
+\section*{附注 2}
+\textbf{389.} 每一次重复的积分都应当这样进行，
+以致两个变量 $x$ 与 $y$ 之间不引入任何关系；这一情形
+应当越发仔细地加以注意，因为通常当需要这样的重复积分
+时，计算必须以完全不同的方式进行。也就是说，如果在
+所提出的某个几何体中，其体积（\emph{soliditas}）或曲面
+（\emph{superficies}）要通过二重积分来探究，这一式子
+$\int\!\!\int Vdxdy$ 就必须展开，其中 $V$ 是 $x$ 与 $y$
+本身的某个确定函数；在这里，先求积分 $\int Vdy$，
+把 $x$ 看作常量；但积分完成之后，必须顾及所规定的
+确定界限，也就是说，在一端要使这个积分 $\int Vdy$ 在
+置 $y=0$ 时消失，在另一端则要把它延展到 $y$ 等于 $x$
+本身的某个给定函数为止。然后，当积分 $\int Vdy$ 已以
+这种方式确定之后，才进行式子 $dx\int Vdy$ 的另一次
+积分，在其中量 $y$ 不再出现，因为它的位置已被 $x$ 本身
+的某个确定函数所替代，而那个式子实际上只包含一个
+变量 $x$。因此在这里，第一次积分完成之后，变量 $y$
+应当被看作已转变为 $x$ 本身的函数，因而在另一次积分中
+——在其中 $x$ 是变量——绝不容许把它看作常量。由此
+可见，这一情形与我们在这里所考察的重复积分有天壤之别，
+因此我们在这里越发不去顾及它，因为那种特殊的理解
+只可能在式子 $\int\!\!\int Vdxdy$ 中有其位置，而对于
+其余的情形——在其中另一个微分 $dx$ 或 $dy$ 被多次
+重复——则完全与之相悖。为此，我们有理由把任何在一次
+积分完成之后可能在两个变量 $x$ 与 $y$ 之间确立的关系
+都排除在外。
+
+\section*{问题 63}
+\textbf{390.} 若某个三阶或更高阶的微分式等于二元变量
+$x$ 与 $y$ 的任意函数，确定函数 $z$ 的性质。
+
+\emph{解。} 设 $V$ 为二元变量 $x$ 与 $y$ 的任意函数，
+并从三阶微分式开始，先设
+$\left(\dfrac{d^{3}z}{dx^{3}}\right)=V$，只置 $x$ 为变量，
+将有
+\[
+\left(\frac{ddz}{dx^{2}}\right)=\int Vdx+\Gamma{:}y;
+\]
+然后进而
+\[
+\left(\frac{dz}{dx}\right)=\int dx\int Vdx+x\Gamma{:}y+\Delta{:}y
+=\int\!\!\int Vdx^{2}+x\Gamma{:}y+\Delta{:}y,
+\]
+最后
+\[
+z=\int^{3}Vdx^{3}+\frac12x^{2}\Gamma{:}y+x\Delta{:}y+\Sigma{:}y.
+\]
+以同样的方式显然，若
+$\left(\dfrac{d^{3}z}{dx^{2}dy}\right)=V$，将有
+\[
+z=\int^{3}Vdx^{2}dy+x\Gamma{:}y+\Delta{:}y+\Sigma{:}x;
+\]
+而若 $\left(\dfrac{d^{3}z}{dx\,dy^{2}}\right)=V$，将有
+\[
+z=\int^{3}Vdx\,dy^{2}+\Gamma{:}y+y\Delta{:}x+\Sigma{:}x;
+\]
+若 $\left(\dfrac{d^{3}z}{dy^{3}}\right)=V$，将有
+\[
+z=\int^{3}Vdy^{3}+\frac12y^{2}\Gamma{:}x+y\Delta{:}x+\Sigma{:}x.
+\]
+以同样的方式，向更高阶推进，我们将求得如下：
+
+若 $\left(\dfrac{d^{4}z}{dx^{4}}\right)=V$，将有
+\[
+z=\int^{4}Vdx^{4}+x^{3}\Gamma{:}y+x^{2}\Delta{:}y
++x\Sigma{:}y+\Theta{:}y;
+\]
+若 $\left(\dfrac{d^{4}z}{dx^{3}dy}\right)=V$，将有
+\[
+z=\int^{4}Vdx^{3}dy+x^{2}\Gamma{:}y+x\Delta{:}y
++\Sigma{:}y+\Theta{:}x;
+\]
+若 $\left(\dfrac{d^{4}z}{dx^{2}dy^{2}}\right)=V$，将有
+\[
+z=\int^{4}Vdx^{2}dy^{2}+x\Gamma{:}y+\Delta{:}y
++y\Sigma{:}x+\Theta{:}x;
+\]
+若 $\left(\dfrac{d^{4}z}{dx\,dy^{3}}\right)=V$，将有
+\[
+z=\int^{4}Vdx\,dy^{3}+\Gamma{:}y+y^{2}\Delta{:}x
++y\Sigma{:}x+\Theta{:}x;
+\]
+若 $\left(\dfrac{d^{4}z}{dy^{4}}\right)=V$，将有
+\[
+z=\int^{4}Vdy^{4}+y^{3}\Gamma{:}x+y^{2}\Delta{:}x
++y\Sigma{:}x+\Theta{:}x,
+\]
+而对于更高阶，事情不需要进一步的说明。
+
+\section*{推论 1}
+\textbf{391.} 正如第一卷中使用的积分号本身已经潜在地
+包含着通过积分进入的常量一样，在这里也应当认为，
+通过积分进入的任意函数已经潜在地包含在积分式中，
+以致不必把它们表达出来。
+
+\section*{推论 2}
+\textbf{392.} 因此，对于方程
+$\left(\dfrac{d^{3}z}{dx^{3}}\right)=V$，只需以这种方式
+给出三重积分
+\[
+z=\int^{3}Vdx^{3},
+\]
+这一形式已经潜在地包含着上面所添加的部分：
+\[
+xx\,\Gamma{:}y+x\Delta{:}y+\Sigma{:}y,
+\]
+其余情形也应当这样理解。
+
+\section*{推论 3}
+\textbf{393.} 因此，若一般地有这个方程
+\[
+\left(\frac{d^{m+n}z}{dx^{m}dy^{n}}\right)=V,
+\]
+它的积分立刻以这种方式给出：
+\[
+z=\int^{m+n}Vdx^{m}dy^{n},
+\]
+这一形式已经潜在地包含着所有那些任意函数，其数目为
+$m+n$，是通过同样次数的积分引入的。
+
+\section*{附注}
+\textbf{394.} 这些情形无疑是最简单的，应当归入本章；
+而对于更复杂的情形，几乎还不能给出确定的规则，因为
+积分学的这一部分才刚刚开始耕耘。然而现在已经可以
+理解：如果更复杂的方程借某种变换能够化归为这些最简单
+的方程，那么它们的积分也将是现成的；而这件工作在这里
+似乎还不值得更充分地追索。因此我进到更隐蔽的情形，
+并把它们这样安排，以致它们能够借低阶方程的帮助而
+完成，由此可以收集到一种相当宽广的方法，常常可以
+不无成功地使用它。然而也不宜在论述上过于冗长，
+把迄今已知的最主要的源泉揭示出来，也就足够了。
+
+% 本文件止于 §394；全章 §379--§394 已全译，
+% 原书 p.345--358，下一章（Caput II）始于 p.359。

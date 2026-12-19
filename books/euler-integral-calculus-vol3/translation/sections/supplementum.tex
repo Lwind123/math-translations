@@ -1,0 +1,1815 @@
+% 欧拉《积分学原理》卷三 补遗（Supplementum）
+% Supplementum, continens evolutionem casuum singularium
+% circa integrationem aequationum differentialium
+% Evolutio casuum prorsus singularium circa integrationem
+% aequationum differentialium
+% 《补遗：论微分方程积分中若干全然特殊的情形的展开》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域）。
+% 补遗题页在变分法附录（止于原书 p.596）之后，
+% 正文原书 p.599--639（PDF 第 626--666 页），
+% 条目编号自 1 重起，至 31，译至卷末；
+% 卷末之后无勘误表或附表（PDF 第 667 页起为空白及
+% 扫描装订杂页）。本文件全译全篇，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：平方写作 xx、yy，根号写作 \surd，
+% 对数写作 l，圆弧（反正切）写作 A.tang.，
+% Const. 为常数；希腊字母 \alpha、\beta、\gamma、\delta
+% 在原书中多作待定系数。原书疑似误印处照录并加译注。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{补遗：论微分方程积分中若干全然特殊的情形的展开}
+% Supplementum. Evolutio casuum prorsus singularium circa
+% integrationem aequationum differentialium
+
+\noindent\emph{译者按：本篇原书 p.599--639，条目 1--31，
+编号自 1 重起。欧拉在此重申积分因子（乘子，
+\emph{multiplicator}）的普遍原理，并用它处理一批
+变量虽可分离、积分却看似超越（对数、圆弧乃至更难）
+而其实有代数积分的微分方程，以及由此产生的
+特解（\emph{integralia particularia}）问题。
+补遗题页作``\emph{Supplementum, continens evolutionem
+casuum singularium circa integrationem aequationum
+differentialium}''（补遗，包含微分方程积分中若干
+特殊情形的展开），正文题作``\emph{Evolutio casuum
+prorsus singularium circa integrationem aequationum
+differentialium}''，页眉作``\emph{Evolutio nonnullarum
+aequationum differentialium}''（若干微分方程的展开）。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本篇脉络：分离变量法的局限（条目 1、3）→ 乘子的
+  % 普遍原理（条目 2）→ 代数积分的例子（条目 3--6）→
+  % 乘子形式的系统试探（条目 7 起）→ 特解的来源
+  % （条目 29--31）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {分离变量法（\emph{separatio variabilium}）的局限（条目 1、3）：\\
+     依赖代换与机缘，且不能推广到高阶方程};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.0)
+    {乘子原理（条目 2）：$Pdx+Qdy=0$ 必有乘子 $M$，\\
+     使 $MPdx+MQdy$ 可积分，其积分等于常数};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {看似超越、实为代数的积分（条目 3--6）：\\
+     分离后须用对数或圆弧，乘上合适的乘子\\
+     却立刻得到代数形式的积分};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.7)
+    {系统地试探乘子的形式（条目 7 起）：\\
+     由待定系数比较，定出使方程可积分的\\
+     特殊情形与乘子};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.4)
+    {特解的来源（条目 29--31）：完全积分已知时\\
+     乘子必可推出；只有特解时则未必，\\
+     这正是全然特殊情形的困难所在};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.7)
+    {译者示意图：本篇自乘子原理出发，\\
+     终至特解何以难以由直接方法得到};
+\end{tikzpicture}
+\end{center}
+
+\textbf{1.} 迄今已提出极多、且彼此极不相同的方法
+来积分微分方程（\emph{aequationes differentiales}），
+于是生出一个确实极为重要的问题：是否有一条唯一的、
+且前后一致的方法（\emph{methodus}），借它可以积分
+所有那些迄今已能解出的不同微分方程？因为毫无疑问，
+这样一种方法的发现将给整个分析学（\emph{Analysis}）
+带来极大的增益。在许多几何学家（\emph{Geometrae}）
+看来，两个变量的分离（\emph{separatio binarum
+variabilium}）似乎提供了这样一种方法，因为微分方程
+的一切积分要么已按这种方式积出，要么很容易归结到它。
+然而，除了这种方法靠代换（\emph{substitutiones}）完成、
+而代换多半要求不亚于所求问题本身的机敏
+（\emph{sagacitas}）、有时甚至似乎只归功于机缘之外，
+这种方法还全然不能推广到二阶及更高阶的微分方程；
+而处理过这类方程的人，被迫求助于远为不同的技巧。
+因此，变量分离决不能被看作一种划一的、且极其
+广阔的方法，以为它把迄今成功的一切积分都包含在自身之中。
+
+\textbf{2.} 而这样一种普遍方法，我以为早已指出过：
+我曾表明，给定任一微分方程，无论一阶还是更高阶，
+总存在这样一个量，方程乘以它便成为可积分的
+（\emph{integrabilis}），以致用这种方式完全不需要
+到别处去焦急地寻找代换。由此我毫不怀疑，
+把微分方程借乘法（\emph{multiplicationes}）化归到
+可积性（\emph{integrabilitas}）的这种方法，应当宣布为
+最广阔、且与事物本性最相合的方法；因为迄今还没有
+任何积分是不能用这种方式轻易完成的。也就是说，
+既然每一一阶微分方程都包含在这种形式
+$Pdx+Qdy=0$ 之中，其中字母 $P$ 与 $Q$ 表示两个变量
+$x$ 与 $y$ 的任意函数（\emph{functiones}），总存在
+这样一个乘子（\emph{multiplicator}）$M$，它同样是
+两个变量 $x$ 与 $y$ 的某个函数，使得乘法做成之后，
+形式 $MPdx+MQdy$ 成为可积分的；因此它的积分
+等于一个任意常数（\emph{quantitas constans arbitraria}），
+便将给出所提出的微分方程 $Pdx+Qdy=0$ 的积分方程
+（\emph{aequatio integralis}）；同样的道理在更高阶的
+微分方程中也有其位置。然而，我的心意不是在这里
+更充分地阐述这一论证，而是宁愿在这里阐明：这种方法
+甚至在那些变量分离最不像是能奏效的情形中也胜过
+变量分离，并同时确立它的极大用处。
+
+\textbf{3.} 也就是说，每当微分方程中变量 $x$ 与 $y$
+已经分离，全部事情通常便被看作已经完成，因为这个方程
+\[
+Xdx+Ydy=0,
+\]
+其中 $X$ 表示只是 $x$ 的函数、$Y$ 只是 $y$ 的函数，
+它的积分现成地是
+\[
+\int Xdx+\int Ydy=\mathrm{Const.}
+\]
+然而，常常可能发生：用这种方式得不到积分的最简单
+形式，或者它只能绕许多弯路才从中导出。例如从这个方程：
+\[
+\frac{dx}{x}+\frac{dy}{y}=0
+\]
+先求出对数积分（\emph{integrale logarithmicum}）
+\[
+lx+ly=la,
+\]
+由此固然立刻显出代数积分 $xy=a$。然而从这种形式
+\[
+\frac{dx}{aa+xy}+\frac{dy}{aa+yy}=0,
+\]
+通常的积分给出
+\[
+\mathrm{Ang.\ tang.}\,x+\mathrm{Ang.\ tang.}\,y=\mathrm{Const.}
+\]
+由此，代数积分形式 $\dfrac{x+y}{aa-xy}=C$ 便不那么
+容易导出。\emph{译注：原书第一式分母作 $aa+xy$，
+当为 $aa+xx$；第二式 $\mathrm{Ang.\ tang.}$ 后
+亦未写出应有的 $a$ 的因子，皆照录。}
+而提出这种形式：
+\[
+\frac{dx}{\surd(\alpha+\beta x+\gamma xx)}
++\frac{dy}{\surd(\alpha+\beta y+\gamma yy)}=0
+\]
+时，一般而言甚至看不出积分的每一部分究竟由圆弧
+（\emph{arcus circularis}）还是由对数表示。然而，
+它的积分却可以这样以代数方式展出：
+\[
+CC(x-y)^{2}+2\gamma Cxy+\beta C(x+y)+2\alpha C
++\tfrac14\beta\beta-\alpha\gamma=0,
+\]
+这一形式当然是最简单的形式，它只能绕许多弯路
+从超越积分中导出。
+
+\textbf{4.} 在这些情形中固然看得出，应当如何着手
+化归到代数形式；但几年前我提出过这样一些积分，
+在其中甚至这一点也全然无法做到。例如，若提出
+这个方程：
+\[
+\frac{dx}{\surd(1+x^{4})}+\frac{dy}{\surd(1+y^{4})}=0,
+\]
+积分既不能用对数、也不能用圆弧来完成，以便由此
+随后以类似方式收集出代数方程；然而我曾表明，
+它的积分、而且是完全积分（\emph{integrale completum}），
+可以这样以代数方式表示：
+\[
+0=2C+(CC-1)(xx+yy)-2(1+CC)xy+2Cxxyy,
+\]
+其中 $C$ 表示经积分引入的常数。甚至，这个范围
+远为广阔的方程
+\[
+\frac{dx}{\surd(\alpha+2\beta x+\gamma xx+2\delta x^{3}
++\varepsilon x^{4})}
++\frac{dy}{\surd(\alpha+2\beta y+\gamma yy+2\delta y^{3}
++\varepsilon y^{4})}=0
+\]
+的完全积分是
+\[
+\begin{aligned}
+0={}&2\alpha C+\beta\beta-\alpha\gamma
++2(\beta C-\alpha\delta)(x+y)+(CC-\alpha\varepsilon)(xx+yy)\\
+&+2(\gamma C-CC-\alpha\varepsilon-\beta\delta)xy
++2(\delta C-\beta\varepsilon)xy(x+y)\\
+&+(2\varepsilon C+\delta\delta-\gamma\varepsilon)xxyy,
+\end{aligned}
+\]
+其中 $C$ 同样表示经积分求得的任意常数量。
+因此在这些情形中清楚可见：微分方程所具有的
+变量分离，对于求出它们以代数形式包含的积分
+毫无帮助；由此理应渴望这样一种方法，凭借它
+这些积分本可立刻从微分方程中探求出来，
+在这一事务上，确实不该厌烦去尝试天才的全部力量。
+
+\textbf{5.} 因此我观察到，这一目标可以借合适的
+乘子达到：微分方程乘以它们，便这样成为可积分的，
+以致积分立刻以代数方式表示出来。为了使这一点
+看得更清楚，我从最先提出的方程
+$\dfrac{dx}{x}+\dfrac{dy}{y}=0$ 开始，它乘以 $xy$
+立刻给出 $ydx+xdy=0$，它的积分是 $xy=C$。
+因此用这种方式，去掉分离之后，方程化为另一个
+容许积分的方程；由此可以理解，借乘子积分的方法
+能做到变量分离所不能直接指望做到的事。
+方程 $\dfrac{mdx}{x}+\dfrac{ndy}{y}=0$ 中也发生
+同样的事，它乘以 $x^{m}y^{n}$ 给出积分 $x^{m}y^{n}=C$，
+而从所提出的方程本身出发，本会立刻到达对数。
+以类似方式，若这个已分离的方程
+\[
+\frac{dx}{1+xx}+\frac{dy}{1+yy}=0
+\]
+乘以 $\dfrac{(1+xx)(1+yy)}{(x+y)^{2}}$，所得方程
+\[
+\frac{dx(1+yy)+dy(1+xx)}{(x+y)^{2}}=0
+\]
+现在自发地容许积分，积分后给出
+\[
+\frac{-1+xy}{x+y}=\mathrm{Const.}\quad\text{即}\quad
+\frac{x+y}{1-xy}=a.
+\]
+而这个方程
+\[
+\frac{2dx}{1+xx}+\frac{dy}{1+yy}=0
+\]
+应当乘以 $\dfrac{(xx+1)^{2}(1+yy)}{(2xy+xx-1)^{2}}$，
+以便产生
+\[
+\frac{2dx(1+xx)(1+yy)+dy(xx+1)^{2}}{(2xy+xx-1)^{2}}=0,
+\]
+它的积分求得为
+\[
+\frac{xxy-2x-y}{2xy+xx-1}=\mathrm{Const.}\quad\text{即}\quad
+\frac{2x+y-xxy}{2xy+xx-1}=a.
+\]
+
+\textbf{6.} 对这些例子，其中代数积分是在没有
+变量分离的帮助下求出的，有人将反驳说：完成
+这一事务的乘子，是从变量分离直接引向的那些
+超越积分本身推出的，因此借乘子进行的方法的
+优越性全然未被证明。对这一反驳，我首先回答：
+前面的例子在对数积分被探明之前，早已在积分原理
+刚被发现时以类似方式解决了，因此对数积分应被
+认为没有为此带来任何帮助。其次，虽然我承认，
+在后面的例子中，通过圆弧的积分方便地提供了
+那些合适的乘子，但这一点在展开本身中看不出来，
+而且那个积分无疑可以在知道式子 $\dfrac{dx}{1+xx}$
+的积分是与正切 $x$ 对应的圆弧之前就被求出。
+然而，上面引用的方程
+\[
+\frac{dx}{\surd(1+x^{4})}+\frac{dy}{\surd(1+y^{4})}=0,
+\]
+它的完全积分可以以代数方式展出，这不给任何
+进一步的怀疑留有余地；因为既然两部分中任何
+一部分的积分，即使容许对数或圆弧，也不能展出，
+而且它的形式甚至属于超越量的种类，
+而至今仍是未知的，这当然不能被认为曾为求代数积分
+带来任何帮助。而这一点对条目 4 中提出的那个
+范围更广的方程，更应当如此看待，因为它的积分
+全然特殊，是我从远为不同的原理中求出的。
+
+\textbf{7.} 而我当时所用的方法如此隐蔽，以致
+几乎看不出有任何通向同一批积分的道路；并且既然
+变量分离对它毫无贡献，便似乎几乎也不能指望
+从另一种限于乘子的方法得到什么，因为当时我自己
+还持这种意见：借乘子什么也做不到，除非变量分离
+把人引向同一处；因为问题只涉及一阶微分。
+然而后来更仔细地考虑此事，我看清了：每当任一
+微分方程的完全积分可以展出时，反过来总可以从中
+求出这样一个乘子，微分方程乘以它，不仅成为
+可积分的，而且积分后还应当重现那个早已知道的
+积分本身；但为此，完全积分被探明是全然必要的，
+因为从特解（\emph{integralia particularia}）出发，
+为这一目的什么也推不出。因为若提出微分方程
+\[
+Pdx+Qdy=0,
+\]
+它的完全积分无论从何处得知，
+它将由一条方程构成，这条方程除了两个变量
+$x$ 与 $y$ 以及微分方程本身所含的常数量之外，
+还包含一个全新的、完全取决于我们任意的常数量。
+若这个量以字母 $C$ 指示，从积分方程中求出它的值，
+并求得 $C=V$，其中 $V$ 是 $x$ 与 $y$ 的某个确定函数，
+那么这条方程微分之后，微分 $dV$ 必然这样包含
+微分式 $Pdx+Qdy$，以致有
+\[
+dV=M(Pdx+Qdy),
+\]
+从这种形式出发，引向这个积分 $C=V$ 的乘子 $M$
+自发地呈现出来。
+
+\textbf{8.} 为了用例子阐明这一运算，先取这个方程
+\[
+\frac{mdx}{x}+\frac{ndy}{y}=0,
+\]
+它的完全积分既然是 $x^{m}y^{n}=C$，做微分便产生
+\[
+0=mx^{m-1}y^{n}dx+nx^{m}y^{n-1}dy\quad\text{即}\quad
+0=x^{m}y^{n}\left(\frac{mdx}{x}+\frac{ndy}{y}\right),
+\]
+由此清楚，引向这个积分的乘子是 $x^{m}y^{n}$。
+
+其次，既然这个方程
+\[
+\frac{dx}{1+xx}+\frac{dy}{1+yy}=0
+\]
+的完全积分是
+\[
+1-xy=C(x+y),
+\]
+任意常数的值由此成为 $C=\dfrac{1-xy}{x+y}$，
+它的微分给出
+\[
+0=\frac{-dx(1+yy)-dy(1+xx)}{(x+y)^{2}},
+\]
+\[
+0=\frac{(1+xx)(1+yy)}{(x+y)^{2}}
+\left(\frac{dx}{1+xx}+\frac{dy}{1+yy}\right),
+\]
+由此所求的乘子是 $\dfrac{(1+xx)(1+yy)}{(x+y)^{2}}$。
+
+再提出这个方程
+\[
+\frac{dx}{\surd(\alpha+2\beta x+\gamma xx)}
++\frac{dy}{\surd(\alpha+2\beta y+\gamma yy)}=0,
+\]
+它的完全积分
+\[
+CC(x-y)^{2}-2C(\alpha+\beta x+\beta y+\gamma xy)
++\beta\beta-\alpha\gamma=0
+\]
+首先给出
+\[
+\begin{aligned}
+C=\bigl[&\alpha+\beta(x+y)+\gamma xy
++\surd\bigl(\alpha\alpha+2\alpha\beta(x+y)\\
+&+\alpha\gamma(xx+yy)+4\beta\beta xy
++2\beta\gamma xy(x+y)+\gamma\gamma xxyy\bigr)\bigr]
+\big/(x-y)^{2},
+\end{aligned}
+\]
+即
+\[
+C=\frac{\alpha+\beta(x+y)+\gamma xy
++\surd\bigl((\alpha+2\beta x+\gamma xx)
+(\alpha+2\beta y+\gamma yy)\bigr)}{(x-y)^{2}},
+\]
+或者更简洁地：
+\[
+\frac{\beta\beta-\alpha\gamma}{C}
+=\alpha+\beta(x+y)+\gamma xy
++\surd\bigl((\alpha+2\beta x+\gamma xx)
+(\alpha+2\beta y+\gamma yy)\bigr),
+\]
+由此微分得
+\[
+\begin{aligned}
+0={}&dx(\beta+\gamma y)+dy(\beta+\gamma x)
++\frac{dx(\beta+\gamma x)
+\surd(\alpha+2\beta y+\gamma yy)}
+{\surd(\alpha+2\beta x+\gamma xx)}\\
+&+\frac{dy(\beta+\gamma y)
+\surd(\alpha+2\beta x+\gamma xx)}
+{\surd(\alpha+2\beta y+\gamma yy)},
+\end{aligned}
+\]
+由此收集出所求的乘子：
+\[
+M=(\beta+\gamma x)\surd(\alpha+2\beta y+\gamma yy)
++(\beta+\gamma y)\surd(\alpha+2\beta x+\gamma xx).
+\]
+
+\textbf{9.} 以类似方式，对于更复杂的方程
+\[
+\frac{dx}{\surd(\alpha+2\beta x+\gamma xx+2\delta x^{3}
++\varepsilon x^{4})}
++\frac{dy}{\surd(\alpha+2\beta y+\gamma yy+2\delta y^{3}
++\varepsilon y^{4})}=0,
+\]
+从上面展出的它的完全积分出发，将可以探求合适的
+乘子 $M$；若它一开始就被知道，同样的这个积分
+本可立刻求出。然而，我在这里着手一项远为浩大的
+工作，它在第一次尝试时决不能带到终点；由此，
+只要我勾勒出一种新的、极值得渴望的方法的
+最初轮廓，我便以为自己已经做得够多了：
+凭借这种方法，提出这类微分方程时，可以求出
+使它成为可积分的合适乘子。而首先，在这一事务中
+观察到这一点将大有帮助：若这样一个乘子只有一个
+被知道，从它便容易求出无穷多个其他乘子，
+履行同样的职责。因为若乘子 $M$ 使微分方程
+\[
+Pdx+Qdy=0
+\]
+成为可积分的，以致有
+\[
+\int M(Pdx+Qdy)=V,
+\]
+因而积分方程为 $V=C$，既然式子
+\[
+dV=M(Pdx+Qdy)
+\]
+乘以量 $V$ 的任意函数，仍然同样可积分，清楚可见：
+这种形式 $Mf\colon V$，无论为 $f\colon V$ 取 $V$ 的
+什么函数，总是给出一个合适的乘子，因为有
+\[
+(Pdx+Qdy)Mf\colon V=dVf'\colon V,
+\]
+因而可积分。\emph{译注：原书此式右端作 $dVf\colon V$，
+当为 $dVf'\colon V$，照录并注。}
+因此，在这无穷多个合适的乘子之中，每种情形都应当
+选取那个最容易完成事务、并以最简单形式展出积分
+（若积分是代数的）的乘子。因为即使积分确实是
+代数的，也完全可能使人甚至无从猜测它，除非把
+合适的乘子拿来使用，正如上面的例子充分表明的那样。
+
+\textbf{10.} 因此，设所提出的微分方程是这种形式
+\[
+\frac{dx}{X}+\frac{dy}{Y}=0,
+\]
+其中 $X$ 是只是 $x$ 的函数，$Y$ 是只是 $y$ 的函数；
+并且应当探求这样一个乘子 $M$，借它那个方程
+（若可能）成为代数地可积分的：既然这很少发生，
+反过来，假定乘子的形式 $M$ 之后去探求函数
+$X$ 与 $Y$，将是有益的。先设乘子
+\[
+M=\frac{XY}{(\alpha+\beta x+\gamma y)^{2}},
+\]
+以致这种形式应当是可积分的：
+\[
+\frac{Ydx+Xdy}{(\alpha+\beta x+\gamma y)^{2}}=0.
+\]
+由此，取 $y$ 为常数，收集出积分
+\[
+\frac{-Y}{\beta(\alpha+\beta x+\gamma y)}+\Gamma\colon y,
+\]
+而取 $x$ 为常数，产生
+\[
+\frac{-X}{\gamma(\alpha+\beta x+\gamma y)}+\Delta\colon x,
+\]
+这两种形式必须彼此相等；由此有
+\[
+-\gamma Y+\beta\gamma(\alpha+\beta x+\gamma y)\Gamma\colon y
+=-\beta X+\beta\gamma(\alpha+\beta x+\gamma y)\Delta\colon x,
+\]
+即
+$\beta X-\gamma Y
+=\beta\gamma(\alpha+\beta x+\gamma y)
+(\Delta\colon x-\Gamma\colon y)$，
+这样便清楚，函数 $\Delta\colon x$ 与 $\Gamma\colon y$
+必须如此构成，以致展开后一成员时，同时包含
+$x$ 与 $y$ 的项彼此消去。由此可以理解，将有
+\[
+\Delta\colon x=m\beta x+\mathrm{Const.}\quad\text{且}\quad
+\Gamma\colon y=m\gamma y+\mathrm{Const.}
+\]
+因此我们置
+\[
+\Delta\colon x-\Gamma\colon y=m\beta x-m\gamma y+n,
+\]
+便有
+\[
+\begin{aligned}
+\beta X-\gamma Y=\beta\gamma\bigl(&
+m\beta\beta xx-m\gamma\gamma yy+n\beta x+n\gamma y+n\alpha\\
+&+m\alpha\beta x-m\alpha\gamma y+f-f\bigr),
+\end{aligned}
+\]
+由此我们收集出
+\[
+\begin{aligned}
+X&=\gamma\bigl(m\beta\beta xx+\beta(m\alpha+n)x
++f+\tfrac12n\alpha\bigr),\\
+Y&=\beta\bigl(m\gamma\gamma yy+\gamma(m\alpha-n)y
++f-\tfrac12n\alpha\bigr),
+\end{aligned}
+\]
+而代数积分方程将是
+\[
+m\gamma y-\frac{m\gamma\gamma yy+\gamma(m\alpha-n)y
++f-\frac12n\alpha}{\alpha+\beta x+\gamma y}=\mathrm{Const.},
+\]
+即
+$m\beta\gamma xy+n\gamma y-f+\frac12n\alpha
+=C(\alpha+\beta x+\gamma y)$，
+或者以 $C+\frac12n$ 代替 $C$ 来写，将更简洁：
+\[
+m\beta\gamma xy-\tfrac12n\beta x+\tfrac12n\gamma y-f
+=C(\alpha+\beta x+\gamma y).
+\]
+
+\textbf{11.} 现在让我们看，这个一般方程形式
+在什么条件下以这种方式成为可积分的：
+\[
+\frac{bdx}{Axx+Bx+C}+\frac{kdy}{Dyy+Ey+F}=0.
+\]
+因此与所求得的值比较，收集出
+\[
+\begin{array}{ll}
+A=bm\beta\beta\gamma, & D=km\beta\gamma\gamma,\\
+B=b\beta\gamma(m\alpha+n), & E=k\beta\gamma(m\alpha-n),\\
+C=b\gamma(f+\frac12n\alpha), & F=k\beta(f-\frac12n\alpha).
+\end{array}
+\]
+既然这里全部事务归结到字母的比，取最初的等式
+\[
+\beta=Ak\quad\text{且}\quad\gamma=Db,
+\]
+便推出其余的：
+\[
+m=\frac{1}{ADbbkk};\quad
+\alpha=\frac{Bk+Eb}{2};\quad
+n=\frac{Bk-Eb}{2ADbbkk};\quad
+f=\frac{ACkk+DFbb}{2ADbbkk},
+\]
+此外还要求这个条件，即有
+\[
+\frac{4AC-BB}{bb}=\frac{4DF-EE}{kk},
+\]
+若它成立，合适的乘子将是
+\[
+M=\frac{(Axx+Bx+C)(Dyy+Ey+F)}
+{bk\bigl(\frac12(Bk+Eb)+Akx+Dby\bigr)^{2}},
+\]
+而由此产生的积分方程，乘以 $bk$ 后，将是
+\[
+\begin{aligned}
+xy-\frac{(Bk-Eb)x}{4Db}+\frac{(Bk-Eb)y}{4Ak}
+-\frac{ACkk+DFbb}{2ADbk}
+=G\bigl(\tfrac12(Bk+Eb)+Akx+Dby\bigr),
+\end{aligned}
+\]
+它改变任意常数 $G$ 后，化归到这种形式：
+\[
+\begin{aligned}
+\Bigl(x+\frac{B}{2A}-GDb\Bigr)
+\Bigl(y+\frac{E}{2D}-GAk\Bigr)
+={}&GGADbk\\
+&+\frac{(4AC-BB)kk+(4DF-EE)bb}{4ADbk},
+\end{aligned}
+\]
+即
+\[
+\left(\frac{2Ax+B}{b}+G\right)
+\left(\frac{2Dy+E}{k}+G\right)
+=GG+\frac{4AC-BB}{2bb}+\frac{4DF-EE}{2kk}.
+\]
+
+\textbf{12.} 因此，这里有一个决不可轻视的定理
+（\emph{Theorema}），即使它的真理性从其他原理出发
+也可以足够明显。
+
+若这个微分方程
+\[
+\frac{bdx}{Axx+Bx+C}+\frac{kdy}{Dyy+Ey+F}=0
+\]
+如此构成，以致有
+\[
+\frac{4AC-BB}{bb}=\frac{4DF-EE}{kk},
+\]
+那么它的完全积分将是代数的，并以这条方程表示：
+\[
+\begin{aligned}
+\left(\frac{2Ax+B}{b}\right)
+\left(\frac{2Dy+E}{k}\right)
++G\left(\frac{2Ax+B}{b}+\frac{2Dy+E}{k}\right)
+=\frac{4AC-BB}{2bb}+\frac{4DF-EE}{2kk},
+\end{aligned}
+\]
+其中 $G$ 表示经积分引入的任意常数。
+而这个积分这样求得：若所提出的方程乘以这个乘子：
+\[
+\frac{(Axx+Bx+C)(Dyy+Ey+F)}
+{\left(\dfrac{2Ax+B}{b}+\dfrac{2Dy+E}{k}\right)^{2}}.
+\]
+
+\textbf{13.} 正如我们给乘子 $M$ 赋予形式
+$\dfrac{XY}{(\alpha+\beta x+\gamma y)^{2}}$，
+同样也可以使用更复杂的形式，这在一般情形下
+当然是做不到的。让我们展开乘子
+\[
+M=\frac{YX}{(\alpha+\beta x+\gamma y+\delta xy)^{2}},
+\]
+以致必须使这个方程成为可积分的
+\[
+\frac{Ydx+Xdy}{(\alpha+\beta x+\gamma y+\delta xy)^{2}}=0,
+\]
+它的积分引向这条方程
+\[
+\frac{-Y}{(\beta+\delta y)(\alpha+\beta x+\gamma y+\delta xy)}
++\Gamma\colon y
+=\frac{-X}{(\gamma+\delta x)(\alpha+\beta x+\gamma y+\delta xy)}
++\Delta\colon x,
+\]
+它化为这条
+\[
+\frac{X}{\gamma+\delta x}-\frac{Y}{\beta+\delta y}
+=(\alpha+\beta x+\gamma y+\delta xy)
+(\Delta\colon x-\Gamma\colon y),
+\]
+其中显然必须置
+\[
+\Delta\colon x=\frac{\zeta x+\eta}{\gamma+\delta x}
+\quad\text{且}\quad
+\Gamma\colon y=\frac{\zeta y+\theta}{\beta+\delta y},
+\]
+以致不出现同时包含两个变量的项；由此因此有
+\[
+\begin{aligned}
+\frac{X}{\gamma+\delta x}-\frac{Y}{\beta+\delta y}
+={}&\eta y+\frac{(\alpha+\beta x)(\zeta x+\eta)}{\gamma+\delta x}
+-\theta x-\frac{(\alpha+\gamma y)(\zeta y+\theta)}{\beta+\delta y}\\
+&+f-f,
+\end{aligned}
+\]
+由此我们推出
+\[
+\begin{aligned}
+X&=(\alpha+\beta x)(\zeta x+\eta)-(\gamma+\delta x)(\theta x+f),\\
+Y&=(\alpha+\gamma y)(\zeta y+\theta)-(\beta+\delta y)(\eta y+f),
+\end{aligned}
+\]
+或者展开：
+\[
+\begin{aligned}
+X&=(\beta\zeta-\delta\theta)xx
++(\alpha\zeta+\beta\eta-\gamma\theta-\delta f)x+\alpha\eta-\gamma f,\\
+Y&=(\gamma\zeta-\delta\eta)yy
++(\alpha\zeta+\gamma\theta-\beta\eta-\delta f)y+\alpha\theta-\beta f,
+\end{aligned}
+\]
+而积分方程将是
+\[
+\frac{\zeta x+\eta}{\gamma+\delta x}
+-\frac{X}{(\gamma+\delta x)(\alpha+\beta x+\gamma y+\delta xy)}
+=\mathrm{Const.},
+\]
+它代入所求得的 $X$ 的值后，变为这种形式
+\[
+\frac{\zeta xy+\eta y+\theta x+f}
+{\alpha+\beta x+\gamma y+\delta xy}=\mathrm{Const.}
+\]
+
+\textbf{14.} 让我们把这些再转移到形式
+\[
+\frac{bdx}{Axx+Bx+C}+\frac{kdy}{Dyy+Ey+F}=0,
+\]
+必须有
+\[
+\begin{array}{ll}
+A=b(\beta\zeta-\delta\theta), & D=k(\gamma\zeta-\delta\eta),\\
+B=b(\alpha\zeta+\beta\eta-\gamma\theta-\delta f), &
+E=k(\alpha\zeta+\gamma\theta-\beta\eta-\delta f),\\
+C=b(\alpha\eta-\gamma f), & F=k(\alpha\theta-\beta f).
+\end{array}
+\]
+最初的方程给出
+\[
+\theta=\frac{\beta\zeta}{\delta}-\frac{A}{\delta b};\qquad
+\eta=\frac{\gamma\zeta}{\delta}-\frac{D}{\delta k};
+\]
+而第二组给出
+\[
+f=\frac{\alpha\zeta}{\delta}-\frac{Bk+Eb}{2\delta bk}
+\quad\text{且}\quad
+\delta=\frac{2A\gamma k-2D\beta b}{Bk-Eb},
+\]
+由此从第三组收集出
+\[
+\frac{2Ck(A\gamma k-D\beta b)}{Bk-Eb}
+=\frac{\gamma}{2}(Bk+Eb)-D\alpha b,
+\]
+\[
+\frac{2Fb(A\gamma k-D\beta b)}{Bk-Eb}
+=\frac{\beta}{2}(Bk+Eb)-A\alpha k.
+\]
+由此消去 $\alpha$，有
+\[
+\frac{2(ACkk-DFbb)}{Bk-Eb}
+=\frac14(Ak\gamma-Db\beta)(Bk+Eb),
+\]
+\emph{译注：原书此式照录；按上两式消去 $\alpha$
+应得 $\dfrac{2(ACkk-DFbb)}{Bk-Eb}=\dfrac12(Bk+Eb)$，
+原书右端似多出因子。}
+由此，既然不能有 $Ak\gamma-Db\beta=0$，
+因为否则会有 $\delta=0$，而量 $\theta$、$\eta$、$f$
+成为无穷大；那时——这一点尤其值得注意——
+积分方程将产生 $\mathrm{Const.}=\mathrm{Const.}$，
+在这种情形中什么也不指示；必须有
+\[
+4(ACkk-DFbb)=BBkk-EEbb\quad\text{即}\quad
+\frac{4AC-BB}{bb}=\frac{4DF-EE}{kk},
+\]
+如前。而这里最值得注意的是：即使三个字母
+$\beta$、$\gamma$ 与 $\zeta$ 仍未确定，积分方程
+与前面的也只差一个常数量；因为产生
+\[
+\frac{2\zeta bk}{Bk-Eb}
++\frac{k^{2}(2Ax+B)+b^{2}(2Dy+E)}
+{2(Ak\gamma-Db\beta)}=\mathrm{Const.},
+\]
+即
+\[
+\frac{\gamma by(2Ax+B)+\beta kx(2Dy+E)
+-\gamma b(Ey+F)-\beta k(Bx+C)}
+{k(2Ax+B)+b(2Dy+E)}=\mathrm{Const.},
+\]
+这种形式无论字母 $\beta$ 与 $\gamma$ 如何取，
+总是展出真正的积分方程。既然这一点不那么明显，
+只要表明：分别取的、包含 $\beta$ 与 $\gamma$ 的
+两部分，定义 $x$ 与 $y$ 之间的同一关系，
+便足够了。因为确立这两条方程：
+\[
+\frac{2Akxy+Bky-Eby-2Fb}{2Akx+2Dby+Bk+Eb}=\mathrm{Const.},
+\]
+\[
+\frac{-2Dbxy-Ebx+Bkx+2Ck}{2Akx+2Dby+Bk+Eb}=\mathrm{Const.},
+\]
+前者乘以 $Db$、后者乘以 $Ak$，和将是
+\[
+\frac{Ak(Bk-Eb)x+Db(Bk-Eb)y+2ACkk-2DFbb}
+{2Akx+2Dby+Bk+Eb},
+\]
+它的值无疑是常数 $=\dfrac{Bk-Eb}{2}$，因为
+\[
+\frac{2ACkk-2DFbb}{Bk+Eb}=\frac{Bk-Eb}{2},
+\]
+由此所要表明的便清楚了。
+
+\textbf{15.} 现在我进到更艰难的方程形式，
+设它为
+\[
+\frac{dx}{\surd X}+\frac{dy}{\surd Y}=0,
+\]
+并设使它成为可积分的乘子为
+\[
+M=P\surd X+Q\surd Y,
+\]
+以致容许积分的方程是
+\[
+Pdx+Qdy+\frac{Qdx\surd Y}{\surd X}
++\frac{Pdy\surd X}{\surd Y}=0,
+\]
+它的两个成员必须分别可积分。因此对于前一个，
+将有 $\left(\dfrac{dP}{dy}\right)
+=\left(\dfrac{dQ}{dx}\right)$；而后一个的积分
+置为 $2V\surd{XY}$，由此收集出
+\[
+Q=2X\left(\frac{dV}{dx}\right)+V\frac{dX}{dx}
+\quad\text{且}\quad
+P=2Y\left(\frac{dV}{dy}\right)+V\frac{dY}{dy},
+\]
+而由于前一个条件，
+\[
+\begin{aligned}
+&2Y\left(\frac{ddV}{dy^{2}}\right)
++3\frac{dY}{dy}\left(\frac{dV}{dy}\right)
++V\frac{ddY}{dy^{2}}\\
+&\qquad=2X\left(\frac{ddV}{dx^{2}}\right)
++3\frac{dX}{dx}\left(\frac{dV}{dx}\right)
++V\frac{ddX}{dx^{2}},
+\end{aligned}
+\]
+从这条方程出发，若我们为 $V$ 取 $x$ 与 $y$ 的某个
+确定函数，就必须考察，如何为函数 $X$ 与 $Y$
+获得合适的值。
+
+\textbf{16.} 先给 $V$ 本身一个常数值，例如
+$V=1$，我们便到达这个条件：
+\[
+\frac{ddY}{dy^{2}}=\frac{ddX}{dx^{2}},
+\]
+这一等式不能成立，除非两个成员分别等于一个
+常数量，设它 $=2a$，由此我们收集出
+\[
+X=axx+bx+c\quad\text{且}\quad Y=ayy+dy+e,
+\]
+由此进而
+\[
+P=\frac{dY}{dy}=2ay+d\quad\text{且}\quad
+Q=\frac{dX}{dx}=2ax+b,
+\]
+由此收集出完全积分方程：
+\[
+2axy+dx+by+2\surd{XY}=\mathrm{Const.}
+\]
+因此，这个微分方程
+\[
+\frac{dx}{\surd(axx+bx+c)}
++\frac{dy}{\surd(ayy+dy+e)}=0
+\]
+借乘子
+\[
+M=(2ay+d)\surd(axx+bx+c)+(2ax+b)\surd(ayy+dy+e)
+\]
+成为可积分的，而那时完全积分将求得为
+\[
+2axy+dx+by+2\surd{(axx+bx+c)(ayy+dy+e)}=C,
+\]
+即去掉无理性后：
+\[
+\begin{aligned}
+CC-2C(2axy+dx+by)={}&(4ae-dd)xx+(4ac-bb)yy\\
+&+4bex+4cdy+4ce.
+\end{aligned}
+\]
+而这个微分方程远比我在条目 3 开头引用的那个
+范围广阔。
+
+\textbf{17.} 现在给 $V$ 这个值
+\[
+V=\frac{1}{(\alpha+\beta x+\gamma y)^{2}},
+\]
+因为若我为指数 $2$ 取未定值，很快就会显明，
+必须取这个幂。因此将有
+\[
+\left(\frac{dV}{dx}\right)
+=\frac{-2\beta}{(\alpha+\beta x+\gamma y)^{3}};\qquad
+\left(\frac{dV}{dy}\right)
+=\frac{-2\gamma}{(\alpha+\beta x+\gamma y)^{3}},
+\]
+\[
+\left(\frac{ddV}{dx^{2}}\right)
+=\frac{6\beta\beta}{(\alpha+\beta x+\gamma y)^{4}}
+\quad\text{且}\quad
+\left(\frac{ddV}{dy^{2}}\right)
+=\frac{6\gamma\gamma}{(\alpha+\beta x+\gamma y)^{4}}.
+\]
+代入这些值后，产生下面两种形式
+\[
+\begin{aligned}
+&12\beta\beta X-6\beta\frac{dX}{dx}(\alpha+\beta x+\gamma y)
++\frac{ddX}{dx^{2}}(\alpha+\beta x+\gamma y)^{2}\\
+&\qquad=12\gamma\gamma Y-6\gamma\frac{dY}{dy}
+(\alpha+\beta x+\gamma y)
++\frac{ddY}{dy^{2}}(\alpha+\beta x+\gamma y)^{2},
+\end{aligned}
+\]
+因此，既然在前一种形式中 $y$、在后一种形式中 $x$
+不超过两个维数（\emph{dimensiones}），显然在式子
+$\dfrac{ddX}{dx^{2}}$ 与 $\dfrac{ddY}{dy^{2}}$ 中，
+变量 $x$ 与 $y$ 必须有同样多的维数，因为否则
+由 $x$ 与 $y$ 混合的项在两边不能彼此相等。
+因此，既然函数 $X$ 与 $Y$ 本身将升到四阶，
+我们置
+\[
+\begin{aligned}
+X&=Ax^{4}+2Bx^{3}+Cx^{2}+2Dx+E\quad\text{且}\\
+Y&=\mathfrak{A}y^{4}+2\mathfrak{B}y^{3}
++\mathfrak{C}y^{2}+2\mathfrak{D}y+\mathfrak{E}.
+\end{aligned}
+\]
+现在做代换后，前一部分产生（原书先逐项列出
+展开的各项）以下诸项，它们按次序排列为：
+\[
+\begin{aligned}
+&12\gamma\gamma Axxyy+12\gamma\gamma Bxyy
++12\gamma(2\alpha A-\beta B)xxy\\
+&\quad+2\gamma\gamma Cyy+8\gamma(3\alpha B-\beta C)xy
++2(6\alpha\alpha A-6\alpha\beta B+\beta\beta C)xx\\
+&\quad+4\gamma(\alpha C-3\beta D)y
++4(3\alpha\alpha B-2\alpha\beta C+3\beta\beta D)x\\
+&\quad+2(\alpha\alpha C-6\alpha\beta D+6\beta\beta E).
+\end{aligned}
+\]
+而以类似方式，后一部分将是
+\[
+\begin{aligned}
+&12\beta\beta\mathfrak{A}xxyy
++12\beta\beta\mathfrak{B}xxy
++12\beta(2\alpha\mathfrak{A}-\gamma\mathfrak{B})xyy\\
+&\quad+2\beta\beta\mathfrak{C}xx
++8\beta(3\alpha\mathfrak{B}-\gamma\mathfrak{C})xy
++2(6\alpha\alpha\mathfrak{A}
+-6\alpha\gamma\mathfrak{B}+\gamma\gamma\mathfrak{C})yy\\
+&\quad+4\beta(\alpha\mathfrak{C}-3\gamma\mathfrak{D})x
++4(3\alpha\alpha\mathfrak{B}
+-2\alpha\gamma\mathfrak{C}+3\gamma\gamma\mathfrak{D})y\\
+&\quad+2(\alpha\alpha\mathfrak{C}
+-6\alpha\gamma\mathfrak{D}+6\gamma\gamma\mathfrak{E}).
+\end{aligned}
+\]
+
+\textbf{18.} 现在使两种形式的同类项彼此相等，
+必须满足下列方程
+\[
+\begin{array}{r|l}
+xxyy & \gamma\gamma A=\beta\beta\mathfrak{A}\\
+xxy & 2\alpha\gamma A-\beta\gamma B=\beta\beta\mathfrak{B}\\
+xyy & \gamma\gamma B=2\alpha\beta\mathfrak{A}
+-\beta\gamma\mathfrak{B}\\
+xx & 6\alpha\alpha A-6\alpha\beta B+\beta\beta C
+=\beta\beta\mathfrak{C}\\
+yy & \gamma\gamma C=6\alpha\alpha\mathfrak{A}
+-6\alpha\gamma\mathfrak{B}+\gamma\gamma\mathfrak{C}\\
+xy & 3\alpha\gamma B-\beta\gamma C
+=3\alpha\beta\mathfrak{B}-\beta\gamma\mathfrak{C}\\
+x & 3\alpha\alpha B-2\alpha\beta C+3\beta\beta D
+=\alpha\beta\mathfrak{C}-3\beta\gamma\mathfrak{D}\\
+y & \alpha\gamma C-3\beta\gamma D
+=3\alpha\alpha\mathfrak{B}-2\alpha\gamma\mathfrak{C}
++3\gamma\gamma\mathfrak{D}\\
+1 & \alpha\alpha C-6\alpha\beta D+6\beta\beta E
+=\alpha\alpha\mathfrak{C}-6\alpha\gamma\mathfrak{D}
++6\gamma\gamma\mathfrak{E}.
+\end{array}
+\]
+而最初三条方程只给出两个确定：
+\[
+\beta=\frac{2\alpha A\surd\mathfrak{A}}
+{B\surd\mathfrak{A}+\mathfrak{B}\surd A}
+\quad\text{且}\quad
+\gamma=\frac{2\alpha\mathfrak{A}\surd A}
+{B\surd\mathfrak{A}+\mathfrak{B}\surd A},
+\]
+第四、第五条同样提供唯一的确定：
+\[
+C-\mathfrak{C}
+=\frac{3(\mathfrak{A}BB-A\mathfrak{B}\mathfrak{B})}
+{2A\mathfrak{A}}
+=\frac32\left(\frac{BB}{A}
+-\frac{\mathfrak{B}\mathfrak{B}}{\mathfrak{A}}\right),
+\]
+它同样也从第六条推出。因此置
+\[
+C=\frac{3BB}{2A}+n\quad\text{且}\quad
+\mathfrak{C}=\frac{3\mathfrak{B}\mathfrak{B}}
+{2\mathfrak{A}}+n,
+\]
+第七、第八条也包含唯一的确定
+\[
+\frac{D\surd A+\mathfrak{D}\surd\mathfrak{A}}
+{B\surd\mathfrak{A}+\mathfrak{B}\surd A}
+=\frac{A\mathfrak{B}\mathfrak{B}+\mathfrak{A}BB
+-B\mathfrak{B}\surd{A\mathfrak{A}}+2nA\mathfrak{A}}
+{4A\mathfrak{A}\surd{A\mathfrak{A}}},
+\]
+即
+\[
+D\surd A+\mathfrak{D}\surd\mathfrak{A}
+=\frac{B^{3}}{4A\surd A}
++\frac{\mathfrak{B}^{3}}{4\mathfrak{A}\surd\mathfrak{A}}
++\frac{nB}{2\surd A}+\frac{n\mathfrak{B}}{2\surd\mathfrak{A}};
+\]
+因此置
+\[
+D=\frac{B^{3}}{4AA}+\frac{nB}{2A}+\frac{m}{2\surd A}
+\quad\text{且}\quad
+\mathfrak{D}=\frac{\mathfrak{B}^{3}}{4\mathfrak{A}\mathfrak{A}}
++\frac{n\mathfrak{B}}{2\mathfrak{A}}
+-\frac{m}{2\surd\mathfrak{A}},
+\]
+这些值代入最后一条方程，给出
+\[
+\begin{aligned}
+24(AE-\mathfrak{A}\mathfrak{E})={}&
+\frac{3B^{4}}{2AA}+\frac{6nBB}{A}+\frac{12mB}{\surd A}\\
+&-\frac{3\mathfrak{B}^{4}}{2\mathfrak{A}\mathfrak{A}}
+-\frac{6n\mathfrak{B}\mathfrak{B}}{\mathfrak{A}}
++\frac{12m\mathfrak{B}}{\surd\mathfrak{A}},
+\end{aligned}
+\]
+因此可以方便地置
+\[
+\begin{aligned}
+E&=\frac{B^{4}}{16A^{3}}+\frac{nBB}{4AA}
++\frac{mB}{2A\surd A}+\frac{l}{A},\\
+\mathfrak{E}&=\frac{\mathfrak{B}^{4}}{16\mathfrak{A}^{3}}
++\frac{n\mathfrak{B}\mathfrak{B}}{4\mathfrak{A}\mathfrak{A}}
+-\frac{m\mathfrak{B}}{2\mathfrak{A}\surd\mathfrak{A}}
++\frac{l}{\mathfrak{A}}.
+\end{aligned}
+\]
+
+\textbf{19.} 而既然我们取了
+$V=\dfrac{1}{(\alpha+\beta x+\gamma y)^{2}}$，将有
+\[
+\begin{aligned}
+Q&=\frac{-4\beta(Ax^{4}+2Bx^{3}+Cx^{2}+2Dx+E)}
+{(\alpha+\beta x+\gamma y)^{3}}
++\frac{2(2Ax^{3}+3Bx^{2}+Cx+D)}
+{(\alpha+\beta x+\gamma y)^{2}},\\
+P&=\frac{-4\gamma(\mathfrak{A}y^{4}+2\mathfrak{B}y^{3}
++\mathfrak{C}y^{2}+2\mathfrak{D}y+\mathfrak{E})}
+{(\alpha+\beta x+\gamma y)^{3}}
++\frac{2(2\mathfrak{A}y^{3}+3\mathfrak{B}y^{2}
++\mathfrak{C}y+\mathfrak{D})}
+{(\alpha+\beta x+\gamma y)^{2}},
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+Q=\bigl[&2\gamma y(2Ax^{3}+3Bx^{2}+Cx+D)
++2(2\alpha A-\beta B)x^{3}\\
+&+2(3\alpha B-\beta C)xx+2(\alpha C-3\beta D)x
++2(\alpha D-2\beta E)\bigr]
+\big/(\alpha+\beta x+\gamma y)^{3},\\
+P=\bigl[&2\beta x(2\mathfrak{A}y^{3}+3\mathfrak{B}y^{2}
++\mathfrak{C}y+\mathfrak{D})
++2(2\alpha\mathfrak{A}-\gamma\mathfrak{B})y^{3}\\
+&+2(3\alpha\mathfrak{B}-\gamma\mathfrak{C})yy
++2(\alpha\mathfrak{C}-3\gamma\mathfrak{D})y
++2(\alpha\mathfrak{D}-2\gamma\mathfrak{E})\bigr]
+\big/(\alpha+\beta x+\gamma y)^{3},
+\end{aligned}
+\]
+由此必须探求式子 $Pdx+Qdy$ 的积分；
+若随后加上 $\dfrac{2\surd{XY}}{(\alpha+\beta x+\gamma y)^{2}}$，
+总和等于常数量，便将展出方程
+$\dfrac{dx}{\surd X}+\dfrac{dy}{\surd Y}=0$ 的完全积分。
+而为了求那个积分，从上面展出的 $P$ 与 $Q$ 的
+先前的值出发，注意分别将有
+\[
+\begin{aligned}
+\int Qdy={}&\frac{2\beta(Ax^{4}+2Bx^{3}+Cx^{2}+2Dx+E)}
+{\gamma(\alpha+\beta x+\gamma y)^{2}}
+-\frac{2(2Ax^{3}+3Bx^{2}+Cx+D)}
+{\gamma(\alpha+\beta x+\gamma y)}+\Gamma\colon x,\\
+\int Pdx={}&\frac{2\gamma(\mathfrak{A}y^{4}
++2\mathfrak{B}y^{3}+\mathfrak{C}y^{2}
++2\mathfrak{D}y+\mathfrak{E})}
+{\beta(\alpha+\beta x+\gamma y)^{2}}
+-\frac{2(2\mathfrak{A}y^{3}+3\mathfrak{B}y^{2}
++\mathfrak{C}y+\mathfrak{D})}
+{\beta(\alpha+\beta x+\gamma y)}+\Delta\colon y,
+\end{aligned}
+\]
+这两种表示必须相等；为此置
+\[
+\Gamma\colon x=\frac{2(Axx+Bx+N)}{\beta\gamma}
+\quad\text{且}\quad
+\Delta\colon y=\frac{2(\mathfrak{A}yy+\mathfrak{B}y
++\mathfrak{N})}{\beta\gamma},
+\]
+便有
+\[
+\begin{array}{l|l}
+\frac12\beta\gamma(\alpha+\beta x+\gamma y)^{2}\int Qdy &
+\frac12\beta\gamma(\alpha+\beta x+\gamma y)^{2}\int Pdx\\ \hline
++A\gamma\gamma xxyy & +\mathfrak{A}\beta\beta xxyy\\
++B\gamma\gamma xyy & +\beta(2\mathfrak{A}\alpha
+-\mathfrak{B}\gamma)xyy\\
++\gamma(2A\alpha-B\beta)xxy & +\mathfrak{B}\beta\beta xxy\\
++N\gamma\gamma yy & +(\mathfrak{A}\alpha\alpha
+-\mathfrak{B}\alpha\gamma+\mathfrak{N}\gamma\gamma)yy\\
++(A\alpha\alpha-B\alpha\beta+N\beta\beta)xx
+& +\mathfrak{N}\beta\beta xx\\
++\gamma(2B\alpha-C\beta+2N\beta)xy
+& +\beta(2\mathfrak{B}\alpha-\mathfrak{C}\gamma
++2\mathfrak{N}\gamma)xy\\
++\gamma(2N\alpha-D\beta)y
+& +(\mathfrak{B}\alpha\alpha-\mathfrak{C}\alpha\gamma
++\mathfrak{D}\gamma\gamma+2\mathfrak{N}\alpha\gamma)y\\
++(B\alpha\alpha-C\alpha\beta+D\beta\beta+2N\alpha\beta)x
+& +\beta(2\mathfrak{N}\alpha-\mathfrak{D}\gamma)x\\
++E\beta\beta-D\alpha\beta+N\alpha\alpha
+& +\mathfrak{E}\gamma\gamma-\mathfrak{D}\alpha\gamma
++\mathfrak{N}\alpha\alpha.
+\end{array}
+\]
+
+\textbf{20.} 这些条件与前面的（条目 18）完全
+一致，只要取
+\[
+N=\tfrac16C\quad\text{且}\quad
+\mathfrak{N}=\tfrac16\mathfrak{C}.
+\]
+让我们把每一项除以 $3\beta\gamma$，以便产生
+式子 $\frac16(\alpha+\beta x+\gamma y)^{2}\int Qdy$
+的值，它代入先前求得的值后，将求得为
+\[
+\begin{aligned}
+&xxyy\surd{A\mathfrak{A}}
++Bxyy\surd{\frac{\mathfrak{A}}{A}}
++\mathfrak{B}xxy\surd{\frac{A}{\mathfrak{A}}}
++\tfrac16Cyy\surd{\frac{\mathfrak{A}}{A}}
++\tfrac16\mathfrak{C}xx\surd{\frac{A}{\mathfrak{A}}}\\
+&\quad+\left(\frac{B\mathfrak{B}}{\surd{A\mathfrak{A}}}
+-\tfrac23n\right)xy
++\left(\frac{BB\mathfrak{B}}{4A\surd{A\mathfrak{A}}}
+-\frac{nB}{3A}+\frac{n\mathfrak{B}}{6\surd{A\mathfrak{A}}}
+-\frac{m}{2\surd A}\right)y\\
+&\quad+\left(\frac{B\mathfrak{B}\mathfrak{B}}
+{4\mathfrak{A}\surd{A\mathfrak{A}}}
+-\frac{n\mathfrak{B}}{3\mathfrak{A}}
++\frac{nB}{6\surd{A\mathfrak{A}}}
++\frac{m}{2\surd\mathfrak{A}}\right)x\\
+&\quad+\frac{BB\mathfrak{B}\mathfrak{B}}
+{16A\mathfrak{A}\surd{A\mathfrak{A}}}
++\frac{n(B\surd\mathfrak{A}+\mathfrak{B}\surd A)^{2}}
+{24A\mathfrak{A}\surd{A\mathfrak{A}}}
+-\frac{nB\mathfrak{B}}{4A\mathfrak{A}}
++\frac{m(B\surd\mathfrak{A}-\mathfrak{B}\surd A)}
+{4A\mathfrak{A}}
++\frac{l}{\surd{A\mathfrak{A}}}.
+\end{aligned}
+\]
+为简洁起见，设这种形式 $=S$，完全积分将是
+\[
+\frac{S+\surd{XY}}{(\alpha+\beta x+\gamma y)^{2}}
+=\mathrm{Const.},
+\]
+即
+\[
+S+\surd{XY}=\mathrm{Const.}\,
+\bigl(B\surd\mathfrak{A}+\mathfrak{B}\surd A
++2Ax\surd\mathfrak{A}+2\mathfrak{A}y\surd A\bigr)^{2},
+\]
+它也可以以这种更简洁的形式展出
+\[
+S+\surd{XY}=\mathrm{Const.}\left(
+\frac{B}{\surd A}+\frac{\mathfrak{B}}{\surd\mathfrak{A}}
++2x\surd A+2y\surd\mathfrak{A}\right)^{2}.
+\]
+因此，当函数 $X$ 与 $Y$ 具有先前确定的条件时，
+用这种方式将得到微分方程
+$\dfrac{dx}{\surd X}+\dfrac{dy}{\surd Y}=0$ 的完全积分。
+
+\textbf{21.} 这一探究可以做得稍为更普遍：
+给 $V$ 这样一个值
+$\dfrac{1}{(\alpha+\beta x+\gamma y+\delta xy)^{2}}$；
+而为了更容易克服计算的麻烦，我观察到：
+只要变量 $x$ 与 $y$ 增加或减少一个常数量，
+它便可以化归到这种形式 $\dfrac{1}{(a+xy)^{2}}$；
+计算完成之后，恢复原状将容易实行。因此我将
+考虑这个微分方程形式
+\[
+\frac{dx}{\surd X}+\frac{dy}{\surd Y}=0,
+\]
+我假定它借乘子 $P\surd X+Q\surd Y$ 成为可积分的，
+以致必须积分这个式子
+\[
+Pdx+Qdy+\frac{Qdx\surd Y}{\surd X}
++\frac{Pdy\surd X}{\surd Y}=0.
+\]
+置后一部分的积分 $=2V\surd{XY}$，便如我们所见有
+\[
+Q=2X\left(\frac{dV}{dx}\right)+V\frac{dX}{dx}
+\quad\text{且}\quad
+P=2Y\left(\frac{dV}{dy}\right)+V\frac{dY}{dy}.
+\]
+因此设 $V=\dfrac{1}{(a+xy)^{2}}$，从而
+\[
+\left(\frac{dV}{dx}\right)=\frac{-2y}{(a+xy)^{3}}
+\quad\text{且}\quad
+\left(\frac{dV}{dy}\right)=\frac{-2x}{(a+xy)^{3}},
+\]
+以致我们有
+\[
+Q=\frac{-4Xy}{(a+xy)^{3}}+\frac{dX}{dx}\frac{1}{(a+xy)^{2}}
+\quad\text{且}\quad
+P=\frac{-4Yx}{(a+xy)^{3}}+\frac{dY}{dy}\frac{1}{(a+xy)^{2}}.
+\]
+而现在必须使式子 $Pdx+Qdy$ 容许积分，为此以两种方式
+取它的积分，一次取 $y$、一次取 $x$ 为常数，
+这样我们将得到
+\[
+\begin{aligned}
+\int Pdx={}&\frac{4Y}{yy(a+xy)}-\frac{2aY}{yy(a+xy)^{2}}
+-\frac{dY}{dy}\frac{1}{y(a+xy)}+\frac{\Gamma\colon y}{yy},\\
+\int Qdy={}&\frac{4X}{xx(a+xy)}-\frac{2aX}{xx(a+xy)^{2}}
+-\frac{dX}{dx}\frac{1}{x(a+xy)}+\frac{\Delta\colon x}{xx},
+\end{aligned}
+\]
+这两种形式必须彼此相等。因此乘以 $xxyy(a+xy)^{2}$，
+我们将有
+\[
+\begin{aligned}
+&4xxY(a+xy)-2axxY-xxyy\frac{dY}{dy}(a+xy)
++xx\Gamma\colon y\,(a+xy)^{2}\\
+&\qquad=4yyX(a+xy)-2ayyX-xxyy\frac{dX}{dx}(a+xy)
++yy\Delta\colon x\,(a+xy)^{2},
+\end{aligned}
+\]
+由此我们设想
+\[
+\begin{aligned}
+X&=Ax^{4}+2Bx^{3}+Cx^{2}+2Dx+E;&
+\Delta\colon x&=Lxx+Mx+N,\\
+Y&=\mathfrak{A}y^{4}+2\mathfrak{B}y^{3}
++\mathfrak{C}yy+2\mathfrak{D}y+\mathfrak{E};&
+\Gamma\colon y&=\mathfrak{L}yy+\mathfrak{M}y+\mathfrak{N},
+\end{aligned}
+\]
+\[
+\frac{dX}{dx}=4Ax^{3}+6Bx^{2}+2Cx+2D\quad\text{且}\quad
+\frac{dY}{dy}=4\mathfrak{A}y^{3}+6\mathfrak{B}yy
++2\mathfrak{C}y+2\mathfrak{D}.
+\]
+由此，我们的表示将取这些形式
+\[
+\begin{array}{l|l}
+xxyy(a+xy)^{2}\int Qdy & xxyy(a+xy)^{2}\int Pdx\\ \hline
++Lx^{4}y^{4} & +\mathfrak{L}x^{4}y^{4}\\
++Mx^{3}y^{4} & +2\mathfrak{B}x^{3}y^{4}\\
++2Bx^{4}y^{3} & +\mathfrak{M}x^{4}y^{3}\\
++Nx^{2}y^{4} & -2a\mathfrak{A}x^{2}y^{4}\\
++2(C+aL)x^{3}y^{3} & +2(\mathfrak{C}+a\mathfrak{L})x^{3}y^{3}\\
+-2aAx^{4}y^{2} & +\mathfrak{N}x^{4}y^{2}\\
++2(3D+aM)x^{2}y^{3} & -2a\mathfrak{B}x^{2}y^{3}\\
+-2aBx^{3}y^{2} & +2(3\mathfrak{D}+a\mathfrak{M})x^{3}y^{2}\\
++aaLxxyy & +aa\mathfrak{L}xxyy\\
++2(2E+aN)xy^{3} & +0xy^{3}\\
++0x^{3}y & +2(2\mathfrak{E}+a\mathfrak{N})x^{3}y\\
++(2aD+aaM)xyy & +0xyy\\
++0xxy & +(2a\mathfrak{D}+aa\mathfrak{M})xxy\\
++(2aE+aaN)yy & +0yy\\
++0xx & +(2a\mathfrak{E}+aa\mathfrak{N})xx.
+\end{array}
+\]
+
+\textbf{22.} 这些形式的相等提供下列确定：
+\[
+\begin{aligned}
+&\mathfrak{L}=L;\quad M=2\mathfrak{B};\quad
+\mathfrak{M}=2B;\quad N=-2a\mathfrak{A};\quad
+\mathfrak{N}=-2aA,\\
+&\mathfrak{C}=C;\quad D=-a\mathfrak{B};\quad
+\mathfrak{D}=-aB;\quad E=aa\mathfrak{A};\quad
+\mathfrak{E}=aaA,
+\end{aligned}
+\]
+以致有这个微分方程：
+\[
+\frac{dx}{\surd(Ax^{4}+2Bx^{3}+Cx^{2}+2Dx+E)}
++\frac{dy}{\surd\bigl(\frac{E}{aa}y^{4}-\frac{2D}{a}y^{3}
++Cyy-2aBy+aaA\bigr)}=0,
+\]
+它的完全积分是
+\[
+\frac{2Bxxy-\frac{2D}{a}xyy-2aAxx-\frac{2E}{a}yy
++2Cxy-2aBx+2Dy+2\surd{XY}}{(a+xy)^{2}}=\mathrm{Const.}
+\]
+这里我观察到，若我们置 $y=-\dfrac{a}{z}$，
+便产生开头引用的方程：
+\[
+\frac{dx}{\surd(Ax^{4}+2Bx^{3}+Cx^{2}+2Dx+E)}
++\frac{dz}{\surd(Az^{4}+2Bz^{3}+Cz^{2}+2Dz+E)}=0,
+\]
+因此它的积分现在也可以按最自然的积分原理指定，
+而此前我是经一条颇为间接的方法被引到它的。
+因为积分是
+\[
+\begin{aligned}
+&Axxzz+Bxz(x+z)+Cxz+D(x+z)+E+G(x-z)^{2}\\
+&\qquad=\surd{(Ax^{4}+2Bx^{3}+Cx^{2}+2Dx+E)
+(Az^{4}+2Bz^{3}+Cz^{2}+2Dz+E)},
+\end{aligned}
+\]
+它去掉无理性后，取这种形式：
+\[
+\begin{aligned}
+&GG(x-z)^{2}+2G\bigl(Axxzz+Bxz(x+z)+Cxz+D(x+z)+E\bigr)\\
+&\quad+(BB-AC)xxzz-2ADxz(x+z)-AE(x+z)^{2}-2BDxz\\
+&\quad-2BE(x+z)+DD-CE=0,
+\end{aligned}
+\]
+这条方程化归到这种形式后，与上面的相一致
+\[
+\begin{aligned}
+&(2AG+BB-AC)xxzz+2(BG-AD)xz(x+z)\\
+&\quad+(GG-AE)(x+z)^{2}-2(2GG+BD-CG)xz\\
+&\quad+2(DG-BE)(x+z)+2EG+DD-CE=0.
+\end{aligned}
+\]
+
+\textbf{23.} 若现在我们想探究，这个微分方程
+在什么条件下容许积分
+\[
+\frac{dx}{\surd(Ax^{4}+2Bx^{3}+Cx^{2}+2Dx+E)}
++\frac{dy}{\surd(\mathfrak{A}y^{4}+2\mathfrak{B}y^{3}
++\mathfrak{C}yy+2\mathfrak{D}y+\mathfrak{E})}=0,
+\]
+让我们设想它由那个方程产生，置
+$z=\dfrac{fy+g}{by+k}$，
+以致未来的积分方程是
+\[
+\begin{aligned}
+&(2AG+BB-AC)xx(fy+g)^{2}
++2(BG-AD)x(fy+g)(bxy+kx+fy+g)\\
+&\quad+(GG-AE)(bxy+kx+fy+g)^{2}
+-2(2GG-CG+BD)x(fy+g)(by+k)\\
+&\quad+2(DG-BE)(by+k)(bxy+kx+fy+g)
++(2EG+DD-CE)(by+k)^{2}=0.
+\end{aligned}
+\]
+而系数 $\mathfrak{A}$、$\mathfrak{B}$、$\mathfrak{C}$、
+$\mathfrak{D}$、$\mathfrak{E}$ 由量 $f$、$g$、$b$、$k$
+如此定义，以致有
+\[
+\begin{aligned}
+\mathfrak{A}(fk-gb)^{2}={}&Af^{4}+2Bf^{3}b+Cffbb+2Dfb^{3}+Eb^{4},\\
+\mathfrak{B}(fk-gb)^{2}={}&2Af^{3}g+Bff(3gb+fk)+Cfb(fk+gb)\\
+&+Dbb(3fk+gb)+2Eb^{3}k,\\
+\mathfrak{C}(fk-gb)^{2}={}&6Af^{2}g^{2}+6Bfg(fk+gb)
++C(fk+gb)^{2}\\
+&+6Dbk(fk+gb)+6Ebbkk+2Cfgbk,\\
+\mathfrak{D}(fk-gb)^{2}={}&2Afg^{3}+Bgg(gb+3fk)
++Cgk(fk+gb)\\
+&+Dkk(fk+3gb)+2Ebk^{3},\\
+\mathfrak{E}(fk-gb)^{2}={}&Ag^{4}+2Bg^{3}k+Cggkk+2Dgk^{3}+Ek^{4}.
+\end{aligned}
+\]
+
+\textbf{24.} 而让我们看，在一般情形下着手问题时，
+我们能把计算推进多远。因此，设所提出的方程为
+$\dfrac{dx}{\surd X}+\dfrac{dy}{\surd Y}=0$，
+它乘以 $P\surd X+Q\surd Y$ 成为可积分的，
+并设积分是
+\[
+\int(Pdx+Qdy)
++\frac{2\surd{XY}}{(\alpha+\beta x+\gamma y+\delta xy)^{2}}
+=\mathrm{Const.},
+\]
+便如我们所见，将有
+\[
+\begin{aligned}
+Q&=\frac{-4X(\beta+\delta y)}
+{(\alpha+\beta x+\gamma y+\delta xy)^{3}}
++\frac{dX}{dx}\frac{1}{(\alpha+\beta x+\gamma y+\delta xy)^{2}},\\
+P&=\frac{-4Y(\gamma+\delta x)}
+{(\alpha+\beta x+\gamma y+\delta xy)^{3}}
++\frac{dY}{dy}\frac{1}{(\alpha+\beta x+\gamma y+\delta xy)^{2}},
+\end{aligned}
+\]
+由此我们收集出
+\[
+\begin{aligned}
+&(\gamma+\delta x)^{2}(\alpha+\beta x+\gamma y+\delta xy)^{2}
+\int Qdy\\
+&\qquad=2(\beta\gamma-\alpha\delta)X
++\left(4\delta X-(\gamma+\delta x)\frac{dX}{dx}\right)
+(\alpha+\beta x+\gamma y+\delta xy)\\
+&\qquad\quad+(\alpha+\beta x+\gamma y+\delta xy)^{2}\Delta\colon x,
+\end{aligned}
+\]
+以类似方式
+\[
+\begin{aligned}
+&(\beta+\delta y)^{2}(\alpha+\beta x+\gamma y+\delta xy)^{2}
+\int Pdx\\
+&\qquad=2(\beta\gamma-\alpha\delta)Y
++\left(4\delta Y-(\beta+\delta y)\frac{dY}{dy}\right)
+(\alpha+\beta x+\gamma y+\delta xy)\\
+&\qquad\quad+(\alpha+\beta x+\gamma y+\delta xy)^{2}\Gamma\colon y,
+\end{aligned}
+\]
+这两种形式必须带到一致，以致前者除以
+$(\gamma+\delta x)^{2}$、后者除以 $(\beta+\delta y)^{2}$ 后
+展出同一个函数。因此必须使前者容许被
+$(\gamma+\delta x)^{2}$、后者容许被
+$(\beta+\delta y)^{2}$ 除；因此这一要求首先必须满足。
+
+\textbf{25.} 让我们把前一个值按依赖于 $y$ 的部分
+区分开来展开：
+\[
+\begin{aligned}
+\text{I.}\quad&2(\beta\gamma-\alpha\delta)X
++4\delta(\alpha+\beta x)X
+-(\alpha+\beta x)(\gamma+\delta x)\frac{dX}{dx}
++(\alpha+\beta x)^{2}\Delta\colon x,\\
+\text{II.}\quad&+y(\gamma+\delta x)
+\left(4\delta X-(\gamma+\delta x)\frac{dX}{dx}
++2(\alpha+\beta x)\Delta\colon x\right),\\
+\text{III.}\quad&+yy(\gamma+\delta x)^{2}\Delta\colon x,
+\end{aligned}
+\]
+这个表示必须能被 $(\gamma+\delta x)^{2}$ 整除；
+因此，既然第三部分自发地可整除，为第二部分我们置
+\[
+(\alpha+\beta x)\Delta\colon x+2\delta X=(\gamma+\delta x)R,
+\]
+第一部分将是
+\[
+\begin{aligned}
+&2(\beta\gamma-\alpha\delta)X+2\delta(\alpha+\beta x)X
++(\alpha+\beta x)(\gamma+\delta x)R\\
+&\qquad-(\alpha+\beta x)(\gamma+\delta x)\frac{dX}{dx},
+\end{aligned}
+\]
+它化归到这种形式：
+\[
+(\gamma+\delta x)\left(2\beta X+(\alpha+\beta x)R
+-(\alpha+\beta x)\frac{dX}{dx}\right),
+\]
+以致
+\[
+2\beta X+(\alpha+\beta x)\left(R-\frac{dX}{dx}\right)
+\]
+还必须容许被 $\gamma+\delta x$ 除。这一条件靠取
+\[
+R=\frac{\beta}{\delta}\Delta\colon x
+-\frac{\alpha+\beta x}{\delta}\Delta'\colon x
++(\gamma+\delta x)S
+\]
+而满足，由此有
+\[
+X=\frac{\beta\gamma-\alpha\delta}{2\delta\delta}\Delta\colon x
+-\frac{(\alpha+\beta x)(\gamma+\delta x)}{2\delta\delta}
+\Delta'\colon x+\frac{(\gamma+\delta x)^{2}}{2\delta}S,
+\]
+因此第一部分将是
+\[
+(\gamma+\delta x)^{2}\left(\frac{\beta}{\delta}R
+-\frac{\alpha+\beta x}{2\delta}\frac{dR}{dx}\right)
++\tfrac12(\alpha+\beta x)(\gamma+\delta x)^{2}S,
+\]
+即
+\[
+\begin{aligned}
+(\gamma+\delta x)^{2}\Bigl(&
+\frac{\beta\beta}{\delta\delta}\Delta\colon x
+-\frac{\beta(\alpha+\beta x)}{\delta\delta}\Delta'\colon x
++\frac{(\alpha+\beta x)^{2}}{2\delta\delta}\Delta''\colon x\\
+&+\frac{\beta(\gamma+\delta x)}{\delta}S
+-\frac{(\alpha+\beta x)(\gamma+\delta x)}{2\delta}
+\frac{dS}{dx}\Bigr),
+\end{aligned}
+\]
+其次第二部分
+\[
+y(\gamma+\delta x)^{2}\left\{
+\begin{aligned}
+&\frac{2\beta}{\delta}\Delta\colon x
+-\frac{\alpha+\beta x}{\delta}\Delta'\colon x
++\frac{(\alpha+\beta x)(\gamma+\delta x)}{2\delta\delta}
+\Delta''\colon x\\
+&\quad+(\gamma+\delta x)S
+-\frac{(\gamma+\delta x)^{2}}{2\delta}\frac{dS}{dx}
+\end{aligned}\right\},
+\]
+以及第三部分
+\[
+yy(\gamma+\delta x)^{2}\Delta\colon x.
+\]
+因此，式子
+$(\alpha+\beta x+\gamma y+\delta xy)^{2}\int Qdy$
+的值将是
+\[
+\begin{aligned}
+&\frac{\beta\beta}{\delta\delta}\Delta\colon x
++\frac{2\beta}{\delta}y\Delta\colon x+yy\Delta\colon x
+-\frac{\beta(\alpha+\beta x)}{\delta\delta}\Delta'\colon x
+-\frac{\alpha+\beta x}{\delta}y\Delta'\colon x\\
+&\quad+\frac{(\alpha+\beta x)^{2}}{2\delta\delta}\Delta''\colon x
++\frac{(\alpha+\beta x)(\gamma+\delta x)}{2\delta\delta}
+y\Delta''\colon x\\
+&\quad+\frac{\beta}{\delta}(\gamma+\delta x)S
++(\gamma+\delta x)yS
+-\frac{(\alpha+\beta x)(\gamma+\delta x)}{2\delta}\frac{dS}{dx}
+-\frac{(\gamma+\delta x)^{2}}{2\delta}y\frac{dS}{dx},
+\end{aligned}
+\]
+即这样更简洁地表示：
+\[
+\begin{aligned}
+&\frac{(\beta+\delta y)^{2}}{\delta\delta}\Delta\colon x
+-\frac{(\alpha+\beta x)(\beta+\delta y)}{\delta\delta}
+\Delta'\colon x\\
+&\quad+\frac{(\alpha+\beta x)
+(\alpha+\beta x+\gamma y+\delta xy)}{2\delta\delta}
+\Delta''\colon x
++\frac{(\gamma+\delta x)(\beta+\delta y)}{\delta}S\\
+&\quad-\frac{(\gamma+\delta x)
+(\alpha+\beta x+\gamma y+\delta xy)}{2\delta}\frac{dS}{dx},
+\end{aligned}
+\]
+另一个必须与它相等，那个是
+\[
+\begin{aligned}
+&\frac{(\gamma+\delta x)^{2}}{\delta\delta}\Gamma\colon y
+-\frac{(\alpha+\gamma y)(\gamma+\delta x)}{\delta\delta}
+\Gamma'\colon y\\
+&\quad+\frac{(\alpha+\gamma y)
+(\alpha+\beta x+\gamma y+\delta xy)}{2\delta\delta}
+\Gamma''\colon y
++\frac{(\beta+\delta y)(\gamma+\delta x)}{\delta}\mathfrak{S}\\
+&\quad-\frac{(\beta+\delta y)
+(\alpha+\beta x+\gamma y+\delta xy)}{2\delta}
+\frac{d\mathfrak{S}}{dy}.
+\end{aligned}
+\]
+
+\textbf{26.} 若现在我们置
+\[
+\Delta\colon x=\delta\delta(Axx+2Bx+C)
+\quad\text{且}\quad S=\delta(Dxx+2Ex+F),
+\]
+同样
+\[
+\Gamma\colon y=\delta\delta(\mathfrak{A}yy
++2\mathfrak{B}y+\mathfrak{C})
+\quad\text{且}\quad
+\mathfrak{S}=\delta(\mathfrak{D}yy
++2\mathfrak{E}y+\mathfrak{F}),
+\]
+我们的表示将发现这样展开
+\[
+\begin{array}{l|l}
+(\alpha+\beta x+\gamma y+\delta xy)^{2}\int Qdy &
+(\alpha+\beta x+\gamma y+\delta xy)^{2}\int Pdx\\ \hline
++\delta\delta Axxyy & +\delta\delta\mathfrak{A}xxyy\\
++2\delta\delta Bxyy
+& +\delta(\gamma\mathfrak{A}-\beta\mathfrak{D}
++\delta\mathfrak{E})xyy\\
++\delta(\beta A-\gamma D+\delta E)xxy
+& +2\delta\delta\mathfrak{B}xxy\\
++\delta\delta Cyy & +\delta(\gamma\mathfrak{C}
+-\alpha\mathfrak{D})yy\\
++\delta(\beta E-\alpha D)xx & +\delta\delta\mathfrak{C}xx\\
++(2\beta\delta B+(\beta\gamma-\alpha\delta)A
+-\gamma\gamma D+\delta\delta F)xy
+& +(2\gamma\delta\mathfrak{B}
++(\beta\gamma-\alpha\delta)\mathfrak{A}
+-\beta\beta\mathfrak{D}+\delta\delta\mathfrak{F})xy\\
++(\alpha\gamma A-2\alpha\delta B+2\beta\delta C
+-\gamma\gamma E+\gamma\delta F)y
+& +(\gamma\delta\mathfrak{F}
++(\beta\gamma-\alpha\delta)\mathfrak{C}
+-\alpha\beta\mathfrak{D})y\\
++(\beta\delta F+(\beta\gamma-\alpha\delta)E
+-\alpha\gamma D)x
+& +(\alpha\beta\mathfrak{A}-2\alpha\delta\mathfrak{B}
++2\gamma\delta\mathfrak{C}-\beta\beta\mathfrak{E}
++\beta\delta\mathfrak{F})x\\
++\alpha\alpha A-2\alpha\beta B+\beta\beta C
+-\alpha\gamma E+\beta\gamma F
+& +\alpha\alpha\mathfrak{A}-2\alpha\gamma\mathfrak{B}
++\gamma\gamma\mathfrak{C}-\alpha\beta\mathfrak{E}
++\beta\gamma\mathfrak{F}.
+\end{array}
+\]
+由此只推出下列六个确定
+\[
+\begin{aligned}
+\mathfrak{A}&=A,\\
+\mathfrak{B}&=\frac{\beta A-\gamma D}{2\delta}+\tfrac12E,\\
+\mathfrak{C}&=\frac{\beta E-\alpha D}{\delta},\\
+\mathfrak{D}&=\frac{2\gamma\delta B-\gamma\gamma A-\delta\delta C}
+{\alpha\delta-\beta\gamma},\\
+\mathfrak{E}&=\frac{2\alpha\delta B-\alpha\gamma A-\beta\delta C}
+{\alpha\delta-\beta\gamma},\\
+\mathfrak{F}&=F-\frac{\gamma E}{\delta}
+-\frac{\alpha\beta\gamma A+2\alpha\delta\delta B
+-\beta\delta\delta C}{\delta(\alpha\delta-\beta\gamma)},
+\end{aligned}
+\]
+因为靠这些，全部那些条件都得到满足。因此，
+所有字母 $A$、$B$、$C$、$D$、$E$、$F$ 连同
+$\alpha$、$\beta$、$\gamma$、$\delta$ 都留给我们任意，
+由此随后收集出函数
+\[
+\begin{aligned}
+2X={}&\delta\delta Dx^{4}+2\delta(\delta E+\gamma D-\beta A)x^{3}\\
+&+\bigl(\delta\delta F+4\gamma\delta E+\gamma\gamma D
+-2\beta\delta B-(\beta\gamma+3\alpha\delta)A\bigr)xx\\
+&+2(\gamma\delta F+\gamma\gamma E-\alpha\gamma A
+-2\alpha\delta B)x+\gamma\gamma F-2\alpha\gamma B
++(\beta\gamma-\alpha\delta)C.
+\end{aligned}
+\]
+
+\textbf{27.} 而我不再继续这一计算，因为现在
+只要揭示出一种直接的、与事物本性相合的方法，
+便足够了：它引向同样的全然特殊的积分，
+那些积分我从前是从远为不同的原理中求出的。
+因此，为增进这一科学，极其重要的是以全部
+热忱更深入地探究这种新方法。为此，我还观察到，
+可以采用乘子的另一种形式，凭借它，这样一种形式
+\[
+\frac{dx}{\surd X}+\frac{dy}{\surd Y}=0
+\]
+可以成为可积分的。也就是说，置乘子
+$M=P+Q\surd{XY}$，以致这种形式应当是可积分的
+\[
+\frac{Pdx}{\surd X}+Qdy\surd X
++\frac{Pdy}{\surd Y}+Qdx\surd Y=0.
+\]
+设想前一部分的积分 $=2R\surd X$，后一部分的
+积分则 $=2S\surd Y$，以致完全积分是
+\[
+R\surd X+S\surd Y=\mathrm{Const.},
+\]
+做展开后求得：
+\[
+\begin{aligned}
+P&=R\frac{dX}{dx}+2X\left(\frac{dR}{dx}\right);&
+P&=S\frac{dY}{dy}+2Y\left(\frac{dS}{dy}\right),\\
+Q&=2\left(\frac{dR}{dy}\right);&
+Q&=2\left(\frac{dS}{dx}\right).
+\end{aligned}
+\]
+因此，既然必须有
+$\left(\dfrac{dR}{dy}\right)=\left(\dfrac{dS}{dx}\right)$，
+显然式子 $Rdx+Sdy$ 必须是可积分的。而不需要
+它有代数积分，只要它具有可积分的性质
+（\emph{character integrationis}）便足够了。
+
+\textbf{28.} 因为取
+\[
+R=\frac{y}{\alpha+\beta xy+\gamma xxyy}
+\quad\text{且}\quad
+S=\frac{x}{\alpha+\beta xy+\gamma xxyy},
+\]
+将有
+\[
+Q=\frac{2\alpha-2\gamma xxyy}
+{(\alpha+\beta xy+\gamma xxyy)^{2}}
+\quad\text{且}\quad
+\]
+\[
+P=\frac{y\frac{dX}{dx}}{\alpha+\beta xy+\gamma xxyy}
+-\frac{2Xyy(\beta+2\gamma xy)}
+{(\alpha+\beta xy+\gamma xxyy)^{2}},
+\]
+同时
+\[
+P=\frac{x\frac{dY}{dy}}{\alpha+\beta xy+\gamma xxyy}
+-\frac{2Yxx(\beta+2\gamma xy)}
+{(\alpha+\beta xy+\gamma xxyy)^{2}},
+\]
+以致有
+\[
+\begin{aligned}
+&(\alpha+\beta xy+\gamma xxyy)^{2}P\\
+&\qquad=y\frac{dX}{dx}(\alpha+\beta xy+\gamma xxyy)
+-2yyX(\beta+2\gamma xy)\\
+&\qquad=x\frac{dY}{dy}(\alpha+\beta xy+\gamma xxyy)
+-2xxY(\beta+2\gamma xy).
+\end{aligned}
+\]
+置
+\[
+\begin{aligned}
+X&=Ax^{4}+2Bx^{3}+Cx^{2}+2Dx+E,\quad\text{同样}\\
+Y&=\mathfrak{A}y^{4}+2\mathfrak{B}y^{3}
++\mathfrak{C}yy+2\mathfrak{D}y+\mathfrak{E},
+\end{aligned}
+\]
+而使那两个值彼此相等，要求被发现为必须有
+\[
+\beta=0;\quad B=0;\quad\mathfrak{B}=0;\quad
+D=0\quad\text{且}\quad\mathfrak{D}=0,
+\]
+那时它们将成为：
+\[
+\begin{aligned}
+\text{I.}\quad&=-2\gamma Cx^{3}y^{3}+4\alpha Ax^{3}y
+-4\gamma Exy^{3}+2\alpha Cxy,\\
+\text{II.}\quad&=-2\gamma\mathfrak{C}x^{3}y^{3}
++4\alpha\mathfrak{A}xy^{3}
+-4\gamma\mathfrak{E}x^{3}y+2\alpha\mathfrak{C}xy,
+\end{aligned}
+\]
+由此收集出
+\[
+\mathfrak{C}=C;\qquad
+\frac{\alpha}{\gamma}=-\frac{\mathfrak{E}}{A}
+=-\frac{E}{\mathfrak{A}},\quad\text{即}\quad
+\mathfrak{A}\mathfrak{E}=AE.
+\]
+因此将有
+\[
+X=Ax^{4}+Cx^{2}-\frac{\alpha}{\gamma}\mathfrak{A};\qquad
+Y=\mathfrak{A}y^{4}+Cy^{2}-\frac{\alpha}{\gamma}A,
+\]
+而方程
+\[
+\frac{dx}{\surd\bigl(Ax^{4}+Cx^{2}
+-\frac{\alpha}{\gamma}\mathfrak{A}\bigr)}
++\frac{dy}{\surd\bigl(\mathfrak{A}y^{4}+Cy^{2}
+-\frac{\alpha}{\gamma}A\bigr)}=0
+\]
+的完全积分将是
+\[
+\begin{aligned}
+&y\surd{\left(Ax^{4}+Cx^{2}-\frac{\alpha}{\gamma}\mathfrak{A}\right)}
++x\surd{\left(\mathfrak{A}y^{4}+Cy^{2}
+-\frac{\alpha}{\gamma}A\right)}\\
+&\qquad=\mathrm{Const.}\,(\alpha+\gamma xxyy).
+\end{aligned}
+\]
+
+\textbf{29.} 从这些例子容易理解：几乎还需要
+一种新的分析学种类，借它这类运算可以按确定的
+次序实行并进一步推广，而我们离这一目标还极其
+遥远。然而，与此同时，我迄今所阐述的看来具有
+极大的重要性，足以确立开头提到的积分原理的
+普遍性，因为甚至凭借合适的乘子，那些看来极其
+艰难、且超越已知原理的积分也可以完成。
+就我而言，当我最初碰到它们时，除了我当时所用的
+那条道路之外，似乎没有别的道路引向那里；
+因为我还没有注意到：每当任一微分方程的完全
+积分成立时，总可以从中推出一个乘子，方程乘以它
+便成为可积分的；这一推论，若积分只是特解
+（\emph{integrale particulare}），便全然不成立。
+因此，那些特积分——我从前同时从同一个外来
+原理中得到了它们——的情形远为不同，而且至今
+还看不出，如何能以某种直接而自然的方法到达它们。
+
+\textbf{30.} 因此，更值得花力气去更准确地考察
+这些特积分的性质，这将靠考察最简单的情形做到。
+因此，我曾发现这个微分方程
+\[
+dx\surd{(1+xx)}+dy\surd{(1+yy)}+nydx+nxdy=0
+\]
+的特积分是
+\[
+xx+yy+2xy\surd{(1+nn)}=nn,
+\]
+我还为这类微分方程发现了无穷多个类似的积分，
+它们既不依赖对数，也不依赖圆的求积
+（\emph{quadratura circuli}）：因此，这个方程
+应当被看作仿佛不能用对数积分一样。这里因此
+首先要问：以什么直接道路，这个特积分可以从
+微分形式中推出？其次，微分方程必须如何构成，
+以致这样一个特积分可以展出？因此，对于这些
+问题，我首先观察到：代数方程是这个微分方程的
+完全积分：
+\[
+\frac{dx}{\surd{(1+xx)}}+\frac{dy}{\surd{(1+yy)}}=0,
+\]
+而从它随后推出
+\[
+x+y\surd{(1+nn)}=n\surd{(1+yy)}\quad\text{且}\quad
+y+x\surd{(1+nn)}=n\surd{(1+xx)},
+\]
+以致 $\surd{(1+xx)}$ 与 $\surd{(1+yy)}$ 两者都可以
+有理地用 $x$ 与 $y$ 表示。因此，既然由此微分有
+\[
+\frac{xdx}{\surd{(1+xx)}}
+=\frac{dy+dx\surd{(1+nn)}}{n}
+\quad\text{且}\quad
+\frac{ydy}{\surd{(1+yy)}}
+=\frac{dx+dy\surd{(1+nn)}}{n},
+\]
+若这些形式的任意倍数加到那个形式
+\[
+\frac{dx}{\surd{(1+xx)}}+\frac{dy}{\surd{(1+yy)}}=0
+\]
+上，总是产生一个微分方程，代数方程至少
+特地满足它。一般而言，因此，这个微分方程
+\[
+\frac{dx+Pxdx}{\surd{(1+xx)}}
++\frac{dy+Qydy}{\surd{(1+yy)}}
+=\frac{Pdy+Qdx+(Pdx+Qdy)\surd{(1+nn)}}{n}
+\]
+的特积分将是
+\[
+xx+yy+2xy\surd{(1+nn)}=nn.
+\]
+现在设 $P=x$ 且 $Q=y$，它将满足这个方程
+\[
+dx\surd{(1+xx)}+dy\surd{(1+yy)}
+=\frac{xdy+ydx+(xdx+ydy)\surd{(1+nn)}}{n},
+\]
+而从积分有
+\[
+xdx+ydy=-(xdy+ydx)\surd{(1+nn)},
+\]
+以致得到这个微分方程：
+\[
+dx\surd{(1+xx)}+dy\surd{(1+yy)}+nxdy+nydx=0,
+\]
+因此上面给出的积分特地适合它。
+
+\textbf{31.} 现在让我们把这些转移到范围更广的
+情形，并且，在求得这个方程
+\[
+\frac{dx}{\surd X}+\frac{dy}{\surd Y}=0
+\]
+的完全积分之后，设它是 $W=\mathrm{Const.}$，
+注意由此，根式值 $\surd X$ 与 $\surd Y$ 两者总是
+由 $x$ 与 $y$ 的有理函数定义。因此设
+\[
+\surd X=R\quad\text{且}\quad\surd Y=S,\quad\text{从而}\quad
+\frac{dX}{\surd X}=2dR\quad\text{且}\quad
+\frac{dY}{\surd Y}=2dS.
+\]
+现在设 $P$ 是 $x$ 的函数、$Q$ 是 $y$ 的函数；
+由此构成这个方程：
+\[
+\frac{dx+PdX}{\surd X}+\frac{dy+QdY}{\surd Y}
+-2PdR-2QdS=0,
+\]
+代数方程 $W=\mathrm{Const.}$ 当然特地满足它。
+由此，若 $P$ 与 $Q$ 如此取，以致式子 $PdR+QdS$
+容许积分、它的积分设为 $=V$，便将产生超越方程
+\[
+\int\frac{dx+PdX}{\surd X}
++\int\frac{dy+QdY}{\surd Y}-2V=\mathrm{Const.},
+\]
+方程 $W=\mathrm{Const.}$、即由此推出的值
+$\surd X=R$ 或 $\surd Y=S$，特地满足它。
+因此，这样一种推理似乎开辟了一条道路，
+通向这类否则极难发现的特积分。
+
+\noindent\emph{译者注：补遗至此结束，原书 p.639
+条目 31 末句之后有卷末花饰；其后无勘误表或附表。
+《积分学原理》卷三终。}
+
+% 本文件止于条目 31；补遗条目 1--31 已全译，
+% 原书 p.599--639，卷三终。

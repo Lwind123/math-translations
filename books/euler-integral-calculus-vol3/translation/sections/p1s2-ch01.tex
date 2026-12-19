@@ -1,0 +1,867 @@
+% 欧拉《积分学原理》卷三 第一部分第二节第一章
+% Sectio secunda: Investigatio duarum variabilium functionum
+% ex data differentialium secundi gradus relatione
+% 《第二节　由二阶微分的既定关系求二元函数》
+% （节题页原书无页码，在 p.181 章首之前。）
+% Caput I. De formulis differentialibus secundi gradus in genere
+% 《第一章　论二阶微分式通论》
+% 底本：source/vol3.pdf（拉丁原文，公有领域）。
+% 本文件全译本章原书 p.181--197（下一章始于 p.198），
+% 即 §220--§244，含问题 38--40、其推论、附注与例。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号照录原书：微分号作 d，偏微分之比作括弧式
+% (dz/dx)、二阶者作 (ddz/dx^2)、(ddz/dxdy)、(ddz/dy^2)；
+% 平方常写作 xx、yy、tt、uu、PP、vv，l 为双曲对数
+% （今自然对数），\surd 为根号，e 为指数函数的底。
+% 原书疑似误印处照录并加译注，未默改
+% （见 §224、§229、§232、§236）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter*{第二节　由二阶微分的既定关系求二元函数}
+% Sectio secunda. Investigatio duarum variabilium functionum
+% ex data differentialium secundi gradus relatione.
+\addcontentsline{toc}{chapter}{第二节　由二阶微分的既定关系求二元函数}
+
+\chapter{论二阶微分式通论}
+% De formulis differentialibus secundi gradus in genere
+
+\noindent\emph{译者按：本章原书 p.181--197，§220--§244，
+含问题 38--40 及其推论、附注与例，本文件逐句全译。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.88,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章脉络：先定二阶微分式共三个（问题 38，§220--§228）；
+  % 再论换变量 t,u 时微分式的化归（问题 39，§229--§235），
+  % 以例 2--4 演示（§236--§238），附注论变换方向与试探
+  % （§239）；再换所求函数本身 z=Pv（问题 40，§240），
+  % 最后交代全节按二阶式出现情形分章的纲领（§244）。
+  \node[box,draw=deepblue,fill=lightblue] (z0) at (0,6.55)
+    {二阶微分式（\emph{formulae differentiales secundi gradus}）\\
+     问题 38（§220）：$p=\left(\dfrac{dz}{dx}\right)$、
+     $q=\left(\dfrac{dz}{dy}\right)$，二阶者共三个\\
+     问题 39（§229）：$x,y$ 换为 $t,u$ 的一般化归公式};
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {变量变换：$x,y$ 换为 $t,u$\\
+     例 2：$t=\alpha x^{m}$，$u=\beta y^{n}$（§236）\\
+     例 3：$x=t$，$\dfrac{x}{y}=u$（§237）\\
+     例 4：$t=e^{x}$，$u=e^{x}y$（§238）};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.55)
+    {一阶式 $\left(\dfrac{dz}{dx}\right)$、
+     $\left(\dfrac{dz}{dy}\right)$ 与二阶式
+     $\left(\dfrac{ddz}{dx^{2}}\right)$、
+     $\left(\dfrac{ddz}{dxdy}\right)$、
+     $\left(\dfrac{ddz}{dy^{2}}\right)$\\
+     化归（\emph{reductio}）为对 $t,u$ 的式子};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,0.75)
+    {附注（§239）：宜先给出 $t,u$ 以 $x,y$ 表出的值；\\
+     合适的变换多靠试探（\emph{coniectura}）选取};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.95)
+    {函数变换（问题 40，§240）：$z=Pv$，$P$ 为已知函数，\\
+     $z$ 的一、二阶微分式以新函数 $v$ 的式子表出};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.65)
+    {全节纲领（§244）：按三个二阶式中一个、两个或\\
+     全部进入既定关系，以及一阶式是否进入，分章论述};
+  \draw[->,very thick,deepblue] (z0) -- (a);
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 38}
+\textbf{220.} 若 $z$ 是两个变量（\emph{variabiles}）$x$
+与 $y$ 的任意函数（\emph{functio}），试展示它的二阶
+微分式（\emph{formulae differentiales secundi gradus}）。
+
+\emph{解。} 因为 $z$ 是两个变量 $x$ 与 $y$ 的函数，
+它的微分将有这样的形式
+\[
+dz=pdx+qdy,
+\]
+由此 $p$ 与 $q$ 是一阶微分式，我们惯常这样记它们：
+\[
+p=\left(\frac{dz}{dx}\right)\qquad\text{与}\qquad
+q=\left(\frac{dz}{dy}\right).
+\]
+现在 $p$ 与 $q$ 也是 $x$ 与 $y$ 本身的函数，由此产生
+的微分式将是 $z$ 本身的二阶微分式，由此可知有四个
+这样的式子产生：
+\[
+\left(\frac{dp}{dx}\right);\quad
+\left(\frac{dp}{dy}\right);\quad
+\left(\frac{dq}{dx}\right);\quad
+\left(\frac{dq}{dy}\right)
+\]
+而其中第二个与第三个彼此相等，这在微分学中已经证明。
+但因为 $p=\left(\dfrac{dz}{dx}\right)$，用同样的写法
+将有 $\left(\dfrac{dp}{dx}\right)
+=\left(\dfrac{ddz}{dx^{2}}\right)$，这一写法的意义由此
+自明。其次用同样的方式将有
+$\left(\dfrac{dp}{dy}\right)
+=\left(\dfrac{ddz}{dxdy}\right)$；而因为
+$q=\left(\dfrac{dz}{dy}\right)$，我们将有
+$\left(\dfrac{dq}{dx}\right)
+=\left(\dfrac{ddz}{dydx}\right)$ 与
+$\left(\dfrac{dq}{dy}\right)
+=\left(\dfrac{ddz}{dy^{2}}\right)$。
+
+所以因为 $\left(\dfrac{ddz}{dydx}\right)
+=\left(\dfrac{ddz}{dxdy}\right)$，函数 $z$ 有三个
+二阶微分式，它们是：
+\[
+\left(\frac{ddz}{dx^{2}}\right);\qquad
+\left(\frac{ddz}{dxdy}\right)\qquad\text{与}\qquad
+\left(\frac{ddz}{dy^{2}}\right).
+\]
+
+\section*{推论 1}
+\textbf{221.} 所以，正如两个变量 $x$ 与 $y$ 的函数
+$z$ 有两个一阶微分式 $\left(\dfrac{dz}{dx}\right)$ 与
+$\left(\dfrac{dz}{dy}\right)$，它也有三个二阶微分式
+$\left(\dfrac{ddz}{dx^{2}}\right)$、
+$\left(\dfrac{ddz}{dxdy}\right)$ 与
+$\left(\dfrac{ddz}{dy^{2}}\right)$。
+
+\section*{推论 2}
+\textbf{222.} 所以这些式子由两次微分
+（\emph{differentiatio}）产生，其中只取一个量作变量。
+即在第一个式子中两次取同一个变量 $x$，在第二个
+式子中则在一次微分中取变量 $x$、在另一次中取变量
+$y$；而在第三个式子中两次取 $y$。
+
+\section*{推论 3}
+\textbf{223.} 用同样的方式显然可见，同一函数 $z$
+有四个三阶微分式，即：
+\[
+\left(\frac{d^{3}z}{dx^{3}}\right);\quad
+\left(\frac{d^{3}z}{dx^{2}dy}\right);\quad
+\left(\frac{d^{3}z}{dxdy^{2}}\right);\quad
+\left(\frac{d^{3}z}{dy^{3}}\right)
+\]
+而四阶的有五个；五阶的有六个，等等。
+\emph{译注：底本扫描此处一行字迹漫漶，据残存字与
+下式读作如上。}
+
+\section*{附注}
+\textbf{224.} 这些二阶微分式借代入
+（\emph{substitutio}）至少可以化归为一阶的形式。
+例如式子 $\left(\dfrac{ddz}{dx^{2}}\right)$，若置
+$\left(\dfrac{dz}{dx}\right)=p$，将化为
+$\left(\dfrac{dp}{dx}\right)$；而式子
+$\left(\dfrac{ddz}{dxdy}\right)$ 用同一代入化为
+$\left(\dfrac{dp}{dy}\right)$。而置
+$\left(\dfrac{dz}{dy}\right)=q$，式子
+$\left(\dfrac{ddz}{dxdy}\right)$ 变为
+$\left(\dfrac{dq}{dx}\right)$，而式子
+$\left(\dfrac{ddz}{dy^{2}}\right)$ 变为
+$\left(\dfrac{dq}{dy}\right)$。反过来，正如我们由等式
+$p=\left(\dfrac{dz}{dx}\right)$ 推出了
+\[
+\left(\frac{dp}{dx}\right)
+=\left(\frac{ddz}{dx^{2}}\right)\qquad\text{与}\qquad
+\left(\frac{dp}{dy}\right)
+=\left(\frac{ddz}{dxdy}\right),
+\]
+由此再进一步我们将得到：
+\[
+\left(\frac{ddp}{dx^{2}}\right)
+=\left(\frac{d^{3}z}{dx^{3}}\right);\quad
+\left(\frac{ddp}{dxdy}\right)
+=\left(\frac{d^{3}z}{dx^{2}dy}\right);\quad
+\left(\frac{ddp}{dy^{2}}\right)
+=\left(\frac{d^{3}z}{dzdy^{2}}\right).
+\]
+\emph{译注：原书末式右端分母作 $dzdy^{2}$，按上下文
+应作 $dxdy^{2}$；此处照录。}
+其次，若我们置 $\left(\dfrac{dp}{dx}\right)
+=\left(\dfrac{dz}{dy}\right)$，由此将得出这些等式
+\[
+\left(\frac{ddp}{dx^{2}}\right)
+=\left(\frac{ddz}{dxdy}\right)\qquad\text{与}\qquad
+\left(\frac{ddp}{dxdy}\right)
+=\left(\frac{ddz}{dy^{2}}\right).
+\]
+这就是一种新的算法（\emph{algorithmus}），它的原理
+本身如此明白，以致不需要更多的阐明。
+
+\section*{例 1}
+\textbf{225.} 若 $z=xy$，试展示它的二阶微分式。
+
+因为
+\[
+\left(\frac{dz}{dx}\right)=y\qquad\text{与}\qquad
+\left(\frac{dz}{dy}\right)=x,
+\]
+将有
+\[
+\left(\frac{ddz}{dx^{2}}\right)=0;\qquad
+\left(\frac{ddz}{dxdy}\right)=1\qquad\text{与}\qquad
+\left(\frac{ddz}{dy^{2}}\right)=0.
+\]
+
+\section*{例 2}
+\textbf{226.} 若 $z=x^{m}y^{n}$，试展示它的二阶
+微分式。
+
+因为
+\[
+\left(\frac{dz}{dx}\right)=mx^{m-1}y^{n}
+\qquad\text{与}\qquad
+\left(\frac{dz}{dy}\right)=nx^{m}y^{n-1},
+\]
+将有
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=m(m-1)x^{m-2}y^{n};\qquad
+\left(\frac{ddz}{dxdy}\right)=mnx^{m-1}y^{n-1};\\
+\left(\frac{ddz}{dy^{2}}\right)&=n(n-1)x^{m}y^{n-2}.
+\end{aligned}
+\]
+
+\section*{例 3}
+\textbf{227.} 若 $z=\surd(xx+yy)$，试展示它的二阶
+微分式。
+
+因为
+\[
+\left(\frac{dz}{dx}\right)=\frac{x}{\surd(xx+yy)}
+\qquad\text{与}\qquad
+\left(\frac{dz}{dy}\right)=\frac{y}{\surd(xx+yy)},
+\]
+将有
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=\frac{yy}{(xx+yy)^{\frac{3}{2}}};\qquad
+\left(\frac{ddz}{dxdy}\right)
+=\frac{-xy}{(xx+yy)^{\frac{3}{2}}};\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=\frac{xx}{(xx+yy)^{\frac{3}{2}}}.
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{228.} 正如任何函数 $z$ 的两个一阶微分式
+如此构成，使
+\[
+dz=dx\left(\frac{dz}{dx}\right)
++dy\left(\frac{dz}{dy}\right),
+\]
+并且积分（\emph{integrando}）得
+\[
+z=\int\left(dx\left(\frac{dz}{dx}\right)
++dy\left(\frac{dz}{dy}\right)\right),
+\]
+在二阶式子中也将同样有：
+\[
+\begin{aligned}
+\left(\frac{dz}{dx}\right)
+&=\int\left(dx\left(\frac{ddz}{dx^{2}}\right)
++dy\left(\frac{ddz}{dxdy}\right)\right)\qquad\text{与}\\
+\left(\frac{dz}{dy}\right)
+&=\int\left(dx\left(\frac{ddz}{dxdy}\right)
++dy\left(\frac{ddz}{dy^{2}}\right)\right).
+\end{aligned}
+\]
+所以三个二阶式子总是如此构成，以致它们给出双重
+积分（\emph{gemina integratio}），即当它们与微分
+$dx$ 与 $dy$ 正确地结合时；这一性质应好好注意，
+它在下文中将带来显著的帮助。
+
+\section*{问题 39}
+\textbf{229.} 若 $z$ 是两个变量 $x$ 与 $y$ 的函数，
+代替 $x$ 与 $y$ 引入两个新变量 $t$ 与 $u$，使 $x$
+与 $y$ 各等于 $t$ 与 $u$ 的某个确定函数，试就这些
+新变量定出 $z$ 本身的二阶微分式。
+
+\emph{解。} 既然 $z$ 由 $x$ 与 $y$ 给出，它的
+微分式便已给出，既有一阶的
+$\left(\dfrac{dz}{dx}\right)$、
+$\left(\dfrac{dz}{dy}\right)$，也有二阶的
+$\left(\dfrac{ddz}{dx^{2}}\right)$、
+$\left(\dfrac{ddz}{dxdy}\right)$、
+$\left(\dfrac{ddz}{dy^{2}}\right)$，由此必须定出
+微分式就新变量 $t$ 与 $u$ 而言如何确定。至于一阶，
+因为
+\[
+dz=dx\left(\frac{dz}{dx}\right)
++dy\left(\frac{dz}{dy}\right),
+\]
+而 $x$ 与 $y$ 都由 $t$ 与 $u$ 给出，将有
+\[
+dx=dt\left(\frac{dx}{dt}\right)
++du\left(\frac{dx}{du}\right)\qquad\text{与}\qquad
+dy=dt\left(\frac{dy}{dt}\right)
++du\left(\frac{dy}{du}\right),
+\]
+代入这些值，将得到 $z$ 本身由 $t$ 与 $u$ 两者的
+变化而来的全微分（\emph{differentiale plenum}）：
+\[
+\begin{aligned}
+dz={}&dt\left(\frac{dx}{dt}\right)
+\left(\frac{dz}{dx}\right)
++du\left(\frac{dx}{du}\right)
+\left(\frac{dz}{dx}\right)\\
+&+dt\left(\frac{dy}{dt}\right)
+\left(\frac{dz}{dy}\right)
++du\left(\frac{dy}{du}\right)
+\left(\frac{dz}{dy}\right).
+\end{aligned}
+\]
+而若现在只取 $t$ 一个变量，或只取 $u$ 一个变量，
+将产生一阶微分式：
+\[
+\begin{aligned}
+\left(\frac{dz}{dt}\right)
+&=\left(\frac{dx}{dt}\right)
+\left(\frac{dz}{dx}\right)
++\left(\frac{dy}{dt}\right)
+\left(\frac{dz}{dy}\right);\\
+\left(\frac{dz}{du}\right)
+&=\left(\frac{dx}{du}\right)
+\left(\frac{dz}{dx}\right)
++\left(\frac{dy}{du}\right)
+\left(\frac{dz}{dy}\right).
+\end{aligned}
+\]
+用同样的方式再进一步，我们把式子
+\[
+\left(\frac{dz}{dx}\right)=p\qquad\text{与}\qquad
+\left(\frac{dz}{dy}\right)=q
+\]
+先一般地微分，然后代替 $x$ 与 $y$ 也引入 $t$ 与
+$u$；由此我们将得到：
+\[
+\begin{aligned}
+\left(\frac{dp}{dt}\right)
+&=\left(\frac{dx}{dt}\right)
+\left(\frac{dp}{dx}\right)
++\left(\frac{dy}{dt}\right)
+\left(\frac{dp}{dy}\right);&
+\left(\frac{dp}{du}\right)
+&=\left(\frac{dx}{du}\right)
+\left(\frac{dp}{dx}\right)
++\left(\frac{dy}{du}\right)
+\left(\frac{dp}{dy}\right)\\
+\left(\frac{dq}{dt}\right)
+&=\left(\frac{dx}{dt}\right)
+\left(\frac{dq}{dx}\right)
++\left(\frac{dy}{dt}\right)
+\left(\frac{dq}{dy}\right);&
+\left(\frac{dq}{du}\right)
+&=\left(\frac{dx}{du}\right)
+\left(\frac{dq}{dx}\right)
++\left(\frac{dy}{du}\right)
+\left(\frac{dq}{dy}\right)
+\end{aligned}
+\]
+由此我们将能够就只有 $t$、也只有 $u$ 的可变性
+（\emph{variabilitas}）指定式子
+$\left(\dfrac{dz}{dx}\right)$ 与
+$\left(\dfrac{dz}{dy}\right)$；即因为
+\[
+\left(\frac{dz}{dt}\right)
+=p\left(\frac{dx}{dt}\right)
++q\left(\frac{dy}{dt}\right)\qquad\text{与}\qquad
+\left(\frac{dz}{du}\right)
+=p\left(\frac{dx}{du}\right)
++q\left(\frac{dy}{du}\right),
+\]
+我们将求得：
+\emph{译注：原书此处作 $\left(\dfrac{dz}{dx}\right)$
+与 $\left(\dfrac{dz}{dy}\right)$，按下文所求为就
+$t$、$u$ 而言的二阶式，疑有误；此处照录。}
+\[
+\begin{aligned}
+\left(\frac{ddz}{dt^{2}}\right)
+={}&\left(\frac{ddx}{dt^{2}}\right)
+\left(\frac{dz}{dx}\right)
++\left(\frac{ddy}{dt^{2}}\right)
+\left(\frac{dz}{dy}\right)
++\left(\frac{dx}{dt}\right)^{2}
+\left(\frac{ddz}{dx^{2}}\right)\\
+&+2\left(\frac{dx}{dt}\right)
+\left(\frac{dy}{dt}\right)
+\left(\frac{ddz}{dxdy}\right)
++\left(\frac{dy}{dt}\right)^{2}
+\left(\frac{ddz}{dy^{2}}\right)\\
+\left(\frac{ddz}{dtdu}\right)
+={}&\left(\frac{ddx}{dtdu}\right)
+\left(\frac{dz}{dx}\right)
++\left(\frac{ddy}{dtdu}\right)
+\left(\frac{dz}{dy}\right)
++\left(\frac{dx}{dt}\right)
+\left(\frac{dx}{du}\right)
+\left(\frac{ddz}{dx^{2}}\right)\\
+&+\left(\frac{dx}{dt}\right)
+\left(\frac{dy}{du}\right)
+\left(\frac{ddz}{dxdy}\right)
++\left(\frac{dy}{dt}\right)
+\left(\frac{dx}{du}\right)
+\left(\frac{ddz}{dxdy}\right)
++\left(\frac{dy}{dt}\right)
+\left(\frac{dy}{du}\right)
+\left(\frac{ddz}{dy^{2}}\right)\\
+\left(\frac{ddz}{du^{2}}\right)
+={}&\left(\frac{ddx}{du^{2}}\right)
+\left(\frac{dz}{dx}\right)
++\left(\frac{ddy}{du^{2}}\right)
+\left(\frac{dz}{dy}\right)
++\left(\frac{dx}{du}\right)^{2}
+\left(\frac{ddz}{dx^{2}}\right)\\
+&+2\left(\frac{dx}{du}\right)
+\left(\frac{dy}{du}\right)
+\left(\frac{ddz}{dxdy}\right)
++\left(\frac{dy}{du}\right)^{2}
+\left(\frac{ddz}{dy^{2}}\right).
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{230.} 所以，若在函数 $z$ 就变量 $t$ 与 $u$
+而定时的微分式之间提出某种条件，同一条件就同一
+函数 $z$ 而言便转移到另外两个变量 $x$ 与 $y$ 上，
+它们以任意方式依赖于前两者。
+
+\section*{推论 2}
+\textbf{231.} 式子
+$\left(\dfrac{dx}{dt}\right)$、
+$\left(\dfrac{dy}{dt}\right)$、
+$\left(\dfrac{dx}{du}\right)$、
+$\left(\dfrac{dy}{du}\right)$ 等等固然用 $t$ 与 $u$
+表出，依据 $x$、$y$ 与 $t$、$u$ 之间所假定的关系；
+但由此，同一批式子又可以化归回变量 $x$ 与 $y$。
+
+\section*{附注}
+\textbf{232.} 正如这里量 $t$ 与 $u$ 的可变性用由
+变量 $x$ 与 $y$ 产生的微分式表出，反过来，若提出
+变量 $t$ 与 $u$，另外两个 $x$ 与 $y$ 由它们以某种
+方式确定，只把变量互换，便将得到下列化归
+（\emph{reductiones}）。即首先对于一阶式子
+\[
+\begin{aligned}
+\left(\frac{dz}{da}\right)
+&=\left(\frac{dt}{dx}\right)
+\left(\frac{dz}{dt}\right)
++\left(\frac{du}{dx}\right)
+\left(\frac{dz}{du}\right);\\
+\left(\frac{dz}{dy}\right)
+&=\left(\frac{dt}{dy}\right)
+\left(\frac{dz}{dt}\right)
++\left(\frac{du}{dy}\right)
+\left(\frac{dz}{du}\right)
+\end{aligned}
+\]
+\emph{译注：原书前式左端分母作 $da$，按上下文应作
+$dx$；此处照录。}
+而对于二阶微分式：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+={}&\left(\frac{ddt}{dx^{2}}\right)
+\left(\frac{dz}{dt}\right)
++\left(\frac{ddu}{dx^{2}}\right)
+\left(\frac{dz}{du}\right)
++\left(\frac{dt}{dx}\right)^{2}
+\left(\frac{ddz}{dt^{2}}\right)\\
+&+2\left(\frac{dt}{dx}\right)
+\left(\frac{du}{dx}\right)
+\left(\frac{ddz}{dtdu}\right)
++\left(\frac{du}{dx}\right)^{2}
+\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dxdy}\right)
+={}&\left(\frac{ddt}{dxdy}\right)
+\left(\frac{dz}{dt}\right)
++\left(\frac{ddu}{dxdy}\right)
+\left(\frac{dz}{du}\right)
++\left(\frac{dt}{dx}\right)
+\left(\frac{dt}{dy}\right)
+\left(\frac{ddz}{dt^{2}}\right)\\
+&+\left(\frac{dt}{dx}\right)
+\left(\frac{du}{dy}\right)
+\left(\frac{ddz}{dtdu}\right)
++\left(\frac{du}{dx}\right)
+\left(\frac{dt}{dy}\right)
+\left(\frac{ddz}{dtdu}\right)
++\left(\frac{du}{dx}\right)
+\left(\frac{du}{dy}\right)
+\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dy^{2}}\right)
+={}&\left(\frac{ddt}{dy^{2}}\right)
+\left(\frac{dz}{dt}\right)
++\left(\frac{ddu}{dy^{2}}\right)
+\left(\frac{dz}{du}\right)
++\left(\frac{dt}{dy}\right)^{2}
+\left(\frac{ddz}{dt^{2}}\right)\\
+&+2\left(\frac{dt}{dy}\right)
+\left(\frac{du}{dy}\right)
+\left(\frac{ddz}{dtdu}\right)
++\left(\frac{du}{dy}\right)^{2}
+\left(\frac{ddz}{du^{2}}\right)
+\end{aligned}
+\]
+这里字母 $t$ 与 $u$ 由另外两个 $x$ 与 $y$ 确定的
+方式应当加以考虑。也就是说，因为在所规定的条件中
+我们惯常使用两个变量 $x$ 与 $y$，代替它们引入任意
+另外两个 $t$ 与 $u$，我们将能够代替那些微分式，
+使用这些就变量 $t$ 与 $u$ 而言的新形式，其中随后
+变量 $x$、$y$ 与 $t$、$u$ 之间的关系应这样确立，
+使问题变得更容易求解。所以让我们就这类关系的
+各种情形展开例子。
+
+\section*{例 1}
+\textbf{233.} 若在变量 $x$、$y$ 与 $t$、$u$ 之间
+确立这样的关系，使
+\[
+t=\alpha x+\beta y\qquad\text{与}\qquad
+u=\gamma x+\delta y,
+\]
+试展示微分式的化归。
+
+因为
+\[
+\left(\frac{dt}{dx}\right)=\alpha;\qquad
+\left(\frac{dt}{dy}\right)=\beta;\qquad
+\left(\frac{du}{dx}\right)=\gamma;\qquad
+\left(\frac{du}{dy}\right)=\delta;
+\]
+由此二阶的式子消失；我们将有一阶式子：
+\[
+\left(\frac{dz}{dx}\right)
+=\alpha\left(\frac{dz}{dt}\right)
++\gamma\left(\frac{dz}{du}\right);\qquad
+\left(\frac{dz}{dy}\right)
+=\beta\left(\frac{dz}{dt}\right)
++\delta\left(\frac{dz}{du}\right)
+\]
+而二阶式子：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=\alpha\alpha\left(\frac{ddz}{dt^{2}}\right)
++2\alpha\gamma\left(\frac{ddz}{dtdu}\right)
++\gamma\gamma\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dxdy}\right)
+&=\alpha\beta\left(\frac{ddz}{dt^{2}}\right)
++(\alpha\delta+\beta\gamma)
+\left(\frac{ddz}{dtdu}\right)
++\gamma\delta\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=\beta\beta\left(\frac{ddz}{dt^{2}}\right)
++2\beta\delta\left(\frac{ddz}{dtdu}\right)
++\delta\delta\left(\frac{ddz}{du^{2}}\right).
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{234.} 若取 $t=x$ 且 $u=x+y$，将有
+$\alpha=1$、$\beta=0$、$\gamma=1$ 且 $\delta=1$，
+将有
+\[
+\left(\frac{dz}{dx}\right)
+=\left(\frac{dz}{dt}\right)
++\left(\frac{dz}{du}\right),\qquad
+\left(\frac{dz}{dy}\right)
+=\left(\frac{dz}{du}\right),
+\]
+以及
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=\left(\frac{ddz}{dt^{2}}\right)
++2\left(\frac{ddz}{dtdu}\right)
++\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dxdy}\right)
+&=\left(\frac{ddz}{dtdu}\right)
++\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=\left(\frac{ddz}{du^{2}}\right).
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{235.} 所以这里虽然 $t=x$，却没有
+$\left(\dfrac{dz}{dt}\right)
+=\left(\dfrac{dz}{dx}\right)$，其原因在于：在式子
+$\left(\dfrac{dz}{dx}\right)$ 中，量
+$y$ 取作常量，而在
+$\left(\dfrac{dz}{dt}\right)$ 中，量 $u=x+y$［取作常量］；
+这一点一般地值得注意，以免我们由等式 $t=x$ 推断式子
+$\left(\dfrac{dz}{dx}\right)$ 与
+$\left(\dfrac{dz}{dt}\right)$ 相等。
+
+\section*{例 2}
+\textbf{236.} 若在变量 $t,u$ 与 $x,y$ 之间确立这样的
+关系，使 $t=\alpha x^{m}$ 且 $u=\beta y^{n}$，试展示
+［微分式的］化归。
+
+这里于是将有
+\[
+\begin{aligned}
+&\left(\frac{dt}{dx}\right)=m\alpha x^{m-1};\quad
+\left(\frac{dt}{dy}\right)=0;\quad
+\left(\frac{ddt}{dx^{2}}\right)=m(m-1)\alpha x^{m-2};\quad
+\left(\frac{du}{dx}\right)=0;\\
+&\left(\frac{du}{dy}\right)=n\beta y^{n-1};\quad
+\left(\frac{ddz}{dy^{2}}\right)=n(n-1)\beta y^{n-2};
+\end{aligned}
+\]
+\emph{译注：原书末式左端作 $\left(\dfrac{ddz}{dy^{2}}\right)$，
+按上下文应作 $\left(\dfrac{ddu}{dy^{2}}\right)$；此处照录。}
+由此我们得到一阶的式子：
+\[
+\left(\frac{dz}{dx}\right)
+=m\alpha x^{m-1}\left(\frac{dz}{dt}\right);\qquad
+\left(\frac{dz}{dy}\right)
+=n\beta y^{n-1}\left(\frac{dz}{du}\right);
+\]
+而二阶的式子：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=m(m-1)\alpha x^{m-2}\left(\frac{dz}{dt}\right)
++mm\alpha\alpha x^{2m-2}\left(\frac{ddz}{dt^{2}}\right)\\
+\left(\frac{ddz}{dxdy}\right)
+&=mn\alpha\beta x^{m-1}y^{n-1}
+\left(\frac{ddz}{dtdu}\right)\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=n(n-1)\beta y^{n-2}\left(\frac{dz}{du}\right)
++nn\beta\beta y^{2n-2}\left(\frac{ddz}{du^{2}}\right)
+\end{aligned}
+\]
+在这些式子中，现在必须以 $x$ 与 $y$ 用 $t$ 与 $u$ 表出的
+值代替 $x$ 与 $y$。
+
+\section*{例 3}
+\textbf{237.} 若在变量 $t,u$ 与 $x,y$ 之间确立这样的
+关系，使 $x=t$ 且 $\dfrac{x}{y}=u$，试展示微分式的化归。
+
+因为 $t=x$ 且 $u=\dfrac{x}{y}$，将有
+\[
+\left(\frac{dt}{dx}\right)=1;\qquad
+\left(\frac{dt}{dy}\right)=0;
+\]
+由此，含有 $ddt$ 的式子都消失。此外
+\[
+\begin{aligned}
+&\left(\frac{du}{dx}\right)=\frac{1}{y}=\frac{u}{t};\qquad
+\left(\frac{du}{dy}\right)=\frac{-x}{yy}=\frac{-uu}{t};\qquad
+\left(\frac{ddu}{dx^{2}}\right)=0;\\
+&\left(\frac{ddu}{dxdy}\right)=\frac{-1}{yy}=\frac{-uu}{tt};\qquad
+\left(\frac{ddu}{dy^{2}}\right)=\frac{2x}{y^{3}}=\frac{2u^{3}}{tt};
+\end{aligned}
+\]
+由此对于一阶的式子我们将有：
+\[
+\left(\frac{dz}{dx}\right)
+=\left(\frac{dz}{dt}\right)+\frac{u}{t}\left(\frac{dz}{du}\right);
+\qquad
+\left(\frac{dz}{dy}\right)=\frac{-uu}{t}\left(\frac{dz}{du}\right)
+\]
+而对于二阶的式子：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=\left(\frac{ddz}{dt^{2}}\right)
++\frac{2u}{t}\left(\frac{ddz}{dtdu}\right)
++\frac{uu}{tt}\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dxdy}\right)
+&=\frac{-uu}{tt}\left(\frac{dz}{du}\right)
+-\frac{uu}{t}\left(\frac{ddz}{dtdu}\right)
+-\frac{u^{3}}{tt}\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=\frac{2u^{3}}{tt}\left(\frac{dz}{du}\right)
++\frac{u^{4}}{tt}\left(\frac{ddz}{du^{2}}\right).
+\end{aligned}
+\]
+
+\section*{例 4}
+\textbf{238.} 若在变量 $t,u$ 与 $x,y$ 之间确立这样的
+关系，使 $t=e^{x}$ 且 $u=e^{x}y$，即 $x=lt$ 且
+$y=\dfrac{u}{t}$，试展示微分式的化归。
+
+这里于是有
+\[
+\left(\frac{dt}{dx}\right)=e^{x}=t;\quad
+\left(\frac{dt}{dy}\right)=0;\quad
+\left(\frac{ddt}{dx^{2}}\right)=e^{x}=t;\quad
+\left(\frac{ddt}{dxdy}\right)=0.
+\]
+其次
+\[
+\left(\frac{du}{dx}\right)=e^{x}y=u;\qquad
+\left(\frac{du}{dy}\right)=e^{x}=t;
+\]
+再则
+\[
+\left(\frac{ddu}{dx^{2}}\right)=e^{x}y=u;\qquad
+\left(\frac{ddu}{dxdy}\right)=e^{x}=t;\qquad
+\left(\frac{ddu}{dy^{2}}\right)=0.
+\]
+因此对于一阶的式子我们将有：
+\[
+\left(\frac{dz}{dx}\right)
+=t\left(\frac{dz}{dt}\right)+u\left(\frac{dz}{du}\right);\qquad
+\left(\frac{dz}{dy}\right)=t\left(\frac{dz}{du}\right).
+\]
+而对于二阶的式子：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=t\left(\frac{dz}{dt}\right)+u\left(\frac{dz}{du}\right)
++tt\left(\frac{ddz}{dt^{2}}\right)
++2tu\left(\frac{ddz}{dtdu}\right)
++uu\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dxdy}\right)
+&=t\left(\frac{dz}{du}\right)
++tt\left(\frac{ddz}{dtdu}\right)
++tu\left(\frac{ddz}{du^{2}}\right)\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=tt\left(\frac{ddz}{du^{2}}\right).
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{239.} 在 §231 给出的一般式子中，我们假定变量
+$t$ 与 $u$ 用 $x$ 与 $y$ 表出的值为已知，并且在全部展开
+完成之后，才以变量 $t$ 与 $u$ 恢复到 $x$ 与 $y$ 的位置。
+因此看来似乎更方便的是，一开始就把变量 $x$ 与 $y$ 用
+$t$ 与 $u$ 表出的值拿在手里，然而由此，
+$\left(\dfrac{dt}{dx}\right)$、$\left(\dfrac{dt}{dy}\right)$
+等等式子的值将被表出得过于复杂，以致不能把它们引入
+计算。也就是说，若 $x$ 与 $y$ 由 $t$ 与 $u$ 给出，由此
+得到
+\[
+\left(\frac{dt}{dx}\right)
+=\frac{\left(\dfrac{dy}{du}\right)}
+{\left(\dfrac{dx}{dt}\right)\left(\dfrac{dy}{du}\right)
+-\left(\dfrac{dx}{du}\right)\left(\dfrac{dy}{dt}\right)}
+\]
+而二阶的式子将变得远为纷繁。因此，在任何看来应当使用
+这种化归的情形，合适的变量变换（\emph{immutatio}）
+都宜于靠试探（\emph{coniectura}）、而非靠确定的道理来
+选取。不过，还有另一种化归，它常常带来显著的用处，
+即改变所求函数 $z$ 本身的形式，例如置 $z=Vv$，其中
+$V$ 表示 $x$ 与 $y$ 的一个已知函数，这样现在 $v$ 就成为
+所求的函数；而且这个新的所求量 $v$ 还可以以另一种方式
+与已知量纠缠在一起。
+
+\section*{问题 40}
+\textbf{240.} 给定二元变量 $x$ 与 $y$ 的函数 $z$，并置
+$z=Pv$，其中 $P$ 是 $x$ 与 $y$ 的某个已知函数，试把
+$z$ 的微分式用新函数 $v$ 的微分式表出。
+
+\emph{解。} 因为 $z=Pv$，由已传授的微分规则，我们
+首先将有一阶微分式：
+\[
+\left(\frac{dz}{dx}\right)
+=\left(\frac{dP}{dx}\right)v+P\left(\frac{dv}{dx}\right)
+\qquad\text{与}\qquad
+\left(\frac{dz}{dy}\right)
+=\left(\frac{dP}{dy}\right)v+P\left(\frac{dv}{dy}\right).
+\]
+而由此接着，二阶微分式将这样表出：
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=\left(\frac{ddP}{dx^{2}}\right)v
++2\left(\frac{dP}{dx}\right)\left(\frac{dv}{dx}\right)
++P\left(\frac{ddv}{dx^{2}}\right)\\
+\left(\frac{ddz}{dxdy}\right)
+&=\left(\frac{ddP}{dxdy}\right)v
++\left(\frac{dP}{dx}\right)\left(\frac{dv}{dy}\right)
++\left(\frac{dP}{dy}\right)\left(\frac{dv}{dx}\right)
++P\left(\frac{ddv}{dxdy}\right)\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=\left(\frac{ddP}{dy^{2}}\right)v
++2\left(\frac{dP}{dy}\right)\left(\frac{dv}{dy}\right)
++P\left(\frac{ddv}{dy^{2}}\right)
+\end{aligned}
+\]
+其中因为 $P$ 是 $x$ 与 $y$ 的已知函数，它的微分式也
+同时是已知的。
+
+\section*{推论 1}
+\textbf{241.} 若 $P$ 只是 $x$ 的函数，例如 $X$，那么置
+$z=Xv$ 将有
+\[
+\left(\frac{dz}{dx}\right)
+=\frac{dX}{dx}v+X\left(\frac{dv}{dx}\right)
+\qquad\text{与}\qquad
+\left(\frac{dz}{dy}\right)=X\left(\frac{dv}{dy}\right)
+\]
+再则
+\[
+\begin{aligned}
+\left(\frac{ddz}{dx^{2}}\right)
+&=\frac{ddX}{dx^{2}}v
++2\frac{dX}{dx}\left(\frac{dv}{dx}\right)
++X\left(\frac{ddv}{dx^{2}}\right)\\
+\left(\frac{ddz}{dxdy}\right)
+&=\frac{dX}{dx}\left(\frac{dv}{dy}\right)
++X\left(\frac{ddv}{dxdy}\right)\\
+\left(\frac{ddz}{dy^{2}}\right)
+&=X\left(\frac{ddv}{dy^{2}}\right).
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{242.} 这一变换（\emph{transformatio}）保留
+同样的变量 $x$ 与 $y$，只是以另一个函数 $v$ 代替函数
+$z$ 引入；而在前面，函数 $z$ 本身保持不变，两个变量
+$x$ 与 $y$ 却被化归为另外两个 $t$ 与 $u$。由此，这两种
+变换在种类上是不同的。
+
+\section*{附注 1}
+\textbf{243.} 若我们以加法置 $z=P+v$，其中 $P$ 是
+$x$ 与 $y$ 的某个已知函数，情形本会更简单；但这时变换
+变得如此明显，以致不需要探究：显然有
+\[
+\begin{aligned}
+&\left(\frac{dz}{dx}\right)
+=\left(\frac{dP}{dx}\right)+\left(\frac{dv}{dx}\right);\qquad
+\left(\frac{dz}{dy}\right)
+=\left(\frac{dP}{dy}\right)+\left(\frac{dv}{dy}\right)\\
+&\left(\frac{ddz}{dx^{2}}\right)
+=\left(\frac{ddP}{dx^{2}}\right)+\left(\frac{ddv}{dx^{2}}\right)\\
+&\left(\frac{ddz}{dxdy}\right)
+=\left(\frac{ddP}{dxdy}\right)+\left(\frac{ddv}{dxdy}\right)\\
+&\left(\frac{ddz}{dy^{2}}\right)
+=\left(\frac{ddP}{dy^{2}}\right)+\left(\frac{ddv}{dy^{2}}\right).
+\end{aligned}
+\]
+而更复合的形式也不必展开，例如置
+$z=\surd(PP+vv)$，因为这样的形式几乎永远不会有用处。
+
+\section*{附注 2}
+\textbf{244.} 预先摆明这些原理与变换之后，让我们着手
+这件事，并揭示种种方法：由二阶微分式与一阶微分式
+之间、以及与主量（\emph{quantitates principales}）本身
+之间的既定关系，探究这些量本身的关系。这里也就是说，
+除了量 $x$、$y$ 与 $z$ 本身、以及它们的一阶微分式
+$\left(\dfrac{dz}{dx}\right)$ 与
+$\left(\dfrac{dz}{dy}\right)$ 之外，还有三个二阶微分式
+$\left(\dfrac{ddz}{dx^{2}}\right)$、
+$\left(\dfrac{ddz}{dxdy}\right)$ 与
+$\left(\dfrac{ddz}{dy^{2}}\right)$ 需要考虑；它们之中或
+一个、或两个、或全部三个可以进入所提出的关系，其中
+一阶式子进入关系与否，还构成极大的区别。然而，不但
+把一切组合都逐一追究——如我们在前一节所做的那样——
+会太冗长，而且合适方法的缺乏也妨碍我们遍历属于此处的
+每一类问题。因此，我们将这样安排要论述的各章：以求解
+方法所容许者为限，而在无能为力之处，则完全略过。
+
+% 本文件止于 §244（原书 p.197 末）；下一章始于 p.198。

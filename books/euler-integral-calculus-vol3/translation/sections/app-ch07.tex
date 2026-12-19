@@ -1,0 +1,713 @@
+% 欧拉《积分学原理》卷三 附录（Appendix de calculo variationum）第七章
+% De variatione formularum integralium, tres variabiles
+% involventium, quarum una ut functio binarum reliquarum spectatur
+% 《论包含三个变量的积分式的变分：其中一个变量被看作
+%   其余两个变量的函数》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.581--596，§159--§174，问题 19--21。
+% 本章止于 p.596；其后为补遗（Supplementum）标题页
+% （无页码，底本 PDF 第 624 页），不在本文件内。
+% 本文件全译全章，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：二重积分写作两个积分号相连
+% $\int\!\!\int Vdxdy$；偏微分之比写作括号式
+% $(dz/dx)$、$(dd\omega/dx^{2})$、$(d^{3}\omega/dx^{3})$；
+% 平方写作 $pp$、$p'p'$、$xx$、$yy$、$zz$、$cc$；
+% $\surd$ 为根号，$\delta$ 为变分号，$\omega=\delta z$。
+% 原书疑似误印处照录并加译注（见 §159、§162、§164、
+% §169 的解、§170）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论包含三个变量的积分式的变分：其中一个变量被看作其余两个变量的函数}
+% De variatione formularum integralium, tres variabiles
+% involventium, quarum una ut functio binarum reliquarum spectatur
+
+\noindent\emph{译者按：本章原书 p.581--596，§159--§174，
+共问题 19--21，本文件逐句全译。$z$ 被看作 $x$、$y$ 的函数，
+所论积分式为二重积分式 $\int\!\!\int Vdxdy$；$x$、$y$ 不受
+变分（\emph{variatio}），只给 $z$ 以变分 $\delta z=\omega$。
+问题 19 说明二重积分的性质，问题 20 求其变分，问题 21
+用分部积分把变分的各阶微分逐项化去，使二重积分号后
+只剩 $\omega$ 本身，从而得到极大极小问题中曲面须满足的
+方程；§174 以同体积中面积最小的曲面为例收尾。原书
+§163、§173 边注所引图 7（\emph{Fig.~7}）不在本章页内，
+本文件以译者示意图代其意。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.92]
+  % 译者示意图：底面矩形 APYX、元素 dxdy、曲面 z(x,y) 与变分 omega，
+  % 以及问题 21 化归后二重积分号后只剩 omega 的结论（§169--§173）。
+  \fill[lightblue] (0,0) -- (4.6,0) -- (5.6,1.5) -- (1.0,1.5) -- cycle;
+  \draw[very thick,deepblue] (0,0) -- (4.6,0) -- (5.6,1.5) -- (1.0,1.5) -- cycle;
+  \node[below left] at (0,0) {$A$};
+  \node[below] at (4.6,0) {$X$};
+  \node[above right] at (5.6,1.5) {$Y$};
+  \node[above left] at (1.0,1.5) {$P$};
+  \node[deepblue] at (2.8,0.55) {底面矩形 $APYX=xy$};
+  \fill[lightorange] (2.0,0.55) rectangle (2.75,1.05);
+  \draw[thick,softorange] (2.0,0.55) rectangle (2.75,1.05);
+  \node[font=\small] at (2.38,0.30) {$dxdy$};
+  \draw[very thick,softgreen] (0.4,2.6) .. controls (2.0,3.6) and (3.8,3.4) .. (5.4,2.9);
+  \draw[dashed,softgreen] (2.38,0.8) -- (2.38,3.25);
+  \node[softgreen] at (5.9,3.1) {曲面 $z(x,y)$};
+  \node[font=\small] at (2.75,2.0) {$YZ=z$};
+  \draw[->,very thick,softred] (3.9,3.35) -- (3.9,4.15);
+  \node[softred] at (4.35,3.85) {变分 $\delta z=\omega$};
+  \node[rounded corners,draw=softpurple,fill=lightpurple,thick,
+        align=center,inner sep=5pt,font=\small] at (2.8,-1.15)
+    {问题 19：$\int\!\!\int Vdxdy$ 须作二重积分（§159）\\
+     问题 20：$\delta\int\!\!\int Vdxdy
+       =\int\!\!\int\delta Vdxdy$（§165）\\
+     问题 21：分部积分化去 $\omega$ 的各阶微分（§169）\\
+     极值方程：$N-\left(\dfrac{dP}{dx}\right)
+       -\left(\dfrac{dP'}{dy}\right)+\cdots=0$（§173）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 19}
+\textbf{159.} 展开属于此处的积分式（\emph{formulae
+integrales}）的性质，并说明应当如何探究它们的变分。
+
+\emph{解。} 既然有三个变量 $x$、$y$ 与 $z$，其中一个
+$z$ 须被看作其余两个 $x$ 与 $y$ 的函数
+（\emph{functio}），即使在探究变分本身时，这个函数的
+构成方式也必须被当作未知的；在这类计算中出现的
+积分式，与只就两个变量提出的那些大不相同。因为，
+正如这样一个积分形式 $\int Vdx$，其中 $V$ 被认为
+包含两个变量 $x$ 与 $y$，而 $y$ 被设想为依赖于 $x$，
+可以被看作沿 $x$ 的一切值收集起来的全部元素值
+$Vdx$ 之和；同样，当有三个变量 $x$、$y$ 与 $z$，
+而其中 $z$ 被设想为同时依赖于 $x$ 与 $y$ 两者时，
+属于此处的积分包含与 $x$ 的一切值、也与 $y$ 的
+一切值相对应的全部元素的收集，因此要求二重积分
+（\emph{duplex integratio}）：一个沿 $x$ 的一切值
+收集元素，另一个则收集 $y$ 的元素。由此，这类积分
+必须包含在这样一种形式 $\int\!\!\int Vdxdy$ 之中，
+借此表示二重积分；它的展开通常这样进行：先把
+另一个变量 $y$ 看作常数，求式子 $\int Vdx$ 沿积分的
+界限（\emph{termini integrationis}）延伸的值；在这里，
+既然 $x$ 已经取得一个值，或是给定的，或是依赖于
+$y$ 的，这个积分 $\int Vdx$ 将变成只含 $y$ 的函数，
+把它乘以 $dy$ 之后，还剩下求积分 $\int dy\int Vdx$，
+因此这样处理的形式 $\int dy\int V\delta x$ 应当被认为
+与那个 $\int\!\!\int Vdxdy$ 等值。
+\emph{译注：原书此处作 $\int dy\int V\delta x$，其中
+$\delta x$ 按上下文应为 $dx$，疑误印；照录。}
+而若以相反的次序，先取量 $x$ 为常数，把积分
+$\int Vdy$ 沿所规定的界限延伸，它随后便能被看作
+$x$ 的函数，并求出所求的积分 $\int dx\int Vdy$。
+而用哪一种方式来取二重积分式 $\int\!\!\int Vdxdy$ 的值，
+是完全一样的。
+
+既然因此在这类问题中，除了这类
+$\int\!\!\int Vdxdy$ 之外，不可能出现别的积分式，
+全部事情便归结为：我们要表明，应当如何求出这样
+一种形式的变分。而因为我们取量 $x$ 与 $y$ 不受
+变分（\emph{variationis expertes}），由开头所证明的
+便容易得出将有
+\[
+\delta\int\!\!\int Vdxdy=\int\!\!\int\delta Vdxdy,
+\]
+其中 $\delta V$ 表示 $V$ 的变分；在这里同样需要
+二重积分，完全如我们刚才所指出的。
+
+\section*{推论 1}
+\textbf{160.} 若我们置积分 $\int\!\!\int Vdxdy=W$，
+既然 $\int dx\int Vdy=W$，只对 $x$ 微分将有
+$\int Vdy=\left(\dfrac{dW}{dx}\right)$，由此再对 $y$
+微分，$V=\left(\dfrac{ddW}{dxdy}\right)$，由此可见
+积分 $W$ 是这样构成的，使
+$V=\left(\dfrac{ddW}{dxdy}\right)$。
+
+\section*{推论 2}
+\textbf{161.} 既然须作二重积分，两个任意量都被
+引入；一个积分代替常数引入 $x$ 的任一函数，设为
+$X$，另一个则引入 $y$ 的任一函数，设为 $Y$，以致
+完全积分（\emph{integrale completum}）是
+\[
+\int\!\!\int Vdxdy=W+X+Y.
+\]
+
+\section*{推论 3}
+\textbf{162.} 这也可以由展开本身得到证实；因为
+首先有
+\[
+\int Vdy=\left(\frac{dW}{dx}\right)
++\left(\frac{dX}{dx}\right)\quad\text{因}\quad
+\left(\frac{dY}{dy}\right)=0.
+\]
+\emph{译注：原书此处作 $\left(\dfrac{dY}{dy}\right)=0$；
+按推导，$W+X+Y$ 对 $x$ 微分时消失的是
+$\left(\dfrac{dY}{dx}\right)$，疑误印；照录。}
+然后又有 $V=\left(\dfrac{ddW}{dxdy}\right)$，因为
+既不是 $X$、也不是 $\dfrac{dX}{dx}$ 依赖于 $y$。
+因此，若 $\left(\dfrac{ddW}{dxdy}\right)=V$，完全
+积分将是
+\[
+\int\!\!\int Vdxdy=W+X+Y.
+\]
+
+\section*{附注 1}
+\textbf{163.} 然而，完全有必要把这类二重积分式
+$\int\!\!\int Vdxdy$ 的性质提交更准确的考察，这
+最方便地可以借曲面理论（\emph{Theoria
+superficierum}）做到。因此，如迄今所做的，设
+$x$ 与 $y$ 是在底面（\emph{basis}）上取的两个正交
+坐标（\emph{coordinatae orthogonales}）$AX=x$、
+$XY=y$（图 7），在 $Y$ 处垂直地立着第三个纵坐标
+（\emph{ordinata}）$YZ=z$，一直延伸到曲面。若现在
+那两个坐标 $x$ 与 $y$ 以它们的微分增大，
+$XX'=dx$ 与 $YY'=dy$，由此在底面上产生元素平行
+四边形（\emph{parallelogrammum elementare}）
+$YxyY'=dxdy$，积分式的元素与它相对应。这样，
+若所问的是曲面所包围的立体（\emph{soliditas}），
+它的元素将是 $=zdxdy$，因此整个立体
+$=\int\!\!\int zdxdy$；若所求的是曲面本身，置
+$dz=pdx+p'dy$，它悬在这个矩形 $dxdy$ 上方的元素
+将是 $=dxdy\surd(1+pp+p'p')$，因此曲面本身
+$=\int\!\!\int dxdy\surd(1+pp+p'p')$，由此便一般地
+理解了二重积分式 $\int\!\!\int Vdxdy$ 的构成方式。
+而若现在求这样一个式子的值，它对应于底面上一个
+给定的区域，例如 $ADYX$，便先取 $x$ 为常数，求
+单积分（\emph{integrale simplex}）$\int Vdy$，然后
+给 $y$ 指定量 $XY$，一直延伸到曲线 $DY$，它按这条
+曲线的性质将等于 $x$ 的某个确定的函数。这样，
+$dx\int Vdy$ 便表示所提出的式子中与矩形
+$XYxX'=ydx$ 相对应的元素，它的积分再取一次，
+$\int dx\int Vdy$，并且只由变量 $x$ 构成，最终将
+给出对应于整个区域 $ADYX$ 的值，只要两个积分都
+通过加上常数而被正确地确定。
+
+\section*{附注 2}
+\textbf{164.} 若二重积分式的展开须适应底面上给定
+的图形，例如 $ADYX$，它就应当是这样；但若我们
+愿意不定地（\emph{indefinite}）完成两个积分，
+即先取 $x$ 为常数，求积分 $\int Vdy$，它应当被理解
+为与元素矩形 $XYyX'=ydx$ 相对应，只要把它乘以
+$dx$，然后在积分式子 $\int dx\int Vdy$ 时，我们以
+同样的方式设想量 $y=XY$，只取 $x$ 为变量，那么
+所得的值将对应于不定矩形 $APYX=xy$，只要通过
+两个积分进来的常数被适当地确定。
+\emph{译注：原书 §163 作矩形 $XYxX'$、本条作
+$XYyX'$，同一矩形第四个顶点的字母前后不一；
+照录。}
+而若这个区域的其余界限、除直线 $XY$ 与 $PY$ 外，
+被看作不定的，积分 $\int\!\!\int Vdxdy$ 将接纳两个
+不定的函数 $X+Y$，前者是 $x$ 的，后者是 $y$ 的。
+因此，若我们愿意把这些随后用于极大与极小的计算，
+因为极大或极小的性质应当属于某个给定的区域
+$ADYX$，同时也必须适用于任一不定区域，例如
+$APYX$，便应当以这里所说明的方式不定地施行那个
+二重积分。
+
+
+\section*{问题 20}
+\textbf{165.} 若 $V$ 是由三个变量 $x$、$y$、$z$ 及其
+微分以任意方式组成的式子，当给量 $z$——它被看作
+$x$ 与 $y$ 两者的函数——以任意的变分时，求二重
+积分式 $\int\!\!\int Vdxdy$ 的变分。
+
+\emph{解。} 为消除微分的形式，我们置
+\[
+\begin{aligned}
+p&=\left(\frac{dz}{dx}\right);\qquad
+p'=\left(\frac{dz}{dy}\right)\\
+q&=\left(\frac{dp}{dx}\right);\qquad
+q'=\left(\frac{dp}{dy}\right)
+ =\left(\frac{dp'}{dx}\right);\qquad
+q''=\left(\frac{dp'}{dy}\right)\\
+r&=\left(\frac{dq}{dx}\right);\qquad
+r'=\left(\frac{dq}{dy}\right)
+ =\left(\frac{dq'}{dx}\right);\qquad
+r''=\left(\frac{dq'}{dy}\right)
+ =\left(\frac{dq''}{dx}\right);\qquad
+r'''=\left(\frac{dq''}{dy}\right)\\
+&\text{等等。}
+\end{aligned}
+\]
+使 $V$ 成为有限量 $x$、$y$、$z$、$p$、$p'$、$q$、
+$q'$、$q''$、$r$、$r'$、$r''$、$r'''$ 等等的函数。
+然后置它的微分：
+\[
+\begin{aligned}
+dV={}&Ldx+Mdy+Ndz+Pdp+Qdq+Rdr\\
+&+P'dp'+Q'dq'+R'dr'\\
+&+Q''dq''+R''dr''\\
+&+R'''dr'''\\
+&\text{等等，}
+\end{aligned}
+\]
+由此，既然它的变分 $\delta V$ 同时也由此得知，
+由前一个问题便得出所求的变分
+\[
+\begin{aligned}
+\delta\int\!\!\int Vdxdy
+=\int\!\!\int dxdy\bigl(&N\delta z+P\delta p
+ +Q\delta q+R\delta r\\
+&+P'\delta p'+Q'\delta q'+R'\delta r'\\
+&+Q''\delta q''+R''\delta r''\\
+&+R'''\delta r'''\\
+&\text{等等}\bigr).
+\end{aligned}
+\]
+而若现在如 §154 所做的，我们置变分 $\delta z=\omega$，
+它可以被看作两个变量 $x$ 与 $y$ 的任一函数；从同一
+处我们断定这个变分将是：
+\[
+\begin{aligned}
+\delta\int\!\!\int Vdxdy
+=\int\!\!\int dxdy\bigl(&N\omega
+ +P\left(\frac{d\omega}{dx}\right)
+ +Q\left(\frac{dd\omega}{dx^{2}}\right)
+ +R\left(\frac{d^{3}\omega}{dx^{3}}\right)\\
+&+P'\left(\frac{d\omega}{dy}\right)
+ +Q'\left(\frac{dd\omega}{dxdy}\right)
+ +R'\left(\frac{d^{3}\omega}{dx^{2}dy}\right)\\
+&+Q''\left(\frac{dd\omega}{dy^{2}}\right)
+ +R''\left(\frac{d^{3}\omega}{dxdy^{2}}\right)\\
+&+R'''\left(\frac{d^{3}\omega}{dy^{3}}\right)\\
+&\text{等等}\bigr).
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{166.} 因此，若两个函数 $z$ 与 $\delta z=\omega$
+的性质、即它们由两个变量 $x$ 与 $y$ 组成的构成方式
+是给定的，那么按前面所说明的规则，二重积分式
+$\int\!\!\int Vdxdy$ 的变分便能被指定；无论量 $V$
+由变量 $x$、$y$、$z$ 及其微分以何种方式组成。
+
+\section*{推论 2}
+\textbf{167.} 全部事情当然归结为展开所求得的二重
+积分式；它既然由许多部分组成，每一部分都应当按
+前面所说明的、通过二重积分来处理。
+
+\section*{附注}
+\textbf{168.} 然而，当函数 $z$ 的构成方式并不确定、
+而必须最终由变分的条件得出，以致变分 $\delta z=\omega$
+本身完全不受任何确定，如式子 $\int\!\!\int Vdxdy$
+应当取得极大值或极小值时那样；那么就完全有必要
+把所求得的变分 $\delta\int\!\!\int Vdxdy$ 的每一项
+这样化归（\emph{reducantur}），使在二重积分号之后
+到处出现的不是变分 $\delta z=\omega$ 的微分值，而是
+这个变分本身；这类化归，我们上面在只包含两个
+变量的式子中已经用过。而这种化归，因为对于二重
+积分式还不那么惯常，要求更准确的说明。为此我
+指出，通过这类化归，我们到达单积分式，其中
+$x$ 与 $y$ 两量中只有一个被当作变量，另一个被看作
+常数；为表示这一点，以免记号超出必要地增多，
+这样一种形式 $\int Tdx$ 将表示微分式 $Tdx$ 的积分，
+当量 $y$ 被当作常数时；以类似的方式应当理解：
+在这种形式 $\int Tdy$ 中，只有量 $y$ 被考虑为变量，
+这之所以更加清楚，是因为若省去这个条件，这些
+式子将完全没有任何意义。因此，以后便不需要再
+声明：若 $T$ 包含 $x$ 与 $y$ 两个变量，在单积分式
+$\int Tdx$ 或 $\int Tdy$ 中，它们中哪一个被取作常数、
+哪一个被取作变量，因为只有其微分被写出的那一个，
+才应当被当作变量。而在二重式子 $\int\!\!\int Vdxdy$ 中，
+则必须始终坚持：一个积分限于只含 $x$ 的可变性，
+另一个则限于只含 $y$ 的可变性，并且先施行哪一个
+积分，是完全一样的。
+
+\section*{问题 21}
+\textbf{169.} 把在前一个问题中求得的二重积分式
+$\int\!\!\int Vdxdy$ 的变分这样变换，使在二重积分号
+之后到处出现变分本身 $\delta z=\omega$，而把它的
+微分驱除在外。
+
+\emph{解。} 为使这种变换更广泛地显明，设 $T$ 与 $v$
+是两个变量 $x$ 与 $y$ 的任一函数，并考虑这个二重
+式子 $\int\!\!\int Tdxdy\left(\dfrac{dv}{dx}\right)$，
+把积分的次序分开，它这样表示：
+$\int dy\int Tdx\left(\dfrac{dv}{dx}\right)$，使在积分
+$\int Tdx\left(\dfrac{dv}{dx}\right)$ 中，只有量 $x$
+被看作变量。那么将有
+$dx\left(\dfrac{dv}{dx}\right)=dv$，因为 $y$ 被当作
+常数，因此有
+\[
+\int Tdv=Tv-\int vdT,
+\]
+其中，既然在微分 $dT$ 中只考虑变量 $x$，为表明
+这一点，代替 $dT$ 宜写
+$dx\left(\dfrac{dT}{dx}\right)$，以致有
+\[
+\int Tdx\left(\frac{dv}{dx}\right)
+=Tv-\int vdx\left(\frac{dT}{dx}\right),
+\]
+由此我们的式子便这样化归地出现：
+\[
+\int\!\!\int Tdxdy\left(\frac{dv}{dx}\right)
+=\int Tvdy-\int\!\!\int vdxdy\left(\frac{dT}{dx}\right).
+\]
+以类似的方式，交换变量，我们将得到：
+\[
+\int\!\!\int Tdxdy\left(\frac{dv}{dy}\right)
+=\int Tvdx-\int\!\!\int vdxdy\left(\frac{dT}{dy}\right).
+\]
+现在把这作为引理（\emph{lemma}）预先提出，在前一
+问题中求得的变分的化归将是这样：
+\[
+\begin{aligned}
+\int\!\!\int Pdxdy\left(\frac{d\omega}{dx}\right)
+&=\int P\omega dy
+ -\int\!\!\int\omega dxdy\left(\frac{dP}{dx}\right)\\
+\int\!\!\int P'dxdy\left(\frac{d\omega}{dy}\right)
+&=\int P'\omega dx
+ -\int\!\!\int\omega dxdy\left(\frac{dP'}{dy}\right).
+\end{aligned}
+\]
+然后，对于后面的项，先设 $\left(\dfrac{d\omega}{dx}\right)=v$，
+因此 $\left(\dfrac{dd\omega}{dx^{2}}\right)
+=\left(\dfrac{dv}{dx}\right)$，由此得出：
+\[
+\int\!\!\int Qdxdy\left(\frac{dd\omega}{dx^{2}}\right)
+=\int Qdy\left(\frac{d\omega}{dx}\right)
+-\int\!\!\int dxdy\left(\frac{dQ}{dx}\right)
+ \left(\frac{d\omega}{dx}\right),
+\]
+而把最后一项以类似的方式化归，便有
+\[
+\int\!\!\int Qdxdy\left(\frac{dd\omega}{dx^{2}}\right)
+=\int Qdy\left(\frac{d\omega}{dx}\right)
+-\int\omega dy\left(\frac{dQ}{dx}\right)
++\int\!\!\int\omega dxdy\left(\frac{ddQ}{dx^{2}}\right).
+\]
+通过同样的代换，我们将有
+$\left(\dfrac{dd\omega}{dxdy}\right)
+=\left(\dfrac{dv}{dy}\right)$，由此
+\[
+\begin{aligned}
+&\int\!\!\int Q'dxdy\left(\frac{dd\omega}{dxdy}\right)
+ =\int Q'dx\left(\frac{d\omega}{dx}\right)
+ -\int\!\!\int dxdy\left(\frac{d\omega}{dx}\right)
+  \left(\frac{dQ'}{dy}\right)\quad\text{即}\\
+&\int\!\!\int Q'dxdy\left(\frac{dd\omega}{dxdy}\right)
+ =\int Q'dx\left(\frac{d\omega}{dx}\right)
+ -\int\omega dy\left(\frac{dQ'}{dy}\right)
+ +\int\!\!\int\omega dxdy\left(\frac{ddQ'}{dxdy}\right),
+\end{aligned}
+\]
+这个形式因为
+\[
+\int Q'dx\left(\frac{d\omega}{dx}\right)
+=Q'\omega-\int\omega dx\left(\frac{dQ'}{dx}\right),
+\]
+便变成这样：
+\[
+\begin{aligned}
+\int\!\!\int Q'dxdy\left(\frac{dd\omega}{dxdy}\right)
+={}&Q'\omega-\int\omega dx\left(\frac{dQ'}{dx}\right)
+ +\int\!\!\int\omega dxdy\left(\frac{ddQ'}{dxdy}\right)\\
+&-\int\omega dy\left(\frac{dQ'}{dx}\right).
+\end{aligned}
+\]
+\emph{译注：原书末项作
+$-\int\omega dy\left(\dfrac{dQ'}{dx}\right)$；按上文
+第二行及 p.593 的汇总式，此处应为
+$\left(\dfrac{dQ'}{dy}\right)$，疑误印；照录。}
+然后，对于这一阶的第三个形式，我们得到：
+\[
+\int\!\!\int Q''dxdy\left(\frac{dd\omega}{dy^{2}}\right)
+=\int Q''dx\left(\frac{d\omega}{dy}\right)
+-\int\omega dx\left(\frac{dQ''}{dy}\right)
++\int\!\!\int\omega dxdy\left(\frac{ddQ''}{dy^{2}}\right).
+\]
+然后，因为 $\left(\dfrac{d^{3}\omega}{dx^{3}}\right)
+=\left(\dfrac{ddv}{dx^{2}}\right)$，而 $v$ 仍是
+$\left(\dfrac{d\omega}{dx}\right)$，便有
+\[
+\int\!\!\int Rdxdy\left(\frac{ddv}{dx^{2}}\right)
+=\int Rdy\left(\frac{dv}{dx}\right)
+-\int vdy\left(\frac{dR}{dx}\right)
++\int\!\!\int vdxdy\left(\frac{ddR}{dx^{2}}\right)
+\]
+与
+\[
+\int\!\!\int vdxdy\left(\frac{ddR}{dx^{2}}\right)
+=\int\omega dy\left(\frac{ddR}{dx^{2}}\right)
+-\int\!\!\int\omega dxdy\left(\frac{d^{3}R}{dx^{3}}\right),
+\]
+以致有
+\[
+\begin{aligned}
+\int\!\!\int Rdxdy\left(\frac{d^{3}\omega}{dx^{3}}\right)
+={}&\int Rdy\left(\frac{dd\omega}{dx^{2}}\right)
+ -\int dy\left(\frac{d\omega}{dx}\right)
+   \left(\frac{dR}{dx}\right)
+ +\int\omega dy\left(\frac{ddR}{dx^{2}}\right)\\
+&-\int\!\!\int\omega dxdy\left(\frac{d^{3}R}{dx^{3}}\right).
+\end{aligned}
+\]
+然后，因为 $\left(\dfrac{d^{3}\omega}{dx^{2}dy}\right)
+=\left(\dfrac{ddv}{dxdy}\right)$，将有
+\[
+\begin{aligned}
+\int\!\!\int R'dxdy\left(\frac{ddv}{dxdy}\right)
+={}&R'v-\int vdx\left(\frac{dR'}{dx}\right)
+ +\int\!\!\int vdxdy\left(\frac{ddR'}{dxdy}\right)\\
+&-\int vdy\left(\frac{dR'}{dy}\right),
+\end{aligned}
+\]
+而因为在这里
+\[
+\int\!\!\int vdxdy\left(\frac{ddR'}{dxdy}\right)
+=\int\omega dy\left(\frac{ddR'}{dxdy}\right)
+-\int\!\!\int\omega dxdy\left(\frac{d^{3}R'}{dx^{2}dy}\right),
+\]
+我们断定将有：
+\[
+\begin{aligned}
+\int\!\!\int R'dxdy\left(\frac{d^{3}\omega}{dx^{3}dy}\right)
+={}&R'\left(\frac{d\omega}{dx}\right)
+ -\int\left(\frac{d\omega}{dx}\right)dx
+   \left(\frac{dR'}{dx}\right)
+ +\int\omega dy\left(\frac{ddR'}{dxdy}\right)\\
+&-\int\left(\frac{d\omega}{dx}\right)dy
+   \left(\frac{dR'}{dy}\right)
+ -\int\!\!\int\omega dxdy\left(\frac{d^{3}R'}{dx^{3}dy}\right).
+\end{aligned}
+\]
+\emph{译注：原书此式左端及末项分母均作 $dx^{3}dy$；
+按上文 $\left(\dfrac{d^{3}\omega}{dx^{2}dy}\right)$ 及
+p.593 的汇总式，均应为 $dx^{2}dy$，疑误印；照录。}
+最后，交换 $x$ 与 $y$，由此我们得出：
+\[
+\begin{aligned}
+\int\!\!\int R''dxdy\left(\frac{d^{3}\omega}{dxdy^{2}}\right)
+={}&R''\left(\frac{d\omega}{dy}\right)
+ -\int\left(\frac{d\omega}{dy}\right)dy
+   \left(\frac{dR''}{dy}\right)
+ +\int\omega dx\left(\frac{ddR''}{dxdy}\right)\\
+&-\int\left(\frac{d\omega}{dy}\right)dx
+   \left(\frac{dR''}{dx}\right)
+ -\int\!\!\int\omega dxdy\left(\frac{d^{3}R''}{dxdy^{2}}\right)
+\end{aligned}
+\]
+与
+\[
+\begin{aligned}
+\int\!\!\int R'''dxdy\left(\frac{d^{3}\omega}{dy^{3}}\right)
+={}&\int R'''dx\left(\frac{dd\omega}{dy^{2}}\right)
+ -\int\left(\frac{d\omega}{dy}\right)dx
+   \left(\frac{dR'''}{dy}\right)
+ +\int\omega dx\left(\frac{ddR'''}{dy^{3}}\right)\\
+&-\int\!\!\int\omega dxdy\left(\frac{d^{3}R'''}{dy^{3}}\right).
+\end{aligned}
+\]
+\emph{译注：原书倒数第二项作
+$\left(\dfrac{ddR'''}{dy^{3}}\right)$；按与 $R$ 一式
+的对称及 p.593 的汇总式，应为
+$\left(\dfrac{ddR'''}{dy^{2}}\right)$，疑误印；照录。}
+若把这些值代入，我们求得：
+\[
+\begin{aligned}
+\delta\int\!\!\int Vdxdy
+={}&\int\!\!\int\omega dxdy\Bigl(
+ N-\left(\frac{dP}{dx}\right)
+ +\left(\frac{ddQ}{dx^{2}}\right)
+ -\left(\frac{d^{3}R}{dx^{3}}\right)\\
+&\qquad\qquad
+ -\left(\frac{dP'}{dy}\right)
+ +\left(\frac{ddQ'}{dxdy}\right)
+ -\left(\frac{d^{3}R'}{dx^{2}dy}\right)\\
+&\qquad\qquad\qquad
+ +\left(\frac{ddQ''}{dy^{2}}\right)
+ -\left(\frac{d^{3}R''}{dxdy^{2}}\right)\\
+&\qquad\qquad\qquad\qquad
+ -\left(\frac{d^{3}R'''}{dy^{3}}\right)
+ \Bigr)\\
+&+\int P\omega dy
+ +\int Qdy\left(\frac{d\omega}{dx}\right)
+ -\int\omega dy\left(\frac{dQ}{dx}\right)+Q'\omega\\
+&+\int P'\omega dx
+ -\int\omega dx\left(\frac{dQ'}{dx}\right)
+ -\int\omega dy\left(\frac{dQ'}{dy}\right)\\
+&\qquad+\int Q''dx\left(\frac{d\omega}{dy}\right)
+ -\int\omega dx\left(\frac{dQ''}{dy}\right)\\
+&+\int Rdy\left(\frac{dd\omega}{dx^{2}}\right)
+ +R'\left(\frac{d\omega}{dx}\right)
+ -\int\left(\frac{d\omega}{dx}\right)dx
+   \left(\frac{dR'}{dx}\right)
+ -\int\left(\frac{d\omega}{dy}\right)dy
+   \left(\frac{dR''}{dy}\right)
+ +\int R'''dx\left(\frac{dd\omega}{dy^{2}}\right)\\
+&-\int\left(\frac{d\omega}{dx}\right)dy
+   \left(\frac{dR}{dx}\right)
+ +R''\left(\frac{d\omega}{dy}\right)
+ -\int\left(\frac{d\omega}{dx}\right)dy
+   \left(\frac{dR'}{dy}\right)
+ -\int\left(\frac{d\omega}{dy}\right)dx
+   \left(\frac{dR''}{dx}\right)
+ -\int\left(\frac{d\omega}{dy}\right)dx
+   \left(\frac{dR'''}{dy}\right)\\
+&+\int\omega dy\left(\frac{ddR}{dx^{2}}\right)
+ \qquad+\int\omega dy\left(\frac{ddR'}{dxdy}\right)
+ +\int\omega dx\left(\frac{ddR''}{dxdy}\right)
+ +\int\omega dx\left(\frac{ddR'''}{dy^{2}}\right).
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{170.} 这个表达式的第一部分已经足够清楚，
+而其余部分则可以方便地这样安排，使它们的构成
+方式被理解：
+\[
+\begin{aligned}
+&\int\omega dy\left(
+ P-\left(\frac{dQ}{dx}\right)
+ +\left(\frac{ddR}{dx^{2}}\right)
+ -\left(\frac{dQ'}{dy}\right)
+ +\left(\frac{ddR'}{dxdy}\right)\ \text{等等}
+ +\left(\frac{ddR''}{dy^{2}}\right)
+ \right\}\\
+&+\int\omega dx\left(
+ F'-\left(\frac{dQ''}{dy}\right)
+ +\left(\frac{ddR'''}{dy^{2}}\right)
+ -\left(\frac{dQ'}{dx}\right)
+ +\left(\frac{ddR''}{dxdy}\right)\ \text{等等}
+ +\left(\frac{ddR'}{dx^{2}}\right)
+ \right\}\\
+&+\int\left(\frac{d\omega}{dx}\right)dy\left(
+ Q-\left(\frac{dR}{dx}\right)\ \text{等等}
+ -\left(\frac{dR'}{dy}\right)
+ \right\}
+ +\int\left(\frac{d\omega}{dy}\right)dx\left(
+ Q''-\left(\frac{dR'''}{dy}\right)\ \text{等等}
+ -\left(\frac{dR''}{dx}\right)
+ \right\}\\
+&+\int\left(\frac{dd\omega}{dx^{2}}\right)dy
+   \left(R-\text{等等}\right)
+ +\int\left(\frac{dd\omega}{dy^{2}}\right)dx
+   \left(R'''-\text{等等}\right)\\
+&+\omega\left(
+ Q'-\left(\frac{dR'}{dx}\right)\ \text{等等}
+ -\left(\frac{dR''}{dy}\right)
+ \right\}
+ +\left(\frac{d\omega}{dx}\right)\left(R'-\text{等等}\right)
+ +\left(\frac{d\omega}{dy}\right)\left(R''-\text{等等}\right).
+\end{aligned}
+\]
+\emph{译注：原书本条条目号后无句点；第二组首项
+字母形似 $F'$，按上下文应为 $P'$，照录。原书以
+大括号收束各组、并以“等等”示续，本译文以
+$\}$ 存其意；前两组中
+$\left(\dfrac{ddR''}{dy^{2}}\right)$、
+$\left(\dfrac{ddR'}{dx^{2}}\right)$ 两项在 p.593
+的汇总式中并无对应项，应是按 $P$、$Q$、$R$ 的
+次序示意续写的式样，而非逐项相等的分组。}
+
+\section*{推论 2}
+\textbf{171.} 在这里，只要稍加注意，很快便会显明：
+若量 $V$ 包含更高阶的微分，这些部分应当如何
+继续下去。
+
+\section*{推论 3}
+\textbf{172.} 在这些积分式中，有一些带有微分
+$dy$，量 $x$ 被取作常数，并被指定与积分的界限
+相应的值；另一些则带有微分 $dx$，$y$ 是常数，
+并等于积分的界限，由此可见，在积分的界限处，
+$x$ 与 $y$ 都取得常数值。
+
+\section*{附注 1}
+\textbf{173.} 因此，这个变分式子适用于这样一种
+情形：两个积分的界限都给 $x$ 与 $y$ 指定常数值。
+例如，若所问的是曲面，积分式 $\int\!\!\int Vdxdy$
+须归到在底面上取的矩形 $APYX$（图 7）；它的值
+应当这样确定：取 $x=0$ 与 $y=0$——它们是初始值
+（\emph{valores initiales}）——时，它消失，这样做
+之后，必须置 $x=AX$ 与 $y=AP$，它们是终值
+（\emph{valores finales}）；而所求得的变分本身也须
+按同一规律展开。而若现在所求的是这样一个曲面，
+其中以这种方式确定的式子 $\int\!\!\int Vdxdy$ 的值
+成为极大或极小，那么首先有必要使变分中包含
+二重积分的第一部分化为零，无论变分 $\delta z=\omega$
+以何种方式取，由此便产生这个方程：
+\[
+\begin{aligned}
+0={}&N-\left(\frac{dP}{dx}\right)
+ +\left(\frac{ddQ}{dx^{2}}\right)
+ -\left(\frac{d^{3}R}{dx^{3}}\right)+\text{等等}\\
+&-\left(\frac{dP'}{dy}\right)
+ +\left(\frac{ddQ'}{dxdy}\right)
+ -\left(\frac{d^{3}R'}{dx^{2}dy}\right)\\
+&\qquad+\left(\frac{ddQ''}{dy^{2}}\right)
+ -\left(\frac{d^{3}R''}{dxdy^{2}}\right)\\
+&\qquad\qquad-\left(\frac{d^{3}R'''}{dy^{3}}\right),
+\end{aligned}
+\]
+具有这种性质的曲面的性质将由它表示。而通过
+二重积分进来的常数，应当这样确定，使它们满足
+变分的其余部分。
+
+\section*{附注 2}
+\textbf{174.} 为使这种在本身上极为抽象的探究
+借一个例子得到阐明，设须探究这样一个曲面，
+它在一切包围同一立体的其他曲面中是最小的。
+为达到这个目的，必须使这个二重积分式
+\[
+\int\!\!\int dxdy\bigl(z+a\surd(1+pp+p'p')\bigr)
+\]
+成为极大或极小。既然因此
+$V=z+a\surd(1+pp+p'p')$，将有
+$L=0$、$M=0$、$N=1$，并且
+\[
+P=\frac{ap}{\surd(1+pp+p'p')}\quad\text{与}\quad
+P'=\frac{ap'}{\surd(1+pp+p'p')},
+\]
+因此
+\[
+dV=Ndz+Pdp+P'dp',
+\]
+其中
+\[
+dz=pdx+p'dy.
+\]
+因此，所求曲面的性质将由这个方程表示：
+\[
+N-\left(\frac{dP}{dx}\right)
+-\left(\frac{dP'}{dy}\right)=0\quad\text{即}\quad
+1=\left(\frac{dP}{dx}\right)
++\left(\frac{dP'}{dy}\right).
+\]
+而有：
+\[
+\begin{aligned}
+\left(\frac{dP}{dx}\right)
+&=\frac{a}{(1+pp+p'p')^{\frac32}}
+ \left((1+p'p')\left(\frac{dp}{dx}\right)
+ -pp'\left(\frac{dp'}{dx}\right)\right)\\
+\left(\frac{dP'}{dy}\right)
+&=\frac{a}{(1+pp+p'p')^{\frac32}}
+ \left((1+pp)\left(\frac{dp'}{dy}\right)
+ -pp'\left(\frac{dp}{dy}\right)\right),
+\end{aligned}
+\]
+其中须注意有
+$\left(\dfrac{dp}{dy}\right)
+=\left(\dfrac{dp'}{dx}\right)$。由此得到这个方程：
+\[
+\begin{aligned}
+\frac{(1+pp+p'p')^{\frac32}}{a}
+={}&(1+p'p')\left(\frac{dp}{dx}\right)
+ -2pp'\left(\frac{dp}{dy}\right)\\
+&+(1+pp)\left(\frac{dp'}{dy}\right),
+\end{aligned}
+\]
+而它应当如何处理，并不显明，尽管容易看出，
+球面（\emph{superficies sphaerica}）
+$zz=cc-xx-yy$ 的方程、乃至柱面
+（\emph{cylindrica}）$zz=cc-yy$ 的方程，都包含
+在它之中。
+
+% 本文件止于 §174；全章 §159--§174 已全译，
+% 问题 19--21，原书 p.581--596。
+% 其后为补遗（Supplementum）标题页，不在本文件内。

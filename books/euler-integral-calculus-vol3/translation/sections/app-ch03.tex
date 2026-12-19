@@ -1,0 +1,917 @@
+% 欧拉《积分学原理》卷三 附录（Appendix de calculo variationum）
+% 第三章
+% De variatione formularum integralium simplicium duas
+% variabiles involventium
+% 《论含两个变量的简单积分式的变分》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.504--528（下一章始于 p.529），§70--§104，
+% 定义 6、定理 2--4、问题 6--7、例（§103）。
+% 本文件全译全章，不跳节。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 dx、dy，变分记作 δx、δy、δV，
+% 积分记作 ∫，平方写作 xx、yy、pp、qq，根号写作 √；
+% dy=pdx、dp=qdx、dq=rdx、dr=sdx，
+% dV=Mdx+Ndy+Pdp+Qdq+Rdr+Sds+etc.，
+% ω=δy-pδx；偏微分之比记作 (dV/dx)、(dV/dy) 等括号式；
+% 德文字母 𝔓、𝔔、ℜ、𝔖 照录原书（§99 起）。
+% 原书疑似误印处照录并加译注（见 §80、§82、§85、§97、§98）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论含两个变量的简单积分式的变分}
+% De variatione formularum integralium simplicium duas
+% variabiles involventium
+
+\noindent\emph{译者按：本章原书 p.504--528，§70--§104，
+含定义 6、定理 2--4、问题 6--7 与 §103 的例，
+本文件逐句全译。简单积分式写作 $\int Vdx$，其中
+$dy=pdx$、$dp=qdx$、$dq=rdx$、$dr=sdx$，
+$V$ 为 $x$、$y$、$p$、$q$、$r$、$s$ 等的函数，
+$dV=Mdx+Ndy+Pdp+Qdq+Rdr+Sds+\text{etc.}$；
+变分记号 $\delta$ 照录，$\omega=\delta y-p\delta x$。
+原书所谓``绝对部分''（partes absolutae）指已移到
+积分记号之外的部分。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法：δ∫W=∫δW（§75）；问题 6 化为 ω=δy-pδx
+  % 的各部分（§79），问题 7 分部积分使积分号后无变分
+  % 微分（§85--§86）；积分部分消失给出极值方程与
+  % 可积性判据（§90、§92），再得逐次可积的
+  % Ndx、𝔓dx、𝔔dx、ℜdx（§98--§99、§103）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.8)
+    {简单积分式 $\int Vdx$（定义 6，§70--§74）\\
+     $V$ 只含 $x$、$y$、$p$、$q$、$r$ 等，不含别的积分};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.1)
+    {定理 2（§75）：$\delta\int W=\int\delta W$\\
+     积分记号与变分记号可以互换（§78）};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.3)
+    {问题 6（§79）：置 $\omega=\delta y-p\delta x$，\\
+     $\delta\int Vdx=V\delta x+\int Ndx\,\omega
+     +\int Pd\omega+\int Qd\dfrac{d\omega}{dx}+\cdots$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.6)
+    {问题 7（§85--§86）：逐次分部积分\\
+     积分号后只剩 $\omega$ 本身，其余为端点的绝对部分};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.5)
+    {积分部分 $=0$：极值方程（§90）与可积性判据（§92）\\
+     $N-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^{2}}
+     -\dfrac{d^{3}R}{dx^{3}}+\cdots=0$（$dx$ 为常量）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-4.0)
+    {由此逐次得 $Ndx$、$\mathfrak{P}dx$、$\mathfrak{Q}dx$、
+     $\mathfrak{R}dx$ 的可积性（定理 4，§99），\\
+     §103 以 $\int Vdx=\dfrac{y(dx^{2}+dy^{2})^{3/2}}{x\,dx\,ddy}$
+     为例验算至 $\mathfrak{R}=0$};
+\end{tikzpicture}
+\end{center}
+
+\section*{定义 6}
+\textbf{70.} 我在此把这样一个式称为简单积分式
+（\emph{formula integralis simplex}）：它自身不包含
+任何别的积分，而只是简单地表示一个微分式
+（\emph{formula differentialis}）的积分，该微分式
+除两个变量外，包含它们的任意微分。
+
+\section*{推论 1}
+\textbf{71.} 因此若 $x$ 与 $y$ 是两个变量，积分式
+$\int W$ 将是简单的，若表达式 $W$ 除这些变量外
+只包含它们的微分，无论它们是何阶的，并且此外
+不在自身中蕴含别的积分式。
+
+\section*{推论 2}
+\textbf{72.} 因此若我们置
+\[
+dy=pdx,\qquad dp=qdx,\qquad dq=rdx\quad\text{etc.}
+\]
+以便消去微分的形式（\emph{species differentialium}），
+因为积分要求一个微分式，表达式 $W$ 总将化归为
+这种形式 $Vdx$，其中 $V$ 是量 $x$、$y$、$p$、$q$ etc.\
+的函数（\emph{functio}）。
+
+\section*{推论 3}
+\textbf{73.} 因此既然简单积分式是这种 $\int Vdx$，
+其中 $V$ 是量 $x$、$y$、$p$、$q$、$r$ etc.\ 的函数，
+最方便地表示它的性质的，将是它的微分，若我们说
+\[
+dV=Mdx+Ndy+Pdp+Qdq+Rdr+\text{etc.}
+\]
+
+\section*{附注}
+\textbf{74.} 我在此把简单积分式与复杂的
+（\emph{complicatae}）区分开来，在复杂的积分式中，
+被提出积分的是那种本身已经包含一个或多个积分式的
+微分式。例如若字母 $s$ 表示积分
+\[
+s=\int\sqrt{dx^{2}+dy^{2}}=\int dx\sqrt{1+pp},
+\]
+而量 $V$ 除那些量外还包含这个 $s$，积分式 $\int Vdx$
+便理应被看作复杂的；它的变分（\emph{variatio}）
+要求下文要阐述的特殊规则。而在本章中，我决定先
+讲求简单积分式的变分的方法。
+
+\section*{定理 2}
+\textbf{75.} 积分式 $\int W$ 的变分总是等于其积分
+被提出的同一微分式的变分的积分；即
+\[
+\delta\int W=\int\delta W.
+\]
+
+\emph{证明。} 既然变分是任一量的变了的值超过它的
+自然值的超出量（\emph{excessus}），让我们考虑所
+提出的式 $\int W$ 的变了的值，它在以变量 $x$ 与 $y$
+被其变分 $\delta x$ 与 $\delta y$ 增加后的值代替
+它们时取得。而既然那时量 $W$ 变为 $W+\delta W$，
+所提出的形式变了的值将是
+\[
+\int(W+\delta W)=\int W+\int\delta W,
+\]
+由此既然
+\[
+\delta\int W=\int(W+\delta W)-\int W,
+\]
+我们将有
+\[
+\delta\int W=\int\delta W,
+\]
+由此明显，积分的变分等于变分的积分。
+
+同一件事也可以这样证明。置 $\int W=w$，以致所求的
+是变分 $\delta w$。因为既然取微分有 $dw=W$，现在
+取变分，将有
+\[
+\delta dw=\delta W=d\delta w,
+\]
+因 $\delta dw=d\delta w$。而现在方程 $d\delta w=\delta W$
+再次积分，给出
+\[
+\delta w=\int\delta W=\delta\int W.
+\]
+
+\section*{推论 1}
+\textbf{76.} 因此提出这个积分式 $\int Vdx$ 后，
+它的变分 $\delta\int Vdx$ 将是
+\[
+=\int\delta(Vdx)=\int(V\delta dx+dx\delta V),
+\]
+由此因 $\delta dx=d\delta x$，将有
+\[
+\delta\int Vdx=\int Vd\delta x+\int dx\delta V.
+\]
+
+\section*{推论 2}
+\textbf{77.} 置 $\delta x=\omega$，以致 $d\delta x=d\omega$，
+因为
+\[
+\int Vd\omega=V\omega-\int\omega dV,
+\]
+在前一成员中，变分的微分 $d\delta x$ 被去掉，
+并且将有
+\[
+\delta\int Vdx=V\delta x-\int dV\delta x+\int dx\delta V,
+\]
+其中第一部分不受积分的约束。
+
+\section*{附注}
+\textbf{78.} 正如我们在上面表明，微分记号 $d$ 与
+变分记号 $\delta$ 无论冠于任何表达式之前，都可以
+彼此任意互换，现在我们看到，积分记号 $\int$ 也可以
+与变分记号 $\delta$ 互换，因为
+\[
+\delta\int W=\int\delta W.
+\]
+而这对重复积分也明显，因为若提出这种式 $\int\int W$，
+它的变分可以用这些方式展出
+\[
+\delta\int\int W=\int\delta\int W=\int\int\delta W,
+\]
+因此积分式的变分被化归为不再包含积分的表达式的
+变分，为求它们，上面已经传授了规则。
+
+\section*{问题 6}
+\textbf{79.} 给定两个变量 $x$ 与 $y$ 的变分 $\delta x$
+与 $\delta y$，若置
+\[
+dy=pdx,\qquad dp=qdx,\qquad dq=rdx\quad\text{etc.}
+\]
+$V$ 是量 $x$、$y$、$p$、$q$、$r$ etc.\ 的任意函数，
+求积分式 $\int Vdx$ 的变分。
+
+\emph{解。} 我们刚才看到（§77），这个积分式的变分
+这样表出，以致
+\[
+\delta\int Vdx=V\delta x-\int dV\delta x+\int dx\delta V.
+\]
+现在为消去变分 $\delta V$，既然 $V$ 是量 $x$、$y$、
+$p$、$q$、$r$ etc.\ 的函数，让我们置它的微分是
+\[
+dV=Mdx+Ndy+Pdp+Qdq+Rdr+\text{etc.},
+\]
+而以类似方式，它的变分将这样表出：
+\[
+\delta V=M\delta x+N\delta y+P\delta p+Q\delta q
++R\delta r+\text{etc.}
+\]
+代入这些值，我们得到所求的变分：
+\[
+\begin{aligned}
+\delta\int Vdx=V\delta x
+&+\int dx(M\delta x+N\delta y+P\delta p+Q\delta q
++R\delta r+\text{etc.})\\
+&-\int\delta x(Mdx+Ndy+Pdp+Qdq+Rdr+\text{etc.}),
+\end{aligned}
+\]
+其中既然依赖于 $M$ 的部分彼此消去，按字母 $N$、$P$、
+$Q$、$R$ etc.\ 分开各部分后，变分将是
+\[
+\begin{aligned}
+\delta\int Vdx=V\delta x
+&+\int N(dx\delta y-dy\delta x)
++\int P(dx\delta p-dp\delta x)\\
+&+\int Q(dx\delta q-dq\delta x)
++\int R(dx\delta r-dr\delta x)\\
+&\text{etc.},
+\end{aligned}
+\]
+其中如我们在上面求得：
+\[
+dx\delta p=d\delta y-pd\delta x;\qquad
+dx\delta q=d\delta p-qd\delta x;\qquad
+dx\delta r=d\delta q-rd\delta x\quad\text{etc.}
+\]
+代入这些值，因 $dy=pdx$，得到：
+\[
+\begin{aligned}
+\delta\int Vdx=V\delta x
+&+\int Ndx(\delta y-p\delta x)
++\int Pd.(\delta y-p\delta x)\\
+&+\int Qd.(\delta p-q\delta x)
++\int Rd.(\delta q-r\delta x)\\
+&\text{etc.}
+\end{aligned}
+\]
+为进一步化归这个表达式，注意有
+\[
+\begin{aligned}
+\delta p-q\delta x
+&=\frac{d\delta y-pd\delta x-dp\delta x}{dx}
+=\frac{d.(\delta y-p\delta x)}{dx},\\
+\delta q-r\delta x
+&=\frac{d\delta p-qd\delta x-dq\delta x}{dx}
+=\frac{d.(\delta p-q\delta x)}{dx},\\
+\delta r-s\delta x
+&=\frac{d\delta q-rd\delta x-dr\delta x}{dx}
+=\frac{d.(\delta q-r\delta x)}{dx}\\
+&\text{etc.},
+\end{aligned}
+\]
+这样每个式都化归为前一个；由此若为简短起见置
+$\delta y-p\delta x=\omega$，将如下：
+\[
+\begin{aligned}
+\delta y-p\delta x&=\omega,\\
+\delta p-q\delta x&=\frac{d\omega}{dx},\\
+\delta q-r\delta x&=\frac{1}{dx}d.\frac{d\omega}{dx},\\
+\delta r-s\delta x&=\frac{1}{dx}d.\frac{1}{dx}d.\frac{d\omega}{dx}\\
+&\text{etc.}
+\end{aligned}
+\]
+这样把派生字母 $p$、$q$、$r$ etc.\ 的变分从计算中
+排除后，我们得到所求的变分
+\[
+\begin{aligned}
+\delta\int Vdx=V\delta x
+&+\int Ndx\,\omega+\int Pd\omega
++\int Qd\frac{d\omega}{dx}
++\int Rd.\frac{1}{dx}d.\frac{d\omega}{dx}\\
+&+\int Sd.\frac{1}{dx}d.\frac{1}{dx}d.\frac{d\omega}{dx}
++\int Td.\frac{1}{dx}d.\frac{1}{dx}d.\frac{1}{dx}
+d.\frac{d\omega}{dx}\\
+&\text{etc.},
+\end{aligned}
+\]
+这个形式的递进规律是明显的，无论何阶的微分
+进入式 $V$。
+
+\section*{推论 1}
+\textbf{80.} 因此这个变分的第一部分 $V\delta x$
+不受积分记号的约束，从而只包含变分 $\delta x$，
+其余部分则始终以同一方式包含两者相结合、并被
+包含在字母
+\[
+\omega=\delta y-pdx
+\]
+中的量。\emph{译注：原书此处作 $pdx$，按 §79 所置
+$\omega=\delta y-p\delta x$，应为 $p\delta x$，疑误印；
+译文照录。}
+
+\section*{推论 2}
+\textbf{81.} 第二部分
+\[
+\int Ndx.\omega=\int N\omega dx
+\]
+不能更方便地表出，而第三部分 $\int Pd\omega$ 看来
+可以更方便地这样表出，以致
+\[
+\int Pd\omega=P\omega-\int\omega dP,
+\]
+而在积分记号之后，现在出现量 $\omega$ 本身。
+
+\section*{推论 3}
+\textbf{82.} 第四部分 $\int Qd.\dfrac{d\omega}{dx}$
+以类似方式化归为
+\[
+Q\frac{d\omega}{dx}-\int dQ.\frac{d\omega}{dx},
+\]
+而这个后一成员，既然是 $\int\dfrac{dQ}{dx}.d\omega$，
+进一步给出
+\[
+\frac{dQ}{dx}\omega-\int\omega d.\frac{dQ}{dx},
+\]
+以致第三部分分解为这些成员：
+\[
+Q\frac{d\omega}{dx}-\frac{dQ}{dx}\omega
++\int\omega d.\frac{dQ}{dx}.
+\]
+\emph{译注：原书此处作``第三部分''（tertia pars），
+按上文所论应为第四部分，疑误印；译文照录。}
+
+\section*{推论 4}
+\textbf{83.} 第五部分
+\[
+\int Rd.\frac{1}{dx}d.\frac{d\omega}{dx}
+\]
+首先化归为
+\[
+R.\frac{1}{dx}d.\frac{d\omega}{dx}
+-\int\frac{dR}{dx}d.\frac{d\omega}{dx},
+\]
+然后后一成员化归为
+\[
+\frac{dR}{dx}\frac{d\omega}{dx}
+-\int\frac{1}{dx}d.\frac{dR}{dx}d\omega,
+\]
+而这个最终进一步化归为
+\[
+\frac{1}{dx}d.\frac{dR}{dx}\omega
+-\int\omega d.\frac{1}{dx}d.\frac{dR}{dx};
+\]
+以致这第五部分现在这样表出
+\[
+R.\frac{1}{dx}d.\frac{d\omega}{dx}
+-\frac{dR}{dx}\frac{d\omega}{dx}
++\frac{1}{dx}d.\frac{dR}{dx}\omega
+-\int\omega d.\frac{1}{dx}d.\frac{dR}{dx}.
+\]
+
+\section*{推论 5}
+\textbf{84.} 以类似方式，第六部分
+\[
+\int Sd.\frac{1}{dx}d.\frac{1}{dx}d.\frac{d\omega}{dx}
+\]
+被求得这样表出：
+\[
+\begin{aligned}
+&S.\frac{1}{dx}d.\frac{1}{dx}d.\frac{d\omega}{dx}
+-\frac{dS}{dx}\frac{1}{dx}d.\frac{d\omega}{dx}
++\frac{1}{dx}d.\frac{dS}{dx}\frac{d\omega}{dx}
+-\frac{1}{dx}d.\frac{1}{dx}d.\frac{dS}{dx}\omega\\
+&\qquad+\int\omega d.\frac{1}{dx}d.\frac{1}{dx}
+d.\frac{dS}{dx}.
+\end{aligned}
+\]
+
+\section*{问题 7}
+\textbf{85.} 置 $dy=pdx$、$dp=qdx$、$dq=rdx$、
+$dr=sdx$ etc.，若 $V$ 是量 $x$、$y$、$p$、$q$、$r$、
+$s$ etc.\ 的任意函数，以致
+\[
+dV=Mdx+Ndy+Pdp+Qdq+Rdr+Sds+\text{etc.},
+\]
+把由两个变量 $x$ 与 $y$ 的变分产生的积分式
+$\int Vdx$ 的变分这样表出，使在积分记号之后
+不出现变分的微分。
+
+\emph{解。} 在前一问题的推论中，一切已经为这个
+目的如此准备好，以致不需要别的，只需把各部分的
+变换按顺序整理，这样得到两种类的部分；一类包含
+积分式，我们确实可以把它们全部收集到同一个和中，
+另一类是绝对部分（\emph{partes absolutae}），我们
+把它们这样分配到成员中，使它们按变分 $\delta x$
+与 $\delta y$ 本身、及其任意阶的微分进行。而为
+简短起见置式 $\delta y-pdx=\omega$，所求的变分
+将如此：
+\emph{译注：原书此处亦作 $pdx$，按 §79 应为
+$p\delta x$，疑误印；译文照录。}
+\[
+\begin{aligned}
+\delta\int Vdx=\int\omega dx\Bigl(
+&N-\frac{dP}{dx}+\frac{1}{dx}d.\frac{dQ}{dx}
+-\frac{1}{dx}d.\frac{1}{dx}d.\frac{dR}{dx}
++\frac{1}{dx}d.\frac{1}{dx}d.\frac{1}{dx}
+d.\frac{dS}{dx}-\text{etc.}\Bigr)\\
+&+V\delta x
++\omega\Bigl(P-\frac{dQ}{dx}
++\frac{1}{dx}d.\frac{dR}{dx}
+-\frac{1}{dx}d.\frac{1}{dx}d.\frac{dS}{dx}
++\text{etc.}\Bigr)\\
+&+\frac{d\omega}{dx}\Bigl(Q-\frac{dR}{dx}
++\frac{1}{dx}d.\frac{dS}{dx}-\text{etc.}\Bigr)\\
+&+\frac{1}{dx}d.\frac{d\omega}{dx}
+\Bigl(R-\frac{dS}{dx}+\text{etc.}\Bigr)\\
+&+\frac{1}{dx}d.\frac{1}{dx}d.\frac{d\omega}{dx}
+\bigl(S-\text{etc.}\bigr),
+\end{aligned}
+\]
+这个形式的性质仅由观察便立刻明显，以致不需要
+更丰富的阐明。
+
+\section*{推论 1}
+\textbf{86.} 若元素 $dx$ 被取为常量，这个表达式
+便变得简单得多，而表达式的范围确实丝毫不被限制，
+那时便有：
+\[
+\begin{aligned}
+\delta\int Vdx=\int\omega dx\Bigl(
+&N-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}
+-\frac{d^{3}R}{dx^{3}}+\frac{d^{4}S}{dx^{4}}
+-\text{etc.}\Bigr)\\
+&+V\delta x
++\omega\Bigl(P-\frac{dQ}{dx}+\frac{ddR}{dx^{2}}
+-\frac{d^{3}S}{dx^{3}}+\text{etc.}\Bigr)\\
+&+\frac{d\omega}{dx}\Bigl(Q-\frac{dR}{dx}
++\frac{ddS}{dx^{2}}-\text{etc.}\Bigr)\\
+&+\frac{dd\omega}{dx^{2}}
+\Bigl(R-\frac{dS}{dx}+\text{etc.}\Bigr)\\
+&+\frac{d^{3}\omega}{dx^{3}}\bigl(S-\text{etc.}\bigr).
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{87.} 若问题是关于一条曲线，第一部分把
+积分式沿整条曲线、从起点直到终点（坐标 $x$ 与 $y$
+在那里停住）的值收集起来，同时包含在曲线的各个
+点所作的一切变分，而其余的绝对部分只由在曲线的
+端点所作的变分确定。
+
+\section*{推论 3}
+\textbf{88.} 若我们把由坐标 $x$ 与 $y$ 确定的曲线
+看作给定的，并考虑另一条与它无限少地相异的曲线，
+而在各个点给两个坐标任意的变分，所求得的表达式
+指示：积分式 $\int Vdx$ 从变了的曲线收集的值，
+超过从给定的曲线本身取得的它的值多少。
+
+\section*{推论 4}
+\textbf{89.} 既然 $\omega=\delta y-p\delta x$，明显
+这个量 $\omega$ 消失，若在各个点变分 $\delta x$
+与 $\delta y$ 这样取，以致
+\[
+\delta y:\delta x=p:1=dy:dx.
+\]
+因此在这种情形下，变了的曲线与给定的曲线完全
+不相异，积分式 $\int Vdx$ 的整个变分化归为 $V\delta x$。
+
+\section*{附注 1}
+\textbf{90.} 这个为积分式 $\int Vdx$ 求得的变分，
+立刻提供我从前传授的规则，用来求使同一积分式的
+值成为最大或最小的曲线。因为那条规则要求这个
+表达式
+\[
+N-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}
+-\frac{d^{3}R}{dx^{3}}+\frac{d^{4}S}{dx^{4}}-\text{etc.}
+\]
+被置为等于零。而这里立刻明显，为使积分式
+$\int Vdx$ 的变分消失，正如最大与最小的性质所
+要求，首先要求含在积分记号下的第一部分消失，
+由此有：
+\[
+N-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}
+-\frac{d^{3}R}{dx^{3}}+\frac{d^{4}S}{dx^{4}}
+-\text{etc.}=0.
+\]
+此外还必须把绝对部分也置为等于零，其中包含对
+曲线两个端点的应用。因为曲线本身的性质由那条
+方程表出，它既然因更高阶的微分而容许同样多的
+积分和同样多的任意常数，这些常数的确定就由那些
+绝对部分来服务，以致所求的曲线无论在起点还是
+终点都符合某些条件，例如终止于给定的线。而若
+那条微分方程是四阶或甚至更高阶，绝对部分的
+数量也增加，由此可以做到：所求的曲线不仅在两端
+终止于给定的线，而且在那里也具有确定的方向，
+甚至若上升到更高的微分，还可以规定曲率
+（\emph{curvamen}）的确定规律。而在作应用时总是
+极美妙地发生：问题本身的性质包含这类条件，
+它们可以通过绝对部分最方便地被满足。
+
+\section*{附注 2}
+\textbf{91.} 而在这个我们为积分式 $\int Vdx$ 的
+变分求得的形式中隐藏着多少奥秘，在它对最大与
+最小的应用中将更清楚地显明，我在此只注意，
+积分部分必然进入这个变分。因为既然我们以最
+宽广的意义把握事情，以致在曲线的各个点给两个
+变量 $x$ 与 $y$ 任意的、彼此完全不以任何规律
+相连的变分，就完全不可能使适合整条曲线的变分
+不同时依赖于一切中间变分，因为它们以别的方式
+构成时，整条曲线的变分必然由此经历改变。而在
+这一点上，积分式的变分最主要地不同于我们在
+上一章考虑的那种表达式的变分，后者只依赖于
+赋予最后元素的变分。由此清楚地得出：若量 $V$
+恰好如此构成，使微分式 $Vdx$ 容许积分，在变量
+$x$ 与 $y$ 之间不确立任何关系，并且积分 $\int Vdx$
+成为量 $x$、$y$、$p$、$q$、$r$ etc.\ 的绝对函数，
+那时它的变分也只能依赖于最后元素的变分，并且
+变分的积分部分应当完全归于无，由此得出下面
+这个卓越的定理。
+
+\section*{定理 3}
+\textbf{92.} 置 $dy=pdx$、$dp=qdx$、$dq=rdx$、
+$dr=sdx$ etc.，若 $V$ 是量 $x$、$y$、$p$、$q$、$r$、
+$s$ etc.\ 的这样一个函数，以致置它的微分
+\[
+dV=Mdx+Ndy+Pdp+Qdq+Rdr+Sds+\text{etc.}
+\]
+后有
+\[
+N-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}
+-\frac{d^{3}R}{dx^{3}}+\frac{d^{4}S}{dx^{4}}
+-\text{etc.}=0,
+\]
+取元素 $dx$ 为常量，那时微分式 $Vdx$ 本身将是
+可积分的，在变量 $x$ 与 $y$ 之间不确立任何关系；
+反之亦然。
+
+\emph{证明。} 若
+\[
+N-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}
+-\frac{d^{3}R}{dx^{3}}+\frac{d^{4}S}{dx^{4}}
+-\text{etc.}=0,
+\]
+那时积分式 $\int Vdx$ 的变分不蕴含任何积分式，
+因此对于坐标 $x$ 与 $y$ 的任何位置，它只依赖于
+赋予它们在最后端点的变分，这若式 $Vdx$ 不容许
+积分便绝不可能发生，因为那时变分此外还必然
+同时依赖于一切中间变分；由此得出，每当这条
+方程成立，式 $Vdx$ 便容许积分，以致 $\int Vdx$
+将是量 $x$、$y$、$p$、$q$、$r$、$s$ etc.\ 的确定
+而有定义的函数。反之，每当微分式 $Vdx$ 容许
+积分，因此它的积分 $\int Vdx$ 是量 $x$、$y$、$p$、
+$q$、$r$、$s$ etc.\ 的真正函数，那时它的变分也
+只依赖于 $x$ 与 $y$ 本身的最后变分，中间变分
+不能以任何方式影响它。由此必然使上面求得的
+变分的积分部分消失，这不可能，除非
+\[
+N-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}
+-\frac{d^{3}R}{dx^{3}}+\frac{d^{4}S}{dx^{4}}
+-\text{etc.}=0,
+\]
+这样所提出的定理即使反过来，也与真理相符。
+
+\section*{推论 1}
+\textbf{93.} 因此，看这个卓越的判据
+（\emph{criterium}），借助它可以判断两个变量的
+微分式——无论何阶的微分进入其中——是否可积。
+因此它比那个相当有名的判据范围广得多，凭那个
+判据通常认识一阶微分式的可积性。
+
+\section*{推论 2}
+\textbf{94.} 因此首先，若量 $V$ 只是 $x$ 与 $y$
+本身的函数，不包含微分的任何关系，以致
+\[
+dV=Mdx+Ndy,
+\]
+那时微分式 $Vdx$ 不容许积分，除非 $N=0$，即除非
+$V$ 只是 $x$ 本身的函数，这确实本身是清楚的。
+
+\section*{推论 3}
+\textbf{95.} 而提出这种微分式 $vdx+udy$，它与
+形式 $Vdx$ 比较，因 $dy=pdx$，给出 $V=v+pu$；
+因此
+\[
+M=\left(\frac{dv}{dx}\right)+p\left(\frac{du}{dx}\right);
+\qquad
+N=\left(\frac{dv}{dy}\right)+p\left(\frac{du}{dy}\right),
+\]
+且 $P=u$，既然量 $v$ 与 $u$ 被取为不蕴含任何微分。
+因此将有
+\[
+dP=du=dx\left(\frac{du}{dx}\right)
++dy\left(\frac{du}{dy}\right).
+\]
+因此既然可积性判据要求 $N-\dfrac{dP}{dx}=0$，
+对于这种情形将有
+\[
+\left(\frac{dv}{dy}\right)+p\left(\frac{du}{dy}\right)
+-\left(\frac{du}{dx}\right)-p\left(\frac{du}{dy}\right)=0,
+\qquad\text{或}\qquad
+\left(\frac{dv}{dy}\right)=\left(\frac{du}{dx}\right),
+\]
+这是已经普遍知道的判据。
+
+\section*{附注 1}
+\textbf{96.} 这个定理的证明完全是奇特的，因为
+它是从变分学（\emph{doctrina variationum}）中
+取得的，而变分学却与这个论题完全无关；但确实
+几乎没有别的通向证明的道路。而这里对函数的
+更准确的认识必须仔细注意，凭它我们表明，
+积分式 $\int Vdx$ 绝不能被看作量 $x$、$y$、$p$、
+$q$、$r$ etc.\ 的函数，除非它真正容许积分。
+因为函数的性质总是附有这个特性：一旦给进入
+它的量赋予确定的值，函数本身便从它们取得
+确定的值；例如这个函数 $xy$，若置 $x=2$ 与 $y=3$，
+它取得值 $=6$。而在积分式 $\int ydx$ 中情况远为
+不同，它的值对于情形 $x=2$ 与 $y=3$ 绝不能被
+指定，除非在 $y$ 与 $x$ 之间确立某种确定的关系；
+那时这个式便变为一个变量的函数。因此不能积分
+的积分式的性质，必须仔细地与函数的性质区分开，
+因为函数一旦给构成它们的变量赋予确定的值，
+它们本身也取得确定的值，即使变量彼此以任何
+方式都不依赖；这在积分式中绝不发生，因为它们
+的确定同时包含一切中间值。特别是整个最大与
+最小的学说——我们在此着眼于它——就依靠这个
+区别，在那里必须给式赋予最大或最小的性质；
+它们必然是那种本身不容许积分的积分式。
+
+\section*{附注 2}
+\textbf{97.} 为更阐明定理，让我们考虑这种本身
+可积的积分式 $\int Vdx$，并例如置
+\[
+\int Vdx=\frac{x}{y}\frac{dy}{dx}=\frac{xp}{y},
+\]
+以致
+\[
+V=\frac{p}{y}-\frac{xpp}{yy}+\frac{xq}{y},
+\]
+因此这个微分式
+\[
+\left(\frac{p}{y}-\frac{xpp}{yy}+\frac{xq}{y}\right)dx
+\]
+是绝对可积的；让我们看，我们的定理是否表明
+这种可积性。因此对量 $V$ 求微分，并与形式
+\[
+dV=Mdx+Ndy+Pdp+Qdq
+\]
+比较，我们将得到
+\[
+\begin{aligned}
+M&=-\frac{pp}{yy}+\frac{q}{y};\qquad
+N=-\frac{p}{yy}+\frac{2xpp}{y^{3}}-\frac{xq}{yy};\\
+P&=\frac{1}{y}-\frac{2xp}{yy}\qquad\text{且}\qquad
+Q=\frac{x}{y}.
+\end{aligned}
+\]
+而现在按定理必须有
+\[
+N-\frac{d}{dx}+\frac{ddQ}{dx^{2}}=0,
+\]
+\emph{译注：原书此处 $\dfrac{d}{dx}$ 后漏印 $P$，
+按判据应为 $N-\dfrac{dP}{dx}+\dfrac{ddQ}{dx^{2}}=0$；
+译文照录。}
+首先求微分，我们收集到
+\[
+\frac{dP}{dx}=-\frac{3p}{yy}+\frac{4xpp}{y^{3}}
+-\frac{2xq}{yy}
+\qquad\text{且}\qquad
+\frac{dQ}{dx}=\frac{1}{y}-\frac{xp}{yy},
+\]
+然后
+\[
+\frac{ddQ}{dx^{2}}=-\frac{2p}{yy}
++\frac{2xpp}{y^{3}}-\frac{xq}{yy}.
+\]
+因此
+\[
+\frac{dP}{dx}-\frac{ddQ}{dx^{2}}
+=-\frac{p}{yy}+\frac{2xpp}{y^{3}}-\frac{xq}{yy},
+\]
+量 $N$ 的值确实与它相等。
+
+\section*{附注 3}
+\textbf{98.} 此外，当微分式 $Vdx$ 本身容许积分，
+因此置
+\[
+dV=Mdx+Ndy+Pdp+Qdq+Rdr+\text{etc.}
+\]
+后，按定理有
+\[
+N-\frac{dP}{dx}+\frac{ddQ}{dx^{2}}
+-\frac{d^{3}R}{dx^{3}}+\frac{d^{4}S}{dx^{4}}
+-\text{etc.}=0,
+\]
+由此推出别的卓越推论。因为首先，既然乘以 $dx$
+并积分有
+\[
+\int Ndx-P+\frac{dQ}{dx}-\frac{ddR}{dx^{2}}
++\frac{d^{3}S}{dx^{3}}-\text{etc.}=A,
+\]
+明显式 $Ndx$ 也是绝对可积的。然后既然由此
+进一步有
+\[
+\int dx\left(\int Ndx-P\right)+Q-\frac{dR}{dx}
++\frac{ddS}{dx^{2}}-\text{etc.}=Ax+B,
+\]
+式
+\[
+dx\left(\int Ndx-P\right)
+\]
+也容许积分。以后以类似方式，这种形式
+\[
+dx\left(\int dx\left(\int Ndx-P\right)+Q\right)
+\]
+也将可积，然后这种
+\[
+dx\left(\int dx\left(\int Ndx-P\right)+Q\right)-R)
+\]
+也是如此，如此等等。
+\emph{译注：原书最后一式照录；按前面的递进，
+此处似漏一层积分，即应作
+$dx\bigl(\int dx(\int dx(\int Ndx-P)+Q)-R\bigr)$，
+疑误印。}
+由此我们收集到下面这个定理，它同样值得注意，
+并且在实践中极有用。
+
+\section*{定理 4}
+\textbf{99.} 置 $dy=pdx$、$dp=qdx$、$dq=rdx$、
+$dr=sdx$ etc.，若 $V$ 是 $x$、$y$、$p$、$q$、$r$、
+$s$ etc.\ 的这样一个函数，使微分式 $Vdx$ 本身
+可积，那时置
+\[
+dV=Mdx+Ndy+Pdp+Qdq+Rdr+Sds+\text{etc.}
+\]
+后，下面这些微分式也将本身容许积分：
+
+I. 式 $Ndx$ 本身将可积，然后置
+$P-\int Ndx=\mathfrak{P}$。
+
+II. 式 $\mathfrak{P}dx$ 本身将可积，进一步置
+$Q-\int\mathfrak{P}dx=\mathfrak{Q}$。
+
+III. 式 $\mathfrak{Q}dx$ 本身将可积，然后置
+$R-\int\mathfrak{Q}dx=\mathfrak{R}$。
+
+IV. 式 $\mathfrak{R}dx$ 本身将可积，进一步置
+$S-\int\mathfrak{R}dx=\mathfrak{S}$。
+
+V. 式 $\mathfrak{S}dx$ 本身将可积，如此等等。
+
+\emph{证明。} 这个定理的真实性已经在前一 § 中
+表明；由此同时明显，若所有这些式都容许积分，
+主要的 $Vdx$ 也将是绝对可积的。
+
+\section*{推论 1}
+\textbf{100.} 既然 $V$ 是量
+\[
+x,\qquad y,\qquad p=\frac{dy}{dx};\qquad
+q=\frac{dp}{dx};\qquad r=\frac{dq}{dx}\quad\text{etc.}
+\]
+的函数，由微分从那里派生的量 $M$、$N$、$P$、$Q$、
+$R$ etc.\ 也可以这样展出，以致
+\[
+M=\left(\frac{dV}{dx}\right);\qquad
+N=\left(\frac{dV}{dy}\right);\qquad
+P=\left(\frac{dV}{dp}\right);\qquad
+Q=\left(\frac{dV}{dq}\right)\quad\text{etc.},
+\]
+由此由第一式明显，若式 $Vdx$ 可积，那时式
+$\left(\dfrac{dV}{dy}\right)dx$ 也将可积。
+
+\section*{推论 2}
+\textbf{101.} 因此然后由于同一理由，这个式
+$\left(\dfrac{ddV}{dy^{2}}\right)dx$，由此进一步
+这些
+\[
+\left(\frac{d^{3}V}{dy^{3}}\right)dx,\qquad
+\left(\frac{d^{4}V}{dy^{4}}\right)dx\quad\text{etc.}
+\]
+都将本身容许积分。
+
+\section*{推论 3}
+\textbf{102.} 因为有多少阶的微分在式 $Vdx$ 中
+出现，就有多少字母 $P$、$Q$、$R$ etc.\ 存在，
+而后面的全部消失，由那里派生的德文字母
+（\emph{litterae germanicae}）$\mathfrak{P}$、
+$\mathfrak{Q}$、$\mathfrak{R}$、$\mathfrak{S}$ etc.\
+最终必须消失，或变为只是量 $x$ 的函数，因为
+否则后面的可积性不能成立。
+
+\section*{例}
+\textbf{103.} 设 $V$ 是这样一个函数，以致
+\[
+\int Vdx=\frac{y(dx^{2}+dy^{2})^{3/2}}{x\,dx\,ddy}.
+\]
+作代换
+\[
+dy=pdx,\qquad dp=qdx,\qquad dq=rdx\quad\text{etc.},
+\]
+对于这个例子，函数 $V$ 将这样表出：
+\[
+V=\frac{p(1+pp)^{3/2}}{xq}
+-\frac{y(1+pp)^{3/2}}{xxq}
++\frac{3yp\sqrt{1+pp}}{x}
+-\frac{yr(1+pp)^{3/2}}{xqq},
+\]
+由此通过微分，我们得出下面这些值：
+\[
+\begin{aligned}
+N&=-\frac{(1+pp)^{3/2}}{xxq}
++\frac{3p\sqrt{1+pp}}{x}
+-\frac{r(1+pp)^{3/2}}{xqq},\\
+P&=\frac{(1+4pp)\sqrt{1+pp}}{xq}
+-\frac{3yp\sqrt{1+pp}}{xxq}
++\frac{3y(1+2pp)}{x\sqrt{1+pp}}
+-\frac{3ypr\sqrt{1+pp}}{xqq},\\
+Q&=-\frac{p(1+pp)^{3/2}}{xqq}
++\frac{y(1+pp)^{3/2}}{xxqq}
++\frac{2yr(1+pp)^{3/2}}{xq^{3}},\\
+R&=-\frac{y(1+pp)^{3/2}}{xqq}.
+\end{aligned}
+\]
+现在因此首先，式 $Ndx$ 必须是可积的，即
+\[
+-\frac{dx(1+pp)^{3/2}}{xxq}
++\frac{3pdx\sqrt{1+pp}}{x}
+-\frac{dq(1+pp)^{3/2}}{xqq},
+\]
+由此立刻明显，这个积分将是
+\[
+\int Ndx=\frac{(1+pp)^{3/2}}{xq}.
+\]
+现在对于第二式，由此我们得到
+\[
+\begin{aligned}
+\mathfrak{P}=P-\int Ndx
+={}&\frac{3pp\sqrt{1+pp}}{xq}
+-\frac{3yp\sqrt{1+pp}}{xxq}\\
+&+\frac{3y(1+2pp)}{x\sqrt{1+pp}}
+-\frac{3ypr\sqrt{1+pp}}{xqq},
+\end{aligned}
+\]
+以致要积分的是这个式
+\[
+\begin{aligned}
+\mathfrak{P}dx
+={}&\frac{3pdy\sqrt{1+pp}}{xq}
+-\frac{3ypdx\sqrt{1+pp}}{xxq}
++\frac{3ydx(1+2pp)}{x\sqrt{1+pp}}\\
+&-\frac{3ypdq\sqrt{1+pp}}{xqq},
+\end{aligned}
+\]
+它的积分，或至少它的从最后一成员明显收集到的
+部分，是 $\dfrac{3yp\sqrt{1+pp}}{xq}$，它的微分
+既然耗尽整个式，将有
+\[
+\int\mathfrak{P}dx=\frac{3yp\sqrt{1+pp}}{qx}.
+\]
+现在对于第三式，我们将有
+\[
+\begin{aligned}
+\mathfrak{Q}=Q-\int\mathfrak{P}dx
+={}&-\frac{p(1+pp)^{3/2}}{xqq}
++\frac{y(1+pp)^{3/2}}{xxqq}
++\frac{2yr(1+pp)^{3/2}}{xq^{3}}\\
+&-\frac{3yp\sqrt{1+pp}}{xq},
+\end{aligned}
+\]
+由此乘以 $dx$，因在最后一成员中 $dx=\dfrac{dp}{q}$，
+有
+\[
+\begin{aligned}
+\mathfrak{Q}dx
+={}&-\frac{dy(1+pp)^{3/2}}{xqq}
++\frac{ydx(1+pp)^{3/2}}{xxqq}
++\frac{2ydq(1+pp)^{3/2}}{xq^{3}}\\
+&-\frac{3ypdp\sqrt{1+pp}}{xqq},
+\end{aligned}
+\]
+它的倒数第二成员表明积分
+\[
+\int\mathfrak{Q}dx=-\frac{y(1+pp)^{3/2}}{xqq}.
+\]
+第四式然后将如此构成：
+\[
+\mathfrak{R}=R-\int\mathfrak{Q}dx=0,
+\]
+由此清楚，不仅这个 $\mathfrak{R}dx$，而且后面的
+一切都将可积。
+
+\section*{附注}
+\textbf{104.} 这些定理看来因此更美妙，因为它们
+的证明依靠这样一个原理，它的理由与这里完全
+无关；因为在这些真实性中，不再出现变分的任何
+痕迹；由此毫无疑问，证明也可以从另一个更自然
+的源泉汲取。
+
+% 本文件止于 §104；全章 §70--§104 已全译，
+% 定义 6、定理 2--4、问题 6--7，原书 p.504--528，
+% 下一章始于 p.529（§105，问题 8）。

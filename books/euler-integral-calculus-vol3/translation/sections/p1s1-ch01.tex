@@ -1,0 +1,1256 @@
+% 欧拉《积分学原理》卷三 第一部分第一节第一章
+% Pars prima, seu Investigatio functionum duarum variabilium
+% ex data differentialium cuiusvis gradus relatione.
+% Sectio prima. Investigatio duarum variabilium functionum
+% ex data differentialium primi gradus relatione.
+% Caput I. De natura aequationum differentialium, quibus
+% functiones duarum variabilium determinantur, in genere.
+% 《论一般地确定二元函数的微分方程的性质》
+% 底本：source/vol3.pdf（1770 年拉丁原文，公有领域），
+% 原书 p.3--36（下一章始于 p.37），§1--§32，
+% 问题 1--4。本文件全译全章。
+% 底本扫描按页眉原书页码逐页核对：p.3--36 连续，
+% 无缺页、无重复叶（PDF 第 17--50 页与原书 p.3--36
+% 一一对应；原书 p.1 为第一部分与第一节标题页，p.2 空白）。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号照录本卷原书：微分作 dx、dy、dz，偏微分之比作
+% 括弧式 (\partial z/\partial x)（括弧内为只对某一个变量
+% 微分所得之比），平方写作 xx、yy，l 为双曲对数
+% （今自然对数），sin.、cos.、Ang. tang. 照录，
+% f\colon x 表示 x 的函数，\int Vdx 表示 Vdx 的积分。
+% 原书疑似误印处照录并加译注，未默改（见正文各译注）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+% Pars prima, seu Investigatio functionum duarum variabilium
+% ex data differentialium cuiusvis gradus relatione.
+\chapter*{第一部分　由任意阶微分的既定关系求二元函数}
+\addcontentsline{toc}{chapter}{第一部分　由任意阶微分的既定关系求二元函数}
+
+% Sectio prima. Investigatio duarum variabilium functionum
+% ex data differentialium primi gradus relatione.
+\chapter*{第一节　由一阶微分的既定关系求二元函数}
+\addcontentsline{toc}{chapter}{第一节　由一阶微分的既定关系求二元函数}
+
+\chapter{论一般地确定二元函数的微分方程的性质}
+% Caput I. De natura aequationum differentialium, quibus
+% functiones duarum variabilium determinantur, in genere.
+
+\noindent\emph{译者按：本章原书 p.3--36，§1--§32，
+共问题 1--4，本文件逐句全译。原书 p.1 载
+「后一卷」（\emph{Liber posterior}）、第一部分与
+第一节的标题，p.2 空白，本章自 p.3 起。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 译者示意图：本章主线（§1--§7、§21、§27、§32）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {三变量微分方程（§1）\\
+     $Pdx+Qdy+Rdz=0$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.0)
+    {真实性判别式（\emph{character}，§1）\\
+     $P\!\left(\dfrac{\partial Q}{\partial z}\right)
+     -P\!\left(\dfrac{\partial R}{\partial y}\right)
+     +Q\!\left(\dfrac{\partial R}{\partial x}\right)
+     -Q\!\left(\dfrac{\partial P}{\partial z}\right)
+     +R\!\left(\dfrac{\partial P}{\partial y}\right)
+     -R\!\left(\dfrac{\partial Q}{\partial x}\right)=0$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.3)
+    {判别式成立则为实方程：取一变量为常量，\\
+     积二变量方程，得 $V=\mathrm{Const.}$（§7）};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.4)
+    {齐次情形化为二变量 $p,q$ 的方程（§21）；\\
+     积分式 $\int Vdx$ 的微分（§27）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {本节划分：先解只含一个微分式的方程，\\
+     再解含两个微分式 $p,q$ 的方程（§32）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.2)
+    {译者示意图（非原书图）：判别式不成立的方程为\\
+     「荒谬」方程，不表示任何东西（§1、§5）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 1}
+\textbf{1.} 若 $z$ 是两个变量 $x$ 与 $y$ 的任一函数，
+确定那个微分方程的性质，借它表出微分 $dx$、$dy$ 与
+$dz$ 的关系。
+
+\emph{解。} 设
+\[
+Pdx+Qdy+Rdz=0
+\]
+是表出微分 $dx$、$dy$ 与 $dz$ 的关系的方程，其中
+$P$、$Q$ 与 $R$ 是 $x$、$y$ 与 $z$ 本身的任一函数。
+而首先必须的是，这个方程生于某个有限方程的微分，
+在微分除以某个量之后。因此将给出某个乘子
+（\emph{multiplicator}），设为 $M$，式子
+\[
+Pdx+Qdy+Rdz
+\]
+乘以它后变为可积分的；因为若这样的乘子不存在，
+所提出的微分方程便是荒谬的（\emph{absurda}），
+全然不表示任何东西。因此全部事情归结为指出一个
+判别式（\emph{character}），借它的帮助，这类荒谬的、
+毫无意义的微分方程能与真实的（\emph{reales}）方程
+区分开来。为此我们把所提出的方程
+$Pdx+Qdy+Rdz=0$ 当作真实的来考察。设 $M$ 是使它
+变为可积分的乘子，使这个式子
+\[
+MPdx+MQdy+MRdz
+\]
+是三个变量 $x$、$y$ 与 $z$ 的某个函数的真正微分；
+若把这个函数置为 $=V$，这个方程 $V=\mathrm{Const.}$
+将是所提出方程的完全积分（\emph{integrale completum}）。
+因此，无论取 $x$、或 $y$、或 $z$ 为常量，下面这些
+式子
+\[
+MQdy+MRdz;\qquad MRdz+MPdx;\qquad MPdx+MQdy
+\]
+都必须各自可积分；由此按微分的性质将有
+\[
+\left(\frac{\partial.MQ}{\partial z}\right)
+-\left(\frac{\partial.MR}{\partial y}\right)=0;\qquad
+\left(\frac{\partial.MR}{\partial x}\right)
+-\left(\frac{\partial.MP}{\partial z}\right)=0;\qquad
+\left(\frac{\partial.MP}{\partial y}\right)
+-\left(\frac{\partial.MQ}{\partial x}\right)=0,
+\]
+由此经展开产生这三个方程：
+\[
+\begin{aligned}
+\text{I.}\quad&
+M\left(\frac{\partial Q}{\partial z}\right)
++Q\left(\frac{\partial M}{\partial z}\right)
+-M\left(\frac{\partial R}{\partial y}\right)
+-R\left(\frac{\partial M}{\partial y}\right)=0,\\
+\text{II.}\quad&
+M\left(\frac{\partial R}{\partial x}\right)
++R\left(\frac{\partial M}{\partial x}\right)
+-M\left(\frac{\partial P}{\partial z}\right)
+-P\left(\frac{\partial M}{\partial z}\right)=0,\\
+\text{III.}\quad&
+M\left(\frac{\partial P}{\partial y}\right)
++P\left(\frac{\partial M}{\partial y}\right)
+-M\left(\frac{\partial Q}{\partial x}\right)
+-Q\left(\frac{\partial M}{\partial x}\right)=0,
+\end{aligned}
+\]
+若其中第一个乘以 $P$、第二个乘以 $Q$、第三个乘以
+$R$，在和中 $M$ 本身的全部微分将自行消去，其余的
+方程除以 $M$ 后将是
+\[
+\begin{aligned}
+&P\left(\frac{\partial Q}{\partial z}\right)
+-P\left(\frac{\partial R}{\partial y}\right)
++Q\left(\frac{\partial R}{\partial x}\right)
+-Q\left(\frac{\partial P}{\partial z}\right)
++R\left(\frac{\partial P}{\partial y}\right)\\
+&\qquad-R\left(\frac{\partial Q}{\partial x}\right)=0,
+\end{aligned}
+\]
+它包含着把真实的微分方程与荒谬的区分开来的判别式；
+而每当量 $P$、$Q$ 与 $R$ 之间有这个条件成立时，
+所提出的微分方程
+\[
+Pdx+Qdy+Rdz=0
+\]
+便是真实的。此外此处应记住，括在括弧
+（\emph{vncinulis}）中的这类式子
+$\left(\dfrac{\partial Q}{\partial z}\right)$ 表示
+$\dfrac{dQ}{dz}$ 的值，若在 $Q$ 本身的微分中只把量
+$z$ 当作变量处理；其余的也应如此理解，它们因此
+总是化归为有限函数。
+
+\section*{推论 1}
+\textbf{2.} 因此，给出了三个变量之间的微分方程
+\[
+Pdx+Qdy+Rdz=0,
+\]
+首先应考察所求得的判别式是否成立，还是不成立；
+在前一情形方程将是真实的，在后一情形则荒谬、
+全然毫无意义，任何问题的解也永远不能引到这样的
+方程。
+
+\section*{推论 2}
+\textbf{3.} 所求得的判别式也可以这样表出：
+\[
+\left(\frac{PdQ-QdP}{dz}\right)
++\left(\frac{QdR-RdQ}{dx}\right)
++\left(\frac{RdP-PdR}{dy}\right)=0,
+\]
+因为括弧并不影响有限量，而只是把微分限制到某个
+确定的变量。
+
+\section*{推论 3}
+\textbf{4.} 用类似的方法，若包含判别式的这个方程
+除以 $PQR$，它将取这种形式：
+\[
+\left(\frac{d.l\frac{Q}{P}}{Rdz}\right)
++\left(\frac{d.l\frac{R}{Q}}{Pdx}\right)
++\left(\frac{d.l\frac{P}{R}}{Qdy}\right)=0,
+\]
+\emph{译注：原书此式括弧错置且等号脱落；此处按
+下式补正排印。}
+它也可以这样表出：
+\[
+\left(\frac{\frac{dQ}{Q}-\frac{dP}{P}}{Rdz}\right)
++\left(\frac{\frac{dR}{R}-\frac{dQ}{Q}}{Pdx}\right)
++\left(\frac{\frac{dP}{P}-\frac{dR}{R}}{Qdy}\right)=0.
+\]
+
+\section*{附注 1}
+\textbf{5.} 正如两个变量之间的一切微分方程总是真实的，
+且借它们总能确定变量本身之间的某个关系一样，
+由此我们得知，在包含三个变量的微分方程中，
+情形并非如此，这类方程
+\[
+Pdx+Qdy+Rdz=0
+\]
+并不表示有限量 $x$、$y$ 与 $z$ 本身之间的确定关系，
+除非量 $P$、$Q$、$R$ 如此构成，以致所求得的判别式
+成立。由此可理解，可以提出无穷多这类三个变量之间
+的微分方程，与它们不相容任何有限关系，因此它们
+全然不表示任何东西。也就是说，这类方程可以任意
+构成，并不适合于任何所提出的目的；因为一旦某个
+确定的问题引到三个变量之间的微分方程，就总必须
+有判别式与之相合，否则它全然毫无意义。这样一个
+毫无意义的方程例如是 $zdx+xdy+ydz=0$，甚至不能
+设想 $x$ 与 $y$ 本身的任何函数 $z$ 满足这个方程；
+而且我们的判别式对这个例子给出 $-x-y-z$，这个量
+既然不消失，就表明那个方程的荒谬性。
+
+\section*{附注 2}
+\textbf{6.} 为了使所求得的判别式更容易适用于任何
+出现的情形，先由方程
+\[
+Pdx+Qdy+Rdz=0
+\]
+展开下列值：
+\[
+\left(\frac{\partial Q}{\partial z}\right)
+-\left(\frac{\partial R}{\partial y}\right)=L;\qquad
+\left(\frac{\partial R}{\partial x}\right)
+-\left(\frac{\partial P}{\partial z}\right)=M;\qquad
+\left(\frac{\partial P}{\partial y}\right)
+-\left(\frac{\partial Q}{\partial x}\right)=N,
+\]
+我们的判别式将包含在这个式子中：
+\[
+LP+MQ+NR,
+\]
+它若消失，所提出的方程便是真实的，并将容许某个
+有限方程；但若它不化为零，所提出的方程便是荒谬的，
+甚至不应考虑它的积分。这样，在上面所举的例子中将有
+\[
+P=z;\qquad Q=x;\qquad R=y,
+\]
+由此
+\[
+L=-1;\qquad M=-1\quad\text{且}\quad N=-1,
+\]
+由此判别式 $-x-y-z$ 表明荒谬性。而我们再举一个
+真实方程的例子：
+\[
+dx(yy+nyz+zz)-x(y+nz)dy-xzdz=0,
+\]
+其中因
+\[
+P=yy+nyz+zz;\qquad Q=-xy-nxz;\qquad\text{且}\qquad R=-xz,
+\]
+将有
+\[
+L=-nx;\qquad M=-3z-ny\quad\text{且}\qquad N=3y+2nz,
+\]
+由此
+\[
+\begin{aligned}
+LP+MQ+NR
+={}&-nx(yy+nyz+zz)+x(y+nz)(3z+ny)\\
+&-xz(3y+2nz)\\
+={}&x(-nyy-nnyz-nzz+3yz+3nzz+nyy+nnyz\\
+&-3yz-2nzz)=0,
+\end{aligned}
+\]
+因此，既然此处判别式消失，这个微分方程应被看作
+真实的。用类似的方法，给出这个方程：
+\[
+2dx(y+z)+dy(x+3y+2z)+dz(x+y)=0,
+\]
+因 $P=2y+2z$、$Q=x+3y+2z$、$R=x+y$，得
+\[
+L=2-1=1;\qquad M=1-2=-1\quad\text{且}\quad N=2-1=1,
+\]
+由此
+\[
+LP+MQ+NR=2y+2z-x-3y-2z+x+y=0,
+\]
+由此那个微分方程将是真实的。
+
+\section*{问题 2}
+\textbf{7.} 给出了三个变量 $x$、$y$、$z$ 之间的微分
+方程，它是真实的，求它的积分，由此显明其中一个
+变量是其余两个变量的什么函数。
+
+\emph{解。} 设所提出的微分方程为
+\[
+Pdx+Qdy+Rdz=0,
+\]
+其中 $P$、$Q$、$R$ 是 $x$、$y$ 与 $z$ 本身的这样
+的函数，以致前面求得的真实性判别式
+（\emph{character realitatis}）得到满足。因为若这个
+方程不是真实的，试图积分它便是可笑的。因此我们
+取这个方程为真实的，于是将给出 $x$、$y$ 与 $z$
+本身之间满足所提出方程的关系；为了求得它，应
+考虑：若在积分方程中把一个变量，例如 $z$，看作
+常量，则由它的微分置为等于零，应产生方程
+\[
+Pdx+Qdy=0.
+\]
+因此反过来，把一个变量，例如 $z$，当作常量处理，
+只包含两个变量的微分方程
+\[
+Pdx+Qdy=0
+\]
+的积分将引到所求的积分方程，只要那个量 $z$ 被
+适当地包含在经积分引入的常量中。由此我们收集到
+积分所提出方程的这条规则。把一个变量，例如 $z$，
+看作常量，使有这个只包含两个变量 $x$ 与 $y$ 的
+方程 $Pdx+Qdy=0$；然后求它的完全积分方程，它
+因此将包含任意常数 $C$。其次把这个常数 $C$ 看作
+$z$ 本身的任一函数，而把 $z$ 现在也当作变量，
+将所求得的积分方程重新微分，使全部三个 $x$、$y$
+与 $z$ 都当作变量处理，并把所得的微分方程与所
+提出的 $Pdx+Qdy+Rdz=0$ 比较，其中函数
+$P$ 与 $Q$ 自行产生，而函数 $R$ 与那个乘在元素
+$dz$ 上的量相比较，将确定量 $z$ 以什么方式进入
+那个字母 $C$，这样便得到所求的积分方程，它同时
+将是完全的，因为在那个字母 $C$ 中总留有某个真正
+任意的常数部分，而这个确定须由 $C$ 本身的微分
+求得。
+
+\section*{推论 1}
+\textbf{8.} 因此，这类包含三个变量的微分方程的
+积分，化归为只含两个变量的微分方程的积分，
+后者因此每当许可时，应按上一卷所传授的方法进行。
+
+\section*{推论 2}
+\textbf{9.} 因此这个积分可以按三种方式进行，
+视起初把 $z$、或 $y$、或 $x$ 看作常量而定。
+而总是必须产生同一个积分方程，只要微分方程
+是真实的。
+
+\section*{推论 3}
+\textbf{10.} 若把这个方法试用于不可能的微分方程，
+其常数 $C$ 的确定将不会这样成功，以致它只包含
+那个被当作常量的变量；由此也可以求得真实性的
+判据（\emph{criterium realitatis}）。
+
+\section*{附注}
+\textbf{11.} 为了使这个运算更容易理解，我们先在
+这个不可能的方程上做试验：
+\[
+zdx+xdy+ydz=0.
+\]
+此处取 $z$ 为常量，将有
+\[
+zdx+xdy=0,\qquad\text{即}\qquad \frac{zdx}{x}+dy=0,
+\]
+它的积分是 $zlx+y=C$，其中 $C$ 是 $z$ 本身的函数。
+因此把这个方程微分，也取 $z$ 为变量，并置
+$dC=Ddz$，使 $D$ 也只是 $z$ 本身的函数，将有
+\[
+\frac{zdx}{x}+dy+dzlx=Ddz,\qquad\text{即}\qquad
+zdx+xdy+dz(xlx-Dx)=0.
+\]
+因此应有 $xlx-Dx=y$，即 $D=lx-\dfrac{y}{x}$，
+这是荒谬的。
+
+其次，在真实方程
+\[
+2dx(y+z)+dy(x+3y+2z)+dz(x+y)=0
+\]
+中，上面所述的运算这样进行。取 $y$ 为常量，
+使有
+\[
+2dx(y+z)+dz(x+y)=0,\qquad\text{即}\qquad
+\frac{2dx}{x+y}+\frac{dz}{y+z}=0,
+\]
+它的积分是
+\[
+2l(x+y)+l(y+z)=C,
+\]
+其中 $C$ 也包含 $y$。因此设 $dC=Ddy$，而也取
+$y$ 为变量，微分给出
+\[
+\frac{2dx+2dy}{x+y}+\frac{dy+dz}{y+z}=Ddy,
+\]
+即
+\[
+\begin{aligned}
+&2dx(y+z)+2dy(y+z)+dy(x+y)+dz(x+y)\\
+&\qquad=Ddy(x+y)(y+z),
+\end{aligned}
+\]
+这个式子与所提出的形式相比较，给出 $D=0$，
+因此 $dC=0$，$C$ 成为真正的常数；使积分是
+\[
+(x+y)^{2}(y+z)=\mathrm{Const.}
+\]
+因此我们来展开这类例子中的几个。
+
+\section*{例 1}
+\textbf{12.} 求这个真实微分方程的积分
+\[
+dx(y+z)+dy(x+z)+dz(x+y)=0.
+\]
+
+首先显然这个方程是真实的，因为有
+\[
+\begin{aligned}
+P&=y+z; & L&=1-1=0,\\
+Q&=x+z; & M&=1-1=0,\\
+R&=x+y; & N&=1-1=0.
+\end{aligned}
+\]
+因此取 $z$ 为常量，方程将产生
+\[
+dx(y+z)+dy(x+z)=0,\qquad\text{即}\qquad
+\frac{dx}{x+z}+\frac{dy}{y+z}=0,
+\]
+它的积分是
+\[
+l(x+z)+l(y+z)=f\colon z.
+\]
+因此设
+\[
+(x+z)(y+z)=Z,
+\]
+其中函数 $Z$ 的性质应由微分求出。而有
+\[
+dx(y+z)+dy(x+z)+dz(x+y+2z)=dZ,
+\]
+若从它减去所提出的方程，剩下 $2zdz=dZ$，
+由此 $Z=zz+C$，使完全积分方程是
+\[
+(x+z)(y+z)=zz+C,\qquad\text{即}\qquad xy+xz+yz=C,
+\]
+它固然由所提出的方程本身
+\[
+ydx+zdx+xdy+zdy+xdz+ydz=0
+\]
+容易得出，因为两两合并的项是可积分的。
+
+\section*{例 2}
+\textbf{13.} 求这个真实微分方程的完全积分方程
+\[
+dx(ay-bz)+dy(cz-ax)+dz(bx-cy)=0.
+\]
+
+这个方程的真实性这样表明：因有
+$P=ay-bz$，将有 $L=2c$；
+\[
+Q=cz-ax;\qquad M=2b,\qquad
+R=bx-cy;\qquad N=2a,
+\]
+由此显然 $LP+MQ+NR=0$。
+
+现在取 $z$ 为常量，使有
+\[
+\frac{adx}{cz-ax}+\frac{ady}{ay-bz}=0,\qquad
+\text{因此}\qquad
+\frac1a l\frac{ay-bz}{cz-ax}=f\colon z.
+\]
+\emph{译注：原书此处作 $\frac1a l\dfrac{ay-bz}{cz-ax}$，
+按上式积分应作 $l\dfrac{ay-bz}{cz-ax}$；此处照录。}
+因此设 $\dfrac{ay-bz}{cz-ax}=Z$，微分给出
+\[
+\frac{adx(ay-bz)+ady(cz-ax)+adz(bx-cy)}{(cz-ax)^{2}}=dZ,
+\]
+由它与所提出方程的比较，得 $dZ=0$ 且 $Z=C$，
+使完全积分方程是
+\[
+\frac{ay-bz}{cz-ax}=n,\qquad\text{即}\qquad
+ay+nax=(b+nc)z.
+\]
+而若把积分方程置为
+\[
+Ax+By+Cz=0,
+\]
+这些常数应如此构成，以致有
+\[
+Ac+Bb+Ca=0,
+\]
+这样任意常数便被更匀称地引入。
+
+\section*{推论}
+\textbf{14.} 因此这个方程除以 $(cz-ax)^{2}$ 后
+变为可积分的，而出于同一道理，这些除数
+\[
+(ay-bz)^{2}\quad\text{与}\quad(bx-cy)^{2}
+\]
+也给出同样的结果。因为在积分中这些除数彼此
+保持常数比。也就是说，若 $\dfrac{ay-bz}{cz-ax}=n$，
+将有
+\[
+\frac{bx-cy}{cz-ax}=\frac{-b-nc}{a}
+\quad\text{且}\quad
+\frac{bx-cy}{ay-bz}=\frac{-b-nc}{na}.
+\]
+
+\section*{例 3}
+\textbf{15.} 求这个真实微分方程的完全积分方程
+\[
+dx(yy+yz+zz)+dy(zz+xz+xx)+dz(xx+xy+yy)=0.
+\]
+
+这个方程的真实性由此显明：有
+\[
+\begin{aligned}
+P&=yy+yz+zz, &\text{由此}\quad
+L&=2z+x-x-2y=2(z-y),\\
+Q&=zz+xz+xx, &
+M&=2x+y-y-2z=2(x-z),\\
+R&=xx+xy+yy, &
+N&=2y+z-z-2x=2(y-x),
+\end{aligned}
+\]
+由此得
+\[
+LP+MQ+NR=2(z^{3}-y^{3})+2(x^{3}-z^{3})+2(y^{3}-x^{3})=0.
+\]
+因此为求积分，取 $z$ 为常量，将有
+\[
+\frac{dx}{zz+xz+xx}+\frac{dy}{yy+yz+zz}=0,
+\]
+它的积分是
+\[
+\frac{2}{z\surd3}\,
+\mathrm{Ang.\ tang.}\,\frac{x\surd3}{2z+x}
++\frac{2}{z\surd3}\,
+\mathrm{Ang.\ tang.}\,\frac{y\surd3}{2z+y}=f\colon z,
+\]
+它经合并这些角，变为
+\[
+\frac{2}{z\surd3}\,
+\mathrm{Ang.\ tang.}\,
+\frac{(xy+xz+yz)\surd3}{2zz+xz+yz-xy}=f\colon z.
+\]
+因此设
+\[
+\frac{xy+xz+yz}{2zz+xz+yz-xy}=Z;
+\]
+把这个方程微分，取全部三个 $x$、$y$ 与 $z$ 为
+变量，将产生
+\[
+\frac{\begin{aligned}
+&2zdx(yy+yz+zz)+2zdy(zz+xz+xx)\\
+&\qquad-2dz(xxy+xyy+2xyz+xzz+yzz)
+\end{aligned}}
+{(2zz+xz+yz-xy)^{2}}=dZ,
+\]
+因此既然由所提出的方程有
+\[
+dx(yy+yz+zz)+dy(zz+xz+xx)=-dz(xx+xy+yy),
+\]
+作了代换后将有
+\[
+\frac{-2zdz(xx+xy+yy)-2dz(xxy+xyy+2xyz+xzz+yzz)}
+{(2zz+xz+yz-xy)^{2}}=dZ,
+\]
+它化归为这种形式：
+\[
+\frac{-2dz(x+y+z)(xy+xz+yz)}
+{(2zz+xz+yz-xy)^{2}}=dZ.
+\]
+而因 $Z=\dfrac{xy+xz+yz}{2zz+xz+yz-xy}$，有
+\[
+-\frac{2ZZdz(x+y+z)}{xy+xz+yz}=dZ,\qquad\text{即}\qquad
+-\frac{dZ}{ZZ}=\frac{2dz(x+y+z)}{xy+xz+yz}.
+\]
+因此必须使 $\dfrac{xy+xz+yz}{x+y+z}$ 也只是
+$z$ 本身的函数，称之为 $\Sigma$，使
+$-\dfrac{dZ}{ZZ}=\dfrac{2dz}{\Sigma}$。但事情
+必须只由函数 $Z$ 的形式完成；这可以这样办。
+因有
+\[
+Z=\frac{xy+xz+yz}{2zz+xz+yz-xy},\qquad
+\text{将有}\qquad
+1+Z=\frac{2zz+2xz+2yz}{2zz+xz+yz-xy},
+\]
+由此 $\dfrac{1+Z}{Z}=\dfrac{2z(x+y+z)}{xy+xz+yz}$，
+借这个值，量 $x$ 与 $y$ 从微分方程中消去，得
+\[
+-\frac{dZ}{ZZ}=dz\cdot\frac{1+Z}{zZ},
+\]
+由此
+\[
+-\frac{dZ}{Z(1+Z)}=\frac{dz}{z}
+=-\frac{dZ}{Z}+\frac{dZ}{1+Z},
+\]
+积分得 $lz=l\dfrac{1+Z}{Z}+la$。因此
+\[
+\frac{1+Z}{Z}=\frac{z}{a}\quad\text{且}\quad
+Z=\frac{a}{z-a},
+\]
+使所求的积分方程是
+\[
+\frac{a}{z-a}=\frac{xy+xz+yz}{2zz+xz+yz-xy}
+\qquad\text{（即 $xy+xz+yz=a(x+y+z)$）},
+\]
+\emph{译注：末式中的任意常数 $a$ 已吸收因子 $2$。}
+这个最简单的形式立刻由方程
+\[
+\frac{2z(x+y+z)}{xy+xz+yz}=\frac{1+Z}{Z}=\frac{z}{a}
+\]
+收集到。
+
+\section*{推论}
+\textbf{15.} \emph{译注：原书此处条目号重作 15，
+与上例同号；此处照录。}
+既然所提出方程的完全积分是
+\[
+xy+xz+yz=a(x+y+z),\qquad\text{即}\qquad
+\frac{xy+xz+yz}{x+y+z}=\mathrm{Const.},
+\]
+由它的微分也发现产生所提出的方程本身。由此
+显明，所提出的方程除以 $(x+y+z)^{2}$、或也除以
+$(xy+xz+yz)^{2}$ 后，变为可积分的。
+
+\section*{附注}
+\textbf{16.} 由这个例子可理解，经积分引入的函数
+的确定有时面临不小的困难；因为此处我们费了
+不少周折才求出函数 $Z$。但此处这个探求本可以
+容易得多地进行；因为一当我们求得
+\[
+\frac{xy+xz+yz}{2zz+xz+yz-xy}=Z=f\colon z,
+\]
+本就可以把这个式子本身化得更匀称。也就是说，
+因有
+\[
+\frac1Z=\frac{2zz+xz+yz-xy}{xy+xz+yz},
+\]
+将有 $1+\dfrac1Z=\dfrac{2z(x+y+z)}{xy+xz+yz}$，
+因此
+\[
+\frac{xy+xz+yz}{x+y+z}=\frac{2z}{1+\frac1Z}=f\colon z.
+\]
+
+因此舍去函数 $Z$，立刻设
+\[
+\frac{xy+xz+yz}{x+y+z}=\Sigma=f\colon z,
+\]
+取微分后本身便显明 $d\Sigma=0$，因此
+$\Sigma=\mathrm{Const.}$ 这个问题还可以更容易地
+解，若也取 $y$ 为常量求它的积分，因为这时用类似
+的方法得到这类方程
+\[
+\frac{xy+xz+yz}{x+y+z}=Y=f\colon y;
+\]
+因此，既然这个式子应当同样是 $z$ 本身的函数、
+又是 $y$ 本身的函数，它必须是常数；因此完全
+积分方程将是
+\[
+xy+xz+yz=a(x+y+z).
+\]
+
+\section*{例 4}
+\textbf{17.} 求这个真实微分方程的完全积分方程
+\[
+dx(xx-yy+zz)-zzdy+zdz(y-x)
++\frac{xdz}{z}(yy-xx)=0.
+\]
+
+这个方程的真实性这样表明。因有
+$P=xx-yy+zz$，将有 $L=-3z-\dfrac{2xy}{z}$；
+\[
+Q=-zz;\qquad
+M=-3z+\frac{yy}{z}-\frac{3xx}{z},\qquad
+R=z(y-x)+\frac{x}{z}(yy-xx);\qquad N=-2y,
+\]
+由此作了计算，式子 $LP+MQ+NR$ 消失。
+现在取 $z$ 为常量，我们将有这个方程：
+\[
+dx(xx-yy+zz)-zzdy=0,
+\]
+它的积分固然不明显，除非我们看出 $y=x$ 特别地
+满足它。而由此置 $y=x+\dfrac{zz}{v}$，我们将能
+求出完全积分；因为有
+\[
+dx\left(zz-\frac{2xzz}{v}-\frac{z^{4}}{vv}\right)
+-zzdx+\frac{z^{4}dv}{vv}=0,
+\]
+由此
+\[
+dv-\frac{2xv+zz}{zz}dx=0,
+\]
+它乘以 $e^{-xx/zz}$ 后给出积分
+\[
+e^{-xx/zz}v=\int e^{-xx/zz}dx+f\colon z,
+\]
+其中应注意，在式子 $\int e^{-xx/zz}dx$ 的积分中，
+量 $z$ 被当作常量处理，且有 $v=\dfrac{zz}{y-x}$：
+使有
+\[
+\int e^{-xx/zz}dx
+=\frac{e^{-xx/zz}zz}{y-x}+Z.
+\]
+而若现在我们想把这个方程微分，也取 $z$ 为变量，
+此处出现困难：量 $\int e^{-xx/zz}dx$ 由 $z$ 本身
+的可变性产生的微分应如何确定。此处必须由原理
+重提：若有 $dV=Sdx+Tdz$，将有
+$\left(\dfrac{\partial S}{\partial z}\right)
+=\left(\dfrac{\partial T}{\partial x}\right)$，
+因此若取 $z$ 为常量，
+$T=\int dx\left(\dfrac{\partial S}{\partial z}\right)$。
+现在在我们的情形中，
+\[
+S=e^{-xx/zz}\quad\text{且}\quad
+V=\int e^{-xx/zz}dx,
+\]
+取 $z$ 为常量；因此因有
+\[
+\left(\frac{\partial S}{\partial z}\right)
+=e^{-xx/zz}\cdot\frac{2xx}{z^{3}},\qquad
+\text{故}\qquad
+T=\frac{2}{z^{3}}\int e^{-xx/zz}xxdx.
+\]
+因此量 $\int e^{-xx/zz}dx$ 由 $x$ 与 $z$ 两者的
+可变性产生的完全微分是
+\[
+e^{-xx/zz}dx+\frac{2dz}{z^{3}}\int e^{-xx/zz}xxdx,
+\]
+它应等于另一边
+$\dfrac{e^{-xx/zz}zz}{y-x}+Z$ 的微分，即
+\[
+e^{-xx/zz}\left(
+\frac{2zdz}{y-x}-\frac{zzdy-zzdx}{(y-x)^{2}}
++\frac{2xxdz-2xzdx}{z(y-x)}\right)+dZ.
+\]
+但积分式 $\int e^{-xx/zz}xxdx$ 还造成麻烦，其中
+$z$ 被当作常量：而它可以化归为前一个
+$\int e^{-xx/zz}dx$，若设
+\[
+\int e^{-xx/zz}xxdx
+=Ae^{-xx/zz}x+B\int e^{-xx/zz}dx,
+\]
+因为只把 $x$ 当作变量、微分后产生
+\[
+xxdx=Adx-\frac{2Axxdx}{zz}+Bdx,\qquad
+\text{故}\qquad
+A=-\frac12zz\quad\text{且}\quad B=-A=\frac12zz,
+\]
+使有
+\[
+\int e^{-xx/zz}xxdx
+=-\frac12e^{-xx/zz}xzz
++\frac12zz\int e^{-xx/zz}dx,
+\]
+因此因有
+$\int e^{-xx/zz}dx=\dfrac{e^{-xx/zz}zz}{y-x}+Z$，
+将有
+\[
+\int e^{-xx/zz}xxdx
+=-\frac12e^{-xx/zz}xzz
++\frac{e^{-xx/zz}z^{4}}{2(y-x)}+\frac12Zzz.
+\]
+因此作了代换后，将产生这个微分方程
+\[
+\begin{aligned}
+&e^{-xx/zz}\left(dx-\frac{xdz}{z}
++\frac{zdz}{y-x}\right)+\frac{Zdz}{z}\\
+&\qquad=e^{-xx/zz}\left(
+\frac{2zdz}{y-x}-\frac{zzdy-zzdx}{(y-x)^{2}}
++\frac{2xxdz-2xzdx}{z(y-x)}\right)+dZ,
+\end{aligned}
+\]
+它变为这种形式
+\[
+\begin{aligned}
+&e^{-xx/zz}\left(
+\frac{dx(y+x)}{y-x}-\frac{zzdx}{(y-x)^{2}}
++\frac{zzdy}{(y-x)^{2}}-\frac{zdz}{y-x}
+-\frac{x(y+x)dz}{2z(y-x)}\right)\\
+&\qquad=-\frac{zdZ-Zdz}{z},
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+&\frac{e^{-xx/zz}}{(y-x)^{2}}
+\left(dx(yy-xx-zz)+zzdy-zdz(y-x)
+-\frac{xdz}{z}(yy-xx)\right)\\
+&\qquad=-\frac{zdZ-Zdz}{z},
+\end{aligned}
+\]
+它与所提出的方程相比较，显然应有
+\[
+zdZ-Zdz=0,\qquad\text{即}\qquad Z=nz;
+\]
+使所提出方程的完全积分是
+\[
+\int e^{-xx/zz}dx
+=\frac{e^{-xx/zz}zz}{y-x}+nz,
+\]
+因为在积分 $\int e^{-xx/zz}dx$ 中，量 $z$ 被当作
+常量。
+
+\section*{推论}
+\textbf{18.} 因此所提出的方程乘以
+$\dfrac{1}{(y-x)^{2}}e^{-xx/zz}$ 后变为可积分的；
+而这时积分就是我们所求得的方程本身。
+
+\section*{附注 1}
+\textbf{19.} 这个例子尤其值得注意，因为在它的解中
+调用了某些技巧，在前面的例子中并不需要它们。
+而借式子 $\int e^{-xx/zz}dx$，积分看来没有被
+充分确定。因为既然在其中把 $z$ 置为常量，
+经积分引入的常数并不能由 $nz$ 确定，因为没有
+规定 $\int e^{-xx/zz}dx$ 应按什么法则取：是使它
+在置 $x=0$ 时消失，还是以任何别的方式？而这个
+疑问可以消除，若我们把所求得的方程除以 $z$，
+使积分式成为 $\int e^{-xx/zz}\dfrac{dx}{z}$；
+其中因 $\dfrac{dx}{z}$ 是 $d.\dfrac{x}{z}$，
+显然它表出 $\dfrac{x}{z}$ 本身的某个函数；
+而若置 $\dfrac{x}{z}=p$，我们的积分方程将是
+\[
+\int e^{-pp}dp+\mathrm{Const.}
+=e^{-pp}\frac{z}{y-x},
+\]
+此处那个条件——在积分式中量 $z$ 应被当作常量——
+也不再成立，而积分被同样确定，正如方程只包含
+两个变量一样。若我们考虑过这一情形，式子
+$\int e^{-xx/zz}dx$ 由 $x$ 与 $z$ 两者的可变性
+产生的完全微分就不会造成任何困难。因为在我们
+得到方程
+\[
+\int e^{-xx/zz}dx
+=e^{-xx/zz}\frac{zz}{y-x}+f\colon z
+\]
+之后，我们把它这样表示：
+\[
+\int e^{-xx/zz}\frac{dx}{z}
+=\int e^{-xx/zz}d.\frac{x}{z}
+=e^{-xx/zz}\frac{z}{y-x}+Z,
+\]
+其中既然积分式中也引入了 $z$ 本身的可变性，
+若把它微分，取全部 $x$、$y$ 与 $z$ 为变量，
+将产生
+\[
+\begin{aligned}
+&e^{-xx/zz}\left(\frac{dx}{z}-\frac{xdz}{zz}\right)\\
+&\quad=e^{-xx/zz}\left(
+\frac{dz}{y-x}+\frac{zdx-zdy}{(y-x)^{2}}
+-\frac{2xdx}{z(y-x)}
++\frac{2xxdz}{zz(y-x)}\right)+dZ,
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+&e^{-xx/zz}\left(
+\frac{dx(y+x)}{z(y-x)}-\frac{zdx}{(y-x)^{2}}
++\frac{zdy}{(y-x)^{2}}
+-\frac{xdz(y+x)}{zz(y-x)}-\frac{dz}{y-x}\right)
+=dZ,
+\end{aligned}
+\]
+它化归为这种形式：
+\[
+\frac{e^{-xx/zz}}{z(y-x)^{2}}
+\left(dx(yy-xx-zz)+zzdy-zdz(y-x)
+-\frac{xdz}{z}(yy-xx)\right)=dZ,
+\]
+由此显明应有 $dZ=0$ 且 $Z=\mathrm{Const.}$，
+这样便得出前面求得的积分方程。
+
+\section*{附注 2}
+\textbf{20.} 若代替 $z$，取其余的 $x$ 或 $y$ 中
+另一个为常量，也会产生同一个积分；此处一般地
+应注意，若这类方程
+\[
+Pdx+Qdy+Rdz=0
+\]
+取 $z$ 为常量时能够处理，那么无论取三个变量中
+哪一个为常量，解法也应当成功，即使这有时不
+那么容易看清。这样，在所提出的方程中若把 $y$
+当作常量，将要解这个方程：
+\[
+dx(xx+zz-yy)-zdz(x-y)-\frac{xdz}{z}(xx-yy)=0,
+\]
+它乘以 $z$ 后，既然变为这种形式
+\[
+(zdx-xdz)(xx+zz-yy)+yzzdz=0,
+\]
+便容易显明，置 $x=pz$ 可使它变得更简单，
+因为这时因 $zdx-xdz=zzdp$，将产生
+\[
+dp(ppzz+zz-yy)+ydz=0.
+\]
+再设 $z=qy$，将有
+\[
+dp(ppqq+qq-1)+dq=0,
+\]
+$q=\dfrac1p$ 满足它，设 $q=\dfrac1p+\dfrac1r$，
+将有
+\[
+dp\left(\frac{1}{pp}+\frac{2}{pr}+\frac{1}{rr}
++\frac{2p}{r}+\frac{pp}{rr}\right)
+-\frac{dp}{pp}-\frac{dr}{rr}=0,
+\]
+即 $dp(2ppr+p^{3}+2r+p)-pdr=0$，或
+\[
+dr-\frac{2rdp(pp+1)}{p}=dp(pp+1),
+\]
+它乘以 $\dfrac{1}{pp}e^{-pp}$ 并积分后给出
+\[
+e^{-pp}\frac{r}{pp}
+=\int e^{-pp}\frac{dp(pp+1)}{pp}.
+\]
+而 $\int\dfrac{e^{-pp}dp}{pp}
+=-\dfrac{e^{-pp}}{p}-2\int e^{-pp}dp$，由此
+\[
+e^{-pp}\left(\frac{r}{pp}+\frac1p\right)
+=-\int e^{-pp}dp.
+\]
+现在因有 $p=\dfrac{x}{z}$ 且 $\dfrac1p=\dfrac{z}{x}$，
+$\dfrac1r=\dfrac{z}{y}-\dfrac{z}{x}
+=\dfrac{z(x-y)}{xy}$，将有
+\[
+r=\frac{xy}{z(x-y)},\qquad
+\frac{r}{pp}=\frac{yz}{x(x-y)},\qquad\text{且}\qquad
+\frac{r}{pp}+\frac1p=\frac{z}{x-y}.
+\]
+由此我们的积分方程将是
+\[
+\int e^{-xx/zz}d.\frac{x}{z}
+=e^{-xx/zz}\frac{z}{y-x}+f\colon y,
+\]
+它的微分，若也把 $y$ 当作变量，与所提出的方程
+相比较，将如前给出 $f\colon y=\mathrm{Const.}$
+
+此外，既然在这些例子中变量 $x$、$y$、$z$ 处处
+构成相同数目的维数（\emph{dimensionum numerum}），
+我将阐述处理这类方程的一般方法。
+
+\section*{问题 3}
+\textbf{21.} 若在微分方程
+\[
+Pdx+Qdy+Rdz=0
+\]
+中，函数 $P$、$Q$、$R$ 是 $x$、$y$ 与 $z$ 本身的
+同维数（\emph{eiusdem numeri dimensionum}，即同次
+齐次）的函数；若它确实是真实的，求它的积分。
+
+\emph{解。} 设 $n$ 是三个变量 $x$、$y$ 与 $z$ 在
+函数 $P$、$Q$、$R$ 中构成的维数，而置 $x=pz$ 且
+$y=qz$，将有
+\[
+P=z^{n}S;\qquad Q=z^{n}T\quad\text{且}\quad R=z^{n}V,
+\]
+使现在 $S$、$T$、$V$ 将只是两个变量 $p$ 与 $q$
+的函数。现在因有
+\[
+dx=pdz+zdp\quad\text{且}\quad dy=qdz+zdq,
+\]
+我们的方程取这种形式：
+\[
+dz(pS+qT+V)+Szdp+Tzdq=0,
+\]
+即
+\[
+\frac{dz}{z}+\frac{Sdp+Tdq}{pS+qT+V}=0,
+\]
+这个方程不能是真实的，除非包含两个变量 $p$ 与
+$q$ 的微分式 $\dfrac{Sdp+Tdq}{pS+qT+V}$ 本身是
+可积分的；这将在有下式时发生：
+\[
+\begin{aligned}
+&(qT+V)\left(\frac{\partial S}{\partial q}\right)
++pT\left(\frac{\partial S}{\partial p}\right)
+-(pS+V)\left(\frac{\partial T}{\partial p}\right)
+-qS\left(\frac{\partial T}{\partial q}\right)\\
+&\qquad-S\left(\frac{\partial V}{\partial q}\right)
++T\left(\frac{\partial V}{\partial p}\right)=0.
+\end{aligned}
+\]
+因此每当这个判别式成立时，我们的方程便是真实的，
+它的积分将是
+\[
+lz+\int\frac{Sdp+Tdq}{pS+qT+V}=\mathrm{Const.},
+\]
+其中只需代替字母 $p$ 与 $q$，恢复所取的值
+$\dfrac{x}{z}$ 与 $\dfrac{y}{z}$。
+
+\section*{推论 1}
+\textbf{22.} 这样，在我们的第一个例子（§12）中，
+因有
+\[
+P=y+z;\qquad Q=x+z;\qquad R=x+y,
+\]
+将有 $S=q+1$、$T=p+1$、$V=p+q$，且
+\[
+\frac{dz}{z}
++\frac{(q+1)dp+(p+1)dq}{2pq+2p+2q}=0;
+\]
+它的积分是
+\[
+lz+\frac12l(pq+p+q)
+=\frac12l(xy+xz+yz)=C,
+\]
+即 $xy+xz+yz=C$。
+
+\section*{推论 2}
+\textbf{23.} 在第二个例子（§13）中，有
+\[
+P=ay-bz;\qquad Q=cz-ax;\qquad R=bx-cy,
+\]
+由此 $S=aq-b$、$T=c-ap$、$V=bp-cq$。因此
+\[
+\frac{dz}{z}
++\frac{(aq-b)dp+(c-ap)dq}{0}=0,
+\]
+由此 $(aq-b)dp+(c-ap)dq=0$，积分得
+\[
+l\frac{aq-b}{c-ap}
+=l\frac{ay-bz}{cz-ax}=C.
+\]
+
+\section*{推论 3}
+\textbf{24.} 在第三个例子（§14）中，
+\emph{译注：原书此处引作 §14，按上文应作 §15；
+此处照录。}
+有 $S=qq+q+1$、$T=pp+p+1$ 且 $V=pp+pq+qq$，
+由此
+\[
+\frac{dz}{z}
++\frac{dp(qq+q+1)+dq(pp+p+1)}
+{(p+q+1)(pq+p+q)}=0,
+\]
+其中分母是 $(p+q+1)(pq+p+q)$，由此这个分式
+分解为这两部分
+\[
+\frac{-dp-dq}{p+q+1}
++\frac{dp(q+1)+dq(p+1)}{pq+p+q},
+\]
+由此积分由对数化为数，产生
+\[
+\frac{z(pq+p+q)}{p+q+1}
+=\frac{xy+xz+yz}{x+y+z}=C.
+\]
+
+\section*{推论 4}
+\textbf{25.} 在第四个例子（§17）中，有
+$S=pp-qq+1$、$T=-1$、$V=q-p+p(qq-pp)$，
+由此
+\[
+\frac{dz}{z}+\frac{dp(pp-qq+1)-dq}{0}=0,
+\]
+因此
+\[
+dq=dp(pp-qq+1).
+\]
+因此因 $q=p$ 满足它，置 $q=p+\dfrac1r$，将有
+$dr-2prdp=dp$；积分得
+\[
+e^{-pp}r=\int e^{-pp}dp
+=e^{-pp}\cdot\frac{1}{q-p},
+\]
+使积分是
+\[
+e^{-xx/zz}\cdot\frac{z}{y-x}
+=\int e^{-xx/zz}d.\frac{x}{z}+\mathrm{Const.}
+\]
+
+\section*{附注}
+\textbf{26.} 因此，既然包含三个变量的微分方程
+没有其特有的困难，因为它们的解法，只要它们是
+真实的，总是可以化归为两个变量的微分方程，
+我便不再继续讨论这一论题。而关于这类三个变量
+的微分方程，其中微分本身升到更多的维数，例如
+\[
+Pdx^{2}+Qdy^{2}+Rdz^{2}
++2Sdxdy+2Tdxdz+2Vdydz=0,
+\]
+一般应这样理解：除非借开方能化归为形式
+\[
+Pdx+Qdy+Rdz=0,
+\]
+它们总是荒谬的。因为无论积分方程如何构成，
+由它 $z$ 本身的值都应能如此确定，以致 $z$ 等于
+两个变量 $x$ 与 $y$ 的函数，由此将有
+$dz=pdx+qdy$；而这些变量 $x$ 与 $y$ 并不以任何
+方式彼此依赖。因此这个值 $pdx+qdy$ 代替 $dz$
+代入微分方程后，应如此满足它，以致全部项彼此
+消灭，而这不能发生，若由方程
+的解法中，$dz$ 如此确定，以致微分 $dx$ 与 $dy$
+被根号所包含。由此，上面举例引出的那个方程，
+既然经解法给出
+\[
+dz=\frac{-Tdx-Vdy
++\surd\big((TT-RP)dx^{2}+2(TV-RS)dxdy
++(VV-RQ)dy^{2}\big)}{R},
+\]
+便不能是真实的，除非根能开出，即除非方程本身
+能分解为形式
+\[
+Pdx+Qdy+Rdz
+\]
+的因子。而即使这发生，且把这些因子置为等于零，
+方程仍将不是真实的，除非上面传授的判据成立。
+由此显明，甚至这类包含四个或更多变量的方程，
+也没有更多困难。
+
+\section*{问题 4}
+\textbf{27.} 若 $V$ 是两个变量 $x$ 与 $y$ 的任一
+函数，而在积分式 $\int Vdx$ 中量 $y$ 被当作常量，
+确定这个形式 $\int Vdx$ 的微分，若除 $x$ 外也把
+$y$ 当作变量。
+
+\emph{解。} 设这个积分式 $\int Vdx=Z$，而 $Z$
+当然将是两个变量 $x$ 与 $y$ 的函数，即使在积分
+本身中把 $y$ 当作常量。而显然，若反过来在微分
+中取 $y$ 为常量，将有 $dZ=Vdx$。因此若也把 $y$
+置为变量，$Z=\int Vdx$ 本身的微分将有这种形式：
+\[
+dZ=Vdx+Qdy,
+\]
+问题归结为确定这个量 $Q$。而因为形式 $Vdx+Qdy$
+是真正的微分，必须有
+$\left(\dfrac{\partial V}{\partial y}\right)
+=\left(\dfrac{\partial Q}{\partial x}\right)$；
+由此
+$dx\left(\dfrac{\partial V}{\partial y}\right)
+=dx\left(\dfrac{\partial Q}{\partial x}\right)$。
+而 $dx\left(\dfrac{\partial Q}{\partial x}\right)$
+是 $Q$ 本身的微分，若把 $y$ 当作常量；由此，
+若式子 $dx\left(\dfrac{\partial V}{\partial y}\right)$
+这样积分，把 $y$ 当作常量处理，便求得 $Q$，
+即 $Q=\int dx\left(\dfrac{\partial V}{\partial y}\right)$。
+因此式子 $Z=\int Vdx$ 由 $x$ 与 $y$ 两者的可变性
+产生的微分将是
+\[
+dZ=Vdx+dy\cdot\int dx
+\left(\frac{\partial V}{\partial y}\right).
+\]
+
+\section*{推论 1}
+\textbf{28.} 因为 $V$ 是 $x$ 与 $y$ 本身的函数，
+若设 $dV=Rdx+Sdy$，将有
+$S=\left(\dfrac{\partial V}{\partial y}\right)$；
+由此得
+\[
+dZ=d.\int Vdx=Vdx+dy\int Sdx,
+\]
+即在式子 $\int Sdx$ 的积分中，正如在式子
+$\int Vdx$ 中一样，只应把量 $x$ 当作变量。
+
+\section*{推论 2}
+\textbf{29.} 若 $V$ 是 $x$ 与 $y$ 本身的齐次函数，
+维数 $=n$，置 $dV=Rdx+Sdy$，将有 $Rx+Sy=nV$，
+因此 $S=\dfrac{nV}{y}-\dfrac{Rx}{y}$，由此
+$\int Sdx=\dfrac{n}{y}\int Vdx-\dfrac{1}{y}\int Rxdx$。
+而因 $y$ 是常量，有 $Rdx=dV$，由此
+$\int Rxdx=\int xdV=Vx-\int Vdx$，因此
+$\int Sdx=\dfrac{n+1}{y}\int Vdx-\dfrac{Vx}{y}$，且
+\[
+dZ=d.\int Vdx
+=Vdx-\frac{Vxdy}{y}+\frac{(n+1)dy}{y}\int Vdx.
+\]
+
+\section*{推论 3}
+\textbf{30.} 同一结果更容易由这一考虑求得：
+函数 $Z=\int Vdx$ 将是 $n+1$ 维的齐次函数，
+因此置 $dZ=Vdx+Qdy$，将有 $Vx+Qy=(n+1)Z$；
+因此 $Q=\dfrac{(n+1)Z}{y}-\dfrac{Vx}{y}$，如前。
+
+\section*{附注}
+\textbf{31.} 这个问题我以前、且在上一卷中已经
+用过，然而我认为在这里专门讨论它并非无益，
+因为这一卷处理两个及更多变量的函数。而主要
+事务并不在于这类微分方程——如我在本章中教
+积分的那些，这固然简短地完成了——而是既然
+两个变量 $x$ 与 $y$ 的函数 $V$ 的微分给出两个
+式子 $\left(\dfrac{\partial V}{\partial x}\right)$
+与 $\left(\dfrac{\partial V}{\partial y}\right)$，
+$V$ 是这类函数时，在此处主要考察这类问题：
+这样的函数 $V$ 应由这两个式子
+$\left(\dfrac{\partial V}{\partial x}\right)$ 与
+$\left(\dfrac{\partial V}{\partial y}\right)$ 的
+任一既定关系确定。而这个关系借这些式子与两个
+变量 $x$ 与 $y$ 之间的方程表出，所求的函数 $V$
+本身也可以进入这个方程，由这个方程的性质，
+应求得论述的划分。也就是说，这一节所从事
+解决的一般问题是这样：求两个变量 $x$ 与 $y$ 的
+函数 $V$，它满足在量 $x$、$y$、$V$、
+$\left(\dfrac{\partial V}{\partial x}\right)$ 与
+$\left(\dfrac{\partial V}{\partial y}\right)$ 之间
+提出的任一方程。而若在这个方程中只进入两个
+微分式
+$\left(\dfrac{\partial V}{\partial x}\right)$ 或
+$\left(\dfrac{\partial V}{\partial y}\right)$ 中的
+一个，解法并不困难，且化归为只包含两个变量
+的微分方程的情形；但当这两个式子都进入所提出
+的方程时，问题要困难得多，且常常不能用数目
+来解，即使只包含两个变量的微分方程的解法被
+容许：因为在这一事务中，每当能把解法化归为
+两个变量之间的微分方程的积分时，问题应被
+看作已解。因此，既然由所提出的方程，式子
+$\left(\dfrac{\partial V}{\partial y}\right)$ 等于
+由量 $x$、$y$、$V$ 与
+$\left(\dfrac{\partial V}{\partial x}\right)$ 构成
+的任一函数，按这个函数的性质，视它较简单、
+且只包含式子
+$\left(\dfrac{\partial V}{\partial x}\right)$，
+或除它外还包含其余量中的一个，或甚至包含
+其中两个乃至全部，我们来划分接下来的论述。
+保持这个次序，将最容易显明，迄今能做到多少，
+还有多少尚待求。此外，关于把两个微分式变换
+到别的变量的某些辅助手段，也将出现而应阐述。
+
+\section*{本节的划分}
+\textbf{32.} 为了使在本节中应讨论的各部分以
+更清楚的面貌呈现，因为这些问题围绕两个变量
+的函数，设 $x$ 与 $y$ 是两个变量，而 $z$ 是
+应由微分的某种关系确定的它们的函数，使要求
+$x$、$y$ 与 $z$ 之间的有限方程。而我们设
+$dz=pdx+qdy$，使按接受的记号方式
+$p=\left(\dfrac{\partial z}{\partial x}\right)$ 且
+$q=\left(\dfrac{\partial z}{\partial y}\right)$，
+因此 $p$ 与 $q$ 是进入所提出关系的微分式。
+因此一般地，这个关系将是在量 $p$、$q$、$x$、
+$y$ 与 $z$ 之间提出的任一方程，而若能有一种
+方法，由在这些量 $p$、$q$、$x$、$y$ 与 $z$ 之间
+给出的任一方程，求出 $x$、$y$ 与 $z$ 之间的
+方程，这一节便将完全完成；而这既然一般地
+甚至对一个变量的函数也不能做到，在此处便
+更少可以期待，由此只应展开那些容许解法的
+情形。而首先，当在所提出的方程中微分式 $p$
+或 $q$ 完全缺席，使方程或在 $p$、$x$、$y$ 与
+$z$ 之间、或在 $q$、$x$、$y$ 与 $z$ 之间提出时，
+解法成功。其次，只包含两个微分式 $p$ 与 $q$
+的方程，使其中一个应是另一个的任一函数，
+可以方便地解。然后接着是除 $p$ 与 $q$ 外还
+包含有限量 $x$ 或 $y$ 或 $z$ 中一个的方程，
+我们来看这类情形中哪些能解。次序还要求，
+我们进到除两个微分式 $p$ 与 $q$ 外还包含有限量
+中的两个——或 $x$ 与 $y$、或 $x$ 与 $z$、或 $y$
+与 $z$——的方程；最后我们将论述包含全部字母
+$p$、$q$、$x$、$y$ 与 $z$ 的方程的解法，变换的
+辅助手段随后阐述。
+
+% 本文件止于 §32；全章 §1--§32（原书 p.3--36）
+% 已全译，下一章始于原书 p.37。

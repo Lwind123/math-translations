@@ -1,0 +1,1082 @@
+% 欧拉《积分学原理》卷三 第一部分第二节（Sectio secunda）第二章
+% De una formula differentiali secundi gradus per reliquas
+% quantitates utcunque data
+% 《论一个二阶微分式由其余量以任意方式给定》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书
+% p.198--233（下一章始于 p.234），§245--§295，问题 41--47。
+% 本文件逐句全译全章，不跳节；自拉丁原文翻译，未转译
+% Ian Bruce 或任何现代英译。
+% 记号照录原书：微分作 d，平方写作 xx、yy，根号作 \surd，
+% l 为双曲对数（今自然对数），Ang. sin.、Ang. tang. 为
+% 反正弦、反正切，f\colon y 表示 y 的函数；
+% (dz/dx)、(ddz/dx^{2})、(ddz/dxdy) 等括弧式表示
+% 取另一变量为常量时的偏微分之比。
+% 原书疑似误印处照录并加译注，未默改（见 §262、§263
+% 条目号误印 162、163，及 §294、§295 之 F\colon Y）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论一个二阶微分式由其余量以任意方式给定}
+% De una formula differentiali secundi gradus per reliquas
+% quantitates utcunque data
+
+\noindent\emph{译者按：本章原书 p.198--233，§245--§295，
+共问题 41--47，本文件逐句全译。章题言「一个」二阶微分式
+由其余量给定：先论 $(ddz/dx^{2})$、$(ddz/dy^{2})$、
+$(ddz/dxdy)$ 单独由 $x$、$y$（乃至 $z$ 与一阶式）决定者，
+末论混合式 $(ddz/dxdy)$ 与一阶式及 $z$ 本身相联、
+而系数须满足何种关系方能完全积分者。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§245、§254、§267、§275、§287）：
+  % 固定一个变量，把二阶式化为一阶方程积分一次，
+  % 积分常数取为另一变量的任意函数，再积分第二次。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.4)
+    {一个二阶微分式由其余量给定\\
+     $(ddz/dx^{2})=P$（§245）、$(ddz/dxdy)=P$（§267）};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.8)
+    {固定一个变量，先对另一变量积分\\
+     积分常数是被固定变量的任意函数 $f\colon y$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {再积分第二次，得含两个任意函数的完全积分\\
+     $z=\int dx\int Pdx+xf\colon y+F\colon y$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.4)
+    {式中并含一阶式时，先置 $(dz/dx)=v$ 化为一阶方程\\
+     $(ddz/dx^{2})=P(dz/dx)+Q$（§254）、
+     $(ddz/dxdy)=P(dz/dx)+Q$（§275）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {混合式并含 $z$ 本身时，置 $z=e^{V}v$ 化归前式\\
+     须 $R=PQ+(dQ/dy)$ 方可完全积分（§287--§295）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.2)
+    {问题 43 把 $P$、$Q$ 推广为 $x$、$y$、$z$ 三者的函数（§261），\\
+     问题 46 只求 $(ddz/dxdy)=az$ 的特解（§282）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 41}
+\textbf{245.} 若 $z$ 须是 $x$ 与 $y$ 的这样一个函数，使二阶式
+$\left(\dfrac{ddz}{dx^{2}}\right)$ 等于给定的 $x$ 与 $y$ 的函数，
+求函数 $z$ 的性质（\emph{indoles}）。
+
+\emph{解。} 设 $P$ 为那个给定的 $x$ 与 $y$ 的函数，使须有
+$\left(\dfrac{ddz}{dx^{2}}\right)=P$。今取 $y$ 为常量，并因
+$d\left(\dfrac{dz}{dx}\right)=dx\left(\dfrac{ddz}{dx^{2}}\right)$，
+将有 $d\left(\dfrac{dz}{dx}\right)=Pdx$，由此积分得
+\[
+\left(\frac{dz}{dx}\right)=\int Pdx+\mathrm{Const.},
+\]
+其中在这次积分中，量 $y$ 被当作常量，而须添加的常量将表示
+$y$ 的任一函数；这样，这第一次积分给出
+\[
+\left(\frac{dz}{dx}\right)=\int Pdx+f\colon y.
+\]
+今再把量 $y$ 看作常量，将有
+$dz=dx\left(\dfrac{dz}{dx}\right)$，即
+$dz=dx\int Pdx+dxf\colon y$，其中 $\int Pdx$ 是 $x$ 与 $y$ 的
+函数，而 $y$ 被当作常量；于是再次施行积分，将给出
+\[
+z=\int dx\int Pdx+xf\colon y+F\colon y,
+\]
+这就是所提出的微分方程
+$\left(\dfrac{ddz}{dx^{2}}\right)=P$ 的完全积分
+（\emph{integrale completum}）；因为它由两个任意函数
+$f\colon y$ 与 $F\colon y$ 补全，其中每一个都可任意取，
+以致甚至不连续函数（\emph{functiones discontinuae}）
+也不被排除。
+
+\section*{推论 1}
+\textbf{246.} 因此，若提出这个条件
+$\left(\dfrac{ddz}{dx^{2}}\right)=0$，它的完全积分将是
+\[
+z=xf\colon y+F\colon y,
+\]
+因为 $P=0$，其正确性由微分即可看出；由此先得
+$\left(\dfrac{dz}{dx}\right)=f\colon y$，再得
+$\left(\dfrac{ddz}{dx^{2}}\right)=0$。
+
+\section*{推论 2}
+\textbf{247.} 一般情形下所求得的完全积分，也以同样方式由
+微分来验证。因为当我们求得
+\[
+z=\int dx\int Pdx+xf\colon y+F\colon y
+\]
+时，第一次微分给出
+$\left(\dfrac{dz}{dx}\right)=\int Pdx+f\colon y$，
+重复一次则给出 $\left(\dfrac{ddz}{dx^{2}}\right)=P$。
+
+\section*{推论 3}
+\textbf{248.} 以类似方式，若提出条件
+$\left(\dfrac{ddz}{dy^{2}}\right)=Q$，其中 $Q$ 是 $x$ 与 $y$ 的
+任一函数，完全积分求得为
+\[
+z=\int dy\int Qdy+yf\colon x+F\colon x,
+\]
+其中在这二重积分 $\int dy\int Qdy$ 中，量 $x$ 被当作常量。
+
+\section*{附注}
+\textbf{249.} 由此可见这类由二阶微分式产生的积分的道理，
+它在于：这里须引入两个任意函数；关于这些函数还须注意，
+它们既可以是不连续的，也可以是连续的。因此，除非这类
+积分按本节的整个进程都包含两个这样的任意函数，否则
+它们不能被看作完全的。因为每当一个问题归结为这类方程
+$\left(\dfrac{ddz}{dx^{2}}\right)=P$ 时，它的性质总是如此
+构成的：给 $x$ 以某个确定的值 $x=a$，则式
+$\left(\dfrac{dz}{dx}\right)$ 与量 $z$ 本身，都能等于 $y$ 的
+任一给定函数。由此可见，无论是积分 $\int Pdx$，还是这个
+$\int dx\int Pdx$，都应这样取，使它们在 $x=a$ 的情形下
+消失；这时在同一情形下将有
+$\left(\dfrac{dz}{dx}\right)=f\colon y$ 且
+$z=af\colon y+F\colon y$，由此按问题的性质，两个函数
+$f\colon y$ 与 $F\colon y$ 都被确定。既然这种应用若没有
+完全积分便不能施行，我们在此便尤其应当致力于此：
+一切这类问题的积分都须是完全的。但这里我须一劳永逸地
+提醒：每当出现这类式 $\int Pdx$ 时，应理解为只有量 $x$
+是变量；即使 $y$ 也是变量，式 $\int Pdx$ 也并不表示
+那个积分应被接纳。以类似方式，在式 $\int dx\int Pdx$ 中，
+在两次积分中都应只取 $x$ 为变量。但若出现这样的式
+$\int dy\int Pdx$，则应理解为积分 $\int Pdx$ 应只就 $x$ 的
+可变性来收集，而若置 $\int Pdx=R$，则这里只有 $y$ 应
+看作变量，即求 $\int Rdy$。
+
+\section*{例 1}
+\textbf{250.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使 $\left(\dfrac{ddz}{dx^{2}}\right)=\dfrac{xy}{a}$。
+
+因这里 $P=\dfrac{xy}{a}$，将有
+$\int Pdx=\dfrac{xxy}{2a}$ 与
+$\int dx\int Pdx=\dfrac{x^{3}y}{6a}$；这样由第一次积分
+将有
+\[
+\left(\frac{dz}{dx}\right)=\frac{xxy}{2a}+f\colon y,
+\]
+以致置 $x=a$ 时，式 $\left(\dfrac{dz}{dx}\right)$ 能等于
+$y$ 的任一函数，即等于任一曲线的纵坐标
+（\emph{applicata}），其横坐标为 $y$。然后施行第二次
+积分，将有
+\[
+z=\frac{x^{3}y}{6a}+xf\colon y+F\colon y,
+\]
+这个值在 $x=a$ 的情形下又能等于 $y$ 的任一函数。
+
+\section*{例 2}
+\textbf{251.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使
+$\left(\dfrac{ddz}{dx^{2}}\right)=
+\dfrac{ax}{\surd(xx+yy)}$。
+
+因 $P=\dfrac{ax}{\surd(xx+yy)}$，将有
+$\int Pdx=a\surd(xx+yy)$，以及
+\[
+\int dx\int Pdx=a\int dx\surd(xx+yy)
+=\tfrac12 ax\surd(xx+yy)
++\tfrac12 ayyl\bigl(x+\surd(xx+yy)\bigr),
+\]
+由此第一次积分给出
+$\left(\dfrac{dz}{dx}\right)=a\surd(xx+yy)+f\colon y$，
+第二次则给出
+\[
+z=\tfrac12 ax\surd(xx+yy)
++\tfrac12 ayyl\bigl(x+\surd(xx+yy)\bigr)
++xf\colon y+F\colon y.
+\]
+
+\section*{例 3}
+\textbf{252.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使
+$\left(\dfrac{ddz}{dx^{2}}\right)=
+\dfrac{1}{\surd(aa-xx-yy)}$。
+
+当 $P=\dfrac{1}{\surd(aa-xx-yy)}$ 时，将有
+$\int Pdx=\text{Ang. sin.}\,
+\dfrac{x}{\surd(aa-yy)}$，然后
+\[
+\int dx\int Pdx
+=x\,\text{Ang. sin.}\,\frac{x}{\surd(aa-yy)}
+-\int\frac{xdx}{\surd(aa-xx-yy)}.
+\]
+因此第一次积分给出
+\[
+\left(\frac{dz}{dx}\right)
+=\text{Ang. sin.}\,\frac{x}{\surd(aa-yy)}+f\colon y,
+\]
+由此所求函数本身将是
+\[
+z=x\,\text{Ang. sin.}\,\frac{x}{\surd(aa-yy)}
++\surd(aa-xx-yy)+xf\colon y+F\colon y.
+\]
+
+\section*{例 4}
+\textbf{253.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使 $\left(\dfrac{ddz}{dx^{2}}\right)=x\sin.(x+y)$。
+
+因 $P=x\sin.(x+y)$，将有
+\begin{align*}
+\int Pdx&=\int xdx\sin.(x+y)
+=-x\cos.(x+y)+\int dx\cos.(x+y)\\
+&=-x\cos.(x+y)+\sin.(x+y).
+\end{align*}
+然后有
+$\int xdx\cos.(x+y)=x\sin.(x+y)+\cos.(x+y)$，
+因此
+$\int dx\int Pdx=-2\cos.(x+y)-x\sin.(x+y)$。
+所以我们的两个积分将是
+$\left(\dfrac{dz}{dx}\right)
+=\sin.(x+y)-x\cos.(x+y)+f\colon y$ 与
+$z=-2\cos.(x+y)-x\sin.(x+y)+xf\colon y+F\colon y$。
+
+\section*{问题 42}
+\textbf{254.} 若 $z$ 须是变量 $x$ 与 $y$ 的这样一个函数，
+使
+\[
+\left(\frac{ddz}{dx^{2}}\right)
+=P\left(\frac{dz}{dx}\right)+Q,
+\]
+其中 $P$ 与 $Q$ 是 $x$ 与 $y$ 本身的任一函数，求函数 $z$
+的一般性质。
+
+\emph{解。} 这里置 $\left(\dfrac{dz}{dx}\right)=v$，使
+$\left(\dfrac{ddz}{dx^{2}}\right)=\left(\dfrac{dv}{dx}\right)$，
+我们须积分的方程将是
+$\left(\dfrac{dv}{dx}\right)=Pv+Q$；因此只把 $x$ 看作变量，
+并因 $dv=dx\left(\dfrac{dv}{dx}\right)$，将有
+$dv=Pvdx+Qdx$；这个方程乘以 $e^{-\int Pdx}$ 并积分，给出
+$e^{-\int Pdx}v=\int e^{-\int Pdx}Qdx+f\colon y$，因此
+\[
+\left(\frac{dz}{dx}\right)
+=e^{\int Pdx}\int e^{-\int Pdx}Qdx
++e^{\int Pdx}f\colon y.
+\]
+只保留 $x$ 为变量，把 $y$ 看作常量，并因
+$dz=dx\left(\dfrac{dz}{dx}\right)$，将有
+\[
+z=\int e^{\int Pdx}dx\int e^{-\int Pdx}Qdx
++f\colon y\int e^{\int Pdx}dx+F\colon y,
+\]
+这因两个任意函数 $f\colon y$ 与 $F\colon y$ 而是完全积分。
+
+\section*{推论 1}
+\textbf{255.} 这个问题比前一个宽广得多，因为所提出的
+条件也包含一阶式 $\left(\dfrac{dz}{dx}\right)$，而求解
+仍然顺利成功。
+
+\section*{推论 2}
+\textbf{256.} 因此这里需要四重积分：首先须求积分
+$\int Pdx$，若置它为 $=lR$，其次须求积分
+$\int e^{\int Pdx}dx=\int Rdx$，若置它为 $=S$，还剩下
+积分
+\[
+\int Rdx\int\frac{Qdx}{R}=\int dS\int\frac{Qdx}{R},
+\]
+它化为
+$S\int\dfrac{Qdx}{R}-\int\dfrac{QSdx}{R}$，
+以致此外这两个式也须积分。
+
+\section*{推论 3}
+\textbf{257.} 以完全相同的方式可解这样的问题：其中须有
+\[
+\left(\frac{ddz}{dy^{2}}\right)
+=P\left(\frac{dz}{dy}\right)+Q,
+\]
+若 $P$ 与 $Q$ 是 $x$ 与 $y$ 本身的任一给定函数。因为
+求得
+\begin{align*}
+\left(\frac{dz}{dy}\right)
+&=e^{\int Pdy}\int e^{-\int Pdy}Qdy
++e^{\int Pdy}f\colon x,\\
+z&=\int e^{\int Pdy}dy\int e^{-\int Pdy}Qdy
++f\colon x\int e^{\int Pdy}dy+F\colon x.
+\end{align*}
+
+\section*{例 1}
+\textbf{258.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使
+$\left(\dfrac{ddz}{dx^{2}}\right)
+=\dfrac{n}{x}\left(\dfrac{dz}{dx}\right)$。
+
+置 $\left(\dfrac{dz}{dx}\right)=v$，并只取 $x$ 为变量，
+将有 $\dfrac{dv}{dx}=\dfrac{nv}{x}$，因此
+$\dfrac{dv}{v}=\dfrac{ndx}{x}$，其积分给出
+$v=\left(\dfrac{dz}{dx}\right)=x^{n}f\colon y$。
+今再只把 $x$ 当作变量，将有 $dz=x^{n}dxf\colon y$，
+其完全积分是
+$z=\dfrac{1}{n+1}x^{n+1}f\colon y+F\colon y$。
+但在 $n=-1$ 即
+$\left(\dfrac{ddz}{dx^{2}}\right)
+=\dfrac{-1}{x}\left(\dfrac{dz}{dx}\right)$ 的情形下，将有
+$\left(\dfrac{dz}{dx}\right)=\dfrac{1}{x}f\colon y$ 与
+$z=lx\cdot f\colon y+F\colon y$。
+
+\section*{例 2}
+\textbf{259.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使
+$\left(\dfrac{ddz}{dx^{2}}\right)
+=\dfrac{n}{x}\left(\dfrac{dz}{dx}\right)+\dfrac{a}{xy}$。
+
+置 $\left(\dfrac{dz}{dx}\right)=v$，并只取 $x$ 为变量，
+将有 $dv=\dfrac{nvdx}{x}+\dfrac{adx}{xy}$，这个方程除以
+$x^{n}$ 并积分，给出
+$\dfrac{v}{x^{n}}=\dfrac{a}{y}\int\dfrac{dx}{x^{n+1}}
+=\dfrac{-a}{nx^{n}y}+f\colon y$，即
+$v=\left(\dfrac{dz}{dx}\right)
+=\dfrac{-a}{ny}+x^{n}f\colon y$。
+再只取 $x$ 为变量，使有
+$dz=\dfrac{-adx}{ny}+x^{n}dxf\colon y$，完全积分将得出
+$z=\dfrac{-ax}{ny}+\dfrac{1}{n+1}x^{n+1}f\colon y+F\colon y$。
+
+\section*{例 3}
+\textbf{260.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使
+$\left(\dfrac{ddz}{dx^{2}}\right)
+=\dfrac{2nx}{xx+yy}\left(\dfrac{dz}{dx}\right)
++\dfrac{x}{ay}$。
+
+置 $\left(\dfrac{dz}{dx}\right)=v$，取 $y$ 为常量，将有
+$dv=\dfrac{2nxvdx}{xx+yy}+\dfrac{xdx}{ay}$，这个方程除以
+$(xx+yy)^{n}$ 并积分，给出
+\[
+\frac{v}{(xx+yy)^{n}}
+=\frac{1}{ay}\int\frac{xdx}{(xx+yy)^{n}}
+=\frac{-1}{2(n-1)ay(xx+yy)^{n-1}}+f\colon y,
+\]
+即
+$v=\left(\dfrac{dz}{dx}\right)
+=\dfrac{-(xx+yy)}{2(n-1)ay}+(xx+yy)^{n}f\colon y$。
+由此再取 $y$ 为常量，得
+\[
+z=\frac{-x(xx+3yy)}{6(n-1)ay}
++f\colon y\int(xx+yy)^{n}dx+F\colon y.
+\]
+在 $n=1$ 即
+$\left(\dfrac{ddz}{dx^{2}}\right)
+=\dfrac{2x}{xx+yy}\left(\dfrac{dz}{dx}\right)
++\dfrac{x}{ay}$ 的情形下，将有
+$\dfrac{v}{xx+yy}
+=\dfrac{1}{ay}\int\dfrac{xdx}{xx+yy}
+=\dfrac{1}{2ay}l(xx+yy)+f\colon y$，由此
+$\left(\dfrac{dz}{dx}\right)
+=\dfrac{xx+yy}{2ay}l(xx+yy)+(xx+yy)f\colon y$，以及
+\begin{align*}
+z={}&\frac{x(xx+3yy)}{6ay}l(xx+yy)
+-\frac{1}{9ay}\bigl(x^{3}+6xyy
+-6y^{3}\,\text{Ang. tang.}\,\tfrac{x}{y}\bigr)\\
+&+\tfrac13x(xx+3yy)f\colon y+F\colon y.
+\end{align*}
+
+\section*{问题 43}
+\textbf{261.} 若 $z$ 须是两个变量 $x$ 与 $y$ 的这样一个函数，
+使
+\[
+\left(\frac{ddz}{dx^{2}}\right)
+=P\left(\frac{dz}{dx}\right)+Q,
+\]
+其中 $P$ 与 $Q$ 是全部三个变量 $x$、$y$ 与 $z$ 的任一给定
+函数，求函数 $z$ 的性质。
+
+\emph{解。} 把量 $y$ 置为常量，将有
+$\left(\dfrac{ddz}{dx^{2}}\right)=\dfrac{ddz}{dx^{2}}$ 与
+$\left(\dfrac{dz}{dx}\right)=\dfrac{dz}{dx}$；因此将得到一个
+属于前一卷的二阶微分方程
+$ddz=Pdxdz+Qdx^{2}$，它被看作只包含两个变量 $x$ 与 $z$，
+因为 $y$ 在其中被看作常量。因此试以那里的办法积分这个
+方程；若成功，它的二重积分将写出两个不定的 $y$ 的函数
+$f\colon y$ 与 $F\colon y$，它们甚至可取为不连续的，这样
+便将得到所提出方程的完全积分。
+
+\section*{推论 1}
+\textbf{262.} \emph{译注：原书此条目号误印作 162，照录于此
+并订正为 262。} 因此，这个问题的求解归结为上一卷所讲授
+的积分二阶微分方程的方法，在那里须由二阶微分之间的
+给定关系求一个变量的函数。
+
+\section*{推论 2}
+\textbf{263.} \emph{译注：原书此条目号误印作 163，照录于此
+并订正为 263。} 因此，若我们掌握了只包含两个变量的
+一切二阶微分方程的求解，这里我们的问题的求解就应
+看作已经完成。
+
+\section*{推论 3}
+\textbf{264.} 不经我提醒也明白：方程
+$\left(\dfrac{ddz}{dy^{2}}\right)
+=P\left(\dfrac{dz}{dy}\right)+Q$
+应以同样方式处理，它的求解可看作已经完成，无论 $P$ 与
+$Q$ 是 $x$、$y$ 与 $z$ 本身的什么函数。
+
+\section*{附注 1}
+\textbf{265.} 由这个求解的道理明白：这个远为宽广的问题
+也能以类似方式求解。因为若式
+$\left(\dfrac{ddz}{dx^{2}}\right)$ 以任何方式由主要量
+$x$、$y$、$z$ 以及此外的式 $\left(\dfrac{dz}{dx}\right)$
+决定，以致这个式的幂也进入其中，求解将总是完整的，
+因为置 $y$ 为常量，
+$\left(\dfrac{dz}{dx}\right)=\dfrac{dz}{dx}$ 且
+$\left(\dfrac{ddz}{dx^{2}}\right)=\dfrac{ddz}{dx^{2}}$，
+因此产生一个只涉及两个变量 $x$ 与 $z$ 的二阶微分方程。
+只须注意：为积分而引入的常量，要写成形式 $f\colon y$ 与
+$F\colon y$。这样，我们便已处理了相当可观的一部分：
+其中二阶式 $\left(\dfrac{ddz}{dx^{2}}\right)$ 或
+$\left(\dfrac{ddz}{dy^{2}}\right)$ 由 $x$、$y$、$z$ 与
+$\left(\dfrac{dz}{dx}\right)$ 或 $\left(\dfrac{dz}{dy}\right)$
+决定，在那里一阶式 $\left(\dfrac{dz}{dy}\right)$ 在前一
+情形被排除，而 $\left(\dfrac{dz}{dx}\right)$ 在后一情形
+被排除。但若式 $\left(\dfrac{dz}{dy}\right)$ 也加入进来，
+这个问题便不能以这种方法处理，正如从最简单的情形
+$\left(\dfrac{ddz}{dx^{2}}\right)
+=\left(\dfrac{dz}{dy}\right)$ 即可明白，其求解被认为
+极其困难。
+
+\section*{附注 2}
+\textbf{266.} 既然我们迄今已考察了三个二阶微分式
+$\left(\dfrac{ddz}{dx^{2}}\right)$、
+$\left(\dfrac{ddz}{dxdy}\right)$、
+$\left(\dfrac{ddz}{dy^{2}}\right)$ 中的第一个和第三个，
+就其由其余量决定而言的求解容许这种处理，还剩下
+考察第二个式 $\left(\dfrac{ddz}{dxdy}\right)$，
+并探究它能由其余量 $x$、$y$、$z$、
+$\left(\dfrac{dz}{dx}\right)$、
+$\left(\dfrac{dz}{dy}\right)$ 的何种决定而得到求解；
+在这一事务中，从最简单的情形开始是合适的。
+
+\section*{问题 44}
+\textbf{267.} 若 $z$ 须是两个变量 $x$ 与 $y$ 的这样一个函数，
+使 $\left(\dfrac{ddz}{dxdy}\right)=P$，其中 $P$ 是 $x$ 与 $y$
+的任一给定函数，求函数 $z$ 的一般性质。
+
+\emph{解。} 置 $\left(\dfrac{dz}{dx}\right)=v$，将有
+$\left(\dfrac{ddz}{dxdy}\right)=\left(\dfrac{dv}{dy}\right)$，
+因此将有 $\left(\dfrac{dv}{dy}\right)=P$。今把量 $x$ 看作
+常量，以致 $P$ 只包含变量 $y$，由此在 $x$ 为常量的假设下
+积分，得出 $v=\left(\dfrac{dz}{dx}\right)=\int Pdy+f\colon x$，
+其中 $\int Pdy$ 将是 $x$ 与 $y$ 的给定函数。今再把 $x$
+看作变量，$y$ 则为常量，我们得到这个微分方程
+$dz=dx\int Pdy+dxf\colon x$，它积分后给出
+\[
+z=\int dx\int Pdy+f\colon x+F\colon y,
+\]
+其中既然有两个任意函数，这便是完全积分的标志。
+
+\section*{推论 1}
+\textbf{268.} 若把次序倒过来，先取 $y$、然后取 $x$ 为常量，
+我们求得
+$\left(\dfrac{dz}{dy}\right)=\int Pdx+f\colon y$ 与
+$z=\int dy\int Pdx+f\colon y+F\colon x$，
+这个值同样满足所提出的条件。
+
+\section*{推论 2}
+\textbf{269.} 因此明显，或是
+$\int dx\int Pdy=\int dy\int Pdx$，或是它们之差至少可由
+$x$ 的函数与 $y$ 的函数之和来表示。这也由此明白：
+若置 $\int dx\int Pdy=\int dy\int Pdx=V$，则两边都有
+$P=\left(\dfrac{ddV}{dxdy}\right)$。
+
+\section*{推论 3}
+\textbf{270.} 若 $P=0$，以致须有
+$\left(\dfrac{ddz}{dxdy}\right)=0$，求得函数 $z$ 的性质为
+这种形式 $z=f\colon x+F\colon y$。
+
+\section*{附注}
+\textbf{271.} 这一情形在立体学说（\emph{doctrina solidorum}）
+中经常出现。因为若曲面的性质由三个坐标 $x$、$y$ 与 $u$
+之间的方程表示，则体积（\emph{soliditas}）
+$=\int dx\int udy$，因此若体积由 $z$ 表示，将有
+$\left(\dfrac{ddz}{dxdy}\right)=u$，其中纵坐标 $u$ 自然
+垂直于两个坐标 $x$ 与 $y$。然后若置 $du=pdx+qdy$，
+这个立体的曲面将是
+$=\int dx\int dy\surd(1+pp+qq)$，若这个曲面以字母 $z$
+表示，将有
+$\left(\dfrac{ddz}{dxdy}\right)=\surd(1+pp+qq)$。
+因此，当在我们的问题中求 $x$ 与 $y$ 的这样一个函数 $z$，
+使 $\left(\dfrac{ddz}{dxdy}\right)=P$ 时，这与求相应于
+一个曲面的体积是同一回事，该曲面的性质由三个坐标
+$x$、$y$ 与 $P$ 之间的方程表示。于是让我们以几个例子
+阐明这种演算。
+
+\section*{例 1}
+\textbf{272.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使 $\left(\dfrac{ddz}{dxdy}\right)=\alpha x+\beta y$。
+
+因这里 $P=\alpha x+\beta y$，将有
+$\int Pdy=\alpha xy+\tfrac12\beta yy$ 与
+$\int dx\int Pdy=\tfrac12\alpha xxy+\tfrac12\beta xyy
+=\tfrac12xy(\alpha x+\beta y)$，由此所求函数 $z$ 表示为
+$z=\tfrac12xy(\alpha x+\beta y)+f\colon x+F\colon y$。
+
+\section*{例 2}
+\textbf{273.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使 $\left(\dfrac{ddz}{dxdy}\right)=\surd(aa-yy)$。
+
+这里 $P=\surd(aa-yy)$，因此
+$\int Pdx=x\surd(aa-yy)$，其中我从 $x$ 的可变性开始。
+由此今得
+$\int dy\int Pdx=x\int dy\surd(aa-yy)
+=\tfrac12xy\surd(aa-yy)
++\tfrac12aax\,\text{Ang. sin.}\,\dfrac{y}{a}$，
+由此完全积分将是
+$z=\tfrac12xy\surd(aa-yy)
++\tfrac12aax\,\text{Ang. sin.}\,\dfrac{y}{a}
++f\colon x+F\colon y$。
+
+\section*{例 3}
+\textbf{274.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使
+$\left(\dfrac{ddz}{dxdy}\right)
+=\dfrac{a}{\surd(aa-xx-yy)}$。
+
+因 $P=\dfrac{a}{\surd(aa-xx-yy)}$，将有
+$\int Pdy=a\,\text{Ang. sin.}\,
+\dfrac{y}{\surd(aa-xx)}$，由此
+$\int dx\int Pdy
+=a\int dx\,\text{Ang. sin.}\,
+\dfrac{y}{\surd(aa-xx)}$。
+为简短起见置
+$\text{Ang. sin.}\,\dfrac{y}{\surd(aa-xx)}=\Phi$，
+将有
+$\int dx\int Pdy=a\int\Phi dx
+=ax\Phi-a\int xdx\left(\dfrac{d\Phi}{dx}\right)$，
+因为在这次积分中 $y$ 被当作常量。因此因
+$\dfrac{y}{\surd(aa-xx)}=\sin.\Phi$，将有
+$\dfrac{yx}{(aa-xx)^{3/2}}
+=\left(\dfrac{d\Phi}{dx}\right)\cos.\Phi$。
+但 $\cos.\Phi
+=\dfrac{\surd(aa-xx-yy)}{\surd(aa-xx)}$，由此
+$\left(\dfrac{d\Phi}{dx}\right)
+=\dfrac{yx}{(aa-xx)\surd(aa-xx-yy)}$，以及
+$\int xdx\left(\dfrac{d\Phi}{dx}\right)
+=y\int\dfrac{xxdx}{(aa-xx)\surd(aa-xx-yy)}$，
+求得这个积分后将有
+\[
+z=ax\,\text{Ang. sin.}\,\frac{y}{\surd(aa-xx)}
+-ay\int\frac{xxdx}{(aa-xx)\surd(aa-xx-yy)}
++f\colon x+F\colon y,
+\]
+这个形式经积分展开后化归为
+\begin{align*}
+z={}&ax\,\text{Ang. sin.}\,\frac{y}{\surd(aa-xx)}
++ay\,\text{Ang. sin.}\,\frac{x}{\surd(aa-yy)}\\
+&-aa\,\text{Ang. sin.}\,
+\frac{xy}{\surd(aa-xx)\surd(aa-yy)}
++f\colon x+F\colon y.
+\end{align*}
+因为式
+$\int\dfrac{xxdx}{(aa-xx)\surd(aa-xx-yy)}$
+的积分这样最容易求得。置
+$\dfrac{x}{\surd(aa-xx-yy)}=p$，将有
+$xx=\dfrac{pp(aa-yy)}{1+pp}$，并因 $y$ 为常量，
+用对数微分，
+$\dfrac{dx}{x}=\dfrac{dp}{p}-\dfrac{pdp}{1+pp}
+=\dfrac{dp}{p(1+pp)}$，然后乘以那个式，
+$\dfrac{dx}{\surd(aa-xx-yy)}=\dfrac{dp}{1+pp}$。
+此外 $aa-xx=\dfrac{aa+ppyy}{1+pp}$，由此积分式成为
+\begin{align*}
+\int\frac{aadx}{(aa-xx)\surd(aa-xx-yy)}
+&=\int\frac{aadp}{aa+ppyy}
+=\frac{aa}{yy}\int\frac{dp}{\frac{aa}{yy}+pp}\\
+&=\frac{a}{y}\,\text{Ang. tang.}\,\frac{py}{a}
+=\frac{a}{y}\,\text{Ang. tang.}\,
+\frac{xy}{a\surd(aa-xx-yy)}\\
+&=\frac{a}{y}\,\text{Ang. sin.}\,
+\frac{xy}{\surd(aa-xx)\surd(aa-yy)}.
+\end{align*}
+
+\section*{问题 45}
+\textbf{275.} 若 $z$ 须是两个变量 $x$ 与 $y$ 的这样一个函数，
+使
+\[
+\left(\frac{ddz}{dxdy}\right)
+=P\left(\frac{dz}{dx}\right)+Q,
+\]
+其中 $P$ 与 $Q$ 是 $x$ 与 $y$ 本身的任一函数，求函数 $z$
+的性质。
+
+\emph{解。} 置 $\left(\dfrac{dz}{dx}\right)=v$，使产生这样
+一个方程 $\left(\dfrac{dv}{dy}\right)=Pv+Q$，它包含量
+$x$、$y$ 与 $v$；于是取 $x$ 为常量，将有
+$dv=Pvdy+Qdy$，它乘以 $e^{-\int Pdy}$ 给出
+$e^{-\int Pdy}v=\int e^{-\int Pdy}Qdy+f\colon x$，因此
+\[
+v=\left(\frac{dz}{dx}\right)
+=e^{\int Pdy}\int e^{-\int Pdy}Qdy
++e^{\int Pdy}f\colon x.
+\]
+今既然这些积分确定地包含 $x$ 与 $y$，把 $y$ 看作常量，
+下一次积分给出
+\[
+z=\int e^{\int Pdy}dx\int e^{-\int Pdy}Qdy
++\int e^{\int Pdy}dxf\colon x+F\colon y,
+\]
+这些积分在任何情形下展开后都是显明的。
+
+\section*{推论 1}
+\textbf{276.} 为通过积分求解这个方程，首先求 $R$，
+使 $\int Pdy=lR$；其次求 $S$，使 $\int\dfrac{Qdy}{R}=S$。
+最后置 $\int RSdx=T$，其中在这几次积分中，这里只把 $x$
+当作变量。这样做后，我们的完全积分将是
+$z=T+\int Rdxf\colon x+F\colon y$。
+
+\section*{推论 2}
+\textbf{277.} 因此这里任意函数 $f\colon x$ 被包含在积分式
+中；然而若它由对应于任一曲线的纵坐标表示，这个积分
+$\int Rdxf\colon x$ 对 $y$ 的任一值都能分别构造，
+因为在这次积分中量 $y$ 被看作常量。
+
+\section*{附注}
+\textbf{278.} 以完全相同的方式，交换变量 $x$ 与 $y$，
+也能求解这个问题：其中求 $x$ 与 $y$ 的函数 $z$，使
+\[
+\left(\frac{ddz}{dxdy}\right)
+=P\left(\frac{dz}{dy}\right)+Q,
+\]
+只要 $P$ 与 $Q$ 是 $x$ 与 $y$ 本身的函数，而不牵涉
+函数 $z$ 本身；因为求解将是这样：
+\[
+z=\int e^{\int Pdx}dy\int e^{-\int Pdx}Qdx
++\int e^{\int Pdx}dyf\colon y+F\colon x.
+\]
+而且这两个问题都能更宽广地推广：若式
+$\left(\dfrac{ddz}{dxdy}\right)$ 等于 $x$、$y$ 与
+$\left(\dfrac{dz}{dx}\right)$ 的任一函数，前一个问题
+容许求解；若它等于这三个量 $x$、$y$ 与
+$\left(\dfrac{dz}{dy}\right)$ 的任一函数，后一个问题
+容许求解；因为在这两种情形下，都归结为一阶微分方程。
+但若两个一阶式 $\left(\dfrac{dz}{dx}\right)$ 与
+$\left(\dfrac{dz}{dy}\right)$ 同时进入，或者函数 $P$ 与
+$Q$ 也包含量 $z$ 本身，这种求解方法便不成功。
+
+\section*{例 1}
+\textbf{279.} 求两个变量 $x$ 与 $y$ 的函数 $z$，使
+$\left(\dfrac{ddz}{dxdy}\right)
+=\dfrac{n}{y}\left(\dfrac{dz}{dx}\right)+\dfrac{m}{x}$。
+
+设 $\left(\dfrac{dz}{dx}\right)=v$，将有
+$\left(\dfrac{dv}{dy}\right)=\dfrac{nv}{y}+\dfrac{m}{x}$，
+把 $x$ 看作常量，将有
+$dv=\dfrac{nvdy}{y}+\dfrac{mdy}{x}$，由此除以 $y^{n}$
+得出
+$\dfrac{v}{y^{n}}=\dfrac{m}{x}\int\dfrac{dy}{y^{n}}
+=\dfrac{-m}{(n-1)xy^{n-1}}+f\colon x$，
+以致
+$v=\left(\dfrac{dz}{dx}\right)
+=\dfrac{-my}{(n-1)x}+y^{n}f\colon x$；
+今取 $y$ 为常量，再积分便得到
+$z=\dfrac{-m}{n-1}ylx+y^{n}f\colon x+F\colon y$。
+
+\section*{例 2}
+\textbf{280.} 求两个变量 $x$ 与 $y$ 的函数 $z$，使
+$\left(\dfrac{ddz}{dxdy}\right)
+=\dfrac{y}{xx+yy}\left(\dfrac{dz}{dx}\right)
++\dfrac{a}{xx+yy}$。
+
+置 $\left(\dfrac{dz}{dx}\right)=v$ 并取 $x$ 为常量，将有
+$dv=\dfrac{vydy}{xx+yy}+\dfrac{ady}{xx+yy}$，
+这个方程除以 $\surd(xx+yy)$ 给出
+\[
+\frac{v}{\surd(xx+yy)}
+=a\int\frac{dy}{(xx+yy)^{3/2}}
+=\frac{ay}{xx\surd(xx+yy)}+f\colon x.
+\]
+因此
+$v=\left(\dfrac{dz}{dx}\right)
+=\dfrac{ay}{xx}+\surd(xx+yy)f\colon x$；
+今取 $y$ 为常量，将求得
+$z=\dfrac{-ay}{x}+\int f\colon x\cdot dx\surd(xx+yy)+F\colon y$，
+其中这个积分 $\int f\colon x\cdot dx\surd(xx+yy)$，
+因不定函数 $f\colon x$ 而言，在一般情形下不能展开，
+以致它不能由 $y$ 与 $x$ 本身的函数来表示。
+
+\section*{附注}
+\textbf{281.} 因此，二阶式 $\left(\dfrac{ddz}{dxdy}\right)$
+并不容许像其余两个式 $\left(\dfrac{ddz}{dx^{2}}\right)$ 与
+$\left(\dfrac{ddz}{dy^{2}}\right)$ 那样宽广的可解情形；
+因为在后两者中，即使量 $z$ 本身进入其决定，求解也
+成功，而这里当这种情形发生时，便看不到求解这类方程
+$\left(\dfrac{ddz}{dxdy}\right)
+=P\left(\dfrac{dz}{dx}\right)+Q$ 的方法，其中字母 $P$ 与
+$Q$ 也包含量 $z$；当除一阶式 $\left(\dfrac{dz}{dx}\right)$
+外，另一个式 $\left(\dfrac{dz}{dy}\right)$ 也在场时，
+同样如此。然而在此期间仍给出一些特例，其特解虽与
+一般解相距甚远，以致显得与之无限不等，然而在实际
+应用中往往带来不小的帮助；因此知晓这类解的形式
+仍将是有益的。
+
+\section*{问题 46}
+\textbf{282.} 若 $z$ 须是两个变量 $x$ 与 $y$ 的这样一个函数，
+使 $\left(\dfrac{ddz}{dxdy}\right)=az$，至少特地探究这个
+函数的性质。
+
+\emph{解。} 既然量 $z$ 到处只占一维，显然若置
+$z=e^{\alpha x}Y$，指数的量 $\alpha$ 将从演算中消失。
+于是置 $z=e^{\alpha x}Y$，使 $Y$ 是只含 $y$ 本身的函数，
+将有
+$\left(\dfrac{dz}{dx}\right)=\alpha e^{\alpha x}Y$ 与
+$\left(\dfrac{ddz}{dxdy}\right)
+=\alpha e^{\alpha x}\dfrac{dY}{dy}=ae^{\alpha x}Y$，
+由此得 $\dfrac{\alpha dY}{Y}=ady$ 与 $Y=e^{ay/\alpha}$，
+这样我们便已有一个特解
+$z=Ae^{\alpha x+ay/\alpha}$；而它相当宽广，因为 $A$ 与
+$\alpha$ 都可任意取。许多各自满足的 $z$ 的值，合在一起
+也满足；由此我们推出一个远为一般的这类表达式：
+\[
+z=Ae^{\alpha x+\frac{a}{\alpha}y}
++Be^{\beta x+\frac{a}{\beta}y}
++Ce^{\gamma x+\frac{a}{\gamma}y}
++De^{\delta x+\frac{a}{\delta}y}\ \text{等等},
+\]
+其中既然 $A$、$B$、$C$ 等等，以及 $\alpha$、$\beta$、
+$\gamma$ 等等，都能取一切可能的值，这个形式应看作
+最普遍的；若我们着眼于广度，它似乎并不逊于上面的
+那些解——那些解包含两个任意函数——因为这里出现
+两类任意系数；然而在此期间尚不明白，不连续函数
+如何能由这种关系表示。
+
+\section*{推论 1}
+\textbf{283.} 因此，为求一个特解，取两个数 $m$ 与 $n$，
+使它们的乘积 $mn=a$，将有 $z=Ae^{mx+ny}$。而且由同一些
+数交换位置，也将有 $z=Ae^{nx+my}$。
+
+\section*{推论 2}
+\textbf{284.} 由这样一对数 $m$ 与 $n$ 使 $mn=a$，
+也能给出正弦与余弦的解；因为将有
+$z=B\sin.(mx-ny)$，或 $z=B\cos.(mx-ny)$，
+或也交换位置，$z=B\sin.(nx-my)$ 或
+$z=B\cos.(nx-my)$。
+
+\section*{推论 3}
+\textbf{285.} 因此，既然能给出无数这类式，每一个乘以
+任一常量、并收集成一个总和，将给出问题的一般解。
+
+\section*{附注}
+\textbf{286.} 然而，这个解虽容许无限多的决定，却不能
+看作与那些包含两个任意函数的解等价；因为不明白，
+须如何取各个字母，才能使在给定情形下，例如当
+$y=0$ 时，量 $z$ 或 $\left(\dfrac{dz}{dy}\right)$ 等于
+$x$ 本身的给定函数，无论这个函数是什么性质。
+一般解总是应能容纳这种双重决定。当不能得到这样的解时，
+我们无疑须满足于我们在此求得的这类解。而这类解也能
+以类似方式得到，若提出这样一个方程
+\[
+\left(\frac{ddz}{dxdy}\right)
++P\left(\frac{dz}{dx}\right)
++Q\left(\frac{dz}{dy}\right)+Rz=0,
+\]
+只要字母 $P$、$Q$、$R$ 表示只含 $x$ 本身的函数。
+因为置 $z=e^{\alpha y}X$，使 $X$ 是只含 $x$ 的函数，
+因 $\left(\dfrac{dz}{dx}\right)=e^{\alpha y}\dfrac{dX}{dx}$
+与 $\left(\dfrac{dz}{dy}\right)=\alpha e^{\alpha y}X$，
+将有
+$\dfrac{\alpha dX}{dx}+\dfrac{PdX}{dx}
++\alpha QX+RX=0$，由此求得
+$\dfrac{dX}{X}=\dfrac{-dx(\alpha Q+R)}{\alpha+P}$，
+这样对任一数 $\alpha$，便求出 $X$ 的合适值。因此取
+无限多个数 $\alpha$，以这种方式收集一个表达式，
+它容纳无限次的无限决定：
+$z=Ae^{\alpha y}X+Be^{\beta y}X'+Ce^{\gamma y}X''$ 等等。
+但也存在这类方程的情形，它们容许真正完全的解，
+我们将在下一个问题中探究其道理。
+
+\section*{问题 47}
+\textbf{287.} 提出方程
+\[
+\left(\frac{ddz}{dxdy}\right)
++P\left(\frac{dz}{dx}\right)
++Q\left(\frac{dz}{dy}\right)+Rz+S=0
+\]
+求解，探究量 $P$、$Q$、$R$ 与 $S$ 须是 $x$ 与 $y$ 的
+什么函数，这个方程才容许完全求解。
+
+\emph{解。} 设 $V$ 是 $x$ 与 $y$ 的任一函数，并置
+$z=e^{V}v$，以致现在 $v$ 是未知量，须探究其值。既然
+因此
+\begin{align*}
+\left(\frac{dz}{dx}\right)
+&=e^{V}\left(\frac{dv}{dx}\right)
++v\left(\frac{dV}{dx}\right)e^{V},\\
+\left(\frac{dz}{dy}\right)
+&=e^{V}\left(\frac{dv}{dy}\right)
++v\left(\frac{dV}{dy}\right)e^{V},
+\end{align*}
+作了代换、并把整个方程除以 $e^{V}$ 后，产生下述方程：
+\begin{align*}
+e^{-V}S&+\left(\frac{ddv}{dxdy}\right)
++\left(\frac{dV}{dy}\right)\left(\frac{dv}{dx}\right)
++\left(\frac{dV}{dx}\right)\left(\frac{dv}{dy}\right)
++\left(\frac{dV}{dx}\right)\left(\frac{dV}{dy}\right)v\\
+&+P\left(\frac{dv}{dx}\right)
++Q\left(\frac{dv}{dy}\right)
++\left(\frac{ddV}{dxdy}\right)v
++P\left(\frac{dV}{dx}\right)v
++Q\left(\frac{dV}{dy}\right)v+Rv=0.
+\end{align*}
+现在须使这个方程容许完全求解；因此，既然我们先前已
+看到这样一个方程
+$\left(\dfrac{ddv}{dxdy}\right)
++T\left(\dfrac{dv}{dx}\right)+e^{-V}S=0$
+能普遍求解，无论取 $x$ 与 $y$ 本身的什么函数作 $S$ 与
+$V$，让我们把那个方程化归为这个方程。因此必须置
+\begin{align*}
+P+\left(\frac{dV}{dy}\right)&=T,\qquad
+Q+\left(\frac{dV}{dx}\right)=0,\\
+R+Q\left(\frac{dV}{dy}\right)
++P\left(\frac{dV}{dx}\right)
++\left(\frac{dV}{dx}\right)\left(\frac{dV}{dy}\right)
++\left(\frac{ddV}{dxdy}\right)&=0,
+\end{align*}
+由此我们得到
+$P=T-\left(\dfrac{dV}{dy}\right)$、
+$Q=-\left(\dfrac{dV}{dx}\right)$，以及
+$R=\left(\dfrac{dV}{dx}\right)\left(\dfrac{dV}{dy}\right)
+-T\left(\dfrac{dV}{dx}\right)
+-\left(\dfrac{ddV}{dxdy}\right)$。
+因此，既然由 §275 求得
+\[
+v=-\int e^{-\int Tdy}dx\int e^{\int Tdy-V}Sdy
++\int e^{-\int Tdy}dxf\colon x+F\colon y,
+\]
+所提出方程
+$\left(\dfrac{ddz}{dxdy}\right)
++P\left(\dfrac{dz}{dx}\right)
++Q\left(\dfrac{dz}{dy}\right)+Rz+S=0$
+的完全积分将是——只要字母 $P$、$Q$、$R$ 保持所指定的值——
+\[
+z=-e^{V}\int e^{-\int Tdy}dx\int e^{\int Tdy-V}Sdy
++e^{V}\int e^{-\int Tdy}dxf\colon x+e^{V}F\colon y,
+\]
+因为这里形式 $f\colon x$ 与 $F\colon y$ 表示 $x$ 本身与
+$y$ 本身的任一函数。
+
+\section*{推论 1}
+\textbf{288.} 因此，无论取 $x$ 与 $y$ 本身的什么函数作
+字母 $T$ 与 $V$，由此都产生字母 $P$、$Q$、$R$ 应取的
+合适值，使方程容许完全求解，而函数 $S$ 则留给我们
+任意处置。
+
+\section*{推论 2}
+\textbf{289.} 在所提出的方程中，函数 $P$ 与 $Q$ 也可留作
+不定的；这时将有 $V=-\int Qdx$ 与
+$\left(\dfrac{dV}{dy}\right)=-\int dx\left(\dfrac{dQ}{dy}\right)$，
+以及 $\left(\dfrac{ddV}{dxdy}\right)
+=-\left(\dfrac{dQ}{dy}\right)$；由此只有量 $R$ 须这样
+决定，使 $R-PQ-\left(\dfrac{dQ}{dy}\right)=0$，即
+$R=PQ+\left(\dfrac{dQ}{dy}\right)$。
+
+\section*{推论 3}
+\textbf{290.} 因为这里可用 $\int Qdx+Y$ 代替 $\int Qdx$，
+其中 $Y$ 表示 $y$ 本身的任一函数，因
+$V=-\int Qdx-Y$，这个方程将是完全可积分的：
+\[
+\left(\frac{ddz}{dxdy}\right)
++P\left(\frac{dz}{dx}\right)
++Q\left(\frac{dz}{dy}\right)
++\left(PQ+\left(\frac{dQ}{dy}\right)\right)z+S=0,
+\]
+它的积分是 $z=e^{-\int Qdx-Y}v$，其中
+\[
+\left(\frac{ddv}{dxdy}\right)
++\left(P-\int dx\left(\frac{dQ}{dy}\right)
+-\frac{dY}{dy}\right)\left(\frac{dv}{dx}\right)
++e^{-V}S=0,
+\]
+其中 $T=P-\int dx\left(\dfrac{dQ}{dy}\right)-\dfrac{dY}{dy}$，
+并因此 $\int Tdy=\int Pdy-\int Qdx-Y$，由此 $v$ 的值
+容易确定。
+
+\section*{附注}
+\textbf{291.} 在这种演算中，其中须取积分式的微分、
+而另一个量被取为变量、并在积分中被当作常量，须遵守
+这条规则：若 $V=\int Qdx$，则
+$\left(\dfrac{dV}{dy}\right)=\int dx\left(\dfrac{dQ}{dy}\right)$。
+因为当 $\left(\dfrac{dV}{dx}\right)=Q$ 时，
+$\left(\dfrac{ddV}{dxdy}\right)=\left(\dfrac{dQ}{dy}\right)$。
+因此若置 $\left(\dfrac{dV}{dy}\right)=S$，则
+$\left(\dfrac{dS}{dx}\right)=\left(\dfrac{dQ}{dy}\right)$，
+且 $S=\int dx\left(\dfrac{dQ}{dy}\right)$；由此反过来
+收集得：若 $S=\int dx\left(\dfrac{dQ}{dy}\right)$，则因
+$\int Sdy=V$，积分得 $\int Sdy=\int Qdx$；这既已由先前
+确立的原理本身而显明，我认为不必为这种仿佛新种类的
+算法另行讲授规则。让我们倒在几个例子中看，借助这种
+方法，什么样的方程能完全求解。
+
+\section*{例 1}
+\textbf{292.} 提出二阶微分方程
+（\emph{aequatio differentio-differentialis}）
+\[
+\left(\frac{ddz}{dxdy}\right)
++a\left(\frac{dz}{dx}\right)
++b\left(\frac{dz}{dy}\right)+Rz+S=0,
+\]
+确定函数 $R$ 的性质，使这个方程容许求解，其中 $S$ 是
+$x$ 与 $y$ 本身的任一函数。
+
+因 $P=a$、$Q=b$，将有 $R=ab$ 与 $V=-bx$；因为函数 $Y$
+在此可完全略去，由于在下一次积分中已经引入两个任意
+函数；将有 $T=a$。由此置 $z=e^{-bx}v$，将得到这个方程
+$\left(\dfrac{ddv}{dxdy}\right)
++a\left(\dfrac{dv}{dx}\right)+e^{bx}S=0$，
+并置 $\left(\dfrac{dv}{dx}\right)=u$，得
+$\left(\dfrac{du}{dy}\right)+au+e^{bx}S=0$，
+取 $x$ 为常量，
+$e^{ay}u=-\int e^{ay+bx}Sdy+f'\colon x$，因此
+$u=\left(\dfrac{dv}{dx}\right)
+=-e^{-ay}\int e^{ay+bx}Sdy+e^{-ay}f'\colon x$；
+今再取 $y$ 为常量：
+$v=-e^{-ay}\int dx\int e^{ay+bx}Sdy
++e^{-ay}f\colon x+F\colon y$，
+取 $\int dxf'\colon x=f\colon x$。
+若现在用 $f\colon x$ 代替 $e^{-bx}f\colon x$，将有
+\[
+z=-e^{-ay-bx}\int dx\int e^{ay+bx}Sdy
++e^{-ay}f\colon x+e^{-bx}F\colon y.
+\]
+
+\emph{另一法。} 若我们取 $V=-bx-ay$，则会得出
+$T=a-a=0$；因此置 $z=e^{-bx-ay}v$，量 $v$ 须由这个
+方程 $\left(\dfrac{ddv}{dxdy}\right)+e^{bx+ay}S=0$
+确定，它给出
+$\left(\dfrac{dv}{dx}\right)
+=-\int e^{bx+ay}Sdy+f'\colon x$ 与
+$v=-\int dx\int e^{bx+ay}Sdy+f\colon x+F\colon y$，
+以及
+$z=e^{-bx-ay}\bigl(-\int dx\int e^{bx+ay}Sdy
++f\colon x+F\colon y\bigr)$，
+这个形式比前一个简单，虽然归结为同一结果；这就是
+方程
+$\left(\dfrac{ddz}{dxdy}\right)
++a\left(\dfrac{dz}{dx}\right)
++b\left(\dfrac{dz}{dy}\right)+abz+S=0$
+的完全积分。
+
+\section*{例 2}
+\textbf{293.} 提出二阶微分方程
+\[
+\left(\frac{ddz}{dxdy}\right)
++\frac{a}{y}\left(\frac{dz}{dx}\right)
++\frac{b}{x}\left(\frac{dz}{dy}\right)+Rz+S=0,
+\]
+确定函数 $R$ 的性质，使这个方程容许求解，其中 $S$ 是
+$x$ 与 $y$ 本身的任一函数。
+
+因 $P=\dfrac{a}{y}$、$Q=\dfrac{b}{x}$，将有
+$V=-blx-Y$，由此 $R=\dfrac{ab}{xy}$，可积分的方程将是
+\[
+\left(\frac{ddz}{dxdy}\right)
++\frac{a}{y}\left(\frac{dz}{dx}\right)
++\frac{b}{x}\left(\frac{dz}{dy}\right)
++\frac{ab}{xy}z+S=0.
+\]
+因此，既然
+$T=P+\left(\dfrac{dV}{dy}\right)
+=\dfrac{a}{y}-\dfrac{dY}{dy}$，
+让我们取 $Y=+aly$，使 $T=0$，并置
+$z=e^{-blx-aly}v=x^{-b}y^{-a}v$，量 $v$ 须由这个方程
+确定：$\left(\dfrac{ddv}{dxdy}\right)+x^{b}y^{a}S=0$，
+由此得
+$\left(\dfrac{dv}{dx}\right)
+=-x^{b}\int y^{a}Sdy+f'\colon x$ 与
+$v=-\int x^{b}dx\int y^{a}Sdy+f\colon x+F\colon y$，
+因此
+$z=\dfrac{-\int x^{b}dx\int y^{a}Sdy
++f\colon x+F\colon y}{x^{b}y^{a}}$。
+
+\section*{附注 1}
+\textbf{294.} 因此明显，借助这种方法，这个方程能在
+一般情形下积分：
+\[
+\left(\frac{ddz}{dxdy}\right)
++P\left(\frac{dz}{dx}\right)
++Q\left(\frac{dz}{dy}\right)
++\left(PQ+\left(\frac{dQ}{dy}\right)\right)z+S=0,
+\]
+无论取 $x$ 与 $y$ 本身的什么函数作 $P$、$Q$ 与 $S$。
+而求解是这样：置 $z=e^{-\int Qdx-Y}v$，这个量 $v$ 由
+这个方程决定：
+\[
+\left(\frac{ddv}{dxdy}\right)
++\left(P-\int dx\left(\frac{dQ}{dy}\right)
+-\frac{dY}{dy}\right)\left(\frac{dv}{dx}\right)
++e^{\int Qdx+Y}S=0,
+\]
+其中现在可为 $Y$ 取 $y$ 本身的这样一个函数，使这个
+方程的形式变得最简单；这尤其发生在表达式
+$P-\int dx\left(\dfrac{dQ}{dy}\right)-\dfrac{dY}{dy}$
+能化为零的时候。在一般情形下求得
+\begin{align*}
+v={}&-\int e^{-\int Pdy+\int Qdx+Y}dx
+\int e^{\int Pdy}Sdy\\
+&+\int e^{-\int Pdy+\int Qdx+Y}dxf\colon x
++F\colon Y,
+\end{align*}
+\emph{译注：原书末项作 $F\colon Y$，疑为 $F\colon y$ 之
+误印，照录。} 这个值乘以 $e^{-\int Qdx-Y}$，给出函数
+$z$ 的形式。而以这种方式，取决于我们任意的函数 $Y$
+便完全从演算中退出，得
+\begin{align*}
+z={}&-e^{-\int Qdx}\int e^{-\int Pdy+\int Qdx}dx
+\int e^{\int Pdy}Sdy\\
+&+e^{-\int Qdx}\int e^{-\int Pdy+\int Qdx}dxf\colon x
++e^{-\int Qdx}F\colon y,
+\end{align*}
+这就是这个方程
+$\left(\dfrac{ddz}{dxdy}\right)
++P\left(\dfrac{dz}{dx}\right)
++Q\left(\dfrac{dz}{dy}\right)
++\left(PQ+\left(\dfrac{dQ}{dy}\right)\right)z+S=0$
+的完全积分。
+
+\section*{附注 2}
+\textbf{295.} 交换变量 $x$ 与 $y$，这个方程也能完全积分：
+\[
+\left(\frac{ddz}{dxdy}\right)
++P\left(\frac{dz}{dx}\right)
++Q\left(\frac{dz}{dy}\right)
++\left(PQ+\left(\frac{dP}{dx}\right)\right)z+S=0,
+\]
+它的积分将是
+\begin{align*}
+z={}&-e^{-\int Pdy}\int e^{-\int Qdx+\int Pdy}dy
+\int e^{\int Qdx}Sdx\\
+&+e^{-\int Pdy}\int e^{-\int Qdx+\int Pdy}dyf\colon y
++e^{-\int Pdy}F\colon x,
+\end{align*}
+其中尤其值得注意包含在两种形式中的这个情形：若
+$P=Y$、$Q=X$，其中 $X$ 是只含 $x$ 的函数、$Y$ 是只含
+$y$ 的函数；因为这时这个方程
+\[
+\left(\frac{ddz}{dxdy}\right)
++Y\left(\frac{dz}{dx}\right)
++X\left(\frac{dz}{dy}\right)+XYz+S=0
+\]
+的完全积分将是
+\[
+z=-e^{-\int Xdx-\int Ydy}\int e^{\int Xdx}dx
+\int e^{\int Ydy}Sdy
++e^{-\int Xdx-\int Ydy}\bigl(f\colon x+F\colon Y\bigr),
+\]
+\emph{译注：原书此处作 $F\colon Y$，疑为 $F\colon y$ 之
+误印，照录。} 它也能这样表示：
+\[
+e^{\int Xdx+\int Ydy}z
+=f\colon x+F\colon y
+-\int e^{\int Xdx}dx\int e^{\int Ydy}Sdy,
+\]
+或也以这种方式
+\[
+e^{\int Xdx+\int Ydy}z
+=f\colon x+F\colon y
+-\int e^{\int Ydy}dy\int e^{\int Xdx}Sdx.
+\]
+
+% 本文件止于 §295；全章 §245--§295（原书 p.198--233，
+% 问题 41--47）已全译。下一章始于原书 p.234。

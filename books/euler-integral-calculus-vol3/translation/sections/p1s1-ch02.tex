@@ -1,0 +1,1028 @@
+% 欧拉《积分学原理》卷三 第一部分第一节第二章
+% De resolutione aequationum, quibus altera formula differentialis
+% per quantitates finitas utcunque datur
+% 《论求解这样的方程：其中一个微分式以有限量任意地给出》
+% 底本：source/vol3.pdf（1770 拉丁原文，公有领域），原书
+% p.37--67，下一章（第三章）始于 p.68。条目 33--72，
+% 问题 4--9。底本此段无缺页、无重复叶（原书页码 37--67
+% 连续，PDF 第 51--81 页）。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号照录原书：dz=pdx+qdy，其中 p=(dz/dx)、q=(dz/dy)
+% 为括弧式偏微分之比（原书微分号作 d）；平方常写作
+% xx、yy、zz，l 为双曲对数（今自然对数），\surd 为根号，
+% Ang.\ sin.、A.\ tang. 为反正弦、反正切，
+% f\colon y、f'\colon y 表示 y 的任意函数及其微分式，
+% \int 为积分号。原书疑似误印处照录并加译注，未默改。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论求解这样的方程：其中一个微分式以有限量任意地给出}
+% De resolutione aequationum, quibus altera formula differentialis
+% per quantitates finitas utcunque datur
+
+\noindent\emph{译者按：本章原书 p.37--67，条目 33--72，
+问题 4--9。置 $dz=pdx+qdy$，即
+$p=\left(\dfrac{dz}{dx}\right)$、$q=\left(\dfrac{dz}{dy}\right)$；
+当 $p$ 以有限量任意给出时（依次为常数、$x$ 的函数、
+$x$ 与 $y$ 的函数、$y$ 与 $z$ 的函数、$x$ 与 $z$ 的函数、
+$x$、$y$、$z$ 的函数），求函数 $z$ 的性质。本文件逐句全译。
+下图为译者示意图，非原书插图。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法：取 y 为常量积分 dz=Vdx，积分常数推广为
+  % y 的任意函数 f:y；V 含 z 时借乘子 M 使 Mdz-MVdx=dS，
+  % 得 S=f:y，再微分定出 q。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {置 $dz=pdx+qdy$，给定
+     $p=\left(\dfrac{dz}{dx}\right)=V$\\
+     $V$ 依次为常数、$x$ 的函数、$x,y$ 的函数、\\
+     $y,z$ 的函数、$x,z$ 的函数、$x,y,z$ 的函数
+     （问题 4--9）};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.8)
+    {取 $y$ 为常量，积分 $dz=Vdx$\\
+     积分常数推广为 $y$ 的任意函数 $f\colon y$\\
+     （甚至不连续函数，§37）};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.0)
+    {$V$ 含 $z$ 时借乘子 $M$（\emph{multiplicator}）\\
+     使 $Mdz-MVdx=dS$，得积分方程 $S=f\colon y$\\
+     （§58、§64）};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.8)
+    {积分须按同一法则确定（如 $x=a$、$z=c$ 时为零），\\
+     再对 $y$ 微分，定出另一部分 $qdy$（§50--§51、§64）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.4)
+    {得完全积分（\emph{integrale completum}）：\\
+     含任意函数 $f\colon y$，而非仅任意常数（§42）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.6)
+    {译者示意图};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 4}
+\textbf{33.} 探究两个变量 $x$ 与 $y$ 的函数 $z$ 的性质，
+使微分式 $\left(\dfrac{dz}{dx}\right)=p$ 为常数 $=a$。
+
+\emph{解。} 于是置 $dz=pdx+qdy$，所求函数 $z$ 的性质是
+使 $p=a$，即 $dz=adx+qdy$；为求得它，取 $y$ 为常量，
+将有 $dz=adx$，积分得 $z=ax+\mathrm{Const.}$，此处须注意，
+这个常数可以任意地包含量 $y$。因此为给出通解，将有
+$z=ax+f\colon y$，其中 $f\colon y$ 表示 $y$ 的任意函数
+（\emph{functio quaecunque}），它本身丝毫不被确定，
+而完全取决于我们的任意。微分也反过来表明这一点：
+若以 $dyf'\colon y$ 表示这个函数 $f\colon y$ 的微分，
+便确有 $dz=adx+dyf'\colon y$，因此
+$\left(\dfrac{dz}{dx}\right)=a$，正如问题所要求；
+由此可见，在此情形下，另一个微分式
+$q=\left(\dfrac{dz}{dy}\right)$ 等于 $y$ 单独的函数，
+因为 $q=f'\colon y$。
+
+\section*{推论 1}
+\textbf{34.} 因此，若求两个变量 $x$ 与 $y$ 的这样一个函数
+$z$，使 $\left(\dfrac{dz}{dx}\right)=a$，将有
+$z=ax+f\colon y$，而另一个微分式
+$\left(\dfrac{dz}{dy}\right)$ 必然等于 $y$ 单独的函数。
+
+\section*{推论 2}
+\textbf{35.} 若要求这样一个函数，使
+$\left(\dfrac{dz}{dx}\right)=0$，它必然只是 $y$ 的函数，
+即完全不包含量 $x$；因为既然它不应因 $x$ 的变化而
+遭受任何改变，这个量 $x$ 也完全不会进入它的确定之中。
+
+\section*{推论 3}
+\textbf{36.} 由此也可见，微分方程 $dz=adx+qdy$ 不可能是
+真实的（\emph{realis}），除非 $q$ 只是 $y$ 的函数；
+上面阐明的判别法（\emph{character}）也表明这一点，
+因为方程化为 $adx+qdy-dz=0$ 这一形式后，由于
+$P=a$、$Q=q$ 与 $R=-1$，将有
+$L=\left(\dfrac{dq}{dz}\right)$、$M=0$ 与
+$N=-\left(\dfrac{dq}{dx}\right)$；因此真实性要求
+$a\left(\dfrac{dq}{dz}\right)+\left(\dfrac{dq}{dx}\right)=0$。
+但按假设 $q$ 不依赖于 $z$，由此因
+$\left(\dfrac{dq}{dz}\right)=0$，将有
+$\left(\dfrac{dq}{dx}\right)=0$，因此 $q$ 也不依赖于 $x$。
+
+\section*{附注 1}
+\textbf{37.} 由所举出的这些，足够清楚地看出，我们借以
+确定函数 $z$ 的这一运算是真正的积分（\emph{integratio}），
+借它如同在通常的积分中一样，引入了某种不确定的东西。
+此处引入的，显然是 $y$ 的任意函数，它的性质本身
+丝毫不被确定；也可以这样设想它：描出任意一条曲线，
+若以 $y$ 表示它的横坐标（\emph{abscissae}），纵坐标
+（\emph{applicatae}）便给出 $y$ 的这样一个函数。
+也不必要求这条曲线是规则的、被某个方程所包含；
+任意一条自由地用手描出的曲线，即使极不规则、
+由多段不同的曲线拼合而成，也产生同样的效果。
+这类不规则函数可以称为不连续的（\emph{discontinuae}），
+或缺乏连续性纽带的；由此尤其值得注意的是，
+既然前一类积分除连续函数外不容许其他函数，
+此处不连续函数也受制于计算，这在许多杰出的几何学家
+看来甚至与计算的原理相悖。然而，在本书第二部分
+将要讲授的积分，其主要力量正在于它们也能够容纳
+不连续函数；由此应当认为，借这个近乎新的计算，
+分析学（\emph{Analysis}）的界限得到了极大的扩展。
+
+\section*{附注 2}
+\textbf{38.} 其次，正如在通常的积分中，引入的任意常数
+总是依导致它的那个问题的性质而被确定，在此处，
+其解借这类积分完成的那个问题的性质，也总是会确定
+借积分引入的任意函数的性质。于是，若给绷紧的弦
+（\emph{corda tensa}）施加任意形状，随即放开它使之
+振动，借力学原理便可确定在任一时刻弦将具有的形状，
+而这借这样一种积分做到，其中引入了某个任意函数；
+随后须如此确定它，使在运动的初始时刻，恰好产生
+施加于弦的那个形状；而且既然解应当是一般的，
+以满足任意的初始形状，就必须使它也适用于那些情形，
+其中起初给弦施加的是不规则的、没有任何连续性纽带的
+形状；若不是借积分引入这样一个留待我们任意的函数、
+并能把它适配于不规则形状，这是不可能的。这类任意函数，
+正如我在此所做的，我将以 $f\colon y$ 这一记法来表示；
+由此须提防不要把字母 $f$ 当作一个量，为此我认为
+应在它后面加上冒号。同样地，在下文中，记法
+$f\colon(x+y)$ 将表示量 $x+y$ 的任意函数；而当多个
+这类函数进入计算时，除字母 $f$ 外，我还将以
+$\Phi$、$\psi$、$\theta$ 等记号，带着同样的意义来使用。
+
+\section*{问题 5}
+\textbf{39.} 探究两个变量 $x$ 与 $y$ 的函数 $z$ 的性质，
+使微分式 $\left(\dfrac{dz}{dx}\right)=p$ 等于 $x$ 的一个
+给定函数，设它为 $X$，即 $p=X$。
+
+\emph{解。} 置 $dz=pdx+qdy$，因 $p=X$，将有
+$dz=Xdx+qdy$；既然这个微分的一部分 $Xdx$ 已经给定，
+为求积分，取 $y$ 为常量，于是因 $dz=Xdx$，积分得
+$z=\int Xdx+\mathrm{Const.}$，这个常数既然也可以任意地
+包含量 $y$，便可为它取 $y$ 的任意函数；因此所求的
+积分将是 $z=\int Xdx+f\colon y$，它经微分给出
+$dz=Xdx+dyf'\colon y$，即 $q=f'\colon y$，并且
+$\left(\dfrac{dz}{dx}\right)=X$，完全如所要求。
+
+\section*{推论 1}
+\textbf{40.} 因此，方程 $\left(\dfrac{dz}{dx}\right)=X$
+在 $z$ 为两个变量 $x$ 与 $y$ 的函数时的积分是
+$z=\int Xdx+f\colon y$，其中因 $X$ 给定，积分式
+$\int Xdx$ 表示 $x$ 的一个给定函数；因为借这次积分
+引入的常数，可以包含在任意函数 $f\colon y$ 之中。
+
+\section*{推论 2}
+\textbf{41.} 由此可知，微分方程 $dz=Xdx+qdy$ 不可能是
+真实的，除非 $q$ 是 $y$ 单独的函数；不过这须带着
+这一限制来理解：除非 $q$ 还包含量 $z$，而我们在此
+把这一情形排除在外。
+
+\section*{附注}
+\textbf{42.} 因为若 $q$ 也可以依赖于 $z$，方程
+$dz=Xdx+qdy$ 将是真实的，只要 $q$ 是两个量
+$z-\int Xdx$ 与 $y$ 的任意函数；这一点由此极易看出：
+若置 $z-\int Xdx=u$，使 $q$ 成为两个量 $u$ 与 $y$ 的
+函数。于是微分方程 $du=qdy$ 只包含两个变量 $u$ 与 $y$，
+因此肯定是真实的；而且无论它的积分如何，由此 $u$
+总将等于 $y$ 的某个确定函数，于是 $u=z-\int Xdx=f\colon y$，
+完全如前。因此，每当必须有
+$\left(\dfrac{dz}{dx}\right)=X$ 时，甚至不排除 $q$ 包含
+量 $z$ 本身的情形，积分都将是
+\[
+z=\int Xdx+f\colon y,
+\]
+而永远不可能有别的解。因此这个积分将是完全的
+（\emph{integrale completum}），因为它包含一个任意函数，
+这应被看作完全积分的最可靠的判据。此处为完全积分所
+要求的，不是某个任意常数进入，而是甚至一个任意的
+变量函数进入；于是若有人对
+$\left(\dfrac{dz}{dx}\right)=axx$ 的情形给出这个积分
+\[
+z=\tfrac13ax^{3}+A+By+Cy^{2}+\text{etc.},
+\]
+它只将是特积分（\emph{particulare}），即使它包含多个
+任意常数 $A$、$B$、$C$ 等，甚至也许无穷多个；
+而真正的完全积分
+\[
+z=\tfrac13ax^{3}+f\colon y
+\]
+的范围无穷地宽广；为正确理解下文，这一点须好好记住。
+当然会出现这样的情形：由于缺乏求完全积分的方法，
+我们不得不满足于特积分，它们即使包含无穷多个任意
+常数，仍只应被看作特解。在下文中须始终记住这一
+观察，以免在特积分与完全积分上 永远受骗。
+
+\section*{问题 6}
+\textbf{43.} 若 $z$ 应当是两个变量 $x$ 与 $y$ 的这样一个
+函数，使微分式 $\left(\dfrac{dz}{dx}\right)=p$ 等于
+$x$ 与 $y$ 本身的一个给定函数，在一般情形下确定
+所求函数 $z$ 的性质。
+
+\emph{解。} 设 $V$ 是 $x$ 与 $y$ 本身的这样一个给定函数，
+微分式 $\left(\dfrac{dz}{dx}\right)=p$ 应当等于它，
+而置 $dz=pdx+qdy$ 后，要求 $p=V$。现在为求函数 $z$
+的形式，把量 $y$ 看作常量，将有 $dz=Vdx$。于是积分
+式子 $\int Vdx$，只把 $x$ 看作变量，因为 $y$ 被取为
+常量，以致在这个式子中只有一个变量 $x$，因此它的
+积分不受任何困难的阻碍；只须记住，借积分引入的常数
+可以任意地包含另一个量 $y$，于是为所求函数 $z$
+将得到这一表达式
+\[
+z=\int Vdx+f\colon y,
+\]
+其中积分 $\int Vdx$ 如此取，仿佛量 $y$ 是常量、
+只有 $x$ 是变量；而 $f\colon y$ 表示 $y$ 的任意函数，
+甚至不排除那些不能以任何解析表达式给出的不连续形式，
+并且正因这个任意函数，这次积分应被看作完全的。
+
+\section*{推论 1}
+\textbf{44.} 既然 $V$ 是 $x$ 与 $y$ 本身的给定函数，
+积分式 $\int Vdx$ 也将是这两个量 $x$ 与 $y$ 的已知而
+确定的函数，因为借积分任意地进入的东西，包含在
+另一部分 $f\colon y$ 之中。
+
+\section*{推论 2}
+\textbf{45.} 由此，微分的另一部分 $qdy$，即由 $y$ 的
+可变性产生的部分，也被确定。因为由（§27），形式为
+$\int Vdx$ 的式子、由两个变量 $x$ 与 $y$ 产生的微分是
+\[
+Vdx+dy\int dx\left(\frac{dV}{dy}\right),
+\]
+而若以 $dyf'\colon y$ 表示函数 $f\colon y$ 的微分，将有
+\[
+dz=Vdx+dy\int dx\left(\frac{dV}{dy}\right)+dyf'\colon y.
+\]
+
+\section*{推论 3}
+\textbf{46.} 因此，既然我们置 $dz=pdx+qdy$，且 $p=V$，
+将有
+\[
+q=\int dx\left(\frac{dV}{dy}\right)+f'\colon y,
+\]
+其中因 $V$ 是 $x$ 与 $y$ 本身的给定函数，
+$\left(\dfrac{dV}{dy}\right)$ 也将是给定函数，而在积分
+$\int dx\left(\dfrac{dV}{dy}\right)$ 中，只有 $x$ 被看作
+变量。
+
+\section*{例 1}
+\textbf{47.} 求 $x$ 与 $y$ 本身的这样一个函数 $z$，
+使 $\left(\dfrac{dz}{dx}\right)=\dfrac{x}{\surd(xx+yy)}$。
+因 $V=\dfrac{x}{\surd(xx+yy)}$，有
+$\int Vdx=\surd(xx+yy)$，因此我们有
+\[
+z=\surd(xx+yy)+f\colon y,
+\]
+由此
+\[
+\left(\frac{dz}{dy}\right)=q
+=\frac{y}{\surd(xx+yy)}+f'\colon y,
+\]
+这一点也由所给的规则得出。因为
+\[
+\left(\frac{dV}{dy}\right)=\frac{-xy}{(xx+yy)^{3/2}},
+\]
+由此取 $y$ 为常量，
+\[
+\int dx\left(\frac{dV}{dy}\right)
+=-y\int\frac{xdx}{(xx+yy)^{3/2}}
+=\frac{y}{\surd(xx+yy)}.
+\]
+
+\section*{例 2}
+\textbf{48.} 求 $x$ 与 $y$ 本身的这样一个函数 $z$，
+使 $\left(\dfrac{dz}{dx}\right)=\dfrac{y}{\surd(yy-xx)}$。
+既然 $V=\dfrac{y}{\surd(yy-xx)}$，有
+$\int Vdx=y\,\mathrm{Ang.\ sin.}\,\dfrac{x}{y}$，
+由此
+\[
+z=y\,\mathrm{Ang.\ sin.}\,\frac{x}{y}+f\colon y,
+\]
+若我们想要它由 $y$ 的可变性产生的微分，由于
+\[
+\left(\frac{dV}{dy}\right)=\frac{-xx}{(yy-xx)^{3/2}},
+\]
+将有
+\[
+\int dx\left(\frac{dV}{dy}\right)
+=-\int\frac{xxdx}{(yy-xx)^{3/2}}
+=\int\frac{dx}{\surd(yy-xx)}
+-yy\int\frac{dx}{(yy-xx)^{3/2}},
+\]
+因此
+\[
+\int dx\left(\frac{dV}{dy}\right)
+=\mathrm{Ang.\ sin.}\,\frac{x}{y}
+-\frac{x}{\surd(yy-xx)},\qquad\text{且}\qquad
+q=\mathrm{Ang.\ sin.}\,\frac{x}{y}
+-\frac{x}{\surd(yy-xx)}+f'\colon y.
+\]
+同一结果也由对为 $z$ 求得的表达式微分而得到：
+\[
+dz=dy\,\mathrm{Ang.\ sin.}\,\frac{x}{y}
++\frac{ydx-xdy}{\surd(yy-xx)}+dyf'\colon y,
+\]
+由此为 $q=\left(\dfrac{dz}{dy}\right)$ 得出同一值。
+
+\section*{例 3}
+\textbf{49.} 求 $x$ 与 $y$ 本身的这样一个函数 $z$，
+使 $\left(\dfrac{dz}{dx}\right)
+=\dfrac{a}{\surd(aa-yy-xx)}$。因
+$V=\dfrac{a}{\surd(aa-yy-xx)}$，有
+$\int Vdx=a\,\mathrm{Ang.\ sin.}\,
+\dfrac{x}{\surd(aa-yy)}$，
+由此函数 $z$ 的所求形式是
+\[
+z=a\,\mathrm{Ang.\ sin.}\,
+\frac{x}{\surd(aa-yy)}+f\colon y.
+\]
+其次，因为
+\[
+\left(\frac{dV}{dy}\right)
+=\frac{ay}{(aa-yy-xx)^{3/2}},
+\]
+将有
+\[
+\int dx\left(\frac{dV}{dy}\right)
+=ay\int\frac{dx}{(aa-yy-xx)^{3/2}}
+=\frac{ayx}{(aa-yy)\surd(aa-yy-xx)},
+\]
+因此
+\[
+\left(\frac{dz}{dy}\right)=q
+=\frac{ayx}{(aa-yy)\surd(aa-yy-xx)}+f'\colon y,
+\]
+同一表达式也由对 $z$ 本身微分而得出。
+
+\section*{附注 1}
+\textbf{50.} 然而，在这一计算中仍留有某种不确定性，
+量 $q$ 的值受它影响。因为当 $z=\int Vdx+f\colon y$ 的值
+已被确定时，既然积分 $\int Vdx$ 就 $x$ 而言如此确定，
+使对 $x$ 的给定值，它也取得给定值；因此在它的全微分中
+不可能有任何不确定性，而 $q$ 的值必然同样确定地得出，
+如同 $p$ 的值一样；然而与此同时，积分式
+$\int dx\left(\dfrac{dV}{dy}\right)$ 并不被确定，
+而似乎引入了一个新的、与先前无关的任意量。因此，
+为避免这样含糊的意义，须注意积分 $\int Vdx$ 被确定的
+那个条件，同一条件也必须用于式子
+$\int dx\left(\dfrac{dV}{dy}\right)$ 的积分。因为设积分
+$\int Vdx$ 如此取，使置 $x=a$ 时它为零，并设它的
+确定值为 $\int Vdx=S$，于是它至少在潜能上将有因子
+$a-x$ 或 $a^{n}-x^{n}$；这个因子既然不包含 $y$，
+$\left(\dfrac{dS}{dy}\right)$ 也将包含同一因子，
+因此置 $x=a$ 时为零。而
+$\left(\dfrac{dS}{dy}\right)
+=\int dx\left(\dfrac{dV}{dy}\right)$，
+由此可见，若积分 $\int Vdx$ 如此取，使置 $x=a$ 时为零，
+另一个积分 $\int dx\left(\dfrac{dV}{dy}\right)$ 也应当
+如此取，使置 $x=a$ 时为零。在所举的后两个例子中，
+两次积分都如此安排，使置 $x=0$ 时为零；在第一个
+例子中则没有遵守这类规则；但若我们采用同一法则，
+将有
+\[
+\int Vdx=\surd(xx+yy)-y\qquad\text{且}\qquad
+\int dx\left(\frac{dV}{dy}\right)
+=\frac{y}{\surd(xx+yy)}-1,
+\]
+由此固然得出同一解；因为在那里 $-y$ 包含在 $f\colon y$
+之中，在此处 $-1$ 包含在 $f'\colon y$ 之中。无论先前的
+积分以何种法则确定，只要我们在后一次积分中也使用
+同一法则，都无关紧要。
+
+\section*{附注 2}
+\textbf{51.} 这一确定的原理，依据于这一同样优美而
+值得注意的定理（\emph{Theorema}）：
+
+\emph{若 $S$ 是两个变量 $x$ 与 $y$ 的这样一个函数，
+它在置 $x=a$ 时为零，并且
+\[
+dS=Pdx+Qdy,
+\]
+则量 $Q$ 在置 $x=a$ 时也为零。}
+
+由此同时可知，若 $S$ 在置 $y=b$ 时为零，则在置
+$y=b$ 时也将有 $P=0$。此处须好好注意，关于两个积分式
+$\int Vdx$ 与 $\int dx\left(\dfrac{dV}{dy}\right)$ 的
+类似确定的那些规定，只有当赋予 $x$ 的值 $a$ 是常数时
+才有效；上述定理也不成立，若例如函数 $S$ 在置
+$x=y$ 时为零，由此绝不能推出在同一情形下量 $Q$
+将为零。即使函数 $S$ 有因子 $x-y$ 或 $x^{n}-y^{n}$，
+也绝不能推出式子 $\left(\dfrac{dS}{dy}\right)$ 或 $Q$
+将有同一因子，如同因子为 $x-a$ 或 $x^{n}-a^{n}$ 时
+所发生的那样。而我曾说，不必要求这样一个因子真正
+存在，只要它仿佛在潜能上包含在函数 $S$ 之中。
+例如若
+\[
+S=a-x+y-\surd(aa-xx+yy),
+\]
+这个函数在置 $x=a$ 时当然为零，即使它既不包含因子
+$x-a$，也不包含 $x^{n}-a^{n}$；同时
+$\left(\dfrac{dS}{dy}\right)
+=1-\dfrac{y}{\surd(aa-xx+yy)}$
+在置 $x=a$ 时也为零。因此，在我们于这些问题中所用的
+这类计算中，其中须给出式子 $\int Vdx$ 的积分，
+我们总是把它看作由两部分组成：一部分是不确定的，
+以函数 $f\colon y$ 表示；另一部分则是我们真正以
+$\int Vdx$ 表示的、确定的，即在置 $x=a$ 时为零的那一部分；
+此处为 $a$ 取什么样的常数总是无关紧要，只要差额
+始终包含在另一不确定部分之中。
+
+\section*{问题 7}
+\textbf{52.} 若 $z$ 应当由两个变量 $x$ 与 $y$ 如此确定，
+使微分式 $\left(\dfrac{dz}{dx}\right)=p$ 等于 $y$ 与 $z$
+本身的一个给定函数，设它为 $V$，在一般情形下确定
+函数 $z$ 由 $x$ 与 $y$ 构成的性质。
+
+\emph{解。} 既然置 $dz=pdx+qdy$ 后 $p=V$，若我们取量
+$y$ 为常量，将有 $dz=Vdx$，其中 $V$ 是 $y$ 与 $z$ 本身的
+给定函数，而 $y$ 被看作常量时，方程
+$\dfrac{dz}{V}=dx$ 将是可积分的，它的完全积分产生
+\[
+\int\frac{dz}{V}=x+f\colon y,
+\]
+借这个方程，三个变量 $x$、$y$ 与 $z$ 之间的关系在
+一般情形下被表达，以致由此 $z$ 可由 $x$ 与 $y$ 确定，
+函数 $z$ 的性质也可被指出。
+
+而若我们还想由此探究微分的另一部分 $qdy$，即函数
+$q=\left(\dfrac{dz}{dy}\right)$，设积分 $\int\dfrac{dz}{V}$，
+其中 $y$ 被看作常量，如此取，使置 $z=c$ 时它为零；
+并把量 $\int\dfrac{dz}{V}$ 重新微分，也把 $y$ 取作变量：
+\[
+d.\int\frac{dz}{V}
+=\frac{dz}{V}+dy\int dz\left(\frac{d.\frac1V}{dy}\right),
+\qquad\text{即}\qquad
+d.\int\frac{dz}{V}
+=\frac{dz}{V}-dy\int\frac{dz}{VV}
+\left(\frac{dV}{dy}\right),
+\]
+其中在积分 $\int\dfrac{dz}{VV}\left(\dfrac{dV}{dy}\right)$
+中，量 $y$ 再次被看作常量，而这个积分应当如此取，
+使置 $z=c$ 时为零。如此做后，既然所求方程的微分是
+\[
+\frac{dz}{V}-dy\int\frac{dz}{VV}
+\left(\frac{dV}{dy}\right)=dx+dyf'\colon y,
+\]
+为所提出的形式，我们将有
+\[
+dz=Vdx+dy\left(V\int\frac{dz}{VV}
+\left(\frac{dV}{dy}\right)+Vf'\colon y\right),
+\]
+由此量 $q$ 被得知。
+
+\section*{推论 1}
+\textbf{53.} 在这个问题中，最容易确定的是量 $x$ 将是
+其余两个量 $y$ 与 $z$ 的什么样的函数，因为
+\[
+x=\int\frac{dz}{V}-f\colon y;
+\]
+既然 $V$ 由 $y$ 与 $z$ 给出。无论 $z$ 由 $x$ 与 $y$ 确定，
+还是 $x$ 由 $y$ 与 $z$ 确定，都无关紧要。
+
+\section*{推论 2}
+\textbf{54.} 既然三个变量 $x$、$y$ 与 $z$ 之间的关系
+如此确定，使 $\left(\dfrac{dz}{dx}\right)=V$ 等于
+$y$ 与 $z$ 本身的给定函数，由于 $dx=\dfrac{dz}{V}$，
+取 $y$ 为常量时，$x$ 将是 $y$ 与 $z$ 本身的这样一个
+函数，使 $\left(\dfrac{dx}{dz}\right)=\dfrac1V$，
+因此
+$\left(\dfrac{dz}{dx}\right)
+\left(\dfrac{dx}{dz}\right)=1$。
+
+\section*{附注}
+\textbf{55.} 在一般情形下，无论在三个变量 $x$、$y$ 与 $z$
+之间提出什么样的关系，由此其中一个可由其余两个确定、
+并被看作它们的函数，总将有
+$\left(\dfrac{dz}{dx}\right)
+\left(\dfrac{dx}{dz}\right)=1$。
+因为设表达那个关系的方程微分后产生
+\[
+Pdx+Qdy+Rdz=0;
+\]
+显然，取 $y$ 为常量时将有 $Pdx+Rdz=0$，因此既有
+$\left(\dfrac{dz}{dx}\right)=-\dfrac{P}{R}$，
+也有 $\left(\dfrac{dx}{dz}\right)=-\dfrac{R}{P}$；
+而以类似的方式将有
+\[
+\left(\frac{dz}{dy}\right)=-\frac{Q}{R};\qquad
+\left(\frac{dy}{dz}\right)=-\frac{R}{Q};\qquad
+\left(\frac{dx}{dy}\right)=-\frac{Q}{P};\qquad
+\left(\frac{dy}{dx}\right)=-\frac{P}{Q},
+\]
+由此所提出的命题清楚可见，即使关系在更多个变量之间
+成立亦然。然而，这一情形与先前的情形不同之处在于，
+此处由其余两个量 $x$ 与 $y$ 构成的函数 $z$ 的性质，
+并不显式地给出，而须借所求得方程的求解来确定；
+举出几个例子来展开这一点，将是有益的。
+
+\section*{例 1}
+\textbf{56.} 求 $x$ 与 $y$ 本身的这样一个函数 $z$，
+使 $\left(\dfrac{dz}{dx}\right)=\dfrac{y}{z}$。
+于是既然 $dz=\dfrac{ydx}{z}+qdy$，取 $y$ 为常量，
+将有 $zdz=ydx$ 与 $\frac12zz=xy+f\colon y$。
+为求 $q$，把这个方程在一般情形下微分，
+\[
+zdz=ydx+xdy+dyf'\colon y,
+\]
+于是 $q=\dfrac{x}{z}+\dfrac1z f'\colon y$，
+同一结果也由所给的规则得出。因为因 $V=\dfrac{y}{z}$，
+有 $\int\dfrac{dz}{V}=\dfrac{zz}{2y}$，积分如此取，
+使置 $z=0$ 时为零；这时因
+$\left(\dfrac{dV}{dy}\right)=\dfrac1z$，将有
+\[
+\int\frac{dz}{VV}\left(\frac{dV}{dy}\right)
+=\int\frac{zdz}{yy}=\frac{zz}{2yy},
+\]
+遵守同一积分法则。由此
+\[
+dz=\frac{ydx}{z}+\frac{ydy}{z}
+\left(\frac{zz}{2yy}+f'\colon y\right)
+\qquad\text{且}\qquad
+q=\frac{z}{2y}+\frac{y}{z}f'\colon y,
+\]
+\emph{译注：原书此式 $q$ 的第二项字形近 $\dfrac{z}{y}f'\colon y$；
+按前式 $q=\dfrac{y}{z}\left(\dfrac{zz}{2yy}+f'\colon y\right)$
+应作 $\dfrac{y}{z}f'\colon y$，此处从算式。}
+这一表达式与先前的表达式一致，因为由比较得出
+\[
+x+f'\colon y=\frac{zz}{2y}+yf'\colon y,
+\]
+由此 $x$ 如前等于量 $\dfrac{zz}{2y}$ 连同 $y$ 的一个函数。
+只须注意，为完全一致，此处我们本应以 $yf\colon y$
+代替 $f\colon y$ 来写。
+
+\section*{例 2}
+\textbf{57.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使 $\left(\dfrac{dz}{dx}\right)
+=\dfrac{\surd(yy-zz)}{z}$。
+于是既然
+\[
+dz=\frac{dx\surd(yy-zz)}{z}+qdy,
+\]
+取 $y$ 为常量时
+\[
+dx=\frac{zdz}{\surd(yy-zz)},\qquad\text{积分得}\qquad
+x=y-\surd(yy-zz)-f\colon y;
+\]
+由此反过来微分，产生
+\[
+dx=dy-\frac{ydy-zdz}{\surd(yy-zz)}-dyf'\colon y,
+\qquad\text{即}\qquad
+dz=\frac{dx\surd(yy-zz)}{z}
++dy\left(\frac{z}{y}
+-\frac{\surd(yy-zz)}{y}(1-f'\colon y)\right).
+\]
+\emph{译注：原书此式括号内第一项作 $\dfrac{z}{y}$ 一类字形；
+由上式解出 $dz$ 应得
+$q=\dfrac{y}{z}-\dfrac{\surd(yy-zz)}{z}(1-f'\colon y)$，
+与下文一致，此处照录原书字形并注明。}
+而由所给的规则，因 $V=\dfrac{\surd(yy-zz)}{z}$，有
+$\int\dfrac{dz}{V}=y-\surd(yy-zz)$，积分如此取，
+使置 $z=0$ 时为零。现在
+\[
+\left(\frac{dV}{dy}\right)
+=\frac{y}{z\surd(yy-zz)}
+\qquad\text{且}\qquad
+\frac{1}{VV}\left(\frac{dV}{dy}\right)
+=\frac{yz}{(yy-zz)^{3/2}},
+\]
+由此
+\[
+\int\frac{dz}{VV}\left(\frac{dV}{dy}\right)
+=\frac{y}{\surd(yy-zz)}-1,
+\]
+积分以同一法则取。因此可得
+\[
+q=\frac{\surd(yy-zz)}{z}
+\left(\frac{y}{\surd(yy-zz)}-1+f'\colon y\right)
+=\frac{y}{z}-\frac{\surd(yy-zz)}{z}(1-f'\colon y),
+\]
+完全如前。
+
+\section*{问题 8}
+\textbf{58.} 若 $z$ 应当由两个变量 $x$ 与 $y$ 如此确定，
+使微分式 $\left(\dfrac{dz}{dx}\right)=p$ 等于 $x$ 与 $z$
+本身的一个给定函数，设它为 $V$，在一般情形下确定
+函数 $z$ 由 $x$ 与 $y$ 构成的性质。
+
+\emph{解。} 置 $dz=pdx+qdy$，而既然 $p=V$，取量 $y$
+为常量，将有 $dz-Vdx=0$，这个方程只包含两个变量量
+$x$ 与 $z$，借某个乘子（\emph{multiplicator}）的帮助
+将变为可积分的，设乘子为 $M$，使 $Mdz-MVdx$ 是
+$x$ 与 $z$ 本身的某个函数的真正微分，设这个函数为 $S$，
+它不包含量 $y$。由此我们的积分方程将是
+\[
+S=f\colon y,
+\]
+由此函数 $z$ 如何由 $x$ 与 $y$ 确定，便被得知。
+把这个方程微分，也取 $y$ 为变量（除 $x$ 与 $z$ 外），
+将有
+\[
+dS=Mdz-MVdx=dyf'\colon y,\qquad\text{即}\qquad
+dz=Vdx+\frac{dy}{M}f'\colon y,
+\]
+即 $q=\dfrac1M f'\colon y$。
+
+\section*{推论 1}
+\textbf{59.} 使式子 $dz-Vdx$ 变为可积分的乘子 $M$，
+将不包含量 $y$，因为在给定函数 $V$ 中没有 $y$。
+而求得这个乘子后，$q=\dfrac1M f'\colon y$ 的值
+立刻可得。
+
+\section*{推论 2}
+\textbf{60.} 若微分式 $Mdz-MVdx$ 的积分是 $x$ 与 $z$
+本身的函数 $S$，为问题的解，我们将有 $S=f\colon y$，
+由此可见，有人也许想加到 $S$ 上的常数，已经包含在
+任意函数 $f\colon y$ 之中。
+
+\section*{例 1}
+\textbf{61.} 求 $x$ 与 $y$ 本身的这样一个函数 $z$，
+使 $\left(\dfrac{dz}{dx}\right)=\dfrac{nz}{x}$。
+置 $dz=\dfrac{nzdx}{x}+qdy$，取 $y$ 为常量时将有
+$dz-\dfrac{nzdx}{x}=0$，这个方程乘以 $\dfrac1z$ 后
+变为可积分的，即乘子 $M=\dfrac1z$；由此积分
+$S=lz-lx^{n}$；因此我们所求的积分方程将是
+$l\dfrac{z}{x^{n}}=f\colon y$；由此 $\dfrac{z}{x^{n}}$
+也将等于 $y$ 的任意函数，即 $z=x^{n}f\colon y$。
+
+\section*{例 2}
+\textbf{62.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使微分式 $\left(\dfrac{dz}{dx}\right)=nx-z$。
+置 $dz=(nx-z)dx+qdy$，取 $y$ 为常量时将有
+$dz+zdx-nxdx=0$，它借乘子 $M=e^{x}$ 给出
+\[
+S=e^{x}z-n\int e^{x}xdx=e^{x}z-ne^{x}x+ne^{x};
+\]
+由此表达 $x$、$y$ 与 $z$ 之间所求关系的方程是
+\[
+e^{x}z-ne^{x}x+ne^{x}=f\colon y,\qquad\text{即}\qquad
+z=n(x-1)+e^{-x}f\colon y,
+\]
+这时将有
+\[
+q=\left(\frac{dz}{dy}\right)=e^{-x}f'\colon y.
+\]
+
+\section*{例 3}
+\textbf{63.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使微分式 $\left(\dfrac{dz}{dx}\right)
+=\dfrac{xz}{xx+zz}$。
+于是置 $dz=\dfrac{xzdx}{xx+zz}+qdy$，并置 $y$ 为常量，
+求这个微分方程的积分：
+\[
+dz-\frac{xzdx}{xx+zz}=0;
+\]
+它借某个除子（\emph{divisor}）的帮助变为可积分的，
+这个除子因齐次性（\emph{homogeneitas}）而如此求得：
+以 $x$ 与 $z$ 代替微分 $dx$ 与 $dz$ 来写，使此处
+除子为
+\[
+z-\frac{xxz}{xx+zz}=\frac{z^{3}}{xx+zz},
+\]
+由此乘子 $M=\dfrac{xx+zz}{z^{3}}$。因此将有
+\[
+dS=\frac{(xx+zz)dz}{z^{3}}-\frac{xdx}{zz},
+\qquad\text{因此}\qquad
+S=-\frac{xx}{2zz}+lz,
+\]
+由此我们所求的方程将是
+\[
+lz-\frac{xx}{2zz}=f\colon y
+\qquad\text{且}\qquad
+q=\frac{z^{3}}{xx+zz}f'\colon y,
+\]
+由它，置 $lz-\dfrac{xx}{2zz}=u$ 后因 $u=f\colon y$，
+反过来也可断定 $y=f\colon u$。
+
+\section*{问题 9}
+\textbf{64.} 若 $z$ 应当由两个变量 $x$ 与 $y$ 如此确定，
+使微分式 $\left(\dfrac{dz}{dx}\right)$ 等于包含全部
+三个变量 $x$、$y$ 与 $z$ 的一个给定函数，设它为 $V$，
+在一般情形下确定函数 $z$ 由 $x$ 与 $y$ 构成的性质。
+
+\emph{解。} 既然 $dz=Vdx+qdy$，若我们取 $y$ 为常量，
+将有 $dz=Vdx$，这个方程因此只包含两个变量 $x$ 与 $z$，
+而字母 $y$ 包含在函数 $V$ 之中。于是将给出一个乘子
+$M$，使这个方程变为可积分的，即
+\[
+Mdz-MVdx=dS,
+\]
+由此表达 $x$、$y$ 与 $z$ 之间关系的积分方程将是
+\[
+S=f\colon y,
+\]
+其中 $S$ 将是 $x$、$y$ 与 $z$ 本身的一个确定函数，
+而且 $M$ 也可能包含全部这三个字母。宜为借积分求得的
+函数 $S$ 赋予一个确定值，因为不确定部分包含在任意
+函数 $f\colon y$ 之中。于是我们设 $S$ 如此取，
+使置 $x=a$ 与 $z=c$ 时它为零。
+
+而若我们想由此求出所提出微分方程的另一部分 $qdy$，
+把函数 $S$ 微分，也取 $y$ 为变量，设
+\[
+dS=Mdz-MVdx+Qdy=dyf'\colon y,
+\]
+其中既然
+\[
+\left(\frac{dQ}{dz}\right)=\left(\frac{dM}{dy}\right),
+\qquad\text{或}\qquad
+\left(\frac{dQ}{dx}\right)
+=-\left(\frac{d.MV}{dy}\right),
+\]
+再次取 $y$ 为常量时将有
+\[
+dQ=dz\left(\frac{dQ}{dz}\right)
++dx\left(\frac{dQ}{dx}\right)
+=dz\left(\frac{dM}{dy}\right)
+-dx\left(\frac{d.MV}{dy}\right),
+\]
+这个式子肯定将是可积分的。而 $Q$ 应当以我们取 $S$
+的同一法则来取，即置 $x=a$ 与 $z=c$ 时为零；
+求得这个量 $Q$ 后，既然我们有
+\[
+dz=Vdx-\frac{Qdy}{M}+\frac{dy}{M}f'\colon y,
+\]
+将有 $q=\left(\dfrac{dz}{dy}\right)
+=\dfrac{-Q+f'\colon y}{M}$。这一确定依据于这一基础：
+若 $S$ 是 $x$、$y$ 与 $z$ 本身的这样一个函数，
+它在置 $x=a$ 与 $z=c$ 时为零，则微分式
+$\left(\dfrac{dS}{dy}\right)$ 在同一情形下也为零。
+
+\section*{推论 1}
+\textbf{65.} 因此，这个问题的解化归为微分方程
+\[
+dz-Vdx=0
+\]
+的积分，其中量 $y$ 被看作常量，即使 $V$ 包含全部
+三个字母 $x$、$y$ 与 $z$。于是当然将给出一个乘子
+$M$，使这个方程变为可积分的，即
+\[
+Mdz-MVdx=dS,
+\]
+其中 $S$ 是 $x$、$y$ 与 $z$ 本身的某个确定函数。
+
+\section*{推论 2}
+\textbf{66.} 而求得这个乘子 $M$、并由此求得积分 $S$
+之后，量 $z$ 如此由两个变量 $x$ 与 $y$ 确定，
+使 $S=f\colon y$，其中 $f\colon y$ 表示 $y$ 的任意函数，
+无论连续还是不连续；因它的性质，这次积分应被看作
+完全的。
+
+\section*{推论 3}
+\textbf{67.} 当 $z$、$x$、$y$ 之间的关系以这种方式
+确定后，它应当如此微分，使全部三个字母 $x$、$y$ 与 $z$
+都被取作变量：
+\[
+dz=Vdx+\left(\frac{f'\colon y-Q}{M}\right)dy,
+\]
+其中量 $Q$ 须由它的微分
+\[
+dQ=dz\left(\frac{dM}{dy}\right)
+-dx\left(\frac{d.MV}{dy}\right)
+\]
+确定，取 $y$ 为常量，并如此安排积分，使若 $S$ 在
+$x=a$ 与 $z=c$ 的情形下为零，$Q$ 在同一情形下也为零。
+
+\section*{附注}
+\textbf{68.} 因此，此处我们被引到这一卓越的定理：
+
+\emph{若 $S$ 是 $x$、$y$ 与 $z$ 本身的这样一个函数，
+它在置 $x=a$ 与 $z=c$ 时为零，则对同一位置，
+式子 $\left(\dfrac{dS}{dy}\right)$ 也将为零。}
+
+例如若
+\[
+S=Axx+Bxyz+Czz-Daa-Bacy-Ccc,
+\]
+将有 $\left(\dfrac{dS}{dy}\right)=Bxz-Bac$，
+这两个表达式在 $x=a$ 与 $z=c$ 的情形下都为零。
+而由许多这类例子展开，定理的真实性如此清楚，
+以致似乎不需要郑重的证明。然而，这个函数的性质
+总是可以如此展开：把只包含 $y$ 的量与其余量分开，
+使之变为这种形式
+\[
+S=PY+QY'+RY''\ \text{etc.},
+\]
+其中按假设，$P$、$Q$、$R$ 等是 $x$ 与 $z$ 单独的函数，
+而且是这样一些函数：置 $x=a$ 与 $z=c$ 时，它们各自
+为零。由此现在清楚可见，将有
+\[
+\left(\frac{dS}{dy}\right)
+=P.\frac{dY}{dy}+Q.\frac{dY'}{dy}+R.\frac{dY''}{dy}\ \text{etc.},
+\]
+这一形式显然在同样的条件下为零。而无论具有这一性质的
+函数 $S$ 如何被无理式与超越式所纠缠，总是可以把它
+展开为这类形式；即使它进展到无穷，这一证明仍保持
+其力量。
+
+\section*{例 1}
+\textbf{69.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使微分式 $\left(\dfrac{dz}{dx}\right)=\dfrac{xz}{ay}$。
+于是我们置 $dz=\dfrac{xzdx}{ay}+qdy$，取 $y$ 为常量时
+将有方程 $dz-\dfrac{xzdx}{ay}=0$，即
+$V=\dfrac{xz}{ay}$，乘子将是 $M=\dfrac1z$；由此
+\[
+S=l\frac{z}{c}-\frac{xx-aa}{2ay},
+\]
+而确定函数 $z$ 的完全积分方程将是
+\[
+l\frac{z}{c}+\frac{aa-xx}{2ay}=f\colon y.
+\]
+其次，为求量 $q$，因 $M=\dfrac1z$ 且
+$MV=\dfrac{x}{ay}$，将有 $dQ=0$ 与 $Q=0$；由此
+$q=zf'\colon y$。同一值也由对所求得方程微分而得出，
+它给出
+\[
+\frac{dz}{z}-\frac{xdx}{ay}=dyf'\colon y,
+\qquad\text{因此}\qquad
+dz=\frac{xzdx}{ay}+zdyf'\colon y,
+\]
+即 $q=zf'\colon y$。
+
+\section*{例 2}
+\textbf{70.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使 $\left(\dfrac{dz}{dx}\right)=\dfrac{y}{x+z}$。
+既然 $V=\dfrac{y}{x+z}$，取 $y$ 为常量时将有这个方程
+\[
+dz-\frac{ydx}{x+z}=0,
+\]
+为求它的乘子，先乘以 $x+z$，使产生
+\[
+xdz+zdz-ydx=0,\qquad\text{即}\qquad
+dx-\frac{zdz}{y}=\frac{xdz}{y},
+\]
+它乘以 $e^{-z/y}$ 后变为可积分的，并产生
+\[
+e^{-z/y}x=\int e^{-z/y}\frac{zdz}{y}
+=-e^{-z/y}z+\int e^{-z/y}dz,
+\]
+由此
+\[
+e^{-z/y}x=-e^{-z/y}z-ye^{-z/y}+C.
+\]
+因此乘子将是
+\[
+M=(x+z).-\frac1y e^{-z/y}
+=-\frac{x+z}{y}e^{-z/y},
+\qquad\text{且}\qquad
+S=e^{-z/y}(x+z+y)-e^{-c/y}(a+c+y),
+\]
+由此完全积分方程将是
+\[
+e^{-z/y}(x+z+y)-e^{-c/y}(a+c+y)=f\colon y.
+\]
+现在既然 $MV=-e^{-z/y}$，将有
+\[
+\left(\frac{dM}{dy}\right)
+=e^{-z/y}\left(\frac{x+z}{yy}
+-\frac{z(x+z)}{y^{3}}\right)
+=e^{-z/y}(x+z)\left(\frac1{yy}-\frac{z}{y^{3}}\right),
+\]
+且 $\left(\dfrac{d.MV}{dy}\right)
+=-e^{-z/y}\cdot\dfrac{z}{yy}$，由此
+\[
+dQ=e^{-z/y}\left(dz(x+z)
+\left(\frac1{yy}-\frac{z}{y^{3}}\right)
++\frac{zdx}{yy}\right),
+\]
+取 $y$ 为常量，由此积分将得到
+\[
+Q=e^{-z/y}\left(\frac{xz}{yy}+1+\frac{z}{y}
++\frac{zz}{yy}\right)
+-e^{-c/y}\left(\frac{ac}{yy}+1+\frac{c}{y}
++\frac{cc}{yy}\right),
+\]
+由此
+\[
+q=\frac{z}{y}+\frac{y}{x+z}
+-e^{(z-c)/y}\left(\frac{ac+cc+cy+yy}{y(x+z)}\right)
+-\frac{y}{x+z}e^{z/y}f'\colon y,
+\]
+即
+\[
+dz=\frac{ydx}{x+z}+qdy.
+\]
+而所求得的方程若微分，给出
+\[
+\begin{aligned}
+&-e^{-z/y}\frac{(x+z)dx}{y}+e^{-z/y}dx
++e^{-z/y}dy\left(1+\frac{z}{y}+\frac{xz}{yy}
++\frac{zz}{yy}\right)\\
+&\qquad-e^{-c/y}dy\left(1+\frac{c}{y}
++c\frac{(a+c)}{yy}\right)=dyf'\colon y,
+\end{aligned}
+\]
+由此为 $q$ 断定完全同一的值。
+
+\section*{例 3}
+\textbf{71.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使 $\left(\dfrac{dz}{dx}\right)
+=\dfrac{yy+zz}{yy+xx}$。
+置 $dz=\dfrac{yy+zz}{yy+xx}dx+qdy$，取量 $y$ 为常量，
+而既然 $dz-\dfrac{(yy+zz)dx}{yy+xx}=0$，显然合适的
+乘子是 $M=\dfrac{y}{yy+zz}$，由此既然
+$\dfrac{ydz}{yy+zz}-\dfrac{ydx}{yy+xx}=0$，
+积分将有
+\[
+\begin{aligned}
+S&=\mathrm{A.\ tang.}\,\frac{z}{y}
+-\mathrm{A.\ tang.}\,\frac{x}{y}+C\\
+&=\mathrm{A.\ tang.}\,\frac{y(z-x)}{yy+zx}
+-\mathrm{A.\ tang.}\,\frac{(c-a)y}{ac+yy},
+\end{aligned}
+\]
+而所求函数 $z$ 将由这个方程确定：
+\[
+\mathrm{A.\ tang.}\,\frac{y(z-x)}{yy+zx}
+-\mathrm{A.\ tang.}\,\frac{(c-a)y}{ac+yy}=f\colon y.
+\]
+其次，既然 $MV=\dfrac{y}{yy+xx}$，将有
+\[
+\left(\frac{dM}{dy}\right)=\frac{zz-yy}{(yy+zz)^{2}}
+\qquad\text{且}\qquad
+\left(\frac{d.MV}{dy}\right)=\frac{xx-yy}{(yy+xx)^{2}},
+\]
+由此
+\[
+dQ=\frac{(zz-yy)dz}{(yy+zz)^{2}}
+-\frac{(xx-yy)dx}{(yy+xx)^{2}},
+\]
+取 $y$ 为常量。因此
+\[
+Q=\frac{-z}{yy+zz}+\frac{x}{yy+xx}
++\frac{c}{yy+cc}-\frac{a}{yy+aa},
+\]
+且 $q=\dfrac{-Q+f'\colon y}{M}$，同一值也由微分产生。
+
+然而，既然常数 $a$ 与 $c$ 可以任意取，取它们等于零，
+或至少 $c=a$，积分方程将是
+\[
+\mathrm{A.\ tang.}\,\frac{y(z-x)}{yy+zx}=f\colon y,
+\]
+由此也将有
+\[
+\frac{y(z-x)}{yy+zx}=\mathrm{funct.}\,y
+\qquad\text{且}\qquad
+\frac{yy+zx}{z-x}=\mathrm{funct.}\,y;
+\]
+若这个函数称为 $Y$，将有
+\[
+z=\frac{yy+xY}{Y-x}.
+\]
+
+\section*{附注}
+\textbf{72.} 几乎不必指出，这类问题的解常常可能超出
+分析学的力量，即当待求解的微分方程借迄今已知的技巧
+不能积分时。例如，若提出情形
+$\left(\dfrac{dz}{dx}\right)=\dfrac{yy}{xx+zz}$，
+由此取 $y$ 为常量时必须有 $yydx=xxdz+zzdz$，
+它的积分迄今还不能完成。然而，既然积分可以借级数
+给出，只要这完全地做到，解也将借级数得到。也就是说，
+置 $x=\dfrac{-yydu}{udz}$，并取元素 $dz$ 为常量，
+产生这个二阶微分方程（\emph{aequatio
+differentio-differentialis}）
+\[
+y^{4}ddu+uzzdz^{2}=0,
+\]
+由此借级数积分，求得
+\[
+\begin{aligned}
+u={}&A\left(1-\frac{z^{4}}{3\cdot4y^{4}}
++\frac{z^{8}}{3\cdot4\cdot7\cdot8y^{8}}-\text{etc.}\right)\\
+&+Bz\left(1-\frac{z^{4}}{4\cdot5y^{4}}
++\frac{z^{8}}{4\cdot5\cdot8\cdot9y^{8}}-\text{etc.}\right),
+\end{aligned}
+\]
+其中为 $A$ 与 $B$ 可以取 $y$ 的任意函数。因此，
+若置 $\dfrac{A}{B}=f\colon y$，将有
+\[
+x=\frac{yyf\colon y\left(\dfrac{z^{3}}{3y^{4}}
+-\dfrac{z^{7}}{3\cdot4\cdot7y^{8}}+\text{etc.}\right)
+-yy\left(1-\dfrac{z^{4}}{4\cdot5y^{4}}
++\dfrac{z^{8}}{4\cdot5\cdot8\cdot9y^{8}}-\text{etc.}\right)}
+{f\colon y\left(1-\dfrac{z^{4}}{3\cdot4y^{4}}
++\dfrac{z^{8}}{3\cdot4\cdot7\cdot8y^{8}}-\text{etc.}\right)
++z\left(1-\dfrac{z^{4}}{4\cdot5y^{4}}
++\dfrac{z^{8}}{4\cdot5\cdot8\cdot9y^{8}}-\text{etc.}\right)},
+\]
+\emph{译注：原书此式分子第二括号内系数照录如上；
+按上文 $u$ 的级数逐项微分，$Bz$ 一项的导数应作
+$1-\dfrac{z^{4}}{4y^{4}}+\dfrac{z^{8}}{4\cdot5\cdot8y^{8}}$
+等，此处照录原书。}
+借这个方程，所求函数 $z$ 由两个变量 $x$ 与 $y$
+以最一般的方式表达。因此，既然我们已经开辟了借
+逼近（\emph{approximationes}）完全积分任意微分方程的
+方法，借助于这些方法，至少借逼近，属于此处的全部
+问题都能够求解。至于分析学这一更高部分中微分方程的
+求解，我们完全如同在分析学的先前部分中那样行事：
+在分析学中我们进展得越远，那些属于先前部分的东西，
+即使尚未完全展开，也总是习惯于被看作已经完成。
+
+% 本文件止于条目 72；全章条目 33--72、问题 4--9 已全译，
+% 原书 p.37--67，下一章始于 p.68。底本此段无缺页、
+% 无重复叶。

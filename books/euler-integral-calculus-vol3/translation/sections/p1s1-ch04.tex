@@ -1,0 +1,1156 @@
+% 欧拉《积分学原理》卷三 第一部分第一节第四章
+% De resolutione aequationum, quibus relatio inter binas formulas
+% differentiales et unicam trium quantitatum variabilium proponitur
+% 《论求解这样的方程：其中提出两个微分式与三个变量之一
+% 之间的关系》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书 p.83--112
+% （下一章始于 p.113），§97--§137，问题 15--20。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分作 dx、dy、dz，偏微分之比作
+% (\partial z/\partial x) 等括弧式，平方常作 xx、yy、pp；
+% l 为双曲对数（今自然对数），f\colon x 表示 x 的函数，
+% d.f\colon u=du\,f'\colon u。
+% 原书疑似误印处照录并加译注，未默改（见各条译注）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论求解这样的方程：其中提出两个微分式与三个变量之一之间的关系}
+% De resolutione aequationum, quibus relatio inter binas formulas
+% differentiales et unicam trium quantitatum variabilium proponitur
+
+\noindent\emph{译者按：本章原书 p.83--112，§97--§137，
+共问题 15--20，本文件逐句全译。设 $z$ 为 $x$、$y$ 的函数，
+$dz=pdx+qdy$，即 $p=\left(\dfrac{\partial z}{\partial x}\right)$、
+$q=\left(\dfrac{\partial z}{\partial y}\right)$；本章所给的
+不是 $p$、$q$ 本身，而是 $p$、$q$ 与 $x$、$y$、$z$ 三者之一
+之间的一个关系，求 $z$ 的一般形状，其中含一个任意函数。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§97、§101、§104 以下）：由 dz=pdx+qdy 与所给
+  % 关系消去一个微分式，使余式成为某个新变量的函数的微分；
+  % 或引入 p 为新变量（§98--§100），再消去 p。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {设 $dz=pdx+qdy$，$p=\left(\dfrac{\partial z}{\partial x}\right)$，
+     $q=\left(\dfrac{\partial z}{\partial y}\right)$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {所给关系：$p$、$q$ 与 $x$、$y$、$z$ 之一相联系\\
+     （如问题 15：$q=\dfrac{px}{a}$，§97）};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {代入 $dz$，使微分式成为\\
+     某个组合量（如 $lx+\dfrac{y}{a}$）的函数乘其微分};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {积分得 $z=f\colon(\text{该组合量})$，含任意函数 $f$};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {或引入 $p$ 为新变量求另一解（§98--§100），\\
+     再消去 $p$，与前一解对照};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {后文诸问题（§101 以下）把关系逐步推广：\\
+     系数换成任意函数、关系中再含 $z$ 本身，\\
+     并讨论引入新变量后能否消去它};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 15}
+\textbf{97.} 若 $z$ 应当是两个变量 $x$ 与 $y$ 的这样一个函数，
+使置 $dz=pdx+qdy$ 时有 $q=\dfrac{px}{a}$，求在一般情形下
+探究这个函数的性质（\emph{indoles}）。
+
+\emph{解。} 既然
+\[
+dz=pdx+\frac{px\,dy}{a}=px\left(\frac{dx}{x}+\frac{dy}{a}\right),
+\]
+而这个式子应当是可积分的（\emph{integrabilis}），就必须
+$px$、从而 $z$ 也是量 $lx+\dfrac{y}{a}$ 的函数。因此我们
+问题的解在一般情形下将是这样：有
+\[
+z=f\colon\left(lx+\frac{y}{a}\right)\qquad\text{且}\qquad
+px=f'\colon\left(lx+\frac{y}{a}\right),
+\]
+其中始终取 $d.f\colon u=du\,f'\colon u$。由此又有
+\[
+p=\frac{1}{x}f'\colon\left(lx+\frac{y}{a}\right)\qquad\text{且}\qquad
+q=\frac{1}{a}f'\colon\left(lx+\frac{y}{a}\right),
+\]
+这样便完全如所要求的那样有 $q=\dfrac{px}{a}$。
+
+\section*{推论 1}
+\textbf{98.} 既然
+\[
+z=px-\int xdp+\int\frac{px\,dy}{a}
+=px+\int px\left(\frac{dy}{a}-\frac{dp}{p}\right),
+\]
+由此可以引出另一个解。因为若我们置
+$\int px\left(\dfrac{dy}{a}-\dfrac{dp}{p}\right)
+=f\colon\left(\dfrac{y}{a}-lp\right)$，将有
+$px=f'\colon\left(\dfrac{y}{a}-lp\right)$，由此
+\[
+z=f'\colon\left(\frac{y}{a}-lp\right)
++f\colon\left(\frac{y}{a}-lp\right).
+\]
+
+\section*{推论 2}
+\textbf{99.} 因此在这个解中引入了新变量 $p$，由它与 $y$
+结合，先确定
+\[
+x=\frac{1}{p}f'\colon\left(\frac{y}{a}-lp\right),
+\]
+然后是所求的函数本身
+\[
+z=px+f\colon\left(\frac{y}{a}-lp\right).
+\]
+而前一个解无疑胜过这个解，因为它直接用 $x$ 与 $y$ 表出
+量 $z$。
+
+\section*{附注}
+\textbf{100.} 为了把这两个解互相比较，由于任意函数在两者中
+性质不同，我们也用不同的记号。既然第一个给出
+\[
+z=f\colon\left(\frac{y}{a}+lx\right)\qquad\text{且}\qquad
+px=f'\colon\left(\frac{y}{a}+lx\right),
+\]
+而第二个给出
+\[
+z=F\colon\left(\frac{y}{a}-lp\right)
++F'\colon\left(\frac{y}{a}-lp\right)\qquad\text{且}\qquad
+px=F'\colon\left(\frac{y}{a}-lp\right),
+\]
+显然将有
+\[
+f'\colon\left(\frac{y}{a}+lx\right)
+=F'\colon\left(\frac{y}{a}-lp\right)\qquad\text{且}\qquad
+\]
+\[
+f\colon\left(\frac{y}{a}+lx\right)
+=F\colon\left(\frac{y}{a}-lp\right)
++F'\colon\left(\frac{y}{a}-lp\right),
+\]
+由此不但两个函数 $f$ 与 $F$ 的性质之间的关系得到确定，
+而且由此还应当推出有
+\[
+px=f'\colon\left(\frac{y}{a}+lx\right),
+\]
+这看来不无隐晦。然而正因如此，这个问题就更值得注意：
+第二个解——其中引入了新变量 $p$——与前一个解相合，
+在前一个解中 $z$ 直接由 $x$ 与 $y$ 确定，然而这两个解的
+一致却不能清楚地展示出来。因此，当我们达到这样的解时，
+如在前一章后面的问题中那样，其中引入了新变量，我们
+不必立刻放弃消除它的全部希望，
+因为在这种情形下，第二个解确实可以化归为前一个解，
+尽管化归的方法并不显明；不过我们将在下面 §119 把它
+展示出来。
+
+\section*{问题 16}
+\textbf{101.} 若 $z$ 应当是两个变量 $x$ 与 $y$ 的这样一个函数，
+使置 $dz=pdx+qdy$ 时有 $q=pX+T$，其中 $X$ 与 $T$ 是 $x$ 的
+任意函数，求在一般情形下探究这个函数 $z$ 的性质。
+
+\emph{解。} 既然于是 $dz=pdx+pXdy+Tdy$，置
+$p=r-\dfrac{T}{X}$，使之产生
+\[
+dz=rdx-\frac{Tdx}{X}+rXdy=-\frac{Tdx}{X}
++rX\left(\frac{dx}{X}+dy\right),
+\]
+作了这一化归之后，显然 $rX$ 以及
+$\int rX\left(\dfrac{dx}{X}+dy\right)$ 都将是量
+$y+\int\dfrac{dx}{X}$ 的函数。因此若我们置
+\[
+\int rX\left(\frac{dx}{X}+dy\right)
+=f\colon\left(y+\int\frac{dx}{X}\right),
+\]
+将有 $rX=f'\colon\left(y+\int\dfrac{dx}{X}\right)$，
+而这时所求的函数将是
+\[
+z=-\int\frac{Tdx}{X}+f\colon\left(y+\int\frac{dx}{X}\right),
+\]
+它因不定的函数 $f\colon$ 而是完全的。而这时将有
+\[
+p=-\frac{T}{X}+\frac{1}{X}f'\colon\left(y+\int\frac{dx}{X}\right)
+\qquad\text{且}\qquad
+q=f'\colon\left(y+\int\frac{dx}{X}\right),
+\]
+由此显然无论如何都有 $q=pX+T$。而既然 $X$ 与 $T$ 是 $x$ 的
+已知函数，积分式 $\int\dfrac{dx}{X}$ 与 $\int\dfrac{Tdx}{X}$
+并不扰乱解。
+
+\section*{推论 1}
+\textbf{102.} 若从所规定的条件取 $p=\dfrac{q}{X}-\dfrac{T}{X}$，
+解变得稍容易些，由此
+\[
+dz=-\frac{Tdx}{X}+\frac{qdx}{X}+qdy\qquad\text{且}\qquad
+z=-\int\frac{Tdx}{X}+\int q\left(dy+\frac{dx}{X}\right).
+\]
+现在显然
+\[
+\int q\left(dy+\frac{dx}{X}\right)
+=f\colon\left(y+\int\frac{dx}{X}\right),
+\]
+这样前面的解本身便产生了。
+
+\section*{推论 2}
+\textbf{103.} 用同样的方法，若所提出的条件是 $q=pY+V$，
+其中 $Y$ 与 $V$ 是 $y$ 的已知函数，问题也得到解决。
+因为这时将有
+\[
+dz=pdx+pYdy+Vdy\qquad\text{且}\qquad
+z=\int Vdy+\int p(dx+Ydy).
+\]
+这里因此
+\[
+\int p(dx+Ydy)=f\colon\left(x+\int Ydy\right),
+\]
+而解将是
+\[
+z=\int Vdy+f\colon\left(x+\int Ydy\right);
+\]
+由此
+\[
+p=f'\colon\left(x+\int Ydy\right)\qquad\text{且}\qquad
+q=V+Yf'\colon\left(x+\int Ydy\right).
+\]
+
+\section*{附注}
+\textbf{104.} 从这里求得的解的形式，我们将能学到：问题
+应当怎样构成，才能用这种方法完成它的解，使函数 $z$ 能
+借两个变量 $x$ 与 $y$ 展示出来。因为设 $K$ 与 $V$ 是 $x$ 与
+$y$ 本身的任意函数，由此微分得
+\[
+dK=Ldx+Mdy\qquad\text{且}\qquad dV=Pdx+Qdy.
+\]
+现在我们从解开始，置
+\[
+z=K+f\colon V,
+\]
+微分将有
+\[
+dz=Ldx+Mdy+(Pdx+Qdy)f'\colon V.
+\]
+现在把这个形式与所取的
+\[
+dz=pdx+qdy
+\]
+比较，既然 $p=L+Pf'\colon V$ 且 $q=M+Qf'\colon V$，
+将有 $Qp-Pq=LQ-MP$。因此若提出这样的问题：置
+$dz=pdx+qdy$ 时，
+应当有
+\[
+q=\frac{Q}{P}p+M-\frac{LQ}{P},
+\]
+解将是 $z=K+f\colon V$，只要 $M$ 与 $L$ 以及 $P$ 与 $Q$ 如此
+构成，使有
+\[
+Ldx+Mdy=dK\qquad\text{且}\qquad Pdx+Qdy=dV;
+\]
+但这些情形应归到下一章。
+
+\section*{问题 17}
+\textbf{105.} 若 $z$ 应当是两个变量 $x$ 与 $y$ 的这样一个函数，
+使置 $dz=pdx+qdy$ 时有 $q=Px+\Pi$，其中 $P$ 与 $\Pi$ 是 $p$
+本身的已知函数，求在一般情形下探究这个函数 $z$ 的性质。
+
+\emph{解。} 既然于是
+\[
+dz=pdx+Pxdy+\Pi dy,
+\]
+将有
+\[
+z=px+\int(Pxdy+\Pi dy-xdp).
+\]
+置 $Px+\Pi=v$，使 $x=\dfrac{v-\Pi}{P}$，便有
+\[
+z=px+\int\left(vdy-\frac{vdp}{P}+\frac{\Pi dp}{P}\right).
+\]
+因此既然 $P$ 与 $\Pi$ 是 $p$ 的函数，从而式子
+$\int\dfrac{\Pi dp}{P}$ 是已知的，将有
+\[
+z=px+\int\frac{\Pi dp}{P}+\int v\left(dy-\frac{dp}{P}\right),
+\]
+由此显然 $v$ 以及 $\int v\left(dy-\dfrac{dp}{P}\right)$ 都应当
+是式子 $y-\int\dfrac{dp}{P}$ 的函数。因此我们置
+\[
+\int v\left(dy-\frac{dp}{P}\right)
+=f\colon\left(y-\int\frac{dp}{P}\right),
+\]
+将有
+\[
+v=Px+\Pi=f'\colon\left(y-\int\frac{dp}{P}\right),
+\]
+由此
+\[
+x=-\frac{\Pi}{P}+\frac{1}{P}f'\colon\left(y-\int\frac{dp}{P}\right),
+\]
+而这时
+\[
+z=\int\frac{\Pi dp}{P}-\frac{p\Pi}{P}
++\frac{p}{P}f'\colon\left(y-\int\frac{dp}{P}\right)
++f\colon\left(y-\int\frac{dp}{P}\right).
+\]
+
+\section*{推论 1}
+\textbf{106.} 在这个问题的解中，又引入了新变量 $p$，由它
+与 $y$ 结合，先确定变量 $x$，然后是所求的函数 $z$ 本身。
+
+\section*{推论 2}
+\textbf{107.} 而这里不能像前面那样把这个新变量 $p$ 从计算中
+消除，因为这里 $P$ 与 $\Pi$ 表示 $p$ 的函数，它们的性质
+已经进入问题本身。
+
+\section*{推论 3}
+\textbf{108.} 用类似的方法，若交换 $x$ 与 $y$，量 $p$ 借 $y$
+与 $q$ 如此给出，使有 $p=Qy+\Xi$，其中 $Q$ 与 $\Xi$ 表示
+$q$ 的已知函数，问题也得到解决。
+
+\section*{附注}
+\textbf{109.} 在本章中我们决定处理这样的问题：其条件由
+两个微分式 $\left(\dfrac{dz}{dx}\right)=p$、
+$\left(\dfrac{dz}{dy}\right)=q$ 与三个变量 $x$、$y$、$z$ 之一
+之间的方程以某种方式表出。而已展开的两个问题包含这一类
+中的某些情形，它们的解可以用特殊的方法完成，同时化归为
+更简单的式子。确实，在后一个问题中，我们把 $p$、$q$ 与
+$x$ 之间的关系取成这样，使有 $q=Px+\Pi$，即在 $q$ 用 $p$
+与 $x$ 表出的值中，量 $x$ 不超过一维；而在前一个问题中
+取成这样，使有 $q=pX+T$，即在 $q$ 用 $p$ 与 $x$ 表出的值中，
+量 $p$ 只占一维。而在一般情形下，值得注意的是，量 $p$ 与
+$x$ 以及 $q$ 与 $y$ 彼此都是可交换的。因为既然
+\[
+\int pdx=px-\int xdp,
+\]
+代替
+\[
+z=\int(pdx+qdy)
+\]
+将有
+\[
+z=px+\int(qdy-xdp).
+\]
+用类似的方法有
+\[
+z=qy+\int(pdx-ydq),
+\]
+而这时也有
+\[
+z=px+qy-\int(xdp+ydq).
+\]
+因此在哪些情形下，这四个式子之一
+变为可积分的，其余三个也将容许积分。既然我们在上一章
+解决了第一个式子——若 $p$ 或 $q$ 以某种方式由 $x$ 与 $y$
+给出——这样用同样的方法，第二个式子也将得到解决，若
+$q$ 由 $p$ 与 $y$ 给出；第三个式子，若 $p$ 由 $x$ 与 $q$
+给出；而第四个式子，若 $x$ 由 $p$ 与 $q$ 给出，或 $y$ 由
+$p$ 与 $q$ 以某种方式给出。既然这些问题可以在一般情形下
+完成，我们在下一个问题中把它们展开。
+
+\section*{问题 18}
+\textbf{110.} 置 $dz=pdx+qdy$，若 $p$、$q$ 与 $x$ 之间的关系
+由任一方程确定，求在一般情形下探究函数 $z$ 的性质——
+它怎样由两个变量 $x$ 与 $y$ 确定。
+
+\emph{解。} 从所提出的 $p$、$q$ 与 $x$ 之间的方程，求 $x$
+的值，它将等于 $p$ 与 $q$ 本身的某个已知函数。现在既然
+\[
+z=px+qy-\int(xdp+ydq),
+\]
+由于 $x$ 是 $p$ 与 $q$ 本身的已知函数，取量 $q$ 为常量
+积分式子 $xdp$，并设
+\[
+\int xdp=V+f\colon q,
+\]
+而 $V$ 将是 $p$ 与 $q$ 本身的已知函数，微分它将产生
+\[
+dV=xdp+Sdq,
+\]
+其中 $S$ 也将是 $p$ 与 $q$ 本身的已知函数。现在既然式子
+$\int(xdp+ydq)$ 应当容许积分，它将等于形式 $V+f\colon q$，
+由此微分推得
+\[
+xdp+ydq=xdp+Sdq+dq\,f'\colon q,
+\]
+因此
+\[
+y=S+f'\colon q\qquad\text{且}\qquad
+z=px+qy-V-f\colon q,
+\]
+即 $z=px+Sq+qf'\colon q-f\colon q-V$。因此解是这样：
+首先从所规定的条件由 $p$ 与 $q$ 给出 $x$；然后取 $q$ 为
+常量，设 $V=\int xdp$，而反过来 $dV=xdp+Sdq$；求得 $V$ 与
+$S$ 用 $p$ 与 $q$ 表出后，其余的量 $y$ 与 $z$ 将借它们如此
+表出，使有
+\[
+y=S+f'\colon q\qquad\text{且}\qquad
+z=px+Sq+qf'\colon q-f\colon q-V,
+\]
+这个解，由于 $f\colon q$ 表示 $q$ 的任一函数——无论连续
+（\emph{continua}）的还是不连续（\emph{discontinua}）的——
+无论如何都应看作完全的、范围最广的。
+
+\section*{另一解法}
+\textbf{111.} 或者，从给定的 $p$、$q$ 与 $x$ 之间的方程，
+求 $p$ 用 $x$ 与 $q$ 表出的值，使 $p$ 等于两个变量 $x$ 与
+$q$ 的某个已知函数，借它们我们也试图确定其余的量 $y$ 与
+$z$。为此我们用式子
+\[
+z=qy+\int(pdx-ydq);
+\]
+而由于 $p$ 是 $x$ 与 $q$ 本身的函数，将给出它们的这样一个
+函数 $V$，使有
+\[
+dV=pdx+Rdq.
+\]
+因此置
+\[
+\int(pdx-ydq)=V+f\colon q,
+\]
+将有
+\[
+y=-R-f'\colon q\qquad\text{且}\qquad z=qy+V+f\colon q.
+\]
+\emph{译注：原书 p.94 页眉作 CAPVT VI，应作 CAPVT IV；
+此处照录并注明。}
+
+\section*{推论 1}
+\textbf{112.} 两个解都可以同样方便地应用，若从所提出的
+$p$、$q$ 与 $x$ 之间的关系，既能量 $x$、也能同样方便地
+确定量 $p$。但若其中一个能更方便地确定，就应当用那个
+适合于这种情形的解。
+
+\section*{推论 2}
+\textbf{113.} 但若 $p$ 与 $x$ 都不能方便地求出，那么这里
+仍然把任意次数、甚至超越方程的求解当作已给定的来取。
+此外，即使 $q$ 能容易地由 $p$ 与 $x$ 确定，计算也由此
+得不到任何帮助。
+
+\section*{推论 3}
+\textbf{114.} 从这个范围最广的问题出发，前两个问题也能
+得到解决；但由此求得的解将与前面的解不同，因为那个解
+是由特殊的方法引出的；而把这两个解互相比较，将是值得
+花工夫的。
+
+\section*{例 1}
+\textbf{115.} 若有 $q=pX+T$，其中 $X$ 与 $T$ 是 $x$ 本身的
+函数，求探究函数 $z$ 的性质。
+
+这里应当用后一个解，其中 $p=\dfrac{q-T}{X}$；现在取 $q$
+为常量，产生
+\[
+V=\int pdx=q\int\frac{dx}{X}-\int\frac{Tdx}{X},
+\]
+由此
+\[
+R=\left(\frac{dV}{dq}\right)=\int\frac{dx}{X};
+\]
+因此解包含在这些式子中
+\[
+q=pX+T;\qquad
+y=-\int\frac{dx}{X}-f'\colon q;\qquad
+z=-\int\frac{Tdx}{X}-qf'\colon q+f\colon q.
+\]
+而上面的解是这样：
+\[
+q=pX+T;\qquad
+q=f'\colon\left(y+\int\frac{dx}{X}\right)\quad\text{且}\quad
+z=-\int\frac{Tdx}{X}+f\colon\left(y+\int\frac{dx}{X}\right).
+\]
+
+\section*{附注}
+\textbf{116.} 这两个解的一致可以这样展示：从这里求得的解，
+借合法的推论形成前面的解。因为既然
+\[
+f'\colon q=-y-\int\frac{dx}{X},
+\]
+为简短起见置 $y+\int\dfrac{dx}{X}=v$，使 $f'\colon q=-v$；
+因此反过来 $q$ 将等于 $v$ 本身的某个函数，设它为
+$q=F'\colon v$，由此 $dq=dv\,F''\colon v$，因此
+\[
+dq\,f'\colon q=-v\,dv\,F''\colon v=-v\,d.F'\colon v,
+\]
+因此积分得
+\[
+f\colon q=-\int v\,d.F'\colon v
+=-vF'\colon v+\int dv\,F'\colon v=-vF'\colon v+F\colon v.
+\]
+因此既然
+\[
+z=-\int\frac{Tdx}{X}-qf'\colon q+f\colon q,
+\]
+将有
+\[
+z=-\int\frac{Tdx}{X}+vF'\colon v-vF'\colon v+F\colon v,
+\]
+即
+\[
+z=-\int\frac{Tdx}{X}+F\colon\left(y+\int\frac{dx}{X}\right),
+\]
+这正是前面的解本身。
+
+\section*{例 2}
+\textbf{117.} 若有 $q=Px+\Pi$，其中 $P$ 与 $\Pi$ 是 $p$ 本身的
+已知函数，求探究函数 $z$ 的性质，使有 $dz=pdx+qdy$。
+
+这里应当用前一个解，因为 $x=\dfrac{q-\Pi}{P}$。因此取
+$q$ 为常量，求
+\[
+V=\int xdp=q\int\frac{dp}{P}-\int\frac{\Pi dp}{P},
+\]
+由此
+\[
+S=\left(\frac{dV}{dq}\right)=\int\frac{dp}{P}.
+\]
+因此解给出
+\[
+y=\int\frac{dp}{P}+f'\colon q\qquad\text{且}\qquad
+\]
+\[
+z=\frac{pq}{P}-\frac{p\Pi}{P}+q\int\frac{dp}{P}
++qf'\colon q-f\colon q-q\int\frac{dp}{P}
++\int\frac{\Pi dp}{P},
+\]
+即
+\[
+z=\frac{p(q-\Pi)}{P}+\int\frac{\Pi dp}{P}+qf'\colon q-f\colon q.
+\]
+而同一情形的解在上面（§105）求得的是：
+\[
+x=-\frac{\Pi}{P}+\frac{1}{P}f'\colon\left(y-\int\frac{dp}{P}\right)
+\qquad\text{且}\qquad q=Px+\Pi,
+\]
+以及
+\[
+z=-\frac{p\Pi}{P}+\int\frac{\Pi dp}{P}
++\frac{p}{P}f'\colon\left(y-\int\frac{dp}{P}\right)
++f\colon\left(y-\int\frac{dp}{P}\right).
+\]
+
+\section*{附注 1}
+\textbf{118.} 让我们看这里求得的解怎样能化归为上面的解。
+既然我们在那里求得了
+\[
+y-\int\frac{dp}{P}=f'\colon q,
+\]
+反过来 $q$ 将等于量 $y-\int\dfrac{dp}{P}$ 的函数，因此置
+\[
+q=F'\colon\left(y-\int\frac{dp}{P}\right),
+\]
+立刻将有
+\[
+x=-\frac{\Pi}{P}+\frac{1}{P}F'\colon\left(y-\int\frac{dp}{P}\right);
+\]
+为简短起见设 $y-\int\dfrac{dp}{P}=v$，使
+$q=F'\colon v$ 且 $v=f'\colon q$，将有
+\[
+F\colon v=\int qdv=qv-\int vdq=qv-\int dq\,f'\colon q.
+\]
+因此 $F\colon v=qv-f\colon q$，使有
+\[
+f\colon q=q\left(y-\int\frac{dp}{P}\right)
+-F\colon\left(y-\int\frac{dp}{P}\right),
+\]
+即
+\[
+f\colon q=\left(y-\int\frac{dp}{P}\right)
+F'\colon\left(y-\int\frac{dp}{P}\right)
+-F\colon\left(y-\int\frac{dp}{P}\right).
+\]
+代入这些值，我们将有
+\[
+x=-\frac{\Pi}{P}+\frac{1}{P}F'\colon\left(y-\int\frac{dp}{P}\right)
+\qquad\text{且}\qquad
+\]
+\[
+\begin{aligned}
+z={}&-\frac{p\Pi}{P}+\frac{p}{P}F'\colon\left(y-\int\frac{dp}{P}\right)
++\int\frac{\Pi dp}{P}
++\left(y-\int\frac{dp}{P}\right)F'\colon\left(y-\int\frac{dp}{P}\right)\\
+&-\left(y-\int\frac{dp}{P}\right)F'\colon\left(y-\int\frac{dp}{P}\right)
++F\colon\left(y-\int\frac{dp}{P}\right),
+\end{aligned}
+\]
+即
+\[
+z=-\frac{p\Pi}{P}+\frac{p}{P}F'\colon\left(y-\int\frac{dp}{P}\right)
++\int\frac{\Pi dp}{P}+F\colon\left(y-\int\frac{dp}{P}\right),
+\]
+这正是先前求得的解本身。
+
+\section*{附注 2}
+\textbf{119.} 展示了这一一致之后，我们也能证明上面
+（§100）观察到的一致，它看来隐晦得多。而那里求得的
+第二个解是
+\[
+px=F'\colon\left(\frac{y}{a}-lp\right)\qquad\text{且}\qquad
+z=px+F\colon\left(\frac{y}{a}-lp\right),
+\]
+由其中第一个式子显然反过来 $\dfrac{y}{a}-lp$ 将是 $px$
+本身的函数；由此 $\dfrac{y}{a}-lp+lpx$、即
+$\dfrac{y}{a}+lx$ 也将等于 $px$ 本身的函数。再反过来，
+$px$ 将等于 $\dfrac{y}{a}+lx$ 本身的某个函数。因此置
+$px=f'\colon\left(\dfrac{y}{a}+lx\right)$；而既然
+\[
+d.F\colon\left(\frac{y}{a}-lp\right)
+=\left(\frac{dy}{a}-\frac{dp}{p}\right)
+F'\colon\left(\frac{y}{a}-lp\right),
+\]
+将有
+\[
+\begin{aligned}
+F\colon\left(\frac{y}{a}-lp\right)
+&=\int px\left(\frac{dy}{a}-\frac{dp}{p}\right)
+=\int px\left(\frac{dy}{a}+\frac{dx}{x}\right)
+-\int px\left(\frac{dx}{x}+\frac{dp}{p}\right)\\
+&=\int px\left(\frac{dy}{a}+\frac{dx}{x}\right)-px.
+\end{aligned}
+\]
+现在为 $px$ 代入值 $f'\colon\left(\dfrac{y}{a}+lx\right)$，
+将得到
+\[
+F\colon\left(\frac{y}{a}-lp\right)
+=-px+\int\left(\frac{dy}{a}+\frac{dx}{x}\right)
+f'\colon\left(\frac{y}{a}+lx\right)
+=-px+f\colon\left(\frac{y}{a}+lx\right),
+\]
+这样由此 $z=f\colon\left(\dfrac{y}{a}+lx\right)$，这正是
+另一个解本身。因此这一化归为探究这一类的其他奥秘
+（\emph{mysteria}）增添了不少光明。而这一推理的总和
+归结为：若有 $r=f'\colon s$，也将有 $r=F'\colon(s+R)$，
+其中 $R$ 表示 $r$ 本身的函数；这确实自明，因为两边 $r$
+都由 $s$ 确定。既然于是
+\[
+f'\colon s=r=F'\colon(s+R),
+\]
+将有
+\[
+f\colon s=\int ds\,f'\colon s=\int rds
+=\int r(ds+dR-dR)=\int(ds+dR)F'\colon(s+R)-\int rdR,
+\]
+因此 $f\colon s=F\colon(s+R)-\int rdR$；因此代替量 $s$ 的
+函数，可以引入量 $s+R$ 的函数。也就是说，若有
+$r=f'\colon s$，可以取 $r=F'\colon(s+R)$，其中 $R$ 是 $r$
+本身的任一函数，而这时将有
+$f\colon s=F\colon(s+R)-\int rdR$。
+
+\section*{例 3}
+\textbf{120.} 置 $dz=pdx+qdy$，若 $x$ 等于 $p$ 与 $q$ 本身的
+$n$ 维齐次函数（\emph{functio homogenea $n$ dimensionum}），
+求探究函数 $z$ 的性质。
+
+既然 $x$ 由 $p$ 与 $q$ 给出，应当用前一个解；由于 $x$ 是
+$p$ 与 $q$ 本身的 $n$ 维齐次函数，置 $p=qr$，便有
+$x=q^{n}R$，其中 $R$ 只是 $r$ 本身的函数。现在取 $q$ 为
+常量，求
+\[
+V=\int xdp=\int q^{n+1}Rdr,
+\]
+因为 $dp=qdr$，将有
+\[
+V=q^{n+1}\int Rdr,
+\]
+这个积分是已知的。由此微分将有
+\[
+dV=q^{n+1}Rdr+(n+1)q^{n}dq\int Rdr,
+\]
+它为了能与
+\[
+dV=xdp+Sdq=q^{n}Rdp+Sdq
+\]
+比较，由于 $dp=qdr+rdq$，有
+\[
+dV=q^{n+1}Rdr+q^{n}Rrdq+Sdq,
+\]
+将有
+\[
+S=-q^{n}Rr+(n+1)q^{n}\int Rdr,
+\]
+由此
+\[
+y=-q^{n}Rr+(n+1)q^{n}\int Rdr+f'\colon q
+\qquad\text{且}\qquad x=q^{n}R,
+\]
+以及
+\[
+z=nq^{n+1}\int Rdr+qf'\colon q-f\colon q,
+\qquad\text{其中}\qquad p=qr.
+\]
+
+\section*{推论 1}
+\textbf{121.} 设 $x=\dfrac{p^{m}}{q^{m}}$，置 $p=qr$ 将有
+$x=r^{m}$，因此 $n=0$ 且 $R=r^{m}$；由此
+\[
+y=-r^{m+1}+\frac{r^{m+1}}{m+1}+f'\colon q
+=-\frac{m}{m+1}r^{m+1}+f'\colon q
+\qquad\text{且}\qquad z=qf'\colon q-f\colon q.
+\]
+因此由于 $r=x^{1/m}$，将有
+$y=-\dfrac{m}{m+1}x^{(m+1)/m}+f'\colon q$。
+
+\section*{推论 2}
+\textbf{122.} 因此在同一情形下，即 $x=\dfrac{p^{m}}{q^{m}}$ 时，
+将有
+$q$ 等于量 $y+\dfrac{m}{m+1}x^{(m+1)/m}$ 的函数；若这个量
+置为 $=v$，且 $q=F'\colon v$，使 $v=f'\colon q$，将有
+\[
+f\colon q=\int dq\,f'\colon q=\int v\,dv\,F''\colon v,
+\qquad\text{因为}\qquad dq=dv\,F''\colon v,
+\]
+由此推得
+\[
+f\colon q=vF'\colon v-F\colon v\qquad\text{且}\qquad
+z=F\colon v=F\colon\left(y+\frac{m}{m+1}x^{(m+1)/m}\right).
+\]
+
+\section*{例 4}
+\textbf{123.} 求两个变量 $x$ 与 $y$ 的这样一个函数 $z$，
+使置
+\[
+dz=pdx+qdy
+\]
+时有 $p^{3}+x^{3}=3pqx$。
+
+\emph{解。} 考虑形式
+\[
+z=qy+\int(pdx-ydq),
+\]
+其中现在必须使式子 $pdx-ydq$ 变为可积分的。置 $p=ux$，
+所规定的条件给出
+\[
+x(1+u^{3})=3qu;
+\]
+由此
+\[
+x=\frac{3qu}{1+u^{2}}\qquad\text{且}\qquad
+p=\frac{3quu}{1+u^{2}},
+\]
+而这时
+\[
+dx=\frac{3qdu(1-2u^{3})}{(1+u^{3})^{2}}+\frac{3udq}{1+u^{2}},
+\]
+这样将有
+\[
+z=qy+\int\left(\frac{9qquu\,du(1-2u^{3})}{(1+u^{3})^{3}}
++\frac{9qu^{3}dq}{(1+u^{3})^{2}}-ydq\right),
+\]
+而
+\[
+\int\frac{9qquu\,du(1-2u^{3})}{(1+u^{3})^{3}}
+=\frac{3qq(1+4u^{3})}{2(1+u^{3})^{2}}
+-\int\frac{3q(1+4u^{3})dq}{(1+u^{3})^{2}}.
+\]
+因此
+\[
+z=qy+\frac{3qq(1+4u^{3})}{2(1+u^{3})^{2}}
+-\int dq\left(y+\frac{3q}{1+u^{2}}\right).
+\]
+因此必须 $y+\dfrac{3q}{1+u^{2}}$ 只是 $q$ 本身的函数，
+设它 $=-f'\colon q$，由此
+\[
+y=-\frac{3q}{1+u^{2}}-f'\colon q\qquad\text{且}\qquad
+z=qy+\frac{3qq(1+4u^{3})}{2(1+u^{3})^{2}}+f\colon q,
+\]
+即
+\[
+z=\frac{3qq(2u^{3}-1)}{2(1+u^{3})^{2}}-qf'\colon q+f\colon q,
+\qquad\text{其中}\qquad x=\frac{3qu}{1+u^{2}}.
+\]
+若从这三个方程中消去两个量 $q$ 与 $u$，将产生所求的
+$z$ 与 $x$、$y$ 之间的方程。
+
+\section*{推论 1}
+\textbf{124.} 从为 $y$ 求得的方程收集得
+$\dfrac{1}{1+u^{2}}=\dfrac{-y-f'\colon q}{3q}$；而为 $z$
+求得的方程化为这个：
+\[
+z=\frac{3qq}{1+u^{2}}-\frac{9qq}{2(1+u^{3})^{2}}
+-qf'\colon q+f\colon q,
+\]
+它消去 $u$ 后变为这个
+\[
+z=-qy-2qf'\colon q-\frac12(y+f'\colon q)^{2}+f\colon q;
+\]
+而这时有
+\[
+x=-u(y+f'\colon q),
+\]
+由此求得 $u=\dfrac{-x}{y+f'\colon q}$，由此
+\[
+x^{3}=3q(y+f'\colon q)^{2}+(y+f'\colon q)^{3}.
+\]
+
+\section*{推论 2}
+\textbf{125.} 若我们取 $f'\colon q=a$，将有 $f\colon q=aq+b$，
+最后一个方程给出 $q=\dfrac{x^{3}-(y+a)^{3}}{3(y+a)^{2}}$。
+既然于是对这种情形有
+\[
+z=-qy-aq-\frac12(y+a)^{2}+b,
+\]
+为 $q$ 代入求得的值，将产生
+\[
+z=\frac{6b(y+a)-(y+a)^{3}-2x^{3}}{6(y+a)}.
+\]
+
+\section*{推论 3}
+\textbf{126.} 既然在一般情形下有
+\[
+x^{3}=(y+f'\colon q)^{2}(y+3q+f'\colon q),
+\]
+我们置 $f'\colon q=a-3q$，因此 $f\colon q=b+aq-\dfrac32qq$，
+使有 $(y+a-3q)^{2}=\dfrac{x^{3}}{y+a}$，将有
+\[
+y+a-3q=\frac{x\sqrt{x}}{\sqrt{y+a}}\qquad\text{且}\qquad
+q=\frac13(y+a)-\frac{x\sqrt{x}}{3\sqrt{y+a}}.
+\]
+因此由此产生
+\[
+f'\colon q=\frac{x\sqrt{x}}{\sqrt{y+a}}-y\qquad\text{且}\qquad
+\]
+\[
+\begin{aligned}
+f\colon q
+&=b+\frac{a(y+a)}{3}-\frac{ax\sqrt{x}}{3\sqrt{y+a}}
+-\frac16(y+a)^{2}+\frac13x\sqrt{x(y+a)}
+-\frac{x^{3}}{6(y+a)}\\
+&=b+\frac{aa-2yy}{6}+\frac{x\sqrt{x}}{3\sqrt{y+a}}
+-\frac{x^{3}}{6(y+a)},
+\end{aligned}
+\]
+以及
+\[
+z=-\frac12y(y+a)+\frac{x\sqrt{x}}{3\sqrt{y+a}}
+-2aq+6qq-\frac{x^{3}}{3(y+a)}+b+aq-\frac32qq,
+\]
+即
+\[
+z=b-\frac12y(y+a)+\frac{x\sqrt{x}}{3\sqrt{y+a}}
+-\frac{x^{3}}{3(y+a)}-aq+\frac92qq,
+\]
+作了化归之后
+\[
+z=b+\frac12(y+a)^{2}-\frac23x\sqrt{x(y+a)}.
+\]
+
+\section*{推论 4}
+\textbf{127.} 若这里取 $a=0$ 且 $b=0$，将借相当简单的
+表达式有
+\[
+z=\frac12yy-\frac23x\sqrt{xy};
+\]
+它怎样满足所规定的条件，如下显明。借微分收集得
+\[
+p=\left(\frac{dz}{dx}\right)=-\sqrt{xy}\qquad\text{且}\qquad
+q=\left(\frac{dz}{dy}\right)=\frac13y-\frac{x\sqrt{x}}{3\sqrt{y}},
+\]
+由此
+\[
+p^{3}+x^{3}=-xy\sqrt{xy}+x^{3},\qquad\text{而}\qquad
+3pq=xx-y\sqrt{xy},
+\]
+因此
+\[
+3pqx=x^{3}-xy\sqrt{xy},
+\]
+故
+\[
+p^{3}+x^{3}=3pqx.
+\]
+
+\section*{附注}
+\textbf{128.} 因此解成功了，当提出 $p$、$q$ 与 $x$ 之间的
+任一方程时，即使在由此既不能求出 $x$、也不能求出 $p$ 的
+情形下，还剩下某种困难，但它主要涉及有限方程的求解，
+我们在这里有理由要求把它当作已给定的。然而从最后一个
+例子可以看清，运算应当怎样进行，若借合适的代换
+（\emph{substitutio idonea}）所提出的方程能适合于求解；
+但我在这里不再在这件事上停留。我也不在这里分别展开
+那些在 $p$、$q$ 与 $y$ 之间规定某种关系的情形，因为由于
+$x$ 与 $y$ 本身可交换——由此 $p$ 与 $q$ 也可交换——这些
+情形自发地回到前面的情形。因此剩下这样的情形：提出
+$p$、$q$ 与 $z$ 之间的方程，其中确实立刻显明，在方程
+$dz=pdx+qdy$ 中，量 $p$ 与 $q$ 不能看作 $x$ 与 $y$ 本身的
+函数，因为它们也依赖于 $z$，因此它们的性质不能由此
+确定，使式子 $pdx+qdy$ 变为可积分的。但条件必须无区别地
+如此确定，使微分方程
+\[
+dz-pdx-qdy=0
+\]
+成为可能的；为此按上面确立的原理（§6），要求置
+$\left(\dfrac{dq}{dz}\right)=L$、
+$-\left(\dfrac{dp}{dz}\right)=M$ 且
+$\left(\dfrac{dp}{dy}\right)-\left(\dfrac{dq}{dx}\right)=N$ 时，
+有 $Lp+Mq-N=0$，即
+$p\left(\dfrac{dq}{dz}\right)-q\left(\dfrac{dp}{dz}\right)
++\left(\dfrac{dq}{dx}\right)-\left(\dfrac{dp}{dy}\right)=0$。
+因此，提出了 $p$、$q$ 与 $z$ 之间的任一方程之后，必须在
+一般情形下探究那些条件，使这一要求得到满足。
+
+\section*{问题 19}
+\textbf{129.} 置 $dz=pdx+qdy$，若应当有 $p+q=\dfrac{z}{a}$，
+求在一般情形下探究函数 $z$ 与变量 $x$、$y$ 的关系。
+
+\emph{解。} 既然 $q=\dfrac{z}{a}-p$，我们的方程取这种形式
+\[
+dz=pdx-pdy+\frac{zdy}{a},\qquad\text{即}\qquad
+p(dx-dy)=\frac{adz-zdy}{a}=z\left(\frac{dz}{z}-\frac{dy}{a}\right).
+\]
+因此既然两个式子
+\[
+dx-dy\qquad\text{与}\qquad \frac{dz}{z}-\frac{dy}{a}
+\]
+本身都是可积分的，由于
+\[
+\frac{dz}{z}-\frac{dy}{a}=\frac{p}{z}(dx-dy),
+\]
+必须 $\dfrac{p}{z}$ 是量 $x-y$ 的函数，因此置
+\[
+\frac{p}{z}=f'\colon(x-y),\qquad\text{使有}\qquad
+lz-\frac{y}{a}=f\colon(x-y).
+\]
+因此 $z$ 可以借 $x$ 与 $y$ 确定，而既然 $e^{f\colon(x-y)}$
+也是 $x-y$ 本身的函数，若把它置为 $=F\colon(x-y)$，将有
+\[
+z=e^{y/a}F\colon(x-y),
+\]
+由此
+\[
+\left(\frac{dz}{dx}\right)=p=e^{y/a}F'\colon(x-y)\qquad\text{且}\qquad
+\]
+\[
+\left(\frac{dz}{dy}\right)=q=-e^{y/a}F'\colon(x-y)
++\frac{1}{a}e^{y/a}F\colon(x-y),
+\]
+因此
+\[
+p+q=\frac{1}{a}e^{y/a}F\colon(x-y)=\frac{z}{a},
+\]
+如所要求的那样。
+
+\section*{推论 1}
+\textbf{130.} 从这个例子可以理解，$p$ 与 $q$ 本身的某个
+确定函数怎样能等于量 $z$，即使 $p$ 与 $q$ 是 $x$ 与 $y$
+本身的函数。同时也就是说，式子
+\[
+dz=pdx+qdy
+\]
+的积分之理被引入计算。
+
+\section*{推论 2}
+\textbf{131.} 为 $z$ 的值求得的形式 $e^{y/a}F\colon(x-y)$，
+可以乘以 $x-y$ 本身的任一函数。因此若乘以
+$e^{(x-y)/a}$，有 $z=e^{x/a}F\colon(x-y)$。但若乘以
+$e^{(x-y)/(2a)}$，有 $z=e^{(x+y)/(2a)}F\colon(x-y)$，
+这些形式同样满足问题。
+
+\section*{问题 20}
+\textbf{132.} 置 $dz=pdx+qdy$，若量 $z$ 应当等于 $p$ 与 $q$
+本身的已知函数，求在一般情形下探究 $z$ 借 $x$ 与 $y$
+确定的性质。
+
+\emph{解。} 从所提出的式子我们有 $dy=\dfrac{dz}{q}-\dfrac{pdx}{q}$；
+置 $p=qr$，使 $z$ 等于 $q$ 与 $r$ 本身的函数，由
+$dy=\dfrac{dz}{q}-rdx$ 求得
+\[
+y=\frac{z}{q}-rx+\int\left(\frac{zdq}{qq}+xdr\right),
+\]
+必须使这个式子变为可积分的。既然于是 $z$ 是 $q$ 与 $r$ 的
+已知函数，置 $r$ 为常量，求式子 $\dfrac{zdq}{qq}$ 的积分，
+并设
+\[
+\int\frac{zdq}{qq}=V+f\colon r,
+\]
+由此微分产生
+\[
+dV=\frac{zdq}{qq}+Rdr,
+\]
+现在显然必须 $x=R+f'\colon r$，由此得到
+\[
+y=\frac{z}{q}-Rr-rf'\colon r+V+f\colon r,
+\]
+借这两个方程，所提出的量之间的关系得到确定。因此首先
+置 $p=qr$，由 $q$ 与 $r$ 给出 $z$。然后取 $r$ 为常量，
+积分式子 $\dfrac{zdq}{qq}$，并设所得的积分
+$V=\int\dfrac{zdq}{qq}$，它也由 $q$ 与 $r$ 给出；由此取
+$q$ 为常量，收集得 $R=\left(\dfrac{dV}{dr}\right)$。求得
+这些之后，将有
+\[
+x=R+f'\colon r\qquad\text{且}\qquad
+y=\frac{z}{q}-rx+V+f\colon r,
+\]
+这样所有量都借两个变量 $q$ 与 $r$ 确定。
+
+\section*{推论 1}
+\textbf{133.} 由于交换 $x$ 与 $y$ 时字母 $p$ 与 $q$ 也交换，
+我们用类似的方法本可以从方程
+\[
+dx=\frac{dz}{p}-\frac{qdy}{p}
+\]
+开始我们的探究；类似的解将产生，它形式固然不同，但
+实质上一致。
+
+\section*{推论 2}
+\textbf{134.} 也就是说，现在置 $q=ps$，使有
+$dx=\dfrac{dz}{p}-sdy$，将有
+\[
+x=\frac{z}{p}-sy+\int\left(\frac{zdp}{pp}+yds\right).
+\]
+现在取 $s$ 为常量，置 $\int\dfrac{zdp}{pp}=U$，这个量由
+$p$ 与 $s$ 确定，而由它产生 $\left(\dfrac{dU}{ds}\right)=S$，
+将有
+\[
+y=S+f'\colon s\qquad\text{且}\qquad
+x=\frac{z}{p}-sy+U+f\colon s.
+\]
+
+\section*{例 1}
+\textbf{135.} 若应当有 $p+q=\dfrac{z}{a}$，求展示对这种
+情形的解。
+
+置 $p=qr$，将有 $z=aq(1+r)$，现在取 $r$ 为常量将有：
+\[
+V=\int\frac{zdq}{qq}=a(1+r)lq\qquad\text{且}\qquad
+R=\left(\frac{dV}{dr}\right)=alq.
+\]
+由此求得
+\[
+x=alq+f'\colon r\qquad\text{且}\qquad
+y=\frac{z}{q}-arlq-rf'\colon r+a(1+r)lq+f\colon r,
+\]
+即 $y=a(1+r)+alq-rf'\colon r+f\colon r$。若我们想由此
+消去 $q$，由于 $q=\dfrac{z}{a(1+r)}$，解包含在这两个
+方程中
+\[
+x=al\frac{z}{a(1+r)}+f'\colon r\qquad\text{且}\qquad
+y=al\frac{z}{a(1+r)}+a(1+r)-rf'\colon r+f\colon r.
+\]
+由此，前面的解可以用下面的方式求出：由第一个形式有
+\[
+\frac{x}{a}-l\frac{z}{a}=-l(1+r)+\frac{1}{a}f'\colon r
+=\text{$r$ 的函数},
+\]
+而由两个形式有
+\[
+y-x=a(1+r)-(1+r)f'\colon r+f\colon r=\text{$r$ 的函数}.
+\]
+因此既然 $\dfrac{x}{a}-l\dfrac{z}{a}$、即 $ze^{-x/a}$，
+以及 $y-x$ 都是 $r$ 本身的函数，一个形式将等于另一个的
+函数，由此可以置
+\[
+ze^{-x/a}=F\colon(y-x),\qquad\text{即}\qquad
+z=e^{x/a}F\colon(y-x),
+\]
+这正是先前求得的解。
+
+\section*{例 2}
+\textbf{136.} 置 $dz=pdx+qdy$，若应当有 $z=apq$，求探究
+$x$、$y$ 与 $z$ 之间的关系。
+
+置 $p=qr$，将有 $z=aqqr$，取 $r$ 为常量，设
+$V=\int\dfrac{zdq}{qq}=aqr$，由此 $R=\left(\dfrac{dV}{dr}\right)=aq$。
+因此我们将有
+\[
+x=aq+f'\colon r\qquad\text{且}\qquad
+y=aqr-rf'\colon r+f\colon r,
+\]
+即由于 $r=\dfrac{z}{aqq}$，将有
+\[
+x=aq+f'\colon\frac{z}{aqq}\qquad\text{且}\qquad
+y=\frac{z}{q}-\frac{z}{aqq}f'\colon\frac{z}{aqq}
++f\colon\frac{z}{aqq}.
+\]
+这里在一般情形下我们注意：若有 $f'\colon r=v$，并置
+$r=F'\colon v$，由于 $dr=dv\,F''\colon v$，将有
+\[
+f\colon r=\int dr\,f'\colon r=\int v\,dv\,F''\colon v
+=vF'\colon v-F\colon v,
+\]
+即 $f\colon r=vF'\colon v-F\colon v$，由此
+$f\colon r-rf'\colon r=-F\colon v$。因此既然
+$f'\colon r=x-aq$，若我们置 $r=F'\colon(x-aq)$，将有
+$f\colon r-rf'\colon r=-F\colon(x-aq)$，且
+\[
+y=aqF'\colon(x-aq)-F\colon(x-aq),\qquad\text{以及}\qquad
+z=aqqF'\colon(x-aq).
+\]
+
+\section*{附注}
+\textbf{137.} 这最后的式子可以这样立刻从问题的条件中
+求出。因为由于 $p=\dfrac{z}{aq}$，将有
+$dz=\dfrac{zdx}{aq}+qdy$，且 $dy=\dfrac{dz}{q}-\dfrac{zdx}{aqq}$，
+由此
+\[
+y=\frac{z}{q}+\int\left(\frac{zdq}{qq}-\frac{zdx}{aqq}\right)
+=\frac{z}{q}+\int\frac{z}{qq}\left(dq-\frac{dx}{a}\right),
+\]
+其中显然 $\dfrac{z}{qq}$ 是量 $q-\dfrac{x}{a}$ 的函数。
+因此置
+\[
+\frac{z}{qq}=F'\colon\left(q-\frac{x}{a}\right),
+\]
+将有
+\[
+y=\frac{z}{q}+F\colon\left(q-\frac{x}{a}\right).
+\]
+甚至由此也能引出另一个解，置
+\[
+dx=\frac{aq}{z}(dz-qdy),
+\]
+它置 $z=qv$ 后变为
+$dx=\dfrac{a}{v}(vdq+qdv-qdy)$，由此
+\[
+x=aq+\int\frac{aq}{v}(dv-dy).
+\]
+因此置 $\dfrac{aq}{v}=f'\colon(v-y)$，将有 $x=aq+f\colon(v-y)$。
+现在代回值 $v=\dfrac{z}{q}$，将有
+\[
+\frac{aqq}{z}=f'\colon\left(\frac{z}{q}-y\right)\qquad\text{且}\qquad
+x-aq=f\colon\left(\frac{z}{q}-y\right).
+\]
+而第一个解在例子中对于消去 $q$ 与 $r$ 是最合适的：
+因为若置
+\[
+f'\colon r=\frac{b}{\sqrt{r}}+c,\qquad\text{将有}\qquad
+f\colon r=2b\sqrt{r}+cr+d;
+\]
+由此
+\[
+z=aqqr\qquad\text{且}\qquad
+x=aq+\frac{b}{\sqrt{r}}+c;\qquad y=aqr+b\sqrt{r}+d.
+\]
+现在由于 $r=\dfrac{z}{aqq}$，有
+\[
+x=aq+bq\sqrt{\frac{a}{z}}+c\qquad\text{且}\qquad
+y=\frac{z}{q}+\frac{b}{q}\sqrt{\frac{z}{a}}+d.
+\]
+由此
+\[
+x-c=q\left(a+\frac{b\sqrt{a}}{\sqrt{z}}\right)\qquad\text{且}\qquad
+y-d=\frac{z}{aq}\left(a+\frac{b\sqrt{a}}{\sqrt{z}}\right),
+\]
+相乘消去 $q$，便有
+\[
+(x-c)(y-d)=\frac{z}{a}\left(a+\frac{b\sqrt{a}}{\sqrt{z}}\right)^{2}
+=(b+\sqrt{az})^{2},
+\]
+这样有
+\[
+b+\sqrt{az}=\sqrt{(x-c)(y-d)},
+\]
+从而
+\[
+z=\frac{(x-c)(y-d)-2b\sqrt{(x-c)(y-d)}+bb}{a},
+\]
+它若 $b=c=d=0$，给出最简单的情形 $z=\dfrac{xy}{a}$。
+
+% 本文件止于 §137；全章 §97--§137、问题 15--20 已全译，
+% 原书 p.83--112，下一章（CAPVT V）始于 p.113。
+% 底本扫描无缺页、无重复页；p.94 页眉 CAPVT VI 为误印，
+% 已在 §111 后加译注。

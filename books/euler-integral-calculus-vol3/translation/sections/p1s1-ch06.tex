@@ -1,0 +1,1149 @@
+% 欧拉《积分学原理》卷三 第一部分第一节第六章
+% De resolutione aequationum, quibus relatio inter binas formulas
+% differentiales (dz/dx), (dz/dy), et omnes tres variabiles x, y, z
+% quaecunque datur
+% 《论求解这样的方程：其中两个微分式 (dz/dx)、(dz/dy) 与全部
+% 三个变量 x、y、z 之间的任意关系为已知》
+% 底本：source/vol3.pdf（拉丁原文，公有领域），原书 p.142--178，
+% §174--§219，问题 30--37（问题 32 重号，见正文译注）；
+% 本章在 p.178 结束，其后为第二节标题页与第二节第一章
+% （原书 p.182 起），并非 p.191。本文件逐句全译底本所有页。
+% 底本扫描缺原书 p.164 与 p.174 两页（推论 4 余部--§204、
+% §215 续文--§217 在缺页中），已据另一拉丁公版扫描
+% archive.org bub_gb_vYKfN9Den84C 补译（该扫描 PDF
+% 第 177、187 页，页眉分别为 164、174），正文相应处注明；
+% p.165 页眉误印作 561。无重复页。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号照录原书：置 dz=pdx+qdy，其中
+% p=(dz/dx)、q=(dz/dy) 为括弧式偏微分之比（原书微分号作 d）；
+% 平方常写作 xx、yy、zz，l 为双曲对数（今自然对数），
+% \surd 为根号，f\colon x、F\colon x 表示 x 的函数，
+% \int 为积分号。原书疑似误印处照录并加译注，未默改。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论求解这样的方程：其中两个微分式
+$\left(\dfrac{dz}{dx}\right)$、$\left(\dfrac{dz}{dy}\right)$
+与全部三个变量 $x$、$y$、$z$ 之间的任意关系为已知}
+% De resolutione aequationum, quibus relatio inter binas formulas
+% differentiales (dz/dx), (dz/dy), et omnes tres variabiles x, y, z
+% quaecunque datur
+
+\noindent\emph{译者按：本章原书 p.142--178，§174--§219，
+问题 30--37，置
+$dz=pdx+qdy$，即 $p=\left(\dfrac{dz}{dx}\right)$、
+$q=\left(\dfrac{dz}{dy}\right)$，在 $p$、$q$ 与 $x$、$y$、$z$
+之间给定任意关系时，求函数 $z$ 的性质；本文件逐句全译。
+底本扫描缺 p.164、p.174 两页，已据另一拉丁公版扫描
+（archive.org bub\_gb\_vYKfN9Den84C）补译，正文相应处注明。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§177）：借已知关系消去 p 或 q，把待积分方程
+  % 分成两部分，各借合适的乘子变为可积分，从而定出那个
+  % 微分不在方程中出现的变量。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.4)
+    {置 $dz=pdx+qdy$，$p=\left(\dfrac{dz}{dx}\right)$、%
+     $q=\left(\dfrac{dz}{dy}\right)$\\
+     $p$、$q$ 与 $x$、$y$、$z$ 之间给定一关系};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.7)
+    {借已知关系消去 $p$ 或 $q$（§174）};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.0)
+    {把待积分方程分成两部分，\\
+     各借合适的乘子变为可积分（§177）};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.7)
+    {定出那个微分不在方程中出现的变量};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.2)
+    {由此得 $z$ 作为 $x$、$y$ 的函数的性质\\
+     （如 $nz=px+qy$ 给出 $z$ 为 $n$ 次齐次函数，§174--§175）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 30}
+\textbf{174.} 若置 $dz=pdx+qdy$，须有 $nz=px+qy$，
+在一般情形下探究函数 $z$ 的性质。
+
+\emph{解。} 借已知关系消去 $p$ 或 $q$：即因
+$q=\dfrac{nz}{y}-\dfrac{px}{y}$，将有
+\[
+dz=pdx+\frac{nzdy}{y}-\frac{pxdy}{y},
+\]
+此方程化为如下形式
+\[
+dz-\frac{nzdy}{y}=p\left(dx-\frac{xdy}{y}\right)=py\,d.\frac{x}{y}.
+\]
+为使前一部分 $dz-\dfrac{nzdy}{y}$ 变为可积分的，
+把方程乘以 $\dfrac1z\cdot\mathrm{funct.}\,\dfrac{z}{y^{n}}$
+（$\mathrm{funct.}$ 即函数），
+或特别地乘以 $\dfrac1{y^{n}}$，便有
+$d.\dfrac{z}{y^{n}}=py^{1-n}d.\dfrac{x}{y}$。
+由此显然必须置 $py^{1-n}=f\colon\dfrac{x}{y}$，
+使 $\dfrac{z}{y^{n}}=f\colon\dfrac{x}{y}$，
+即 $z=y^{n}f\colon\dfrac{x}{y}$。由此可见，
+$z$ 是 $x$ 与 $y$ 的齐次函数（\emph{functio homogenea}），
+其维数（\emph{dimensiones}，即次数）之数为 $n$。
+
+若在一般情形下把方程乘以
+$\dfrac1z\cdot\mathrm{funct.}\,\dfrac{z}{y^{n}}$，
+则前一部分的积分将是 $F\colon\dfrac{z}{y^{n}}$；
+至于后一部分，若置
+$\dfrac{py}{z}\cdot\mathrm{funct.}\,\dfrac{z}{y^{n}}
+=f\colon\dfrac{x}{y}$，则
+$F\colon\dfrac{z}{y^{n}}=f\colon\dfrac{x}{y}$，
+并且如前，$\dfrac{z}{y^{n}}$ 将等于 $\dfrac{x}{y}$ 的任意函数。
+
+\section*{推论 1}
+\textbf{175.} 当 $z$ 等于 $x$ 与 $y$ 的一个 $n$ 次齐次函数时，
+$p$ 与 $q$ 将是 $n-1$ 次函数。即因 $z=y^{n}f\colon\dfrac{x}{y}$，
+将有
+\[
+p=y^{n-1}f'\colon\frac{x}{y}\qquad\text{且}\qquad
+q=ny^{n-1}f\colon\frac{x}{y}-xy^{n-2}f'\colon\frac{x}{y},
+\]
+由此显然得 $nz=px+qy$。
+
+\section*{推论 2}
+\textbf{176.} 若 $p$ 与 $q$ 是 $x$ 与 $y$ 的 $n-1$ 次函数，
+且式 $pdx+qdy$ 可积分，即
+$\left(\dfrac{dp}{dy}\right)=\left(\dfrac{dq}{dx}\right)$，
+则其积分必定是 $\dfrac{px+qy}{n}$，
+这一性质有时能有显著的用处。
+
+\section*{附注}
+\textbf{177.} 这个解法的基础在于：把待积分的方程分成两部分，
+每一部分都借某个乘子变为可积分，由此随后定出一个变量，
+它的微分并不出现在方程中。因此我们的方程
+\[
+dz-\frac{nzdy}{y}=p\left(dx-\frac{xdy}{y}\right)
+\]
+也可以这样表示：
+\[
+\frac{dx}{y}-\frac{xdy}{yy}
+=\frac1{py}\left(dz-\frac{nzdy}{y}\right)
+=\frac{y^{n-1}}{p}\left(\frac{dz}{y^{n}}
+-\frac{nzdy}{y^{n+1}}\right),
+\]
+即
+\[
+d.\frac{x}{y}=\frac{y^{n-1}}{p}\,d.\frac{z}{y^{n}}.
+\]
+于是设 $\dfrac{y^{n-1}}{p}=F'\colon\dfrac{z}{y^{n}}$，
+便有 $\dfrac{x}{y}=F\colon\dfrac{z}{y^{n}}$，
+反过来 $\dfrac{z}{y^{n}}=f\colon\dfrac{x}{y}$，如前。
+
+我们也可以立刻把 $z$ 从计算中消去；因为当
+$nz=px+qy$ 时，将有 $ndz=pdx+qdy+xdp+ydq$。
+而由假设 $ndz=npdx+nqdy$，因此
+\[
+(n-1)pdx-xdp+(n-1)qdy-ydq=0,
+\]
+即
+\[
+x^{n}\left(\frac{(n-1)pdx}{x^{n}}-\frac{dp}{x^{n-1}}\right)
++y^{n}\left(\frac{(n-1)qdy}{y^{n}}-\frac{dq}{y^{n-1}}\right)=0,
+\]
+它化为如下形式：
+\[
+-x^{n}d.\frac{p}{x^{n-1}}-y^{n}d.\frac{q}{y^{n-1}}=0,
+\qquad\text{即}\qquad
+d.\frac{q}{y^{n-1}}=-\frac{x^{n}}{y^{n}}d.\frac{p}{x^{n-1}}.
+\]
+设 $\dfrac{x^{n}}{y^{n}}=-f'\colon\dfrac{p}{x^{n-1}}$，
+便有 $\dfrac{q}{y^{n-1}}=f\colon\dfrac{p}{x^{n-1}}$。
+或者置 $\dfrac{x}{y}=v$，若因
+$v^{n}=-f'\colon\dfrac{p}{x^{n-1}}$ 而反过来置
+\[
+\frac{p}{x^{n-1}}=u=\frac{1}{v^{n-1}}F'\colon v,
+\]
+使 $f'\colon u=-v^{n}$，则将求得
+$\int duf'\colon u=f\colon u=nF\colon v-vF'\colon v$。
+由此
+\[
+p=\frac{x^{n-1}}{v^{n-1}}F'\colon v
+=y^{n-1}F'\colon\frac{x}{y}\qquad\text{且}\qquad
+q=y^{n-1}f\colon u
+=ny^{n-1}F\colon\frac{x}{y}-xy^{n-2}F'\colon\frac{x}{y};
+\]
+因此 $nz=px+qy=ny^{n}F\colon\dfrac{x}{y}$，
+即 $z=y^{n}F\colon\dfrac{x}{y}$，如前。
+
+\section*{问题 31}
+\textbf{178.} 若置 $dz=pdx+qdy$，须有
+$\alpha px+\beta qy=nz$，探究函数 $z$ 的性质。
+
+\emph{解。} 由所规定的条件如前求出
+$q=\dfrac{nz}{\beta y}-\dfrac{\alpha px}{\beta y}$，
+便有
+\[
+dz-\frac{nzdy}{\beta y}=pdx-\frac{\alpha pxdy}{\beta y},
+\]
+此方程除以 $y^{n:\beta}$ 给出
+\[
+d.\frac{z}{y^{n:\beta}}
+=\frac{p}{y^{n:\beta}}\left(dx-\frac{\alpha xdy}{\beta y}\right)
+=py^{(\alpha-n):\beta}d.\frac{x}{y^{\alpha:\beta}}.
+\]
+因此若我们置
+$py^{(\alpha-n):\beta}=f'\colon\dfrac{x}{y^{\alpha:\beta}}$，
+便将有解
+\[
+z=y^{n:\beta}f\colon\frac{x}{y^{\alpha:\beta}}.
+\]
+而 $\dfrac{x}{y^{\alpha:\beta}}$ 的函数化为
+$\dfrac{x^{\beta}}{y^{\alpha}}$ 的函数，
+由此 $z$ 也这样由 $x$ 与 $y$ 确定，使
+\[
+z=y^{n:\beta}f\colon\frac{x^{\beta}}{y^{\alpha}},
+\]
+或者甚至
+\[
+z^{\frac1n}=y^{\frac1\beta}
+f\colon\frac{x^{\frac1\alpha}}{y^{\frac1\beta}}.
+\]
+因此若量 $x^{\frac1\alpha}$ 与 $y^{\frac1\beta}$
+被认为构成一个维数，则 $z^{\frac1n}$ 将等于它们的一个
+一次函数，而量 $z$ 本身则等于它们的一个 $n$ 次函数。
+或者，取 $z$ 为两个变量 $t$ 与 $u$ 的任意一个 $n$ 次齐次函数，
+然后写 $t=x^{\frac1\alpha}$ 与 $u=y^{\frac1\beta}$，
+便将得出适合于 $z$ 的函数。
+
+\section*{问题 32}
+\textbf{179.} 若置 $dz=pdx+qdy$，须有 $Z=pX+qY$，
+其中 $Z$ 表示 $z$ 的函数、$X$ 表示 $x$ 的函数、
+$Y$ 表示 $y$ 的函数，在一般情形下探究函数 $Z$ 的性质。
+
+\emph{解。} 由所规定的条件求出 $q=\dfrac{Z}{Y}-\dfrac{pX}{Y}$，
+代入此值给出
+\[
+dz-\frac{Zdy}{Y}=p\left(dx-\frac{Xdy}{Y}\right),
+\]
+由此
+\[
+\frac{dz}{Z}-\frac{dy}{Y}
+=\frac{p}{Z}\left(dx-\frac{Xdy}{Y}\right)
+=\frac{pX}{Z}\left(\frac{dx}{X}-\frac{dy}{Y}\right),
+\]
+这里求解已经显明。即设
+$\dfrac{pX}{Z}=f'\colon\left(\int\dfrac{dx}{X}
+-\int\dfrac{dy}{Y}\right)$，便有
+\[
+\int\frac{dz}{Z}-\int\frac{dy}{Y}
+=f\colon\left(\int\frac{dx}{X}-\int\frac{dy}{Y}\right),
+\]
+由此 $z$ 的值由 $x$ 与 $y$ 确定。
+
+\section*{推论 1}
+\textbf{180.} 因此这里 $z$ 必须这样由 $x$ 与 $y$ 确定，
+使若 $X$、$Y$ 与 $Z$ 分别是 $x$、$y$ 与 $z$ 的已知函数，
+便有：
+\[
+X\left(\frac{dz}{dx}\right)+Y\left(\frac{dz}{dy}\right)=Z;
+\]
+因此我们在这里求得的这个方程的解，包含在如下有限方程中：
+\[
+\int\frac{dz}{Z}=\int\frac{dy}{Y}
++f\colon\left(\int\frac{dx}{X}-\int\frac{dy}{Y}\right).
+\]
+
+\section*{推论 2}
+\textbf{181.} 而这个值如何满足问题的条件，由它的微分立刻可见。
+因为当
+\[
+\frac{dz}{Z}=\frac{dy}{Y}
++\left(\frac{dx}{X}-\frac{dy}{Y}\right)
+f'\colon\left(\int\frac{dx}{X}-\int\frac{dy}{Y}\right)
+\]
+时，将有
+\[
+\left(\frac{dz}{dx}\right)
+=\frac{Z}{X}f'\colon\left(\int\frac{dx}{X}
+-\int\frac{dy}{Y}\right)\qquad\text{且}\qquad
+\left(\frac{dz}{dy}\right)=\frac{Z}{Y}
+-\frac{Z}{Y}f'\colon\left(\int\frac{dx}{X}
+-\int\frac{dy}{Y}\right),
+\]
+由此得 $X\left(\dfrac{dz}{dx}\right)
++Y\left(\dfrac{dz}{dy}\right)=Z$。
+
+\section*{附注}
+\textbf{182.} 因此求解也可以用同样的方式完成，
+正如我们所做的那样，不引入新字母 $p$ 与 $q$，
+而在它们的位置上保留微分值
+$\left(\dfrac{dz}{dx}\right)$ 与 $\left(\dfrac{dz}{dy}\right)$；
+不过写单个字母更容易，计算也更简短。
+此外，在这类问题中，全部三个变量 $x$、$y$ 与 $z$
+连同两个微分值 $p$ 与 $q$ 一起进入确定之中，
+能求解的极少；除了我们已经处理的这个之外，
+我们几乎只能再添上一两个。因此这里仍然需要
+计算术的显著增进。为了更深入地考察这个问题的作用，
+我们添上几个例子。
+
+\section*{例 1}
+\textbf{183.} 若置 $dz=pdx+qdy$，须有 $zz=pxx+qyy$，
+在一般情形下探究函数 $z$ 的性质。
+
+这里于是 $Z=zz$、$X=xx$ 且 $Y=yy$；
+由此我们有
+\[
+\int\frac{dx}{X}=-\frac1x;\qquad
+\int\frac{dy}{Y}=-\frac1y\qquad\text{且}\qquad
+\int\frac{dz}{Z}=-\frac1z,
+\]
+代入这些值，我们为解得到：
+\[
+-\frac1z=-\frac1y+f\colon\left(\frac1y-\frac1x\right),
+\qquad\text{即}\qquad
+z=\frac{y}{1-yf\colon\left(\frac1y-\frac1x\right)};
+\]
+因此取量 $\dfrac1y-\dfrac1x=\dfrac{x-y}{xy}$ 的任意函数，
+若把它置为 $V$，便有 $z=\dfrac{y}{1-Vy}$。
+
+例如若我们置 $V=\dfrac{n}{y}-\dfrac{n}{x}$，则
+$\dfrac1z=\dfrac1y-\dfrac{n}{y}+\dfrac{n}{x}
+=\dfrac{ny-(n-1)x}{xy}$，
+由此 $z=\dfrac{xy}{ny-(n-1)x}$，由此得
+\[
+p=\left(\frac{dz}{dx}\right)
+=\frac{nyy}{(ny-(n-1)x)^{2}}\qquad\text{且}\qquad
+q=\left(\frac{dz}{dy}\right)
+=\frac{-(n-1)xx}{(ny-(n-1)x)^{2}},
+\]
+这样 $pxx+qyy=\dfrac{xxyy}{(ny-(n-1)x)^{2}}=zz$。
+
+\section*{例 2}
+\textbf{184.} 若置 $dz=pdx+qdy$，须有
+$\dfrac{n}{z}=\dfrac{p}{x}+\dfrac{q}{y}$，
+探究函数 $z$ 的性质。
+
+当这里 $X=\dfrac1x$、$Y=\dfrac1y$ 且 $Z=\dfrac{n}{z}$ 时，
+将有
+\[
+\int\frac{dx}{X}=\frac12xx;\qquad
+\int\frac{dy}{Y}=\frac12yy\qquad\text{且}\qquad
+\int\frac{dz}{Z}=\frac1{2n}zz,
+\]
+由此解将是这样构成的：
+\[
+\frac1{2n}zz=\frac12yy+f\colon(xx-yy),
+\qquad\text{即}\qquad
+zz=nyy+f\colon(xx-yy),
+\]
+因为没有必要把函数乘以 $2n$，
+因为它本身已经包含一切运算。
+
+若为这个函数取 $\alpha(xx-yy)$，将有特解
+$zz=\alpha xx+(n-\alpha)yy$，且
+$z=\surd(\alpha xx+(n-\alpha)yy)$，
+由此
+\[
+p=\left(\frac{dz}{dx}\right)
+=\frac{\alpha x}{\surd(\alpha xx+(n-\alpha)yy)}
+\qquad\text{且}\qquad
+q=\left(\frac{dz}{dy}\right)
+=\frac{(n-\alpha)y}{\surd(\alpha xx+(n-\alpha)yy)},
+\]
+即 $\dfrac{p}{x}=\dfrac{\alpha}{z}$ 且
+$\dfrac{q}{y}=\dfrac{n-\alpha}{z}$，
+因此 $\dfrac{p}{x}+\dfrac{q}{y}=\dfrac{n}{z}$。
+
+\section*{问题 32（原书重号，疑应为问题 33）}
+\textbf{185.} 若置 $dz=pdx+qdy$，须有 $q=pT+V$，
+其中 $T$ 是 $x$ 与 $y$ 的任意函数，
+而 $V$ 是 $y$ 与 $z$ 的函数，探究函数 $z$ 的性质。
+
+\emph{译注：原书 p.148 已有「问题 32」（§179），
+此处 p.152 再次印作「问题 32」，疑为误印，照录并注明；
+以下问题编号是否随之顺延，见各题。}
+
+\emph{解。} 以所规定的值代入 $q$ 的位置，
+给此方程以如下形式：
+\[
+dz-Vdy=p(dx+Tdy).
+\]
+当 $V$ 只包含两个变量 $y$ 与 $z$ 时，
+将给出一个乘子 $M$，使前一部分 $dz-Vdy$ 变为可积分的；
+于是置 $M(dz-Vdy)=dS$。
+同样，因为 $T$ 只包含 $x$ 与 $y$，
+将给出一个乘子 $L$，也使后一部分 $dx+Tdy$ 变为可积分的；
+于是设 $L(dx+Tdy)=dR$，
+这样现在 $R$ 与 $S$ 是已知函数，
+前者是 $x$ 与 $y$ 的函数，后者则是 $y$ 与 $z$ 的函数。
+由此我们的方程将取如下形式
+\[
+\frac{dS}{M}=\frac{pdR}{L},
+\qquad\text{即}\qquad
+dS=\frac{pMdR}{L},
+\]
+它的可积分性必然要求 $\dfrac{pM}{L}$ 是 $R$ 的函数。
+于是我们置 $\dfrac{pM}{L}=f'\colon R$，
+便有 $S=f\colon R$，
+由此方程确定 $z$ 与 $x$、$y$ 之间的关系。
+
+\section*{推论 1}
+\textbf{186.} 前一个问题作为特例包含在本问题中：
+因为在那里当 $Z=pX+qY$ 时，将有
+$q=-\dfrac{X}{Y}p+\dfrac{Z}{Y}$，
+因此应用本问题，便得 $T=-\dfrac{X}{Y}$ 且 $V=\dfrac{Z}{Y}$。
+
+\section*{推论 2}
+\textbf{187.} 然而，虽然本问题比前一个问题宽广无穷倍，
+它仍然被包含在极狭窄的界限之内，
+甚至借它的帮助也不能求解这个最简单的情形 $z=py+qx$。
+
+\section*{附注}
+\textbf{188.} 这种形式 $z=py+qx$ 完全值得注意，
+因为它似乎不能用迄今已知的任何方法求解。
+因为无论由此求出 $q=\dfrac{z}{x}-\dfrac{py}{x}$，
+由此得
+\[
+dz-\frac{zdy}{x}=p\left(dx-\frac{ydy}{x}\right),
+\]
+还是用类似的方式求出 $p$，都没有通向解的道路；
+这一困难的原因显然在于，式 $dz-\dfrac{zdy}{x}$
+不能借任何乘子变为可积分的；或者说，
+这个方程 $dz-\dfrac{zdy}{x}=0$ 完全是不可能的，
+因为 $x$ 与 $y$ 和 $z$ 一样都是变量。
+即我在上面已经指出，并非三个变量之间的
+一切微分方程都是可能的，同时我也给出了
+可能性的判别标志（\emph{character possibilitatis}），
+它对于这样形式
+\[
+dz+Pdx+Qdy=0
+\]
+化归为如下：须有
+\[
+P\left(\frac{dQ}{dz}\right)-Q\left(\frac{dP}{dz}\right)
+=\left(\frac{dQ}{dx}\right)-\left(\frac{dP}{dy}\right);
+\]
+在我们的情形现在 $P=0$ 且 $Q=-\dfrac{z}{x}$，
+由此这个判别标志给出 $0=\dfrac{z}{xx}$，
+这既然是假的，那个方程 $dz-\dfrac{zdy}{x}=0$
+也是不可能的，这本身确实是显明的。
+然而对于这个情形 $z=py+qx$，特解是显而易见的，
+即 $z=n(x+y)$，由此得 $p=q=n$。
+随后我们将给出一种方法，从这样的特解推出通解。
+
+\section*{例 1}
+\textbf{189.} 若置 $dz=pdx+qdy$，须有
+$py+qx=\dfrac{nzx}{y}$，探究函数 $z$ 的性质。
+
+当由此 $q=-\dfrac{py}{x}+\dfrac{nz}{y}$ 时，将有
+$T=-\dfrac{y}{x}$ 且 $V=\dfrac{nz}{y}$，
+由此得
+\[
+dS=M\left(dz-\frac{nzdy}{y}\right)
+\qquad\text{且}\qquad
+dR=L\left(dx-\frac{ydy}{x}\right).
+\]
+因此取 $M=\dfrac1{y^{n}}$，使 $S=\dfrac{z}{y^{n}}$，
+并取 $L=2x$，使 $R=xx-yy$；因此我们得到这个解：
+\[
+\frac{z}{y^{n}}=f\colon(xx-yy),
+\qquad\text{即}\qquad
+z=y^{n}f\colon(xx-yy).
+\]
+
+\section*{例 2}
+\textbf{190.} 若置 $dz=pdx+qdy$，须有
+$pxx+qyy=nyz$，确定函数 $z$ 的性质。
+
+当于是 $q=-\dfrac{pxx}{yy}+\dfrac{nz}{y}$ 时，
+将有 $T=-\dfrac{xx}{yy}$ 且 $V=\dfrac{nz}{y}$，
+这样这个情形包含在我们的问题中。
+由此必须得出：
+\[
+dR=L\left(dx-\frac{xxdy}{yy}\right)
+\qquad\text{且}\qquad
+dS=M\left(dz-\frac{nzdy}{y}\right).
+\]
+因此取 $L=\dfrac1{xx}$，得
+$R=\dfrac1y-\dfrac1x=\dfrac{x-y}{xy}$；
+取 $M=\dfrac1{y^{n}}$，得 $S=\dfrac{z}{y^{n}}$，
+因此解是这样的：
+\[
+\frac{z}{y^{n}}=f\colon\frac{x-y}{xy}
+\qquad\text{且}\qquad
+z=y^{n}f\colon\frac{x-y}{xy}.
+\]
+
+\section*{问题 33}
+\textbf{191.} 若置 $dz=pdx+qdy$，须有 $p=qT+V$，
+其中 $T$ 是 $x$ 与 $y$ 的函数，而 $V$ 是 $x$ 与 $z$ 的函数，
+探究函数 $z$ 的性质。
+
+\emph{解。} 用与前面类似的方式，
+若以所规定的值代入 $p$ 的位置，将得到：
+\[
+dz-Vdx=q(dy+Tdx).
+\]
+现在由于函数 $V$ 与 $T$ 的性质，将可以作如下积分
+\[
+M(dz-Vdx)=dS\qquad\text{且}\qquad N(dy+Tdx)=dR,
+\]
+由此得 $\dfrac{dS}{M}=\dfrac{qdR}{N}$，
+即 $dS=\dfrac{MqdR}{N}$。
+由此极容易得出这个解：
+$\dfrac{Mq}{N}=f'\colon R$ 且 $S=f\colon R$。
+
+\section*{问题 34}
+\textbf{192.} 若置 $dz=pdx+qdy$，须有 $z=Mp+Nq$，
+其中 $M$ 与 $N$ 是两个变量 $x$ 与 $y$ 的任意函数；
+由某个已知的特解，即已知 $z=V$，
+在一般情形下确定函数 $z$ 的性质。
+
+\emph{解。} 把这个特值 $V$ 微分，它是 $x$ 与 $y$ 的函数，
+设 $dV=Pdx+Qdy$，
+这个值因为代入 $z$ 的位置时满足条件，
+其中 $p=P$ 且 $q=Q$，由假设将有 $V=MP+NQ$。
+现在在一般情形下置 $z=Vf\colon T$，并设
+$dT=Rdx+Sdy$，现在必须求这个函数 $T$。
+而由微分我们将有：
+\[
+p=\left(\frac{dz}{dx}\right)=Pf\colon T+VRf'\colon T
+\qquad\text{且}\qquad
+q=\left(\frac{dz}{dy}\right)=Qf\colon T+VSf'\colon T.
+\]
+因此当 $z=Mp+Nq=Vf\colon T$ 时，将有
+\[
+Vf\colon T=(MP+NQ)f\colon T+V(MR+NS)f'\colon T,
+\]
+而由于由假设 $V=MP+NQ$，将得到 $MR+NS=0$，
+由此 $dT=R\left(dx-\dfrac{Mdy}{N}\right)$。
+现在没有必要知道 $R$，只需考虑式 $Ndx-Mdy$，
+它借某个乘子可以变为可积分的。
+因此求解极容易地归结为：由所规定的条件
+$z=Mp+Nq$ 构成实方程：
+\[
+dT=R(Ndx-Mdy),
+\]
+因为求出合适的乘子 $R$ 后，
+借积分求得量 $T$，求出它之后便有 $z=Vf\colon T$。
+
+\emph{另解。} 通值用如下方式更容易求得；
+由于 $z$ 的已知值 $V$，设 $z=Vv$，
+并设 $dv=rdx+sdy$；将有
+$p=Pv+Vr$ 且 $q=Qv+Vs$，
+因此
+$z=Mp+Nq=(MP+NQ)v+V(Mr+Ns)=Vv$。
+而 $V=MP+NQ$；因此 $Mr+Ns=0$，
+即 $s=-\dfrac{Mr}{N}$。
+由此得
+$dv=r\left(dx-\dfrac{Mdy}{N}\right)
+=\dfrac{r}{N}(Ndx-Mdy)$。
+因此，探究合适的乘子，设 $R(Ndx-Mdy)=dT$，
+便有 $dv=\dfrac{r}{NR}dT$，
+由此得出 $\dfrac{r}{NR}=f'\colon T$ 且 $v=f\colon T$，
+这样在一般情形下如前 $z=Vv$。
+
+\section*{推论 1}
+\textbf{193.} 因此提出条件 $z=Mp+Nq$、
+使 $dz=pdx+qdy$ 时，立刻考虑微分方程
+$R(Ndx-Mdy)=dT$，由此既求得乘子 $R$，
+也求得由此而来的积分 $T$；
+而这一运算不依赖于已知的特值 $V$。
+
+\section*{推论 2}
+\textbf{194.} 而求出量 $T$ 后，若从任何地方得知
+一个特满足的解 $z=V$，则通解将是 $z=Vf\colon T$。
+而应当好好注意，通解不能由特解推出，
+除非所规定的条件是这种形式 $z=Mp+Nq$。
+
+\section*{例 1}
+\textbf{195.} 若置 $dz=pdx+qdy$，须有 $z=py+qx$，
+由特值 $z=x+y$ 确定通值。
+
+当这里 $M=y$ 且 $N=x$ 时，我们将有这个方程
+$R(xdx-ydy)=dT$，由此 $T=f\colon(xx-yy)$，
+因此通解将是 $z=(x+y)f\colon(xx-yy)$。
+
+\section*{例 2}
+\textbf{196.} 若置 $dz=pdx+qdy$，须有
+$z=p(x+y)+q(y-x)$，由特值 $z=\surd(xx+yy)$ 求通值。
+
+由于 $M=x+y$ 且 $N=y-x$，式 $Ndx-Mdy$
+导出这个方程：
+$R(ydx-xdx-xdy-ydy)=dT$。
+取 $R=\dfrac1{xx+yy}$，使
+$dT=\dfrac{ydx-xdy}{xx+yy}-\dfrac{xdx+ydy}{xx+yy}$，
+便有 $T=\mathrm{Ang.\ tang.}\,\dfrac{x}{y}
+-\dfrac12l(xx+yy)$。
+而由这个双重超越的值，将有
+$z=\surd(xx+yy)f\colon T$，
+同时显然可见，除了所给的 $z=\surd(xx+yy)$ 之外，
+没有别的代数特值。
+
+\section*{例 3}
+\textbf{197.} 若置 $dz=pdx+qdy$，须有
+$z=p(\alpha x+\beta y)+q(\gamma x+\delta y)$，
+由已求得的特值 $z=V$，在一般情形下确定函数 $z$ 的性质。
+
+这里 $M=\alpha x+\beta y$ 且 $N=\gamma x+\delta y$，
+由此我们被导出这个方程：
+\[
+R((\gamma x+\delta y)dx-(\alpha x+\beta y)dy)=dT,
+\]
+其中由于齐次形式，必须有
+$R=\dfrac1{\gamma xx+(\delta-\alpha)xy-\beta yy}$，
+使
+\[
+dT=\frac{(\gamma x+\delta y)dx-(\alpha x+\beta y)dy}
+{\gamma xx+(\delta-\alpha)xy-\beta yy},
+\]
+为求这个积分，置 $y=ux$，将得出
+$dT=\dfrac{dx}{x}
+-\dfrac{(\alpha+\beta u)du}{\gamma+(\delta-\alpha)u-\beta uu}$。
+设 $\int\dfrac{(\alpha+\beta u)du}
+{\gamma+(\delta-\alpha)u-\beta uu}=lU$，
+便有 $T=lx-lU$，
+而当 $T$ 的函数也是 $\dfrac{x}{U}$ 的函数时，
+在一般情形下将有 $z=Vf\colon\dfrac{x}{U}$。
+而显然，当 $U$ 是 $u=\dfrac{y}{x}$ 的函数时，
+$U$ 将是 $x$ 与 $y$ 的一个零次齐次函数，
+因此 $\dfrac{x}{U}$ 是一次函数。
+
+\section*{附注}
+\textbf{198.} 因此在这个例子中还剩下困难：
+特解 $z=V$ 如何能够得到；因为除非至少知道
+一个这样的特解，通解确实不能完成。
+而对于这个情形，特解可以用如下方式求出，
+它既然有某种奇特之处，无疑这一计算类别
+将由此获得不小的帮助。
+
+\section*{问题 35}
+\textbf{199.} 若置 $dz=pdx+qdy$，须有
+$z=p(\alpha x+\beta y)+q(\gamma x+\delta y)$，
+探究一个特值，把它代入 $z$ 的位置时满足这个条件。
+
+\emph{解。} 若我们为 $z$ 求这样一个值，
+它是 $x$ 与 $y$ 的零次函数，
+即置 $y=ux$ 时，它只是 $u$ 的函数，
+这件事便会成功。于是我们置
+$z=f\colon u=f\colon\dfrac{y}{x}$，
+便有 $f'\colon u=\dfrac{dz}{du}$；
+而由于 $du=\dfrac{dy}{x}-\dfrac{ydx}{xx}$，
+将有 $dz=\left(\dfrac{dy}{x}-\dfrac{udx}{x}\right)f'\colon u$；
+由此
+$p=-\dfrac{u}{x}f'\colon u=-\dfrac{udz}{xdu}$
+且 $q=\dfrac1x f'\colon u=\dfrac{dz}{xdu}$。
+把这些值代入 $p$ 与 $q$，所规定的条件给出：
+\[
+z=x(\alpha+\beta u)p+x(\gamma+\delta u)q
+=\frac{-udz(\alpha+\beta u)+dz(\gamma+\delta u)}{du},
+\]
+由此得
+$\dfrac{dz}{z}=\dfrac{du}{\gamma+(\delta-\alpha)u-\beta uu}$。
+我们置
+$\int\dfrac{du}{\gamma+(\delta-\alpha)u-\beta uu}=lV$，
+使 $z=V$，$V$ 便将是满足 $z$ 的特值。
+
+\section*{推论 1}
+\textbf{200.} 求出这个值 $V$ 后，
+借前一个例子的帮助，通解容易求得。
+即当 $z=Vf\colon\dfrac{x}{U}$ 时，将有
+$\dfrac{dU}{U}
+=\dfrac{(\alpha+\beta u)du}{\gamma+(\delta-\alpha)u-\beta uu}$，
+由此显然，量 $U$ 可以由特值 $V$ 本身求得。
+
+\section*{推论 2}
+\textbf{201.} 因为将有
+\[
+lU=-\frac12l(\gamma+(\delta-\alpha)u-\beta uu)
++\int\frac{\frac12(\delta+\alpha)du}
+{\gamma+(\delta-\alpha)u-\beta uu},
+\]
+因此
+$lU=-\dfrac12l(\gamma+(\delta-\alpha)u-\beta uu)
++\dfrac12(\alpha+\delta)lV$，
+即
+\[
+U=\frac{V^{\frac12(\alpha+\delta)}}
+{\surd(\gamma+(\delta-\alpha)u-\beta uu)};
+\qquad\text{由此}\qquad
+\frac{x}{U}
+=\frac{\surd(\gamma xx+(\delta-\alpha)xy-\beta yy)}
+{V^{\frac12(\alpha+\delta)}}.
+\]
+
+\section*{推论 3}
+\textbf{202.} 因此求出特值 $z=V$、
+使 $\dfrac{dV}{V}
+=\dfrac{du}{\gamma+(\delta-\alpha)u-\beta uu}$，
+其中 $u=\dfrac{y}{x}$；普遍满足的值将是：
+\[
+z=Vf\colon\frac{\gamma xx+(\delta-\alpha)xy-\beta yy}
+{V^{\alpha+\delta}}
+=Vf\colon\frac{x(\gamma x+\delta y)-y(\alpha x+\beta y)}
+{V^{\alpha+\delta}}.
+\]
+
+\section*{推论 4}
+\textbf{202（原书重号，疑应为 203）.}
+由此得出另一个特值，它总是代数的，
+即它将是
+$z=(x(\gamma x+\delta y)-y(\alpha x+\beta y))^{\frac1{\alpha+\delta}}$
+或它的任意倍数。
+\emph{（译注：自「或它的任意倍数」起至 §204 末为原书
+p.164，底本扫描缺此页，补译自另一拉丁公版扫描
+archive.org bub\_gb\_vYKfN9Den84C。）}
+然而除非 $V$ 是代数量，否则其余一切值都将是超越的，
+并包含在这一形式中：
+\[
+z=(x(\gamma x+\delta y)-y(\alpha x+\beta y))^{\frac1{\alpha+\delta}}
+f\colon\frac{x(\gamma x+\delta y)-y(\alpha x+\beta y)}
+{V^{\alpha+\delta}}.
+\]
+
+\section*{附注}
+\textbf{204.} 唯一需要特殊展开的情形是 $\delta=-\alpha$，
+此时所提出的条件为
+\[
+z=p(\alpha x+\beta y)+q(\gamma x-\alpha y).
+\]
+首先，置 $u=\dfrac{y}{x}$，
+对于特值 $z=V$，将有
+\[
+lV=\int\frac{du}{\gamma-2\alpha u-\beta uu}.
+\]
+而后由于
+$\dfrac{dU}{U}
+=\dfrac{(\alpha+\beta u)du}{\gamma-2\alpha u-\beta uu}$，
+将有
+$U=\dfrac1{\surd(\gamma-2\alpha u-\beta uu)}$ 且
+$\dfrac{x}{U}=\surd(\gamma xx-2\alpha xy-\beta yy)$，
+这样现在通值是
+\[
+z=Vf\colon(\gamma xx-2\alpha xy-\beta yy).
+\]
+因为形式 $f\colon\surd T$ 可以用 $f\colon T$ 表示，
+这本身是显明的。因此除非 $V$ 是代数函数，
+在这个情形下没有任何代数特解存在。
+
+\section*{例 1}
+\textbf{205.} 若置 $dz=pdx+qdy$，须有 $nz=py-qx$；
+探究函数 $z$ 的性质。
+
+与我们的一般形式比较，设
+$\alpha=0$、$\beta=\dfrac1n$、$\gamma=-\dfrac1n$、$\delta=0$。
+因此这个情形由于 $\delta=-\alpha$，
+属于前一条，由此得
+$lV=\int\dfrac{ndu}{-1-uu}=-n\,\mathrm{Ang.\ tang.}\,u$。
+因此当 $u=\dfrac{y}{x}$ 时，一般形式是
+$z=e^{-n\,\mathrm{Ang.\ tang.}\,\frac{y}{x}}f\colon(xx+yy)$。
+
+\section*{例 2}
+\textbf{206.} 若置 $dz=pdx+qdy$，须有
+$z=p(x+y)-q(x+y)$，探究函数 $z$ 的性质。
+
+比较后设 $\alpha=1$、$\beta=1$、$\gamma=-1$、$\delta=-1$，
+由此
+$lV=\int\dfrac{du}{-1-2u-uu}=\dfrac1{1+u}$
+且 $V=e^{\frac1{1+u}}$，
+通解是 $z=e^{\frac{x}{x+y}}f\colon(x+y)$。
+
+\section*{例 3}
+\textbf{207.} 若置 $dz=pdx+qdy$，须有
+$z=p(x-2y)+q(2x-3y)$，探究函数 $z$ 的性质。
+
+当于是这里 $\alpha=1$、$\beta=-2$、$\gamma=2$ 且 $\delta=-3$ 时，
+首先将有
+$lV=\int\dfrac{du}{2-4u+2uu}
+=\dfrac1{2(1-u)}=\dfrac{x}{2(x-y)}$，
+而因为 $\delta$ 不是 $-\alpha$，
+通解立刻得出：
+\[
+z=(2xx-4xy+2yy)^{-\frac12}
+f\colon\frac{(2xx-4xy+2yy)}{V^{-2}},
+\]
+而由于 $V=e^{\frac{x}{2(x-y)}}$，将有
+$z=\dfrac1{x-y}f\colon(x-y)^{2}e^{\frac{x}{x-y}}$。
+由此最简单的解是 $z=\dfrac1{x-y}$。
+
+\section*{附注}
+\textbf{208.} 这里我们理应问，这个通解如何能够
+立刻、不用特解的帮助而求得，
+而这种探究似乎应当用如下方式进行。
+当
+\[
+p(\alpha x+\beta y)=z-q(\gamma x+\delta y)
+\qquad\text{且}\qquad
+q(\gamma x+\delta y)=z-p(\alpha x+\beta y)
+\]
+时，若把两个值分别代入形式 $dz=pdx+qdy$，
+将得出如下两个方程
+\[
+\begin{aligned}
+(\alpha x+\beta y)dz
+&=zdx-q(\gamma x+\delta y)dx+q(\alpha x+\beta y)dy,\\
+(\gamma x+\delta y)dz
+&=zdy+p(\gamma x+\delta y)dx-p(\alpha x+\beta y)dy.
+\end{aligned}
+\]
+把前者乘以不定的 $M$、后者乘以 $N$，
+乘积之和将给出
+\[
+\begin{aligned}
+&dz(M(\alpha x+\beta y)+N(\gamma x+\delta y))
+-z(Mdx+Ndy)\\
+&\qquad=(Np-Mq)((\gamma x+\delta y)dx-(\alpha x+\beta y)dy),
+\end{aligned}
+\]
+其中现在 $M$ 与 $N$ 必须这样取，
+使前一部分容许积分，因为这时它的积分
+将等于量
+\[
+\int\frac{(\gamma x+\delta y)dx-(\alpha x+\beta y)dy}
+{\gamma xx+(\delta-\alpha)xy-\beta yy}
+\]
+的任意函数，我们在上面（§197）已经教过如何确定它；
+由此显然那个积分成为 $=f\colon\dfrac{x}{U}$。
+而显然 $M$ 与 $N$ 必须是这样的函数，
+使这个方程成为可能的
+\[
+\frac{dz}{z}
+=\frac{Mdx+Ndy}{M(\alpha x+\beta y)+N(\gamma x+\delta y)},
+\]
+即使后一部分容许积分；因为若它的积分是 $=lV$，
+便有 $\dfrac{z}{V}=f\colon\dfrac{x}{U}$。
+为这种可积分性，我们置 $y=ux$，
+并设 $M$ 与 $N$ 是 $u$ 的函数，将有
+\[
+\frac{dz}{z}
+=\frac{(M+Nu)dx+Nxdu}{Mx(\alpha+\beta u)+Nx(\gamma+\delta u)}.
+\]
+其中取 $M=-Nu$ 时积分成功，使
+$\dfrac{dz}{z}=\dfrac{du}{\gamma+(\delta-\alpha)u-\beta uu}$，
+即 $lV=\int\dfrac{du}{\gamma+(\delta-\alpha)u-\beta uu}$，
+完全如前。
+
+\section*{问题 36}
+\textbf{209.} 若置 $dz=pdx+qdy$，须有 $Z=pP+qQ$，
+其中 $Z$ 只是 $z$ 的函数，而 $P$ 与 $Q$ 是 $x$ 与 $y$ 的
+任意已知函数，探究函数 $z$ 的性质。
+
+\emph{解。} 由所提出的方程构成如下方程：
+\[
+Ldz=Lpdx+Lqdy;\qquad
+MZdx=MpPdx+MqQdx;\qquad
+NZdy=NpPdy+NqQdy,
+\]
+把它们收集成一个和，将给出：
+\[
+Ldz+Z(Mdx+Ndy)
+=p((L+MP)dx+NPdy)+q((L+NQ)dy+MQdx).
+\]
+现在为使后一部分有一个不含字母 $p$ 与 $q$ 的因子，
+设 $L+MP:NP=MQ:L+NQ$，
+由此得 $LL+LNQ+LMP=0$，即 $L=-MP-NQ$，
+代入这个值将有
+\[
+-dz(MP+NQ)+Z(Mdx+Ndy)=(Mq-Np)(Qdx-Pdy).
+\]
+当现在 $P$ 与 $Q$ 是 $x$ 与 $y$ 的已知函数时，
+将给出一个乘子 $R$，使 $R(Qdx-Pdy)=dU$，
+因此
+\[
+-dz(MP+NQ)+Z(Mdx+Ndy)=\frac{Mq-Np}{R}dU.
+\]
+至于前一部分，取不定的函数 $M$ 与 $N$，
+使式 $\dfrac{Mdx+Ndy}{MP+NQ}$ 变为可积分的，
+这总是可以做到。设 $\dfrac{Mdx+Ndy}{MP+NQ}=dV$，
+而由于 $Mdx+Ndy=(MP+NQ)dV$，
+我们的方程将取如下形式：
+\[
+(MP+NQ)(-dz+ZdV)=\frac{Mq-Np}{R}dU,
+\qquad\text{即}\qquad
+\frac{dz}{Z}-dV=\frac{Np-Mq}{RZ(MP+NQ)}dU.
+\]
+现在设 $\dfrac{Np-Mq}{RZ(MP+NQ)}=f'\colon U$，
+便将有 $\int\dfrac{dz}{Z}-V=f\colon U$，
+即 $\int\dfrac{dz}{Z}=V+f\colon U$，
+由此 $z$ 由 $x$ 与 $y$ 确定。
+
+\section*{推论 1}
+\textbf{210.} 因此为求解问题，首先求式 $Qdx-Pdy$ 的乘子 $R$，
+使它变为可积分的，并设 $R(Qdx-Pdy)=dU$，
+由此得出用两个变量 $x$ 与 $y$ 表示的量 $U$。
+
+\section*{推论 2}
+\textbf{211.} 然后这样取量 $M$ 与 $N$，
+使式 $\dfrac{Mdx+Ndy}{MP+NQ}$ 变为可积分的，
+若把它的积分设为 $=V$，
+立刻有问题的通解，它给出：
+$\int\dfrac{dz}{Z}=V+f\colon U$。
+
+\section*{例}
+\textbf{212.} 若 $P$ 与 $Q$ 是 $x$ 与 $y$ 的齐次函数，
+两者维数之数都 $=n$，完成问题的求解。
+
+置 $y=ux$，$P$ 与 $Q$ 都将成为幂 $x^{n}$
+与 $u$ 的某个函数的乘积。于是设
+$P=x^{n}S$ 且 $Q=x^{n}T$，
+$S$ 与 $T$ 将是 $u$ 的已知函数。
+而由于 $dy=udx+xdu$，式 $Qdx-Pdy$ 化为
+$x^{n}Tdx-x^{n}Sudx-x^{n+1}Sdu
+=x^{n}((T-Su)dx-Sxdu)$。
+因此取 $R=\dfrac1{x^{n+1}(T-Su)}$，便有
+$dU=\dfrac{dx}{x}-\dfrac{Sdu}{T-Su}$，
+由此得出 $U$。
+
+然后对于另一个量 $V$，我们将有这个方程
+\[
+dV=\frac{(M+Nu)dx+Nxdu}{x^{n}(MS+NT)},
+\]
+其中现在容易为 $M$ 与 $N$ 取 $u$ 的这样函数，
+使这个式容许积分。即积分将是
+\[
+V=\frac{-M-Nu}{(n-1)x^{n-1}(MS+NT)},
+\]
+而 $M$ 与 $N$，即 $\dfrac{M}{N}=K$，
+必须这样取，使
+\[
+\frac1{(n-1)x^{n-1}}d.\frac{K+u}{KS+T}
+=\frac1{x^{n-1}}\cdot\frac{du}{KS+T},
+\]
+即
+\[
+\begin{aligned}
+&-KKdS+KSdu-uKdS-uSdK+TdK-KdT\\
+&\qquad+Tdu-udT+(n-1)du(KS+T)=0,
+\end{aligned}
+\]
+它化为如下形式：
+\[
+(T-Su)dK+K(nSdu-udS-dT)-KKdS+nTdu-udT=0.
+\]
+由此，容许方程的求解后，知道量 $K$，
+求出它之后将有
+$V=\dfrac{-K-u}{(n-1)x^{n-1}(KS+T)}$。
+而当那个方程看起来难以求解时，
+立刻置 $\dfrac{K+u}{KS+T}=v$，
+便有 $K=\dfrac{Tv-u}{1-Sv}$ 且
+$KS+T=\dfrac{T-Su}{1-Sv}$，
+由此得 $dv+\dfrac{(n-1)du(1-Sv)}{T-Su}=0$，
+求解它之后将有 $V=\dfrac{-v}{(n-1)x^{n-1}}$。
+
+\section*{推论}
+\textbf{213.} 而 $n=1$ 的情形需要特殊的处理。
+而显然这时必须取 $M=-Nu$，
+使 $dV=\dfrac{du}{T-Su}$，
+由此求出量 $V$ 后，总是将有
+$\int\dfrac{dz}{Z}=V+f\colon U$。
+
+\section*{附注}
+\textbf{214.} 当三个变量 $x$、$y$、$z$ 可以互相置换时，
+显然这个问题可以扩展得宽广得多。
+即若所提出的条件包含在这个方程
+$pP+qQ+R=0$ 中，
+所用的求解方法不仅在 $R$ 是 $z$ 的函数、
+而 $P$ 与 $Q$ 是 $x$ 与 $y$ 的函数时成功，
+而且在 $P$ 是 $x$ 的函数、
+而 $Q$ 与 $R$ 是 $y$ 与 $z$ 的函数时也成功。
+而这时也在 $Q$ 是 $y$ 的函数、
+而 $P$ 与 $R$ 是其余两个变量 $x$ 与 $z$ 的函数时成功。
+而这个条件与前面所处理的条件之不同在于，
+两个微分式 $p$ 与 $q$ 彼此分离，
+并且所占不超过一个维数，
+尽管在这些情形中也加上了巨大的限制。
+而若条件更复杂，求解似乎几乎永远不能指望；
+然而我将提出这样一个情形，其中可以完成求解。
+
+\section*{问题 37}
+\textbf{215.} 若置 $dz=pdx+qdy$，须有
+$q=Ap^{n}x^{\lambda}y^{\mu}z^{\nu}$，
+在一般情形下探究函数 $z$ 的性质。
+
+\emph{解。} 把这个值置入 $q$ 的位置，我们将有：
+$dz=pdx+Ap^{n}x^{\lambda}y^{\mu}z^{\nu}dy$，
+由此得
+$Ay^{\mu}dy=p^{-n}x^{-\lambda}z^{-\nu}(dz-pdx)$。
+置 $p^{-n}x^{-\lambda}z^{-\nu}=t$，
+使 $p=t^{-\frac1n}x^{-\frac{\lambda}{n}}z^{-\frac{\nu}{n}}$，
+便有
+$Ay^{\mu}dy=tdz-t^{\frac{n-1}{n}}
+x^{-\frac{\lambda}{n}}z^{-\frac{\nu}{n}}dx$。
+进一步设 $t^{n-1}z^{-\nu}=u^{n}$，
+即 $t=z^{\frac{\nu}{n-1}}u^{\frac{n}{n-1}}$，
+便有
+$Ay^{\mu}dy=u^{\frac{n}{n-1}}z^{\frac{\nu}{n-1}}dz
+-ux^{-\frac{\lambda}{n}}dx$。
+
+\emph{（译注：以下至 §217「前一情形」式为原书 p.174，
+底本扫描缺此页，补译自另一拉丁公版扫描
+archive.org bub\_gb\_vYKfN9Den84C；其后「而后者」起
+为底本 p.175 首的续文。）}
+
+现在把各部分尽可能积分，我们得到：
+\[
+\begin{aligned}
+\frac{A}{\mu+1}y^{\mu+1}
+&=\frac{n-1}{n+\nu-1}u^{\frac{n}{n-1}}
+z^{\frac{n+\nu-1}{n-1}}
++\frac{nu}{n-\lambda}x^{\frac{n-\lambda}{n}}\\
+&\qquad-\int du\left(
+\frac{n}{n+\nu-1}u^{\frac1{n-1}}
+z^{\frac{n+\nu-1}{n-1}}
++\frac{n}{n-\lambda}x^{\frac{n-\lambda}{n}}\right),
+\end{aligned}
+\]
+而现在可以按照上面给出的规则完成求解；
+即设
+\[
+\frac1{n+\nu-1}u^{\frac1{n-1}}
+z^{\frac{n+\nu-1}{n-1}}
++\frac1{n-\lambda}x^{\frac{n-\lambda}{n}}
+=f'\colon u,
+\]
+便将有
+\[
+\frac{A}{\mu+1}y^{\mu+1}
+=\frac{n-1}{n+\nu-1}u^{\frac{n}{n-1}}
+z^{\frac{n+\nu-1}{n-1}}
++\frac{n}{n-\lambda}ux^{\frac{n-\lambda}{n}}
+-nf\colon u,
+\]
+而若从这两个方程中消去 $u$，
+$z$ 必定由 $x$ 与 $y$ 给出。
+
+\emph{译注：上三式中含 $x^{\frac{n-\lambda}{n}}$ 的项
+原书皆作正号，照录；按 §215 末式分部积分，
+该项应为负号。}
+
+\section*{推论 1}
+\textbf{216.} $n=1$ 的情形要求特殊的处理，
+因为置 $p=\dfrac1t x^{-\lambda}z^{-\nu}$ 时，
+\[
+Ay^{\mu}dy=tdz-x^{-\lambda}z^{-\nu}dx,
+\]
+将有
+\[
+\frac{A}{\mu+1}y^{\mu+1}
+=\frac1{\lambda-1}x^{1-\lambda}z^{-\nu}
++\int dz\left(t-\frac{\nu}{\lambda-1}
+x^{1-\lambda}z^{-\nu-1}\right),
+\]
+由此立刻得出
+\[
+\frac{A}{\mu+1}y^{\mu+1}
+=\frac1{\lambda-1}x^{1-\lambda}z^{-\nu}+f\colon z.
+\]
+
+\emph{译注：积分号内第二项原书作负号，照录；
+按前式分部积分，该项应为正号。}
+
+\section*{推论 2}
+\textbf{217.} 而 $n+\nu-1=0$ 与 $n-\lambda=0$ 的情形
+不造成任何麻烦，因为前一情形有
+\[
+\frac{n-1}{n+\nu-1}z^{\frac{n+\nu-1}{n-1}}=lz,
+\]
+而后者 $\dfrac{n}{n-\lambda}x^{\frac{n-\lambda}{n}}=lx$，
+这些值必须引入解中。
+
+\section*{例}
+\textbf{218.} 若置 $dz=pdx+qdy$，须有
+$pqxy=az$，即 $q=\dfrac{az}{pxy}$，
+探究函数 $z$。
+
+因此将有
+$dz=pdx+\dfrac{azdy}{pxy}$，
+即 $\dfrac{ady}{y}=\dfrac{px}{z}(dz-pdx)$。
+置 $\dfrac{px}{z}=t$，即 $p=\dfrac{tz}{x}$，
+便有 $\dfrac{ady}{y}=tdz-\dfrac{ttzdx}{x}$。
+进一步设 $ttz=uu$，即 $t=\dfrac{u}{\surd z}$，
+使 $\dfrac{ady}{y}=\dfrac{udz}{\surd z}-\dfrac{uudx}{x}$，
+并尽可能积分：
+$aly=2u\surd z-uulx-\int du(2\surd z-2ulx)$，
+这样现在积分号之后只出现唯一的微分 $du$。
+因此置 $\surd z-ulx=f'\colon u$，便有
+$aly=2u\surd z-uulx-2f\colon u
+=uulx+2uf'\colon u-2f\colon u$。
+
+对于最简单的情形，取 $f'\colon u=0$ 且 $f\colon u=0$，
+便有 $u=\dfrac{\surd z}{lx}$，因此
+$aly=\dfrac{2z}{lx}-\dfrac{z}{lx}=\dfrac{z}{lx}$，
+这样对于最简单的情形 $z=alx\cdot ly$。
+若置 $f'\colon u=ulc$ 且 $f\colon u=\dfrac12uulc$，
+便有 $u=\dfrac{\surd z}{lx+lc}=\dfrac{\surd z}{lcx}$，
+且
+$aly=\dfrac{2z}{lcx}-\dfrac{zlx}{(lcx)^{2}}
+-\dfrac{zlc}{(lcx)^{2}}=\dfrac{z}{lcx}$，
+这样 $z=aly(lc+lx)$，
+而更一般地将有 $z=a(lb+ly)(lc+lx)$。
+
+\section*{附注}
+\textbf{219.} 迄今所传授的方法将得到不小的扩充，
+若代替两个变量 $x$ 与 $y$——$z$ 应当是它们的函数——
+引入另外两个变量 $t$ 与 $u$，
+它们与前者的关系为已知。
+这样若 $z$ 是两个变量 $x$ 与 $y$ 的函数，
+由此得出 $dz=pdx+qdy$；
+而代替 $x$ 与 $y$ 引入新的变量 $t$ 与 $u$，
+使现在作了微分后得出 $dz=rdt+sdu$；
+便问 $r$ 与 $s$ 如何由 $p$ 与 $q$ 确定，
+按照原先的变量 $x$、$y$ 与新的变量 $t$、$u$
+之间所建立的关系。
+由此于是 $x$ 与 $y$ 都将等于 $t$ 与 $u$ 的某个函数，
+它既然为已知，设
+$dx=Pdt+Qdu$ 且 $dy=Rdt+Sdu$，
+这样作了这个代换后，$z$ 现在是 $t$ 与 $u$ 的函数。
+因此当 $dz=pdx+qdy$ 时，现在将有
+$dz=(Pp+Rq)dt+(Qp+Sq)du$。
+而由假设 $dz=rdt+sdu$，
+由此将有 $r=Pp+Rq$ 且 $s=Qp+Sq$。
+因此作了这个代换后，新的微分值由前面的值这样确定，
+使
+\[
+\left(\frac{dz}{dt}\right)
+=P\left(\frac{dz}{dx}\right)+R\left(\frac{dz}{dy}\right)
+\qquad\text{且}\qquad
+\left(\frac{dz}{du}\right)
+=Q\left(\frac{dz}{dx}\right)+S\left(\frac{dz}{dy}\right).
+\]
+由此也当反过来 $Qr-Ps=(QR-PS)q$
+且 $Sr-Rs=(PS-QR)p$ 时，
+我们得出将有
+\[
+\left(\frac{dz}{dx}\right)
+=\frac{S}{PS-QR}\left(\frac{dz}{dt}\right)
+-\frac{R}{PS-QR}\left(\frac{dz}{du}\right)
+\]
+且
+\[
+\left(\frac{dz}{dy}\right)
+=\frac{-Q}{PS-QR}\left(\frac{dz}{dt}\right)
++\frac{P}{PS-QR}\left(\frac{dz}{du}\right).
+\]
+或者，当 $x$ 与 $y$ 和 $z$ 一样都是 $t$ 与 $u$ 的函数时，
+这个关系可以这样表示，使
+\[
+\left(\frac{dz}{dt}\right)
+=\left(\frac{dx}{dt}\right)\left(\frac{dz}{dx}\right)
++\left(\frac{dy}{dt}\right)\left(\frac{dz}{dy}\right)
+\]
+且
+\[
+\left(\frac{dz}{du}\right)
+=\left(\frac{dx}{du}\right)\left(\frac{dz}{dx}\right)
++\left(\frac{dy}{du}\right)\left(\frac{dz}{dy}\right).
+\]
+由此造成：那些对于 $p$、$q$、$x$、$y$、$z$ 之间
+某个已知关系可以求解的问题，
+对于由此在 $r$、$s$、$t$、$u$、$z$ 之间产生的关系
+也可以求解；由此常常产生求解极其困难的问题；
+由此可以为分析的这一部分引入不可轻视的帮助；
+但因为其用处主要在二阶微分式中显现，
+我不更长久地停留于这些，而进到展开二阶微分式。
