@@ -1,0 +1,683 @@
+% 第 1.5 节 关于离散结构的证明 与第 1.6 节 本章小结
+% 译自 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版
+% 源文件：source/sec_logic-structures.ptx（含 practice/logic-structures.ptx 与
+% exercises/logic-structures.ptx）、source/sec_logic-conc.ptx
+% （含 exercises/logic-conc.ptx）；对照出版 PDF 第 83--98 页
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\imp}{\rightarrow}
+\providecommand{\st}{\mathrel{:}}
+\providecommand{\inv}{^{-1}}
+\providecommand{\twoline}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+
+\section{关于离散结构的证明}\label{sec:logic-structures}
+
+\noindent\textbf{学习目标.} 学完本节后，你应当能够做到以下几点。
+\begin{enumerate}
+\item 阅读并理解与离散结构有关的定义，从而正确地运用这些定义。
+\item 写出关于离散结构的证明。
+\end{enumerate}
+
+\subsection{本节预习}
+
+\begin{investigate}
+假设一场聚会上有 $15$ 个人。大多数人彼此已经认识，但仍有一些人决定握手。有没有可能让聚会上的每个人都恰好与另外三个人握手？
+\end{investigate}
+
+到目前为止，我们已经看到，一个命题的逻辑形式如何能告诉我们怎样搭建一个证明的脚手架。但这只能把我们带到这一步：要给证明的骨架添上血肉，还需要理解证明所涉及的数学对象与结构。其中一部分理解可以来自仔细阅读定义。然而，还有一种不那么具体的理解与直觉，来自与这些对象和结构打交道的过程；它能带来那种``啊哈！''的灵感时刻，提示我们证明该如何进行下去。
+
+\noindent\textbf{顺便一提……}我们为什么要写证明？除了练习成为更好的推理者之外，深入细致地证明关于离散结构的结论，也是更多地了解这些结构本身的一种方式。它们是探索数学的游乐场，帮助我们建立对数学结构的直觉。所以，我们研究结构，是为了帮助我们写出关于它们的证明；而我们写关于它们的证明，又是为了帮助理解这些结构。这叫自举（bootstrapping）！
+
+把注意力转向关于离散结构的证明，还有另一个理由：这样做展示了数学的一个重要特征——抽象。我们一直在证明关于具体问题的具体事实。我们甚至可能开始注意到，某些命题的证明之间有相似之处。这也许是因为这些问题（暗中）所涉及的底层数学结构。如果我们证明了关于这些结构的一般事实，就可以把这些``定理''应用到许多不同的问题上。
+
+有些离散结构适合特定的证明风格，有些``标准''的证明技巧也适用于特定的结构。我们在这里会看到其中的一些，但我们主要是借此机会提醒自己离散结构的一些基本定义与性质，并用关于它们的证明来帮助更好地理解这些定义与性质。
+
+\begin{previewactivity}
+在本预习活动中，我们将探索集合与函数的一些基本性质。稍后在本节中，我们将写出关于这些想法的证明。
+\begin{enumerate}
+\item 记住，集合就是元素的汇集。这里是关于集合的两个定义：
+\begin{enumerate}
+\item 集合 $A$ 是集合 $B$ 的\textbf{子集}，记作 $A \subseteq B$，如果 $A$ 中的每个元素也都是 $B$ 中的元素。
+\item 给定集合 $A$ 与 $B$，$A$ 与 $B$ 的\textbf{并集}，记作 $A \cup B$，是包含在 $A$ 中或在 $B$ 中或同时在两者中的每个元素的集合。
+\end{enumerate}
+让我们来构造一些例子。
+\begin{enumerate}
+\item 设 $B = \{1, 3, 5, 7, 9\}$。给出一个含有 $3$ 个元素、且是 $B$ 的子集的集合 $A$ 的例子。对于你给出的这个集合 $A$ 的例子，$A \cup B$ 是什么？
+\item 给出两个不同的集合 $A$ 与 $B$ 的例子，使得 $A \cup B = B$。对于你给出的例子，$A \subseteq B$ 吗？
+\item 找出集合 $A$ 与 $B$ 的例子（如果存在），使得 $A \cup B \ne B$。对于你给出的例子，$A \subseteq B$ 吗？
+\end{enumerate}
+
+\item 下列哪些命题总是为真？
+\begin{enumerate}
+\item 对任意集合 $A$ 与 $B$，$A \cup B \subseteq B$。（反馈：如果 $A = \{1,2,3\}$ 而 $B = \{1, 3, 5\}$ 呢？）
+\item 对任意集合 $A$ 与 $B$，$B \subseteq A \cup B$。
+\item 对任意集合 $A$ 与 $B$，如果 $A \subseteq B$，那么 $A \cup B \subseteq B$。
+\item 对任意集合 $A$ 与 $B$，如果 $A \cup B = B$，那么 $A \subseteq B$。
+\end{enumerate}
+
+\item 对任意函数 $f: \N \to \N$ 和任意集合 $A \subseteq \N$，我们可以把 $A$ 在 $f$ 下的\textbf{像}定义为当输入是 $A$ 的元素时 $f$ 的所有输出组成的集合。我们将其写作 $f(A) = \{f(x) \st x \in A\}$。
+
+对于下面的任务，让我们来探索由 $f(x) = x^2 - 3x + 8$ 定义的函数 $f: \N \to \N$。
+\begin{enumerate}
+\item 设 $A = \{1,2,3\}$，$B = \{2, 4, 6\}$。求 $f(A)$ 与 $f(B)$。然后求 $f(A) \cup f(B)$。
+\item 现在求 $A \cup B$ 与 $f(A \cup B)$。
+\item 给出两个不同的集合 $A$ 与 $B$ 的例子（如果存在），使得 $A \subseteq B$ 且 $f(A) \subseteq f(B)$。给出两个不同的集合 $A$ 与 $B$ 的例子（如果存在），使得 $A \subseteq B$ 但 $f(A) \not\subseteq f(B)$。
+\end{enumerate}
+\end{enumerate}
+\end{previewactivity}
+
+\subsection{关于集合的证明}
+
+回顾一下，集合是元素的无序汇集。我们可以通过列出这些元素来描述一个集合，也可以通过指定集合中所有元素都满足的一个性质来描述。例如，
+\begin{align*}
+A &= \{1,2,3,4,5\},\\
+\text{或}\qquad B &= \{x \in \N \st x < 10\}.
+\end{align*}
+这里的第二个集合是小于 $10$ 的自然数（$0, 1, 2, \ldots$）组成的集合。注意，$A$ 中的每个元素也都是 $B$ 中的元素。下面这个定义刻画了这一想法。
+
+\begin{definition}\label{def:subset}
+集合 $A$ 是集合 $B$ 的\textbf{子集}，记作 $A \subseteq B$，如果 $A$ 的每个元素也都是 $B$ 的元素。
+
+集合 $B$ 有时称为 $A$ 的\textbf{超集}。
+
+我们说 $A$ 是 $B$ 的\textbf{真子集}，记作 $A \subset B$，如果 $A \subseteq B$ 且 $A \neq B$。换句话说，如果 $A$ 中的每个元素都是 $B$ 中的元素，并且 $B$ 中至少有一个元素\emph{不在} $A$ 中。
+\end{definition}
+
+\begin{example}
+设 $A = \{x \in \N \st x < 5\}$，$B = \{x \in \N \st x^2 < 10\}$。$B \subseteq A$ 吗？$B$ 是 $A$ 的\emph{真}子集吗？
+
+\textbf{解：}我们问的是：是否每个小于 $5$ 的自然数也都是一个平方小于 $10$ 的自然数。好吧，我们可以直接写出这些集合的元素：$A = \{0,1,2,3,4\}$，$B = \{0,1,2,3\}$（因为 $3^2 = 9$，$4^2 = 16$）。所以 $B \subseteq A$。但 $B \neq A$，所以实际上 $B \subset A$。
+\end{example}
+
+上面例子中的集合很小，把集合的元素写下来很容易。然而，即使这样做不实际、甚至不可能（也许集合是无限的），我们也可以证明集合之间的子集关系。让我们仔细看看，我们本来可以如何对上面的例子进行推理。
+
+我们断言，$B$ 的每个元素也都是 $A$ 的元素。换一种说法：对所有数 $n$，\emph{如果} $n$ 是 $B$ 的元素，\emph{那么} $n$ 也是 $A$ 的元素。认识到这是一个条件命题，我们就可以着手给出这一事实的直接证明、逆否证明或反证法。这里直接证明完全可以接受。让我们试一试：
+
+\begin{proof}
+设 $n$ 是集合 $B$ 的一个元素。那么由 $B$ 的定义，$n^2 < 10$。由于 $4^2 = 16$，我们必有 $n < 4$。由 $A$ 的定义以及 $4 < 5$ 这一事实，我们看到 $n \in A$。
+\end{proof}
+
+说清楚一点，这个证明比我们通常对这个例子所做的要\emph{多得多}，但它的形式应当很有启发性。证明一个集合是另一个集合的子集，实际上与证明一个蕴涵是同一回事！
+
+为了举例说明我们如何在一个更一般的情境中应用``子集''的定义，让我们来证明一个关于子集的基本事实。
+
+\begin{proposition}\label{prop:subset-transitive}
+对任意集合 $A$、$B$ 与 $C$，如果 $A \subseteq B$ 且 $B \subseteq C$，那么 $A \subseteq C$。
+
+\begin{proof}
+我们将给出一个直接证明。设 $A$、$B$ 与 $C$ 是集合，并假设 $A \subseteq B$ 且 $B \subseteq C$。我们将证明 $A \subseteq C$。
+
+设 $x$ 是 $A$ 的一个元素。由于 $A \subseteq B$，我们知道 $x \in B$。由于 $B \subseteq C$，我们知道 $x \in C$。因此，$A \subseteq C$。
+\end{proof}
+\end{proposition}
+
+现在让我们证明一个关于数的事实：$9100$ 的每个倍数也都是 $13$ 的倍数。我们可以把 $9100$ 分解因数，但这里有一个更容易的方法。$9100$ 的倍数集是 $91$ 的倍数集的子集。而 $91$ 的倍数集是 $13$ 的倍数集的子集。现在应用上面的命题即可。
+
+命题~\ref{prop:subset-transitive} 的证明就是有时所说的\textbf{元素追逐}（element chasing）证明。由子集的定义，$A \subseteq B$ 意味着 $A$ 的每个元素都是 $B$ 的元素，或者等价地，对所有 $x$，如果 $x$ 是 $A$ 的元素，那么 $x$ 是 $B$ 的元素。证明这一点的一种方法，就是把元素 $x$ 从 $A$ ``追逐''到 $B$。
+
+\begin{example}
+证明：如果 $A \subseteq B$，那么 $A \cup B \subseteq B$。回顾一下，$A \cup B$ 是集合 $A$ 与 $B$ 的\textbf{并集}，它包含在 $A$ 中或在 $B$ 中或同时在两者中的所有元素。
+
+\textbf{解：}我们将写一个直接证明。所以我们将假设 $A \subseteq B$，并证明 $A \cup B \subseteq B$。我们想要的结论是一个关于子集的命题，所以让我们对它做一个元素追逐证明。
+\begin{proof}
+设 $A$ 与 $B$ 是集合，并假设 $A \subseteq B$。现在设 $x$ 是 $A \cup B$ 中的一个元素。这意味着 $x$ 是 $A$ 的元素，或 $x$ 是 $B$ 的元素，或两者都是。\footnote{由并集的定义。}
+
+考虑各种情形。如果 $x$ 是 $A$ 的元素，那么由于 $A \subseteq B$，我们知道 $x$ 是 $B$ 的元素。另一方面，如果 $x$ 不是 $A$ 的元素，那么 $x$ 必定是 $B$ 的元素（因为 $x$ 在 $A \cup B$ 中）。无论哪种情形，$x$ 都是 $B$ 的元素。因此，$A \cup B \subseteq B$。
+\end{proof}
+
+我们实际上可以证明一个更强的命题：$A \subseteq B$ 当且仅当 $A \cup B = B$。习题中会要求你做这件事。
+\end{example}
+
+\subsection{关于函数的证明}
+
+函数 $f:A \to B$ 是一条规则，它把集合 $A$（定义域）的每个元素指派给集合 $B$（陪域）的恰好一个元素。它可以是任意规则：不必有一个公式或理由；我们只需要把 $A$ 中的元素与 $B$ 中的元素配对起来。例如，我们可以设 $A$ 是选修某门离散数学课程的学生组成的集合，设 $B$ 是一年中各个月份组成的集合。现在把函数 $f:A \to B$ 定义为这样一条规则：它把每位学生指派给他（她）生日所在的月份。由于每位学生都被指派了一个月份，且不超过一个月，所以这是一个函数。
+
+下面是一个特定类型的函数的定义。
+
+\begin{definition}\label{def:func-inj}
+函数 $f:A \to B$ 是\textbf{单射的}（或\textbf{一对一的}），如果 $B$ 中的每个元素至多是 $A$ 中一个元素的像。换句话说，$B$ 中没有元素是来自 $A$ 的一个以上\emph{输入}的\emph{输出}。
+\end{definition}
+
+在下面的例子中，我们用\emph{双行记号}来描述一个函数。上一行包含输入，下一行列出相应的输出。所以 $f:\{1,2,3,4\} \to \{a,b,c,d\}$ 可以定义为
+\begin{align*}
+f &= \twoline{1 & 2 & 3 & 4}{a & b & c & d},
+\end{align*}
+这意味着 $f(1) = a$、$f(2) = b$、$f(3) = c$，且 $f(4) = d$。
+
+\begin{example}
+设 $A = \{1,2,3\}$，$B = \{2, 4, 6, 8\}$。考虑由下式定义的函数 $f:A \to B$ 与 $g:A \to B$：
+\begin{align*}
+f &= \twoline{1 & 2 & 3}{2 & 8 & 6}, \qquad g = \twoline{1 & 2 & 3}{4 & 6 & 4}.
+\end{align*}
+这些函数中哪一个是单射的？
+
+\textbf{解：}函数 $f$ 是单射的：$B$ 的每个元素至多是 $A$ 的一个元素的像。函数 $g$ 不是单射的：$B$ 中的元素 $4$ 既是 $A$ 中 $1$ 的像，也是 $3$ 的像。
+\end{example}
+
+再考虑那个从学生到生日月份的函数。它有可能是单射的吗？换一种说法，是否必定有两名学生在同一月份出生（这将表明该函数\emph{不是}单射的）？答案似乎取决于班上有多少名学生。
+
+但让我们暂停一下，思考我们在这里得到的关于函数的更一般的事实。让我们证明下面这个事实。回顾一下，$|A|$ 表示集合 $A$ 的\textbf{基数}（大小）：$A$ 中元素的个数。
+
+\begin{proposition}\label{prop:non-injective}
+假设 $f:A \to B$ 是一个函数，其中 $A$ 与 $B$ 都是有限集。如果 $|A| > |B|$，那么 $f$ \emph{不是}单射的。
+
+\begin{proof}
+我们将证明其逆否命题：如果 $f$ 是单射的，那么 $|A| \le |B|$。设 $|B| = n$。由于 $f$ 是单射的，$B$ 的每个元素至多必须是一个 $A$ 中元素的输出。因此，$A$ 中至多有 $n$ 个元素被 $f$ 映射到 $B$。但函数的定义要求定义域的每个元素都被映射到陪域的恰好一个元素，所以 $A$ 中至多必有 $n$ 个元素。
+\end{proof}
+\end{proposition}
+
+这个证明让你想起我们那些类似鸽巢原理的证明了吗？它应该让你想起，因为这正是鸽巢原理的（一种）严谨表述。我们本来可以证明关于学生同月出生的那个事实，但现在我们只需应用上面的命题就完成了。当你应用一个定理或命题来直接证明另一个结果时，我们称后一个结果为一个\textbf{推论}。
+
+\begin{corollary}
+假设一个班有 $25$ 名学生。那么至少有两名学生在同一月份出生。
+
+\begin{proof}
+考虑把每位学生映射到其生日月份的函数。由于定义域有 $25$ 个元素，而陪域有 $12$ 个元素，由命题~\ref{prop:non-injective}，该函数不是单射的。因此，至少有两名学生在同一月份出生。
+\end{proof}
+\end{corollary}
+
+函数的输入总是来自一个\emph{集合}（称为\textbf{定义域}），输出也位于一个集合中（称为\textbf{陪域}）。这自然引出要考虑的关于集合与函数之间相互作用的事实。
+
+\begin{definition}\label{def:function-image}
+给定函数 $f:X \to Y$ 和集合 $A \subseteq X$，我们把 $A$ 在 $f$ 下的\textbf{像}定义为集合 $f(A) = \{f(a) \in Y \st a \in A\}$。也就是说，$f(A)$ 是当输入在 $A$ 中时函数的所有输出组成的集合。
+\end{definition}
+
+\begin{example}
+设 $f: \N \to \N$ 由 $f(n) = 2n$ 定义。设 $A = \{1,2,3\}$。求 $f(A)$。
+
+\textbf{解：}用 $f$ 计算 $A$ 的每个元素的值。
+\begin{align*}
+f(1) = 2;\qquad f(2) = 4; \qquad f(3) = 6.
+\end{align*}
+我们想要这些输出组成的集合。所以 $f(A) = \{2, 4, 6\}$。
+\end{example}
+
+现在让我们来证明一些东西。
+
+\begin{proposition}\label{prop:subset-image}
+设 $f:X \to Y$ 是一个函数，设 $A$ 与 $B$ 是 $X$ 的子集。如果 $A \subseteq B$，那么 $f(A) \subseteq f(B)$。
+
+\begin{proof}
+设 $f$、$A$ 与 $B$ 如命题中所述。假设 $A \subseteq B$。现在考虑一个元素 $y \in f(A)$。由定义，这意味着存在某个 $a \in A$ 使得 $f(a) = y$。由于 $a \in A$ 且 $A \subseteq B$，我们有 $a \in B$。然后由定义，
+\begin{align*}
+y &= f(a) \in f(B).
+\end{align*}
+由于 $y$ 是 $f(A)$ 的任意一个元素，我们已经证明了 $f(A) \subseteq f(B)$。
+\end{proof}
+\end{proposition}
+
+注意，上面的证明又是一个元素追逐证明。只要你记得 $f(A)$ 与 $f(B)$ 只不过是集合的名字，这就说得通了。要证明一个集合是另一个集合的子集，我们就把元素从子集追逐到超集。
+
+\subsection{关于关系的证明}
+
+集合 $A$ 上的一个\textbf{关系}是 $A$ 中元素的有序对组成的集合。我们可以把关系看作描述 $A$ 中元素之间某种联系的方式。例如，我们可以在聚会上的人组成的集合上有一个关系，描述谁和谁是朋友。我们可以在自然数集上有一个关系，描述哪些数对由关系 $x < y$ 联系起来。
+
+关系渗透在全部数学之中，常常我们甚至没有意识到它们。每当我们对一个集合的两个元素作出一个命题时，我们就隐含地定义了一个关系。当这对元素在该关系中时，该命题为真。例如，命题``$3$ 小于 $5$''为真，是因为数对 $(3,5)$ 在关系 $<$ 中。事实上，利用我们在第~\ref{sec:logic-statements}~节关于量词的小节中发展起来的语言，我们可以说，一个关系只不过是一个谓词，其中变量来自同一个集合。
+
+关系常常有特殊的符号，如``$=$''或``$\le$''或``$\perp$''。当我们谈论一个一般的关系时，我们要么使用 $\sim$ 并写 $x \sim y$，要么使用像 $R$ 这样的大写字母，并写 $R(x,y)$ 或 $xRy$，甚至写 $(x,y) \in R$（这些都表示同一件事）。
+
+当我们研究关系时，我们试图识别关系可能具有的性质。下面是一个非常常见的性质的例子。
+
+\begin{definition}\label{def:transitive}
+集合 $A$ 上的关系 $R$ 是\textbf{传递的}，如果对所有 $x,y,z \in A$，若 $xRy$ 且 $yRz$，则 $xRz$。
+\end{definition}
+
+\begin{example}
+考虑你离散数学课程中学生组成的集合上的关系 $\sim$，它对两名学生成立，如果他们还有另一门共同的课程。这个关系是传递的吗？
+
+\textbf{解：}不，不一定（尽管对某些学生集合它可能是传递的）。例如，假设艾丽斯与布鲁斯有另一门共同的课程，比如说``编程导论''。卡洛斯不在``编程导论''中，但他和布鲁斯都在``有机化学''中。于是艾丽斯 $\sim$ 布鲁斯，且布鲁斯 $\sim$ 卡洛斯，但艾丽斯 $\sim$ 卡洛斯未必成立（因为艾丽斯不必与卡洛斯同在``有机化学''中）。
+\end{example}
+
+证明一个关系\emph{不是}传递的，只需要找到一个反例，也就是找到三个元素 $a$、$b$ 与 $c$，使得 $a \sim b$、$b \sim c$，但 $a \not\sim c$（记住，一个蕴涵为假的唯一方式是假设为真而结论为假）。
+
+也许稍微更有趣一点的是证明一个关系是传递的。
+
+\begin{example}
+考虑你的离散数学课上所有学生组成的集合，并定义关系 $\sim$，它对学生 $a$ 与 $b$ 成立（即 $a \sim b$ 为真），如果 $a$ 比 $b$ 高。证明这个关系是传递的。
+
+\textbf{解：}传递性的定义是一个蕴涵，所以我们可以尝试直接证明。
+\begin{proof}
+设 $a$、$b$ 与 $c$ 是你的离散数学课程中的任意学生。假设 $a \sim b$ 且 $b \sim c$。这意味着 $a$ 比 $b$ 高，且 $b$ 比 $c$ 高。但这样一来，$a$ 比 $c$ 高出的程度，必定比他们比 $b$ 高出的程度还要多，所以我们也有 $a \sim c$ 为真。因此，$\sim$ 在这个集合上是传递的。
+\end{proof}
+\end{example}
+
+\subsection{关于图的证明}
+
+我们将用整个第 $2$ 章来研究关于图的证明，因为这是数学中一个如此丰富的领域。作为预习，下面是图上的证明可以如何进行的一个例子。
+
+一个\textbf{图}是一个\textbf{顶点}集 $V$ 和一个\textbf{边}集 $E$。边是顶点的二元子集，我们可以把它们看作表示顶点之间的关系。注意，这是一个用集合给出的图的抽象定义，但我们常常把图画成用圆点表示顶点、用线条表示边来连接它们，因为这能给我们一幅关于正在发生什么的清晰图景。
+
+由于图表示元素（顶点）之间的一种关系，我们可以用图来表示许多现实世界的问题。例如，一个图的顶点可以表示聚会上的人。每条边可以表示两个人之间的一次握手。所以，如果我们想知道聚会上的 $15$ 个人是否可能每人都恰好与那里的 $3$ 个人握手，我们实际上是在问：是否存在一个有 $15$ 个顶点的图，其中每个顶点都属于 $3$ 条边。（``属于''？？是的，因为边是顶点的二元子集，所以如果一条边``触及''一个顶点或从一个顶点``伸出''，那就意味着该顶点属于那个特定的二元子集。）
+
+下面是一个与这一想法有关的定义。
+
+\begin{definition}\label{def:degree}
+设 $v$ 是图 $G$ 中的一个顶点。$v$ 的\textbf{度}，记作 $d(v)$，是包含 $v$ 的边的条数，也就是说，与 $v$ \textbf{关联}的边的条数。
+\end{definition}
+
+\begin{example}
+考虑图 $G$，其顶点为 $V = \{1,2,3,4\}$，边为 $E = \{\{1,2\}, \{1,3\}, \{1,4\}, \{2,3\}\}$。$G$ 中每个顶点的度是多少？
+
+\textbf{解：}把这个图画出来可能会有帮助：
+\begin{center}
+% 图：四个顶点 1（左上）、2（右上）、3（右下）、4（左下）；
+% 边为 1--2、2--3、4--1 与对角线 1--3。
+\begin{tikzpicture}[scale=1.6]
+\draw (0,1) node[left] {$1$} -- (1,1) node[right] {$2$} -- (1,0) node[right] {$3$};
+\draw (0,0) node[left] {$4$} -- (0,1) -- (1,0);
+\foreach \p in {(0,1),(1,1),(1,0),(0,0)} \fill \p circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+我们有 $d(1) = 3$、$d(2) = 2$、$d(3) = 2$，且 $d(4) = 1$。你可以通过数与每个顶点关联的边有多少条，或者数每个顶点属于多少条边（子集），来看出这一点。
+\end{example}
+
+那么，$15$ 个人每人恰好与他们群体中的三个人握手，这可能吗？嗯，是否存在一个有 $15$ 个顶点、每个顶点的度都是 $3$ 的图？答案是否定的！
+
+看出这一点的一种方法是问：这样一个图会有多少条边？每个顶点都与三条边关联，所以数关联次数，我们得到 $15\cdot 3 = 45$。但每条边都与两个顶点关联，所以我们把每条边数了两次。所以这样一个图的边数将是 $45/2 = 22.5$。但一个图的边数必须是整数，所以不存在这样的图。
+
+这提示我们可以更一般地说些什么。下面的命题是握手引理（Handshake Lemma）的一个简单推论，我们将在第~\ref{sec:gt-intro}~节证明握手引理。这里我们给出这一特定表述的完整证明。
+
+\begin{proposition}\label{prop:handshake-parity}
+在任何图中，度为奇数的顶点的个数必定是偶数。
+
+\begin{proof}
+我们将用反证法证明这一点。假设存在一个图，其中度为奇数的顶点的个数是奇数。考虑所有顶点的度之和。奇数度顶点的度之和将是奇数（因为奇数个奇数之和是奇数）。偶数度顶点的度之和将是偶数（偶数之和必定是偶数）。一个奇数与一个偶数之和是奇数。因此，所有顶点的度之和将是奇数。
+
+然而，一个图的边数是度之和的一半（由握手引理，或者仅仅是因为每条边对两个顶点的度计数各贡献一）。由于边数是整数，我们看到度之和必定是偶数。这与我们在上一段中得到的结果相矛盾。
+
+因此，在任何图中，度为奇数的顶点的个数必定是偶数。
+\end{proof}
+\end{proposition}
+
+\subsection{阅读问题}
+\begin{enumerate}
+\item 下列哪一项是函数 $f:A \to B$ 为单射的定义？
+\begin{enumerate}
+\item $B$ 的每个元素至多是 $A$ 的一个元素的像。
+\item 定义域 $A$ 是比陪域 $B$ 更大的集合。（反馈：不，事实上，如果 $f$ 是单射的，这永远不可能发生。）
+\item $A$ 的每个元素至多被送到 $B$ 的一个元素。（反馈：这只是函数定义的一部分。）
+\item 陪域 $B$ 不小于定义域 $A$。（反馈：如果 $f$ 是单射的，这必定为真，但它不是单射定义的一部分。）
+\end{enumerate}
+
+\item 你最有可能在什么时候把元素追逐用作证明的一部分？
+\begin{enumerate}
+\item 当证明一个集合是另一个集合的子集时。
+\item 当证明一个函数是单射的时。
+\item 当证明一个关系是传递的时。
+\item 当证明一个图有奇数条边时。
+\end{enumerate}
+
+\item 读完本节后，你有什么问题？写出至少一个你对本节内容感到好奇的问题。
+\end{enumerate}
+
+\subsection{练习题}
+\begin{enumerate}
+\item 给定集合 $A$ 与 $B$，$A$ 与 $B$ 的\textbf{交集}，记作 $A \cap B$，是同时在 $A$ 与 $B$ 中的所有元素组成的集合。
+
+假设你想证明：如果 $A \cap B = B$，那么 $B \subseteq A$。
+
+如果你使用直接证明，下列哪一项会是这个证明的一个好的开头？
+\begin{enumerate}
+\item 设 $a$ 是 $A \cap B$ 的一个元素。
+\item 设 $b$ 是 $B$ 的一个元素。
+\item 设 $a$ 是 $A$ 的一个元素。
+\item 假设 $B$ 中有一个元素 $b$ 不在 $A$ 中。（反馈：这会是反证法或逆否证明的一个好的开头，而不是直接证明。）
+\end{enumerate}
+
+\item 假设你想证明：对所有集合 $A$ 与 $B$，都有 $A \cap B \subseteq A$。下列哪一项会是反证法的一个好的开头？
+\begin{enumerate}
+\item 假设 $A$ 中有一个元素 $a$ 不在 $A \cap B$ 中。
+\item 假设 $A \cap B$ 中有一个元素 $a$ 不在 $A$ 中。
+\item 设 $a$ 是 $A$ 的一个元素。
+\item 设 $a$ 是 $A \cap B$ 的一个元素。（反馈：这会是直接证明的一个好的开头，而不是反证法。）
+\end{enumerate}
+
+\item 把下面的一些命题排列起来，构成下列命题的一个正确证明：``对任意集合 $A$ 与 $B$，如果 $B \subseteq A \cap B$，那么 $B \subseteq A$。''
+\begin{enumerate}
+\item 假设 $B \subseteq A \cap B$，并设 $b$ 是 $B$ 的一个元素。
+\item 那么 $b$ 是 $A \cap B$ 的一个元素，因为 $B \subseteq A \cap B$。
+\item 由于 $A \cap B$ 包含同时在 $A$ 与 $B$ 中的所有元素，$b$ 是 $A$ 的一个元素。
+\item 因此 $B \subseteq A$。
+\item 因此 $B \subseteq A \cap B$。
+\item 那么 $b$ 是 $B$ 的一个元素，因为 $B \subseteq A \cap B$。
+\item 设 $b$ 是 $A \cap B$ 的一个元素。
+\item 假设 $B \subseteq A$。
+\item 假设 $A \subseteq B$。
+\end{enumerate}
+
+\item 证明：对任意集合 $A$ 与 $B$，$(A \cap B) \cup A = A$。
+
+把下面的命题排列起来，构成一个正确的证明。
+\begin{enumerate}
+\item 首先我们将证明 $(A \cap B) \cup A \subseteq A$。
+\item 设 $x$ 是 $(A \cap B) \cup A$ 的一个元素。
+\item 那么 $x$ 是 $A \cap B$ 的一个元素，或 $x$ 是 $A$ 的一个元素。
+\item 所以特别地，$x$ 是 $A$ 的一个元素。
+\item 因此 $(A \cap B) \cup A \subseteq A$。
+\item 其次，我们将证明 $A \subseteq (A \cap B) \cup A$。
+\item 设 $x$ 是 $A$ 的一个元素。
+\item 那么 $x$ 是 $(A \cap B) \cup A$ 的一个元素，因为 $x$ 在 $A$ 中或在另一个集合中。
+\item 因此 $A \subseteq (A \cap B) \cup A$。
+\item 由于 $(A \cap B) \cup A \subseteq A$ 且 $A \subseteq (A \cap B) \cup A$，我们有 $(A \cap B) \cup A = A$。
+\end{enumerate}
+
+\item 设 $f:X \to Y$ 是一个函数，设 $B \subseteq Y$ 是陪域的一个子集。把 $B$ 在 $f$ 下的\textbf{逆像}定义为集合 $f\inv(B) = \{x \in X \st f(x) \in B\}$。也就是说，它是定义域中所有被映射到 $B$ 中元素的元素组成的集合。
+
+证明：如果 $B_1 \subseteq B_2$ 是陪域的子集，那么 $f\inv(B_1) \subseteq f\inv(B_2)$。
+
+把下面的一些命题排列起来，构成一个正确的证明。
+\begin{enumerate}
+\item 假设 $B_1 \subseteq B_2$。
+\item 设 $a$ 是 $f\inv(B_1)$ 的一个元素。
+\item 这意味着 $f(a)$ 是 $B_1$ 的一个元素。
+\item 由于 $B_1 \subseteq B_2$，$f(a)$ 是 $B_2$ 的一个元素。
+\item 这进而意味着 $a$ 是 $f\inv(B_2)$ 的一个元素。
+\item 因此 $f\inv(B_1) \subseteq f\inv(B_2)$。
+\item 设 $b$ 是 $B_1$ 的一个元素。
+\item 因此 $b$ 是 $B_2$ 的一个元素。
+\item 于是 $B_1 \subseteq B_2$。
+\end{enumerate}
+\end{enumerate}
+
+\subsection{附加习题}
+\begin{enumerate}
+\item 证明：对任意两个集合 $A$ 与 $B$，$A \subseteq B$ 当且仅当 $A \cup B = B$。
+
+\textbf{提示：}要证明 $A \subseteq B$ 当且仅当 $A \cup B = B$，你需要证明两个蕴涵：
+\begin{enumerate}
+\item 如果 $A \subseteq B$，那么 $A \cup B = B$。
+\item 如果 $A \cup B = B$，那么 $A \subseteq B$。
+\end{enumerate}
+要证明两个集合相等，我们通常证明每一个都是另一个的子集。
+
+\item 集合 $A$ 与 $B$ 的\textbf{交集}，记作 $A \cap B$，是同时在 $A$ 与 $B$ 中的所有元素组成的集合。
+
+证明：对任意两个集合 $A$ 与 $B$，$A \subseteq B$ 当且仅当 $A \cap B = A$。
+
+\item 证明：对任意集合 $A$、$B$ 与 $C$，如果 $A \cup B \subseteq C$，那么 $A \subseteq C$ 且 $B \subseteq C$。
+
+\item 证明：对任意集合 $A$、$B$ 与 $C$，如果 $A \subseteq C$ 且 $B \subseteq C$，那么 $A \cup B \subseteq C$。
+
+\item 集合 $A$ 与 $B$ 的\textbf{差集}，记作 $A \setminus B$，是在 $A$ 中但不在 $B$ 中的所有元素组成的集合。
+
+\textbf{空集}，记作 $\emptyset$，是不包含任何元素的集合。
+
+证明：如果 $A \setminus B = A$，那么 $A \cap B = \emptyset$。
+
+\item 证明：如果 $A \setminus B = B \setminus A$，那么 $A = B$。
+
+\item 设 $f:X \to Y$ 是一个函数，设 $A$ 与 $B$ 是 $X$ 的子集。
+\begin{enumerate}
+\item 证明 $f(A \cap B) \subseteq f(A) \cap f(B)$。
+\item 找出一个函数以及两个集合 $A$ 与 $B$ 的例子，使得 $f(A \cap B) \neq f(A) \cap f(B)$。
+\end{enumerate}
+
+\item 设 $f:X \to Y$ 是一个函数，设 $A$ 与 $B$ 是 $X$ 的子集。
+\begin{enumerate}
+\item 证明 $f(A \cup B) \subseteq f(A) \cup f(B)$。
+\item 证明 $f(A) \cup f(B) \subseteq f(A \cup B)$。
+\item 从上面的两个证明中，你能得出什么结论？
+\end{enumerate}
+
+\item 给定函数 $f:X \to Y$ 和集合 $B \subseteq Y$，我们把 $B$ 在 $f$ 下的\textbf{逆像}定义为集合 $f\inv(B) = \{x \in X \st f(x) \in B\}$。也就是说，它是定义域中所有被映射到 $B$ 中元素的元素组成的集合。
+\begin{enumerate}
+\item 对于由 $f(n) = n^2$ 定义的 $f:\N \to \N$，下列每个集合是什么？
+\begin{enumerate}
+\item $f\inv(\{1, 4, 9\})$
+\item $f\inv(\{2, 3, 5, 7\})$
+\item $f\inv(\{1,2,\ldots,10\})$
+\end{enumerate}
+\item 证明：对任意集合 $C \subseteq X$，$C \subseteq f\inv(f(C))$。
+\item 给出一个函数 $f$ 和一个集合 $C$ 的例子，使得 $C \neq f\inv(f(C))$。
+\item 证明：对任意集合 $D \subseteq Y$，$f(f\inv(D)) \subseteq D$。
+\item 给出一个函数 $f$ 和一个集合 $D$ 的例子，使得 $f(f\inv(D)) \neq D$。
+\end{enumerate}
+
+\item 设 $f:X \to Y$ 是一个函数，设 $A$ 与 $B$ 是 $Y$ 的子集。证明 $f\inv(A \cap B) = f\inv(A) \cap f\inv(B)$。
+
+\item 设 $f:X \to Y$ 是一个函数，设 $A$ 与 $B$ 是 $Y$ 的子集。证明 $f\inv(A \cup B) = f\inv(A) \cup f\inv(B)$。
+
+\item 对于下面的每个关系，判定它是否是传递的。如果是，证明它。如果不是，给出一个反例。
+\begin{enumerate}
+\item $\Z$ 上的关系``$|$''（整除），由 $a | b$ 定义，如果 $b$ 是 $a$ 的倍数。
+\item $\R$ 上的关系``$\leq$''（小于或等于）。
+\item 平面中直线组成的集合上的关系``$\perp$''（垂直于）。
+\item 平面中三角形组成的集合上的关系``$\sim$''（相似于）（两个三角形相似，如果它们有相同的角，但不一定大小相同）。
+\end{enumerate}
+\end{enumerate}
+
+\section{本章小结}\label{sec:logic-conc}
+
+我们已经把逻辑既看作数学的一个独立分支，也看作帮助我们更好地理解和写出证明的一种手段。我们注意到，数学命题有特定的逻辑形式，而分析这种形式有助于理解该命题。
+
+在最基本的层面上，一个命题可以用\emph{逻辑联结词}把更简单的命题组合起来。我们常常使用变量，并对这些变量进行\emph{量化}。如何根据这些联结词与量词判定一个命题的真假，正是逻辑的全部内容。由此，我们可以判定两个命题是否逻辑等价，或者一个或多个命题是否（在逻辑上）蕴涵另一个命题。
+
+当我们写证明时（在数学的任何领域），我们的目标是解释为什么一个数学命题为真。因此，我们的论证蕴涵该命题的真性，这一点至关重要。为了确信这一点，我们首先必须知道该命题为真意味着什么，还要确保构成证明的那些命题正确地蕴涵结论。要检查一个证明是否正确，需要对逻辑有扎实的理解。
+
+然而，理解逻辑还有另一个有帮助的理由。理解一个命题的逻辑结构，常常能为如何写出该命题的证明提供线索。
+
+这并不是说写证明总是直截了当的。再考虑一下\emph{哥德巴赫猜想}：
+\begin{quote}
+每个大于 $2$ 的偶数都可以写成两个素数之和。
+\end{quote}
+我们不打算在这里尝试证明这个命题，但根据该命题的逻辑形式，我们至少可以说说一个证明可能是什么样子。也许我们应该把这个命题写得突出量词与联结词：
+\begin{quote}
+对所有整数 $n$，如果 $n$ 是偶数且大于 $2$，那么存在整数 $p$ 与 $q$，使得 $p$ 与 $q$ 是素数，且 $n = p+q$。
+\end{quote}
+一个直接证明会是什么样子？由于该命题以一个全称量词开头，我们会以``设 $n$ 是一个任意整数''开头。该命题的其余部分是一个蕴涵。在直接证明中，我们假设``如果''部分，所以下一行会是``假设 $n$ 大于 $2$ 且是偶数''。我不知道接下来是什么，但最终，我们需要找到两个素数 $p$ 与 $q$（它们依赖于 $n$），并解释我们如何知道 $n = p+q$。
+
+或者，也许我们尝试反证法。为此，我们首先假设我们想证明的命题的否定。它的否定是什么？根据我们所学的内容，我们应该能够看出，它是：
+\begin{quote}
+存在一个整数 $n$，使得 $n$ 是偶数且大于 $2$，但对所有整数 $p$ 与 $q$，要么 $p$ 或 $q$ 不是素数，要么 $n \ne p+q$。
+\end{quote}
+这个命题可能为真吗？一个反证法会先假设它为真，并最终得出一个矛盾，从而证明我们的真性假设是错误的。而如果你能找到这样一个矛盾，你就证明了数学中最著名的未解问题之一。祝你好运。
+
+\subsection{本章复习}
+\begin{enumerate}
+\item 完成命题 $\neg P \imp (Q \wedge R)$ 的真值表。
+
+\textbf{解答：}
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$P$ & $Q$ & $R$ & $\neg P \imp (Q \wedge R)$ \\ \hline
+T & T & T & T \\
+T & T & F & T \\
+T & F & T & T \\
+T & F & F & T \\
+F & T & T & T \\
+F & T & F & F \\
+F & F & T & F \\
+F & F & F & F
+\end{tabular}
+\end{center}
+
+\item 假设你知道命题``如果彼得不高，那么昆西胖且罗伯特瘦''是\emph{假}的。如果你知道昆西确实胖，关于彼得与罗伯特，你能得出什么结论（如果能的话）？请解释（你可以引用第 $1$ 题）。
+
+\textbf{解答：}彼得不高，且罗伯特不瘦。你必定位于上面真值表的第 $6$ 行。
+
+\item 命题 $P \imp (Q \vee R)$ 与 $(P \imp Q) \vee (P \imp R)$ 逻辑等价吗？解释你的答案。
+
+\textbf{解答：}是的。要看出这一点，为每个命题制作一张真值表并加以比较。
+
+\item 下列是一条有效的演绎规则吗？请解释。
+\begin{align*}
+& P \imp Q \\
+& P \imp R \\
+\therefore\quad & P \imp (Q \wedge R).
+\end{align*}
+
+\textbf{解答：}制作一张包含论证中全部三个命题的真值表：
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+$P$ & $Q$ & $R$ & $P \imp Q$ & $P \imp R$ & $P \imp (Q \wedge R)$ \\ \hline
+T & T & T & T & T & T \\
+T & T & F & T & F & F \\
+T & F & T & F & T & F \\
+T & F & F & F & F & F \\
+F & T & T & T & T & T \\
+F & T & F & T & T & T \\
+F & F & T & T & T & T \\
+F & F & F & T & T & T
+\end{tabular}
+\end{center}
+注意，在 $P \imp Q$ 与 $P \imp R$ 都为真的每一行中，$P \imp (Q \wedge R)$ 也为真。因此，每当论证的前提为真时，结论也为真。换句话说，这条演绎规则是有效的。
+
+\item 写出下面每个命题的否定、逆命题与逆否命题。
+\begin{enumerate}
+\item 如果停电，那么食物会变质。
+\item 如果门关着，那么灯是灭的。
+\item $\forall x (x < 1 \imp x^2 < 1)$。
+\item 对所有自然数 $n$，如果 $n$ 是素数，那么 $n$ 是孤独的（solitary）。
+\item 对所有函数 $f$，如果 $f$ 可微，那么 $f$ 连续。
+\item 对所有整数 $a$ 与 $b$，如果 $a\cdot b$ 是偶数，那么 $a$ 与 $b$ 都是偶数。
+\item 对每个整数 $x$ 和每个整数 $y$，存在一个整数 $n$，使得如果 $x > 0$，那么 $nx > y$。
+\item 对所有实数 $x$ 与 $y$，如果 $xy = 0$，那么 $x = 0$ 或 $y = 0$。
+\item 对 Math 228 中的每名学生，如果他们不理解蕴涵，那么他们将考试不及格。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item 否定：停电了，且食物没有变质。
+
+逆命题：如果食物变质了，那么停过电。
+
+逆否命题：如果食物没有变质，那么没有停过电。
+\item 否定：门关着，且灯亮着。
+
+逆命题：如果灯是灭的，那么门关着。
+
+逆否命题：如果灯亮着，那么门开着。
+\item 否定：$\exists x (x < 1 \wedge x^2 \ge 1)$。
+
+逆命题：$\forall x (x^2 < 1 \imp x < 1)$。
+
+逆否命题：$\forall x (x^2 \ge 1 \imp x \ge 1)$。
+\item 否定：存在一个自然数 $n$，它既是素数又不孤独。
+
+逆命题：对所有自然数 $n$，如果 $n$ 是孤独的，那么 $n$ 是素数。
+
+逆否命题：对所有自然数 $n$，如果 $n$ 不孤独，那么 $n$ 不是素数。
+\item 否定：存在一个函数，它可微但不连续。
+
+逆命题：对所有函数 $f$，如果 $f$ 连续，那么 $f$ 可微。
+
+逆否命题：对所有函数 $f$，如果 $f$ 不连续，那么 $f$ 不可微。
+\item 否定：存在整数 $a$ 与 $b$，使得 $a\cdot b$ 是偶数，但 $a$ 或 $b$ 是奇数。
+
+逆命题：对所有整数 $a$ 与 $b$，如果 $a$ 与 $b$ 都是偶数，那么 $ab$ 是偶数。
+
+逆否命题：对所有整数 $a$ 与 $b$，如果 $a$ 或 $b$ 是奇数，那么 $ab$ 是奇数。
+\item 否定：存在整数 $x$ 与 $y$，使得对每个整数 $n$，都有 $x > 0$ 且 $nx \le y$。
+
+逆命题：对每个整数 $x$ 和每个整数 $y$，存在一个整数 $n$，使得如果 $nx > y$，那么 $x > 0$。
+
+逆否命题：对每个整数 $x$ 和每个整数 $y$，存在一个整数 $n$，使得如果 $nx \le y$，那么 $x \le 0$。
+\item 否定：存在实数 $x$ 与 $y$，使得 $xy = 0$，但 $x \ne 0$ 且 $y \ne 0$。
+
+逆命题：对所有实数 $x$ 与 $y$，如果 $x = 0$ 或 $y = 0$，那么 $xy = 0$。
+
+逆否命题：对所有实数 $x$ 与 $y$，如果 $x \ne 0$ 且 $y \ne 0$，那么 $xy \ne 0$。
+\item 否定：Math 228 中至少有一名学生不理解蕴涵，但仍将通过考试。
+
+逆命题：对 Math 228 中的每名学生，如果他们考试不及格，那么他们没有理解蕴涵。
+
+逆否命题：对 Math 228 中的每名学生，如果他们通过了考试，那么他们理解了蕴涵。
+\end{enumerate}
+
+\item 考虑命题：``对所有整数 $n$，如果 $n$ 是偶数且 $n \le 7$，那么 $n$ 是负数，或 $n \in \{0,2,4,6\}$。''
+\begin{enumerate}
+\item 这个命题为真吗？解释为什么。
+\item 写出这个命题的否定。它为真吗？请解释。
+\item 陈述这个命题的逆否命题。它为真吗？请解释。
+\item 陈述这个命题的逆命题。它为真吗？请解释。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item 这个命题为真。如果 $n$ 是一个小于或等于 $7$ 的偶整数，那么它不为负数的唯一可能，就是 $n$ 等于 $0$、$2$、$4$ 或 $6$。
+\item 存在一个整数 $n$，使得 $n$ 是偶数且 $n \le 7$，但 $n$ 不是负数，且 $n \not\in \{0,2,4,6\}$。这是假的，因为原命题为真。
+\item 对所有整数 $n$，如果 $n$ 不是负数且 $n \not\in \{0,2,4,6\}$，那么 $n$ 是奇数或 $n > 7$。这是真的，因为逆否命题与原命题等价（而原命题为真）。
+\item 对所有整数 $n$，如果 $n$ 是负数或 $n \in \{0,2,4,6\}$，那么 $n$ 是偶数且 $n \le 7$。这是假的。$n = -3$ 是一个反例。
+\end{enumerate}
+
+\item 考虑命题：$\forall x (\forall y (x + y = y) \imp \forall z (x\cdot z = 0))$。
+\begin{enumerate}
+\item 用文字解释这个命题在说什么。这个命题为真吗？务必说明你把论域取作什么。
+\item 写出这个命题的逆命题，既用文字也用符号。逆命题为真吗？
+\item 写出这个命题的逆否命题，既用文字也用符号。逆否命题为真吗？
+\item 写出这个命题的否定，既用文字也用符号。否定为真吗？
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item 对任意数 $x$，如果把任意数加到 $x$ 上都得到那个数本身，那么把任意数乘以 $x$ 都将得到 $0$。这是真的（对整数或实数而言）。``如果''部分只在 $x = 0$ 时成立，而在那种情形下，任何数乘以 $x$ 都将是 $0$。
+\item 用文字表述的逆命题是：对任意数 $x$，如果一切数乘以 $x$ 都为零，那么一切数加上 $x$ 都得到它自身。或者用符号表示：$\forall x (\forall z (x \cdot z = 0) \imp \forall y (x + y = y))$。逆命题为真：唯一一个乘以任何其他数都得到 $0$ 的数是 $x = 0$。而如果 $x = 0$，那么 $x + y = y$。
+\item 用文字表述的逆否命题是：对任意数 $x$，如果存在某个数，乘以 $x$ 后不得到零，那么存在某个数，加上 $x$ 后不得到那个数。用符号表示：$\forall x (\exists z (x\cdot z \ne 0) \imp \exists y (x + y \ne y))$。我们知道逆否命题必定为真，因为原蕴涵为真。
+\item 否定：存在一个数 $x$，使得把任意数加到 $x$ 上都再次得到那个数，但存在一个数，你可以用 $x$ 乘以它而不得到 $0$。用符号表示：$\exists x (\forall y (x + y = y) \wedge \exists z (x \cdot z \ne 0))$。当然，由于原蕴涵为真，否定为假。
+\end{enumerate}
+
+\item 化简下列命题。
+\begin{enumerate}
+\item $\neg (\neg (P \wedge \neg Q) \imp \neg(\neg R \vee \neg(P \imp R)))$。
+\item $\neg \exists x \neg \forall y \neg \exists z (z = x + y \imp \exists w (x - y = w))$。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $(\neg P \vee Q) \wedge (\neg R \vee (P \wedge \neg R))$。
+\item $\forall x \forall y \forall z (z = x+y \wedge \forall w (x-y \ne w))$。
+\end{enumerate}
+
+\item 考虑命题：``对所有整数 $n$，如果 $n$ 是奇数，那么 $7n$ 是奇数。''
+\begin{enumerate}
+\item 证明这个命题。你使用的是哪种证明？
+\item 证明其逆命题。你使用的是哪种证明？
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item 直接证明。
+\begin{proof}
+设 $n$ 是一个整数。假设 $n$ 是奇数。所以对某个整数 $k$，$n = 2k+1$。那么
+\begin{align*}
+7n &= 7(2k+1) = 14k + 7 = 2(7k +3) + 1.
+\end{align*}
+由于 $7k + 3$ 是一个整数，我们看到 $7n$ 是奇数。
+\end{proof}
+\item 逆命题是：对所有整数 $n$，如果 $7n$ 是奇数，那么 $n$ 是奇数。我们将用逆否证明来证明这一点。
+\begin{proof}
+设 $n$ 是一个整数。假设 $n$ 不是奇数。那么对某个整数 $k$，$n = 2k$。所以 $7n = 14k = 2(7k)$，也就是说 $7n$ 是偶数。因此 $7n$ 不是奇数。
+\end{proof}
+\end{enumerate}
+
+\item 假设你打破了你的存钱罐，抓起一把 $22$ 枚硬币（一分、五分、一角和两角五分硬币）。
+\begin{enumerate}
+\item 证明你必定至少有 $6$ 枚同一面额的硬币。
+\item 假设你有奇数枚一分硬币。证明你必定有奇数枚至少一种其他类型的硬币。
+\item 你需要抓起多少枚硬币，才能确信你或者有 $4$ 枚完全相同的硬币，或者有 $4$ 枚完全不同的硬币？证明你的答案。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item 假设你每种面额只有 $5$ 枚硬币。这意味着你有 $5$ 枚一分、$5$ 枚五分、$5$ 枚一角和 $5$ 枚两角五分硬币。总共是 $20$ 枚硬币。但你有 $20$ 枚以上的硬币，所以你必定至少有一种类型的硬币超过 $5$ 枚。
+\item 假设你有 $22$ 枚硬币，其中包括 $2k$ 枚五分、$2j$ 枚一角和 $2l$ 枚两角五分硬币（所以这三种类型的硬币每种都是偶数枚）。那么你的一分硬币的枚数将是
+\begin{align*}
+22 - 2k - 2j - 2l &= 2(11-k-j-l).
+\end{align*}
+但这表明一分硬币的枚数也是偶数（它是 $2$ 乘以一个整数）。因此我们已经确立了命题``如果你有奇数枚一分硬币，那么你有奇数枚至少一种其他类型的硬币''的逆否命题。
+\item 你需要 $10$ 枚硬币。你可能有 $3$ 枚一分、$3$ 枚五分和 $3$ 枚一角硬币。第 $10$ 枚硬币要么是一枚两角五分硬币，从而给你 $4$ 枚完全不同的硬币，要么是第 $4$ 枚一分、五分或一角硬币。为了证明这一点，假设你没有 $4$ 枚完全相同或完全不同的硬币。特别地，这表明你只有 $3$ 种类型的硬币，而每种类型只能包含 $3$ 枚硬币，总共 $9$ 枚硬币，少于 $10$ 枚。
+\end{enumerate}
+
+\item 你遇到四个巨魔（troll）在打桥牌。他们宣称：
+\begin{quote}
+巨魔 $1$：这里所有巨魔都至少看到一个无赖（knave）。
+
+巨魔 $2$：我至少看到一个只看到无赖的巨魔。
+
+巨魔 $3$：有些巨魔怕山羊。
+
+巨魔 $4$：所有巨魔都怕山羊。
+\end{quote}
+有没有不怕山羊的巨魔？当然，记住所有巨魔要么是骑士（knight，总是说真话），要么是无赖（总是说谎）。
+\end{enumerate}

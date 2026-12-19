@@ -1,0 +1,1329 @@
+在前面各章中，我们已经看到许多离散结构的例子，以及它们的性质与用途。下面几节是对我们所探讨的每一种主要结构的自成一体的概述。它们既可以在学习本书其他内容之前研读，也可以在事后用作复习与参考。
+
+\section{集合}\label{sec:structures-sets}
+
+注意，本节包含许多关于集合我们能说什么的细节。如果你从未见过并集或 Venn 图，值得仔细阅读本节。
+
+我们研究中（实际上在整个数学中）将用到的最基本的对象是\emph{集合}。下面许多内容也许是复习，但熟练掌握集合论的语言非常重要。下面我们使用的大多数记号都是标准的，尽管有些可能与你以前见过的略有不同。
+
+对我们来说，一个\emph{集合}（set）就是一些对象的无序汇集。举两个例子：我们可以考虑所有在《神秘博士》（\emph{Doctor Who}）中扮演过博士（\emph{The Doctor}）的演员组成的集合，或者 $1$ 到 $10$（含端点）之间的自然数组成的集合。在第一种情形中，汤姆·贝克（Tom Baker）是该集合的一个元素（或成员），而伊德里斯·艾尔巴（Idris Elba）以及许多其他人则不是该集合的元素。另外，这两个例子是不同的集合。两个集合相等，当且仅当它们恰好包含相同的元素。例如，包含《独立宣言》中所有元音字母的集合，与单词``questionably''中的元音字母组成的集合恰好是同一个集合（即全部五个元音字母）；我们不关心顺序或重复，只关心元素是否在集合中。
+
+\subsection{记号}
+
+我们需要一些记号，使谈论集合更容易。考虑
+\[
+A = \{1, 2, 3\}
+\]
+这读作``$A$ 是包含元素 $1$、$2$ 和 $3$ 的集合''。我们用花括号``$\{,\}$''把集合的元素括起来。再看一些记号：
+\[
+a \in \{a, b, c\}
+\]
+符号``$\in$''读作``在……之中''或``是……的元素''。因此，上式的意思是 $a$ 是包含字母 $a$、$b$ 和 $c$ 的集合的一个元素。注意这是一个真命题。说 $d$ 不在那个集合中同样为真：
+\[
+d \notin \{a, b, c\}
+\]
+
+要当心：当我们想表达集合 $A$ 的元素之一是 $x$ 时，我们写``$x \in A$''。例如，考虑集合
+\[
+A = \{1, b, \{x, y, z\}, \emptyset\}
+\]
+这无疑是一个奇怪的集合。它包含四个元素：数 $1$、字母 $b$、集合 $\{x,y,z\}$，以及空集 $\emptyset = \{\}$，即不包含任何元素的集合。$x$ 在 $A$ 中吗？答案是否定的。$A$ 中的四个元素没有一个是字母 $x$，所以我们必须断定 $x \notin A$。类似地，考虑集合 $B = \{1,b\}$。尽管 $B$ 的元素是 $A$ 的元素，我们也不能说\emph{集合} $B$ 是 $A$ 的元素之一。因此 $B \notin A$。（很快我们会看到 $B$ 是 $A$ 的一个\emph{子集}，但这与是 $A$ 的\emph{元素}不同。）
+
+我们上面通过列出元素来描述集合。有时这很难做到，尤其是当集合中有很多元素（也许无穷多个）时。例如，如果我们想让 $A$ 是所有偶自然数组成的集合，我们可以写
+\[
+A = \{0, 2, 4, 6, \ldots\}
+\]
+但这有点不精确。更好的写法是
+\[
+A = \{x \in \N : \text{存在 }n \in \N\text{ 使得 }x = 2n\}
+\]
+
+让我们仔细看一下。首先，有一些新符号要消化：``$\N$''是通常用来表示\emph{自然数}的符号，我们取它为集合 $\{0, 1, 2, 3, \ldots\}$。其次，冒号``:''读作\emph{使得}；它把集合中的元素与集合中元素必须满足的条件分开。
+
+所以把这一切合起来，我们会把这个集合读作``所有在自然数中的 $x$ 组成的集合，使得存在某个自然数中的 $n$，$x$ 是 $n$ 的两倍''。换句话说，就是所有为偶数的自然数组成的集合。下面是写同一个集合的另一种方式。
+\[
+A = \{x \in \N : x\text{ 是偶数}\}
+\]
+
+注意：有时数学家用 $|$ 或 $\ni$ 代替冒号作为``使得''符号。另外，关于 $0$ 是否是自然数的元素，数学家之间大致各占一半，所以在这点上要小心。
+
+这种记号通常称为\emph{描述法}（set builder notation）。它通过精确地告诉我们元素要获得进入资格必须满足的条件，来告诉我们如何\emph{构造}一个集合（条件就是``$:$''符号之后的逻辑命题）。阅读和理解以这种方式写出的集合需要练习。下面是更多例子：
+
+\begin{example}
+用文字描述下列每个集合，并列出足够多的元素以看出规律。
+\begin{enumerate}
+\item $\{x : x + 3 \in \N\}$。
+\item $\{x \in \N : x + 3 \in \N\}$。
+\item $\{x : x \in \N\text{ 或 }-x \in \N\}$。
+\item $\{x : x \in \N\text{ 且 }-x \in \N\}$。
+\end{enumerate}
+
+\textbf{解：}
+\begin{enumerate}
+\item 这是所有比某个自然数小 $3$ 的数（即给它们加 $3$ 就得到自然数的数）组成的集合。这个集合也可以写成 $\{-3, -2, -1, 0, 1, 2, \ldots\}$（注意 $0$ 是自然数，所以 $-3$ 在这个集合中，因为 $-3 + 3 = 0$）。
+\item 这是所有比某个自然数小 $3$ 的自然数组成的集合。所以这里我们恰好得到 $\{0, 1, 2, 3, \ldots\}$。
+\item 这是所有整数（正的和负的整数，记作 $\Z$）组成的集合。换句话说，$\{\ldots, -2, -1, 0, 1, 2, \ldots\}$。
+\item 这里我们想要所有使得 $x$ 和 $-x$ 都是自然数的数 $x$。只有一个：$0$。所以我们得到集合 $\{0\}$。
+\end{enumerate}
+\end{example}
+
+描述法还有一个微妙的变体。虽然条件通常在``使得''之后给出，有时它隐藏在第一部分中。下面是一个例子。
+
+\begin{example}
+列出下面集合中的几个元素，并用文字描述它们。集合 $\Z$ 是\emph{整数}组成的集合；即正的和负的整数。
+\begin{enumerate}
+\item $A = \{x \in \Z : x^2 \in \N\}$
+\item $B = \{x^2 : x \in \N\}$
+\end{enumerate}
+
+\textbf{解：}
+\begin{enumerate}
+\item 满足其平方是自然数这一条件的整数组成的集合。嗯，每个整数平方后都得到一个非负整数，也就是自然数。因此 $A = \Z = \{\ldots, -2, -1, 0, 1, 2, 3, \ldots\}$。
+\item 这里我们寻找的是当 $x$ 是自然数时所有 $x^2$ 组成的集合。所以这个集合恰好是完全平方数组成的集合。$B = \{0, 1, 4, 9, 16, \ldots\}$。
+
+我们本可以用更严格的描述法把这个集合写成 $B = \{x \in \N : x = n^2\text{ 对某个 }n \in \N\}$。
+\end{enumerate}
+\end{example}
+
+我们已经有许多记号了，而且还有更多。下面是一张方便的符号表。其中一些将在我们继续前进时更详细地讨论。
+
+\begin{definition}[特殊集合]
+\begin{description}
+\item[$\emptyset$] \emph{空集}是不包含任何元素的集合。
+\item[$\N$] 自然数组成的集合。即 $\N = \{0, 1, 2, 3, \ldots\}$。
+\item[$\Z$] 整数组成的集合。即 $\Z = \{\ldots, -2, -1, 0, 1, 2, 3, \ldots\}$。
+\item[$\Q$] 有理数组成的集合。
+\item[$\R$] 实数组成的集合。
+\item[$\mathcal{P}(A)$] 任意集合 $A$ 的\emph{幂集}是 $A$ 的所有子集组成的集合。
+\end{description}
+\end{definition}
+
+\begin{definition}[集合论记号]
+\begin{description}
+\item[$\{,\}$] 我们用这些\emph{花括号}把集合的元素括起来。所以 $\{1,2,3\}$ 是包含 $1$、$2$ 和 $3$ 的集合。
+\item[$:$] $\{x : x > 2\}$ 是所有\emph{使得} $x$ 大于 $2$ 的 $x$ 组成的集合。
+\item[$\in$] $2 \in \{1,2,3\}$ 断言 $2$ 是集合 $\{1,2,3\}$ 的\emph{一个元素}。
+\item[$\notin$] $4 \notin \{1,2,3\}$，因为 $4$ \emph{不是}集合 $\{1,2,3\}$ \emph{的元素}。
+\item[$\subseteq$] $A \subseteq B$ 断言\emph{$A$ 是 $B$ 的子集}：$A$ 的每个元素也是 $B$ 的元素。
+\item[$\subset$] $A \subset B$ 断言\emph{$A$ 是 $B$ 的真子集}：$A$ 的每个元素也是 $B$ 的元素，但 $A \ne B$。
+\item[$\cap$] $A \cap B$ 是\emph{$A$ 与 $B$ 的交集}：包含所有既是 $A$ 的元素又是 $B$ 的元素的元素的集合。
+\item[$\cup$] $A \cup B$ 是\emph{$A$ 与 $B$ 的并集}：包含所有是 $A$ 的元素或 $B$ 的元素或两者的元素的集合。
+\item[$\times$] $A \times B$ 是\emph{$A$ 与 $B$ 的笛卡尔积}：所有满足 $a \in A$ 且 $b \in B$ 的有序对 $(a,b)$ 组成的集合。
+\item[$\setminus$] $A \setminus B$ 是\emph{$A$ 与 $B$ 的差集}：包含 $A$ 中所有不是 $B$ 的元素的元素的集合。
+\item[$\bar{A}$] \emph{$A$ 的补集}是所有不是 $A$ 的元素的对象组成的集合。
+\item[$|A|$] \emph{$A$ 的基数（或大小）}是 $A$ 中元素的个数。
+\end{description}
+\end{definition}
+
+\begin{investigate}
+\begin{enumerate}
+\item 求下面每个集合的基数。
+\begin{enumerate}
+\item $A = \{3,4,\ldots, 15\}$。
+\item $B = \{n \in \N : 2 < n \le 200\}$。
+\item $C = \{n \le 100 : n \in \N\text{ 且对某个 }m \in \N,\ (n = 2m+1)\}$。
+\end{enumerate}
+\item 找两个集合 $A$ 和 $B$，使得 $|A| = 5$、$|B| = 6$ 且 $|A\cup B| = 9$。$|A \cap B|$ 是多少？
+\item 找集合 $A$ 和 $B$，满足 $|A| = |B|$，使得 $|A\cup B| = 7$ 且 $|A \cap B| = 3$。$|A|$ 是多少？
+\item 设 $A = \{1,2,\ldots, 10\}$。定义 $\mathcal{B}_2 = \{B \subseteq A : |B| = 2\}$。求 $|\mathcal{B}_2|$。
+\item 对任意集合 $A$ 和 $B$，定义 $AB = \{ab : a\in A\text{ 且 }b \in B\}$。如果 $A = \{1,2\}$ 且 $B = \{2,3,4\}$，$|AB|$ 是多少？$|A \times B|$ 是多少？
+\end{enumerate}
+\end{investigate}
+
+\subsection{集合间的关系}
+
+我们已经说过两个集合相等是什么意思：它们恰好有相同的元素。因此，例如，
+\[
+\{1, 2, 3\} = \{2, 1, 3\}
+\]
+（记住，元素写下的顺序无关紧要。）另外，
+\[
+\{1, 2, 3\} = \{1, 1+1, 1+1+1\} = \{I, II, III\} = \{1, 2, 3, 1+2\}
+\]
+因为这些都是写包含前三个正整数的集合的方式（我们如何写它们无关紧要，重要的是它们是什么）。
+
+集合 $A = \{1, 2, 3\}$ 和 $B = \{1, 2, 3, 4\}$ 呢？显然 $A \ne B$，但注意 $A$ 的每个元素也是 $B$ 的元素。因此我们说 $A$ 是 $B$ 的一个\emph{子集}，或者用符号表示，$A \subset B$ 或 $A \subseteq B$。这两个符号都读作``是……的子集''。区别在于，有时我们想说 $A$ 要么等于 $B$，要么是 $B$ 的子集，在这种情形下我们用 $\subseteq$。这类似于 $<$ 与 $\le$ 之间的区别。
+
+\begin{example}
+设 $A = \{1, 2, 3, 4, 5, 6\}$、$B = \{2, 4, 6\}$、$C = \{1, 2, 3\}$、$D = \{7, 8, 9\}$。判定下列各式是真、假还是无意义。
+\begin{enumerate}
+\item $A \subset B$。
+\item $B \subset A$。
+\item $B \in C$。
+\item $\emptyset \in A$。
+\item $\emptyset \subset A$。
+\item $A < D$。
+\item $3 \in C$。
+\item $3 \subset C$。
+\item $\{3\} \subset C$。
+\end{enumerate}
+
+\textbf{解：}
+\begin{enumerate}
+\item 假。例如，$1\in A$ 但 $1 \notin B$。
+\item 真。$B$ 中的每个元素都是 $A$ 中的元素。
+\item 假。$C$ 中的元素是 $1$、$2$ 和 $3$。\emph{集合} $B$ 不等于 $1$、$2$ 或 $3$。
+\item 假。$A$ 恰好有 $6$ 个元素，其中没有一个是空集。
+\item 真。空集中的一切（什么都没有）也是 $A$ 的元素。注意空集是每个集合的子集。
+\item 无意义。一个集合不能小于另一个集合。
+\item 真。$3$ 是集合 $C$ 的元素之一。
+\item 无意义。$3$ 不是集合，所以它不能是另一个集合的子集。
+\item 真。$3$ 是集合 $\{3\}$ 的唯一元素，并且是 $C$ 的元素，所以 $\{3\}$ 中的每个元素都是 $C$ 的元素。
+\end{enumerate}
+\end{example}
+
+在上面的例子中，$B$ 是 $A$ 的子集。你也许会想，$A$ 还有哪些子集。如果把 $A$ 的所有这些子集收集到一个新集合中，我们就得到一个由集合组成的集合。我们把 $A$ 的所有子集组成的集合称为 $A$ 的\emph{幂集}，并记作 $\mathcal{P}(A)$。
+
+\begin{example}
+设 $A = \{1,2,3\}$。求 $\mathcal{P}(A)$。
+
+\textbf{解：}$\mathcal{P}(A)$ 是一个由集合组成的集合，其中每个集合都是 $A$ 的子集。所以
+\[
+\mathcal{P}(A) = \{ \emptyset, \{1\}, \{2\}, \{3\}, \{1,2\}, \{1, 3\}, \{2,3\}, \{1,2,3\}\}
+\]
+
+注意，尽管 $2 \in A$，写 $2 \in \mathcal{P}(A)$ 是错误的，因为 $\mathcal{P}(A)$ 中的元素没有一个是数！另一方面，我们确实有 $\{2\} \in \mathcal{P}(A)$，因为 $\{2\} \subseteq A$。
+
+$\mathcal{P}(A)$ 的子集是什么样子？注意 $\{2\} \not\subseteq \mathcal{P}(A)$，因为 $\{2\}$ 中的一切并不都在 $\mathcal{P}(A)$ 中。但我们确实有 $\{ \{2\} \} \subseteq \mathcal{P}(A)$。$\{\{2\}\}$ 的唯一元素是集合 $\{2\}$，它也是 $\mathcal{P}(A)$ 的元素。我们可以取 $\mathcal{P}(A)$ 的所有子集的汇集，称之为 $\mathcal{P}(\mathcal{P}(A))$。甚至还可以取那个由集合的集合组成的集合的幂集。
+\end{example}
+
+比较集合的另一种方式是按它们的\emph{大小}。注意在上面的例子中，$A$ 有 $6$ 个元素，而 $B$、$C$ 和 $D$ 都有 $3$ 个元素。集合的大小称为该集合的\emph{基数}。我们会写 $|A| = 6$、$|B| = 3$，等等。对于有有限个元素的集合，集合的基数恰好是集合中元素的个数。注意 $\{1, 2, 3, 2, 1\}$ 的基数是 $3$。我们不重复计数（事实上，$\{1, 2, 3, 2, 1\}$ 与 $\{1, 2, 3\}$ 恰好是同一个集合）。有些集合的基数是无穷的，如 $\N$、有理数组成的集合（记作 $\Q$）、偶自然数组成的集合，以及实数组成的集合（$\R$）。区分不同的无穷基数是可能的，但这超出了本书的范围。对我们来说，一个集合要么是无穷的，要么是有限的；如果它是有限的，那么我们可以通过数元素来确定它的基数。
+
+\begin{example}
+\begin{enumerate}
+\item 求 $A = \{23, 24, \ldots, 37, 38\}$ 的基数。
+\item 求 $B = \{1, \{2, 3, 4\}, \emptyset\}$ 的基数。
+\item 如果 $C = \{1,2,3\}$，$\mathcal{P}(C)$ 的基数是多少？
+\end{enumerate}
+
+\textbf{解：}
+\begin{enumerate}
+\item 由于 $38 - 23 = 15$，我们可以断定该集合的基数是 $|A| = 16$（你需要加一，因为 $23$ 被包含在内）。
+\item 这里 $|B| = 3$。这三个元素是数 $1$、集合 $\{2,3,4\}$ 和空集。
+\item 我们在上面写出了幂集 $\mathcal{P}(C)$ 的元素，共有 $8$ 个元素（每个元素都是一个集合）。所以 $|\mathcal{P}(C)| = 8$。（你也许会想，对所有集合 $A$，$|A|$ 与 $|\mathcal{P}(A)|$ 之间是否存在某种关系。这是一个好问题，我们将在第~\ref{ch:counting}~章探讨。）
+\end{enumerate}
+\end{example}
+
+\subsection{集合的运算}
+
+两个集合可以相加吗？不完全可以，不过有类似的东西。如果我们想把两个集合合并，得到在任一集合中的对象组成的汇集，那么我们可以取这两个集合的\emph{并集}。用符号表示，
+\[
+C = A \cup B
+\]
+读作``$C$ 是 $A$ 与 $B$ 的并集''，意思是 $C$ 的元素恰好是那些是 $A$ 的元素或是 $B$ 的元素（或是两者的元素）的元素。例如，如果 $A = \{1, 2, 3\}$ 且 $B = \{2, 3, 4\}$，那么 $A \cup B = \{1, 2, 3, 4\}$。
+
+集合上另一个常见的运算是\emph{交集}。我们写
+\[
+C = A \cap B
+\]
+并说``$C$ 是 $A$ 与 $B$ 的交集''，当 $C$ 中的元素恰好是那些既在 $A$ 中又在 $B$ 中的元素时。所以如果 $A = \{1, 2, 3\}$ 且 $B = \{2, 3, 4\}$，那么 $A \cap B = \{2, 3\}$。
+
+通常，当处理集合时，我们对``一切''是什么会有某种理解。也许我们只关心自然数。在这种情形下，我们会说我们的\emph{全集}（universe）是 $\N$。有时我们用 $U$ 表示这个全集。给定这个背景，我们也许希望谈论所有\emph{不}在某个特定集合中的元素。我们说 $B$ 是 $A$ 的\emph{补集}，并写
+\[
+B = \bar{A}
+\]
+当 $B$ 包含每个不包含在 $A$ 中的元素时。所以，如果我们的全集是 $\{1, 2,\ldots, 9, 10\}$，且 $A = \{2, 3, 5, 7\}$，那么 $\bar{A} = \{1, 4, 6, 8, 9,10\}$。
+
+当然，我们可以一次进行多个运算。例如，考虑
+\[
+A \cap \bar{B}
+\]
+这是所有既是 $A$ 的元素又不是 $B$ 的元素的元素组成的集合。我们做了什么？我们从 $A$ 出发，移除了所有在 $B$ 中的元素。写这个集合的另一种方式是\emph{差集}：
+\[
+A \cap \bar{B} = A \setminus B
+\]
+
+重要的是要记住，集合上的这些运算（并、交、补和差）产生其他集合。不要把它们与上一节的符号（属于和子集）混淆。$A \cap B$ 是一个集合，而 $A \subseteq B$ 或真或假。这与 $3 + 2$（是一个数）和 $3 \le 2$（为假）之间的区别相同。
+
+\begin{example}
+设 $A = \{1, 2, 3, 4, 5, 6\}$、$B = \{2, 4, 6\}$、$C = \{1, 2, 3\}$、$D = \{7, 8, 9\}$。如果全集是 $U = \{1, 2, \ldots, 10\}$，求：
+\begin{enumerate}
+\item $A \cup B$。
+\item $A \cap B$。
+\item $B \cap C$。
+\item $A \cap D$。
+\item $\overline{B \cup C}$。
+\item $A \setminus B$。
+\item $(D \cap \bar{C}) \cup \overline{A \cap B}$。
+\item $\emptyset \cup C$。
+\item $\emptyset \cap C$。
+\end{enumerate}
+
+\textbf{解：}
+\begin{enumerate}
+\item $A \cup B = \{1, 2, 3, 4, 5, 6\} = A$，因为 $B$ 中的一切已经在 $A$ 中。
+\item $A \cap B = \{2, 4, 6\} = B$，因为 $B$ 中的一切都在 $A$ 中。
+\item $B \cap C = \{2\}$，因为 $B$ 与 $C$ 两者唯一共同的元素是 $2$。
+\item $A \cap D = \emptyset$，因为 $A$ 与 $D$ 没有共同元素。
+\item $\overline{B \cup C} = \{5, 7, 8, 9, 10\}$。我们先求得 $B \cup C = \{1, 2, 3, 4, 6\}$，然后取不在那个集合中的一切。
+\item $A \setminus B = \{1, 3, 5\}$，因为元素 $1$、$3$ 和 $5$ 在 $A$ 中但不在 $B$ 中。这与 $A \cap \bar{B}$ 相同。
+\item $(D \cap \bar{C}) \cup \overline{A \cap B} = \{1, 3, 5, 7, 8, 9, 10\}$。该集合包含所有要么在 $D$ 中但不在 $C$ 中（即 $\{7,8,9\}$），要么不同时在 $A$ 与 $B$ 中（即 $\{1,3,5,7,8,9,10\}$）的元素。
+\item $\emptyset \cup C = C$，因为空集没有添加任何东西。
+\item $\emptyset \cap C = \emptyset$，因为没有任何东西能既在一个集合中又在空集中。
+\end{enumerate}
+\end{example}
+
+有这样的记号很有用。我们常常想往集合中添加或从集合中移除元素，而我们的记号使我们能精确地做到这一点。
+
+\begin{example}
+如果 $A = \{1,2,3\}$，那么我们可以把添加数 $4$ 后得到的集合描述为 $A \cup \{4\}$。如果我们想表达从 $A$ 中移除数 $2$ 后得到的集合，我们可以写 $A \setminus \{2\}$。
+
+不过要小心。如果你往集合中添加一个元素，你就得到一个新集合！所以你会有 $B = A \cup \{4\}$，然后正确地说 $B$ 包含 $4$，但 $A$ 不包含。
+\end{example}
+
+还有一种合并集合的方式对我们有用：\emph{笛卡尔积} $A \times B$。这听起来很花哨，但其实是你以前见过的东西。当你在微积分中画一个函数的图像时，你是在笛卡尔平面中画它。这是所有实数有序对 $(x,y)$ 组成的集合。我们可以对\emph{任意}一对集合这样做，不只是实数与自身。
+
+换句话说，
+\[
+A \times B = \{(a,b) : a \in A\text{ 且 }b \in B\}
+\]
+第一个坐标来自第一个集合，第二个坐标来自第二个集合。有时我们想取一个集合与自身的笛卡尔积，这没问题：$A \times A = \{(a,b) : a, b \in A\}$（我们也可以把这个集合写成 $A^2$）。注意在 $A \times A$ 中，我们仍然想要\emph{所有}有序对，不只是那些第一和第二坐标相同的有序对。我们也可以取 $3$ 个或更多集合的积，得到有序三元组、四元组，等等。
+
+\begin{example}
+设 $A = \{1,2\}$ 且 $B = \{3,4,5\}$。求 $A \times B$ 和 $A \times A$。你预计 $B \times B$ 中有多少个元素？
+
+\textbf{解：}$A \times B = \{(1,3), (1,4), (1,5), (2,3), (2,4), (2,5)\}$。
+
+$A \times A = A^2 = \{(1,1), (1,2), (2,1), (2,2)\}$。
+
+$|B\times B| = 9$。将有 $3$ 个第一坐标为 $3$ 的有序对，另外三个第一坐标为 $4$，最后三个第一坐标为 $5$。
+\end{example}
+
+\subsection{Venn 图}
+
+有一种很好的可视化工具，我们可以用它来表示集合的运算。\emph{Venn 图}把集合显示为相交的圆。当我们进行一个运算时，我们可以把所谈论的区域涂上阴影。我们也可以把数放在相应的区域中，来表示某个特定集合的基数。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (-2.6,-1.4) rectangle (2.6,1.6);
+\draw[thick] (-0.8,0) circle (1.1) node[above left=0.7cm] {$A$};
+\draw[thick] (0.8,0) circle (1.1) node[above right=0.7cm] {$B$};
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}[scale=0.65]
+\draw[thick] (-3,-2.6) rectangle (3,2.2);
+\draw[thick] (-1,0.6) circle (1.4) node[above left=0.62cm] {$A$};
+\draw[thick] (1,0.6) circle (1.4) node[above right=0.62cm] {$B$};
+\draw[thick] (0,-1) circle (1.4) node[below=0.62cm] {$C$};
+\end{tikzpicture}
+\end{center}
+
+每个圆表示一个集合。包含这些圆的矩形表示全集。为了表示这些集合的组合，我们把相应的区域涂上阴影。例如，我们可以把 $A \cap B$ 画成：
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}
+\clip (-0.8,0) circle (1.1);
+\fill[gray!50] (0.8,0) circle (1.1);
+\end{scope}
+\draw[thick] (-2.6,-1.4) rectangle (2.6,1.6);
+\draw[thick] (-0.8,0) circle (1.1) node[above left=0.7cm] {$A$};
+\draw[thick] (0.8,0) circle (1.1) node[above right=0.7cm] {$B$};
+\end{tikzpicture}
+\end{center}
+
+下面是 $A \cap \bar{B}$，或者等价地 $A \setminus B$ 的表示：
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}[even odd rule]
+\clip (-2.6,-1.4) rectangle (2.6,1.6) (0.8,0) circle (1.1);
+\fill[gray!50] (-0.8,0) circle (1.1);
+\end{scope}
+\draw[thick] (-2.6,-1.4) rectangle (2.6,1.6);
+\draw[thick] (-0.8,0) circle (1.1) node[above left=0.7cm] {$A$};
+\draw[thick] (0.8,0) circle (1.1) node[above right=0.7cm] {$B$};
+\end{tikzpicture}
+\end{center}
+
+一个更复杂的例子是 $(B \cap C) \cup (C \cap \bar{A})$，如下所示。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\fill[gray!50] (0,-1) circle (1.4);
+\begin{scope}
+\clip (0,-1) circle (1.4);
+\fill[white] (-1,0.6) circle (1.4);
+\fill[white] (1,0.6) circle (1.4);
+\end{scope}
+\begin{scope}
+\clip (0,-1) circle (1.4);
+\fill[gray!50] (1,0.6) circle (1.4);
+\end{scope}
+\draw[thick] (-3,-2.6) rectangle (3,2.2);
+\draw[thick] (-1,0.6) circle (1.4) node[above left=0.62cm] {$A$};
+\draw[thick] (1,0.6) circle (1.4) node[above right=0.62cm] {$B$};
+\draw[thick] (0,-1) circle (1.4) node[below=0.62cm] {$C$};
+\end{tikzpicture}
+\end{center}
+
+注意，上面的阴影区域也可以用另一种方式得到。我们本可以从整个 $C$ 出发，然后排除 $C$ 与 $A$ 在 $B$ 之外重叠的区域。那个区域是 $(A \cap C) \cap \bar{B}$。所以上面的 Venn 图也表示 $C \cap \overline{\left((A\cap C)\cap \bar{B}\right)}$。所以仅用这幅图，我们就确定了
+\[
+(B \cap C) \cup (C \cap \bar{A}) = C \cap \overline{\left((A\cap C)\cap \bar{B}\right)}
+\]
+
+\subsection{习题}
+\begin{enumerate}
+\item $A = \{2, 4, 5, 6, 7\}$ 且 $B = \{2, 4, 5, 6, 8\}$。求下列每个集合。你的答案应包含花括号。
+\begin{enumerate}
+\item $A \cup B$。
+\item $A \cap B$。
+\item $A \setminus B$。
+\item $B \setminus A$。
+\end{enumerate}
+
+\item 求下列集合的最小元素，如果有的话。（如果没有最小元素，填``无''。）
+\begin{enumerate}
+\item $\{n \in \N : n^2 - 3 \ge 4\}$
+\item $\{n \in \N : n^2 - 7 \in \N\}$
+\item $\{n^2+4 : n \in \N\}$
+\item $\{n \in \N : n = k^2 + 4\text{ 对某个 }k \in \N\}$
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item 这是集合 $\{3, 4, 5, \ldots\}$，因为我们需要每个元素都是一个平方至少比 $4$ 大 $3$ 的自然数。由于 $3^2 - 3 = 6$，但 $2^2 - 3 = 1$，我们看到第一个这样的自然数是 $3$。
+\item 我们得到与上一部分相同的集合，而使 $n^2 - 7$ 为自然数的最小非负数是 $3$。
+
+注意，如果我们没有通过说 $n \in \N$ 来指定 $n \ge 0$，那么任何小于 $-3$ 的整数也都会在集合中，所以就不会有最小元素。
+\item 这是集合 $\{4, 5, 8, 13, \ldots\}$，即把自然数平方再加 $4$ 的\emph{结果}组成的集合。（$0^2 + 4 = 4$、$1^2 + 4 = 5$、$2^2 + 4 = 8$，等等。）因此该集合的最小元素是 $4$。
+\item 现在我们寻找的是等于把某个自然数平方再加 $4$ 的自然数。即 $\{4, 5, 8, 13, \ldots\}$，与上一部分相同的集合。所以最小元素仍是 $4$。
+\end{enumerate}
+
+\item 求下列基数。
+\begin{enumerate}
+\item 当 $A = \{4, 5, 6, 7, \ldots, 33\}$ 时的 $|A|$。
+\item 当 $A = \{x \in \Z : -7 \le x \le 91\}$ 时的 $|A|$。
+\item 当 $A = \{x \in \N : x \le 27\}$ 且 $B = \{x \in \N : x\text{ 是素数}\}$ 时的 $|A \cap B|$。
+\end{enumerate}
+
+\item 设 $A = \{8, 10, 11, 12, 13\}$ 且 $B = \{8, 16, 17, 24, 32\}$。找一个大小尽可能大、同时是 $A$ 与 $B$ 的子集的集合。
+
+\item 找一个大小尽可能小、同时以 $\{4,6,7,9\}$ 和 $\{5,6,7,9,10\}$ 为子集的集合。
+
+\item 设 $A = \{n \in \N : 39 \le n < 55\}$ 且 $B = \{n \in \N : 16 < n \le 44\}$。假设 $C$ 是一个满足 $C \subseteq A$ 且 $C \subseteq B$ 的集合。$C$ 的最大可能基数是多少？
+
+\item 设 $A = \{1, 4, 7, 12, 14\}$ 且 $B = \{1, 4, 14\}$。有多少个集合 $C$ 具有 $C \subseteq A$ 且 $B \subseteq C$ 的性质？
+
+\item 设 $A = \{2, 3, 4, 5, 6\}$、$B = \{4, 5, 6, 7, 8\}$、$C = \{3, 6, 8\}$。
+\begin{enumerate}
+\item 求 $A \cap B$。
+\item 求 $A \cup B$。
+\item 求 $A \setminus B$。
+\item 求 $A \cap (B \cup C)$。
+\end{enumerate}
+
+\item 设 $A = \{x \in \N : 2 \le x < 14\}$ 且 $B = \{x \in \N : x\text{ 是偶数}\}$。
+\begin{enumerate}
+\item 求 $A \cap B$。
+\item 求 $A \setminus B$。
+\end{enumerate}
+
+\item 设 $A = \{x \in \N : 3 \le x \le 13\}$、$B = \{x \in \N : x\text{ 是偶数}\}$、$C = \{x \in \N : x\text{ 是奇数}\}$。
+\begin{enumerate}
+\item 求 $A \cap B$。
+\item 求 $A \cup B$。
+\item 求 $B \cap C$。
+\item 求 $B \cup C$。
+\end{enumerate}
+
+\item 举出集合 $A$ 和 $B$ 的一个例子，使得 $A\cap B = \{3, 5\}$ 且 $A \cup B = \{2, 3, 5, 7, 8\}$。
+
+\textbf{解答：}例如，$A = \{2,3,5,7,8\}$ 且 $B = \{3,5\}$。
+
+\item 举出集合 $A$ 和 $B$ 的一个例子，使得 $A \subseteq B$ 且 $A \in B$。
+
+\textbf{解答：}例如，$A = \{1,2,3\}$ 且 $B = \{1,2,3,4,5,\{1,2,3\}\}$。
+
+\item 回忆 $\Z = \{\ldots,-2,-1,0,1,2,\ldots\}$（整数）。设 $\Z^+ = \{1, 2, 3, \ldots\}$ 为正整数。设 $2\Z$ 为偶整数，$3\Z$ 为 $3$ 的倍数，等等。
+\begin{enumerate}
+\item $\Z^+ \subseteq 2\Z$ 吗？解释。
+\item $2\Z \subseteq \Z^+$ 吗？解释。
+\item 求 $2\Z \cap 3\Z$。用文字和集合记号描述该集合。
+\item 把 $\{x \in \Z : \exists y\in \Z\ (x = 2y \vee x = 3y)\}$ 表示为本题中已经描述的两个集合的并集或交集。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item 否。
+\item 否。
+\item $2\Z \cap 3\Z$ 是所有既是 $2$ 的倍数又是 $3$ 的倍数（所以是 $6$ 的倍数）的整数组成的集合。因此 $2\Z \cap 3\Z = \{x \in \Z : \exists y\in \Z\ (x = 6y)\}$。
+\item $2\Z \cup 3\Z$。
+\end{enumerate}
+
+\item 设 $A_2$ 为除 $2$ 外所有 $2$ 的倍数组成的集合。设 $A_3$ 为除 $3$ 外所有 $3$ 的倍数组成的集合。依此类推，对任意 $n \ge 2$，$A_n$ 是除 $n$ 外所有 $n$ 的倍数组成的集合。用文字描述集合 $\overline{A_2 \cup A_3 \cup A_4 \cup \cdots}$。
+
+\textbf{提示：}先想想并集 $A_2 \cup A_3$ 是什么也许会有帮助。然后想想哪些数\emph{不}在那个并集中。当你也把 $A_5$ 包括进来时会发生什么？
+
+\item 画一个 Venn 图来表示下列每个集合：
+\begin{enumerate}
+\item $A \cup \bar{B}$
+\item $\overline{(A \cup B)}$
+\item $A \cap (B \cup C)$
+\item $(A \cap B) \cup C$
+\item $\bar{A} \cap B \cap \bar{C}$
+\item $(A \cup B) \setminus C$
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $A \cup \bar{B}$：
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\fill[gray!50] (-2.6,-1.4) rectangle (2.6,1.6);
+\begin{scope}\clip (0.8,0) circle (1.1);\fill[white] (-2.6,-1.4) rectangle (2.6,1.6);\fill[gray!50] (-0.8,0) circle (1.1);\end{scope}
+\draw[thick] (-2.6,-1.4) rectangle (2.6,1.6);
+\draw[thick] (-0.8,0) circle (1.1) node[above left=0.7cm] {$A$};
+\draw[thick] (0.8,0) circle (1.1) node[above right=0.7cm] {$B$};
+\end{tikzpicture}
+\end{center}
+\item $\overline{(A \cup B)}$：
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\fill[gray!50] (-2.6,-1.4) rectangle (2.6,1.6);
+\fill[white] (-0.8,0) circle (1.1);
+\fill[white] (0.8,0) circle (1.1);
+\draw[thick] (-2.6,-1.4) rectangle (2.6,1.6);
+\draw[thick] (-0.8,0) circle (1.1) node[above left=0.7cm] {$A$};
+\draw[thick] (0.8,0) circle (1.1) node[above right=0.7cm] {$B$};
+\end{tikzpicture}
+\end{center}
+\item $A \cap (B \cup C)$：
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}\clip (-1,0.6) circle (1.4);\fill[gray!50] (1,0.6) circle (1.4);\fill[gray!50] (0,-1) circle (1.4);\end{scope}
+\draw[thick] (-3,-2.6) rectangle (3,2.2);
+\draw[thick] (-1,0.6) circle (1.4) node[above left=0.62cm] {$A$};
+\draw[thick] (1,0.6) circle (1.4) node[above right=0.62cm] {$B$};
+\draw[thick] (0,-1) circle (1.4) node[below=0.62cm] {$C$};
+\end{tikzpicture}
+\end{center}
+\item $(A \cap B) \cup C$：
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\fill[gray!50] (0,-1) circle (1.4);
+\begin{scope}\clip (-1,0.6) circle (1.4);\fill[gray!50] (1,0.6) circle (1.4);\end{scope}
+\draw[thick] (-3,-2.6) rectangle (3,2.2);
+\draw[thick] (-1,0.6) circle (1.4) node[above left=0.62cm] {$A$};
+\draw[thick] (1,0.6) circle (1.4) node[above right=0.62cm] {$B$};
+\draw[thick] (0,-1) circle (1.4) node[below=0.62cm] {$C$};
+\end{tikzpicture}
+\end{center}
+\item $\bar{A} \cap B \cap \bar{C}$：
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}\clip (1,0.6) circle (1.4);\fill[gray!50] (1,0.6) circle (1.4);\fill[white] (-1,0.6) circle (1.4);\fill[white] (0,-1) circle (1.4);\end{scope}
+\draw[thick] (-3,-2.6) rectangle (3,2.2);
+\draw[thick] (-1,0.6) circle (1.4) node[above left=0.62cm] {$A$};
+\draw[thick] (1,0.6) circle (1.4) node[above right=0.62cm] {$B$};
+\draw[thick] (0,-1) circle (1.4) node[below=0.62cm] {$C$};
+\end{tikzpicture}
+\end{center}
+\item $(A \cup B) \setminus C$：
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\fill[gray!50] (-1,0.6) circle (1.4);
+\fill[gray!50] (1,0.6) circle (1.4);
+\fill[white] (0,-1) circle (1.4);
+\draw[thick] (-3,-2.6) rectangle (3,2.2);
+\draw[thick] (-1,0.6) circle (1.4) node[above left=0.62cm] {$A$};
+\draw[thick] (1,0.6) circle (1.4) node[above right=0.62cm] {$B$};
+\draw[thick] (0,-1) circle (1.4) node[below=0.62cm] {$C$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\item 用 $A$ 和 $B$（使用集合记号）描述一个具有下列 Venn 图的集合：
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\begin{scope}[even odd rule]\clip (-2.6,-1.4) rectangle (2.6,1.6) (0.8,0) circle (1.1);\fill[gray!50] (-0.8,0) circle (1.1);\end{scope}
+\begin{scope}[even odd rule]\clip (-2.6,-1.4) rectangle (2.6,1.6) (-0.8,0) circle (1.1);\fill[gray!50] (0.8,0) circle (1.1);\end{scope}
+\draw[thick] (-2.6,-1.4) rectangle (2.6,1.6);
+\draw[thick] (-0.8,0) circle (1.1) node[above left=0.7cm] {$A$};
+\draw[thick] (0.8,0) circle (1.1) node[above right=0.7cm] {$B$};
+\end{tikzpicture}
+\end{center}
+
+\item 设 $A = \{a, b, c, d\}$。求 $\mathcal{P}(A)$。
+
+\textbf{提示：}我们要找的是一个包含 $16$ 个集合的集合。
+
+\textbf{解答：}
+\begin{align*}
+\mathcal{P}(A) = \{&\emptyset, \{a\}, \{b\}, \{c\}, \{d\}, \{a,b\}, \{a,c\}, \{a,d\}, \{b,c\}, \{b,d\},\\
+&\{c,d\}, \{a,b,c\}, \{a,b,d\}, \{a,c,d\}, \{b,c,d\}, \{a,b,c,d\}\}
+\end{align*}
+
+\item 设 $A = \{1, 2, \ldots, 9\}$。$A$ 的多少个子集恰好包含一个元素（即有多少个单元素子集）？有多少个双元素子集（恰好包含两个元素）？
+
+\item 设 $A = \{1,2,3,4,5,6\}$。求所有具有性质 $\{2,3,5\} \subseteq B$ 的集合 $B \in \mathcal{P}(A)$。
+
+\item 举出集合 $A$ 和 $B$ 的一个例子，使得 $|A| = 4$、$|B| = 5$ 且 $|A \cup B| = 9$。
+
+\textbf{解答：}例如，$A = \{1,2,3,4\}$ 且 $B = \{5,6,7,8,9\}$ 给出 $A \cup B = \{1,2,3,4,5,6,7,8,9\}$。
+
+\item 举出集合 $A$ 和 $B$ 的一个例子，使得 $|A| = 3$、$|B| = 4$ 且 $|A \cup B| = 5$。
+
+\item 是否存在集合 $A$ 和 $B$，使得 $|A| = |B|$、$|A\cup B| = 10$ 且 $|A\cap B| = 5$？解释。
+
+\item 设 $A = \{2, 4, 6, 8\}$。假设 $B$ 是一个满足 $|B| = 5$ 的集合。
+\begin{enumerate}
+\item $|A \cup B|$ 的最小和最大可能值是多少？解释。
+\item $|A \cap B|$ 的最小和最大可能值是多少？解释。
+\item $|A \times B|$ 的最小和最大可能值是多少？解释。
+\end{enumerate}
+
+\item 设 $X = \{n \in \N : 10 \le n < 20\}$。找出具有下列性质的集合的例子，并非常简要地解释为什么你的例子可行。
+\begin{enumerate}
+\item 一个集合 $A \subseteq \N$，满足 $|A| = 10$ 且 $X \setminus A = \{10, 12, 14\}$。
+\item 一个集合 $B \in \mathcal{P}(X)$，满足 $|B| = 5$。
+\item 一个集合 $C \subseteq \mathcal{P}(X)$，满足 $|C| = 5$。
+\item 一个集合 $D \subseteq X \times X$，满足 $|D| = 5$。
+\item 一个集合 $E \subseteq X$，使得 $|E| \in E$。
+\end{enumerate}
+
+\item 设 $A$、$B$、$C$ 为集合。
+\begin{enumerate}
+\item 假设 $A \subseteq B$ 且 $B \subseteq C$。这是否意味着 $A \subseteq C$？证明你的答案。提示：要证明 $A \subseteq C$，你必须证明蕴涵``对所有 $x$，如果 $x \in A$，那么 $x \in C$''。
+\item 假设 $A \in B$ 且 $B \in C$。这是否意味着 $A \in C$？给出一个例子来证明这\emph{并不}总是发生（并解释为什么你的例子可行）。你应当能够给出一个 $|A| = |B| = |C| = 2$ 的例子。
+\end{enumerate}
+
+\item 在一副常规的扑克牌中有 $26$ 张红牌和 $12$ 张人头牌。利用集合和你学到的关于基数的知识，解释为什么只有 $32$ 张牌是红牌或人头牌。
+
+\item 找一个集合 $A$ 的例子，满足 $|A| = 3$、只包含其他集合，并具有下列性质：对所有集合 $B \in A$，我们也有 $B \subseteq A$。解释为什么你的例子可行。（顺便说一句：具有这种性质的集合称为\emph{传递的}。）
+
+\item 考虑集合 $A$ 和 $B$，其中 $A = \{3, |B|\}$ 且 $B = \{1, |A|, |B|\}$。这些集合是什么？
+
+\textbf{解答：}我们在这里需要小心一点。如果 $B$ 包含 $3$ 个元素，那么 $A$ 只包含数 $3$（列了两次）。所以那会使 $|A| = 1$，这会使 $B = \{1, 3\}$，它只有 $2$ 个元素。因此 $|B| \ne 3$。这意味着 $|A| = 2$，所以 $B$ 至少包含元素 $1$ 和 $2$。由于 $|B| \ne 3$，我们必有 $|B| = 2$，这与 $B$ 的定义一致。
+
+因此必定有 $A = \{2,3\}$ 且 $B = \{1, 2\}$。
+
+\item 解释为什么不存在满足 $A = \{2, |A|\}$ 的集合 $A$。
+
+\textbf{提示：}看起来你应当能够这样定义集合 $A$。但考虑 $|A|$ 的两个可能值。
+
+\item 求所有满足下列条件的集合 $A$、$B$、$C$。
+\begin{align*}
+A &= \{1, |B|, |C|\}\\
+B &= \{2, |A|, |C|\}\\
+C &= \{1, 2, |A|, |B|\}
+\end{align*}
+\end{enumerate}
+
+\section{函数}\label{sec:structures-functions}
+
+本节包含许多关于函数的细节，其中许多你应当从非离散的背景中已经熟悉。阅读时，想一想我们在这里谈论函数的方式与你从数学其他领域所了解的可能有何不同。
+
+一个\emph{函数}（function）是一条为每个输入恰好指定一个输出的规则。我们把输出称为输入的\emph{像}。函数的所有输入组成的集合称为\emph{定义域}。所有允许的输出组成的集合称为\emph{陪域}。我们会写 $f:X \to Y$ 来描述一个名为 $f$、定义域为 $X$、陪域为 $Y$ 的函数。不过，这并没有告诉我们 $f$ 是\emph{哪一个}函数。要定义函数，我们必须描述规则。这通常通过给出一个公式来计算任意输入的输出来完成（尽管这当然不是描述规则的唯一方式）。
+
+例如，考虑由 $f(x) = x^2 + 3$ 定义的函数 $f:\N \to \N$。这里定义域和陪域是同一个集合（自然数）。规则是：取你的输入，把它与自身相乘，再加 $3$。这之所以可行，是因为我们可以把这条规则应用于每个自然数（定义域的每个元素），而结果总是自然数（陪域的一个元素）。不过注意，并非每个自然数实际上都是输出（没有办法得到 $0$、$1$、$2$、$5$ 等）。那些\emph{是}输出的自然数组成的集合称为函数的\emph{值域}（在这种情形下，值域是 $\{3, 4, 7, 12, 19, 28, \ldots\}$，即所有比完全平方数大 $3$ 的自然数）。
+
+使一条规则成为\emph{函数}的关键在于，每个输入恰好有一个输出。也就是说，规则是一条好的规则很重要。我们为输入 $7$ 指定什么输出？对任何特定的函数，只能有一个答案。
+
+\begin{example}
+下列都是函数的例子：
+\begin{enumerate}
+\item 由 $f(n) = 3n$ 定义的 $f:\Z \to \Z$。定义域和陪域都是整数组成的集合。然而，值域只是 $3$ 的整数倍组成的集合。
+\item 由 $g(1) = c$、$g(2) = a$、$g(3) = a$ 定义的 $g: \{1,2,3\} \to \{a,b,c\}$。定义域是集合 $\{1,2,3\}$，陪域是集合 $\{a,b,c\}$，值域是集合 $\{a,c\}$。注意 $g(2)$ 和 $g(3)$ 是陪域的同一个元素。这没问题，因为定义域的每个元素仍然只有一个输出。
+\item 由下表定义的 $h:\{1,2,3,4\} \to \N$：
+\begin{center}
+\begin{tabular}{c|cccc}
+$x$ & $1$ & $2$ & $3$ & $4$\\
+\hline
+$h(x)$ & $3$ & $6$ & $9$ & $12$
+\end{tabular}
+\end{center}
+这里定义域是有限集 $\{1,2,3,4\}$，陪域是自然数组成的集合 $\N$。起初你也许会认为这个函数与上面定义的 $f$ 相同。它绝对不是。尽管规则相同，定义域和陪域不同，所以这是两个不同的函数。
+\end{enumerate}
+\end{example}
+
+\begin{example}
+仅仅因为你能用写函数的方式描述一条规则，并不意味着这条规则是函数。下列\emph{不是}函数。
+\begin{enumerate}
+\item 由 $f(n) = \frac{n}{2}$ 定义的 $f:\N \to \N$。这不是函数的原因在于，并非每个输入都有输出。$f$ 把 $3$ 送到哪里？规则说 $f(3) = \frac{3}{2}$，但 $\frac{3}{2}$ 不是陪域的元素。
+\item 考虑把每个人与其电话号码相匹配的规则。如果你把人组成的集合看作定义域，把电话号码组成的集合看作陪域，那么这不是函数，因为有些人有两个电话号码。交换定义域和陪域集合也没有帮助，因为有些电话号码属于多个人（假设你读到这里时，有些家庭仍然有固定电话）。
+\end{enumerate}
+\end{example}
+
+\subsection{描述函数}
+
+区分函数与其描述是值得的。函数是抽象的数学对象，它在某种意义上存在，无论是否有人谈论它。但当我们确实想谈论函数时，我们需要一种描述它的方法。一个特定的函数可以用多种方式描述。
+
+一些微积分教科书谈到\emph{四规则}（Rule of Four），即每个函数都可以用四种方式描述：代数地（一个公式）、数值地（一张表）、图形地，或用文字。在离散数学中，我们仍然可以用其中任何一种来描述函数，但我们也可以更具体，因为我们主要关心以 $\N$ 或 $\N$ 的有限子集为定义域的函数。
+
+用图形描述函数通常意味着画出函数的图像：在平面上描点。我们可以这样做，对于函数 $f:\{1,2,3\} \to \{1,2,3\}$，我们也许会得到如下图像。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw[thin, gray!50] (0,0) grid (3.5, 3.5);
+\draw[->, thick] (0,0) -- (0,3.5);
+\draw[->, thick] (0,0) -- (3.5,0);
+\fill (1,2) circle (3pt) (2,1) circle (3pt) (3,3) circle (3pt);
+\end{tikzpicture}
+\end{center}
+
+把这些点连起来或试图把它们拟合到某条曲线上将是绝对错误的。定义域中只有三个元素。一条曲线将意味着定义域包含一整个实数区间。
+
+下面是表示同一个函数的另一种方式：
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (-1,1) node[above] {1} -- (0,0) node[below] {2};
+\draw[->] (0,1) node[above] {2} -- (-1,0) node[below] {1};
+\draw[->] (1,1) node[above] {3} -- (1,0) node[below] {3};
+\end{tikzpicture}
+\end{center}
+
+这表明函数 $f$ 把 $1$ 送到 $2$、$2$ 送到 $1$、$3$ 送到 $3$：只要跟着箭头走就行。
+
+上面用来定义函数的箭头图在可视化函数时可以非常有帮助。我们将经常处理定义域\emph{有限}的函数，所以这种图常常比传统的函数图像更有用。
+
+注意，对于有限定义域，找到一个给出任意输入输出的代数公式常常是不可能的。当然我们可以使用分段定义的函数，如
+\[
+f(x) = \begin{cases} x+1 & \text{如果 }x = 1 \\ x-1 & \text{如果 }x = 2 \\ x & \text{如果 }x = 3\end{cases}
+\]
+这描述的恰好与上面相同的函数，但我们都可以同意这是一种荒谬的描述方式。
+
+由于我们将如此经常地使用定义域和陪域都很小的函数，让我们采用一些记号来描述它们。我们所需要的只是某种清楚的方式来表示定义域中每个元素的像。事实上，写一张数值表就完全可以：
+\begin{center}
+\begin{tabular}{c|ccccc}
+$x$ & $0$ & $1$ & $2$ & $3$ & $4$\\
+\hline
+$f(x)$ & $3$ & $3$ & $2$ & $4$ & $1$
+\end{tabular}
+\end{center}
+
+我们把这进一步简化，写成一个``矩阵''，每个输入恰好在它的输出上方：
+\[
+f = \begin{pmatrix}0 & 1 & 2 & 3 & 4\\3 & 3 & 2 & 4 & 1\end{pmatrix}
+\]
+注意这只是记号，与你在线性代数课上会遇到的那种矩阵不同（例如，对这些矩阵做运算或行化简是没有意义的）。
+
+双行记号相对于箭头图的一个优势在于，用双行记号更难意外地定义出一条不是函数的规则。
+
+\begin{example}
+下列哪些图表示一个函数？设 $X = \{1,2,3,4\}$ 且 $Y = \{a,b,c,d\}$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-1.5,1) node[above] {1} -- (1.5,0) node[below] {$d$};
+\draw[->] (-.5,1) node[above] {2} -- (-1.5,0) node[below] {$a$};
+\draw[->] (.5,1) node[above] {3} -- (.5, 0) node[below] {$c$};
+\draw[->] (1.5,1) node[above] {4} -- (-.5, 0) node[below] {$b$};
+\node[above] at (0,1.5) {$f:X \to Y$};
+\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-1.5,1) node[above] {1} -- (1.5,0) node[below] {$d$};
+\draw[->] (-.5,1) node[above] {2} -- (-1.6,0) node[below] {$a$};
+\draw[->] (.5,1) node[above] {3} -- (-1.4, 0);
+\draw[->] (1.5,1) node[above] {4} -- (-.5, 0) node[below] {$b$};
+\draw (.5,0) node[below] {$c$};
+\node[above] at (0,1.5) {$g:X \to Y$};
+\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}[scale=0.9]
+\draw (-1.5,1) node[above] {1};
+\draw[->] (-.6,1) node[above] {2} -- (-1.5,0) node[below] {$a$};
+\draw[->] (-.4,1) -- (.5,0);
+\draw[->] (.5,1) node[above] {3} -- (1.5, 0) node[below] {$d$};
+\draw[->] (1.5,1) node[above] {4} -- (-.5, 0) node[below] {$b$};
+\draw (.5,0) node[below] {$c$};
+\node[above] at (0,1.5) {$h:X \to Y$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{解：}$f$ 是函数。$g$ 也是。陪域的一个元素不是任何输入的像没有问题，陪域中的 $a$ 同时是定义域中 $2$ 和 $3$ 的像也没有问题。我们可以用双行记号把它们写成
+\[
+f= \begin{pmatrix} 1 & 2 & 3 & 4 \\ d & a & c & b \end{pmatrix} \qquad g = \begin{pmatrix} 1 & 2 & 3 & 4 \\ d & a & a & b \end{pmatrix}
+\]
+
+然而，$h$ \emph{不是}函数。事实上，它出于两个原因而不成立。首先，定义域的元素 $1$ 没有被映射到陪域的任何元素。其次，定义域的元素 $2$ 被映射到了陪域的多个元素（$a$ 和 $c$）。注意，这两个问题中的任何一个都足以使一条规则不是函数。一般来说，下列映射都不是函数：
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill (-1, 1.2) circle (.1) (0,1.2) circle (.1) (1, 1.2) circle (.1);
+\draw[->] (-1, 1) -- (-.5,0);
+\draw[->] (1,1) -- (.5, 0);
+\draw (-.5, -0.2) circle (.1) (.5, -0.2) circle (.1);
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}[scale=0.9]
+\fill (-1, 1.2) circle (.1) (0,1.2) circle (.1) (1, 1.2) circle (.1);
+\draw[->] (-1.1, 1) -- (-1.5, 0);
+\draw[->] (-.9, 1) -- (-.5, 0);
+\draw[->] (0,1) -- (.5,0);
+\draw[->] (1,1) -- (1.5, 0);
+\draw (-.5, -0.2) circle (.1) (.5, -0.2) circle (.1) (-1.5, -0.2) circle (.1) (1.5, -0.2) circle (.1);
+\end{tikzpicture}
+\end{center}
+
+想一想你会如何为 $h$ 写双行记号也许也会有帮助。我们会有类似这样的东西：
+\[
+h=\begin{pmatrix}1 & 2 & 3 & 4\\ & a,c? & d & b\end{pmatrix}
+\]
+$1$ 下面什么都没有（不好），而我们需要在 $2$ 下面放多于一个东西（非常不好）。对于一条实际上是函数的规则，双行记号总是会``行得通''。
+\end{example}
+
+我们也会对定义域为 $\N$ 的函数感兴趣。这里双行记号不好用，但用代数描述函数常常是可能的。甚至表格也有点别扭，因为它们不能完整地描述函数。例如，考虑由下表给出的函数 $f:\N \to \N$。
+\begin{center}
+\begin{tabular}{c|ccccccc}
+$x$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $\ldots$\\
+\hline
+$f(x)$ & $0$ & $1$ & $4$ & $9$ & $16$ & $25$ & $\ldots$
+\end{tabular}
+\end{center}
+
+我给你的条目足够你确定 $f(6)$ 吗？你也许会猜 $f(6) = 36$，但你没有办法\emph{确切知道}这一点。也许我是在耍无赖，本意是 $f(6) = 42$。事实上，对每个自然数 $n$，都存在一个与上表一致、但 $f(6) = n$ 的函数。
+
+好吧，假设我真的本意是 $f(6) = 36$，而且事实上，你认为支配该函数的规则确实就是那条规则。那么我应当说出那条规则是什么。$f(n) = n^2$。现在就不可能有混淆了。
+
+给出一个计算定义域中任意元素像的显式公式，是描述函数的好方法。我们将称这些显式规则为函数的\emph{闭式公式}（closed formulas）。
+
+还有另一种非常有用的方式来描述定义域为 $\N$ 的函数，它特别依赖于自然数的结构。我们可以\emph{递归地}定义一个函数！
+
+\begin{example}
+考虑由 $f(0) = 0$ 和 $f(n+1) = f(n) + 2n+1$ 给出的函数 $f:\N \to \N$。求 $f(6)$。
+
+\textbf{解：}规则说 $f(6) = f(5) + 11$（我们使用 $6 = n+1$，所以 $n = 5$）。不过我们不知道 $f(5)$ 是什么。嗯，我们知道 $f(5) = f(4) + 9$。所以我们需要计算 $f(4)$，这将需要知道 $f(3)$，这将需要知道 $f(2)$，\ldots 这会结束吗？
+
+会！这个过程总是会结束，因为我们的定义域是 $\N$，所以有一个最小元素。而且我们显式给出了 $f(0)$ 的值，所以我们没问题了。我们也许会决定向上算到 $f(6)$，而不是从 $f(6)$ 向下算：
+\begin{align*}
+f(1) &= f(0) + 1 = 0 + 1 = 1\\
+f(2) &= f(1) + 3 = 1 + 3 = 4\\
+f(3) &= f(2) + 5 = 4 + 5 = 9\\
+f(4) &= f(3) + 7 = 9 + 7 = 16\\
+f(5) &= f(4) + 9 = 16 + 9 = 25\\
+f(6) &= f(5) + 11 = 25 + 11 = 36
+\end{align*}
+
+看起来这个递归定义的函数与显式定义的函数 $f(n) = n^2$ 相同。是吗？稍后我们将证明它确实相同。
+\end{example}
+
+递归定义的函数常常更容易从一个``现实世界''问题中产生，因为它们描述了函数值如何变化。然而，这是有代价的。计算单个输入的像更难，因为你需要知道定义域中其他（先前的）元素的像。
+
+\begin{definition}[递归定义的函数]
+对于函数 $f:\N \to \N$，一个\emph{递归定义}由一个\emph{初始条件}连同一个\emph{递推关系}组成。初始条件是显式给出的 $f(0)$ 的值。递推关系是一个用 $f(n)$（以及可能还有 $n$ 本身）表示 $f(n+1)$ 的公式。
+\end{definition}
+
+\begin{example}
+给出下面描述的函数的递归定义。
+\begin{enumerate}
+\item $f:\N \to \N$ 给出你建成饲养箱 $n$ 年后箱中蜗牛的数量，假设你开始时有 $3$ 只蜗牛，且蜗牛数量每年翻倍。
+\item $g:\N \to \N$ 给出你开始俯卧撑挑战 $n$ 天后你做的俯卧撑数量，假设你在第 $0$ 天能做 $7$ 个俯卧撑，且你每天能多做 $2$ 个俯卧撑。
+\item 由 $h(n) = n!$ 定义的 $h:\N \to \N$。回忆 $n! = 1 \cdot 2 \cdot 3 \cdot \cdots \cdot (n-1)\cdot n$ 是从 $1$ 到 $n$ 的所有数的乘积。我们还定义 $0! = 1$。
+\end{enumerate}
+
+\textbf{解：}
+\begin{enumerate}
+\item 初始条件是 $f(0) = 3$。要得到 $f(n+1)$，我们会把前一年饲养箱中蜗牛的数量翻倍，它由 $f(n)$ 给出。因此 $f(n+1) = 2f(n)$。完整的递归定义包含这两者，会写成
+\[
+f(0) = 3;\quad f(n+1) = 2f(n)
+\]
+\item 我们被告知在第 $0$ 天你能做 $7$ 个俯卧撑，所以 $g(0) = 7$。你在第 $n+1$ 天能做的俯卧撑数量比你在第 $n$ 天能做的多 $2$ 个，后者由 $g(n)$ 给出。因此
+\[
+g(0) = 7;\quad g(n+1) = g(n) + 2
+\]
+\item 这里 $h(0) = 1$。要得到递推关系，想一想你如何从 $h(n) = n!$ 得到 $h(n+1) = (n+1)!$。如果你把这两者都写成乘积，你会看到 $(n+1)!$ 就像 $n!$，只是乘积中多了一项，即多了一个 $n+1$。所以我们有
+\[
+h(0) = 1;\quad h(n+1) = (n+1)\cdot h(n)
+\]
+\end{enumerate}
+\end{example}
+
+\subsection{满射、单射与双射}
+
+现在我们转而研究函数可能拥有或可能不拥有的特殊性质。
+
+在上面的例子中，你也许注意到，有时陪域中有不在值域中的元素。当这种事情\emph{不}发生时（即当陪域中的一切都在值域中时），我们说该函数是\emph{到上的}（onto），或说该函数把定义域\emph{映满}陪域。这种术语应当说得通：函数把定义域（整个地）放在陪域之上。到上函数的时髦数学术语是\emph{满射}，我们说到上函数是\emph{满射的}函数。
+
+用图表示：
+
+\begin{center}
+\begin{tikzpicture}
+\fill (-1.5, 1.2) circle (.1) (-.5,1.2) circle (.1) (.5, 1.2) circle (.1) (1.5,1.2) circle (.1);
+\draw[->] (-1.5, 1) -- (-1,0);
+\draw[->] (-.5,1) -- (0, 0);
+\draw[->] (.5, 1) -- (.9,0);
+\draw[->] (1.5,1) -- (1.1,0);
+\draw (-1, -0.2) circle (.1) (0, -0.2) circle (.1) (1, -0.2) circle (.1);
+\node[below] at (0,-.5) {满射的};
+\end{tikzpicture}
+\hspace{2cm}
+\begin{tikzpicture}
+\fill (-1.5, 1.2) circle (.1) (-.5,1.2) circle (.1) (.5, 1.2) circle (.1) (1.5,1.2) circle (.1);
+\draw[->] (-1.5, 1) -- (-1.1,0);
+\draw[->] (-.5,1) -- (-.9, 0);
+\draw[->] (.5, 1) -- (.9,0);
+\draw[->] (1.5,1) -- (1.1,0);
+\draw (-1, -0.2) circle (.1) (0, -0.2) circle (.1) (1, -0.2) circle (.1);
+\node[below] at (0,-.5) {非满射的};
+\end{tikzpicture}
+\end{center}
+
+\begin{example}
+哪些函数是满射的（即到上的）？
+\begin{enumerate}
+\item 由 $f(n) = 3n$ 定义的 $f:\Z \to \Z$。
+\item 由 $g = \begin{pmatrix}1 & 2 & 3 \\ c & a & a \end{pmatrix}$ 定义的 $g: \{1,2,3\} \to \{a,b,c\}$。
+\item $h:\{1,2,3\} \to \{1,2,3\}$ 定义如下：
+\begin{center}
+\begin{tikzpicture}
+\draw[->] (-1,1) node[above] {1} -- (0,0) node[below] {2};
+\draw[->] (0,1) node[above] {2} -- (-1,0) node[below] {1};
+\draw[->] (1,1) node[above] {3} -- (1,0) node[below] {3};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\textbf{解：}
+\begin{enumerate}
+\item $f$ 不是满射的。陪域中有不在值域中的元素。例如，没有 $n \in \Z$ 被映射到数 $1$（规则会说 $\frac{1}{3}$ 会被送到 $1$，但 $\frac{1}{3}$ 不在定义域中）。事实上，该函数的值域是 $3\Z$（$3$ 的整数倍），它不等于 $\Z$。
+\item $g$ 不是满射的。没有 $x \in \{1,2,3\}$（定义域）使得 $g(x) = b$，所以在陪域中的 $b$ 不在值域中。注意，陪域中有一个元素在矩阵的底行中``缺失''。
+\item $h$ 是满射的。陪域的每个元素也都在值域中。陪域中没有任何东西被遗漏。
+\end{enumerate}
+\end{example}
+
+要成为函数，一条规则不能把定义域的单个元素指定给陪域的两个或更多不同元素。然而，我们已经看到反过来\emph{是}允许的：一个函数也许会把陪域的同一个元素指定给定义域的两个或更多不同元素。当这种情况\emph{不}发生时（即当陪域的每个元素至多是定义域一个元素的像时），我们说该函数是\emph{一对一的}（one-to-one）。同样，这种术语说得通：我们至多把定义域的一个元素送到陪域的一个元素。一个输入对应一个输出。一对一函数的时髦数学术语是\emph{单射}。我们称一对一函数为\emph{单射的}函数。
+
+用图表示：
+
+\begin{center}
+\begin{tikzpicture}
+\fill (-1.5, 1.2) circle (.1) (-.5,1.2) circle (.1) (.5, 1.2) circle (.1) (1.5,1.2) circle (.1);
+\draw[->] (-1.5, 1) -- (-2,0);
+\draw[->] (-.5,1) -- (-1, 0);
+\draw[->] (.5, 1) -- (1,0);
+\draw[->] (1.5,1) -- (2,0);
+\draw (-2, -0.2) circle (.1) (-1, -.2) circle (.1) (0, -0.2) circle (.1) (1, -0.2) circle (.1) (2, -0.2) circle (.1);
+\node[below] at (0,-.5) {单射的};
+\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}
+\fill (-1.5, 1.2) circle (.1) (-.5,1.2) circle (.1) (.5, 1.2) circle (.1) (1.5,1.2) circle (.1);
+\draw[->] (-1.5, 1) -- (-2,0);
+\draw[->] (-.5,1) -- (-1, 0);
+\draw[->] (.5, 1) -- (.9,0);
+\draw[->] (1.5,1) -- (1.1,0);
+\draw (-2, -0.2) circle (.1) (-1, -.2) circle (.1) (0, -0.2) circle (.1) (1, -0.2) circle (.1) (2, -0.2) circle (.1);
+\node[below] at (0,-.5) {非单射的};
+\end{tikzpicture}
+\end{center}
+
+\begin{example}
+哪些函数是单射的（即一对一的）？
+\begin{enumerate}
+\item 由 $f(n) = 3n$ 定义的 $f:\Z \to \Z$。
+\item 由 $g = \begin{pmatrix}1 & 2 & 3 \\ c & a & a \end{pmatrix}$ 定义的 $g: \{1,2,3\} \to \{a,b,c\}$。
+\item $h:\{1,2,3\} \to \{1,2,3\}$ 定义如下：
+\begin{center}
+\begin{tikzpicture}
+\draw[->] (-1,1) node[above] {1} -- (0,0) node[below] {2};
+\draw[->] (0,1) node[above] {2} -- (-1,0) node[below] {1};
+\draw[->] (1,1) node[above] {3} -- (1,0) node[below] {3};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\textbf{解：}
+\begin{enumerate}
+\item $f$ 是单射的。陪域的每个元素至多被指定给定义域的一个元素。如果 $x$ 是三的倍数，那么只有 $x/3$ 被映射到 $x$。如果 $x$ 不是 $3$ 的倍数，那么没有与输出 $x$ 对应的输入。
+\item $g$ 不是单射的。输入 $2$ 和 $3$ 都被指定了输出 $a$。注意，陪域中有一个元素在矩阵的底行中出现不止一次。
+\item $h$ 是单射的。每个输出只作为输出出现一次。
+\end{enumerate}
+\end{example}
+
+要小心：``满射的''和``单射的''不是对立面。你可以在上面两个例子中看到，有些函数是满射但不单射，有些是单射但不满射，有些两者都是，有些两者都不是。当一个函数既是一对一的又是到上的（一个单射和满射）时，我们说该函数是一个\emph{双射}，或说该函数是\emph{双射的}函数。
+
+为了说明这两种性质之间的对比，考虑把每种性质更形式化的定义并排放在一起。
+
+\begin{definition}[单射与满射的对比]
+一个函数是\emph{单射的}，如果陪域的每个元素\emph{至多}是定义域一个元素的像。
+
+一个函数是\emph{满射的}，如果陪域的每个元素\emph{至少}是定义域一个元素的像。
+\end{definition}
+
+注意，这两种性质都由陪域元素发生了什么来决定：它们可能作为像重复出现，或者它们可能被``遗漏''（不是像）。单射函数没有重复，但可能遗漏元素，也可能不遗漏。满射函数不遗漏元素，但可能有重复，也可能没有。双射函数是那些既没有重复也不遗漏元素的函数。
+
+\subsection{像与逆像}
+
+在讨论函数时，我们有记号来谈论定义域的一个元素（比如 $x$）及其在陪域中对应的元素（我们写 $f(x)$，它\emph{是} $x$ 的像）。有时我们想谈论所有是定义域某个子集的元素的像的元素。能够从陪域的某个元素（比如 $y$）出发，谈论它是定义域中哪个或哪些元素（如果有的话）的像，也会很好。我们可以写``定义域中那些使得 $f(x) = y$ 的 $x$''，但这要写很多字。下面是一些使我们的生活更容易的记号。
+
+为了解决第一种情形，我们想要的是一种描述定义域某个子集中元素的像组成的\emph{集合}的方式。假设 $f:X \to Y$ 是一个函数，且 $A \subseteq X$ 是定义域的某个子集（可能是整个定义域）。我们将用记号 $f(A)$ 表示\emph{$A$ 在 $f$ 下的像}，即 $Y$ 中那些是 $A$ 中元素的像的元素组成的集合。即 $f(A) = \{f(a) \in Y : a \in A\}$。
+
+我们也可以反方向这样做。我们也许会问定义域的哪些元素被映射到陪域中的一个特定集合。设 $f:X \to Y$ 是一个函数，并假设 $B \subseteq Y$ 是陪域的一个子集。那么我们将写 $f^{-1}(B)$ 表示\emph{$B$ 在 $f$ 下的逆像}，即 $X$ 中那些像在 $B$ 中的元素组成的集合。换句话说，$f^{-1}(B) = \{x \in X : f(x) \in B\}$。
+
+通常我们对像为陪域中特定元素 $y$ 的元素感兴趣。上面的记号可行：$f^{-1}(\{y\})$ 是定义域中所有 $f$ 送到 $y$ 的元素组成的集合。把这看作一个集合是说得通的：可能没有任何东西被送到 $y$（如果 $y$ 不在值域中），在这种情形下 $f^{-1}(\{y\}) = \emptyset$。或者 $f$ 也许会把多个元素送到 $y$（如果 $f$ 不是单射的）。作为记号上的方便，我们通常去掉 $y$ 周围的集合花括号，改写为 $f^{-1}(y)$ 表示这个集合。
+
+警告：$f^{-1}(y)$ 不是反函数！反函数只对双射存在，但 $f^{-1}(y)$ 对任意函数 $f$ 都有定义。要点是：$f^{-1}(y)$ 是一个\emph{集合}，不是定义域的一个\emph{元素}。这只是 $f^{-1}(\{y\})$ 的草率记号。为了帮助作出这种区分，我们会称 $f^{-1}(y)$ 为\emph{$y$ 在 $f$ 下的完全逆像}。它不是 $y$ 在 $f^{-1}$ 下的像（因为函数 $f^{-1}$ 也许不存在）。
+
+\begin{example}
+考虑由
+\[
+f = \begin{pmatrix}1 & 2 & 3 & 4 & 5 & 6 \\ a & a & b & b & b & c\end{pmatrix}
+\]
+给出的函数 $f:\{1,2,3,4,5,6\} \to \{a,b,c,d\}$。求 $f(\{1,2,3\})$、$f^{-1}(\{a,b\})$ 和 $f^{-1}(d)$。
+
+\textbf{解：}$f(\{1,2,3\}) = \{a,b\}$，因为 $a$ 和 $b$ 是陪域中 $f$ 把 $1$、$2$ 和 $3$ 送到的元素。
+
+$f^{-1}(\{a,b\}) = \{1,2,3,4,5\}$，因为这些恰好是 $f$ 送到 $a$ 和 $b$ 的元素。
+
+$f^{-1}(d) = \emptyset$，因为 $d$ 不在 $f$ 的值域中。
+\end{example}
+
+\begin{example}
+考虑由 $g(n) = n^2 + 1$ 定义的函数 $g:\Z \to \Z$。求 $g(1)$ 和 $g(\{1\})$。然后求 $g^{-1}(1)$、$g^{-1}(2)$ 和 $g^{-1}(3)$。
+
+\textbf{解：}注意 $g(1) \ne g(\{1\})$。前者是一个元素：$g(1) = 2$。后者是一个集合：$g(\{1\}) = \{2\}$。
+
+要求 $g^{-1}(1)$，我们需要求所有使得 $n^2 + 1 = 1$ 的整数 $n$。显然只有 $0$ 可行，所以 $g^{-1}(1) = \{0\}$（注意，尽管只有一个元素，我们仍然把它写成一个含一个元素的集合）。
+
+要求 $g^{-1}(2)$，我们需要求所有使得 $n^2 + 1 = 2$ 的 $n$。我们看到 $g^{-1}(2) = \{-1,1\}$。
+
+最后，如果 $n^2 + 1 = 3$，那么我们在寻找一个使得 $n^2 = 2$ 的 $n$。没有这样的整数，所以 $g^{-1}(3) = \emptyset$。
+\end{example}
+
+由于 $f^{-1}(y)$ 是一个集合，问 $|f^{-1}(y)|$，即定义域中映射到 $y$ 的元素的个数，是说得通的。
+
+\begin{example}
+找一个函数 $f:\{1,2,3,4,5\} \to \N$，使得 $|f^{-1}(7)| = 5$。
+
+\textbf{解：}只有一个这样的函数。我们需要定义域的五个元素映射到数 $7 \in \N$。由于定义域中只有五个元素，它们全都必须映射到 $7$。所以
+\[
+f = \begin{pmatrix}1 & 2 & 3 & 4 & 5 \\ 7 & 7 & 7 & 7 & 7\end{pmatrix}
+\]
+\end{example}
+
+\subsubsection{函数的定义}
+
+下面是我们使用函数时所有主要概念和定义的总结。
+\begin{itemize}
+\item 一个\emph{函数}是一条把一个集合（称为\emph{定义域}）的每个元素指定给第二个集合（称为\emph{陪域}）的恰好一个元素的规则。
+\item 记号：$f:X \to Y$ 是我们表示函数名为 $f$、定义域是集合 $X$、陪域是集合 $Y$ 的方式。
+\item 要指定定义域很小的函数的规则，使用\emph{双行记号}，把矩阵写成每个输出恰好在其对应输入下方，如：
+\[
+f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 2 & 1 & 3 & 1 \end{pmatrix}
+\]
+\item $f(x) = y$ 意味着定义域的元素 $x$（输入）被指定给陪域的元素 $y$。我们说 $y$ 是一个输出。或者，我们称 $y$ 为\emph{$x$ 在 $f$ 下的像}。
+\item \emph{值域}是陪域的一个子集。它是所有被函数指定给定义域至少一个元素的元素组成的集合。即值域是所有输出组成的集合。
+\item 一个函数是\emph{单射的}（一个\emph{单射}或\emph{一对一的}），如果陪域的每个元素\emph{至多}是定义域一个元素的像。
+\item 一个函数是\emph{满射的}（一个\emph{满射}或\emph{到上的}），如果陪域的每个元素\emph{至少}是定义域一个元素的像。
+\item 一个\emph{双射}是一个既是单射又是满射的函数。换句话说，如果陪域的每个元素\emph{恰好}是定义域一个元素的像。
+\item 定义域中元素 $x$ 的\emph{像}是陪域中 $x$ 被映射到的元素 $y$。即 $x$ 在 $f$ 下的像就是 $f(x)$。
+\item 陪域中元素 $y$ 的\emph{完全逆像}，记作 $f^{-1}(y)$，是定义域中所有被函数指定给 $y$ 的元素组成的\emph{集合}。
+\item 定义域子集 $A$ 的\emph{像}是集合 $f(A) = \{f(a) \in Y : a \in A\}$。
+\item 陪域子集 $B$ 的\emph{逆像}是集合 $f^{-1}(B) = \{x \in X : f(x) \in B\}$。
+\end{itemize}
+
+\subsection{阅读问题}
+\begin{enumerate}
+\item 用你自己的话解释函数的陪域与函数的值域之间的关系。
+\item 如果一个函数的定义域和陪域大小相等，该函数必须\emph{是满射的}吗？必须\emph{是单射的}吗？它可能只是其中之一吗？简要解释你的想法。
+\item 你有什么问题？写出至少一个你在读完本节后，你或同学可能对本节内容感到好奇的问题。
+\end{enumerate}
+
+\subsection{习题}
+\begin{enumerate}
+\item 考虑由
+\[
+f = \begin{pmatrix}1 & 2 & 3 & 4 & 5\\1 & 1 & 4 & 2 & 5\end{pmatrix}
+\]
+给出的函数 $f : \{1, 2, 3, 4, 5\} \to \{1, 2, 3, 4, 5\}$。
+\begin{enumerate}
+\item 求 $f(4)$。
+\item 求定义域中的一个 $n$，使得 $f(n) = 4$。
+\item 求定义域的一个元素 $n$，使得 $f(n) = n$。
+\item 求陪域的一个不在值域中的元素。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $f(4) = 2$，因为 $2$ 是双行记号中 $4$ 下面的数。
+\item 这样的 $n$ 是 $n = 3$，因为 $f(3) = 4$。注意 $3$ 在记号中位于一个 $4$ 的上方。
+\item $n = 1$ 具有这种性质。我们说 $1$ 是 $f$ 的一个不动点。并非所有函数都有这样的点。
+\item 这样的元素是 $3$（事实上，那是陪域中唯一不在值域中的元素）。换句话说，$3$ 不是任何元素在 $f$ 下的像；没有任何东西被送到 $3$。
+\end{enumerate}
+
+\item 下列函数全都以 $\{1, 2, 3, 4, 5\}$ 为定义域和陪域。对每个函数，判定它是（仅）单射的、（仅）满射的、双射的，还是既不单射也不满射。
+\begin{enumerate}
+\item $f = \begin{pmatrix}1 & 2 & 3 & 4 & 5\\1 & 2 & 3 & 4 & 1\end{pmatrix}$
+\item $f(x) = \begin{cases}x & \text{如果 }x < 3\\x-2 & \text{如果 }x \ge 3\end{cases}$
+\item $f = \begin{pmatrix}1 & 2 & 3 & 4 & 5\\1 & 3 & 2 & 5 & 4\end{pmatrix}$
+\item $f(x) = \begin{cases}3-x & \text{如果 }x < 3\\x & \text{如果 }x \ge 3\end{cases}$
+\end{enumerate}
+
+\item 考虑下列函数 $f : \{1, 2, 3, 4, 5\} \to \{1, 2, 3\}$。对每个函数，判定它是（仅）单射的、（仅）满射的、双射的，还是既不单射也不满射。
+\begin{enumerate}
+\item $f = \begin{pmatrix}1 & 2 & 3 & 4 & 5\\3 & 3 & 2 & 1 & 1\end{pmatrix}$
+\item $f(x) = \begin{cases}x & \text{如果 }x < 4\\6-x & \text{如果 }x \ge 4\end{cases}$
+\item $f = \begin{pmatrix}1 & 2 & 3 & 4 & 5\\2 & 3 & 2 & 3 & 1\end{pmatrix}$
+\end{enumerate}
+
+\item 考虑下列函数 $f : \{1, 2, 3, 4\} \to \{1, 2, 3, 4, 5\}$。对每个函数，判定它是（仅）单射的、（仅）满射的、双射的，还是既不单射也不满射。
+\begin{enumerate}
+\item $f(x) = 6 - x$
+\item $f = \begin{pmatrix}1 & 2 & 3 & 4\\1 & 2 & 3 & 4\end{pmatrix}$
+\item $f = \begin{pmatrix}1 & 2 & 3 & 4\\1 & 3 & 2 & 5\end{pmatrix}$
+\end{enumerate}
+
+\item 写出所有函数 $f : \{1, 2, 3, 4\} \to \{a, b\}$（使用双行记号）。有多少个函数？多少个是满射的？多少个是单射的？多少个是双射的？
+
+\textbf{解答：}有 $16$ 个不同的函数。没有函数是单射的。恰好有 $14$ 个函数是满射的（有 $2$ 个不是：那些把一切都送到 $a$ 或一切都送到 $b$ 的函数）。没有函数两者都是（因为这里没有函数是单射的）。
+
+\item 写出所有函数 $f : \{1, 2\} \to \{a, b, c, d\}$（用双行记号）。有多少个函数？多少个是满射的？多少个是单射的？多少个是双射的？
+
+\textbf{解答：}有 $16$ 个函数：你对 $f(1)$ 有四种输出选择，而对每一种，你对输出 $f(2)$ 有四种选择。在这些函数中，$12$ 个是单射的，$0$ 个是满射的，$0$ 个两者都是（即双射的）：
+\begin{align*}
+f &= \begin{pmatrix}1 & 2\\a & a\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\b & b\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\c & c\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\d & d\end{pmatrix}\\
+f &= \begin{pmatrix}1 & 2\\a & b\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\a & c\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\a & d\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\b & c\end{pmatrix}\\
+f &= \begin{pmatrix}1 & 2\\b & a\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\c & a\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\d & a\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\c & b\end{pmatrix}\\
+f &= \begin{pmatrix}1 & 2\\b & d\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\d & b\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\c & d\end{pmatrix} &
+f &= \begin{pmatrix}1 & 2\\d & c\end{pmatrix}
+\end{align*}
+
+\item 考虑由下表给出的函数 $f : \{1, 2, 3, 4, 5\} \to \{1, 2, 3, 4\}$：
+\begin{center}
+\begin{tabular}{c|ccccc}
+$x$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\hline
+$f(x)$ & $3$ & $2$ & $4$ & $1$ & $2$
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item $f$ 是单射的吗？解释。
+\item $f$ 是满射的吗？解释。
+\item 用双行记号写出该函数。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $f$ 不是单射的，因为 $f(2) = f(5)$；两个不同的输入有相同的输出。
+\item $f$ 是满射的，因为陪域的每个元素都是值域的元素。
+\item $f=\begin{pmatrix}1 & 2 & 3 & 4 & 5 \\ 3 & 2 & 4 & 1 & 2\end{pmatrix}$。
+\end{enumerate}
+
+\item 考虑由下图给出的函数 $f : \{1, 2, 3, 4\} \to \{1, 2, 3, 4\}$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thin, gray!50] (0,0) grid (4.5, 4.5);
+\draw[<->, thick] (0,4.5) node[left] {$f(x)$} -- (0,0) -- (4.5,0) node[below right] {$x$};
+\foreach \x in {1,2,3,4}
+\draw (\x,0) node[below] {\x} (0, \x) node[left] {\x};
+\fill (1,3) circle (.1) (2,4) circle (.1) (3,1) circle (.1) (4,3) circle (.1);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item $f$ 是单射的吗？解释。
+\item $f$ 是满射的吗？解释。
+\item 用双行记号写出该函数。
+\end{enumerate}
+
+\item 考虑递归地由
+\[
+f(0) = 1\text{ 且 }f(n+1) = 3 \cdot f(n)
+\]
+给出的函数 $f : \N \to \N$。求 $f(12)$。
+
+\item 假设 $f : \N \to \N$ 满足递推式
+\[
+f(n+1) = f(n) + 6
+\]
+注意，这不足以定义该函数，因为我们没有初始条件。对下面每个初始条件，求 $f(7)$ 的值。
+\begin{enumerate}
+\item 如果 $f(0) = 1$。
+\item $f(0) = 7$。
+\item $f(0) = 17$。
+\item $f(0) = 155$。
+\end{enumerate}
+
+\item 假设 $f : \N \to \N$ 满足递推关系
+\[
+f(n+1) = \begin{cases} \frac{f(n)}{2} & \text{如果 }f(n)\text{ 是偶数} \\ 3f(n) + 1 & \text{如果 }f(n)\text{ 是奇数}\end{cases}
+\]
+注意，在初始条件 $f(0) = 1$ 下，该函数的值是：$f(1) = 4$、$f(2) = 2$、$f(3) = 1$、$f(4) = 4$，等等，像在这三个数中循环。因此 $f$ 不是单射的（而且当然也不是满射的）。在其他初始条件下它可能是单射的吗？\footnote{事实证明，一般地回答这个问题真的很难。考拉兹猜想（Collatz conjecture）是，无论初始条件是什么，该函数最终都会产生 $1$ 作为输出。这是一个数学中的未解问题：没有人知道答案。}
+\begin{enumerate}
+\item 如果 $f$ 满足初始条件 $f(0) = 5$，$f$ 是单射的吗？解释原因，或给出定义域中两个具有相同像的元素的具体例子。
+\item 如果 $f$ 满足初始条件 $f(0) = 3$，$f$ 是单射的吗？解释原因，或给出定义域中两个具有相同像的元素的具体例子。
+\item 如果 $f$ 满足初始条件 $f(0) = 27$，那么事实证明 $f(105) = 10$，且没有两个小于 $105$ 的数有相同的像。$f$ 可能是单射的吗？解释。
+\item 证明无论你选择什么初始条件，该函数都不可能是满射的。
+\end{enumerate}
+
+\item 对下面给出的每个函数，判定该函数是否是单射的，以及该函数是否是满射的。
+\begin{enumerate}
+\item 由 $f(n) = n+4$ 给出的 $f:\N \to \N$。
+\item 由 $f(n) = n+4$ 给出的 $f:\Z \to \Z$。
+\item 由 $f(n) = 5n - 8$ 给出的 $f:\Z \to \Z$。
+\item 由 $f(n) = \begin{cases}n/2 & \text{如果 }n\text{ 是偶数} \\ (n+1)/2 & \text{如果 }n\text{ 是奇数。}\end{cases}$ 给出的 $f:\Z \to \Z$。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $f$ 是单射的，但不是满射的（因为例如 $0$ 从来不是输出）。
+\item $f$ 是单射且满射的。与上一题不同，每个整数都是一个输出（是比它小 $4$ 的那个整数的输出）。
+\item $f$ 是单射的，但不是满射的（例如，$10$ 不是比 $5$ 的倍数小 $8$ 的数）。
+\item $f$ 不是单射的，但却是满射的。每个整数都是一个输出（例如是它两倍的输出），但有些整数是多个输入的输出：$f(5) = 3 = f(6)$。
+\end{enumerate}
+
+\item 设 $A = \{1,2,3,\ldots,10\}$。考虑由 $f(B) = |B|$ 给出的函数 $f:\mathcal{P}(A) \to \N$。即 $f$ 以 $A$ 的一个子集为输入，输出该集合的基数。
+\begin{enumerate}
+\item $f$ 是单射的吗？证明你的答案。
+\item $f$ 是满射的吗？证明你的答案。
+\item 求 $f^{-1}(1)$。
+\item 求 $f^{-1}(0)$。
+\item 求 $f^{-1}(12)$。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $f$ 不是单射的。要证明这一点，我们只需找到定义域的两个不同元素，它们映射到陪域的同一个元素。由于 $f(\{1\}) = 1$ 且 $f(\{2\}) = 1$，我们看到 $f$ 不是单射的。
+\item $f$ 不是满射的。$A$ 的最大子集是 $A$ 本身，且 $|A| = 10$。所以没有大于 $10$ 的自然数会是输出。
+\item $f^{-1}(1) = \{\{1\}, \{2\}, \{3\}, \ldots, \{10\}\}$（$A$ 的所有单元素子集组成的集合）。
+\item $f^{-1}(0) = \{\emptyset\}$。注意，写 $f^{-1}(0) = \emptyset$ 将是错误的；那将断言没有输入以 $0$ 为输出。
+\item $f^{-1}(12) = \emptyset$，因为 $A$ 没有基数为 $12$ 的子集。
+\end{enumerate}
+
+\item 设 $X = \{n \in \N : 0 \le n \le 999\}$ 为所有三位或少于三位的数（即至多三位数）组成的集合。由 $f(abc) = a+b+c$ 定义函数 $f:X \to \N$，其中 $a$、$b$、$c$ 是 $X$ 中该数的各位数字（把小于 $100$ 的数在前面补 $0$ 写成三位数）。换句话说，$f$ 返回其输入的各位数字之和。例如，$f(253) = 2 + 5 + 3 = 10$。
+\begin{enumerate}
+\item 设 $A = \{n \in X : 306 \le x \le 323\}$。求 $f(A)$。
+\item 求 $f^{-1}(\{1,3\})$。
+\item 求 $f^{-1}(2)$。
+\item 求 $f^{-1}(139)$。
+\end{enumerate}
+
+\item 考虑集合 $\N^2 = \N \times \N$，即所有满足 $a$ 和 $b$ 是自然数的有序对 $(a,b)$ 组成的集合。考虑由 $f((a,b)) = a+b$ 给出的函数 $f: \N^2 \to \N$。
+\begin{enumerate}
+\item 设 $A = \{(a,b) \in \N^2 : a, b \le 10\}$。求 $f(A)$。
+\item 求 $f^{-1}(3)$ 和 $f^{-1}(\{0,1,2,3\})$。
+\item 对任意 $n \ge 1$，给出 $f^{-1}(n)$ 和 $f^{-1}(\{0, 1, \ldots, n\})$ 的几何描述。
+\item 求 $|f^{-1}(8)|$ 和 $|f^{-1}(\{0,1, \ldots, 8\})|$。
+\end{enumerate}
+
+\item 设 $f:X \to Y$ 为某个函数。假设 $3 \in Y$。如果你知道下列情形，关于 $f^{-1}(3)$ 你能说什么？
+\begin{enumerate}
+\item $f$ 是单射的？解释。
+\item $f$ 是满射的？解释。
+\item $f$ 是双射的？解释。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $|f^{-1}(3)| \le 1$。换句话说，要么 $f^{-1}(3)$ 是空集，要么它是一个恰好包含一个元素的集合。单射函数不能让定义域的两个元素都映射到 $3$。
+\item $|f^{-1}(3)| \ge 1$。换句话说，$f^{-1}(3)$ 是一个至少包含一个元素、可能更多的集合。满射函数必须有某个东西映射到 $3$。
+\item $|f^{-1}(3)| = 1$。恰好有一个来自 $X$ 的元素被映射到 $3$，所以 $f^{-1}(3)$ 是包含那一个元素的集合。
+\end{enumerate}
+
+\item 找一个集合 $X$ 和一个函数 $f:X \to \N$，使得 $f^{-1}(0) \cup f^{-1}(1) = X$。
+
+\textbf{解答：}$X$ 实际上可以是任意集合，只要对每个 $x \in X$ 都有 $f(x) = 0$ 或 $f(x) = 1$。例如，$X = \N$ 且 $f(n) = 0$ 可行。
+
+\item 如果你知道下列情形，关于集合 $X$ 和 $Y$ 你能推出什么？
+\begin{enumerate}
+\item 存在一个单射函数 $f:X \to Y$？解释。
+\item 存在一个满射函数 $f:X \to Y$？解释。
+\item 存在一个双射函数 $f:X \to Y$？解释。
+\end{enumerate}
+
+\item 假设 $f:X \to Y$ 是一个函数。下列哪些是可能的？解释。
+\begin{enumerate}
+\item $f$ 是单射的但不是满射的。
+\item $f$ 是满射的但不是单射的。
+\item $|X| = |Y|$ 且 $f$ 是单射的但不是满射的。
+\item $|X| = |Y|$ 且 $f$ 是满射的但不是单射的。
+\item $|X| = |Y|$、$X$ 和 $Y$ 是有限的，且 $f$ 是单射的但不是满射的。
+\item $|X| = |Y|$、$X$ 和 $Y$ 是有限的，且 $f$ 是满射的但不是单射的。
+\end{enumerate}
+
+\item 设 $f:X \to Y$ 和 $g:Y \to Z$ 为函数。我们可以把 $f$ 与 $g$ 的\emph{复合}定义为函数 $g\circ f:X \to Z$，其中每个 $x \in X$ 的像是 $g(f(x))$。即把 $x$ 代入 $f$，然后把结果代入 $g$（就像代数和微积分中的复合一样）。
+\begin{enumerate}
+\item 如果 $f$ 和 $g$ 都是单射的，$g\circ f$ 必须是单射的吗？解释。
+\item 如果 $f$ 和 $g$ 都是满射的，$g\circ f$ 必须是满射的吗？解释。
+\item 假设 $g\circ f$ 是单射的。关于 $f$ 和 $g$，你能说什么（如果能说什么的话）？解释。
+\item 假设 $g\circ f$ 是满射的。关于 $f$ 和 $g$，你能说什么（如果能说什么的话）？解释。
+\end{enumerate}
+
+\textbf{提示：}用一些例子来研究。如果 $f = \begin{pmatrix}1 & 2 & 3\\a & a & b\end{pmatrix}$ 且 $g = \begin{pmatrix}a & b & c\\5 & 6 & 7\end{pmatrix}$ 呢？
+
+\item 考虑由
+\[
+f(n) = \begin{cases}n+1 & \text{如果 }n\text{ 是偶数} \\ n-3 & \text{如果 }n\text{ 是奇数。}\end{cases}
+\]
+给出的函数 $f:\Z \to \Z$。
+\begin{enumerate}
+\item $f$ 是单射的吗？证明你的答案。
+\item $f$ 是满射的吗？证明你的答案。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $f$ 是单射的。
+\begin{proof}
+设 $x$ 和 $y$ 为定义域 $\Z$ 的元素。假设 $f(x) = f(y)$。如果 $x$ 和 $y$ 都是偶数，那么 $f(x) = x+1$ 且 $f(y) = y+1$。由于 $f(x) = f(y)$，我们有 $x + 1 = y + 1$，这意味着 $x = y$。类似地，如果 $x$ 和 $y$ 都是奇数，那么 $x - 3 = y-3$，所以仍有 $x = y$。唯一的其他可能是 $x$ 是偶数而 $y$ 是奇数（或反之）。但那样 $x + 1$ 会是奇数，而 $y - 3$ 会是偶数，所以不可能是 $f(x) = f(y)$。因此如果 $f(x) = f(y)$，我们就有 $x = y$，这证明了 $f$ 是单射的。
+\end{proof}
+\item $f$ 是满射的。
+\begin{proof}
+设 $y$ 为陪域 $\Z$ 的元素。我们将证明存在定义域（$\Z$）的一个元素 $n$，使得 $f(n) = y$。有两种情形：首先，如果 $y$ 是偶数，那么设 $n = y+3$。由于 $y$ 是偶数，$n$ 是奇数，所以 $f(n) = n-3 = y+3-3 = y$，如所愿。其次，如果 $y$ 是奇数，那么设 $n = y-1$。由于 $y$ 是奇数，$n$ 是偶数，所以 $f(n) = n+1 = y-1+1 = y$，如所需。因此 $f$ 是满射的。
+\end{proof}
+\end{enumerate}
+
+\item 在学期末，一位教师给她的每个学生指定字母等级。这是一个函数吗？如果是，哪些集合构成定义域和陪域，该函数是单射的、满射的、双射的，还是两者都不是？
+
+\textbf{解答：}是的，如果你正确选择定义域和陪域，这是一个函数。定义域将是学生组成的集合，陪域将是可能的等级组成的集合。该函数几乎肯定不是单射的，因为很可能两个学生会得到相同的等级。该函数可能是满射的——如果每个等级都至少有一个学生得到，它就是满射的。
+
+\item 在红心大战（\emph{Hearts}）游戏中，四名玩家每人从一副 $52$ 张牌中发到 $13$ 张牌。这是一个函数吗？如果是，哪些集合构成定义域和陪域，该函数是单射的、满射的、双射的，还是两者都不是？
+
+\item 七名玩家在玩五张梭哈（5-card stud）。每名玩家最初从一副 $52$ 张牌中收到 $5$ 张牌。这是一个函数吗？如果是，哪些集合构成定义域和陪域，该函数是单射的、满射的、双射的，还是两者都不是？
+
+\textbf{解答：}这不是一个函数。
+
+\item 考虑函数 $f:\N \to \N$，它给出在一个有 $n$ 个人的房间里发生的握手次数，假设每个人都与所有其他人握手。给出这个函数的递归定义。
+
+\textbf{提示：}要找到递推关系，考虑当第 $n+1$ 个人进入房间时发生多少次\emph{新的}握手。
+
+\textbf{解答：}递推关系是 $f(n+1) = f(n) + n$。
+
+\item 设 $f:X \to Y$ 为一个函数，$A \subseteq X$ 为定义域的一个有限子集。关于 $|A|$ 与 $|f(A)|$ 之间的关系，你能说什么？同时考虑一般情形，以及当你知道 $f$ 是单射的、满射的或双射的时会发生什么。
+
+\textbf{解答：}一般来说，$|A| \ge |f(A)|$，因为你得到的输出不能比你拥有的输入多（每个输入恰好去往一个输出），但如果函数不是单射的，你可能得到更少的输出。如果函数是单射的，那么 $|A| = |f(A)|$，尽管即使 $f$ 不是单射的，你也可能有等式成立（它必须在\emph{限制}到 $A$ 上是单射的）。
+
+\item 设 $f:X \to Y$ 为一个函数，$B \subseteq Y$ 为陪域的一个有限子集。关于 $|B|$ 与 $|f^{-1}(B)|$ 之间的关系，你能说什么？同时考虑一般情形，以及当你知道 $f$ 是单射的、满射的或双射的时会发生什么。
+
+\textbf{解答：}一般来说，$|B|$ 与 $|f^{-1}(B)|$ 之间没有关系。这是因为 $B$ 可能包含不在 $f$ 值域中的元素，所以我们甚至可能有 $f^{-1}(B) = \emptyset$。另一方面，可能有许多来自定义域的元素全都被送到 $B$ 中的少数几个元素，使 $f^{-1}(B)$ 比 $B$ 大。
+
+更具体地说，如果 $f$ 是单射的，那么 $|B| \ge |f^{-1}(B)|$（因为 $B$ 中的每个元素至多来自定义域的一个元素）。如果 $f$ 是满射的，那么 $|B| \le |f^{-1}(B)|$（因为 $B$ 中的每个元素至少来自定义域的一个元素）。因此如果 $f$ 是双射的，那么 $|B| = |f^{-1}(B)|$。
+
+\item 设 $f:X \to Y$ 为一个函数，$A \subseteq X$ 且 $B \subseteq Y$。
+\begin{enumerate}
+\item $f^{-1}\left(f(A)\right) = A$ 吗？总是、有时、从不？解释。
+\item $f\left(f^{-1}(B)\right) = B$ 吗？总是、有时、从不？解释。
+\item 如果上面一个或两个并不总是成立，你还能说点别的吗？对特定类型的函数，等式总是成立吗？是否存在除等式之外的、总是成立的其他关系？探索一下。
+\end{enumerate}
+
+\item 设 $f:X \to Y$ 为一个函数，$A, B \subseteq X$ 为定义域的子集。
+\begin{enumerate}
+\item $f(A \cup B) = f(A) \cup f(B)$ 吗？总是、有时、还是从不？解释。
+\item $f(A \cap B) = f(A) \cap f(B)$ 吗？总是、有时、还是从不？解释。
+\end{enumerate}
+
+\textbf{提示：}其中一个并不总是真。试一些例子！
+
+\item 设 $f:X \to Y$ 为一个函数，$A, B \subseteq Y$ 为陪域的子集。
+\begin{enumerate}
+\item $f^{-1}(A \cup B) = f^{-1}(A) \cup f^{-1}(B)$ 吗？总是、有时、还是从不？解释。
+\item $f^{-1}(A \cap B) = f^{-1}(A) \cap f^{-1}(B)$ 吗？总是、有时、还是从不？解释。
+\end{enumerate}
+\end{enumerate}
+
+% 注：源仓库 sec_structures-relations 在第4版出版版中未收入（第5章只有集合与函数），故不收入。

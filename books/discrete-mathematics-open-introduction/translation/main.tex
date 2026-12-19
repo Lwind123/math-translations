@@ -1,0 +1,97 @@
+\documentclass[UTF8,fontset=none,openany]{ctexbook}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{geometry}
+\geometry{a4paper,margin=2.4cm}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{graphicx,xcolor,booktabs,enumitem}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{imakeidx}
+\makeindex
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{references.bib}
+
+
+\newcommand{\imp}{\rightarrow}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{investigate}{探究}[section]
+\newtheorem{previewactivity}{预习活动}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}{命题}[section]
+\newtheorem{lemma}{引理}[section]
+\newtheorem{corollary}{推论}[section]
+\renewcommand{\proofname}{证明}
+\setlist{nosep}
+
+\title{离散数学：开放导论}
+\author{Oscar Levin 著\\中文全译本}
+\date{原书第4版}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{译本说明}
+\addcontentsline{toc}{chapter}{译本说明}
+本书译自 Oscar Levin《Discrete Mathematics: An Open Introduction》第4版。
+原书以知识共享署名--非商业性使用--相同方式共享 4.0 国际许可协议
+（CC BY-NC-SA 4.0）发布，官网为 \url{https://discrete.openmathbooks.org/dmoi4.html}，
+源码仓库为 \url{https://github.com/oscarlevin/discrete-book}。
+本中文译本为原书的演绎作品，同样以 CC BY-NC-SA 4.0 发布：
+署名原作者 Oscar Levin，非商业使用，相同方式共享。
+许可全文见 \url{https://creativecommons.org/licenses/by-nc-sa/4.0/}。
+
+本译本包含原书前言与全部章节。习题的提示与解答按原书源文件随题译出。
+
+\tableofcontents
+
+\input{sections/frontmatter}
+
+\mainmatter
+\setcounter{chapter}{-1}
+\chapter{引论与预备知识}\label{ch:intro}
+\InputIfFileExists{sections/ch00.tex}{}{}
+\chapter{逻辑与证明}\label{ch:logic}
+\input{sections/ch01-sec11}
+\input{sections/ch01-sec12}
+\input{sections/ch01-sec13}
+\input{sections/ch01-sec14}
+\input{sections/ch01-sec15-16}
+\chapter{图论}\label{ch:graphtheory}
+\InputIfFileExists{sections/ch02-sec21-22.tex}{}{}
+\InputIfFileExists{sections/ch02-sec23-24.tex}{}{}
+\InputIfFileExists{sections/ch02-sec25-26.tex}{}{}
+\InputIfFileExists{sections/ch02-sec27-28.tex}{}{}
+\chapter{计数}\label{ch:counting}
+\InputIfFileExists{sections/ch03-sec31-32.tex}{}{}
+\InputIfFileExists{sections/ch03-sec33-34.tex}{}{}
+\InputIfFileExists{sections/ch03-sec35-36.tex}{}{}
+\InputIfFileExists{sections/ch03-sec37-39.tex}{}{}
+\chapter{数列}\label{ch:sequences}
+\InputIfFileExists{sections/ch04-sec41-42.tex}{}{}
+\InputIfFileExists{sections/ch04-sec43-44.tex}{}{}
+\InputIfFileExists{sections/ch04-sec45-47.tex}{}{}
+\chapter{离散结构再探}\label{ch:structures}
+\InputIfFileExists{sections/ch05.tex}{}{}
+\chapter{附加专题}\label{ch:additionalTopics}
+\InputIfFileExists{sections/ch06.tex}{}{}
+\appendix
+\InputIfFileExists{sections/appendix-symbols.tex}{}{}
+
+\backmatter
+\printbibliography[title={参考文献}]
+\printindex
+\end{document}

@@ -1,0 +1,1056 @@
+% 第 1.3 节 逻辑规则
+% 译自 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版
+% 源文件：source/sec_logic-rules.ptx（含 practice/logic-rules.ptx 与 exercises/logic-rules.ptx）
+\providecommand{\imp}{\rightarrow}
+
+\section{逻辑规则}\label{sec:logic-rules}
+
+\noindent\textbf{学习目标.} 学完本节后，你应当能够做到以下几点。
+\begin{enumerate}
+\item 用真值表判定两个命题是否逻辑等价。
+\item 用真值表判定一条演绎规则是否有效。
+\item 用逻辑等价与演绎规则化简命题并进行演绎。
+\end{enumerate}
+
+\subsection{本节预习}
+
+\begin{investigate}
+福尔摩斯总是穿他拥有的两件背心之一：一件粗花呢的，一件薄荷绿的。
+他总是要么穿绿背心，要么穿红鞋子。
+每当他穿紫衬衫和绿背心时，他就选择不打领结。
+他从不穿绿背心，除非他同时还穿着紫衬衫或红鞋子。
+每当他穿红鞋子时，他也穿紫衬衫。
+今天，福尔摩斯打了领结。
+他还穿了什么？
+\end{investigate}
+
+\noindent\textbf{思考题.} 花几分钟想一想上面的``探究！''问题。
+谜题的六个命题中，只有一个是原子命题。
+用这个原子命题和另一个命题，演绎出一个关于福尔摩斯可能穿了（或没穿）什么的新命题。
+解释你为什么认为你的新命题为真。
+
+\noindent\textbf{提示：}原子命题是``福尔摩斯打了领结。''复合命题中只有一个以它为``原子''之一。
+
+逻辑研究命题之间相互作用的方式。
+更确切地说，我们考虑的是命题的逻辑形式之间相互作用的方式。
+逻辑的研究不关心原子命题的内容，也不关心谓词的含义。
+例如，``如果蜘蛛有六条腿，那么萨姆走路一瘸一拐''和``如果月亮是奶酪做的，那么切达奶酪是一种奶酪''这两个论断，从逻辑的角度看是完全相同的。
+逻辑不关心萨姆是不是蜘蛛，也不关心月亮在烹饪上的构成。
+两个命题形式相同：它们都是蕴涵 $P \imp Q$。
+
+当然，在数学中，我们常常\emph{确实}知道各种原子命题之间的某种关系。
+例如，我们知道是偶数与是 $10$ 的倍数之间的关系。
+这种关系使我们能提出这样的论断：``如果我心里想的数是 $10$ 的倍数，那么它是偶数。''假设我又告诉你，我现在想的数不是偶数。
+我们就能演绎出：我想的不是 $10$ 的倍数！
+关键在于，只要我们接受这里各命题为真，我们就能在不考虑数的性质的情况下作出这一演绎。
+在试图理解复杂的推理时，如果能把论证的内容与逻辑形式分开，会让人感到非常自由，并带来急需的清晰。
+
+本节的目标是建立一些程序，根据命题的逻辑形式，分析它们的真假如何相互作用。
+我们将看到，有些复合命题无论其原子部分是真是假都必定为真，而有些命题则必定恒为假。
+对于另一些命题，可能出现两个命题总是同真同假的情形，或者只要一个命题为真，另一个命题就必定也为真的情形。
+
+建立这些关系的主要方法是\textbf{真值表}。
+构造和分析真值表有一套非常明确的程序，但对于包含许多原子命题的复杂论证，真值表会变得非常大、难以处理。
+因此，我们将用真值表来理解一些基本的等价关系与演绎，它们可以串联起来应用于一连串推理，构造更大的论证。
+
+\begin{previewactivity}
+\begin{enumerate}
+\item 考虑命题``每当福尔摩斯穿紫衬衫和绿背心时，他就选择不打领结。''设 $P$ 为命题``福尔摩斯穿紫衬衫''，$G$ 为命题``福尔摩斯穿绿背心''，$B$ 为命题``福尔摩斯打领结''。下列哪一项是把该命题译成命题逻辑的最佳译法？
+\begin{enumerate}
+\item $(P \wedge G) \imp \neg B$
+\item $(P \wedge G) \imp B$
+\item $(P \vee G) \imp \neg B$
+\item $P \wedge (G \imp B)$
+\end{enumerate}
+
+\item 考虑命题``福尔摩斯从不穿绿背心，除非他同时还穿着紫衬衫或红鞋子。''$P$ 与 $G$ 同上一题，$R$ 为命题``福尔摩斯穿红鞋子''。下列哪一项是把该命题译成命题逻辑的最佳译法？
+\begin{enumerate}
+\item $G \imp (P \vee R)$
+\item $\neg G \imp (P \vee R)$（反馈：考虑福尔摩斯确实穿了绿背心、但没穿紫衬衫或红鞋子的情形。那时 $\neg G$ 为假而 $P \vee R$ 为真，所以蕴涵为真。但在这种情形下，原命题为假。）
+\item $(P \vee R) \imp G$（反馈：考虑福尔摩斯没穿紫衬衫或红鞋子、却穿了绿背心的情形。那时 $P \vee R$ 为假而 $G$ 为真，所以蕴涵为真。但在这种情形下，原命题为假。）
+\item $(P \vee R) \imp \neg G$（反馈：考虑福尔摩斯没穿紫衬衫或红鞋子、却穿了绿背心的情形。那时 $P \vee R$ 为假而 $\neg G$ 为假，所以蕴涵为真。但在这种情形下，原命题为假。）
+\end{enumerate}
+
+\item 考虑命题``如果你主修数学，那么你将得到一份高薪工作''和命题``要么你不主修数学，要么你将得到一份高薪工作''。在下列哪些情形下，\emph{两个}命题都为真？选出所有符合的情形。
+\begin{enumerate}
+\item 你主修数学，并得到一份高薪工作。
+\item 你主修数学，但没有得到高薪工作。（反馈：事实上，在这种情形下，两个命题都为假。）
+\item 你不主修数学，但得到一份高薪工作。（反馈：这使蕴涵为真，因为``如果''部分为假；析取为真，因为第一部分为真。）
+\item 你不主修数学，也没有得到高薪工作。
+\end{enumerate}
+\end{enumerate}
+\end{previewactivity}
+
+\subsection{真值表}
+
+这里有一个关于玩大富翁的问题：
+\begin{quote}
+如果你掷出的双骰比其他任何玩家都多，那么你将输掉；或者，如果你输了，那么你一定买了最多的地产。
+\end{quote}
+这是真还是假？
+我们将回答这个问题，而且不需要知道任何关于大富翁的事情。
+相反，我们将考察这个命题的逻辑\emph{形式}。
+
+我们需要判定命题 $(P \imp Q) \vee (Q \imp R)$ 何时为真。
+利用第~\ref{sec:logic-statements}~节中联结词的定义，我们看到，要使它为真，必须 $P \imp Q$ 为真或 $Q \imp R$ 为真（或两者都为真）。
+前者在 $P$ 为假或 $Q$ 为真时为真，后者在 $Q$ 为假或 $R$ 为真时为真。
+所以——嗯，事情变得有点乱。
+幸运的是，我们可以用\textbf{真值表}做一张图表，记录所有可能性。
+
+想法是这样的：在每一行中，我们列出每个命题变量取 T 与 F（真与假）的一种可能组合，然后记下所讨论的（复合）命题在该情形下是真还是假。
+我们对 T 与 F 的每一种可能组合都这样做。
+于是我们就能清楚地看到命题在哪些情形下为真、哪些情形下为假。
+对于复杂的命题，我们会先填入命题各部分的值，把任务分解成更小、更易处理的小块。
+
+由于一个命题的真值完全由其各部分的真值及它们的联结方式决定，你所需要知道的只是每个逻辑联结词的真值表，而这些我们已经在第~\ref{sec:logic-statements}~节中见过了。
+
+这里考虑的真值表都是在基本真值表的基础上，多次应用基本规则构建起来的。
+
+\begin{example}\label{ex:imp-disj}
+为命题 $\neg P \vee Q$ 制作一张真值表。
+
+\textbf{解：}注意，这个命题不是 $\neg(P \vee Q)$；否定只属于 $P$。
+这里的\textbf{主联结词}是 $\vee$，这意味着我们将\emph{最后}使用那个真值表。
+首先应用 $\neg$ 的真值表，然后以 $\neg P$ 和 $Q$ 为``输入''应用 $\vee$ 的真值表。
+
+由于有两个变量，T 与 F 共有四种可能的组合。
+把这些放在一起，就得到下面的真值表。
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$P$ & $Q$ & $\neg P$ & $\neg P \vee Q$ \\ \hline
+T & T & F & T \\
+T & F & F & F \\
+F & T & T & T \\
+F & F & T & T
+\end{tabular}
+\end{center}
+
+我们加了一列 $\neg P$，使填写最后一列更容易。
+$\neg P$ 列中的条目由 $P$ 列中的条目决定。
+然后，要填写最后一列，只需看 $Q$ 列和 $\neg P$ 列，并使用 $\vee$ 的规则。
+\end{example}
+
+现在让我们回答关于大富翁的问题。
+
+\begin{example}
+用真值表分析命题``如果你掷出的双骰比其他任何玩家都多，那么你将输掉；或者，如果你输了，那么你一定买了最多的地产。''
+
+\textbf{解：}把命题用符号表示为 $(P \imp Q) \vee (Q \imp R)$，其中 $P$ 是命题``你掷出的双骰比其他任何玩家都多''，$Q$ 是命题``你将输掉''，$R$ 是命题``你一定买了最多的地产''。现在制作真值表。
+
+真值表必须包含 $8$ 行，以涵盖三个命题真假的每一种可能组合。
+完整的真值表如下：
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+$P$ & $Q$ & $R$ & $P \imp Q$ & $Q \imp R$ & $(P \imp Q) \vee (Q \imp R)$ \\ \hline
+T & T & T & T & T & T \\
+T & T & F & T & F & T \\
+T & F & T & F & T & T \\
+T & F & F & F & T & T \\
+F & T & T & T & T & T \\
+F & T & F & T & F & T \\
+F & F & T & T & T & T \\
+F & F & F & T & T & T
+\end{tabular}
+\end{center}
+
+前三列只是三个命题取 T 与 F 的所有可能组合的系统列举（你能看出四个命题的 $16$ 种可能组合该如何列举吗？）。
+接下来两列由 $P$、$Q$、$R$ 的值和蕴涵的定义决定。
+然后，最后一列由前两列的值和 $\vee$ 的定义决定。
+我们关心的正是这最后一列。
+
+注意，在八种可能的情形中，所讨论的命题都为真。
+所以我们关于大富翁的命题为真（无论你拥有多少地产、掷出多少双骰，或者你是输是赢）。
+\end{example}
+
+关于大富翁的命题是\textbf{重言式}的一个例子，即仅凭其逻辑形式就必然为真的命题。
+重言式恒为真，但它们并不能告诉我们多少关于世界的事情。
+判定该命题为真并不需要任何关于大富翁的知识，因此知道该命题为真也告诉不了我们任何关于大富翁的事情。
+同样为真的是：``如果月亮是奶酪做的，那么猫王还活着；或者，如果猫王还活着，那么独角兽有 $5$ 条腿。''
+
+\subsection{逻辑等价}
+
+你可能已经注意到，在例~\ref{ex:imp-disj} 中，$\neg P \vee Q$ 的真值表的最后一列与 $P \imp Q$ 的真值表的最后一列完全相同：
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$P$ & $Q$ & $P \imp Q$ & $\neg P \vee Q$ \\ \hline
+T & T & T & T \\
+T & F & F & F \\
+F & T & T & T \\
+F & F & T & T
+\end{tabular}
+\end{center}
+
+这说明，无论 $P$ 和 $Q$ 是什么，命题 $\neg P \vee Q$ 与 $P \imp Q$ 要么都为真，要么都为假。
+因此我们说这两个命题\textbf{逻辑等价}。
+
+\begin{definition}[逻辑等价]
+两个（复合）命题 $P$ 与 $Q$ 称为\textbf{逻辑等价}，如果 $P$ 为真当且仅当 $Q$ 为真。
+也就是说，在对其原子部分的任何真值赋值下，$P$ 与 $Q$ 都有相同的真值。
+
+我们把这写作 $P \equiv Q$。
+\end{definition}
+
+要验证两个命题逻辑等价，你可以为每个命题制作真值表，并检查两个命题对应的列是否完全相同。
+
+在第~\ref{sec:logic-implications}~节中，我们曾断言：只要一个蕴涵为真，它的逆否命题也为真。
+现在我们可以把这一断言表述为下面的定理。
+
+\begin{theorem}\label{thm:contrapositive}
+一个蕴涵与其逆否命题逻辑等价。
+也就是说，
+\begin{align*}
+P \imp Q \equiv \neg Q \imp \neg P.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+我们只需考察真值表。
+
+\begin{center}
+\begin{tabular}{c|c|c}
+$P$ & $Q$ & $P \imp Q$ \\ \hline
+T & T & T \\
+T & F & F \\
+F & T & T \\
+F & F & T
+\end{tabular}
+\qquad
+\begin{tabular}{c|c|c|c|c}
+$P$ & $Q$ & $\neg Q$ & $\neg P$ & $\neg Q \imp \neg P$ \\ \hline
+T & T & F & F & T \\
+T & F & T & F & F \\
+F & T & F & T & T \\
+F & F & T & T & T
+\end{tabular}
+\end{center}
+
+（注意，两个表中真值组合的顺序相同，所以我们很容易看出最后一列完全相同。）
+\end{proof}
+
+认识到两个命题逻辑等价可能非常有帮助。
+重新表述一个数学命题，常常能让人洞察它在说什么，或者如何证明或反驳它。
+利用真值表，我们可以系统地验证两个命题确实逻辑等价。
+
+\begin{example}
+命题``不会下雨或下雪''与``不会下雨且不会下雪''逻辑等价吗？
+
+\textbf{解：}我们想知道 $\neg(P \vee Q)$ 是否与 $\neg P \wedge \neg Q$ 逻辑等价。
+制作一张同时包含两个命题的真值表：
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$P$ & $Q$ & $\neg(P \vee Q)$ & $\neg P \wedge \neg Q$ \\ \hline
+T & T & F & F \\
+T & F & F & F \\
+F & T & F & F \\
+F & F & T & T
+\end{tabular}
+\end{center}
+
+由于两个命题的真值在每一行都相等，这两个命题逻辑等价。
+\end{example}
+
+注意，这个例子给了我们一种把否定``分配''到析取（``或''）上的方法。
+我们对分配到合取（``且''）上也有类似的规则：
+
+\begin{theorem}[德摩根律]
+析取或合取的否定，分别与否定的合取或析取逻辑等价。
+也就是说，
+\begin{align*}
+\neg(P \wedge Q) \equiv \neg P \vee \neg Q,
+\end{align*}
+以及
+\begin{align*}
+\neg(P \vee Q) \equiv \neg P \wedge \neg Q.
+\end{align*}
+\end{theorem}
+
+这表明，或许有一种``代数''可以应用于命题（好吧，确实有：它叫做\emph{布尔代数}），把一个命题变换成另一个命题。
+我们可以开始收集有用的逻辑等价例子，并把它们依次应用于一个命题，而不必写出一张复杂的真值表。
+
+德摩根律并不能直接帮助我们处理蕴涵，但正如我们在上面看到的，每个蕴涵都可以写成一个析取：
+
+\begin{proposition}[蕴涵即析取]
+\begin{align*}
+P \imp Q \equiv \neg P \vee Q.
+\end{align*}
+例如：``如果一个数是 $4$ 的倍数，那么它是偶数''等价于``一个数不是 $4$ 的倍数，或者（不然）它是偶数。''
+\end{proposition}
+
+有了这一点和德摩根律，你可以把任何命题\emph{化简}到否定只作用于原子命题的程度。
+嗯，只不过你可能会得到多个否定叠在一起。
+但这很容易处理：
+
+\begin{proposition}[双重否定]
+\begin{align*}
+\neg \neg P \equiv P.
+\end{align*}
+例如：``并非 $c$ 不是奇数''的意思是``$c$ 是奇数。''
+\end{proposition}
+
+让我们看看如何应用我们遇到的这些等价关系。
+
+\begin{example}
+不用真值表，证明命题 $\neg(P \imp Q)$ 与 $P \wedge \neg Q$ 逻辑等价。
+
+\textbf{解：}我们想从其中一个命题出发，经过一连串逻辑等价的命题，把它变换成另一个。
+从 $\neg(P \imp Q)$ 开始。
+我们可以把蕴涵改写为析取，所以它逻辑等价于
+\begin{align*}
+\neg(\neg P \vee Q).
+\end{align*}
+现在应用德摩根律，得到
+\begin{align*}
+\neg\neg P \wedge \neg Q.
+\end{align*}
+最后，用双重否定得到 $P \wedge \neg Q$。
+\end{example}
+
+注意，上面的例子说明，蕴涵的否定\emph{不是}蕴涵：它是一个合取！
+我们之前在第~\ref{sec:logic-statements}~节中见过这一点，但它如此重要、如此有用，值得把它表述为一条定理。
+
+\begin{theorem}[蕴涵的否定]\label{thm:neg-imp}
+蕴涵的否定是合取：
+\begin{align*}
+\neg(P \imp Q) \equiv P \wedge \neg Q.
+\end{align*}
+也就是说，蕴涵为假的唯一方式是假设为真\emph{且}结论为假。
+\end{theorem}
+
+要验证两个命题逻辑等价，你可以使用真值表，也可以使用一连串逻辑等价的替换。
+真值表方法虽然繁琐，但有一个优点：它能验证两个命题\emph{不}逻辑等价。
+
+\begin{example}
+命题 $(P \vee Q) \imp R$ 与 $(P \imp R) \vee (Q \imp R)$ 逻辑等价吗？
+
+\textbf{解：}注意，虽然我们可以开始用逻辑等价的替换改写这些命题，希望把一个变换成另一个，但我们永远无法确定，我们的失败究竟是因为它们不逻辑等价，还是因为我们缺乏想象力。
+所以，我们改为制作一张真值表：
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$P$ & $Q$ & $R$ & $(P \vee Q) \imp R$ & $(P \imp R) \vee (Q \imp R)$ \\ \hline
+T & T & T & T & T \\
+T & T & F & F & F \\
+T & F & T & T & T \\
+T & F & F & F & T \\
+F & T & T & T & T \\
+F & T & F & F & T \\
+F & F & T & T & T \\
+F & F & F & T & T
+\end{tabular}
+\end{center}
+
+看第四行（或第六行）。
+在这种情形下，$(P \imp R) \vee (Q \imp R)$ 为真，但 $(P \vee Q) \imp R$ 为假。
+因此这两个命题不逻辑等价。
+
+虽然我们没有逻辑等价，但事实是：只要 $(P \vee Q) \imp R$ 为真，$(P \imp R) \vee (Q \imp R)$ 也为真。
+这告诉我们，我们可以从 $(P \vee Q) \imp R$ \emph{演绎}出 $(P \imp R) \vee (Q \imp R)$，只是不能反过来。
+\end{example}
+
+\subsection{量化命题的等价}
+
+到目前为止，我们看过的所有例子都只涉及\emph{命题}逻辑，其中逻辑的基本单位是或真或假的命题。
+我们也可以说，两个涉及量词和谓词的命题是逻辑等价的。
+
+有时量词与等价关系毫无关系。
+例如，
+\begin{align*}
+\forall x\, (P(x) \imp Q(x)) \equiv \forall x\, (\neg P(x) \vee Q(x)).
+\end{align*}
+只要我们把 $x$ 换成一个常元，剩下的就是两个凭其命题形式而逻辑等价的命题。
+
+另一些时候——更有趣的时候——正是量词的逻辑使命题逻辑等价。
+这里特别有趣的是，我们不能用真值表来验证这些等价关系！
+
+相反，我们需要把论域当作一个集合来推理。
+例如，让我们考虑否定如何与量词相互作用。
+
+考虑论断``所有奇数都是素数''。我们可以用符号把它表示为 $\forall x\, (O(x) \imp P(x))$。
+这个命题显然不真，所以\emph{为真}的是``并非所有奇数都是素数''（即 $\neg\forall x\, (O(x) \imp P(x))$）。
+我们怎么知道？
+很简单：$9$。
+是的，$9$ 是奇数但不是素数。
+但仅仅一个奇数不是素数就够了吗？
+
+要反驳一个全称论断，你只需要\emph{一个}反例。
+你只需要表明，\emph{存在}一个数，使该论断对它为假。
+在我们的情形中，我们有等价关系
+\begin{align*}
+\neg\forall x\, (O(x) \imp P(x)) \equiv \exists x\, (O(x) \wedge \neg P(x)).
+\end{align*}
+如果我们暂时忽略量词，剩下的就是
+\begin{align*}
+\neg(O \imp P) \equiv O \wedge \neg P,
+\end{align*}
+这正是定理~\ref{thm:neg-imp} 的一个例子。
+新的、有趣的部分是：当我们否定全称量词时，我们得到了一个存在量词。
+
+否定存在量词会得到全称量词。
+这说得通。
+如果不存在具有某种性质的东西，那么一切东西都不具有那种性质。
+
+\begin{proposition}[量词与否定]
+\begin{quote}
+$\neg \forall x\, P(x)$ 等价于 $\exists x\, \neg P(x)$。
+
+$\neg \exists x\, P(x)$ 等价于 $\forall x\, \neg P(x)$。
+\end{quote}
+\end{proposition}
+
+用符号来说，我们可以把否定符号越过量词，但这会使量词改变类型。
+
+另一种理解为什么这说得通的方法是：全称量词就像（可能无限的）合取，因为它们断言该性质对这个东西、那个东西、另一个东西……一切东西都为真。
+存在量词就像（可能无限的）析取：该性质至少对一个东西为真，可能是这个，或那个，或另一个，或……。
+德摩根律告诉我们，当我们否定一个合取时，得到一个析取；当我们否定一个析取时，得到一个合取。
+一切都恰如其分，这不是很棒吗？
+
+\begin{example}
+假设我们断言不存在最小的数。
+我们可以把这翻译成符号：
+\begin{align*}
+\neg \exists x\, \forall y\, (x \le y).
+\end{align*}
+（``并非存在一个数 $x$，使得对所有数 $y$，$x$ 小于或等于 $y$。''）
+
+然而，我们知道否定如何与量词相互作用：我们可以把否定越过量词，办法是改变量词的类型（在全称与存在之间切换）。
+所以上面的命题应当\emph{逻辑等价}于
+\begin{align*}
+\forall x\, \exists y\, (y < x).
+\end{align*}
+注意，$y < x$ 是 $x \le y$ 的否定。
+这读作：``对每个数 $x$，都存在一个数 $y$ 比 $x$ 小。''我们看到，这是提出我们原论断的另一种方式。
+\end{example}
+
+重要的是要强调，谓词逻辑\emph{扩展}了命题逻辑（很像量子力学扩展了经典力学）。
+我们学到的关于逻辑等价与演绎的一切仍然适用。
+然而，谓词逻辑使我们能以更高的分辨率分析命题，深入到各个命题 $P$、$Q$ 等的内部。
+
+为此，我们需要理解量词与联结词如何相互作用。
+我们已经看到了一些关于否定与量词的内容。
+其他联结词呢？
+让我们看一个例子，探讨全称量词与析取如何能够（或不能）协同工作。
+
+\begin{example}
+考虑两个命题
+\begin{align*}
+\forall x\, (P(x) \vee Q(x)) \qquad \qquad \forall x\, P(x) \vee \forall x\, Q(x).
+\end{align*}
+它们逻辑等价吗？
+
+\textbf{解：}这两个命题\emph{不}逻辑等价。
+直观上，左边的命题断言一切东西要么是 $P$ 类东西，要么是 $Q$ 类东西。
+右边的命题断言，要么一切东西都是 $P$ 类东西，要么一切东西都是 $Q$ 类东西。
+它们\emph{感觉}不同。
+
+为了确定，我们想找谓词 $P(x)$ 与 $Q(x)$ 以及某个论域，使得其中一个命题为真、另一个为假。
+不妨设 $P(x)$ 为``$x$ 是偶数''，$Q(x)$ 为``$x$ 是奇数''。我们的论域将是所有整数（因为这是偶数与奇数有意义的数集）。
+
+左边的命题为真！
+每个数要么是偶数，要么是奇数。
+但每个数都是偶数吗？
+不是。
+每个数都是奇数吗？
+不是。
+所以右边的命题为假（它是一个\emph{假或假}）。
+
+有趣的是，右边的命题蕴涵左边的命题。
+也就是说，
+\begin{align*}
+(\forall x\, P(x) \vee \forall x\, Q(x)) \imp \forall x\, (P(x) \vee Q(x))
+\end{align*}
+恒为真。
+
+这类似于重言式，不过我们把那个术语保留给命题逻辑中的必然真理。
+谓词逻辑中必然为真的命题有一个更显赫的称号：\textbf{逻辑律}（有时也叫\textbf{逻辑有效}，但那就不那么有趣了）。
+\end{example}
+
+我们也可以考虑量词之间如何相互作用。
+
+\begin{example}
+你能交换量词的顺序吗？
+例如，考虑两个命题：
+\begin{align*}
+\forall x\, \exists y\, P(x,y) \qquad \text{与} \qquad \exists y\, \forall x\, P(x,y).
+\end{align*}
+它们逻辑等价吗？
+
+\textbf{解：}这两个命题\emph{不}逻辑等价。
+为了看出这一点，我们应当给出谓词 $P(x,y)$ 的一种解释，使其中一个命题为真、另一个为假。
+
+设 $P(x,y)$ 为谓词 $x < y$。
+在自然数中，对所有 $x$ 都存在某个 $y$ 大于该 $x$，这是真的（因为有无穷多个数）。
+然而，不存在一个自然数 $y$ 大于每个数 $x$。
+因此，$\forall x\, \exists y\, P(x,y)$ 可能为真，而 $\exists y\, \forall x\, P(x,y)$ 为假。
+
+但我们不能反过来做。
+如果存在某个 $y$，使得每个 $x$ 都满足 $P(x,y)$，那么当然，对每个 $x$ 都存在某个 $y$ 满足 $P(x,y)$。
+前者是说，我们能找到一个对每个 $x$ 都管用的 $y$。
+后者允许不同的 $y$ 对不同的 $x$ 管用，但没有任何东西阻止我们使用那个对每个 $x$ 都管用的同一个 $y$。
+换句话说，虽然这两个命题之间没有逻辑等价，但我们确实有一条有效的演绎规则：
+
+\begin{center}
+\begin{tabular}{rl}
+& $\exists y\, \forall x\, P(x,y)$ \\ \cline{2-2}
+$\therefore$ & $\forall x\, \exists y\, P(x,y)$
+\end{tabular}
+\end{center}
+
+再换一种说法，这表明单个命题
+\begin{align*}
+\exists y\, \forall x\, P(x,y) \imp \forall x\, \exists y\, P(x,y)
+\end{align*}
+恒为真；它是一条逻辑律。
+\end{example}
+
+\subsection{演绎}
+
+前面我们曾断言，下面是一个有效论证：
+\begin{quote}
+如果伊迪丝吃她的蔬菜，那么她可以吃一块饼干。
+伊迪丝吃了她的蔬菜。
+因此，伊迪丝得到一块饼干。
+\end{quote}
+我们怎么知道这是有效的？
+让我们看命题的形式。
+设 $P$ 表示``伊迪丝吃她的蔬菜''，$Q$ 表示``伊迪丝可以吃一块饼干''。于是论证的逻辑形式是：
+
+\begin{center}
+\begin{tabular}{rl}
+& $P \imp Q$ \\
+& $P$ \\ \cline{2-2}
+$\therefore$ & $Q$
+\end{tabular}
+\end{center}
+
+这是一条\textbf{演绎规则}的例子，即一种恒为有效的论证形式。
+这一条是一条特别著名的规则，叫做\emph{肯定前件式}（modus ponens）。
+你确信它是一条有效的演绎规则吗？
+如果不确信，考虑下面的真值表：
+
+\begin{center}
+\begin{tabular}{c|c|c}
+$P$ & $Q$ & $P \imp Q$ \\ \hline
+T & T & T \\
+T & F & F \\
+F & T & T \\
+F & F & T
+\end{tabular}
+\end{center}
+
+这只是 $P \imp Q$ 的真值表，但这里重要的是，演绎规则的每一行在真值表中都有自己的一列。
+记住，一个论证是有效的，如果在前提为真的条件下，结论必定为真。
+在这种情形下，前提是 $P \imp Q$ 与 $P$。
+真值表的哪些\emph{行}对应于这两者都为真？
+$P$ 在前两行中为真，而在这两行中，只有第一行也使 $P \imp Q$ 为真。
+瞧，在这唯一一种情形下，$Q$ 也为真。
+所以，如果 $P \imp Q$ 与 $P$ 都为真，我们看到 $Q$ 也必定为真。
+
+把演绎规则想成一种\emph{单向}的逻辑等价。
+两个命题逻辑等价，如果在真值表中第一个命题为真的每一行，第二个也为真，并且在第二个命题为真的每一行，第一个也为真。
+演绎只需要这两个部分中的第一个。
+
+下面是另外几个例子。
+
+\begin{example}
+证明下面是一条有效的演绎规则。
+\begin{center}
+\begin{tabular}{rl}
+& $P \imp Q$ \\
+& $\neg P \imp Q$ \\ \cline{2-2}
+$\therefore$ & $Q$
+\end{tabular}
+\end{center}
+
+\textbf{解：}我们制作一张包含论证形式所有行的真值表：
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$P$ & $Q$ & $P \imp Q$ & $\neg P$ & $\neg P \imp Q$ \\ \hline
+T & T & T & F & T \\
+T & F & F & F & T \\
+F & T & T & T & T \\
+F & F & T & T & F
+\end{tabular}
+\end{center}
+
+（我们包含 $\neg P$ 一列，只是作为得到 $\neg P \imp Q$ 一列的辅助步骤。）
+
+现在看 $P \imp Q$ 与 $\neg P \imp Q$ 都为真的所有行。
+这只发生在第 $1$ 行和第 $3$ 行。
+嘿！
+在那些行中 $Q$ 也为真，所以该论证形式是有效的（它是一条有效的演绎规则）。
+\end{example}
+
+\begin{example}
+判定下面是否是一条有效的演绎规则。
+\begin{center}
+\begin{tabular}{rl}
+& $P \imp R$ \\
+& $Q \imp R$ \\
+& $R$ \\ \cline{2-2}
+$\therefore$ & $P \vee Q$
+\end{tabular}
+\end{center}
+
+\textbf{解：}让我们制作一张包含全部四个命题的真值表。
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+$P$ & $Q$ & $R$ & $P \imp R$ & $Q \imp R$ & $P \vee Q$ \\ \hline
+T & T & T & T & T & T \\
+T & T & F & F & F & T \\
+T & F & T & T & T & T \\
+T & F & F & F & T & T \\
+F & T & T & T & T & T \\
+F & T & F & T & F & T \\
+F & F & T & T & T & F \\
+F & F & F & T & T & F
+\end{tabular}
+\end{center}
+
+看倒数第二行。
+这里论证的三个前提都为真，但结论为假。
+因此这不是一条有效的演绎规则。
+
+趁真值表就在我们面前，看第 $1$、$3$、$5$ 行。
+这些是命题 $P \imp R$、$Q \imp R$ 与 $P \vee Q$ 都为真的仅有的行。
+碰巧在这些行中 $R$ 也为真。
+于是我们发现了一条我们知道\emph{确实}有效的新演绎规则：
+
+\begin{center}
+\begin{tabular}{rl}
+& $P \imp R$ \\
+& $Q \imp R$ \\
+& $P \vee Q$ \\ \cline{2-2}
+$\therefore$ & $R$
+\end{tabular}
+\end{center}
+\end{example}
+
+\paragraph{量词演绎}
+我们也可以为量词写下演绎规则。
+例如，这样一条规则可以是：
+
+\begin{center}
+\begin{tabular}{rl}
+& $\forall x\, P(x)$ \\ \cline{2-2}
+$\therefore$ & $\exists x\, P(x)$
+\end{tabular}
+\end{center}
+
+如果一切东西都是 $P$ 类东西，那么必定存在某个东西是 $P$ 类东西。\footnote{注意，这确实假设了你的论域非空。}
+这些规则不能用真值表验证，而对这类谓词逻辑的完整处理超出了本书的范围。
+
+\subsection{阅读问题}
+
+\begin{enumerate}
+\item 要检查两个命题是否逻辑等价，你可以使用真值表。
+解释你在真值表中会寻找什么，才能得出两个命题逻辑等价的结论。
+什么会告诉你它们\emph{不}逻辑等价？
+\item 要检查一条演绎规则是否\emph{有效}，你可以使用真值表。
+解释你在完成的真值表中会寻找什么，才能说演绎规则有效；什么会告诉你演绎规则\emph{不}有效。
+\item 读完本节后，你有什么问题？
+至少写下一个你对本节内容感到好奇的问题。
+\end{enumerate}
+
+\subsection{练习题}
+
+\begin{enumerate}
+\item 为命题 $(P \wedge Q) \rightarrow (P \vee Q)$ 制作一张真值表。
+
+\textbf{解答：}如果你想一想这个命题在说什么，它是重言式（在每种情形下都为真）是说得通的。
+完整的真值表是：
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$P$ & $Q$ & $P \wedge Q$ & $P \vee Q$ & $(P \wedge Q) \rightarrow (P \vee Q)$ \\ \hline
+T & T & T & T & T \\
+T & F & F & T & T \\
+F & T & F & T & T \\
+F & F & F & F & T
+\end{tabular}
+\end{center}
+
+\item 完成命题 $\neg Q \vee (Q \rightarrow P)$ 的真值表。
+如果你知道上面的命题为假，你能对 $P$ 与 $Q$ 得出什么结论？
+
+\textbf{解答：}真值表是：
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$P$ & $Q$ & $\neg Q$ & $Q \rightarrow P$ & $\neg Q \vee (Q \rightarrow P)$ \\ \hline
+T & T & F & T & T \\
+T & F & T & T & T \\
+F & T & F & F & F \\
+F & F & T & T & T
+\end{tabular}
+\end{center}
+如果这个命题为假，我们必定处于第三行，于是 $P$ 为假、$Q$ 为真。
+
+\item 为命题 $Q \rightarrow (\neg P \vee R)$ 构造一张真值表。
+
+\textbf{解答：}完整的真值表是：
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+$P$ & $Q$ & $R$ & $\neg P$ & $\neg P \vee R$ & $Q \rightarrow (\neg P \vee R)$ \\ \hline
+T & T & T & F & T & T \\
+T & T & F & F & F & F \\
+T & F & T & F & T & T \\
+T & F & F & F & F & T \\
+F & T & T & T & T & T \\
+F & T & F & T & T & T \\
+F & F & T & T & T & T \\
+F & F & F & T & T & T
+\end{tabular}
+\end{center}
+
+\item 通过为两个命题完成真值表，判定命题 $P \rightarrow (Q \vee R)$ 与 $(P \rightarrow Q) \vee (P \rightarrow R)$ 是否逻辑等价。
+
+\textbf{解答：}完整的真值表是：
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$P$ & $Q$ & $R$ & $P \rightarrow (Q \vee R)$ & $(P \rightarrow Q) \vee (P \rightarrow R)$ \\ \hline
+T & T & T & T & T \\
+T & T & F & T & T \\
+T & F & T & T & T \\
+T & F & F & F & F \\
+F & T & T & T & T \\
+F & T & F & T & T \\
+F & F & T & T & T \\
+F & F & F & T & T
+\end{tabular}
+\end{center}
+由于两列完全相同，这两个命题逻辑等价。
+
+\item 判定下面是否是一条有效的演绎规则：
+\begin{center}
+\begin{tabular}{rl}
+& $P \rightarrow Q$ \\
+& $\neg Q$ \\ \cline{2-2}
+$\therefore$ & $\neg P$
+\end{tabular}
+\end{center}
+
+\textbf{解答：}完整的真值表是：
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$P$ & $Q$ & $P \rightarrow Q$ & $\neg Q$ & $\neg P$ \\ \hline
+T & T & T & F & F \\
+T & F & F & T & F \\
+F & T & T & F & T \\
+F & F & T & T & T
+\end{tabular}
+\end{center}
+只有一行使两个前提都为真（第 $4$ 行）。
+在这一行中，结论也为真。
+因此该演绎规则有效。
+
+\item 判定下面是否是一条有效的演绎规则：
+\begin{center}
+\begin{tabular}{rl}
+& $P \rightarrow (Q \vee R)$ \\
+& $\neg(P \rightarrow Q)$ \\ \cline{2-2}
+$\therefore$ & $R$
+\end{tabular}
+\end{center}
+
+\textbf{解答：}完整的真值表是：
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$P$ & $Q$ & $R$ & $P \rightarrow (Q \vee R)$ & $\neg(P \rightarrow Q)$ \\ \hline
+T & T & T & T & F \\
+T & T & F & T & F \\
+T & F & T & T & T \\
+T & F & F & F & T \\
+F & T & T & T & F \\
+F & T & F & T & F \\
+F & F & T & T & F \\
+F & F & F & T & F
+\end{tabular}
+\end{center}
+只有一行使两个前提都为真（第 $3$ 行）。
+在这一行中，结论也为真，所以该演绎规则有效。
+
+\item 判定下面是否是一条有效的演绎规则：
+\begin{center}
+\begin{tabular}{rl}
+& $(P \wedge Q) \rightarrow R$ \\
+& $\neg P \vee \neg Q$ \\ \cline{2-2}
+$\therefore$ & $\neg R$
+\end{tabular}
+\end{center}
+
+\textbf{解答：}完整的真值表是：
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+$P$ & $Q$ & $R$ & $(P \wedge Q) \rightarrow R$ & $\neg P \vee \neg Q$ & $\neg R$ \\ \hline
+T & T & T & T & F & F \\
+T & T & F & F & F & T \\
+T & F & T & T & T & F \\
+T & F & F & T & T & T \\
+F & T & T & T & T & F \\
+F & T & F & T & T & T \\
+F & F & T & T & T & F \\
+F & F & F & T & T & T
+\end{tabular}
+\end{center}
+在第 $3$、$5$、$7$ 行中，两个前提都为真，但结论为假。
+因此该演绎规则无效。
+
+\item 判定下面是否是一条有效的演绎规则：
+\begin{center}
+\begin{tabular}{rl}
+& $P \rightarrow Q$ \\
+& $P \wedge \neg Q$ \\ \cline{2-2}
+$\therefore$ & $R$
+\end{tabular}
+\end{center}
+
+\textbf{解答：}完整的真值表是：
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$P$ & $Q$ & $R$ & $P \rightarrow Q$ & $P \wedge \neg Q$ \\ \hline
+T & T & T & T & F \\
+T & T & F & T & F \\
+T & F & T & F & T \\
+T & F & F & F & T \\
+F & T & T & T & F \\
+F & T & F & T & F \\
+F & F & T & T & F \\
+F & F & F & T & F
+\end{tabular}
+\end{center}
+没有任何一行使两个前提都为真（事实上，这些是相互矛盾的前提；第二个是第一个的否定）。
+因此，在两个前提都为真的每一行（即没有任何一行）中，结论也为真。
+所以该演绎规则有效。
+（这是``从矛盾可以推出一切''的一个例子。）
+
+\item 下列命题中，哪些是\emph{逻辑律}？也就是说，无论你的论域是什么、无论你把谓词解释为什么含义，下列哪些命题都为真？选出所有符合的命题。
+\begin{enumerate}
+\item $\forall x\, (P(x) \vee \neg P(x))$。
+\item $\exists x\, P(x) \imp \forall x\, P(x)$。
+\item $\neg\forall x\, P(x) \imp \exists x\, P(x)$。
+\item $\forall x\, \exists y\, P(x,y) \iff \exists y\, \forall x\, P(x,y)$。
+\end{enumerate}
+\end{enumerate}
+
+\subsection{附加习题}
+
+\begin{enumerate}
+\item 你偶然遇到两个巨魔在玩陆军棋（Stratego）。
+他们告诉你：
+\begin{quote}
+巨魔 1：如果我们是表亲，那么我们两个都是无赖。
+
+巨魔 2：我们是表亲，或者我们两个都是无赖。
+\end{quote}
+两个巨魔可能都是骑士吗？
+回想一下，所有巨魔要么是永远说真话的骑士，要么是永远说谎的无赖。
+解释你的答案，以及你如何能用真值表找到它。
+
+\textbf{提示：}你大概可以靠手算逐一推理各种情形，但试着制作一张真值表。
+用两个命题，$P$ 为``我们是表亲''，$Q$ 为``我们两个都是无赖''。
+
+\item 接下来你遇到三个巨魔，他们很体贴地戴着名牌。
+他们说：
+\begin{description}
+\item[帕特] 如果奎因或我是骑士，那么瑞安也是。
+\item[奎因] 瑞安是骑士，而且如果帕特是骑士，那么我也是。
+\item[瑞安] 奎因是无赖，但帕特和我属于同一派别。
+\end{description}
+制作一张包含全部三个命题的真值表。
+然后用真值表确定每个巨魔的派别。
+
+\item 考虑关于一场派对的命题：``如果今天是你的生日或将会有蛋糕，那么将会有蛋糕。''
+\begin{enumerate}
+\item 把上面的命题翻译成符号。
+清楚地说明哪个命题是 $P$、哪个命题是 $Q$。
+\item 为该命题制作一张真值表。
+\item 假设该命题为真，如果你知道将会有蛋糕，你能得出什么结论（如果能得出的话）？
+\item 假设该命题为真，如果你知道不会有蛋糕，你能得出什么结论（如果能得出的话）？
+\item 假设你发现该命题是个谎言。
+你能得出什么结论？
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $P$：今天是你的生日；$Q$：将会有蛋糕。$(P \vee Q) \imp Q$。
+\item 提示：你应当得到三个 T 和一个 F。
+\item 只能得出将会有蛋糕。
+\item 今天\emph{不是}你的生日！
+\item 今天是你的生日，但蛋糕是个谎言。
+\end{enumerate}
+
+\item 杰夫·波辛顿在一家高级披萨店，决定点一份卡尔佐内饺。
+当服务员问他想在里面放什么时，他回答道：``我要么要意大利辣香肠，要么要香肠。
+另外，如果我有香肠，那么我还必须包括鹌鹑。
+哦，还有，如果我有意大利辣香肠或鹌鹑，那么我还必须有乳清干酪。''
+\begin{enumerate}
+\item 把杰夫的点单翻译成逻辑符号。
+\item 服务员知道杰夫要么是说谎者，要么是说真话者（所以要么他说的一切都为假，要么一切都为真）。
+他是哪一种？
+\item 关于杰夫想要的卡尔佐内饺的配料，服务员能得出什么结论（如果能得出的话）？
+\end{enumerate}
+
+\textbf{提示：}你应当用符号 $P, Q, R, S$ 写下三个命题。
+如果杰夫是说真话者，那么全部三个命题都为真。
+如果他是说谎者，那么全部三个命题都为假。
+但在任一情形下，我们还不知道这四个原子命题是真是假，因为他并没有单独说出它们。
+
+真值表可能会有帮助，尽管大概并非完全必要。
+
+\item 判定下面两个命题是否逻辑等价：$\neg(P \imp Q)$ 与 $P \wedge \neg Q$。
+解释你如何知道自己是正确的。
+
+\textbf{解答：}为每个命题制作一张真值表并比较。
+这两个命题逻辑等价。
+
+\item 化简下列命题（使否定只出现在变量正前方）。
+\begin{enumerate}
+\item $\neg(P \imp \neg Q)$。
+\item $(\neg P \vee \neg Q) \imp \neg (\neg Q \wedge R)$。
+\item $\neg((P \imp \neg Q) \vee \neg (R \wedge \neg R))$。
+\item 下面这句话为假：如果萨姆不是男人，那么克里斯是女人，并且克里斯不是女人。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $P \wedge Q$。
+\item $(\neg P \vee \neg Q) \imp (Q \vee \neg R)$；或者，先把蕴涵换成析取：$(P \wedge Q) \vee (Q \vee \neg R)$。
+\item $(P \wedge Q) \wedge (R \wedge \neg R)$。
+这必然为假，所以它也等价于 $P \wedge \neg P$。
+\item 要么萨姆是女人且克里斯是男人，要么克里斯是女人。
+\end{enumerate}
+
+\item 用德摩根律和你知道的任何其他逻辑等价事实，化简下列命题。
+写出你的全部步骤。
+你最终的命题应当使否定只直接出现在命题变量或谓词（$P$、$Q$、$E(x)$ 等）旁边，并且没有双重否定。
+最好只使用合取、析取和否定。
+\begin{enumerate}
+\item $\neg((\neg P \wedge Q) \vee \neg(R \vee \neg S))$。
+\item $\neg((\neg P \imp \neg Q) \wedge (\neg Q \imp R))$（小心蕴涵）。
+\item 对上面两部分，用真值表验证你的答案是正确的。
+也就是说，用真值表检查给定的命题与你提出的化简确实逻辑等价。
+\end{enumerate}
+
+\item 考虑命题``如果一个数是三角数或平方数，那么它不是素数''。
+\begin{enumerate}
+\item 为命题 $(T \vee S) \imp \neg P$ 制作一张真值表。
+\item 如果你相信该命题为\emph{假}，一个反例需要具备什么性质？
+通过引用你的真值表来解释。
+\item 如果该命题为真，关于数 $5657$（它肯定是素数），你能得出什么结论？
+同样，用真值表来解释。
+\end{enumerate}
+
+\textbf{提示：}
+\begin{enumerate}
+\item 将有三行使该命题为假。
+\item 考虑求值为假的那三行，并说出 $T$、$S$、$P$ 在那里的真值。
+\item 你要找的是 $P$ 为真且整个命题为真的那一行。
+\end{enumerate}
+
+\item 汤米·弗拉纳根在告诉你他昨天下午吃了什么。
+他告诉你：``我吃了爆米花或葡萄干。
+另外，如果我吃了黄瓜三明治，那么我喝了汽水。
+但我没有喝汽水或茶。''
+当然，你知道汤米是世界上最糟糕的说谎者，他说的一切都是假的。
+汤米吃了什么？
+
+通过用命题变量（$P, Q, R, S, T$）写出汤米的全部命题、取它们的否定，并用这些来演绎汤米实际上吃了什么，来论证你的答案。
+
+\textbf{提示：}写下三个命题，然后取每个命题的否定（因为他是说谎者）。
+你应当发现汤米吃了一样东西、喝了一样东西。
+（$Q$ 代表黄瓜三明治。）
+
+\item 你能把蕴涵串联起来吗？
+也就是说，如果 $P \imp Q$ 且 $Q \imp R$，这是否意味着 $P \imp R$？
+证明下面是一条有效的演绎规则：
+\begin{center}
+\begin{tabular}{rl}
+& $P \imp Q$ \\
+& $Q \imp R$ \\ \cline{2-2}
+$\therefore$ & $P \imp R$
+\end{tabular}
+\end{center}
+
+\item 假设 $P$ 与 $Q$ 是（可能是复合的）命题。
+证明：$P$ 与 $Q$ 逻辑等价，当且仅当 $P \iff Q$ 是重言式。
+
+\textbf{提示：}这些概念在真值表方面意味着什么？
+
+\item 假设 $P_1, P_2, \ldots, P_n$ 与 $Q$ 是（可能是复合的）命题。
+再假设
+\begin{center}
+\begin{tabular}{rl}
+& $P_1$ \\
+& $P_2$ \\
+& $\vdots$ \\
+& $P_n$ \\ \cline{2-2}
+$\therefore$ & $Q$
+\end{tabular}
+\end{center}
+是一条有效的演绎规则。
+证明命题
+\begin{align*}
+(P_1 \wedge P_2 \wedge \cdots \wedge P_n) \imp Q
+\end{align*}
+是重言式。
+
+\item 考虑下面的命题。
+把每个命题翻译成符号，用谓词 $F(x,y)$ 表示``人 $x$ 在时间 $y$ 可以被愚弄''。判定这些命题中是否有任何两个彼此等价，或者是否有任何一个蕴涵另一个——在这一语境中或在一般情形下。
+\begin{enumerate}
+\item 你可以在所有时间愚弄一些人。
+\item 你可以在某些时间愚弄所有人。
+\item 你总是可以愚弄一些人。
+\item 有时你可以愚弄所有人。
+\end{enumerate}
+
+\item 假设 $P(x)$ 是某个谓词，命题 $\forall x\, P(x)$ 为真。
+$\exists x\, P(x)$ 也为真吗？
+换句话说，命题 $\forall x\, P(x) \imp \exists x\, P(x)$ 恒为真吗？
+逆命题恒为真吗？
+假设论域非空。
+
+\textbf{提示：}试一个例子。
+如果 $P(x)$ 是谓词``$x$ 是素数''呢？
+如果它是``如果 $x$ 能被 $4$ 整除，那么它是偶数''呢？
+当然，例子不足以在一般情形下证明某事，但这正是这个问题的全部要点所在。
+
+\item 当我们试图通过考虑一个命题为假时会发生什么来证明它时，化简否定将特别有用。
+对下面的每个命题，尽可能简单地写出该命题的\emph{否定}。
+不要只是说``并非……''。
+\begin{enumerate}
+\item 每个数要么是偶数，要么是奇数。
+\item 存在一个既是等差数列又是等比数列的数列。
+\item 对所有数 $n$，如果 $n$ 是素数，那么 $n+3$ 不是素数。
+\end{enumerate}
+
+\textbf{提示：}把命题翻译成符号，然后用公式化的规则化简否定（即量词规则与德摩根律），可能会有帮助。
+例如，化简后，第一个命题你应当得到 $\forall x\, (\neg E(x) \wedge \neg O(x))$。
+然后把这翻译回中文。
+
+\item 我们可以用把否定越过量词的规则来化简谓词逻辑中的命题，然后再对``内部''的命题部分应用逻辑等价。
+化简下面的命题（使否定只直接出现在谓词旁边）。
+\begin{enumerate}
+\item $\neg \exists x\, \forall y\, (\neg O(x) \vee E(y))$。
+\item $\neg \forall x\, \neg \forall y\, \neg(x < y \wedge \exists z\, (x < z \vee y < z))$。
+\item 存在一个数 $n$，没有其他数小于或等于 $n$。
+\item 下面这句话为假：对每个数 $n$，都存在另外两个数，使 $n$ 介于它们之间。
+\end{enumerate}
+
+\textbf{解答：}
+\begin{enumerate}
+\item $\forall x\, \exists y\, (O(x) \wedge \neg E(y))$。
+\item $\exists x\, \forall y\, (x \ge y \vee \forall z\, (x \ge z \wedge y \ge z))$。
+\item 存在一个数 $n$，每个其他数都严格大于 $n$。
+\item 存在一个数 $n$，它不介于任何另外两个数之间。
+\end{enumerate}
+
+\item 把下面的命题化简到否定符号只直接出现在谓词旁边的程度。
+\begin{enumerate}
+\item $\neg \forall x\, \forall y\, (x < y \vee y < x)$。
+\item $\neg(\exists x\, P(x) \imp \forall y\, P(y))$。
+\end{enumerate}
+\end{enumerate}
