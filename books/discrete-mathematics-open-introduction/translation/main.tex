@@ -1,10 +1,23 @@
 \documentclass[UTF8,fontset=none,openany,zihao=-4]{ctexbook}
 \linespread{1.2}
+% 正文字号放大到四号（约14pt）：zihao 类选项只接受 -4/5/-5，故重定义字号阶梯
+\makeatletter
+\renewcommand{\normalsize}{\@setfontsize\normalsize{14}{20}\abovedisplayskip 14\p@ \@plus4\p@ \@minus7\p@\abovedisplayshortskip \z@ \@plus4\p@\belowdisplayshortskip 7\p@ \@plus4\p@ \@minus4\p@\belowdisplayskip \abovedisplayskip\let\@listi\@listI}
+\renewcommand{\small}{\@setfontsize\small{12}{17}\abovedisplayskip 12\p@ \@plus3\p@ \@minus6\p@\abovedisplayshortskip \z@ \@plus3\p@\belowdisplayshortskip 6\p@ \@plus3\p@ \@minus3\p@\belowdisplayskip \abovedisplayskip}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize{10.5}{14.5}\abovedisplayskip 10\p@ \@plus2\p@ \@minus5\p@\abovedisplayshortskip \z@ \@plus3\p@\belowdisplayshortskip 5\p@ \@plus2\p@ \@minus2\p@\belowdisplayskip \abovedisplayskip}
+\renewcommand{\large}{\@setfontsize\large{16}{22}}
+\renewcommand{\Large}{\@setfontsize\Large{18}{24}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE{21}{27}}
+\renewcommand{\huge}{\@setfontsize\huge{25}{32}}
+\renewcommand{\@listI}{\leftmargin\leftmargini\topsep 10\p@ \@plus3\p@ \@minus5\p@\parsep 5\p@ \@plus2\p@ \@minus1\p@\itemsep \parsep}
+\let\@listi\@listI
+\makeatother
+\normalsize
 \setCJKmainfont{Noto Serif CJK SC}
 \setCJKsansfont{Noto Sans CJK SC}
 \setCJKmonofont{Noto Sans Mono CJK SC}
 \usepackage{geometry}
-\geometry{a4paper,margin=2.4cm}
+\geometry{a4paper,margin=2.2cm}
 \usepackage{amsmath,amssymb,mathtools,amsthm}
 \usepackage{unicode-math}
 \setmathfont{latinmodern-math.otf}
@@ -36,6 +49,11 @@
 \newtheorem{corollary}{推论}[section]
 \renewcommand{\proofname}{证明}
 \setlist{nosep}
+% 大字号下长行内公式易溢出：放宽断行弹性并降低公式内断行罚分
+\emergencystretch=3em
+\relpenalty=200
+\binoppenalty=200
+\allowdisplaybreaks
 
 \title{离散数学：开放导论}
 \author{Oscar Levin 著\\中文全译本}
