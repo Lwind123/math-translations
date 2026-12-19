@@ -28,6 +28,10 @@
 - `errata/` 勘误表（中英双份）
 - `glossary.md` 全书术语表
 - `source/` 原书 PDF（不推送，仅本地对照）
+- `translation/assets/images/qrcode.png` 前言二维码图片，来自原书官方源码仓库
+  oscarlevin/discrete-book 的 `assets/images/qrcode.png`，指向
+  https://discrete.openmathbooks.org/ 。该 PNG 为二进制文件，未随文本 snapshot
+  推送到本仓库；本地构建时放在上述路径即可，缺失时可从官方源码仓库重新下载。
 
 ## 构建
 
