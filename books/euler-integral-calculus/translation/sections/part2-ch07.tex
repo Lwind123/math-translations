@@ -1,0 +1,736 @@
+% 欧拉《积分学原理》卷一 第二部分第七章
+% （原书结构：Liber prior, Sectio secunda
+%  De integratione aequationum differentialium 之 Caput VII）
+% 底本：1824 年第三版（圣彼得堡）拉丁原文 vol1.pdf，
+% 章题页无页码（即 p.422），正文 §650 起；
+% 全章至 p.434 上半、§667 止，其后为 Sectio tertia
+% （第三部分）题页，故本章是第二部分末章。
+% 本章仅 13 页（p.422--434）、§650--§667，故整章译完，
+% 不作前半截译：问题 85（§650）及其推论 1--3
+% （§651--§653）、附注 1--2（§654--§655）、
+% 问题 86（§656）及其推论 1--3（§657--§659）
+% 与附注（§660）、例 1--2（§661--§662）与附注（§663）、
+% 问题 87（§664）及其推论 1--2（§665--§666）
+% 与附注（§667）。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译；
+% 公式逐页对照底本页图核录，保留原书记号：
+% 微分记作 \partial x，平方写作 xx、yy、aa、bb，
+% \omega、\psi 为小增量，a'、b'、A' 为下一步的值，
+% {}'x、{}'y、{}'V 为原书表中末步之前的值，
+% integrale completum 译「完全积分」（今通解），
+% integrale particulare 译「特积分」（今特解），
+% approximatio 译「逼近」，intervallum 译「区间」。
+% 原书误印照录并加译注，未默改：§665 的标题
+% Corollarium 2. 与 §666 重复，据次序应为推论 1。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论用逼近法积分微分方程}
+% De integratione aequationum differentialium per approximationem
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % §650：给定初值 x=a、y=b，在每个极小区间上把
+  % V=\partial y/\partial x 看作常数 A，y=b+A\omega，
+  % 逐步得到 a',b'；a'',b''；……。蓝曲线为真解示意，
+  % 橙色折线为逐步逼近，步长越小越贴近（§652）。
+  \draw[->,gray] (-0.3,0) -- (6.2,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.3) -- (0,4.0) node[above] {$y$};
+  \draw[deepblue,very thick,domain=0.7:5.6,samples=80,smooth]
+    plot (\x,{0.55+0.16*(\x-0.7)*(\x-0.7)});
+  \draw[softorange,very thick]
+    (0.7,0.55) -- (1.9,0.86) -- (3.1,1.42)
+    -- (4.3,2.35) -- (5.5,3.65);
+  \foreach \px/\py in {0.7/0.55,1.9/0.86,3.1/1.42,4.3/2.35,5.5/3.65}
+    \fill[softred] (\px,\py) circle (2.2pt);
+  \draw[softgreen,thick,dashed] (0.7,0) -- (0.7,0.55);
+  \draw[softpurple,thick,dashed] (1.9,0) -- (1.9,0.86);
+  \node[below] at (0.7,-0.08) {$a$};
+  \node[below] at (1.9,-0.08) {$a'$};
+  \node[below] at (3.1,-0.08) {$a''$};
+  \node[below] at (4.3,-0.08) {$a'''$};
+  \node[left] at (0.62,0.55) {$b$};
+  \node[above left] at (1.9,0.86) {$b'$};
+  \node[above left] at (3.1,1.42) {$b''$};
+  \node[deepblue] at (4.85,1.55) {真曲线（示意）};
+  \node[softorange,align=center] at (2.35,2.85)
+    {每步把 $V$ 看作常数 $A$\\$y=b+A\omega$（§650）};
+  \node[align=center,font=\small] at (2.9,-1.35)
+    {给定初值 $x=a$、$y=b$，逐个极小区间推进：\\
+     $b'=b+A(a'-a)$，$b''=b'+A'(a''-a')$，等等；\\
+     区间越小越准确，但误差也会累积（§652--§653）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 85}
+\textbf{650.} 给定任意一个微分方程，
+试近似地给出它的完全积分。
+
+\emph{解。} 设 $x$ 与 $y$ 是两个变量，
+微分方程是在它们之间提出的，
+而这个方程将具有这样的形式：
+\[
+\frac{\partial y}{\partial x}=V,
+\]
+其中 $V$ 是 $x$ 与 $y$ 的任意函数。
+现在，既然所要求的是完全积分，
+这应当这样理解：当给 $x$ 赋予某个确定的值，
+比如 $x=a$ 时，另一个变量 $y$ 取得某个给定的值，
+比如 $y=b$。因此我们先这样处理这个问题：
+求当给 $x$ 赋予一个与 $a$ 略有差别的值时 $y$ 的值，
+即置 $x=a+\omega$，来求 $y$。
+而因为 $\omega$ 是一个极小的部分，
+$y$ 的值也将与 $b$ 只有极小的差别；
+于是，当 $x$ 只从 $a$ 变到 $a+\omega$ 时，
+其间可以把量 $V$ 看作常数。
+因此，置 $x=a$、$y=b$ 时设 $V=A$，
+对于这一微小的变化我们将有
+$\dfrac{\partial y}{\partial x}=A$，
+于是积分得 $y=b+A(x-a)$，
+这里当然加上了这样一个常数，
+使置 $x=a$ 时得 $y=b$。
+因此我们定 $x=a+\omega$，便得
+\[
+y=b+A\omega.
+\]
+正如我们在这里由起初给定的 $x=a$ 与 $y=b$，
+求出了紧接着的 $x=a+\omega$ 与 $y=b+A\omega$，
+同样也可以从这些值出发，
+经由极小的区间继续推进，
+直到最终到达与最初的值相距任意远的值。
+为了把这些运算更清楚地摆在眼前，
+让我们依次按下面的方式进行：
+\[
+\begin{array}{c|l}
+\text{各量} & \text{相继的值}\\
+\hline
+x & a,\ a',\ a'',\ a''',\ a^{\mathrm{IV}},\ \dots,\ {}'x,\ x\\
+y & b,\ b',\ b'',\ b''',\ b^{\mathrm{IV}},\ \dots,\ {}'y,\ y\\
+V & A,\ A',\ A'',\ A''',\ A^{\mathrm{IV}},\ \dots,\ {}'V,\ V
+\end{array}
+\]
+即，由起初给定的 $x=a$ 与 $y=b$，得 $V=A$；
+然后对于第二组值，将有 $b'=b+A(a'-a)$，
+其中差 $a'-a$ 是任意取的极小量。
+由此，置 $x=a'$ 与 $y=b'$，便得出 $V=A'$，
+进而对于第三组值将得到 $b''=b'+A'(a''-a')$，
+在这里置 $x=a''$ 与 $y=b''$，求得 $V=A''$。
+现在对于第四组值，我们将有
+$b'''=b''+A''(a'''-a'')$，
+由此置 $x=a'''$ 与 $y=b'''$，
+便得出 $V=A'''$，这样就可以推进到与最初的值
+相距任意远的值。而展示 $x$ 的相继值的第一列，
+可以任意取，只要它经由极小的区间上升，
+或者也下降。
+
+\section*{推论 1}
+\textbf{651.} 因此，对于每一个极小区间，
+计算都以同样的方式进行，
+这样便得到后续的值所依赖的那些值。
+用这种方式，对于每一个所取的 $x$ 的值，
+都可以给出 $y$ 的相应值。
+
+\section*{推论 2}
+\textbf{652.} 所取的区间——$x$ 的值经由它们推进——
+越小，为每一个值求出的值就越准确。
+然而其间，在每一个区间中所犯的误差，
+即使小得多，也会因数量众多而累积起来。
+
+\section*{推论 3}
+\textbf{653.} 而这一计算中的误差由此产生：
+我们在每一个区间中把 $x$ 与 $y$ 两个量
+都看作常数，这样函数 $V$ 便被当作常数。
+因此，$V$ 的值从一个区间到下一个区间
+变化得越大，就越要担心较大的误差。
+
+\section*{附注 1}
+\textbf{654.} 这一不便尤其出现在
+$V$ 的值或者消失、或者增至无穷的地方，
+即使 $x$ 与 $y$ 所发生的变动相当小。
+而在这些情形中，至少过大的误差
+将用下面的方式避免：
+设在这种区间的开始处 $x=a$、$y=b$，
+然后在所给的方程本身中置
+$x=a+\omega$ 与 $y=b+\psi$，
+使 $\dfrac{\partial\psi}{\partial\omega}=V$；
+而在 $V$ 中也作同样的代换
+$x=a+\omega$ 与 $y=b+\psi$，
+使量 $\omega$ 与 $\psi$ 被看作极小量，
+即在低次幂面前舍弃高次幂，
+因为用这种方式，对于这些区间，
+积分大多能够实际地进行。
+而这种修正几乎从来不需要，
+除非由 $a$ 与 $b$ 的值本身产生的项彼此抵消。
+例如，设有这个方程
+\[
+\frac{\partial y}{\partial x}=\frac{aa}{xx-yy},
+\]
+并且在开始处应当有 $x=a$ 与 $y=a$；
+现在对于由此开始的区间，
+置 $x=a+\omega$ 与 $y=a+\psi$，
+便将有
+\[
+\frac{\partial\psi}{\partial\omega}
+=\frac{aa}{2a\omega-2a\psi},
+\]
+即 $2\omega\,\partial\psi-2\psi\,\partial\psi
+=a\,\partial\omega$，
+即
+$\partial\omega-\dfrac{2\omega\,\partial\psi}{a}
+=\dfrac{-2\psi\,\partial\psi}{a}$，
+它乘以 $e^{\frac{-2\psi}{a}}=1-\dfrac{2\psi}{a}$
+并积分，给出
+\[
+\left(1-\frac{2\psi}{a}\right)\omega
+=\frac{-2}{a}\int\left(1-\frac{2\psi}{a}\right)
+\psi\,\partial\psi
+=-\frac{\psi\psi}{a},
+\]
+因为置 $\omega=0$ 时必须有 $\psi=0$。
+由此便得到
+\[
+\omega=\frac{-\psi\psi}{a-2\psi}=\frac{-\psi\psi}{a},
+\qquad\text{即}\qquad
+a(a'-a)=-(b'-b)^{2},
+\]
+其中 $b=a$；由此得出，对于下一个区间，
+$b'=b+\surd\bigl(-a(a'-a)\bigr)$，
+在这种情形中显然，$x$ 的值不能增大到超过 $a$，
+因为 $y$ 将成为虚的。
+
+\section*{附注 2}
+\textbf{655.} 到处都有人讲授用无穷级数
+表示微分方程的积分的规则，
+而这些规则大多有这样的缺陷：
+它们只给出特积分，
+此外，这些级数只在某种确定的情形下收敛，
+因此在其他情形中派不上任何用场。
+例如，若提出方程
+$\partial y+y\,\partial x=ax^{n}\,\partial x$，
+我们被要求一般地设想这样一个级数
+\[
+y=Ax^{\alpha}+Bx^{\alpha+1}+Cx^{\alpha+2}
++Dx^{\alpha+3}+Ex^{\alpha+4}+\text{etc.},
+\]
+把它代入，便有
+\[
+\left.
+\begin{aligned}
+&\alpha Ax^{\alpha-1}+(\alpha+1)Bx^{\alpha}
++(\alpha+2)Cx^{\alpha+1}+(\alpha+3)Dx^{\alpha+2}
++\text{etc.}\\
+&\qquad{}+A\qquad{}+B\qquad{}+C\qquad{}+\text{etc.}\\
+&\qquad{}-ax^{n}
+\end{aligned}
+\right\}=0.
+\]
+因此定 $\alpha-1=n$，即 $\alpha=n+1$，
+便有 $A=\dfrac{a}{n+1}$，
+然后把其余的项化为零，
+\[
+B=\frac{-A}{n+2},\qquad
+C=\frac{-B}{n+3},\qquad
+D=\frac{-C}{n+4},\qquad\text{etc.},
+\]
+这样便将得到这个级数
+\[
+\begin{aligned}
+y={}&\frac{ax^{n+1}}{n+1}
+-\frac{ax^{n+2}}{(n+1)(n+2)}
++\frac{ax^{n+3}}{(n+1)(n+2)(n+3)}\\
+&-\frac{ax^{n+4}}{(n+1)(n+2)(n+3)(n+4)}
+\ \text{etc.}
+\end{aligned}
+\]
+然而这个积分只是特积分，
+因为当 $x$ 消失时，$y$ 同时也消失，
+除非 $n+1$ 是负数；
+而这时这个级数并不收敛，
+除非把 $x$ 取为非常小。
+因此由此根本无法知道，
+对于 $x$ 的任意值，$y$ 的什么值与之相应。
+而我们在这里勾画的方法却没有这一缺陷，
+因为它首先给出完全积分，
+即当给 $x$ 赋予一个给定的值时，
+它赋予 $y$ 一个给定的值；
+然后经由极小的区间推进，
+它总是接近于真值，
+并且可以推进到任意远。
+而用下面的方式，
+这一方法还可以进一步完善。
+
+\section*{问题 86}
+\textbf{656.} 把前面那种近似积分微分方程的方法
+进一步完善，使它较少偏离真值。
+
+\emph{解。} 提出要积分的方程
+$\dfrac{\partial y}{\partial x}=V$，
+上面所讲的方法的误差由此产生：
+在每一个区间中，函数 $V$ 被看作常数，
+而它实际上却发生着变化，
+尤其是在区间没有被定为极小时。
+而 $V$ 在任何一个区间中的可变性，
+可以用与我们在前一部分 §321 中所用的
+相似的方式纳入计算。
+即，如果现在与 $x$ 相应的是 $y$，
+由微分的性质我们看到，
+与 $x-n\,\partial x$ 相应的是
+\[
+y-n\,\partial y
++\frac{n(n+1)}{1.2}\,\partial\partial y
+-\frac{n(n+1)(n+2)}{1.2.3}\,\partial^{3}y
++\text{etc.},
+\]
+这个值在取 $n$ 为无穷时将是
+\[
+y-n\,\partial y+\frac{nn\,\partial\partial y}{1.2}
+-\frac{n^{3}\partial^{3}y}{1.2.3}
++\frac{n^{4}\partial^{4}y}{1.2.3.4}-\text{etc.}
+\]
+现在定 $x-n\,\partial x=a$ 与
+\[
+y-n\,\partial y+\frac{nn\,\partial\partial y}{1.2}
+-\frac{n^{3}\partial^{3}y}{1.2.3}
++\frac{n^{4}\partial^{4}y}{1.2.3.4}-\text{etc.}=b,
+\]
+而这些值在任何一个区间中都被看作最初的值，
+其末端的值则用 $x$ 与 $y$ 表示。
+既然 $n=\dfrac{x-a}{\partial x}$，
+便有
+\[
+y=b+\frac{(x-a)\,\partial y}{\partial x}
+-\frac{(x-a)^{2}\partial\partial y}{1.2\,\partial x^{2}}
++\frac{(x-a)^{3}\partial^{3}y}{1.2.3\,\partial x^{3}}
+-\frac{(x-a)^{4}\partial^{4}y}{1.2.3.4\,\partial x^{4}}
++\text{etc.},
+\]
+这个表达式，如果 $x$ 不比 $a$ 大很多，
+就收敛得非常好，
+因此非常适合于近似地求出 $y$ 的值。
+然而为了展开这个级数的每一项，
+应当注意 $\dfrac{\partial y}{\partial x}=V$，
+由此 $\dfrac{\partial\partial y}{\partial x^{2}}
+=\dfrac{\partial V}{\partial x}$。
+而因为 $V$ 是 $x$ 与 $y$ 的函数，
+如果我们置 $\partial V=M\,\partial x+N\,\partial y$，
+由于 $\dfrac{\partial y}{\partial x}=V$，
+便有 $\dfrac{\partial\partial y}{\partial x^{2}}
+=M+NV$，
+即用上面已经讲过的表达方式，
+\[
+\frac{\partial\partial y}{\partial x^{2}}
+=\left(\frac{\partial V}{\partial x}\right)
++V\left(\frac{\partial V}{\partial y}\right),
+\]
+这个表达式正如它产生于前面的
+$\dfrac{\partial y}{\partial x}=V$，
+同样由它将产生下面这个：
+\[
+\begin{aligned}
+\frac{\partial^{3}y}{\partial x^{3}}
+={}&\left(\frac{\partial\partial V}{\partial x^{2}}\right)
++\left(\frac{\partial V}{\partial x}\right)
+\left(\frac{\partial V}{\partial y}\right)
++2V\left(\frac{\partial\partial V}{\partial x\,\partial y}\right)\\
+&+V\left(\frac{\partial V}{\partial y}\right)^{2}
++VV\left(\frac{\partial\partial V}{\partial y^{2}}\right).
+\end{aligned}
+\]
+因为 $y$ 的值本身还不知道，
+用这种方式至少得到一个代数方程，
+$x$ 与 $y$ 之间的关系由它表示，
+除非在各项中置 $y=b$ 就足够了。
+
+而 §322 中所讲的另一种运算，
+将显式地确定与每一个区间的末端的 $x$
+相应的 $y$ 的值，
+当在同一区间的开始处有 $x=a$ 与 $y=b$ 时。
+因为由此置 $x=a+n\,\partial a$，
+如果我们把 $a$ 与 $b$ 看作变量，
+便有
+\[
+y=b+n\,\partial b
++\frac{n(n-1)}{1.2}\,\partial\partial b
++\frac{n(n-1)(n-2)}{1.2.3}\,\partial^{3}b
++\text{etc.},
+\]
+因为 $n=\dfrac{x-a}{\partial a}$，
+因而是无穷数，便有
+\[
+y=b+\frac{(x-a)\,\partial b}{\partial a}
++\frac{(x-a)^{2}\partial\partial b}{1.2\,\partial a^{2}}
++\frac{(x-a)^{3}\partial^{3}b}{1.2.3\,\partial a^{3}}
++\text{etc.}
+\]
+而 $\dfrac{\partial b}{\partial a}=V$，
+只要在函数 $V$ 中写 $x=a$ 与 $y=b$；
+然后把同样的值代入 $x$ 与 $y$，便有
+\[
+\frac{\partial\partial b}{\partial a^{2}}
+=\left(\frac{\partial V}{\partial x}\right)
++V\left(\frac{\partial V}{\partial y}\right)
+\quad\text{与}\quad
+\]
+\[
+\begin{aligned}
+\frac{\partial^{3}b}{\partial a^{3}}
+={}&\left(\frac{\partial\partial V}{\partial x^{2}}\right)
++2V\left(\frac{\partial\partial V}{\partial x\,\partial y}\right)
++VV\left(\frac{\partial\partial V}{\partial y^{2}}\right)\\
+&+\left(\frac{\partial V}{\partial y}\right)
+\left[\left(\frac{\partial V}{\partial x}\right)
++V\left(\frac{\partial V}{\partial y}\right)\right],
+\end{aligned}
+\]
+后续的项应当以相似的方式构成。
+因此，在我们写了 $x=a$ 与 $y=b$ 之后，
+设
+\[
+\frac{\partial y}{\partial x}=A,\qquad
+\frac{\partial\partial y}{\partial x^{2}}=B,\qquad
+\frac{\partial^{3}y}{\partial x^{3}}=C,\qquad
+\frac{\partial^{4}y}{\partial x^{4}}=D,\qquad\text{etc.},
+\]
+而与值 $x=a+\omega$ 相应的将是这个值
+\[
+y=b+A\omega+\tfrac12B\omega^{2}
++\tfrac16C\omega^{3}+\tfrac1{24}D\omega^{4}
++\text{etc.},
+\]
+这两个值现在将是下一个区间的初始值，
+末端的值应当以相似的方式由它们求出。
+
+\section*{推论 1}
+\textbf{657.} 因为我们在这里考虑了函数 $V$
+的可变性，现在就可以把区间定得更大，
+而如果我们愿意把那些式子 $A$、$B$、$C$、$D$ 等等
+无穷地继续下去，区间就可以取为任意大，
+而这时对于 $y$ 将产生一个无穷级数。
+
+\section*{推论 2}
+\textbf{658.} 如果我们只取所求得的级数的
+前两项，使 $y=b+A\omega$，
+便将得到前面的确定方式，
+由此同时清楚地看到，
+在那里所犯的误差等于后续各项合在一起的值。
+
+\section*{推论 3}
+\textbf{659.} 然而即使我们取所求得的级数的
+更多项，把区间定得过大仍然是不明智的，
+以便使 $\omega$ 取得一个适中的值，
+尤其是在量 $B$、$C$、$D$ 等等变得非常大时。
+
+\section*{附注}
+\textbf{660.} 当这些系数 $A$、$B$、$C$、$D$ 等等中
+的某一些增至无穷时，
+这些运算受到最大的妨碍。
+而这只发生在某些确定的区间中，
+在那里量 $V$ 本身或者化为零、或者化为无穷，
+对于这一不便应当如何应对，
+我们已经指出过，
+不久还将更准确地说明。
+此外，对于每一个区间，
+计算都以同样的方式进行，
+这样，当它的计算方式对于第一个区间
+——它从任意取的值 $x=a$ 与 $y=b$ 开始——
+已经求得时，
+同样的方式对于后续的区间也将有效。
+因为当对于第一个区间的末端有
+\[
+x=a+\omega=a'
+\qquad\text{与}\qquad
+y=b+A\omega+\tfrac12B\omega^{2}
++\tfrac16C\omega^{3}+\tfrac1{24}D\omega^{4}
++\text{etc.}=b'
+\]
+时，这些将是第二个区间的初始值，
+末端的值应当以相似的方式由它们求出；
+即在这里，计算将同样依赖于字母 $a'$ 与 $b'$，
+正如前面的计算依赖于字母 $a$ 与 $b$，
+这一点由下面所附的例子将看得更清楚。
+
+\section*{例 1}
+\textbf{661.} 近似地求微分方程
+$\partial y=\partial x\,(x^{n}+cy)$ 的完全积分。
+
+因为在这里 $V=\dfrac{\partial y}{\partial x}=x^{n}+cy$，
+微分便有
+\[
+\frac{\partial\partial y}{\partial x^{2}}
+=nx^{\,n-1}+cx^{n}+ccy,
+\]
+这样继续下去，
+\[
+\begin{aligned}
+\frac{\partial^{3}y}{\partial x^{3}}
+&=n(n-1)x^{\,n-2}+ncx^{\,n-1}+ccx^{n}+c^{3}y,\\
+\frac{\partial^{4}y}{\partial x^{4}}
+&=n(n-1)(n-2)x^{\,n-3}+n(n-1)cx^{\,n-2}
++nccx^{\,n-1}+c^{3}x^{n}+c^{4}y,\\
+&\qquad\text{etc.}
+\end{aligned}
+\]
+因此，如果我们置与值 $x=a$ 相应的是 $y=b$，
+与另一个任意的值 $x=a+\omega$ 相应的将是
+\[
+\begin{aligned}
+y={}&b+\omega(cb+a^{n})
++\tfrac12\omega^{2}(ccb+ca^{n}+na^{\,n-1})\\
+&+\tfrac16\omega^{3}
+\bigl[c^{3}b+cca^{n}+nca^{\,n-1}
++n(n-1)a^{\,n-2}\bigr]\\
+&+\tfrac1{24}\omega^{4}
+\bigl[c^{4}b+c^{3}a^{n}+ncca^{\,n-1}
++n(n-1)ca^{\,n-2}\\
+&\qquad\qquad{}+n(n-1)(n-2)a^{\,n-3}\bigr]
+\quad\text{etc.},
+\end{aligned}
+\]
+这个级数，在把量 $\omega$ 取为足够小时，
+收敛得非常快；这样，置 $a+\omega=a'$，
+而 $y$ 的相应值为 $b'$，
+由此以相似的方式我们将到达后续的值，
+这一运算可以继续到任意远。
+
+\section*{例 2}
+\textbf{662.} 近似地求微分方程
+$\partial y=\partial x\,(xx+yy)$ 的完全积分。
+
+因为在这里 $\dfrac{\partial y}{\partial x}=V=xx+yy$，
+连续微分便有
+\[
+\begin{aligned}
+\frac{\partial\partial y}{\partial x^{2}}
+&=2x+2xxy+2y^{3}\quad\text{与}\\
+\frac{\partial^{3}y}{\partial x^{3}}
+&=2+4xy+2x^{4}+8xxyy+6y^{4},\\
+\frac{\partial^{4}y}{\partial x^{4}}
+&=4y+12x^{3}+20xyy+16x^{4}y+40xxy^{3}+24y^{5},\\
+\frac{\partial^{5}y}{\partial x^{5}}
+&=40x^{2}+24y^{2}+104x^{3}y+120xy^{3}
++16x^{6}+136x^{4}y^{2}\\
+&\qquad{}+240x^{2}y^{4}+120y^{6}.
+\end{aligned}
+\]
+因此，如果在开始处 $x=a$、$y=b$，便有
+\[
+\begin{aligned}
+A&=aa+bb,\\
+B&=2a+2aab+2b^{3},\\
+C&=2+4ab+2a^{4}+8aabb+6b^{4},\\
+D&=4b+12a^{3}+20abb+16a^{4}b+40ab^{3}+24b^{5},\\
+E&=40a^{2}+24b^{2}+104a^{3}b+120ab^{3}
++16a^{6}+136a^{4}b^{2}\\
+&\qquad{}+240a^{2}b^{4}+120b^{6},
+\end{aligned}
+\]
+由此，与另一个任意的值 $x=a+\omega$ 相应的将是
+\[
+y=b+A\omega+\tfrac12B\omega^{2}
++\tfrac16C\omega^{3}+\tfrac1{24}D\omega^{4}
++\tfrac1{120}E\omega^{5}+\text{etc.},
+\]
+而由这样两个值——设它们是 $x=a'$ 与 $y=b'$——
+又可以求出后续的值。
+
+\section*{附注}
+\textbf{663.} 因为全部事情都归结为
+求出这些系数 $A$、$B$、$C$、$D$ 等等，
+我注意到，它们可以不用微分而求得，
+这一点在这最后一个例子
+$\dfrac{\partial y}{\partial x}=xx+yy$ 中
+将这样实现。
+当我们定置 $x=a$ 时 $y=b$，
+一般地置 $x=a+\omega$ 与 $y=b+\psi$，
+我们的方程将取这种形式
+\[
+\frac{\partial\psi}{\partial\omega}
+=aa+bb+2a\omega+\omega\omega
++2b\psi+\psi\psi,
+\]
+而因为当 $\omega$ 消失时 $\psi$ 同时消失，
+我们取
+\[
+\psi=\alpha\omega+\beta\omega^{2}
++\gamma\omega^{3}+\delta\omega^{4}
++\varepsilon\omega^{5}+\text{etc.},
+\]
+把这个值代入，便将产生
+\[
+\begin{aligned}
+&\alpha+2\beta\omega+3\gamma\omega^{2}
++4\delta\omega^{3}+5\varepsilon\omega^{4}
++\text{etc.}\\
+&\qquad=aa+bb+2a\omega+\omega\omega\\
+&\qquad\qquad{}+2\alpha b\omega
++2\beta b\omega^{2}+2\gamma b\omega^{3}
++2\delta b\omega^{4}+\text{etc.}\\
+&\qquad\qquad\qquad{}+\alpha^{2}\omega^{2}
++2\alpha\beta\omega^{3}
++2\alpha\gamma\omega^{4}+\text{etc.}\\
+&\qquad\qquad\qquad\qquad\qquad{}+\beta\beta\omega^{4},
+\end{aligned}
+\]
+因此，把每一项化为零，便有
+\[
+\begin{aligned}
+\alpha&=aa+bb, &
+2\beta&=2\alpha b+2a, &
+3\gamma&=2\beta b+\alpha\alpha+1,\\
+4\delta&=2\gamma b+2\alpha\beta, &
+5\varepsilon&=2\delta b+2\alpha\gamma+\beta\beta,\\
+6\zeta&=2\varepsilon b+2\alpha\delta+2\beta\gamma,
+&\text{etc.},
+\end{aligned}
+\]
+由此求出与上面用微分求出的相同的值。
+正如这种方法比前一种更简单，
+它也在这方面胜过前一种：
+它总是能够被使用，
+而前一种有时却徒劳地被应用，
+正如在所举的例子中，
+如果初始值 $a$ 与 $b$ 消失，
+那里大多数系数便会化为零时所发生的那样。
+我们上面已经注意到同样的不便，
+甚至可能发生这样的情况：
+所有系数或者消失、或者化为无穷。
+然而这只发生在某些确定的区间中，
+因此对于这些区间，
+应当以特殊的方式进行计算；
+而在其他区间中，
+这里所讲的经由微分推进的方法
+看来使用起来更方便，
+因为它常常比代换更容易进行，
+并且受总是成立的确定规则约束，
+甚至在超越方程中也是如此。
+因此，对于那些特殊的区间，
+应当给出规则。
+
+\section*{问题 87}
+\textbf{664.} 如果在方程
+$\dfrac{\partial y}{\partial x}=V$ 的积分中，
+对于某一个区间发生这样的情况：
+量 $V$ 或者消失、或者成为无穷，
+试对那个区间进行积分。
+
+\emph{解。} 设在我们所考察的区间的开始处
+$x=a$、$y=b$，
+在这种情形中，因为 $V$ 或者消失、
+或者化为无穷，我们置
+$\dfrac{\partial y}{\partial x}=\dfrac{P}{Q}$，
+使置 $x=a$ 与 $y=b$ 时，
+或者 $P$、或者 $Q$、或者两者都消失。
+因此，为了从这些端点继续推进，
+我们定 $x=a+\omega$ 与 $y=b+\psi$，
+便有 $\dfrac{\partial y}{\partial x}
+=\dfrac{\partial\psi}{\partial\omega}$；
+而 $P$ 与 $Q$ 都将是 $\omega$ 与 $\psi$ 的函数，
+其中至少一个在 $\omega=0$ 与 $\psi=0$ 时消失。
+现在，为了至少近似地求出 $\omega$ 与 $\psi$
+之间的比，置 $\psi=m\omega^{n}$，
+便有 $\dfrac{\partial\psi}{\partial\omega}
+=mn\omega^{\,n-1}$，
+由此 $mnQ\omega^{\,n-1}=P$；
+在这里，$P$ 与 $Q$ 由于 $\psi=m\omega^{n}$，
+将只含有 $\omega$ 的幂，
+在计算中只保留其中最低的幂就足够了，
+因为更高的幂在它们面前可以看作消失的。
+因此，让 $\omega$ 的最低次幂彼此相等，
+同时把它们化为零；
+由此指数 $n$ 与系数 $m$ 都将被确定。
+然后，如果我们愿意更准确地知道
+$\omega$ 与 $\psi$ 之间的关系，
+在求出 $m$ 与 $n$ 之后，
+让我们上升到更高的幂，置
+\[
+\psi=m\omega^{n}+M\omega^{\,n+\mu}
++N\omega^{\,n+\nu}+\text{etc.},
+\]
+由此后续的部分将以相似的方式被确定，
+直到由于区间、即小部分 $\omega$ 的大小
+而看来必要为止。
+
+\section*{推论 1}
+% 原书此处标题误印作 Corollarium 2.，与 §666 重复。
+\textbf{665.} 如果置 $x=a$ 与 $y=b$ 时，
+$P$ 与 $Q$ 都不消失，
+使用代换便将求得
+$\dfrac{\partial\psi}{\partial\omega}
+=\dfrac{A+\text{etc.}}{\alpha+\text{etc.}}$，
+由此近似地 $\alpha\,\partial\psi=A\,\partial\omega$
+与 $\psi=\dfrac{A}{\alpha}\omega$，
+这是前面那种逼近的第一项，
+在求出它之后，
+其余各项将如前所述。
+
+\section*{推论 2}
+\textbf{666.} 如果只有 $\alpha$ 消失，
+近似地将有
+\[
+\frac{\partial\psi}{\partial\omega}
+\bigl(M\omega^{\mu}+N\psi^{\nu}+\text{etc.}\bigr)=A,
+\]
+由此置 $\psi=m\omega^{n}$，便有
+\[
+A=mn\omega^{\,n-1}
+\bigl(M\omega^{\mu}+Nm^{\nu}\omega^{\,n\nu}\bigr);
+\]
+而这只在 $\nu(1-\mu)>\mu$、
+即 $\nu>\dfrac{\mu}{1-\mu}$ 时成立。
+而如果 $\nu<\dfrac{\mu}{1-\mu}$，
+就应当定 $n-1+n\nu=0$，
+即 $n=\dfrac{1}{1+\nu}$，
+把另一项看作最低次幂。
+而如果 $\nu=\dfrac{\mu}{1-\mu}$，
+两项就应当被看作同次的幂，
+便有 $n=1-\mu$ 与 $A=mn(M+Nm^{\nu})$，
+$m$ 应当由此确定。
+
+\section*{附注}
+\textbf{667.} 一般说来，
+在这里几乎不能规定任何东西，
+但在任何出现的情形中，
+看清一切导向解的东西并不困难。
+如果所有指数都是整数，
+那条牛顿规则——借助于平行四边形
+来安排方程的求解——
+在这里就可以被使用；
+而把分数指数化为整数，
+也是相当为人所知的。
+然而这种情形出现得如此之少，
+以致在规则上冗长地讲是无用的，
+这些规则在任何情形中
+都很容易由练习得出。
+例如，如果到达这个方程
+$\dfrac{\partial\psi}{\partial\omega}
+(\alpha\surd\omega+\beta\psi)=\gamma$，
+由上面所述清楚地看到，
+第一步运算给出 $\psi=m\surd\omega$，
+由此 $\tfrac12m(\alpha+\beta m)=\gamma$，
+由此 $m$ 被知道，而且是以两种方式。
+甚至这个方程，置 $\surd\omega=p$，
+也被化为齐次的，
+因而确实能够积分：
+然而这些东西几乎永远不会有用，
+我就不更详细地追究了；
+而是来说明这一部分中还有待处理的东西：
+应当如何求解这样一些微分方程，
+在其中微分之比，比如
+$\dfrac{\partial y}{\partial x}=p$，
+取得更多的维数，
+或者甚至以超越的方式进入，
+在完成这一点之后，
+我将着手第二部分，
+在其中出现更高阶的微分。
+
+% —— 本文件译完全章 §650--§667（原书 p.422--434），
+% 即第二部分第七章（末章）全部；
+% 其后为第三部分（Sectio tertia），不在本文件范围。

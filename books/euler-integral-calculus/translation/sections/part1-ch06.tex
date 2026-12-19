@@ -1,0 +1,1398 @@
+% 欧拉《积分学原理》卷一 第一部分 第六章
+% 底本：1824 年第三版（圣彼得堡）拉丁原文，正文 p.155--177，
+% §272--§296（问题 32--35）；本文件已译全章：
+% §272--§285（p.155--165，问题 32、33 与例题 1），
+% §286--§296（p.165--177，例题 2、问题 34、35）。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 注意：所据扫描本缺正文 p.156--157 两页（PDF 第 161 页为 p.155，
+% 第 162 页径为 p.158）；该两页（§272 中段）据《欧拉全集》
+% 第一辑第 11 卷所载同一拉丁原文补齐，公式经演算核对。
+% 记号从原书：微分记作 \partial\Phi，平方写作 nn，
+% l 为双曲对数（即今自然对数），cos.\Phi、sin.\Phi 依原书点号。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{积分按倍角正弦余弦级数展开}
+% De evolutione integralium per series secundum sinus cosinusve
+% angulorum multiplorum progredientes
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=0.75cm,
+  box/.style={draw,rounded corners,align=center,font=\small,
+    minimum width=3.6cm,minimum height=0.85cm,inner sep=4pt}]
+\node[box,fill=lightblue,draw=deepblue] (a)
+  {先按 $n$ 展开\\$\dfrac{1}{1+n\cos.\Phi}=1-n\cos.\Phi+n^2\cos.\Phi^2-\cdots$};
+\node[box,fill=lightorange,draw=softorange,below=of a] (b)
+  {余弦的幂化为倍角余弦\\$\cos.\Phi^{2\lambda},\ \cos.\Phi^{2\lambda-1}$};
+\node[box,fill=lightgreen,draw=softgreen,below=of b] (c)
+  {得 $A-B\cos.\Phi+C\cos.2\Phi-\cdots$\\系数满足递推 $\dfrac{2}{n}Q-P$};
+\node[box,fill=lightpurple,draw=softpurple,below left=0.75cm and -0.4cm of c] (d)
+  {逐项积分\\$A\Phi-B\sin.\Phi+\tfrac12C\sin.2\Phi-\cdots$};
+\node[box,fill=lightpurple,draw=softpurple,below right=0.75cm and -0.4cm of c] (e)
+  {推广到 $(1+n\cos.\Phi)^\nu$\\系数 $A,B$ 先行、其余递推};
+\draw[->,deepblue,thick] (a)--(b);
+\draw[->,softorange,thick] (b)--(c);
+\draw[->,softpurple,thick] (c)--(d);
+\draw[->,softpurple,thick] (c)--(e);
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 32}
+\textbf{272.} 把式子 $\dfrac{\partial\Phi}{1+n\cos.\Phi}$ 的积分
+用按倍角正弦推进的级数表示出来。
+
+\emph{解。} 既然按通常方式由级数
+\[
+\frac{1}{1+n\cos.\Phi}
+=1-n\cos.\Phi+n^2\cos.\Phi^2-n^3\cos.\Phi^3
++n^4\cos.\Phi^4-\text{等等},
+\]
+便用《分析引论》中所给的公式，
+把余弦的各次幂化为倍角的余弦；
+先就奇次幂而言：
+\[
+\begin{aligned}
+\cos.\Phi&=\cos.\Phi;\\
+\cos.\Phi^3&=\tfrac34\cos.\Phi+\tfrac14\cos.3\Phi;\\
+\cos.\Phi^5&=\tfrac{10}{16}\cos.\Phi+\tfrac{5}{16}\cos.3\Phi
++\tfrac{1}{16}\cos.5\Phi;\\
+\cos.\Phi^7&=\tfrac{35}{64}\cos.\Phi+\tfrac{21}{64}\cos.3\Phi
++\tfrac{7}{64}\cos.5\Phi+\tfrac{1}{64}\cos.7\Phi;\\
+\cos.\Phi^9&=\tfrac{126}{256}\cos.\Phi+\tfrac{84}{256}\cos.3\Phi
++\tfrac{36}{256}\cos.5\Phi
++\tfrac{9}{256}\cos.7\Phi+\tfrac{1}{256}\cos.9\Phi;
+\end{aligned}
+\]
+这里须注意：若一般地置
+\[
+\cos.\Phi^{2\lambda-1}
+=A\cos.\Phi+B\cos.3\Phi+C\cos.5\Phi
++D\cos.7\Phi+E\cos.9\Phi+\text{等等},
+\]
+则相邻系数依次按
+$\dfrac{\lambda-1}{\lambda+1}$、
+$\dfrac{\lambda-2}{\lambda+2}$、
+$\dfrac{\lambda-3}{\lambda+3}$ 等等之比递减，
+即 $B=A\dfrac{\lambda-1}{\lambda+1}$，
+$C=B\dfrac{\lambda-2}{\lambda+2}$，余类推，
+直至最后一项为止。
+
+而就偶次幂而言，有
+\[
+\begin{aligned}
+\cos.\Phi^0&=1;\\
+\cos.\Phi^2&=\tfrac12+\tfrac12\cos.2\Phi;\\
+\cos.\Phi^4&=\tfrac38+\tfrac12\cos.2\Phi+\tfrac18\cos.4\Phi;\\
+\cos.\Phi^6&=\tfrac{5}{16}+\tfrac{15}{32}\cos.2\Phi
++\tfrac{3}{16}\cos.4\Phi+\tfrac{1}{32}\cos.6\Phi;\\
+\cos.\Phi^8&=\tfrac{35}{128}+\tfrac{56}{128}\cos.2\Phi
++\tfrac{28}{128}\cos.4\Phi
++\tfrac{8}{128}\cos.6\Phi+\tfrac{1}{128}\cos.8\Phi;
+\end{aligned}
+\]
+一般地若置
+\[
+\cos.\Phi^{2\lambda}
+=A+B\cos.2\Phi+C\cos.4\Phi+D\cos.6\Phi+\text{等等},
+\]
+则 $B=2A\dfrac{\lambda}{\lambda+1}$，
+$C=B\dfrac{\lambda-1}{\lambda+2}$，
+$D=C\dfrac{\lambda-2}{\lambda+3}$，余类推。
+
+若现在把这些值代入，便得
+$\dfrac{1}{1+n\cos.\Phi}$ 按倍角余弦的展开；
+由此可见，若置
+\[
+\frac{1}{1+n\cos.\Phi}
+=A-B\cos.\Phi+C\cos.2\Phi-D\cos.3\Phi
++E\cos.4\Phi-\text{等等},
+\]
+则
+\[
+A=1+\frac12n^2+\frac{1\cdot3}{2\cdot4}n^4
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}n^6
++\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}n^8+\text{等等},
+\]
+从而显然
+\[
+A=\frac{1}{\sqrt{(1-nn)}}.
+\]
+同样地，
+\[
+B=n+\frac34n^3+\frac{3\cdot5}{4\cdot6}n^5+\text{等等},
+\qquad\text{因而}\qquad
+B=\frac{2}{n}\left(\frac{1}{\sqrt{(1-nn)}}-1\right).
+\]
+
+不过，这个值以及其后的值用下述方式确定更为方便。
+既然
+\[
+\frac{1}{1+n\cos.\Phi}
+=A-B\cos.\Phi+C\cos.2\Phi-D\cos.3\Phi
++E\cos.4\Phi-\text{等等},
+\]
+以 $1+n\cos.\Phi$ 乘之，又因
+$\cos.\Phi\cos.\lambda\Phi
+=\tfrac12\cos.(\lambda-1)\Phi+\tfrac12\cos.(\lambda+1)\Phi$，
+便得
+\[
+\begin{aligned}
+1={}&A-B\cos.\Phi+C\cos.2\Phi-D\cos.3\Phi+\text{等等}\\
+&-\tfrac12Bn+An\cos.\Phi-\tfrac12Bn\cos.2\Phi
++\tfrac12Cn\cos.\Phi+\tfrac12Cn\cos.3\Phi-\cdots,
+\end{aligned}
+\]
+由此，既然 $A$ 已经确定，其余系数便如此确定：
+\[
+C=\frac{2B}{n}-2A,\qquad
+D=\frac{2C}{n}-B,\qquad
+E=\frac{2D}{n}-C,\qquad\text{等等}.
+\]
+
+于是这些系数既已求得，积分便容易给出；
+因为既然
+$\int\partial\Phi\cos.\lambda\Phi
+=\dfrac1\lambda\sin.\lambda\Phi$，
+我们便有
+\[
+\int\frac{\partial\Phi}{1+n\cos.\Phi}
+=A\Phi-B\sin.\Phi+\tfrac12C\sin.2\Phi
+-\tfrac13D\sin.3\Phi+\tfrac14E\sin.4\Phi-\text{等等},
+\]
+这一级数按角 $\Phi,2\Phi,3\Phi$ 等等的正弦推进，
+正如所要求的那样。
+
+\section*{推论 1}
+\textbf{273.} 首先显然，这一展开除非 $n$ 是小于 $1$ 的数，
+便不能成立；因为若 $n>1$，各个系数都成为虚的。
+而若 $n=1$，则因 $1+\cos.\Phi=2\cos.\tfrac12\Phi^2$，
+积分将是
+\[
+\int\frac{\partial\Phi}{1+\cos.\Phi}
+=\int\frac{\tfrac12\partial\Phi}{\cos.\tfrac12\Phi^2}
+=\mathrm{tang.}\,\tfrac12\Phi.
+\]
+
+\section*{推论 2}
+\textbf{274.} 既然
+$A=\dfrac{1}{\sqrt{(1-nn)}}$ 且
+$B=\dfrac2n\left(\dfrac{1}{\sqrt{(1-nn)}}-1\right)$，
+其余系数 $C,D,E$ 等等便构成一个递推级数
+（series recurrens），
+使得若相邻两项为 $P$ 与 $Q$，
+下一项将是 $\dfrac2nQ-P$。
+由此，既然方程 $zz=\dfrac2nz-1$ 的根是
+$\dfrac{1\pm\sqrt{(1-nn)}}{n}$，
+每一项都包含在这一形式之中：
+\[
+\alpha\left(\frac{1+\sqrt{(1-nn)}}{n}\right)^\lambda
++\beta\left(\frac{1-\sqrt{(1-nn)}}{n}\right)^\lambda.
+\]
+
+\section*{推论 3}
+\textbf{275.} 但因为在我们的法则中取的不是 $A$ 而是 $2A$：
+置 $\lambda=0$，应当得出 $2A$，
+因而 $\alpha+\beta=\dfrac{2}{\sqrt{(1-nn)}}$；
+其次取 $\lambda=1$，应当成为
+\[
+\frac{\alpha+\beta}{n}
++\frac{(\alpha-\beta)\sqrt{(1-nn)}}{n}
+=\frac{2-2\sqrt{(1-nn)}}{n\sqrt{(1-nn)}},
+\]
+由此 $\alpha-\beta=-\dfrac{2}{\sqrt{(1-nn)}}$。
+故 $\alpha=0$ 且 $\beta=\dfrac{2}{\sqrt{(1-nn)}}$，
+这样，除 $A$ 外的任一项都将是
+\[
+\frac{2}{\sqrt{(1-nn)}}
+\left(\frac{1-\sqrt{(1-nn)}}{n}\right)^\lambda.
+\]
+
+\section*{推论 4}
+\textbf{276.} 于是系数展开后将如下：
+\[
+\begin{aligned}
+A&=\frac{1}{\sqrt{(1-nn)}}\\
+B&=\frac{2-2\sqrt{(1-nn)}}{n\sqrt{(1-nn)}}\\
+C&=\frac{4-2nn-4\sqrt{(1-nn)}}{nn\sqrt{(1-nn)}}\\
+D&=\frac{8-6nn-2(4-nn)\sqrt{(1-nn)}}{n^3\sqrt{(1-nn)}}\\
+E&=\frac{16-16nn+2n^4-2(8-4nn)\sqrt{(1-nn)}}
+        {n^4\sqrt{(1-nn)}}\\
+F&=\frac{32-40nn+10n^4-2(16-12nn+n^4)\sqrt{(1-nn)}}
+        {n^5\sqrt{(1-nn)}}\\
+G&=\frac{64-96nn+36n^4-2n^6-2(32-24nn+6n^4)\sqrt{(1-nn)}}
+        {n^6\sqrt{(1-nn)}}
+\end{aligned}
+\]
+
+\section*{推论 5}
+\textbf{277.} 因为 $n<1$，这些系数多半用最初求得的级数
+确定更为容易，即：
+\[
+\begin{aligned}
+A&=1+\tfrac12n^2+\tfrac{1\cdot3}{2\cdot4}n^4
++\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6}n^6
++\tfrac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}n^8+\text{等等}\\
+B&=n\left(1+\tfrac34n^2+\tfrac{3\cdot5}{4\cdot6}n^4
++\tfrac{3\cdot5\cdot7}{4\cdot6\cdot8}n^6
++\tfrac{3\cdot5\cdot7\cdot9}{4\cdot6\cdot8\cdot10}n^8
++\text{等等}\right)\\
+C&=\tfrac12n^2\left(1+\tfrac{3\cdot4}{2\cdot6}n^2
++\tfrac{3\cdot4\cdot5\cdot6}{2\cdot6\cdot4\cdot8}n^4
++\tfrac{3\cdot4\cdot5\cdot6\cdot7\cdot8}
+       {2\cdot6\cdot4\cdot8\cdot6\cdot10}n^6+\text{等等}\right)\\
+D&=\tfrac14n^3\left(1+\tfrac{4\cdot5}{2\cdot8}n^2
++\tfrac{4\cdot5\cdot6\cdot7}{2\cdot8\cdot4\cdot10}n^4
++\tfrac{4\cdot5\cdot6\cdot7\cdot8\cdot9}
+       {2\cdot8\cdot4\cdot10\cdot6\cdot12}n^6+\text{等等}\right)\\
+E&=\tfrac18n^4\left(1+\tfrac{5\cdot6}{2\cdot10}n^2
++\tfrac{5\cdot6\cdot7\cdot8}{2\cdot10\cdot4\cdot12}n^4
++\tfrac{5\cdot6\cdot7\cdot8\cdot9\cdot10}
+       {2\cdot10\cdot4\cdot12\cdot6\cdot14}n^6+\text{等等}\right)\\
+F&=\tfrac1{16}n^5\left(1+\tfrac{6\cdot7}{2\cdot12}n^2
++\tfrac{6\cdot7\cdot8\cdot9}{2\cdot12\cdot4\cdot14}n^4
++\tfrac{6\cdot7\cdot8\cdot9\cdot10\cdot11}
+       {2\cdot12\cdot4\cdot14\cdot6\cdot16}n^6+\text{等等}\right)\\
+&\text{等等。}
+\end{aligned}
+\]
+
+\section*{注释}
+\textbf{278.} 既然由这些值有
+\[
+\int\frac{\partial\Phi}{1+n\cos.\Phi}
+=A\Phi-B\sin.\Phi+\tfrac12C\sin.2\Phi
+-\tfrac13D\sin.3\Phi+\tfrac14E\sin.4\Phi-\text{等等},
+\]
+在这一级数中第一项 $A\Phi$ 尤其值得注意，
+因为它随角 $\Phi$ 不断增大而不断增大，
+且一直增至无穷，
+而其余各项则时增时减；
+但它们并不超过某个界限：
+因为 $\sin.\lambda\Phi$ 既不能增至 $+1$ 以上，
+也不能减至 $-1$ 以下。
+其次，既然上面求得的这一积分是
+\[
+\frac{1}{\sqrt{(1-nn)}}\,
+\mathrm{Ang.\,cos.}\,\frac{n+\cos.\Phi}{1+n\cos.\Phi}
+\]
+〔译注：$\mathrm{Ang.\,cos.}$ 即其余弦为所给量的角，
+今之 $\arccos$〕，
+那个级数便等于这个角。
+因此，若把这个角称为 $\omega$，
+使得
+$\partial\omega
+=\dfrac{\partial\Phi\sqrt{(1-nn)}}{1+n\cos.\Phi}$，
+则 $\cos.\omega=\dfrac{n+\cos.\Phi}{1+n\cos.\Phi}$，
+由此 $n+\cos.\Phi-\cos.\omega-n\cos.\Phi\cos.\omega=0$，
+由此反过来
+$\cos.\Phi=\dfrac{\cos.\omega-n}{1-n\cos.\omega}$；
+这一公式既然由那一公式取 $n$ 为负而生，
+便有
+\[
+\begin{aligned}
+\partial\Phi
+&=\frac{\partial\omega\sqrt{(1-nn)}}{1-n\cos.\omega},
+\qquad\text{且}\\
+\frac{\Phi}{\sqrt{(1-nn)}}
+&=A\omega+B\sin.\omega+\tfrac12C\sin.2\omega
++\tfrac13D\sin.3\omega+\tfrac14E\sin.4\omega+\text{等等}.
+\end{aligned}
+\]
+但因为
+\[
+\frac{\omega}{\sqrt{(1-nn)}}
+=A\Phi-B\sin.\Phi+\tfrac12C\sin.2\Phi
+-\tfrac13D\sin.3\Phi+\tfrac14E\sin.4\Phi-\text{等等},
+\]
+并因 $\dfrac{1}{\sqrt{(1-nn)}}=A$，我们便有
+\[
+\begin{aligned}
+0={}&B(\sin.\omega-\sin.\Phi)
++\tfrac12C(\sin.2\omega+\sin.2\Phi)\\
+&+\tfrac13D(\sin.3\omega-\sin.3\Phi)+\text{等等},
+\end{aligned}
+\]
+记下这类关系将是有益的。
+
+\section*{问题 33}
+\textbf{279.} 把式子 $\partial\Phi(1+n\cos.\Phi)^\nu$ 的积分
+用按 $\Phi$ 本身的倍角正弦推进的级数表示出来。
+
+\emph{解。} 既然
+\[
+\begin{aligned}
+(1+n\cos.\Phi)^\nu
+={}&1+\frac{\nu}{1}n\cos.\Phi
++\frac{\nu(\nu-1)}{1\cdot2}n^2\cos.\Phi^2\\
+&+\frac{\nu(\nu-1)(\nu-2)}{1\cdot2\cdot3}
+  n^3\cos.\Phi^3+\text{等等},
+\end{aligned}
+\]
+若置
+\[
+(1+n\cos.\Phi)^\nu
+=A+B\cos.\Phi+C\cos.2\Phi
++D\cos.3\Phi+E\cos.4\Phi+\text{等等},
+\]
+则由上面指明的公式，
+\[
+\begin{aligned}
+A={}&1+\frac{\nu(\nu-1)}{1\cdot2}\cdot\tfrac12n^2
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)}{1\cdot2\cdot3\cdot4}
+ \cdot\tfrac{1\cdot3}{2\cdot4}n^4\\
+&+\frac{\nu(\nu-1)\cdots(\nu-5)}{1\cdot2\cdots6}
+ \cdot\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6}n^6+\text{等等},\\
+B={}&2n\left[\frac{\nu}{2}
++\frac{\nu(\nu-1)(\nu-2)}{1\cdot2\cdot3}
+ \cdot\tfrac{3}{4}n^2
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)(\nu-4)}
+       {1\cdot2\cdot3\cdot4\cdot5}
+ \cdot\tfrac{3\cdot5}{4\cdot6}n^4+\text{等等}\right],
+\end{aligned}
+\]
+这些级数如此表示得更清楚：
+\[
+\begin{aligned}
+A={}&1+\frac{\nu(\nu-1)}{2\cdot2}n^2
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)}{2\cdot2\cdot4\cdot4}n^4\\
+&+\frac{\nu(\nu-1)(\nu-2)(\nu-3)(\nu-4)(\nu-5)}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6}n^6+\text{等等},\\
+\tfrac12B={}&\frac{\nu}{2}n
++\frac{\nu(\nu-1)(\nu-2)}{2\cdot2\cdot4}n^3
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)(\nu-4)}
+       {2\cdot2\cdot4\cdot4\cdot6}n^5+\text{等等}.
+\end{aligned}
+\]
+
+而这两个系数 $A$ 与 $B$ 既已求得，
+其余的便可由它们以下述方式更方便地确定。
+既然
+\[
+\nu l(1+n\cos.\Phi)
+=l\bigl[A+B\cos.\Phi+C\cos.2\Phi
++D\cos.3\Phi+E\cos.4\Phi+\text{等等}\bigr],
+\]
+取微分，并以 $-\partial\Phi$ 除之，得
+\[
+\frac{\nu n\sin.\Phi}{1+n\cos.\Phi}
+=\frac{B\sin.\Phi+2C\sin.2\Phi+3D\sin.3\Phi
++4E\sin.4\Phi+\text{等等}}
+{A+B\cos.\Phi+C\cos.2\Phi+D\cos.3\Phi
++E\cos.4\Phi+\text{等等}}.
+\]
+现在交叉相乘，
+因 $\sin.\lambda\Phi\cos.\Phi
+=\tfrac12\sin.(\lambda+1)\Phi
++\tfrac12\sin.(\lambda-1)\Phi$ 且
+$\sin.\Phi\cos.\lambda\Phi
+=\tfrac12\sin.(\lambda+1)\Phi
+-\tfrac12\sin.(\lambda-1)\Phi$，
+便得到这一方程：
+{\small
+\[
+\begin{aligned}
+0={}&B\sin.\Phi+2C\sin.2\Phi+3D\sin.3\Phi
++4E\sin.4\Phi+5F\sin.5\Phi+\text{等等}\\
+&+\tfrac12Bn\quad+\tfrac32Cn\quad+\tfrac52Dn
+\quad+\tfrac72En\\
+&+\tfrac12Cn+\tfrac32Dn\quad+\tfrac52En
+\quad+\tfrac72Fn\quad+\tfrac92Gn\\
+&-\nu An-\tfrac{\nu}{2}Bn\quad-\tfrac{\nu}{2}Cn
+\quad-\tfrac{\nu}{2}Dn\quad-\tfrac{\nu}{2}En\\
+&+\tfrac{\nu}{2}Cn+\tfrac{\nu}{2}Dn
+\quad+\tfrac{\nu}{2}En\quad+\tfrac{\nu}{2}Fn
+\quad+\tfrac{\nu}{2}Gn,
+\end{aligned}
+\]
+}
+由此得出下述确定式：
+\[
+\begin{array}{l|l}
+(\nu+2)Cn+2B-2\nu An=0
+& C=\dfrac{2\nu An-2B}{(\nu+2)n}\\[4pt]
+(\nu+3)Dn+4C-(\nu-1)Bn=0
+& D=\dfrac{(\nu-1)Bn-4C}{(\nu+3)n}\\[4pt]
+(\nu+4)En+6D-(\nu-2)Cn=0
+& E=\dfrac{(\nu-2)Cn-6D}{(\nu+4)n}\\[4pt]
+(\nu+5)Fn+8E-(\nu-3)Dn=0
+& F=\dfrac{(\nu-3)Dn-8E}{(\nu+5)n}\\[4pt]
+(\nu+6)Gn+10F-(\nu-4)En=0
+& G=\dfrac{(\nu-4)En-10F}{(\nu+6)n}
+\end{array}
+\]
+这里若把上面 $A$ 与 $B$ 的值代入，便求得：
+\[
+\begin{aligned}
+C={}&4nn\Bigl[\frac{1\nu(\nu-1)}{2\cdot2\cdot4}
++\frac{2\nu(\nu-1)(\nu-2)(\nu-3)}
+       {2\cdot2\cdot4\cdot4\cdot6}n^2\\
+&\qquad+\frac{3\nu(\nu-1)(\nu-2)(\nu-3)(\nu-4)(\nu-5)}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6\cdot8}n^4
++\text{等等}\Bigr],\\
+D={}&8n^3\Bigl[\frac{1\cdot2\nu(\nu-1)(\nu-2)}
+       {2\cdot2\cdot4\cdot4\cdot6}
++\frac{2\cdot3\nu(\nu-1)(\nu-2)(\nu-3)(\nu-4)}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6\cdot8}n^2
++\text{等等}\Bigr],\\
+E={}&16n^4\Bigl[\frac{1\cdot2\cdot3\nu(\nu-1)(\nu-2)(\nu-3)}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6\cdot8}\\
+&\qquad+\frac{2\cdot3\cdot4\nu(\nu-1)\cdots(\nu-5)}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6\cdot8\cdot8\cdot10}n^2
++\text{等等}\Bigr],\\
+&\text{等等},
+\end{aligned}
+\]
+由此便可推知其后级数的形式。
+
+而这些系数既已求得，所求积分将是
+\[
+\int\partial\Phi(1+n\cos.\Phi)^\nu
+=A\Phi+B\sin.\Phi+\tfrac12C\sin.2\Phi
++\tfrac13D\sin.3\Phi+\tfrac14E\sin.4\Phi+\text{等等}.
+\]
+
+\section*{推论 1}
+\textbf{280.} 仿照为 $C,D,E$ 等等所给的这些级数，
+$B$ 本身的值也可如此表示：
+\[
+B=2n\left[\frac{\nu}{2}
++\frac{\nu(\nu-1)(\nu-2)}{2\cdot2\cdot4}n^2
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)(\nu-4)}
+       {2\cdot2\cdot4\cdot4\cdot6}n^4+\text{等等}\right].
+\]
+但为 $A$ 求得的级数具有一种特殊的形式，
+不包含在这一法则之中。
+
+\section*{推论 2}
+\textbf{281.} 若把级数 $A$ 与 $B$ 彼此比较，
+便可观察到它们之间的种种关系，
+其中下述关系首先呈现：
+\[
+\begin{aligned}
+An+\tfrac12B
+=\frac{(\nu+2)}{2}n\Bigl[1
+&+\frac{\nu(\nu-1)}{2\cdot4}n^2
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)}{2\cdot4\cdot4\cdot6}n^4\\
+&+\frac{\nu(\nu-1)\cdots(\nu-5)}
+       {2\cdot4\cdots8}n^6+\text{等等}\Bigr],
+\end{aligned}
+\]
+它与级数 $A$ 只在分母上不同。
+
+\section*{推论 3}
+\textbf{282.} 置 $\dfrac{2Ann+Bn}{\nu+2}=N$，使得
+\[
+\begin{aligned}
+N&=n^2+\frac{\nu(\nu-1)}{2\cdot4}n^4
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)}{2\cdot4\cdot4\cdot6}n^6
++\text{等等},\\
+A&=1+\frac{\nu(\nu-1)}{2\cdot2}n^2
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)}{2\cdot2\cdot4\cdot4}n^4
++\text{等等}.
+\end{aligned}
+\]
+而若现在把 $n$ 当作变量处理，微分给出：
+\[
+\frac{\partial N}{n\partial n}
+=2+\frac{\nu(\nu-1)}{2}n^2
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)}{2\cdot4\cdot4}n^4
++\text{等等}=2A.
+\]
+于是既然
+\[
+\partial N
+=\frac{4An\partial n+B\partial n+2nn\partial A+n\partial B}
+       {\nu+2}=2An\partial n,
+\]
+便有 $2\nu An\partial n=2nn\partial A+B\partial n+n\partial B$。
+
+\section*{推论 4}
+\textbf{283.} 于是由给定的系数 $A$，
+系数 $B$ 可通过积分如此求得：
+\[
+Bn=2\int(\nu An\partial n-nn\partial A);
+\]
+或者由那一形式也将有
+\[
+B=\frac{2(\nu+2)}{n}\int An\partial n-2An.
+\]
+这里须注意：置 $n=0$ 时，积分 $\int An\partial n$
+应当消失，因为在此情形 $B$ 消失。
+
+\section*{注释}
+\textbf{284.} 为字母 $B,C,D$ 等等求得的级数，
+也可以用连乘因子的方式如下表示：
+{\small
+\[
+\begin{aligned}
+B={}&\nu n\left(1+\frac{(\nu-1)(\nu-2)}{2\cdot4}n^2
++\frac{(\nu-3)(\nu-4)}{4\cdot6}Pn^2
++\frac{(\nu-5)(\nu-6)}{6\cdot8}Pn^2+\text{等等}\right),\\
+C={}&\frac{\nu(\nu-1)}{1\cdot2}\cdot\frac{n^2}{2}
+\left(1+\frac{(\nu-2)(\nu-3)}{2\cdot6}n^2
++\frac{(\nu-4)(\nu-5)}{4\cdot8}Pn^2
++\frac{(\nu-6)(\nu-7)}{6\cdot10}Pn^2+\text{等等}\right),\\
+D={}&\frac{\nu(\nu-1)(\nu-2)}{1\cdot2\cdot3}\cdot\frac{n^3}{4}
+\left(1+\frac{(\nu-3)(\nu-4)}{2\cdot8}n^2
++\frac{(\nu-5)(\nu-6)}{4\cdot10}Pn^2
++\frac{(\nu-7)(\nu-8)}{6\cdot12}Pn^2+\text{等等}\right),\\
+E={}&\frac{\nu(\nu-1)(\nu-2)(\nu-3)}{1\cdot2\cdot3\cdot4}
+\cdot\frac{n^4}{8}
+\left(1+\frac{(\nu-4)(\nu-5)}{2\cdot10}n^2
++\frac{(\nu-6)(\nu-7)}{4\cdot12}Pn^2\right.\\
+&\left.\qquad+\frac{(\nu-8)(\nu-9)}{6\cdot14}Pn^2
++\text{等等}\right),\\
+F={}&\frac{\nu\cdots(\nu-4)}{1\cdots5}\cdot\frac{n^5}{16}
+\left(1+\frac{(\nu-5)(\nu-6)}{2\cdot12}n^2
++\frac{(\nu-7)(\nu-8)}{4\cdot14}Pn^2\right.\\
+&\left.\qquad+\frac{(\nu-9)(\nu-10)}{6\cdot16}Pn^2
++\text{等等}\right),\\
+&\text{等等},
+\end{aligned}
+\]
+}
+这里在任一级数中，字母 $P$ 表示整个前一项。
+而且借这些级数，系数多半比用前面所给的法则
+——每个系数由前两个确定——求得更为容易。
+甚至这一法则还有缺陷：
+若 $\nu$ 是 $-1$ 以外的负整数，
+某些系数便完全不能确定，
+因而必须从这些级数中取用。
+于是若 $\nu=-2$，则 $B=\nu An=-2An$，且
+\[
+C=\tfrac23\cdot\frac{n^2}{2}
+\left(1+\frac{4\cdot5}{2\cdot6}n^2
++\frac{4\cdot5\cdot6\cdot7}{2\cdot6\cdot4\cdot8}n^4
++\frac{4\cdot5\cdot6\cdot7\cdot8\cdot9}
+       {2\cdot6\cdot4\cdot8\cdot6\cdot10}n^6+\text{等等}\right);
+\]
+若 $\nu=-3$，则 $C=-Bn$，且
+\[
+D=-\frac{4\cdot5}{1\cdot2}\cdot\frac{n^3}{4}
+\left(1+\frac{6\cdot7}{2\cdot8}n^2
++\frac{6\cdot7\cdot8\cdot9}{2\cdot8\cdot4\cdot10}n^4
++\frac{6\cdot7\cdot8\cdot9\cdot10\cdot11}
+       {2\cdot8\cdot4\cdot10\cdot6\cdot12}n^6+\text{等等}\right);
+\]
+若 $\nu=-4$，则 $D=-Cn$，且
+\[
+E=\frac{5\cdot6\cdot7}{1\cdot2\cdot3}\cdot\frac{n^4}{8}
+\left(1+\frac{8\cdot9}{2\cdot10}n^2
++\frac{8\cdot9\cdot10\cdot11}{2\cdot10\cdot4\cdot12}n^4
++\frac{8\cdot9\cdot10\cdot11\cdot12\cdot13}
+       {2\cdot10\cdot4\cdot12\cdot6\cdot14}n^6+\text{等等}\right);
+\]
+若 $\nu=-5$，则 $E=-Dn$，且
+\[
+\begin{aligned}
+F={}&-\frac{6\cdot7\cdot8\cdot9}{1\cdot2\cdot3\cdot4}
+\cdot\frac{n^5}{16}
+\left(1+\frac{10\cdot11}{2\cdot12}n^2
++\frac{10\cdot11\cdot12\cdot13}{2\cdot12\cdot4\cdot14}n^4\right.\\
+&\left.\qquad
++\frac{10\cdot11\cdot12\cdot13\cdot14\cdot15}
+       {2\cdot12\cdot4\cdot14\cdot6\cdot16}n^6+\text{等等}\right),
+\end{aligned}
+\]
+余者亦然。
+
+\section*{例题 1}
+\textbf{285.} 展开式子 $\partial\Phi(1+n\cos.\Phi)^\nu$ 的积分，
+若 $\nu$ 是正整数。
+
+置 $(1+n\cos.\Phi)^\nu
+=A+B\cos.\Phi+C\cos.2\Phi
++D\cos.3\Phi+E\cos.4\Phi+\text{等等}$，
+对指数 $\nu$ 的各个值我们将有：
+\begin{enumerate}
+\item 若 $\nu=1$；$A=1$；$B=n$；$C=0$；等等。
+\item 若 $\nu=2$；$A=1+\tfrac12n^2$；$B=2n$；
+      $C=\tfrac12nn$；$D=0$；等等。
+\item 若 $\nu=3$；$A=1+\tfrac32n^2$；
+      $B=3n(1+\tfrac14n^2)$；$C=\tfrac32n^2$；
+      $D=\tfrac14n^3$；$E=0$；等等。
+\item 若 $\nu=4$；$A=1+\tfrac62n^2+\tfrac38n^4$；
+      $B=4n(1+\tfrac24n^2)$；
+      $C=3n^2(1+\tfrac18n^2)$；$D=n^3$；
+      $E=\tfrac18n^4$；$F=0$；等等。
+\end{enumerate}
+但这些情形没有任何困难。
+为后文之用，只记下第一个绝对项 $A$ 便有帮助：
+\[
+\begin{aligned}
+\text{若 }\nu=1&;&A&=1;\\
+\text{若 }\nu=2&;&A&=1+\frac{2\cdot1}{2\cdot2}n^2;\\
+\text{若 }\nu=3&;&A&=1+\frac{3\cdot2}{2\cdot2}n^2;\\
+\text{若 }\nu=4&;&A&=1+\frac{4\cdot3}{2\cdot2}n^2
++\frac{4\cdot3\cdot2\cdot1}{2\cdot2\cdot4\cdot4}n^4;\\
+\text{若 }\nu=5&;&A&=1+\frac{5\cdot4}{2\cdot2}n^2
++\frac{5\cdot4\cdot3\cdot2}{2\cdot2\cdot4\cdot4}n^4;\\
+\text{若 }\nu=6&;&A&=1+\frac{6\cdot5}{2\cdot2}n^2
++\frac{6\cdot5\cdot4\cdot3}{2\cdot2\cdot4\cdot4}n^4
++\frac{6\cdot5\cdot4\cdot3\cdot2\cdot1}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6}n^6;\\
+\text{若 }\nu=7&;&A&=1+\frac{7\cdot6}{2\cdot2}n^2
++\frac{7\cdot6\cdot5\cdot4}{2\cdot2\cdot4\cdot4}n^4
++\frac{7\cdot6\cdot5\cdot4\cdot3\cdot2}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6}n^6;\\
+&&&\text{等等。}
+\end{aligned}
+\]
+
+
+\section*{例题 2}
+\textbf{286.} 把式子 $\dfrac{\partial\Phi}{(1+n\cos.\Phi)^\mu}$
+的积分用级数展开。
+
+置
+\[
+\frac{1}{(1+n\cos.\Phi)^\mu}
+=A+B\cos.\Phi+C\cos.2\Phi
++D\cos.3\Phi+E\cos.4\Phi+\text{等等},
+\]
+由前面的公式，令 $\nu=-\mu$，便有
+\[
+\begin{aligned}
+A={}&1+\frac{\mu(\mu+1)}{2\cdot2}n^2
++\frac{\mu(\mu+1)(\mu+2)(\mu+3)}{2\cdot2\cdot4\cdot4}n^4\\
+&+\frac{\mu(\mu+1)(\mu+2)(\mu+3)(\mu+4)(\mu+5)}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6}n^6+\text{等等},\\
+B={}&-\mu n\left(1+\frac{(\mu+1)(\mu+2)}{2\cdot4}n^2
++\frac{(\mu+3)(\mu+4)}{4\cdot6}Pn^2\right.\\
+&\left.\qquad+\frac{(\mu+5)(\mu+6)}{6\cdot8}Pn^2
++\text{等等}\right),\\
+C={}&\frac{\mu(\mu+1)}{1\cdot2}\cdot\frac{n^2}{2}
+\left(1+\frac{(\mu+2)(\mu+3)}{2\cdot6}n^2
++\frac{(\mu+4)(\mu+5)}{4\cdot8}Pn^2\right.\\
+&\left.\qquad+\frac{(\mu+6)(\mu+7)}{6\cdot10}Pn^2
++\text{等等}\right),\\
+D={}&-\frac{\mu(\mu+1)(\mu+2)}{1\cdot2\cdot3}\cdot\frac{n^3}{4}
+\left(1+\frac{(\mu+3)(\mu+4)}{2\cdot8}n^2
++\frac{(\mu+5)(\mu+6)}{4\cdot10}Pn^2\right.\\
+&\left.\qquad+\frac{(\mu+7)(\mu+8)}{6\cdot12}Pn^2
++\text{等等}\right),
+\end{aligned}
+\]
+等等，这里如前一样，在任一级数中 $P$ 表示前一项。
+而这些系数彼此如此相依，使得
+\[
+\begin{aligned}
+B&=-\frac{2(\mu-2)}{n}\int An\partial n-2An,\\
+C&=\frac{2B+2\mu An}{(\mu-2)n},&
+D&=\frac{4C+(\mu+1)Bn}{(\mu-3)n},\\
+E&=\frac{6D+(\mu+2)Cn}{(\mu-4)n},&
+F&=\frac{8E+(\mu+3)Dn}{(\mu-5)n},\\
+G&=\frac{10F+(\mu+4)En}{(\mu-6)n},&
+H&=\frac{12G+(\mu+5)Fn}{(\mu-7)n},
+\end{aligned}
+\]
+等等。对于 $\mu$ 是整数时所产生的不便，
+上面已经给出了补救办法。
+因此这里我们主要考察：
+每一情形的系数如何能由前一情形确定，
+这可以如下做到。既然
+\[
+\frac{1}{(1+n\cos.\Phi)^\mu}
+=A+B\cos.\Phi+C\cos.2\Phi
++D\cos.3\Phi+\text{等等},
+\]
+再置
+\[
+\frac{1}{(1+n\cos.\Phi)^{\mu+1}}
+=A'+B'\cos.\Phi+C'\cos.2\Phi
++D'\cos.3\Phi+\text{等等},
+\]
+那么这一级数乘以 $1+n\cos.\Phi$ 后，
+应当化为前一级数；
+而乘积是
+\[
+\begin{aligned}
+&A'+\tfrac12B'n\\
+&+(B'+A'n+\tfrac12C'n)\cos.\Phi\\
+&+(C'+\tfrac12B'n+\tfrac12D'n)\cos.2\Phi\\
+&+(D'+\tfrac12C'n+\tfrac12E'n)\cos.3\Phi+\text{等等},
+\end{aligned}
+\]
+由此我们收集得
+\[
+\begin{aligned}
+B'&=\frac{2(A-A')}{n},&
+C'&=\frac{2(B-B')-2A'n}{n},\\
+D'&=\frac{2(C-C')-B'n}{n},&
+E'&=\frac{2(D-D')-C'n}{n}.
+\end{aligned}
+\]
+因此只要系数 $A'$ 已知，
+其后的 $B',C',D'$ 等等便可得到。
+于是我们来看 $A'$ 如何能由 $A$ 确定；
+因为
+\[
+\begin{aligned}
+A&=1+\frac{\mu(\mu+1)}{2\cdot2}n^2
++\frac{\mu(\mu+1)(\mu+2)(\mu+3)}{2\cdot2\cdot4\cdot4}n^4
++\text{等等},\\
+A'&=1+\frac{(\mu+1)(\mu+2)}{2\cdot2}n^2
++\frac{(\mu+1)(\mu+2)(\mu+3)(\mu+4)}
+       {2\cdot2\cdot4\cdot4}n^4+\text{等等},
+\end{aligned}
+\]
+把 $n$ 当作变量处理，
+并将前一级数乘以 $n^\mu$ 后求微分，
+便得出
+\[
+\begin{aligned}
+\frac{\partial.An^\mu}{\partial n}
+={}&\mu n^{\mu-1}
++\frac{\mu(\mu+1)(\mu+2)}{2\cdot2}n^{\mu+1}\\
+&+\frac{\mu(\mu+1)(\mu+2)(\mu+3)(\mu+4)}
+       {2\cdot2\cdot4\cdot4}n^{\mu+3}+\text{等等},
+\end{aligned}
+\]
+这一级数显然等于 $\mu n^{\mu-1}A'$；
+因此 $A'$ 由 $A$ 如此确定：
+\[
+A'=\frac{\partial.An^\mu}{\partial.n^\mu}
+=A+\frac{n\partial A}{\mu\partial n}.
+\]
+于是既然对于情形 $\mu=1$ 我们求得
+$A=\dfrac{1}{\sqrt{(1-nn)}}$，
+因 $\dfrac{\partial A}{\partial n}
+=\dfrac{n}{(1-nn)^{\frac32}}$，
+便有
+\[
+A'=\frac{1}{\sqrt{(1-nn)}}
++\frac{nn}{(1-nn)^{\frac32}}
+=\frac{1}{(1-nn)^{\frac32}}.
+\]
+这已经是 $\mu=2$ 时 $A$ 的值；
+由此因 $\dfrac{\partial A}{\partial n}
+=\dfrac{3n}{(1-nn)^{\frac52}}$，
+对于 $\mu=3$ 便成为
+\[
+A=\frac{1}{(1-nn)^{\frac32}}
++\frac{3nn}{2(1-nn)^{\frac52}}
+=\frac{1+\frac12nn}{(1-nn)^{\frac52}}.
+\]
+如此继续推进，我们将求得：
+\[
+\begin{aligned}
+\text{若 }\mu=1&;&A&=\frac{1}{\sqrt{(1-nn)}};\\
+\text{若 }\mu=2&;&A&=\frac{1}{(1-nn)\sqrt{(1-nn)}};\\
+\text{若 }\mu=3&;&A&=\frac{1+\frac12nn}
+{(1-nn)^2\sqrt{(1-nn)}};\\
+\text{若 }\mu=4&;&A&=\frac{1+\frac32nn}
+{(1-nn)^3\sqrt{(1-nn)}};\\
+\text{若 }\mu=5&;&A&=\frac{1+3nn+\frac38n^4}
+{(1-nn)^4\sqrt{(1-nn)}}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{287.} 其余系数 $B',C'$ 等等
+也将以同样方式由与之对应的 $B,C$ 等等确定，
+而且所有这些关系彼此相似，
+即正如
+\[
+A'=\frac{\partial.An^\mu}{\partial.n^\mu}
+=A+\frac{n\partial A}{\mu\partial n},
+\]
+也将有
+\[
+\begin{aligned}
+B'&=\frac{\partial.Bn^\mu}{\partial.n^\mu}
+=B+\frac{n\partial B}{\mu\partial n},\\
+C'&=\frac{\partial.Cn^\mu}{\partial.n^\mu}
+=C+\frac{n\partial C}{\mu\partial n},
+\end{aligned}
+\]
+等等。
+
+\section*{推论 2}
+\textbf{288.} 但上面我们求得
+$B'=\dfrac{2(A-A')}{n}$，
+由此将成为
+\[
+B'=-\frac{2\partial A}{\mu\partial n}
+=B+\frac{n\partial B}{\mu\partial n},
+\]
+从而
+\[
+-\mu B\partial n+n\partial B+2\partial A=0;
+\]
+乘以 $n^{\mu-1}$，使得
+\[
+\partial.Bn^\mu+2n^{\mu-1}\partial A=0,
+\]
+由此积分得
+\[
+Bn^\mu=-2\int n^{\mu-1}\partial A
+=-2n^{\mu-1}A+2(\mu-1)\int An^{\mu-2}\partial n,
+\]
+因此
+\[
+B=-\frac{2A}{n}
++\frac{2(\mu-1)}{n^\mu}\int An^{\mu-2}\partial n.
+\]
+但上面我们曾有
+\[
+B=-2An-\frac{2(\mu-2)}{n}\int An\partial n.
+\]
+
+\section*{推论 3}
+\textbf{289.} 使这些值相等，
+便得到 $A$ 与 $n$ 之间的一个方程，
+量 $A$ 由它通过 $n$ 确定；
+因为将有
+\[
+n^{-\mu}\int n^{\mu-1}\partial A
+=An+\frac{\mu-2}{n}\int An\partial n,
+\]
+由此经两次求微分，得出
+\[
+(1-nn)\partial\partial A+\frac{\partial n\partial A}{n}
+-2(\mu+1)n\partial n\partial A
+-\mu(\mu+1)A\partial n^2=0.
+\]
+
+\section*{注释 1}
+\textbf{290.} 若把 $A$ 的这些值与前面的值
+——那里 $\mu$ 是负整数
+〔译注：原书此处作 $\mu$ 与“负整数”，
+与下表左列 $\nu$ 为正整数不合，疑为原书笔误〕——
+彼此比较，我们将发现一种极好的相合。
+
+\begin{center}
+{\small
+\begin{tabular}{l|l}
+\multicolumn{1}{c|}{对于前面的情形。}
+& \multicolumn{1}{c}{对于这些公式。}\\[4pt]
+若 $\nu=0$；$A=1$
+& 若 $\mu=1$；$A=\dfrac{1}{\sqrt{(1-nn)}}$\\[6pt]
+$\nu=1$；$A=1$
+& $\mu=2$；$A=\dfrac{1}{(1-nn)\sqrt{(1-nn)}}$\\[6pt]
+$\nu=2$；$A=1+\frac12n^2$
+& $\mu=3$；$A=\dfrac{1+\frac12nn}
+{(1-nn)^2\sqrt{(1-nn)}}$\\[6pt]
+$\nu=3$；$A=1+\frac32n^2$
+& $\mu=4$；$A=\dfrac{1+\frac32nn}
+{(1-nn)^3\sqrt{(1-nn)}}$\\[6pt]
+$\nu=4$；$A=1+3n^2+\frac38n^4$
+& $\mu=5$；$A=\dfrac{1+3nn+\frac38n^4}
+{(1-nn)^4\sqrt{(1-nn)}}$\\
+& 等等。
+\end{tabular}}
+\end{center}
+
+由此我们断定：若
+\[
+\begin{aligned}
+(1+n\cos.\Phi)^\nu
+&=A+B\cos.\Phi+C\cos.2\Phi+\text{等等},\\
+(1+n\cos.\Phi)^{-\nu-1}
+&=\mathfrak{A}+\mathfrak{B}\cos.\Phi
++\mathfrak{C}\cos.2\Phi+\text{等等},
+\end{aligned}
+\]
+则将有
+\[
+\mathfrak{A}=\frac{A}{(1-nn)^\nu\sqrt{(1-nn)}}.
+\]
+因此，既然对于 $\nu$ 是正整数的情形，
+$A$ 的值容易确定，
+那么对于 $\nu$ 是负数的情形，
+它也将由此便捷地给出。
+
+\section*{注释 2}
+\textbf{291.} 既然对于情形 $\mu=1$，
+上面已经求得各个字母 $A,B,C,D$ 等等的值，
+即为简便起见置
+$\dfrac{1-\sqrt{(1-nn)}}{n}=m$，便有
+\[
+\begin{aligned}
+A&=\frac{1}{\sqrt{(1-nn)}};&
+B&=\frac{2m}{\sqrt{(1-nn)}};\\
+C&=\frac{2mm}{\sqrt{(1-nn)}};&
+D&=\frac{2m^3}{\sqrt{(1-nn)}};
+\end{aligned}
+\]
+一般地，对于任一项
+$N=\dfrac{2m^\lambda}{\sqrt{(1-nn)}}$：
+若对于情形 $\mu=2$ 的同类项我们写作 $N'$，
+则 $N'=\dfrac{\partial.Nn}{\partial n}$。
+而现在
+\[
+\frac{\partial.Nn}{\partial n}
+=\frac{2m^\lambda}{(1-nn)^{\frac32}}
++\frac{2\lambda nm^{\lambda-1}\partial m}
+{\partial n\sqrt{(1-nn)}},
+\]
+且 $\dfrac{\partial m}{\partial n}
+=\dfrac{m}{n\sqrt{(1-nn)}}$，
+由此我们收集得
+\[
+N'=\frac{2m^\lambda}{(1-nn)^{\frac32}}
++\frac{2\lambda m^\lambda}{1-nn}
+=\frac{2m^\lambda\bigl[1+\lambda\sqrt{(1-nn)}\bigr]}
+{(1-nn)\sqrt{(1-nn)}}.
+\]
+因此若我们置
+\[
+\frac{1}{(1+n\cos.\Phi)^2}
+=A+B\cos.\Phi+C\cos.2\Phi
++D\cos.3\Phi+E\cos.4\Phi+\text{等等},
+\]
+便有
+\[
+\begin{aligned}
+A&=\frac{1}{(1-nn)^{\frac32}};\\
+B&=\frac{2m\bigl[1+\sqrt{(1-nn)}\bigr]}
+{(1-nn)^{\frac32}};\\
+C&=\frac{2m^2\bigl[1+2\sqrt{(1-nn)}\bigr]}
+{(1-nn)^{\frac32}};\\
+D&=\frac{2m^3\bigl[1+3\sqrt{(1-nn)}\bigr]}
+{(1-nn)^{\frac32}};
+\end{aligned}
+\]
+等等。
+
+但若指数 $\mu$ 是分数，
+系数 $A,B,C,D,E$ 等等看来只能用上面给出的级数确定。
+不过第一项 $A$ 可以用一种特殊方式近似地、
+即接近真值地给出，
+正如我们在下一问题中所教的那样。
+
+\section*{问题 34}
+\textbf{292.} 对于式子 $(1+n\cos.\Phi)^\nu$ 展开成
+$A+B\cos.\Phi+C\cos.2\Phi+D\cos.3\Phi
++E\cos.4\Phi+$等等这样的级数，
+近似地、即接近真值地确定绝对项 $A$。
+
+\emph{解。} 既然必然有 $n<1$，
+上面为 $A$ 求得的级数固然收敛，
+但若 $n$ 与 $1$ 相差很小，
+在 $A$ 的值足够精确地得出之前，
+便须实际展开许多项，
+尤其是当 $\nu$ 是大小适中的数、
+无论正负时。
+不过，既然置这一式子的展开为
+\[
+(1+n\cos.\Phi)^{-\nu-1}
+=\mathfrak{A}+\mathfrak{B}\cos.\Phi
++\mathfrak{C}\cos.2\Phi+\text{等等},
+\]
+那一项 $A$ 如此依赖于项 $\mathfrak{A}$，
+使得 $A=(1-nn)^{\nu+\frac12}\mathfrak{A}$，
+为求这一项 $A$，我们便有双重级数
+\[
+\begin{aligned}
+A={}&1+\frac{\nu(\nu-1)}{2\cdot2}n^2
++\frac{\nu(\nu-1)(\nu-2)(\nu-3)}
+       {2\cdot2\cdot4\cdot4}n^4\\
+&+\frac{\nu(\nu-1)(\nu-2)(\nu-3)(\nu-4)(\nu-5)}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6}n^6+\text{等等},\\
+A={}&(1-nn)^{\nu+\frac12}
+\left(1+\frac{(\nu+1)(\nu+2)}{2\cdot2}n^2\right.\\
+&\qquad+\frac{(\nu+1)(\nu+2)(\nu+3)(\nu+4)}
+       {2\cdot2\cdot4\cdot4}n^4\\
+&\left.\qquad+\frac{(\nu+1)(\nu+2)(\nu+3)(\nu+4)
+       (\nu+5)(\nu+6)}
+       {2\cdot2\cdot4\cdot4\cdot6\cdot6}n^6
++\text{等等}\right),
+\end{aligned}
+\]
+在任一情形都可使用收敛得更快的那个。
+但又因为其余系数 $B,C,D,E$ 等等终究必须收敛，
+由此便显出另一条逼近 $A$ 值的道路。
+因为既然这些系数交替地由 $n$ 的偶次幂与奇次幂确定，
+取任一角 $\alpha$，便有
+\[
+\begin{aligned}
+(1+n\cos.\alpha)^\nu
+={}&A+B\cos.\alpha+C\cos.2\alpha
++D\cos.3\alpha\\
+&+E\cos.4\alpha+\text{等等},\qquad\text{且}\\
+(1-n\cos.\alpha)^\nu
+={}&A-B\cos.\alpha+C\cos.2\alpha
+-D\cos.3\alpha\\
+&+E\cos.4\alpha-\text{等等。}
+\end{aligned}
+\]
+于是把它们相加，得出
+\[
+\begin{aligned}
+&\tfrac12(1+n\cos.\alpha)^\nu
++\tfrac12(1-n\cos.\alpha)^\nu\\
+&\qquad=A+C\cos.2\alpha+E\cos.4\alpha
++G\cos.6\alpha+\text{等等},
+\end{aligned}
+\]
+这里若以 $90^\circ-\alpha$ 代替 $\alpha$，便有
+\[
+\begin{aligned}
+&\tfrac12(1+n\sin.\alpha)^\nu
++\tfrac12(1-n\sin.\alpha)^\nu\\
+&\qquad=A-C\cos.2\alpha+E\cos.4\alpha
+-G\cos.6\alpha+\text{等等},
+\end{aligned}
+\]
+由此把它们相加，项的一半便再次消去。
+让我们构成多个这样的表达式，
+并为简便起见置：
+\[
+\begin{aligned}
+&\tfrac14(1+n\cos.\alpha)^\nu
++\tfrac14(1-n\cos.\alpha)^\nu\\
+&\qquad+\tfrac14(1+n\sin.\alpha)^\nu
++\tfrac14(1-n\sin.\alpha)^\nu
+=\mathfrak{A},\\
+&\tfrac14(1+n\cos.\beta)^\nu
++\tfrac14(1-n\cos.\beta)^\nu\\
+&\qquad+\tfrac14(1+n\sin.\beta)^\nu
++\tfrac14(1-n\sin.\beta)^\nu
+=\mathfrak{B},\\
+&\tfrac14(1+n\cos.\gamma)^\nu
++\tfrac14(1-n\cos.\gamma)^\nu\\
+&\qquad+\tfrac14(1+n\sin.\gamma)^\nu
++\tfrac14(1-n\sin.\gamma)^\nu
+=\mathfrak{C},
+\end{aligned}
+\]
+等等，
+并以 $(1),(2),(3),(4)$ 等等分别代替系数
+$B,C,D,E$ 等等，
+以便更容易表示离开头任意远的项。
+于是我们将有
+\[
+\begin{aligned}
+\mathfrak{A}&=A+(4)\cos.4\alpha+(8)\cos.8\alpha
++(12)\cos.12\alpha+\text{等等},\\
+\mathfrak{B}&=A+(4)\cos.4\beta+(8)\cos.8\beta
++(12)\cos.12\beta+\text{等等},\\
+\mathfrak{C}&=A+(4)\cos.4\gamma+(8)\cos.8\gamma
++(12)\cos.12\gamma+\text{等等},
+\end{aligned}
+\]
+等等。
+由此我们得到下述近似。
+
+I. 若取 $4\alpha=\dfrac\pi2$，即 $\alpha=\dfrac\pi8$，
+便得出
+\[
+\mathfrak{A}=A-(8)+(16)-(24)+\text{等等}.
+\qquad\text{故}\qquad
+A=\mathfrak{A}+(8)-(16)+(24)-\text{等等}.
+\]
+因此若项 $(8)$ 及其后各项因其微小可以忽略，
+便足够精确地有 $A=\mathfrak{A}$。
+
+II. 取两个级数，并置
+$4\alpha=\dfrac\pi4$ 与 $4\beta=\dfrac{3\pi}4$，
+使得 $\alpha=\dfrac\pi{16}$ 且 $\beta=\dfrac{3\pi}{16}$，
+便有 $\cos.4\alpha+\cos.4\beta=0$，
+$\cos.8\alpha+\cos.8\beta=0$，
+$\cos.12\alpha+\cos.12\beta=0$，
+且 $\cos.16\alpha+\cos.16\beta=-2$，
+由此得出：
+\[
+\mathfrak{A}+\mathfrak{B}
+=2A-2(16)+2(32)-2(48)+\text{等等},
+\]
+因此
+\[
+A=\tfrac12(\mathfrak{A}+\mathfrak{B})
++(16)-(32)+\text{等等},
+\]
+这里数 $(16),(32)$ 多半将如此之小，以致可以忽略。
+
+III. 把三个级数相加，并置
+$4\alpha=\dfrac\pi6$；$4\beta=\dfrac{3\pi}6$；
+$4\gamma=\dfrac{5\pi}6$；
+使得 $\alpha=\dfrac\pi{24}$；
+$\beta=\dfrac\pi8$；$\gamma=\dfrac{5\pi}{24}$；
+便有
+\[
+\begin{array}{l|l}
+\cos.4\alpha+\cos.4\beta+\cos.4\gamma=0
+&\cos.16\alpha+\cos.16\beta+\cos.16\gamma=0\\
+\cos.8\alpha+\cos.8\beta+\cos.8\gamma=0
+&\cos.20\alpha+\cos.20\beta+\cos.20\gamma=0\\
+\cos.12\alpha+\cos.12\beta+\cos.12\gamma=0
+&\cos.24\alpha+\cos.24\beta+\cos.24\gamma=-3,
+\end{array}
+\]
+由此收集得
+\[
+A=\tfrac13(\mathfrak{A}+\mathfrak{B}+\mathfrak{C})
++(24)-(48)+\text{等等}.
+\]
+
+IV. 若这一确定看来还不够精确，
+便把四个这样的表达式
+$\mathfrak{A},\mathfrak{B},\mathfrak{C},\mathfrak{D}$ 相加，
+并令
+$4\alpha=\dfrac\pi8$；$4\beta=\dfrac{3\pi}8$；
+$4\gamma=\dfrac{5\pi}8$；$4\delta=\dfrac{7\pi}8$；
+便将求得
+\[
+\mathfrak{A}+\mathfrak{B}+\mathfrak{C}+\mathfrak{D}
+=4A-4(32)+4(64)-\text{等等},
+\]
+故远为接近地有
+\[
+A=\tfrac14(\mathfrak{A}+\mathfrak{B}
++\mathfrak{C}+\mathfrak{D}).
+\]
+
+\section*{推论 1}
+\textbf{293.} 而由求得的 $A$ 值，
+其后的 $B$ 相当便捷地求得，
+因为
+\[
+B=\frac{2(\nu+2)}{n}\int An\partial n-2An.
+\]
+因此，就 $A$ 中进入了项 $(1\pm n\cos.\alpha)^\nu$、
+或 $(1\pm nf)^\nu$ 而言，
+这里 $f$ 囊括所有那些正弦与余弦，
+由此对于 $B$ 便产生
+\[
+\frac{2(\nu+2)}{n}\int n\partial n(1\pm nf)^\nu
+-2n(1\pm nf)^\nu
+=\frac{2-2(1\mp\nu nf)(1\pm nf)^\nu}
+{(\nu+1)nff}.
+\]
+
+\section*{推论 2}
+\textbf{294.} 而系数 $A$ 与 $B$ 既已得知，
+其后所有系数如何能由它们导出，
+我们上面已经表明。
+而它们既已求得，
+式子 $\partial\Phi(1+n\cos.\Phi)^\nu$ 的积分
+便自明了。
+
+\section*{问题 35}
+\textbf{295.} 把式子 $\partial\Phi\,l(1+n\cos.\Phi)$ 的积分
+用按角 $\Phi,2\Phi,3\Phi$ 等等的正弦推进的级数展开。
+
+\emph{解。} 既然
+\[
+l(1+n\cos.\Phi)
+=n\cos.\Phi-\tfrac12n^2\cos.\Phi^2
++\tfrac13n^3\cos.\Phi^3
+-\tfrac14n^4\cos.\Phi^4+\text{等等},
+\]
+把这些幂化为单倍角的余弦后，便有
+{\small
+\[
+\begin{aligned}
+l(1+n\cos.\Phi)={}&
+\begin{array}[t]{@{}r@{}}
+-\frac12\cdot\frac12n^2\\
+-\frac14\cdot\frac38n^4\\
+-\frac16\cdot\frac{10}{32}n^6\\
+-\frac18\cdot\frac{35}{128}n^8
+\end{array}
++\begin{array}[t]{@{}r@{}}
+n\\
++\frac13\cdot\frac34n^3\\
++\frac15\cdot\frac{10}{16}n^5\\
++\frac17\cdot\frac{35}{64}n^7
+\end{array}\cos.\Phi\\
+&-\begin{array}[t]{@{}r@{}}
+\frac12\cdot\frac12n^2\\
++\frac14\cdot\frac12n^4\\
++\frac16\cdot\frac{15}{32}n^6
+\end{array}\cos.2\Phi
++\begin{array}[t]{@{}r@{}}
+\frac13\cdot\frac14n^3\\
++\frac15\cdot\frac{5}{16}n^5
+\end{array}\cos.3\Phi
+-\begin{array}[t]{@{}r@{}}
+\frac14\cdot\frac18n^4
+\end{array}\cos.4\Phi
++\text{等等}.
+\end{aligned}
+\]
+}
+因此若置
+\[
+l(1+n\cos.\Phi)
+=-A+B\cos.\Phi-C\cos.2\Phi
++D\cos.3\Phi-\text{等等},
+\]
+便有
+\[
+A=+\frac12\cdot\frac{n^2}{2}
++\frac{1\cdot3}{2\cdot4}\cdot\frac{n^4}{4}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}\cdot\frac{n^6}{6}
++\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}
+\cdot\frac{n^8}{8}+\text{等等}.
+\]
+于是把数 $n$ 当作变量处理，便有
+\[
+\frac{n\partial A}{\partial n}
+=\tfrac12nn+\frac{1\cdot3}{2\cdot4}n^4
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}n^6+\text{等等}
+=\frac{1}{\sqrt{(1-nn)}}-1.
+\]
+由此
+$\partial A
+=\dfrac{\partial n}{n\sqrt{(1-nn)}}-\dfrac{\partial n}{n}$，
+从而积分给出
+\[
+A=l\frac{1-\sqrt{(1-nn)}}{n}-ln+C
+=l\frac{2-2\sqrt{(1-nn)}}{nn},
+\]
+因为如此当 $n$ 消失时，便成为 $A=l1=0$。
+而那时将有
+\[
+\tfrac12B=\tfrac12\cdot n
++\frac{1\cdot3}{2\cdot4}\cdot\frac{n^3}{3}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}\cdot\frac{n^5}{5}
++\text{等等},
+\]
+由此求微分给出
+\[
+\frac{nn\partial B}{2\partial n}
+=\tfrac12nn+\frac{1\cdot3}{2\cdot4}n^4
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}n^6+\text{等等}
+=\frac{1}{\sqrt{(1-nn)}}-1,
+\]
+故
+$\tfrac12\partial B
+=\dfrac{\partial n}{nn\sqrt{(1-nn)}}-\dfrac{\partial n}{nn}$，
+积分得
+\[
+\tfrac12B=-\frac{\sqrt{(1-nn)}}{n}+\frac1n+C
+=\frac{1-\sqrt{(1-nn)}}{n},
+\]
+积分如此确定，使得置 $n=0$ 时它消失。
+
+因此对于前两项我们有：
+\[
+A=l\frac{2-2\sqrt{(1-nn)}}{nn}
+\qquad\text{且}\qquad
+B=\frac{2-2\sqrt{(1-nn)}}{n},
+\]
+使得 $A=l\dfrac{B}{n}$。
+而对于其余各项，
+让我们对所设方程求微分：
+\[
+\begin{aligned}
+-\frac{n\partial\Phi\sin.\Phi}{1+n\cos.\Phi}
+={}&-B\partial\Phi\sin.\Phi
++2C\partial\Phi\sin.2\Phi\\
+&-3D\partial\Phi\sin.3\Phi
++4E\partial\Phi\sin.4\Phi-\text{等等},
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+0={}&\frac{n\sin.\Phi}{1+n\cos.\Phi}
+-B\sin.\Phi+2C\sin.2\Phi\\
+&-3D\sin.3\Phi+4E\sin.4\Phi-\text{等等}.
+\end{aligned}
+\]
+因此乘以 $2+2n\cos.\Phi$，得出：
+{\small
+\[
+\begin{aligned}
+0={}&2n\sin.\Phi-2B\sin.\Phi+4C\sin.2\Phi
+-6D\sin.3\Phi+8E\sin.4\Phi-\text{等等}\\
+&\qquad\qquad\qquad\quad
+-Bn\qquad+2Cn\qquad-3Dn\\
+&\qquad+2Cn\qquad-3Dn\qquad+4En\qquad-5Fn,
+\end{aligned}
+\]
+}
+由此我们收集得：
+\[
+\begin{aligned}
+C&=\frac{B-n}{n};&
+D&=\frac{4C-Bn}{3n};\\
+E&=\frac{6D-2Cn}{4n};&
+F&=\frac{8E-3Dn}{5n};
+\end{aligned}
+\]
+等等。于是既然 $B=\dfrac{2-2\sqrt{(1-nn)}}{n}$，
+便有 $C=\dfrac{2-nn-2\sqrt{(1-nn)}}{nn}$，
+即 $C=\left(\dfrac{1-\sqrt{(1-nn)}}{n}\right)^2$；
+而那时
+\[
+\begin{aligned}
+D&=\tfrac23\left(\frac{1-\sqrt{(1-nn)}}{n}\right)^3;\\
+E&=\tfrac24\left(\frac{1-\sqrt{(1-nn)}}{n}\right)^4;\\
+F&=\tfrac25\left(\frac{1-\sqrt{(1-nn)}}{n}\right)^5;
+\end{aligned}
+\]
+等等。
+由此若为简便起见置
+$\dfrac{1-\sqrt{(1-nn)}}{n}=m$，便有
+\[
+\begin{aligned}
+l(1+n\cos.\Phi)
+={}&-l\frac{2m}{n}
++\frac21m\cos.\Phi-\frac22m^2\cos.2\Phi\\
+&+\frac23m^3\cos.3\Phi-\frac24m^4\cos.4\Phi
++\text{等等},
+\end{aligned}
+\]
+因此所求积分是：
+\[
+\begin{aligned}
+\int\partial\Phi\,l(1+n\cos.\Phi)
+={}&\mathrm{Const.}-\Phi\,l\frac{2m}{n}
++\frac21m\sin.\Phi\\
+&-\frac24m^2\sin.2\Phi
++\frac29m^3\sin.3\Phi-\frac{2}{16}m^4\sin.4\Phi\\
+&+\frac{2}{25}m^5\sin.5\Phi-\text{等等}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{296.} 于是若置 $n=1$，便有 $m=1$，且
+\[
+\begin{aligned}
+l(1+\cos.\Phi)
+&=-l2+\frac21\cos.\Phi-\frac22\cos.2\Phi
++\frac23\cos.3\Phi\\
+&\qquad-\frac24\cos.4\Phi+\text{等等},\\
+\text{且}\qquad
+l(1-\cos.\Phi)
+&=-l2-\frac21\cos.\Phi-\frac22\cos.2\Phi
+-\frac23\cos.3\Phi\\
+&\qquad-\frac24\cos.4\Phi-\text{等等}.
+\end{aligned}
+\]
+既然现在
+$1+\cos.\Phi=2\cos.\tfrac12\Phi^2$ 且
+$1-\cos.\Phi=2\sin.\tfrac12\Phi^2$，
+便有
+\[
+\begin{aligned}
+l\cos.\tfrac12\Phi
+&=-l2+\cos.\Phi-\tfrac12\cos.2\Phi
++\tfrac13\cos.3\Phi-\tfrac14\cos.4\Phi+\text{等等},\\
+\text{且}\qquad
+l\sin.\tfrac12\Phi
+&=-l2-\cos.\Phi-\tfrac12\cos.2\Phi
+-\tfrac13\cos.3\Phi-\tfrac14\cos.4\Phi-\text{等等},
+\end{aligned}
+\]
+由此
+\[
+l\,\mathrm{tang.}\,\tfrac12\Phi
+=-2\cos.\Phi-\frac23\cos.3\Phi
+-\frac25\cos.5\Phi-\frac27\cos.7\Phi-\text{等等}.
+\]
+
+% —— 本文件已译全章 §272--§296（原书 p.155--177）：
+% 问题 32（§272--278）、问题 33（§279--284）、
+% 例题 1（§285）、例题 2（§286--291）、
+% 问题 34（§292--294）、问题 35（§295--296）。

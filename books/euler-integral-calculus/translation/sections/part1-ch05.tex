@@ -1,0 +1,1563 @@
+% 欧拉《积分学原理》卷一 第一部分 第五章
+% 底本：1824 年第三版（圣彼得堡）拉丁原文，正文 p.130--154；
+% 本文件译全章 §234--§271（p.130--154，问题 23--31），
+% 其中 §257--§271（p.144--154，问题 28--31）为续译部分。
+% 底本扫描缺一叶：p.139（§249 中途）之后径跳 p.142（§253），
+% p.140--141（§249 余文至 §252）不在扫描中；该段已据
+% 1792 年第二版（Editio altera et correctior，圣彼得堡）
+% 同一拉丁原文补译（archive.org: bub_gb_8nRpO2b2OCkC，
+% 其 p.140--142，版面分页与第三版略异，文字与公式经
+% 与底本前后页衔接核对）。自拉丁原文逐句翻译，
+% 未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx，l 为双曲对数
+% （即今自然对数），Ang.\,sin.\,x 为正弦等于 x 的角（今 arcsin x），
+% sin.\Phi^n 即 (\sin\Phi)^n，余类推。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{含角或角之正弦的微分式积分}
+% De integratione formularum angulos sinusve angulorum implicantium
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=2.3]
+  % 单位圆与角 Phi：正弦、余弦为投影，弧长即角本身
+  \fill[lightblue] (0,0) -- (1,0) arc (0:52:1) -- cycle;
+  \draw[deepblue,thick] (0,0) circle (1);
+  \draw[->,gray] (-1.25,0) -- (1.35,0);
+  \draw[->,gray] (0,-1.2) -- (0,1.25);
+  \coordinate (P) at ({cos(52)},{sin(52)});
+  \draw[deepblue,very thick] (0,0) -- (P);
+  \draw[softorange,very thick] (P) -- ({cos(52)},0);
+  \draw[softgreen,very thick] (0,0) -- ({cos(52)},0);
+  \draw[softpurple,thick,dashed] (P) -- (0,{sin(52)});
+  \draw[softred,thick] (0.32,0) arc (0:52:0.32);
+  \node[softred] at (0.52,0.18) {角 $\Phi$};
+  \node[deepblue,above right] at (P) {圆上一点};
+  \node[softorange,right] at ({cos(52)+0.06},0.42)
+    {正弦 $\sin.\Phi$};
+  \node[softgreen,below] at (0.31,-0.06) {余弦 $\cos.\Phi$};
+  \node[below right] at (1.02,0) {半径 $=1$};
+  \node[align=center,font=\small] at (0,-1.45)
+    {本章：先把含角的式子归约（reductio）为代数式，\\
+     再逐次降低 $\sin.\Phi$、$\cos.\Phi$ 的幂};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 23}
+\textbf{234.} 给定微分式（formula differentialis）
+$X\partial x\,\text{Ang.\,sin.\,}x$〔译注：正弦等于 $x$ 的角，
+即今 $\arcsin x$〕，求它的积分。
+
+\emph{解。} 因
+$\partial.\text{Ang.\,sin.\,}x=\dfrac{\partial x}{\sqrt{(1-xx)}}$，
+所给式子可如此分解为因子：
+$\text{Ang.\,sin.\,}x\cdot X\partial x$。
+若 $X\partial x$ 本身容许积分，设 $\int X\partial x=P$，
+则我们的积分
+$\int X\partial x\,\text{Ang.\,sin.\,}x
+=P\,\text{Ang.\,sin.\,}x-\int\dfrac{P\partial x}{\sqrt{(1-xx)}}$；
+这样，工作便归约（reductio）为一个代数式（formula algebraica）
+的积分，关于它，前面已经给出了法则（praecepta）。
+此外，若 $X=\dfrac{1}{\sqrt{(1-xx)}}$，
+显然积分将是
+$\int\dfrac{\partial x}{\sqrt{(1-xx)}}\text{Ang.\,sin.\,}x
+=\tfrac12(\text{Ang.\,sin.\,}x)^2$；
+唯有在此情形，角的平方（quadratum anguli）进入积分。
+
+\section*{例题 1}
+\textbf{235.} 积分这一式子
+$\partial y=x^n\partial x\,\text{Ang.\,sin.\,}x$。
+
+因 $P=\int x^n\partial x=\dfrac{x^{n+1}}{n+1}$，我们将有
+\[
+y=\frac{x^{n+1}}{n+1}\text{Ang.\,sin.\,}x
+-\frac{1}{n+1}\int\frac{x^{n+1}\partial x}{\sqrt{(1-xx)}}.
+\]
+由此，对于 $n$ 的各种值，借 §120 求得的积分将如下：
+\[
+\begin{aligned}
+\int\partial x\,\text{Ang.\,sin.\,}x
+&=x\,\text{Ang.\,sin.\,}x+\sqrt{(1-xx)}-1;\\
+\int x\partial x\,\text{Ang.\,sin.\,}x
+&=\tfrac12 xx\,\text{Ang.\,sin.\,}x
++\tfrac14 x\sqrt{(1-xx)}-\tfrac14\text{Ang.\,sin.\,}x;\\
+\int x^2\partial x\,\text{Ang.\,sin.\,}x
+&=\tfrac13 x^3\text{Ang.\,sin.\,}x
++\tfrac13\Bigl(\tfrac13x^2+\tfrac23\Bigr)\sqrt{(1-xx)}
+-\tfrac13\cdot\tfrac23;\\
+\int x^3\partial x\,\text{Ang.\,sin.\,}x
+&=\tfrac14 x^4\text{Ang.\,sin.\,}x
++\tfrac14\Bigl(\tfrac13x^3+\tfrac{1\cdot3}{2\cdot4}x\Bigr)
+\sqrt{(1-xx)}
+-\tfrac14\cdot\tfrac{1\cdot3}{2\cdot4}\text{Ang.\,sin.\,}x;
+\end{aligned}
+\]
+这些积分如此取定，使它们在置 $x=0$ 时消失（evanescant）。
+
+\section*{例题 2}
+\textbf{236.} 积分这一式子
+$\partial y=\dfrac{x\partial x}{\sqrt{(1-xx)}}\text{Ang.\,sin.\,}x$。
+
+因 $\int\dfrac{x\partial x}{\sqrt{(1-xx)}}=-\sqrt{(1-xx)}=P$，
+所求积分将是
+$y=C-\sqrt{(1-xx)}\,\text{Ang.\,sin.\,}x
++\int\dfrac{\partial x\sqrt{(1-xx)}}{\sqrt{(1-xx)}}$，
+这样便得到：
+\[
+y=\int\frac{x\partial x}{\sqrt{(1-xx)}}\text{Ang.\,sin.\,}x
+=C-\sqrt{(1-xx)}\,\text{Ang.\,sin.\,}x+x.
+\]
+
+\section*{例题 3}
+\textbf{237.} 积分这一式子
+$\partial y=\dfrac{\partial x}{(1-xx)^{\frac32}}\text{Ang.\,sin.\,}x$。
+
+此处
+$P=\int\dfrac{\partial x}{(1-xx)^{\frac32}}
+=\dfrac{x}{\sqrt{(1-xx)}}$；由此得
+$y=\dfrac{x}{\sqrt{(1-xx)}}\text{Ang.\,sin.\,}x
+-\int\dfrac{x\partial x}{1-xx}$，即
+\[
+y=\int\frac{\partial x}{(1-xx)^{\frac32}}\text{Ang.\,sin.\,}x
+=\frac{x}{\sqrt{(1-xx)}}\text{Ang.\,sin.\,}x
++l\sqrt{(1-xx)},
+\]
+这一积分在置 $x=0$ 时消失。
+
+\section*{附注}
+\textbf{238.} 以同样方式积分式子
+$\partial y=X\partial x\,\text{Ang.\,cos.\,}x$。
+因为既然
+$\partial.\text{Ang.\,cos.\,}x
+=\dfrac{-\partial x}{\sqrt{(1-xx)}}$，
+若置 $\int X\partial x=P$，便有
+$y=P\,\text{Ang.\,cos.\,}x
++\int\dfrac{P\partial x}{\sqrt{(1-xx)}}$。
+甚至若所给式子为
+$\partial y=X\partial x\,\text{Ang.\,tang.\,}x$，
+因 $\partial.\text{Ang.\,tang.\,}x=\dfrac{\partial x}{1+xx}$，
+置 $\int X\partial x=P$，其积分便是：
+\[
+y=\int X\partial x\,\text{Ang.\,tang.\,}x
+=P\,\text{Ang.\,tang.\,}x-\int\frac{P\partial x}{1+xx}.
+\]
+因此，每当 $\int X\partial x$ 能用代数方式给出，
+积分便归约为一个代数式子，这样事情便算办成了。
+既然在这些式子里出现的，是正弦、余弦或正切等于 $x$ 的角，
+让我们也来考察这样一类式子：这个角的平方、或更高的幂
+（potestas）进入其中。
+
+\section*{问题 24}
+\textbf{239.} 以 $\Phi$ 表示一个角，它的正弦或正切是
+$x$ 的某个函数，由此 $\partial\Phi=u\partial x$；
+所给式子为 $\partial y=X\partial x\cdot\Phi^n$，
+须把它积分。
+
+\emph{解。} 设 $\int X\partial x=P$，
+使我们有 $\partial y=\Phi^n\partial P$，
+积分便得 $y=\Phi^nP-n\int\Phi^{n-1}Pu\partial x$。
+再以同样方式设 $\int Pu\partial x=Q$，便有
+\[
+\int\Phi^{n-1}Pu\partial x
+=\Phi^{n-1}Q-(n-1)\int\Phi^{n-2}Qu\partial x,
+\]
+然后置 $\int Qu\partial x=R$，便有
+\[
+\int\Phi^{n-2}Qu\partial x
+=\Phi^{n-2}R-(n-2)\int\Phi^{n-3}Ru\partial x.
+\]
+以这种方式，角 $\Phi$ 的幂不断被压低（deprimitur），
+直到最终到达一个不含角 $\Phi$ 的式子：
+只要 $n$ 是正整数（numerus integer positivus），
+并且这些积分 $\int X\partial x=P$、$\int Pu\partial x=Q$、
+$\int Qu\partial x=R$ 等等能接连求得，
+这总会发生；若这些积分求不出来，
+积分的尝试便是徒劳的（frustra）。
+
+\section*{例题}
+\textbf{240.} 设 $\Phi$ 是正弦等于 $x$ 的角，
+使 $\partial\Phi=\dfrac{\partial x}{\sqrt{(1-xx)}}$，
+积分式子 $\partial y=\Phi^n\partial x$。
+
+于是 $X=1$；$P=x$；
+\[
+\begin{aligned}
+Q&=\int\frac{P\partial x}{\sqrt{(1-xx)}}=-\sqrt{(1-xx)};\\
+R&=\int\frac{Q\partial x}{\sqrt{(1-xx)}}=-x;\\
+S&=\int\frac{R\partial x}{\sqrt{(1-xx)}}=\sqrt{(1-xx)};\\
+T&=x\quad\text{等等。}
+\end{aligned}
+\]
+求得这些值之后，将发现：
+\[
+\begin{aligned}
+y=\int\Phi^n\partial x
+={}&\Phi^n x+n\Phi^{n-1}\sqrt{(1-xx)}
+-n(n-1)\Phi^{n-2}x\\
+&-n(n-1)(n-2)\Phi^{n-3}\sqrt{(1-xx)}+\text{等等。}
+\end{aligned}
+\]
+因此，对于指数 $n$ 的各种值，我们将有：
+\[
+\begin{aligned}
+\int\Phi\partial x&=\Phi x+\sqrt{(1-xx)}-1;\\
+\int\Phi^2\partial x&=\Phi^2x+2\Phi\sqrt{(1-xx)}-2\cdot1x;\\
+\int\Phi^3\partial x&=\Phi^3x+3\Phi^2\sqrt{(1-xx)}
+-3\cdot2\Phi x-3\cdot2\cdot1\sqrt{(1-xx)}+6;\\
+&\text{等等，}
+\end{aligned}
+\]
+积分如此确定，使它们在置 $x=0$ 时消失。
+
+\section*{附注}
+\textbf{241.} 若 $X\partial x=u\partial x=\partial\Phi$，
+式子 $\Phi^n\partial\Phi$ 的积分是 $\dfrac{1}{n+1}\Phi^{n+1}$；
+以同样方式，若 $\Phi$ 是角 $\Phi$ 的任意函数，
+式子 $\Phi u\partial x=\Phi\partial\Phi$ 的积分
+没有任何困难。含角的正弦、余弦与正切的式子
+所及的范围要广得多（multo latius patent），
+它们的积分通过逆分析（inversa Analysis）有着极广的用处；
+因为天文学理论（Theoria Astronomiae）尤其
+被归约到了这类式子。而最初的基础（prima fundamenta）
+必须取自微分学（calculus differentialis），
+由此，既然有：
+\[
+\begin{aligned}
+\partial.\sin.n\Phi&=n\partial\Phi\cos.n\Phi;\\
+\partial.\cos.n\Phi&=-n\partial\Phi\sin.n\Phi;\\
+\partial.\text{tang.}n\Phi&=\frac{n\partial\Phi}{\cos.n\Phi^2};\\
+\partial.\text{cot.}n\Phi&=\frac{-n\partial\Phi}{\sin.n\Phi^2};\\
+\partial.\frac{1}{\sin.n\Phi}
+&=\frac{-n\partial\Phi\cos.n\Phi}{\sin.n\Phi^2};\\
+\partial.\frac{1}{\cos.n\Phi}
+&=\frac{n\partial\Phi\sin.n\Phi}{\cos.n\Phi^2};
+\end{aligned}
+\]
+我们得到这些基本积分（integrationes elementares）：
+\[
+\begin{aligned}
+\int\partial\Phi\cos.n\Phi&=\tfrac1n\sin.n\Phi;\\
+\int\partial\Phi\sin.n\Phi&=-\tfrac1n\cos.n\Phi;\\
+\int\frac{\partial\Phi}{\cos.n\Phi^2}
+&=\tfrac1n\text{tang.}n\Phi;\\
+\int\frac{\partial\Phi}{\sin.n\Phi^2}
+&=-\tfrac1n\text{cot.}n\Phi;\\
+\int\frac{\partial\Phi\cos.n\Phi}{\sin.n\Phi^2}
+&=-\frac{1}{n\sin.n\Phi};\\
+\int\frac{\partial\Phi\sin.n\Phi}{\cos.n\Phi^2}
+&=\frac{1}{n\cos.n\Phi};
+\end{aligned}
+\]
+由此立刻得出这类微分式的积分
+\[
+\partial\Phi\bigl(A+B\cos.\Phi+C\cos.2\Phi
++D\cos.3\Phi+E\cos.4\Phi+\text{等等}\bigr),
+\]
+因为积分显然是
+\[
+A\Phi+B\sin.\Phi+\tfrac12C\sin.2\Phi
++\tfrac13D\sin.3\Phi+\tfrac14E\sin.4\Phi+\text{等等。}
+\]
+其次，也宜把基础理论中关于角的合成（angulorum compositio）
+所讲的内容请来帮忙：即
+\[
+\begin{aligned}
+\sin.\alpha.\sin.\beta
+&=\tfrac12\cos.(\alpha-\beta)-\tfrac12\cos.(\alpha+\beta);\\
+\cos.\alpha.\cos.\beta
+&=\tfrac12\cos.(\alpha-\beta)+\tfrac12\cos.(\alpha+\beta);\\
+\sin.\alpha.\cos.\beta
+&=\tfrac12\sin.(\alpha+\beta)+\tfrac12\sin.(\alpha-\beta)
+=\tfrac12\sin.(\alpha+\beta)-\tfrac12\sin.(\beta-\alpha);
+\end{aligned}
+\]
+由此，多个正弦与余弦的乘积（producta）
+被分解为单个的正弦或余弦。
+
+\section*{问题 25}
+\textbf{242.} 求式子 $\partial\Phi\sin.\Phi^n$ 的积分
+〔译注：$\sin.\Phi^n$ 即 $(\sin\Phi)^n$〕。
+
+\emph{解。} 把它表示为分解成这样两个因子：
+$\sin.\Phi^{n-1}\cdot\partial\Phi\sin.\Phi$；
+因 $\int\partial\Phi\sin.\Phi=-\cos.\Phi$，便有
+\[
+\int\partial\Phi\sin.\Phi^n
+=-\sin.\Phi^{n-1}\cos.\Phi
++(n-1)\int\partial\Phi\sin.\Phi^{n-2}\cos.\Phi^2.
+\]
+由此，因 $\cos.\Phi^2=1-\sin.\Phi^2$，将得到
+\[
+\begin{aligned}
+\int\partial\Phi\sin.\Phi^n
+={}&-\sin.\Phi^{n-1}\cos.\Phi
++(n-1)\int\partial\Phi\sin.\Phi^{n-2}\\
+&-(n-1)\int\partial\Phi\sin.\Phi^n;
+\end{aligned}
+\]
+此处最后一式与所给式子相似，由此得出这一归约
+\[
+\int\partial\Phi\sin.\Phi^n
+=-\frac1n\sin.\Phi^{n-1}\cos.\Phi
++\frac{n-1}{n}\int\partial\Phi\sin.\Phi^{n-2},
+\]
+积分借此被召回（revocatur）到这个更简单的式子
+$\partial\Phi\sin.\Phi^{n-2}$。
+既然最简单的情形已经知道，
+$\int\partial\Phi\sin.\Phi^0=\Phi$ 与
+$\int\partial\Phi\sin.\Phi=-\cos.\Phi$，
+由此便为不断增大的指数 $n$ 铺平了道路：
+\[
+\begin{aligned}
+\int\partial\Phi\sin.\Phi^0&=\Phi\\
+\int\partial\Phi\sin.\Phi&=-\cos.\Phi\\
+\int\partial\Phi\sin.\Phi^2
+&=-\tfrac12\sin.\Phi\cos.\Phi+\tfrac12\Phi\\
+\int\partial\Phi\sin.\Phi^3
+&=-\tfrac13\sin.\Phi^2\cos.\Phi-\tfrac23\cos.\Phi\\
+\int\partial\Phi\sin.\Phi^4
+&=-\tfrac14\sin.\Phi^3\cos.\Phi
+-\tfrac{3}{2\cdot4}\sin.\Phi\cos.\Phi
++\tfrac{1\cdot3}{2\cdot4}\Phi\\
+\int\partial\Phi\sin.\Phi^5
+&=-\tfrac15\sin.\Phi^4\cos.\Phi
+-\tfrac{1\cdot4}{3\cdot5}\sin.\Phi^2\cos.\Phi
+-\tfrac{2\cdot4}{3\cdot5}\cos.\Phi\\
+\int\partial\Phi\sin.\Phi^6
+&=-\tfrac16\sin.\Phi^5\cos.\Phi
+-\tfrac{1\cdot5}{4\cdot6}\sin.\Phi^3\cos.\Phi\\
+&\qquad
+-\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6}\sin.\Phi\cos.\Phi
++\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6}\Phi\\
+&\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{243.} 每当 $n$ 是奇数（numerus impar），
+积分仅用正弦与余弦表示出来；
+而若 $n$ 是偶数（numerus par），
+积分还包含角本身，因而是超越函数（functio transcendens）。
+
+\section*{推论 2}
+\textbf{244.} 因此，在 $n$ 为奇数的情形，
+尤其值得注意这一点：即使角或弧 $\Phi$ 无限增大，
+积分却永远不能增长到超过某个确定的界限（limitem）；
+而若 $n$ 是偶数，它也无限增大。
+
+\section*{附注}
+\textbf{245.} 以同样方式处理式子 $\partial\Phi\cos.\Phi^n$，
+它分解为这样两个因子
+$\cos.\Phi^{n-1}\cdot\partial\Phi\cos.\Phi$，给出
+\[
+\begin{aligned}
+\int\partial\Phi\cos.\Phi^n
+&=\cos.\Phi^{n-1}\sin.\Phi
++(n-1)\int\partial\Phi\cos.\Phi^{n-2}\sin.\Phi^2\\
+&=\cos.\Phi^{n-1}\sin.\Phi
++(n-1)\int\partial\Phi\cos.\Phi^{n-2}
+-(n-1)\int\partial\Phi\cos.\Phi^n;
+\end{aligned}
+\]
+由此，因最后一式与所给式子相似，得出
+\[
+\int\partial\Phi\cos.\Phi^n
+=\frac1n\sin.\Phi\cos.\Phi^{n-1}
++\frac{n-1}{n}\int\partial\Phi\cos.\Phi^{n-2}.
+\]
+因此，既然 $n=0$ 与 $n=1$ 两种情形的积分
+唾手可得（in promptu），
+通向更高幂的进程便敞开了：
+\[
+\begin{aligned}
+\int\partial\Phi\cos.\Phi^0&=\Phi\\
+\int\partial\Phi\cos.\Phi&=\sin.\Phi\\
+\int\partial\Phi\cos.\Phi^2
+&=\tfrac12\sin.\Phi\cos.\Phi+\tfrac12\Phi\\
+\int\partial\Phi\cos.\Phi^3
+&=\tfrac13\sin.\Phi\cos.\Phi^2+\tfrac23\sin.\Phi\\
+\int\partial\Phi\cos.\Phi^4
+&=\tfrac14\sin.\Phi\cos.\Phi^3
++\tfrac{1\cdot3}{2\cdot4}\sin.\Phi\cos.\Phi
++\tfrac{1\cdot3}{2\cdot4}\Phi\\
+\int\partial\Phi\cos.\Phi^5
+&=\tfrac15\sin.\Phi\cos.\Phi^4
++\tfrac{1\cdot4}{3\cdot5}\sin.\Phi\cos.\Phi^2
++\tfrac{2\cdot4}{3\cdot5}\sin.\Phi\\
+\int\partial\Phi\cos.\Phi^6
+&=\tfrac16\sin.\Phi\cos.\Phi^5
++\tfrac{1\cdot5}{4\cdot6}\sin.\Phi\cos.\Phi^3\\
+&\qquad
++\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6}\sin.\Phi\cos.\Phi
++\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6}\Phi\\
+&\text{等等。}
+\end{aligned}
+\]
+
+\section*{问题 26}
+\textbf{246.} 求式子
+$\partial\Phi\sin.\Phi^\mu\cos.\Phi^\nu$ 的积分。
+
+\emph{解。} 为使这件事更容易做到，
+让我们考察乘积（factum）$\sin\Phi^\mu\cos\Phi^\nu$，
+它微分之后成为
+$\mu\partial\Phi\sin.\Phi^{\mu-1}\cos.\Phi^{\nu+1}
+-\nu\partial\Phi\sin.\Phi^{\mu+1}\cos.\Phi^{\nu-1}$。
+现在，视在前一部分置 $\cos.\Phi^2=1-\sin.\Phi^2$、
+还是在后一部分置 $\sin.\Phi^2=1-\cos.\Phi^2$ 而定，产生
+\[
+\begin{aligned}
+\text{或}\quad
+\partial.\sin.\Phi^\mu\cos.\Phi^\nu
+&=\mu\partial\Phi\sin.\Phi^{\mu-1}\cos.\Phi^{\nu-1}\\
+&\qquad-(\mu+\nu)\partial\Phi
+\sin.\Phi^{\mu+1}\cos.\Phi^{\nu-1},\\
+\text{或}\quad
+\partial.\sin.\Phi^\mu\cos.\Phi^\nu
+&=-\nu\partial\Phi\sin.\Phi^{\mu-1}\cos.\Phi^{\nu-1}\\
+&\qquad+(\mu+\nu)\partial\Phi
+\sin.\Phi^{\mu-1}\cos.\Phi^{\nu+1}.
+\end{aligned}
+\]
+由此我们便得到双重归约（duplex reductio）：
+\[
+\begin{aligned}
+\text{I.}\quad
+\int\partial\Phi\sin.\Phi^{\mu+1}\cos.\Phi^{\nu-1}
+&=-\frac{1}{\mu+\nu}\sin.\Phi^\mu\cos.\Phi^\nu\\
+&\qquad+\frac{\mu}{\mu+\nu}
+\int\partial\Phi\sin.\Phi^{\mu-1}\cos.\Phi^{\nu-1},\\
+\text{II.}\quad
+\int\partial\Phi\sin.\Phi^{\mu-1}\cos.\Phi^{\nu+1}
+&=\frac{1}{\mu+\nu}\sin.\Phi^\mu\cos.\Phi^\nu\\
+&\qquad+\frac{\nu}{\mu+\nu}
+\int\partial\Phi\sin.\Phi^{\mu-1}\cos.\Phi^{\nu-1}.
+\end{aligned}
+\]
+因此，所给式子
+$\int\partial\Phi\sin.\Phi^m\cos.\Phi^n$
+接连不断地被归约到 $\sin.\Phi$ 与 $\cos.\Phi$
+两者都更简单的幂，直到其中一个或完全消失、
+或单独出现为止；在后一情形积分不言自明，因为
+\[
+\int\partial\Phi\sin.\Phi^m\cos.\Phi
+=+\frac{1}{m+1}\sin.\Phi^{m+1}\quad\text{与}\quad
+\int\partial\Phi\sin.\Phi\cos.\Phi^n
+=-\frac{1}{n+1}\cos.\Phi^{n+1}.
+\]
+
+\section*{例题}
+\textbf{247.} 求式子
+$\partial\Phi\sin.\Phi^8\cos.\Phi^7$ 的积分。
+
+用前一归约，因 $\mu=7$、$\nu=8$，我们得到
+\[
+\int\partial\Phi\sin.\Phi^8\cos.\Phi^7
+=-\frac1{15}\sin.\Phi^7\cos.\Phi^8
++\frac7{15}\int\partial\Phi\sin.\Phi^6\cos.\Phi^7;
+\]
+让我们用后一归约来处理这一式子：
+\[
+\int\partial\Phi\sin.\Phi^6\cos.\Phi^7
+=\frac1{13}\sin.\Phi^7\cos.\Phi^6
++\frac6{13}\int\partial\Phi\sin.\Phi^6\cos.\Phi^5,
+\]
+以这种方式继续前进：
+\[
+\begin{aligned}
+\int\partial\Phi\sin.\Phi^6\cos.\Phi^5
+&=-\frac1{11}\sin.\Phi^5\cos.\Phi^6
++\frac5{11}\int\partial\Phi\sin.\Phi^4\cos.\Phi^5\\
+\int\partial\Phi\sin.\Phi^4\cos.\Phi^5
+&=\frac19\sin.\Phi^5\cos.\Phi^4
++\frac49\int\partial\Phi\sin.\Phi^4\cos.\Phi^3\\
+\int\partial\Phi\sin.\Phi^4\cos.\Phi^3
+&=-\frac17\sin.\Phi^3\cos.\Phi^4
++\frac37\int\partial\Phi\sin.\Phi^2\cos.\Phi^3\\
+\int\partial\Phi\sin.\Phi^2\cos.\Phi^3
+&=\frac15\sin.\Phi^3\cos.\Phi^2
++\frac25\int\partial\Phi\sin.\Phi^2\cos.\Phi\\
+\int\partial\Phi\sin.\Phi^2\cos.\Phi
+&=-\frac13\sin.\Phi\cos.\Phi^2
++\frac13\int\partial\Phi\cos.\Phi
+\ \Bigl(+\frac13\sin.\Phi\Bigr).
+\end{aligned}
+\]
+由此得出所给式子的积分
+\[
+\begin{aligned}
+\int\partial\Phi\sin.\Phi^8\cos.\Phi^7
+={}&-\frac1{15}\sin.\Phi^7\cos.\Phi^8
++\frac{1\cdot7}{15\cdot13}\sin.\Phi^7\cos.\Phi^6
+-\frac{1\cdot7\cdot6}{15\cdot13\cdot11}
+\sin.\Phi^5\cos.\Phi^6\\
+&+\frac{1\cdot7\cdot6\cdot5}{15\cdot13\cdot11\cdot9}
+\sin.\Phi^5\cos.\Phi^4
+-\frac{1\cdot7\cdot6\cdot5\cdot4}{15\cdot13\cdot11\cdot9\cdot7}
+\sin.\Phi^3\cos.\Phi^4\\
+&+\frac{1\cdot7\cdot6\cdot5\cdot4\cdot3}
+{15\cdot13\cdot11\cdot9\cdot7\cdot5}
+\sin.\Phi^3\cos.\Phi^2\\
+&-\frac{1\cdot7\cdot6\cdot5\cdot4\cdot3\cdot2}
+{15\cdot13\cdot11\cdot9\cdot7\cdot5\cdot3}
+\sin.\Phi\cos.\Phi^2\\
+&+\frac{1\cdot7\cdot6\cdot5\cdot4\cdot3\cdot2}
+{15\cdot13\cdot11\cdot9\cdot7\cdot5\cdot3}\sin.\Phi.
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{248.} 然而，每当这类情形出现，
+总是更值得把乘积 $\sin.\Phi^m\cos.\Phi^n$
+分解为倍角（anguli multipli）的正弦或余弦，
+这样做之后，各个部分便极容易积分。
+此外，这里为简短起见（brevitatis gratia），
+我只用字母 $\Phi$ 表示角；
+若它用 $\alpha\Phi+\beta$ 表示，事情也不会更一般，
+正如前面这个表达式 $\text{Ang.\,sin.\,}x$
+所及的范围同样广，若 $x$ 的位置写上任意函数也一样。
+因此，让我们来考察这样一类式子，
+其中正弦或余弦占据分母（denominatorem occupant）；
+其中最简单的有
+\[
+\text{I.}\ \frac{\partial\Phi}{\sin.\Phi};\qquad
+\text{II.}\ \frac{\partial\Phi}{\cos.\Phi};\qquad
+\text{III.}\ \frac{\partial\Phi\cos.\Phi}{\sin.\Phi};\qquad
+\text{IV.}\ \frac{\partial\Phi\sin.\Phi}{\cos.\Phi};
+\]
+它们的积分首先必须知道。
+对第一个，应用这些变换（transformationes）
+\[
+\frac{\partial\Phi}{\sin.\Phi}
+=\frac{\partial\Phi\sin.\Phi}{\sin.\Phi^2}
+=\frac{\partial\Phi\sin.\Phi}{1-\cos.\Phi^2}
+=\frac{-\partial x}{1-xx}
+\quad\text{（置 }\cos.\Phi=x\text{）},
+\]
+由此得
+\[
+\int\frac{\partial\Phi}{\sin.\Phi}
+=-\tfrac12l\frac{1+x}{1-x}
+=-\tfrac12l\frac{1+\cos.\Phi}{1-\cos.\Phi}.
+\]
+对第二个，
+\[
+\frac{\partial\Phi}{\cos.\Phi}
+=\frac{\partial\Phi\cos.\Phi}{\cos.\Phi^2}
+=\frac{\partial\Phi\cos.\Phi}{1-\sin.\Phi^2}
+=\frac{\partial x}{1-xx}
+\quad\text{（置 }\sin.\Phi=x\text{）},
+\]
+因此
+\[
+\int\frac{\partial\Phi}{\cos.\Phi}
+=\tfrac12l\frac{1+x}{1-x}
+=\tfrac12l\frac{1+\sin.\Phi}{1-\sin.\Phi}.
+\]
+第三、第四个的积分显然用对数完成：
+因此，把这些积分牢牢记下将是有益的：
+\[
+\begin{aligned}
+\text{I.}\quad
+\int\frac{\partial\Phi}{\sin.\Phi}
+&=-\tfrac12l\frac{1+\cos.\Phi}{1-\cos.\Phi}
+=l\sqrt{\frac{1-\cos.\Phi}{1+\cos.\Phi}}
+=l\,\text{tang.}\tfrac12\Phi,\\
+\text{II.}\quad
+\int\frac{\partial\Phi}{\cos.\Phi}
+&=\tfrac12l\frac{1+\sin.\Phi}{1-\sin.\Phi}
+=l\sqrt{\frac{1+\sin.\Phi}{1-\sin.\Phi}}
+=l\,\text{tang.}\bigl(45^\circ+\tfrac12\Phi\bigr),\\
+\text{III.}\quad
+\int\frac{\partial\Phi\cos.\Phi}{\sin.\Phi}
+&=l\sin.\Phi
+=\int\frac{\partial\Phi}{\text{tang.}\Phi}
+=\int\partial\Phi\,\text{cot.}\Phi,\\
+\text{IV.}\quad
+\int\frac{\partial\Phi\sin.\Phi}{\cos.\Phi}
+&=-l\cos.\Phi
+=\int\partial\Phi\,\text{tang.}\Phi,
+\end{aligned}
+\]
+由此从 III + IV 得出
+\[
+\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi}
+=l\frac{\sin.\Phi}{\cos.\Phi}
+=l\,\text{tang.}\Phi.
+\]
+
+\section*{问题 27}
+\textbf{249.} 求式子
+$\dfrac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^n}$ 与
+$\dfrac{\partial\Phi\cos.\Phi^m}{\sin.\Phi^n}$ 的积分。
+
+\emph{解。} 首先立刻可以看出，
+后一式子转化为前一式子，只要置 $\Phi=90^\circ-\psi$，
+因为此时 $\sin.\Phi=\cos.\psi$、$\cos.\Phi=\sin.\psi$，
+只要注意 $\partial\Phi=-\partial\psi$。
+因此，只处理前者就够了。
+而 §246 给出的前一归约，
+取 $\mu+1=m$、$\nu-1=-n$，给出：
+\[
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^n}
+=-\frac{1}{m-n}\cdot
+\frac{\sin.\Phi^{m-1}}{\cos.\Phi^{n-1}}
++\frac{m-1}{m-n}
+\int\frac{\partial\Phi\sin.\Phi^{m-2}}{\cos.\Phi^n},
+\]
+以这种方式，分子（numerator）中 $\sin.\Phi$ 的指数
+不断被压低二（continuo binario deprimitur），
+以致最终或到达 $\int\dfrac{\partial\Phi}{\cos.\Phi^n}$，
+或到达
+$\int\dfrac{\partial\Phi\sin.\Phi}{\cos.\Phi^n}
+=\dfrac{1}{(n-1)\cos.\Phi^{n-1}}$；
+因此，只剩下式子 $\int\dfrac{\partial\Phi}{\cos.\Phi^n}$
+需要处理。
+那里给出的另一归约（§246），
+取 $\mu-1=m$、$\nu+1=2-n$，给出
+\[
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^{n-2}}
+=\frac{1}{m-n+2}\cdot
+\frac{\sin.\Phi^{m+1}}{\cos.\Phi^{n-1}}
+-\frac{n-1}{m-n+2}
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^n};
+\]
+由此得出
+\[
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^n}
+=\frac{1}{n-1}\cdot
+\frac{\sin.\Phi^{m+1}}{\cos.\Phi^{n-1}}
+-\frac{m-n+2}{n-1}
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^{n-2}},
+\]
+借这一归约之助，分母中 $\cos.\Phi$ 的指数
+不断被压低二（continuo binario deprimitur），
+以致最终或到达 $\int\partial\Phi\sin.\Phi^m$，
+或到达 $\int\dfrac{\partial\Phi\sin.\Phi^m}{\cos.\Phi}$。
+前者的积分上面已经表明；
+后者的形式若 $m>1$，借前一归约，
+最终或被召回到 $\int\dfrac{\partial\Phi}{\cos.\Phi}$，
+或被召回到 $\int\dfrac{\partial\Phi\sin.\Phi}{\cos.\Phi}$，
+而前者的积分是 $l\,\text{tang.}\bigl(45^\circ+\tfrac12\Phi\bigr)$，
+后者的积分则是 $-l\cos.\Phi$。
+
+\section*{推论 1}
+\textbf{250.} 前一归约不成立（non habet locum），
+每当 $m=n$ 时；在这一情形下，式子
+$\int\dfrac{\partial\Phi\sin.\Phi^n}{\cos.\Phi^n}$
+不能归约到式子
+$\int\dfrac{\partial\Phi\sin.\Phi^{n-2}}{\cos.\Phi^n}$。
+而另一归约总是可以运用；
+因为即使 $n=1$ 的情形由此被排除，
+它的积分却可以借前一归约完成。
+
+\section*{推论 2}
+\textbf{251.} 而这一排除的理由在于：
+式子 $\int\dfrac{\partial\Phi\sin.\Phi^{n-2}}{\cos.\Phi^n}$
+是绝对可积的（absolute integrabilis），
+其积分
+$=\dfrac{1}{n-1}\cdot
+\dfrac{\sin.\Phi^{n-1}}{\cos.\Phi^{n-1}}$。
+因此，对于这些情形将有：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\cos.\Phi^2}
+&=\frac{\sin.\Phi}{\cos.\Phi}
+=\text{tang.}\Phi;\\
+\int\frac{\partial\Phi\sin.\Phi}{\cos.\Phi^3}
+&=\tfrac12\cdot\frac{\sin.\Phi^2}{\cos.\Phi^2}
+=\tfrac12\text{tang.}\Phi^2;\\
+\int\frac{\partial\Phi\sin.\Phi^2}{\cos.\Phi^4}
+&=\tfrac13\cdot\frac{\sin.\Phi^3}{\cos.\Phi^3}
+=\tfrac13\text{tang.}\Phi^3;\\
+\int\frac{\partial\Phi\sin.\Phi^3}{\cos.\Phi^5}
+&=\tfrac14\cdot\frac{\sin.\Phi^4}{\cos.\Phi^4}
+=\tfrac14\text{tang.}\Phi^4.
+\end{aligned}
+\]
+
+\section*{例题 1}
+\textbf{252.} 给出式子
+$\dfrac{\partial\Phi\sin.\Phi^m}{\cos.\Phi}$ 的积分。
+
+前一归约给出：
+\[
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi}
+=-\frac{1}{m-1}\sin.\Phi^{m-1}
++\int\frac{\partial\Phi\sin.\Phi^{m-2}}{\cos.\Phi}.
+\]
+由此，从本身已知的情形开始，我们将有：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\cos.\Phi}
+&=l\,\text{tang.}\bigl(45^\circ+\tfrac12\Phi\bigr)\\
+\int\frac{\partial\Phi\sin.\Phi}{\cos.\Phi}
+&=-l\cos.\Phi=l\,\text{sec.}\Phi\\
+\int\frac{\partial\Phi\sin.\Phi^2}{\cos.\Phi}
+&=-\sin.\Phi+\int\frac{\partial\Phi}{\cos.\Phi}\\
+\int\frac{\partial\Phi\sin.\Phi^3}{\cos.\Phi}
+&=-\tfrac12\sin.\Phi^2+l\,\text{sec.}\Phi\\
+\int\frac{\partial\Phi\sin.\Phi^4}{\cos.\Phi}
+&=-\tfrac13\sin.\Phi^3-\sin.\Phi
++\int\frac{\partial\Phi}{\cos.\Phi}\\
+\int\frac{\partial\Phi\sin.\Phi^5}{\cos.\Phi}
+&=-\tfrac14\sin.\Phi^4-\tfrac12\sin.\Phi^2
++l\,\text{sec.}\Phi\\
+\int\frac{\partial\Phi\sin.\Phi^6}{\cos.\Phi}
+&=-\tfrac15\sin.\Phi^5-\tfrac13\sin.\Phi^3-\sin.\Phi
++\int\frac{\partial\Phi}{\cos.\Phi}\\
+\int\frac{\partial\Phi\sin.\Phi^7}{\cos.\Phi}
+&=-\tfrac16\sin.\Phi^6-\tfrac14\sin.\Phi^4
+-\tfrac12\sin.\Phi^2+l\,\text{sec.}\Phi\\
+&\text{等等。}
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{253.} 对于分母的其余情形，
+全部工作将由这些归约完成：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^2}
+&=\frac{\sin.\Phi^{m+1}}{\cos.\Phi}
+-m\int\partial\Phi\sin.\Phi^m\\
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^3}
+&=\tfrac12\cdot\frac{\sin.\Phi^{m+1}}{\cos.\Phi^2}
+-\frac{m-1}{2}
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi}\\
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^4}
+&=\tfrac13\cdot\frac{\sin.\Phi^{m+1}}{\cos.\Phi^3}
+-\frac{m-2}{3}
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^2}\\
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^5}
+&=\tfrac14\cdot\frac{\sin.\Phi^{m+1}}{\cos.\Phi^4}
+-\frac{m-3}{4}
+\int\frac{\partial\Phi\sin.\Phi^m}{\cos.\Phi^3}\\
+&\text{等等。}
+\end{aligned}
+\]
+
+\section*{例题 2}
+\textbf{254.} 给出式子
+$\dfrac{\partial\Phi}{\cos.\Phi^n}$ 的积分。
+
+另一归约因 $m=0$ 成为
+\[
+\int\frac{\partial\Phi}{\cos.\Phi^n}
+=\frac{1}{n-1}\cdot\frac{\sin.\Phi}{\cos.\Phi^{n-1}}
++\frac{n-2}{n-1}
+\int\frac{\partial\Phi}{\cos.\Phi^{n-2}};
+\]
+因为最简单的情形
+$\int\partial\Phi=\Phi$ 与
+$\int\dfrac{\partial\Phi}{\cos.\Phi}
+=l\,\text{tang.}\bigl(45^\circ+\tfrac12\Phi\bigr)$
+已经知道，随后的一切都将被召回到它们：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\cos.\Phi^2}
+&=\frac{\sin.\Phi}{\cos.\Phi}\\
+\int\frac{\partial\Phi}{\cos.\Phi^3}
+&=\tfrac12\cdot\frac{\sin.\Phi}{\cos.\Phi^2}
++\tfrac12\int\frac{\partial\Phi}{\cos.\Phi}\\
+\int\frac{\partial\Phi}{\cos.\Phi^4}
+&=\tfrac13\cdot\frac{\sin.\Phi}{\cos.\Phi^3}
++\tfrac23\cdot\frac{\sin.\Phi}{\cos.\Phi}\\
+\int\frac{\partial\Phi}{\cos.\Phi^5}
+&=\tfrac14\cdot\frac{\sin.\Phi}{\cos.\Phi^4}
++\frac{1\cdot3}{2\cdot4}\cdot\frac{\sin.\Phi}{\cos.\Phi^2}
++\frac{1\cdot3}{2\cdot4}
+\int\frac{\partial\Phi}{\cos.\Phi}\\
+\int\frac{\partial\Phi}{\cos.\Phi^6}
+&=\tfrac15\cdot\frac{\sin.\Phi}{\cos.\Phi^5}
++\frac{1\cdot4}{3\cdot5}\cdot\frac{\sin.\Phi}{\cos.\Phi^3}
++\frac{2\cdot4}{3\cdot5}\cdot\frac{\sin.\Phi}{\cos.\Phi}\\
+&\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{255.} 以同样方式，我们将有这些积分：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi}
+&=l\,\text{tang.}\tfrac12\Phi;\qquad
+\int\frac{\partial\Phi}{\sin.\Phi^2}
+=-\frac{\cos.\Phi}{\sin.\Phi};\\
+\int\frac{\partial\Phi}{\sin.\Phi^3}
+&=-\tfrac12\cdot\frac{\cos.\Phi}{\sin.\Phi^2}
++\tfrac12\int\frac{\partial\Phi}{\sin.\Phi}\\
+\int\frac{\partial\Phi}{\sin.\Phi^4}
+&=-\tfrac13\cdot\frac{\cos.\Phi}{\sin.\Phi^3}
+-\tfrac23\cdot\frac{\cos.\Phi}{\sin.\Phi}\\
+\int\frac{\partial\Phi}{\sin.\Phi^5}
+&=-\tfrac14\cdot\frac{\cos.\Phi}{\sin.\Phi^4}
+-\frac{1\cdot3}{2\cdot4}\cdot\frac{\cos.\Phi}{\sin.\Phi^2}
++\frac{1\cdot3}{2\cdot4}
+\int\frac{\partial\Phi}{\sin.\Phi}\\
+&\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{256.} 其次，有
+\[
+\int\frac{\partial\Phi\sin.\Phi}{\cos.\Phi^n}
+=\frac{1}{n-1}\cdot\frac{1}{\cos.\Phi^{n-1}};\qquad\text{与}\qquad
+\int\frac{\partial\Phi\cos.\Phi}{\sin.\Phi^n}
+=\frac{-1}{n-1}\cdot\frac{1}{\sin.\Phi^{n-1}}.
+\]
+再者（porro）
+\[
+\begin{aligned}
+\int\frac{\partial\Phi\sin.\Phi^2}{\cos.\Phi^n}
+&=\int\frac{\partial\Phi}{\cos.\Phi^n}
+-\int\frac{\partial\Phi}{\cos.\Phi^{n-2}};\\
+\int\frac{\partial\Phi\cos.\Phi^2}{\sin.\Phi^n}
+&=\int\frac{\partial\Phi}{\sin.\Phi^n}
+-\int\frac{\partial\Phi}{\sin.\Phi^{n-2}};
+\end{aligned}
+\]
+以及
+\[
+\begin{aligned}
+\int\frac{\partial\Phi\sin.\Phi^3}{\cos.\Phi^n}
+&=\int\frac{\partial\Phi\sin.\Phi}{\cos.\Phi^n}
+-\int\frac{\partial\Phi\sin.\Phi}{\cos.\Phi^{n-2}};\\
+\int\frac{\partial\Phi\cos.\Phi^3}{\sin.\Phi^n}
+&=\int\frac{\partial\Phi\cos.\Phi}{\sin.\Phi^n}
+-\int\frac{\partial\Phi\cos.\Phi}{\sin.\Phi^{n-2}};
+\end{aligned}
+\]
+借这些归约，可以不断地继续前进。
+
+% —— §257 起续译（原书 p.144--154）——
+
+\section*{问题 28}
+\textbf{257.} 求式子
+$\dfrac{\partial\Phi}{\sin.\Phi^m\cos.\Phi^n}$ 的积分。
+
+\emph{解。} 上面所用的归约可以搬到这里来，
+只要在前一问题中取 $m$ 为负数：这样便有
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi^m\cos.\Phi^n}
+={}&+\frac{1}{m+n}\cdot
+\frac{1}{\sin.\Phi^{m+1}\cos.\Phi^{n-1}}\\
+&+\frac{m+1}{m+n}
+\int\frac{\partial\Phi}{\sin.\Phi^{m+2}\cos.\Phi^n},
+\end{aligned}
+\]
+由此，在 $m$ 的位置写上 $m-2$，经转换（conversio）得
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi^m\cos.\Phi^n}
+={}&-\frac{1}{m-1}\cdot
+\frac{1}{\sin.\Phi^{m-1}\cos.\Phi^{n-1}}\\
+&+\frac{m+n-2}{m-1}
+\int\frac{\partial\Phi}{\sin.\Phi^{m-2}\cos.\Phi^n}.
+\end{aligned}
+\]
+另一个与此相似的归约是
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi^m\cos.\Phi^n}
+={}&\frac{1}{n-1}\cdot
+\frac{1}{\sin.\Phi^{m-1}\cos.\Phi^{n-1}}\\
+&+\frac{m+n-2}{n-1}
+\int\frac{\partial\Phi}{\sin.\Phi^m\cos.\Phi^{n-2}}.
+\end{aligned}
+\]
+既然在这一类中，最简单的形式是：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi}
+&=l\,\text{tang.}\tfrac12\Phi;\\
+\int\frac{\partial\Phi}{\cos.\Phi}
+&=l\,\text{tang.}\bigl(45^\circ+\tfrac12\Phi\bigr);\\
+\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi}
+&=l\,\text{tang.}\Phi;\\
+\int\frac{\partial\Phi}{\sin.\Phi^2}
+&=-\text{cot.}\Phi;\qquad
+\int\frac{\partial\Phi}{\cos.\Phi^2}
+=\text{tang.}\Phi;
+\end{aligned}
+\]
+由此我们将导出更复合的形式：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^2}
+&=\frac{1}{\cos.\Phi}
++\int\frac{\partial\Phi}{\sin.\Phi};\\
+\int\frac{\partial\Phi}{\sin.\Phi^2\cos.\Phi}
+&=-\frac{1}{\sin.\Phi}
++\int\frac{\partial\Phi}{\cos.\Phi};\\
+\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^4}
+&=\tfrac13\cdot\frac{1}{\cos.\Phi^3}
++\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^2};\\
+\int\frac{\partial\Phi}{\sin.\Phi^4\cos.\Phi}
+&=-\tfrac13\cdot\frac{1}{\sin.\Phi^3}
++\int\frac{\partial\Phi}{\sin.\Phi^2\cos.\Phi};\\
+\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^6}
+&=\tfrac15\cdot\frac{1}{\cos.\Phi^5}
++\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^4};\\
+\int\frac{\partial\Phi}{\sin.\Phi^6\cos.\Phi}
+&=-\tfrac15\cdot\frac{1}{\sin.\Phi^5}
++\int\frac{\partial\Phi}{\sin.\Phi^4\cos.\Phi};\\
+\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^3}
+&=\tfrac12\cdot\frac{1}{\cos.\Phi^2}
++\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi};\\
+\int\frac{\partial\Phi}{\sin.\Phi^3\cos.\Phi}
+&=-\tfrac12\cdot\frac{1}{\sin.\Phi^2}
++\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi};\\
+\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^5}
+&=\tfrac14\cdot\frac{1}{\cos.\Phi^4}
++\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^3};\\
+\int\frac{\partial\Phi}{\sin.\Phi^5\cos.\Phi}
+&=-\tfrac14\cdot\frac{1}{\sin.\Phi^4}
++\int\frac{\partial\Phi}{\sin.\Phi^3\cos.\Phi};\\
+\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^7}
+&=\tfrac16\cdot\frac{1}{\cos.\Phi^6}
++\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi^5};\\
+\int\frac{\partial\Phi}{\sin.\Phi^7\cos.\Phi}
+&=-\tfrac16\cdot\frac{1}{\sin.\Phi^6}
++\int\frac{\partial\Phi}{\sin.\Phi^5\cos.\Phi};\\
+&\text{等等。}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi^2\cos.\Phi^2}
+&=\frac{1}{\sin.\Phi\cos.\Phi}
++2\int\frac{\partial\Phi}{\sin.\Phi^2}\\
+&=-\frac{1}{\sin.\Phi\cos.\Phi}
++2\int\frac{\partial\Phi}{\cos.\Phi^2};\\
+\int\frac{\partial\Phi}{\sin.\Phi^2\cos.\Phi^4}
+&=\tfrac13\cdot\frac{1}{\sin.\Phi\cos.\Phi^3}
++\tfrac43\int\frac{\partial\Phi}
+{\sin.\Phi^2\cos.\Phi^2};\\
+\int\frac{\partial\Phi}{\sin.\Phi^4\cos.\Phi^2}
+&=-\tfrac13\cdot\frac{1}{\sin.\Phi^3\cos.\Phi}
++\tfrac43\int\frac{\partial\Phi}
+{\sin.\Phi^2\cos.\Phi^2}.
+\end{aligned}
+\]
+这样，任意复合的式子都被归约到更简单的式子，
+而后者的积分唾手可得（in promptu）。
+
+\section*{推论 1}
+\textbf{258.} $\sin.\Phi$ 与 $\cos.\Phi$ 两者的指数
+可以同时减小二（simul binario minui）：因为由前一归约，
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi^\mu\cos.\Phi^\nu}
+={}&-\frac{1}{\mu-1}\cdot
+\frac{1}{\sin.\Phi^{\mu-1}\cos.\Phi^{\nu-1}}\\
+&+\frac{\mu+\nu-2}{\mu-1}
+\int\frac{\partial\Phi}{\sin.\Phi^{\mu-2}\cos.\Phi^\nu},
+\end{aligned}
+\]
+现在，这一式子由后一归约，因 $m=\mu-2$ 且 $n=\nu$，给出
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi^{\mu-2}\cos.\Phi^\nu}
+={}&\frac{1}{\nu-1}\cdot
+\frac{1}{\sin.\Phi^{\mu-3}\cos.\Phi^{\nu-1}}\\
+&+\frac{\mu+\nu-4}{\nu-1}
+\int\frac{\partial\Phi}
+{\sin.\Phi^{\mu-2}\cos.\Phi^{\nu-2}},
+\end{aligned}
+\]
+由此得出
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi^\mu\cos.\Phi^\nu}
+={}&-\frac{1}{\mu-1}\cdot
+\frac{1}{\sin.\Phi^{\mu-1}\cos.\Phi^{\nu-1}}\\
+&+\frac{\mu+\nu-2}{(\mu-1)(\nu-1)}\cdot
+\frac{1}{\sin.\Phi^{\mu-3}\cos.\Phi^{\nu-1}}\\
+&+\frac{(\mu+\nu-2)(\mu+\nu-4)}{(\mu-1)(\nu-1)}
+\int\frac{\partial\Phi}
+{\sin.\Phi^{\mu-2}\cos.\Phi^{\nu-2}}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{259.} 把前面的各项归约到共同的分母，
+将得到：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi^\mu\cos.\Phi^\nu}
+={}&\frac{(\mu-1)\sin.\Phi^2-(\nu-1)\cos.\Phi^2}
+{(\mu-1)(\nu-1)\sin.\Phi^{\mu-1}\cos.\Phi^{\nu-1}}\\
+&+\frac{(\mu+\nu-2)(\mu+\nu-4)}{(\mu-1)(\nu-1)}
+\int\frac{\partial\Phi}
+{\sin.\Phi^{\mu-2}\cos.\Phi^{\nu-2}},
+\end{aligned}
+\]
+这一归约总是可以用来缩短计算（ad calculum contrahendum），
+除非 $\mu=1$ 或 $\nu=1$。
+
+\section*{附注}
+\textbf{260.} 这类式子
+$\dfrac{\partial\Phi}{\sin.\Phi^m\cos.\Phi^n}$
+也可以用下面这种最显而易见的方式归约到更简单的式子：
+把分子乘以 $\sin.\Phi^2+\cos.\Phi^2=1$，由此得
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi^m\cos.\Phi^n}
+={}&\int\frac{\partial\Phi}{\sin.\Phi^{m-2}\cos.\Phi^n}\\
+&+\int\frac{\partial\Phi}{\sin.\Phi^m\cos.\Phi^{n-2}},
+\end{aligned}
+\]
+这可以一直继续下去，直到分母中只剩下单独一个幂为止。
+这样便有
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{\sin.\Phi\cos.\Phi}
+&=\int\frac{\partial\Phi\sin.\Phi}{\cos.\Phi}
++\int\frac{\partial\Phi\cos.\Phi}{\sin.\Phi}
+=l\frac{\sin.\Phi}{\cos.\Phi};\\
+\int\frac{\partial\Phi}{\sin.\Phi^2\cos.\Phi^2}
+&=\int\frac{\partial\Phi}{\sin.\Phi^2}
++\int\frac{\partial\Phi}{\cos.\Phi^2}
+=\frac{\sin.\Phi}{\cos.\Phi}
+-\frac{\cos.\Phi}{\sin.\Phi}.
+\end{aligned}
+\]
+而若所给的是这一式子
+$\int\dfrac{\partial\Phi}{\sin.\Phi^n\cos.\Phi^n}$，
+可以请来帮忙的是：
+$\sin.\Phi\cos.\Phi=\tfrac12\sin.2\Phi$，由此得
+$\int\dfrac{2^n\partial\Phi}{\sin.2\Phi^n}
+=2^{n-1}\int\dfrac{\partial\omega}{\sin.\omega^n}$，
+置 $\omega=2\Phi$，这一式子由上面的法则解决。
+因此，留意了这些辅助手段之后，关于式子
+$\partial\Phi\sin.\Phi^m\cos.\Phi^n$，
+只要 $m$ 与 $n$ 是整数、无论正负，便再无所缺；
+而若它们是分数（numeri fracti），
+便几乎没有什么可规定的了，
+因为积分能够成功的情形，仿佛会自行显现出来
+（quasi sponte se produnt）。
+至于那些无法表示出来的积分，应当如何用级数表达，
+我们将在下一章更准确地阐述。
+现在让我们来考察这样一类分式，
+其分母是 $a+b\cos.\Phi$ 及其幂，
+因为这类式子在天文学理论（Theoria Astronomiae）中
+出现得最为频繁。
+
+\section*{问题 29}
+\textbf{261.} 求微分式
+$\dfrac{\partial\Phi}{a+b\cos.\Phi}$ 的积分。
+
+\emph{解。} 这一求索没有比把所给式子归约到
+通常形式（forma ordinaria）更方便的办法了：
+置 $\cos.\Phi=\dfrac{1-xx}{1+xx}$，
+使有理地（rationaliter）有
+$\sin.\Phi=\dfrac{2x}{1+xx}$，由此
+$\partial\Phi\cos.\Phi
+=\dfrac{2\partial x(1-xx)}{(1+xx)^2}$，
+这样 $\partial\Phi=\dfrac{2\partial x}{1+xx}$。
+因此，既然
+$a+b\cos.\Phi=\dfrac{a+b+(a-b)xx}{1+xx}$，
+我们的式子将是
+$\dfrac{\partial\Phi}{a+b\cos.\Phi}
+=\dfrac{2\partial x}{a+b+(a-b)xx}$，
+它视 $a>b$ 还是 $a<b$ 而定，
+将给出一个角或一个对数。
+在 $a>b$ 的情形，求得
+\[
+\int\frac{\partial\Phi}{a+b\cos.\Phi}
+=\frac{2}{\sqrt{(aa-bb)}}\,
+\text{Arc.\,tang.}\,\frac{(a-b)x}{\sqrt{(aa-bb)}};
+\]
+而在 $a<b$ 的情形，则是
+\[
+\int\frac{\partial\Phi}{a+b\cos.\Phi}
+=\frac{1}{\sqrt{(bb-aa)}}\,
+l\frac{\sqrt{(bb-aa)}+x(b-a)}
+{\sqrt{(bb-aa)}-x(b-a)}.
+\]
+而现在有
+\[
+x=\sqrt{\frac{1-\cos.\Phi}{1+\cos.\Phi}}
+=\text{tang.}\tfrac12\Phi
+=\frac{\sin.\Phi}{1+\cos.\Phi};
+\]
+作了这一回代（restitutio）之后，既然有
+\[
+\begin{aligned}
+2\,\text{Ang.\,tang.}\,\frac{(a-b)x}{\sqrt{(aa-bb)}}
+&=\text{Ang.\,tang.}\,
+\frac{2x\sqrt{(aa-bb)}}{a+b-(a-b)xx}\\
+&=\text{Ang.\,tang.}\,
+\frac{2\sin.\Phi\sqrt{(aa-bb)}}
+{(a+b)(1+\cos.\Phi)-(a-b)(1-\cos.\Phi)}\\
+&=\text{Ang.\,tang.}\,
+\frac{\sin.\Phi\sqrt{(aa-bb)}}{a\cos.\Phi+b},
+\end{aligned}
+\]
+因此，对于 $a>b$ 的情形，我们得到：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{a+b\cos.\Phi}
+&=\frac{1}{\sqrt{(aa-bb)}}\,
+\text{Ang.\,tang.}\,
+\frac{\sin.\Phi\sqrt{(aa-bb)}}{a\cos.\Phi+b},\\
+\text{或}\quad
+\int\frac{\partial\Phi}{a+b\cos.\Phi}
+&=\frac{1}{\sqrt{(aa-bb)}}\,
+\text{Ang.\,sin.}\,
+\frac{\sin.\Phi\sqrt{(aa-bb)}}{a+b\cos.\Phi},\\
+\text{或}\quad
+\int\frac{\partial\Phi}{a+b\cos.\Phi}
+&=\frac{1}{\sqrt{(aa-bb)}}\,
+\text{Ang.\,cos.}\,
+\frac{a\cos.\Phi+b}{a+b\cos.\Phi}.
+\end{aligned}
+\]
+而对于 $a<b$ 的情形：
+\[
+\begin{aligned}
+\int\frac{\partial\Phi}{a+b\cos.\Phi}
+={}&\frac{1}{\sqrt{(bb-aa)}}\,
+l\Bigl[\sqrt{(b+a)(1+\cos.\Phi)}
++\sqrt{(b-a)(1-\cos.\Phi)}\Bigr]\\
+&\Big/\Bigl[\sqrt{(b+a)(1+\cos.\Phi)}
+-\sqrt{(b-a)(1-\cos.\Phi)}\Bigr],\\
+\text{或}\quad
+\int\frac{\partial\Phi}{a+b\cos.\Phi}
+={}&\frac{1}{\sqrt{(bb-aa)}}\,
+l\frac{a\cos.\Phi+b
++\sin.\Phi\sqrt{(bb-aa)}}
+{a+b\cos.\Phi}.
+\end{aligned}
+\]
+而在 $b=a$ 的情形，积分是
+$=\dfrac{x}{a}=\dfrac1a\text{tang.}\tfrac12\Phi$，
+由此得
+\[
+\int\frac{\partial\Phi}{1+\cos.\Phi}
+=\text{tang.}\tfrac12\Phi
+=\frac{\sin.\Phi}{1+\cos.\Phi},
+\]
+这些积分在置 $\Phi=0$ 时消失。
+
+\section*{推论 1}
+\textbf{262.} 而式子
+$\dfrac{\partial\Phi\sin.\Phi}{a+b\cos.\Phi}
+=\dfrac{-\partial.\cos.\Phi}{a+b\cos.\Phi}$
+的积分是
+$\dfrac1b\,l\dfrac{a+b}{a+b\cos.\Phi}$，
+如此取定，使它在置 $\Phi=0$ 时消失；
+这样我们将有：
+\[
+\int\frac{\partial\Phi\sin.\Phi}{a+b\cos.\Phi}
+=\frac1b\,l\frac{a+b}{a+b\cos.\Phi}.
+\]
+
+\section*{推论 2}
+\textbf{263.} 而式子
+$\dfrac{\partial\Phi\cos.\Phi}{a+b\cos.\Phi}$
+变换为
+$\dfrac{\partial\Phi}{b}
+-\dfrac{a\partial\Phi}{b(a+b\cos.\Phi)}$，
+由此，其积分可以借本问题的解表示出来：
+\[
+\int\frac{\partial\Phi\cos.\Phi}{a+b\cos.\Phi}
+=\frac{\Phi}{b}
+-\frac{a}{b}\int\frac{\partial\Phi}{a+b\cos.\Phi}.
+\]
+
+\section*{附注 1}
+\textbf{264.} 找到了这一积分之后，
+这一式子 $\dfrac{\partial\Phi}{(a+b\cos.\Phi)^n}$
+的积分也能求得，其中 $n$ 是整数；
+而这看来最方便地，是通过设想（fingendo）积分的形式来完成：
+置
+\[
+\int\frac{\partial\Phi}{(a+b\cos.\Phi)^2}
+=\frac{A\sin.\Phi}{a+b\cos.\Phi}
++m\int\frac{\partial\Phi}{a+b\cos.\Phi};
+\]
+便求得
+$A=\dfrac{-b}{aa-bb}$，且 $m=\dfrac{a}{aa-bb}$。
+再设想
+\[
+\int\frac{\partial\Phi}{(a+b\cos.\Phi)^3}
+=\frac{(A+B\cos.\Phi)\sin.\Phi}{(a+b\cos.\Phi)^2}
++m\int\frac{\partial\Phi}{(a+b\cos.\Phi)^2};
+\]
+便求得
+$A=\dfrac{-b}{aa-bb}$；
+$B=\dfrac{-bb}{2a(aa-bb)}$；
+$m=\dfrac{2aa+bb}{2a(aa-bb)}$；
+以同样方式，求索可以继续到更高的幂，
+只是劳动着实不算轻松（labore quidem non parum taedioso）。
+而用下面的方式，事情看来极容易办成。
+
+即考察更一般的式子
+$\dfrac{\partial\Phi(f+g\cos.\Phi)}
+{(a+b\cos.\Phi)^{n+1}}$，
+并置
+\[
+\int\frac{\partial\Phi(f+g\cos.\Phi)}
+{(a+b\cos.\Phi)^{n+1}}
+=\frac{A\sin.\Phi}{(a+b\cos.\Phi)^n}
++\int\frac{\partial\Phi(B+C\cos.\Phi)}
+{(a+b\cos.\Phi)^n},
+\]
+取微分之后，将产生这一方程：
+\[
+\begin{aligned}
+f+g\cos.\Phi
+={}&A\cos.\Phi(a+b\cos.\Phi)
++nAb\sin.\Phi^2\\
+&+(B+C\cos.\Phi)(a+b\cos.\Phi);
+\end{aligned}
+\]
+它因 $\sin.\Phi^2=1-\cos.\Phi^2$ 而采取这一形式
+\[
+\left.
+\begin{aligned}
+-f&\quad-g\cos.\Phi&&+Ab\cos.\Phi^2\\
++nAb&\quad+Aa\cos.\Phi&&-nAb\cos.\Phi^2\\
++Ba&\quad+Bb\cos.\Phi&&+Cb\cos.\Phi^2\\
+&\quad+Ca\cos.\Phi
+\end{aligned}
+\right\}=0;
+\]
+由此，令各个成员（singula membra）等于零，便导出：
+\[
+A=\frac{ag-bf}{n(aa-bb)};\qquad
+B=\frac{af-bg}{aa-bb}\quad\text{且}\quad
+C=\frac{(n-1)(ag-bf)}{n(aa-bb)}.
+\]
+这样便得到这一归约
+\[
+\begin{aligned}
+\int\frac{\partial\Phi(f+g\cos.\Phi)}
+{(a+b\cos.\Phi)^{n+1}}
+={}&\frac{(ag-bf)\sin.\Phi}
+{n(aa-bb)(a+b\cos.\Phi)^n}\\
+&+\frac{1}{n(aa-bb)}
+\int\frac{\partial\Phi\bigl[n(af-bg)
++(n-1)(ag-bf)\cos.\Phi\bigr]}
+{(a+b\cos.\Phi)^n},
+\end{aligned}
+\]
+借它的帮助，最终到达式子
+$\int\dfrac{\partial\Phi(h+k\cos.\Phi)}
+{a+b\cos.\Phi}$〔译注：原书此处字母与 $b$ 形近，
+按文意作 $h$〕，其积分
+$=\dfrac{k}{b}\Phi
++\dfrac{bh-ak}{b}
+\int\dfrac{\partial\Phi}{a+b\cos.\Phi}$
+由上面的内容可知。
+而显然，恒将有 $k=0$。
+
+\section*{附注 2}
+\textbf{265.} 还会出现这样一类式子，
+其中另外进入了一个指数的量（quantitas exponentialis）
+$e^{\alpha\Phi}$，它在指数中带着角本身 $\Phi$；
+这类式子应当如何处理，看来应当加以说明，
+因为上面阐述的归约方法由此得到最大的阐明
+（maxime illustretur）。
+因为在这里，通过那一归约，到达了一个与所给式子
+相似的式子，由此积分本身便能收集出来。
+为此目的，须注意有
+$\int e^{\alpha\Phi}\partial\Phi
+=\dfrac1\alpha e^{\alpha\Phi}$。
+
+\section*{问题 30}
+\textbf{266.} 求微分式
+$\partial y=e^{\alpha\Phi}\partial\Phi\sin.\Phi^n$ 的积分。
+
+\emph{解。} 取 $e^{\alpha\Phi}\partial\Phi$ 为微分因子，
+便有
+\[
+y=\frac1\alpha e^{\alpha\Phi}\sin.\Phi^n
+-\frac{n}{\alpha}
+\int e^{\alpha\Phi}\partial\Phi
+\sin.\Phi^{n-1}\cos.\Phi;
+\]
+以同样方式求得
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi
+\sin.\Phi^{n-1}\cos.\Phi
+={}&\frac1\alpha e^{\alpha\Phi}
+\sin.\Phi^{n-1}\cos.\Phi\\
+&-\frac1\alpha\int e^{\alpha\Phi}\partial\Phi
+\bigl[(n-1)\sin.\Phi^{n-2}\cos.\Phi^2
+-\sin.\Phi^n\bigr],
+\end{aligned}
+\]
+其中最后一个式子，因
+$\cos.\Phi^2=1-\sin.\Phi^2$，归约到这两项：
+\[
+(n-1)\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^{n-2}
+-n\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^n;
+\]
+由此将有
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^n
+={}&\frac1\alpha e^{\alpha\Phi}\sin.\Phi^n
+-\frac{n}{\alpha\alpha}e^{\alpha\Phi}
+\sin.\Phi^{n-1}\cos.\Phi\\
+&+\frac{n(n-1)}{\alpha\alpha}
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^{n-2}\\
+&-\frac{nn}{\alpha\alpha}
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^n.
+\end{aligned}
+\]
+因此，把最后一个式子与第一个合并，便导出：
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^n
+={}&\frac{e^{\alpha\Phi}\sin.\Phi^{n-1}
+(\alpha\sin.\Phi-n\cos.\Phi)}
+{\alpha\alpha+nn}\\
+&+\frac{n(n-1)}{\alpha\alpha+nn}
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^{n-2}.
+\end{aligned}
+\]
+因此，在两种情形下积分被绝对地给出，
+即 $n=0$ 与 $n=1$，将有
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi
+&=\frac1\alpha e^{\alpha\Phi}-\frac1\alpha,
+\qquad\text{且}\\
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi
+&=\frac{e^{\alpha\Phi}
+(\alpha\sin.\Phi-\cos.\Phi)}{\alpha\alpha+1}
++\frac{1}{\alpha\alpha+1},
+\end{aligned}
+\]
+而随后的一切情形，其中 $n$ 是大于一的整数，
+都归约到这两者。
+
+\section*{推论 1}
+\textbf{267.} 这样，若 $n=2$，我们得到这一积分
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^2
+={}&\frac{e^{\alpha\Phi}\sin.\Phi
+(\alpha\sin.\Phi-2\cos.\Phi)}{\alpha\alpha+4}\\
+&+\frac{1\cdot2}{\alpha(\alpha\alpha+4)}e^{\alpha\Phi}
+-\frac{1\cdot2}{\alpha(\alpha\alpha+4)};
+\end{aligned}
+\]
+而若 $n=3$，则是这一积分
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^3
+={}&\frac{e^{\alpha\Phi}\sin.\Phi^2
+(\alpha\sin.\Phi-3\cos.\Phi)}{\alpha\alpha+9}\\
+&+\frac{2\cdot3\,e^{\alpha\Phi}
+(\alpha\sin.\Phi-\cos.\Phi)}
+{(\alpha\alpha+1)(\alpha\alpha+9)}
++\frac{2\cdot3}{(\alpha\alpha+1)(\alpha\alpha+9)},
+\end{aligned}
+\]
+积分如此取定，使它们在置 $\Phi=0$ 时消失。
+
+\section*{推论 2}
+\textbf{268.} 因此，若积分以这种方式确定，
+置 $\alpha\Phi=-\infty$，使 $e^{\alpha\Phi}$ 消失，
+一般将有
+\[
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^n
+=\frac{n(n-1)}{\alpha\alpha+nn}
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^{n-2};
+\]
+由此，对于 $\alpha\Phi=-\infty$ 这一情形，积分将是
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi
+&=-\frac1\alpha;\\
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi
+&=\frac{1}{\alpha\alpha+1};\\
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^2
+&=\frac{-1\cdot2}{\alpha(\alpha\alpha+4)};\\
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^3
+&=\frac{1\cdot2\cdot3}
+{(\alpha\alpha+1)(\alpha\alpha+9)};\\
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^4
+&=\frac{-1\cdot2\cdot3\cdot4}
+{\alpha(\alpha\alpha+4)(\alpha\alpha+16)};\\
+\int e^{\alpha\Phi}\partial\Phi\sin.\Phi^5
+&=\frac{1\cdot2\cdot3\cdot4\cdot5}
+{(\alpha\alpha+1)(\alpha\alpha+9)(\alpha\alpha+25)}.
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{269.} 因此，若给出这一无穷级数
+\[
+s=1+\frac{1\cdot2}{\alpha\alpha+4}
++\frac{1\cdot2\cdot3\cdot4}
+{(\alpha\alpha+4)(\alpha\alpha+16)}
++\frac{1\cdot2\cdot3\cdot4\cdot5\cdot6}
+{(\alpha\alpha+4)(\alpha\alpha+16)(\alpha\alpha+36)}
++\text{等等。}
+\]
+将有
+\[
+s=-\alpha\int e^{\alpha\Phi}\partial\Phi
+\bigl(1+\sin.\Phi^2+\sin.\Phi^4+\sin.\Phi^6
++\text{等等。}\bigr)
+\]
+或
+$s=-\alpha\int\dfrac{e^{\alpha\Phi}\partial\Phi}
+{\cos.\Phi^2}$，
+在积分之后置 $\alpha\Phi=-\infty$。
+
+\section*{问题 31}
+\textbf{270.} 求微分式
+$e^{\alpha\Phi}\partial\Phi\cos.\Phi^n$ 的积分。
+
+\emph{解。} 以与前面同样的方式推进，将有
+\[
+\int e^{\alpha\Phi}\partial\Phi\cos.\Phi^n
+=\frac1\alpha e^{\alpha\Phi}\cos.\Phi^n
++\frac{n}{\alpha}
+\int e^{\alpha\Phi}\partial\Phi
+\sin.\Phi\cos.\Phi^{n-1};
+\]
+而其次
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi
+\sin.\Phi\cos.\Phi^{n-1}
+={}&\frac1\alpha e^{\alpha\Phi}
+\sin.\Phi\cos.\Phi^{n-1}\\
+&-\frac1\alpha\int e^{\alpha\Phi}\partial\Phi
+\bigl[\cos.\Phi^n
+-(n-1)\cos.\Phi^{n-2}\sin.\Phi^2\bigr],
+\end{aligned}
+\]
+其中最后一个式子变为
+$-(n-1)\int e^{\alpha\Phi}\partial\Phi\cos.\Phi^{n-2}
++n\int e^{\alpha\Phi}\partial\Phi\cos.\Phi^n$，
+以致有
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi\cos.\Phi^n
+={}&\frac1\alpha e^{\alpha\Phi}\cos.\Phi^n
++\frac{n}{\alpha\alpha}e^{\alpha\Phi}
+\sin.\Phi\cos.\Phi^{n-1}\\
+&+\frac{n(n-1)}{\alpha\alpha}
+\int e^{\alpha\Phi}\partial\Phi\cos.\Phi^{n-2}
+-\frac{nn}{\alpha\alpha}
+\int e^{\alpha\Phi}\partial\Phi\cos.\Phi^n,
+\end{aligned}
+\]
+由此我们收集得
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi\cos.\Phi^n
+={}&\frac{e^{\alpha\Phi}\cos.\Phi^{n-1}
+(\alpha\cos.\Phi+n\sin.\Phi)}
+{\alpha\alpha+nn}\\
+&+\frac{n(n-1)}{\alpha\alpha+nn}
+\int e^{\alpha\Phi}\partial\Phi\cos.\Phi^{n-2}.
+\end{aligned}
+\]
+因此，由此最简单的情形是
+\[
+\int e^{\alpha\Phi}\partial\Phi
+=\frac1\alpha e^{\alpha\Phi}+C;\qquad
+\int e^{\alpha\Phi}\partial\Phi\cos.\Phi
+=\frac{e^{\alpha\Phi}
+(\alpha\cos.\Phi+\sin.\Phi)}{\alpha\alpha+1}+C,
+\]
+随后的一切情形，其中 $n$ 是正整数，都归约到它们。
+
+\section*{附注}
+\textbf{271.} 记下了最简单的情形之后，
+还有另一条路可以求出所给式子的积分，
+甚至这一范围更广的式子
+$e^{\alpha\Phi}\partial\Phi
+\sin.\Phi^m\cos.\Phi^n$ 的积分。
+因为乘积 $\sin.\Phi^m\cos.\Phi^n$
+可以分解为若干正弦或余弦之和，
+其中每一个都是 $M\sin.\lambda\Phi$ 或
+$M\cos.\lambda\Phi$ 这一形式，
+积分便归约到这两类式子中的一类：
+$e^{\alpha\Phi}\partial\Phi\sin.\lambda\Phi$ 或
+$e^{\alpha\Phi}\partial\Phi\cos.\lambda\Phi$。
+因此，置 $\lambda\Phi=\omega$，使我们有
+\[
+\begin{aligned}
+e^{\alpha\Phi}\partial\Phi\sin.\lambda\Phi
+&=\frac1\lambda e^{\frac{\alpha}{\lambda}\omega}
+\partial\omega\sin.\omega,
+\qquad\text{且}\\
+e^{\alpha\Phi}\partial\Phi\cos.\lambda\Phi
+&=\frac1\lambda e^{\frac{\alpha}{\lambda}\omega}
+\partial\omega\cos.\omega,
+\end{aligned}
+\]
+〔译注：原书第一式左端误植作 $\cos.\lambda\Phi$，
+按右端与下文改正〕它们的积分由上面的内容如此给出：
+\[
+\begin{aligned}
+\int e^{\frac{\alpha}{\lambda}\omega}
+\partial\omega\sin.\omega
+&=\frac{\lambda e^{\frac{\alpha}{\lambda}\omega}
+(\alpha\sin.\omega-\lambda\cos.\omega)}
+{\alpha\alpha+\lambda\lambda}
+=\frac{\lambda e^{\alpha\Phi}
+(\alpha\sin.\lambda\Phi-\lambda\cos.\lambda\Phi)}
+{\alpha\alpha+\lambda\lambda},\\
+\int e^{\frac{\alpha}{\lambda}\omega}
+\partial\omega\cos.\omega
+&=\frac{\lambda e^{\frac{\alpha}{\lambda}\omega}
+(\alpha\cos.\omega+\lambda\sin.\omega)}
+{\alpha\alpha+\lambda\lambda}
+=\frac{\lambda e^{\alpha\Phi}
+(\alpha\cos.\lambda\Phi+\lambda\sin.\lambda\Phi)}
+{\alpha\alpha+\lambda\lambda}.
+\end{aligned}
+\]
+由此我们最终收集得：
+\[
+\begin{aligned}
+\int e^{\alpha\Phi}\partial\Phi\sin.\lambda\Phi
+&=\frac{e^{\alpha\Phi}
+(\alpha\sin.\lambda\Phi-\lambda\cos.\lambda\Phi)}
+{\alpha\alpha+\lambda\lambda},
+\qquad\text{且}\\
+\int e^{\alpha\Phi}\partial\Phi\cos.\lambda\Phi
+&=\frac{e^{\alpha\Phi}
+(\alpha\cos.\lambda\Phi+\lambda\sin.\lambda\Phi)}
+{\alpha\alpha+\lambda\lambda},
+\end{aligned}
+\]
+〔译注：原书第一式分母误植作 $c\alpha+\lambda\lambda$，
+按上文改正〕若我一开始就在一般情形下，
+在 $\sin.\Phi$ 与 $\cos.\Phi$ 的位置写上
+$\sin.\lambda\Phi$ 与 $\cos.\lambda\Phi$，
+这一归约便没有必要了；
+但因为这里没有任何困难，
+我认为应当顾及简短（brevitati consulendum）。
+
+% —— 本文件译至 §271（原书 p.154）为止，即第五章全章
+% （§234--§271，p.130--154，问题 23--31）译完；
+% §249 余文至 §252（底本缺 p.140--141）已据 1792 年
+% 第二版拉丁原文（archive.org: bub_gb_8nRpO2b2OCkC，
+% 其 p.140--142）补译插入，无缺口。
+% §257--§271（p.144--154）自拉丁原文逐句续译，
+% 未转译 Ian Bruce 或任何现代英译；
+% §264 末式字母 h、§271 两处误植已以译注标明。

@@ -1,0 +1,1410 @@
+% 欧拉《积分学原理》卷一 第一部分 第一章
+% 底本：1824 年第三版（圣彼得堡），正文 p.19--47；本文件译 §40--§87 全章，
+% 其中 §74--§87（p.36--47，例题 1--6 及结尾注释）为续译。
+% 记号从原书：微分记作 \partial x，平方写作 xx，l 为双曲对数，Arc.\,tang.\ 为反正切。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{有理微分式的积分}
+% De integratione formularum differentialium rationalium
+
+\section*{定义}
+\textbf{40.} 当所求函数的变量 $x$ 的微分 $\partial x$ 乘以 $x$ 的一个有理函数时，
+这个微分式称为\emph{有理的}（rationalis）；即若 $X$ 表示 $x$ 的有理函数，
+则微分式 $X\partial x$ 称为有理微分式。
+
+\section*{推论 1}
+\textbf{41.} 因此在本章中，所求的是 $x$ 的这样一个函数：若记它为 $y$，
+则 $\dfrac{\partial y}{\partial x}$ 等于 $x$ 的一个有理函数，
+即置此函数为 $X$，使 $\dfrac{\partial y}{\partial x}=X$。
+
+\section*{推论 2}
+\textbf{42.} 于是所求的是 $x$ 的这样一个函数，其微分是 $X\partial x$；
+故它的积分——通常记作 $\int X\partial x$——将给出所求的函数。
+
+\section*{推论 3}
+\textbf{43.} 若 $P$ 是 $x$ 的这样一个函数，其微分 $\partial P$ 是 $X\partial x$，
+则由于 $P+C$ 的微分与之相同，所给微分式 $X\partial x$ 的\emph{完全积分}
+（integrale completum）是 $P+C$。
+
+\section*{注释 1}
+\textbf{44.} 第一卷第一部分所涉及的问题，是由给定的一阶微分关系求仅含变量
+$x$ 的函数。也就是说，若所求函数为 $y$，且 $\dfrac{\partial y}{\partial x}=p$，
+则要做到：给定 $x$、$y$、$p$ 三个量之间的任一方程，由此求出函数 $y$ 的性质，
+即消去字母 $p$ 后 $x$ 与 $y$ 之间的方程。但问题如此一般地提出，似乎远远超出
+分析的力量，其解永无指望。因此我们须在较简单的情形中施展力量，其中首先
+出现的是 $p$ 等于 $x$ 的某个函数（比如 $X$）的情形，即
+$\dfrac{\partial y}{\partial x}=X$，或 $\partial y=X\partial x$，
+于是所求积分是 $y=\int X\partial x$；我们把第一编置于此处。
+然而即便这一情形，也随函数 $X$ 的性质不同而极为广泛，并牵涉许多困难；
+因此在本章中，我们只着手展开其中函数 $X$ 为有理函数的这类问题，
+此后将进到无理函数乃至超越函数。
+
+由此这一部分可方便地分为两编：一编讲简单微分式的积分，其中
+$p=\dfrac{\partial y}{\partial x}$ 只等于 $x$ 的函数；另一编则须讲授
+当给定 $x$、$y$、$p$ 的任一方程时积分的方法。既然几何学家在这两编、
+尤其是前一编上用力最多，它们将占全书的最大部分。
+
+\section*{注释 2}
+\textbf{45.} 积分的最初原理须取自微分学本身，正如除法的原理取自乘法、
+开方（extractio radicum）的原理取自乘方（evectio ad potestates）的道理一样。
+既然当待微分的量由几部分组成、如 $P+Q-R$ 时，其微分是
+$\partial P+\partial Q-\partial R$；反过来，若微分式由几部分组成、
+如 $P\partial x+Q\partial x-R\partial x$，其积分就是
+$\int P\partial x+\int Q\partial x-\int R\partial x$，即各部分分别积分。
+其次，既然量 $aP$ 的微分是 $a\partial P$，微分式 $aP\partial x$ 的积分
+就是 $a\int P\partial x$；也就是说，微分式乘以什么常数，积分也须乘以
+同一常数。这样，若微分式是 $aP\partial x+bQ\partial x+cR\partial x$，
+无论字母 $P$、$Q$、$R$ 表示 $x$ 的什么函数，其积分都是
+$a\int P\partial x+b\int Q\partial x+c\int R\partial x$；
+于是积分只须在各个微分式 $P\partial x$、$Q\partial x$、$R\partial x$
+上分别进行。做完之后，还须再加上任意常数 $C$，以得到完全积分。
+
+\section*{问题 1}
+\textbf{46.} 求 $x$ 的一个函数，使其微分是 $ax^{n}\partial x$，
+即积分微分式 $ax^{n}\partial x$。
+
+\emph{解。} 既然幂 $x^{m}$ 的微分是 $mx^{m-1}\partial x$，反过来就有
+\[
+\int mx^{m-1}\partial x=m\int x^{m-1}\partial x=x^{m},
+\qquad\text{故}\qquad
+\int x^{m-1}\partial x=\frac{1}{m}x^{m}.
+\]
+令 $m-1=n$，即 $m=n+1$，得
+\[
+\int x^{n}\partial x=\frac{1}{n+1}x^{n+1},
+\qquad\text{且}\qquad
+a\int x^{n}\partial x=\frac{a}{n+1}x^{n+1}.
+\]
+因此所给微分式 $ax^{n}\partial x$ 的完全积分是
+$\dfrac{a}{n+1}x^{n+1}+C$，其正确性一目了然，因为它的微分确实是
+$ax^{n}\partial x$。而且这一积分永远成立，无论指数 $n$ 取什么数：
+正的或负的、整数或分数、甚至无理数。
+
+只有一个情形须除外，即指数 $n=-1$、所给待积式为 $\dfrac{a\partial x}{x}$
+的情形。但我们在微分学中已经证明：若 $lx$ 表示 $x$ 的双曲对数
+（logarithmus hyperbolicus），则其微分是 $\dfrac{\partial x}{x}$；
+由此反过来断定
+\[
+\int\frac{\partial x}{x}=lx,
+\qquad\text{且}\qquad
+\int\frac{a\partial x}{x}=alx.
+\]
+因此加上任意常数，该微分式的完全积分是 $alx+C=lx^{a}+C$；
+若把 $C$ 写成 $lc$，它也可表为 $lcx^{a}$。
+
+\section*{推论 1}
+\textbf{47.} 因此微分式 $ax^{n}\partial x$ 的积分永远是代数的，
+唯独 $n=-1$ 的情形除外，此时积分用对数表示，而对数应归入超越函数。
+即 $\displaystyle\int\frac{a\partial x}{x}=alx+C=lcx^{a}$。
+
+\section*{推论 2}
+\textbf{48.} 若指数 $n$ 表示正数，则下列积分作为最常见的，须牢牢记住：
+\[
+\begin{aligned}
+\int a\partial x&=ax+C; &
+\int ax\partial x&=\tfrac{a}{2}xx+C; &
+\int ax^{2}\partial x&=\tfrac{a}{3}x^{3}+C;\\
+\int ax^{3}\partial x&=\tfrac{a}{4}x^{4}+C; &
+\int ax^{4}\partial x&=\tfrac{a}{5}x^{5}+C; &
+\int ax^{5}\partial x&=\tfrac{a}{6}x^{6}+C;\ \text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{49.} 若 $n$ 是负数，置 $n=-m$，则
+\[
+\int\frac{a\partial x}{x^{m}}=\frac{a}{1-m}x^{1-m}+C
+=\frac{-a}{(m-1)x^{m-1}}+C,
+\]
+由此记下这些较简单的情形：
+\[
+\begin{aligned}
+\int\frac{a\partial x}{xx}&=\frac{-a}{x}+C; &
+\int\frac{a\partial x}{x^{3}}&=\frac{-a}{2xx}+C; &
+\int\frac{a\partial x}{x^{4}}&=\frac{-a}{3x^{3}}+C;\\
+\int\frac{a\partial x}{x^{5}}&=\frac{-a}{4x^{4}}+C; &
+\int\frac{a\partial x}{x^{6}}&=\frac{-a}{5x^{5}}+C;\ \text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 4}
+\textbf{50.} 即使 $n$ 表示分数，由此也可得到积分。先设 $n=\dfrac{m}{2}$，则
+\[
+\int a\partial x\sqrt{x^{m}}=\frac{2a}{m+2}x\sqrt{x^{m}}+C.
+\]
+由此记下这些情形：
+\[
+\begin{aligned}
+\int a\partial x\sqrt{x}&=\tfrac{2a}{3}x\sqrt{x}+C; &
+\int ax\partial x\sqrt{x}&=\tfrac{2a}{5}xx\sqrt{x}+C;\\
+\int axx\partial x\sqrt{x}&=\tfrac{2a}{7}x^{3}\sqrt{x}+C; &
+\int ax^{3}\partial x\sqrt{x}&=\tfrac{2a}{9}x^{4}\sqrt{x}+C;\ \text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 5}
+\textbf{51.} 再置 $n=-\dfrac{m}{2}$，则有
+\[
+\int\frac{a\partial x}{\sqrt{x^{m}}}
+=\frac{2a}{2-m}\cdot\frac{x}{\sqrt{x^{m}}}+C
+=\frac{-2a}{(m-2)\sqrt{x^{m-2}}}+C.
+\]
+由此记下这些情形：
+\[
+\begin{aligned}
+\int\frac{a\partial x}{\sqrt{x}}&=2a\sqrt{x}+C; &
+\int\frac{a\partial x}{x\sqrt{x}}&=\frac{-2a}{\sqrt{x}}+C;\\
+\int\frac{a\partial x}{xx\sqrt{x}}&=\frac{-2a}{3\sqrt{x^{3}}}+C; &
+\int\frac{a\partial x}{x^{3}\sqrt{x}}&=\frac{-2a}{5\sqrt{x^{5}}}+C;\ \text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 6}
+\textbf{52.} 一般地，若置 $n=\dfrac{\mu}{\nu}$，则
+\[
+\int ax^{\mu/\nu}\partial x=\frac{\nu a}{\mu+\nu}x^{(\mu+\nu)/\nu}+C,
+\qquad\text{即用根式写：}\qquad
+\int a\partial x\sqrt[\nu]{x^{\mu}}
+=\frac{\nu a}{\mu+\nu}\sqrt[\nu]{x^{\mu+\nu}}+C.
+\]
+若置 $n=-\dfrac{\mu}{\nu}$，则有
+\[
+\int\frac{a\partial x}{x^{\mu/\nu}}
+=\frac{\nu a}{\nu-\mu}x^{(\nu-\mu)/\nu}+C,
+\qquad\text{即用根式写：}\qquad
+\int\frac{a\partial x}{\sqrt[\nu]{x^{\mu}}}
+=\frac{\nu a}{\nu-\mu}\sqrt[\nu]{x^{\nu-\mu}}+C.
+\]
+
+\section*{注释 1}
+\textbf{53.} 虽然我原打算在本章只处理有理函数，但这些无理量
+（irrationalitates）如此自然地出现，以致它们可以和有理量同样处理。
+此外，由此还可积分更复杂的微分式，只要把 $x$ 换成另一变量 $z$ 的函数。
+例如置 $x=f+gz$，则 $\partial x=g\partial z$；故若把 $a$ 写成
+$\dfrac{a}{g}$，便有
+\[
+\int a\partial z\,(f+gz)^{n}=\frac{a}{(n+1)g}(f+gz)^{n+1}+C.
+\]
+而在 $n=-1$ 的特殊情形，
+\[
+\int\frac{a\partial z}{f+gz}=\frac{a}{g}\,l(f+gz)+C.
+\]
+其次若 $n=-m$，则
+\[
+\int\frac{a\partial z}{(f+gz)^{m}}
+=\frac{-a}{(m-1)g\,(f+gz)^{m-1}}+C.
+\]
+置 $n=\dfrac{\mu}{\nu}$，得
+\[
+\int a\partial z\,(f+gz)^{\mu/\nu}
+=\frac{\nu a}{(\mu+\nu)g}(f+gz)^{(\mu+\nu)/\nu}+C.
+\]
+置 $n=-\dfrac{\mu}{\nu}$，得
+\[
+\int\frac{a\partial z}{(f+gz)^{\mu/\nu}}
+=\frac{\nu a}{(\nu-\mu)g}(f+gz)^{(\nu-\mu)/\nu}+C.
+\]
+
+\section*{注释 2}
+\textbf{54.} 此外，这里有一值得注意的性质。这里所求函数 $y$ 满足
+$\partial y=ax^{n}\partial x$；若置 $\dfrac{\partial y}{\partial x}=p$，
+便得到关系 $p=ax^{n}$，须由此求函数 $y$。既然
+\[
+y=\frac{a}{n+1}x^{n+1}+C,
+\]
+而 $ax^{n}=p$，便也有 $y=\dfrac{px}{n+1}+C$：这样我们就得到一个情形，
+其中微分关系由 $x$、$y$、$p$ 之间的某个方程给出，而我们已经知道它由方程
+$y=\dfrac{a}{n+1}x^{n+1}+C$ 满足。但对于方程
+$y=\dfrac{px}{n+1}+C$ 所含的关系而言，这不再是完全积分，而只是
+\emph{特积分}（integrale particulare），因为这个积分不含微分关系中
+所没有的新常数。完全积分则是
+$y=\dfrac{aD}{n+1}x^{n+1}+C$，含新常数 $D$：由此
+$\dfrac{\partial y}{\partial x}=aDx^{n}=p$，故
+$y=\dfrac{px}{n+1}+C$。这虽不属当前论题，记下来却是有益的。
+
+\section*{问题 2}
+\textbf{55.} 求 $x$ 的一个函数，其微分是 $X\partial x$，其中 $X$ 表示
+$x$ 的任一整有理函数（functio rationalis integra）；即求积分
+$\int X\partial x$。
+
+\emph{解。} 既然 $X$ 是 $x$ 的整有理函数，它必含于如下形式：
+\[
+X=\alpha+\beta x+\gamma xx+\delta x^{3}+\varepsilon x^{4}+\zeta x^{5}+\text{等等，}
+\]
+故由前一问题，所求积分是
+\[
+\int X\partial x
+=C+\alpha x+\tfrac{1}{2}\beta xx+\tfrac{1}{3}\gamma x^{3}
++\tfrac{1}{4}\delta x^{4}+\tfrac{1}{5}\varepsilon x^{5}
++\tfrac{1}{6}\zeta x^{6}+\text{等等。}
+\]
+一般地，若 $X=\alpha x^{\lambda}+\beta x^{\mu}+\gamma x^{\nu}+\text{等等}$，则
+\[
+\int X\partial x
+=C+\frac{\alpha}{\lambda+1}x^{\lambda+1}
++\frac{\beta}{\mu+1}x^{\mu+1}
++\frac{\gamma}{\nu+1}x^{\nu+1}+\text{等等，}
+\]
+其中指数 $\lambda$、$\mu$、$\nu$ 等也可表示负数和分数；只须注意：
+若 $\lambda=-1$，则 $\displaystyle\int\frac{\alpha\partial x}{x}=\alpha lx$，
+这是唯一应归入超越一类（ordo transcendentium）的情形。
+
+\section*{问题 3}
+\textbf{56.} 若 $X$ 表示 $x$ 的任一分式有理函数（functio rationalis fracta），
+描述求微分式 $X\partial x$ 之积分所应遵循的方法。
+
+\emph{解。} 设 $X=\dfrac{M}{N}$，于是 $M$、$N$ 将是 $x$ 的整函数。
+先看分子 $M$ 中 $x$ 的最高次幂是否与分母 $N$ 中一样大、甚至更大；
+若是，就用除法从分式 $\dfrac{M}{N}$ 中分出整部分，其积分毫无困难，
+于是全部问题化为这样一个分式 $\dfrac{M}{N}$，其中分子 $M$ 中 $x$ 的
+最高次幂小于分母 $N$ 中的。
+
+然后求分母 $N$ 的全部因子（factores）：既有实的一次因子
+（factores simplices），也有实的二次因子（factores duplices），
+后者代替一对虚的一次因子；同时还要看这些因子是否全不相等；
+因为按因子的相等与否，把分式 $\dfrac{M}{N}$ 分解为简单分式
+（fractiones simplices）须用不同的方法，盖每个因子都产生部分分式
+（fractiones partiales），其总和等于所给分式 $\dfrac{M}{N}$。
+即：由一次因子 $a+bx$ 产生分式 $\dfrac{A}{a+bx}$；
+若有两个相等、即分母 $N$ 含因子 $(a+bx)^{2}$，由此产生分式
+$\dfrac{A}{(a+bx)^{2}}+\dfrac{B}{a+bx}$；由这样的因子
+$(a+bx)^{3}$ 则产生这三个分式
+\[
+\frac{A}{(a+bx)^{3}}+\frac{B}{(a+bx)^{2}}+\frac{C}{a+bx},
+\]
+如此类推。
+
+而二次因子，其形式为 $aa-2abx\cos\zeta+bbxx$，若没有另一个与之相等，
+将给出部分分式
+$\dfrac{A+Bx}{aa-2abx\cos\zeta+bbxx}$；
+若分母 $N$ 含两个这样的相等因子，由此产生两个这样的部分分式：
+\[
+\frac{A+Bx}{(aa-2abx\cos\zeta+bbxx)^{2}}
++\frac{C+Dx}{aa-2abx\cos\zeta+bbxx};
+\]
+若 $(aa-2abx\cos\zeta+bbxx)^{3}$ 是分母 $N$ 的因子，
+由此产生三个这样的部分分式：
+\[
+\frac{A+Bx}{(aa-2abx\cos\zeta+bbxx)^{3}}
++\frac{C+Dx}{(aa-2abx\cos\zeta+bbxx)^{2}}
++\frac{E+Fx}{aa-2abx\cos\zeta+bbxx},
+\]
+如此类推。
+
+于是，当所给分式 $\dfrac{M}{N}$ 以这种方式分解为它的全部简单分式后，
+它们全都含于以下两种形式之一：
+\[
+\frac{A}{(a+bx)^{n}}
+\qquad\text{或}\qquad
+\frac{A+Bx}{(aa-2abx\cos\zeta+bbxx)^{n}},
+\]
+把每一个都乘以 $\partial x$ 后加以积分，全部这些积分的总和就是
+所求函数 $\int X\partial x=\int\dfrac{M}{N}\partial x$ 的值。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=0.85cm,
+  box/.style={draw=deepblue,fill=lightblue,rounded corners,thick,
+    minimum width=4.6cm,minimum height=0.95cm,align=center},
+  box2/.style={draw=softgreen,fill=lightgreen,rounded corners,thick,
+    minimum width=4.6cm,minimum height=0.95cm,align=center},
+  box3/.style={draw=softpurple,fill=lightpurple,rounded corners,thick,
+    minimum width=4.6cm,minimum height=0.95cm,align=center}]
+  \node[box] (A) {有理分式 $\dfrac{M}{N}\partial x$};
+  \node[box2,below=of A] (B) {分子次数 $\ge$ 分母：先作除法，分出整部分};
+  \node[box2,below=of B] (C) {分母分解为一次因子与二次因子};
+  \node[box3,below left=1.0cm and -1.2cm of C] (D)
+    {$\displaystyle\int\frac{A\,\partial x}{(a+bx)^{n}}$\\对数或代数式};
+  \node[box3,below right=1.0cm and -1.2cm of C] (E)
+    {$\displaystyle\int\frac{(A+Bx)\,\partial x}
+      {(aa-2abx\cos\zeta+bbxx)^{n}}$\\对数与圆弧（角度）};
+  \draw[->,very thick,softorange] (A)--(B);
+  \draw[->,very thick,softorange] (B)--(C);
+  \draw[->,very thick,softorange] (C)--(D);
+  \draw[->,very thick,softorange] (C)--(E);
+\end{tikzpicture}
+\caption{译者示意图：§56 的化归路线——有理分式的积分归结为两种基本形式。}
+\end{figure}
+
+\section*{推论 1}
+\textbf{57.} 因此，为积分一切这样的微分式 $\dfrac{M}{N}\partial x$，
+全部问题化为积分如下两种微分式：
+\[
+\int\frac{A\partial x}{(a+bx)^{n}}
+\qquad\text{和}\qquad
+\int\frac{(A+Bx)\partial x}{(aa-2abx\cos\zeta+bbxx)^{n}},
+\]
+其中 $n$ 依次取数 $1,2,3,4$ 等。
+
+\section*{推论 2}
+\textbf{58.} 前一种形式的积分上面（§53）已经解决，由此显然有：
+\[
+\begin{aligned}
+\int\frac{A\partial x}{a+bx}&=\frac{A}{b}\,l(a+bx)+\text{常数};\\
+\int\frac{A\partial x}{(a+bx)^{2}}&=\frac{-A}{b(a+bx)}+\text{常数};\\
+\int\frac{A\partial x}{(a+bx)^{3}}&=\frac{-A}{2b(a+bx)^{2}}+\text{常数};
+\end{aligned}
+\]
+一般地，
+\[
+\int\frac{A\partial x}{(a+bx)^{n}}
+=\frac{-A}{(n-1)b\,(a+bx)^{\,n-1}}+\text{常数}.
+\]
+
+\section*{推论 3}
+\textbf{59.} 因此，为完成所提出的任务，只剩讲授微分式
+\[
+\int\frac{(A+Bx)\partial x}{(aa-2abx\cos\zeta+bbxx)^{n}}
+\]
+的积分：先是 $n=1$ 的情形，然后是 $n=2$、$n=3$、$n=4$ 等情形。
+
+\section*{注释 1}
+\textbf{60.} 若我们不想回避虚量（imaginaria），全部问题用已经讲过的
+东西就能完成：把分母 $N$ 分解为它的全部一次因子，无论实虚，
+所给分式永远可分解为形如 $\dfrac{A}{a+bx}$ 或
+$\dfrac{A}{(a+bx)^{n}}$ 的部分分式，其积分现成可得，
+于是整个微分式 $\dfrac{M}{N}\partial x$ 的积分便有了。
+但那时，把两个虚的部分合并成实表达式将颇为麻烦，
+而事物的本性却绝对要求结果为实。
+
+\section*{注释 2}
+\textbf{61.} 这里我们当然要求承认：任一整函数分解为因子是已知的，
+尽管代数学还远未进展到能实际施行这种分解。但在分析中到处都习惯于
+这样要求：走得越远，就把留在后面的东西——哪怕尚未充分探明——
+当作已知来假定；这里只需一切因子能用逼近法任意接近地定出即可。
+同样，当我们在积分学中走得更远时，我们将把一切这类微分式
+$X\partial x$（无论字母 $X$ 表示 $x$ 的什么函数）的积分看作已知；
+若能把较隐蔽的积分化为那些形式，我们便觉得已大有成就：
+这在实际应用中也无妨碍，因为这类微分式 $\int X\partial x$ 的值
+可以任意接近地定出，如我们将在后面表明的。
+
+此外，对这些积分而言，分母 $N$ 分解为其因子是绝对必要的，
+因为每个因子都进入积分的表达式；只有极少数、也是最明显的情形
+可以不用这种分解：例如若所给微分式是
+$\dfrac{x^{n-1}\partial x}{1+x^{n}}$，立刻可见，置 $x^{n}=v$，
+它化为 $\dfrac{\partial v}{n(1+v)}$，其积分是
+$\dfrac{1}{n}l(1+v)=\dfrac{1}{n}l(1+x^{n})$，这里不需要分解因子。
+但这类情形本身如此明白，其处理不需要任何专门说明。
+
+\section*{问题 4}
+\textbf{62.} 求微分式
+\[
+y=\int\frac{(A+Bx)\partial x}{aa-2abx\cos\zeta+bbxx}
+\]
+的积分。
+
+\emph{解。} 分子由两部分 $A\partial x+Bx\partial x$ 组成，
+后一部分 $Bx\partial x$ 可用如下方式消去。既然
+\[
+l(aa-2abx\cos\zeta+bbxx)
+=\int\frac{-2ab\partial x\cos\zeta+2bbx\partial x}
+        {aa-2abx\cos\zeta+bbxx},
+\]
+把此式乘以 $\dfrac{B}{2bb}$ 并从所给式中减去，便得
+\[
+y-\frac{B}{2bb}\,l(aa-2abx\cos\zeta+bbxx)
+=\int\frac{\left(A+\dfrac{Ba\cos\zeta}{b}\right)\partial x}
+        {aa-2abx\cos\zeta+bbxx},
+\]
+于是只剩下这个微分式待积。为简便置
+$A+\dfrac{Ba\cos\zeta}{b}=C$，得到微分式
+$\displaystyle\int\frac{C\partial x}{aa-2abx\cos\zeta+bbxx}$，
+它可表为
+\[
+\int\frac{C\partial x}{aa\sin^{2}\zeta+(bx-a\cos\zeta)^{2}}.
+\]
+置 $bx-a\cos\zeta=av\sin\zeta$，由此
+$\partial x=\dfrac{a\partial v\sin\zeta}{b}$；于是我们的微分式成为
+\[
+\int\frac{Ca\partial v\sin\zeta}
+        {b\cdot aa\sin^{2}\zeta\,(1+vv)}
+=\frac{C}{ab\sin\zeta}\int\frac{\partial v}{1+vv}.
+\]
+而由微分学我们知道
+$\displaystyle\int\frac{\partial v}{1+vv}
+=\text{Arc.\,tang.\,}v
+=\text{Arc.\,tang.\,}\frac{bx-a\cos\zeta}{a\sin\zeta}$；
+故因 $C=\dfrac{Ab+Ba\cos\zeta}{b}$，我们的积分是
+\[
+\frac{Ab+Ba\cos\zeta}{abb\sin\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx-a\cos\zeta}{a\sin\zeta}.
+\]
+因此所给微分式
+$\dfrac{(A+Bx)\partial x}{aa-2abx\cos\zeta+bbxx}$ 的积分是
+\[
+\frac{B}{2bb}\,l(aa-2abx\cos\zeta+bbxx)
++\frac{Ab+Ba\cos\zeta}{abb\sin\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx-a\cos\zeta}{a\sin\zeta},
+\]
+为使其成为完全积分，再加上任意常数 $C$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (3.4,0);
+  \coordinate (Q) at ({3.4-1.7*cos(50)},{1.7*sin(50)});
+  \fill[lightorange,opacity=0.6] (O)--(P)--(Q)--cycle;
+  \draw[deepblue,very thick] (O)--(P) node[midway,below] {$bx$};
+  \draw[softgreen,very thick] (P)--(Q)
+    node[midway,right] {$\sqrt{aa-2abx\cos\zeta+bbxx}$};
+  \draw[softred,very thick] (Q)--(O) node[midway,left] {$a$};
+  \pic[draw=softpurple,thick,angle radius=0.75cm,"$\zeta$"]
+    {angle=P--O--Q};
+  \fill[black] (O) circle (1.6pt);
+  \fill[deepblue] (P) circle (1.8pt);
+  \fill[softred] (Q) circle (1.8pt);
+  \node[below left] at (O) {顶点};
+  \node[below] at (3.4,-0.35) {边 $bx$ 的端点};
+\end{tikzpicture}
+\caption{译者示意图：二次因子 $aa-2abx\cos\zeta+bbxx$ 是余弦定理中
+夹角为 $\zeta$、两边为 $a$ 与 $bx$ 时对边的平方；这正是欧拉用角度
+$\zeta$ 写二次因子的缘由。}
+\end{figure}
+
+\section*{推论 1}
+\textbf{63.} 若给
+$\text{Arc.\,tang.\,}\dfrac{bx-a\cos\zeta}{a\sin\zeta}$
+加上 $\text{Arc.\,tang.\,}\dfrac{\cos\zeta}{\sin\zeta}$
+（它可看作含在待加的常数之中），便得到
+$\text{Arc.\,tang.\,}\dfrac{bx\sin\zeta}{a-bx\cos\zeta}$，
+于是我们有
+\[
+\begin{aligned}
+&\int\frac{(A+Bx)\partial x}{aa-2abx\cos\zeta+bbxx}
+=\frac{B}{2bb}\,l(aa-2abx\cos\zeta+bbxx)\\
+&\qquad\qquad
++\frac{Ab+Ba\cos\zeta}{abb\sin\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\sin\zeta}{a-bx\cos\zeta},
+\end{aligned}
+\]
+再加上常数 $C$。
+
+\section*{推论 2}
+\textbf{64.} 若要使这个积分在 $x=0$ 时为零，常数 $C$ 须取为
+$-\dfrac{B}{2bb}\,laa$，于是
+\[
+\begin{aligned}
+&\int\frac{(A+Bx)\partial x}{aa-2abx\cos\zeta+bbxx}
+=\frac{B}{2bb}\,l\frac{aa-2abx\cos\zeta+bbxx}{aa}\\
+&\qquad\qquad
++\frac{Ab+Ba\cos\zeta}{abb\sin\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\sin\zeta}{a-bx\cos\zeta}.
+\end{aligned}
+\]
+因此这个积分一部分依赖于对数，一部分依赖于圆弧即角度。
+
+\section*{推论 3}
+\textbf{65.} 若字母 $B$ 为零，依赖对数的部分消失，于是
+\[
+\int\frac{A\partial x}{aa-2abx\cos\zeta+bbxx}
+=\frac{A}{ab\sin\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\sin\zeta}{a-bx\cos\zeta}+C,
+\]
+它只由角度确定。
+
+\section*{推论 4}
+\textbf{66.} 若角 $\zeta$ 是直角，因而 $\cos\zeta=0$、$\sin\zeta=1$，则有
+\[
+\int\frac{(A+Bx)\partial x}{aa+bbxx}
+=\frac{B}{2bb}\,l\frac{aa+bbxx}{aa}
++\frac{A}{ab}\,\text{Arc.\,tang.\,}\frac{bx}{a}+C.
+\]
+若角 $\zeta$ 是 $60^{\circ}$，因而 $\cos\zeta=\dfrac{1}{2}$、
+$\sin\zeta=\dfrac{\sqrt{3}}{2}$，则
+\[
+\int\frac{(A+Bx)\partial x}{aa-abx+bbxx}
+=\frac{B}{2bb}\,l\frac{aa-abx+bbxx}{aa}
++\frac{2Ab+Ba}{abb\sqrt{3}}\,
+\text{Arc.\,tang.\,}\frac{bx\sqrt{3}}{2a-bx}+C.
+\]
+而若 $\zeta=120^{\circ}$，因而 $\cos\zeta=-\dfrac{1}{2}$、
+$\sin\zeta=\dfrac{\sqrt{3}}{2}$，则
+\[
+\int\frac{(A+Bx)\partial x}{aa+abx+bbxx}
+=\frac{B}{2bb}\,l\frac{aa+abx+bbxx}{aa}
++\frac{2Ab-Ba}{abb\sqrt{3}}\,
+\text{Arc.\,tang.\,}\frac{bx\sqrt{3}}{2a+bx}+C.
+\]
+
+\section*{注释 1}
+\textbf{67.} 这里发生一件很值得注意的事：当 $\zeta=0$、分母
+$aa-2abx+bbxx$ 成为平方时，角度一项从积分中消失。
+因为置角 $\zeta$ 为无穷小，则 $\cos\zeta=1$、$\sin\zeta=\zeta$，
+于是对数部分成为 $\dfrac{B}{2bb}\,l\dfrac{(a-bx)^{2}}{aa}$，
+另一部分成为
+\[
+\frac{Ab+Ba}{abb\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\zeta}{a-bx}
+=\frac{(Ab+Ba)x}{ab\,(a-bx)},
+\]
+因为无穷小弧 $\dfrac{bx\zeta}{a-bx}$ 的正切等于它本身；
+这样这一部分成为代数的。因此
+\[
+\int\frac{(A+Bx)\partial x}{(a-bx)^{2}}
+=\frac{B}{bb}\,l\frac{a-bx}{a}
++\frac{(Ab+Ba)x}{ab\,(a-bx)}+\text{常数},
+\]
+其正确性由前文是明白的：因为
+\[
+\frac{A+Bx}{(a-bx)^{2}}
+=-\frac{B}{b\,(a-bx)}+\frac{Ab+Ba}{b\,(a-bx)^{2}}.
+\]
+而
+\[
+\int\frac{-B\partial x}{b\,(a-bx)}=\frac{B}{bb}\,l(a-bx)-\frac{B}{bb}\,la,
+\qquad
+\int\frac{(Ab+Ba)\partial x}{b\,(a-bx)^{2}}
+=\frac{Ab+Ba}{abb}\cdot\frac{x}{a-bx},
+\]
+只要两个积分都这样确定，使它们在 $x=0$ 时为零。
+
+\section*{注释 2}
+\textbf{68.} 用我们这里所用的同样方法，若在分式微分式
+$\dfrac{M\partial x}{N}$ 中，分子 $M$ 里 $x$ 的最高次幂只比分母 $N$
+里低一次，那一项也可以消去。设
+\[
+M=Ax^{n-1}+Bx^{n-2}+Cx^{n-3}+\text{等等，}\qquad
+N=\alpha x^{n}+\beta x^{n-1}+\gamma x^{n-2}+\text{等等，}
+\]
+并置 $\dfrac{M\partial x}{N}=\partial y$。既然
+$\partial N=n\alpha x^{n-1}\partial x+(n-1)\beta x^{n-2}\partial x
++(n-2)\gamma x^{n-3}\partial x+\text{等等}$，便有
+\[
+\frac{A\,\partial N}{n\alpha N}
+=\frac{\partial x}{N}\left(
+Ax^{n-1}+\frac{(n-1)A\beta}{n\alpha}x^{n-2}
++\frac{(n-2)A\gamma}{n\alpha}x^{n-3}+\text{等等}\right),
+\]
+从中减去此值，余下
+\[
+\partial y-\frac{A\,\partial N}{n\alpha N}
+=\frac{\partial x}{N}\left[
+\left(B-\frac{(n-1)A\beta}{n\alpha}\right)x^{n-2}
++\left(C-\frac{(n-2)A\gamma}{n\alpha}\right)x^{n-3}
++\text{等等}\right].
+\]
+故为简便置
+$B-\dfrac{(n-1)A\beta}{n\alpha}=\mathfrak{B}$、
+$C-\dfrac{(n-2)A\gamma}{n\alpha}=\mathfrak{C}$、
+$D-\dfrac{(n-3)A\delta}{n\alpha}=\mathfrak{D}$ 等等，便得到
+\[
+y=\frac{A}{n\alpha}\,lN
++\int\frac{\partial x\,
+\bigl(\mathfrak{B}x^{n-2}+\mathfrak{C}x^{n-3}
++\mathfrak{D}x^{n-4}+\text{等等}\bigr)}
+{\alpha x^{n}+\beta x^{n-1}+\gamma x^{n-2}+\delta x^{n-3}+\text{等等}}
+=\int\frac{M\partial x}{N}.
+\]
+这样，一切分式微分式都可化到分子中 $x$ 的最高次幂比分母中
+低两次或更多次的情形。
+
+\section*{问题 5}
+\textbf{69.} 把积分式
+$\displaystyle\int\frac{(A+Bx)\partial x}
+{(aa-2abx\cos\zeta+bbxx)^{\,n+1}}$
+化为另一个同类积分式，其中分母的幂低一次。
+
+\emph{解。} 为简便设 $aa-2abx\cos\zeta+bbxx=X$，并置
+$\displaystyle\int\frac{(A+Bx)\partial x}{X^{n+1}}=y$。
+因 $\partial X=-2ab\partial x\cos\zeta+2bbx\partial x$，有
+\[
+\partial\frac{C+Dx}{X^{n}}
+=-\frac{n(C+Dx)\,\partial X}{X^{n+1}}+\frac{D\partial x}{X^{n}},
+\]
+故
+\[
+\frac{C+Dx}{X^{n}}
+=\int\frac{2nb\,(C+Dx)(a\cos\zeta-bx)\partial x}{X^{n+1}}
++\int\frac{D\partial x}{X^{n}},
+\]
+于是我们有
+\[
+y+\frac{C+Dx}{X^{n}}
+=\int\frac{\partial x\,
+\bigl[A+2nCab\cos\zeta
++x\,(B+2nDab\cos\zeta-2nCbb)-2nDbbxx\bigr]}{X^{n+1}}
++\int\frac{D\partial x}{X^{n}}.
+\]
+现在在前一式中这样确定字母 $C$、$D$，使分子能被 $X$ 整除。
+因此须有分子 $=-2nD\,X\partial x$，由此我们得到
+\[
+A+2nCab\cos\zeta=-2nDaa,
+\qquad
+B+2nDab\cos\zeta-2nCbb=4nDab\cos\zeta,
+\]
+即 $B-2nCbb=2nDab\cos\zeta$，由此
+$2nDa=\dfrac{B-2nCbb}{b\cos\zeta}$。
+而由前一条件 $2nDa=\dfrac{-A-2nCab\cos\zeta}{a}$；
+两式相等，得
+$Ba+Ab\cos\zeta-2nCabb\sin^{2}\zeta=0$，即
+\[
+C=\frac{Ba+Ab\cos\zeta}{2nabb\sin^{2}\zeta},
+\qquad\text{由此}\qquad
+B-2nCbb=\frac{B\sin^{2}\zeta-B-Ab\cos\zeta/a}{\sin^{2}\zeta}
+=\frac{-Bb\cos^{2}\zeta-Ab\cos\zeta}{a\sin^{2}\zeta},
+\]
+于是求得
+$D=\dfrac{-Ab-Ba\cos\zeta}{2naab\sin^{2}\zeta}$。
+取定字母
+\[
+C=\frac{Ba+Ab\cos\zeta}{2nabb\sin^{2}\zeta},
+\qquad
+D=\frac{-Ab-Ba\cos\zeta}{2naab\sin^{2}\zeta},
+\]
+便有
+$y+\dfrac{C+Dx}{X^{n}}
+=-\displaystyle\int\frac{2nD\partial x}{X^{n}}
++\int\frac{D\partial x}{X^{n}}
+=-(2n-1)D\displaystyle\int\frac{\partial x}{X^{n}}$，
+故
+\[
+\int\frac{(A+Bx)\partial x}{X^{n+1}}
+=-\frac{C+Dx}{X^{n}}-(2n-1)D\int\frac{\partial x}{X^{n}},
+\]
+即
+\[
+\begin{aligned}
+\int\frac{(A+Bx)\partial x}{X^{n+1}}
+={}&-\frac{Ba+Ab\cos\zeta-(Ab+Ba\cos\zeta)\dfrac{bx}{a}}
+        {2nabb\sin^{2}\zeta\,X^{n}}\\
+&+\frac{(2n-1)(Ab+Ba\cos\zeta)}{2naab\sin^{2}\zeta}
+  \int\frac{\partial x}{X^{n}}.
+\end{aligned}
+\]
+因此，若微分式 $\displaystyle\int\frac{\partial x}{X^{n}}$ 已知，
+这个积分 $\displaystyle\int\frac{(A+Bx)\partial x}{X^{n+1}}$
+也能定出。
+
+\section*{推论 1}
+\textbf{70.} 于是，仍记 $X=aa-2abx\cos\zeta+bbxx$，因
+$\displaystyle\int\frac{\partial x}{X}
+=\frac{1}{ab\sin\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\sin\zeta}{a-bx\cos\zeta}
++\text{常数}$，便有
+\[
+\begin{aligned}
+\int\frac{(A+Bx)\partial x}{X^{2}}
+={}&-\frac{Ba+Ab\cos\zeta}{2abb\sin^{2}\zeta\,X}
++\frac{(Ab+Ba\cos\zeta)x}{2aab\sin^{2}\zeta\,X}\\
+&+\frac{Ab+Ba\cos\zeta}{2aabb\sin^{3}\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\sin\zeta}{a-bx\cos\zeta}
++\text{常数}.
+\end{aligned}
+\]
+故置 $B=0$、$A=1$，得
+\[
+\int\frac{\partial x}{X^{2}}
+=\frac{-a\cos\zeta+bx}{2aab\sin^{2}\zeta\,X}
++\frac{1}{2aaab\sin^{3}\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\sin\zeta}{a-bx\cos\zeta}
++\text{常数}.
+\]
+因此积分 $\displaystyle\int\frac{(A+Bx)\partial x}{X^{2}}$
+不含对数。
+
+\section*{推论 2}
+\textbf{71.} 由此，因
+\[
+\int\frac{\partial x}{X^{3}}
+=\frac{-a\cos\zeta+bx}{4aab\sin^{2}\zeta\,X^{2}}
++\frac{3}{4aa\sin^{2}\zeta}\int\frac{\partial x}{X^{2}}
++\text{常数},
+\]
+代入那个值，便有
+\[
+\begin{aligned}
+\int\frac{\partial x}{X^{3}}
+={}&\frac{-a\cos\zeta+bx}{4aab\sin^{2}\zeta\,X^{2}}
++\frac{3(-a\cos\zeta+bx)}{8aaab\sin^{4}\zeta\,X}\\
+&+\frac{3}{8aaaab\sin^{5}\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\sin\zeta}{a-bx\cos\zeta}
++\text{常数}.
+\end{aligned}
+\]
+由此进一步断定：
+\[
+\begin{aligned}
+\int\frac{\partial x}{X^{4}}
+={}&\frac{-a\cos\zeta+bx}{6aab\sin^{2}\zeta\,X^{3}}
++\frac{5(-a\cos\zeta+bx)}{24aaab\sin^{4}\zeta\,X^{2}}
++\frac{5\cdot3\,(-a\cos\zeta+bx)}{48aaaab\sin^{6}\zeta\,X}\\
+&+\frac{1\cdot3\cdot5}{48aaaaab\sin^{7}\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\sin\zeta}{a-bx\cos\zeta}
++\text{常数}.
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{72.} 这样继续下去，一切这类微分式的积分都将得到：
+\[
+\int\frac{\partial x}{X},\quad
+\int\frac{\partial x}{X^{2}},\quad
+\int\frac{\partial x}{X^{3}},\quad
+\int\frac{\partial x}{X^{4}},\quad\text{等等，}
+\]
+其中第一个只用圆弧表示，其余的则此外还含代数部分。
+
+\section*{注释}
+\textbf{73.} 只须知道积分 $\displaystyle\int\frac{\partial x}{X^{n+1}}$
+就够了，因为微分式
+$\displaystyle\int\frac{(A+Bx)\partial x}{X^{n+1}}$
+容易化到它：它可表为
+\[
+\frac{1}{2bb}\int
+\frac{2Abb\partial x+2Bbbx\partial x
+-2Bab\partial x\cos\zeta+2Bab\partial x\cos\zeta}{X^{n+1}},
+\]
+因 $2bbx\partial x-2ab\partial x\cos\zeta=\partial X$，
+它化为
+\[
+\frac{1}{2bb}\int\frac{B\,\partial X}{X^{n+1}}
++\frac{1}{b}\int\frac{(Ab+Ba\cos\zeta)\partial x}{X^{n+1}}.
+\]
+而 $\displaystyle\int\frac{\partial X}{X^{n+1}}=-\frac{1}{nX^{n}}$，
+故有
+\[
+\int\frac{(A+Bx)\partial x}{X^{n+1}}
+=\frac{-B}{2nbbX^{n}}
++\frac{Ab+Ba\cos\zeta}{b}\int\frac{\partial x}{X^{n+1}};
+\]
+因此只须知道积分 $\displaystyle\int\frac{\partial x}{X^{n+1}}$，
+即我们刚才给出的那些。而这就是我们积分一切分式微分式
+$\dfrac{M}{N}\partial x$ 所需的全部凭借，只要 $M$、$N$ 是 $x$ 的
+整函数。因此，一般地，一切这类微分式 $\int V\partial x$
+（其中 $V$ 是 $x$ 的任一有理函数）的积分都在我们掌握之中；
+关于它们须注意：其积分若不是代数的，永远可以用对数或角度表示。
+因此只剩用几个例子来阐明这个方法。
+
+\section*{例题 1}
+\textbf{74.} 给定微分式
+$\dfrac{(A+Bx)\partial x}{\alpha+\beta x+\gamma xx}$，求定出它的积分。
+
+既然分子中变量 $x$ 的次数（dimensiones）少于分母中的，这个分式不含
+任何整部分。因此须考察分母的性质：它是否有两个实的一次因子
+（factores simplices reales）？而在前一种情形，因子是否相等？
+由此我们将有三种情形要展开：
+
+I. 设分母的两个因子相等，且分母 $=(a+bx)^{2}$，分式
+$\dfrac{A+Bx}{(a+bx)^{2}}$ 分解为两个分式
+\[
+\frac{Ab-Ba}{b(a+bx)^{2}}+\frac{B}{b(a+bx)},
+\]
+由此得
+\[
+\int\frac{(A+Bx)\partial x}{(a+bx)^{2}}
+=\frac{Ba-Ab}{bb(a+bx)}+\frac{B}{bb}\,l(a+bx)+\text{常数}.
+\]
+若这样确定积分，使它在置 $x=0$ 时为零，则求得
+\[
+\int\frac{(A+Bx)\partial x}{(a+bx)^{2}}
+=\frac{(Ab-Ba)x}{ab(a+bx)}+\frac{B}{bb}\,l\frac{a+bx}{a}.
+\]
+
+II. 设分母有两个不相等的因子，且所给式为
+$\dfrac{A+Bx}{(a+bx)(f+gx)}\partial x$，这个分式分解为下列部分分式：
+\[
+\frac{Ab-Ba}{bf-ag}\cdot\frac{\partial x}{a+bx}
++\frac{Ag-Bf}{ag-bf}\cdot\frac{\partial x}{f+gx};
+\]
+由此得到所求积分：
+\[
+\int\frac{(A+Bx)\partial x}{(a+bx)(f+gx)}
+=\frac{Ab-Ba}{b(bf-ag)}\,l\frac{a+bx}{a}
++\frac{Ag-Bf}{g(ag-bf)}\,l\frac{f+gx}{f}+\text{常数}.
+\]
+置
+\[
+\frac{Ab-Ba}{b(bf-ag)}=m+n,\qquad
+\frac{Bf-Ag}{g(bf-ag)}=m-n,
+\]
+使积分成为
+\[
+m\,l\frac{(a+bx)(f+gx)}{af}
++n\,l\frac{f(a+bx)}{a(f+gx)},
+\]
+则有
+\[
+2m=\frac{B(bf-ag)}{bg(bf-ag)}=\frac{B}{bg},
+\qquad\text{且}\qquad
+2n=\frac{2Abg-Bag-Bbf}{bg(bf-ag)}.
+\]
+因此有
+\[
+\begin{aligned}
+\int\frac{(A+Bx)\partial x}{(a+bx)(f+gx)}
+={}&\frac{B}{2bg}\,l\frac{(a+bx)(f+gx)}{af}\\
+&+\frac{2Abg-B(ag+bf)}{2bg(bf-ag)}\,
+l\frac{f(a+bx)}{a(f+gx)}.
+\end{aligned}
+\]
+
+III. 设分母的两个一次因子都是虚的，此时分母将具有形式
+$aa-2abx\cos\zeta+bbxx$；这一情形上面已经处理过，故有
+\[
+\begin{aligned}
+\int\frac{(A+Bx)\partial x}{aa-2abx\cos\zeta+bbxx}
+={}&\frac{B}{bb}\,l\frac{\sqrt{aa-2abx\cos\zeta+bbxx}}{a}\\
+&+\frac{Ab+Ba\cos\zeta}{abb\sin\zeta}\,
+\text{Arc.\,tang.\,}\frac{bx\sin\zeta}{a-bx\cos\zeta}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{75.} 在第二种情形中，若 $f=a$、$g=-b$，则有
+\[
+\int\frac{(A+Bx)\partial x}{aa-bbxx}
+=\frac{-B}{2bb}\,l\frac{aa-bbxx}{aa}
++\frac{A}{2ab}\,l\frac{a+bx}{a-bx}.
+\]
+由此分别得到
+\[
+\int\frac{A\partial x}{aa-bbxx}
+=\frac{A}{2ab}\,l\frac{a+bx}{a-bx}+C,
+\]
+和
+\[
+\int\frac{Bx\partial x}{aa-bbxx}
+=\frac{-B}{2bb}\,l\frac{aa-bbxx}{aa}
+=\frac{B}{bb}\,l\frac{a}{\sqrt{aa-bbxx}}+C.
+\]
+
+\section*{推论 2}
+\textbf{76.} 在第三种情形中，若置 $\cos\zeta=0$，我们有
+\[
+\int\frac{(A+Bx)\partial x}{aa+bbxx}
+=\frac{B}{bb}\,l\frac{\sqrt{aa+bbxx}}{a}
++\frac{A}{ab}\,\text{Arc.\,tang.\,}\frac{bx}{a}+C,
+\]
+由此逐个得到
+\[
+\begin{aligned}
+\int\frac{A\partial x}{aa+bbxx}
+&=\frac{A}{ab}\,\text{Arc.\,tang.\,}\frac{bx}{a}+C,\qquad\text{和}\\
+\int\frac{Bx\partial x}{aa+bbxx}
+&=\frac{B}{bb}\,l\frac{\sqrt{aa+bbxx}}{a}+C.
+\end{aligned}
+\]
+
+\section*{例题 2}
+\textbf{77.} 给定微分式 $\dfrac{x^{m-1}\partial x}{1+x^{n}}$，只要指数
+$m-1$ 小于 $n$，求定出它的积分。
+
+在《微分学原理》（Institut.\ Calculi Differentialis）最后一章中我们
+已经求得：分式 $\dfrac{x^{m-1}}{1+x^{n}}$ 所分解成的简单分式，取
+$\pi$ 为两个直角的量度（mensura duorum angulorum rectorum），含于
+如下一般形式：
+\[
+\frac{2\sin\dfrac{(2k-1)\pi}{n}\sin\dfrac{m(2k-1)\pi}{n}
+-2\cos\dfrac{m(2k-1)\pi}{n}
+\left(x-\cos\dfrac{(2k-1)\pi}{n}\right)}
+{n\left(1-2x\cos\dfrac{(2k-1)\pi}{n}+xx\right)},
+\]
+其中对 $k$ 应依次代入一切数 $1,2,3$ 等，直到 $2k-1$ 开始超过数 $n$
+为止。因此把这一形式乘以 $\partial x$，并与我们的一般式
+$\dfrac{(A+Bx)\partial x}{aa-2abx\cos\zeta+bbxx}$ 比较，便有
+$a=1$，$b=1$，$\zeta=\dfrac{(2k-1)\pi}{n}$，且
+\[
+\begin{aligned}
+A&=\frac{2}{n}\sin\frac{(2k-1)\pi}{n}\sin\frac{m(2k-1)\pi}{n}
++\frac{2}{n}\cos\frac{(2k-1)\pi}{n}\cos\frac{m(2k-1)\pi}{n},\\
+\text{即}\quad
+A&=\frac{2}{n}\cos\frac{(m-1)(2k-1)\pi}{n},
+\qquad\text{且}\qquad
+B=-\frac{2}{n}\cos\frac{m(2k-1)\pi}{n},
+\end{aligned}
+\]
+由此得
+\[
+Ab+Ba\cos\zeta
+=\frac{2}{n}\sin\frac{(2k-1)\pi}{n}\sin\frac{m(2k-1)\pi}{n},
+\]
+因此这一部分的积分将是
+\[
+\begin{aligned}
+&-\frac{2}{n}\cos\frac{m(2k-1)\pi}{n}\,
+l\sqrt{1-2x\cos\frac{(2k-1)\pi}{n}+xx}\\
+&\qquad+\frac{2}{n}\sin\frac{m(2k-1)\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{(2k-1)\pi}{n}}
+{1-x\cos\dfrac{(2k-1)\pi}{n}}.
+\end{aligned}
+\]
+而若 $n$ 是奇数，此外还添上分式 $\dfrac{\pm\partial x}{n(1+x)}$，
+它的积分是 $\pm\dfrac{1}{n}l(1+x)$：其中若 $m$ 是奇数，上面的符号
+成立；若 $m$ 是偶数，则下面的符号成立。因此所求积分
+$\displaystyle\int\frac{x^{m-1}\partial x}{1+x^{n}}$ 将以下列方式表示：
+\[
+\begin{aligned}
+&-\frac{2}{n}\cos\frac{m\pi}{n}\,
+l\sqrt{1-2x\cos\frac{\pi}{n}+xx}
++\frac{2}{n}\sin\frac{m\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{\pi}{n}}{1-x\cos\dfrac{\pi}{n}}\\
+&-\frac{2}{n}\cos\frac{3m\pi}{n}\,
+l\sqrt{1-2x\cos\frac{3\pi}{n}+xx}
++\frac{2}{n}\sin\frac{3m\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{3\pi}{n}}{1-x\cos\dfrac{3\pi}{n}}\\
+&-\frac{2}{n}\cos\frac{5m\pi}{n}\,
+l\sqrt{1-2x\cos\frac{5\pi}{n}+xx}
++\frac{2}{n}\sin\frac{5m\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{5\pi}{n}}{1-x\cos\dfrac{5\pi}{n}}\\
+&-\frac{2}{n}\cos\frac{7m\pi}{n}\,
+l\sqrt{1-2x\cos\frac{7\pi}{n}+xx}
++\frac{2}{n}\sin\frac{7m\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{7\pi}{n}}{1-x\cos\dfrac{7\pi}{n}}\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+按小于 $n$ 本身的奇数推进，这样，若 $n$ 是偶数，便得到全部积分；
+而若 $n$ 是奇数，此外还添上这一部分 $\pm\dfrac{1}{n}l(1+x)$，
+视 $m$ 是奇数还是偶数而定：由此，若 $m=1$，此外添上
+$+\dfrac{1}{n}l(1+x)$。
+
+\section*{推论 1}
+\textbf{78.} 取 $m=1$，使形式为
+$\displaystyle\int\frac{\partial x}{1+x^{n}}$，对 $n$ 的各种情形，
+我们得到：
+\[
+\begin{aligned}
+\text{I.}\quad&\int\frac{\partial x}{1+x}=l(1+x)\\
+\text{II.}\quad&\int\frac{\partial x}{1+xx}=\text{Arc.\,tang.\,}x\\
+\text{III.}\quad&\int\frac{\partial x}{1+x^{3}}
+=-\frac{2}{3}\cos\frac{\pi}{3}\,
+l\sqrt{1-2x\cos\frac{\pi}{3}+xx}\\
+&\qquad+\frac{2}{3}\sin\frac{\pi}{3}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{\pi}{3}}{1-x\cos\dfrac{\pi}{3}}
++\frac{1}{3}l(1+x)\\
+\text{IV.}\quad&\int\frac{\partial x}{1+x^{4}}
+=\begin{cases}
+-\dfrac{2}{4}\cos\dfrac{\pi}{4}\,
+l\sqrt{1-2x\cos\dfrac{\pi}{4}+xx}
++\dfrac{2}{4}\sin\dfrac{\pi}{4}\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{\pi}{4}}{1-x\cos\dfrac{\pi}{4}}\\[2ex]
+-\dfrac{2}{4}\cos\dfrac{3\pi}{4}\,
+l\sqrt{1-2x\cos\dfrac{3\pi}{4}+xx}
++\dfrac{2}{4}\sin\dfrac{3\pi}{4}\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{3\pi}{4}}{1-x\cos\dfrac{3\pi}{4}}
+\end{cases}\\
+\text{V.}\quad&\int\frac{\partial x}{1+x^{5}}
+=\begin{cases}
+-\dfrac{2}{5}\cos\dfrac{\pi}{5}\,
+l\sqrt{1-2x\cos\dfrac{\pi}{5}+xx}
++\dfrac{2}{5}\sin\dfrac{\pi}{5}\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{\pi}{5}}{1-x\cos\dfrac{\pi}{5}}\\[2ex]
+-\dfrac{2}{5}\cos\dfrac{3\pi}{5}\,
+l\sqrt{1-2x\cos\dfrac{3\pi}{5}+xx}
++\dfrac{2}{5}\sin\dfrac{3\pi}{5}\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{3\pi}{5}}{1-x\cos\dfrac{3\pi}{5}}\\[1ex]
++\dfrac{1}{5}l(1+x)
+\end{cases}\\
+\text{VI.}\quad&\int\frac{\partial x}{1+x^{6}}
+=\begin{cases}
+-\dfrac{2}{6}\cos\dfrac{\pi}{6}\,
+l\sqrt{1-2x\cos\dfrac{\pi}{6}+xx}
++\dfrac{2}{6}\sin\dfrac{\pi}{6}\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{\pi}{6}}{1-x\cos\dfrac{\pi}{6}}\\[2ex]
+-\dfrac{2}{6}\cos\dfrac{3\pi}{6}\,
+l\sqrt{1-2x\cos\dfrac{3\pi}{6}+xx}
++\dfrac{2}{6}\sin\dfrac{3\pi}{6}\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{3\pi}{6}}{1-x\cos\dfrac{3\pi}{6}}\\[2ex]
+-\dfrac{2}{6}\cos\dfrac{5\pi}{6}\,
+l\sqrt{1-2x\cos\dfrac{5\pi}{6}+xx}
++\dfrac{2}{6}\sin\dfrac{5\pi}{6}\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{5\pi}{6}}{1-x\cos\dfrac{5\pi}{6}}
+\end{cases}
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{79.} 在可以方便地做到之处，代入正弦与余弦的值，我们得到：
+\[
+\int\frac{\partial x}{1+x^{3}}
+=-\frac{1}{3}l\sqrt{1-x+xx}
++\frac{1}{\sqrt{3}}\text{Arc.\,tang.\,}\frac{x\sqrt{3}}{2-x}
++\frac{1}{3}l(1+x),
+\]
+即
+\[
+\int\frac{\partial x}{1+x^{3}}
+=\frac{1}{3}l\frac{1+x}{\sqrt{1-x+xx}}
++\frac{1}{\sqrt{3}}\text{Arc.\,tang.\,}\frac{x\sqrt{3}}{2-x}.
+\]
+其次，由于
+$\sin\dfrac{\pi}{4}=\cos\dfrac{\pi}{4}=\dfrac{1}{\sqrt{2}}
+=\sin\dfrac{3\pi}{4}=-\cos\dfrac{3\pi}{4}$，有
+\[
+\int\frac{\partial x}{1+x^{4}}
+=+\frac{1}{2\sqrt{2}}\,
+l\frac{\sqrt{1+x\sqrt{2}+xx}}{\sqrt{1-x\sqrt{2}+xx}}
++\frac{1}{2\sqrt{2}}\,
+\text{Arc.\,tang.\,}\frac{x\sqrt{2}}{1-xx},
+\]
+而又有
+\[
+\int\frac{\partial x}{1+x^{6}}
+=\frac{1}{2\sqrt{3}}\,
+l\frac{\sqrt{1+x\sqrt{3}+xx}}{\sqrt{1-x\sqrt{3}+xx}}
++\frac{1}{6}\,
+\text{Arc.\,tang.\,}\frac{3x(1-xx)}{1-4xx+x^{4}}.
+\]
+
+\section*{例题 3}
+\textbf{80.} 给定微分式 $\dfrac{x^{m-1}\partial x}{1-x^{n}}$，只要指数
+$m-1$ 小于 $n$，求定出它的积分。
+
+分式函数 $\dfrac{x^{m-1}}{1-x^{n}}$ 中由任一因子产生的部分，含于
+如下形式：
+\[
+\frac{2\sin\dfrac{2k\pi}{n}\sin\dfrac{2mk\pi}{n}
+-2\cos\dfrac{2mk\pi}{n}
+\left(x-\cos\dfrac{2k\pi}{n}\right)}
+{n\left(1-2x\cos\dfrac{2k\pi}{n}+xx\right)},
+\]
+它与我们的形式
+$\dfrac{A+Bx}{aa-2abx\cos\zeta+bbxx}$ 比较，给出 $a=1$，$b=1$，
+$\zeta=\dfrac{2k\pi}{n}$；
+\[
+A=\frac{2}{n}\sin\frac{2k\pi}{n}\sin\frac{2mk\pi}{n}
++\frac{2}{n}\cos\frac{2k\pi}{n}\cos\frac{2mk\pi}{n},
+\qquad
+B=-\frac{2}{n}\cos\frac{2mk\pi}{n};
+\]
+由此得
+\[
+Ab+Ba\cos\zeta=\frac{2}{n}\sin\frac{2k\pi}{n}\sin\frac{2mk\pi}{n}.
+\]
+由此产生的积分部分将是
+\[
+\begin{aligned}
+&-\frac{2}{n}\cos\frac{2km\pi}{n}\,
+l\sqrt{1-2x\cos\frac{2k\pi}{n}+xx}\\
+&\qquad+\frac{2}{n}\sin\frac{2km\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{2k\pi}{n}}{1-x\cos\dfrac{2k\pi}{n}},
+\end{aligned}
+\]
+其中对 $k$ 应依次代入一切数 $0,1,2,3$ 等，只要 $2k$ 不超过 $n$。
+而在 $k=0$ 的情形，积分部分成为 $-\dfrac{1}{n}l(1-x)$；当 $n$ 是
+偶数时，最后一部分由 $2k=n$ 产生，它因此将是
+\[
+-\frac{2}{n}\cos m\pi\,l\sqrt{1+2x+xx}
+=-\frac{\cos m\pi}{n}\,l(1+x)\text{：}
+\]
+因此若 $m$ 是偶数，将有 $\cos m\pi=+1$，而若 $m$ 是奇数，则有
+$\cos m\pi=-1$。因此积分
+$\displaystyle\int\frac{x^{m-1}\partial x}{1-x^{n}}$ 以下列方式表示：
+\[
+\begin{aligned}
+&-\frac{1}{n}l(1-x)\\
+&-\frac{2}{n}\cos\frac{2m\pi}{n}\,
+l\sqrt{1-2x\cos\frac{2\pi}{n}+xx}
++\frac{2}{n}\sin\frac{2m\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{2\pi}{n}}{1-x\cos\dfrac{2\pi}{n}}\\
+&-\frac{2}{n}\cos\frac{4m\pi}{n}\,
+l\sqrt{1-2x\cos\frac{4\pi}{n}+xx}
++\frac{2}{n}\sin\frac{4m\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{4\pi}{n}}{1-x\cos\dfrac{4\pi}{n}}\\
+&-\frac{2}{n}\cos\frac{6m\pi}{n}\,
+l\sqrt{1-2x\cos\frac{6\pi}{n}+xx}
++\frac{2}{n}\sin\frac{6m\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{6\pi}{n}}{1-x\cos\dfrac{6\pi}{n}}\\
+&\qquad\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论}
+\textbf{81.} 设 $m=1$，并对 $n$ 依次代入数 $1,2,3$ 等，我们得到
+下列积分：
+\[
+\begin{aligned}
+\text{I.}\quad&\int\frac{\partial x}{1-x}=-l(1-x)\\
+\text{II.}\quad&\int\frac{\partial x}{1-xx}
+=-\frac{1}{2}l(1-x)+\frac{1}{2}l(1+x)
+=\frac{1}{2}l\frac{1+x}{1-x}\\
+\text{III.}\quad&\int\frac{\partial x}{1-x^{3}}
+=\begin{cases}
+-\dfrac{1}{3}l(1-x)
+-\dfrac{2}{3}\cos\dfrac{2}{3}\pi\,
+l\sqrt{1-2x\cos\dfrac{2}{3}\pi+xx}\\[1ex]
+\qquad+\dfrac{2}{3}\sin\dfrac{2}{3}\pi\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{2}{3}\pi}{1-x\cos\dfrac{2}{3}\pi}
+\end{cases}\\
+\text{IV.}\quad&\int\frac{\partial x}{1-x^{4}}
+=\begin{cases}
+-\dfrac{1}{4}l(1-x)
+-\dfrac{2}{4}\cos\dfrac{2}{4}\pi\,
+l\sqrt{1-2x\cos\dfrac{2}{4}\pi+xx}\\[1ex]
+\qquad+\dfrac{2}{4}\sin\dfrac{2}{4}\pi\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{2}{4}\pi}{1-x\cos\dfrac{2}{4}\pi}\\[1ex]
++\dfrac{1}{4}l(1+x)
+\end{cases}\\
+\text{V.}\quad&\int\frac{\partial x}{1-x^{5}}
+=\begin{cases}
+-\dfrac{1}{5}l(1-x)
+-\dfrac{2}{5}\cos\dfrac{2}{5}\pi\,
+l\sqrt{1-2x\cos\dfrac{2}{5}\pi+xx}\\[1ex]
+\qquad+\dfrac{2}{5}\sin\dfrac{2}{5}\pi\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{2}{5}\pi}{1-x\cos\dfrac{2}{5}\pi}\\[1ex]
+-\dfrac{2}{5}\cos\dfrac{4}{5}\pi\,
+l\sqrt{1-2x\cos\dfrac{4}{5}\pi+xx}\\[1ex]
+\qquad+\dfrac{2}{5}\sin\dfrac{4}{5}\pi\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{4}{5}\pi}{1-x\cos\dfrac{4}{5}\pi}
+\end{cases}\\
+\text{VI.}\quad&\int\frac{\partial x}{1-x^{6}}
+=\begin{cases}
+-\dfrac{1}{6}l(1-x)
+-\dfrac{2}{6}\cos\dfrac{2}{6}\pi\,
+l\sqrt{1-2x\cos\dfrac{2}{6}\pi+xx}\\[1ex]
+\qquad+\dfrac{2}{6}\sin\dfrac{2}{6}\pi\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{2}{6}\pi}{1-x\cos\dfrac{2}{6}\pi}\\[1ex]
++\dfrac{1}{6}l(1+x)
+-\dfrac{2}{6}\cos\dfrac{4}{6}\pi\,
+l\sqrt{1-2x\cos\dfrac{4}{6}\pi+xx}\\[1ex]
+\qquad+\dfrac{2}{6}\sin\dfrac{4}{6}\pi\,
+\text{Arc.\,tang.\,}
+\dfrac{x\sin\dfrac{4}{6}\pi}{1-x\cos\dfrac{4}{6}\pi}
+\end{cases}
+\end{aligned}
+\]
+
+\section*{例题 4}
+\textbf{82.} 给定微分式
+$\dfrac{(x^{m-1}+x^{n-m-1})\partial x}{1+x^{n}}$，设 $n>m-1$，
+求定出它的积分。
+
+由例题 2 可见，取 $i$ 为任一不大于 $n$ 的奇数，积分的任一部分
+一般是
+\[
+\begin{aligned}
+&-\frac{2}{n}\cos\frac{im\pi}{n}\,
+l\sqrt{1-2x\cos\frac{i\pi}{n}+xx}
++\frac{2}{n}\sin\frac{im\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{i\pi}{n}}{1-x\cos\dfrac{i\pi}{n}}\\
+&-\frac{2}{n}\cos\frac{i(n-m)\pi}{n}\,
+l\sqrt{1-2x\cos\frac{i\pi}{n}+xx}
++\frac{2}{n}\sin\frac{i(n-m)\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{i\pi}{n}}{1-x\cos\dfrac{i\pi}{n}}\text{：}
+\end{aligned}
+\]
+但有
+\[
+\begin{aligned}
+\cos\frac{i(n-m)\pi}{n}
+&=\cos\left(i\pi-\frac{im\pi}{n}\right)
+=-\cos\frac{im\pi}{n},\qquad\text{且}\\
+\sin\frac{i(n-m)\pi}{n}
+&=\sin\left(i\pi-\frac{im\pi}{n}\right)
+=+\sin\frac{im\pi}{n}\text{：}
+\end{aligned}
+\]
+由此对数部分（partes logarithmicae）将互相消去，积分部分一般将是
+\[
++\frac{4}{n}\sin\frac{im\pi}{n}\,
+\text{Arc.\,tang.\,}
+\frac{x\sin\dfrac{i\pi}{n}}{1-x\cos\dfrac{i\pi}{n}}.
+\]
+为方便起见，置角 $\dfrac{\pi}{n}=\omega$，则有
+\[
+\begin{aligned}
+\int\frac{(x^{m-1}+x^{n-m-1})\partial x}{1+x^{n}}
+={}&+\frac{4}{n}\sin m\omega\,
+\text{Arc.\,tang.\,}\frac{x\sin\omega}{1-x\cos\omega}\\
+&+\frac{4}{n}\sin 3m\omega\,
+\text{Arc.\,tang.\,}\frac{x\sin 3\omega}{1-x\cos 3\omega}\\
+&+\frac{4}{n}\sin 5m\omega\,
+\text{Arc.\,tang.\,}\frac{x\sin 5\omega}{1-x\cos 5\omega}\\
+&\qquad\vdots\\
+&+\frac{4}{n}\sin im\omega\,
+\text{Arc.\,tang.\,}\frac{x\sin i\omega}{1-x\cos i\omega}\text{：}
+\end{aligned}
+\]
+其中对 $i$ 取不超过指数 $n$ 的最大奇数。若数 $n$ 本身是奇数，
+由置 $i=n$ 产生的部分，因 $\sin m\pi=0$，将消失。因此须注意，
+这里全部积分只用角度（meri anguli）表示。
+
+\section*{推论}
+\textbf{83.} 用同样的方法得到下列积分，其中只留下对数，
+仍记 $\dfrac{\pi}{n}=\omega$：
+\[
+\begin{aligned}
+\int\frac{(x^{m-1}-x^{n-m-1})\partial x}{1+x^{n}}
+={}&-\frac{4}{n}\cos m\omega\,
+l\sqrt{1-2x\cos\omega+xx}\\
+&-\frac{4}{n}\cos 3m\omega\,
+l\sqrt{1-2x\cos 3\omega+xx}\\
+&-\frac{4}{n}\cos 5m\omega\,
+l\sqrt{1-2x\cos 5\omega+xx}\\
+&\qquad\vdots\\
+&-\frac{4}{n}\cos im\omega\,
+l\sqrt{1-2x\cos i\omega+xx}\text{：}
+\end{aligned}
+\]
+即直到奇数 $i$ 不超过指数 $n$ 为止。
+
+\section*{例题 5}
+\textbf{84.} 给定微分式
+$\dfrac{(x^{m-1}-x^{n-m-1})\partial x}{1-x^{n}}$，设 $n>m-1$，
+求定出它的积分。
+
+由例题 3，积分的任一部分将这样得出：若为简便置
+$\dfrac{\pi}{n}=\omega$，则
+\[
+\begin{aligned}
+&-\frac{2}{n}\cos 2km\omega\,
+l\sqrt{1-2x\cos 2k\omega+xx}
++\frac{2}{n}\sin 2km\omega\,
+\text{Arc.\,tang.\,}
+\frac{x\sin 2k\omega}{1-x\cos 2k\omega}\\
+&+\frac{2}{n}\cos 2k(n-m)\omega\,
+l\sqrt{1-2x\cos 2k\omega+xx}
+-\frac{2}{n}\sin 2k(n-m)\omega\,
+\text{Arc.\,tang.\,}
+\frac{x\sin 2k\omega}{1-x\cos 2k\omega}.
+\end{aligned}
+\]
+但有
+\[
+\cos 2k(n-m)\omega=\cos(2k\pi-2km\omega)=\cos 2km\omega,
+\]
+且
+\[
+\sin 2k(n-m)\omega=\sin(2k\pi-2km\omega)=-\sin 2km\omega\text{：}
+\]
+由此这一一般部分化为
+$\dfrac{4}{n}\sin 2km\omega\,
+\text{Arc.\,tang.\,}\dfrac{x\sin 2k\omega}{1-x\cos 2k\omega}$。
+因此由此汇集起这一积分：
+\[
+\begin{aligned}
+\int\frac{(x^{m-1}-x^{n-m-1})\partial x}{1-x^{n}}
+={}&+\frac{4}{n}\sin 2m\omega\,
+\text{Arc.\,tang.\,}\frac{x\sin 2\omega}{1-x\cos 2\omega}\\
+&+\frac{4}{n}\sin 4m\omega\,
+\text{Arc.\,tang.\,}\frac{x\sin 4\omega}{1-x\cos 4\omega}\\
+&+\frac{4}{n}\sin 6m\omega\,
+\text{Arc.\,tang.\,}\frac{x\sin 6\omega}{1-x\cos 6\omega}\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+其中偶数一直上升，直到不超过指数 $n$ 为止。
+
+\section*{推论}
+\textbf{85.} 由此也完成这一积分，仍记 $\dfrac{\pi}{n}=\omega$：
+\[
+\begin{aligned}
+\int\frac{(x^{m-1}+x^{n-m-1})\partial x}{1-x^{n}}
+={}&-\frac{2}{n}l(1-x)\\
+&-\frac{4}{n}\cos 2m\omega\,
+l\sqrt{1-2x\cos 2\omega+xx}\\
+&-\frac{4}{n}\cos 4m\omega\,
+l\sqrt{1-2x\cos 4\omega+xx}\\
+&-\frac{4}{n}\cos 6m\omega\,
+l\sqrt{1-2x\cos 6\omega+xx}\\
+&\qquad\text{等等，}
+\end{aligned}
+\]
+其中偶数也不应继续超过界限 $n$。
+
+\section*{例题 6}
+\textbf{86.} 给定微分式
+$\partial y=\dfrac{\partial x}{x^{3}(1+x)(1-x^{4})}$，
+求它的积分。
+
+乘以 $\partial x$ 的分式函数，按分母的因子，是
+$\dfrac{1}{x^{3}(1+x)^{2}(1-x)(1+xx)}$，它分解为下列简单分式：
+\[
+\frac{1}{x^{3}}-\frac{1}{x^{2}}+\frac{1}{x}
+-\frac{1}{4(1+x)^{2}}-\frac{9}{8(1+x)}
++\frac{1}{8(1-x)}+\frac{1+x}{4(1+xx)}
+=\frac{\partial y}{\partial x},
+\]
+由此经积分得到：
+\[
+\begin{aligned}
+y={}&-\frac{1}{2x^{2}}+\frac{1}{x}+lx
++\frac{1}{4(1+x)}-\frac{9}{8}l(1+x)-\frac{1}{8}l(1-x)\\
+&+\frac{1}{8}l(1+xx)+\frac{1}{4}\text{Arc.\,tang.\,}x,
+\end{aligned}
+\]
+这一表达式化为如下形式
+\[
+y=C-\frac{2-2x-5xx}{4xx(1+x)}
+-l\frac{1+x}{x}
++\frac{1}{8}l\frac{1+xx}{1-xx}
++\frac{1}{4}\text{Arc.\,tang.\,}x.
+\]
+
+\section*{注释}
+% Scholion
+\textbf{87.} 因此，本章可以这样处理完，以致在这一类问题中再无
+可求。每当求 $x$ 的这样一个函数 $y$，使 $\dfrac{\partial y}{\partial x}$
+等于 $x$ 的有理函数时，积分便毫无困难，除非也许代数学的法则不足以
+求出分母的各个因子：但那时缺陷应归于代数学本身，而非我们这里所
+处理的积分方法。其次尤其须注意：每当置 $\dfrac{\partial y}{\partial x}$
+等于 $x$ 的有理函数时，函数 $y$ 除了对数和角度外，不涉及其他超越量
+（quantitates transcendentes）：这里须注意，对数永远应理解为双曲
+对数（logarithmi hyperbolici），因为 $lx$ 的微分只有当对数是双曲
+对数时才是 $\dfrac{\partial x}{x}$；而把它们化为常用对数是极容易的，
+这样，把微积分应用于实践时便不会有任何阻碍。因此我们进到
+$\dfrac{\partial y}{\partial x}$ 等于 $x$ 的无理函数的情形，这里首先
+须注意：每当这个函数能通过适当的代换化为有理函数时，情形便化归
+本章。例如，若有
+\[
+\partial y=
+\frac{(1+\sqrt{x}-\sqrt[3]{xx})\partial x}{1+\sqrt[3]{x}},
+\]
+显然，置 $x=z^{6}$，由此 $\partial x=6z^{5}\partial z$，便有
+\[
+\begin{aligned}
+\partial y&=\frac{1+z^{3}-z^{4}}{1+zz}\cdot 6z^{5}\partial z,
+\qquad\text{因此}\\
+\frac{\partial y}{\partial z}
+&=-6z^{7}+6z^{6}+6z^{5}-6z^{4}+6zz-6+\frac{6}{1+zz},
+\end{aligned}
+\]
+由此积分
+\[
+y=-\frac{3}{4}z^{8}+\frac{6}{7}z^{7}+z^{6}
+-\frac{6}{5}z^{5}+2z^{3}-6z+6\,\text{Arc.\,tang.\,}z,
+\]
+代回原来的值，
+\[
+\begin{aligned}
+y={}&-\frac{3}{4}x\sqrt[3]{x}
++\frac{6}{7}x\sqrt[6]{x}+x
+-\frac{6}{5}\sqrt[6]{x^{5}}+2\sqrt{x}-6\sqrt[6]{x}\\
+&+6\,\text{Arc.\,tang.\,}\sqrt[6]{x}+C.
+\end{aligned}
+\]
+
+% —— 本文件至此译完第一章 §40--§87（原书 p.19--47）。

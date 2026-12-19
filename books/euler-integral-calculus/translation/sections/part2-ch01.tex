@@ -1,0 +1,1213 @@
+% 欧拉《积分学原理》卷一 第二部分 第一章
+% （原书结构：Liber prior, Pars prima, Sectio secunda
+%  De integratione aequationum differentialium 之 Caput I）
+% 底本：1824 年第三版（圣彼得堡）拉丁原文，正文 p.253 起，
+% §397 起；本文件译全章 §397--§442（p.253--275）：
+% 前半 §397--§416（p.253--261 上半，定义、推论 1--3、
+% 附注、问题 49 及其推论与附注、问题 50（齐次方程）
+% 及其推论 1--3、附注、例题 1--5 及 §416 附注）；
+% 后半 §417--§442（p.261 中部--275，问题 51--57
+% 及其推论、附注与例题，至 §442 附注 2 章末；
+% 次章 Caput II 自 p.276、§443《问题 58》起）。
+% 原书误印照录并加译注，未默改：§417 的 x 分子
+% +\alpha\zeta、§424 的 n(n-2)(n-3)、§434 末式
+% 第二个等号右端符号，见各处译注。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 章题原文 De separatione variabilium，直译「变量分离」。
+% 记号从原书：微分记作 \partial x，平方写作 xx、yy、uu，
+% 根号 \surd\,(xx+yy) 即今 \sqrt{x^2+y^2}；l 为双曲对数
+% （今自然对数），如 lx、ly、lu；Ang.\ tang.\ 为反正切，
+% Ang.\ sin.\ 为反正弦，cos.\ 从原书缩写；
+% Const.\ 为任意常数，C、c 亦然。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{变量分离}
+% De separatione variabilium
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % 齐次方程的代换 y=ux（§406）：过原点的射线 u=y/x 为常数，
+  % 积分曲线与之相交；橙色曲线为 §415 的积分 xx=aa+2ay
+  % （取 a=1，即 y=(xx-1)/2 的右支示意）。
+  \draw[->,gray] (-0.3,0) -- (6.2,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.3) -- (0,4.4) node[above] {$y$};
+  \draw[lightblue,very thick] (0,0) -- (5.6,1.12);
+  \draw[softgreen,thick] (0,0) -- (4.6,2.3);
+  \draw[softpurple,thick] (0,0) -- (3.4,3.4);
+  \draw[softred,thick] (0,0) -- (2.2,4.18);
+  \node[deepblue] at (5.35,0.72) {$u=\frac15$};
+  \node[softgreen] at (4.85,2.05) {$u=\frac12$};
+  \node[softpurple] at (2.95,2.72) {$u=1$};
+  \node[softred] at (2.55,3.95) {$u=\frac{19}{10}$};
+  \draw[softorange,very thick,domain=1.15:3.05,smooth]
+    plot (\x,{(\x*\x-1)/2});
+  \node[softorange,align=center] at (5.05,3.85)
+    {积分曲线\\$xx=aa+2ay$（§415）};
+  \fill[deepblue] (0,0) circle (2.5pt);
+  \node[left] at (-0.12,0.28) {原点};
+  \node[align=center,font=\small] at (3.0,-1.30)
+    {齐次方程置 $y=ux$（§406）：$u=\dfrac{y}{x}$ 沿过原点的
+     射线为常数，\\方程化为可分离的
+     $\dfrac{\partial x}{x}=\dfrac{\partial u}{U-u}$};
+\end{tikzpicture}
+\end{center}
+
+\section*{定义}
+\textbf{397.} 在微分方程（\emph{aequatio differentialis}）中，
+若能把方程拆成两端（\emph{membra}），使每一端只含一个变量
+连同它的微分，就说变量分离（\emph{separatio variabilium}）
+得以实现。
+
+\section*{推论 1}
+\textbf{398.} 因此，当微分方程的构成使得它能化归为
+$X\partial x=Y\partial y$ 这一形式，其中 $X$ 是仅含 $x$ 的
+函数（\emph{functio solius} $x$），$Y$ 是仅含 $y$ 的函数，
+就说这个方程容许变量分离。
+
+\section*{推论 2}
+\textbf{399.} 若 $P$ 与 $X$ 表示仅含 $x$ 的函数，
+$Q$ 与 $Y$ 表示仅含 $y$ 的函数，则方程
+$PY\partial x=QX\partial y$ 容许变量分离，因为用 $XY$ 除之，
+它就变为 $\dfrac{P\partial x}{X}=\dfrac{Q\partial y}{Y}$，
+其中变量已经分离。
+
+\section*{推论 3}
+\textbf{400.} 因此，在一般形式
+$\dfrac{\partial y}{\partial x}=V$ 中，
+若 $V$ 是 $x$ 与 $y$ 的这样一个函数，能分解为两个因子，
+一个只含变量 $x$，另一个只含 $y$，变量分离便得以实现。
+因为若 $V=XY$，由此便得出已分离的方程
+$\dfrac{\partial y}{Y}=X\partial x$。
+
+\section*{附注}
+\textbf{401.} 置微分之比（\emph{differentialium ratio}）
+$\dfrac{\partial y}{\partial x}=p$，在这一节里我们着手考察
+$x$、$y$ 与 $p$ 之间的这样一种关系：$p$ 等于 $x$ 与 $y$ 的
+任意一个函数。这里我们先考察这样一种情形：这个函数分解为
+两个因子，一个是仅含 $x$ 的函数，另一个是仅含 $y$ 的函数，
+从而方程能化归为 $X\partial x=Y\partial y$ 这一形式，
+其中两个变量就说彼此分离了。而在这种情形下，
+前面处理过的简单微分式（\emph{formulae simplices}）
+也被包含在内：当 $Y=1$ 时，便有 $\partial y=X\partial x$，
+且 $y=\int X\partial x$，其中全部事务都化归为求
+$X\partial x$ 的积分（\emph{integratio}）。
+而已分离的方程 $X\partial x=Y\partial y$ 并不比简单微分式
+更难处理，这我们将在下面的问题中表明。
+
+\section*{问题 49}
+\textbf{402.} 求一个变量已经分离的微分方程的积分，
+即求出变量本身之间的方程。
+
+\emph{解。} 容许变量分离的方程总能化归为
+$Y\partial y=X\partial x$ 这一形式；其中 $X\partial x$
+可以看作 $x$ 的某个函数的微分，$Y\partial y$ 可以看作
+$y$ 的某个函数的微分；既然微分相等，它们的积分也必然相等，
+或者至多相差一个常数（\emph{quantitas constans}）。
+因此，依照上一节的规则，分别求这两个微分式的积分，
+即求积分 $\int Y\partial y$ 与 $\int X\partial x$，
+求得之后，必有
+\[
+\int Y\partial y=\int X\partial x+\text{Const.},
+\]
+这个方程将表示量 $x$ 与 $y$ 之间的有限关系
+（\emph{relatio finita}）。
+
+\section*{推论 1}
+\textbf{403.} 因此，每当一个微分方程容许变量分离，
+它的积分便能用上面关于简单微分式所讲的同一套规则来完成。
+
+\section*{推论 2}
+\textbf{404.} 在积分方程
+$\int Y\partial y=\int X\partial x+\text{Const.}$ 中，
+或者函数 $\int Y\partial y$ 与 $\int X\partial x$ 都是
+代数的（\emph{algebraicae}），或者一个是代数的、
+另一个是超越的（\emph{transcendens}），或者两个都是
+超越的；这样，$x$ 与 $y$ 之间的关系或者将是代数的，
+或者是超越的。
+
+\section*{附注}
+\textbf{405.} 有些人惯于把微分方程求解
+（\emph{resolutio}）的全部基础都建立在变量分离之上，
+以致当所提出的方程不容许变量分离时，就要去寻找一个
+合适的代换（\emph{substitutio}），借它的帮助，
+引入的新变量能够容许分离。因此，全部事务就化归为：
+给定任意一个微分方程，要指明这样一种代换，
+即新变量的引入，使得随后变量分离得以实现。
+人们当然希望能开辟出这样一种方法，为每一种情形找出
+合适的代换；但在这件事上还完全没有确切的东西被发现，
+因为迄今使用过的大多数代换并不依据任何确定的原理
+（\emph{principia}）。此外，变量分离也不能看作一切积分
+的真正基础，因为它在二阶或更高阶
+（\emph{secundi altiorisve gradus}）的微分方程中毫无用处；
+而在下面，我将阐述另一个适用范围极广的原理
+（\emph{principium latissime patens}）。
+在此期间，在本章中阐述主要靠变量分离完成的那些积分，
+看来是值得的；因为在这项艰难的事务中，
+认识尽可能多的方法是极其重要的。
+
+\section*{问题 50}
+\textbf{406.} 把微分方程 $P\partial x=Q\partial y$ 化归为
+变量分离，其中 $P$ 与 $Q$ 是 $x$ 与 $y$ 的同次齐次函数
+（\emph{functiones homogeneae ejusdem dimensionum numeri}），
+并求出它的积分。
+
+\emph{解。} 既然 $P$ 与 $Q$ 是 $x$ 与 $y$ 的同次
+（\emph{ejusdem dimensionum numeri}，字面为「维数
+——即次数——的数目相同」）齐次函数，
+$\dfrac{P}{Q}$ 就是零次齐次函数，因此置 $y=ux$ 时，
+它化为 $u$ 的一个函数。于是置 $y=ux$，
+并设 $\dfrac{P}{Q}$ 化为 $u$ 的函数 $U$，
+使得 $\partial y=U\partial x$。但因 $y=ux$，
+有 $\partial y=u\partial x+x\partial u$，
+我们的代换使方程取这一形式
+$u\partial x+x\partial u=U\partial x$，
+其中两个变量 $x$ 与 $u$ 显然是可分离的。
+因为把含 $\partial x$ 的项移到一边，便有
+\[
+x\partial u=(U-u)\partial x,\qquad\text{因此}\qquad
+\frac{\partial x}{x}=\frac{\partial u}{U-u},
+\]
+积分之得 $lx=\displaystyle\int\frac{\partial u}{U-u}$，
+这样，$x$ 就已由变量 $u$ 确定，
+由此进而得知 $y=ux$。
+
+\section*{推论 1}
+\textbf{407.} 因此，若积分
+$\displaystyle\int\frac{\partial u}{U-u}$ 还能用对数
+（\emph{logarithmi}）表示出来，使得 $lx$ 等于 $u$ 的
+某个函数的对数，便将得到 $x$ 与 $u$ 之间的代数方程，
+因此，为 $u$ 代入其值 $\dfrac{y}{x}$，
+便得到 $x$ 与 $y$ 之间的代数方程。
+
+\section*{推论 2}
+\textbf{408.} 既然 $y=ux$，便有 $ly=lu+lx$，
+因此，既然 $lx=\displaystyle\int\frac{\partial u}{U-u}$，
+便有
+\[
+ly=lu+\int\frac{\partial u}{U-u}
+   =\int\frac{\partial u}{u}+\int\frac{\partial u}{U-u};
+\]
+把这些积分合并为一，得
+$ly=\displaystyle\int\frac{U\partial u}{u(U-u)}$。
+但这里要注意，不能在为 $lx$ 与 $ly$ 所作的两次积分中
+都添加任意常数（\emph{constans arbitraria}）；
+因为一旦给一个积分添加了常数，
+同时给另一个积分添加的常数也就被确定了，
+因为必须有 $ly=lx+lu$。
+
+\section*{推论 3}
+\textbf{409.} 既然
+\[
+\int\frac{\partial u}{U-u}
+=\int\frac{\partial u-\partial U+\partial U}{U-u}
+=\int\frac{\partial U}{U-u}
+ -\int\frac{\partial U-\partial u}{U-u},
+\]
+而后一项〔即
+$\displaystyle\int\frac{\partial U-\partial u}{U-u}$〕
+可用对数积分，便有
+$lx=\displaystyle\int\frac{\partial U}{U-u}-l(U-u)$，
+即 $l\bigl[x(U-u)\bigr]
+=\displaystyle\int\frac{\partial U}{U-u}$。
+因此，求 $\displaystyle\int\frac{\partial u}{U-u}$
+的积分与求 $\displaystyle\int\frac{\partial U}{U-u}$
+的积分是一回事。
+
+\section*{附注}
+\textbf{410.} 由于这一方法适用于一切齐次方程，
+甚至不因函数 $P$ 与 $Q$ 中偶然出现的无理式
+（\emph{irrationalitas}）而受阻，它尤其值得重视，
+并且远胜于其他只适用于过于特殊的方程的方法。
+由此我们还得知，一切能靠某种代换化归为齐次性的方程，
+都能用同一方法处理。例如，若提出这一方程
+$\partial z+zz\partial x=\dfrac{a\partial x}{xx}$，
+立刻看出，置 $z=\dfrac1y$，它便化归为这一齐次方程
+$-\dfrac{\partial y}{yy}+\dfrac{\partial x}{yy}
+=\dfrac{a\partial x}{xx}$，
+即 $xx\partial y=\partial x\,(xx-ayy)$。
+此外，要看清所提出的方程能否靠这种代换化为齐次，
+并不困难。大多数情况下，只要这件事能做到，
+试一试 $x=u^{m}$ 与 $y=v^{n}$ 这两个代入
+（\emph{positiones}）就够了；在这里很容易判断，
+指数（\emph{exponentes}）$m$ 与 $n$ 能否这样选取，
+使得处处得出相同的次数（\emph{dimensionum numerus}）；
+因为在这一类中，更复杂的代换几乎没有容身之地，
+除非它们仿佛自行出现。用几个例子来说明这里阐述的
+积分方法，将是有益的。
+
+\section*{例题 1}
+\textbf{411.} \emph{给定齐次微分方程
+$x\partial x+y\partial y=my\partial x$，求它的积分。}
+
+由此既然有 $\dfrac{\partial y}{\partial x}
+=\dfrac{my-x}{y}$，置 $y=ux$，便有
+$\dfrac{my-x}{y}=\dfrac{mu-1}{u}$，
+因此，因 $\partial y=u\partial x+x\partial u$，将有
+\[
+\begin{aligned}
+u\partial x+x\partial u&=\frac{mu-1}{u}\,\partial x,
+\qquad\text{由此}\\
+\frac{\partial x}{x}&=\frac{u\partial u}{mu-1-uu}
+ =\frac{-u\partial u}{1-mu+uu},\qquad\text{即}\\
+\frac{\partial x}{x}
+&=\frac{-u\partial u+\tfrac12m\partial u}{1-mu+uu}
+  -\frac{\tfrac12m\partial u}{1-mu+uu};
+\end{aligned}
+\]
+由此积分得
+\[
+lx=-\tfrac12l(1-mu+uu)
+   -\tfrac12m\int\frac{\partial u}{1-mu+uu}
+   +\text{Const.},
+\]
+其中要考虑三种情形，视 $m>2$、$m<2$ 或 $m=2$ 而定。
+
+1.）设 $m>2$，则 $1-mu+uu$ 将有
+$(u-a)\bigl(u-\tfrac1a\bigr)$ 这一形式，
+使得 $m=a+\dfrac1a=\dfrac{aa+1}{a}$，
+并且因
+\[
+\frac{\partial u}{(u-a)\bigl(u-\frac1a\bigr)}
+=\frac{a}{aa-1}\cdot\frac{\partial u}{u-a}
+ -\frac{a}{aa-1}\cdot\frac{\partial u}{u-\frac1a},
+\]
+便有
+\[
+\begin{aligned}
+lx&=-\tfrac12l(1-mu+uu)
+     -\frac{aa+1}{2(aa-1)}\,
+       l\,\frac{u-a}{\,u-\frac1a\,}+C,\qquad\text{即}\\
+l\bigl[x\surd(1-mu+uu)\bigr]
+  &+\frac{aa+1}{2(aa-1)}\,
+    l\,\frac{au-aa}{au-1}=lc,
+\end{aligned}
+\]
+代回 $u=\dfrac{y}{x}$ 的值，积分方程将是
+\[
+l\surd(xx-mxy+yy)
++\frac{aa+1}{2(aa-1)}\,
+ l\,\frac{ay-aax}{ay-x}=lc,
+\]
+即
+\[
+\left(\frac{ay-aax}{ay-x}\right)^{\frac{aa+1}{2(aa-1)}}
+\surd(xx-mxy+yy)=c.
+\]
+
+2.）设 $m<2$，即 $m=2\cos.\alpha$，则有
+\[
+\int\frac{\partial u}{1-2u\cos.\alpha+uu}
+=\frac{1}{\sin.\alpha}\,
+ \text{Ang.\ tang.}\,\frac{u\sin.\alpha}{1-u\cos.\alpha};
+\]
+由此
+\[
+\begin{aligned}
+l\bigl[x\surd(1-mu+uu)\bigr]
+&=C-\frac{\cos.\alpha}{\sin.\alpha}\,
+   \text{Ang.\ tang.}\,\frac{u\sin.\alpha}{1-u\cos.\alpha},
+   \qquad\text{即}\\
+l\surd(xx-mxy+yy)
+&=C-\frac{\cos.\alpha}{\sin.\alpha}\,
+   \text{Ang.\ tang.}\,\frac{y\sin.\alpha}{x-y\cos.\alpha}.
+\end{aligned}
+\]
+
+3.）设 $m=2$，则有
+$\displaystyle\int\frac{\partial u}{(1-u)^2}=\frac{1}{1-u}$，
+由此 $l\bigl[x(1-u)\bigr]=C-\dfrac{1}{1-u}$，
+即 $l(x-y)=C-\dfrac{x}{x-y}$。
+
+\section*{例题 2}
+\textbf{412.} \emph{给定齐次微分方程}
+\[
+\partial x\,(\alpha x+\beta y)=\partial y\,(\gamma x+\delta y)
+\]
+\emph{求它的积分。}
+
+置 $y=ux$，则有
+$u\partial x+x\partial u
+=\partial x\cdot\dfrac{\alpha+\beta u}{\gamma+\delta u}$，
+因此
+\[
+\frac{\partial x}{x}
+=\frac{\partial u\,(\gamma+\delta u)}
+       {\alpha+\beta u-\gamma u-\delta uu}
+=\frac{\partial u\,
+        \bigl(\delta u+\tfrac12\gamma-\tfrac12\beta\bigr)
+        +\partial u\,\bigl(\tfrac12\gamma+\tfrac12\beta\bigr)}
+       {\alpha+(\beta-\gamma)u-\delta uu},
+\]
+由此积分得
+\[
+lx=C-l\surd\bigl[\alpha+(\beta-\gamma)u-\delta uu\bigr]
+   +\tfrac12(\beta+\gamma)
+    \int\frac{\partial u}{\alpha+(\beta-\gamma)u-\delta uu};
+\]
+其中要考虑与前面相同的那些情形，
+即视分母 $\alpha+(\beta-\gamma)u-\delta uu$
+有两个实而不等的因子、两个相等的因子，
+还是两个虚的（\emph{imaginarii}）因子而定。
+
+\section*{例题 3}
+\textbf{413.} \emph{给定齐次微分方程}
+\[
+x\partial x+y\partial y=x\partial y-y\partial x
+\]
+\emph{求它的积分。}
+
+由此既然有 $\dfrac{\partial y}{\partial x}
+=\dfrac{x+y}{x-y}$，置 $y=ux$，
+便有 $u\partial x+x\partial u
+=\dfrac{1+u}{1-u}\,\partial x$，
+即 $x\partial u=\dfrac{1+uu}{1-u}\,\partial x$，
+由此得 $\dfrac{\partial x}{x}
+=\dfrac{\partial u-u\partial u}{1+uu}$，
+积分之，
+\[
+\begin{aligned}
+lx&=\text{Ang.\ tang.}\,u-l\surd(1+uu)+C,\qquad\text{即}\\
+l\surd(xx+yy)&=C+\text{Ang.\ tang.}\,\frac{y}{x}.
+\end{aligned}
+\]
+
+\section*{例题 4}
+\textbf{414.} \emph{给定齐次微分方程}
+\[
+xx\partial y=(xx-ayy)\partial x
+\]
+\emph{求它的积分。}
+
+这里因此有 $\dfrac{\partial y}{\partial x}
+=\dfrac{xx-ayy}{xx}$，置 $y=ux$，
+得出 $u\partial x+x\partial u=(1-auu)\partial x$，
+因此 $\dfrac{\partial x}{x}
+=\dfrac{\partial u}{1-u-auu}$，
+且 $lx=\displaystyle\int\frac{\partial u}{1-u-auu}$，
+其展开（\emph{evolutio}）不必在此停留。
+
+\section*{例题 5}
+\textbf{415.} \emph{给定齐次微分方程}
+\[
+x\partial y-y\partial x=\partial x\surd(xx+yy)
+\]
+\emph{求它的积分。}
+
+因此将有 $\dfrac{\partial y}{\partial x}
+=\dfrac{y+\surd(xx+yy)}{x}$，
+由此，置 $y=ux$，便有
+$u\partial x+x\partial u
+=\bigl[u+\surd(1+uu)\bigr]\partial x$，
+即 $x\partial u=\partial x\surd(1+uu)$；
+这样便有 $\dfrac{\partial x}{x}
+=\dfrac{\partial u}{\surd(1+uu)}$，
+其积分是
+\[
+\begin{aligned}
+lx&=la+l\bigl[u+\surd(1+uu)\bigr]
+    =la+l\,\frac{y+\surd(xx+yy)}{x},\\
+\text{即}\quad
+lx&=la+l\,\frac{x}{\surd(xx+yy)-y},
+\end{aligned}
+\]
+由此得 $x=\dfrac{ax}{\surd(xx+yy)-y}$，
+即 $\surd(xx+yy)=a+y$，
+由此 $xx=aa+2ay$。
+
+\section*{附注}
+\textbf{416.} 这里也可以把超越函数算进来，
+只要它们影响的是 $x$ 与 $y$ 的零次函数
+（\emph{functiones nullius dimensionis}），
+这些函数在置 $y=ux$ 时同时化为 $u$ 的函数。
+这样，若在方程 $P\partial x=Q\partial y$ 中，
+除 $P$ 与 $Q$ 是同次齐次函数之外，
+还含有这类式子
+\[
+l\,\frac{\surd(xx+yy)}{x};\qquad
+e^{y:x};\qquad
+\text{Ang.\ sin.}\,\frac{x}{\surd(xx+yy)};\qquad
+\cos.\frac{nx}{y};\qquad\text{等等，}
+\]
+所阐述的方法仍能以同样的成效加以应用，
+因为置 $y=ux$ 时，比 $\dfrac{\partial y}{\partial x}$
+等于仅含新变量 $u$ 的函数。
+
+\section*{问题 51}
+\textbf{417.} 把一阶微分方程
+\[
+\partial x\,(\alpha+\beta x+\gamma y)
+=\partial y\,(\delta+\varepsilon x+\zeta y)
+\]
+化归为变量分离，并求它的积分。
+
+\emph{解。} 置 $\alpha+\beta x+\gamma y=t$ 与
+$\delta+\varepsilon x+\zeta y=u$，使 $t\partial x=u\partial y$。
+但由此我们推得
+\[
+x=\frac{\zeta t-\gamma u+\alpha\zeta+\gamma\delta}
+        {\beta\zeta-\gamma\varepsilon}
+\qquad\text{与}\qquad
+y=\frac{\beta u-\varepsilon t+\alpha\varepsilon-\beta\delta}
+        {\beta\zeta-\gamma\varepsilon},
+\]
+〔译注：$x$ 的分子原书如此作
+$\zeta t-\gamma u+\alpha\zeta+\gamma\delta$；
+由 $t$、$u$ 的定义解出应为
+$\zeta t-\gamma u-\alpha\zeta+\gamma\delta$，
+疑原书误印〕，
+由此 $\partial x:\partial y
+=\zeta\partial t-\gamma\partial u
+:\beta\partial u-\varepsilon\partial t$，
+于是我们得到这个方程
+\[
+\begin{aligned}
+\zeta t\partial t-\gamma t\partial u
+&=\beta u\partial u-\varepsilon u\partial t,
+\qquad\text{即}\\
+\partial t\,(\zeta t+\varepsilon u)
+&=\partial u\,(\beta u+\gamma t),
+\end{aligned}
+\]
+它既然是齐次的，并且与 §412 的例题相合，
+积分便已经办妥了。
+
+然而存在这样一种情形：这种化归为齐次的做法
+没有容身之地，即当 $\beta\zeta-\gamma\varepsilon=0$ 时，
+因为这时新变量 $t$ 与 $u$ 的引入被取消了。
+因此这一情形需要一种特殊的解法，现这样来安排：
+因为这时所提出的方程将具有这种形式
+\[
+\alpha\partial x+(\beta x+\gamma y)\partial x
+=\delta\partial y+n(\beta x+\gamma y)\partial y,
+\]
+置 $\beta x+\gamma y=z$，便有
+$\dfrac{\partial y}{\partial x}=\dfrac{\alpha+z}{\delta+nz}$。
+但 $\partial y=\dfrac{\partial z-\beta\partial x}{\gamma}$，
+因此 $\dfrac{\partial z-\beta\partial x}{\gamma}
+=\dfrac{\alpha+z}{\delta+nz}\,\partial x$，
+在这里变量显然是可分离的；因为有
+$\partial x
+=\dfrac{\partial z\,(\delta+nz)}
+       {\alpha\gamma+\beta\delta+(\gamma+n\beta)z}$，
+它的积分包含对数，除非 $\gamma+n\beta=0$，
+在这一情形下它以代数方式给出
+$x=\dfrac{2\delta z+nzz}{2(\alpha\gamma+\beta\delta)}+C$。
+
+\section*{推论 1}
+\textbf{418.} 因此，所谓一阶微分方程
+（\emph{aequatio differentialis primi ordinis, uti vocatur}）
+一般不能化归为齐次性，但 $\beta\zeta=\gamma\varepsilon$
+的那些情形必须从中除外，它们也导向一个
+完全不同的已分离方程。
+
+\section*{推论 2}
+\textbf{419.} 若在这些除外情形中 $n=0$，
+即所提出的是这个方程
+$\partial y=\partial x\,(\alpha+\beta x+\gamma y)$，
+置 $\beta x+\gamma y=z$，因 $\delta=1$，
+便产生这个方程
+$\partial x=\dfrac{\partial z}{\alpha\gamma+\beta+\gamma z}$，
+它的积分是
+\[
+\begin{aligned}
+\gamma x
+&=l\,\frac{\beta+\alpha\gamma+\gamma z}{C}
+ =l\,\frac{\beta+\alpha\gamma+\beta\gamma x+\gamma\gamma y}{C},
+\qquad\text{即}\\
+\beta+\gamma(\alpha+\beta x+\gamma y)&=Ce^{\gamma x}.
+\end{aligned}
+\]
+
+\section*{问题 52}
+\textbf{420.} 给定这样一个微分方程：
+\[
+\partial y+Py\partial x=Q\partial x,
+\]
+其中 $P$ 与 $Q$ 是 $x$ 的任意函数，而另一变量 $y$
+连同它的微分，在任何地方都不超过一次
+（\emph{nusquam plus una habeat dimensionem}），
+把它化归为变量分离，并求它的积分。
+
+\emph{解。} 求 $x$ 的这样一个函数，设为 $X$，
+使得作代换 $y=Xu$ 后，产生的方程是可分离的：
+这时便产生
+\[
+\begin{aligned}
+X\partial u&+u\partial X=Q\partial x\\
+&+PXu\partial x
+\end{aligned}
+\]
+〔译注：原书排作两行，即
+$X\partial u+u\partial X+PXu\partial x=Q\partial x$〕，
+这个方程显然容许分离，只要
+$\partial X+PX\partial x=0$，即
+$\dfrac{\partial X}{X}=-P\partial x$，
+积分给出 $lX=-\displaystyle\int P\partial x$ 与
+$X=e^{-\int P\partial x}$；因此取这个函数为 $X$，
+我们变换后的方程将是 $X\partial u=Q\partial x$，
+即 $\partial u=\dfrac{Q\partial x}{X}
+=e^{\int P\partial x}Q\partial x$，
+由此，既然 $P$ 与 $Q$ 是 $x$ 的给定函数，
+便有 $u=\displaystyle\int e^{\int P\partial x}Q\partial x
+=\dfrac{y}{X}$。因此，所提出的方程的积分是
+$y=e^{-\int P\partial x}
+\displaystyle\int e^{\int P\partial x}Q\partial x$。
+
+\section*{推论 1}
+\textbf{421.} 因此，这个方程
+$\partial y+Py\partial x=Q\partial x$ 的求解
+需要两次积分，一次是对式子 $\int P\partial x$，
+另一次是对式子
+$\displaystyle\int e^{\int P\partial x}Q\partial x$。
+然而，只在后一次积分中添加任意常数就够了，
+因为 $y$ 的值不会接受多于一个任意常数。
+因为即使在前一处把 $\int P\partial x$ 写成
+$\int P\partial x+C$，$y$ 的式子仍保持不变。
+
+\section*{推论 2}
+\textbf{422.} 因此，当式子 $P\partial x$ 被积分时，
+取它的特积分（\emph{integrale particulare}）就够了，
+从而给进入的常数赋予这样一个值，
+使积分的形式成为最简单的。
+
+\section*{附注}
+\textbf{423.} 看哪，这里又有另一类方程，
+其适用范围不比前面齐次方程那一类窄，
+它能化归为变量分离，并用这种方式积分。
+由此在分析学（\emph{Analysis}）中便产生极大的用处，
+因为这里字母 $P$ 与 $Q$ 表示 $x$ 的任意函数。
+用这种方式，显然也能处理这个方程
+$R\partial y+Py\partial x=Q\partial x$，
+只要 $R$ 也表示 $x$ 的任意函数；因为用 $R$ 除之，
+所提出的形式便产生，只要在 $P$ 与 $Q$ 的位置上
+写 $\dfrac{P}{R}$ 与 $\dfrac{Q}{R}$，
+这样积分将是
+\[
+y=e^{-\int\frac{P\partial x}{R}}
+  \int e^{\int\frac{P\partial x}{R}}\,\frac{Q\partial x}{R}.
+\]
+为说明这个问题，我们添上几个例子。
+
+\section*{例题 1}
+\textbf{424.} \emph{给定微分方程
+$\partial y+y\partial x=ax^{n}\partial x$，
+求它的积分。}
+
+既然这里 $P=1$ 且 $Q=ax^{n}$，便有
+$\int P\partial x=x$，积分方程将成为
+\[
+y=e^{-x}\int e^{x}x^{n}\partial x,
+\]
+若 $n$ 是正整数，它将变成
+\[
+y=e^{-x}\bigl[e^{x}
+ \bigl(x^{n}-nx^{n-1}+n(n-1)x^{n-2}-\text{等等}\bigr)
+ +C\bigr]\quad(\text{§223}),
+\]
+把它展开便产生
+\[
+y=Ce^{-x}+x^{n}-nx^{n-1}+n(n-1)x^{n-2}
+ -n(n-2)(n-3)x^{n-3}+\text{等等}
+\]
+〔译注：末项系数原书如此作 $n(n-2)(n-3)$；
+按上式展开、并参看 §425，应为 $n(n-1)(n-2)$，
+疑原书误印〕，
+由此，对于 $n$ 的较简单的值，
+\[
+\begin{aligned}
+&\text{若 }n=0,\text{ 便有 }y=Ce^{-x}+1;\\
+&\text{若 }n=1,\text{ 便有 }y=Ce^{-x}+x-1;\\
+&\text{若 }n=2,\text{ 便有 }y=Ce^{-x}+x^{2}-2x+2\cdot1;\\
+&\text{若 }n=3,\text{ 便有 }
+ y=Ce^{-x}+x^{3}-3x^{2}+3\cdot2x-3\cdot2\cdot1;\\
+&\qquad\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{425.} 因此，若取常数 $C=0$，
+便得到特积分
+\[
+y=x^{n}-nx^{n-1}+n(n-1)x^{n-2}
+ -n(n-1)(n-2)x^{n-3}+\text{等等},
+\]
+它因此是代数的，只要 $n$ 是正整数。
+
+\section*{推论 2}
+\textbf{426.} 若积分必须这样确定，使得置 $x=0$ 时
+$y$ 的值消失，常数 $C$ 必须等于最后一个常数项
+改变符号后的值，由此它将总是超越的。
+
+\section*{例题 2}
+\textbf{427.} \emph{给定微分方程
+$(1-xx)\partial y+xy\partial x=a\partial x$，
+求它的积分。}
+
+这个方程用 $1-xx$ 除之，化归为这种形式
+$\partial y+\dfrac{xy\partial x}{1-xx}
+=\dfrac{a\partial x}{1-xx}$，
+使得 $P=\dfrac{x}{1-xx}$，$Q=\dfrac{a}{1-xx}$；
+由此 $\int P\partial x=-l\surd(1-xx)$，
+且 $e^{\int P\partial x}
+=\dfrac{1}{\surd(1-xx)}$，由此求得积分：
+\[
+y=\surd(1-xx)\int\frac{a\partial x}{(1-xx)^{\frac32}}
+ =\left(\frac{ax}{\surd(1-xx)}+C\right)\surd(1-xx);
+\]
+因此所求的积分将是
+\[
+y=ax+C\surd(1-xx),
+\]
+若它必须这样确定，使得置 $x=0$ 时它消失，
+就必须取 $C=0$，并将有 $y=ax$。
+
+\section*{例题 3}
+\textbf{428.} \emph{给定微分方程
+$\partial y+\dfrac{ny\partial x}{\surd(1+xx)}=a\partial x$，
+求它的积分。}
+
+既然这里 $P=\dfrac{n}{\surd(1+xx)}$ 且 $Q=a$，
+便有 $\int P\partial x
+=nl\bigl[x+\surd(1+xx)\bigr]$，且
+\[
+\begin{aligned}
+e^{\int P\partial x}
+&=\bigl[x+\surd(1+xx)\bigr]^{n},\qquad\text{且}\\
+e^{-\int P\partial x}
+&=\bigl[\surd(1+xx)-x\bigr]^{n};
+\end{aligned}
+\]
+由此所求的积分将是
+\[
+y=\bigl[\surd(1+xx)-x\bigr]^{n}
+  \int a\partial x\,\bigl[x+\surd(1+xx)\bigr]^{n},
+\]
+为把它展开，置 $x+\surd(1+xx)=u$，
+便有 $x=\dfrac{uu-1}{2u}$，由此
+$\partial x=\dfrac{\partial u\,(1+uu)}{2uu}$，因此
+\[
+\int u^{n}\partial x
+=\frac{u^{n-1}}{2(n-1)}+\frac{u^{n+1}}{2(n+1)}+C.
+\]
+现在，既然 $\bigl[\surd(1+xx)-x\bigr]^{n}=u^{-n}$，
+便有
+\[
+\begin{aligned}
+y&=Cu^{-n}+\frac{au^{-1}}{2(n-1)}
+   +\frac{au}{2(n+1)},\qquad\text{即}\\
+y&=C\bigl[\surd(1+xx)-x\bigr]^{n}
+   +\frac{a}{2(n-1)}\bigl[\surd(1+xx)-x\bigr]\\
+ &\qquad+\frac{a}{2(n+1)}\bigl[\surd(1+xx)+x\bigr],
+\end{aligned}
+\]
+这个表达式化归为这种形式
+\[
+y=C\bigl[\surd(1+xx)-x\bigr]^{n}
+ +\frac{na}{nn-1}\surd(1+xx)-\frac{ax}{nn-1},
+\]
+若积分必须这样确定，使得置 $x=0$ 时 $y=0$，
+就必须取 $C=-\dfrac{na}{nn-1}$。
+
+\section*{问题 53}
+\textbf{429.} 给定微分方程
+\[
+\partial y+Py\partial x=Qy^{n+1}\partial x,
+\]
+其中 $P$ 与 $Q$ 表示 $x$ 的任意函数，
+把它化归为变量分离，并求它的积分。
+
+\emph{解。} 这个方程置 $\dfrac{1}{y^{n}}=z$，
+立刻化归为刚刚处理过的形式；因为由
+$\dfrac{\partial y}{y}=-\dfrac{\partial z}{nz}$，
+我们的方程用 $y$ 除之，即
+$\dfrac{\partial y}{y}+P\partial x=Qy^{n}\partial x$，
+立刻变为 $-\dfrac{\partial z}{nz}+P\partial x
+=\dfrac{Q\partial x}{z}$，
+即 $\partial z-nPz\partial x=-nQ\partial x$，
+它的积分是
+\[
+\begin{aligned}
+z&=-e^{n\int P\partial x}
+   \int e^{-n\int P\partial x}nQ\partial x,
+\qquad\text{因此}\\
+\frac{1}{y^{n}}
+&=-ne^{n\int P\partial x}
+  \int e^{-n\int P\partial x}Q\partial x.
+\end{aligned}
+\]
+
+而它也可以像前一个问题那样处理：求这样一个函数 $X$，
+使得作代换 $y=Xu$ 后产生的方程是可分离的：
+而产生的方程是
+\[
+X\partial u+u\partial X+PXu\partial x
+=X^{n+1}u^{n+1}Q\partial x.
+\]
+因此令 $\partial X+PX\partial x=0$，
+即 $X=e^{-\int P\partial x}$，便将有
+\[
+\frac{\partial u}{u^{n+1}}
+=X^{n}Q\partial x=e^{-n\int P\partial x}Q\partial x,
+\]
+积分之，
+\[
+-\frac{1}{nu^{n}}
+=\int e^{-n\int P\partial x}Q\partial x.
+\]
+现在，既然 $u=\dfrac{y}{X}=e^{\int P\partial x}y$，
+便将像前面一样得到
+\[
+\frac{1}{y^{n}}
+=-ne^{n\int P\partial x}
+  \int e^{-n\int P\partial x}Q\partial x.
+\]
+
+\section*{附注}
+\textbf{430.} 因此，这一情形不应看作与前一情形不同，
+以致这里没有提供任何新东西。而这两类几乎是仅有的、
+确实适用范围稍广一些的、其中变量分离能够实现的情形。
+其余那些能靠某种代换为变量分离作准备的情形，
+大多过于特殊，以致不能指望从中得到显著的用处。
+在此期间，让我们在这里阐述几个比其余情形
+更值得注意的情形。
+
+\section*{问题 54}
+\textbf{431.} 给定这个微分方程
+\[
+\alpha y\partial x+\beta x\partial y
++x^{m}y^{n}\bigl(\gamma y\partial x+\delta x\partial y\bigr)=0,
+\]
+把它化归为变量分离，并求它的积分。
+
+\emph{解。} 整个方程用 $xy$ 除之，我们得到这种形式
+\[
+\frac{\alpha\partial x}{x}+\frac{\beta\partial y}{y}
++x^{m}y^{n}
+ \left(\frac{\gamma\partial x}{x}
+      +\frac{\delta\partial y}{y}\right)=0,
+\]
+由此我们立刻推断，这些代换
+$x^{\alpha}y^{\beta}=t$ 与 $x^{\gamma}y^{\delta}=u$
+不会没有显著的用处：因为由此有
+\[
+\frac{\alpha\partial x}{x}+\frac{\beta\partial y}{y}
+=\frac{\partial t}{t}
+\qquad\text{与}\qquad
+\frac{\gamma\partial x}{x}+\frac{\delta\partial y}{y}
+=\frac{\partial u}{u},
+\]
+由此我们的方程是
+$\dfrac{\partial t}{t}+x^{m}y^{n}\dfrac{\partial u}{u}=0$。
+而由这个代换得出
+$x^{\alpha\delta-\beta\gamma}=t^{\delta}u^{-\beta}$ 与
+$y^{\alpha\delta-\beta\gamma}=u^{\alpha}t^{-\gamma}$，
+因此
+\[
+x=t^{\frac{\delta}{\alpha\delta-\beta\gamma}}
+  u^{\frac{-\beta}{\alpha\delta-\beta\gamma}},
+\qquad\text{与}\qquad
+y=t^{\frac{-\gamma}{\alpha\delta-\beta\gamma}}
+  u^{\frac{\alpha}{\alpha\delta-\beta\gamma}};
+\]
+把它们代入，便有
+\[
+\frac{\partial t}{t}
++t^{\frac{\delta m-\gamma n}{\alpha\delta-\beta\gamma}}
+ u^{\frac{\alpha n-\beta m}{\alpha\delta-\beta\gamma}}
+ \frac{\partial u}{u}=0,
+\qquad\text{因此}\qquad
+t^{\frac{\gamma n-\delta m}{\alpha\delta-\beta\gamma}-1}
+\partial t
++u^{\frac{\alpha n-\beta m}{\alpha\delta-\beta\gamma}-1}
+\partial u=0,
+\]
+这个方程的积分是
+\[
+\frac{t^{\frac{\gamma n-\delta m}{\alpha\delta-\beta\gamma}}}
+     {\gamma n-\delta m}
++\frac{u^{\frac{\alpha n-\beta m}{\alpha\delta-\beta\gamma}}}
+     {\alpha n-\beta m}=C.
+\]
+在这里，只剩下恢复 $t=x^{\alpha}y^{\beta}$ 与
+$u=x^{\gamma}y^{\delta}$ 的值。此外要注意，
+若 $\gamma n-\delta m=0$ 或 $\alpha n-\beta m=0$，
+在那些项的位置上就必须分别写 $lt$ 或 $lu$。
+
+\section*{附注}
+\textbf{432.} 导致所提出方程的，是这样一个问题：
+求变量 $x$ 与 $y$ 之间的这样一种关系，
+使得 $\displaystyle\int y\partial x
+=axy+bx^{m+1}y^{n+1}$；因为为解开这个关系，
+必须取微分，由此产生
+\[
+y\partial x=ax\partial y+ay\partial x
++bx^{m}y^{n}
+ \bigl[(m+1)y\partial x+(n+1)x\partial y\bigr],
+\]
+把这个方程与我们的形式比较，便有
+$\alpha=a-1$，$\beta=a$，$\gamma=(m+1)b$，
+且 $\delta=(n+1)b$；因此
+$\alpha\delta-\beta\gamma=(n-m)ab-(n+1)b$，
+$\alpha n-\beta m=(n-m)a-n$，
+且 $\gamma n-\delta m=(n-m)b$，
+由此积分方程便显而易见了。
+
+\section*{问题 55}
+\textbf{433.} 给定这个微分方程
+\[
+y\partial y+\partial y\,(a+bx+nxx)=y\partial x\,(c+nx),
+\]
+把它化归为变量分离，并求它的积分。
+
+\emph{解。} 既然由此有
+$\dfrac{\partial y}{\partial x}
+=\dfrac{y(c+nx)}{y+a+bx+nxx}$，
+试一试这个代换
+\[
+\frac{y(c+nx)}{y+a+bx+nxx}=u,
+\qquad\text{即}\qquad
+y=\frac{u(a+bx+nxx)}{c+nx-u},
+\]
+并且必须有 $\partial y=u\partial x$；即
+\[
+\frac{\partial y}{y}=\frac{u\partial x}{y}
+=\frac{\partial x\,(c+nx-u)}{a+bx+nxx};
+\]
+但由对数推得
+\[
+\frac{\partial y}{y}
+=\frac{\partial u}{u}
++\frac{\partial x\,(b+2nx)}{a+bx+nxx}
+-\frac{n\partial x-\partial u}{c+nx-u}
+=\frac{\partial x\,(c+nx-u)}{a+bx+nxx},
+\]
+它收缩为
+\[
+\begin{aligned}
+\frac{\partial u\,(c+nx)-nu\partial x}
+     {u(c+nx-u)}
+&=\frac{\partial x\,(c-b-nx-u)}{a+bx+nxx},
+\qquad\text{即}\\
+\frac{\partial u\,(c+nx)}{u(c+nx-u)}
+&=\frac{\partial x\,
+ \bigl(na+cc-bc+(b-2c)u+uu\bigr)}
+ {(c+nx-u)(a+bx+nxx)},
+\end{aligned}
+\]
+它乘以 $c+nx-u$ 后，显然是可分离的，
+并产生
+\[
+\frac{\partial x}{(a+bx+nxx)(c+nx)}
+=\frac{\partial u}
+ {u\bigl(na+cc-bc+(b-2c)u+uu\bigr)},
+\]
+因此，它的积分能用对数与角来完成。
+而这一代换竟如愿成功，实属几乎无法预料的偶然，
+这个问题也不会有太大的帮助。
+
+\section*{问题 56}
+\textbf{434.} 把这个微分方程
+\[
+(y-x)\partial y
+=\frac{n\partial x\,(1+yy)\surd(1+yy)}{\surd(1+xx)}
+\]
+化归为变量分离，并求它的积分。
+
+\emph{解。} 由于双重无理式
+（\emph{irrationalitas duplex}），
+几乎以任何方式都看不出应当使用什么样的代换。
+确实应当求这样一种代换，借它两个变量
+不同时被同一个根号（\emph{signum radicale}）所缠住。
+为这个目的，这个代换 $y=\dfrac{x-u}{1+xu}$
+看来是方便的，借它有
+$y-x=\dfrac{-u(1+xx)}{1+xu}$，
+$1+yy=\dfrac{(1+xx)(1+uu)}{(1+xu)^{2}}$，且
+$\partial y
+=\dfrac{\partial x\,(1+uu)-\partial u\,(1+xx)}{(1+xu)^{2}}$；
+把这些值代入我们的方程，便产生
+\[
+-u\partial x\,(1+uu)+u\partial u\,(1+xx)
+=n\partial x\,(1+uu)\surd(1+uu),
+\]
+它显然容许变量分离：即推得
+\[
+\frac{\partial x}{1+xx}
+=\frac{u\partial u}
+ {(1+uu)\bigl[n\surd(1+uu)+u\bigr]},
+\]
+置 $1+uu=tt$，这个方程变得更简洁：
+\[
+\frac{\partial x}{1+xx}
+=\frac{\partial t}{t\bigl[nt+\surd(tt-1)\bigr]},
+\]
+并且，借置 $t=\dfrac{1+ss}{2s}$ 而消去无理式，
+\[
+\frac{\partial x}{1+xx}
+=-\frac{2\partial s\,(1-ss)}
+ {(1+ss)\bigl[n+1+(n-1)ss\bigr]}
+=\frac{2\partial s}{1+ss}
+-\frac{2n\partial s}{n+1+(n-1)ss}
+\]
+〔译注：第二个等号两端原书如此，
+彼此差一个负号；按前一式展开，
+右端应为
+$-\dfrac{2\partial s}{1+ss}
++\dfrac{2n\partial s}{n+1+(n-1)ss}$，
+疑原书误印〕，
+它的积分不再有任何困难。
+
+\section*{附注}
+\textbf{435.} 在这一情形中，这个代换
+$y=\dfrac{x-u}{1+xu}$ 尤其值得注意，
+借它双重无理式被消去了：由此，看看用这个
+更一般的代换 $y=\dfrac{\alpha x+u}{1+\beta xu}$
+能做到什么，将是值得花功夫的；由此有
+\[
+\begin{aligned}
+\alpha-\beta yy
+&=\frac{(\alpha-\beta uu)(1-\alpha\beta xx)}
+       {(1+\beta xu)^{2}},\qquad
+y-\alpha x=\frac{u(1-\alpha\beta xx)}{1+\beta xu},
+\qquad\text{且}\\
+\partial y
+&=\frac{\partial x\,(\alpha-\beta uu)
+       +\partial u\,(1-\alpha\beta xx)}
+      {(1+\beta xu)^{2}};
+\end{aligned}
+\]
+现在便容易看出，在什么样的方程中这个代换
+能带来用处，即借它的好处，这个双重无理式
+$\dfrac{\surd(\alpha-\beta yy)}{\surd(1-\alpha\beta xx)}$
+化归为这个简单的式子
+$\dfrac{\surd(\alpha-\beta uu)}{1+\beta xu}$，
+它进而容易化为有理式。而这里几乎就是那些
+化归为可分离性有容身之地的情形，
+把它们仔细权衡之后，通向其余情形的入口
+便容易打开，那些情形确实直到现在也还在被处理；
+然而我还要添上一项考察，关于那些使这个方程
+$\partial y+yy\partial x=ax^{m}\partial x$
+容许变量分离的情形，因为人们常常来到
+这类方程，而这个方程本身从前在几何学家
+（\emph{Geometrae}）之间曾以全部热忱被讨论。
+
+\section*{问题 57}
+\textbf{436.} 对于方程
+$\partial y+yy\partial x=ax^{m}\partial x$，
+确定指数 $m$ 的那些值，借它们能把它
+化归为变量分离。
+
+\emph{解。} 首先，这个方程在 $m=0$ 的情形下
+自发地是可分离的，因为这时由
+$\partial y=\partial x\,(a-yy)$，
+有 $\partial x=\dfrac{\partial y}{a-yy}$。
+因此，全部考察就在于：借代换之助，
+把其他情形化归为这一情形。
+
+置 $y=\dfrac{b}{z}$，便有
+$-b\partial z+bb\partial x=ax^{m}zz\partial x$，
+为使这个形式变得与所提出的形式相似，
+设 $x^{m+1}=t$，使
+$x^{m}\partial x=\dfrac{\partial t}{m+1}$，
+且 $\partial x
+=\dfrac{t^{\frac{-m}{m+1}}\partial t}{m+1}$，
+便将有
+\[
+b\partial z+\frac{azz\partial t}{m+1}
+=\frac{bb}{m+1}\,t^{\frac{-m}{m+1}}\partial t,
+\]
+取 $b=\dfrac{a}{m+1}$，它便更接近所提出方程的相似性，
+使 $\partial z+zz\partial t
+=\dfrac{a}{(m+1)^{2}}\,t^{\frac{-m}{m+1}}\partial t$。
+因此，若这个方程是可分离的，
+所提出的方程借这个代换也将成为可分离的，
+反之亦然；由此我们推断，
+若所提出的方程在 $m=n$ 的情形下容许分离，
+它在 $m=-\dfrac{n}{n+1}$ 的情形下也将容许分离。
+而由此，从 $m=0$ 的情形找不到另一个情形。
+
+置 $y=\dfrac{1}{x}-\dfrac{z}{xx}$，使
+\[
+\begin{aligned}
+\partial y
+&=-\frac{\partial x}{xx}-\frac{\partial z}{xx}
+  +\frac{2z\partial x}{x^{3}},\qquad\text{且}\\
+yy\partial x
+&=\frac{\partial x}{xx}-\frac{2z\partial x}{x^{3}}
+  +\frac{zz\partial x}{x^{4}},
+\end{aligned}
+\]
+由此产生
+\[
+\begin{aligned}
+-\frac{\partial z}{xx}+\frac{zz\partial x}{x^{4}}
+&=ax^{m}\partial x,\qquad\text{即}\\
+\partial z-\frac{zz\partial x}{xx}
+&=-ax^{m+2}\partial x;
+\end{aligned}
+\]
+现在设 $x=\dfrac{1}{t}$，
+便有 $\partial z+zz\partial t=at^{-m-4}\partial t$，
+它既然与所提出的方程相似，我们便得知，
+若分离在 $m=n$ 的情形下成功，
+它在 $m=-n-4$ 的情形下也成功。
+
+因此，从一个情形 $m=n$，我们得到两个情形，
+即 $m=-\dfrac{n}{n+1}$ 与 $m=-n-4$。
+既然 $m=0$ 的情形已经确立，
+交替使用这些公式便给出下列情形：
+\[
+\begin{aligned}
+m=-4;\quad m&=-\tfrac{4}{3};\quad
+m=-\tfrac{8}{3};\quad m=-\tfrac{8}{5};\\
+m&=-\tfrac{12}{5};\quad
+m=-\tfrac{12}{7};\quad m=-\tfrac{16}{7};
+\qquad\text{等等，}
+\end{aligned}
+\]
+这些情形全都包含在这个公式
+$m=\dfrac{-4i}{2i\pm1}$ 中。
+
+\section*{推论 1}
+\textbf{437.} 因此，若
+$m=\dfrac{-4i}{2i+1}$ 或 $m=\dfrac{-4i}{2i-1}$，
+方程 $\partial y+yy\partial x=ax^{m}\partial x$
+借重复的代换，最终能化归为形式
+$\partial u+uu\partial v=c\partial v$，
+它的分离与积分是已知的。
+
+\section*{推论 2}
+\textbf{438.} 即，若 $m=\dfrac{-4i}{2i+1}$，
+方程
+\[
+\partial y+yy\partial x=ax^{m}\partial x
+\]
+借代换 $x=t^{\frac{1}{m+1}}$ 与
+$y=\dfrac{a}{(m+1)z}$，
+化归为这个方程
+$\partial z+zz\partial t
+=\dfrac{a}{(m+1)^{2}}\,t^{n}\partial t$，
+其中 $n=\dfrac{-4i}{2i-1}$，
+这一情形应看作低一级（\emph{uno gradu inferior}）。
+
+\section*{推论 3}
+\textbf{439.} 而若 $m=\dfrac{-4i}{2i-1}$，
+方程
+\[
+\partial y+yy\partial x=ax^{m}\partial x
+\]
+借这些代换 $x=\dfrac{1}{t}$ 与
+$y=\dfrac{1}{x}-\dfrac{z}{xx}$，
+即 $y=t-ttz$，化归为这个方程
+$\partial z+zz\partial t=at^{n}\partial t$，
+其中
+$n=\dfrac{-4(i-1)}{2i-1}
+=\dfrac{-4(i-1)}{2(i-1)+1}$，
+这一情形又低一级。
+
+\section*{推论 4}
+\textbf{440.} 因此，这样找到的全部可分离情形，
+对于指数 $m$ 给出的都是包含在界限 $0$ 与 $-4$
+之间的负数；若 $i$ 是无穷大的数，
+便产生 $m=-2$ 的情形，而它本身是成立的，
+因为方程 $\partial y+yy\partial x=\dfrac{a\partial x}{xx}$
+置 $y=\dfrac{1}{z}$ 后，成为齐次的。
+
+\section*{附注 1}
+\textbf{441.} 这个方程
+$\partial y+yy\partial x=ax^{m}\partial x$
+惯常以其作者里卡蒂伯爵
+（\emph{Comes Riccati}）之名被称为里卡蒂方程
+（\emph{Riccatiana}），他首先提出了可分离的情形。
+这里我确实把它以最简单的形式展示出来，
+因为这个方程
+$\partial y+Ayy\,t^{\mu}\partial t=Bt^{\lambda}\partial t$
+置 $At^{\mu}\partial t=\partial x$ 与
+$At^{\mu+1}=(\mu+1)x$ 后，立刻被化归。
+此外，尽管我在这里使用的两个代换是最简单的，
+然而使用更复合的代换，也找不出其他可分离的情形：
+由此，这件事被看作完全值得记住的：
+这个方程极少容许分离，尽管能够做到这一点的
+情形的数目确实是无穷的。
+此外，这一考察能从指数转移到一个简单的系数上；
+因为置 $y=x^{\frac{m}{2}}z$，便产生
+$\partial z+\dfrac{mz\partial x}{2x}
++x^{\frac{m}{2}}zz\partial x
+=ax^{\frac{m}{2}}\partial x$，
+在这里，若令 $x^{\frac{m}{2}}\partial x=\partial t$，
+且 $x^{\frac{m+2}{2}}=\dfrac{m+2}{2}\,t$，
+便有 $\dfrac{\partial x}{x}
+=\dfrac{2\partial t}{(m+2)t}$，由此
+\[
+\partial z+\frac{mz\partial t}{(m+2)t}+zz\partial t
+=a\partial t,
+\]
+因此，每当 $\dfrac{m}{m+2}=\pm2i$，
+即一个偶数，无论是正的还是负的，
+这个方程便能化为可分离的，
+以致这个方程
+\[
+\partial z\pm\frac{2iz\partial t}{t}+zz\partial t
+=a\partial t
+\]
+总是可积分的。若此外置
+$z=u-\dfrac{m}{2(m+2)t}$，便产生
+\[
+\partial u+uu\partial t
+=a\partial t-\frac{m(m+4)\partial t}{4(m+2)^{2}tt},
+\]
+并且对于可分离性的情形
+$m=\dfrac{-4i}{2i\pm1}$，将有
+\[
+\partial u+uu\partial t
+=a\partial t+\frac{i(i\pm1)\partial t}{tt}.
+\]
+而这个方程的更进一步的展开，
+既然它具有最大的重要性，我将在下面讲授；
+在那里，我将处理借无穷级数
+（\emph{series infinitae}）积分微分方程，
+因为由此我们将更容易找出可分离的情形，
+同时也能指出积分。
+
+\section*{附注 2}
+\textbf{442.} 关于变量分离的更广泛的规则，
+只要它们将是有用处的，看来几乎是无法给出的，
+由此可以理解，在极少数的微分方程中，
+这种方法能够被应用。因此，我将进而阐述
+另一个原理，由它可以汲取积分，
+它适用得远为广泛，甚至能适用于
+更高阶的微分方程，以致在它里面，
+一切积分的真正而自然的源泉似乎被包含着。
+而那个原理在于这一点：
+给定两个变量之间的任意一个微分方程，
+总是存在某个函数，方程乘以它之后
+便成为可积分的。也就是说，必须把方程的
+一切项都安排到同一边，使它取得这种形式
+$P\partial x+Q\partial y=0$；
+这时我说，总是存在变量 $x$ 与 $y$ 的某个函数，
+设为 $V$，使得作了乘法之后，
+式子 $VP\partial x+VQ\partial y$ 是可积分的，
+即它是由两个变量 $x$ 与 $y$ 的某个函数的
+微分而产生的真正的微分。
+因为若置这个函数 $=S$，
+使 $\partial S=VP\partial x+VQ\partial y$，
+既然 $P\partial x+Q\partial y=0$，
+便也有 $\partial S=0$，因此 $S=\text{Const.}$，
+这个方程因此将是微分方程
+$P\partial x+Q\partial y=0$ 的积分，
+而且是完全积分（\emph{integrale completum}）。
+因此，全部事务就归结为求出那个乘子
+（\emph{multiplicator}，今称积分因子）$V$。
+
+% —— 本文件译至 §442（原书 p.275）为止，即全章
+% §397--§442（p.253--275）译完；次章 Caput II
+% 《De integratione aequationum ope multiplicatorum》
+% 自 p.276、§443《问题 58》起，未译。

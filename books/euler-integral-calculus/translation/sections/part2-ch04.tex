@@ -1,0 +1,970 @@
+% 欧拉《积分学原理》卷一 第二部分第四章
+% （原书结构：Liber prior, Sectio secunda
+%  De integratione aequationum differentialium 之 Caput IV）
+% 底本：1824 年第三版（圣彼得堡）拉丁原文 vol1.pdf，
+% 正文 p.339 起，§540 起；全章至 p.364、§579，
+% 下一章（Caput V）自 p.365 起。
+% 本文件译全章 §540--§579（p.339--364，至章末）：
+% 定义（§540）及其推论 1--3（§541--§543）、
+% 附注 1--3（§544--§546）、问题 70（§547）及其
+% 推论 1--3（§548--§550）、附注 1--2（§551--§552）、
+% 例 1（§553）及其附注（§554）、例 2（§555）与附注（§556）、
+% 问题 71（§557）及其推论 1--5（§558--§562）、
+% 附注 1--2（§563--§564）、问题 72（§565）
+% 及其附注（§566）、例 1--3（§567、§568、§570）与
+% 附注（§569、§571）、定理（§572、§574）与附注（§573）、
+% 推论 1--4（§575--§578）及附注（§579）。
+% 底本扫描本 p.349 后直接跳至 p.352，缺 p.350--351 两页，
+% 即 §556 余文至 §561（p.352 页首为 §561 尾部）；该段已据
+% 1792 年第二版（Editio altera et correctior，圣彼得堡）
+% 同一拉丁原文补译（archive.org: bub_gb_8nRpO2b2OCkC，
+% 其 p.351--353，版面分页与第三版差一页，文字与公式经
+% 与底本 p.349、p.352 前后衔接核对）。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译；
+% 公式逐页对照底本页图核录，保留原书记号：
+% 微分记作 \partial x，平方写作 xx、yy，\surd\, 为根号，
+% l 为双曲对数（今自然对数），Const.、C 为任意常数；
+% integrale completum 译「完全积分」（今通解），
+% integrale particulare 译「特积分」（今特解）；
+% \partial Q/\partial x 为 Q 对 x 的微分商（今导数）；
+% \alpha 为 §554 中与半径 a 相区别的常数，
+% \omega 为无穷小量，\lambda 为指数。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论微分方程的特积分}
+% De integratione particulari aequationum differentialium
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  % §546 之例：\partial y=\partial x/\surd(a-x) 的完全积分
+  % y=C-2\surd(a-x) 是一族曲线（取 a=4 示意）；
+  % x=a 虽满足微分方程，却不在任一曲线上，
+  % 故不是特积分——本章判别准则（§547--§550）所要分辨者。
+  \draw[->,gray] (-0.3,0) -- (6.2,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.3) -- (0,4.8) node[above] {$y$};
+  \draw[lightblue,very thick,domain=0.2:3.98,samples=60,smooth]
+    plot (\x,{1.2-2*sqrt(4-\x)+2.6});
+  \draw[softgreen,thick,domain=0.2:3.98,samples=60,smooth]
+    plot (\x,{2.0-2*sqrt(4-\x)+2.6});
+  \draw[softpurple,thick,domain=0.2:3.98,samples=60,smooth]
+    plot (\x,{2.8-2*sqrt(4-\x)+2.6});
+  \draw[softred,very thick,dashed] (4,0) -- (4,4.6);
+  \node[deepblue] at (4.55,1.15) {$C_1$};
+  \node[softgreen] at (4.55,1.95) {$C_2$};
+  \node[softpurple] at (4.55,2.75) {$C_3$};
+  \node[softred,align=left] at (5.15,4.15)
+    {$x=a$：满足方程\\却不在完全积分中\\$\Rightarrow$ 不是特积分（§546）};
+  \node[align=center,font=\small] at (2.6,-1.15)
+    {$\partial y=\dfrac{\partial x}{\surd(a-x)}$ 的完全积分
+     $y=C-2\surd(a-x)$（图中取 $a=4$）；\\
+     判别准则（§550）：$x=a$ 处 $\dfrac{\partial Q}{\partial x}$
+     为无穷大者，不是特积分};
+\end{tikzpicture}
+\end{center}
+
+\section*{定义}
+\textbf{540.} 微分方程的\emph{特积分}，是满足该方程的
+变量之间的一个关系，其中不包含任何新的常数量。
+因此它与完全积分相对立：完全积分含有一个微分式中
+所没有的常数，而且特积分必须包含在完全积分之中。
+
+\section*{推论 1}
+\textbf{541.} 因此，若已知完全积分，便可从中给出
+无穷多个特积分，视乎把那个任意常数取为这样或那样
+的确定数值。
+
+\section*{推论 2}
+\textbf{542.} 因此，给定变量 $x$ 与 $y$ 之间的一个
+微分方程，$x$ 的一切函数，只要代入 $y$ 的位置便满足
+该方程，就给出特积分，除非它们恰好是完全积分。
+
+\section*{推论 3}
+\textbf{543.} 一切微分方程都可化为
+$\dfrac{\partial y}{\partial x}=V$ 这一形式，其中 $V$ 是
+$x$ 与 $y$ 的任意函数；若 $x$ 与 $y$ 之间有这样一个
+关系，由它得出的 $\dfrac{\partial y}{\partial x}$ 与 $V$
+的值相等，则这个关系应视为一个特积分。
+
+\section*{附注 1}
+\textbf{544.} 有时特积分几乎可以靠猜测轻易得到；
+例如设所给方程为
+\[
+aa\,\partial y+yy\,\partial x=aa\,\partial x+xy\,\partial x .
+\]
+立刻看出，置 $y=x$ 便满足它；这个关系不但不含任何
+新的常数，甚至不含微分方程本身所含的那个 $a$，
+无疑是一个特积分；由此却不能为完全积分推得什么。
+固然，知道特积分常常为求完全积分打开道路，正如
+在这个例子中所发生的：在此若设 $y=x+z$，便有
+\[
+a^{2}\partial x+a^{2}\partial z+x^{2}\partial x
++2xz\,\partial x+z^{2}\partial x
+=a^{2}\partial x+x^{2}\partial x+xz\,\partial x,
+\]
+即
+\[
+aa\,\partial z+xz\,\partial x+zz\,\partial x=0,
+\]
+此方程置 $z=\dfrac{aa}{v}$ 后化为
+\[
+\partial v-\frac{xv\,\partial x}{aa}=\partial x,
+\]
+它乘以 $e^{-\int\frac{x\,\partial x}{aa}}=e^{\frac{-xx}{2aa}}$
+便成为可积的，并给出
+\[
+e^{\frac{-xx}{2aa}}v=\int e^{\frac{-xx}{2aa}}\partial x,
+\qquad\text{即}\qquad
+v=e^{\frac{xx}{2aa}}\int e^{\frac{-xx}{2aa}}\partial x,
+\]
+这于是是极其超越的，却包含着那个最简单的特积分：
+即若把积分 $\int e^{\frac{-xx}{2aa}}\partial x$ 所引入的
+常数取为无穷大，便有 $v=\infty$ 与 $z=0$，从而 $y=x$。
+但有时特积分对求完全积分帮助甚微，例如设方程为
+\[
+a^{3}\partial y+y^{3}\partial x=a^{3}\partial x+x^{3}\partial x,
+\]
+$y=x$ 显然满足它，而置 $y=x+z$ 则得出
+\[
+a^{3}\partial z+3xxz\,\partial x+3xzz\,\partial x+z^{3}\partial x=0,
+\]
+它的解看来不比原方程容易。
+
+\section*{附注 2}
+\textbf{545.} 在这些例子中，特积分立刻映入眼帘；
+但也有一些情形，它较难看清；而且，尽管由此很少
+能打开通往完全积分的道路，知道特积分却常常极为
+重要，因为有时靠它便能办完整件事。我们已经注意到：
+在一切解法归结为微分方程的问题中，由积分引入的
+任意常数要由每个问题所附带的条件本身来确定，
+以致永远只需要特积分；所以若这个特积分本身能够
+不借完全积分的帮助而得知，即使微分方程的积分
+不在我们能力之内，也能给出问题的解。在这些情形中，
+没有积分而找到真解，应被视为已经做到；因为严格
+说来，微分方程只有当它的完全积分被给出时，
+才算被积分。因此，考察那些能够给出特积分的情形，
+将是有益的。
+
+\section*{附注 3}
+\textbf{546.} 但这里最要紧的是注意到：并非一切满足
+某个微分方程的值都可以视为它的特积分。例如设
+方程为 $\partial y=\dfrac{\partial x}{\surd(a-x)}$，
+即 $\dfrac{\partial x}{\partial y}=\surd(a-x)$，
+置 $x=a$ 时，$\surd(a-x)=0$ 与
+$\dfrac{\partial x}{\partial y}=0$ 同时成立，
+以致方程 $x=a$ 满足那个微分式，然而它绝不是它的
+特积分。因为完全积分是 $y=C-2\surd(a-x)$，
+即 $a-x=\dfrac14(C-y)^{2}$，由此无论给常数 $C$
+什么值，永远推不出 $a-x=0$。同样地，方程
+\[
+\partial y=\frac{x\,\partial x+y\,\partial y}
+{\surd(xx+yy-aa)}
+\]
+被有限方程 $xx+yy=aa$ 所满足，而后者却不能列入
+特积分，因为它绝不包含在完全积分
+$y=C+\surd(xx+yy-aa)$ 之中。因此，要成为特积分，
+仅满足微分方程还不够，还必须加上这一条件：
+它包含在完全积分之中；由此，特积分的探究是极其
+滑溜的，除非同时知道完全积分；但若知道了完全积分，
+再用特殊方法去探究特积分便是多余的。然而，正当
+完全积分无法求出时，才最值得求助于特积分的探究。
+所以为了能从中获益，应当给出判别准则，凭它可以
+判定满足某个微分方程的值究竟是不是特积分。
+诚然，一切积分都是满足微分方程的这类值，但反过来
+并非一切满足的值都是积分。这件事至今还很少被人
+注意，我将努力把这一论题阐明清楚。
+
+\section*{问题 70}
+\textbf{547.} 若在微分方程 $\partial y=\dfrac{\partial x}{Q}$
+中，函数 $Q$ 在置 $x=a$ 时消失，确定在哪些情形下
+方程 $x=a$ 是所给微分方程的特积分。
+
+\emph{解。} 因 $Q=\dfrac{\partial x}{\partial y}$，
+置 $x=a$ 时 $Q=0$ 与 $\dfrac{\partial x}{\partial y}=0$
+同时成立，所以这个值 $x=a$ 无疑满足所给微分方程
+$\partial y=\dfrac{\partial x}{Q}$，但由此并不推出它
+是积分。仅此一点还不够，还要求方程 $x=a$ 包含在
+完全积分之中，只要给由积分引入的常数以某个确定的
+值。因此设 $P$ 是式子 $\dfrac{\partial x}{Q}$ 的积分，
+使完全积分是 $y=C+P$；这个方程置 $x=a$ 时无法
+满足，除非置 $x=a$ 时 $P=\infty$，因为这时把常数
+$C$ 同样取为无穷大，置 $x=a$ 时量 $y$ 仍保持不定，
+所以若置 $x=a$ 时 $P=\infty$，这时方程 $x=a$ 才应
+视为特积分。于是这就是判别准则，凭它可以认出满足
+微分方程 $\partial y=\dfrac{\partial x}{Q}$ 的值 $x=a$
+是否同时是它的特积分：即只有当置 $x=a$ 时不但
+$Q=0$，而且积分 $P=\int\dfrac{\partial x}{Q}$ 趋于无穷大时，
+它才是积分。为了把这讲得更清楚，由于置 $x=a$ 时
+$Q=0$，设 $Q=(a-x)^{n}R$，其中 $n$ 表示任意正数，
+而方程
+\[
+\partial y=\frac{\partial x}{Q}
+=\frac{\partial x}{(a-x)^{n}R}
+\]
+可以化为这一形式
+\[
+\partial y=\frac{\alpha\,\partial x}{(a-x)^{n}}
++\frac{\beta\,\partial x}{(a-x)^{n-1}}
++\frac{\gamma\,\partial x}{(a-x)^{n-2}}
++\cdots+\frac{\delta\,\partial x}{R},
+\]
+它的无穷大程度取决于项 $\int\dfrac{\alpha\,\partial x}{(a-x)^{n}}$，
+若它在置 $x=a$ 时成为无穷大，则积分 $P$ 也将是
+无穷大，无论其余各项如何。而
+\[
+\int\frac{\alpha\,\partial x}{(a-x)^{n}}
+=\frac{\alpha}{(n-1)(a-x)^{\,n-1}},
+\]
+这个表达式在置 $x=a$ 时成为无穷大，只要 $n-1$ 是
+正数，或者 $n=1$ 亦可。因此，只要指数 $n$ 不小于
+一，置 $Q=(a-x)^{n}R$ 时方程 $x=a$ 就应视为特积分。
+
+\section*{推论 1}
+\textbf{548.} 因此，每当置 $Q=(a-x)^{n}R$ 而指数 $n$
+小于一时，方程 $\partial y=\dfrac{\partial x}{Q}$ 就没有
+特积分 $x=a$，尽管以这种方式它满足微分方程。
+
+\section*{推论 2}
+\textbf{549.} 若指数 $n$ 小于一，则式子
+$\dfrac{\partial Q}{\partial x}$ 在置 $x=a$ 时成为无穷大；
+由此我们得到一个新的判别准则：即给定方程
+$\partial y=\dfrac{\partial x}{Q}$，若置 $x=a$ 时固然
+$Q=0$，但 $\dfrac{\partial Q}{\partial x}=\infty$，
+则值 $x=a$ 不是该方程的特积分。
+
+\section*{推论 3}
+\textbf{550.} 因此，排除这些情形后，方程
+$\partial y=\dfrac{\partial x}{Q}$（其中置 $x=a$ 时
+$Q=0$）的特积分永远是 $x=a$，除非在同一情形下
+$\dfrac{\partial Q}{\partial x}=\infty$；也就是说，
+每当式子 $\dfrac{\partial Q}{\partial x}$ 的值或为有限、
+或消失时，都是如此。
+
+\section*{附注 1}
+\textbf{551.} 这个结论看起来似乎建立在假设命题的
+换位之上，可能显得可疑、与逻辑规则相悖，但整个
+推理与规则完全一致，因为它是由否定后件推出否定
+前件。每当置 $Q=(a-x)^{n}R$ 而指数 $n$ 小于一时，
+置 $x=a$ 总有 $\dfrac{\partial Q}{\partial x}=\infty$。
+因此，若置 $x=a$ 时 $\dfrac{\partial Q}{\partial x}$
+不成为 $\infty$，从而它的值或为有限或消失，则指数
+$n$ 肯定不小于一，于是它或大于一、或与一相等；
+而在这两种情形下，积分 $P=\int\dfrac{\partial x}{Q}$
+在置 $x=a$ 时都成为无穷大，所以方程 $x=a$ 是
+特积分。因此，若在微分方程 $\partial y=\dfrac{\partial x}{Q}$
+中置 $x=a$ 时 $Q=0$，便考察 $\dfrac{\partial Q}{\partial x}$
+在 $x=a$ 情形下的值，它若或为有限或消失，方程
+$x=a$ 就是特积分；但若它是无穷大，则 $x=a$ 在积分
+中没有位置，尽管它满足微分方程。同样的规则也
+适用于微分方程为 $\partial y=\dfrac{P\,\partial x}{Q}$
+即 $\dfrac{\partial y}{\partial x}=\dfrac{P}{Q}$、而置 $x=a$ 时
+$Q=0$ 的情形，无论 $P$ 是 $x$ 与 $y$ 的什么函数；
+甚至 $Q$ 也不必只是变量 $x$ 的函数，它还可以以
+任意方式同时牵涉另一个变量 $y$。
+
+\section*{附注 2}
+\textbf{552.} 证明取自于此：量 $Q$ 在置 $x=a$ 时消失，
+便含有 $a-x$ 的某个幂作为因子，这在代数函数中是
+显然的。但在超越函数中，同样的规则也成立，因为
+它们等价于这类幂。例如设
+$\partial y=\dfrac{\partial x}{lx-la}$，
+其中 $Q=lx-la$，置 $x=a$ 时 $Q=0$，
+求 $\dfrac{\partial Q}{\partial x}=\dfrac1x$，
+这个式子在置 $x=a$ 时不成为无穷大，所以特积分将是
+$x=a$。这对 $\partial y=\dfrac{P\,\partial x}{lx-la}$
+也成立，只要置 $x=a$ 时 $P$ 不成为 $0$。因为设
+$P=\dfrac1x$，积分便得 $y=C+l(lx-la)$ 与
+$l\dfrac{x}{a}=e^{\,y-C}$。现在把常数取为 $C=\infty$，
+便有 $l\dfrac{x}{a}=0$，从而 $x=a$，所以它确是
+特积分。同样地，若
+$\partial y=P\,\partial x:\bigl(e^{\frac{x}{a}}-e\bigr)$，
+其中 $Q=e^{\frac{x}{a}}-e$，从而置 $x=a$ 时 $Q=0$；
+因为 $\dfrac{\partial Q}{\partial x}=\dfrac1a e^{\frac{x}{a}}$，
+由此置 $x=a$ 时 $\dfrac{\partial Q}{\partial x}=\dfrac{e}{a}$，
+所以 $x=a$ 也是特积分。取 $P=e^{\frac{x}{a}}$，
+使积分得以成功；因为 $y=C+al\bigl(e^{\frac{x}{a}}-e\bigr)$，
+由此 $e^{\frac{x}{a}}=e+e^{\frac{y-C}{a}}$，
+置 $C=\infty$，便有 $e^{\frac{x}{a}}=e$，从而 $x=a$，
+所以它显然是特积分。
+
+\section*{例 1}
+\textbf{553.} 给定微分方程
+$\partial y=\dfrac{P\,\partial x}{\surd S}$，其中 $S$ 在置
+$x=a$ 时消失，确定在哪些情形下方程 $x=a$ 是它的
+特积分。
+
+因为这里 $\surd S=Q$，便有
+$\partial Q=\dfrac{\partial S}{2\surd S}$；所以要使
+$x=a$ 成为特积分，必须置 $x=a$ 时
+$\dfrac{\partial Q}{\partial x}
+=\dfrac{\partial S}{2\,\partial x\surd S}$ 是有限的量。
+由此，在同一情形下量 $\dfrac{\partial S^{2}}{S\,\partial x^{2}}$
+必须成为有限的，于是由于 $S$ 消失，
+$\dfrac{\partial S^{2}}{\partial x^{2}}$、从而
+$\dfrac{\partial S}{\partial x}$ 也必须消失。而置 $x=a$ 时，
+那个分式的值是
+$\dfrac{2\,\partial S\,\partial\partial S}{\partial S\,\partial x^{2}}
+=\dfrac{2\,\partial\partial S}{\partial x^{2}}$，
+所以必须使它有限，或者 $=0$。因此，要使方程
+$x=a$ 成为所给方程的特积分，需要这些条件：
+第一，置 $x=a$ 时 $S=0$；第二，
+$\dfrac{\partial S}{\partial x}=0$；第三，式子
+$\dfrac{\partial\partial S}{\partial x^{2}}$ 的值或为有限、
+或 $=0$，只要它不成为无穷大。若 $S$ 是有理函数，
+这些条件归结为：$S$ 含有因子 $(a-x)^{2}$ 或更高的幂。
+
+\section*{附注}
+\textbf{554.} 这个解法在认识被吸引向力心的物体的
+运动是否为圆周运动时有用。因为若设物体到中心的
+距离 $=x$，与这个距离相应的向心力 $=X$，则对时间
+$t$ 找到这样一个方程
+\[
+\partial t=\frac{x\,\partial x}
+{\surd\bigl(Exx-c^{4}-2\alpha xx\int X\,\partial x\bigr)},
+\]
+其中 $E$ 是由先前积分引入的常数，要求它的值，
+使由此方程被值 $x=a$ 所满足，在此情形下物体将
+沿圆周旋转。这里于是
+$S=Exx-c^{4}-2\alpha xx\int X\,\partial x$，
+或者可以取 $S=E-\dfrac{c^{4}}{xx}-2\alpha\int X\,\partial x$。
+所以不但这个量，而且它的微分
+$\dfrac{\partial S}{\partial x}=\dfrac{2c^{4}}{x^{3}}-2\alpha X$
+也必须在置 $x=a$ 时消失，而微分之微分
+$\dfrac{\partial\partial S}{\partial x^{2}}
+=-\dfrac{6c^{4}}{x^{4}}-\dfrac{2\alpha\,\partial X}{\partial x}$
+不得趋于无穷大。由此，常数 $\alpha$ 将是 $x$ 的这样
+一个值，它由方程 $\alpha x^{3}X=c^{4}$ 得出，这个值
+就是圆的半径，物体能够沿它旋转，只要常数 $E$
+（速度取决于它）是这样构成的：置 $x=a$ 时
+$E=\dfrac{c^{4}}{aa}+2\alpha\int X\,\partial x$；
+除非在同一情形下表达式
+$\dfrac{6c^{4}}{x^{4}}+\dfrac{2\alpha\,\partial X}{\partial x}$、
+或至少 $\dfrac{\partial X}{\partial x}$ 本身，成为无穷大。
+因为若发生这种事，圆周运动就会被取消；为了表明
+这一点，设 $X=b+\surd(a-x)$，则
+$\dfrac{\partial X}{\partial x}=-\dfrac{1}{2\surd(a-x)}$
+在置 $x=a$ 时成为无穷大，而方程 $\alpha x^{3}X=c^{4}$
+将给出 $\alpha a^{3}b=c^{4}$。这时由于
+$\int X\,\partial x=bx-\dfrac23(a-x)^{\frac32}$，
+便有 $E=\alpha ab+2\alpha ab=3\alpha ab$，
+而我们的方程是
+\[
+\partial t=\frac{x\,\partial x}
+{\surd\Bigl[3\alpha abxx-\alpha a^{3}b-2\alpha bx^{3}
++\dfrac43\alpha xx(a-x)^{\frac32}\Bigr]},
+\]
+值 $x=a$ 肯定不作为积分与它相合。因为
+\[
+S=\alpha(a-x)\Bigl[-aab-abx+2bxx
++\frac43xx\surd(a-x)\Bigr],
+\]
+它的因子不是 $(a-x)^{2}$，而只是 $(a-x)^{\frac32}$，
+所以特积分 $x=a$ 不能成立。
+
+\section*{例 2}
+\textbf{555.} 给定微分方程
+$\partial y=\dfrac{P\,\partial x}{\sqrt[n]{S^{m}}}$，
+其中 $S$ 在置 $x=a$ 时消失，求在哪些情形下特积分
+是 $x=a$。
+
+因为置 $x=a$ 时 $S=0$，可以设想 $S=(a-x)^{\lambda}R$，
+分母将是 $\sqrt[n]{S^{m}}=(a-x)^{\frac{\lambda m}{n}}R^{\frac{m}{n}}$，
+由此看出，若 $\dfrac{\lambda m}{n}$ 是大于一的正数、
+或至少与一相等，即或 $\lambda=\dfrac{n}{m}$、
+或 $\lambda>\dfrac{n}{m}$，方程 $x=a$ 将是所给方程的
+特积分；若 $S$ 是代数函数，这个判定极易作出。
+但若 $S$ 是超越的，以致指数 $\lambda$ 不能用数表示，
+便可使用另一条规则：即因 $\sqrt[n]{S^{m}}=Q$，便有
+$\dfrac{\partial Q}{\partial x}
+=\dfrac{mS^{\frac{m-n}{n}}\,\partial S}{n\,\partial x}$，
+它的值在置 $x=a$ 时必须或为有限或为零，只要积分
+是 $x=a$。因此，在此情形下也必须使量
+$\dfrac{S^{m-n}\,\partial S^{n}}{\partial x^{n}}$ 有限。
+于是求这个式子在 $x=a$ 情形下的值，它若成为
+无穷大，方程 $x=a$ 就不是积分；但若它或为有限
+或为零，它就肯定是所给方程的特积分。这里要分
+两种情形，视乎 $m>n$ 还是 $m<n$。
+
+I. 若 $m>n$，因为置 $x=a$ 时 $S^{m-n}=0$，除非在
+同一情形下 $\dfrac{\partial S}{\partial x}=\infty$，
+$x=a$ 肯定是积分。但若
+$\dfrac{\partial S}{\partial x}=\infty$，两种情况都可能
+发生：或是积分，或不是。为了认清这一点，设
+$\dfrac{\partial x}{\partial S}=T$，使我们的式子化为
+$\dfrac{S^{m-n}}{T^{n}}$，它的分子和分母在置 $x=a$
+时都消失，由此它的值化为
+\[
+\frac{(m-n)S^{m-n-1}\,\partial S}{nT^{\,n-1}\,\partial T}
+=\frac{-(m-n)S^{m-n-1}\,\partial S^{\,n+2}}
+{n\,\partial x^{n}\,\partial\partial S},
+\]
+它若或为有限或为零，积分就是 $x=a$。同样地，
+可以进一步推进，区分 $m>n+1$ 与 $m<n+1$ 两种情形。
+
+II. 若 $m<n$，我们的式子是
+$\dfrac{\partial S^{n}}{S^{\,n-m}\,\partial x^{n}}$，
+它的值要成为有限，必须 $\dfrac{\partial S}{\partial x}=0$，
+而且因为分子和分母在置 $x=a$ 时都消失，我们式子
+的值将是
+\[
+\frac{n\,\partial S^{\,n-1}\,\partial\partial S}
+{(n-m)S^{\,n-m-1}\,\partial S\,\partial x^{n}}
+=\frac{n\,\partial S^{\,n-2}\,\partial\partial S}
+{(n-m)S^{\,n-m-1}\,\partial x^{n}},
+\]
+必须使它有限。
+
+判定最容易这样完成：一开始就置 $x=a+\omega$，
+因为置 $x=a$ 时 $S=0$，通过这个代入，量 $S$ 总能
+分解为这种形式
+\[
+P\omega^{\alpha}+Q\omega^{\beta}+R\omega^{\gamma}+\text{etc.},
+\]
+只考察其中一项 $P\omega^{\alpha}$，它含有 $\omega$ 的
+最低幂；若或 $\alpha=\dfrac{n}{m}$、或
+$\alpha>\dfrac{n}{m}$，方程 $x=a$ 肯定是特积分。
+
+\section*{附注}
+\textbf{556.} 这最后的方法是最稳妥的，而且在超越
+式子中也总能以最好的成效加以运用。即给定方程
+$\partial y=\dfrac{P\,\partial x}{Q}$，其中置 $x=a$ 时
+$Q=0$，而分子 $P$ 却不消失：设 $x=a+\omega$，
+并把量 $\omega$ 看作无穷小，使它的一切幂在最低幂
+面前都消失，于是量 $Q$ 将取 $R\omega^{\lambda}$ 这种
+形式，由此将看出：只要指数 $\lambda$ 不小于一，
+方程 $x=a$ 肯定是所给方程的特积分。例如设我们有
+$\partial y=\dfrac{\partial x}
+{\surd\bigl(1+\cos.\dfrac{\pi x}{a}\bigr)}$，
+其分母在取 $x=a$ 时消失，因为 $\cos.\pi=-1$；
+置 $x=a-\omega$，则有
+\[
+\cos.\frac{\pi x}{a}
+=\cos.\Bigl(\pi-\frac{\pi\omega}{a}\Bigr)
+=-1+\frac{\pi\pi\omega\omega}{2aa},
+\]
+因为 $\omega$ 是无穷小量；由此我们方程的分母将成为
+$=\dfrac{\pi\omega}{a\surd2}$，
+由此我们断定：特积分无疑是 $x=a$。
+而它不会是这一方程的积分：
+\[
+\partial y=\frac{\partial x}
+{\sqrt[3]{\bigl(1+\cos.\dfrac{\pi x}{a}\bigr)}}.
+\]
+
+\section*{问题 71}
+\textbf{557.} 给定一个微分方程，其中变量彼此分离，
+求它的特积分。
+
+\emph{解。} 设所给方程为
+$\dfrac{\partial x}{X}=\dfrac{\partial y}{Y}$，
+其中 $X$ 只是 $x$ 的函数，$Y$ 只是 $y$ 的函数。
+先置 $X=0$，由此求 $x$ 的值，其中每一个都是
+$x=a$，以致置 $x=a$ 时有 $X=0$；
+然后考察式子 $\dfrac{\partial X}{\partial x}$
+在置 $x=a$ 时的值，它若不成为无穷大，
+所给方程的特积分肯定是 $x=a$。
+或者置 $x=a+\omega$，把 $\omega$ 看作无穷小量，
+若得出 $X=P\omega^{\lambda}$，指数 $\lambda$
+只要不小于一，便表明积分是 $x=a$；
+但若它小于一，方程 $x=a$ 就不应视为积分。
+
+以同样方式考察另一边的分母 $Y$：
+它若在置 $y=b$ 时消失，且在此情形下式子
+$\dfrac{\partial Y}{\partial y}$ 不成为无穷大，
+方程 $y=b$ 将是特积分；因此，若置
+$y=b\pm\omega$ 时得出 $Y=Q\omega^{\lambda}$，
+其中指数 $\lambda$ 不小于一，这也同样发生。
+
+\section*{推论 1}
+\textbf{558.} 因此，除非分离方程的成员是分式、
+其分母在某些情形下消失，否则这类特积分不存在；
+除非在这样一个方程 $P\,\partial x=Q\,\partial y$ 中，
+因子 $P$ 与 $Q$ 在某些情形下成为无穷大，
+而这一情形容易归约到前面的情形。
+
+\section*{推论 2}
+\textbf{559.} 例如，若有
+$\partial x\,\text{tang.}\dfrac{\pi x}{2a}
+=\dfrac{\partial y}{b-y}$，
+首先特积分固然是 $y=b$，
+其次，因为置 $x=a$ 时有
+$\text{tang.}\dfrac{\pi x}{2a}=\infty$，
+把前一个成员表示为
+$\dfrac{\partial x}{\text{cot.}\dfrac{\pi x}{2a}}$，
+其分母在置 $x=a-\omega$ 时成为
+\[
+\text{cot.}\Bigl(\frac{\pi}{2}-\frac{\pi\omega}{2a}\Bigr)
+=\text{tang.}\frac{\pi\omega}{2a}
+=\frac{\pi\omega}{2a},
+\]
+这里因为 $\omega$ 的指数不小于一，
+方程 $x=a$ 也将是特积分。
+
+\section*{推论 3}
+\textbf{560.} 因此，由此有时对于同一个方程，
+可以给出两个或更多的特积分。例如对于这一方程
+$\dfrac{m\,\partial x}{a-x}=\dfrac{n\,\partial y}{b-y}$，
+特积分是 $a-x=0$ 与 $b-y=0$，
+它们也从完全积分 $(a-x)^m=C(b-y)^n$ 得出，
+前者取 $C=0$，后者取 $C=\infty$。
+
+\section*{推论 4}
+\textbf{561.} 以同样方式，这一
+方程 $\dfrac{ma\,\partial x}{aa-xx}
+=\dfrac{nb\,\partial y}{bb-yy}$
+有四个特积分：$a+x=0$、$a-x=0$、
+$b+y=0$、$b-y=0$。而完全积分是
+\[
+\begin{aligned}
+\frac{m}{2}\,l\frac{a+x}{a-x}
+&=\frac12C+\frac{n}{2}\,l\frac{b+y}{b-y},
+\quad\text{即}\\
+\Bigl(\frac{a+x}{a-x}\Bigr)^m
+&=C\Bigl(\frac{b+y}{b-y}\Bigr)^n,
+\quad\text{或}\\
+(a+x)^m(b-y)^n&=C(a-x)^m(b+y)^n,
+\end{aligned}
+\]
+由此它们自行流出。
+
+\section*{推论 5}
+\textbf{562.} 由此可见，若
+$\partial y=\dfrac{P\,\partial x}
+{(a+x)^{\alpha}(b+x)^{\beta}(c+x)^{\gamma}}$，
+则特积分将是 $a+x=0$、$b+x=0$、$c+x=0$，只要指数
+$\alpha$、$\beta$、$\gamma$ 等不小于一。因此，若 $Q$ 是
+$x$ 的有理函数，给定方程 $\partial y=\dfrac{P\,\partial x}{Q}$，
+$Q$ 的一切因子，令其等于零，都给出特积分。
+
+\section*{附注 1}
+\textbf{563.} 这对虚因子也成立，尽管由此我们得不到
+多少好处。因为若所给方程是
+$\partial y=\dfrac{a\,\partial x}{aa+xx}$，由分母 $aa+xx$
+产生特积分 $x=a\surd-1$ 与 $x=-a\surd-1$，它们似乎
+较少能从完全积分 $y=C+\mathrm{Ang.\ tang.}\,\dfrac{x}{a}$
+推出。然而置 $x=a\surd-1$ 时须注意，
+$\mathrm{Ang.\ tang.}\,\surd-1=\infty\surd-1$，由此若给
+常数 $C$ 以同样形式而符号相反的值，另一个量 $y$
+仍保持不定，即使置 $x=a\surd-1$ 也是如此，所以这一
+置法应视为特积分。因为一般地
+\[
+\mathrm{Ang.\ tang.}\ u\surd-1
+=\int\frac{\partial u\surd-1}{1-uu}
+=\frac{\surd-1}{2}\,l\frac{1+u}{1-u},
+\]
+由此置 $u=+1$ 或 $u=-1$，得出 $\infty\surd-1$，这个
+无穷大正是所指定的积分得以成立的原因。因此一般
+可以断言：若 $\partial y=\dfrac{P\,\partial x}{Q}$，而分母
+$Q$ 有因子 $(a+x)^{\lambda}$，其指数 $\lambda$ 不小于一，
+则方程 $a+x=0$ 永远是特积分。但若 $\lambda$ 小于一，
+即使是正数，$a+x=0$ 也不是特积分，尽管置 $x=-a$
+满足微分方程。
+
+\section*{附注 2}
+\textbf{564.} 这是一个显著的悖论，据我所知至今还
+无人注意到：某个值能够满足微分方程，却不是它的
+积分；甚至很难看出，这如何能与通常的积分观念
+相调和。因为每当给定一个微分方程，能够给出变量
+之间的这样一种关系，它代入其中便满足方程、即
+产生恒等方程时，几乎没有人会想到去怀疑这个关系
+是否至少应视为特积分，然而由此很容易陷入错误。
+例如，即使有限方程 $xx+yy=aa$ 满足方程
+$\partial y\surd(aa-xx-yy)=x\,\partial x+y\,\partial y$，
+我们若想把它视为特积分，也会犯极大的错误，因为
+它绝不包含在完全积分 $y=C-\surd(aa-xx-yy)$ 之中。
+因此，尽管一切积分都必须满足微分方程，却不能
+反过来断定：一切满足方程的有限方程都是它的积分；
+还另外要求它具备某种确定的性质，如我们在这里
+所阐明的，正是这种性质才使它包含在完全积分之中。
+但这绝不与我们在这里确立的积分的真正概念相抵触，
+这类疑问也永远不会落到按确定规则求得的积分上；
+它只涉及这样一些积分：我们几乎是靠猜测得到它们的。
+然而这常常发生：当积分不能成功时，人们往往极
+倚重猜测，那时就最应当提防，不要轻率地把某个
+满足方程的关系当作特积分提出。既然我们在分离
+方程中已经做到了这一点，我们就应当仔细探究：
+在一切微分方程中，应当如何避免这类错误。
+
+\section*{问题 72}
+\textbf{565.} 若两个变量之间的某个关系满足一个
+微分方程，确定它是不是特积分。
+
+\emph{解。} 设 $P\,\partial x=Q\,\partial y$ 为所给微分
+方程，其中 $P$ 与 $Q$ 是 $x$ 与 $y$ 的任意函数，
+$x$ 与 $y$ 之间的某个关系满足它，由这个关系得
+$y=X$，即 $x$ 的某个函数，以致若处处以 $X$ 代替
+$y$，确实得出 $P\,\partial x=Q\,\partial y$，即
+$\dfrac{\partial y}{\partial x}=\dfrac{P}{Q}$。因此要问：
+这个值 $y=X$ 能否视为所给方程的积分？为判定
+这一点，置 $y=X+\omega$，便有
+$\dfrac{\partial X}{\partial x}+\dfrac{\partial\omega}{\partial x}
+=\dfrac{P}{Q}$，这里须注意，若 $\omega=0$，便有
+$\dfrac{\partial X}{\partial x}=\dfrac{P}{Q}$。因此，由于
+$\omega$，式子 $\dfrac{P}{Q}$ 经这一代入将化为
+$\dfrac{\partial X}{\partial x}$ 加上一个如此受 $\omega$
+影响的量，以致置 $\omega=0$ 时它消失。在这件事上，
+只需把 $\omega$ 看作无穷小微粒，因而可以略去它的
+较高次幂，只留最低次幂。因此设由此得出
+$\dfrac{P}{Q}=\dfrac{\partial X}{\partial x}+S\omega^{\lambda}$，
+便有 $\dfrac{\partial\omega}{\partial x}=S\omega^{\lambda}$，
+即 $\dfrac{\partial\omega}{\omega^{\lambda}}=S\,\partial x$。
+由前述已经清楚：只有当指数 $\lambda$ 等于一或大于一
+时，$y=X$、即 $\omega=0$，才会是特积分；因为这里的
+道理与上面相同，要求积分
+$\int S\,\partial x=\int\dfrac{\partial\omega}{\omega^{\lambda}}$
+在所设情形 $\omega=0$ 时成为无穷大，而这只有当
+$\lambda$ 等于一、或 $\lambda>1$ 时才发生。因此，若
+值 $y=X$ 满足方程 $P\,\partial x=Q\,\partial y$、即
+$\dfrac{\partial y}{\partial x}=\dfrac{P}{Q}$，便置
+$y=X+\omega$，把微粒 $\omega$ 看作无穷小，并由此
+探究形式 $\dfrac{Q}{P}=\dfrac{\partial X}{\partial x}
++S\omega^{\lambda}$【译者注：原文此处作 $\dfrac{Q}{P}$，
+依上文应为 $\dfrac{P}{Q}$】，由它便可断定：除非
+$\lambda<1$，那个值 $y=X$ 是所给方程的特积分。
+
+\section*{附注}
+\textbf{566.} 既然 $\omega$ 被当作无穷小量处理，
+置 $y=X+\omega$ 时 $\dfrac{P}{Q}$ 的值似乎最便于
+用微分求得。因为 $\dfrac{P}{Q}$ 是 $x$ 与 $y$ 的
+函数，设
+\[
+\partial.\frac{P}{Q}=M\,\partial x+N\,\partial y,
+\]
+又因为置 $y=X$ 时，由假设分式 $\dfrac{P}{Q}$ 化为
+$\dfrac{\partial X}{\partial x}$，若以 $X+\omega$ 代替 $y$，
+它将化为 $\dfrac{\partial X}{\partial x}+N\omega$，由此
+由于 $\omega$ 的指数是一，便会推出方程 $y=X$ 永远
+是特积分，然而情形可以并非如此。由此可见，不能
+用微分代替代入；为了更清楚地表明这一点，设
+$\dfrac{P}{Q}=\surd(y-X)+\dfrac{\partial X}{\partial x}$，
+由此置 $y=X+\omega$，显然得出
+$\dfrac{P}{Q}=\dfrac{\partial X}{\partial x}+\surd\omega$。
+但若用微分，置
+\[
+\partial.\frac{P}{Q}=M\,\partial x+N\,\partial y,
+\]
+便有 $N=\dfrac{1}{2\surd(y-X)}$，由此
+$\dfrac{P}{Q}=\dfrac{\partial X}{\partial x}+N\omega$，
+这个式子与前一个不同。就是说，前一个把方程
+$y=X$ 排除在积分之列，后一个却似乎容许它。然而
+这里也须注意：量 $N$ 本身以负的方式包含 $\omega$
+的幂，由此 $\omega$ 的幂被压低。因此，为了不必
+考虑这一层，永远最好使用真正的代入，而把微分
+放在一边。注意到这一点，便不难判定一切满足某个
+微分方程的值究竟是不是真积分。
+
+\section*{例 1}
+\textbf{567.} 既然 $y=x$ 显然满足这个方程
+\[
+\partial x\,(1-y^{m})^{n}=\partial y\,(1-x^{m})^{n},
+\]
+确定它是不是它的特积分。
+
+置 $y=x+\omega$，并把 $\omega$ 看作最小的量，便有
+$y^{m}=x^{m}+mx^{m-1}\omega$，以及
+\[
+\begin{aligned}
+(1-y^{m})^{n}&=(1-x^{m}-mx^{m-1}\omega)^{n}\\
+&=(1-x^{m})^{n}-mnx^{m-1}\omega(1-x^{m})^{n-1},
+\end{aligned}
+\]
+由此方程 $\dfrac{\partial y}{\partial x}
+=\dfrac{(1-y^{m})^{n}}{(1-x^{m})^{n}}$ 化为
+\[
+1+\frac{\partial\omega}{\partial x}
+=1-\frac{mnx^{m-1}\omega}{1-x^{m}},
+\]
+即 $\dfrac{\partial\omega}{\omega}
+=-\dfrac{mnx^{m-1}\,\partial x}{1-x^{m}}$；这里由于
+$\omega$ 具有整的维数，方程 $y=x$ 肯定是所给微分
+方程的特积分。
+
+\section*{例 2}
+\textbf{568.} 既然值 $y=x$ 满足这个方程
+\[
+a\,\partial y-a\,\partial x=\partial x\surd(yy-xx),
+\]
+探究它是不是它的特积分。
+
+置 $y=x+\omega$，并取 $\omega$ 为无穷小量，既然
+$\surd(yy-xx)=\surd(2x\omega)$，便有
+$a\,\partial\omega=\partial x\surd(2x\omega)$，即
+$\dfrac{a\,\partial\omega}{\surd\omega}
+=\partial x\surd(2x)$。因此，由于这里 $\partial\omega$
+被 $\omega$ 的一个指数小于一的幂所除，便推出值
+$y=x$ 不是所给方程的特积分，尽管它满足方程。
+就是说，若能够给出它的完全积分，就会看出：
+无论由积分引入的任意常数如何确定，方程 $y=x$
+都不会包含在其中。
+
+\section*{附注}
+\textbf{569.} 由此可以理解一个新的道理：为什么
+积分的判定取决于 $\omega$ 的指数。因为在所举的
+例子中，作 $y=x+\omega$ 后得出
+$\dfrac{a\,\partial\omega}{\surd\omega}
+=\partial x\surd(2x)$，积分便有
+$2a\surd\omega=C+\dfrac23x\surd(2x)$。然而由假设，
+$\omega$ 是无穷小量，而由此无论常数 $C$ 如何确定，
+量 $\omega$ 都取得有限的值，甚至可以变得任意大，
+这与假设相抵触，所以必然推出方程 $y=x$ 不能是
+积分；而且每当 $\partial\omega$ 被 $\omega$ 的一个
+指数小于一的幂所除时，这都必然发生。反过来，
+显然若作了所说的代入后得出
+$\dfrac{\partial\omega}{\omega}=R\,\partial x$，以致置
+$\int R\,\partial x=lS$ 便有 $l\omega=lC+lS$，即
+$\omega=CS$，取常数 $C$ 为消失的量，量 $\omega$
+本身无疑也消失；若得出
+$\dfrac{\partial\omega}{\omega^{\lambda}}=R\,\partial x$，
+其中 $\lambda>1$，同样的事也发生。因为这时
+$\dfrac{1}{(\lambda-1)\omega^{\lambda-1}}=C-S$，即
+$(\lambda-1)\omega^{\lambda-1}=\dfrac{1}{C-S}$，由此
+取 $C=\infty$，量 $\omega$ 确实成为消失的量，正如
+假设所要求。
+
+此外，这个例子的方程，置 $x=pp-qq$ 与 $y=pp+qq$，
+便摆脱了无理性，成为
+$4aq\,\partial q=4pq(p\,\partial p-q\,\partial q)$，即
+$a\,\partial q=pp\,\partial p-pq\,\partial q$，它看来
+无论如何都无法处理；因此也不能给出它的完全积分。
+既然 $x=y$、即 $q=0$，不再满足这个方程，由此也
+应当断定，值 $y=x$ 不是特积分。
+
+\section*{例 3}
+\textbf{570.} 既然值 $y=x$ 满足这个方程
+\[
+aa\,\partial y-aa\,\partial x=\partial x\,(yy-xx),
+\]
+探究它是不是它的特积分。
+
+置 $y=x+\omega$，把 $\omega$ 看作无穷小量，又由于
+$yy-xx=2x\omega$，我们的方程将取这一形式
+$aa\,\partial\omega=2x\omega\,\partial x$，即
+$\dfrac{aa\,\partial\omega}{\omega}=2x\,\partial x$。
+因此，由于这里 $\partial\omega$ 被 $\omega$ 的一次幂
+所除，方程 $y=x$ 无疑将是所给方程的特积分，
+因而也包含在完全积分之中。因为这个完全积分
+可以这样求得：置 $y=x-\dfrac{aa}{u}$，由此得出
+\[
+\frac{a^{4}\,\partial u}{uu}
+=\partial x\left(\frac{a^{4}}{uu}-\frac{2aax}{u}\right),
+\qquad\text{即}\qquad
+\partial u+\frac{2ux\,\partial u}{aa}=\partial x
+\]
+【译者注：原文第二式分子作 $2ux\,\partial u$】。
+乘以 $e^{\frac{xx}{aa}}$，积分便得出
+\[
+e^{\frac{xx}{aa}}u=C+\int e^{\frac{xx}{aa}}\partial x,
+\]
+由此
+\[
+y=x-aa\,e^{\frac{xx}{aa}}:
+\left(C+\int e^{\frac{xx}{aa}}\partial x\right).
+\]
+因此，若把常数 $C$ 取为无穷大，便有 $y=x$。
+
+\section*{附注}
+\textbf{571.} 若在这个方程中如上置 $x=pp-qq$ 与
+$y=pp+qq$，便产生 $aa\,\partial q=ppq(p\,\partial p
+-q\,\partial q)$，$q=0$ 满足它，由此产生情形 $y=x$。
+但作了这一变换后，很难看出应当如何求它的积分。
+固然，若我们考察上面的化约，就会理解：这个方程
+乘以 $e^{(pp-qq):aa}:q^{3}$ 便成为可积的，但这本身
+并不容易看出，所以最好使用这一代入：
+$pp-qq=rr$，由此 $pp=qq+rr$ 与
+$p\,\partial p-q\,\partial q=r\,\partial r$，由此方程
+化为 $aa\,\partial q=qr\,\partial r\,(qq+rr)$，即
+$\dfrac{aa\,\partial q}{q^{3}}=r\,\partial r
++\dfrac{r^{3}\,\partial r}{qq}$，它置 $\dfrac1{qq}=s$
+便容易积分。因此，每当能够求得变量之间的这样
+一种满足微分方程的关系时，便可以按这种方式
+判定：这个关系应不应该视为特积分。然而，关于
+这类特积分的求法，几乎不能给出规则；因为已有的
+规则，同样也通向完全积分的求得。就是说，我们
+上面关于分离方程所注意到的，正因为它们是分离的，
+通往完全积分的道路同时也被打开了。同样地，若
+另一种借因子的办法成功，通常便可以从使方程
+成为可积的那些因子本身推出特积分；正如我们
+将在下面的命题中阐明。
+
+\section*{定理}
+\textbf{572.} 若微分方程 $P\,\partial x+Q\,\partial y=0$
+乘以函数 $M$ 后成为可积的，则特积分将是 $M=0$，
+除非在同一情形下 $P$ 或 $Q$ 趋于无穷大。
+
+\emph{证明。} 设 $u$ 是 $M$ 的一个因子，要证明方程
+$u=0$ 是所给方程的特积分。既然 $u$ 等于 $x$ 与 $y$
+的某个确定的函数，便由此确定另一个变量 $y$，
+使之得出两个变量 $x$ 与 $u$ 之间的方程，设它为
+$R\,\partial x+S\,\partial u=0$，由此置乘子 $M=Nu$，
+这一形式将是可积的：
+\[
+NRu\,\partial x+NSu\,\partial u=0.
+\]
+若 $R$ 与 $S$ 都不被 $u$ 所除，在这种情形下置
+$u=0$ 时 $P$ 与 $Q$ 都不趋于无穷大，则积分无疑
+能被 $u$ 整除。因为无论把它看作 $u$ 为常数时从
+项 $NRu\,\partial x$ 求得，还是看作 $x$ 为常数时从
+项 $NSu\,\partial u$ 求得，只要在积分中略去常数，
+得出的积分都包含因子 $u$。由此我们断定，完全
+积分将具有这种形式 $V=uC$。因此，若把这个常数
+$C$ 取为等于零，特积分将是 $u=0$，当然要除去
+这样一些情形：函数 $R$ 与 $S$ 本身已经被 $u$ 所除，
+因而我们的推理失去效力。因此，除去这些情形后，
+每当方程 $P\,\partial x+Q\,\partial y=0$ 乘以函数 $M$
+便本身成为可积的，而这个函数 $M$ 有因子 $u$ 时，
+特积分将是 $u=0$，这同样适用于函数 $M$ 的每一个
+因子。
+
+\section*{附注}
+\textbf{573.} 所加的限制是绝对必要的，因为若忽略
+它，整个推理便站不住。为了更容易理解这一点，
+让我们考察这个方程
+\[
+\frac{a\,\partial x}{y-x}+\partial y-\partial x=0,
+\]
+它乘以 $y-x$ 显然成为可积的：因此设这个乘子
+$y-x=u$，即 $y=x+u$，由此我们的方程将是
+$\dfrac{a\,\partial x}{u}+\partial u=0$，它乘以 $u$，
+化为 $a\,\partial x+u\,\partial u=0$：这里由于部分
+$a\,\partial x$ 没有乘以 $u$，绝不能断定积分能被
+$u$ 整除，因为它正是 $ax+\dfrac12uu$。由此可见，
+只要部分 $\partial x$ 乘以 $u$，即使另一部分
+$\partial u$ 没有因子 $u$，积分仍将能被 $u$ 整除，
+正如在 $u\,\partial x+x\,\partial u$ 中发生的，它的
+积分 $xu$ 无疑有因子 $u$。由此可以理解：若式子
+$Pu\,\partial x+Q\,\partial u$ 本身是可积的，只要
+$Q$ 不被 $u$ 或它的一次以上的幂所除，积分——
+当然是略去常数——也将能被 $u$ 整除。
+
+\section*{定理}
+\textbf{574.} 若微分方程 $P\,\partial x+Q\,\partial y=0$
+除以函数 $M$ 后本身成为可积的，则特积分将是
+$M=0$，除非置 $M=0$ 时 $P$ 或 $Q$ 消失。
+
+\emph{证明。} 设除子 $M$ 有因子 $u$，使 $M=Nu$，
+要证明特积分将是 $u=0$，这对于除子 $M$ 的每一个
+因子——如果它有好几个——都应当成立。既然 $u$
+是 $x$ 与 $y$ 的函数，便由此以 $x$ 与 $u$ 确定另一个
+变量 $y$，使之得出这样一个方程
+$R\,\partial x+S\,\partial u=0$，它因此除以 $Nu$ 后
+本身将是可积的。因此要求式子
+$\dfrac{R\,\partial x}{Nu}+\dfrac{S\,\partial u}{Nu}$
+的积分，这里我们假设 $R$ 与 $S$ 都不乘以 $u$，
+也不以这种方式把因子 $u$ 从分母中去掉。若现在
+这个积分只从一项 $\dfrac{R\,\partial x}{Nu}$ 求得，
+把 $u$ 看作常数，便得出
+$\dfrac1u\int\dfrac{R\,\partial x}{N}+\Phi:u$；但若
+它从另一项 $\dfrac{S\,\partial u}{Nu}$ 求得，取 $x$
+为常数，由于 $S$ 没有因子 $u$，它永远将是这样
+构成的：置 $u=0$ 时，它成为无穷大。由此，积分
+——设它是 $V$——将是这样构成的：置 $u=0$ 时，
+它成为 $=\infty$，因此，既然完全积分将是 $V=C$，
+取常数 $C$ 为无穷大，置 $u=0$ 便满足这个方程。
+因此我们断定：若除子 $M=Nu$ 使微分方程
+$P\,\partial x+Q\,\partial y=0$ 本身成为可积的，
+便从除子 $M$ 的任一因子 $u$ 得到特积分 $u=0$，
+除非置 $u=0$ 时量 $P$ 与 $Q$、或 $R$ 与 $S$ 消失。
+
+\section*{推论 1}
+\textbf{575.} 若方程 $P\,\partial x+Q\,\partial y=0$
+是齐次的，如我们在上面（§477）所见，它除以
+$Px+Qy$ 便成为可积的，因此它的特积分将是
+$Px+Qy=0$。这个方程既然也是齐次的，将有
+$\alpha x+\beta y$ 形式的因子，其中每一个令其等于
+零，都将给出特积分。
+
+\section*{推论 2}
+\textbf{576.} 对于这个方程
+\[
+y\,\partial x\,(c+nx)-\partial y\,(y+a+bx+nxx)=0,
+\]
+我们已在上面 §488 给出使它成为可积的除子，
+由此断定特积分 $y=0$，其次还有
+\[
+nyy+(2na-bc)y+n(b-2c)xy
++(na+cc-bc)(a+bx+nxx)=0,
+\]
+它的根是
+\[
+ny=\frac12bc-na+n\left(c-\frac12b\right)x
+\pm(c+nx)\surd\left(\frac14bb-na\right).
+\]
+
+\section*{推论 3}
+\textbf{577.} 对于这个微分方程
+\[
+\frac{n\,\partial x\,(1+yy)\surd(1+yy)}{\surd(1+xx)}
++(x-y)\,\partial y=0,
+\]
+我们已在上面 §489 给出使它成为可积的除子，
+由此断定特积分
+\[
+x-y+n\surd(1+xx)(1+yy)=0,
+\]
+即
+\[
+yy-2xy+xx=nn+nnxx+nnyy+nnxxyy,
+\]
+由此进一步得出
+$y=\dfrac{x\pm n(1+xx)\surd(1-nn)}{1-nn(1+xx)}$。
+
+\section*{推论 4}
+\textbf{578.} 对于这个微分方程
+\[
+\partial y+yy\,\partial x-\frac{a\,\partial x}{x^{4}}=0,
+\]
+我们已在上面 §491 求得乘子
+$\dfrac{xx}{xx(1-xy)^{2}-a}$，由此断定特积分
+$xx(1-xy)^{2}-a=0$，由此
+$x(1-xy)=\pm\surd a$，即
+$y=\dfrac1x\pm\dfrac{\surd a}{xx}$，以致我们有两个
+特积分，但若 $a$ 是负量，它们便成为虚的。
+
+\section*{附注}
+\textbf{579.} 这些差不多就是迄今关于微分方程
+处理所探究的一切，然而下面二阶微分方程的展开
+将提供一些补助。此外，关于某些超越式子的比较，
+不久前所探究的那些东西，可以恰当地归到这里。
+因为正如对数与圆弧，尽管是超越量，却可以彼此
+比较、甚至像代数量一样在计算中处理，同样也可以
+在某些更高种类的超越量之间建立类似的比较，
+它们就是包含在这一式子中的量：
+\[
+\int\frac{\partial x}
+{\surd(A+Bx+Cx^{2}+Dx^{3}+Ex^{4})},
+\]
+这里还可以加上有理的分子，如
+$\mathfrak{A}+\mathfrak{B}x+\mathfrak{C}x^{2}+$ 等。
+这个论题既然极其艰难，甚至看来超出分析的力量，
+除非以某种确定的方式加以解决，否则分析将从中
+获得不容轻视的增益；尤其是微分方程的解法，
+看来将得到不小的完善。因为若所给的是这样一个
+方程
+\[
+\frac{\partial x}
+{\surd(A+Bx+Cx^{2}+Dx^{3}+Ex^{4})}
+=\frac{\partial y}
+{\surd(A+By+Cy^{2}+Dy^{3}+Ey^{4})},
+\]
+立刻固然看出它的特积分是 $x=y$，但完全积分看来
+将是极其超越的，因为两个式子本身都不能化为
+对数、也不能化为圆弧。因此就更值得惊异：完全
+积分竟能用 $x$ 与 $y$ 之间如此代数的一个方程
+给出。而为了更清楚地看清通向这些崇高事物的
+方法，让我们先把它应用于已知的超越量，即包含
+在式子 $\int\dfrac{\partial x}{\surd(A+Bx+Cxx)}$
+中的那些，然后再表明它在那些更复杂的式子中的
+用处。
+
+% —— 本章译至 §579（原书 p.364）章末，全章无缺口；
+% §556 余文至 §561（底本缺 p.350--351）已据 1792 年
+% 第二版拉丁原文（archive.org: bub_gb_8nRpO2b2OCkC，
+% 其 p.351--353）补译插入；下一章 Caput V 自 p.365 起。

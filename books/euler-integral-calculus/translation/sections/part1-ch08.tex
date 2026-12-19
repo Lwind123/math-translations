@@ -1,0 +1,1238 @@
+% 欧拉《积分学原理》卷一 第一部分 第八章
+% 底本：1824 年第三版（圣彼得堡）拉丁原文，正文 p.203--224，
+% §330 起（问题 38--42）；本文件译全章 §330--§355，
+% 其中 §330--§344（p.203--212，问题 38、39、40 及其推论、
+% 附注、例题 1--3）为前半，§345--§355（p.213--224，
+% 问题 41、42 及其推论、附注）为续译部分。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 章题原文 De valoribus integralium quos certis tantum
+% casibus recipiunt，直译「积分在特定情形下所取的值」。
+% 记号从原书：微分记作 \partial x，平方写作 xx、zz，
+% \pi 为直径 =1 的圆的周长（即今圆周率），
+% 三次根号原书作根号左下小字 3，今排 \sqrt[3]{\ }。
+% 本章各积分均如此取定：x=0 时为零，文中所给值皆为 x=1 时的值
+% （今即 0 到 1 的定积分），原书不写积分限，译文照旧。
+% 原书误印照录并加译注，未默改：§334 末行
+% 1/20 与 \pi/40（应为 1/10 与 \pi/20）；§341 第二行首个
+% B'（应为 A'）；§342 第二式 AB（应为 A'B）；
+% §347 右端首个分母 (1+x^n)（应为 (1-x^n)）；
+% §348 末式系数 n/p 与分母 (1-z)^\lambda
+% （应为 1/p 与 (1-z^q)^\lambda）；§352 编号印作 252；
+% §353 第二行末个分母 \sqrt[3]{(1+x^3)^2}
+% （应为 \sqrt[3]{(1-x^3)^2}）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{积分在特定情形下的值}
+% De valoribus integralium quos certis tantum casibus recipiunt
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  % §330：x=1 时 \int x^m\partial x/\sqrt{1-xx} 的值随 m 递减；
+  % m 偶含 \pi，m 奇为代数数（§331）。柱高按真值比例。
+  \fill[lightblue]   (0.0,0) rectangle (0.8,3.14);
+  \fill[lightorange] (1.1,0) rectangle (1.9,2.00);
+  \fill[lightgreen]  (2.2,0) rectangle (3.0,1.57);
+  \fill[lightpurple] (3.3,0) rectangle (4.1,1.33);
+  \fill[lightred]    (4.4,0) rectangle (5.2,1.18);
+  \fill[lightblue]   (5.5,0) rectangle (6.3,1.07);
+  \draw[deepblue,thick]   (0.0,0) rectangle (0.8,3.14);
+  \draw[softorange,thick] (1.1,0) rectangle (1.9,2.00);
+  \draw[softgreen,thick]  (2.2,0) rectangle (3.0,1.57);
+  \draw[softpurple,thick] (3.3,0) rectangle (4.1,1.33);
+  \draw[softred,thick]    (4.4,0) rectangle (5.2,1.18);
+  \draw[deepblue,thick]   (5.5,0) rectangle (6.3,1.07);
+  \draw[->,gray] (-0.3,0) -- (6.8,0);
+  \node[below] at (0.4,-0.08) {$m=0$};
+  \node[below] at (1.5,-0.08) {$m=1$};
+  \node[below] at (2.6,-0.08) {$m=2$};
+  \node[below] at (3.7,-0.08) {$m=3$};
+  \node[below] at (4.8,-0.08) {$m=4$};
+  \node[below] at (5.9,-0.08) {$m=5$};
+  \node[deepblue,above]   at (0.4,3.14) {$\dfrac{\pi}{2}$};
+  \node[softorange,above] at (1.5,2.00) {$1$};
+  \node[softgreen,above]  at (2.6,1.57) {$\dfrac{1}{2}\cdot\dfrac{\pi}{2}$};
+  \node[softpurple,above] at (3.7,1.33) {$\dfrac{2}{3}$};
+  \node[softred,above]    at (4.8,1.18) {$\dfrac{1\cdot3}{2\cdot4}\cdot\dfrac{\pi}{2}$};
+  \node[deepblue,above]   at (5.9,1.07) {$\dfrac{2\cdot4}{3\cdot5}$};
+  \node[align=center,font=\small] at (3.15,-1.25)
+    {$x=1$ 时积分 $\int\dfrac{x^m\partial x}{\sqrt{1-xx}}$ 的值随 $m$ 增大而递减；\\
+     $m$ 为偶数时含圆的求积 $\pi$，$m$ 为奇数时只用代数数表示（§331）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 38}
+\textbf{330.} 给出积分 $\int\dfrac{x^m\partial x}{\sqrt{(1-xx)}}$
+在置 $x=1$ 时所取的值，积分当然如此取定，
+使它在置 $x=0$ 时为零。
+
+\emph{解。} 对于最简单的情形，即 $m=0$ 或 $m=1$，
+积分之后置 $x=1$，我们有
+\[
+\int\frac{\partial x}{\sqrt{(1-xx)}}=\frac{\pi}{2}
+\qquad\text{与}\qquad
+\int\frac{x\partial x}{\sqrt{(1-xx)}}=1.
+\]
+其次，上面 §119 我们已看到，一般地
+\[
+\int\frac{x^{m+1}\partial x}{\sqrt{(1-xx)}}
+=\frac{m}{m+1}\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}}
+-\frac{1}{m+1}x^m\sqrt{(1-xx)}\,:
+\]
+于是 $x=1$ 的情形将有
+\[
+\int\frac{x^{m+1}\partial x}{\sqrt{(1-xx)}}
+=\frac{m}{m+1}\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}},
+\]
+由此从最简单的情形向指数 $m$ 的较大值推进，
+我们将得到：
+{\small
+\[
+\begin{array}{l|l}
+\displaystyle\int\frac{\partial x}{\sqrt{(1-xx)}}=\frac{\pi}{2}
+& \displaystyle\int\frac{x\partial x}{\sqrt{(1-xx)}}=1\\[10pt]
+\displaystyle\int\frac{x^2\partial x}{\sqrt{(1-xx)}}
+=\frac{1}{2}\cdot\frac{\pi}{2}
+& \displaystyle\int\frac{x^3\partial x}{\sqrt{(1-xx)}}=\frac{2}{3}\\[10pt]
+\displaystyle\int\frac{x^4\partial x}{\sqrt{(1-xx)}}
+=\frac{1.3}{2.4}\cdot\frac{\pi}{2}
+& \displaystyle\int\frac{x^5\partial x}{\sqrt{(1-xx)}}=\frac{2.4}{3.5}\\[10pt]
+\displaystyle\int\frac{x^6\partial x}{\sqrt{(1-xx)}}
+=\frac{1.3.5}{2.4.6}\cdot\frac{\pi}{2}
+& \displaystyle\int\frac{x^7\partial x}{\sqrt{(1-xx)}}=\frac{2.4.6}{3.5.7}\\[10pt]
+\displaystyle\int\frac{x^8\partial x}{\sqrt{(1-xx)}}
+=\frac{1.3.5.7}{2.4.6.8}\cdot\frac{\pi}{2}
+& \displaystyle\int\frac{x^9\partial x}{\sqrt{(1-xx)}}=\frac{2.4.6.8}{3.5.7.9}\\[10pt]
+\qquad\vdots & \qquad\vdots\\[4pt]
+\displaystyle\int\frac{x^{2n}\partial x}{\sqrt{(1-xx)}}
+=\frac{1.3.5\ldots(2n-1)}{2.4.6\ldots 2n}\cdot\frac{\pi}{2}
+& \displaystyle\int\frac{x^{2n+1}\partial x}{\sqrt{(1-xx)}}
+=\frac{2.4.6\ldots 2n}{3.5.7\ldots(2n+1)}.
+\end{array}
+\]
+}
+
+\section*{推论 1}
+\textbf{331.} 于是积分 $\int\dfrac{x^m\partial x}{\sqrt{(1-xx)}}$，
+置 $x=1$，在指数 $m$ 是奇整数的情形用代数方式表示；
+而在 $m$ 是偶数的情形，则涉及圆的求积；
+因为 $\pi$ 永远表示直径 $=1$ 的圆的周长。
+
+\section*{推论 2}
+\textbf{332.} 若我们把最后两个式子彼此相乘，
+便产生
+\[
+\int\frac{x^{2n}\partial x}{\sqrt{(1-xx)}}\cdot
+\int\frac{x^{2n+1}\partial x}{\sqrt{(1-xx)}}
+=\frac{1}{2n+1}\cdot\frac{\pi}{2},
+\]
+当然是置 $x=1$；显然即使 $n$ 不是整数，
+此式也为真。
+
+\section*{推论 3}
+\textbf{333.} 于是若我们置 $x=z^\nu$，在同样的条件下
+这一等式仍成立，因为取 $x=0$ 或 $x=1$，
+便有 $z=0$ 或 $z=1$。于是将有
+\[
+\nu\nu\int\frac{z^{2n\nu+\nu-1}\partial z}{\sqrt{(1-z^{2\nu})}}\cdot
+\int\frac{z^{2n\nu+2\nu-1}\partial z}{\sqrt{(1-z^{2\nu})}}
+=\frac{1}{2n+1}\cdot\frac{\pi}{2},
+\]
+而置 $2n\nu+\nu-1=\mu$，置 $z=1$ 便有
+\[
+\int\frac{z^\mu\partial z}{\sqrt{(1-z^{2\nu})}}\cdot
+\int\frac{z^{\mu+\nu}\partial z}{\sqrt{(1-z^{2\nu})}}
+=\frac{1}{\nu(\mu+1)}\cdot\frac{\pi}{2}.
+\]
+
+\section*{附注 1}
+\textbf{334.} 两个积分的这样一个乘积能够表示出来，
+这一点之所以格外值得注意，是因为这一等式成立，
+尽管两个式子中任何一个都既不能用代数方式、
+也不能用 $\pi$ 表示出来。例如若 $\nu=2$ 且 $\mu=0$，便有
+\[
+\int\frac{\partial z}{\sqrt{(1-z^4)}}\cdot
+\int\frac{zz\partial z}{\sqrt{(1-z^4)}}
+=\frac{1}{2}\cdot\frac{\pi}{2}=\frac{\pi}{4},
+\]
+同样地：
+{\small
+\[
+\begin{aligned}
+\nu=3,\ \mu=0\ \text{便有}\ &
+\int\frac{\partial z}{\sqrt{(1-z^6)}}\cdot
+\int\frac{z^3\partial z}{\sqrt{(1-z^6)}}
+=\frac{1}{3}\cdot\frac{\pi}{2}=\frac{\pi}{6};\\
+\nu=3,\ \mu=1\ \text{便有}\ &
+\int\frac{z\partial z}{\sqrt{(1-z^6)}}\cdot
+\int\frac{z^4\partial z}{\sqrt{(1-z^6)}}
+=\frac{1}{6}\cdot\frac{\pi}{2}=\frac{\pi}{12};\\
+\nu=4,\ \mu=0\ \text{便有}\ &
+\int\frac{\partial z}{\sqrt{(1-z^8)}}\cdot
+\int\frac{z^4\partial z}{\sqrt{(1-z^8)}}
+=\frac{1}{4}\cdot\frac{\pi}{2}=\frac{\pi}{8};\\
+\nu=4,\ \mu=2\ \text{便有}\ &
+\int\frac{zz\partial z}{\sqrt{(1-z^8)}}\cdot
+\int\frac{z^6\partial z}{\sqrt{(1-z^8)}}
+=\frac{1}{12}\cdot\frac{\pi}{2}=\frac{\pi}{24};\\
+\nu=5,\ \mu=0\ \text{便有}\ &
+\int\frac{\partial z}{\sqrt{(1-z^{10})}}\cdot
+\int\frac{z^5\partial z}{\sqrt{(1-z^{10})}}
+=\frac{1}{5}\cdot\frac{\pi}{2}=\frac{\pi}{10};\\
+\nu=5,\ \mu=1\ \text{便有}\ &
+\int\frac{z\partial z}{\sqrt{(1-z^{10})}}\cdot
+\int\frac{z^6\partial z}{\sqrt{(1-z^{10})}}
+=\frac{1}{20}\cdot\frac{\pi}{2}=\frac{\pi}{40};\\
+&\quad\text{〔译注：原书如此；按 §333 应为 }
+\frac{1}{10}\cdot\frac{\pi}{2}=\frac{\pi}{20}\text{〕};\\
+\nu=5,\ \mu=2\ \text{便有}\ &
+\int\frac{zz\partial z}{\sqrt{(1-z^{10})}}\cdot
+\int\frac{z^7\partial z}{\sqrt{(1-z^{10})}}
+=\frac{1}{15}\cdot\frac{\pi}{2}=\frac{\pi}{30};\\
+\nu=5,\ \mu=3\ \text{便有}\ &
+\int\frac{z^3\partial z}{\sqrt{(1-z^{10})}}\cdot
+\int\frac{z^8\partial z}{\sqrt{(1-z^{10})}}
+=\frac{1}{20}\cdot\frac{\pi}{2}=\frac{\pi}{40};
+\end{aligned}
+\]
+}
+这些定理无疑值得一切注意。
+
+\section*{附注 2}
+\textbf{335.} 由此也容易推出积分
+$\int\dfrac{x^m\partial x}{\sqrt{(x-xx)}}$ 在置 $x=1$ 时的值；
+因为若我们写 $x=zz$，这个积分便成为
+$2\int\dfrac{z^{2m}\partial z}{\sqrt{(1-zz)}}$；
+因此对于 $x=1$ 的情形，我们得到下列的值：
+{\small
+\[
+\begin{array}{l|l}
+\displaystyle\int\frac{\partial x}{\sqrt{(x-xx)}}=\pi
+& \displaystyle\int\frac{x^4\partial x}{\sqrt{(x-xx)}}
+=\frac{1.3.5.7}{2.4.6.8}\pi;\\[10pt]
+\displaystyle\int\frac{x\partial x}{\sqrt{(x-xx)}}=\frac{1}{2}\cdot\pi
+& \displaystyle\int\frac{x^5\partial x}{\sqrt{(x-xx)}}
+=\frac{1.3.5.7.9}{2.4.6.8.10}\pi;\\[10pt]
+\displaystyle\int\frac{x^2\partial x}{\sqrt{(x-xx)}}
+=\frac{1.3}{2.4}\cdot\pi
+& \qquad\vdots\\[10pt]
+\displaystyle\int\frac{x^3\partial x}{\sqrt{(x-xx)}}
+=\frac{1.3.5}{2.4.6}\cdot\pi
+& \displaystyle\int\frac{x^m\partial x}{\sqrt{(x-xx)}}
+=\frac{1.3.5\ldots(2m-1)}{2.4.6\ldots 2m}\pi.
+\end{array}
+\]
+}
+于是，包含这类较复杂式子的积分在置 $x=1$ 时所取的值，
+可以用级数简洁地表示出来；这一用处我们用几个例题来说明。
+
+\section*{例题 1}
+\textbf{336.} 用级数表示积分
+$\int\dfrac{\partial x}{\sqrt{(1-x^4)}}$ 在置 $x=1$ 时的值。
+
+给这个积分取这样的形式
+$\int\dfrac{\partial x}{\sqrt{(1-xx)}}\cdot(1+xx)^{-\frac{1}{2}}$，
+使我们有
+\[
+\begin{aligned}
+\int\frac{\partial x}{\sqrt{(1-x^4)}}
+&=\int\frac{\partial x}{\sqrt{(1-xx)}}
+\Bigl(1-\frac{1}{2}xx+\frac{1.3}{2.4}x^4
+-\frac{1.3.5}{2.4.6}x^6\\
+&\qquad\qquad
++\frac{1.3.5.7}{2.4.6.8}x^8-\text{等等}\Bigr);
+\end{aligned}
+\]
+于是把每一项对 $x=1$ 的情形积分，便产生
+\[
+\int\frac{\partial x}{\sqrt{(1-x^4)}}
+=\frac{\pi}{2}\left(1-\frac{1}{4}+\frac{1.9}{4.16}
+-\frac{1.9.25}{4.16.36}
++\frac{1.9.25.49}{4.16.36.64}-\text{等等}\right).
+\]
+
+\section*{推论}
+\textbf{337.} 同样地，对于同一个 $x=1$ 的情形求得：
+\[
+\begin{aligned}
+\int\frac{x\partial x}{\sqrt{(1-x^4)}}
+&=1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}
++\frac{1}{9}-\frac{1}{11}+\text{等等}=\frac{\pi}{4},\\
+\int\frac{xx\partial x}{\sqrt{(1-x^4)}}
+&=\frac{\pi}{2}\left(\frac{1}{2}-\frac{1.3}{2^2.4}
++\frac{1.3.3.5}{2^2.4^2.6}-\text{等等}\right),\\
+\int\frac{x^3\partial x}{\sqrt{(1-x^4)}}
+&=\frac{2}{3}-\frac{4}{3.5}+\frac{6}{5.7}
+-\frac{8}{7.9}+\frac{10}{9.11}-\text{等等}。
+\end{aligned}
+\]
+但 $\int\dfrac{x^3\partial x}{\sqrt{(1-x^4)}}
+=\dfrac{1}{2}-\dfrac{1}{2}\sqrt{(1-x^4)}$，
+因此置 $x=1$ 它 $=\dfrac{1}{2}$，
+由此最后这个级数 $=\dfrac{1}{2}$，这是明显的。
+
+\section*{例题 2}
+\textbf{338.} 用级数表示积分
+$\int\partial x\sqrt{\dfrac{1+axx}{1-xx}}$
+在 $x=1$ 情形的值。
+
+既然
+\[
+\sqrt{(1+axx)}=1+\frac{1}{2}axx-\frac{1.1}{2.4}a^2x^4
++\frac{1.1.3}{2.4.6}a^3x^6-\text{等等}，
+\]
+乘以 $\dfrac{\partial x}{\sqrt{(1-xx)}}$ 并积分，便有
+\[
+\int\partial x\sqrt{\frac{1+axx}{1-xx}}
+=\frac{\pi}{2}\left(1+\frac{1.1}{2.2}a
+-\frac{1.1.1.3}{2.2.4.4}a^2
++\frac{1.1.1.3.3.5}{2.2.4.4.6.6}a^3-\text{等等}\right)，
+\]
+由此可以认识椭圆的周长。
+
+\section*{例题 3}
+\textbf{339.} 用级数表示积分
+$\int\dfrac{\partial x}{\sqrt{x(1-xx)}}$
+在 $x=1$ 情形的值。
+
+把这个式子表示成这样：
+$\int\dfrac{\partial x(1+x)^{-\frac{1}{2}}}{\sqrt{(x-xx)}}$，
+使有
+\[
+\int\frac{\partial x}{\sqrt{x(1-xx)}}
+=\int\frac{\partial x}{\sqrt{(x-xx)}}
+\left(1-\frac{1}{2}x+\frac{1.3}{2.4}x^2
+-\frac{1.3.5}{2.4.6}x^3+\text{等等}\right)，
+\]
+由此得到这个级数：
+\[
+\int\frac{\partial x}{\sqrt{x(1-xx)}}
+=\pi\left(1-\frac{1}{4}+\frac{1.9}{4.16}
+-\frac{1.9.25}{4.16.36}+\text{等等}\right)
+\]
+〔译注：原书此处积分号脱落，只印分式〕，
+它与第一个例题并无不同；这并不奇怪，
+因为置 $x=zz$，这个式子便化为那一个。
+
+\section*{问题 39}
+\textbf{340.} 确定积分
+$\int x^{m-1}\partial x\,(1-xx)^{\,n-\frac{1}{2}}$
+在 $x=1$ 情形的值，这个积分在置 $x=0$ 时为零。
+
+\emph{解。} 上面 §118 给出的约化
+〔译注：reductio，化简、递推〕
+对于这一情形给出
+\[
+\begin{aligned}
+&\int x^{m-1}\partial x\,(1-xx)^{\frac{\mu}{2}+1}
+=\frac{x^m(1-xx)^{\frac{\mu}{2}+1}}{m+\mu+2}\\
+&\qquad\qquad
++\frac{\mu+2}{m+\mu+2}
+\int x^{m-1}\partial x\,(1-xx)^{\frac{\mu}{2}}\,:
+\end{aligned}
+\]
+于是取 $\mu=2n-1$，置 $x=1$ 便有
+\[
+\int x^{m-1}\partial x\,(1-xx)^{\,n+\frac{1}{2}}
+=\frac{2n+1}{m+2n+1}
+\int x^{m-1}\partial x\,(1-xx)^{\,n-\frac{1}{2}}.
+\]
+既然在前一个问题中
+$\int\dfrac{x^{m-1}\partial x}{\sqrt{(1-xx)}}$ 在置 $x=1$ 时的值
+已经给出，我们为简短起见把它置为 $=M$，
+由此向下列各式推进：
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}}&=M;\\
+\int x^{m-1}\partial x\,(1-xx)^{\frac{1}{2}}
+&=\frac{1}{m+1}M;\\
+\int x^{m-1}\partial x\,(1-xx)^{\frac{3}{2}}
+&=\frac{1}{(m+1)}\cdot\frac{3}{(m+3)}M;\\
+\int x^{m-1}\partial x\,(1-xx)^{\frac{5}{2}}
+&=\frac{1.3.5}{(m+1)(m+3)(m+5)}M;
+\end{aligned}
+\]
+而一般地
+\[
+\int x^{m-1}\partial x\,(1-xx)^{\,n-\frac{1}{2}}
+=\frac{1.\ 3.\ 5.\ \ldots\ (2n-1)}
+{(m+1)(m+3)(m+5)\ldots(m+2n-1)}M.
+\]
+现在要考虑两种情形，视 $m-1$ 是偶数还是奇数而定：
+因为若
+\[
+\begin{aligned}
+m-1\ \text{是偶数，便有}\quad
+M&=\frac{1.3.5\ldots(m-2)}{2.4.6\ldots(m-1)}\cdot\frac{\pi}{2};\\
+m-1\ \text{是奇数，便有}\quad
+M&=\frac{2.4.6\ldots(m-2)}{3.5.7\ldots(m-1)}.
+\end{aligned}
+\]
+由此推出下列的值：
+{\small
+\[
+\begin{array}{l|l}
+\displaystyle\int\partial x\sqrt{(1-xx)}=\frac{\pi}{4}
+& \displaystyle\int x\,\partial x\sqrt{(1-xx)}=\frac{1}{3}\\[10pt]
+\displaystyle\int x^2\partial x\sqrt{(1-xx)}
+=\frac{1}{4}\cdot\frac{\pi}{4}
+& \displaystyle\int x^3\partial x\sqrt{(1-xx)}
+=\frac{1}{3}\cdot\frac{2}{5}\\[10pt]
+\displaystyle\int x^4\partial x\sqrt{(1-xx)}
+=\frac{1.3}{4.6}\cdot\frac{\pi}{4}
+& \displaystyle\int x^5\partial x\sqrt{(1-xx)}
+=\frac{1}{3}\cdot\frac{2.4}{5.7}\\[10pt]
+\displaystyle\int x^6\partial x\sqrt{(1-xx)}
+=\frac{1.3.5}{4.6.8}\cdot\frac{\pi}{4}
+& \displaystyle\int x^7\partial x\sqrt{(1-xx)}
+=\frac{1}{3}\cdot\frac{2.4.6}{5.7.9}
+\end{array}
+\]
+\[
+\begin{array}{l|l}
+\displaystyle\int\partial x\,(1-xx)^{\frac{3}{2}}=\frac{3\pi}{16}
+& \displaystyle\int x\,\partial x\,(1-xx)^{\frac{3}{2}}=\frac{1}{5}\\[10pt]
+\displaystyle\int x^2\partial x\,(1-xx)^{\frac{3}{2}}
+=\frac{1}{6}\cdot\frac{3\pi}{16}
+& \displaystyle\int x^3\partial x\,(1-xx)^{\frac{3}{2}}
+=\frac{1}{5}\cdot\frac{2}{7}\\[10pt]
+\displaystyle\int x^4\partial x\,(1-xx)^{\frac{3}{2}}
+=\frac{1.3}{6.8}\cdot\frac{3\pi}{16}
+& \displaystyle\int x^5\partial x\,(1-xx)^{\frac{3}{2}}
+=\frac{1}{5}\cdot\frac{2.4}{7.9}\\[10pt]
+\displaystyle\int x^6\partial x\,(1-xx)^{\frac{3}{2}}
+=\frac{1.3.5}{6.8.10}\cdot\frac{3\pi}{16}
+& \displaystyle\int x^7\partial x\,(1-xx)^{\frac{3}{2}}
+=\frac{1}{5}\cdot\frac{2.4.6}{7.9.11}
+\end{array}
+\]
+\[
+\begin{array}{l|l}
+\displaystyle\int\partial x\,(1-xx)^{\frac{5}{2}}=\frac{5\pi}{32}
+& \displaystyle\int x\,\partial x\,(1-xx)^{\frac{5}{2}}=\frac{1}{7}\\[10pt]
+\displaystyle\int x^2\partial x\,(1-xx)^{\frac{5}{2}}
+=\frac{1}{8}\cdot\frac{5\pi}{32}
+& \displaystyle\int x^3\partial x\,(1-xx)^{\frac{5}{2}}
+=\frac{1}{7}\cdot\frac{2}{9}\\[10pt]
+\displaystyle\int x^4\partial x\,(1-xx)^{\frac{5}{2}}
+=\frac{1.3}{8.10}\cdot\frac{5\pi}{32}
+& \displaystyle\int x^5\partial x\,(1-xx)^{\frac{5}{2}}
+=\frac{1}{7}\cdot\frac{2.4}{9.11}\\[10pt]
+\displaystyle\int x^6\partial x\,(1-xx)^{\frac{5}{2}}
+=\frac{1.3.5}{8.10.12}\cdot\frac{5\pi}{32}
+& \displaystyle\int x^7\partial x\,(1-xx)^{\frac{5}{2}}
+=\frac{1}{7}\cdot\frac{2.4.6}{9.11.13}
+\end{array}
+\]
+}
+等等。
+
+\section*{问题 40}
+\textbf{341.} 给出积分
+$\int\dfrac{x^m\partial x}{\sqrt[3]{1-x^3}}$ 与
+$\int\dfrac{x^m\partial x}{\sqrt[3]{(1-x^3)^2}}$
+在置 $x=1$ 时的值。
+
+\emph{解。} 我们为最简单的情形置：
+\[
+\begin{aligned}
+\int\frac{\partial x}{\sqrt[3]{1-x^3}}&=A; &
+\int\frac{x\partial x}{\sqrt[3]{1-x^3}}&=B; &
+\int\frac{xx\partial x}{\sqrt[3]{1-x^3}}&=C;\\
+\int\frac{\partial x}{\sqrt[3]{(1-x^3)^2}}&=B'; &
+\int\frac{x\partial x}{\sqrt[3]{(1-x^3)^2}}&=B'; &
+\int\frac{xx\partial x}{\sqrt[3]{(1-x^3)^2}}&=C';
+\end{aligned}
+\]
+〔译注：第二行首个 $B'$ 原书如此，应为 $A'$，下文皆作 $A'$。〕
+而由 §118 的第一个约化，置 $a=1$ 且 $b=-1$，
+对于 $x=1$ 的情形我们有
+\[
+\int x^{m+n-1}\partial x\,(1-x^n)^{\frac{\mu}{\nu}}
+=\frac{m\nu}{m\nu+n(\mu+\nu)}
+\int x^{m-1}\partial x\,(1-x^n)^{\frac{\mu}{\nu}},
+\]
+于是对于前一个式子，其中 $n=3$、$\nu=3$ 且 $\mu=-1$，
+\[
+\int x^{m+2}\partial x\,(1-x^3)^{-\frac{1}{3}}
+=\frac{m}{m+2}\int x^{m-1}\partial x\,(1-x^3)^{-\frac{1}{3}},
+\]
+而对于后一个式子，其中 $n=3$、$\nu=3$ 且 $\mu=-2$，
+\[
+\int x^{m+2}\partial x\,(1-x^3)^{-\frac{2}{3}}
+=\frac{m}{m+1}\int x^{m-1}\partial x\,(1-x^3)^{-\frac{2}{3}}.
+\]
+由此我们对于前一种形式得到：
+{\small
+\[
+\resizebox{\textwidth}{!}{$\begin{array}{l|l|l}
+\displaystyle\int\frac{\partial x}{\sqrt[3]{1-x^3}}=A
+& \displaystyle\int\frac{x\partial x}{\sqrt[3]{1-x^3}}=B
+& \displaystyle\int\frac{xx\partial x}{\sqrt[3]{1-x^3}}=C\\[10pt]
+\displaystyle\int\frac{x^3\partial x}{\sqrt[3]{1-x^3}}=\frac{1}{3}A
+& \displaystyle\int\frac{x^4\partial x}{\sqrt[3]{1-x^3}}=\frac{2}{4}B
+& \displaystyle\int\frac{x^5\partial x}{\sqrt[3]{1-x^3}}=\frac{3}{5}C\\[10pt]
+\displaystyle\int\frac{x^6\partial x}{\sqrt[3]{1-x^3}}=\frac{1.4}{3.6}A
+& \displaystyle\int\frac{x^7\partial x}{\sqrt[3]{1-x^3}}=\frac{2.5}{4.7}B
+& \displaystyle\int\frac{x^8\partial x}{\sqrt[3]{1-x^3}}=\frac{3.6}{5.8}C\\[10pt]
+\displaystyle\int\frac{x^9\partial x}{\sqrt[3]{1-x^3}}=\frac{1.4.7}{3.6.9}A
+& \displaystyle\int\frac{x^{10}\partial x}{\sqrt[3]{1-x^3}}
+=\frac{2.5.8}{4.7.10}B
+& \displaystyle\int\frac{x^{11}\partial x}{\sqrt[3]{1-x^3}}
+=\frac{3.6.9}{5.8.11}C\\[10pt]
+\displaystyle\int\frac{x^{12}\partial x}{\sqrt[3]{1-x^3}}
+=\frac{1.4.7.10}{3.6.9.12}A
+& \displaystyle\int\frac{x^{13}\partial x}{\sqrt[3]{1-x^3}}
+=\frac{2.5.8.11}{4.7.10.13}B
+& \displaystyle\int\frac{x^{14}\partial x}{\sqrt[3]{1-x^3}}
+=\frac{3.6.9.12}{5.8.11.14}C
+\end{array}$}
+\]
+}
+等等；而对于后一种形式，
+{\small
+\[
+\resizebox{\textwidth}{!}{$\begin{array}{l|l|l}
+\displaystyle\int\frac{\partial x}{\sqrt[3]{(1-x^3)^2}}=A'
+& \displaystyle\int\frac{x\partial x}{\sqrt[3]{(1-x^3)^2}}=B'
+& \displaystyle\int\frac{xx\partial x}{\sqrt[3]{(1-x^3)^2}}=C'\\[10pt]
+\displaystyle\int\frac{x^3\partial x}{\sqrt[3]{(1-x^3)^2}}=\frac{1}{2}A'
+& \displaystyle\int\frac{x^4\partial x}{\sqrt[3]{(1-x^3)^2}}=\frac{2}{3}B'
+& \displaystyle\int\frac{x^5\partial x}{\sqrt[3]{(1-x^3)^2}}=\frac{3}{4}C'\\[10pt]
+\displaystyle\int\frac{x^6\partial x}{\sqrt[3]{(1-x^3)^2}}=\frac{1.4}{2.5}A'
+& \displaystyle\int\frac{x^7\partial x}{\sqrt[3]{(1-x^3)^2}}=\frac{2.5}{3.6}B'
+& \displaystyle\int\frac{x^8\partial x}{\sqrt[3]{(1-x^3)^2}}=\frac{3.6}{4.7}C'\\[10pt]
+\displaystyle\int\frac{x^9\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{1.4.7}{2.5.8}A'
+& \displaystyle\int\frac{x^{10}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{2.5.8}{3.6.9}B'
+& \displaystyle\int\frac{x^{11}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{3.6.9}{4.7.10}C'\\[10pt]
+\displaystyle\int\frac{x^{12}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{1.4.7.10}{2.5.8.11}A'
+& \displaystyle\int\frac{x^{13}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{2.5.8.11}{3.6.9.12}B'
+& \displaystyle\int\frac{x^{14}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{3.6.9.12}{4.7.10.13}C'
+\end{array}$}
+\]
+}
+由此我们一般地断定将有：
+{\footnotesize
+\[
+\begin{aligned}
+\int\frac{x^{3n}\partial x}{\sqrt[3]{1-x^3}}
+&=\frac{1.4.7\ldots(3n-2)}{3.6.9\ldots 3n}A, &
+\int\frac{x^{3n}\partial x}{\sqrt[3]{(1-x^3)^2}}
+&=\frac{1.4.7\ldots(3n-2)}{2.5.8\ldots(3n-1)}A',\\
+\int\frac{x^{3n+1}\partial x}{\sqrt[3]{1-x^3}}
+&=\frac{2.5.8\ldots(3n-1)}{4.7.10\ldots(3n+1)}B, &
+\int\frac{x^{3n+1}\partial x}{\sqrt[3]{(1-x^3)^2}}
+&=\frac{2.5.8\ldots(3n-1)}{3.6.9\ldots 3n}B',\\
+\int\frac{x^{3n+2}\partial x}{\sqrt[3]{1-x^3}}
+&=\frac{3.6.9\ldots 3n}{5.8.11\ldots(3n+2)}C, &
+\int\frac{x^{3n+2}\partial x}{\sqrt[3]{(1-x^3)^2}}
+&=\frac{3.6.9\ldots 3n}{4.7.10\ldots(3n+1)}C',
+\end{aligned}
+\]
+}
+但须注意 $C=\dfrac{1}{2}$ 且 $C'=1$。
+
+\section*{推论 1}
+\textbf{342.} 这些式子可以用各种方式组合，
+使卓越的定理由此产生；即是说，将有：
+\[
+\begin{aligned}
+&\int\frac{x^{3n}\partial x}{\sqrt[3]{1-x^3}}\cdot
+\int\frac{x^{3n+2}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{AC'}{3n+1}
+=\frac{1}{3n+1}\int\frac{\partial x}{\sqrt[3]{1-x^3}},\\
+&\int\frac{x^{3n+1}\partial x}{\sqrt[3]{1-x^3}}\cdot
+\int\frac{x^{3n}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{AB}{3n+1}
+\ \text{〔译注：原书作 }AB\text{，应为 }A'B\text{〕}\\
+&\qquad\qquad
+=\frac{1}{3n+1}\int\frac{\partial x}{\sqrt[3]{(1-x^3)^2}}\cdot
+\int\frac{x\partial x}{\sqrt[3]{1-x^3}},\\
+&\int\frac{x^{3n+2}\partial x}{\sqrt[3]{1-x^3}}\cdot
+\int\frac{x^{3n+1}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{2B'C}{3n+2}
+=\frac{1}{3n+2}\int\frac{x\partial x}{\sqrt[3]{(1-x^3)^2}}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{343.} 既然现在指数与三之比不再进入计算，
+一般地将有：
+\[
+\begin{aligned}
+&\int\frac{x^{\lambda-1}\partial x}{\sqrt[3]{1-x^3}}\cdot
+\int\frac{x^{\lambda+1}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{1}{\lambda}\int\frac{\partial x}{\sqrt[3]{1-x^3}},\\
+&\int\frac{x^{\lambda}\partial x}{\sqrt[3]{1-x^3}}\cdot
+\int\frac{x^{\lambda-1}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{1}{\lambda}\int\frac{x\partial x}{\sqrt[3]{1-x^3}}\cdot
+\int\frac{\partial x}{\sqrt[3]{(1-x^3)^2}},\\
+&\int\frac{x^{\lambda}\partial x}{\sqrt[3]{1-x^3}}\cdot
+\int\frac{x^{\lambda-1}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{1}{\lambda}\int\frac{x\partial x}{\sqrt[3]{(1-x^3)^2}},
+\end{aligned}
+\]
+因此由后两个式子我们得到
+\[
+\int\frac{x\partial x}{\sqrt[3]{1-x^3}}\cdot
+\int\frac{\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\int\frac{x\partial x}{\sqrt[3]{(1-x^3)^2}}.
+\]
+
+\section*{推论 3}
+\textbf{344.} 置 $x=z^n$ 且 $\lambda n=m$，
+我们的定理将取下列形式：
+\[
+\begin{aligned}
+&\int\frac{z^{m-1}\partial z}{\sqrt[3]{1-z^{3n}}}\cdot
+\int\frac{z^{m+n-1}\partial z}{\sqrt[3]{(1-z^{3n})^2}}
+=\frac{1}{m}\int\frac{z^{n-1}\partial z}{\sqrt[3]{1-z^{3n}}},\\
+&\int\frac{z^{m+n-1}\partial z}{\sqrt[3]{1-z^{3n}}}\cdot
+\int\frac{z^{m-1}\partial z}{\sqrt[3]{(1-z^{3n})^2}}
+=\frac{n}{m}\int\frac{z^{2n-1}\partial z}{\sqrt[3]{1-z^{3n}}}\cdot
+\int\frac{z^{n-1}\partial z}{\sqrt[3]{(1-z^{3n})^2}}\\
+&\qquad\qquad\qquad
+=\frac{1}{m}\int\frac{z^{2n-1}\partial z}{\sqrt[3]{(1-z^{3n})^2}}.
+\end{aligned}
+\]
+
+% —— §330--§344（原书 p.203--212）至此；以下续译
+% §345--§355（p.213--224），即问题 41、42 及其推论、附注，
+% 至章末。
+
+\section*{问题 41}
+\textbf{345.} 给定积分
+$\int\dfrac{x^{m-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}$，
+给出下面这个式子的积分
+$\int\dfrac{x^{m+\alpha n-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}$，
+置 $x=1$。
+
+\emph{解。} 为使积分是有限的，必须 $m$ 与 $k$ 是正数。
+既然由一般的约化
+\[
+\int x^{m+n-1}\partial x\,(1-x^n)^{\frac{\mu}{\nu}}
+=\frac{m\nu}{m\nu+n(\mu+\nu)}
+\int x^{m-1}\partial x\,(1-x^n)^{\frac{\mu}{\nu}};
+\]
+置 $\nu=n$ 且 $\mu=k-n$，使 $\mu+\nu=k$，便有
+\[
+\int\frac{x^{m+n-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}
+=\frac{m}{m+k}
+\int\frac{x^{m-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}.
+\]
+于是置这个式子的值，因为它是给定的，$=A$，
+而这个约化不断重复将给出，为简短起见以 $P$ 记
+$(1-x^n)^{\frac{n-k}{n}}$，
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{P}&=A\\
+\int\frac{x^{m+n-1}\partial x}{P}&=\frac{m}{m+k}A\\
+\int\frac{x^{m+2n-1}\partial x}{P}
+&=\frac{m(m+n)}{(m+k)(m+n+k)}A\\
+\int\frac{x^{m+3n-1}\partial x}{P}
+&=\frac{m(m+n)(m+2n)}{(m+k)(m+n+k)(m+2n+k)}A\\
+\int\frac{x^{m+\alpha n-1}\partial x}{P}
+&=\frac{m(m+n)(m+2n)\ldots[m+(\alpha-1)n]}
+{(m+k)(m+n+k)(m+2n+k)\ldots[m+(\alpha-1)n+k]}A.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{346.} 若以同样的方式另一式
+$\int\dfrac{x^{p-1}\partial x}{(1-x^n)^{\frac{n-q}{n}}}=B$，
+置 $x=1$，而为简短起见以 $Q$ 记
+$(1-x^n)^{\frac{n-q}{n}}$，我们将有
+\[
+\int\frac{x^{p+\alpha n-1}\partial x}{Q}
+=\frac{p(p+n)(p+2n)\ldots[p+(\alpha-1)n]}
+{(p+q)(p+n+q)(p+2n+q)\ldots[p+(\alpha-1)n+q]}B,
+\]
+它与前一式含有同样多的因子。
+
+\section*{推论 2}
+\textbf{347.} 现在置 $p=m+k$，使后一个分子
+等于前一个分母，这两个式子的乘积便是
+{\small
+\[
+\frac{m(m+n)(m+2n)\ldots[m+(\alpha-1)n]}
+{(m+k+q)(m+n+k+q)(m+2n+k+q)\ldots[m+(\alpha-1)n+k+q]}AB;
+\]
+}
+再置 $m+k+q=m+n$，即 $q=n-k$，
+这个乘积便 $=\dfrac{m}{m+\alpha n}AB$；因此
+\[
+\begin{aligned}
+&\int\frac{x^{m+\alpha n-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}
+\cdot
+\int\frac{x^{m+k+\alpha n-1}\partial x}{(1-x^n)^{\frac{k}{n}}}\\
+&\qquad=\frac{m}{m+\alpha n}
+\int\frac{x^{m-1}\partial x}{(1+x^n)^{\frac{n-k}{n}}}
+\cdot
+\int\frac{x^{m+k-1}\partial x}{(1-x^n)^{\frac{k}{n}}},
+\end{aligned}
+\]
+〔译注：右端首个分母原书作 $(1+x^n)^{\frac{n-k}{n}}$，
+应为 $(1-x^n)^{\frac{n-k}{n}}$。〕
+这是一个值得一切注意的定理，
+因为这里不再需要 $\alpha$ 是整数。
+
+\section*{推论 3}
+\textbf{348.} 因此我们以 $\mu$ 代替 $m+\alpha n$ 写下，便有：
+\[
+\begin{aligned}
+&\mu\int\frac{x^{\mu-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}
+\cdot
+\int\frac{x^{\mu+k-1}\partial x}{(1-x^n)^{\frac{k}{n}}}\\
+&\qquad=m\int\frac{x^{m-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}
+\cdot
+\int\frac{x^{m+k-1}\partial x}{(1-x^n)^{\frac{k}{n}}}.
+\end{aligned}
+\]
+由此若我们取 $m+k=n$，即 $m=n-k$，因为
+\[
+\int\frac{x^{n-1}\partial x}{(1-x^n)^{\frac{k}{n}}}
+=\frac{1-(1-x^n)^{\frac{n-k}{n}}}{n-k}
+=\frac{1}{n-k},
+\]
+置 $x=1$，便有
+\[
+\int\frac{x^{\mu-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}
+\cdot
+\int\frac{x^{\mu+k-1}\partial x}{(1-x^n)^{\frac{k}{n}}}
+=\frac{1}{\mu}
+\int\frac{x^{n-k-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}
+=\frac{\pi}{\mu n\sin.\dfrac{k\pi}{n}}.
+\]
+而置 $x=z^\nu$，再置 $\mu\nu=p$、$\nu n=q$，
+且 $k=\lambda n$，将有：
+\[
+\int\frac{z^{p-1}\partial z}{(1-z^q)^{1-\lambda}}
+\cdot
+\int\frac{z^{p+\lambda q-1}\partial z}{(1-z)^\lambda}
+=\frac{n}{p}
+\int\frac{z^{(1-\lambda)q-1}\partial z}{(1-z^q)^{1-\lambda}}
+\]
+〔译注：原书如此；分母 $(1-z)^\lambda$ 应为
+$(1-z^q)^\lambda$，系数 $\dfrac{n}{p}$ 按此代换应为
+$\dfrac{1}{p}$〕。
+
+\section*{附注 1}
+\textbf{349.} 由此推出的特殊定理将是这样：
+{\small
+\[
+\begin{aligned}
+\text{I.}\quad n=2;\ k=1;\quad
+&\int\frac{x^{\mu-1}\partial x}{\sqrt{(1-xx)}}
+\cdot
+\int\frac{x^\mu\partial x}{\sqrt{(1-xx)}}
+=\frac{1}{\mu}\int\frac{\partial x}{\sqrt{(1-xx)}}
+=\frac{\pi}{2\mu}\\
+\text{II.}\quad n=3;\ k=1;\quad
+&\int\frac{x^{\mu-1}\partial x}{\sqrt[3]{(1-x^3)^2}}
+\cdot
+\int\frac{x^\mu\partial x}{\sqrt[3]{1-x^3}}
+=\frac{1}{\mu}\int\frac{x\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{2\pi}{3\mu\sqrt{3}}\\
+n=3;\ k=2;\quad
+&\int\frac{x^{\mu-1}\partial x}{\sqrt[3]{1-x^3}}
+\cdot
+\int\frac{x^{\mu+1}\partial x}{\sqrt[3]{(1-x^3)^2}}
+=\frac{1}{\mu}\int\frac{\partial x}{\sqrt[3]{1-x^3}}
+=\frac{2\pi}{3\mu\sqrt{3}}\\
+\text{III.}\quad n=4;\ k=1;\quad
+&\int\frac{x^{\mu-1}\partial x}{\sqrt[4]{(1-x^4)^3}}
+\cdot
+\int\frac{x^\mu\partial x}{\sqrt[4]{1-x^4}}
+=\frac{1}{\mu}\int\frac{xx\partial x}{\sqrt[4]{(1-x^4)^3}}
+=\frac{\pi}{2\mu\sqrt{2}}\\
+n=4;\ k=2;\quad
+&\int\frac{x^{\mu-1}\partial x}{\sqrt{(1-x^4)}}
+\cdot
+\int\frac{x^{\mu+1}\partial x}{\sqrt{(1-x^4)}}
+=\frac{1}{\mu}\int\frac{x\partial x}{\sqrt{(1-x^4)}}
+=\frac{\pi}{4\mu}\\
+n=4;\ k=3;\quad
+&\int\frac{x^{\mu-1}\partial x}{\sqrt[4]{1-x^4}}
+\cdot
+\int\frac{x^{\mu+2}\partial x}{\sqrt[4]{(1-x^4)^3}}
+=\frac{1}{\mu}\int\frac{\partial x}{\sqrt[4]{1-x^4}}
+=\frac{\pi}{2\mu\sqrt{2}}\\
+&\text{等等。}
+\end{aligned}
+\]
+}
+这里须注意，式子
+$\int\dfrac{x^{n-k-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}$
+可以化为有理式。因为置
+$\dfrac{x^n}{1-x^n}=z^n$，即 $x^n=\dfrac{z^n}{1+z^n}$，
+由此 $\dfrac{\partial x}{x}=\dfrac{\partial z}{z(1+z^n)}$。
+因此既然我们的式子是
+$=\int\left(\dfrac{x^n}{1-x^n}\right)^{\frac{n-k}{n}}
+\dfrac{\partial x}{x}$，
+它便成为 $=\int\dfrac{z^{n-k-1}\partial z}{1+z^n}$，
+它的积分必须这样确定，使它在置 $x=0$、
+因而 $z=0$ 时为零；而置 $x=1$，即 $z=\infty$，
+它将给出我们这里所用的值。
+但我们马上将指出，这个积分
+$\int\dfrac{z^{n-k-1}\partial z}{1+z^n}$ 在置 $z=\infty$ 时的值，
+因而这个积分
+$\int\dfrac{x^{n-k-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}$ 的值，
+可以用角表示出来，它们的数值我已在上面
+〔即本节所列〕给出。
+
+其次，这个式子
+$\int\dfrac{x^{m-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}$
+由置 $1-x^n=z^n$ 而产生的如下变换也值得注意，
+它给出
+$-\int\dfrac{z^{k-1}\partial z}{(1-z^n)^{\frac{n-m}{n}}}$，
+须这样积分，使它在置 $x=0$ 即 $z=1$ 时为零，
+而须置 $x=1$ 即 $z=0$。这与如下做法归于一回事：
+改变符号，把这个式子
+$\int\dfrac{z^{k-1}\partial z}{(1-z^n)^{\frac{n-m}{n}}}$
+这样积分，使它在置 $z=0$ 时为零，
+而置 $z=1$。既然现在没有什么妨碍我们
+以 $x$ 代替 $z$ 写下，我们将有这个卓越的定理：
+\[
+\int\frac{x^{m-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}
+=\int\frac{x^{k-1}\partial x}{(1-x^n)^{\frac{n-m}{n}}},
+\]
+即在这样一个式子中，指数 $m$ 与 $k$ 可以彼此互换，
+当然是就 $x=1$ 的情形而言。
+这样，对于前面那个可以化为有理式的式子，
+其中 $m=n-k$，便有
+\[
+\int\frac{x^{n-k-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}
+=\int\frac{x^{k-1}\partial x}{(1-x^n)^{\frac{k}{n}}},
+\]
+由此还推出，置 $z=\infty$，
+\[
+\int\frac{z^{n-k-1}\partial z}{1+z^n}
+=\int\frac{z^{k-1}\partial z}{1+z^n}.
+\]
+
+\section*{附注 2}
+\textbf{350.} 由此，较复杂的式子的积分
+在 $x=1$ 的情形，也可以用简洁的级数表示出来。
+因为既然在上面的约化中，置 $m+k=\mu$ 即 $k=\mu-m$，有
+\[
+\int\frac{x^{m+n-1}\partial x}{(1-x^n)^{\frac{m+n-\mu}{n}}}
+=\frac{m}{\mu}
+\int\frac{x^{m-1}\partial x}{(1-x^n)^{\frac{m+n-\mu}{n}}},
+\]
+若有这样一个微分式
+\[
+\partial y=
+\frac{x^{m-1}\partial x}{(1-x^n)^{\frac{m+n-\mu}{n}}}
+(A+Bx^n+Cx^{2n}+Dx^{3n}+\text{等等}),
+\]
+它须这样积分，使 $y$ 在置 $x=0$ 时为零，
+而求 $y$ 在 $x=1$ 情形的值，
+若在这个情形我们置
+$\int\dfrac{x^{m-1}\partial x}{(1-x^n)^{\frac{m+n-\mu}{n}}}=O$，
+这个值便 $=$
+\[
+O\left(A+\frac{m}{\mu}B
++\frac{m(m+n)}{\mu(\mu+n)}C
++\frac{m(m+n)(m+2n)}{\mu(\mu+n)(\mu+2n)}D
++\text{等等}\right).
+\]
+反过来，给定这个级数
+\[
+A+\frac{m}{\mu}B+\frac{m(m+n)}{\mu(\mu+n)}C
++\frac{m(m+n)(m+2n)}{\mu(\mu+n)(\mu+2n)}D+\text{等等},
+\]
+它的和将等于下面这个积分式
+\[
+\frac{1}{O}\int
+\frac{x^{m-1}\partial x}{(1-x^n)^{\frac{m+n-\mu}{n}}}
+(A+Bx^n+Cx^{2n}+Dx^{3n}+\text{等等}),
+\]
+若积分之后置 $x=1$。因此若恰好这个级数
+$A+Bx^n+Cx^{2n}+$ 等等的和可以给出，
+并由此完成积分，便将得到那个级数的和。
+
+
+\section*{问题 42}
+\textbf{351.} 这个式子
+$\dfrac{x^{m-1}\partial x}{1+x^n}$ 的积分如此确定，
+使它在置 $x=0$ 时为零，给出它在 $x=\infty$ 情形的值。
+
+\emph{解。} 这个式子的积分我们上面 §77 已经给出，
+而且是如此确定的，使它在置 $x=0$ 时为零，
+它在为简短起见置 $\dfrac{\pi}{n}=\omega$ 时是这样：
+{\small
+\[
+\begin{aligned}
+&-\frac{2}{n}\cos.m\omega\,
+l\sqrt{(1-2x\cos.\omega+xx)}
++\frac{2}{n}\sin.m\omega\,
+\text{Arc.\,tang.}\,\frac{x\sin.\omega}{1-x\cos.\omega}\\
+&-\frac{2}{n}\cos.3m\omega\,
+l\sqrt{(1-2x\cos.3\omega+xx)}
++\frac{2}{n}\sin.3m\omega\,
+\text{Arc.\,tang.}\,\frac{x\sin.3\omega}{1-x\cos.3\omega}\\
+&-\frac{2}{n}\cos.5m\omega\,
+l\sqrt{(1-2x\cos.5\omega+xx)}
++\frac{2}{n}\sin.5m\omega\,
+\text{Arc.\,tang.}\,\frac{x\sin.5\omega}{1-x\cos.5\omega}\\
+&\qquad\vdots\\
+&-\frac{2}{n}\cos.\lambda m\omega\,
+l\sqrt{(1-2x\cos.\lambda\omega+xx)}
++\frac{2}{n}\sin.\lambda m\omega\,
+\text{Arc.\,tang.}\,\frac{x\sin.\lambda\omega}
+{1-x\cos.\lambda\omega},
+\end{aligned}
+\]
+}
+其中 $\lambda$ 表示小于指数 $n$ 的最大奇数，
+而若 $n$ 本身是奇数，还另外添上部分
+$\pm\dfrac{1}{n}l(1+x)$，
+视 $m$ 是奇数还是偶数而定；
+即在前一情形符号 $+$ 成立，
+而在后一情形符号 $-$ 成立。
+这里所求的，就是这个积分在置 $x=\infty$ 时
+所产生的值。首先我们来考察
+包含对数的部分，因为由于 $x=\infty$，有
+\[
+\begin{aligned}
+l\sqrt{(1-2x\cos.\lambda\omega+xx)}
+&=l(x-\cos.\lambda\omega)
+=lx+l\left(1-\frac{\cos.\lambda\omega}{x}\right)=lx,
+\end{aligned}
+\]
+因为 $\dfrac{\cos.\lambda\omega}{x}=0$；
+由此对数部分给出：
+\[
+-\frac{2lx}{n}
+(\cos.m\omega+\cos.3m\omega+\cos.5m\omega
++\ldots+\cos.\lambda m\omega)
+\qquad
+\left(\pm\frac{lx}{n},\ \text{若 }n\text{ 为奇数}\right).
+\]
+我们置这个余弦级数
+\[
+\cos.m\omega+\cos.3m\omega+\cos.5m\omega
++\ldots+\cos.\lambda m\omega=s,
+\]
+乘以 $2\sin.m\omega$ 便有
+\[
+\begin{aligned}
+2s\sin.m\omega
+={}&\sin.2m\omega+\sin.4m\omega+\sin.6m\omega
+\ldots+\sin.(\lambda+1)m\omega\\
+&-\sin.2m\omega-\sin.4m\omega-\sin.6m\omega,
+\end{aligned}
+\]
+由此 $s=\dfrac{\sin.(\lambda+1)m\omega}{2\sin.m\omega}$。
+因此若 $n$ 是偶数，便有 $\lambda=n-1$，
+这样对数部分成为
+\[
+-\frac{lx}{n}\cdot\frac{\sin.nm\omega}{\sin.m\omega}
+=-\frac{lx}{n}\cdot\frac{\sin.m\pi}{\sin.m\omega},
+\qquad\text{因为 }n\omega=\pi.
+\]
+而因为 $m$ 是整数，有 $\sin.m\pi=0$，
+由此这些部分为零。但若 $n$ 是奇数，
+则 $\lambda=n-2$，对数部分之和成为
+\[
+-\frac{lx}{n}\cdot
+\frac{\sin.(n-1)m\omega}{\sin.m\omega}
+\pm\frac{lx}{n};
+\]
+而
+$\sin.(n-1)m\omega=\sin.(m\pi-m\omega)
+=\pm\sin.m\omega$，
+其中若 $m$ 是奇数，上面的符号成立，
+反之则下面的符号成立，
+另一处含混〔即 $\pm\dfrac{lx}{n}$〕
+也须同样理解，这样我们有
+\[
+\mp\frac{lx}{n}\cdot\frac{\sin.m\omega}{\sin.m\omega}
+\pm\frac{lx}{n}=0.
+\]
+因此对数部分总是彼此抵消；
+这一点由此也看得很清楚，
+否则积分将是无限的，
+而它显然应当是有限的。
+
+于是只剩下角，我们把它们归成一个总和：
+我们来考察
+$\text{Arc.\,tang.}\,
+\dfrac{x\sin.\lambda\omega}{1-x\cos.\lambda\omega}$，
+这个角在 $x=0$ 的情形为零，
+而在 $x=\dfrac{1}{\cos.\lambda\omega}$ 的情形
+成为一个象限〔即直角〕，
+$x$ 再增大，它将超过象限，
+直到取 $x=\infty$，它的正切成为
+$=-\dfrac{\sin.\lambda\omega}{\cos.\lambda\omega}
+=-\text{tang.}\,\lambda\omega
+=\text{tang.}\,(\pi-\lambda\omega)$，
+因此这个角本身 $=\pi-\lambda\omega$，
+由此这些角合起来将给出：
+\[
+\begin{aligned}
+&\frac{2}{n}\bigl[(\pi-\omega)\sin.m\omega
++(\pi-3\omega)\sin.3m\omega
++(\pi-5\omega)\sin.5m\omega+\ldots\\
+&\qquad\qquad+(\pi-\lambda\omega)\sin.\lambda m\omega\bigr]:
+\end{aligned}
+\]
+由此我们得到两个级数
+\[
+\begin{aligned}
+&\frac{2\pi}{n}
+(\sin.m\omega+\sin.3m\omega+\sin.5m\omega
++\ldots+\sin.\lambda m\omega)
+=\frac{2\pi}{n}p;\\
+&-\frac{2\omega}{n}
+(\sin.m\omega+3\sin.3m\omega+5\sin.5m\omega
++\ldots+\lambda\sin.\lambda m\omega)
+=-\frac{2\omega}{n}q;
+\end{aligned}
+\]
+我们分别来求它们，而对于后一个，
+既然我们前面已有
+\[
+\cos.m\omega+\cos.3m\omega+\cos.5m\omega
++\ldots+\cos.\lambda m\omega
+=s=\frac{\sin.(\lambda+1)m\omega}{2\sin.m\omega},
+\]
+若我们把角 $\omega$ 看作变量，微分给出
+\[
+\begin{aligned}
+&-m\partial\omega\,
+(\sin.m\omega+3\sin.3m\omega+5\sin.5m\omega
++\ldots+\lambda\sin.\lambda m\omega)\\
+&\qquad=
+\frac{(\lambda+1)m\partial\omega\cos.(\lambda+1)m\omega}
+{2\sin.m\omega}
+-\frac{m\partial\omega\sin.(\lambda+1)m\omega\cos.m\omega}
+{2\sin.m\omega^2}
+\end{aligned}
+\]
+〔译注：$\sin.m\omega^2$ 即 $(\sin.m\omega)^2$，下同〕，
+因此
+\[
+\begin{aligned}
+-q&=
+\frac{(\lambda+1)\cos.(\lambda+1)m\omega}{2\sin.m\omega}
+-\frac{\sin.(\lambda+1)m\omega\cos.m\omega}
+{2\sin.m\omega^2},\quad\text{即}\\
+-q&=
+\frac{\lambda\cos.(\lambda+1)m\omega}{2\sin.m\omega}
+-\frac{\sin.\lambda m\omega}{2\sin.m\omega^2}.
+\end{aligned}
+\]
+对于另一个级数
+\[
+p=\sin.m\omega+\sin.3m\omega+\sin.5m\omega
++\ldots+\sin.\lambda m\omega,
+\]
+我们两边乘以 $2\sin.m\omega$，便有
+\[
+\begin{aligned}
+2p\sin.m\omega
+={}&1-\cos.2m\omega-\cos.4m\omega-\cos.6m\omega
+-\ldots-\cos.(\lambda+1)m\omega\\
+&+\cos.2m\omega+\cos.4m\omega+\cos.6m\omega,
+\end{aligned}
+\]
+这样便有
+$p=\dfrac{1-\cos.(\lambda+1)m\omega}{2\sin.m\omega}$。
+
+若现在 $n$ 是偶数，便有 $\lambda=n-1$，
+由此
+\[
+\begin{aligned}
+\cos.(\lambda+1)m\omega&=\cos.nm\omega=\cos.m\pi,\quad\text{且}\\
+\sin.(\lambda+1)m\omega&=\sin.m\pi=0,
+\end{aligned}
+\]
+因此
+$p=\dfrac{1-\cos.m\pi}{2\sin.m\omega}$ 且
+$-q=\dfrac{n\cos.m\pi}{2\sin.m\omega}$；
+由此所有角合起来
+\[
+\frac{2\pi}{n}\cdot\frac{1-\cos.m\pi}{2\sin.m\omega}
++\frac{2\omega}{n}\cdot\frac{n\cos.m\pi}{2\sin.m\omega}
+=\frac{\pi}{n\sin.m\omega},
+\qquad\text{因为 }n\omega=\pi.
+\]
+现在设 $n$ 是奇数，便有 $\lambda=n-2$，
+由此
+\[
+\begin{aligned}
+\cos.(\lambda+1)m\omega&=\cos.(m\pi-m\omega),\quad\text{且}\\
+\sin.(\lambda+1)m\omega&=\sin.(m\pi-m\omega),
+\quad\text{即}\\
+\cos.(\lambda+1)m\omega&=\cos.m\pi\cos.m\omega,\quad\text{且}\\
+\sin.(\lambda+1)m\omega&=-\cos.m\pi\sin.m\omega,
+\end{aligned}
+\]
+因此
+\[
+\begin{aligned}
+p&=\frac{1-\cos.m\pi\cos.m\omega}{2\sin.m\omega}
+\quad\text{且}\\
+-q&=\frac{(n-1)\cos.m\pi\cos.m\omega}{2\sin.m\omega}
++\frac{\cos.m\pi\cos.m\omega}{2\sin.m\omega}:
+\end{aligned}
+\]
+由此所有角之和
+\[
+\begin{aligned}
+&\frac{\pi(1-\cos.m\pi\cos.m\omega)}{n\sin.m\omega}
++\frac{\omega(n-1)\cos.m\pi\cos.m\omega}{n\sin.m\omega}\\
+&\qquad+\frac{\omega\cos.m\pi\cos.m\omega}{n\sin.m\omega},
+\end{aligned}
+\]
+它因为 $n\omega=\pi$ 而化为
+$\dfrac{\pi}{n\sin.m\omega}$。
+
+因此无论指数 $n$ 是正的还是负的，
+置 $x=\infty$ 我们有
+\[
+\int\frac{x^{m-1}\partial x}{1+x^n}
+=\frac{\pi}{n\sin.m\omega}
+=\frac{\pi}{n\sin.\dfrac{m\pi}{n}}.
+\]
+
+\section*{推论 1}
+\textbf{352.}〔译注：原书编号误印作 252。〕
+由此，上面提到的式子（§349）将是
+\[
+\int\frac{z^{n-k-1}\partial z}{1+z^n}
+=\int\frac{z^{k-1}\partial z}{1+z^n}
+=\frac{\pi}{n\sin.\dfrac{(n-k)\pi}{n}}
+=\frac{\pi}{n\sin.\dfrac{k\pi}{n}},
+\qquad\text{置 }z=\infty.
+\]
+由此还推出，我们已指出与它相等的那个式子也将是：
+\[
+\int\frac{x^{n-k-1}\partial x}{(1-x^n)^{\frac{n-k}{n}}}
+=\int\frac{x^{k-1}\partial x}{(1-x^n)^{\frac{k}{n}}}
+=\frac{\pi}{n\sin.\dfrac{k\pi}{n}},
+\qquad\text{置 }x=1.
+\]
+
+\section*{推论 2}
+\textbf{353.} 我们来逐一列出较简单的情形，
+对于两种式子，置 $z=\infty$ 且 $x=1$；
+{\small
+\[
+\begin{aligned}
+\int\frac{\partial z}{1+zz}
+&=\int\frac{\partial x}{\sqrt{(1-xx)}}
+=\frac{\pi}{2\sin.\frac{1}{2}\pi}
+=\frac{\pi}{2};\\
+\int\frac{\partial z}{1+z^3}
+&=\int\frac{z\partial z}{1+z^3}
+=\int\frac{\partial x}{\sqrt[3]{1-x^3}}
+=\int\frac{x\partial x}{\sqrt[3]{(1+x^3)^2}}\\
+&=\frac{\pi}{3\sin.\frac{1}{3}\pi}
+=\frac{2\pi}{3\sqrt{3}};\\
+\int\frac{\partial z}{1+z^4}
+&=\int\frac{zz\partial z}{1+z^4}
+=\int\frac{\partial x}{\sqrt[4]{1-x^4}}
+=\int\frac{xx\partial x}{\sqrt[4]{(1-x^4)^3}}
+=\frac{\pi}{4\sin.\frac{1}{4}\pi}
+=\frac{\pi}{2\sqrt{2}};\\
+\int\frac{\partial z}{1+z^6}
+&=\int\frac{z^4\partial z}{1+z^6}
+=\int\frac{\partial x}{\sqrt[6]{1-x^6}}
+=\int\frac{x^4\partial x}{\sqrt[6]{(1-x^6)^5}}\\
+&=\frac{\pi}{6\sin.\frac{1}{6}\pi}
+=\frac{\pi}{3}.
+\end{aligned}
+\]
+}
+〔译注：第二行末个分母原书作 $\sqrt[3]{(1+x^3)^2}$，
+应为 $\sqrt[3]{(1-x^3)^2}$。〕
+
+\section*{推论 3}
+\textbf{354.} 既然
+\[
+\frac{1}{(1-x^n)^{\frac{k}{n}}}
+=1+\frac{k}{n}x^n
++\frac{k(k+n)}{n\cdot2n}x^{2n}
++\frac{k(k+n)(k+2n)}{n\cdot2n\cdot3n}x^{3n}
++\text{等等},
+\]
+乘以 $x^{k-1}\partial x$，再积分，并置 $x=1$，便有
+\[
+\begin{aligned}
+\frac{\pi}{n\sin.\dfrac{k\pi}{n}}
+={}&\frac{1}{k}+\frac{k}{n(k+n)}
++\frac{k(k+n)}{n\cdot2n(k+2n)}\\
+&+\frac{k(k+n)(k+2n)}{n\cdot2n\cdot3n(k+3n)}
++\text{等等},
+\end{aligned}
+\]
+而以 $n-k$ 代替 $k$ 写下，也将有
+\[
+\begin{aligned}
+\frac{\pi}{n\sin.\dfrac{k\pi}{n}}
+={}&\frac{1}{n-k}+\frac{n-k}{n(2n-k)}
++\frac{(n-k)(2n-k)}{n\cdot2n(3n-k)}\\
+&+\frac{(n-k)(2n-k)(3n-k)}
+{n\cdot2n\cdot3n(4n-k)}
++\text{等等}.
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{355.} 对于包含超越量的式子，
+我们上面已经展开了积分在给变量
+赋予某个确定值时所取的主要的值；
+这样就不必在这里重新考察这类式子。
+但由此可以理解，积分 $\int X\partial x$ 的那些值
+比其余的值更值得注意，而且大多可以
+表达得简洁得多，它们对应于变量 $x$ 的这样一些值，
+函数 $X$ 在这些值处或者成为无限，
+或者化为零。这样，式子
+$\int\dfrac{x^{m-1}\partial x}{(1-x^n)^{\frac{\mu}{\nu}}}$
+与 $\int\dfrac{z^{m-1}\partial z}{1+z^n}$ 的积分，
+在取 $x=1$ 与 $z=\infty$ 时，
+取得比其余更值得记述的值，
+在那里前者的分母为零，
+而后者的分母成为无限。
+此外值得一切注意的是，我们在这里已经指出，
+积分式 $\int\dfrac{z^{m-1}\partial z}{1+z^n}$
+在 $z=\infty$ 情形的值可以表达得如此简洁，
+即为 $\dfrac{\pi}{n\sin.\dfrac{m}{n}\pi}$，
+而它的证明既然是经过如此曲折的道路建立起来的，
+便理所当然地引起怀疑：
+它可以用容易得多的方法完成，
+即使这个方法尚未看清。
+这一点确实是明显的：
+这个证明必须从倍角的正弦的道理中求得；
+而既然在《引论》中我们已把
+$\sin.\dfrac{m}{n}\pi$ 用无限多个因子的乘积
+表示出来，我们马上将看到，
+由此同一真理可以容易得多地推出，
+即使我也不愿把这条道路看作最自然的。
+我已把下一章指定给这类研究，
+在那里我将教导如何把积分的值——
+正如在本章中它们在某个确定情形下所取的那样——
+用无限乘积、即由无穷多个因子构成的乘积
+表示出来；因为由此显著的助益
+将归于分析〔学〕，而且由此还可以
+期待许多其他的进展。
+
+% —— 本文件译 §330--§355（原书 p.203--224），
+% 即卷一第一部分第八章全章译完；下一章为第九章，
+% §356 起（p.225）。

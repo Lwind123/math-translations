@@ -1,0 +1,1763 @@
+% 欧拉《积分学原理》卷一 第一部分 第三章
+% 底本：1824 年第三版（圣彼得堡）拉丁原文，正文 p.76--107；
+% 本文件译 §126--§188（p.76--107），即全章；§188 为章末，
+% 下一章自 §189（p.108）起。记号从原书：微分记作 \partial x，
+% 平方写作 xx，l 为双曲对数，Arc.\,tang.、Arc.\,sin. 为反正切、反正弦。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{用无穷级数积分微分式}
+% De integratione formularum differentialium per series infinitas
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=0.75cm,
+  box/.style={draw,rounded corners,align=center,font=\small,
+    minimum width=3.1cm,minimum height=0.85cm,inner sep=4pt}]
+\node[box,fill=lightblue,draw=deepblue] (a)
+  {有理分式 $X$\\（functio rationalis fracta）};
+\node[box,fill=lightorange,draw=softorange,below=of a] (b)
+  {展开为递推级数\\$X=Ax^m+Bx^{m+n}+\cdots$};
+\node[box,fill=lightgreen,draw=softgreen,below=of b] (c)
+  {逐项乘 $\partial x$ 并积分\\$\dfrac{M}{x}$ 一项给出 $Ml x$};
+\node[box,fill=lightpurple,draw=softpurple,below left=0.75cm and -0.4cm of c] (d)
+  {对数级数\\$l(a+x)$、$l\frac{a+x}{a-x}$};
+\node[box,fill=lightpurple,draw=softpurple,below right=0.75cm and -0.4cm of c] (e)
+  {圆弧级数\\Arc.\,tang.\,$\dfrac{x}{a}$、Arc.\,sin.\,$x$};
+\draw[->,deepblue,thick] (a)--(b);
+\draw[->,softorange,thick] (b)--(c);
+\draw[->,softpurple,thick] (c)--(d);
+\draw[->,softpurple,thick] (c)--(e);
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 12}
+\textbf{126.} 若 $X$ 是 $x$ 的有理分式函数（functio rationalis fracta），
+把微分式 $\partial y=X\partial x$ 的积分用无穷级数（series infinita）表示出来。
+
+\emph{解。} $X$ 既然是有理分式函数，它的值总可如此展开（evolvi），使
+\[
+X=Ax^m+Bx^{m+n}+Cx^{m+2n}+Dx^{m+3n}+Ex^{m+4n}+\text{等等},
+\]
+其中系数 $A$、$B$、$C$ 等等构成一个递推级数（series recurrens），
+须由该分式的分母来确定。于是把每一项乘以 $\partial x$ 并积分，
+这样积分 $y$ 便由下面的级数表示：
+\[
+y=\frac{Ax^{m+1}}{m+1}+\frac{Bx^{m+n+1}}{m+n+1}
++\frac{Cx^{m+2n+1}}{m+2n+1}+\text{等等}+\text{常数},
+\]
+其中若在 $X$ 的级数中出现 $\dfrac{M}{x}$ 这样的一项，
+则积分中将进入一项 $Ml x$。
+
+\section*{注释}
+\textbf{127.} 积分 $\int X\partial x$ 若不是代数的（algebraicum），
+便用对数（logarithmi）和角度（anguli）表示；由此，对数和角度的值
+便可用无穷级数表示出来。这类级数在《引论》中已经给出许多，
+而在这里通过积分，不仅同样的级数、而且无穷多别的级数也能求得。
+用例子来阐明这一点将是有益的，其中我们主要展开分母为二项式
+（binomium）的这类式子；其次也考察分母为三项式（trinomium）
+或多项式（multinomium）的一些情形。尤其我们要选取这样一些分式，
+它们可以变换为另一个分母为二项式的分式。
+
+\section*{例题 1}
+\textbf{128.} 把微分式 $\dfrac{\partial x}{a+x}$ 用级数积分。
+
+设 $y=\displaystyle\int\frac{\partial x}{a+x}$，则 $y=l(a+x)+\text{常数}$；
+由此把积分如此确定，使它在置 $x=0$ 时消失，便有 $y=l(a+x)-la$。
+今因
+\[
+\frac1{a+x}=\frac1a-\frac{x}{a^2}+\frac{xx}{a^3}
+-\frac{x^3}{a^4}+\frac{x^4}{a^5}-\text{等等},
+\]
+按同一法则确定积分，便有
+\[
+y=\frac{x}{a}-\frac{xx}{2a^2}+\frac{x^3}{3a^3}
+-\frac{x^4}{4a^4}+\frac{x^5}{5a^5}-\text{等等},
+\]
+由此我们得到，正如已经知道的：
+\[
+l(a+x)=la+\frac{x}{a}-\frac{xx}{2a^2}+\frac{x^3}{3a^3}
+-\frac{x^4}{4a^4}+\text{等等}.
+\]
+
+\section*{推论 1}
+\textbf{129.} 若我们取 $x$ 为负，使 $\partial y=\dfrac{\partial x}{a-x}$，
+用同样的方法便可见
+\[
+l(a-x)=la-\frac{x}{a}-\frac{xx}{2a^2}-\frac{x^3}{3a^3}
+-\frac{x^4}{4a^4}-\text{等等},
+\]
+把这些结合起来：
+\[
+l(aa-xx)=2la-\frac{xx}{aa}-\frac{x^4}{2a^4}
+-\frac{x^6}{3a^6}-\frac{x^8}{4a^8}-\text{等等},
+\]
+以及
+\[
+l\frac{a+x}{a-x}=\frac{2x}{a}+\frac{2x^3}{3a^3}
++\frac{2x^5}{5a^5}+\frac{2x^7}{7a^7}+\text{等等}.
+\]
+
+\section*{推论 2}
+\textbf{130.} 后面这些级数是通过积分下列式子求得的：
+\[
+\frac{-2x\partial x}{aa-xx}
+=-2x\partial x\left(\frac1{aa}+\frac{xx}{a^4}
++\frac{x^4}{a^6}+\text{等等}\right),
+\]
+\[
+\frac{2a\partial x}{aa-xx}
+=2a\partial x\left(\frac1{aa}+\frac{xx}{a^4}
++\frac{x^4}{a^6}+\text{等等}\right).
+\]
+而 $\displaystyle\int\frac{-2x\partial x}{aa-xx}=l(aa-xx)-laa$，
+$\displaystyle\int\frac{2a\partial x}{aa-xx}=l\frac{a+x}{a-x}$，
+因此我们已经可以不必再用级数积分这些式子了。
+
+\section*{例题 2}
+\textbf{131.} 把微分式 $\dfrac{a\partial x}{aa+xx}$ 用级数积分。
+
+设 $\partial y=\dfrac{a\partial x}{aa+xx}$，因
+$y=\text{Arc.\,tang.\,}\dfrac{x}{a}$，同一个角度将用无穷级数表示。
+因为我们有
+\[
+\frac{a}{aa+xx}=\frac1a-\frac{xx}{a^3}+\frac{x^4}{a^5}
+-\frac{x^6}{a^7}+\frac{x^8}{a^9}-\text{等等},
+\]
+积分便有
+\[
+y=\text{Arc.\,tang.\,}\frac{x}{a}
+=\frac{x}{a}-\frac{x^3}{3a^3}+\frac{x^5}{5a^5}
+-\frac{x^7}{7a^7}+\text{等等}.
+\]
+
+\section*{例题 3}
+\textbf{132.} 把下列式子的积分
+$\dfrac{\partial x}{1+x^3}$ 与 $\dfrac{x\partial x}{1+x^3}$ 用级数表示。
+
+因 $\dfrac1{1+x^3}=1-x^3+x^6-x^9+x^{12}-\text{等等}$，便有
+\[
+\int\frac{\partial x}{1+x^3}
+=x-\frac14x^4+\frac17x^7-\frac1{10}x^{10}
++\frac1{13}x^{13}-\text{等等},
+\]
+\[
+\int\frac{x\partial x}{1+x^3}
+=\frac12xx-\frac15x^5+\frac18x^8-\frac1{11}x^{11}
++\frac1{14}x^{14}-\text{等等}.
+\]
+但由 §77，我们用对数和角度有
+\[
+\begin{aligned}
+\int\frac{\partial x}{1+x^3}
+={}&\frac13l(1+x)-\frac23\cos\frac{\pi}{3}\,
+l\sqrt{1-2x\cos\frac{\pi}{3}+xx}\\
+&+\frac23\sin\frac{\pi}{3}\,
+\text{Arc.\,tang.\,}\frac{x\sin\frac{\pi}{3}}
+{1-x\cos\frac{\pi}{3}},
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\int\frac{x\partial x}{1+x^3}
+={}&-\frac13l(1+x)-\frac23\cos\frac{2\pi}{3}\,
+l\sqrt{1-2x\cos\frac{\pi}{3}+xx}\\
+&+\frac23\sin\frac{\pi}{3}\,
+\text{Arc.\,tang.\,}\frac{x\sin\frac{\pi}{3}}
+{1-x\cos\frac{\pi}{3}}.
+\end{aligned}
+\]
+而 $\cos\dfrac{\pi}{3}=\dfrac12$，$\cos\dfrac{2\pi}{3}=-\dfrac12$，
+$\sin\dfrac{\pi}{3}=\dfrac{\sqrt3}{2}$，
+$\sin\dfrac{2\pi}{3}=\dfrac{\sqrt3}{2}$；由此得
+\[
+\int\frac{\partial x}{1+x^3}
+=\frac13l(1+x)-\frac13l\sqrt{1-x+xx}
++\frac1{\sqrt3}\text{Arc.\,tang.\,}\frac{x\sqrt3}{2-x},
+\]
+\[
+\int\frac{x\partial x}{1+x^3}
+=-\frac13l(1+x)+\frac13l\sqrt{1-x+xx}
++\frac1{\sqrt3}\text{Arc.\,tang.\,}\frac{x\sqrt3}{2-x},
+\]
+其中积分与级数都如此取，使它们在置 $x=0$ 时消失。
+
+\section*{推论 1}
+\textbf{133.} 因此把这些级数相加，便得出
+\[
+\begin{aligned}
+\frac{2}{\sqrt3}\text{Arc.\,tang.\,}\frac{x\sqrt3}{2-x}
+={}&x+\frac12xx-\frac14x^4-\frac15x^5
++\frac17x^7+\frac18x^8\\
+&-\frac1{10}x^{10}-\frac1{11}x^{11}+\text{等等};
+\end{aligned}
+\]
+而把后者从前者中减去，便得
+\[
+\begin{aligned}
+\frac23l\frac{1+x}{\sqrt{1-x+xx}}
+={}&x-\frac12xx-\frac14x^4+\frac15x^5
++\frac17x^7-\frac18x^8\\
+&-\frac1{10}x^{10}+\frac1{11}x^{11}+\text{等等},
+\end{aligned}
+\]
+它的值也是 $\dfrac13l\dfrac{(1+x)^3}{1+x^3}$。
+
+\section*{推论 2}
+\textbf{134.} 因 $\displaystyle\int\frac{xx\partial x}{1+x^3}
+=\frac13l(1+x^3)$，用同样的方法便有
+\[
+\frac13l(1+x^3)=\frac13x^3-\frac16x^6+\frac19x^9
+-\frac1{12}x^{12}+\text{等等},
+\]
+把这个级数加到前面的级数上，$x$ 的一切幂（potestates）都会出现。
+
+\section*{例题 4}
+\textbf{135.} 把这个积分
+$y=\displaystyle\int\frac{(1+xx)\partial x}{1+x^4}$ 用级数表示。
+
+因 $\dfrac1{1+x^4}=1-x^4+x^8-x^{12}+x^{16}-\text{等等}$，便有
+\[
+y=x+\frac13x^3-\frac15x^5-\frac17x^7+\frac19x^9
++\frac1{11}x^{11}-\frac1{13}x^{13}-\frac1{15}x^{15}
++\text{等等}.
+\]
+但由 §82，其中 $m=1$、$n=4$，置 $\dfrac{\pi}{4}=\omega$，
+由此得积分
+\[
+y=\sin\omega\,\text{Arc.\,tang.\,}
+\frac{x\sin\omega}{1-x\cos\omega}
++\sin3\omega\,\text{Arc.\,tang.\,}
+\frac{x\sin3\omega}{1-x\cos3\omega}.
+\]
+而因 $\omega=45^\circ$，有 $\sin\omega=\dfrac1{\sqrt2}$，
+$\cos\omega=\dfrac1{\sqrt2}$，$\sin3\omega=\dfrac1{\sqrt2}$，
+$\cos3\omega=-\dfrac1{\sqrt2}$；由此我们有
+\[
+y=\frac1{\sqrt2}\text{Arc.\,tang.\,}\frac{x}{\sqrt2-x}
++\frac1{\sqrt2}\text{Arc.\,tang.\,}\frac{x}{\sqrt2+x}
+=\frac1{\sqrt2}\text{Arc.\,tang.\,}\frac{x\sqrt2}{1-xx}.
+\]
+
+\section*{例题 5}
+\textbf{136.} 把这个积分
+$y=\displaystyle\int\frac{(1+x^4)\partial x}{1+x^6}$ 用级数表示。
+
+因 $\dfrac1{1+x^6}=1-x^6+x^{12}-x^{18}+x^{24}-\text{等等}$，便有
+\[
+y=x+\frac15x^5-\frac17x^7-\frac1{11}x^{11}
++\frac1{13}x^{13}+\frac1{17}x^{17}-\text{等等}.
+\]
+但由 §82，其中 $m=1$、$n=6$，且 $\omega=\dfrac{\pi}{6}=30^\circ$，有
+\[
+\begin{aligned}
+y={}&\frac23\sin\omega\,\text{Arc.\,tang.\,}
+\frac{x\sin\omega}{1-x\cos\omega}
++\frac23\sin3\omega\,\text{Arc.\,tang.\,}
+\frac{x\sin3\omega}{1-x\cos3\omega}\\
+&+\frac23\sin5\omega\,\text{Arc.\,tang.\,}
+\frac{x\sin5\omega}{1-x\cos5\omega};
+\end{aligned}
+\]
+而 $\sin\omega=\dfrac12$，$\cos\omega=\dfrac{\sqrt3}{2}$，
+$\sin3\omega=1$，$\cos3\omega=0$，$\sin5\omega=\dfrac12$，
+$\cos5\omega=-\dfrac{\sqrt3}{2}$；因此
+\[
+y=\frac13\text{Arc.\,tang.\,}\frac{x}{2-x\sqrt3}
++\frac23\text{Arc.\,tang.\,}x
++\frac13\text{Arc.\,tang.\,}\frac{x}{2+x\sqrt3},
+\]
+即
+\[
+y=\frac13\text{Arc.\,tang.\,}\frac{x}{1-xx}
++\frac23\text{Arc.\,tang.\,}x
+=\frac13\text{Arc.\,tang.\,}\frac{3x(1-xx)}{1-4xx+x^4}.
+\]
+% 译注：末式分母首项原书印作 3-4xx+x^4；由求导核验应为 1-4xx+x^4，
+% §137、§138 中亦作 1-4xx+x^4，故此处从正。
+
+\section*{推论 1}
+\textbf{137.} 设 $z=\displaystyle\int\frac{xx\partial x}{1+x^6}
+=\dfrac13x^3-\dfrac19x^9+\dfrac1{15}x^{15}
+-\dfrac1{21}x^{21}+\text{等等}$，
+而置 $x^3=u$，有
+\[
+z=\frac13\int\frac{\partial u}{1+uu}
+=\frac13\text{Arc.\,tang.\,}u
+=\frac13\text{Arc.\,tang.\,}x^3.
+\]
+由此构成这样一个混合级数（series mixta）：
+\[
+x+\frac{n}{3}x^3+\frac15x^5-\frac17x^7-\frac{n}{9}x^9
+-\frac1{11}x^{11}+\frac1{13}x^{13}+\frac{n}{15}x^{15}
++\frac1{17}x^{17}-\text{等等},
+\]
+它的和是
+$\dfrac13\text{Arc.\,tang.\,}\dfrac{3x(1-xx)}{1-4xx+x^4}
++\dfrac{n}{3}\text{Arc.\,tang.\,}x^3$。
+
+\section*{推论 2}
+\textbf{138.} 若此处取 $n=-1$，把两个角度合并为一个，便得
+\[
+\begin{aligned}
+&\frac13\text{Arc.\,tang.\,}\frac{3x(1-xx)}{1-4xx+x^4}
+-\frac13\text{Arc.\,tang.\,}x^3\\
+&\qquad=\frac13\text{Arc.\,tang.\,}
+\frac{3x-4x^3+4x^5-x^7}{1-4xx+4x^4-3x^6},
+\end{aligned}
+\]
+这个分式用 $1-xx+x^4$ 除之，化为 $\dfrac{3x-x^3}{1-3xx}$，
+它是以 $x$ 为正切（tangens）的三倍角的正切，因此
+$\dfrac13\text{Arc.\,tang.\,}\dfrac{3x-x^3}{1-3xx}
+=\text{Arc.\,tang.\,}x$，这正是所求得的级数明显表明的。
+
+\section*{例题 6}
+\textbf{139.} 把这个式子
+$\partial y=\dfrac{(x^{m-1}+x^{n-m-1})\partial x}{1+x^n}$ 用级数积分。
+
+因 $\dfrac1{1+x^n}=1-x^n+x^{2n}-x^{3n}+x^{4n}-\text{等等}$，将有
+\[
+y=\frac{x^m}{m}+\frac{x^{n-m}}{n-m}-\frac{x^{n+m}}{n+m}
+-\frac{x^{2n-m}}{2n-m}+\frac{x^{2n+m}}{2n+m}
++\frac{x^{3n-m}}{3n-m}-\text{等等}.
+\]
+因此这个级数由 §82 表示若干圆弧（arcus circulares）的总和，
+那些圆弧在那里可以见到。
+
+\section*{推论}
+\textbf{140.} 用同样的方法，提出式子
+$\partial z=\dfrac{(x^{m-1}-x^{n-m-1})\partial x}{1-x^n}$，
+因 $\dfrac1{1-x^n}=1+x^n+x^{2n}+x^{3n}+\text{等等}$，
+求得
+\[
+z=\frac{x^m}{m}-\frac{x^{n-m}}{n-m}+\frac{x^{n+m}}{n+m}
+-\frac{x^{2n-m}}{2n-m}+\frac{x^{2n+m}}{2n+m}
+-\frac{x^{3n-m}}{3n-m}+\text{等等},
+\]
+它的值已在 §84 给出。
+
+\section*{例题 7}
+\textbf{141.} 把这个式子
+$\partial y=\dfrac{(1+2x)\partial x}{1+x+xx}$ 用级数积分。
+
+首先积分显然是 $y=l(1+x+xx)$；而为了把它化为级数，
+把分子和分母乘以 $1-x$，使
+$\partial y=\dfrac{(1+x-2xx)\partial x}{1-x^3}$。
+今因 $\dfrac1{1-x^3}=1+x^3+x^6+x^9+x^{12}+\text{等等}$，
+积分便有
+\[
+y=x+\frac{xx}{2}-\frac{2x^3}{3}+\frac{x^4}{4}+\frac{x^5}{5}
+-\frac{2x^6}{6}+\frac{x^7}{7}+\frac{x^8}{8}
+-\frac{2x^9}{9}+\text{等等}.
+\]
+
+\section*{推论 1}
+\textbf{142.} 用同样的方法可以求得 $y=l(1+x+xx+x^3)$ 的级数。
+因为因 $y+l(1-x)=l(1-x^4)$，有
+\[
+\begin{aligned}
+y={}&x+\frac{xx}{2}+\frac{x^3}{3}+\frac{x^4}{4}
++\frac{x^5}{5}+\frac{x^6}{6}+\frac{x^7}{7}
++\frac{x^8}{8}+\frac{x^9}{9}+\frac{x^{10}}{10}
++\text{等等}\\
+&-x^4-\frac{x^8}{2}-\cdots,
+\end{aligned}
+\]
+即
+\[
+y=x+\frac{xx}{2}+\frac{x^3}{3}-\frac{3x^4}{4}
++\frac{x^5}{5}+\frac{x^6}{6}+\frac{x^7}{7}
+-\frac{3x^8}{8}+\frac{x^9}{9}+\text{等等}.
+\]
+
+\section*{推论 2}
+\textbf{143.} 而分式 $\dfrac{1+2x}{1+x+xx}$ 用递推级数展开，给出
+\[
+1+x-2xx+x^3+x^4-2x^5+x^6+x^7-2x^8+\text{等等},
+\]
+由此通过积分得到与前面相同的级数。
+
+\section*{例题 8}
+\textbf{144.} 把这个式子
+$\partial y=\dfrac{\partial x}{1-2x\cos\zeta+xx}$ 用级数积分。
+
+由 §64，其中 $A=1$、$B=0$、$a=1$、$b=1$，这个式子的积分是
+$y=\dfrac1{\sin\zeta}\text{Arc.\,tang.\,}
+\dfrac{x\sin\zeta}{1-x\cos\zeta}$。
+而用递推级数我们求得
+\[
+\begin{aligned}
+\frac1{1-2x\cos\zeta+xx}
+={}&1+2x\cos\zeta+(4\cos\zeta^2-1)xx\\
+&+(8\cos\zeta^3-4\cos\zeta)x^3
++(16\cos\zeta^4-12\cos\zeta^2+1)x^4\\
+&+(32\cos\zeta^5-32\cos\zeta^3+6\cos\zeta)x^5
++\text{等等},
+\end{aligned}
+\]
+把这个级数乘以 $\partial x$ 并积分，便得到所求的。
+而把 $\cos\zeta$ 的幂化为多倍角的余弦（cosinus angulorum
+multiplorum），求得
+\[
+\begin{aligned}
+y={}&x+\frac12xx(2\cos\zeta)
++\frac13x^3(2\cos2\zeta+1)\\
+&+\frac14x^4(2\cos3\zeta+2\cos\zeta)
++\frac15x^5(2\cos4\zeta+2\cos2\zeta+1)\\
+&+\frac16x^6(2\cos5\zeta+2\cos3\zeta+2\cos\zeta)
++\text{等等}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{145.} 若置
+$\partial z=\dfrac{(1-x\cos\zeta)\partial x}{1-2x\cos\zeta+xx}$，
+则由 §63，$A=1$、$B=-\cos\zeta$、$a=1$、$b=1$，因此
+\[
+z=-\cos\zeta\,l\sqrt{1-2x\cos\zeta+xx}
++\sin\zeta\,\text{Arc.\,tang.\,}
+\frac{x\sin\zeta}{1-x\cos\zeta}.
+\]
+而用级数，因
+\[
+\frac{1-x\cos\zeta}{1-2x\cos\zeta+xx}
+=1+x\cos\zeta+x^2\cos2\zeta+x^3\cos3\zeta
++x^4\cos4\zeta+\text{等等},
+\]
+便得
+\[
+z=x+\frac12xx\cos\zeta+\frac13x^3\cos2\zeta
++\frac14x^4\cos3\zeta+\frac15x^5\cos4\zeta+\text{等等}.
+\]
+
+\section*{推论 2}
+\textbf{146.} 而因
+$\partial z=\dfrac{\partial x(-x\cos\zeta+\cos\zeta^2+\sin\zeta^2)}
+{1-2x\cos\zeta+xx}$，有
+\[
+z=-\cos\zeta\,l\sqrt{1-2x\cos\zeta+xx}
++\sin\zeta^2\int\frac{\partial x}{1-2x\cos\zeta+xx}.
+\]
+因此由此对于
+$y=\displaystyle\int\frac{\partial x}{1-2x\cos\zeta+xx}$
+求得另一个与对数相联系的无穷级数，即
+\[
+\begin{aligned}
+y={}&\frac{\cos\zeta}{\sin\zeta}
+l\sqrt{1-2x\cos\zeta+xx}\\
+&+\frac1{\sin\zeta}\left(x+\frac12xx\cos\zeta
++\frac13x^3\cos2\zeta+\frac14x^4\cos3\zeta
++\text{等等}\right).
+\end{aligned}
+\]
+
+\section*{问题 12}
+\textbf{147.} 把无理微分式（formula differentialis irrationalis）
+$\partial y=x^{m-1}\partial x\,(a+bx^n)^{\mu/\nu}$ 用无穷级数积分。
+
+\emph{解。} 设 $a^{\mu/\nu}=c$，则
+$\partial y=cx^{m-1}\partial x\left(1+\dfrac{b}{a}x^n\right)^{\mu/\nu}$，
+其中我们假定 $c$ 不是虚量（quantitas imaginaria）。
+今因
+\[
+\begin{aligned}
+\left(1+\frac{b}{a}x^n\right)^{\mu/\nu}
+={}&1+\frac{\mu}{1\nu}\frac{b}{a}x^n
++\frac{\mu(\mu-\nu)}{1\nu\cdot2\nu}\frac{bb}{aa}x^{2n}\\
+&+\frac{\mu(\mu-\nu)(\mu-2\nu)}{1\nu\cdot2\nu\cdot3\nu}
+\frac{b^3}{a^3}x^{3n}+\text{等等},
+\end{aligned}
+\]
+积分便有
+\[
+\begin{aligned}
+y=c\Biggl(&\frac{x^m}{m}
++\frac{\mu}{1\nu}\frac{b}{a}\frac{x^{m+n}}{m+n}
++\frac{\mu(\mu-\nu)}{1\nu\cdot2\nu}\frac{bb}{aa}
+\frac{x^{m+2n}}{m+2n}\\
+&+\frac{\mu(\mu-\nu)(\mu-2\nu)}{1\nu\cdot2\nu\cdot3\nu}
+\frac{b^3}{a^3}\frac{x^{m+3n}}{m+3n}
++\text{等等}\Biggr),
+\end{aligned}
+\]
+这个级数无限延续下去，除非 $\dfrac{\mu}{\nu}$ 是正整数
+（numerus integer positivus）。
+
+但若在 $\nu$ 为偶数（numerus par）、而 $a$ 为负量
+（quantitas negativa）的情形，我们的表达式须如此表示：
+\[
+\partial y=x^{m-1}\partial x\,(bx^n-a)^{\mu/\nu}
+=b^{\mu/\nu}x^{m+\mu n/\nu-1}\partial x
+\left(1-\frac{a}{b}x^{-n}\right)^{\mu/\nu}.
+\]
+今因
+\[
+\begin{aligned}
+\left(1-\frac{a}{b}x^{-n}\right)^{\mu/\nu}
+={}&1-\frac{\mu}{1\nu}\frac{a}{b}x^{-n}
++\frac{\mu(\mu-\nu)}{1\nu\cdot2\nu}\frac{aa}{bb}x^{-2n}\\
+&-\frac{\mu(\mu-\nu)(\mu-2\nu)}{1\nu\cdot2\nu\cdot3\nu}
+\frac{a^3}{b^3}x^{-3n}+\text{等等},
+\end{aligned}
+\]
+积分便有
+\[
+\begin{aligned}
+y=b^{\mu/\nu}\Biggl(&
+\frac{\nu x^{m+\mu n/\nu}}{m\nu+\mu n}
+-\frac{\mu}{1\nu}\frac{a}{b}
+\frac{\nu x^{m+(\mu-\nu)n/\nu}}{m\nu+(\mu-\nu)n}\\
+&+\frac{\mu(\mu-\nu)}{1\nu\cdot2\nu}\frac{aa}{bb}
+\frac{\nu x^{m+(\mu-2\nu)n/\nu}}{m\nu+(\mu-2\nu)n}
+-\text{等等}\Biggr).
+\end{aligned}
+\]
+若 $a$ 与 $b$ 是正数（numeri positivi），两种展开都可以使用。
+
+\section*{例题 1}
+\textbf{148.} 把式子 $\partial y=\dfrac{\partial x}{\sqrt{1-xx}}$
+用级数积分。
+
+首先由前面的内容清楚可见 $y=\text{Arc.\,sin.\,}x$，
+这个角度因此也将用无穷级数表示。因为因
+\[
+\frac1{\sqrt{1-xx}}=1+\frac12xx+\frac{1\cdot3}{2\cdot4}x^4
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}x^6+\text{等等},
+\]
+便有
+\[
+y=x+\frac12\cdot\frac{x^3}{3}
++\frac{1\cdot3}{2\cdot4}\cdot\frac{x^5}{5}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}\cdot\frac{x^7}{7}
++\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}\cdot\frac{x^9}{9}
++\text{等等},
+\]
+两个值都如此确定，使它们在置 $x=0$ 时消失。
+
+\section*{推论 1}
+\textbf{149.} 因此若 $x=1$，因
+$\text{Arc.\,sin.\,}1=\dfrac{\pi}{2}$，便有
+\[
+\frac{\pi}{2}=1+\frac1{2\cdot3}
++\frac{1\cdot3}{2\cdot4\cdot5}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot7}
++\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8\cdot9}
++\text{等等}.
+\]
+而若置 $x=\dfrac12$，因
+$\text{Arc.\,sin.\,}\dfrac12=30^\circ=\dfrac{\pi}{6}$，便有
+\[
+\frac{\pi}{6}=\frac12+\frac1{2\cdot2^3\cdot3}
++\frac{1\cdot3}{2\cdot4\cdot2^5\cdot5}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot2^7\cdot7}
++\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8\cdot2^9\cdot9}
++\text{等等},
+\]
+这个级数的前十项相加给出 $0{,}52359877$，
+它的六倍 $3{,}14159262$ 只在第八位数字上与真值有别。
+
+\section*{推论 2}
+\textbf{150.} 提出这个式子
+$\partial y=\dfrac{\partial x}{\sqrt{x-xx}}$，置 $x=uu$，便得
+\[
+\partial y=\frac{2u\partial u}{\sqrt{uu-u^4}}
+=\frac{2\partial u}{\sqrt{1-uu}};
+\]
+因此 $y=2\,\text{Arc.\,sin.\,}u=2\,\text{Arc.\,sin.\,}\sqrt{x}$。
+而用级数便有
+\[
+y=2\left(u+\frac12\cdot\frac{u^3}{3}
++\frac{1\cdot3}{2\cdot4}\cdot\frac{u^5}{5}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}\cdot\frac{u^7}{7}
++\text{等等}\right),
+\]
+即
+\[
+y=2\left(1+\frac12\cdot\frac{x}{3}
++\frac{1\cdot3}{2\cdot4}\cdot\frac{xx}{5}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}\cdot\frac{x^3}{7}
++\text{等等}\right)\sqrt{x}.
+\]
+
+\section*{例题 2}
+\textbf{151.} 把式子 $\partial y=\partial x\sqrt{2ax-xx}$ 用级数积分。
+
+置 $x=uu$，便得 $\partial y=2uu\partial u\sqrt{2a-uu}$；
+而由化约法一（reductio I，§118），有 $n=2$、$m=1$、$a=2a$、
+$b=-1$、$\mu=1$、$\nu=2$；由此
+\[
+\int uu\partial u\sqrt{2a-uu}
+=-\frac14u(2a-uu)\sqrt{2a-uu}
++\frac12a\int\partial u\sqrt{2a-uu};
+\]
+而由第三种化约法，取 $m=1$、$a=2a$、$b=-1$、$n=2$、
+$\mu=-1$、$\nu=2$，便得
+\[
+\int\partial u\sqrt{2a-uu}
+=\frac12u\sqrt{2a-uu}
++a\int\frac{\partial u}{\sqrt{2a-uu}};
+\]
+而 $\displaystyle\int\frac{\partial u}{\sqrt{2a-uu}}
+=\text{Arc.\,sin.\,}\frac{u}{\sqrt{2a}}
+=\text{Arc.\,sin.\,}\sqrt{\frac{x}{2a}}$；因此
+\[
+\begin{aligned}
+\int uu\partial u\sqrt{2a-uu}
+={}&-\frac14u(2a-uu)\sqrt{2a-uu}
++\frac12au\sqrt{2a-uu}\\
+&+\frac12aa\,\text{Arc.\,sin.\,}\sqrt{\frac{x}{2a}}\\
+={}&\frac12u(uu-a)\sqrt{2a-uu}
++\frac12aa\,\text{Arc.\,sin.\,}\sqrt{\frac{x}{2a}}.
+\end{aligned}
+\]
+因此
+\[
+y=\frac12(x-a)\sqrt{2ax-xx}
++aa\,\text{Arc.\,sin.\,}\sqrt{\frac{x}{2a}}.
+\]
+而为了求级数，有
+\[
+\partial y=\sqrt{x}\,\partial x
+\left(1-\frac{x}{2\cdot2a}
+-\frac{1\cdot1}{2\cdot4}\frac{xx}{4aa}
+-\frac{1\cdot1\cdot3}{2\cdot4\cdot6}\frac{x^3}{8a^3}
+-\text{等等}\right)\sqrt{2a},
+\]
+由此积分：
+\[
+\begin{aligned}
+y=\Biggl(&\frac23x^{3/2}
+-\frac12\cdot\frac{2x^{5/2}}{5\cdot2a}
+-\frac{1\cdot1}{2\cdot4}\cdot\frac{2x^{7/2}}{7\cdot4aa}\\
+&-\frac{1\cdot1\cdot3}{2\cdot4\cdot6}
+\cdot\frac{2x^{9/2}}{9\cdot8a^3}
+-\text{等等}\Biggr)\sqrt{2a},
+\end{aligned}
+\]
+即
+\[
+y=\left(\frac23-\frac{x}{5\cdot2a}
+-\frac{1\cdot1}{2\cdot4}\frac{xx}{7\cdot4aa}
+-\frac{1\cdot1\cdot3}{2\cdot4\cdot6}\frac{x^3}{9\cdot8a^3}
+-\text{等等}\right)x\sqrt{2ax}.
+\]
+
+\section*{推论 1}
+\textbf{152.} 积分可以更容易地求得：置 $x=a-v$，
+由此得 $\partial y=-\partial v\sqrt{aa-vv}$，
+而由第三种化约法，
+$\displaystyle\int\partial v\sqrt{aa-vv}
+=\frac12v\sqrt{aa-vv}
++\frac12aa\,\text{Arc.\,sin.\,}\frac{v}{a}$；
+由此
+$y=C-\dfrac12v\sqrt{aa-vv}
+-\dfrac12aa\,\text{Arc.\,sin.\,}\dfrac{v}{a}$，即
+\[
+y=C-\frac12(a-x)\sqrt{2ax-xx}
+-\frac12aa\,\text{Arc.\,sin.\,}\frac{a-x}{a}.
+\]
+因此为了使 $y$ 在置 $x=0$ 时为 $0$，必须取
+$C=\dfrac12aa\,\text{Arc.\,sin.\,}1$，使
+\[
+y=-\frac12(a-x)\sqrt{2ax-xx}
++\frac12aa\,\text{Arc.\,cos.\,}\frac{a-x}{a}.
+\]
+而 $\text{Arc.\,sin.\,}\sqrt{\dfrac{x}{2a}}
+=\dfrac12\text{Arc.\,cos.\,}\dfrac{a-x}{a}$。
+
+\section*{推论 2}
+\textbf{153.} 若我们置 $x=\dfrac{a}{2}$，便得
+$y=-\dfrac{aa\sqrt3}{8}+\dfrac{\pi aa}{6}$，
+而级数给出
+\[
+y=2aa\left(\frac1{2\cdot3}-\frac1{2\cdot5\cdot2^3}
+-\frac{1\cdot1}{2\cdot4\cdot7\cdot2^5}
+-\frac{1\cdot1\cdot3}{2\cdot4\cdot6\cdot9\cdot2^7}
+-\text{等等}\right),
+\]
+由此得到
+\[
+\pi=\frac{3\sqrt3}{4}
++12\left(\frac1{2\cdot3}-\frac1{2\cdot5\cdot2^3}
+-\frac{1\cdot1}{2\cdot4\cdot7\cdot2^5}
+-\text{等等}\right),
+\]
+而由前面的内容（§149）有
+\[
+\pi=3\left(1+\frac1{2\cdot3\cdot2^2}
++\frac{1\cdot3}{2\cdot4\cdot5\cdot2^4}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot7\cdot2^6}
++\text{等等}\right),
+\]
+由它们的结合可以构成许多别的级数。
+
+\section*{例题 3}
+\textbf{154.} 把式子 $\partial y=\dfrac{\partial x}{\sqrt{1+xx}}$
+用级数积分。
+
+积分是 $y=l\left[x+\sqrt{1+xx}\right]$，
+如此取使它在置 $x=0$ 时消失。而因
+\[
+\frac1{\sqrt{1+xx}}=1-\frac12xx+\frac{1\cdot3}{2\cdot4}x^4
+-\frac{1\cdot3\cdot5}{2\cdot4\cdot6}x^6+\text{等等},
+\]
+同一个积分用级数表示便有
+\[
+y=x-\frac1{2\cdot3}x^3+\frac{1\cdot3}{2\cdot4\cdot5}x^5
+-\frac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot7}x^7+\text{等等}.
+\]
+
+\section*{例题 4}
+\textbf{155.} 把式子 $\partial y=\dfrac{\partial x}{\sqrt{xx-1}}$
+用级数积分。
+
+积分给出 $y=l\left[x+\sqrt{xx-1}\right]$，
+它在置 $x=1$ 时消失。今因
+\[
+\frac1{\sqrt{xx-1}}=\frac1x+\frac1{2x^3}
++\frac{1\cdot3}{2\cdot4x^5}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6x^7}+\text{等等},
+\]
+同一个积分便有
+\[
+y=C+lx-\frac1{2\cdot2xx}
+-\frac{1\cdot3}{2\cdot4\cdot4x^4}
+-\frac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot6x^6}
+-\text{等等},
+\]
+为了使它在置 $x=1$ 时消失，常数如此确定，使
+\[
+y=lx+\frac1{2\cdot2}\left(1-\frac1{xx}\right)
++\frac{1\cdot3}{2\cdot4\cdot4}\left(1-\frac1{x^4}\right)
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot6}
+\left(1-\frac1{x^6}\right)+\text{等等}.
+\]
+
+\section*{推论}
+\textbf{156.} 置 $x=1+u$，便得
+\[
+\begin{aligned}
+\partial y&=\frac{\partial u}{\sqrt{2u+uu}}
+=\frac{\partial u}{\sqrt{2u}}\left(1+\frac{u}{2}\right)^{-1/2}\\
+&=\frac{\partial u}{\sqrt{2u}}
+\left(1-\frac12\cdot\frac{u}{2}
++\frac{1\cdot3}{2\cdot4}\cdot\frac{uu}{4}
+-\frac{1\cdot3\cdot5}{2\cdot4\cdot6}\cdot\frac{u^3}{8}
++\text{等等}\right),
+\end{aligned}
+\]
+由此积分将有
+\[
+\begin{aligned}
+y=\frac1{\sqrt2}\Biggl(&2\sqrt{u}
+-\frac12\cdot\frac{2u^{3/2}}{2\cdot3}
++\frac{1\cdot3}{2\cdot4}\cdot\frac{2u^{5/2}}{4\cdot5}\\
+&-\frac{1\cdot3\cdot5}{2\cdot4\cdot6}
+\cdot\frac{2u^{7/2}}{8\cdot7}
++\text{等等}\Biggr),
+\end{aligned}
+\]
+即
+\[
+y=\left(1-\frac{1}{2\cdot3\cdot2}u
++\frac{1\cdot3}{2\cdot4\cdot5\cdot4}uu
+-\frac{1\cdot3\cdot5}{2\cdot4\cdot6\cdot7\cdot8}u^3
++\text{等等}\right)\sqrt{2u}.
+\]
+
+\section*{例题 5}
+\textbf{157.} 把式子 $\partial y=\dfrac{\partial x}{(1-x)^n}$
+用级数积分。
+
+通过积分便得
+\[
+y=\frac1{(n-1)(1-x)^{n-1}}-\frac1{n-1},
+\]
+使 $y$ 在 $x=0$ 时为 $0$，即
+$y=\dfrac{(1-x)^{-n+1}-1}{n-1}$。
+而用级数有
+\[
+\partial y=\partial x\left(1+nx
++\frac{n(n+1)}{1\cdot2}xx
++\frac{n(n+1)(n+2)}{1\cdot2\cdot3}x^3+\text{等等}\right),
+\]
+由此同一个积分如此表示：
+\[
+y=x+\frac{nxx}{2}+\frac{n(n+1)}{1\cdot2\cdot3}x^3
++\frac{n(n+1)(n+2)}{1\cdot2\cdot3\cdot4}x^4+\text{等等}.
+\]
+由此也明显得 $(n-1)y+1=\dfrac1{(1-x)^{n-1}}$。
+
+\section*{注释}
+\textbf{158.} 但这些内容既然太过明显（nimis obvia），
+不值得更详尽地停留在它们上面，我将讲述另一种求级数的方法，
+它更为隐蔽（magis abscondita），在分析学（Analysis）中
+常常能带来卓越的用处。
+
+\section*{问题 13}
+\textbf{159.} 提出微分式
+$\partial y=x^{m-1}\partial x\,(a+bx^n)^{\mu/\nu-1}$，
+用另一种方法把它的积分化为级数。
+
+\emph{解。} 置 $y=(a+bx^n)^{\mu/\nu}z$，便有
+\[
+\partial y=(a+bx^n)^{\mu/\nu-1}
+\left[\partial z(a+bx^n)+\frac{n\mu}{\nu}bx^{n-1}z\partial x\right]:
+\]
+由此得
+\[
+x^{m-1}\partial x=\partial z(a+bx^n)
++\frac{n\mu}{\nu}bx^{n-1}z\partial x,
+\]
+即
+\[
+\nu x^{m-1}\partial x=\nu\partial z(a+bx^n)
++n\mu bx^{n-1}z\partial x.
+\]
+现在，在探究定义 $z$ 值的级数之前，应当注意：在 $x$ 消失的情形，
+有
+\[
+\partial y=a^{\mu/\nu-1}x^{m-1}\partial x=a^{\mu/\nu}\partial z,
+\]
+使 $\partial z=\dfrac1a x^{m-1}\partial x$。因此我们设：
+\[
+z=Ax^m+Bx^{m+n}+Cx^{m+2n}+Dx^{m+3n}+\text{等等},
+\]
+便有
+\[
+\frac{\partial z}{\partial x}=mAx^{m-1}+(m+n)Bx^{m+n-1}
++(m+2n)Cx^{m+2n-1}+\text{等等}.
+\]
+把这些级数代入方程
+\[
+\nu\frac{\partial z}{\partial x}(a+bx^n)
++n\mu bx^{n-1}z-\nu x^{m-1}=0
+\]
+中 $z$ 与 $\dfrac{\partial z}{\partial x}$ 的位置，
+并把每一项按 $x$ 的幂排列，便产生下面这个方程：
+\[
+\left\{\begin{aligned}
+&m\nu aAx^{m-1}+(m+n)\nu aBx^{m+n-1}
++(m+2n)\nu aCx^{m+2n-1}+\text{等等}\\
+&-\nu\qquad\quad+m\nu bA\qquad\qquad+(m+n)\nu bB\\
+&\qquad\qquad\quad+n\mu bA\qquad\qquad+n\mu bB
+\end{aligned}\right\}=0:
+\]
+由此，把每一项置为等于零，所设的系数便由下列式子确定：
+\[
+\begin{aligned}
+m\nu aA-\nu&=0; &\text{由此 }A&=\frac1{ma};\\
+(m+n)\nu aB+(m\nu+n\mu)bA&=0;
+&B&=-\frac{(m\nu+n\mu)b}{(m+n)\nu a}A;\\
+(m+2n)\nu aC+[(m+n)\nu+n\mu]bB&=0;
+&C&=-\frac{[(m+n)\nu+n\mu]b}{(m+2n)\nu a}B;\\
+(m+3n)\nu aD+[(m+2n)\nu+n\mu]bC&=0;
+&D&=-\frac{[(m+2n)\nu+n\mu]b}{(m+3n)\nu a}C;
+\end{aligned}
+\]
+如此，每一个系数都容易由前一个求得。然后便有：
+\[
+y=(a+bx^n)^{\mu/\nu}
+\bigl(Ax^m+Bx^{m+n}+Cx^{m+2n}+Dx^{m+3n}+\text{等等}\bigr).
+\]
+
+\emph{第二种解法。} 正如我们在这里取了按 $x$ 的幂上升的级数，
+同样也可以构成下降的级数：
+\[
+z=Ax^{m-n}+Bx^{m-2n}+Cx^{m-3n}+Dx^{m-4n}+\text{等等},
+\]
+使
+\[
+\frac{\partial z}{\partial x}=(m-n)Ax^{m-n-1}
++(m-2n)Bx^{m-2n-1}+(m-3n)Cx^{m-3n-1}+\text{等等}.
+\]
+代入这些级数，便得出：
+\[
+\left\{\begin{aligned}
+&+(m-n)\nu bAx^{m-1}+(m-n)\nu aAx^{m-n-1}
++(m-2n)\nu aBx^{m-2n-1}\\
+&\qquad\qquad\qquad\qquad+(m-3n)\nu aCx^{m-3n-1}\\
+&+n\mu bA\quad+(m-2n)\nu bB
+\quad+(m-3n)\nu bC\quad+(m-4n)\nu bD\\
+&-\nu\qquad\quad+n\mu bB\qquad
++n\mu bC\qquad+n\mu bD
+\end{aligned}\right\}=0.
+\]
+因此字母 $A$、$B$、$C$ 等等按下列方式确定：
+\[
+\begin{aligned}
+(m-n)\nu bA+n\mu bA-\nu&=0,
+&\text{故 }A&=\frac{\nu}{(m-n)\nu+n\mu}\cdot\frac1b;\\
+(m-n)\nu aA+(m-2n)\nu bB+n\mu bB&=0,
+&B&=-\frac{(m-n)\nu}{(m-2n)\nu+n\mu}\cdot\frac{a}{b}A;\\
+(m-2n)\nu aB+(m-3n)\nu bC+n\mu bC&=0,
+&C&=-\frac{(m-2n)\nu}{(m-3n)\nu+n\mu}\cdot\frac{a}{b}B;\\
+(m-3n)\nu aC+(m-4n)\nu bD+n\mu bD&=0,
+&D&=-\frac{(m-3n)\nu}{(m-4n)\nu+n\mu}\cdot\frac{a}{b}C;
+\end{aligned}
+\]
+在这里，这些字母的递进规律（lex progressionis）再次是明显的。
+
+\section*{推论 1}
+\textbf{160.} 前一个级数之所以值得注意，是因为在
+$(m+in)\nu+n\mu=0$、即 $-\dfrac{m}{n}-\dfrac{\mu}{\nu}=i$
+的情形，它会中断（abrumpitur），并给出积分本身的代数表达式。
+而后一个级数则在每当 $m-in=0$、即 $\dfrac{m}{n}=i$ 时中断，
+其中 $i$ 表示正整数（numerus integer positivus）。
+
+\section*{推论 2}
+\textbf{161.} 然而两个级数也都有某种不便之处，
+以致不能总是派上用场。因为当 $m=0$ 或 $m+in=0$ 时，
+不能用前一个；而当 $(m-in)\nu+n\mu=0$、
+即 $\dfrac{m}{n}+\dfrac{\mu}{\nu}=i$ 时，
+后一个的用处便被取消，因为各项会变成无穷大。
+% 译注：原书此处印作 (m+in)\nu+n\mu=0，与其后的
+% m/n+\mu/\nu=i 符号不合；由后一级数系数的分母核验应为 (m-in)。
+
+\section*{推论 3}
+\textbf{162.} 然而这件事恰好方便地发生：每当一个级数不能应用时，
+另一个必定能够派上用场，只有这样一些情形除外，
+在其中 $-\dfrac{m}{n}$ 与 $\dfrac{\mu}{\nu}+\dfrac{m}{n}$
+都是正整数。而因为这时 $\nu=1$，
+这些情形是有理整数的情形，没有任何困难。
+
+\section*{推论 4}
+\textbf{163.} 两个级数也可以同时为 $z$ 结合起来，如下：
+设前一个级数 $=P$，后一个 $=Q$，
+使既可取 $z=P$，也可取 $z=Q$。
+而把两者结合起来，便有 $z=\alpha P+\beta Q$，
+只要 $\alpha+\beta=1$。
+
+\section*{注释}
+\textbf{164.} 然而，由我们给出 $z$ 的两个级数，
+决不能推出这两个级数彼此相等，
+因为由它们产生的 $y$ 值也不必相等，
+只要它们彼此相差一个常数量即可。
+因此，若把所求得的前一个级数记作 $P$、后一个记作 $Q$，
+因为由前者得 $y=(a+bx^n)^{\mu/\nu}P$，
+由后者得 $y=(a+bx^n)^{\mu/\nu}Q$，
+则 $(a+bx^n)^{\mu/\nu}(P-Q)$ 必定是常数量，
+因此 $P-Q=C(a+bx^n)^{-\mu/\nu}$。
+即是说，两个级数都只给出特积分（integrale particulare），
+因为它们都不包含任何尚未包含在微分式中的常数。
+然而用同一方法，$z$ 的完全值（valor completus）也可以求得：
+因为在所设级数 $P$ 或 $Q$ 之外，还可设
+\[
+z=P+\alpha+\beta x^n+\gamma x^{2n}+\delta x^{3n}
++\varepsilon x^{4n}+\text{等等},
+\]
+代入之后，级数 $P$ 如前确定，
+而对于另一个新级数，须使
+\[
+\left\{\begin{aligned}
+&n\nu a\beta x^{n-1}+2n\nu a\gamma x^{2n-1}
++3n\nu a\delta x^{3n-1}+4n\nu a\varepsilon x^{4n-1}\\
+&+n\mu b\alpha\qquad+n\nu b\beta\qquad
++2n\nu b\gamma\qquad+3n\nu b\delta\\
+&\qquad\qquad\qquad+n\mu b\beta\qquad
++n\mu b\gamma\qquad+n\mu b\delta
+\end{aligned}\right\}=0,
+\]
+由此导出这些确定式：
+\[
+\begin{aligned}
+\beta&=-\frac{\mu b}{\nu a}\cdot\alpha; &
+\gamma&=-\frac{(\mu+\nu)b}{2\nu a}\cdot\beta;\\
+\delta&=-\frac{(\mu+2\nu)b}{3\nu a}\cdot\gamma; &
+\varepsilon&=-\frac{(\mu+3\nu)b}{4\nu a}\cdot\delta
+\quad\text{等等},
+\end{aligned}
+\]
+使我们得到
+\[
+\begin{aligned}
+z=P+\alpha\Biggl(&1-\frac{\mu}{\nu}\cdot\frac{b}{a}x^n
++\frac{\mu(\mu+\nu)}{\nu\cdot2\nu}\cdot\frac{b^2}{a^2}x^{2n}\\
+&-\frac{\mu(\mu+\nu)(\mu+2\nu)}{\nu\cdot2\nu\cdot3\nu}
+\cdot\frac{b^3}{a^3}x^{3n}+\text{等等}\Biggr),
+\end{aligned}
+\]
+即 $z=P+\alpha\left(1+\dfrac{b}{a}x^n\right)^{-\mu/\nu}$，
+由此
+\[
+y=P(a+bx^n)^{\mu/\nu}+\alpha a^{\mu/\nu};
+\]
+这就是完全积分（integrale completum），
+因为常数 $\alpha$ 仍是任意的。
+
+\section*{例题 1}
+\textbf{165.} 用这种方法把式子
+$\partial y=\dfrac{\partial x}{\sqrt{(1-xx)}}$ 用级数积分。
+
+与一般形式比较，设 $a=1$、$b=-1$、$m=1$、$n=2$、$\mu=1$、$\nu=2$：
+由此置 $y=z\sqrt{(1-xx)}$，第一种解法
+\[
+z=Ax+Bx^3+Cx^5+Dx^7+\text{等等}
+\]
+给出
+\[
+A=1,\qquad B=\frac23A;\qquad C=\frac45B;\qquad
+D=\frac67C;\qquad E=\frac89D;\qquad\text{等等},
+\]
+由此我们得到
+\[
+y=\left(x+\frac23x^3+\frac{2\cdot4}{3\cdot5}x^5
++\frac{2\cdot4\cdot6}{3\cdot5\cdot7}x^7+\text{等等}\right)
+\sqrt{(1-xx)},
+\]
+这个积分在置 $x=0$ 时消失，因此 $y=\text{Arc.\,sin.\,}x$。
+另一种方法在这里是徒劳尝试的，因为
+$\dfrac{m}{n}+\dfrac{\mu}{\nu}=1$。
+
+\section*{推论 1}
+\textbf{166.} 置 $x=1$，由此似乎得出 $y=0$，
+因为 $\sqrt{(1-xx)}=0$；但应当考虑，
+在这种情形无穷级数的和是无穷大，
+以致没有什么妨碍 $y=\dfrac{\pi}{2}$。
+若我们置 $x=\dfrac12$，便有 $y=30^\circ=\dfrac{\pi}{6}$，
+因此
+\[
+\frac{\pi}{6}=\left(1+\frac{2}{3\cdot4}
++\frac{2\cdot4}{3\cdot5\cdot4^2}
++\frac{2\cdot4\cdot6}{3\cdot5\cdot7\cdot4^3}
++\text{等等}\right)\frac{\sqrt3}{4}.
+\]
+
+\section*{推论 2}
+\textbf{167.} 用同样的方法，提出式子
+$\partial y=\dfrac{\partial x}{\sqrt{(1+xx)}}$，求得：
+\[
+y=\left(x-\frac23x^3+\frac{2\cdot4}{3\cdot5}x^5
+-\frac{2\cdot4\cdot6}{3\cdot5\cdot7}x^7+\text{等等}\right)
+\sqrt{(1+xx)},
+\]
+且 $y=l\left[x+\sqrt{(1+xx)}\right]$。
+
+\section*{例题 2}
+\textbf{168.} 用这种方法把式子
+$\partial y=\dfrac{\partial x}{x\sqrt{(1-xx)}}$ 用级数积分。
+
+因此 $m=0$、$n=2$、$\mu=1$、$\nu=2$、$a=1$，且 $b=-1$，
+所以必须用另一个级数，取
+\[
+z=\frac{y}{\sqrt{(1-xx)}}
+=Ax^{-2}+Bx^{-4}+Cx^{-6}+Dx^{-8}+\text{等等},
+\]
+并有
+\[
+A=1;\qquad B=\frac23A;\qquad C=\frac45B;\qquad
+D=\frac67C;\qquad\text{等等}.
+\]
+因此由此我们得到：
+\[
+y=\left(\frac1{xx}+\frac{2}{3x^4}
++\frac{2\cdot4}{3\cdot5x^6}
++\frac{2\cdot4\cdot6}{3\cdot5\cdot7x^8}
++\text{等等}\right)\sqrt{(1-xx)}.
+\]
+但积分给出 $y=l\dfrac{1-\sqrt{(1-xx)}}{x}$，
+这些值是一致的，因为两者都在置 $x=1$ 时消失。
+
+\section*{推论 1}
+\textbf{169.} 然而因为这个级数除非取 $x>1$ 否则不收敛，
+而在这种情形式子 $\sqrt{(1-xx)}$ 变成虚的，
+所以这个级数没有任何用处。
+
+\section*{推论 2}
+\textbf{170.} 若提出 $\partial y=\dfrac{\partial x}{x\sqrt{(xx-1)}}$，
+$y$ 的同一个级数乘以 $\sqrt{-1}$ 后出现，便有
+\[
+y=-\left(\frac1{xx}+\frac{2}{3x^4}
++\frac{2\cdot4}{3\cdot5x^6}
++\frac{2\cdot4\cdot6}{3\cdot5\cdot7x^8}
++\text{等等}\right)\sqrt{(xx-1)}.
+\]
+而置 $x=\dfrac1u$，便有
+$\partial y=\dfrac{-\partial u}{\sqrt{(1-uu)}}$，
+且 $y=C-\text{Arc.\,sin.\,}u$，
+即 $y=C-\text{Arc.\,sin.\,}\dfrac1x$：
+在这里必须取 $C=0$，因为那个级数在置 $x=\infty$ 时消失：
+以致 $y=-\text{Arc.\,sin.\,}\dfrac1x$，
+置 $\dfrac1x=v$，它与前面的相一致。
+
+\section*{例题 3}
+\textbf{171.} 用这种方法把式子
+$\partial y=\dfrac{\partial x}{\sqrt{(a+bx^4)}}$ 用级数积分。
+
+这里 $m=1$、$n=4$、$\mu=1$、$\nu=2$，
+因此置 $y=z\sqrt{(a+bx^4)}$，前一种求解给出
+\[
+z=Ax+Bx^5+Cx^9+Dx^{13}+\text{等等},
+\]
+其中
+\[
+A=\frac1a;\qquad B=-\frac{3b}{5a}A;\qquad
+C=-\frac{7b}{9a}B;\qquad D=-\frac{11b}{13a}C;\qquad\text{等等},
+\]
+使
+\[
+y=\left(\frac{x}{a}-\frac{3bx^5}{5aa}
++\frac{3\cdot7b^2x^9}{5\cdot9a^3}
+-\frac{3\cdot7\cdot11b^3x^{13}}{5\cdot9\cdot13a^4}
++\text{等等}\right)\sqrt{(a+bx^4)}.
+\]
+而在这里另一种求解也成立，置
+\[
+z=Ax^{-3}+Bx^{-7}+Cx^{-11}+Dx^{-15}+\text{等等},
+\]
+其中
+\[
+A=-\frac1b;\qquad B=-\frac{3a}{5b}A;\qquad
+C=-\frac{7a}{9b}B;\qquad D=-\frac{11a}{13b}C;\qquad\text{等等},
+\]
+由此得到：
+\[
+y=-\left(\frac1{bx^3}-\frac{3a}{5b^2x^7}
++\frac{3\cdot7aa}{5\cdot9b^3x^{11}}
+-\frac{3\cdot7\cdot11a^3}{5\cdot9\cdot13b^4x^{15}}
++\text{等等}\right)\sqrt{(a+bx^4)},
+\]
+在这两个级数中，前者在置 $x=0$ 时消失，
+后者则在置 $x=\infty$ 时消失。
+
+\section*{推论 1}
+\textbf{172.} 因此这两个级数的差是常数，即：
+\[
+\left\{\begin{aligned}
+&+\frac{x}{a}-\frac{3bx^5}{5aa}
++\frac{3\cdot7b^2x^9}{5\cdot9a^3}
+-\frac{3\cdot7\cdot11b^3x^{13}}{5\cdot9\cdot13a^4}
++\text{等等}\\
+&+\frac1{bx^3}-\frac{3a}{5bbx^7}
++\frac{3\cdot7a^2}{5\cdot9b^3x^{11}}
+-\frac{3\cdot7\cdot11a^3}{5\cdot9\cdot13b^4x^{15}}
++\text{等等}
+\end{aligned}\right\}\sqrt{(a+bx^4)}=\text{常数}.
+\]
+
+\section*{推论 2}
+\textbf{173.} 因此把这两个级数合并，我们将有
+\[
+\frac{a+bx^4}{abx^3}
+-\frac35\cdot\frac{a^3+b^3x^{12}}{a^2b^2x^7}
++\frac{3\cdot7}{5\cdot9}\cdot\frac{a^5+b^5x^{20}}{a^3b^3x^{11}}
+-\text{等等}=\frac{C}{\sqrt{(a+bx^4)}},
+\]
+其中无论给 $x$ 什么值，$C$ 总是得到同一个量。
+
+\section*{推论 3}
+\textbf{174.} 因此若 $a=1$ 且 $b=1$，
+这个级数乘以 $\sqrt{(1+x^4)}$ 后将总是常数，即
+\[
+\left(\frac{1+x^4}{x^3}-\frac35\cdot\frac{1+x^{12}}{x^7}
++\frac{3\cdot7}{5\cdot9}\cdot\frac{1+x^{20}}{x^{11}}
+-\text{等等}\right)\sqrt{(1+x^4)}=C.
+\]
+因此置 $x=1$，便有
+\[
+C=\left(1-\frac35+\frac{3\cdot7}{5\cdot9}
+-\frac{3\cdot7\cdot11}{5\cdot9\cdot13}
++\text{等等}\right)2\sqrt2,
+\]
+无论给 $x$ 什么值，那个级数也等于这个值。
+
+\section*{推论 4}
+\textbf{175.} 这最后一个以交替符号（signa alternantia）进行的级数，
+通过差分（differentiae）容易变换为另一个各项同号的级数，
+由此同一个常数得出
+\[
+C=\left(1+\frac15+\frac{1\cdot3}{5\cdot9}
++\frac{1\cdot3\cdot5}{5\cdot9\cdot13}
++\frac{1\cdot3\cdot5\cdot7}{5\cdot9\cdot13\cdot17}
++\text{等等}\right)\sqrt2,
+\]
+这个级数收敛得相当快，并且近似地 $C=\dfrac{13}{7}$。
+
+\section*{注释}
+\textbf{176.} 这种方法在于：设想某个不定的级数
+（series quaedam indefinita），
+并从事情的本性导出它的确定。
+而它的用处主要见于求解微分方程
+（aequationes differentiales）；
+但在当前的计划中，它也常常有益地被采用。
+靠同一方法，互逆的超越量（quantitates transcendentes
+reciprocae），例如指数以及角的正弦或余弦，
+也用级数表示出来；这些量虽然已经从别处得知，
+但把它们通过积分的探究展示出来仍将是有益的，
+因为用同样的方式，别的卓越的东西也能求得。
+
+\section*{问题 14}
+\textbf{177.} 把指数数量（quantitas exponentialis）$y=a^x$
+化为级数。
+
+\emph{解。} 取对数，我们有 $ly=xla$，微分得
+$\dfrac{\partial y}{y}=\partial x\,la$，
+即 $\dfrac{\partial y}{\partial x}=yla$：
+由此必须用级数求 $y$ 的值。
+而因为完全积分范围更广，
+要注意在我们的情形置 $x=0$ 时必须有 $y=1$：
+因此为 $y$ 设想这个级数：
+\[
+y=1+Ax+Bx^2+Cx^3+Dx^4+\text{等等},
+\]
+由此得
+\[
+\frac{\partial y}{\partial x}
+=A+2Bx+3Cx^2+4Dx^3+\text{等等},
+\]
+代入方程 $\dfrac{\partial y}{\partial x}-yla=0$，便有
+\[
+\left\{\begin{aligned}
+&A+2Bx+3Cx^2+4Dx^3+5Ex^4+\text{等等}\\
+&-la-Ala\,x-Bla\,x^2-Cla\,x^3-Dla\,x^4-\text{等等}
+\end{aligned}\right\}=0,
+\]
+由此系数如此确定：
+\[
+A=la;\qquad B=\frac12Ala;\qquad C=\frac13Bla;\qquad
+D=\frac14Cla\quad\text{等等},
+\]
+如此我们得到：
+\[
+y=a^x=1+\frac{xla}{1}+\frac{x^2(la)^2}{1\cdot2}
++\frac{x^3(la)^3}{1\cdot2\cdot3}
++\frac{x^4(la)^4}{1\cdot2\cdot3\cdot4}+\text{等等},
+\]
+这正是《引论》中给出的那个极著名的级数本身。
+
+\section*{注释}
+\textbf{178.} 对于角的正弦和余弦，
+须下降到二阶微分（differentialia secundi gradus），
+然后须从中导出表示积分的级数。
+而因为双重积分（gemina integratio）要求双重确定，
+所设的级数须满足从事情本性取得的两个条件。
+但这种方法也推广到其他的探究，
+甚至涉及代数量的探究；
+我们在此就从这样一个例子开始。
+
+\section*{问题 15}
+\textbf{179.} 把这个表达式 $y=[x+\sqrt{(1+xx)}]^n$
+化为按 $x$ 的幂进行的级数。
+
+\emph{解。} 因为 $ly=nl\left[x+\sqrt{(1+xx)}\right]$，
+便有 $\dfrac{\partial y}{y}=\dfrac{n\partial x}{\sqrt{(1+xx)}}$；
+现在为了去掉根号（signum radicale），取平方，便有
+\[
+(1+xx)\partial y^2=nnyy\partial x^2.
+\]
+这个方程在取 $\partial x$ 为常数时再微分，
+使除以 $2\partial y$ 后得出
+\[
+\partial\partial y(1+xx)+x\partial x\partial y
+-nny\partial x^2=0:
+\]
+由此必须用级数求出 $y$。
+而首先清楚的是，若 $x=0$，则 $y=1$，
+而若 $x$ 无穷小，则 $y=(1+x)^n=1+nx$。
+因此设想这样一个级数：
+\[
+y=1+nx+Ax^2+Bx^3+Cx^4+Dx^5+Ex^6+\text{等等},
+\]
+由此得到：
+\[
+\frac{\partial y}{\partial x}
+=n+2Ax+3Bxx+4Cx^3+5Dx^4+6Ex^5+\text{等等},
+\]
+以及
+\[
+\frac{\partial\partial y}{\partial x^2}
+=2A+6Bx+12Cxx+20Dx^3+30Ex^4+\text{等等}.
+\]
+因此代入后我们得到：
+\[
+\left\{\begin{aligned}
+&2A+6Bx+12Cxx+20Dx^3+30Ex^4+42Fx^5+\text{等等}\\
+&\qquad\qquad+2A\qquad+6B\qquad+12C\qquad+20D
+\quad+\text{等等}\\
+&\qquad+nx+2A\qquad+3B\qquad+4C\qquad+5D
+\quad+\text{等等}\\
+&-nn-n^3-An^2\qquad-Bn^2\qquad-Cn^2\qquad-Dn^2
+\quad+\text{等等}
+\end{aligned}\right\}=0,
+\]
+由此导出下列确定式
+\[
+\begin{aligned}
+A&=\frac{nn}{2}; & B&=\frac{n(nn-1)}{2\cdot3};\\
+C&=\frac{A(nn-4)}{3\cdot4}; &
+D&=\frac{B(nn-9)}{4\cdot5};\qquad\text{等等},
+\end{aligned}
+\]
+使
+\[
+\begin{aligned}
+y={}&1+nx+\frac{nn}{1\cdot2}x^2
++\frac{n(nn-1)}{1\cdot2\cdot3}x^3
++\frac{nn(nn-4)}{1\cdot2\cdot3\cdot4}x^4\\
+&+\frac{n(nn-1)(nn-9)}{1\cdot2\cdot3\cdot4\cdot5}x^5
++\frac{nn(nn-4)(nn-16)}{1\cdot2\cdot3\cdot4\cdot5\cdot6}x^6\\
+&+\frac{n(nn-1)(nn-9)(nn-25)}
+{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7}x^7+\text{等等}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{180.} 正如 $y=[x+\sqrt{(1+xx)}]^n$，
+若我们设 $z=[-x+\sqrt{(1+xx)}]^n$，
+$z$ 便得出类似的级数，其中 $x$ 只取负值，
+因此由此得出结论：
+\[
+\frac{y+z}{2}=1+\frac{nn}{1\cdot2}x^2
++\frac{nn(nn-4)}{1\cdot2\cdot3\cdot4}x^4
++\frac{nn(nn-4)(nn-16)}{1\cdot2\cdot3\cdot4\cdot5\cdot6}x^6
++\text{等等},
+\]
+以及
+\[
+\begin{aligned}
+\frac{y-z}{2}={}&nx+\frac{n(nn-1)}{1\cdot2\cdot3}x^3
++\frac{n(nn-1)(nn-9)}{1\cdot2\cdot3\cdot4\cdot5}x^5\\
+&+\frac{n(nn-1)(nn-9)(nn-25)}
+{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7}x^7+\text{等等}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{181.} 若置 $x=\sqrt{-1}\sin\Phi$，
+便有 $\sqrt{(1+xx)}=\cos\Phi$；由此
+\[
+y=(\cos\Phi+\sqrt{-1}\sin\Phi)^n
+=\cos n\Phi+\sqrt{-1}\sin n\Phi,
+\]
+以及
+\[
+z=(\cos\Phi-\sqrt{-1}\sin\Phi)^n
+=\cos n\Phi-\sqrt{-1}\sin n\Phi:
+\]
+由此我们推出：
+\[
+\begin{aligned}
+\cos n\Phi={}&1-\frac{nn}{1\cdot2}\sin\Phi^2
++\frac{nn(nn-4)}{1\cdot2\cdot3\cdot4}\sin\Phi^4\\
+&-\frac{nn(nn-4)(nn-16)}{1\cdot2\cdot3\cdot4\cdot5\cdot6}
+\sin\Phi^6+\text{等等},
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\sin n\Phi={}&n\sin\Phi-\frac{n(nn-1)}{1\cdot2\cdot3}\sin\Phi^3
++\frac{n(nn-1)(nn-9)}{1\cdot2\cdot3\cdot4\cdot5}\sin\Phi^5\\
+&-\frac{n(nn-1)(nn-9)(nn-25)}
+{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7}\sin\Phi^7+\text{等等}.
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{182.} 这些级数属于角的倍增（multiplicatio angulorum），
+并且有这个奇特之处：前者只在 $n$ 是偶数（numerus par）的情形中断，
+后者则只在 $n$ 是奇数（numerus impar）的情形中断。
+
+\section*{问题 16}
+\textbf{183.} 提出角 $\Phi$，
+把它的正弦和余弦都用无穷级数表示出来。
+
+\emph{解。} 设 $y=\sin\Phi$ 且 $z=\cos\Phi$，
+便有 $\partial y=\partial\Phi\sqrt{(1-yy)}$
+且 $\partial z=-\partial\Phi\sqrt{(1-zz)}$。
+取平方
+\[
+\partial y^2=\partial\Phi^2(1-yy)
+\qquad\text{且}\qquad
+\partial z^2=\partial\Phi^2(1-zz):
+\]
+在取 $\partial\Phi$ 为常数时微分，便有
+\[
+\partial\partial y=-y\partial\Phi^2
+\qquad\text{且}\qquad
+\partial\partial z=-z\partial\Phi^2,
+\]
+如此 $y$ 与 $z$ 必须由同一个方程确定。
+但对于 $y=\sin\Phi$ 应当注意，
+若 $\Phi$ 消失，则 $y=\Phi$；
+而对于 $z=\cos\Phi$，若 $\Phi$ 消失，
+则 $z=1-\dfrac12\Phi\Phi$，即 $z=1+0\Phi$。
+因此设想
+\[
+y=\Phi+A\Phi^3+B\Phi^5+C\Phi^7+\text{等等},
+\]
+\[
+z=1+\alpha\Phi^2+\beta\Phi^4+\gamma\Phi^6
++\delta\Phi^8+\text{等等},
+\]
+代入后便有：
+\[
+\left\{\begin{aligned}
+&2\cdot3A\Phi+4\cdot5B\Phi^3+6\cdot7C\Phi^5+\text{等等}\\
+&+1\qquad\qquad+A\qquad\qquad+B
+\end{aligned}\right\}=0
+\qquad\text{以及}
+\]
+\[
+\left\{\begin{aligned}
+&1\cdot2\alpha+3\cdot4\beta\Phi^2
++5\cdot6\gamma\Phi^4+\text{等等}\\
+&+1\qquad\qquad+\alpha\qquad\qquad+\beta
+\end{aligned}\right\}=0:
+\]
+由此我们得到：
+\[
+\begin{aligned}
+A&=-\frac1{2\cdot3}; &
+B&=-\frac{A}{4\cdot5}; &
+C&=-\frac{B}{6\cdot7}; &
+D&=-\frac{C}{8\cdot9}; &
+&\text{等等},\\
+\alpha&=-\frac1{1\cdot2}; &
+\beta&=-\frac{\alpha}{3\cdot4}; &
+\gamma&=-\frac{\beta}{5\cdot6}; &
+\delta&=-\frac{\gamma}{7\cdot8}; &
+&\text{等等},
+\end{aligned}
+\]
+由此得到已经极著名的级数：
+\[
+\sin\Phi=\frac{\Phi}{1}-\frac{\Phi^3}{1\cdot2\cdot3}
++\frac{\Phi^5}{1\cdot2\cdot3\cdot4\cdot5}
+-\frac{\Phi^7}{1\cdot2\ldots\ldots7}+\text{等等},
+\]
+\[
+\cos\Phi=1-\frac{\Phi^2}{1\cdot2}
++\frac{\Phi^4}{1\cdot2\cdot3\cdot4}
+-\frac{\Phi^6}{1\cdot2\ldots\ldots6}+\text{等等}.
+\]
+% 译注：余弦级数末项分母原书印作 1.2.....7，
+% 由系数递推核验应为 1.2.....6。
+
+\section*{注释}
+\textbf{184.} 本不必下降到二阶微分：
+而是由式子 $y=\sin\Phi$ 与 $z=\cos\Phi$ 的微分，
+即 $\partial y=z\partial\Phi$ 与 $\partial z=-y\partial\Phi$，
+同样的级数容易求得。
+因为如前设想级数
+$y=\Phi+A\Phi^3+B\Phi^5+C\Phi^7+\text{等等}$
+与 $z=1+\alpha\Phi^2+\beta\Phi^4+\gamma\Phi^6+\text{等等}$，
+代入后将得到：
+\[
+\text{由前者}\qquad
+\left\{\begin{aligned}
+&1+3A\Phi^2+5B\Phi^4+7C\Phi^6+\text{等等}\\
+&-1-\alpha\qquad-\beta\qquad-\gamma
+\end{aligned}\right\}=0,
+\]
+\[
+\text{由后者}\qquad
+\left\{\begin{aligned}
+&2\alpha\Phi+4\beta\Phi^3+6\gamma\Phi^5+\text{等等}\\
+&+1\qquad\qquad+A\qquad\qquad+B
+\end{aligned}\right\}=0:
+\]
+由此得到这些确定式：
+\[
+\alpha=-\frac12;\qquad A=\frac{\alpha}{3};\qquad
+\beta=-\frac{A}{4};\qquad B=\frac{\beta}{5};\qquad
+\gamma=-\frac{B}{6};\qquad C=\frac{\gamma}{7};
+\]
+因此
+\[
+\alpha=-\frac12;\qquad
+\beta=+\frac1{2\cdot3\cdot4};\qquad
+\gamma=-\frac1{2\cdot3\cdot4\cdot5\cdot6};\qquad\text{等等},
+\]
+\[
+A=-\frac1{2\cdot3};\qquad
+B=+\frac1{2\cdot3\cdot4\cdot5};\qquad
+C=-\frac1{2\cdot3\cdot4\cdot5\cdot6\cdot7};\qquad\text{等等},
+\]
+这些值与前面的相一致。
+由此可以理解，为什么两个方程常常同时用级数展开更容易，
+而不是我们想把其中一个单独处理。
+
+\section*{问题 17}
+\textbf{185.} 用级数表示量 $y$ 的值，
+它满足这个方程
+$\dfrac{m\partial y}{\sqrt{(a+byy)}}
+=\dfrac{n\partial x}{\sqrt{(f+gxx)}}$。
+
+\emph{解。} 这个方程的积分给出：
+\[
+\frac{m}{\sqrt b}l\left[\sqrt{(a+byy)}+y\sqrt b\right]
+=\frac{n}{\sqrt g}l\left[\sqrt{(f+gxx)}+x\sqrt g\right]+C,
+\]
+由此我们推出：
+\[
+\begin{aligned}
+y={}&\frac1{2\sqrt b}
+\left(\frac{\sqrt{(f+gxx)}+x\sqrt g}{h}\right)^{n\sqrt b/(m\sqrt g)}\\
+&-\frac{a}{2\sqrt b}
+\left(\frac{\sqrt{(f+gxx)}-x\sqrt g}{k}\right)^{n\sqrt b/(m\sqrt g)},
+\end{aligned}
+\]
+其中常数 $h$ 与 $k$ 如此取，使 $hk=f$。
+% 译注：第二项根号内原书印作 f+axx，
+% 由前式及 hk=f 核验应为 f+gxx。
+由此我们得知，若取 $x$ 为消失的量，将有
+\[
+y=\frac1{2\sqrt b}
+\left(\frac{\sqrt f+x\sqrt g}{h}\right)^{n\sqrt b/(m\sqrt g)}
+-\frac{a}{2\sqrt b}
+\left(\frac{\sqrt f-x\sqrt g}{k}\right)^{n\sqrt b/(m\sqrt g)},
+\]
+即
+\[
+\begin{aligned}
+y={}&\frac1{2\sqrt b}\left[
+\left(\frac{\sqrt k}{\sqrt h}\right)^{n\sqrt b/(m\sqrt g)}
+-a\left(\frac{\sqrt h}{\sqrt k}\right)^{n\sqrt b/(m\sqrt g)}
+\right]\\
+&+\frac{nx}{2m\sqrt f}\left[
+\left(\frac{\sqrt k}{\sqrt h}\right)^{n\sqrt b/(m\sqrt g)}
++a\left(\frac{\sqrt h}{\sqrt k}\right)^{n\sqrt b/(m\sqrt g)}
+\right],
+\end{aligned}
+\]
+或者置 $y=A+Bx$，便有
+$B=\dfrac{n\sqrt{(AAb+a)}}{m\sqrt f}$，
+以致常数 $B$ 由常数
+\[
+A=\frac1{2\sqrt b}\left[
+\left(\frac{\sqrt k}{\sqrt h}\right)^{n\sqrt b/(m\sqrt g)}
+-a\left(\frac{\sqrt h}{\sqrt k}\right)^{n\sqrt b/(m\sqrt g)}
+\right]
+\]
+确定；反过来
+\[
+\left(\frac{\sqrt k}{\sqrt h}\right)^{n\sqrt b/(m\sqrt g)}
+=A\sqrt b+\sqrt{(a+bAA)},
+\]
+以及
+\[
+a\left(\frac{\sqrt h}{\sqrt k}\right)^{n\sqrt b/(m\sqrt g)}
+=-A\sqrt b+\sqrt{(a+bAA)}.
+\]
+现在为了求级数，把所提出的方程取平方
+\[
+mm(f+gxx)\partial y^2=nn(a+byy)\partial x^2,
+\]
+在取 $\partial x$ 为常数时再微分，
+使除以 $2\partial y$ 后得出：
+\[
+mm\partial\partial y(f+gxx)+mmgx\partial x\partial y
+-nnby\partial x^2=0.
+\]
+现在为 $y$ 设想级数：
+\[
+y=A+Bx+Cx^2+Dx^3+Ex^4+Fx^5+\text{等等},
+\]
+代入后将有
+\[
+\left\{\begin{aligned}
+&2mmfC+6mmfDx+12mmfEx^2+20mmfFx^3+\text{等等}\\
+&\qquad\qquad\qquad+2mmgC\qquad+6mmgD
+\quad+\text{等等}\\
+&\qquad+mmgB\qquad+2mmgC\qquad+3mmgD
+\quad+\text{等等}\\
+&-nnbA-nnbB\qquad-nnbC\qquad-nnbD
+\quad-\text{等等}
+\end{aligned}\right\}=0.
+\]
+% 译注：第三行首项原书印作 mmgbB，多一 b；
+% 由方程及下文 D 的确定式核验应为 mmgB。
+因此 $A$ 与 $B$ 既然给定，其余字母如此确定：
+\[
+\begin{aligned}
+C&=\frac{nnb}{2mmf}A;\\
+D&=\frac{nnb-mmg}{2\cdot3mmf}B; &
+E&=\frac{nnb-4mmg}{3\cdot4mmf}C;\\
+F&=\frac{nnb-9mmg}{4\cdot5mmf}D; &
+G&=\frac{nnb-16mmg}{5\cdot6mmf}E;\\
+H&=\frac{nnb-25mmg}{6\cdot7mmf}F; &
+J&=\frac{nnb-36mmg}{7\cdot8mmf}G;
+\end{aligned}
+\]
+% 译注：F 的确定式左端原书印作 E，
+% 依字母次序及 H 式中的 F 核验应为 F。
+如此 $y$ 的级数便得知了。
+
+\section*{例题 1}
+\textbf{186.} 把超越函数（functio transcendens）
+$c^{\text{Arc.\,sin.\,}x}$ 用按 $x$ 的幂进行的级数表示出来。
+
+置 $y=c^{\text{Arc.\,sin.\,}x}$，
+便有 $ly=lc\cdot\text{Arc.\,sin.\,}x$，
+且 $\dfrac{\partial y}{y}
+=\dfrac{\partial x\,lc}{\sqrt{(1-xx)}}$：
+由此 $\partial y^2(1-xx)=yy\partial x^2(lc)^2$，
+微分得
+$\partial\partial y(1-xx)-x\partial x\partial y
+-y\partial x^2(lc)^2=0$。
+现在要注意，置 $x$ 消失时，将有 $y=c^0=1+xlc$；
+由此设想级数
+$y=1+xlc+Ax^2+Bx^3+Cx^4+Dx^5+\text{等等}$，
+代入后将有：
+\[
+\left\{\begin{aligned}
+&1\cdot2A+2\cdot3Bx+3\cdot4Cx^2+4\cdot5Dx^3
++5\cdot6Ex^4\\
+&\qquad\qquad\qquad-1\cdot2A\qquad-2\cdot3B
+\qquad-3\cdot4C\quad\text{等等}\\
+&\qquad-lc\qquad-2A\qquad\qquad-3B
+\qquad\qquad-4C\quad\text{等等}\\
+&-(lc)^2-(lc)^3-A(lc)^2\qquad-B(lc)^2
+\qquad-C(lc)^2
+\end{aligned}\right\}=0.
+\]
+由此其余系数如此确定：
+\[
+\begin{aligned}
+A&=\frac{(lc)^2}{1\cdot2}; &
+B&=\frac{[1+(lc)^2]lc}{2\cdot3};\\
+C&=\frac{4+(lc)^2}{3\cdot4}A; &
+D&=\frac{9+(lc)^2}{4\cdot5}B;\\
+E&=\frac{16+(lc)^2}{5\cdot6}C; &
+F&=\frac{25+(lc)^2}{6\cdot7}D; &
+&\text{等等}.
+\end{aligned}
+\]
+为简便起见设 $lc=\gamma$，便有
+\[
+\begin{aligned}
+c^{\text{Arc.\,sin.\,}x}={}&1+\gamma x
++\frac{\gamma\gamma}{1\cdot2}x^2
++\frac{\gamma(1+\gamma\gamma)}{1\cdot2\cdot3}x^3
++\frac{\gamma\gamma(4+\gamma\gamma)}{1\cdot2\cdot3\cdot4}x^4\\
+&+\frac{\gamma(1+\gamma\gamma)(9+\gamma\gamma)}
+{1\cdot2\cdot3\cdot4\cdot5}x^5
++\frac{\gamma\gamma(4+\gamma\gamma)(16+\gamma\gamma)}
+{1\cdot2\cdot3\cdot4\cdot5\cdot6}x^6+\text{等等}.
+\end{aligned}
+\]
+
+\section*{例题 2}
+\textbf{187.} 置 $x=\sin\Phi$，
+求按 $x$ 的幂进行的级数，它表示角 $n\Phi$ 的正弦。
+
+置 $y=\sin n\Phi$，并注意 $\Phi$ 消失时，
+有 $x=\Phi$ 且 $y=n\Phi=nx$，
+即 $y=0+nx$，这就是所求级数的开头。
+而现在有
+\[
+\partial\Phi=\frac{\partial x}{\sqrt{(1-xx)}},
+\qquad\text{且}\qquad
+n\partial\Phi=\frac{\partial y}{\sqrt{(1-yy)}}.
+\]
+因此
+$\dfrac{\partial y}{\sqrt{(1-yy)}}
+=\dfrac{n\partial x}{\sqrt{(1-xx)}}$，
+取平方得
+$(1-xx)\partial y^2=nn\partial x^2(1-yy)$：
+由此
+$\partial\partial y(1-xx)-x\partial x\partial y
++nny\partial x^2=0$。
+因此设想这个级数
+\[
+y=nx+Ax^3+Bx^5+Cx^7+Dx^9+\text{等等},
+\]
+代入后将有：
+\[
+\left\{\begin{aligned}
+&2\cdot3Ax+4\cdot5Bx^3+6\cdot7Cx^5+8\cdot9Dx^7\\
+&\qquad\qquad-2\cdot3A\qquad-4\cdot5B
+\qquad-6\cdot7C\quad\text{等等}\\
+&-n\qquad-3A\qquad\qquad-5B\qquad\qquad-7C
+\quad\text{等等}\\
+&+n^3\qquad+nnA\qquad\qquad+nnB\qquad\qquad+nnC
+\end{aligned}\right\}=0.
+\]
+由此得到这些确定式：
+\[
+A=-\frac{n(nn-1)}{2\cdot3};\qquad
+B=-\frac{(nn-9)A}{4\cdot5};\qquad
+C=-\frac{(nn-25)B}{6\cdot7};\qquad\text{等等},
+\]
+使
+\[
+\begin{aligned}
+y={}&nx-\frac{n(nn-1)}{1\cdot2\cdot3}x^3
++\frac{n(nn-1)(nn-9)}{1\cdot2\cdot3\cdot4\cdot5}x^5\\
+&-\frac{n(nn-1)(nn-9)(nn-25)}
+{1\cdot2\cdot3\cdot4\cdot5\cdot6\cdot7}x^7+\text{等等},
+\end{aligned}
+\]
+即
+\[
+\sin n\Phi=n\sin\Phi
+-\frac{n(nn-1)}{1\cdot2\cdot3}\sin\Phi^3
++\frac{n(nn-1)(nn-9)}{1\cdot2\cdot3\cdot4\cdot5}\sin\Phi^5
+-\text{等等}.
+\]
+
+\section*{注释}
+\textbf{188.} 因为这个级数只在 $n$ 是奇数的情形中断，
+对于偶数应当注意，
+这个级数可以方便地表示为 $\sin\Phi$ 与另一个级数的乘积，
+后者按 $\Phi$ 的余弦的幂进行。
+为了求它，我们置 $\cos\Phi=u$，
+便有 $\sin n\Phi=z\sin\Phi=z\sqrt{(1-uu)}$；
+由此因为 $\partial\Phi=\dfrac{-\partial u}{\sqrt{(1-uu)}}$，
+微分便有
+\[
+-\frac{n\partial u\cos n\Phi}{\sqrt{(1-uu)}}
+=\partial z\sqrt{(1-uu)}-\frac{zu\partial u}{\sqrt{(1-uu)}},
+\]
+即
+\[
+-n\partial u\cos n\Phi=\partial z(1-uu)-zu\partial u,
+\]
+这个式子在取 $\partial u$ 为常数时再微分，给出：
+\[
+-\frac{nn\partial u^2\sin n\Phi}{\sqrt{(1-uu)}}
+=\partial\partial z(1-uu)-3u\partial u\partial z-z\partial u^2
+=-nnz\partial u^2,
+\]
+因为 $\dfrac{\sin n\Phi}{\sqrt{(1-uu)}}=z$。
+因此 $z=\dfrac{\sin n\Phi}{\sin\Phi}$ 的所求级数
+必须从这个方程求得
+\[
+\partial\partial z(1-uu)-3u\partial u\partial z
+-z\partial u^2+nnz\partial u^2=0,
+\]
+在这里应当注意，因为 $u=\cos\Phi$，
+$u$ 消失时，在这种情形 $\Phi=90^\circ$，
+或者 $z=0$，若 $n$ 是偶数；
+或者 $z=1$，若 $n=4\alpha+1$；
+或者 $z=-1$，若 $n=4\alpha-1$。
+这些情形每一个都须分别展开：
+而为了使每个级数的开头清楚，
+设 $\Phi=90^\circ-\omega$，
+$\omega$ 消失时，有 $u=\cos\Phi=\omega$；
+$\sin\Phi=1$；
+$\sin n\Phi=\sin(90^\circ\cdot n-n\omega)=z$。
+
+现在对于各个情形：
+\[
+\begin{aligned}
+\text{I.}\quad&\text{若 }n=4\alpha; &
+&\text{有 }z=-\sin n\omega=-nu\\
+\text{II.}\quad&\text{若 }n=4\alpha+1; &
+&\text{有 }z=\cos n\omega=1\\
+\text{III.}\quad&\text{若 }n=4\alpha+2; &
+&\text{有 }z=\sin n\omega=+nu\\
+\text{IV.}\quad&\text{若 }n=4\alpha+3; &
+&\text{有 }z=-\cos n\omega=-1
+\end{aligned}
+\]
+由此已经相当著名的级数便推导出来。
+
+% —— 本文件译 §126--§188（原书 p.76--107），即卷一第一部分
+% 第三章全章；§188 为章末，下一章（第四章）自 §189（p.108）起。

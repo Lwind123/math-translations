@@ -1,0 +1,2000 @@
+% 欧拉《积分学原理》卷一 第二部分 第三章
+% （原书结构：Liber prior, Sectio secunda
+%  De integratione aequationum differentialium 之 Caput III）
+% 底本：1824 年第三版（圣彼得堡）拉丁原文 vol1.pdf，
+% 正文 p.305 起，§493 起；全章至 p.338、§539，
+% 下一章（Caput IV）自 p.339 起。
+% 本文件译全章 §493--§539（p.305--338）：
+% 问题 65（§493）及其推论 1--3（§494--§496）、
+% 附注与例（§497--§498）及其推论 1--3（§499--§501）、
+% 问题 66（§502）及其推论 1--5、附注（§503--§508）、
+% 例 1--3（§509、§512、§515）及其推论（§510--§511、
+% §513--§514）与 §516 附注；
+% 问题 67（§517）及其推论 1--4（§518--§521）、
+% §522 附注及其推论 1--4（§523--§526）与 §527 附注、
+% 问题 68（§528）与 §529 附注及其推论 1--3
+% （§530--§532）、§533 附注、
+% 问题 69（§534）及其推论 1--4（§535--§538）
+% 与 §539 附注（至 p.338 章末）。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译；
+% 公式逐页对照底本页图核录，个别小字指数原书印迹
+% 漫漶处按上下文复原并保留原书记号，不擅改结果。
+% 章题原文 De investigatione aequationum differentialium
+% quae per multiplicatores datae formae integrabiles
+% reddantur，直译「探究借给定形式乘子可积的微分方程」。
+% 记号从原书：微分记作 \partial x，平方写作 xx、yy、uu，
+% \surd\, 为根号，l 为双曲对数（今自然对数）；
+% \Phi:z 表示 z 的任意函数（原书作 \Phi:z），
+% Const. 为任意常数，C、D 等亦然；
+% 「本身可积」（per se integrabilis）即今之恰当方程，
+% 判别条件为 (\partial R/\partial y)=(\partial S/\partial x)。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{探究借给定形式乘子可积的微分方程}
+% De investigatione aequationum differentialium quae per
+% multiplicatores datae formae integrabiles reddantur
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.98,
+  box/.style={rounded corners=3pt,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§493、§502、§508）：先给定乘子形式，
+  % 由恰当性条件按 y 的幂次比较系数，反求方程系数；
+  % 或把方程拆成两部分，分别求乘子再使之相合。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,3.4)
+    {给定乘子形式\\如 $\dfrac{1}{yy+My+N}$（§493）\\
+     $\dfrac{y^{m}}{(1+Sy)^{n}}$（§502）};
+  \node[box,draw=softorange,fill=lightorange] (b) at (5.6,3.4)
+    {乘后须本身可积\\
+     $\left(\dfrac{\partial R}{\partial y}\right)=
+      \left(\dfrac{\partial S}{\partial x}\right)$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (5.6,0.9)
+    {按 $y$ 的幂次\\逐项令系数为零};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,0.9)
+    {反求 $P,Q,R$ 等\\得一族可积方程};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (a)
+    node[midway,left,align=center,font=\small]
+    {拆成两部分时\\使两乘子相合（§508）};
+  \node[align=center,font=\small] at (2.8,-0.75)
+    {本章不先给方程再寻乘子，而是先定乘子、再定方程};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 65}
+\textbf{493.} 确定 $x$ 的函数 $P$ 与 $Q$，
+使微分方程
+\[
+Py\,\partial x+(y+Q)\,\partial y=0
+\]
+借乘子 $\dfrac{1}{yy+My+N}$ 成为可积的，
+其中 $M$ 与 $N$ 是 $x$ 的函数。
+
+\emph{解。} 于是必须使 $\partial x$ 的因子
+$\dfrac{Py}{yy+My+N}$ 中由 $y$ 的可变性产生的微分，
+等于 $\partial y$ 的因子
+$\dfrac{y+Q}{yy+My+N}$ 中仅取 $x$ 为变量时的微分。
+这些值相等，略去共同分母，等式给出
+\[
+-2Py^{3}\partial x-PMy^{2}\partial x
+=(y^{3}+Myy+Ny)\partial Q-(y+Q)(y\,\partial M+\partial N),
+\]
+它按 $y$ 的幂次整理后给出
+\[
+\begin{aligned}
+0={}&2Py^{3}\partial x+PMy^{2}\partial x\\
+&+y^{3}\partial Q+My^{2}\partial Q+Ny\,\partial Q\\
+&-y^{3}\partial M-y^{2}\partial N\\
+&\qquad\qquad -Qy^{2}\partial M-Qy\,\partial N .
+\end{aligned}
+\]
+由此把各个幂次分别化为零，首先得到
+$N\partial Q-Q\partial N=0$，
+即 $\dfrac{\partial N}{N}=\dfrac{\partial Q}{Q}$，
+积分之得 $N=\alpha Q$。
+其次，余下的两个条件是
+\[
+\text{I.}\quad 2P\partial x+\partial Q-\partial M=0,
+\qquad
+\text{II.}\quad PM\partial x+M\partial Q-\alpha\partial Q-Q\partial M=0;
+\]
+由此 I.$\cdot M-$II.$\cdot 2$ 给出
+\[
+-M\partial Q-M\partial M+2\alpha\partial Q+2Q\partial M=0,
+\quad\text{即}\quad
+\partial Q+\frac{2Q\,\partial M}{2\alpha-M}
+=\frac{M\,\partial M}{2\alpha-M},
+\]
+它除以 $(2\alpha-M)^{2}$ 并积分，给出
+\[
+\frac{Q}{(2\alpha-M)^{2}}
+=\int\frac{M\,\partial M}{(2\alpha-M)^{3}}
+=-\int\frac{\partial M}{(2\alpha-M)^{2}}
++2\alpha\int\frac{\partial M}{(2\alpha-M)^{3}},
+\]
+即
+\[
+\frac{Q}{(2\alpha-M)^{2}}
+=\frac{-1}{2\alpha-M}+\frac{\alpha}{(2\alpha-M)^{2}}+\beta
+=\frac{M-\alpha}{(2\alpha-M)^{2}}+\beta .
+\]
+故将有
+\[
+Q=M-\alpha+\beta(2\alpha-M)^{2},
+\]
+由此
+\[
+2P\partial x=\partial M-\partial Q
+=+2\beta\,\partial M\,(2\alpha-M);
+\]
+这样，$M$ 可取为 $x$ 的任意函数。
+于是取 $M=2\alpha-X$，
+则 $P\partial x=-\beta X\partial X$，
+且 $Q=\alpha-X+\beta XX$，
+以及 $N=\alpha\alpha-\alpha X+\alpha\beta XX$。
+因此对于这个方程
+\[
+-\beta yX\partial X+\partial y\,(\alpha-X+\beta XX+y)=0
+\]
+我们有这个乘子
+\[
+\frac{1}{yy+(2\alpha-X)y+\alpha(\alpha-X+\beta XX)},
+\]
+借它方程成为可积的。
+
+\section*{推论 1}
+\textbf{494.} 给方程以这种形式
+\[
+\partial y\,(y+A+BV+CVV)-CyV\partial V=0,
+\]
+则 $\alpha=A$；$X=-BV$；
+$\beta XX=\beta BBVV=CVV$，故 $\beta=\dfrac{C}{BB}$，
+于是乘子将是
+\[
+\frac{1}{yy+(2A+BV)y+A(A+BV+CVV)}.
+\]
+
+\section*{推论 2}
+\textbf{495.} 若这里取 $V=a+x$，
+将得到与上面 §488 我们所积分的那个相似的方程，
+乘子也与我们在那里给出的相合。
+而这里乘子更方便地以这种形式表示：
+\[
+\frac{1}{y(y+A)^{2}+BVy(y+A)+ACVVy}.
+\]
+
+\section*{推论 3}
+\textbf{496.} 若置 $y+A=z$，我们的方程将是
+\[
+\partial z\,(z+BV+CVV)-C(z-A)V\partial V=0,
+\]
+与它相配的乘子是
+$\dfrac{1}{(z-A)(zz+BVz+ACVV)}$；
+这样，本身可积的是这个方程
+\[
+\frac{\partial z\,(z+BV+CVV)-C(z-A)V\partial V}
+{(z-A)(zz+BVz+ACVV)}=0.
+\]
+
+\section*{附注}
+\textbf{497.} 正如这里我们为方程
+$Py\,\partial x+(y+Q)\,\partial y=0$
+取乘子为 $\dfrac{y^{-1}}{yy+My+N}$，
+同样更一般地，我们可代之以取
+$\dfrac{y^{\,n-1}}{yy+My+N}$，
+使这个方程
+\[
+\frac{Py^{n}\partial x+(y^{n}+Qy^{\,n-1})\,\partial y}
+{yy+My+N}=0
+\]
+本身应当是可积的；把它与形式
+$R\partial x+S\partial y=0$ 相比较，
+使 $\left(\dfrac{\partial R}{\partial y}\right)
+=\left(\dfrac{\partial S}{\partial x}\right)$，
+我们将有
+\[
+\begin{aligned}
+&(n-2)Py^{\,n+1}+(n-1)PMy^{n}+nPNy^{\,n-1}\\
+&\qquad=(yy+My+N)y^{\,n-1}\frac{\partial Q}{\partial x}
+-(y^{n}+Qy^{\,n-1})
+\left(\frac{y\,\partial M}{\partial x}
++\frac{\partial N}{\partial x}\right),
+\end{aligned}
+\]
+或者，整理方程后，
+\[
+\left.
+\begin{aligned}
+&(n-2)Py^{\,n+1}\partial x+(n-1)PMy^{n}\partial x
++nPNy^{\,n-1}\partial x\\
+&-y^{\,n+1}\partial Q\quad -My^{n}\partial Q
+\quad -Ny^{\,n-1}\partial Q\\
+&+y^{\,n+1}\partial M\quad +y^{n}\partial N
+\quad +y^{\,n-1}Q\partial N\\
+&\qquad\qquad +y^{n}Q\partial M
+\end{aligned}
+\right\}=0;
+\]
+由此把各项化为零，得
+\[
+\begin{aligned}
+\text{I.}\quad&(n-2)P\partial x=\partial Q-\partial M,\\
+\text{II.}\quad&(n-1)MP\partial x=M\partial Q-Q\partial M-\partial N,\\
+\text{III.}\quad&nNP\partial x=N\partial Q-Q\partial N.
+\end{aligned}
+\]
+设 $P\partial x=\partial V$，
+则由第一式 $Q=A+M+(n-2)V$，
+把这个值代入第二式，产生
+\[
+M\partial V+(n-2)V\partial M+A\partial M+\partial N=0,
+\]
+第三式则成为
+\[
+2N\partial V+(n-2)V\partial N+M\partial N-N\partial M+A\partial N=0;
+\]
+由此消去 $\partial V$，求得
+\[
+(n-2)V+A=\frac{MM\partial N-MN\partial M-2N\partial N}
+{\,nN\partial M-M\partial N\,}.
+\]
+但若我们想由此消去 $V$，
+就会落入一个微分--微分方程。
+不过 $n=2$ 的情形可以处理。
+
+\section*{例}
+\textbf{498.} 在这一情形的展开中设 $n=2$，
+使这个方程本身应当是可积的：
+\[
+\frac{y\bigl[Py\,\partial x+(y+Q)\,\partial y\bigr]}
+{yy+My+N}=0.
+\]
+首先必须 $Q=A+M$，
+其次则
+$2AN\partial M-AM\partial N=M(M\partial N-N\partial M)-2N\partial N$，
+因此我们必须积分这个方程；
+它既然不包含在已处理过的任何方程之中，
+就须看它如何能变得更易处理。
+于是置 $M=Nu$，使
+\[
+M\partial N-N\partial M=-NN\partial u,
+\]
+且
+\[
+2N\partial M-M\partial N=2NN\partial u+Nu\partial N,
+\]
+由此
+\[
+\begin{aligned}
+&2ANN\partial u+ANu\partial N+N^{3}u\partial u+2N\partial N=0,\\
+&\text{即}\quad
+\frac{2\partial N}{NN}+\frac{Au\,\partial N}{NN}
++\frac{2A\,\partial u}{N}+u\partial u=0;
+\end{aligned}
+\]
+再设 $\dfrac{1}{N}=v$，即 $N=\dfrac{1}{v}$，将有
+\[
+-2\partial v-Au\partial v+2Av\partial u+u\partial u=0,
+\quad\text{即}\quad
+\partial v-\frac{2Av\,\partial u}{2+Au}
+=\frac{u\partial u}{2+Au}.
+\]
+这里变量 $v$ 只有一次幂，
+因此显然，这个方程除以 $(2+Au)^{2}$ 就成为可积的，
+并且将产生
+\[
+\frac{v}{(2+Au)^{2}}
+=\int\frac{u\partial u}{(2+Au)^{3}}
+=\frac{C}{AA}-\frac{1-Au}{AA(2+Au)^{2}},
+\]
+因此
+$v=\dfrac{C(2+Au)^{2}-1+Au}{AA}$。
+于是为 $u$ 取 $x$ 的任意函数，将有
+\[
+N=\frac{AA}{C(2+Au)^{2}-1+Au},
+\qquad
+M=\frac{AAu}{C(2+Au)^{2}-1+Au},
+\]
+以及
+$Q=\dfrac{A\bigl[C(2+Au)^{2}-1\bigr]}
+{C(2+Au)^{2}-1+Au}$。
+现在由第三个方程得到
+$2NP\partial x=N\partial Q-Q\partial N$，
+即 $2P\partial x=N\partial\cdot\dfrac{Q}{N}$，
+而 $\dfrac{Q}{N}=\dfrac{C(2+Au)^{2}-1}{A}$，
+由此
+$\partial\cdot\dfrac{Q}{N}=2C\partial u\,(2+Au)$，
+因此
+\[
+P\partial x=\frac{AAC\partial u\,(2+Au)}
+{C(2+Au)^{2}-1+Au}.
+\]
+因此我们本身可积的方程是
+\[
+\frac{AACyy\partial u
++y\partial y\bigl[C(2+Au)^{2}y-(1+Au)y
++AC(2+Au)^{2}-A\bigr]}
+{C(2+Au)^{2}yy-(1+Au)yy+AAuy+AA}=0,
+\]
+它置 $Au+2=t$ 后，引入这种形式
+\[
+y\cdot\frac{ACy\,\partial t+y\partial y\,(Ctt-t+1)
++A\partial y\,(Ctt-1)}
+{Cttyy-(t-1)yy+A(t-2)y+AA}=0.
+\]
+由此置 $A=\alpha$；$C=\dfrac{\alpha\gamma}{\beta\beta}$
+且 $t=-\dfrac{\beta x}{\alpha}$，我们求得
+\[
+y\cdot\frac{\alpha\gamma x\partial x
++\partial y\,(\alpha+\beta x+\gamma xx)
+-\alpha\partial y\,(\alpha-\gamma xx)}
+{(\alpha+\beta x+\gamma xx)yy
+-\alpha(\alpha+\beta x)y+\alpha^{3}}=0.
+\]
+
+\section*{推论 1}
+\textbf{499.} 因此以这种方式可以积分这个方程
+\[
+\alpha\gamma xy\,\partial x
++y\partial y\,(\alpha+\beta x+\gamma xx)
+-\alpha\partial y\,(\alpha-\gamma xx)=0,
+\]
+它应当如何化归为变量分离，并不立刻清楚。
+而合适的乘子是
+\[
+\frac{y}{(\alpha+\beta x+\gamma xx)yy
+-\alpha(\alpha+\beta x)y+\alpha^{3}}.
+\]
+
+\section*{推论 2}
+\textbf{500.} 这里乘子也可以这样表示，
+使其分母分解为因子：
+\[
+\resizebox{\textwidth}{!}{$\dfrac{(\alpha+\beta x+\gamma xx)y}
+{\bigl[(\alpha+\beta x+\gamma xx)y
+-\alpha\bigl(\alpha+\tfrac12\beta x\bigr)
++\alpha x\surd\bigl(\tfrac14\beta\beta-\alpha\gamma\bigr)\bigr]
+\bigl[(\alpha+\beta x+\gamma xx)y
+-\alpha\bigl(\alpha+\tfrac12\beta x\bigr)
+-\alpha x\surd\bigl(\tfrac14\beta\beta-\alpha\gamma\bigr)\bigr]}$}.
+\]
+
+\section*{推论 3}
+\textbf{501.} 因此若我们置
+\[
+(\alpha+\beta x+\gamma xx)y
+-\alpha\bigl(\alpha+\tfrac12\beta x\bigr)=\alpha z,
+\]
+乘子将是
+\[
+\frac{\alpha+\tfrac12\beta x+z}
+{\bigl[z+x\surd\bigl(\tfrac14\beta\beta-\alpha\gamma\bigr)\bigr]
+\bigl[z-x\surd\bigl(\tfrac14\beta\beta-\alpha\gamma\bigr)\bigr]}.
+\]
+而由于
+$y=\dfrac{\alpha\alpha+\tfrac12\alpha\beta x+\alpha z}
+{\alpha+\beta x+\gamma xx}$，
+我们的方程将是
+\[
+\gamma xy\,\partial x
++\partial y\,\bigl(z+\tfrac12\beta x+\gamma xx\bigr)=0.
+\]
+而
+\[
+\partial y=
+\frac{-\tfrac12\alpha(\alpha\beta+4\alpha\gamma x
++\beta\gamma xx)\partial x
+-\alpha z\,\partial x\,(\beta+2\gamma x)
++\alpha\partial z\,(\alpha+\beta x+\gamma xx)}
+{(\alpha+\beta x+\gamma xx)^{2}},
+\]
+但把这个值代入，产生一个过于复杂的方程。
+
+\section*{问题 66}
+\textbf{502.} 求这种形式的微分方程
+\[
+yP\partial x+(Qy+R)\,\partial y=0,
+\]
+其中 $P$、$Q$ 与 $R$ 是 $x$ 的函数，
+使它借这个乘子
+$\dfrac{y^{m}}{(1+Sy)^{n}}$ 成为可积的，
+其中 $S$ 也是 $x$ 的函数。
+
+\emph{解。} 因为 $\partial x$ 乘以
+$\dfrac{y^{m+1}P}{(1+Sy)^{n}}$，
+而 $\partial y$ 乘以
+$\dfrac{Qy^{m+1}+Ry^{m}}{(1+Sy)^{n}}$，
+必须
+\[
+\begin{aligned}
+&(m+1)Py^{m}(1+Sy)-nPSy^{m+1}\\
+&\qquad=
+\frac{(1+Sy)(y^{m+1}\partial Q+y^{m}\partial R)
+-ny\,\partial y\,S(Qy^{m+1}+Ry^{m})}{\partial x},
+\end{aligned}
+\]
+展开这个方程后将有
+\[
+\left.
+\begin{aligned}
+&(m+1)Py^{m}\partial x+(m+1-n)PSy^{m+1}\partial x
+-y^{m+2}\partial Q\\
+&-y^{m}\partial R\qquad -y^{m+1}\partial Q
+\qquad\qquad +ny^{m+2}Q\partial S\\
+&\qquad\qquad\qquad -y^{m+1}S\partial R\\
+&\qquad\qquad\qquad +ny^{m+1}R\partial S
+\end{aligned}
+\right\}=0,
+\]
+由此得 $P\partial x=\dfrac{\partial R}{m+1}$，
+且 $S\partial Q=nQ\partial S$，
+因此 $Q=AS^{n}$ 且 $\partial Q=nAS^{n-1}\partial S$，
+把它们代入中间一项，得
+\[
+\frac{m+1-n}{m+1}S\partial R-nAS^{n-1}\partial S
+-S\partial R+nR\partial S=0,
+\]
+即
+\[
+\begin{aligned}
+&-\frac{S\partial R}{m+1}-AS^{n-1}\partial S+R\partial S=0,\\
+&\text{因此}\quad
+\partial R-\frac{(m+1)R\partial S}{S}
+=-(m+1)AS^{n-2}\partial S,
+\end{aligned}
+\]
+它除以 $S^{m+1}$ 并积分，给出
+\[
+\frac{R}{S^{m+1}}
+=B-\frac{(m+1)AS^{\,n-m-2}}{n-m-2}.
+\]
+置 $A=(m+2-n)C$，
+使 $Q=(m+2-n)CS^{n}$，
+且 $R=BS^{m+1}+(m+1)CS^{n-1}$，
+因此
+$P\partial x=BS^{m}\partial S+(n-1)CS^{n-2}\partial S$。
+因此我们将有这个方程
+\[
+y\partial S\bigl[BS^{m}+(n-1)CS^{n-2}\bigr]
++\partial y\bigl[(m+2-n)CS^{n}y
++BS^{m+1}+(m+1)CS^{n-1}\bigr]=0,
+\]
+它乘以 $\dfrac{y^{m}}{(1+Sy)^{n}}$ 成为可积的，
+其中 $S$ 可取为 $x$ 的任意函数。
+
+\section*{推论 1}
+\textbf{503.} 因此可以积分这个方程
+\[
+\begin{aligned}
+&ByS^{m}\partial S+BS^{m+1}\partial y
++(n-1)CyS^{n-2}\partial S+(m+1)CS^{n-1}\partial y\\
+&\qquad\qquad +(m+2-n)CS^{n}y\partial y=0,
+\end{aligned}
+\]
+它自然分解为这两部分
+\[
+BS^{m}(y\partial S+S\partial y)
++CS^{n-2}\bigl[(n-1)y\partial S+(m+1)S\partial y
++(m+2-n)S^{2}y\partial y\bigr]=0,
+\]
+其中每一部分分别乘以
+$\dfrac{y^{m}}{(1+Sy)^{n}}$ 都成为可积的。
+
+\section*{推论 2}
+\textbf{504.} 前一部分 $BS^{m}(y\partial S+S\partial y)$
+借这个乘子 $\dfrac{1}{S^{m}}\Phi:Sy$
+成为可积的；因为这个式子
+$B(y\partial S+S\partial y)\Phi:Sy$
+本身是可积的。因此对于这一部分，
+乘子将是 $S^{\lambda-m}y^{\lambda}(1+Sy)^{\mu}$，
+它确实包含所取的
+$\dfrac{y^{m}}{(1+Sy)^{n}}$，
+只要取 $\lambda=m$ 且 $\mu=-n$。而
+\[
+\int\frac{y^{m}}{(1+Sy)^{n}}\cdot BS^{m}(y\partial S+S\partial y)
+=B\int\frac{v^{m}\partial v}{(1+v)^{n}},
+\]
+置 $Sy=v$。
+
+\section*{推论 3}
+\textbf{505.} 对于另一部分，
+它置 $S=\dfrac{1}{v}$ 后变为
+\[
+\frac{C}{v^{n}}\bigl[-(n-1)y\partial v+(m+1)v\partial y
++(m+2-n)y\partial y\bigr],
+\]
+我们将有
+\[
+\begin{aligned}
+&-\frac{(n-1)Cy}{v^{n}}
+\left(\partial v-\frac{(m+1)v\partial y}{(n-1)y}
+-\frac{(m+2-n)\partial y}{(n-1)}\right)\\
+&=-\frac{(n-1)Cy^{\frac{m+n}{\,n-1\,}}}{v^{n}}
+\left(y^{-\frac{m-1}{n-1}}\partial v
+-\frac{m+1}{n-1}y^{-\frac{m-n}{n-1}}v\partial y
+-\frac{m+2-n}{n-1}y^{-\frac{m-1}{n-1}}\partial y\right)\\
+&=-\frac{(n-1)Cy^{\frac{m+n}{n-1}}}{v^{n}}
+\partial\cdot\left(
+y^{-\frac{m-1}{n-1}}v+y^{\frac{n-m-2}{n-1}}\right).
+\end{aligned}
+\]
+因此这另一部分将这样表示：
+\[
+-(n-1)CS^{n}y^{\frac{m+n}{n-1}}
+\partial\cdot\frac{1+Sy}{y^{\frac{m+1}{n-1}}S}.
+\]
+因此使这一部分成为可积的乘子，
+在一般情形将是
+\[
+\frac{1}{S^{n}y^{\frac{m+n}{n-1}}}
+\Phi:\frac{1+Sy}{y^{\frac{m+1}{n-1}}S}.
+\]
+
+\section*{推论 4}
+\textbf{506.} 因此对于另一部分，乘子将是
+\[
+\frac{(1+Sy)^{\mu}}
+{S^{n+\mu}y^{\frac{m+n+\mu(m+1)}{n-1}}},
+\]
+借它这一部分成为
+\[
+-(n-1)C\cdot
+\frac{(1+Sy)^{\mu}}{S^{\mu}y^{\frac{\mu(m+1)}{n-1}}}
+\partial\cdot\frac{1+Sy}{y^{\frac{m+1}{n-1}}S},
+\]
+它的积分是
+\[
+-\frac{(n-1)Cz^{\mu+1}}{\mu+1},
+\qquad\text{置}\quad
+z=\frac{1+Sy}{y^{\frac{m+1}{n-1}}S}.
+\]
+
+\section*{推论 5}
+\textbf{507.} 现在第一部分的乘子
+$S^{\lambda-m}y^{\lambda}(1+Sy)^{\mu}$
+将与刚才展示的另一部分的乘子相合，
+若取 $\lambda=m$ 且 $\mu=-n$，
+由此产生共同乘子
+$\dfrac{y^{m}}{(1+Sy)^{n}}$，
+由此置 $Sy=v$ 且
+$\dfrac{1+Sy}{y^{\frac{m+1}{n-1}}S}=z$，
+我们方程的积分将是
+\[
+B\int\frac{v^{m}\partial v}{(1+v)^{n}}+Cz^{1-n}=D,
+\quad\text{即}\quad
+B\int\frac{v^{m}\partial v}{(1+v)^{n}}
++\frac{CS^{\,n-1}y^{m+1}}{(1+Sy)^{n-1}}=D.
+\]
+
+\section*{附注}
+\textbf{508.} 因此，我们在这个的问题中学会积分的方程，
+可以按上面已经确立的原理来处理，
+只要为它的两部分分别寻求乘子，
+并使它们彼此相合；
+我们在这里阐明了这一方法的显著用处。
+我们也可以给乘子以这种形式
+$\dfrac{y^{m}}{(1+Sy+Tyy)^{n}}$，
+使这个方程
+\[
+\frac{y^{m}\bigl[yP\partial x+(Qy+R)\,\partial y\bigr]}
+{(1+Sy+Tyy)^{n}}=0
+\]
+本身应当是可积的，
+并且按前面所用的计算，我们求得
+\[
+\begin{aligned}
+&y^{m}\left\{
+\begin{aligned}
+&+(m+1)P\partial x\\ &-\partial R
+\end{aligned}
+\right\}
++y^{m+1}\left\{
+\begin{aligned}
+&+(m+1-n)PS\partial x\\
+&-\partial Q\\
+&-S\partial R\\
+&+nR\partial S
+\end{aligned}
+\right\}
++y^{m+2}\left\{
+\begin{aligned}
+&+(m+1-2n)PT\partial x\\
+&-S\partial Q\\
+&-T\partial R\\
+&+nQ\partial S\\
+&+nR\partial T
+\end{aligned}
+\right\}\\
+&\qquad\qquad\qquad\qquad
++y^{m+3}\left\{
+\begin{aligned}
+&-T\partial Q\\
+&+nQ\partial T
+\end{aligned}
+\right\}=0,
+\end{aligned}
+\]
+由此从最后一项 $-T\partial Q+nQ\partial T=0$
+我们断定 $Q=AT^{n}$，
+并从第一项 $P\partial x=\dfrac{\partial R}{m+1}$，
+把这些值代入中间两项，给出
+\[
+\begin{aligned}
+&R\partial S-\frac{S\partial R}{m+1}-AT^{n-1}\partial T=0,\\
+&R\partial T-\frac{T\partial R}{m+1}
++AT^{n}\partial S-AST^{n-1}\partial T=0,
+\end{aligned}
+\]
+其中前者在 $m=-2$ 时本身成为可积的，
+后者则在 $m=2n-1$ 时可以积分，
+因为这时成为
+\[
+R\partial T-\frac{T\partial R}{n}
++AT^{n-1}(T\partial S-S\partial T)=0,
+\quad\text{即}\quad
+\frac{nR\partial T-T\partial R}{nT^{n+1}}
++\frac{A(T\partial S-S\partial T)}{TT}=0,
+\]
+它的积分是
+$\dfrac{-R}{nT^{n}}+\dfrac{AS}{T}=\dfrac{-B}{n}$；
+由此 $R=BT^{n}+nAT^{n-1}S$。
+此外，$m=-1$ 的情形也值得注意，
+我们连同那些情形在下面所附的例子中展开它。
+
+\section*{例 1}
+\textbf{509.} 确定这个方程
+\[
+yP\partial x+(Qy+R)\,\partial y=0,
+\]
+使它乘以 $\dfrac{1}{y(1+Sy+Tyy)^{n}}$
+后本身成为可积的。
+
+由于 $m=-1$，我们立刻有 $\partial R=0$，
+因此 $R=C$；其次如前 $Q=AT^{n}$
+且 $\partial Q=nAT^{n-1}\partial T$，
+由此其余两个确定条件将是
+\[
+\begin{aligned}
+-PS\partial x+AT^{n-1}\partial T+C\partial S&=0,\\
+-2PT\partial x-AST^{n-1}\partial T
++AT^{n}\partial S+C\partial T&=0,
+\end{aligned}
+\]
+由此消去 $P\partial x$，产生
+\[
+ASST^{n-1}\partial T-2AT^{n}\partial T-AT^{n}S\partial S
++2CT\partial S-CS\partial T=0.
+\]
+这里设 $SS=Tv$，使
+\[
+2T\partial S-S\partial T
+=TS\left(\frac{2\partial S}{S}-\frac{\partial T}{T}\right)
+=\frac{TS\partial v}{v}
+=\frac{T\partial v\surd T}{\surd v},
+\]
+并且成为
+\[
+\tfrac12 AT^{n}v\partial T-2AT^{n}\partial T
+-\tfrac12 AT^{n+1}\partial v
++\frac{CT\partial v\surd T}{\surd v}=0,
+\]
+即以这种方式
+\[
+-\tfrac12 AT^{n+1}\partial\cdot\frac{v-4}{T}
++\frac{CT\partial v\surd T}{\surd v}=0,
+\]
+它的前一部分借乘子
+$\dfrac{1}{T^{n+1}}\Phi:\dfrac{v-4}{T}$
+成为可积的，
+后一部分则借 $\dfrac{1}{T\surd T}\Phi:v$，
+由此共同乘子将是
+\[
+\frac{1}{T(v-4)^{\,n+\frac12}\surd T},
+\]
+由此引出这个积分方程
+\[
+\frac{AT^{\,n-\frac12}}{(2n-1)(v-4)^{\,n-\frac12}}
++C\int\frac{\partial v}{(v-4)^{\,n+\frac12}\surd v}=D,
+\]
+由此 $T$ 由 $v$ 确定；
+其次则 $S=\surd{Tv}$，$R=C$，
+$Q=AT^{n}$，且
+$P\partial x=\dfrac{C\partial S-AT^{n-1}\partial T}{S}$。
+
+\section*{推论 1}
+\textbf{510.} 在 $n=\tfrac12$ 的情形，
+由于 $\int\dfrac{\partial z}{z}=lz$，有
+\[
+\tfrac12 Al\,\frac{T}{v-4}
++C\int\frac{\partial v}{(v-4)\surd v}=\tfrac12 D,
+\quad\text{即}\quad
+\tfrac12 Al\,\frac{T}{v-4}
+-\tfrac12 Cl\,\frac{\surd v+2}{\surd v-2}
+=\tfrac12 D;
+\]
+由此置 $v=4uu$ 且 $C=\lambda A$，将有
+\[
+l\,\frac{T}{1-uu}-\lambda l\,\frac{1+u}{1-u}
+=\text{Const.},
+\quad\text{即}\quad
+T=E(1-uu)\left(\frac{1+u}{1-u}\right)^{\lambda}.
+\]
+由此进而
+\[
+S=2u\surd T
+=2u\left(\frac{1+u}{1-u}\right)^{\frac{\lambda}{2}}
+\surd{E(1-uu)},
+\]
+且 $R=C=\lambda A$；其次
+$Q=A\left(\dfrac{1+u}{1-u}\right)^{\lambda}
+\surd{E(1-uu)}$，
+以及
+$P\partial x=\dfrac{\lambda A\partial u}{u}
++\dfrac{\lambda A\partial T}{2T}
+-\dfrac{A\partial T}{2Tu}$。
+而 $\dfrac{\partial T}{T}
+=\dfrac{-2u\partial u+2\lambda\partial u}{1-uu}$。
+故
+$P\partial x=\dfrac{A\partial u\,(1+\lambda\lambda-2\lambda u)}
+{1-uu}$。
+因此对于这个方程
+\[
+\frac{Ay\partial u\,(1+\lambda\lambda-2\lambda u)}{1-uu}
++A\partial y\left[\lambda
++y\left(\frac{1+u}{1-u}\right)^{\frac{\lambda}{2}}
+\surd{E(1-uu)}\right]=0
+\]
+乘子将是
+\[
+\frac{1}
+{y\surd{\left[1+2uy\left(\frac{1+u}{1-u}\right)^{\frac{\lambda}{2}}
+\surd{E(1-uu)}
++Eyy(1-uu)\left(\frac{1+u}{1-u}\right)^{\lambda}\right]}}.
+\]
+
+\section*{推论 2}
+\textbf{511.} 在 $n=-\tfrac12$ 的情形，我们有
+\[
+-\frac{A(v-4)}{2T}+2C\surd v=-2D,
+\quad\text{即}\quad
+T=\frac{A(v-4)}{4D+4C\surd v}.
+\]
+置 $v=4uu$，使
+$T=\dfrac{A(uu-1)}{D+2Cu}$，
+其次成为
+$S=2u\surd T=2u\surd{\dfrac{A(uu-1)}{D+2Cu}}$，
+$R=C$，$Q=\surd{\dfrac{A(D+2Cu)}{uu-1}}$，
+且
+\[
+P\partial x=\frac{C\partial u}{u}
++\frac{C\partial T}{2T}-\frac{A\partial T}{2TTu}
+=\frac{\partial u\,(C+Du+Cuu)(Cu^{3}-3Cu-D)}
+{u(uu-1)^{2}(D+2Cu)},
+\]
+由此方程与乘子都被确定。
+
+\section*{例 2}
+\textbf{512.} 确定方程
+\[
+yP\partial x+(Qy+R)\,\partial y=0,
+\]
+使它乘以 $\dfrac{1}{y^{2}(1+Sy+Tyy)^{n}}$
+后本身成为可积的。
+
+由于 $m=-2$，由上面的结果我们有
+$RS=\dfrac{A}{n}T^{n}+B$，
+即 $R=\dfrac{AT^{n}}{nS}+\dfrac{B}{S}$，
+把这个值代入另一个方程，给出
+\[
+\frac{(2n+1)AT^{n}\partial T}{nS}
+-\frac{2AT^{n+1}\partial S}{nSS}
++AT^{n}\partial S-AST^{n-1}\partial T
++\frac{B\partial T}{S}-\frac{2BT\partial S}{SS}=0,
+\]
+它区分为这三部分
+\[
+\begin{aligned}
+&\frac{AS}{nT^{n}}
+\left(\frac{(2n+1)T^{2n}\partial T}{S^{2}}
+-\frac{2T^{2n+1}\partial S}{S^{3}}\right)
++AT^{n+1}\left(\frac{\partial S}{T}
+-\frac{S\partial T}{TT}\right)\\
+&\qquad\qquad
++BS\left(\frac{\partial T}{SS}
+-\frac{2T\partial S}{S^{3}}\right)=0,
+\end{aligned}
+\]
+即
+\[
+\frac{AS}{nT^{n}}\partial\cdot\frac{T^{2n+1}}{SS}
++AT^{n+1}\partial\cdot\frac{S}{T}
++BS\partial\cdot\frac{T}{SS}=0.
+\]
+为简略设
+\[
+\frac{T^{2n+1}}{SS}=p,\qquad
+\frac{S}{T}=q,\qquad
+\frac{T}{SS}=r,
+\]
+则 $S=\dfrac{1}{qr}$，$T=\dfrac{1}{qqr}$，
+由此 $p=\dfrac{1}{q^{4n}r^{2n-1}}$；
+我们的方程将是这样
+\[
+\frac{A}{nqr\surd p}\partial p
++\frac{A\surd p}{qr\surd r}\partial q
++\frac{B}{qr}\partial r=0,
+\quad\text{即}\quad
+\frac{A\surd r}{n\surd p}\partial p
++\frac{A\surd p}{\surd r}\partial q+B\partial r=0.
+\]
+我们分别考察这三部分，
+第一部分乘以 $\dfrac{\surd p}{\surd r}\Phi:p$
+成为可积的，
+第二部分则乘以 $\dfrac{q\surd r}{\surd p}\Phi:q$，
+第三部分最后乘以 $\Phi:r$。
+为使前两个乘子相合，置
+\[
+\frac{\surd p}{\surd r}\cdot p^{\lambda}
+=\frac{q\surd r}{\surd p}\cdot q^{\mu},
+\quad\text{即}\quad
+p^{\lambda+1}=q^{\mu+1}r,
+\]
+由此
+$p=q^{\frac{\mu+1}{\lambda+1}}r^{\frac{1}{\lambda+1}}
+=q^{-4n}r^{-2n+1}$。
+故成为
+$\lambda+1=-\dfrac{1}{2n-1}$，
+且 $\mu+1=-4n(\lambda+1)=\dfrac{4n}{2n-1}$；
+这样 $\mu=\dfrac{2n+1}{2n-1}$，
+且 $\lambda=-\dfrac{2n}{2n-1}$。
+因此把方程乘以
+$\dfrac{q^{\frac{4n}{2n-1}}\surd r}{\surd p}
+=q^{\,2n+\frac{4n}{2n-1}}r^{n}$，
+将产生
+\[
+\frac{A}{n}p^{\lambda}\partial p
++Aq^{\mu}\partial q
++Bq^{\,2n+\frac{4n}{2n-1}}r^{n}\partial r=0,
+\]
+即
+\[
+A\partial\cdot\left(
+\frac{p^{\lambda+1}}{n(\lambda+1)}
++\frac{q^{\mu+1}}{\mu+1}\right)
++Bq^{\frac{4nn+2n}{2n-1}}r^{n}\partial r=0,
+\]
+或
+\[
+\frac{(2n-1)A}{4n}\partial\cdot
+q^{-\frac{4n}{2n-1}}(1-4r)
++Bq^{\frac{4nn+2n}{2n-1}}r^{n}\partial r=0.
+\]
+乘以 $q^{\frac{4\nu n}{2n-1}}(1-4r)^{\nu}$，
+使产生
+\[
+\begin{aligned}
+&\frac{(2n-1)A}{4n}\,
+q^{\frac{4\nu n}{2n-1}}(1-4r)^{\nu}
+\partial\cdot q^{-\frac{4n}{2n-1}}(1-4r)\\
+&\qquad
++Bq^{\frac{4nn+2n+4\nu n}{2n-1}}r^{n}\partial r\,(1-4r)^{\nu}=0.
+\end{aligned}
+\]
+因此设 $4\nu+4n+2=0$，即 $\nu=-n-\tfrac12$，
+两项就都能积分，并且将有
+\[
+\frac{(2n-1)A}{4n(\nu+1)}
+q^{\frac{4n(\nu+1)}{2n-1}}(1-4r)^{\nu+1}
++B\int r^{n}\partial r\,(1-4r)^{\nu}
+=\text{Const.};
+\]
+而 $\nu+1=-n+\tfrac12=-\dfrac{2n-1}{2}$，
+这样将有
+\[
+-\frac{A}{2n}q^{-2n}(1-4r)^{-\frac{2n-1}{2}}
++B\int\frac{r^{n}\partial r}{(1-4r)^{\frac{2n+1}{2}}}
+=\text{Const.}
+\]
+因此 $q$ 将由 $r$ 给出，
+并且 $S=\dfrac{1}{qr}$，$T=\dfrac{S}{q}$，
+其次 $R=\dfrac{AT^{n}}{nS}+\dfrac{B}{S}$，
+$Q=AT^{n}$，且 $P\partial x=-\partial R$。
+
+\section*{推论 1}
+\textbf{513.} 若 $n=-\tfrac12$，
+则 $Aq+\dfrac{2Br\surd r}{3}=\dfrac{C}{3}$，
+即 $q=\dfrac{C-2Br\surd r}{3A}$；由此
+\[
+S=\frac{3A}{Cr-2Br^{2}\surd r},\qquad
+T=\frac{9AA}{r(C-2Br\surd r)^{2}},\qquad
+Q=\frac{C\surd r-2Brr}{3},
+\]
+且
+\[
+\begin{aligned}
+R&=\frac{Q+nB}{nS}=\frac{B-2Q}{S}
+=\frac{r(C-2Br\surd r)(3B-2C\surd r+4Brr)}{9A},\\
+\text{即}\quad
+R&=\frac{3BCr-2CCr\surd r-6BBr r\surd r
++8BCr^{3}-8BBr^{4}\surd r}{9A}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{514.} 在同一情形置 $r=uu$，将有
+\[
+S=\frac{3A}{Cuu-2Bu^{5}},\qquad
+T=\frac{9AA}{uu(C-2Bu^{3})^{2}},\qquad
+Q=\frac{u(C-2Bu^{3})}{3},
+\]
+且
+$R=\dfrac{3BCu^{2}-2CCu^{3}-6BBu^{5}
++8BCu^{6}-8BBu^{9}}{9A}$，
+由此
+\[
+P\partial x=
+-\frac{6BCu+6CCuu+30BBu^{4}-48BCu^{5}+72BBu^{8}}
+{9A}\,\partial u,
+\]
+并且方程 $yP\partial x+(Qy+R)\,\partial y=0$
+若乘以
+\[
+\frac{\surd{(1+Sy+Tyy)}}{yy}
+=\frac{1}{yy}\surd{\left(1+\frac{3Ay}{uu(C-2Bu^{3})}
++\frac{9AAyy}{uu(C-2Bu^{3})^{2}}\right)}
+\]
+就是可积的。
+
+\section*{例 3}
+\textbf{515.} 确定方程
+\[
+yP\partial x+(Qy+R)\,\partial y=0,
+\]
+它乘以 $\dfrac{y^{2n-1}}{(1+Sy+Tyy)^{n}}$
+后本身成为可积的。
+
+这里 $m=2n-1$，$Q=AT^{n}$，
+且 $P\partial x=\dfrac{\partial R}{2n}$；
+其次由上面的结果 $R=nAT^{n-1}S+BT^{n}$，
+还剩方程
+\[
+R\partial S-\frac{S\partial R}{2n}-AT^{n-1}\partial T=0,
+\]
+它代入所求得的 $R$ 值后，变为
+\[
+\begin{aligned}
+&(2n-1)AT^{n-1}S\partial S-(n-1)AT^{n-2}SS\partial T
+-2AT^{n-1}\partial T\\
+&\qquad +2BT^{n}\partial S-BT^{n-1}S\partial T=0,
+\end{aligned}
+\]
+即
+\[
+(2n-1)ATS\partial S-(n-1)ASS\partial T-2AT\partial T
++2BTT\partial S-BTS\partial T=0.
+\]
+前一部分置 $SS=u$ 后变为
+\[
+(n-\tfrac12)AT\partial u-(n-1)Au\partial T-2AT\partial T,
+\]
+即
+\[
+(n-\tfrac12)AT\left(\partial u
+-\frac{(n-1)u\partial T}{(n-\tfrac12)T}
+-\frac{2\partial T}{n-\tfrac12}\right),
+\]
+或者
+\[
+\begin{aligned}
+&\tfrac12(2n-1)AT^{\frac{4n-3}{2n-1}}
+\left(
+\frac{\partial u}{T^{\frac{2n-2}{2n-1}}}
+-\frac{2(n-1)u\partial T}{(2n-1)T^{\frac{4n-3}{2n-1}}}
+-\frac{4\partial T}{(2n-1)T^{\frac{2n-3}{2n-1}}}
+\right)\\
+&\qquad
+=\tfrac12(2n-1)AT^{\frac{4n-3}{2n-1}}
+\partial\cdot\left(
+\frac{u}{T^{\frac{2n-2}{2n-1}}}-4T^{\frac{1}{2n-1}}\right),
+\end{aligned}
+\]
+或
+\[
+\tfrac12(2n-1)AT^{\frac{4n-3}{2n-1}}
+\partial\cdot T^{\frac{1}{2n-1}}
+\left(\frac{SS}{T}-4\right)
++\frac{BT}{S}\partial\cdot\frac{SS}{T}=0,
+\]
+即
+\[
+(2n-1)AT^{\frac{-1}{2n-1}}
+\partial\cdot T^{\frac{1}{2n-1}}
+\left(\frac{SS}{T}-4\right)
++\frac{2BT}{S}\partial\cdot\frac{SS}{T}=0.
+\]
+置 $\dfrac{SS}{T}=p$ 且
+$T^{\frac{1}{2n-1}}\left(\dfrac{SS}{T}-4\right)=q
+=T^{\frac{1}{2n-1}}(p-4)$，
+使 $T^{\frac{1}{2n-1}}=\dfrac{q}{p-4}$，由此
+\[
+T=\frac{q^{2n-1}}{(p-4)^{2n-1}},
+\qquad
+S=\surd{\frac{pq^{2n-1}}{(p-4)^{2n-1}}}.
+\]
+故
+\[
+\frac{(2n-1)A(p-4)\partial q}{q}
++\frac{2B\surd{q^{2n-1}}}
+{\surd p\,(p-4)^{2n-1}}\partial p=0,
+\]
+即
+\[
+\frac{(2n-1)A\partial q}{q^{\,n+\frac12}}
++\frac{2B\partial p:\surd p}{(p-4)^{\,n+\frac12}}=0,
+\]
+它积分后给出
+\[
+\frac{-2A}{q^{\,n-\frac12}}
++2B\int\frac{\partial p:\surd p}{(p-4)^{\,n+\frac12}}=2C,
+\]
+且置 $\dfrac{p}{p-4}=vv$，
+即 $p=\dfrac{4vv}{vv-1}$，成为
+\[
+\frac{+A}{q^{\,n-\frac12}}
+-\frac{B}{4^{\,n-1}}\int\partial v\,(vv-1)^{n-1}=C.
+\]
+
+\section*{附注}
+\textbf{516.} 这些我不再更详尽地追随，
+因为我把这些例子主要带到这里，
+是为了练习上面所传授的处理微分方程的方法；
+因为在这些例子中出现了不算太难的情形，
+它们可以这样分部分地解决：
+为每一部分寻求合适的乘子，
+并由此确定共同乘子；
+现在让我们探究其他种类的方程，
+它们能借乘子成为可积的。
+
+\section*{问题 67}
+\textbf{517.} 确定 $x$ 的函数 $P$、$Q$、$R$、$S$，
+使这个方程
+$(Py+Q)\,\partial x+y\,\partial y=0$
+借这个乘子
+$(yy+Ry+S)^{n}$ 成为可积的。
+
+\emph{解。} 因此必须
+\[
+\left(\frac{\partial\cdot(Py+Q)(yy+Ry+S)^{n}}{\partial y}\right)
+=\left(\frac{\partial\cdot y(yy+Ry+S)^{n}}{\partial x}\right),
+\]
+由此除以 $(yy+Ry+S)^{n-1}$，得出
+\[
+P(yy+Ry+S)+n(Py+Q)(2y+R)
+=\frac{ny\,(y\,\partial R+\partial S)}{\partial x},
+\]
+即
+\[
+\left.
+\begin{aligned}
+&(2n+1)Pyy\,\partial x+(n+1)PRy\,\partial x+PS\,\partial x\\
+&\qquad -nyy\,\partial R\qquad +2nQy\,\partial x
+\qquad +nQR\,\partial x\\
+&\qquad -ny\,\partial S
+\end{aligned}
+\right\}=0.
+\]
+由此因此断定 $P\,\partial x=\dfrac{n\,\partial R}{2n+1}$，且
+\[
+\frac{(n+1)R\,\partial R}{2n+1}+2Q\,\partial x-\partial S=0,
+\qquad
+\frac{S\,\partial R}{2n+1}+QR\,\partial x=0,
+\]
+进而
+\[
+Q\,\partial x=\frac{-S\,\partial R}{(2n+1)R}
+=\frac{-(n+1)R\,\partial R}{2(2n+1)}+\frac{\partial S}{2};
+\]
+故
+\[
+\partial S+\frac{2S\,\partial R}{(2n+1)R}
+=\frac{(n+1)R\,\partial R}{2n+1},
+\]
+它乘以 $R^{\frac{2}{2n+1}}$ 并积分，给出
+\[
+R^{\frac{2}{2n+1}}S=C+\tfrac14R^{\frac{4n+4}{2n+1}},
+\]
+由此
+$S=\tfrac14RR+CR^{\frac{-2}{2n+1}}$，并且
+\[
+Q\,\partial x=\frac{-R\,\partial R}{4(2n+1)}
+-\frac{C}{2n+1}R^{\frac{-2n-3}{2n+1}}\partial R,
+\qquad
+P\,\partial x=\frac{n\,\partial R}{2n+1};
+\]
+由此我们得到这个方程
+\[
+\left(ny-\tfrac14R-CR^{\frac{-2n-3}{2n+1}}\right)\partial R
++(2n+1)y\,\partial y=0,
+\]
+它借这个乘子成为可积的：
+\[
+\left(yy+Ry+\tfrac14RR+CR^{\frac{-2}{2n+1}}\right)^{n}.
+\]
+
+\section*{推论 1}
+\textbf{518.} 在 $n=-\tfrac12$ 的情形，
+成为 $\partial R=0$ 且 $R=A$，
+其余的方程是
+\[
+(n+1)AP\,\partial x+2nQ\,\partial x-n\,\partial S=0
+\quad\text{与}\quad
+PS\,\partial x+nAQ\,\partial x=0.
+\]
+故 $P\,\partial x=\dfrac{AQ\,\partial x}{2S}
+=\dfrac{2Q\,\partial x-\partial S}{A}$，
+因此
+$(AA-4S)Q\,\partial x=-2S\,\partial S$，即
+\[
+Q\,\partial x=\frac{-2S\,\partial S}{AA-4S}
+\qquad\text{且}\qquad
+P\,\partial x=\frac{-A\,\partial S}{AA-4S},
+\]
+这样，这个方程
+$\dfrac{(Ay+2S)\,\partial S}{4S-AA}+y\,\partial y=0$
+借这个乘子
+$\dfrac{1}{\surd{(yy+Ay+S)}}$ 成为可积的。
+
+\section*{推论 2}
+\textbf{519.} 若这里我们置 $A=2a$ 且 $S=x$，
+这个方程
+\[
+\frac{(ay+x)\,\partial x+2y\,\partial y\,(x-aa)}
+{(x-aa)\surd{(yy+2ay+x)}}=0
+\]
+本身是可积的，
+由此可以求得这个方程的积分
+\[
+x\,\partial x+ay\,\partial x+2xy\,\partial y-2aay\,\partial y=0,
+\]
+它除以 $(x-aa)\surd{(yy+2ay+x)}$ 就成为可积的。
+
+\section*{推论 3}
+\textbf{520.} 为求积分，先取 $x$ 为常数，
+部分 $\dfrac{2y\,\partial y}{\surd{(yy+2ay+x)}}$ 的积分是
+\[
+2\surd{(yy+2ay+x)}
++2al\bigl[a+y-\surd{(yy+2ay+x)}\bigr]+X,
+\]
+它的微分，取 $y$ 为常数时，是
+\[
+\frac{\partial x}{\surd{(yy+2ay+x)}}
+-\frac{a\,\partial x:\surd{(yy+2ay+x)}}
+{a+y-\surd{(yy+2ay+x)}}+\partial X,
+\]
+若它与方程的另一部分
+$\dfrac{(ay+x)\,\partial x}{(x-aa)\surd{(yy+2ay+x)}}$
+相等，就求得
+$\partial X=\dfrac{a\,\partial x}{aa-x}$，
+且 $X=-al(aa-x)$。
+由此完全积分将是
+\[
+\surd{(yy+2ay+x)}
++al\,\frac{a+y-\surd{(yy+2ay+x)}}{\surd{(aa-x)}}=C.
+\]
+
+\section*{推论 4}
+\textbf{521.} 还值得记述的是 $n=-1$ 的情形，
+它以 $a$ 代替 $C+\tfrac14$，给出这个方程
+\[
+(y+aR)\,\partial R+y\,\partial y=0,
+\]
+它除以 $yy+Ry+aRR$ 就成为可积的，
+而这个方程是齐次的。
+
+\section*{附注}
+\textbf{522.} 也可以把方程
+\[
+(Py+Q)\,\partial x+y\,\partial y=0
+\]
+的乘子定为 $(y+R)^{m}(y+S)^{n}$，
+并且必须
+\[
+\left(\frac{\partial\cdot(Py+Q)(y+R)^{m}(y+S)^{n}}
+{\partial y}\right)
+=\left(\frac{\partial\cdot y(y+R)^{m}(y+S)^{n}}
+{\partial x}\right);
+\]
+由此求得
+\[
+\begin{aligned}
+&P\,\partial x\,(y+R)(y+S)
++m\,\partial x\,(Py+Q)(y+S)\\
+&\qquad +n\,\partial x\,(Py+Q)(y+R)
+=my(y+S)\,\partial R+ny(y+R)\,\partial S,
+\end{aligned}
+\]
+它展开为
+\[
+\left.
+\begin{aligned}
+&(m+n+1)Pyy\,\partial x+(n+1)PRy\,\partial x
++PRS\,\partial x\\
+&\qquad -myy\,\partial R
+\qquad +(m+1)PSy\,\partial x+mQS\,\partial x\\
+&\qquad -nyy\,\partial S
+\qquad +(m+n)Qy\,\partial x+nQR\,\partial x\\
+&\qquad\qquad\qquad\qquad -mSy\,\partial R\\
+&\qquad\qquad\qquad\qquad -nRy\,\partial S
+\end{aligned}
+\right\}=0,
+\]
+由此得出
+\[
+P\,\partial x=\frac{m\,\partial R+n\,\partial S}{m+n+1}
+\qquad\text{且}\qquad
+Q\,\partial x=\frac{-PRS\,\partial x}{mS+nR}
+=\frac{-RS\,(m\,\partial R+n\,\partial S)}
+{(m+n+1)(mS+nR)},
+\]
+由此
+\[
+\begin{aligned}
+&\frac{(m\,\partial R+n\,\partial S)
+\bigl[(n+1)R+(m+1)S\bigr]}{m+n+1}
+-\frac{(m+n)RS\,(m\,\partial R+n\,\partial S)}
+{(m+n+1)(mS+nR)}\\
+&\qquad\qquad -mS\,\partial R-nR\,\partial S=0,
+\end{aligned}
+\]
+即
+\[
+\left.
+\begin{aligned}
+&+m(n+1)R\,\partial R-mnR\,\partial S
+-\frac{m(m+n)RS\,\partial R-n(m+n)RS\,\partial S}
+{mS+nR}\\
+&+n(m+1)S\,\partial S-mnS\,\partial R
+\end{aligned}
+\right\}=0,
+\]
+它化归为这种形式
+\[
+\left.
+\begin{aligned}
+&+(n+1)RR\,\partial R+(m-n-1)RS\,\partial R
+-mSS\,\partial R\\
+&+(m+1)SS\,\partial S+(n-m-1)RS\,\partial S
+-nRR\,\partial S
+\end{aligned}
+\right\}=0,
+\]
+它既然是齐次的，就除以
+\[
+(n+1)R^{3}+(m-2n-1)R^{2}S+(n-2m-1)RS^{2}+(m+1)S^{3},
+\]
+即除以
+\[
+(R-S)^{2}\bigl[(n+1)R+(m+1)S\bigr],
+\]
+以便成为可积的。
+而那个方程本身除以 $R-S$，将是
+\[
+(n+1)R\,\partial R+mS\,\partial R-(m+1)S\,\partial S=0.
+\]
+除以
+\[
+(R-S)\bigl[(n+1)R+(m+1)S\bigr]
+\]
+并分解为部分分式，将有
+\[
+\begin{aligned}
+&\frac{\partial R}{m+n+2}
+\left(\frac{m+n+1}{R-S}
++\frac{n+1}{(n+1)R+(m+1)S}\right)\\
+&\qquad +\frac{\partial S}{m+n+2}
+\left(\frac{m+n+1}{S-R}
++\frac{m+1}{(n+1)R+(m+1)S}\right)=0,
+\end{aligned}
+\]
+即
+\[
+\frac{(m+n+1)(\partial R-\partial S)}{R-S}
++\frac{(n+1)\,\partial R+(m+1)\,\partial S}
+{(n+1)R+(m+1)S}=0;
+\]
+由此积分，我们得到
+\[
+(R-S)^{m+n+1}\bigl[(n+1)R+(m+1)S\bigr]=C.
+\]
+设 $R-S=u$，将有
+\[
+(n+1)R+(m+1)S=\frac{C}{u^{m+n+1}},
+\]
+由此
+\[
+R=\frac{(m+1)u}{m+n+2}+\frac{a}{u^{m+n+1}},
+\qquad\text{且}\qquad
+S=\frac{-(n+1)u}{m+n+2}+\frac{a}{u^{m+n+1}},
+\]
+其次则
+\[
+P\,\partial x=\frac{(m-n)\,\partial u}{m+n+2}
+-\frac{(m+n)a\,\partial u}{u^{m+n+2}},
+\qquad\text{且}\qquad
+\]
+\[
+Q\,\partial x=\frac{\partial u}{u}
+\left(\frac{a}{u^{m+n+1}}+\frac{(m+1)u}{m+n+2}\right)
+\left(\frac{a}{u^{m+n+1}}-\frac{(n+1)u}{m+n+2}\right).
+\]
+
+\section*{推论 1}
+\textbf{523.} 由此因此可以积分这个方程
+\[
+\begin{aligned}
+&y\,\partial y
++y\,\partial u\left(\frac{m-n}{m+n+2}
+-\frac{(m+n)a}{u^{m+n+2}}\right)\\
+&\qquad +\frac{\partial u}{u}
+\left(\frac{aa}{u^{2m+2n+2}}
++\frac{(m-n)a}{(m+n+2)u^{m+n}}
+-\frac{(m+1)(n+1)uu}{(m+n+2)^{2}}\right)=0,
+\end{aligned}
+\]
+因为它若乘以
+\[
+\left(y+\frac{a}{u^{m+n+1}}+\frac{(m+1)u}{m+n+2}\right)^{m}
+\left(y+\frac{a}{u^{m+n+1}}-\frac{(n+1)u}{m+n+2}\right)^{n},
+\]
+本身就成为可积的。
+
+\section*{推论 2}
+\textbf{524.} 设 $m=n$，我们的方程将是
+\[
+y\,\partial y-\frac{2nay\,\partial u}{u^{2n+2}}
++\frac{aa\,\partial u}{u^{2n+3}}-\tfrac14u\,\partial u=0,
+\]
+它的乘子是
+$\bigl[(y+\dfrac{a}{u^{2n+1}})^{2}-\tfrac14uu\bigr]^{n}$。
+因此若我们置
+$y=z-\dfrac{a}{u^{2n+1}}$，产生这个方程
+\[
+z\,\partial z-\frac{a\,\partial z}{u^{2n+1}}
++\frac{az\,\partial u}{u^{2n+2}}-\tfrac14u\,\partial u=0,
+\]
+它乘以 $(zz-\tfrac14uu)^{n}$ 就成为可积的。
+或者置 $z=\tfrac12y$ 且 $a=\tfrac12b$，
+将有这个方程
+\[
+y\,\partial y-u\,\partial u
+-\frac{b\,\partial y}{u^{2n+1}}
++\frac{by\,\partial u}{u^{2n+2}}=0,
+\]
+乘子是 $(yy-uu)^{n}$。
+
+\section*{推论 3}
+\textbf{525.} 若 $m=-n$，产生这个方程
+\[
+y\,\partial y-ny\,\partial u+\frac{aa\,\partial u}{u^{3}}
++\tfrac14(nn-1)u\,\partial u-\frac{na\,\partial u}{u}=0,
+\]
+它乘以
+\[
+\bigl[y+\tfrac{a}{u}-\tfrac12(n+1)u\bigr]^{n}
+\bigl[y+\tfrac{a}{u}-\tfrac12(n-1)u\bigr]^{-n}
+\]
+就成为可积的。
+而置 $y+\dfrac{a}{u}=z$，产生这个方程
+\[
+z\,\partial z-nz\,\partial u+\tfrac14(nn-1)u\,\partial u
+-\frac{a\,\partial z}{u}+\frac{az\,\partial u}{uu}=0,
+\]
+这个乘子使它成为可积的：
+\[
+\bigl[z-\tfrac12(n+1)u\bigr]^{n}
+\bigl[z-\tfrac12(n-1)u\bigr]^{-n}.
+\]
+
+\section*{推论 4}
+\textbf{526.} 这里我们置 $z=uv$，
+将有这个方程
+\[
+uuv\,\partial v+u\,\partial u\,
+\bigl[vv-nv+\tfrac14(nn-1)\bigr]=a\,\partial v,
+\]
+它若乘以
+$\left(\dfrac{v-\tfrac12(n+1)}{v-\tfrac12(n-1)}\right)^{n}$，
+两边就都成为可积的。
+因为置
+$\dfrac{v-\tfrac12(n+1)}{v-\tfrac12(n-1)}=s$，即
+\[
+v=\frac{n+1-(n-1)s}{2(1-s)},
+\]
+产生
+\[
+\frac{s^{n+1}u\,\partial u}{(1-s)^{2}}
++\frac{n+1-(n-1)s}{2(1-s)^{3}}\,uus^{n}\,\partial s
+=\frac{as^{n}\,\partial s}{(1-s)^{2}},
+\]
+它的积分是
+\[
+\frac{s^{n+1}uu}{2(1-s)^{2}}
+=a\int\frac{s^{n}\,\partial s}{(1-s)^{2}}.
+\]
+
+\section*{附注}
+\textbf{527.} 为了使我们的方程在一般情形下更简洁，
+我们置 $m=-\lambda-1+\mu$ 且 $n=-\lambda-1-\mu$，
+使 $m+n+2=-2\lambda$，并且这个方程成为
+\[
+\begin{aligned}
+&y\,\partial y
+-y\,\partial u\left[\frac{\mu}{\lambda}
+-2(\lambda+1)au^{2\lambda}\right]\\
+&\qquad +u\,\partial u\left(
+\frac{\mu\mu-\lambda\lambda}{4\lambda\lambda}
+-\frac{\mu}{\lambda}au^{2\lambda}
++aau^{4\lambda}\right)=0,
+\end{aligned}
+\]
+它借这个乘子成为可积的：
+\[
+\left(y+au^{2\lambda+1}-\frac{(\mu-\lambda)u}{2\lambda}
+\right)^{\mu-\lambda-1}
+\left(y+au^{2\lambda+1}-\frac{(\mu+\lambda)u}{2\lambda}
+\right)^{-\mu-\lambda-1}.
+\]
+置 $y+au^{2\lambda+1}=uz$，
+产生这个方程
+\[
+uz\,\partial z-au^{2\lambda+1}\partial z
++\partial u\left(zz-\frac{\mu}{\lambda}z
++\frac{\mu\mu-\lambda\lambda}{4\lambda\lambda}\right)=0,
+\]
+与它相配的乘子是
+\[
+u^{-2\lambda-1}
+\left(z+\frac{\lambda-\mu}{2\lambda}\right)^{\mu-\lambda-1}
+\left(z-\frac{\lambda+\mu}{2\lambda}\right)^{-\mu-\lambda-1}.
+\]
+而求得积分
+\[
+\begin{aligned}
+C={}&a\int\partial z
+\left(z+\frac{\lambda-\mu}{2\lambda}\right)^{\mu-\lambda-1}
+\left(z-\frac{\lambda+\mu}{2\lambda}\right)^{-\mu-\lambda-1}\\
+&+\frac{1}{2\lambda u^{2\lambda}}
+\left(z+\frac{\lambda-\mu}{2\lambda}\right)^{\mu-\lambda}
+\left(z-\frac{\lambda+\mu}{2\lambda}\right)^{-\mu-\lambda},
+\end{aligned}
+\]
+它因此适合于这个微分方程
+\[
+z\,\partial z+\frac{\partial u}{u}
+\left(z+\frac{\lambda-\mu}{2\lambda}\right)
+\left(z-\frac{\lambda+\mu}{2\lambda}\right)
+=au^{2\lambda}\partial z.
+\]
+
+\section*{问题 68}
+\textbf{528.} 确定 $x$ 的函数 $P$、$Q$、$R$ 与 $X$，
+使这个方程
+$\partial y+yy\,\partial x+X\,\partial x=0$
+借这个乘子
+$\dfrac{1}{Pyy+Qy+R}$ 成为可积的。
+
+\emph{解。} 因此必须
+\[
+\frac{1}{\partial y}\,
+\partial\cdot\frac{yy+X}{Pyy+Qy+R}
+=\frac{1}{\partial x}\,
+\partial\cdot\frac{1}{Pyy+Qy+R},
+\]
+由此
+\[
+2y(Pyy+Qy+R)-(yy+X)(2Py+Q)
+=-\frac{yy\,\partial P+y\,\partial Q+\partial R}{\partial x};
+\]
+故必须
+\[
+\left.
+\begin{aligned}
+&+Qyy\,\partial x+2Ry\,\partial x-QX\,\partial x\\
+&+yy\,\partial P-2PXy\,\partial x+\partial R\\
+&\qquad\qquad +y\,\partial Q
+\end{aligned}
+\right\}=0.
+\]
+因此有 $Q=-\dfrac{\partial P}{\partial x}
+=\dfrac{\partial R}{X\,\partial x}$，
+且 $X=-\dfrac{\partial R}{\partial P}$。
+因此取 $\partial x$ 为常数，
+有 $\partial Q=-\dfrac{\partial\partial P}{\partial x}$，
+由此必须
+\[
+2R\,\partial x+\frac{2P\,\partial R\,\partial x}{\partial P}
+-\frac{\partial\partial P}{\partial x}=0,
+\qquad\text{即}\qquad
+R\,\partial P+P\,\partial R
+=\frac{\partial P\,\partial\partial P}{2\,\partial x^{2}},
+\]
+它的积分给出
+$PR=\dfrac{\partial P^{2}}{4\,\partial x^{2}}+C$，
+由此 $R=\dfrac{\partial P^{2}}{4P\,\partial x^{2}}+\dfrac{C}{P}$，
+其次
+\[
+Q=-\frac{\partial P}{\partial x},
+\qquad\text{且}\qquad
+X=\frac{C}{PP}+\frac{\partial P^{2}}{4PP\,\partial x^{2}}
+-\frac{\partial\partial P}{2P\,\partial x^{2}}.
+\]
+我们置 $P=SS$，使 $S$ 是 $x$ 的任意函数，
+并且我们得到
+\[
+P=SS,\qquad Q=-\frac{2S\,\partial S}{\partial x},
+\qquad R=\frac{C}{SS}+\frac{\partial S^{2}}{\partial x^{2}},
+\qquad\text{且}\qquad
+X=\frac{C}{S^{4}}-\frac{\partial\partial S}{S\,\partial x^{2}},
+\]
+取这些值，这个方程本身将是可积的：
+\[
+\frac{\partial y+yy\,\partial x+X\,\partial x}
+{Pyy+Qy+R}=0.
+\]
+
+\section*{附注}
+\textbf{529.} 这个解可以更方便地进行，
+如果给乘子以这种形式
+$\dfrac{P}{yy+2Qy+R}$，
+使必须
+\[
+\frac{1}{\partial y}\,
+\partial\cdot\frac{P(yy+X)}{yy+2Qy+R}
+=\frac{1}{\partial x}\,
+\partial\cdot\frac{P}{yy+2Qy+R}.
+\]
+由此产生
+\[
+\left.
+\begin{aligned}
+&2PQyy\,\partial x+2PRy\,\partial x-2PQX\,\partial x\\
+&-yy\,\partial P\qquad -2PXy\,\partial x-R\,\partial P\\
+&\qquad\qquad -2Qy\,\partial P+P\,\partial R\\
+&\qquad\qquad +2Py\,\partial Q
+\end{aligned}
+\right\}=0,
+\]
+其中由每一项可以方便地确定 $\dfrac{\partial P}{P}$；
+即
+\[
+\frac{\partial P}{P}=2Q\,\partial x
+=\frac{R\,\partial x-X\,\partial x+\partial Q}{Q}
+=\frac{\partial R-2QX\,\partial x}{R}.
+\]
+由此得出 $2Q(R+X)\,\partial x=\partial R$，
+由此现在让我们确定元素 $\partial x$ 本身，
+$\partial x=\dfrac{\partial R}{2Q(R+X)}$；
+代入这个值，我们得到
+\[
+\frac{Q\,\partial R}{R+X}
+=\frac{(R-X)\,\partial R}{2Q(R+X)}+\partial Q,
+\qquad\text{即}\qquad
+\]
+\[
+2QQ\,\partial R
+=R\,\partial R-X\,\partial R+2QR\,\partial Q+2QX\,\partial Q;
+\]
+由此我们得出
+\[
+X=\frac{2QQ\,\partial R-2QR\,\partial Q-R\,\partial R}
+{2Q\,\partial Q-\partial R},
+\qquad\text{且}\qquad
+R+X=\frac{2(QQ-R)\,\partial R}{2Q\,\partial Q-\partial R},
+\]
+由此
+$\partial x=\dfrac{2Q\,\partial Q-\partial R}{4Q(QQ-R)}$，
+并且
+$\dfrac{\partial P}{P}
+=\dfrac{2Q\,\partial Q-\partial R}{2(QQ-R)}$；
+因此 $P=A\surd{(QQ-R)}$。
+设 $QQ-R=S$，将求得
+\[
+\partial x=\frac{\partial S}{4QS},\qquad
+X=\frac{4QS\,\partial Q}{\partial S}-QQ-S,\qquad
+R=QQ-S,
+\]
+并且 $P=A\surd{S}$。
+因此我们将有这个方程
+\[
+\partial y+\frac{yy\,\partial S}{4QS}
++\partial Q-\frac{(QQ+S)\,\partial S}{4QS}=0,
+\]
+它借这个乘子成为可积的：
+\[
+\frac{\surd{S}}{yy+2Qy+QQ-S}
+=\frac{\surd{S}}{(y+Q)^{2}-S}.
+\]
+为求它的积分，取 $Q$ 与 $S$ 为常数，
+将产生
+\[
+\int\frac{\partial y\,\surd{S}}{(y+Q)^{2}-S}
+=\tfrac12l\,\frac{y+Q-\surd{S}}{y+Q+\surd{S}}+V,
+\]
+其中 $V$ 是 $S$ 或 $Q$ 的某个函数。
+现在对这种形式求微分，取 $y$ 为常数，
+产生
+\[
+\frac{\partial Q\,\surd{S}
+-\dfrac{(Q+y)\,\partial S}{2\surd{S}}}
+{(y+Q)^{2}-S}+\partial V
+=\frac{yy\,\partial S+4QS\,\partial Q-QQ\,\partial S-S\,\partial S}
+{4Q\bigl[(y+Q)^{2}-S\bigr]\surd{S}},
+\]
+因此
+\[
+\partial V
+=\frac{yy\,\partial S+2Qy\,\partial S+QQ\,\partial S-S\,\partial S}
+{4Q\bigl[(y+Q)^{2}-S\bigr]\surd{S}}
+=\frac{\partial S}{4Q\surd{S}}.
+\]
+由此我们方程的积分是
+\[
+\tfrac12l\,\frac{y+Q-\surd{S}}{y+Q+\surd{S}}
++\tfrac14\int\frac{\partial S}{Q\surd{S}}=C.
+\]
+
+\section*{推论 1}
+\textbf{530.} 特殊的是 $R=QQ$ 的情形，
+因为这时成为
+\[
+\frac{\partial P}{P}=2Q\,\partial x
+=\frac{QQ\,\partial x-X\,\partial x+\partial Q}{Q}
+=\frac{2\,\partial Q-2X\,\partial x}{Q},
+\]
+由此我们得出这两个方程
+\[
+QQ\,\partial x+X\,\partial x-\partial Q=0
+\qquad\text{与}\qquad
+QQ\,\partial x+X\,\partial x-\partial Q=0,
+\]
+它们既然彼此相合，将有
+\[
+X\,\partial x=\partial Q-QQ\,\partial x,
+\qquad\text{且}\qquad
+lP=2\int Q\,\partial x.
+\]
+
+\section*{推论 2}
+\textbf{531.} 因此取 $Q$ 为负的，
+使我们有这个方程
+\[
+\partial y+yy\,\partial x-\partial Q-QQ\,\partial x=0,
+\]
+它借这个乘子成为可积的：
+\[
+\frac{e^{-2\int Q\,\partial x}}{(y-Q)^{2}}.
+\]
+而积分将是
+\[
+\frac{-1}{y-Q}e^{-2\int Q\,\partial x}+V=\text{Const.},
+\]
+其中 $V$ 是 $x$ 的函数；
+为确定它，求微分，取 $y$ 为常数，
+\[
+\begin{aligned}
+&\frac{-\partial Q}{(y-Q)^{2}}e^{-2\int Q\,\partial x}
++\frac{2Q\,\partial x}{y-Q}e^{-2\int Q\,\partial x}
++\partial V\\
+&\qquad
+=\frac{yy\,\partial x-\partial Q-QQ\,\partial x}{(y-Q)^{2}}
+e^{-2\int Q\,\partial x},
+\end{aligned}
+\]
+由此成为 $V=\int e^{-2\int Q\,\partial x}\partial x$，
+这样积分成为
+\[
+\int e^{-2\int Q\,\partial x}\partial x
+-\frac{e^{-2\int Q\,\partial x}}{y-Q}=C.
+\]
+
+\section*{推论 3}
+\textbf{532.} 因此给定方程
+\[
+\partial y+yy\,\partial x+X\,\partial x=0,
+\]
+如果它的某个特积分是 $y=Q$，
+使
+\[
+\partial Q+QQ\,\partial x+X\,\partial x=0,
+\]
+因此
+\[
+\partial y+yy\,\partial x-\partial Q-QQ\,\partial x=0,
+\]
+对于它，乘子将是
+$\dfrac{1}{(y-Q)^{2}}e^{-2\int Q\,\partial x}$，
+完全积分是
+\[
+Ce^{2\int Q\,\partial x}+\frac{1}{y-Q}
+=e^{2\int Q\,\partial x}
+\int e^{-2\int Q\,\partial x}\partial x.
+\]
+
+\section*{附注}
+\textbf{533.} 而在前一附注中求得的方程
+\[
+\partial y+\frac{yy\,\partial S}{4QS}
++\partial Q-\frac{(QQ+S)\,\partial S}{4QS}=0
+\]
+没有什么深藏之处，
+因为置 $y+Q=z$，产生
+\[
+\partial z-\frac{z\,\partial S}{2S}
++\frac{\partial S\,(zz-S)}{4QS}=0,
+\]
+在它里面，为了使前两项合并为一项，
+置 $z=v\surd{S}$，将求得
+\[
+\partial v\,\surd{S}+\frac{vv\,\partial S}{4Q}
+-\frac{\partial S}{4Q}=0,
+\qquad\text{即}\qquad
+\frac{\partial v}{vv-1}+\frac{\partial S}{4Q\surd{S}}=0,
+\]
+它既然是分离的，积分将是
+$\tfrac12l\,\dfrac{1+v}{1-v}
+=\tfrac14\int\dfrac{\partial S}{Q\surd{S}}$，
+其中 $v=\dfrac{y+Q}{\surd{S}}$。
+而在解本身中求得的方程
+\[
+\partial y+yy\,\partial x+\frac{C\,\partial x}{S^{4}}
+-\frac{\partial\partial S}{S\,\partial x}=0,
+\]
+其中 $S$ 是 $x$ 的任意函数，
+且 $\dfrac{\partial\partial S}{\partial x}
+=\partial\cdot\dfrac{\partial S}{\partial x}$，
+看起来更难，
+因为它若除以
+\[
+SSyy-\frac{2Sy\,\partial S}{\partial x}
++\frac{\partial S^{2}}{\partial x^{2}}+\frac{C}{SS}
+=\left(Sy-\frac{\partial S}{\partial x}\right)^{2}
++\frac{C}{SS},
+\]
+本身就成为可积的。
+而取 $x$ 为常数，求得积分
+\[
+\frac{1}{\surd{C}}\,
+\mathrm{Arc.\ tang.}\,
+\frac{SSy\,\partial x-S\,\partial S}{\partial x\,\surd{C}}
++V=\text{Const.}
+\]
+现在因此为求函数 $V$，
+取微分，置 $y$ 为常数，它是
+\[
+\frac{2Sy\,\partial S
+-\dfrac{S\,\partial\partial S}{\partial x}
+-\dfrac{\partial S^{2}}{\partial x}}
+{SS\left(Sy-\dfrac{\partial S}{\partial x}\right)^{2}+C}
++\partial V,
+\]
+并且它必须等于另一部分
+\[
+\frac{\dfrac{C\,\partial x}{S^{4}}
+-\dfrac{\partial\partial S}{S\,\partial x^{2}}
++yy\,\partial x}
+{\left(Sy-\dfrac{\partial S}{\partial x}\right)^{2}
++\dfrac{C}{SS}}
+=\frac{\dfrac{C\,\partial x}{SS}
+-\dfrac{S\,\partial\partial S}{\partial x}
++SSyy\,\partial x}
+{SS\left(Sy-\dfrac{\partial S}{\partial x}\right)^{2}+C}.
+\]
+故
+\[
+\partial V
+=\frac{SSyy\,\partial x-2Sy\,\partial S
++\dfrac{\partial S^{2}}{\partial x}
++\dfrac{C\,\partial x}{SS}}
+{SS\left(Sy-\dfrac{\partial S}{\partial x}\right)^{2}+C}
+=\frac{\partial x}{SS}.
+\]
+因此完全积分是
+\[
+\frac{1}{\surd{C}}\,
+\mathrm{Arc.\ tang.}\,
+\frac{SSy\,\partial x-S\,\partial S}{\partial x\,\surd{C}}
++\int\frac{\partial x}{SS}=D.
+\]
+若我们取 $S=x$，这个方程
+\[
+\partial y+yy\,\partial x+\frac{C\,\partial x}{x^{4}}=0
+\]
+的完全积分是
+\[
+\frac{1}{\surd{C}}\,
+\mathrm{Arc.\ tang.}\,\frac{xxy-x}{\surd{C}}
+-\frac{1}{x}=D.
+\]
+而若 $S=x^{n}$，
+由于 $\dfrac{\partial S}{\partial x}=nx^{n-1}$，
+且 $\partial\cdot\dfrac{\partial S}{\partial x}
+=n(n-1)x^{n-2}\partial x$，
+可以积分这个方程
+\[
+\partial y+yy\,\partial x+\frac{C\,\partial x}{x^{4n}}
+-\frac{n(n-1)\,\partial x}{xx}=0,
+\]
+因为积分将是
+\[
+\frac{1}{\surd{C}}\,
+\mathrm{Arc.\ tang.}\,
+\frac{x^{2n}y-nx^{2n-1}}{\surd{C}}
+-\frac{1}{(2n-1)x^{2n-1}}=D.
+\]
+而上面我们求得这个方程
+\[
+\partial y+yy\,\partial x+Cx^{m}\,\partial x=0
+\]
+每当 $m=-\dfrac{4i}{2i+1}$ 时，
+可以化归为变量分离；
+因此在同样的情形下，
+可以指定函数 $S$，
+使 $\dfrac{C}{S^{4}}
+-\dfrac{\partial\partial S}{S\,\partial x^{2}}=Cx^{m}$，
+它既然属于二阶微分方程，
+我们在这里不去触及。
+
+\section*{问题 69}
+\textbf{534.} 确定两个变量 $x$ 与 $y$ 的函数 $P$ 与 $Q$，
+使微分方程 $P\,\partial x+Q\,\partial y=0$
+除以 $Px+Qy$ 后本身成为可积的。
+
+\emph{解。} 因为式子
+$\dfrac{P\,\partial x+Q\,\partial y}{Px+Qy}$
+必须是可积的，
+我们定 $Q=PR$，
+使我们有 $\dfrac{\partial x+R\,\partial y}{x+Ry}$，
+并设 $\partial R=M\,\partial x+N\,\partial y$。
+因此必须
+\[
+\frac{1}{\partial y}\,
+\partial\cdot\frac{1}{x+Ry}
+=\frac{1}{\partial x}\,
+\partial\cdot\frac{R}{x+Ry},
+\]
+由此我们得到
+$\dfrac{-R-Ny}{(x+Ry)^{2}}=\dfrac{Mx-R}{(x+Ry)^{2}}$，
+即 $N=-\dfrac{Mx}{y}$；
+由此成为
+\[
+\partial R=M\,\partial x-\frac{Mx\,\partial y}{y}
+=My\cdot\frac{y\,\partial x-x\,\partial y}{yy},
+\]
+这个式子既然必须是可积的，
+就必须 $My$ 是 $\dfrac{x}{y}$ 的函数，
+因为
+$\dfrac{y\,\partial x-x\,\partial y}{yy}
+=\partial\cdot\dfrac{x}{y}$；
+并且由这个积分产生 $R=\Phi:\dfrac{x}{y}$，
+即，归结为同一件事，
+$R$ 将是 $x$ 与 $y$ 的零次齐次函数。
+因此，既然 $\dfrac{Q}{P}=R$，
+显然，如果 $P$ 与 $Q$ 是 $x$ 与 $y$ 的
+同一次数的齐次函数，
+这个条件就得到满足；
+这样，我们就以这种方式得到了
+齐次方程的同一积分，
+它是我们已在上一章讲授的。
+
+\section*{推论 1}
+\textbf{535.} 因此，既然
+$\dfrac{\partial t+R\,\partial u}{t+Ru}$ 是可积的，
+如果 $R=\Phi:\dfrac{t}{u}$，
+即 $R=\dfrac{t}{u}\Phi:\dfrac{t}{u}$，
+这个式子也将是可积的：
+\[
+\frac{\dfrac{\partial t}{t}
++\dfrac{\partial u}{u}\Phi:\dfrac{t}{u}}
+{1+\Phi:\dfrac{t}{u}},
+\]
+它可以这样表示：
+\[
+\frac{\dfrac{\partial t}{t}
++\dfrac{\partial u}{u}\Phi:
+\left(\int\dfrac{\partial t}{t}
+-\int\dfrac{\partial u}{u}\right)}
+{1+\Phi:
+\left(\int\dfrac{\partial t}{t}
+-\int\dfrac{\partial u}{u}\right)},
+\]
+其中字母 $\Phi$ 表示其后所附量的任意函数。
+
+\section*{推论 2}
+\textbf{536.} 置 $\dfrac{\partial t}{t}=\dfrac{\partial x}{X}$
+且 $\dfrac{\partial u}{u}=\dfrac{\partial y}{Y}$，
+这个式子
+\[
+\begin{aligned}
+&\frac{\dfrac{\partial x}{X}
++\dfrac{\partial y}{Y}\Phi:
+\left(\int\dfrac{\partial x}{X}
+-\int\dfrac{\partial y}{Y}\right)}
+{1+\Phi:
+\left(\int\dfrac{\partial x}{X}
+-\int\dfrac{\partial y}{Y}\right)}\\
+&\qquad
+=\frac{\partial x+\dfrac{X\,\partial y}{Y}\Phi:
+\left(\int\dfrac{\partial x}{X}
+-\int\dfrac{\partial y}{Y}\right)}
+{X+X\Phi:
+\left(\int\dfrac{\partial x}{X}
+-\int\dfrac{\partial y}{Y}\right)}
+\end{aligned}
+\]
+本身将是可积的。
+因此置
+$R=\dfrac{X}{Y}\Phi:
+\left(\int\dfrac{\partial x}{X}
+-\int\dfrac{\partial y}{Y}\right)$，
+这个式子 $\dfrac{\partial x+R\,\partial y}{X+RY}$
+本身将是可积的，
+无论 $X$ 是 $x$ 的什么函数、
+$Y$ 是 $y$ 的什么函数。
+
+\section*{推论 3}
+\textbf{537.} 因此，如果求函数 $P$ 与 $Q$，
+使这个方程 $P\,\partial x+Q\,\partial y=0$
+除以 $PX+QY$ 后成为可积的，
+其中 $X$ 是 $x$ 的任意函数、$Y$ 是 $y$ 的任意函数，
+就应当
+\[
+\frac{Q}{P}=\frac{X}{Y}\Phi:
+\left(\int\frac{\partial x}{X}
+-\int\frac{\partial y}{Y}\right).
+\]
+
+\section*{推论 4}
+\textbf{538.} 因此，如果记号 $\Phi$ 与 $\psi$
+表示任意函数，
+并且
+\[
+P=\frac{1}{X}\Phi:
+\left(\int\frac{\partial x}{X}
+-\int\frac{\partial y}{Y}\right)
+\qquad\text{且}\qquad
+Q=\frac{1}{Y}\psi:
+\left(\int\frac{\partial x}{X}
+-\int\frac{\partial y}{Y}\right),
+\]
+这个方程 $P\,\partial x+Q\,\partial y=0$
+除以 $PX+QY$ 后将成为可积的。
+
+\section*{附注}
+\textbf{539.} 由此因此可以提出无数的方程，
+它们可以积分，
+即使此外极难看出，
+它们如何能化归为变量分离。
+而这种探究本来应当归入
+《积分学》的第二卷，
+它的出色范例在这里已经有了；
+因为我们已经由 $M$ 与 $N$ 之间
+提出的一个确定条件，
+即 $Mx+Ny=0$，
+或 $x\left(\dfrac{\partial R}{\partial x}\right)
++y\left(\dfrac{\partial R}{\partial y}\right)=0$，
+确定了两个变量 $x$ 与 $y$ 的函数 $R$，
+这就是说，由微分的一个确定条件。
+
+% —— 本文件译至 §539（原书 p.338）为止，即全章终；
+% 下一章 Caput IV 自 p.339、§540 起，未译。

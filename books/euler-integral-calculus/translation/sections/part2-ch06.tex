@@ -1,0 +1,1990 @@
+% 欧拉《积分学原理》卷一 第二部分第六章
+% （原书结构：Liber prior, Sectio secunda
+%  De integratione aequationum differentialium 之 Caput VI）
+% 底本：1824 年第三版（圣彼得堡）拉丁原文 vol1.pdf，
+% 章题页无页码，正文 p.389 起，§606 起；
+% 全章至 p.421、§649，下一章（Caput VII）自 p.422 起，
+% 故本章不是第二部分末章。
+% 本文件译全章 §606--§649（p.389--421）：
+% 问题 78（§606）及其推论 1--4（§607--§610）与附注（§611）、
+% 问题 79（§612）及其推论 1--3（§613--§615）、
+% 附注 1--2（§616--§617）、问题 80（§618）及其
+% 推论 1--3（§619--§621）与附注（§622）、
+% 问题 81（§623）及其推论 1--3（§624--§626）
+% 与附注（§627--§628）、例 1--5（§629--§633）及其推论（§634）、
+% 问题 82（§635）及其推论 1--4（§636--§639）、
+% 附注 1--2（§640--§641）、问题 83（§642）及其推论（§643）
+% 与附注（§644）、问题 84（§645）及其推论 1--3（§646--§648）
+% 与附注（§649，止于 p.421 章末）。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译；
+% 公式逐页对照底本页图核录，保留原书记号：
+% 微分记作 \partial x，平方写作 xx、yy，\surd\, 为根号，
+% \surd A(A+Cxx+Ex^4) 即今 \sqrt{A(A+Cx^2+Ex^4)}，
+% \Pi:z 为 z 的下述超越函数（冒号后为自变量），
+% \mathfrak{P}、\mathfrak{N}、\mathfrak{T}、\mathfrak{Q}、
+% \mathfrak{B}、\mathfrak{A}、\mathfrak{C}、\mathfrak{D}、
+% \mathfrak{E} 为原书德文字母记号，Const. 为任意常数，
+% integrale completum 译「完全积分」（今通解），
+% integrale particulare 译「特积分」（今特解）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论形如 $\int\frac{P\,\partial z}
+{\surd(A+2Bz+Czz+2Dz^{3}+Ez^{4})}$ 中所含超越量的比较}
+% De comparatione quantitatum transcendentium contentarum in forma
+% \int P\partial z/\surd(A+2Bz+Czz+2Dz^3+Ez^4)
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % §612--§613：\Pi:z=\int_0^z\partial z/\surd(A+Czz+Ez^4)
+  % 是曲线下的面积；\Pi:r=\Pi:p+\Pi:q 时 r 由代数式给出。
+  % 图中取被积函数 1/\surd(1+0.3zz+0.05z^4) 示意，
+  % 蓝、绿两块面积依次为 \Pi:p 与 \Pi:q（示意分段）。
+  \fill[lightblue,opacity=0.75,domain=0:1.3,samples=50]
+    plot (\x,{2.6/sqrt(1+0.3*\x*\x+0.05*\x*\x*\x*\x)})
+    -- (1.3,0) -- (0,0) -- cycle;
+  \fill[lightgreen,opacity=0.75,domain=1.3:2.7,samples=50]
+    plot (\x,{2.6/sqrt(1+0.3*\x*\x+0.05*\x*\x*\x*\x)})
+    -- (2.7,0) -- (1.3,0) -- cycle;
+  \fill[lightorange,opacity=0.65,domain=2.7:4.3,samples=50]
+    plot (\x,{2.6/sqrt(1+0.3*\x*\x+0.05*\x*\x*\x*\x)})
+    -- (4.3,0) -- (2.7,0) -- cycle;
+  \draw[->,gray] (-0.3,0) -- (5.6,0) node[right] {$z$};
+  \draw[->,gray] (0,-0.3) -- (0,3.4)
+    node[above] {$\dfrac{1}{\surd(A+Czz+Ez^{4})}$};
+  \draw[deepblue,very thick,domain=0:4.9,samples=80,smooth]
+    plot (\x,{2.6/sqrt(1+0.3*\x*\x+0.05*\x*\x*\x*\x)});
+  \draw[softred,thick,dashed] (1.3,0) -- (1.3,2.06);
+  \draw[softpurple,thick,dashed] (2.7,0) -- (2.7,1.35);
+  \node[deepblue] at (0.65,0.85) {$\Pi:p$};
+  \node[softgreen] at (2.0,0.75) {$\Pi:q$};
+  \node[softorange] at (3.55,0.55) {续};
+  \node[below] at (1.3,-0.08) {$p$};
+  \node[below] at (2.7,-0.08) {$q$};
+  \node[align=center,font=\small] at (2.6,-1.65)
+    {$\Pi:z=\displaystyle\int\frac{\partial z}
+     {\surd(A+Czz+Ez^{4})}$（§612，积分取至 $z=0$ 时消失）；\\
+     $\Pi:r=\Pi:p+\Pi:q$ 时 $r$ 由 §613 的代数式给出，\\
+     虽然 $\Pi$ 本身不能用对数或圆弧表示（§611）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 78}
+\textbf{606.} 给定 $x$ 与 $y$ 之间这个关系
+\[
+\alpha+\gamma(xx+yy)+2\delta xy+\zeta xxyy=0,
+\]
+由此求出所给形式的超越函数，使它们能彼此比较。
+
+\emph{解。} 由所给方程定出两个变量
+\[
+\begin{aligned}
+y&=\frac{-\delta x+\surd\bigl(-\alpha\gamma
++(\delta\delta-\gamma\gamma-\alpha\zeta)xx
+-\gamma\zeta x^{4}\bigr)}{\gamma+\zeta xx},\\
+x&=\frac{-\delta y+\surd\bigl(-\alpha\gamma
++(\delta\delta-\gamma\gamma-\alpha\zeta)yy
+-\gamma\zeta y^{4}\bigr)}{\gamma+\zeta yy},
+\end{aligned}
+\]
+把这些根式化归为所给形式，置
+\[
+-\alpha\gamma=Am,\qquad
+\delta\delta-\gamma\gamma-\alpha\zeta=Cm
+\quad\text{与}\quad
+-\gamma\zeta=Em;
+\]
+由此得
+\[
+\alpha=-\frac{Am}{\gamma},\qquad
+\zeta=-\frac{Em}{\gamma}
+\quad\text{与}\quad
+\delta\delta=Cm+\gamma\gamma+\frac{AEmm}{\gamma\gamma}.
+\]
+于是将有
+\[
+\gamma y+\delta x+\zeta xxy=\surd m(A+Cxx+Ex^{4}),\qquad
+\gamma x+\delta y+\zeta xyy=\surd m(A+Cyy+Ey^{4}).
+\]
+而所给方程本身若微分之，给出
+\[
+\partial x(\gamma x+\delta y+\zeta xyy)
++\partial y(\gamma y+\delta x+\zeta xxy)=0,
+\]
+把上面那些值代入，便给出
+\[
+\frac{\partial x}{\surd(A+Cxx+Ex^{4})}
++\frac{\partial y}{\surd(A+Cyy+Ey^{4})}=0.
+\]
+反过来，若给定这个微分方程，满足它的将是这个有限方程
+\[
+-Am+\gamma\gamma(xx+yy)
++2xy\surd(\gamma^{4}+Cm\gamma\gamma+AEmm)-Emxxyy=0,
+\]
+即置 $\dfrac{\gamma\gamma}{m}=k$，是这个方程
+\[
+-A+k(xx+yy)+2xy\surd(kk+kC+AE)-Exxyy=0,
+\]
+它因为含有微分方程中不包含的常数 $k$，同时将是完全积分。
+由此又有
+\[
+ky+x\surd(kk+kC+AE)-Exxy=\surd k(A+Cxx+Ex^{4})
+\]
+与
+\[
+kx+y\surd(kk+kC+AE)-Exyy=\surd k(A+Cyy+Ey^{4}).
+\]
+
+\section*{推论 1}
+\textbf{607.} 常数 $k$ 可以这样取，使置 $x=0$ 时得 $y=b$，
+而由此产生
+\[
+kb=\surd Ak
+\quad\text{与}\quad
+b\surd(kk+kC+AE)=\surd k(A+Cbb+Eb^{4}),
+\]
+因此
+\[
+k=\frac{A}{bb}
+\quad\text{与}\quad
+\surd(kk+kC+AE)=\frac{1}{bb}\surd A(A+Cbb+Eb^{4}),
+\]
+于是我们将有
+\[
+Ay+x\surd A(A+Cbb+Eb^{4})-Ebbxxy
+=b\surd A(A+Cxx+Ex^{4})
+\]
+与
+\[
+Ax+y\surd A(A+Cbb+Eb^{4})-Ebbxyy
+=b\surd A(A+Cyy+Ey^{4}).
+\]
+
+\section*{推论 2}
+\textbf{608.} 因此 $x$ 与 $y$ 之间这个有限关系将是微分方程
+\[
+\frac{\partial x}{\surd(A+Cxx+Ex^{4})}
++\frac{\partial y}{\surd(A+Cyy+Ey^{4})}=0
+\]
+的完全积分，它以有理方式在 $x$ 与 $y$ 之间表出，将是
+\[
+A(xx+yy-bb)+2xy\surd A(A+Cbb+Eb^{4})-Ebbxxyy=0.
+\]
+
+\section*{推论 3}
+\textbf{609.} 因此 $y$ 将这样用 $x$ 表出：
+\[
+y=\frac{b\surd A(A+Cxx+Ex^{4})
+-x\surd A(A+Cbb+Eb^{4})}{A-Ebbxx},
+\]
+而由这个值求得
+\[
+\begin{aligned}
+\surd\frac{A+Cyy+Ey^{4}}{A}
+={}&\frac{1}{(A-Ebbxx)^{2}}
+\bigl[(A+Ebbxx)\surd(A+Cbb+Eb^{4})\\
+&\qquad{}\cdot(A+Cxx+Ex^{4})\\
+&\qquad-2AEbx(bb+xx)-Cbx(A+Ebbxx)\bigr].
+\end{aligned}
+\]
+
+\section*{推论 4}
+\textbf{610.} 因此把常数 $b$ 任意确定，便可给出无穷多个
+特积分，其中主要的是：1) 取 $b=0$，由此得 $y=-x$；
+2) 取 $b=\infty$，由此得 $y=\dfrac{\surd A}{x\surd E}$；
+3) 若 $A+Cbb+Eb^{4}=0$，从而
+$bb=\dfrac{-C+\surd(CC-4AE)}{2E}$，由此得
+$y=\dfrac{b\surd A(A+Cxx+Ex^{4})}{A-Ebbxx}$。
+
+\section*{附注}
+\textbf{611.} 这里已经清楚地看出这种方法的用处：
+我们借它由有限方程倒退着达到微分方程。因为式子
+$\int\dfrac{\partial x}{\surd(A+Cxx+Ex^{4})}$ 的积分
+无论如何不能用对数、也不能用圆弧完成，
+这样一个微分方程竟能如此代数地积分，确实令人惊奇；
+而在前一章中借同一方法所讲述的那些，也可以用普通方法
+求得，因为各个微分式或用对数、或用圆弧表出，
+它们随后的比较又化归为代数方程。然而因为这里这样的
+积分完全无从谈起，显然没有任何别的办法，
+能探求我们在这里给出的这个积分。因此让我们更仔细地
+展开这个论题。
+
+\section*{问题 79}
+\textbf{612.} 若 $\Pi:z$ 表示 $z$ 的这样一个函数，使
+$\Pi:z=\int\dfrac{\partial z}{\surd(A+Czz+Ez^{4})}$，
+积分这样取，使置 $z=0$ 时它消失，
+试探求这类函数之间的比较。
+
+\emph{解。} 在两个变量 $x$ 与 $y$ 之间置上面所定的关系，
+我们看到将有
+\[
+\frac{\partial x}{\surd(A+Cxx+Ex^{4})}
++\frac{\partial y}{\surd(A+Cyy+Ey^{4})}=0.
+\]
+由此，因为置 $x=0$ 时得 $y=b$，积分便求得
+\[
+\Pi:x+\Pi:y=\Pi:b.
+\]
+现在变量 $x$、$y$ 与常数 $b$ 之间不再有任何区别，
+让我们置 $x=p$、$y=q$，而 $b=-r$，使 $\Pi:b=-\Pi:r$，
+于是超越函数之间这个关系
+\[
+\Pi:p+\Pi:q+\Pi:r=0
+\]
+将由下列代数式表出：
+\[
+(A-Epprr)q+p\surd A(A+Crr+Er^{4})
++r\surd A(A+Cpp+Ep^{4})=0,
+\]
+即
+\[
+(A-Eppqq)r+p\surd A(A+Cqq+Eq^{4})
++q\surd A(A+Cpp+Ep^{4})=0,
+\]
+即
+\[
+(A-Eqqrr)p+q\surd A(A+Crr+Er^{4})
++r\surd A(A+Cqq+Eq^{4})=0,
+\]
+它们产生于这个方程
+\[
+A(pp+qq-rr)-Eppqqrr
++2pq\surd A(A+Crr+Er^{4})=0.
+\]
+而它化归为有理式，成为
+\[
+\begin{aligned}
+&AA(p^{4}+q^{4}+r^{4}-2ppqq-2pprr-2qqrr)\\
+&\qquad-2AEppqqrr(pp+qq+rr)-4ACppqqrr
++EEp^{4}q^{4}r^{4}=0,
+\end{aligned}
+\]
+但它因为根式众多，满足上面超越方程中符号的一切变化。
+
+\section*{推论 1}
+\textbf{613.} 让我们把 $r$ 取为负的，使
+\[
+\Pi:r=\Pi:p+\Pi:q,
+\]
+于是将有\footnote{译注：原书此处左端印作 $y$，据上下文
+应为 $r$。}
+\[
+r=\frac{p\surd A(A+Cqq+Eq^{4})
++q\surd A(A+Cpp+Ep^{4})}{A-Eppqq};
+\]
+由此推得
+\[
+\begin{aligned}
+\surd\frac{A+Crr+Er^{4}}{A}
+={}&\frac{1}{(A-Eppqq)^{2}}
+\bigl[(A+Eppqq)\surd(A+Cpp+Ep^{4})\\
+&\qquad{}\cdot(A+Cqq+Eq^{4})\\
+&\qquad+2AEpq(pp+qq)+Cpq(A+Eppqq)\bigr].
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{614.} 因此若我们置 $q=p$，使 $\Pi:r=2\Pi:p$，将有
+\[
+r=\frac{2p\surd A(A+Cpp+Ep^{4})}{A-Ep^{4}},
+\]
+并且
+\[
+\surd\frac{A+Crr+Er^{4}}{A}
+=\frac{AA+2ACpp+6AEp^{4}+2CEp^{6}+EEp^{8}}
+{(A-Ep^{4})^{2}}.
+\]
+这样便可给出一个函数，等于同类函数的两倍。
+
+\section*{推论 3}
+\textbf{615.} 若置
+$q=\dfrac{2p\surd A(A+Cpp+Ep^{4})}{A-Ep^{4}}$ 与
+$\surd A(A+Cqq+Eq^{4})
+=\dfrac{A(AA+2ACpp+6AEp^{4}+2CEp^{6}+EEp^{8})}
+{(A-Ep^{4})^{2}}$，
+使 $\Pi:q=2\Pi:p$，由推论 1 便得 $\Pi:r=3\Pi:p$。
+于是将有
+\[
+r=\frac{p\bigl(3AA+4ACpp+6AEp^{4}-EEp^{8}\bigr)}
+{AA-6AEp^{4}-4CEp^{6}-3EEp^{8}}.
+\]
+
+\section*{附注 1}
+\textbf{616.} 把这种函数的倍增再继续下去太费事，
+而要察觉它们级数中的规律就更难了。
+若我们为简便置
+\[
+\surd A(A+Cpp+Ep^{4})=AP
+\quad\text{与}\quad
+A-Ep^{4}=A\mathfrak{P},
+\]
+使
+\[
+Cpp=APP-A-Ep^{4}
+\quad\text{与}\quad
+Ep^{4}=A(1-\mathfrak{P}),
+\]
+这些倍增直至四倍将是这样：即若我们置
+\[
+\Pi:r=2\Pi:p,\qquad \Pi:s=3\Pi:p
+\quad\text{与}\quad
+\Pi:t=4\Pi:p,
+\]
+将求得：
+\[
+\begin{aligned}
+r&=\frac{2Pp}{\mathfrak{P}},\qquad
+s=\frac{p(4PP-\mathfrak{P}\mathfrak{P})}
+{\mathfrak{P}\mathfrak{P}-4PP(1-\mathfrak{P})},\\
+t&=\frac{4pP\mathfrak{P}
+\bigl[2PP(2-\mathfrak{P})-\mathfrak{P}\mathfrak{P}\bigr]}
+{\mathfrak{P}^{4}-16P^{4}(1-\mathfrak{P})}.
+\end{aligned}
+\]
+若我们以类似方式置
+\[
+\surd A(A+Crr+Er^{4})=AR
+\quad\text{与}\quad
+A-Er^{4}=A\mathfrak{N},
+\]
+将有
+\[
+R=\frac{2PP(2-\mathfrak{P})-\mathfrak{P}\mathfrak{P}}
+{\mathfrak{P}\mathfrak{P}}
+\quad\text{与}\quad
+\mathfrak{N}
+=\frac{\mathfrak{P}^{4}-16P^{4}(1-\mathfrak{P})}
+{\mathfrak{P}^{4}};
+\]
+由此对于四倍化得
+\[
+t=\frac{2Rr}{\mathfrak{N}},\qquad
+T=\frac{2RR(2-\mathfrak{N})-\mathfrak{N}\mathfrak{N}}
+{\mathfrak{N}\mathfrak{N}},\qquad
+\mathfrak{T}
+=\frac{\mathfrak{N}^{4}-16R^{4}(1-\mathfrak{N})}
+{\mathfrak{N}^{4}}.
+\]
+因此若对于八倍化我们置 $\Pi:z=8\Pi:p$，将有
+\[
+z=\frac{2Tt}{\mathfrak{T}}
+=\frac{4rR\mathfrak{N}
+\bigl[2RR(2-\mathfrak{N})-\mathfrak{N}\mathfrak{N}\bigr]}
+{\mathfrak{N}^{4}-16R^{4}(1-\mathfrak{N})}.
+\]
+由此可以理解，在连续二倍化中应当如何行事，
+然而却察觉不到级数的规律。而认识这个规律，
+对于分析学的增进是极可期望的，以便由此一般地
+为等式 $\Pi:z=n\Pi:p$ 定出 $z$ 与 $p$ 之间的关系，
+正如在前一章中已经成功的那样；因为由此便可认识
+形如 $\int\dfrac{\partial z}{\surd(A+Czz+Ez^{4})}$
+的积分的卓越性质，分析科学将由此得到不小的推进。
+
+\section*{附注 2}
+\textbf{617.} 探求级数规律的最合适办法，似乎是考察
+依次相继的三个项：
+\[
+\Pi:x=(n-1)\Pi:p,\qquad
+\Pi:y=n\Pi:p,\qquad
+\Pi:z=(n+1)\Pi:p;
+\]
+这里因为 $\Pi:x=\Pi:y-\Pi:p$ 与 $\Pi:z=\Pi:y+\Pi:p$，将有
+\[
+x=\frac{y\surd A(A+Cpp+Ep^{4})
+-p\surd A(A+Cyy+Ey^{4})}{A-Eppyy},
+\]
+\[
+z=\frac{y\surd A(A+Cpp+Ep^{4})
++p\surd A(A+Cyy+Ey^{4})}{A-Eppyy};
+\]
+由此我们断定
+\[
+(A-Eppyy)(x+z)=2y\surd A(A+Cpp+Ep^{4}).
+\]
+如前置
+\[
+\surd A(A+Cpp+Ep^{4})=AP
+\quad\text{与}\quad
+A-Ep^{4}=A\mathfrak{P},
+\]
+并且因为量 $x$、$y$、$z$ 每一个都简单地含有因子 $p$，设
+\[
+x=pX,\qquad y=pY\quad\text{与}\quad z=pZ;
+\]
+将有
+\[
+\bigl[1-(1-\mathfrak{P})YY\bigr](X+Z)=2PY,
+\]
+即
+\[
+Z=\frac{2PY}{1-(1-\mathfrak{P})YY}-X,
+\]
+借这个式子，由相邻两项 $X$ 与 $Y$ 求下一项 $Z$
+并不困难。为了使这一点更清楚，置 $2P=Q$ 与
+$1-\mathfrak{P}=\mathfrak{Q}$，使
+$Z=\dfrac{QY}{1-\mathfrak{Q}YY}-X$。
+现在所求的级数将是这样：
+\[
+\begin{aligned}
+&1)\quad 1;\\
+&2)\quad \frac{Q}{\mathfrak{P}};\\
+&3)\quad \frac{QQ-\mathfrak{P}\mathfrak{P}}
+{\mathfrak{P}\mathfrak{P}-QQ\mathfrak{Q}};\\
+&4)\quad \frac{Q^{3}\mathfrak{P}(1+\mathfrak{Q})
+-2Q\mathfrak{P}^{3}}
+{\mathfrak{P}^{4}-Q^{4}\mathfrak{Q}};\\
+&5)\quad \frac{\mathfrak{P}^{6}
+-3QQ\mathfrak{P}^{4}
++Q^{4}\mathfrak{P}^{2}(1+2\mathfrak{Q})
+-Q^{6}\mathfrak{Q}\mathfrak{Q}}
+{\mathfrak{P}^{6}
+-3QQ\mathfrak{P}^{4}\mathfrak{Q}
++Q^{4}\mathfrak{P}\mathfrak{Q}(2+\mathfrak{Q})
+-Q^{6}\mathfrak{Q}}
+\quad\text{等等。}
+\end{aligned}
+\]
+因此问题归结为：由相继三项 $X$、$Y$、$Z$ 之间给定的
+关系 $Z=\dfrac{QY}{1-\mathfrak{Q}YY}-X$ 探求这个级数；
+其中第一项 $=1$，第二项 $=\dfrac{Q}{1-\mathfrak{Q}}$。
+
+\section*{问题 80}
+\textbf{618.} 若 $\Pi:z$ 表示 $z$ 的这样一个函数，使
+$\Pi:z=\int\dfrac{\partial z(L+Mzz+Nz^{4})}
+{\surd(A+Czz+Ez^{4})}$，
+积分这样取，使置 $z=0$ 时它消失，
+试探求这类超越函数之间的比较。
+
+\emph{解。} 在两个变量 $x$ 与 $y$ 之间确立这个关系，使
+\[
+Ay+\mathfrak{B}x-Ebbxxy
+=b\surd A(A+Cxx+Ex^{4})
+\]
+即
+\[
+Ax+\mathfrak{B}y-Ebbxyy
+=b\surd A(A+Cyy+Ey^{4}),
+\]
+或者去掉无理式，
+\[
+A(xx+yy-bb)+2\mathfrak{B}xy-Ebbxxyy=0,
+\]
+其中为简便 $\mathfrak{B}=\surd A(A+Cbb+Eb^{4})$，
+我们如前看到
+\[
+\frac{\partial x}{\surd(A+Cxx+Ex^{4})}
++\frac{\partial y}{\surd(A+Cyy+Ey^{4})}=0.
+\]
+因此让我们置
+\[
+\frac{\partial x(L+Mxx+Nx^{4})}
+{\surd(A+Cxx+Ex^{4})}
++\frac{\partial y(L+Myy+Ny^{4})}
+{\surd(A+Cyy+Ey^{4})}
+=b\,\partial V\surd A,
+\]
+使按我们的记号方式
+\[
+\Pi:x+\Pi:y=\mathrm{Const.}+bV\surd A,
+\]
+这里常数必须这样定，使置 $x=0$ 时得 $y=b$。
+因此问题归结为求函数 $V$；为此目的，把 $\partial y$
+由前一方程得出的值代入，将有
+\[
+b\,\partial V\surd A
+=\frac{\partial x\bigl[M(xx-yy)+N(x^{4}-y^{4})\bigr]}
+{\surd(A+Cxx+Ex^{4})};
+\]
+但因为
+\[
+b\surd A(A+Cxx+Ex^{4})
+=Ay+\mathfrak{B}x-Ebbxxy,
+\]
+我们将有
+\[
+\partial V
+=\frac{\partial x(xx-yy)\bigl[M+N(xx+yy)\bigr]}
+{Ay+\mathfrak{B}x-Ebbxxy}.
+\]
+现在让我们取有理方程
+\[
+A(xx+yy-bb)+2\mathfrak{B}xy-Ebbxxyy=0,
+\]
+并置
+\[
+xx+yy=tt\quad\text{与}\quad xy=u,
+\]
+使
+\[
+A(tt-bb)+2\mathfrak{B}u-Ebbuu=0,
+\]
+因此
+\[
+At\,\partial t=-\mathfrak{B}\,\partial u+Ebbu\,\partial u.
+\]
+又因为
+\[
+x\,\partial x+y\,\partial y=t\,\partial t
+\quad\text{与}\quad
+x\,\partial y+y\,\partial x=\partial u,
+\]
+将有
+\[
+(xx-yy)\partial x=xt\,\partial t-y\,\partial u,
+\]
+即
+\[
+A(xx-yy)\partial x
+=-\partial u\,(Ay+\mathfrak{B}x-Ebbxxy),
+\]
+以致
+\[
+\frac{\partial x(xx-yy)}
+{Ay+\mathfrak{B}x-Ebbxxy}
+=-\frac{\partial u}{A},
+\]
+由此推得
+\[
+\partial V=-\frac{\partial u}{A}(M+Ntt),
+\]
+而因为
+\[
+tt=bb-\frac{2\mathfrak{B}u}{A}+\frac{Ebbuu}{A},
+\]
+将有
+\[
+\partial V=-\frac{\partial u}{AA}
+\bigl(AM+ANbb-2\mathfrak{B}Nu+ENbbuu\bigr);
+\]
+由此积分求得
+\[
+V=-\frac{Mu}{A}-\frac{Nbbu}{A}
++\frac{\mathfrak{B}Nuu}{AA}
+-\frac{ENbbu^{3}}{3AA}.
+\]
+因此把这个值代入，因为 $u=xy$，我们将有
+\[
+\Pi:x+\Pi:y=\Pi:b-\frac{Mbxy}{\surd A}
+-\frac{Nb^{3}xy}{\surd A}
++\frac{\mathfrak{B}Nbx^{2}y^{2}}{A\surd A}
+-\frac{ENb^{3}x^{3}y^{3}}{3A\surd A}.
+\]
+而因为
+\[
+\mathfrak{B}xy=\tfrac12Abb-\tfrac12A(xx+yy)
++\tfrac12Ebbxxyy,
+\]
+将有
+\[
+\Pi:x+\Pi:y=\Pi:b-\frac{Mbxy}{\surd A}
+-\frac{Nbxy}{2A\surd A}
+\Bigl[A(bb+xx+yy)-\tfrac13Ebbxxyy\Bigr],
+\]
+因此这个方程由上面给出的代数式得到满足，
+$x$、$y$ 与 $b$ 之间的关系便由那些代数式表出。
+因此若确立这个方程
+\[
+\Pi:p+\Pi:q+\Pi:r
+=\frac{Mpqr}{\surd A}
++\frac{Npqr}{2A\surd A}
+\Bigl[A(pp+qq+rr)-\tfrac13Eppqqrr\Bigr],
+\]
+它便由在 $p$、$q$、$r$ 之间确立的下列关系而成立：
+\[
+(A-Eppqq)r+p\surd A(A+Cqq+Eq^{4})
++q\surd A(A+Cpp+Ep^{4})=0,
+\]
+即
+\[
+(A-Epprr)q+p\surd A(A+Crr+Er^{4})
++r\surd A(A+Cpp+Ep^{4})=0,
+\]
+即
+\[
+(A-Eqqrr)p+q\surd A(A+Crr+Er^{4})
++r\surd A(A+Cqq+Eq^{4})=0,
+\]
+或者只用一次无理式，
+\[
+A(pp+qq+rr)+2pq\surd A(A+Crr+Er^{4})-Eppqqrr=0,
+\]
+即
+\[
+A(pp+rr-qq)+2pr\surd A(A+Cqq+Eq^{4})-Eppqqrr=0,
+\]
+即
+\[
+A(qq+rr-pp)+2qr\surd A(A+Cpp+Ep^{4})-Eppqqrr=0,
+\]
+而完全去掉无理式，
+\[
+\begin{aligned}
+&EEp^{4}q^{4}r^{4}
+-2AEppqqrr(pp+qq+rr)-4ACppqqrr\\
+&\qquad+AA(p^{4}+q^{4}+r^{4}-2ppqq-2pprr-2qqrr)=0.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{619.} 设 $q=r=s$，使我们有这个方程
+\[
+\Pi:p+2\Pi:s=\frac{Mpss}{\surd A}
++\frac{Npss}{2A\surd A}
+\Bigl[A(pp+2ss)-\tfrac13Epps^{4}\Bigr],
+\]
+满足它的是这个关系
+\[
+(A-Es^{4})p+2s\surd A(A+Css+Es^{4})=0.
+\]
+
+\section*{推论 2}
+\textbf{620.} 让我们把 $s$ 取为负的，并在那里用这个值
+代替 $p$，使我们有
+\[
+\begin{aligned}
+&2\Pi:s+\Pi:q+\Pi:r
++\frac{Mpss}{\surd A}
++\frac{Npss}{2A\surd A}
+\Bigl[A(pp+2ss)-\tfrac13Epps^{4}\Bigr]\\
+&\qquad=\frac{Mpqr}{\surd A}
++\frac{Npqr}{2A\surd A}
+\Bigl[A(pp+qq+rr)-\tfrac13Eppqqrr\Bigr],
+\end{aligned}
+\]
+其中
+\[
+p=\frac{2s\surd A(A+Css+Es^{4})}{A-Es^{4}},
+\]
+由此得
+\[
+\surd A(A+Cpp+Ep^{4})
+=\frac{A(A+Css+Es^{4})^{2}+A(4AE-CC)s^{4}}
+{(A-Es^{4})^{2}},
+\]
+这些值必须代入上面的式子。
+
+\section*{推论 3}
+\textbf{621.} 用这种办法可以做到使代数部分消失，
+而超越函数单独彼此比较。例如若 $N=0$，
+就应当确立 $ss=qr$，使
+\[
+2\Pi:s+\Pi:q+\Pi:r=0.
+\]
+而置 $ss=qr$，得
+\[
+p=\frac{2\surd Aqr(A+Cqr+Eqqrr)}{A-Eqqrr}.
+\]
+但也有
+\[
+p=\frac{-q\surd A(A+Crr+Er^{4})
+-r\surd A(A+Cqq+Eq^{4})}{A-Eqqrr},
+\]
+把这些值令其相等，便产生这个方程
+\[
+\begin{aligned}
+&(AA+EEq^{4}r^{4})(qq-6qr+rr)
+-8Cqqrr(A+Eqqrr)\\
+&\qquad-2AEqqrr(qq+10qr+rr)=0.
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{622.} 若 $\Pi:z$ 表示某条曲线对应于横坐标 $z$
+的弧，由此便可比较同一曲线的几个弧，
+使或者两个弧之差成为代数的，或者给出彼此保持
+给定比的弧。用这种办法可以求出这类曲线显著的性质，
+其理由从别处几乎看不出来。圆弧的比较由前一章中
+已知的元素容易完成，由此也导出抛物线弧的比较。
+而由本章，椭圆弧与双曲线弧的比较可以用类似方式
+进行；因为一般说来，圆锥截线的弧由这样一个式子
+$\int\partial x\surd\dfrac{a+bxx}{c+exx}$ 表出，
+它化为 $\int\dfrac{\partial x(a+bxx)}
+{\surd\bigl(ac+(ae+bc)xx+bex^{4}\bigr)}$ 后，
+可以用前面的规则处理，置 $A=ac$、$C=ae+bc$ 与
+$E=be$，$L=a$、$M=b$ 以及 $N=0$。
+而这个探究可以推广到分母为
+\[
+\surd(A+2Bz+Czz+2Dz^{3}+Ez^{4})
+\]
+的式子，它与前面的探究类似，我因此将在下面讲述它，
+由此同时将清楚，这是我们所能推进到的最后界限。
+因为更复杂的积分式，其中根号下出现 $z$ 的更高幂，
+或者根号本身包含更高的次数，似乎不能用这种方式
+彼此比较，只有极少数情形除外，
+它们可以借某种代换化归为这种形式。
+
+\section*{问题 81}
+\textbf{623.} 若 $\Pi:z$ 表示 $z$ 的这样一个函数，使
+\[
+\Pi:z=\int\frac{\partial z}
+{\surd(A+2Bz+Czz+2Dz^{3}+Ez^{4})},
+\]
+试把这类函数彼此比较。
+
+\emph{解。} 在两个变量 $x$ 与 $y$ 之间确立由这个方程
+表出的关系
+\[
+\alpha+2\beta(x+y)+\gamma(xx+yy)+2\delta xy
++2\varepsilon xy(x+y)+\zeta xxyy=0,
+\]
+由此因为
+\[
+yy=\frac{-2y(\beta+\delta x+\varepsilon xx)
+-\alpha-2\beta x-\gamma xx}
+{\gamma+2\varepsilon x+\zeta xx},
+\]
+开方后将有
+\[
+y=\frac{-\beta-\delta x-\varepsilon xx
++\surd\bigl[(\beta+\delta x+\varepsilon xx)^{2}
+-(\alpha+2\beta x+\gamma xx)
+(\gamma+2\varepsilon x+\zeta xx)\bigr]}
+{\gamma+2\varepsilon x+\zeta xx}.
+\]
+把根号化归为所给形式，置
+\[
+\begin{aligned}
+&\beta\beta-\alpha\gamma=Am,\qquad
+\beta\delta-\alpha\varepsilon-\beta\gamma=Bm,\\
+&\delta\delta-2\beta\varepsilon-\alpha\zeta-\gamma\gamma=Cm,
+\qquad
+\delta\varepsilon-\beta\zeta-\gamma\varepsilon=Dm,\\
+&\varepsilon\varepsilon-\gamma\zeta=Em;
+\end{aligned}
+\]
+由此，六个系数 $\alpha$、$\beta$、$\gamma$、$\delta$、
+$\varepsilon$、$\zeta$ 中有五个被确定，
+而在第六个之外还加上字母 $m$，
+以致所取的方程仍然含有一个任意常数。
+因此若为简便我们置
+\[
+\surd(A+2Bx+Cxx+2Dx^{3}+Ex^{4})=X
+\]
+与
+\[
+\surd(A+2By+Cyy+2Dy^{3}+Ey^{4})=Y,
+\]
+我们将有
+\[
+\beta+\gamma y+\delta x+\varepsilon xx
++2\varepsilon xy+\zeta xxy=X\surd m
+\]
+与
+\[
+\beta+\gamma x+\delta y+\varepsilon yy
++2\varepsilon xy+\zeta xyy=Y\surd m.
+\]
+而所取的方程经微分给出
+\[
+\begin{aligned}
+&+\partial x(\beta+\gamma x+\delta y
++2\varepsilon xy+\varepsilon yy+\zeta xyy)\\
+&+\partial y(\beta+\gamma y+\delta x
++\varepsilon xx+2\varepsilon xy+\zeta xxy)=0,
+\end{aligned}
+\]
+这些表达式因为与上面的相合，给出
+\[
+Y\partial x\surd m+X\partial y\surd m=0,
+\qquad\text{即}\qquad
+\frac{\partial x}{X}+\frac{\partial y}{Y}=0;
+\]
+由此积分我们推得
+\[
+\Pi:x+\Pi:y=\mathrm{Const.},
+\]
+这个常数若置 $x=0$ 时得 $y=b$，将是
+$=\Pi:0+\Pi:b$；或者一般地，若置 $x=a$ 时得 $y=b$，
+它将是 $=\Pi:a+\Pi:b$。因此若字母 $\alpha$、$\beta$、
+$\gamma$、$\delta$、$\varepsilon$、$\zeta$ 由上面的条件
+确定，$x$ 与 $y$ 之间所取的代数方程将是这个
+微分方程的完全积分：
+\[
+\frac{\partial x}
+{\surd(A+2Bx+Cxx+2Dx^{3}+Ex^{4})}
++\frac{\partial y}
+{\surd(A+2By+Cyy+2Dy^{3}+Ey^{4})}=0.
+\]
+
+\section*{推论 1}
+\textbf{624.} 为了确定这些字母 $\alpha$、$\beta$、
+$\gamma$、$\delta$、$\varepsilon$、$\zeta$，
+先取放在右边的两个方程，它们是
+\[
+(\delta-\gamma)\beta-\alpha\varepsilon=Bm
+\quad\text{与}\quad
+(\delta-\gamma)\varepsilon-\zeta\beta=Dm,
+\]
+由此求两个量 $\beta$ 与 $\varepsilon$，将求得
+\[
+\beta=\frac{(\delta-\gamma)B+\alpha D}
+{(\delta-\gamma)^{2}-\alpha\zeta}m
+\quad\text{与}\quad
+\varepsilon=\frac{(\delta-\gamma)D+\zeta B}
+{(\delta-\gamma)^{2}-\alpha\zeta}m.
+\]
+
+\section*{推论 2}
+\textbf{625.} 为简便设 $\delta-\gamma=\lambda$，
+即 $\delta=\gamma+\lambda$，将有
+\[
+\beta=\frac{D\alpha+B\lambda}{\lambda\lambda-\alpha\zeta}m
+\quad\text{与}\quad
+\varepsilon=\frac{B\zeta+D\lambda}{\lambda\lambda-\alpha\zeta}m.
+\]
+现在由第一个与最后一个条件产生
+\[
+\beta\beta\zeta-\alpha\varepsilon\varepsilon
+=(A\zeta-E\alpha)m,
+\]
+把那些值代入其中，给出
+\[
+\frac{BB\zeta-DD\alpha}{\lambda\lambda-\alpha\zeta}m
+=A\zeta-E\alpha,
+\]
+由此得
+\[
+m=\frac{(\lambda\lambda-\alpha\zeta)(A\zeta-E\alpha)}
+{BB\zeta-DD\alpha}.
+\]
+而由第一个与最后一个条件得出
+\[
+DD\beta\beta-BB\varepsilon\varepsilon
++\gamma(BB\zeta-DD\alpha)=(ADD-BBE)m,
+\]
+由此推得
+\[
+\gamma=\frac{\bigl[(A\zeta-E\alpha)(ADD-BBE)\lambda\lambda
++2BD(A\zeta-E\alpha)\lambda
++ABB\zeta\zeta-DDE\alpha\alpha\bigr]}
+{(BB\zeta-DD\alpha)^{2}}.
+\]
+
+\section*{推论 3}
+\textbf{626.} 还剩下第三个方程
+\[
+2\gamma\lambda+\lambda\lambda
+-2\beta\varepsilon-\alpha\zeta=Cm,
+\]
+它因为把 $m$ 的值代入后是
+\[
+\beta=\frac{(A\zeta-E\alpha)(D\alpha+B\lambda)}
+{BB\zeta-DD\alpha}
+\quad\text{与}\quad
+\varepsilon=\frac{(A\zeta-E\alpha)(B\zeta+D\lambda)}
+{BB\zeta-DD\alpha},
+\]
+若把这些值代入，便方便地由此推得
+\[
+\lambda=\frac{C(A\zeta-E\alpha)(BB\zeta-DD\alpha)
+-2BD(A\zeta-E\alpha)^{2}-(BB\zeta-DD\alpha)^{2}}
+{2(A\zeta-E\alpha)(ADD-BBE)}.
+\]
+
+\section*{附注}
+\textbf{627.} 因为每当 $ADD-BBE=0$ 时便不能使用
+这些值，我将给出另一个不受这一不便影响的解法。
+置 $\delta=\gamma+\lambda$，再设
+$\lambda\lambda=\alpha\zeta+\mu$，使最初的式子成为
+\[
+\beta=\frac{m}{\mu}(D\alpha+B\lambda)
+\quad\text{与}\quad
+\varepsilon=\frac{m}{\mu}(B\zeta+D\lambda).
+\]
+现在把第一个与最后一个条件结合起来，产生
+\[
+A\zeta-E\alpha=\frac{m}{\mu}(BB\zeta-DD\alpha),
+\]
+这个方程确定 $\alpha$ 与 $\zeta$ 之间的比，
+它既然足够，将有
+\[
+\alpha=\mu A-BBm
+\quad\text{与}\quad
+\zeta=\mu E-DDm,
+\]
+由此
+\[
+\lambda\lambda=\mu+(\mu A-BBm)(\mu E-DDm);
+\]
+由此我们推得
+\[
+\gamma=\frac{mm}{\mu\mu}
+\bigl[2BD\lambda+(ADD-BBE)\mu\bigr]
+-\frac{2BBDDm^{2}}{\mu\mu}-\frac{m}{\mu}.
+\]
+把 $\alpha$ 与 $\zeta$ 的值代入推论 3 的式子，给出
+\[
+\lambda=\frac{\mu\mu}{2m}+BDm-\tfrac12C\mu,
+\]
+它的平方令其等于那个值 $\alpha\zeta+\mu$，
+便导向这个方程
+\[
+\mu(\mu-Cm)^{2}+4(BD-AE)mm\mu
++4(ADD-BCD+BBE)m^{3}=4mm,
+\]
+为了解它，置 $\mu=Mm$，便得
+\[
+m=\frac{4}
+{M(M-C)^{2}+4M(BD-AE)+4(ADD-BCD+BBE)},
+\]
+而这里 $M$ 是完全积分所需要的那个任意常数。
+用这种办法，所有字母 $\alpha$、$\beta$、$\gamma$、
+$\delta$、$\varepsilon$、$\zeta$ 都将带着同一个分母
+出现，把它略去，我们将有
+\[
+\begin{aligned}
+&\alpha=4(AM-BB),\qquad
+\beta=2B(M-C)+4AD,\qquad
+\gamma=4AE-(M-C)^{2},\\
+&\zeta=4(EM-DD),\qquad
+\varepsilon=2D(M-C)+4BE,\\
+&\qquad\qquad\delta=MM-CC+4(AE+BD),
+\end{aligned}
+\]
+求得这些以后，我们的标准方程
+\[
+\begin{aligned}
+0={}&\alpha+2\beta(x+y)+\gamma(xx+yy)+2\delta xy\\
+&+2\varepsilon xy(x+y)+\zeta xxyy,
+\end{aligned}
+\]
+若为简便我们置
+\[
+M(M-C)^{2}+4M(BD-AE)+4(ADD-BCD+BBE)=\Delta,
+\]
+解出后将给出
+\[
+\begin{aligned}
+&\beta+\delta x+\varepsilon xx
++y(\gamma+2\varepsilon x+\zeta xx)\\
+&\qquad=\pm2\surd\Delta\,
+(A+2Bx+Cxx+2Dx^{3}+Ex^{4}),\\
+&\beta+\delta y+\varepsilon yy
++x(\gamma+2\varepsilon y+\zeta yy)\\
+&\qquad=\pm2\surd\Delta\,
+(A+2By+Cyy+2Dy^{3}+Ey^{4}),
+\end{aligned}
+\]
+因此它就是这个微分方程的完全积分：
+\[
+0=\frac{\partial x}
+{\pm\surd(A+2Bx+Cxx+2Dx^{3}+Ex^{4})}
++\frac{\partial y}
+{\pm\surd(A+2By+Cyy+2Dy^{3}+Ey^{4})}.
+\]
+
+\section*{附注}
+\textbf{628.} 因为这里全部事情取决于系数的恰当确定，
+把这件事更清楚地讲述出来是值得的。
+因此立刻置
+\[
+\delta=\gamma+\lambda
+\quad\text{与}\quad
+\lambda\lambda-\alpha\zeta=Mm,
+\]
+要满足的五个条件是：
+\[
+\begin{aligned}
+&\text{I.}\quad\beta\beta-\alpha\gamma=Am;\\
+&\text{II.}\quad\varepsilon\varepsilon-\gamma\zeta=Em;\\
+&\text{III.}\quad\beta\lambda-\alpha\varepsilon=Bm;\\
+&\text{IV.}\quad\varepsilon\lambda-\beta\zeta=Dm;\\
+&\text{V.}\quad Mm+2\gamma\lambda-2\beta\varepsilon=Cm.
+\end{aligned}
+\]
+由此把第三个与第四个结合起来，推得：
+\[
+m(B\lambda+D\alpha)=\beta(\lambda\lambda-\alpha\zeta)
+=\beta Mm,\qquad\text{因此}\qquad
+\beta=\frac{B\lambda+D\alpha}{M},
+\]
+\[
+m(D\lambda+B\zeta)=\varepsilon(\lambda\lambda-\alpha\zeta)
+=\varepsilon Mm,\qquad\text{因此}\qquad
+\varepsilon=\frac{D\lambda+B\zeta}{M}.
+\]
+现在由第一个与第二个消去 $\gamma$，产生
+\[
+m(A\zeta-E\alpha)=\beta\beta\zeta-\varepsilon\varepsilon\alpha
+=\frac{BB\zeta-DD\alpha}{M}\cdot m,
+\]
+由此
+\[
+\zeta(AM-BB)=\alpha(EM-DD);
+\]
+因此确立
+\[
+\alpha=n(AM-BB)
+\quad\text{与}\quad
+\zeta=n(EM-DD).
+\]
+而这时同样有
+\[
+E\beta\beta-E\alpha\gamma
+=A\varepsilon\varepsilon-A\gamma\zeta,
+\qquad\text{即}\qquad
+\gamma(A\zeta-E\alpha)
+=A\varepsilon\varepsilon-E\beta\beta;
+\]
+为了处理它，因为把 $\alpha$ 与 $\zeta$ 的值代入后，
+\[
+\beta=nAD+\frac{B}{M}(\lambda-nBD)
+\quad\text{与}\quad
+\varepsilon=nBE+\frac{D}{M}(\lambda-nBD),
+\]
+为简便设 $\lambda-nBD=nMN$，使我们有
+\[
+\beta=n(AD+BN)
+\quad\text{与}\quad
+\varepsilon=n(BE+DN),
+\]
+而因为
+\[
+A\zeta-E\alpha=n(BBE-ADD),
+\]
+并且
+\[
+\begin{aligned}
+&A\varepsilon\varepsilon-E\beta\beta\\
+&\qquad=nn(ABBEE+ADDNN-AADDE-BBENN),
+\end{aligned}
+\]
+即
+\[
+A\varepsilon\varepsilon-E\beta\beta
+=nn(BBE-ADD)(AE-NN),
+\]
+便得
+\[
+\gamma=n(AE-NN).
+\]
+而因为
+\[
+\lambda=n(BD+MN)
+\]
+与
+\[
+\lambda\lambda
+=nn(AM-BB)(EM-DD)+Mm,
+\]
+将有
+\[
+Mm=nn\bigl[2BDMN+MMNN-AEMM+M(ADD+BBE)\bigr],
+\]
+即
+\[
+m=nn(2BDN+MNN-AEM+ADD+BBE).
+\]
+最后，第五个方程 $\beta\varepsilon-\gamma\lambda
+=\tfrac12m(M-C)$ 展开后给出
+\[
+\begin{aligned}
+\beta\varepsilon-\gamma\lambda
+={}&nn\bigl[(AD+BN)(BE+DN)\\
+&\qquad-(AE-NN)(BD+MN)\bigr]\\
+&-nnN(2BDN+MNN-AEM+ADD+BBE)=Nm,
+\end{aligned}
+\]
+由此得 $N=\tfrac12(M-C)$，因此
+\[
+m=nn\bigl[BD(M-C)+\tfrac14M(M-C)^{2}
+-AEM+ADD+BBE\bigr].
+\]
+由此取 $n=4$，便得到上面的那些值。
+
+\section*{例 1}
+\textbf{629.} 求这个微分方程的完全积分
+\[
+\frac{\partial p}{\pm\surd(a+bp)}
++\frac{\partial q}{\pm\surd(a+bq)}=0.
+\]
+这里 $x=p$，$y=q$，$A=a$，$B=\tfrac12b$，$C=0$，$D=0$，$E=0$；
+由此系数成为
+\[
+\alpha=4aM-bb,\quad \beta=bM,\quad \gamma=-MM,\quad
+\zeta=0,\quad \varepsilon=0,\quad \delta=MM,
+\]
+且 $\Delta=M^{3}$，由此完全积分将是
+\[
+bM+MMp-MMq=\pm2M\surd M(a+bp),
+\]
+即
+\[
+b+M(p-q)=\pm2\surd M(a+bp),
+\]
+或
+\[
+b+M(q-p)=\pm2\surd M(a+bq);
+\]
+这些根式的含糊符号必须与微分方程中的符号相合。
+
+\section*{例 2}
+\textbf{630.} 求这个微分方程的完全积分
+\[
+\frac{\partial p}{\pm\surd(a+bp^{2})}
++\frac{\partial q}{\pm\surd(a+bq^{2})}=0.
+\]
+取 $x=p$ 与 $y=q$，将有 $A=a$，$B=0$，$C=b$，$D=0$，
+因此
+\[
+\alpha=4aM,\quad \beta=0,\quad \gamma=-(M-b)^{2},\quad
+\zeta=0,\quad \varepsilon=0,\quad \delta=MM-bb,
+\]
+并且 $\Delta=M(M-b)^{2}$；由此完全积分将包含在这些方程中：
+\[
+(MM-bb)p-(M-b)^{2}q=\pm2(M-b)\surd M(a+bpp),
+\]
+即
+\[
+(M+b)p-(M-b)q=\pm2\surd M(a+bpp)
+\]
+与
+\[
+(M+b)q-(M-b)p=\pm2\surd M(a+bqq).
+\]
+
+\section*{例 3}
+\textbf{631.} 求这个微分方程的完全积分
+\[
+\frac{\partial p}{\pm\surd(a+bp^{3})}
++\frac{\partial q}{\pm\surd(a+bq^{3})}=0.
+\]
+取 $x=p$，$y=q$，将有 $A=a$，$B=0$，$C=0$，$D=\tfrac12b$，$E=0$，
+因此
+\[
+\alpha=4aM,\quad \beta=2ab,\quad \gamma=-MM,\quad
+\zeta=-bb,\quad \varepsilon=bM,\quad \delta=MM,
+\]
+且 $\Delta=M^{3}+abb$；由此完全积分
+\[
+\begin{aligned}
+&2ab+MMp+bMpp+q(-MM+2bMp-bbpp)\\
+&\quad=\pm2\surd(M^{3}+abb)(a+bp^{3}),
+\end{aligned}
+\]
+即
+\[
+2ab+Mp(M+bp)-q(M-bp)^{2}
+=\pm2\surd(M^{3}+abb)(a+bp^{3})
+\]
+与
+\[
+2ab+Mq(M+bq)-p(M-bq)^{2}
+=\pm2\surd(M^{3}+abb)(a+bq^{3}).
+\]
+
+\section*{例 4}
+\textbf{632.} 求这个微分方程的完全积分
+\[
+\frac{\partial p}{\pm\surd(a+bp^{4})}
++\frac{\partial q}{\pm\surd(a+bq^{4})}=0.
+\]
+置 $x=p$，$y=q$，将有 $A=a$，$B=0$，$C=0$，$D=0$，$E=b$，
+因此
+\[
+\alpha=4aM,\quad \beta=0,\quad \gamma=4ab-MM,\quad
+\zeta=4bM,\quad \varepsilon=0,\quad \delta=MM+4ab,
+\]
+且 $\Delta=M^{3}-4abM$；由此完全积分
+\[
+\begin{aligned}
+&(MM+4ab)p+q(4ab-MM+4bMpp)\\
+&\quad=\pm2\surd M(MM-4ab)(a+bp^{4}),\\
+&(MM+4ab)q+p(4ab-MM+4bMqq)\\
+&\quad=\pm2\surd M(MM-4ab)(a+bq^{4}).
+\end{aligned}
+\]
+
+\section*{例 5}
+\textbf{633.} 求这个微分方程的完全积分
+\[
+\frac{\partial p}{\pm\surd(a+bp^{6})}
++\frac{\partial q}{\pm\surd(a+bq^{6})}=0.
+\]
+置 $x=pp$ 与 $y=qq$，我们的一般方程，置 $A=0$，
+将取这个形式
+\[
+\frac{\partial p}
+{\pm\surd(2B+Cpp+2Dp^{4}+Ep^{6})}
++\frac{\partial q}
+{\pm\surd(2B+Cqq+2Dq^{4}+Eq^{6})}=0.
+\]
+因此必须 $B=\tfrac12a$，$C=0$，$D=0$ 与 $E=b$；
+由此系数这样确定
+\[
+\alpha=-aa,\quad \beta=aM,\quad \gamma=-MM,\quad
+\zeta=4bM,\quad \varepsilon=2ab,\quad \delta=MM,
+\]
+且 $\Delta=M^{3}+aab$；因此完全积分
+\[
+\begin{aligned}
+&aM+MMpp+2abp^{4}+qq(-MM+4abpp+4bMp^{4})\\
+&\quad=\pm2p\surd(M^{3}+aab)(a+bp^{6}),
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+&aM+MMqq+2abq^{4}+pp(-MM+4abqq+4bMq^{4})\\
+&\quad=\pm2q\surd(M^{3}+aab)(a+bq^{6}).
+\end{aligned}
+\]
+
+\section*{推论}
+\textbf{634.} 若取常数 $M=-\sqrt[3]{aab}$，使 $M^{3}+aab=0$，
+便产生特积分，它将是这样
+\[
+pp=\frac{qq\sqrt[3]{b}+\sqrt[3]{a}}
+{2qq\sqrt[3]{b}-\sqrt[3]{a}}\cdot\sqrt[3]{\frac{a}{b}}
+\quad\text{即}\quad
+qq=\frac{pp\sqrt[3]{b}+\sqrt[3]{a}}
+{2pp\sqrt[3]{b}-\sqrt[3]{a}}\cdot\sqrt[3]{\frac{a}{b}},
+\]
+它确实满足微分方程。
+
+\section*{问题 82}
+\textbf{635.} 给定这个微分方程
+\[
+\frac{\partial p}{\pm\surd(a+bpp+cp^{4}+ep^{6})}
++\frac{\partial q}{\pm\surd(a+bqq+cq^{4}+eq^{6})}=0,
+\]
+以代数方式给出它的完全积分。
+
+\emph{解。} 前面的微分方程以代数方式积分后，
+化归为这个形式，置 $x=pp$ 与 $y=qq$，并且 $A=0$；
+因为将产生
+\[
+\frac{\partial p}
+{\pm\surd(2B+Cpp+2Dp^{4}+Ep^{6})}
++\frac{\partial q}
+{\pm\surd(2B+Cqq+2Dq^{4}+Eq^{6})}=0.
+\]
+因此只需使
+\[
+A=0,\quad B=\tfrac12a,\quad C=b,\quad
+D=\tfrac12c,\quad E=e,
+\]
+由此系数 $\alpha$、$\beta$、$\gamma$、$\delta$、$\varepsilon$、$\zeta$
+将这样确定
+\[
+\begin{aligned}
+&\alpha=-aa,\quad \beta=a(M-b),\quad \gamma=-(M-b)^{2},\\
+&\zeta=4eM-cc,\quad \varepsilon=c(M-b)+2ae,\quad
+\delta=MM-bb+ac,\\
+&\Delta=M(M-b)^{2}+acM-abc+aae\\
+&\quad=(M-b)^{3}+b(M-b)^{2}+ac(M-b)+aae;
+\end{aligned}
+\]
+由此，由于常数 $M$ 取决于我们的任意选择，完全积分将是
+\[
+\begin{aligned}
+&\beta+\delta pp+\varepsilon p^{4}
++qq(\gamma+2\varepsilon pp+\zeta p^{4})\\
+&\quad=\pm2p\surd\Delta(a+bpp+cp^{4}+ep^{6}),\\
+&\beta+\delta qq+\varepsilon q^{4}
++pp(\gamma+2\varepsilon qq+\zeta q^{4})\\
+&\quad=\pm2q\surd\Delta(a+bqq+cq^{4}+eq^{6}),
+\end{aligned}
+\]
+这两个方程固然彼此相合，但由于微分方程本身中符号的含糊，
+两者都必须记下，含糊由此消除。而由此产生这个有理方程
+\[
+\begin{aligned}
+0={}&\alpha+2\beta(pp+qq)+\gamma(p^{4}+q^{4})
++2\delta ppqq\\
+&+2\varepsilon ppqq(pp+qq)+\zeta p^{4}q^{4}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{636.} 若常数 $M$ 这样取，使 $\Delta=0$，
+便得到形如 $qq=\dfrac{E+Fpp}{G+Hpp}$ 的特积分，
+这也可以由事后认识到。因为为了使它满足，必须取
+\[
+aG^{3}+bEGG+cEEG+eE^{3}=0;
+\]
+由此比 $E:G$ 被确定，然后求得 $F=-G$，最后
+\[
+H=\frac{-cEG-2eEE}{aG}
+=\frac{2aGG+2bEG+cEE}{aE}.
+\]
+
+\section*{推论 2}
+\textbf{637.} 常数 $M$ 这样改变，使 $M-b=\dfrac{a}{ff}$，
+便有
+\[
+\begin{aligned}
+&\alpha=-aa,\quad \beta=\frac{aa}{ff},\quad
+\gamma=-\frac{aa}{f^{4}},\\
+&\zeta=4be-cc+\frac{4ae}{ff},\quad
+\varepsilon=\frac{ac}{ff}+2ae,\quad
+\delta=\frac{aa}{f^{4}}+\frac{2ab}{ff}+ac,\\
+&\text{且}\quad
+\Delta=\frac{aa}{f^{6}}(a+bff+cf^{4}+ef^{6}),
+\end{aligned}
+\]
+而积分方程将是
+\[
+\begin{aligned}
+&aaff+a(a+2bff+cf^{4})pp+aff(c+2eff)p^{4}\\
+&\quad-qq\bigl[aa-2aff(c+2eff)pp
++ff(ccff-4beff-4ae)p^{4}\bigr]\\
+&\quad=\pm2afp\surd(a+bff+cf^{4}+ef^{6})
+(a+bpp+cp^{4}+ep^{6});
+\end{aligned}
+\]
+由此清楚，置 $p=0$ 时 $qq=ff$。
+
+\section*{推论 3}
+\textbf{638.} 这个方程容易化为这个形式
+\[
+\begin{aligned}
+&aff(a+bpp+cp^{4}+ep^{6})
++app(a+bff+cf^{4}+ef^{6})\\
+&\quad-qq(a-cffpp)^{2}-aeffpp(ff-pp)^{2}\\
+&\quad+4effppqq(aff+app+bffpp)\\
+&\quad=\pm2fp\surd a(a+bff+cf^{4}+ef^{6})
+\,a(a+bpp+cp^{4}+ep^{6});
+\end{aligned}
+\]
+由此立刻清楚，若 $e=0$，这个方程开方后将是
+\[
+f\surd a(a+bpp+cp^{4})
+\pm p\surd a(a+bff+cf^{4})=q(a-cffpp),
+\]
+它是这个微分方程的完全积分
+\[
+\frac{\partial p}{\pm\surd(a+bpp+cp^{4})}
++\frac{\partial q}{\pm\surd(a+bqq+cq^{4})}=0,
+\]
+完全如我们在上面已经求得的那样。
+
+\section*{推论 4}
+\textbf{639.} 以类似方式清楚，一般说来，当 $e$ 不消失时，
+完全积分可以这样更方便地表出
+\[
+\begin{aligned}
+&\bigl[f\surd a(a+bpp+cp^{4}+ep^{6})
+\pm p\surd a(a+bff+cf^{4}+ef^{6})\bigr]^{2}\\
+&\quad=qq(a-cffpp)^{2}+aeffpp(ff-pp)^{2}\\
+&\quad\quad-4effppqq(aff+app+bffpp),
+\end{aligned}
+\]
+于是它，因为置 $p=0$ 时 $q=f$，对应于超越函数之间这个关系
+\[
+\pm\Pi:p\pm\Pi:q=\pm\Pi:0\pm\Pi:f.
+\]
+
+\section*{附注 1}
+\textbf{640.} 因此，以这种方式像圆弧一样彼此比较的
+超越函数的类，包含在这两个积分式中
+\[
+\int\frac{\partial z}
+{\surd(A+2Bz+Czz+2Dz^{3}+Ez^{4})}
+\quad\text{与}\quad
+\int\frac{\partial z}{\surd(a+bzz+cz^{4}+ez^{6})},
+\]
+这种方法似乎不能推广到其他更复杂的形式。
+后者也不容许分母中 $z$ 的奇幂：除非也许简单代换
+足以化归为那个形式。因为显然，这样一种形式
+\[
+\int\frac{\partial z}
+{\surd(A+2Bz+Czz+2Dz^{3}+Ez^{4}+Fz^{5}+Gz^{6})},
+\]
+用这种方法肯定不能处理，因为若系数这样安排，
+使开方成功，就会产生这样一个式子
+$\int\dfrac{\partial z}{a+bz+czz+ez^{3}}$，
+它的积分既涉及对数又涉及圆弧，完全不可能使几个
+这类函数以代数方式彼此比较。此外前一个式子比
+后一个更广，因为后者由前者产生，置 $A=0$，
+若以 $zz$ 代替 $z$ 写。而关于前者值得注意的是，
+即使它用这个代换 $z=\dfrac{\alpha+\beta y}{\gamma+\delta y}$
+变换，它仍保持同一形式；因为产生
+\[
+\begin{aligned}
+&\int(\beta\gamma-\alpha\delta)\partial y
+\big/\surd\bigl[A(\gamma+\delta y)^{4}
++2B(\alpha+\beta y)(\gamma+\delta y)^{3}\\
+&\quad+C(\alpha+\beta y)^{2}(\gamma+\delta y)^{2}
++2D(\alpha+\beta y)^{3}(\gamma+\delta y)
++E(\alpha+\beta y)^{4}\bigr],
+\end{aligned}
+\]
+由此可理解量 $\alpha$、$\beta$、$\gamma$、$\delta$
+可以这样取，使奇幂消失。或者它们也可以这样确定，
+使首项与末项消失，那么置 $y=uu$，
+便再次产生免于奇幂的形式。
+
+\section*{附注 2}
+\textbf{641.} 而奇幂的消除最方便地这样进行。
+由于式子
+\[
+A+2Bz+Czz+2Dz^{3}+Ez^{4}
+\]
+肯定总有两个实因子，积分式这样表示
+\[
+\int\frac{\partial z}
+{\surd(a+2bz+czz)(f+2gz+hzz)},
+\]
+它置 $z=\dfrac{\alpha+\beta y}{\gamma+\delta y}$，化为
+\[
+\begin{aligned}
+&\int(\beta\gamma-\alpha\delta)\partial y
+\big/\surd\bigl[a(\gamma+\delta y)^{2}
++2b(\alpha+\beta y)(\gamma+\delta y)
++c(\alpha+\beta y)^{2}\bigr]\\
+&\quad\quad\cdot\bigl[f(\gamma+\delta y)^{2}
++2g(\alpha+\beta y)(\gamma+\delta y)
++h(\alpha+\beta y)^{2}\bigr],
+\end{aligned}
+\]
+其中分母的因子展开是
+\[
+\begin{aligned}
+&(a\gamma\gamma+2b\alpha\gamma+c\alpha\alpha)
++2(a\gamma\delta+b\alpha\delta+b\beta\gamma+c\alpha\beta)y\\
+&\quad+(a\delta\delta+2b\beta\delta+c\beta\beta)yy,\\
+&(f\gamma\gamma+2g\alpha\gamma+h\alpha\alpha)
++2(f\gamma\delta+g\alpha\delta+g\beta\gamma+h\alpha\beta)y\\
+&\quad+(f\delta\delta+2g\beta\delta+h\beta\beta)yy;
+\end{aligned}
+\]
+若现在使两个中间项都消失，便有
+\[
+\frac{\delta}{\beta}
+=\frac{-b\gamma-c\alpha}{a\gamma+b\alpha}
+=\frac{-g\gamma-h\alpha}{f\gamma+g\alpha},
+\]
+由此
+\[
+\begin{aligned}
+&bf\gamma\gamma+(bg+cf)\alpha\gamma+cg\alpha\alpha\\
+&\quad=ag\gamma\gamma+(ah+bg)\alpha\gamma+bh\alpha\alpha,
+\end{aligned}
+\]
+即\footnote{译注：原书此处及下式中 $h$ 印似 $b$，
+据上文因子 $(f+2gz+hzz)$ 应为 $h$。}
+\[
+\gamma\gamma
+=\frac{(ah-cf)\alpha\gamma+(bh-cg)\alpha\alpha}{bf-ag},
+\]
+由此得
+\[
+\frac{\gamma}{\alpha}
+=\frac{ah-cf+\surd\bigl[(ah-cf)^{2}
++4(bf-ag)(bh-cg)\bigr]}{2(bf-ag)}.
+\]
+因此本来只处理奇幂缺失的那些式子就足够了，
+这正是我们在本章开头所做的，但若此外还有分子加入，
+这种化归便不再成立。
+
+\section*{问题 83}
+\textbf{642.} 以 $n$ 表示任意整数，
+求这个微分方程以代数方式表出的完全积分
+\[
+\frac{\partial y}
+{\surd(A+2By+Cyy+2Dy^{3}+Ey^{4})}
+=\frac{n\,\partial x}
+{\surd(A+2Bx+Cxx+2Dx^{3}+Ex^{4})}.
+\]
+
+\emph{解。} 借超越函数，完全积分是
+\[
+\Pi:y=n\Pi:x+\mathrm{Const.}
+\]
+而为了以代数方式表出地求出它，置 $M-C=L$，
+设按上面（§627）求得的公式
+\[
+\begin{aligned}
+&\alpha=4(AC-BB+AL),\quad \beta=4AD+2BL,\quad
+\gamma=4AE-LL,\\
+&\zeta=4(CE-DD+EL),\quad \varepsilon=4BE+2DL,\quad
+\delta=4AE+4BD+2CL+LL,
+\end{aligned}
+\]
+且\footnote{译注：原书此处 $\Delta$ 的式子漏印因子 $L$，
+据 §627 与 §645 应为 $4(BD-AE)L$。}
+\[
+\Delta=L^{3}+CL^{2}+4(BD-AE)L+4(ADD+BBE-ACE).
+\]
+在这些置定之下，若有
+\[
+\begin{aligned}
+&\beta+\delta p+\varepsilon pp
++q(\gamma+2\varepsilon p+\zeta pp)\\
+&\quad=2\surd\Delta(A+2Bp+Cpp+2Dp^{3}+Ep^{4}),\\
+&\beta+\delta q+\varepsilon qq
++p(\gamma+2\varepsilon q+\zeta qq)\\
+&\quad=-2\surd\Delta(A+2Bq+Cqq+2Dq^{3}+Eq^{4}),
+\end{aligned}
+\]
+将有 $\Pi:q=\Pi:p+\mathrm{Const.}$
+而由于这两个方程彼此相合，并包含在这个有理方程中
+\[
+\begin{aligned}
+&\alpha+2\beta(p+q)+\gamma(pp+qq)\\
+&\quad+2\delta pq+2\varepsilon pq(p+q)+\zeta ppqq=0,
+\end{aligned}
+\]
+若我们取，置 $p=a$ 时 $q=b$，那个常数 $L$
+必须这样确定，使
+\[
+\begin{aligned}
+&\alpha+2\beta(a+b)+\gamma(aa+bb)\\
+&\quad+2\delta ab+2\varepsilon ab(a+b)+\zeta aabb=0,
+\end{aligned}
+\]
+并且将有
+\[
+\Pi:q=\Pi:p+\Pi:b-\Pi:a;
+\]
+这里常数与变量之间已没有任何区别。
+因此让我们置 $p=b$，使
+\[
+\Pi:q=2\Pi:p-\Pi:a,
+\]
+上面的代数方程与这个方程相合，
+只要量 $L$ 这样确定，使
+\[
+\begin{aligned}
+&\alpha+2\beta(a+p)+\gamma(aa+pp)\\
+&\quad+2\delta ap+2\varepsilon ap(a+p)+\zeta aapp=0,
+\end{aligned}
+\]
+由此推得
+\[
+\begin{aligned}
+\tfrac12L(a-p)^{2}
+={}&A+B(a+p)+Cap+Dap(a+p)+Eaapp\\
+&\pm\surd(A+2Ba+Caa+2Da^{3}+Ea^{4})\\
+&\quad\cdot(A+2Bp+Cpp+2Dp^{3}+Ep^{4}).
+\end{aligned}
+\]
+因此把这个值定为 $L$，并由此按上面的公式
+恰当确定字母 $\alpha$、$\beta$、$\gamma$、$\delta$、
+$\varepsilon$、$\zeta$，若现在把 $p$ 与 $q$ 看作变量，
+$a$ 看作常数，这个方程
+\[
+\alpha+2\beta(p+q)+\gamma(pp+qq)
++2\delta pq+2\varepsilon pq(p+q)+\zeta ppqq=0
+\]
+将是这个微分方程的完全积分
+\[
+\frac{\partial q}
+{\surd(A+2Bq+Cqq+2Dq^{3}+Eq^{4})}
+=\frac{2\,\partial p}
+{\surd(A+2Bp+Cpp+2Dp^{3}+Ep^{4})}.
+\]
+以这种方式由 $p$ 定出 $q$ 以后，用这个方程定出 $r$
+\[
+\alpha+2\beta(q+r)+\gamma(qq+rr)
++2\delta qr+2\varepsilon qr(q+r)+\zeta qqrr=0,
+\]
+将有
+\[
+\Pi:r-\Pi:q=\Pi:p-\Pi:a,
+\]
+因为置 $q=a$ 与 $r=p$，进入 $\alpha$、$\beta$、$\gamma$、
+$\delta$、$\varepsilon$、$\zeta$ 的值中的字母 $L$，
+与前面同样确定。因此由于
+$\Pi:q=2\Pi:p-\Pi:a$，将有 $\Pi:r=3\Pi:p-2\Pi:a$；
+由此取 $a$ 为常数，$q$ 与 $r$ 之间的那个代数方程，
+当 $q$ 由前一个方程由 $p$ 定出时，
+将是这个微分方程的完全积分
+\[
+\frac{\partial r}
+{\surd(A+2Br+Crr+2Dr^{3}+Er^{4})}
+=\frac{3\,\partial p}
+{\surd(A+2Bp+Cpp+2Dp^{3}+Ep^{4})}.
+\]
+求得 $r$ 的这个由 $p$ 表出的值以后，
+用这个方程求 $s$
+\[
+\alpha+2\beta(r+s)+\gamma(rr+ss)
++2\delta rs+2\varepsilon rs(r+s)+\zeta rrss=0,
+\]
+$L$ 始终保持起初赋予的值，并且将有
+\[
+\Pi:s-\Pi:r=\Pi:p-\Pi:a,
+\quad\text{即}\quad
+\Pi:s=4\Pi:p-3\Pi:a,
+\]
+由此这个代数方程将是这个微分方程的完全积分
+\[
+\frac{\partial s}
+{\surd(A+2Bs+Css+2Ds^{3}+Es^{4})}
+=\frac{4\,\partial p}
+{\surd(A+2Bp+Cpp+2Dp^{3}+Ep^{4})}.
+\]
+由于以这种方式可以任意推进，显然，
+为了求这个微分方程的完全积分
+\[
+\frac{\partial z}
+{\surd(A+2Bz+Czz+2Dz^{3}+Ez^{4})}
+=\frac{n\,\partial p}
+{\surd(A+2Bp+Cpp+2Dp^{3}+Ep^{4})},
+\]
+必须进行下列运算。
+
+1) 求量 $L$，使
+\[
+\begin{aligned}
+\tfrac12L(p-a)^{2}
+={}&A+B(a+p)+Cap+Dap(a+p)+Eaapp\\
+&\pm\surd(A+2Ba+Caa+2Da^{3}+Ea^{4})\\
+&\quad\cdot(A+2Bp+Cpp+2Dp^{3}+Ep^{4}).
+\end{aligned}
+\]
+
+2) 由此按这些公式确定字母
+$\alpha$、$\beta$、$\gamma$、$\delta$、$\varepsilon$、$\zeta$
+\[
+\begin{aligned}
+&\alpha=4(AC-BB+AL),\quad \beta=4AD+2BL,\quad
+\gamma=4AE-LL,\\
+&\zeta=4(CE-DD+EL),\quad \varepsilon=4BE+2DL,\quad
+\delta=4AE+4BD+2CL+LL.
+\end{aligned}
+\]
+
+3) 构成量 $p$、$q$、$r$、$s$、$t$、$\ldots\ldots$、$z$
+的级数，其第一项是 $p$，第二项 $q$，第三项 $r$ 等，
+而最后一项按次序第 $n$ 项是 $z$，
+它们依次由这些方程确定
+\[
+\begin{aligned}
+&\alpha+2\beta(p+q)+\gamma(pp+qq)
++2\delta pq+2\varepsilon pq(p+q)+\zeta ppqq=0,\\
+&\alpha+2\beta(q+r)+\gamma(qq+rr)
++2\delta qr+2\varepsilon qr(q+r)+\zeta qqrr=0,\\
+&\alpha+2\beta(r+s)+\gamma(rr+ss)
++2\delta rs+2\varepsilon rs(r+s)+\zeta rrss=0,\\
+&\quad\text{等等，}
+\end{aligned}
+\]
+直到达到最后一项 $z$。
+
+4) 由此在 $p$ 与 $z$ 之间推出的关系，
+将是所给微分方程的完全积分，
+而字母 $a$ 起着积分所引入的任意常数的作用。
+
+\section*{推论}
+\textbf{643.} 由此也可以求这个微分方程的完全积分
+\[
+\frac{m\,\partial y}
+{\surd(A+2By+Cyy+2Dy^{3}+Ey^{4})}
+=\frac{n\,\partial x}
+{\surd(A+2Bx+Cxx+2Dx^{3}+Ex^{4})},
+\]
+$m$ 与 $n$ 表示整数。因为设两边都
+$=\dfrac{\partial u}
+{\surd(A+2Bu+Cuu+2Du^{3}+Eu^{4})}$，
+并求 $x$ 与 $u$ 之间以及 $y$ 与 $u$ 之间的关系；
+由此消去 $u$，便产生 $x$ 与 $y$ 之间的代数方程。
+
+\section*{附注}
+\textbf{644.} 为了这里在各个方程中重复的开方
+不致造成含糊，应当用借开方已经求出的两个方程
+代替每一个方程。即为了由第一个方程恰当由 $p$
+定出 $q$ 的值，首先我们有
+\[
+q=\frac{-\beta-\delta p-\varepsilon pp
++2\surd\Delta(A+2Bp+Cpp+2Dp^{3}+Ep^{4})}
+{\gamma+2\varepsilon p+\zeta pp},
+\]
+然后必须取
+\[
+\begin{aligned}
+&2\surd\Delta(A+2Bq+Cqq+2Dq^{3}+Eq^{4})\\
+&\quad=-\beta-\delta q-\varepsilon qq
+-p(\gamma+2\varepsilon q+\zeta qq);
+\end{aligned}
+\]
+并且在探求接续两个量之间的关系时，
+应当以类似方式进行。此外还应当注意，
+整数 $m$ 与 $n$ 必须是正的，
+这种探求也不能推广到负数，因为微分式
+$\dfrac{\partial z}
+{\surd(A+2Bz+Czz+2Dz^{3}+Ez^{4})}$，
+置 $z$ 为负时，改变其性质。然而因为我们在上面
+已经以代数方式表出了这个等式
+$\Pi:x+\Pi:y=\mathrm{Const.}$，
+借它的帮助，$m$ 或 $n$ 是负数的情形也可以解决：
+因为若有
+\[
+\Pi:z=n\Pi:p+\mathrm{Const.},
+\]
+求 $y$，使
+\[
+\Pi:y+\Pi:z=\mathrm{Const.},
+\]
+并且将有
+\[
+\Pi:y=-n\Pi:p+\mathrm{Const.}
+\]
+
+\section*{问题 84}
+\textbf{645.} 若 $\Pi:z$ 表示 $z$ 的这样一个超越函数，使
+\[
+\Pi:z=\int
+\frac{\partial z(\mathfrak{A}+\mathfrak{B}z
++\mathfrak{C}zz+\mathfrak{D}z^{3}+\mathfrak{E}z^{4})}
+{\surd(A+2Bz+Czz+2Dz^{3}+Ez^{4})},
+\]
+试探求这类函数之间的比较。
+
+\emph{解。} 由系数 $A$、$B$、$C$、$D$、$E$，
+连同任意常数 $L$，确定下列值
+\[
+\begin{aligned}
+&\alpha=4(AC-BB+AL),\quad \beta=4AD+2BL,\quad
+\gamma=4AE-LL,\\
+&\zeta=4(CE-DD+EL),\quad \varepsilon=4BE+2DL,\quad
+\delta=4AE+4BD+2CL+LL,
+\end{aligned}
+\]
+并在两个变量 $x$ 与 $y$ 之间确立这个关系
+\[
+\alpha+2\beta(x+y)+\gamma(xx+yy)
++2\delta xy+2\varepsilon xy(x+y)+\zeta xxyy=0,
+\]
+并且将有
+\[
+\frac{\partial x}
+{\surd(A+2Bx+Cxx+2Dx^{3}+Ex^{4})}
++\frac{\partial y}
+{\surd(A+2By+Cyy+2Dy^{3}+Ey^{4})}=0,
+\]
+对它无含糊地有
+\[
+\begin{aligned}
+&\beta+\delta x+\varepsilon xx
++y(\gamma+2\varepsilon x+\zeta xx)\\
+&\quad=2\surd\Delta(A+2Bx+Cxx+2Dx^{3}+Ex^{4}),\\
+&\beta+\delta y+\varepsilon yy
++x(\gamma+2\varepsilon y+\zeta yy)\\
+&\quad=2\surd\Delta(A+2By+Cyy+2Dy^{3}+Ey^{4}),
+\end{aligned}
+\]
+其中
+\[
+\Delta=L^{3}+CL^{2}+4(BD-AE)L+4(ADD+BBE-ACE).
+\]
+因此若我们置
+\[
+\begin{aligned}
+&\frac{\partial x(\mathfrak{A}+\mathfrak{B}x
++\mathfrak{C}xx+\mathfrak{D}x^{3}+\mathfrak{E}x^{4})}
+{\surd(A+2Bx+Cxx+2Dx^{3}+Ex^{4})}\\
+&\quad+\frac{\partial y(\mathfrak{A}+\mathfrak{B}y
++\mathfrak{C}yy+\mathfrak{D}y^{3}+\mathfrak{E}y^{4})}
+{\surd(A+2By+Cyy+2Dy^{3}+Ey^{4})}
+=2\,\partial V\surd\Delta,
+\end{aligned}
+\]
+使
+\[
+\Pi:x+\Pi:y=\mathrm{Const.}+2V\surd\Delta,
+\]
+将有
+\[
+\begin{aligned}
+&\frac{\partial x\bigl[\mathfrak{B}(x-y)
++\mathfrak{C}(x^{2}-y^{2})
++\mathfrak{D}(x^{3}-y^{3})
++\mathfrak{E}(x^{4}-y^{4})\bigr]}
+{\surd(A+2Bx+Cxx+2Dx^{3}+Ex^{4})}
+=2\,\partial V\surd\Delta,
+\end{aligned}
+\]
+即
+\[
+\partial V=
+\frac{\partial x\bigl\{\mathfrak{B}(x-y)
++\mathfrak{C}(x^{2}-y^{2})
++\mathfrak{D}(x^{3}-y^{3})
++\mathfrak{E}(x^{4}-y^{4})\bigr\}}
+{\beta+\delta x+\varepsilon xx
++y(\gamma+2\varepsilon x+\zeta xx)}.
+\]
+现在置 $x+y=t$ 与 $xy=u$，并因为
+$\partial x+\partial y=\partial t$ 与
+$x\,\partial y+y\,\partial x=\partial u$，将有
+$\partial x=\dfrac{x\,\partial t-\partial u}{x-y}$，
+即 $(x-y)\partial x=x\,\partial t-\partial u$，
+然后 $x=\tfrac12t+\surd(\tfrac14tt-u)$。
+而在这些置定下，所取的方程取这个形式
+\[
+\alpha+2\beta t+\gamma tt+2(\delta-\gamma)u
++2\varepsilon tu+\zeta uu=0,
+\]
+由此微分得
+\[
+\partial t(\beta+\gamma t+\varepsilon u)
++\partial u(\delta-\gamma+\varepsilon t+\zeta u)=0,
+\]
+因此
+\[
+\partial t=
+\frac{-\partial u(\delta-\gamma+\varepsilon t+\zeta u)}
+{\beta+\gamma t+\varepsilon u},
+\]
+并且
+\[
+\begin{aligned}
+x\,\partial t-\partial u
+&=\frac{-\partial u\bigl[\beta+\gamma t+\varepsilon u
++(\delta-\gamma)x+\varepsilon tx+\zeta ux\bigr]}
+{\beta+\gamma t+\varepsilon u}\\
+&\text{即}\\
+x\,\partial t-\partial u
+&=\frac{-\partial u\bigl[\beta+\delta x+\varepsilon xx
++y(\gamma+2\varepsilon x+\zeta xx)\bigr]}
+{\beta+\gamma t+\varepsilon u},
+\end{aligned}
+\]
+这样我们将有
+\[
+\frac{\partial x(x-y)}
+{\beta+\delta x+\varepsilon xx
++y(\gamma+2\varepsilon x+\zeta xx)}
+=\frac{-\partial u}{\beta+\gamma t+\varepsilon u};
+\]
+因此
+\[
+\partial V=
+\frac{-\partial u\bigl[\mathfrak{B}+\mathfrak{C}t
++\mathfrak{D}(tt-u)+\mathfrak{E}t(tt-2u)\bigr]}
+{\beta+\gamma t+\varepsilon u},
+\]
+即
+\[
+\partial V=
+\frac{+\partial t\bigl[\mathfrak{B}+\mathfrak{C}t
++\mathfrak{D}(tt-u)+\mathfrak{E}t(tt-2u)\bigr]}
+{\delta-\gamma+\varepsilon t+\zeta u}.
+\]
+而解那个方程，
+\[
+\begin{aligned}
+t&=\frac{-\beta-\varepsilon u
++\surd\bigl[\beta\beta-\alpha\gamma
++2(\gamma\gamma+\beta\varepsilon-\gamma\delta)u
++(\varepsilon\varepsilon-\gamma\zeta)uu\bigr]}{\gamma}\\
+&\text{即}\\
+t&=\frac{-\beta-\varepsilon u
++2\surd\Delta(A+Lu+Euu)}{\gamma},
+\end{aligned}
+\]
+由此得出
+\[
+\partial V=
+\frac{-\partial u\bigl[\mathfrak{B}+\mathfrak{C}t
++\mathfrak{D}(tt-u)+\mathfrak{E}t(tt-2u)\bigr]}
+{2\surd\Delta(A+Lu+Euu)},
+\]
+因此
+\[
+\Pi:x+\Pi:y=\mathrm{Const.}
+-\int\frac{\partial u\bigl[\mathfrak{B}+\mathfrak{C}t
++\mathfrak{D}(tt-u)+\mathfrak{E}t(tt-2u)\bigr]}
+{\surd(A+Lu+Euu)}.
+\]
+或者由于求得
+\[
+\begin{aligned}
+u={}&\bigl[-(\delta-\gamma)-\varepsilon t\\
+&+\surd\bigl((\delta-\gamma)^{2}-\alpha\zeta
++2[(\delta-\gamma)\varepsilon-\beta\zeta]t
++(\varepsilon\varepsilon-\gamma\zeta)tt\bigr)\bigr]\big/\zeta,
+\end{aligned}
+\]
+这个表达式化为
+\[
+u=\frac{-(\delta-\gamma)-\varepsilon t
++2\surd\Delta(L+2Dt+Ett)}{\zeta},
+\]
+由此得
+\[
+\partial V=
+\frac{\partial t\bigl[\mathfrak{B}+\mathfrak{C}t
++\mathfrak{D}(tt-u)+\mathfrak{E}t(tt-2u)\bigr]}
+{2\surd\Delta(L+C+2Dt+Ett)},
+\]
+这样我们借 $t$ 将有
+\[
+\begin{aligned}
+\Pi:x+\Pi:y
+={}&\mathrm{Const.}\\
+&+\int\frac{\partial t\bigl[\mathfrak{B}+\mathfrak{C}t
++\mathfrak{D}(tt-u)+\mathfrak{E}t(tt-2u)\bigr]}
+{\surd(L+C+2Dt+Ett)},
+\end{aligned}
+\]
+这个表达式若不是代数的，肯定或者可以用对数、
+或者可以用圆弧表示。然后积分以后，
+只需以 $x+y$ 代替 $t$ 的值。
+
+\section*{推论 1}
+\textbf{646.} 若我们愿意，置 $x=a$ 时 $y=b$；
+常数 $L$ 必须这样确定，使
+\[
+\begin{aligned}
+\tfrac12L(b-a)^{2}
+={}&A+B(a+b)+Cab+Dab(a+b)+Eaabb\\
+&\pm\surd(A+2Ba+Caa+2Da^{3}+Ea^{4})\\
+&\quad\cdot(A+2Bb+Cbb+2Db^{3}+Eb^{4}),
+\end{aligned}
+\]
+那么我们的常数将是 $=\Pi:a+\Pi:b$，
+后一个积分这样取，使置 $t=a+b$ 时它消失。
+
+\section*{推论 2}
+\textbf{647.} 以同样方式，函数之差 $\Pi:x-\Pi:y$
+也可以表出，改变两个根式式子中任一个的符号，
+这样微分式中一个的符号便被改变。
+
+\section*{推论 3}
+\textbf{648.} 服务于这些函数比较的量 $V$，
+将是代数的，若这个微分式\footnote{译注：原书此处
+分子首项印作 $\mathfrak{B}$，据上下文应为
+$\zeta\mathfrak{B}$。}
+\[
+\begin{aligned}
+&\frac{\partial t\bigl[\zeta\mathfrak{B}
++\mathfrak{C}\zeta t
++\mathfrak{D}(\delta-\gamma+\varepsilon t+\zeta tt)
++\mathfrak{E}\{2(\delta-\gamma)+2\varepsilon t
++\zeta tt\}t\bigr]}
+{\zeta\surd(L+C+2Dt+Ett)}
+\end{aligned}
+\]
+容许积分；因为另一部分
+$\dfrac{-2\,\partial t\surd\Delta}{\zeta}
+(\mathfrak{D}+2\mathfrak{E}t)$
+本身是可积分的。
+
+\section*{附注}
+\textbf{649.} 因此我们已经如此详尽地讲述了这个
+关于这类超越函数比较的全新论题，
+正如当前的目的似乎所要求的那样。
+而当要把它应用于比较曲线弧时，
+弧长由这类函数表出，将需要更详尽的展开，
+在那里考察以这种方式求出的特殊性质，
+能带来卓越的用处。而这个论题似乎恰当地
+归入微分方程求解的学说，因为由此可以表出
+这类方程的完全积分，而且是以代数方式表出，
+它们用其他方法徒劳地探求。因此，
+近似确定一切微分方程积分的一般方法，
+将作为这一节的终结。
+
+% —— 本文件译至 §649（原书 p.421）为止，即全章 §606--§649 译完；
+% 下一章 Caput VII 自 p.422、§650 起。

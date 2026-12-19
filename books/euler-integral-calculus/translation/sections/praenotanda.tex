@@ -1,0 +1,228 @@
+% 欧拉《积分学原理》卷一《积分学通论预备知识》完整译文
+% 底本: Institutionum calculi integralis, Volumen primum, Editio tertia,
+%       Petropoli, 1824. 原书第 1--15 页, 第 1--39 条;
+%       其后无页码的《全书总览》(Conspectus, 约当原书第 16 页) 一并译出.
+%       原书第 17 页为第一卷卷首题名, 第 18 页空白, 第 19 页第一章自第 40 条始.
+% 自拉丁原文逐句翻译, 未转译任何现代英译.
+% 记号照录欧拉原式: 微分号作 \partial (即今之 d), 平方常作 xx, aa 等.
+% 本文件为 LaTeX 片段, 无导言区; 章题用 \chapter* (AJbook 无编号章自动入目录).
+
+\chapter*{积分学通论预备知识}
+
+\noindent\textit{Praenotanda de calculo integrali in genere}（原书第1--15页）
+
+\begin{center}\textbf{定义 1}\end{center}
+
+\paragraph{1.} 积分学（calculus integralis）是一种方法：由给定的微分之间的关系，求出这些量本身之间的关系；完成这一工作的运算，称为积分（integratio）。
+
+\begin{center}\textbf{推论 1}\end{center}
+
+\paragraph{2.} 既然微分学（calculus differentialis）教人由给定的变量之间的关系去求微分之间的关系，那么积分学提供的正是其逆方法。
+
+\begin{center}\textbf{推论 2}\end{center}
+
+\paragraph{3.} 正如在分析学（Analysis）中处处有成对互逆的运算，例如减法之于加法、除法之于乘法、开方（extractio radicum）之于乘方（evectio ad potestates），积分学也以同样的方式与微分学相对立。
+
+\begin{center}\textbf{推论 3}\end{center}
+
+\paragraph{4.} 给定两个变量 $x$ 与 $y$ 之间的任意关系，微分学给出求微分之比 $\partial y:\partial x$ 的方法；反之，若要由这一微分关系确定量 $x$ 与 $y$ 本身的关系，这项工作便归于积分学。〔译注：欧拉用 $\partial$ 表示微分，即今之 $d$；下文照录原记号。〕
+
+\begin{center}\textbf{附注 1}\end{center}
+
+\paragraph{5.} 我在微分学中已经指出，关于微分的问题不应作绝对的理解，而应作相对的理解：若 $y$ 是 $x$ 的任意函数，要确定的不是 $y$ 的微分 $\partial y$ 本身，而是它与微分 $\partial x$ 之比。因为一切微分就其本身而言都等于零，无论 $y$ 是 $x$ 的什么函数，恒有 $\partial y=0$，此外再无可绝对求问者。然而问题应当这样提出：当 $x$ 获得一个无穷小、因而消逝的增量 $\partial x$ 时，确定函数 $y$ 由此获得的增量与这个 $\partial x$ 之比；虽然两者都是 $=0$，它们之间却存在确定的比，这正是微分学真正要研究的对象。例如若 $y=xx$，微分学表明 $\dfrac{\partial y}{\partial x}=2x$，而且这一增量之比之所以为真，正是以增量 $\partial x$（$\partial y$ 由之而生）被设为等于零为条件。然而，只要心中始终把它们归于真理，那些仿佛把微分当作绝对量来陈述的通常说法仍可容忍。因此我们正确地说：若 $y=xx$，则 $\partial y=2x\,\partial x$；尽管说 $\partial y=3x\,\partial x$ 或 $\partial y=4x\,\partial x$ 也不算假，因为 $\partial x=0$ 且 $\partial y=0$，这些等式同样成立，但唯有第一式与真比值 $\dfrac{\partial y}{\partial x}=2x$ 相合。
+
+\begin{center}\textbf{附注 2}\end{center}
+
+\paragraph{6.} 正如微分学在英国人那里称为流数法（methodus fluxionum），积分学在他们那里通常称为流数的逆方法，因为它由流数回到流动的量本身。我们称之为变量的量，他们用更贴切的名称称为流动量（quantitates fluentes），把它们无穷小的增量、即消逝的增量称为流数（fluxiones）；于是流数与我们所说的微分是同一回事。这种说法上的差异如今已因习用而根深蒂固，几乎不能指望调和；我倒乐于在说法上效仿英国人，但我们所用的符号看来远胜于他们的符号。然而既然双方都已按各自的方式著书立说，这种调和将毫无用处。
+
+\begin{center}\textbf{定义 2}\end{center}
+
+\paragraph{7.} 当 $x$ 的某个函数的微分具有 $X\partial x$ 的形式时，给定这样一个微分形式 $X\partial x$（其中 $X$ 是 $x$ 的任意函数），那个微分等于 $X\partial x$ 的函数本身称为它的积分（integrale），并惯例用前置符号 $\int$ 表示；即 $\int X\partial x$ 表示那个其微分是 $X\partial x$ 的变量。
+
+\begin{center}\textbf{推论 1}\end{center}
+
+\paragraph{8.} 因此，积分学要阐明的，正是：如何求出给定微分式 $X\partial x$ 的积分，即那个其微分等于 $X\partial x$ 的 $x$ 的函数，它用记号 $\int X\partial x$ 表示。
+
+\begin{center}\textbf{推论 2}\end{center}
+
+\paragraph{9.} 正如字母 $\partial$ 是微分（differentiatio）的符号，我们用字母 $\int$ 作积分（integratio）的符号，于是这两个符号彼此相对立，仿佛互相抵消：即 $\int\partial X$ 将是 $X$，因为它表示那个其微分是 $\partial X$ 的量，而这正是 $X$ 本身。
+
+\begin{center}\textbf{推论 3}\end{center}
+
+\paragraph{10.} 既然 $x$ 的这些函数
+\[
+x^{2},\qquad x^{n},\qquad \sqrt{(aa-xx)}
+\]
+的微分是
+\[
+2x\partial x,\qquad nx^{\,n-1}\partial x,\qquad \frac{-x\partial x}{\sqrt{(aa-xx)}},
+\]
+施加积分符号 $\int$，便显然有：
+\[
+\int 2x\partial x=xx;\qquad \int nx^{\,n-1}\partial x=x^{n};\qquad
+\int\frac{-x\partial x}{\sqrt{(aa-xx)}}=\sqrt{(aa-xx)},
+\]
+由此这一符号的用法看得更清楚。
+
+\begin{center}\textbf{附注 1}\end{center}
+
+\paragraph{11.} 这里似乎只有一个变量进入计算，然而我们既在微分学中、也在积分学中，始终考虑两个或更多微分之比。纵然这里只出现一个变量 $x$，实际上考虑的仍是两个量：一个是函数本身，我们把它的微分取作 $X\partial x$，若用字母 $y$ 表示这个函数，则 $\partial y=X\partial x$，即 $\dfrac{\partial y}{\partial x}=X$，于是这里提出的完全是微分之比 $\partial y:\partial x$，由此 $y=\int X\partial x$；这个积分与其说应由微分 $X\partial x$ 本身求得——它无论如何都是 $=0$——不如说应由它与 $\partial x$ 之比求得。此外，这个符号 $\int$ 通常用“和”（summa）一词来读出，它源于一个不大恰当的概念，即把积分看作一切微分之和；它能被接受的根据，并不比通常设想线由点构成的根据更大。
+
+\begin{center}\textbf{附注 2}\end{center}
+
+\paragraph{12.} 但积分学远比这类只含一个变量的待积公式宽广。正如这里由给定的微分形式求一个变量 $x$ 的函数，积分学也必须推广到求两个或更多变量的函数——当给出了微分之间的某种关系时。其次，积分学不仅限于一阶微分，还必须给出法则，借以在给定二阶或更高阶微分之间的某种关系时，求出一个变量的函数，或两个、更多变量的函数。因此我们把积分学的定义表述得如此宽泛，以涵盖所有这类探究：无论提出的是何种阶的微分关系，都应在此理解；而“关系”一词，我们用得比“比”（ratio）更宽泛，后者似乎只指示两个微分的比较。由此我们便可确立积分学的划分。
+
+\begin{center}\textbf{定义 3}\end{center}
+
+\paragraph{13.} 积分学分为两部分：前一部分给出方法，由一个变量的微分之间（无论一阶还是更高阶）的某种给定关系，求出该变量的函数。后一部分则包含方法，在给出了两个或更多变量的微分之间（无论一阶还是更高阶）的关系时，求出这些变量的函数。
+
+\begin{center}\textbf{推论 1}\end{center}
+
+\paragraph{14.} 因此，视待求函数只含一个变量、还是含两个或更多变量，积分学可方便地分成两个主要部分，我们指定两卷书来阐述它们。
+
+\begin{center}\textbf{推论 2}\end{center}
+
+\paragraph{15.} 因此积分学始终致力于求函数——无论是一个变量的还是多个变量的——只要给出了其微分之间某种关系（无论是何种高阶的）。〔译注：原文此处只说“某种高阶”，未明言一阶，译文照录。〕
+
+\begin{center}\textbf{附注}\end{center}
+
+\paragraph{16.} 既然我们把积分学的第一部分定为由给定的微分关系求一个变量的函数，看来按进入函数的变量个数还应再分许多部分：第二部分涵盖两个变量的函数，第三部分三个，第四部分四个，等等。然而对于后面的部分，所需方法几乎相同：只要能求出含两个变量的函数，通向含更多变量函数的道路便已足够敞开；因此我们把求含两个或更多变量函数的工作方便地合并起来，由此构成积分学的一个部分，留待后一卷处理。
+
+不过，这后一部分在基础著作中还从未被论述过，尽管它在力学中、尤其在流体学说（doctrina fluidorum）中有极大的用处。因此，既然在这一类问题上除最初的萌芽外几乎一无所探，我们的第二卷论积分学将相当贫乏，除列举尚待解决的问题外，几乎无可期待；然而单是这一点，似乎就能为科学的进步作出不小的贡献。
+
+\begin{center}\textbf{定义 4}\end{center}
+
+\paragraph{17.} 论积分学的每一卷，又可按微分的阶方便地再分：所求函数须由何种阶的微分之间的关系求出，便依此分部。于是第一部分处理一阶微分之间的关系，第二部分处理二阶微分之间的关系；更高阶的微分，由于迄今所探究者甚少，也可归入第二部分。
+
+\begin{center}\textbf{推论 1}\end{center}
+
+\paragraph{18.} 因此每一卷都将由两部分构成：前一部分考虑一阶微分之间提出的关系，后一部分则出现那些积分问题，其中提出的是二阶或更高阶微分之间的关系。
+
+\begin{center}\textbf{推论 2}\end{center}
+
+\paragraph{19.} 因此，在第一卷的第一部分中，提出的问题是求变量 $x$ 的这样一个函数：设该函数 $=y$，且 $\dfrac{\partial y}{\partial x}=p$，给定这三个量 $x$、$y$ 与 $p$ 之间的任意关系；即给定这三个量之间的任意方程，求出函数 $y$ 的性质，或说只含 $x$ 与 $y$、消去 $p$ 的方程。
+
+\begin{center}\textbf{推论 3}\end{center}
+
+\paragraph{20.} 第一卷后一部分的问题则将是这样：设 $\dfrac{\partial y}{\partial x}=p$，$\dfrac{\partial p}{\partial x}=q$，$\dfrac{\partial q}{\partial x}=r$，等等，若给定量 $x$、$y$、$p$、$q$、$r$ 等之间的任意方程，求出函数 $y$ 关于 $x$ 的性质，即 $x$ 与 $y$ 之间的方程。
+
+\begin{center}\textbf{附注 1}\end{center}
+
+\paragraph{21.} 迄今在积分学中已经完成的工作，绝大部分应归入第一卷的第一部分；几何学家们主要把精力投在了这一部分的开拓上。后一部分所成就者甚少，而我们所定的第二卷至今几乎仍是一片空白。第一卷的第一部分——我们的论述主要消耗于此——又按量 $x$、$y$ 与 $p=\dfrac{\partial y}{\partial x}$ 之间所提关系的样式，再分为若干节。因为最简单的关系莫过于：$p=\dfrac{\partial y}{\partial x}$ 等于 $x$ 的某个函数，设该函数 $=X$，于是 $\dfrac{\partial y}{\partial x}=X$，即 $\partial y=X\partial x$；全部工作归结为积分微分式 $X\partial x$：我们上面已经提到的这一运算，通常在“简单微分式的积分、即只含一个变量的微分式的积分”这一标题下论述。若 $p=\dfrac{\partial y}{\partial x}$ 等于只含 $y$ 的函数，事情也归结为同一情形，因为量 $x$ 与 $y$ 彼此互换，任一个都可看作另一个的函数；因此这类问题也归入第一节。若 $p=\dfrac{\partial y}{\partial x}$ 等于同时含 $x$ 与 $y$ 的表达式，便得到形如 $P\partial x+Q\partial y=0$ 的微分方程，其中 $P$ 与 $Q$ 是由 $x$、$y$ 与常数构成的任意表达式。尽管几何学家们在这类方程的积分上费尽心力，却几乎没有越过某些相当特殊的情形。若 $p$ 以更复杂的方式由 $x$ 与 $y$ 确定，以致它的值不能显式表出，例如若
+\[
+p^{5}=xxp^{3}-xyp+x^{5}-y^{5},
+\]
+则连应当尝试哪条道路、由此求出 $x$ 与 $y$ 之间的关系，都无从知晓；因此这里所能讲授的少数内容，将与前面的内容一起，占据第一卷第一部分的第二节。这样，从我们的全部论述中将更清楚地看出：积分学中尚待解决的东西，比已经解决的东西多得多，后者与前者相比，只能看作极小的一小部分。
+
+\begin{center}\textbf{附注 2}\end{center}
+
+\paragraph{22.} 在我们所叙述的每一部分中，也常有这样的情形：所求的不是一个函数，而是同时求几个函数，任何一个都不能离开其余的而确定；正如在普通代数中常要把几个未知数引入计算来解题，然后由同样数目的方程把它们确定。例如，若要求 $x$ 的这样两个函数 $y$ 与 $z$，使
+\[
+x\partial y+azz\partial x=0,\qquad\text{且}\qquad xx\partial z+bxy\partial y=c\partial y,
+\]
+由此本可确立我们论述的新的细分。然而，正如在普通代数中一样，全部工作归结为消去一个字母，使一个方程中只剩下两个变量，因此论述似乎不必因此而增多。
+
+\begin{center}\textbf{附注 3}\end{center}
+
+\paragraph{23.} 在积分学的第二卷中，要由给定的微分关系求两个或更多变量的函数，问题的种类要多得多。因为设 $z$ 是待求的两个变量 $x$ 与 $t$ 的函数，并以 $\left(\dfrac{\partial z}{\partial x}\right)$ 表示它的微分与 $\partial x$ 之比（当只把 $x$ 看作变量时），以 $\left(\dfrac{\partial z}{\partial t}\right)$ 表示它的微分与 $\partial t$ 之比（当只把 $t$ 看作变量时）；则这一卷的第一部分将包含这样的问题：给定量 $x$、$t$、$z$ 与 $\left(\dfrac{\partial z}{\partial x}\right)$、$\left(\dfrac{\partial z}{\partial t}\right)$ 之间的某种确定关系，问题归结为由此求出只含量 $x$、$t$、$z$ 的方程；因为由此便可看出 $z$ 是 $x$ 与 $t$ 的何种函数。在第二部分中，除式子 $\left(\dfrac{\partial z}{\partial x}\right)$ 与 $\left(\dfrac{\partial z}{\partial t}\right)$ 外，还将有这些式子进入计算：
+\[
+\left(\frac{\partial\partial z}{\partial x\partial x}\right),\qquad
+\left(\frac{\partial\partial z}{\partial x\partial t}\right),\qquad
+\left(\frac{\partial\partial z}{\partial t\partial t}\right),
+\]
+其意义应这样理解：设前面的 $\left(\dfrac{\partial z}{\partial x}\right)=p$、$\left(\dfrac{\partial z}{\partial t}\right)=q$，其中 $p$ 与 $q$ 又将是 $x$ 与 $t$ 的确定函数，则以类似的表达方式，将有
+\[
+\left(\frac{\partial\partial z}{\partial x\partial x}\right)=\left(\frac{\partial p}{\partial x}\right);\qquad
+\left(\frac{\partial\partial z}{\partial x\partial t}\right)=\left(\frac{\partial p}{\partial t}\right)=\left(\frac{\partial q}{\partial x}\right);\qquad
+\left(\frac{\partial\partial z}{\partial t\partial t}\right)=\left(\frac{\partial q}{\partial t}\right).
+\]
+因此，给定这些式子与前面的式子、以及量 $x$、$t$、$z$ 本身之间的关系，必须求出只含 $x$、$t$、$z$ 三个量的方程。这类问题在力学与水力学（Hydraulica）中频繁出现，当我们探究柔性物体与流体的运动时；因此极应希望，积分学第二卷的这后一节得到悉心开拓。也不必把这一探究推广到更高阶微分，因为迄今还没有处理过需要如此之大的积分学进展的问题。
+
+\begin{center}\textbf{定义 5}\end{center}
+
+\paragraph{24.} 若在积分学中由微分关系所求的函数不能以代数方式表出，则称它们为超越的（transcendentes），因为它们的比超出了普通分析学（Analysis communis）的力量。
+
+\begin{center}\textbf{推论 1}\end{center}
+
+\paragraph{25.} 因此，每当积分不能成功时，靠积分所求的函数都应看作超越的。例如，若微分式 $X\partial x$ 不容许积分，它的积分——惯例这样表示：$\int X\partial x$——便是 $x$ 的超越函数。
+
+\begin{center}\textbf{推论 2}\end{center}
+
+\paragraph{26.} 由此可知，若 $y$ 是 $x$ 的超越函数，反过来 $x$ 也将是 $y$ 的超越函数，而且由这种反转并不产生新的超越函数。
+
+\begin{center}\textbf{推论 3}\end{center}
+
+\paragraph{27.} 随着积分学的各部分与各节，还产生更多种类的超越函数，其数目甚至增长至无穷；由此可见，一切可能之量的何等丰富的宝藏，至今仍为我们所不知。
+
+\begin{center}\textbf{附注 1}\end{center}
+
+\paragraph{28.} 早在我们深入无穷分析学（Analysis infinitorum）之前，就已经认识了某些种类的超越函数。第一种由对数学说提供：若 $y$ 表示 $x$ 的对数，即 $y=lx$，则 $y$ 无疑是 $x$ 的超越函数，于是对数便构成超越函数的第一种。其次，由方程 $y=lx$ 反过来有 $x=e^{y}$，则 $x$ 无疑也是 $y$ 的超越函数；这类函数称为指数函数（functiones exponentiales）。再者，对角的考虑又开启了另一类：例如，若正弦为 $=s$ 的角设为 $=\Phi$，即 $\Phi=\mathrm{Arc.\ sin.}\ s$，则毫无疑问，$\Phi$ 是 $s$ 的超越函数，而且是无穷多值的（infinitiformis）；由此反转得 $s=\sin\Phi$，则正弦 $s$ 也是角 $\Phi$ 的超越函数。尽管这些超越函数是不借助积分学而认识的，然而正是在积分学的门槛上，我们被引向它们；它们的性质如今已为我们所洞悉，以致它们几乎可以列入代数函数。因此，在积分学中，每当能把所发现的超越函数归结为对数或角时，我们惯于把它们看作代数的。
+
+\begin{center}\textbf{附注 2}\end{center}
+
+\paragraph{29.} 积分学既源于微分学的逆转，便如同其他逆方法一样，把我们引向对一类新量的认识。假如一个初学者起初除了正整数的认识外一无所求，那么学会加法之后，一旦转到逆运算——即减法——他立刻就获得负数的概念。继而讲授乘法之后，当他进到除法时，便获得分数的概念。再者，学会乘方之后，若他着手逆运算开方，则每当事情不能成功时，他便获得无理数的观念，而这种认识被认为足以贯通全部普通分析学。同样，积分学在积分不能成功之处，为我们开启了超越量这一新类。因为，并非一切微分的积分都能表出，正如并非一切量都能表出一样。
+
+\begin{center}\textbf{附注 3}\end{center}
+
+\paragraph{30.} 然而，不能一开始积分尝试不成功，就把所求函数看作超越的；因为常有这样的情形：甚至代数的积分，也只能靠巧妙的运算才能获得。其次，当所求函数是超越的时，须仔细查看，它是否或许能归结为对数或角那些最简单的种类，那时其解便可与代数解等量齐观。若这也不能成功，则应探究所求函数能归结到的超越函数的最简单形式。而为实际应用起见，最方便的是把超越函数的值近似地表出；为此，积分学的一个重要部分投入于探究无穷级数（series infinitae），使之包含这些函数的值。
+
+\begin{center}\textbf{定理}\end{center}
+
+\paragraph{31.} 一切靠积分学求得的函数都是不确定的（indeterminatae），需要一种确定，而这种确定须从它所提供解法的那个问题的性质中求取。
+
+\begin{center}\textbf{证明}\end{center}
+
+\paragraph{31.}〔译注：原文证明亦编号为 31。〕因为总有无穷多个函数具有同一微分：函数 $P+C$ 无论给常数 $C$ 以何值，微分都是同一个，即 $=\partial P$；反过来，给定微分 $\partial P$，积分便是 $P+C$，其中 $C$ 可取任意常数：由此可见，微分给定为 $=\partial P$ 的函数是不确定的，因为它在自身之内包含一个任意常数。同样，若函数须由某种微分关系确定，也必然发生同样的情形：它总是包含一个任意常数，而这个常数在微分关系中毫无踪迹。因此，靠积分学求得的这类函数的确定，将由那个把我们引向该函数的问题的性质来提供——只要给其中的任意常数以确定的值。
+
+\begin{center}\textbf{推论 1}\end{center}
+
+\paragraph{32.} 因此，若 $x$ 的函数 $y$ 由某种微分关系确定，便可借进入其中的任意常数这样确定它：设 $x=a$ 时 $y=b$；这样一来，函数便成为确定的，并且对赋予 $x$ 的任何值，函数 $y$ 都将获得确定的值。
+
+\begin{center}\textbf{推论 2}\end{center}
+
+\paragraph{33.} 若函数 $y$ 由二阶微分的关系确定，它将包含两个任意常数，因而容许双重的确定，借此可以使：当 $x=a$ 时，不但 $y$ 获得给定的值 $b$，而且比值 $\dfrac{\partial y}{\partial x}$ 也等于给定的值 $c$。
+
+\begin{center}\textbf{推论 3}\end{center}
+
+\paragraph{34.} 若 $y$ 是由微分关系求出的两个变量 $x$ 与 $t$ 的函数，它也将包含一个任意常数；借确定这个常数，可以使：当 $t=a$ 时，$y$ 与 $x$ 之间的方程成为给定的方程，表达某条给定曲线的性质。
+
+\begin{center}\textbf{附注}\end{center}
+
+\paragraph{35.} 积分函数的这种确定——即靠积分学求得的函数的确定——在任何情形下都容易从所处理问题的性质中导出，不会有任何困难，除非解法是违背必要性、被引向微分的，而靠普通分析学本可求出；那时，如同在代数中一样，仿佛会引入无用的根。然而，这种确定只在应用于具体情形时才进行；在这里，当我们一般地讲授积分方法时，我们将力求在全部广度上把握积分，使靠积分进入的常数保持任意，除非某种条件迫使我们，否则不去确定它们。此外，$x$ 的函数最简单的确定方式，是使它们在 $x=0$ 的情形下本身化为消逝的量。
+
+\begin{center}\textbf{定义 6}\end{center}
+
+\paragraph{36.} 当所求函数连同任意常数、以其全部广度表出时，称积分是完全地给出的（integrale completum）；而当这个常数已经以某种确定的方式被确定时，积分惯于称为特积分（integrale particulare）。
+
+\begin{center}\textbf{推论 1}\end{center}
+
+\paragraph{37.} 因此，在任何情形下都只有一个完全积分（integrale completum）；而特积分（integralia particularia）却可以表出无穷多个。例如，微分 $x\partial x$ 的完全积分是 $\tfrac12xx+C$，而特积分则是 $\tfrac12xx$；$\tfrac12xx+1$；$\tfrac12xx+2$ 等等，数目无穷。
+
+\begin{center}\textbf{推论 2}\end{center}
+
+\paragraph{38.}〔译注：原书此处误印为“33.”，依条目次序应为 38。〕因此，完全积分把一切特积分都包含在自身之内，由它可以容易地构成这一切。反过来，由特积分却不能得知完全积分。然而，如下文将表明的，常常有一种方法，可以由特积分求出完全积分。
+
+\begin{center}\textbf{附注}\end{center}
+
+\paragraph{39.} 有时靠猜测或臆度便容易得到特积分。例如，若所求的是 $x$ 的这样一个函数 $y$，使 $\partial y+yy\partial x=\partial x+xx\partial y$，则取 $y=x$ 显然满足这个方程；它因此是特积分，因为其中不含任意常数。而完全积分求得为 $y=\dfrac{1+Cx}{C+x}$，它把前者包含在自身之内，只须取 $C=\infty$。同样，取 $C=0$，由此得到另一个特积分 $y=\dfrac1x$，它与先前的 $y=x$ 一样满足上面的方程。而一切满足方程的特积分，必然都包含在通式 $y=\dfrac{1+Cx}{C+x}$ 之中，只要给任意常数 $C$ 以不同的值：例如取 $C=1$，便又有 $y=1$。然而常常发生这样的情形：即使某个特积分是代数的，完全积分却是超越的。例如，若提出方程 $\partial y+y\partial x=\partial x+x\partial x$，立刻可见取 $y=x$ 便满足，它因此是特积分；而包含任意常数 $C$ 的完全积分是 $y=x+Ce^{-x}$，其中 $e$ 表示对数 $=1$ 的数：因此除非这里取 $C=0$，函数 $y$ 总是超越的。在着手积分学的正式论述之前，一般地指出这些便已足够，因为它们关乎一切积分；如今论述的形式既已陈明，让我们进而处理这项工作本身。
+
+\begin{center}\textbf{全书总览}\end{center}
+
+\noindent\textit{Conspectus universi operis de calculo integrali}（原书无页码，约当第16页）
+
+\paragraph{第一卷}（Liber prior）讲授由给定的微分关系求一个变量的函数的方法，包含两部分：
+
+\paragraph{前一部分}（Pars prior）：当所给关系只包含一阶微分时。
+
+\paragraph{后一部分}（Pars posterior）：当所给关系包含二阶或更高阶微分时。
+
+\paragraph{第二卷}（Liber posterior）讲授由给定的微分关系求两个或更多变量的函数的方法，包含两部分：
+
+\paragraph{前一部分}（Pars prior）：即由任意阶微分的关系，求只含两个变量的函数。
+
+\paragraph{后一部分}（Pars posterior）：即由给定的微分关系，求三个变量的函数。
+
+% 原书第 17 页为卷首题名: 积分学第一卷 / 第一部分, 即由一阶微分的任意
+% 给定关系求一个变量的函数的方法 / 第一节, 论微分式的积分.
+% 原书第 18 页空白; 第 19 页第一章《论有理微分式的积分》自第 40 条始,
+% 不属本文件范围.

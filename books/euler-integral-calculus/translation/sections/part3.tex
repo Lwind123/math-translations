@@ -1,0 +1,1625 @@
+% 欧拉《积分学原理》卷一 第三部分（Sectio tertia）全节
+% 原书结构：Liber prior, Pars prima, Sectio tertia
+%   De resolutione aequationum differentialium magis complicatarum
+%   （论更复杂的微分方程的求解），无章的划分，直接以问题推进。
+% 底本：1824 年第三版（圣彼得堡）拉丁原文 vol1.pdf。
+% 全节范围（自行定位）：题页 p.435（无页码，目录 Index capitum
+%   标作 p.435），p.436 空白，p.437 起正文（页眉自 p.438 起作
+%   SECTIO III.），问题 88（§668）至问题 93 一带，至 p.463
+%   §705 附注止，为卷一正文之末；其后一空白页，再后一页
+%   Corrigenda（勘误表，无页码），全卷终。
+% 本文件为全节：p.435--463 及卷末 Corrigenda（勘误表，
+%   无页码），§668--§705，即问题 88（§668，推论 1--3
+%   §669--§671，附注 1--2 §672--§673）、问题 89（§674，
+%   推论 1--2 §675--§676，附注 §677，例 1 §678、推论
+%   §679--§680、例 2 §681、例 3 §682、附注 §683、
+%   例 4 §684、例 5 §685、附注 §686）、问题 90（§687，
+%   推论 1--2 §688--§689，例 1--4 §690--§693、
+%   推论 §694）、问题 91（§695，推论 1--2 §696--§697、
+%   附注 §698，例 1 §699、附注 §700、例 2--5
+%   §701--§704、附注 §705，卷一正文终），其后附
+%   Corrigenda 全表。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译；
+% 公式逐页对照底本页图核录，保留原书记号：
+% 微分记作 \partial x，平方写作 xx、yy、pp、uu、nn，
+% p=\partial y/\partial x，l 为双曲（自然）对数，
+% integrale completum 译「完全积分」（今通解），
+% dimensio 译「维数」（齐次次数），radix 译「根」。
+% 原书误印照录并加译注：§679 标题 Corollarium 4. 应为
+% Corollarium 1.（次条 §680 为 Corollarium 2.）；
+% §690 中间式根号内及分母符号、§693 指数根号内
+% 分子分母互倒等，均照录并注应为之式。
+% 底本 p.444 扫描几乎空白（§681 后半与 §682 例 3），
+% 该页译文据 p.443 末与 p.445 首的公式及数学推导复原，
+% 并在正文以译注标明；复原公式已经求导验算。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论更复杂的微分方程的求解}
+% De resolutione aequationum differentialium magis complicatarum
+% （第三部分题页，p.435：积分学第一卷，前一部分，
+%   即由一阶微分的任意给定关系求一元函数的
+%   方法，第三部分。）
+
+\noindent\textit{De resolutione aequationum differentialium in
+quibus differentialia ad plures dimensiones assurgunt, vel adeo
+transcendenter implicantur}（论微分升至多维、或甚至以超越方式
+被牵连其中的微分方程的求解；正文题，p.437）
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % 本节记号：p=\partial y/\partial x 为切线斜率，
+  % \sqrt{(\partial x^2+\partial y^2)} 为弧元素（§670）；
+  % 齐次情形置 y=ux，u 为过原点射线的斜率（§674）。
+  \draw[->,gray] (-0.3,0) -- (6.4,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.3) -- (0,4.2) node[above] {$y$};
+  \draw[softpurple,thick,dashed] (0,0) -- (5.6,3.36);
+  \draw[deepblue,very thick,domain=0.8:5.6,samples=80,smooth]
+    plot (\x,{0.35+0.13*(\x-0.8)*(\x-0.8)});
+  \draw[softorange,very thick] (2.6,0.32) -- (4.6,2.22);
+  \fill[softred] (3.6,1.37) circle (2.4pt);
+  \draw[softgreen,thick,dashed] (3.6,0) -- (3.6,1.37);
+  \node[below] at (3.6,-0.08) {$x$};
+  \node[left] at (3.52,1.37) {$y$};
+  \node[deepblue] at (5.15,1.15) {所求曲线};
+  \node[softorange,align=center] at (2.15,2.15)
+    {切线斜率\\$p=\dfrac{\partial y}{\partial x}$};
+  \node[softpurple,align=center] at (4.9,3.75)
+    {齐次情形：$y=ux$（§674）};
+  \node[align=center,font=\small] at (3.0,-1.25)
+    {弧元素 $\sqrt{(\partial x^2+\partial y^2)}
+     =\partial x\sqrt{(1+pp)}$（§670）；\\
+     方程只含 $x$ 与 $p$ 时，$y=\int p\,\partial x$
+     或 $y=pP-\int P\,\partial p$（§668）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 88}
+\textbf{668.} 置微分之比 $\dfrac{\partial y}{\partial x}=p$，
+如果提出两个量 $x$ 与 $p$ 之间的任意一个方程，
+试求变量 $x$ 与 $y$ 本身之间的关系。
+
+\emph{解。} 既然给定的是 $p$ 与 $x$ 之间的方程，
+假定方程的求解已经许可，就从中求 $p$ 以 $x$ 表示，
+将得到一个 $x$ 的函数，它与 $p$ 相等。
+于是将到达这样一个方程 $p=\mathrm X$，
+其中 $\mathrm X$ 是某个只含 $x$ 的函数。
+因此，既然 $p=\dfrac{\partial y}{\partial x}$，
+便有 $\partial y=\mathrm X\partial x$，
+这样问题就被化归到第一部分，
+由此应当求微分式 $\mathrm X\partial x$ 的积分，
+做完这一步，所求的积分就是 $y=\int\mathrm X\partial x$。
+
+如果给定的 $x$ 与 $p$ 之间的方程是这样构成的，
+以致从中更容易把 $x$ 以 $p$ 定出，
+就求 $x$，设得出 $x=P$，
+其中 $P$ 是 $p$ 的某个函数。
+于是把这个方程微分，便有 $\partial x=\partial P$，
+由此 $\partial y=p\partial x=p\partial P$，
+由此积分得出 $y=\int p\partial P$，
+即 $y=pP-\int P\partial p$。
+由此，两个变量 $x$ 与 $y$ 就都通过第三个量 $p$ 如此确定，
+以致
+\[
+x=P\quad\text{且}\quad y=pP-\int P\partial p,
+\]
+由此 $x$ 与 $y$ 之间的关系是明显的。
+
+如果 $p$ 既不能方便地以 $x$ 定出，
+$x$ 也不能方便地以 $p$ 定出，
+往往可以做到使两者都方便地以一个新量 $u$ 定出；
+于是设求得 $x=U$ 且 $p=V$，
+使 $U$ 与 $V$ 是同一个变量 $u$ 的函数。
+由此便有 $\partial y=p\partial x=V\partial U$，
+且 $y=\int V\partial U$，
+这样 $x$ 与 $y$ 就以同一个新变量 $u$ 表出。
+
+\section*{推论 1}
+\textbf{669.} 以类似的方式可以求解这样的情形：
+提出的是 $p$ 与另一个变量 $y$ 之间的任意方程，
+因为两个变量 $x$ 与 $y$ 可以彼此互换。
+这时，无论是 $p$ 以 $y$ 定出、$y$ 以 $p$ 定出，
+还是两者都以新变量 $u$ 定出，
+都应当注意 $\partial x=\dfrac{\partial y}{p}$。
+
+\section*{推论 2}
+\textbf{670.} 既然 $\sqrt{(\partial x^2+\partial y^2)}$
+表示一条曲线的弧元素，该曲线的直角坐标是 $x$ 与 $y$，
+如果比值
+\[
+\frac{\sqrt{(\partial x^2+\partial y^2)}}{\partial x}
+=\sqrt{(1+pp)},\qquad\text{即}\qquad
+\frac{\sqrt{(\partial x^2+\partial y^2)}}{\partial y}
+=\frac{\sqrt{(1+pp)}}{p},
+\]
+等于某个或只含 $x$、或只含 $y$ 的函数，
+由此就能求出 $x$ 与 $y$ 之间的关系。
+
+\section*{推论 3}
+\textbf{671.} 既然以这种方式 $x$ 与 $y$ 之间的关系
+是通过积分求得的，同时一个新的常数被引入，
+因此这个关系应当被看作完全积分。
+
+\section*{附注 1}
+\textbf{672.} 到目前为止，我们只考察了这样一些微分方程：
+置 $\dfrac{\partial y}{\partial x}=p$ 后，
+提出的是三个量 $x$、$y$ 与 $p$ 之间的这样一种关系，
+由此 $p$ 的值可以方便地以 $x$ 与 $y$ 表出，
+以致 $p=\dfrac{\partial y}{\partial x}$
+等于 $x$ 与 $y$ 的某个函数。
+现在则要考察 $x$、$y$ 与 $p$ 之间的这样一些关系，
+由此 $p$ 的值或者不那么方便地、或者根本不能
+以 $x$ 与 $y$ 定出；
+而这里最简单的情形无疑是：
+在所提出的关系中，另一个变量 $x$ 或 $y$ 完全缺席，
+以致提出的只是 $p$ 与 $x$、或 $p$ 与 $y$ 之间的关系；
+这个情形我们已在本问题中处理完毕。
+而解法的要点在于：
+提出 $x$ 与 $p$ 之间的方程后，
+不是把字母 $p$ 以 $x$ 定出——除非这恰好容易做到——
+而是宁可把 $x$ 以 $p$ 定出，
+或者甚至把两者都以新变量 $u$ 定出。
+例如，设提出这个方程
+\[
+x\partial x+a\partial y=b\sqrt{(\partial x^2+\partial y^2)},
+\]
+它在置 $\dfrac{\partial y}{\partial x}=p$ 后变为
+\[
+x+ap=b\sqrt{(1+pp)},
+\]
+由此把 $p$ 以 $x$ 定出不那么方便。
+而既然 $x=b\sqrt{(1+pp)}-ap$，
+因 $y=\int p\partial x=px-\int x\partial p$，便有
+\[
+y=bp\sqrt{(1+pp)}-app-b\int\partial p\sqrt{(1+pp)}
++\tfrac12 app;
+\]
+这样 $x$ 与 $y$ 之间的关系就确定了。
+而如果到达这样一个方程
+\[
+x^3\partial x^3+\partial y^3=ax\partial x^2\partial y,
+\qquad\text{即}\qquad x^3+p^3=apx,
+\]
+这里 $x$ 以 $p$、$p$ 以 $x$ 都不能方便地定出；
+因此我置 $p=ux$，由此得 $x+u^3x=au$，
+由此 $x=\dfrac{au}{1+u^3}$ 且 $p=\dfrac{auu}{1+u^3}$。
+现在因 $\partial x=\dfrac{a\partial u(1-2u^3)}{(1+u^3)^2}$，
+汇集得 $y=aa\int\dfrac{uu\partial u(1-2u^3)}{(1+u^3)^3}$，
+化为较简单的形式
+\[
+y=\tfrac16 aa\cdot\frac{2u^3-1}{(1+u^3)^2}
+-aa\int\frac{uu\partial u}{(1+u^3)^2},
+\]
+即
+\[
+y=\tfrac16 aa\cdot\frac{2u^3-1}{(1+u^3)^2}
++\tfrac13 aa\cdot\frac{1}{1+u^3}+\text{Const.}
+\]
+
+\section*{附注 2}
+\textbf{673.} 既然我们已经能够一般地处理这个情形——
+提出的方程或在 $x$ 与 $p$ 之间、或在 $y$ 与 $p$ 之间——
+就应当看一看：当全部三个量 $x$、$y$ 与 $p$
+都出现在所提出的方程中时，
+在哪些情形下展开能够成功。
+首先我注意到：只要两个变量 $x$ 与 $y$
+处处凑满相同的维数个数，
+无论量 $p$ 此外以什么方式进入，
+求解总是可以化归到前面处理过的情形；
+也就是说，这样一些方程可以像齐次方程一样处理，
+它们也确实理应归入这一类，
+因为由微分产生的维数处处应当相等，
+判据只能从有限的量 $x$ 与 $y$ 本身求取。
+因此，只要它们处处构成相同的维数个数，
+方程就应当被看作齐次的，例如
+\[
+xx\partial y-yy\sqrt{(\partial x^2+\partial y^2)}=0,
+\qquad\text{即}\qquad
+pxx-yy\sqrt{(1+pp)}=0.
+\]
+其次，这样一些方程也容许展开：
+其中另一个变量 $x$ 或 $y$ 处处至多具有一维，
+无论微分之比 $p=\dfrac{\partial y}{\partial x}$
+以什么方式进入。
+所以我们在这里把这些情形更准确地阐明。
+
+\section*{问题 89}
+\textbf{674.} 置 $p=\dfrac{\partial y}{\partial x}$，
+如果在所提出的 $x$、$y$ 与 $p$ 之间的方程中，
+两个变量 $x$ 与 $y$ 处处凑满相同的维数个数，
+试求 $x$ 与 $y$ 之间的关系，
+使它成为那个方程的完全积分。
+
+\emph{解。} 既然在所提出的 $x$、$y$ 与 $p$ 之间的方程中，
+两个变量 $x$ 与 $y$ 处处构成相同的维数个数，
+如果我们置 $y=ux$，量 $x$ 由此通过除法被消去，
+将得到只在两个量 $u$ 与 $p$ 之间的关系，
+由此它们的关系将被如此确定，
+以致或者 $u$ 以 $p$、或者 $p$ 以 $u$ 可以定出。
+现在由置 $y=ux$ 得 $\partial y=u\partial x+x\partial u$，
+而既然 $\partial y=p\partial x$，
+便有 $p\partial x-u\partial x=x\partial u$，
+因此 $\dfrac{\partial x}{x}=\dfrac{\partial u}{p-u}$。
+于是，既然 $p$ 以 $u$ 给出，
+只含一个变量的微分式 $\dfrac{\partial u}{p-u}$
+就按第一部分的规则积分，
+便有 $lx=\int\dfrac{\partial u}{p-u}$，
+这样 $x$ 就以 $u$ 定出；
+而既然 $y=ux$，
+两个变量 $x$ 与 $y$ 就都以同一个第三个变量 $u$ 定出，
+而因为那个积分引入一个任意常数，
+这个 $x$ 与 $y$ 之间的关系将是完全积分。
+
+\section*{推论 1}
+\textbf{675.} 既然 $\dfrac{\partial x}{x}
+=\dfrac{\partial u}{p-u}$，
+便也有 $lx=-l(p-u)+\int\dfrac{\partial p}{p-u}$，
+这个式子更为方便，
+如果恰好从所提出的 $p$ 与 $u$ 之间的方程中，
+量 $u$ 更容易以 $p$ 定出。
+
+\section*{推论 2}
+\textbf{676.} 而如果积分 $\int\dfrac{\partial u}{p-u}$
+或 $\int\dfrac{\partial p}{p-u}$ 能以对数表出，
+以致 $\int\dfrac{\partial u}{p-u}=lU$，
+便有 $lx=lC+lU$；
+由此 $x=CU$，且 $y=CUu$；
+由此 $x$ 与 $y$ 之间的关系将以代数方式给出：
+而既然 $u=\dfrac{y}{x}$，
+这个第三个变量 $u$ 很容易消去。
+
+\section*{附注}
+\textbf{677.} 同样的求解我们上面已在普通的齐次方程中
+讲授过，它们因此不被微分的维数所扰乱；
+甚至即使微分之比 $\dfrac{\partial y}{\partial x}=p$
+以超越方式进入，它也成功。
+也就是说，以这种方式求解被导向
+已分离的微分方程 $\dfrac{\partial x}{x}
+=\dfrac{\partial u}{p-u}$ 的积分，
+正如上面用先前的方法事情也被处理完毕一样。
+而另一种方法——寻求使微分方程本身可积的因子——
+在这里完全没有位置，
+因为通过微分，一个有限的方程
+永远不能升至更多的维数。
+因此，以这种方式求得的不是 $x$ 与 $y$ 之间的
+有限方程——它一经微分就再现所提出的方程——
+而是这样一个方程：它至少与所提出的方程相合，
+而且确实，凭借通过积分进入的那个任意常数，
+它给出完全积分。
+
+\section*{例 1}
+\textbf{678.} \emph{如果在所提出的方程中，
+两个变量 $x$ 与 $y$ 本身都不进入，
+而只进入微分之比 $\dfrac{\partial y}{\partial x}=p$，
+试给出完全积分。}
+
+于是置 $\dfrac{\partial y}{\partial x}=p$，
+所提出的方程将只包含变量 $p$ 与常数，
+由此从它的求解中，
+按照它所牵连的根的多少，
+将产生 $p=\alpha$、$p=\beta$、$p=\gamma$ 等等。
+现在因 $p=\dfrac{\partial y}{\partial x}$，
+从各个根将得出完全积分，它们将是
+\[
+y=\alpha x+a,\qquad y=\beta x+b,\qquad y=\gamma x+c,
+\quad\text{等等，}
+\]
+它们每一个都同样满足所提出的方程。
+而如果我们想把它们全部包含在一个有限方程中，
+完全积分将是
+\[
+(y-\alpha x-a)(y-\beta x-b)(y-\gamma x-c)\text{等等}=0,
+\]
+它如所见包含的不是一个新的常数，
+而是更多的常数 $a$、$b$、$c$ 等等，
+也就是说，有多少个，
+微分方程就有多少个多维的根。
+
+\section*{推论 1}
+% 原书标题误印作 Corollarium 4.，据次序应为推论 1。
+\textbf{679.}〔译注：原书标题误印作「推论 4」，
+据次序应为推论 1，照录并注于此。〕
+这样，微分方程 $\partial y^2-\partial x^2=0$，
+即 $pp-1=0$，因 $p=+1$ 且 $p=-1$，
+我们有两个积分 $y=x+a$ 与 $y=-x+b$，
+它们收集为一个给出
+$(y-x-a)(y+x-b)=0$，即
+\[
+yy-xx-(a+b)y-(a-b)x+ab=0.
+\]
+
+\section*{推论 2}
+\textbf{680.} 提出方程 $\partial y^3+\partial x^3=0$，
+即 $p^3+1=0$，
+因根 $p=-1$、$p=\dfrac{1+\sqrt{-3}}{2}$ 与
+$p=\dfrac{1-\sqrt{-3}}{2}$，
+便或者 $y=-x+a$，
+或者 $y=\dfrac{1+\sqrt{-3}}{2}x+b$，
+或者 $y=\dfrac{1-\sqrt{-3}}{2}x+c$，
+它们收集起来将给出
+\begin{align*}
+&y^3+x^3-(a+b+c)yy
++\Bigl(a-\frac{1-\sqrt{-3}}{2}b-\frac{1+\sqrt{-3}}{2}c\Bigr)xy\\
+&\quad+\Bigl(-a+\frac{1-\sqrt{-3}}{2}b
++\frac{1+\sqrt{-3}}{2}c\Bigr)xx+(ab+ac+bc)y\\
+&\quad+\Bigl(bc-\frac{1-\sqrt{-3}}{2}ac
+-\frac{1+\sqrt{-3}}{2}ab\Bigr)x-abc=0,
+\end{align*}
+这个方程也可以这样表出：
+\[
+y^3+x^3-fyy-gxy-hxx+Ay+Bx+C=0,
+\]
+其中常数 $A$、$B$、$C$ 应当这样构成，
+以致这个方程容许分解为三个简单的方程。
+
+\section*{例 2}
+\textbf{681.} \emph{提出微分方程}
+\[
+y\partial x-x\sqrt{(\partial x^2+\partial y^2)}=0,
+\]
+\emph{试求它的完全积分。}
+
+置 $\dfrac{\partial y}{\partial x}=p$，
+得 $y-x\sqrt{(1+pp)}=0$；
+于是设 $y=ux$，便有 $u=\sqrt{(1+pp)}$，
+且 $\dfrac{\partial x}{x}=\dfrac{\partial u}{p-u}$，
+由此按另一个式子〔§675〕
+$lx=-l(p-u)+\int\dfrac{\partial p}{p-u}$。
+〔译注：底本 p.444 扫描几乎空白，
+本条后半与下条 §682 的文字据 p.443 末、p.445 首
+的公式及推导复原，公式已经求导验算；
+复原如下。〕
+因 $p-u=p-\sqrt{(1+pp)}$，
+积分 $\int\dfrac{\partial p}{p-u}$
+化为只含 $p$ 的式子，
+由此 $x$ 以 $p$ 定出，
+而 $y=ux=x\sqrt{(1+pp)}$，
+这样 $x$ 与 $y$ 就都以同一个量 $p$ 表出，
+其中的任意常数使这个关系成为完全积分。
+
+\section*{例 3}
+\textbf{682.}〔译注：本条在底本 p.444，
+扫描几乎空白；方程与解法据 §683 附注中
+平方后的形式
+$yy-2pxy+ppxx=nnxx+nnppxx$ 与 p.445 的公式复原。〕
+\emph{提出方程}
+\[
+y\partial x-x\partial y
+=nx\sqrt{(\partial x^2+\partial y^2)},
+\]
+\emph{试求它的完全积分。}
+
+置 $\dfrac{\partial y}{\partial x}=p$ 且 $y=ux$，
+得 $u-p=n\sqrt{(1+pp)}$，
+由此按 §675，
+$lx=-l(p-u)+\int\dfrac{\partial p}{p-u}$，
+积分后得
+\[
+x\sqrt{(1+pp)}=a\bigl(\sqrt{(1+pp)}-p\bigr)^{1/n},
+\]
+其中 $a$ 是任意常数。
+而因为
+\[
+\sqrt{(1+pp)}-p
+=\frac{-u+\sqrt{(uu+1-nn)}}{1-n},
+\]
+由此得
+\[
+\frac{x\bigl[-nu+\sqrt{(uu+1-nn)}\bigr]}{a(1-nn)}
+=\left(\frac{-u+\sqrt{(uu+1-nn)}}{1-n}\right)^{1/n},
+\qquad\text{其中 }u=\frac{y}{x}.
+\]
+而如果 $n=1$，便有 $p=\dfrac{uu-1}{2u}$，
+$\sqrt{(1+pp)}=\dfrac{uu+1}{2u}$，且
+$x=\dfrac{2au}{uu+1}\cdot\dfrac{1}{u}
+=\dfrac{2axx}{xx+yy}$，即 $yy+xx=2ax$。
+如果 $n=-1$，固然如前
+$p=\dfrac{uu-1}{2u}$，且
+$\sqrt{(1+pp)}=\dfrac{-uu-1}{2u}$，
+由此
+\[
+x=\frac{a}{\sqrt{(1+pp)}}
+\bigl[\sqrt{(1+pp)}+p\bigr]
+=\frac{-2a}{1+uu}=\frac{-2axx}{xx+yy}.
+\]
+因此既有 $x=0$，也有 $xx+yy+2ax=0$。
+
+\section*{附注}
+\textbf{683.} 这个方程，两边平方并开出
+$p=\dfrac{\partial y}{\partial x}$ 的根，
+就被化为普通的齐次方程。
+因为首先得
+\[
+yy-2pxy+ppxx=nnxx+nnppxx,
+\]
+然后
+\[
+px=\frac{y\pm n\sqrt{(yy+xx-nnxx)}}{1-nn},
+\]
+它在置 $y=ux$ 后变为可分离的。
+其中首先值得注意 $nn=1$ 的情形，
+这时得 $yy-2pxy=xx$，即
+$p=\dfrac{\partial y}{\partial x}=\dfrac{yy-xx}{2xy}$，
+因此
+\[
+2xy\partial y+xx\partial x-yy\partial x=0;
+\]
+它也可以分部积分，
+因为 $2xy\partial y-yy\partial x$
+通过因子 $\dfrac{1}{xyy}$ 乘以 $\dfrac{y}{x}$ 的函数
+而成为可积的，
+为了使部分 $xx\partial x$ 也成为可积的，
+那个形式变为 $\dfrac{1}{xx}$，
+这样将有
+\[
+\frac{2xy\partial y-yy\partial x}{xx}+\partial x=0,
+\]
+它的积分是 $\dfrac{yy}{x}+x=2a$，如前，
+只是另一个解 $x=0$ 不能由此得出。
+而既然那个平方后的方程在置 $n=1$ 后
+立刻变为简单的，另一个根就消失了，
+它通过置 $n=1-\alpha$ 被求得，
+由此得
+\[
+yy-2pxy=xx-2\alpha xx-2\alpha pp xx,
+\]
+因此 $px$ 为无穷，
+于是舍去相对于其余项消逝的项，
+有 $-pxy=xx-2\alpha pp xx$，
+它可被 $x$ 除，给出另一个解 $x=0$。
+这样一种求解固然成功，
+当 $p$ 的值可以通过开方得出时；
+但如果方程升至更多的维数，
+或者甚至成为超越的，
+我们就不能缺少这里阐明的方法。
+
+\section*{例 4}
+\textbf{684.} \emph{提出方程}
+\[
+x\partial y^3+y\partial x^3
+=\partial y\partial x\sqrt{xy(\partial x^2+\partial y^2)},
+\]
+\emph{试求它的完全积分。}
+
+置 $\dfrac{\partial y}{\partial x}=p$ 且 $y=ux$，
+我们的方程将取这种形式
+$p^3+u=p\sqrt{u(1+pp)}$，
+由此汇集得
+$\dfrac{\partial x}{x}=\dfrac{\partial u}{p-u}$，
+即 $lx=\int\dfrac{\partial u}{p-u}
+=-l(p-u)+\int\dfrac{\partial p}{p-u}$。
+而由此有
+\[
+\sqrt{u}=\tfrac12 p\sqrt{(1+pp)}
++\tfrac12 p\sqrt{(1-4p+pp)},
+\]
+平方得
+\[
+u=\tfrac12 pp-p^3+\tfrac12 p^4
++\tfrac12 pp\sqrt{(1+pp)(1-4p+pp)},
+\]
+由此
+\[
+p-u=\tfrac12 p(1+pp)(2-p)
+-\tfrac12 pp\sqrt{(1+pp)(1-4p+pp)},
+\]
+由此我们汇集得
+\[
+\frac{\partial p}{p-u}
+=\frac{\partial p(2-p)}{2p(1-p+pp)}
++\frac{\partial p\sqrt{(1-4p+pp)}}
+{2(1-p+pp)\sqrt{(1+pp)}}.
+\]
+在这些项的后一项中，
+如果置 $\sqrt{\dfrac{1-4p+pp}{1+pp}}=q$，
+因
+\[
+p=\frac{2+\sqrt{[4-(1-qq)^2]}}{1-qq},\qquad
+\partial p=\frac{4q\partial q\,
+\bigl[2+\sqrt{\{4-(1-qq)^2\}}\bigr]}
+{(1-qq)^2\sqrt{[4-(1-qq)^2]}},
+\]
+且
+\[
+1-p+pp=\frac{(3+qq)
+\bigl[2+\sqrt{\{4-(1-qq)^2\}}\bigr]}{(1-qq)^2},
+\]
+将得到
+\[
+\int\frac{\partial p}{p-u}
+=\tfrac12\int\frac{\partial p(2-p)}{p(1-p+pp)}
++2\int\frac{qq\partial q}
+{(3+qq)\sqrt{[4-(1-qq)^2]}},
+\]
+其中后一项既不能以对数、也不能以圆弧积分。
+
+\section*{例 5}
+\textbf{685.} \emph{求 $x$ 与 $y$ 之间的关系，
+使置 $s=\int\sqrt{(\partial x^2+\partial y^2)}$ 后，
+有 $ss=2xy$。}
+
+既然 $s=\sqrt{2xy}$，便有
+\[
+\partial s=\sqrt{(\partial x^2+\partial y^2)}
+=\frac{x\partial y+y\partial x}{\sqrt{2xy}},
+\]
+由此置 $\dfrac{\partial y}{\partial x}=p$ 且 $y=ux$，
+得 $\sqrt{(1+pp)}=\dfrac{p+u}{\sqrt{2u}}$，
+即 $u=\sqrt{2u(1+pp)}-p$，
+开方得
+\[
+\sqrt{u}=\sqrt{\frac{1+pp}{2}}+\frac{1-p}{\sqrt2}
+=\frac{1-p+\sqrt{(1+pp)}}{\sqrt2},
+\]
+因此
+\[
+u=1-p+pp+(1-p)\sqrt{(1+pp)},\qquad\text{且}\qquad
+p-u=-(1-p)\bigl[1-p+\sqrt{(1+pp)}\bigr].
+\]
+因此
+\[
+\int\frac{\partial p}{p-u}
+=\int\frac{\partial p}{2p(1-p)}
+\bigl[1-p-\sqrt{(1+pp)}\bigr]
+=\tfrac12 lp-\tfrac12\int
+\frac{\partial p\sqrt{(1+pp)}}{p(1-p)}.
+\]
+而置 $p=\dfrac{1-qq}{2q}$，得
+\begin{align*}
+\int\frac{\partial p\sqrt{(1+pp)}}{p(1-p)}
+&=\int\frac{-\partial q(1+qq)^2}
+{q(1-qq)(qq+2q-1)}\\
+&=+\int\frac{\partial q}{q}
+-2\int\frac{\partial q}{1-qq}
+-4\int\frac{\partial q}{(q+1)^2-2}\\
+&=+lq-l\frac{1+q}{1-q}
++\sqrt2\,l\frac{\sqrt2+1+q}{\sqrt2-1-q},
+\end{align*}
+由此
+\[
+\int\frac{\partial p}{p-u}
+=\tfrac12 lp-\tfrac12 lq+\tfrac12 l\frac{1+q}{1-q}
+-\frac{1}{\sqrt2}l\frac{\sqrt2+1+q}{\sqrt2-1-q}
+=l\left(\frac{1+q}{2q}\right)
+-\frac{1}{\sqrt2}l\frac{\sqrt2+1+q}{\sqrt2-1-q}.
+\]
+现在
+\[
+p-u=\frac{(1+q)(1-2q-qq)}{2q}
+=-\frac{(1+q)\bigl[2-(1+q)^2\bigr]}{2q},
+\]
+这样有
+\begin{align*}
+lx&=C-l(1+q)+lq-l\bigl[2-(1+q)^2\bigr]
++l\left(\frac{1+q}{q}\right)
+-\frac{1}{\sqrt2}l\frac{\sqrt2+1+q}{\sqrt2-1-q}\\
+&=la-l\bigl[2-(1+q)^2\bigr]
++\frac{1}{\sqrt2}l\frac{\sqrt2+1+q}{\sqrt2-1-q},
+\end{align*}
+其中 $u=\dfrac{y}{x}=\tfrac12(1+q)^2$，
+且 $1+q=\sqrt{\dfrac{2y}{x}}$，由此
+\[
+x=\frac{ax}{x-y}
+\left(\frac{\sqrt{x}-\sqrt{y}}{\sqrt{x}+\sqrt{y}}
+\right)^{1/\sqrt2},
+\qquad\text{即}\qquad
+x-y=a\left(\frac{\sqrt{x}-\sqrt{y}}
+{\sqrt{x}+\sqrt{y}}\right)^{1/\sqrt2},
+\]
+或
+\[
+(\sqrt{x}+\sqrt{y})^{1+1/\sqrt2}
+=a(\sqrt{x}-\sqrt{y})^{1/\sqrt2-1}.
+\]
+因此 $x$ 与 $y$ 之间的方程是超越的，
+正如人们通常所称的那样。
+
+\section*{附注}
+\textbf{686.} 这个求解更容易完成，
+如果立刻从方程
+\[
+u+p=\sqrt{2u(1+pp)},\qquad\text{即}\qquad
+uu+2up+pp=2u+2upp,
+\]
+求 $p$ 的值，它是
+\[
+p=\frac{u+\sqrt{(2u^3-4uu+2u)}}{2u-1},
+\qquad\text{即}\qquad
+p=\frac{u+(1-u)\sqrt{2u}}{2u-1},
+\]
+且
+\[
+p-u=\frac{(1-u)(2u+\sqrt{2u})}{2u-1}
+=\frac{(1-u)\sqrt{2u}}{\sqrt{2u}-1}.
+\]
+因此
+\[
+lx=\int\frac{\partial u}{p-u}
+=\int\frac{\partial u(\sqrt{2u}-1)}{(1-u)\sqrt{2u}}
+=C-l(1-u)-\int\frac{\partial u}{(1-u)\sqrt{2u}}.
+\]
+设 $u=vv$，便有
+\[
+\int\frac{\partial u}{(1-u)\sqrt{2u}}
+=\frac{1}{\sqrt2}\int\frac{2\partial v}{1-vv}
+=\frac{1}{\sqrt2}l\frac{1+v}{1-v},
+\]
+由此
+\[
+lx=la-l(1-u)-\frac{1}{\sqrt2}
+l\frac{1+\sqrt{u}}{1-\sqrt{u}}.
+\]
+由此因 $u=\dfrac{y}{x}$，
+求得 $x=\dfrac{ax}{x-y}
+\left(\dfrac{\sqrt{x}-\sqrt{y}}{\sqrt{x}+\sqrt{y}}
+\right)^{1/\sqrt2}$，如前。
+因此，如果要求一条以直角坐标 $x$ 与 $y$ 确定的曲线，
+使它的弧 $s$ 等于 $\sqrt{2xy}$，
+则定义它性质的方程将是
+\[
+(\sqrt{x}+\sqrt{y})^{1/\sqrt2+1}
+=a(\sqrt{x}-\sqrt{y})^{1/\sqrt2-1}.
+\]
+此外显然，以类似的方式可以求解这个问题：
+如果弧 $s$ 等于 $x$ 与 $y$ 的任意一个一维齐次函数，
+或者提出 $x$、$y$ 与 $s$ 之间的任意齐次方程，
+这一点在下一个问题中表明将是值得的。
+
+% —— 以下续译第三部分后半 §687--§705（原书 p.449 下半--463）及卷末 Corrigenda。
+
+\section*{问题 90}
+\textbf{687.} 如果 $s=\int\sqrt{(\partial x^2+\partial y^2)}$，
+并且提出 $x$、$y$ 与 $s$ 之间的任意一个齐次方程，
+其中这三个变量 $x$、$y$ 与 $s$ 处处凑满相同的维数个数，
+试求 $x$ 与 $y$ 之间的有限方程。
+
+\emph{解。} 置 $y=ux$ 且 $s=vx$，
+使通过这个代入，
+变量 $x$ 从所提出的齐次方程中被消去，
+并得到只在两个量 $u$ 与 $v$ 之间的方程，
+由此 $v$ 可以通过 $u$ 定出。
+而这时设 $\partial y=p\partial x$，便有
+\[
+\partial s=\partial x\sqrt{(1+pp)},
+\]
+由此得
+\[
+p\partial x=u\partial x+x\partial u,\qquad\text{且}\qquad
+\partial x\sqrt{(1+pp)}=v\partial x+x\partial v,
+\]
+因此
+\[
+\frac{\partial x}{x}=\frac{\partial u}{p-u}
+=\frac{\partial v}{\sqrt{(1+pp)}-v}.
+\]
+既然现在 $v$ 通过 $u$ 给出，
+设 $\partial v=q\partial u$，使得到
+\[
+\sqrt{(1+pp)}=v+pq-qu,
+\]
+两边平方，
+\[
+1+pp=(v-qu)^2+2pq(v-qu)+ppqq,
+\]
+由此求出
+\[
+p=\frac{q(v-qu)+\sqrt{[(v-qu)^2-1+qq]}}{1-qq}
+\]
+且
+\[
+p-u=\frac{qv-u+\sqrt{[(v-qu)^2-1+qq]}}{1-qq}.
+\]
+因此由此我们汇集得
+\[
+\frac{\partial x}{x}
+=\frac{\partial u(1-qq)}
+{qv-u+\sqrt{[(v-qu)^2-1+qq]}}
+=\frac{\partial u\bigl(qv-u
+-\sqrt{[(v-qu)^2-1+qq]}\bigr)}{1+uu-vv},
+\]
+由此，既然 $v$ 与 $q$ 都通过 $u$ 给出，
+$x$ 可以通过同一个 $u$ 求得；
+而因 $q\partial u=\partial v$，便有
+\[
+lx=la-l\sqrt{(1+uu-vv)}
+-\int\frac{\partial u\sqrt{[(v-qu)^2-1+qq]}}
+{1+uu-vv},
+\]
+而这时 $y=ux$，
+即以 $\dfrac{y}{x}$ 代替 $u$，
+就将得到所求的 $x$ 与 $y$ 之间的方程。
+
+\section*{推论 1}
+\textbf{688.} 既然 $s$ 表示与直角坐标 $x$ 与 $y$
+相对应的曲线的弧，
+这样就定义了一条曲线，
+它的弧等于 $x$ 与 $y$ 的任意一个一维函数；
+因此，如果积分
+\[
+\int\frac{\partial u\sqrt{[(v-qu)^2-1+qq]}}
+{1+uu-vv}
+\]
+能以对数表出，这条曲线将是代数的。
+
+\section*{推论 2}
+\textbf{689.} 以类似的方式，这个问题也能求解，
+如果 $s$ 表示这样一个积分式，
+使 $\partial s=Q\partial x$，
+其中 $Q$ 是量 $p$、$u$ 与 $v$ 的任意一个函数。
+而这时应当从等式
+$\dfrac{\partial x}{x}=\dfrac{\partial u}{p-u}
+=\dfrac{\partial v}{Q-v}$
+求出 $p$ 的值，
+而既然 $v$ 通过 $u$ 给出，
+便有 $lx=\int\dfrac{\partial u}{p-u}$。
+
+\section*{例 1}
+\textbf{690.} \emph{如果应当有 $s=\alpha x+\beta y$，
+便有 $v=\alpha+\beta u$，
+且 $q=\dfrac{\partial v}{\partial u}=\beta$，
+由此 $v-qu=\alpha$，因此}
+\[
+lx=la-l\sqrt{[1+uu-(\alpha+\beta u)^2]}
+-\int\frac{\partial u\sqrt{(\alpha\alpha+\beta\beta-1)}}
+{1+uu-(\alpha+\beta u)^2},
+\]
+\emph{其中后一部分是}
+\begin{align*}
+&-\int\frac{\partial u\sqrt{(\alpha\alpha-\beta\beta-1)}}
+{1-\alpha\alpha-2\alpha\beta u+(1-\beta\beta)uu}\\
+&\qquad=(\alpha\alpha+\beta\beta-1)^{1/2}
+\int\frac{\partial u}
+{\alpha\alpha+1-2\alpha\beta u+(\beta\beta-1)uu},
+\end{align*}
+〔译注：此中间式原书根号内作
+$\alpha\alpha-\beta\beta-1$、分母作
+$\alpha\alpha+1-2\alpha\beta u+(\beta\beta-1)uu$，
+两处符号均误；据上式及下文因式分解，
+应分别为 $\alpha\alpha+\beta\beta-1$ 与
+$\alpha\alpha-1+2\alpha\beta u+(\beta\beta-1)uu$。
+照录并注于此。〕
+\emph{它被变换为}
+\begin{align*}
+&\int\frac{(\beta\beta-1)\partial u
+\sqrt{(\alpha\alpha+\beta\beta-1)}}
+{[u(\beta\beta-1)+\alpha\beta
+-\sqrt{(\alpha\alpha+\beta\beta-1)}]
+[u(\beta\beta-1)+\alpha\beta
++\sqrt{(\alpha\alpha+\beta\beta-1)}]}\\
+&\qquad=\tfrac12 l\,
+\frac{(\beta\beta-1)u+\alpha\beta
+-\sqrt{(\alpha\alpha+\beta\beta-1)}}
+{(\beta\beta-1)u+\alpha\beta
++\sqrt{(\alpha\alpha+\beta\beta-1)}}.
+\end{align*}
+\emph{因此置 $u=\dfrac{y}{x}$，
+所求的积分方程是，平方后，}
+\[
+\frac{xx+yy-(\alpha x+\beta y)^2}{aa}
+=\frac{(\beta\beta-1)y+\alpha\beta x
+-x\sqrt{(\alpha\alpha+\beta\beta-1)}}
+{(\beta\beta-1)y+\alpha\beta x
++x\sqrt{(\alpha\alpha+\beta\beta-1)}}.
+\]
+\emph{而置}
+\begin{align*}
+(\beta\beta-1)y+\alpha\beta x
+-x\sqrt{(\alpha\alpha+\beta\beta-1)}&=P\\
+(\beta\beta-1)y+\alpha\beta x
++x\sqrt{(\alpha\alpha+\beta\beta-1)}&=Q
+\end{align*}
+\emph{便有}
+\begin{align*}
+PQ&=(\beta\beta-1)^2yy+2\alpha\beta(\beta\beta-1)xy
++(\alpha\alpha-1)(\beta\beta-1)xx\\
+&=(\beta\beta-1)[(\alpha x+\beta y)^2-xx-yy],
+\end{align*}
+\emph{由此，改变常数后，得 $\dfrac{PQ}{bb}=\dfrac{P}{Q}$，
+因此或者 $P=0$，或者 $Q=b$；
+所以一般的解是}
+\[
+(\beta\beta-1)y+\alpha\beta x
+\pm x\sqrt{(\alpha\alpha+\beta\beta-1)}=c,
+\]
+\emph{这是直线的方程。}
+
+\section*{例 2}
+\textbf{691.} \emph{如果应当有 $s=\dfrac{nyy}{x}$，
+便有 $v=nuu$ 且 $q=2nu$；
+由此 $1+uu-vv=1+uu-nnu^4$ 且 $v-qu=-nuu$，
+因此}
+\[
+lx=la-l\sqrt{(1+uu-nnu^4)}
+-\int\frac{\partial u\sqrt{(nnu^4-1+4nnuu)}}
+{1+uu-nnu^4},
+\]
+\emph{而这个式子不能以对数积分。}
+
+\section*{例 3}
+\textbf{692.} \emph{如果应当有 $ss=xx+yy$，
+便有 $v=\sqrt{(1+uu)}$ 且
+$q=\dfrac{u}{\sqrt{(1+uu)}}$，
+由此得 $1+uu-vv=0$，
+因此应当从最初的式子重求解，
+由此得}
+\[
+v-qu=\frac{1}{\sqrt{(1+uu)}},\qquad
+qq-1=\frac{-1}{1+uu},\qquad\text{且}\qquad qv-u=0;
+\]
+\emph{因此 $p-u=0$，即 $\dfrac{\partial y}{\partial x}
+-\dfrac{y}{x}=0$，以致得出 $y=nx$。}
+
+\section*{例 4}
+\textbf{693.} \emph{如果应当有 $ss=yy+nxx$，
+即 $v=\sqrt{(uu+n)}$，
+且 $q=\dfrac{u}{\sqrt{(uu+n)}}$，
+便有 $1+uu-vv=1-n$，
+$v-qu=\dfrac{n}{\sqrt{(uu+n)}}$
+且 $qq-1=\dfrac{-n}{uu+n}$。
+因此将有}
+\begin{align*}
+lx&=la-l\sqrt{(1-n)}
+-\frac{1}{1-n}\int\frac{\partial u\sqrt{(nn+n)}}
+{\sqrt{(uu+n)}}\\
+&=lb+\frac{\sqrt{n}}{\sqrt{(n-1)}}\,
+l\bigl[u+\sqrt{(uu+n)}\bigr],
+\end{align*}
+〔译注：积分号下原书作 $\sqrt{(nn+n)}$；
+据 §687 的式子，
+$\sqrt{[(v-qu)^2-1+qq]}
+=\sqrt{(nn-n)}/\sqrt{(uu+n)}$，
+且下文结果亦与此相合，
+故根号内应为 $nn-n$。照录并注于此。〕
+\emph{由此}
+\[
+\frac{x}{b}=\left(\frac{y+\sqrt{(yy+nxx)}}{x}
+\right)^{\sqrt{\frac{n-1}{n}}}.
+\]
+〔译注：指数原书作 $\sqrt{(n-1)/n}$；
+据上式系数 $\sqrt{n}/\sqrt{(n-1)}$
+及下文 $m=\sqrt{n/(n-1)}$，
+指数应为 $\sqrt{n/(n-1)}$，
+原书分子分母互倒。照录并注于此。〕
+\emph{因此，每当 $\dfrac{n}{n-1}$ 是平方数时，
+$x$ 与 $y$ 之间的方程就是代数的。
+设 $\sqrt{\dfrac{n}{n-1}}=m$，
+便有 $n=\dfrac{mm}{mm-1}$ 且
+$ss=yy+\dfrac{mmxx}{mm-1}$，
+这个条件由这个代数方程满足：}
+\[
+x^{m+1}=b\left[y+\sqrt{\left(yy
++\frac{mmxx}{mm-1}\right)}\right]^m,
+\]
+\emph{它被变换为}
+\[
+x^{2/m}-2b^{1/m}x^{(1-m)/m}y
+=\frac{mm}{mm-1}b^{2/m},
+\]
+\emph{即}
+\[
+y=\frac{(mm-1)x^{2/m}-mmb^{2/m}}
+{2(mm-1)b^{2/m}x^{(1-m)/m}}.
+\]
+〔译注：分母中 $b$ 的指数原书作 $2/m$；
+据上式解出 $y$ 应为 $1/m$。照录并注于此。〕
+
+\section*{推论}
+\textbf{694.} 设 $m=\dfrac{1}{n}$，
+而如果有
+\[
+y=\frac{b^{2n}+(nn-1)x^{2n}}
+{2(nn-1)b^nx^{n-1}},
+\]
+便有
+\[
+ss=yy-\frac{xx}{nn-1},\qquad\text{即}\qquad
+s=\sqrt{\left(yy-\frac{xx}{nn-1}\right)}.
+\]
+因此，如果
+\[
+y=\frac{b^4+3x^4}{6bbx},
+\]
+便有 $s=\sqrt{\left(yy-\dfrac{xx}{3}\right)}$。
+
+\section*{问题 91}
+\textbf{695.} 置 $\dfrac{\partial y}{\partial x}=p$，
+如果给出 $x$、$y$ 与 $p$ 之间的这样一个方程，
+其中另一个变量 $y$ 只具有一维，
+试求两个变量 $x$ 与 $y$ 之间的关系。
+
+\emph{解。} 由此，$y$ 将等于 $x$ 与 $p$ 的某个函数，
+由此微分得 $\partial y=P\partial x+Q\partial p$。
+于是，既然 $\partial y=p\partial x$，
+将有这个微分方程
+$(P-p)\partial x+Q\partial p=0$，
+应当把它积分。
+因为它只含两个变量 $x$ 与 $p$，
+并且简单地牵连微分，
+它的求解应当用上面阐明的方法来尝试。
+
+因此第一，如果 $P=p$，
+求解就成功，
+因此 $\partial y=p\partial x+Q\partial p$。
+这发生在 $y$ 通过 $x$ 与 $p$ 如此确定时，
+使 $y=px+\Pi$，
+其中 $\Pi$ 表示 $p$ 的任意一个函数。
+而这时便有 $Q=x+\dfrac{\partial\Pi}{\partial p}$，
+而既然解法取决于方程 $Q\partial p=0$，
+便或者 $\partial p=0$，由此 $p=\alpha$，
+即 $y=\alpha x+\beta$，
+其中常数 $\alpha$ 与 $\beta$ 中的另一个
+由所提出的方程本身确定，
+因为置 $p=\alpha$ 后得 $\beta=\Pi$；
+或者 $Q=0$，
+因此 $x=-\dfrac{\partial\Pi}{\partial p}$，
+且 $y=-\dfrac{p\partial\Pi}{\partial p}+\Pi$，
+于是两个解都是代数的，
+只要 $\Pi$ 是 $p$ 的代数函数。
+
+第二，方程 $(P-p)\partial x+Q\partial p=0$
+将容许求解，
+如果另一个变量 $x$ 连同它的微分 $\partial x$
+不超过一维。
+这发生在 $y=Px+\Pi$ 时，
+其中 $P$ 与 $\Pi$ 只是 $p$ 的函数，
+因为这时便有 $P=P$ 且
+$Q=\dfrac{x\partial P}{\partial p}
++\dfrac{\partial\Pi}{\partial p}$，
+由此有这个待积分的方程
+\[
+(P-p)\partial x+x\partial P+\partial\Pi=0,
+\qquad\text{即}\qquad
+\partial x+\frac{x\partial P}{P-p}
+=-\frac{\partial\Pi}{P-p},
+\]
+它乘以 $e^{\int\partial P/(P-p)}$ 后给出
+\[
+e^{\int\partial P/(P-p)}x
+=-\int e^{\int\partial P/(P-p)}
+\frac{\partial\Pi}{P-p}.
+\]
+或者设 $\dfrac{\partial P}{P-p}=\dfrac{\partial R}{R}$，
+积分方程便是
+\[
+Rx=C-\int\frac{R\partial\Pi}{P-p}
+=C-\int\frac{\partial\Pi\partial R}{\partial P};
+\]
+由此得
+\[
+x=\frac{C}{R}-\frac{1}{R}
+\int\frac{\partial\Pi\partial R}{\partial P},
+\qquad\text{且}\qquad
+y=\frac{CP}{R}+\Pi-\frac{P}{R}
+\int\frac{\partial\Pi\partial R}{\partial P}.
+\]
+
+第三，如果以 $X$ 与 $V$ 表示 $x$ 的任意函数，
+有 $y=X+Vp$，
+求解将没有困难。
+因为这时便有
+\[
+\partial y=p\partial x
+=\partial X+V\partial p+p\partial V,
+\]
+因此
+\[
+\partial p+p\left(\frac{\partial V-\partial x}{V}\right)
+=-\frac{\partial X}{V},
+\]
+设 $\dfrac{\partial x}{V}=\dfrac{\partial R}{R}$，
+使 $R$ 也是 $x$ 的函数，
+便有
+\[
+\frac{V}{R}p=C-\int\frac{\partial X}{R},
+\qquad\text{即}\qquad
+p=\frac{CR}{V}-\frac{R}{V}\int\frac{\partial X}{R},
+\]
+且
+\[
+y=X+CR-R\int\frac{\partial X}{R},
+\]
+这个方程表出 $x$ 与 $y$ 之间的关系。
+
+第四，如果方程 $(P-p)\partial x+Q\partial p=0$
+是齐次的，它就容许求解。
+既然项 $p\partial x$ 包含两维，
+这就发生在其他项中也有同样多维数时。
+由此显然，$P$ 与 $Q$ 应当是 $x$ 与 $p$
+的一维齐次函数。
+因此，如果 $y$ 通过 $x$ 与 $p$ 如此定义，
+使 $y$ 等于 $x$ 与 $p$ 的一个二维齐次函数，
+求解就成功。
+因为如果 $\partial y=P\partial x+Q\partial p$，
+包含解法的方程
+$(P-p)\partial x+Q\partial p=0$
+将是齐次的，
+并且如果除以 $(P-p)x+Qp$，
+它本身就成为可积的。
+
+\section*{推论 1}
+\textbf{696.} 对于第四种情形，
+如果置 $y=zz$，
+所提出的方程应当是三个变量 $x$、$z$ 与 $p$
+之间的齐次方程。
+由此，如果提出 $x$、$z$ 与 $p$ 之间的
+任意一个齐次方程，
+其中这三个字母 $x$、$z$ 与 $p$
+处处凑满相同的维数个数，
+问题总是容许求解。
+
+\section*{推论 2}
+\textbf{697.} 以类似的方式，
+互换变量，
+如果置 $x=vv$ 且 $\dfrac{\partial x}{\partial y}=q$，
+使 $p=\dfrac{1}{q}$；
+并且提出 $y$、$v$ 与 $q$ 之间的
+任意一个齐次方程，
+问题同样可以求解。
+
+\section*{附注}
+\textbf{698.} 对于第四种情形，
+为了使方程 $(P-p)\partial x+Q\partial p=0$
+成为齐次的，
+条件可以更放宽。
+因为置 $x=v^\mu$ 且 $p=q^\nu$，
+设代入后这个方程
+\[
+\mu(P-q^\nu)v^{\mu-1}\partial v
++\nu Qq^{\nu-1}\partial q=0
+\]
+是 $v$ 与 $q$ 之间的齐次方程，
+便有 $P$ 是 $\nu$ 维的齐次函数，
+$Q$ 是 $\mu$ 维的齐次函数。
+既然现在
+\[
+\partial y=P\partial x+Q\partial p
+=\mu Pv^{\mu-1}\partial v+\nu Qq^{\nu-1}\partial q,
+\]
+$y$ 便将是 $\mu+\nu$ 维的齐次函数。
+因此，置 $y=z^{\mu+\nu}$ 后，
+如果在 $x$、$y$ 与 $p$ 之间提出这样一种关系，
+使置 $y=z^{\mu+\nu}$、$x=v^\mu$ 且 $p=q^\nu$ 后，
+得到三个量 $z$、$v$ 与 $q$ 之间的齐次方程，
+使由它们构成的维数个数处处相同，
+问题就容许求解。
+而如果提出 $z$、$v$ 与 $q$ 之间的
+这样一个齐次方程，
+问题的解法将如此完成。
+既然 $\partial y=p\partial x$，便有
+\[
+(\mu+\nu)z^{\mu+\nu-1}\partial z
+=\mu v^{\mu-1}q^\nu\partial v;
+\]
+现在置 $z=rq$ 且 $v=sq$，
+所提出的方程将只包含两个字母 $r$ 与 $s$，
+由此可以把一个通过另一个定出，
+而通过这些代入将得出这个方程
+\[
+(\mu+\nu)r^{\mu+\nu-1}q^{\mu+\nu-1}
+(r\partial q+q\partial r)
+=\mu s^{\mu-1}q^{\mu+\nu-1}(s\partial q+q\partial s),
+\]
+由此产生
+\[
+\frac{\partial q}{q}
+=\frac{\mu s^{\mu-1}\partial s
+-(\mu+\nu)r^{\mu+\nu-1}\partial r}
+{(\mu+\nu)r^{\mu+\nu}-\mu s^\mu},
+\]
+这是已分离的微分方程，
+因为 $s$ 通过 $r$ 给出。
+甚至上面提出的两种情形
+也明显包含在式子
+$y=z^{\mu+\nu}$、$x=v^\mu$ 且 $p=q^\nu$ 中；
+即前者如果 $\mu=1$ 且 $\nu=1$，
+后者如果 $\mu=2$ 且 $\nu=-1$。
+因此，应当用例子来阐明这些情形，
+如同前面的情形一样，
+其中第一种情形尤其值得注意，
+因为通过微分所提出的方程 $y=px+\Pi$，
+它立刻给出所求的积分方程，
+而根本不需要积分，
+只要我们排除由 $\partial p=0$ 产生的另一个解。
+
+\section*{例 1}
+\textbf{699.} \emph{提出微分方程}
+\[
+y\partial x-x\partial y
+=a\sqrt{(\partial x^2+\partial y^2)},
+\]
+\emph{试求它的积分。}
+
+置 $\dfrac{\partial y}{\partial x}=p$，
+得 $y-px=a\sqrt{(1+pp)}$，
+这个方程微分后，
+因 $\partial y=p\partial x$，
+给出 $-x\partial p=\dfrac{ap\partial p}{\sqrt{(1+pp)}}$，
+它既然可被 $\partial p$ 除，
+首先给出 $p=\alpha$，
+由此 $y=\alpha x+a\sqrt{(1+\alpha\alpha)}$。
+而另一个因子给出
+$x=\dfrac{-ap}{\sqrt{(1+pp)}}$，
+由此
+\[
+y=\frac{-app}{\sqrt{(1+pp)}}+a\sqrt{(1+pp)}
+=\frac{a}{\sqrt{(1+pp)}},
+\]
+由此得 $xx+yy=aa$，
+这也是积分方程，
+但因为它不牵连新的常数，
+不能被看作完全积分。
+而完全积分包含两个方程。
+即
+\[
+y=\alpha x+a\sqrt{(1+\alpha\alpha)}
+\qquad\text{且}\qquad xx+yy=aa,
+\]
+它们可以包含在这一个方程中：
+\[
+[(y-\alpha x)^2-aa(1+\alpha\alpha)]
+(xx+yy-aa)=0.
+\]
+
+\section*{附注}
+\textbf{700.} 如果不以这种方式进行运算，
+这个问题的解法就相当困难。
+因为如果我们把微分方程
+$y\partial x-x\partial y
+=a\sqrt{(\partial x^2+\partial y^2)}$
+平方以摆脱无理式，
+并由此通过开方定出比值 $\dfrac{\partial y}{\partial x}$，
+便得
+\[
+(xx-aa)\partial y-xy\partial x
+=\pm a\partial x\sqrt{(xx+yy-aa)},
+\]
+这个方程用已知的方法很难处理。
+固然可以求得一个乘子，
+使两边各自成为可积的；
+因为前一边 $(xx-aa)\partial y-xy\partial x$
+除以 $y(xx-aa)$ 后成为可积的，
+其积分是 $l\dfrac{y}{\sqrt{(xx-aa)}}$：
+由此，一般地，使它可积的乘子是
+\[
+\frac{1}{y(xx-aa)}\,
+\Phi:\frac{y}{\sqrt{(xx-aa)}},
+\]
+这个函数应当如此确定，
+使以同一个乘子，
+另一边 $a\partial x\sqrt{(xx+yy-aa)}$
+也成为可积的。
+而这样的乘子是
+\[
+\frac{1}{y(xx-aa)}\cdot
+\frac{y}{\sqrt{(xx+yy-aa)}}
+=\frac{1}{(xx-aa)\sqrt{(xx+yy-aa)}},
+\]
+由此得
+\[
+\frac{(xx-aa)\partial y-xy\partial x}
+{(xx-aa)\sqrt{(xx+yy-aa)}}
+=\frac{\pm a\partial x}{xx-aa}.
+\]
+现在，为了求前一边的积分，
+把 $x$ 看作常数，
+积分便将是
+\[
+=l\bigl[y+\sqrt{(xx+yy-aa)}\bigr]+X,
+\]
+其中 $X$ 表示 $x$ 的某个函数，
+它如此构成，
+使现在把 $y$ 取作常数时，
+有
+\[
+\frac{x\partial x}
+{[y+\sqrt{(xx+yy-aa)}]\sqrt{(xx+yy-aa)}}
++\partial X
+=\frac{-xy\partial x}
+{(xx-aa)\sqrt{(xx+yy-aa)}},
+\]
+即
+\[
+\frac{-x\partial x\,[y-\sqrt{(xx+yy-aa)}]}
+{(xx-aa)\sqrt{(xx+yy-aa)}}+\partial X
+=\frac{-xy\partial x}
+{(xx-aa)\sqrt{(xx+yy-aa)}},
+\]
+由此得
+\[
+\partial X=\frac{-x\partial x}{xx-aa},
+\qquad\text{且}\qquad
+X=l\frac{C}{\sqrt{(xx-aa)}}.
+\]
+因此所求的积分是
+\[
+l\bigl[y+\sqrt{(xx+yy-aa)}\bigr]
++l\frac{C}{\sqrt{(xx-aa)}}
+=\pm\tfrac12 l\frac{a+x}{a-x},
+\]
+由此得
+\[
+y+\sqrt{(xx+yy-aa)}=\alpha(x\pm a),
+\]
+由此
+\[
+xx-aa=\alpha\alpha(x\pm a)^2-2\alpha(x\pm a)y,
+\qquad\text{或}\qquad
+x\mp a=\alpha\alpha(x\pm a)-2\alpha y,
+\]
+而这只是两个积分方程中的另一个，
+而另一个积分方程 $xx+yy=aa$
+应当被看作已经仿佛通过除法
+从计算中被除去了。
+此外，方程
+\[
+(aa-xx)\partial y+xy\partial x
+=\pm a\partial x\sqrt{(xx+yy-aa)}
+\]
+的同一个解法，
+置 $y=u\sqrt{(aa-xx)}$ 后更容易完成，
+由此得
+\[
+(aa-xx)^{3/2}\partial u
+=\pm a\partial x\sqrt{(aa-xx)}(uu-1),
+\qquad\text{即}\qquad
+\frac{\partial u}{\sqrt{(uu-1)}}
+=\frac{\pm a\partial x}{aa-xx},
+\]
+取 $u=1$ 固然满足它，
+然而这个情形并不包含在积分方程中，
+正如我们上面已经表明的那样。
+由此人们可能猜想，
+另一个解 $xx+yy=aa$ 甚至应当被排除，
+然而考察原方程
+$\dfrac{y\partial x-x\partial y}
+{\sqrt{(\partial x^2+\partial y^2)}}=a$ 本身，
+就发现事实并非如此。
+因为如果 $x$ 与 $y$ 是曲线的直角坐标，
+式子 $\dfrac{y\partial x-x\partial y}
+{\sqrt{(\partial x^2+\partial y^2)}}$
+表示从坐标原点向切线所作的垂线，
+因此它应当是常数。
+而这发生在圆上，
+原点置于圆心，
+这时方程是 $xx+yy=aa$，
+这是不言而喻的。
+而由此，这些解的实在性得到确认，
+它们可能显得不那么相合，
+尽管它们的原因还看得不很清楚。
+
+\section*{例 2}
+\textbf{701.} \emph{提出微分方程}
+\[
+y\partial x-x\partial y
+=\frac{a(\partial x^2+\partial y^2)}{\partial x},
+\]
+\emph{试求它的积分。}
+
+置 $\partial y=p\partial x$，
+得 $y-px=a(1+pp)$，
+微分得 $-x\partial p=2ap\partial p$；
+由此断定，或者 $\partial p=0$，且 $p=\alpha$，
+由此 $y=\alpha x+a(1+\alpha\alpha)$，
+或者 $x=-2ap$ 且 $y=a(1-pp)$，
+这样，因 $p=\dfrac{-x}{2a}$，
+将有 $4ay=4aa-xx$，
+这个方程转到几何上，
+完全满足那个条件。
+
+而从所提出的方程开方，
+求得
+\[
+2a\partial y+x\partial x
+=\partial x\sqrt{(xx+4ay-4aa)},
+\]
+它置 $y=u(4aa-xx)$ 后，变为
+\[
+2a\partial u(4aa-xx)-x\partial x(4au-1)
+=\partial x\sqrt{(4aa-xx)(4au-1)},
+\]
+而这个方程置 $4au-1=tt$ 后，变为
+\[
+t\partial t(4aa-xx)-ttx\partial x
+=t\partial x\sqrt{(4aa-xx)},
+\]
+它既然可被 $t$ 除，
+就可以断定 $t=0$，
+因此 $u=\dfrac{1}{4a}$，
+而由此 $4ay=4aa-xx$。
+
+\section*{例 3}
+\textbf{702.} \emph{提出微分方程}
+\[
+y\partial x-x\partial y
+=a\sqrt[3]{(\partial x^3+\partial y^3)},
+\]
+\emph{试给出它的积分。}
+
+这个方程如果我们想按通常的方式
+从中求出比值 $\dfrac{\partial y}{\partial x}$，
+几乎无法处理。
+而置 $\partial y=p\partial x$，
+得 $y-px=a\sqrt[3]{(1+p^3)}$，
+微分得
+$x\partial p=\dfrac{-app\partial p}
+{\sqrt[3]{(1+p^3)^2}}$，
+由此得出双重结论，
+或者 $\partial p=0$ 且 $p=\alpha$，
+这样 $y=\alpha x+a\sqrt[3]{(1+\alpha^3)}$，
+或者
+\[
+x=\frac{-app}{\sqrt[3]{(1+p^3)^2}}
+\qquad\text{且}\qquad
+y=\frac{a}{\sqrt[3]{(1+p^3)^2}},
+\]
+由此得 $pp=-\dfrac{x}{y}$，
+且因 $y^3(1+p^3)^2=a^3$，
+便有 $p^3=\dfrac{a\sqrt{a}}{y\sqrt{y}}-1$，
+由此
+$\dfrac{(a\sqrt{a}-y\sqrt{y})^2}{y^3}
+=-\dfrac{x^3}{y^3}$，
+即 $x^3+(a\sqrt{a}-y\sqrt{y})^2=0$。
+
+\section*{例 4}
+\textbf{703.} \emph{提出微分方程}
+\[
+y\partial x-nx\partial y
+=a\sqrt{(\partial x^2+\partial y^2)},
+\]
+\emph{试求它的积分。}
+
+置 $\partial y=p\partial x$，
+有 $y-npx=a\sqrt{(1+pp)}$，
+由此微分求出
+\[
+(1-n)p\partial x-nx\partial p
+=\frac{ap\partial p}{\sqrt{(1+pp)}},
+\qquad\text{即}\qquad
+\partial x-\frac{nx\partial p}{(1-n)p}
+=\frac{a\partial p}{(1-n)\sqrt{(1+pp)}},
+\]
+它乘以 $p^{n/(n-1)}$ 并积分后给出
+\[
+p^{n/(n-1)}x
+=\frac{a}{1-n}\int
+\frac{p^{n/(n-1)}\partial p}{\sqrt{(1+pp)}}.
+\]
+由此我们汇集得以下容许积分的情形：
+\begin{align*}
+\text{如果 }n=\tfrac32\text{，}\quad
+p^3x&=C-\tfrac23a(pp-2)\sqrt{(1+pp)},\\
+\text{如果 }n=\tfrac54\text{，}\quad
+p^5x&=C-\tfrac45a\left(p^4-\tfrac43p^2
++\frac{4\cdot2}{3\cdot1}\right)\sqrt{(1+pp)},\\
+\text{如果 }n=\tfrac76\text{，}\quad
+p^7x&=C-\tfrac67a\left(p^6-\tfrac65p^4
++\frac{6\cdot4}{5\cdot3}p^2
+-\frac{6\cdot4\cdot2}{5\cdot3\cdot1}\right)
+\sqrt{(1+pp)},
+\end{align*}
+而如果 $n=\dfrac{2\lambda+1}{2\lambda}$，
+便有 $y=px+a\sqrt{(1+pp)}+\dfrac{px}{2\lambda}$，且
+\begin{align*}
+x=\frac{C}{p^{2\lambda+1}}
+-\frac{2\lambda a}{(2\lambda+1)p}
+\Biggl(1&-\frac{2\lambda}{(2\lambda-1)pp}\\
+&+\frac{2\lambda(2\lambda-2)}
+{(2\lambda-1)(2\lambda-3)p^4}
+-\text{等等}\Biggr)\sqrt{(1+pp)}.
+\end{align*}
+因此，如果取 $\lambda=\infty$，
+使 $n=1$，便有
+\[
+y=px+a\sqrt{(1+pp)},\qquad\text{且}\qquad
+x=\frac{C}{p^{2\lambda+1}}
+-\frac{ap}{\sqrt{(1+pp)}},
+\]
+由此，如果常数 $C$ 是 $0$，
+立刻得出上面的解 $xx+yy=aa$。
+而如果常数 $C$ 不消逝，
+量 $p$ 中极小的差别
+就会给 $x$ 本身带来无穷的变化。
+因此，无论 $x$ 怎样变化，
+量 $p$ 都可以看作常数，
+由此置 $p=\alpha$，
+就得到另一个解
+$y=\alpha x+a\sqrt{(1+\alpha\alpha)}$。
+因此由此，
+上面关于例 1 产生的疑问
+得到了不小的阐明。
+
+\section*{例 5}
+\textbf{704.} \emph{提出微分方程}
+\[
+A\partial y^n=(Bx^\alpha+Cy^\beta)\partial x^n,
+\]
+\emph{其中 $n=\dfrac{\alpha\beta}{\alpha-\beta}$，
+试求它的积分。}
+
+置 $\dfrac{\partial y}{\partial x}=p$，
+得 $Ap^n=Bx^\alpha+Cy^\beta$。
+现在设 $p=q^{\alpha\beta}$、
+$x=v^{\beta n}$ 且 $y=z^{\alpha n}$，
+使我们有这个齐次方程
+$Aq^{\alpha\beta n}=Bv^{\alpha\beta n}
++Cz^{\alpha\beta n}$，
+它置 $z=rq$ 且 $v=sq$ 后，
+变为 $A=Bs^{\alpha\beta n}+Cr^{\alpha\beta n}$。
+而既然
+\begin{align*}
+\partial y&=\alpha nz^{\alpha n-1}\partial z
+=\alpha nr^{\alpha n-1}q^{\alpha n-1}
+(r\partial q+q\partial r)\quad\text{且}\\
+p\partial x&=\beta nv^{\beta n-1}q^{\alpha\beta}\partial v
+=\beta ns^{\beta n-1}q^{\alpha\beta+\beta n-1}
+(s\partial q+q\partial s),
+\end{align*}
+便有
+\[
+\alpha r^{\alpha n-1}(r\partial q+q\partial r)
+=\beta s^{\beta n-1}q^{\alpha\beta+\beta n-\alpha n}
+(s\partial q+q\partial s).
+\]
+而由假设 $\alpha\beta+\beta n-\alpha n=0$，
+由此产生
+\[
+\alpha r^{\alpha n}\partial q
++\alpha r^{\alpha n-1}q\partial r
+=\beta s^{\beta n}\partial q
++\beta s^{\beta n-1}q\partial s,
+\]
+由此
+\[
+\frac{\partial q}{q}
+=\frac{\alpha r^{\alpha n-1}\partial r
+-\beta s^{\beta n-1}\partial s}
+{\beta s^{\beta n}-\alpha r^{\alpha n}}.
+\]
+而有
+\[
+s^{\beta n}=\left(\frac{A-Cr^{\alpha\beta n}}{B}
+\right)^{1/\alpha},
+\]
+由此
+\[
+\beta s^{\beta n-1}\partial s
+=-\frac{\beta C}{B}r^{\alpha\beta n-1}\partial r
+\left(\frac{A-Cr^{\alpha\beta n}}{B}
+\right)^{(1-\alpha)/\alpha},
+\]
+由此得
+\[
+\frac{\partial q}{q}
+=\frac{\alpha r^{\alpha n-1}\partial r
++\dfrac{\beta C}{B}r^{\alpha\beta n-1}\partial r
+\left(\dfrac{A-Cr^{\alpha\beta n}}{B}
+\right)^{(1-\alpha)/\alpha}}
+{\beta\left(\dfrac{A-Cr^{\alpha\beta n}}{B}
+\right)^{1/\alpha}-\alpha r^{\alpha n}}.
+\]
+而计算以这种方式进行更容易；
+取 $A=1$，便有
+\[
+p=\frac{\partial y}{\partial x}
+=(Bx^\alpha+Cy^\beta)^{1/n},
+\]
+设 $y=x^{\alpha/\beta}u$，便有
+\[
+x^{\alpha/\beta}\partial u
++\frac{\alpha}{\beta}x^{\alpha/\beta-1}u\partial x
+=x^{\alpha/n}\partial x\,(B+Cu^\beta)^{1/n},
+\]
+这个方程，既然 $\dfrac{\alpha}{n}
+=\dfrac{\alpha-\beta}{\beta}$，
+变为这个方程
+\[
+\beta x\partial u+\alpha u\partial x
+=\beta\partial x\,(B+Cu^\beta)^{1/n},
+\]
+由此得
+\[
+\frac{\partial x}{x}
+=\frac{\beta\partial u}
+{\beta(B+Cu^\beta)^{1/n}-\alpha u},
+\]
+这样 $x$ 就通过 $u$ 定出，
+而既然 $u=x^{-\alpha/\beta}y$，
+就将得到 $x$ 与 $y$ 之间的方程。
+
+\section*{附注}
+\textbf{705.} 因此，应当以这种方式进行运算，
+当在两个变量 $x$ 与 $y$ 之间，
+连同微分之比 $\dfrac{\partial y}{\partial x}=p$，
+提出这样一种关系时，
+由此 $p$ 的值不能方便地求出。
+而这时应当如此处理计算，
+使通过微分，
+置 $\partial y=p\partial x$ 或
+$\partial x=\dfrac{\partial y}{p}$，
+最终到达只在两个变量之间的
+简单微分方程，
+为此也常常必须使用合适的代入。
+而到目前为止，
+几何学家在求解一阶微分方程方面
+几乎只能到达这里，
+因为几乎没有任何求积分的方法
+至今已被使用而在这里被遗漏。
+而是否可以指望积分学有大得多的推进？
+我确实不敢断言，
+因为有许多发现存在，
+它们此前似乎超出了人类智慧的力量。
+
+因此，既然我把积分学分成了两卷，
+其中前一卷涉及只有两个变量的关系，
+后一卷则涉及三个或更多变量的关系，
+并且现在已经尽力阐明了第一卷的前一部分，
+它由一阶微分构成，
+我就进到它的另一部分，
+在那里，
+两个变量的关系
+要从给定的二阶或更高阶微分的条件中求取。
+
+% —— 第三部分 §668--§705 译毕（原书 p.435--463），卷一正文终。
+% 以下为卷末 Corrigenda（勘误表，无页码）全表照译：
+% pag.（页）、lin.（行；asc. 为自下而上数，ultima 为末行）、
+% loco（原作）、lege（应读作）。原表行序与记号照录。
+
+\section*{勘误表}
+\noindent\textit{Corrigenda}（卷末勘误表，无页码；
+「行」栏中 asc.\ 为自下而上数，ultima 为末行；
+「原作」即原表 \textit{loco}，「应读作」即 \textit{lege}）
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llcc@{}}
+页 & 行 & 原作 & 应读作\\
+\hline
+48 & 7 asc. &
+$\sqrt{\dfrac{f+gx}{a-bx}}$ &
+$\sqrt{\dfrac{f+gx}{a+bx}}$\\
+81 & 9 & $3-4xx+x^4$ & $1-4xx+x^4$\\
+104 & 3 asc. & $\mathrm{E}=$ & $\mathrm{F}=$\\
+119 & ultima & (§.~227) & (§.~228)\\
+179 & ultima & $\mathrm{A}',\mathrm{A}'$ &
+$\mathrm{A}',\mathrm{A}''$\\
+180 & 8 asc. & $a,a$ & $a,a'$\\
+182 & 13 & $\mathrm{A}',\mathrm{A}'$ &
+$\mathrm{A}',\mathrm{A}''$\\
+-- & 15 & $a'-a'$ & $a''-a'$\\
+201 & 18 & 分子中 $\alpha-\omega$ & $a-\omega$\\
+205 & 9 & 分子中 $z^{m+\nu}$ & $z^{\mu+\nu}$\\
+208 & 10 & $=$ & $=-$\\
+208 & ultima &
+$\dfrac{1\cdot3\cdot5}{(m+1)(m+3)(m+5)};$ &
+$\dfrac{1\cdot3\cdot5}{(m+1)(m+3)(m+5)}\mathrm{M};$\\
+209 & 4 asc. & 指数中 $\frac32$ & $\frac52$\\
+210 & 7 &
+$\displaystyle\int\frac{\partial x}
+{\sqrt[3]{(1-x^3)^2}}=\mathrm{B}'$ &
+$\displaystyle\int\frac{\partial x}
+{\sqrt[3]{(1-x^3)^2}}=\mathrm{A}'$\\
+221 & 2 asc. & 252. & 352.\\
+222 & 7 &
+$\displaystyle\int\frac{x\partial x}
+{\sqrt[3]{(1+x^3)^2}}$ &
+$\displaystyle\int\frac{x\partial x}
+{\sqrt[3]{(1-x^3)^2}}$\\
+231 & 11 & $\int=$ & $=\int$\\
+261 & 6 & ratio $\dfrac{\partial y}{\partial x},$ &
+ratio $\dfrac{\partial y}{\partial x}$\\
+272 & 8 & concludimis & concludimus\\
+-- & 9 & admissuiram & admissuram\\
+-- & 10 & repertur & reperitur\\
+304 & 11 & 分母中 $1-zy$ & $1-xy$\\
+\end{tabular}
+\end{center}
+
+% —— 卷一全卷译毕：第三部分 §668--§705 及卷末 Corrigenda。

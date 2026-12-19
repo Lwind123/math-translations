@@ -1,0 +1,1138 @@
+% 欧拉《积分学原理》卷一 第一部分 第四章
+% 底本：1824 年第三版（圣彼得堡）拉丁原文，正文 p.108--129；
+% 本文件译 §189--§233（p.108--129），即全章（问题 18--22）；
+% 其中 §215--§233（问题 20--22，p.117--129）为续译部分。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx，l 为双曲对数
+% （即今自然对数），\partial P 表示量 P 的微分。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{对数与指数微分式的积分}
+% De integratione formularum logarithmicarum et exponentialium
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=0.75cm,
+  box/.style={draw,rounded corners,align=center,font=\small,
+    minimum width=3.4cm,minimum height=0.85cm,inner sep=4pt}]
+\node[box,fill=lightblue,draw=deepblue] (a)
+  {对数微分式\\$\int X\partial x\,lx$（$X$ 为代数函数）};
+\node[box,fill=lightorange,draw=softorange,below=of a] (b)
+  {先求代数积分 $Z=\int X\partial x$\\再用归约（reductio）};
+\node[box,fill=lightgreen,draw=softgreen,below=of b] (c)
+  {$\int X\partial x\,lx=Zlx-\int\dfrac{Z\partial x}{x}$\\化为不含对数的代数式};
+\node[box,fill=lightpurple,draw=softpurple,below left=0.75cm and -0.4cm of c] (d)
+  {可绝对积分\\如 $\int x^n\partial x\,lx$};
+\node[box,fill=lightpurple,draw=softpurple,below right=0.75cm and -0.4cm of c] (e)
+  {不能时用级数\\如 $\int\dfrac{\partial x}{1-x}lx$};
+\draw[->,deepblue,thick] (a)--(b);
+\draw[->,softorange,thick] (b)--(c);
+\draw[->,softpurple,thick] (c)--(d);
+\draw[->,softpurple,thick] (c)--(e);
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 18}
+\textbf{189.} 若 $X$ 表示 $x$ 的代数函数（functio algebraica），
+求微分式 $X\partial x\,lx$ 的积分。
+
+\emph{解。} 设所求积分 $\int X\partial x$ 为 $Z$，
+而量 $Zlx$ 的微分是 $\partial Z\,lx+\dfrac{Z\partial x}{x}$，
+故 $Zlx=\int\partial Z\,lx+\int\dfrac{Z\partial x}{x}$，
+从而
+\[
+\int\partial Z\,lx=\int X\partial x\,lx=Zlx-\int\frac{Z\partial x}{x}.
+\]
+这样，所给式子的积分便归约（reductio）为
+$\dfrac{Z\partial x}{x}$ 的积分；若 $Z$ 是 $x$ 的代数函数，
+后者便不再含有对数，因而可用前面的法则处理。
+但若 $\int X\partial x$ 不能用代数方式表示，
+则由此得不到任何帮助，只好满足于用积分号
+$\int X\partial x\,lx$ 来指示它，并用逼近法（per approximationem）
+探究它的值。
+
+除非恰好 $X=\dfrac1x$，此情形显然给出
+$\int\dfrac{\partial x}{x}lx=\dfrac12(lx)^2+C$。
+
+\section*{推论 1}
+\textbf{190.} 同样，若以 $V$ 表示 $x$ 的任意函数，
+所给式子为 $X\partial x\,lV$，则当 $\int X\partial x=Z$ 时，
+它的积分 $=ZlV-\int\dfrac{Z\partial V}{V}$，
+这样便归约为代数式子，只要 $Z$ 能用代数方式给出。
+
+\section*{推论 2}
+\textbf{191.} 对于 $\dfrac{\partial x}{x}lx$ 这一特殊情形，
+可以注意：若置 $lx=u$，而 $U$ 是 $u$ 的任意代数函数，
+则式子 $\dfrac{U\partial x}{x}$ 的积分不会困难，
+因为由 $\dfrac{\partial x}{x}=\partial u$，
+它化为 $U\partial u$，其积分归于前面的各章。
+
+\section*{注释}
+\textbf{192.} 这一归约以下述根据为基础：
+既然 $\partial.xy=y\partial x+x\partial y$，
+由此反过来有 $xy=\int y\partial x+\int x\partial y$，
+因而 $\int y\partial x=xy-\int x\partial y$，
+这样，一般说来，式子 $y\partial x$ 的积分便归约为
+式子 $x\partial y$ 的积分〔译注：即今之分部积分〕。
+因此，若所给的任意式子 $V\partial x$ 能分解为两个因子，
+设 $V=PQ$，且积分 $\int P\partial x=S$ 能给出，
+则由 $P\partial x=\partial S$，有 $V\partial x=PQ\partial x=Q\partial S$，
+由此 $\int V\partial x=QS-\int S\partial Q$。
+这种归约带来显著的用处，当式子 $\int S\partial Q$
+比所给的式子更简单、并能以同样方式归约为更简单的式子时。
+有时还会方便地发生：用这一方法最终到达一个与所给式子
+相似的式子，此情形积分同样可以求得。
+例如，若在进一步归约中我们求得
+$\int S\partial Q=T+n\int V\partial x$，
+则因处处有 $\int V\partial x=QS-\int S\partial Q$，
+便有 $\int V\partial x=QS-T-n\int V\partial x$，
+由此 $\int V\partial x=\dfrac{QS-T}{n+1}$。
+因此，这种归约带来显著的用处，
+无论它是导向更简单的式子，还是导向同一个式子。
+而依据这一原理，让我们展开式子 $X\partial x\,lx$
+的主要情形——在这些情形中它容许积分，
+或能方便地用级数表示。
+
+\section*{例题 1}
+\textbf{193.} 求微分式 $x^n\partial x\,lx$ 的积分，
+其中 $n$ 表示任意数。
+
+因 $\int x^n\partial x=\dfrac1{n+1}x^{n+1}$，故
+\[
+\int x^n\partial x\,lx
+=\frac1{n+1}x^{n+1}lx-\int\frac1{n+1}x^{n+1}\partial.lx
+=\frac1{n+1}x^{n+1}lx-\frac1{n+1}\int x^n\partial x
+=\frac1{n+1}x^{n+1}lx-\frac1{(n+1)^2}x^{n+1};
+\]
+因而
+\[
+\int x^n\partial x\,lx=\frac1{n+1}x^{n+1}\left(lx-\frac1{n+1}\right).
+\]
+这样，这一式子便可绝对积分（absolute integrabilis）。
+
+\section*{推论 1}
+\textbf{194.} 备有 $n$ 为整数——无论正的还是负的——
+这些较简单的情形，将是有益的：
+\[
+\begin{aligned}
+\int\partial x\,lx&=xlx-x;
+&\int\frac{\partial x}{xx}lx&=-\frac1x lx-\frac1x;\\
+\int x\partial x\,lx&=\tfrac12 xx\,lx-\tfrac14 xx;
+&\int\frac{\partial x}{x^3}lx&=-\frac1{2xx}lx-\frac1{4xx};\\
+\int x^2\partial x\,lx&=\tfrac13 x^3lx-\tfrac19 x^3;
+&\int\frac{\partial x}{x^4}lx&=-\frac1{3x^3}lx-\frac1{9x^3};\\
+\int x^3\partial x\,lx&=\tfrac14 x^4lx-\tfrac1{16}x^4;
+&\int\frac{\partial x}{x^5}lx&=-\frac1{4x^4}lx-\frac1{16x^4}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{195.} 情形 $\int\dfrac{\partial x}{x}lx=\dfrac12(lx)^2$
+是全然特殊的，我们上面已经注明；
+不过它也由归约到同一式子而得出。
+因为按上面的归约，我们有
+\[
+\int\frac{\partial x}{x}lx=lx.lx-\int lx.\partial lx
+=(lx)^2-\int\frac{\partial x}{x}lx;
+\]
+由此
+\[
+2\int\frac{\partial x}{x}lx=(lx)^2,\qquad
+\text{因而}\qquad \int\frac{\partial x}{x}lx=\tfrac12(lx)^2.
+\]
+
+\section*{例题 2}
+\textbf{196.} 把式子 $\dfrac{\partial x}{1-x}lx$ 的积分用级数表示。
+
+用前面所用的归约，我们获益甚微，因为得出：
+\[
+\int\frac{\partial x}{1-x}lx
+=l\frac1{1-x}.lx-\int\frac{\partial x}{x}l\frac1{1-x}.
+\]
+而因
+\[
+l\frac1{1-x}=x+\tfrac12x^2+\tfrac13x^3+\tfrac14x^4+\text{等等},
+\]
+故
+\[
+\int\frac{\partial x}{x}l\frac1{1-x}
+=x+\tfrac14x^2+\tfrac19x^3+\tfrac1{16}x^4+\tfrac1{25}x^5+\text{等等},
+\]
+因而
+\[
+\int\frac{\partial x}{1-x}lx
+=l\frac1{1-x}.lx-x-\tfrac14x^2-\tfrac19x^3
+-\tfrac1{16}x^4-\tfrac1{25}x^5-\text{等等},
+\]
+这一积分在 $x=0$ 的情形消失：
+因为虽然此时 $lx$ 趋于无穷，
+但 $l\dfrac1{1-x}=x+\dfrac12x^2+\dfrac13x^3+\text{等等}$
+消失得如此之甚，以致即使乘以 $lx$ 也归于零；
+因为一般说来，置 $x=0$ 时 $x^nlx=0$，
+只要 $n$ 是正数。
+
+\section*{推论 1}
+\textbf{197.} 若置 $1-x=u$，则
+\[
+\frac{\partial x}{1-x}lx
+=-\frac{\partial u}{u}l(1-u)
+=\frac{\partial u}{u}l\frac1{1-u},
+\]
+因而
+\[
+\int\frac{\partial x}{1-x}lx
+=C+u+\tfrac14u^2+\tfrac19u^3+\tfrac1{16}u^4
++\tfrac1{25}u^5+\text{等等},
+\]
+它要使在 $x=0$ 即 $u=1$ 的情形也消失，
+须取
+\[
+C=-1-\tfrac14-\tfrac19-\tfrac1{16}-\tfrac1{25}
+-\text{等等}=-\tfrac16\pi\pi.
+\]
+
+\section*{推论 2}
+\textbf{198.} 因此，取 $1-x=u$ 即 $x+u=1$，
+下列两个表达式彼此相等：
+\[
+\begin{aligned}
+&-lx.lu-x-\tfrac14x^2-\tfrac19x^3-\tfrac1{16}x^4-\text{等等}\\
+&\qquad=-\tfrac16\pi^2+u+\tfrac14u^2+\tfrac19u^3+\text{等等},
+\end{aligned}
+\]
+即
+\[
+\tfrac16\pi^2-lx.lu
+=x+u+\tfrac14(x^2+u^2)+\tfrac19(x^3+u^3)
++\tfrac1{16}(x^4+u^4)+\text{等等}.
+\]
+
+\section*{推论 3}
+\textbf{199.} 这一级数在置 $x=u=\dfrac12$ 时收敛得最快；
+因此在此情形我们将有
+\[
+\tfrac16\pi\pi-(l2)^2
+=1+\frac1{2.4}+\frac1{4.9}+\frac1{8.16}
++\frac1{16.25}+\frac1{32.36}+\text{等等}.
+\]
+因此，这一级数
+\[
+x+\tfrac14x^2+\tfrac19x^3+\tfrac1{16}x^4+\tfrac1{25}x^5+\text{等等}
+\]
+的和不仅在 $x=1$ 的情形求得——此时它 $=\dfrac{\pi\pi}6$——
+而且在 $x=\dfrac12$ 的情形也求得——
+此时它 $=\dfrac1{12}\pi^2-\dfrac12(l2)^2$。
+
+\section*{推论 4}
+\textbf{200.} 若置 $x=\dfrac13$、$u=\dfrac23$，
+则这一级数
+\[
+1+\frac5{3^2.4}+\frac9{3^3.9}+\frac{17}{3^4.16}
++\frac{33}{3^5.25}+\frac{65}{3^6.36}+\text{等等},
+\]
+其通项（terminus generalis）$=\dfrac{1+2^n}{3^n nn}$，
+和 $=\dfrac16\pi^2-l3.l\dfrac32$；
+不过由此并不能把级数
+$x+\dfrac14x^2+\dfrac19x^3+\dfrac1{16}x^4+\text{等等}$
+在 $x=\dfrac13$ 与 $x=\dfrac23$ 两个情形分别求和。
+
+\section*{例题 3}
+\textbf{201.} 求式子 $\dfrac{\partial x}{(1-x)^2}lx$ 的积分，
+并把它化为级数。
+
+因 $\int\dfrac{\partial x}{(1-x)^2}=\dfrac1{1-x}$，故
+\[
+\int\frac{\partial x}{(1-x)^2}lx
+=\frac1{1-x}lx-\int\frac{\partial x}{x(1-x)};
+\]
+而由 $\dfrac1{x(1-x)}=\dfrac1x+\dfrac1{1-x}$，
+有 $\int\dfrac{\partial x}{x(1-x)}=lx+l\dfrac1{1-x}$，
+由此我们收集得积分
+\[
+\int\frac{\partial x}{(1-x)^2}lx
+=\frac{lx}{1-x}-lx-l\frac1{1-x}
+=\frac{xlx}{1-x}-l\frac1{1-x},
+\]
+如此取定，使它在置 $x=0$ 时消失。
+
+现在，为最方便地求得级数，设 $1-x=u$，
+则我们的式子成为
+\[
+=\frac{-\partial u}{uu}l(1-u)
+=\frac{\partial u}{uu}l\frac1{1-u}
+=\frac{\partial u}{uu}
+\left(u+\tfrac12uu+\tfrac13u^3+\tfrac14u^4+\tfrac15u^5+\text{等等}\right).
+\]
+因此，积分便得
+\[
+\int\frac{\partial x}{(1-x)^2}lx
+=C+lu+\frac{u}{1.2}+\frac{uu}{2.3}+\frac{u^3}{3.4}
++\frac{u^4}{4.5}+\text{等等};
+\]
+这一表达式要使在 $x=0$ 即 $u=1$ 时也消失，
+必须有
+\[
+C=-\frac1{1.2}-\frac1{2.3}-\frac1{3.4}-\frac1{4.5}
+-\text{等等}=-1.
+\]
+因此，由 $x=1-u$，我们将得
+\[
+\begin{aligned}
+\frac{u}{1.2}+\frac{u^2}{2.3}+\frac{u^3}{3.4}
++\frac{u^4}{4.5}+\text{等等}
+&=1-lu+\frac{(1-u)l(1-u)}u+lu\\
+&=1+\frac{(1-u)l(1-u)}u.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{202.} 同样，若 $\partial y=\dfrac{\partial u}{u\sqrt u}l\dfrac1{1-u}$，
+则
+\[
+y=-\frac2{\sqrt u}l\frac1{1-u}
++\int\frac{2\partial u}{(1-u)\sqrt u};
+\]
+而置 $u=xx$，有
+\[
+\int\frac{2\partial u}{(1-u)\sqrt u}
+=4\int\frac{\partial x}{1-xx}=2l\frac{1+x}{1-x}.
+\]
+故
+\[
+y=2l\frac{1+\sqrt u}{1-\sqrt u}-\frac2{\sqrt u}l\frac1{1-u}.
+\]
+而因用级数
+\[
+\partial y=\frac{\partial u}{u\sqrt u}
+\left(u+\tfrac12uu+\tfrac13u^3+\tfrac14u^4+\text{等等}\right),
+\]
+也将有
+\[
+y=+2\sqrt u+\frac2{2.3}u\sqrt u+\frac2{3.5}u^2\sqrt u
++\frac2{4.7}u^3\sqrt u+\text{等等}.
+\]
+
+\section*{推论 2}
+\textbf{203.} 因此，若乘以 $\dfrac{\sqrt u}2$，我们便得
+\[
+u+\frac{uu}{2.3}+\frac{u^3}{3.5}+\frac{u^4}{4.7}
++\frac{u^5}{5.9}+\text{等等}
+=\sqrt u.l\frac{1+\sqrt u}{1-\sqrt u}+l(1-u),
+\]
+这一和也是
+\[
+=(1+\sqrt u)l(1+\sqrt u)+(1-\sqrt u)l(1-\sqrt u).
+\]
+因此，取 $u=1$，由 $(1-\sqrt u)l(1-\sqrt u)=0$，将有
+\[
+1+\frac1{2.3}+\frac1{3.5}+\frac1{4.7}+\frac1{5.9}
++\frac1{6.11}+\text{等等}=2l2.
+\]
+
+\section*{问题 19}
+\textbf{204.} 若 $P$ 表示 $x$ 的函数，
+求式子 $\partial y=\partial P\,(lx)^n$ 的积分。
+
+\emph{解。} 按上面证明的归约，有
+\[
+y=P(lx)^n-\int P\partial.(lx)^n
+=P(lx)^n-n\int\frac{P\partial x}{x}(lx)^{n-1}.
+\]
+由此，若 $\int\dfrac{P\partial x}{x}=Q$，
+则以同样方式
+\[
+\int\frac{P\partial x}{x}(lx)^{n-1}
+=Q(lx)^{n-1}-(n-1)\int\frac{Q\partial x}{x}(lx)^{n-2}.
+\]
+以此方式若继续前进，并能取这些积分
+\[
+\int\frac{P\partial x}{x}=Q;\qquad
+\int\frac{Q\partial x}{x}=R;\qquad
+\int\frac{R\partial x}{x}=S;\qquad
+\int\frac{S\partial x}{x}=T;\qquad\text{等等},
+\]
+我们便得所求积分
+\[
+\begin{aligned}
+\int\partial P\,(lx)^n
+={}&P(lx)^n-nQ(lx)^{n-1}+n(n-1)R(lx)^{n-2}\\
+&-n(n-1)(n-2)S(lx)^{n-3}+\text{等等},
+\end{aligned}
+\]
+而若指数 $n$ 是正整数，积分便以有限的形式表示出来。
+
+\section*{例题 1}
+\textbf{205.} 给出式子 $x^m\partial x\,(lx)^2$ 的积分。
+
+此处 $n=2$，$P=\dfrac{x^{m+1}}{m+1}$；
+由此 $Q=\dfrac{x^{m+1}}{(m+1)^2}$，
+$R=\dfrac{x^{m+1}}{(m+1)^3}$；由此我们收集得
+\[
+\int x^m\partial x\,(lx)^2
+=x^{m+1}\left(\frac{(lx)^2}{m+1}
+-\frac{2lx}{(m+1)^2}+\frac{2.1}{(m+1)^3}\right),
+\]
+这一积分在置 $x=0$ 时消失，只要 $m+1>0$。
+
+\section*{推论 1}
+\textbf{206.} 由此，置 $x=1$，有
+$\int x^m\partial x\,(lx)^2=\dfrac{2.1}{(m+1)^3}$。
+而由前面的内容可知，
+若式子 $\int x^m\partial x\,lx$ 如此积分，
+使它在置 $x=0$ 时消失，
+则在取 $x=1$ 时，有
+$\int x^m\partial x\,lx=-\dfrac1{(m+1)^2}$。
+
+\section*{推论 2}
+\textbf{207.} 而若 $m=-1$，以致有
+$\dfrac{\partial x}{x}(lx)^2$，
+则它的积分 $\int\dfrac{\partial x}{x}(lx)^2=\dfrac13(lx)^3$，
+这是唯一须从一般式子中除外的情形。
+
+\section*{例题 2}
+\textbf{208.} 给出式子 $x^{m-1}\partial x\,(lx)^3$ 的积分。
+
+此处 $n=3$，$P=\dfrac{x^m}{m}$，
+由此 $Q=\dfrac{x^m}{m^2}$；$R=\dfrac{x^m}{m^3}$，
+$S=\dfrac{x^m}{m^4}$；由此所求积分成为
+\[
+\int x^{m-1}\partial x\,(lx)^3
+=x^m\left(\frac{(lx)^3}{m}-\frac{3(lx)^2}{m^2}
++\frac{3.2lx}{m^3}-\frac{3.2.1}{m^4}\right),
+\]
+这一积分在置 $x=0$ 时消失，只要 $m>0$。
+
+\section*{推论 1}
+\textbf{209.} 若积分如此取定，使它在置 $x=0$ 时消失，
+然后置 $x=1$，则将有
+\[
+\int x^{m-1}\partial x=\frac1m;\qquad
+\int x^{m-1}\partial x\,lx=-\frac1{m^2};\qquad
+\int x^{m-1}\partial x\,(lx)^2=+\frac{1.2}{m^3};
+\]
+以及
+\[
+\int x^{m-1}\partial x\,(lx)^3=-\frac{1.2.3}{m^4}.
+\]
+
+\section*{推论 2}
+\textbf{210.} 而在 $m=0$ 的情形，积分将是
+\[
+\int\frac{\partial x}{x}(lx)^3=\tfrac14(lx)^4,
+\]
+它不能如此确定，使它在置 $x=0$ 时消失；
+因为必须加上一个无穷的常数。
+而这一积分在置 $x=1$ 时消失。
+
+\section*{例题 3}
+\textbf{211.} 给出式子 $x^{m-1}\partial x\,(lx)^n$ 的积分。
+
+因此处 $P=\dfrac{x^m}{m}$，
+故 $Q=\dfrac{x^m}{m^2}$；$R=\dfrac{x^m}{m^3}$；
+$S=\dfrac{x^m}{m^4}$；等等。
+由此所求积分得出
+\[
+\begin{aligned}
+\int x^{m-1}\partial x\,(lx)^n
+=x^m\Biggl(&\frac{(lx)^n}{m}
+-\frac{n(lx)^{n-1}}{m^2}
++\frac{n(n-1)(lx)^{n-2}}{m^3}\\
+&-\frac{n(n-1)(n-2)(lx)^{n-3}}{m^4}
++\text{等等}\Biggr).
+\end{aligned}
+\]
+而在 $m=0$ 的情形，
+$\int\dfrac{\partial x}{x}(lx)^n=\dfrac1{n+1}(lx)^{n+1}$。
+
+\section*{推论 1}
+\textbf{212.} 若 $m>0$，所给出的积分在置 $x=0$ 时消失；
+因此，接下来若取 $x=1$，积分将是
+\[
+\int x^{m-1}\partial x\,(lx)^n
+=\pm\frac{1.2.3.\cdots\cdots n}{m^{n+1}},
+\]
+其中若 $n$ 是偶数，符号 $+$ 成立，
+而若 $n$ 是奇数，则下面的符号 $-$ 成立。
+
+\section*{推论 2}
+\textbf{213.} 因此，若以 $-l\dfrac1x$ 代替 $lx$ 来写，
+这一含混便消除；因为此时以同样方式进行积分，
+并置 $x=1$，将有
+\[
+\int x^{m-1}\partial x\left(l\frac1x\right)^n
+=+\frac{1.2.3.\cdots\cdots n}{m^{n+1}}.
+\]
+
+\section*{注释}
+\textbf{214.} 若指数 $n$ 是分数，
+所求得的积分便用无穷级数表示；
+例如若 $n=-\dfrac12$，求得
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{\sqrt{lx}}
+=x^m\Biggl(&\frac1{m\sqrt{lx}}
++\frac1{2m^2(lx)^{\frac32}}
++\frac{1.3}{4m^3(lx)^{\frac52}}\\
+&+\frac{1.3.5}{8m^4(lx)^{\frac72}}
++\text{等等}\Biggr),
+\end{aligned}
+\]
+它也可以——就最初取 $x$ 由 $0$ 增长到 $1$ 而言——
+以如下方式表示：
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{\sqrt{l\frac1x}}
+=\frac{x^m}{\sqrt{l\frac1x}}\Biggl(&\frac1m
++\frac1{2m^2l\frac1x}
++\frac{1.3}{4m^3\left(l\frac1x\right)^2}\\
+&+\frac{1.3.5}{8m^4\left(l\frac1x\right)^3}
++\text{等等}\Biggr).
+\end{aligned}
+\]
+若指数 $n$ 是负的，即使是整数，
+所求得的积分也进行到无穷；
+但在此情形，可以用另一种方式进行积分，
+借此最终归约为这样一种式子 $\int\dfrac{T\partial x}{lx}$，
+它的积分无论如何不能变得更简单。
+因此，我们将在下一个问题中讲授这一归约。
+
+
+\section*{问题 20}
+\textbf{215.} 把式子 $\partial y=\dfrac{X\partial x}{(lx)^n}$ 的积分
+不断归约（continuo reducere）为更简单的式子。
+
+\emph{解。} 所给式子如此表示：
+$\partial y=Xx\cdot\dfrac{\partial x}{x(lx)^n}$，
+而因
+$\int\dfrac{\partial x}{x(lx)^n}
+=\dfrac{-1}{(n-1)(lx)^{n-1}}$，
+故
+\[
+y=\frac{-Xx}{(n-1)(lx)^{n-1}}
++\frac1{n-1}\int\frac1{(lx)^{n-1}}\cdot\partial(Xx).
+\]
+因此，若不断置
+\[
+\partial.(Xx)=P\partial x;\qquad
+\partial.(Px)=Q\partial x;\qquad
+\partial.(Qx)=R\partial x;\qquad\text{等等},
+\]
+继续这一归约，便有
+\[
+\begin{aligned}
+y={}&\frac{-Xx}{(n-1)(lx)^{n-1}}
+-\frac{Px}{(n-1)(n-2)(lx)^{n-2}}\\
+&-\frac{Qx}{(n-1)(n-2)(n-3)(lx)^{n-3}}-\text{等等},
+\end{aligned}
+\]
+直至最终到达这一积分
+\[
++\frac1{(n-1)(n-2)\cdots1}\int\frac{V\partial x}{lx},
+\]
+这样，每当 $n$ 是正整数时，
+积分最终便被引到这样一种式子。
+
+\section*{例题 1}
+\textbf{216.} 探究微分式
+$\partial y=\dfrac{x^{m-1}\partial x}{(lx)^2}$ 的积分。
+
+此处 $n=2$ 且 $X=x^{m-1}$，由此 $P=mx^{m-1}$，
+从而积分
+\[
+y=\int\frac{x^{m-1}\partial x}{(lx)^2}
+=-\frac{x^m}{lx}+\frac{m}{1}\int\frac{x^{m-1}\partial x}{lx}.
+\]
+而式子 $\dfrac{x^{m-1}\partial x}{lx}$ 的积分不能给出，
+除非在 $m=0$ 的情形，此时
+$\int\dfrac{\partial x}{x\,lx}=llx$。
+但若 $m=0$，所给式子的积分甚至不依赖于此：
+因为绝对地有
+$y=\int\dfrac{\partial x}{x(lx)^2}=-\dfrac1{lx}+C$。
+
+\section*{例题 2}
+\textbf{217.} 探究微分式
+$\partial y=\dfrac{x^{m-1}\partial x}{(lx)^n}$ 的积分，
+在 $n$ 是正整数的情形。
+
+因 $X=x^{m-1}$，故
+$P=\dfrac{\partial.(Xx)}{\partial x}=mx^{m-1}$，
+而后
+$Q=\dfrac{\partial.(Px)}{\partial x}=m^2x^{m-1}$；
+$R=m^3x^{m-1}$；$S=m^4x^{m-1}$；等等。
+因此，积分由此如此构成，以致
+\[
+\begin{aligned}
+y=\int\frac{x^{m-1}\partial x}{(lx)^n}
+={}&\frac{-x^m}{(n-1)(lx)^{n-1}}
+-\frac{mx^m}{(n-1)(n-2)(lx)^{n-2}}\\
+&-\frac{m^2x^m}{(n-1)(n-2)(n-3)(lx)^{n-3}}-\text{等等}\\
+&\cdots+\frac{m^{n-1}}{(n-1)(n-2)\cdots\cdots1}
+\int\frac{x^{m-1}\partial x}{lx}.
+\end{aligned}
+\]
+
+\section*{推论}
+\textbf{218.} 因此，依次以数 $2,3,4$ 等等代入 $n$，
+我们将有这些归约：
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{(lx)^2}
+&=\frac{-x^m}{lx}+\frac{m}{1}\int\frac{x^{m-1}\partial x}{lx},\\
+\int\frac{x^{m-1}\partial x}{(lx)^3}
+&=\frac{-x^m}{2(lx)^2}-\frac{mx^m}{2.1\,lx}
++\frac{m^2}{2.1}\int\frac{x^{m-1}\partial x}{lx},\\
+\int\frac{x^{m-1}\partial x}{(lx)^4}
+&=\frac{-x^m}{3(lx)^3}-\frac{mx^m}{3.2(lx)^2}
+-\frac{m^2x^m}{3.2.1\,lx}
++\frac{m^3}{3.2.1}\int\frac{x^{m-1}\partial x}{lx}.
+\end{aligned}
+\]
+
+\section*{注释}
+\textbf{219.} 因此，这些积分依赖于式子
+$\int\dfrac{x^{m-1}\partial x}{lx}$，
+它在置 $x^m=z$ 时，
+因 $x^{m-1}\partial x=\dfrac1m\partial z$ 且
+$lx=\dfrac1m lz$，
+归约为这一最简单的形式 $\int\dfrac{\partial z}{lz}$，
+它的积分若能给出，
+将在分析中带来极大的用处，
+但至今用任何技巧，
+无论借对数还是借角，都未能给出：
+而它如何能用级数表示，
+我们将在下面指出（§227）〔译注：原书如此，
+实见 §228〕。
+因此，这一式子 $\int\dfrac{\partial z}{lz}$
+似乎提供超越函数的一个特殊种类，
+它确实值得更精确的展开。
+而同一个超越量在指数式子的积分中频繁出现，
+我们已着手在本章处理这些指数式子，
+因为它们与对数式子联系得如此紧密，
+以致一类容易转化为另一类：
+例如刚才考察的式子本身 $\int\dfrac{\partial z}{lz}$，
+置 $lz=x$，以致 $z=e^x$ 且 $\partial z=e^x\partial x$，
+便变换为这一指数式 $e^x\cdot\dfrac{\partial x}{x}$，
+因此它的积分同样是隐蔽的。
+所以，让我们展开那些可处理的式子，
+而且是这样一些式子：
+它们不能用显而易见的代换归约为代数形式。
+例如，若 $V$ 是 $v$ 的任意函数，
+且 $v=a^x$，则式子 $V\partial x$，
+因 $x=\dfrac{lv}{la}$ 且
+$\partial x=\dfrac{\partial v}{v\,la}$，
+化为 $\dfrac{V\partial v}{v\,la}$，
+按这种方式，变量 $v$ 是代数的。
+因此，我们把这样一些式子
+$\dfrac{a^x\partial x}{\sqrt{(1+a^{nx})}}$ 排除在外，
+因为它们在置 $a^x=v$ 时没有任何困难。
+
+\section*{问题 21}
+\textbf{220.} 探究微分式 $a^xX\partial x$ 的积分，
+其中 $X$ 表示 $x$ 的任意函数。
+
+\emph{解 1。} 因 $\partial.a^x=a^x\partial x\,la$，
+反过来 $\int a^x\partial x=\dfrac1{la}a^x$：
+因此，若所给式子分解为这些因子 $X\cdot a^x\partial x$，
+借归约将有
+\[
+\int a^xX\partial x=\frac1{la}a^xX-\frac1{la}\int a^x\partial X.
+\]
+而若进一步置 $\partial X=P\partial x$，
+以致
+$\int a^xP\partial x
+=\dfrac1{la}a^xP-\dfrac1{la}\int a^x\partial P$，
+便得出这一归约
+\[
+\int a^xX\partial x
+=\frac1{la}a^xX-\frac1{(la)^2}a^xP
++\frac1{(la)^2}\int a^x\partial P.
+\]
+若再置 $\partial P=Q\partial x$，
+将有这一归约
+\[
+\int a^xX\partial x
+=\frac1{la}a^xX-\frac1{(la)^2}a^xP
++\frac1{(la)^3}a^xQ-\frac1{(la)^3}\int a^x\partial Q;
+\]
+如此进一步置 $\partial Q=R\partial x$、
+$\partial R=S\partial x$ 等等，
+便可前进，
+直至到达一个或可积分、
+或在其种类中最简单的式子。
+
+\emph{解 2。} 式子分解为因子也可以用另一种方式进行；
+置 $\int X\partial x=P$，即 $X\partial x=\partial P$，
+而式子如此联系为 $a^x\cdot\partial P$，
+将有
+\[
+\int a^xX\partial x=a^xP-la\int a^xP\partial x;
+\]
+以同样方式，若置 $\int P\partial x=Q$，
+我们将得
+\[
+\int a^xX\partial x
+=a^xP-la\cdot a^xQ+(la)^2\int a^xQ\partial x.
+\]
+再置 $\int Q\partial x=R$，我们便得
+\[
+\int a^xX\partial x
+=a^xP-la\cdot a^xQ+(la)^2\cdot a^xR
+-(la)^3\int a^xR\partial x,
+\]
+以这种方式可以任意前进，
+直至我们到达一个或可积分、
+或在其种类中最简单的式子。
+
+\section*{推论 1}
+\textbf{221.} 前一种解总是可以使用，
+因为函数 $P$、$Q$、$R$ 等等
+借函数 $X$ 的微分求得，
+此时
+\[
+P=\frac{\partial X}{\partial x};\qquad
+Q=\frac{\partial P}{\partial x};\qquad
+R=\frac{\partial Q}{\partial x};\qquad\text{等等}.
+\]
+因此，若 $X$ 是整有理函数（functio rationalis integra），
+最终将到达式子
+$\int a^x\partial x=\dfrac1{la}\cdot a^x$；
+所以在这些情形，积分可以绝对地给出。
+
+\section*{推论 2}
+\textbf{222.} 后一种解没有用武之地，
+除非式子 $X\partial x$ 的积分 $P$ 能给出；
+也不能继续它，
+除非就随后的积分
+$\int P\partial x=Q$、$\int Q\partial x=R$ 等等
+能够成功而言。
+
+\section*{例题 1}
+\textbf{223.} 定出式子 $a^xx^n\partial x$ 的积分，
+其中 $n$ 表示正整数。
+
+因 $X=x^n$，用第一种解，我们将有
+\[
+\int a^xx^n\partial x
+=\frac1{la}\cdot a^xx^n-\frac{n}{la}\int a^xx^{n-1}\partial x;
+\]
+由此，依次以数 $0,1,2,3$ 等等代入 $n$，
+因为在第一种情形积分是确定的，
+我们将求得下列积分：
+\[
+\begin{aligned}
+\int a^x\partial x&=\frac1{la}\cdot a^x,\\
+\int a^xx\partial x&=\frac1{la}\cdot a^xx-\frac1{(la)^2}a^x,\\
+\int a^xx^2\partial x
+&=\frac1{la}\cdot a^xx^2-\frac2{(la)^2}a^xx
++\frac{2.1}{(la)^3}a^x,\\
+\int a^xx^3\partial x
+&=\frac1{la}\cdot a^xx^3-\frac3{(la)^2}a^xx^2
++\frac{3.2}{(la)^3}a^xx-\frac{3.2.1}{(la)^4}a^x,\\
+&\qquad\text{等等},
+\end{aligned}
+\]
+由此，一般地，对于任意指数 $n$，我们断定
+\[
+\begin{aligned}
+\int a^xx^n\partial x
+=a^x\Biggl(&\frac{x^n}{la}
+-\frac{nx^{n-1}}{(la)^2}
++\frac{n(n-1)x^{n-2}}{(la)^3}\\
+&-\frac{n(n-1)(n-2)x^{n-3}}{(la)^4}
++\text{等等}\Biggr),
+\end{aligned}
+\]
+还必须给这一表达式加上任意常数，
+以便得到完全的积分。
+
+\section*{推论}
+\textbf{224.} 若积分应如此确定，
+使它在置 $x=0$ 时消失，则有
+\[
+\begin{aligned}
+\int a^x\partial x&=\frac1{la}\cdot a^x-\frac1{la},\\
+\int a^xx\partial x
+&=a^x\left(\frac{x}{la}-\frac1{(la)^2}\right)
++\frac1{(la)^2},\\
+\int a^xx^2\partial x
+&=a^x\left(\frac{x^2}{la}-\frac{2x}{(la)^2}
++\frac{2.1}{(la)^3}\right)-\frac{2.1}{(la)^3},\\
+\int a^xx^3\partial x
+&=a^x\left(\frac{x^3}{la}-\frac{3x^2}{(la)^2}
++\frac{3.2x}{(la)^3}-\frac{3.2.1}{(la)^4}\right)
++\frac{3.2.1}{(la)^4},\\
+&\qquad\text{等等}.
+\end{aligned}
+\]
+
+\section*{例题 2}
+\textbf{225.} 探究式子 $\dfrac{a^x\partial x}{x^n}$ 的积分，
+只要 $n$ 表示正整数。
+
+此处我们方便地使用后一种解，
+在那里因 $X=\dfrac1{x^n}$，
+故 $P=\dfrac{-1}{(n-1)x^{n-1}}$；
+由此得出这一归约
+\[
+\int\frac{a^x\partial x}{x^n}
+=\frac{-a^x}{(n-1)x^{n-1}}
++\frac{la}{n-1}\int\frac{a^x\partial x}{x^{n-1}}.
+\]
+因此显然，置 $n=1$ 时由此什么也不能断定；
+这正是上面提到的情形 $\int\dfrac{a^x\partial x}{x}$，
+它包含超越函数的一个特殊种类，
+容许了它，我们将能给出随后情形的积分：
+\[
+\begin{aligned}
+\int\frac{a^x\partial x}{x^2}
+&=C-\frac{a^x}{1x}+\frac{la}{1}\int\frac{a^x\partial x}{x},\\
+\int\frac{a^x\partial x}{x^3}
+&=C-\frac{a^x}{2x^2}-\frac{a^xla}{2.1x}
++\frac{(la)^2}{2.1}\int\frac{a^x\partial x}{x},\\
+\int\frac{a^x\partial x}{x^4}
+&=C-\frac{a^x}{3x^3}-\frac{a^xla}{3.2x^2}
+-\frac{a^x(la)^2}{3.2.1x}
++\frac{(la)^3}{3.2.1}\int\frac{a^x\partial x}{x},
+\end{aligned}
+\]
+由此，一般地，我们收集得
+\[
+\begin{aligned}
+\int\frac{a^x\partial x}{x^n}
+={}&C-\frac{a^x}{(n-1)x^{n-1}}
+-\frac{a^xla}{(n-1)(n-2)x^{n-2}}\\
+&-\frac{a^x(la)^2}{(n-1)(n-2)(n-3)x^{n-3}}
+-\cdots\cdots
+-\frac{a^x(la)^{n-2}}{(n-1)(n-2)\cdots1.x}\\
+&+\frac{(la)^{n-1}}{(n-1)(n-2)\cdots\cdots1}
+\int\frac{a^x\partial x}{x}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{226.} 因此，容许了超越量
+$\int\dfrac{a^x\partial x}{x}$，
+我们将能积分这一式子 $a^xx^m\partial x$，
+无论指数 $m$ 是正整数还是负整数。
+当然，在前一种情形，
+积分不依赖于这一新的超越量。
+
+\section*{推论 2}
+\textbf{227.} 而若 $m$ 是分数，
+两种解都不能完成事情，
+但每一种都为积分给出无穷级数。
+例如，若 $m=-\dfrac12$，
+由前一种我们将有
+\[
+\begin{aligned}
+\int\frac{a^x\partial x}{\sqrt{x}}
+={}&a^x\left(\frac1{la}
++\frac1{2x(la)^2}
++\frac{1.3}{4x^2(la)^3}\right.\\
+&\left.\qquad
++\frac{1.3.5}{8x^3(la)^4}+\text{等等}\right):\sqrt{x}+C,
+\end{aligned}
+\]
+而由后一种则有
+\[
+\begin{aligned}
+\int\frac{a^x\partial x}{\sqrt{x}}
+=C+\frac{a^x}{\sqrt{x}}\Biggl(&\frac{2x}{1}
+-\frac{4x^2la}{1.3}
++\frac{8x^3(la)^2}{1.3.5}\\
+&-\frac{16x^4(la)^3}{1.3.5.7}
++\text{等等}\Biggr).
+\end{aligned}
+\]
+
+\section*{注释 1}
+\textbf{228.} 由此，超越量
+$\int\dfrac{a^x\partial x}{x}$
+可以用按 $x$ 的幂前进的级数表示。
+因为因
+\[
+a^x=1+xla+\frac{x^2(la)^2}{1.2}
++\frac{x^3(la)^3}{1.2.3}+\text{等等},
+\]
+故
+\[
+\begin{aligned}
+\int\frac{a^x\partial x}{x}
+={}&C+lx+\frac{xla}{1}
++\frac{x^2(la)^2}{1.2.2}
++\frac{x^3(la)^3}{1.2.3.3}\\
+&+\frac{x^4(la)^4}{1.2.3.4.4}+\text{等等}.
+\end{aligned}
+\]
+而若我们以这样一个数代替 $a$：
+它的双曲对数是单位，
+我们以字母 $e$ 表示这个数，
+我们将有
+\[
+\int\frac{e^x\partial x}{x}
+=C+lx+\frac{x}{1}
++\frac12\cdot\frac{x^2}{1.2}
++\frac13\cdot\frac{x^3}{1.2.3}
++\frac14\cdot\frac{x^4}{1.2.3.4}+\text{等等}.
+\]
+而由此，置 $e^x=z$，以致 $x=lz$，
+我们也将能用级数积分上面提到的式子
+$\int\dfrac{\partial z}{lz}$，
+并且有
+\[
+\int\frac{\partial z}{lz}
+=C+llz+\frac{lz}{1}
++\frac12\cdot\frac{(lz)^2}{1.2}
++\frac13\cdot\frac{(lz)^3}{1.2.3}
++\frac14\cdot\frac{(lz)^4}{1.2.3.4}+\text{等等}.
+\]
+这一积分若应在取 $z=0$ 时消失，
+常数 $C$ 便成为无穷，
+由此对于其余情形什么也不能断定。
+同样的不便也发生在
+我们使它在 $z=1$ 的情形消失时，
+因为 $llz=l0$ 成为无穷。
+此外显然，若积分对于 $z$ 小于单位的值是实的，
+在那里 $lz$ 是负的，
+则对于大于单位的值它成为虚的，
+反之亦然。
+因此，这一超越函数的本性很少为我们所知。
+
+\section*{注释 2}
+\textbf{229.} 当积分不成功，
+或先前求得的级数显得不太合用时，
+由此把量 $a^x$ 展开成级数，
+立刻不用其他辅助，
+便可以用级数给出式子 $a^xX\partial x$ 的积分，
+因为有
+\[
+\begin{aligned}
+\int a^xX\partial x
+={}&\int X\partial x+\frac{la}{1}\int Xx\partial x
++\frac{(la)^2}{1.2}\int Xx^2\partial x\\
+&+\frac{(la)^3}{1.2.3}\int Xx^3\partial x+\text{等等}.
+\end{aligned}
+\]
+如此，若 $X=x^n$，将有
+\[
+\begin{aligned}
+\int a^xx^n\partial x
+={}&C+\frac{x^{n+1}}{n+1}
++\frac{x^{n+2}la}{1(n+2)}
++\frac{x^{n+3}(la)^2}{1.2(n+3)}\\
+&+\frac{x^{n+4}(la)^3}{1.2.3(n+4)}+\text{等等},
+\end{aligned}
+\]
+在这里须注意，若 $n$ 是负整数，
+例如 $n=-i$，
+则应以 $lx$ 代替 $\dfrac{x^{n+i}}{n+i}$ 来写。
+
+\section*{例题 3}
+\textbf{230.} 把式子 $\dfrac{a^x\partial x}{1-x}$ 的积分
+用无穷级数表示。
+
+借前一种解我们得，
+因 $X=\dfrac1{1-x}$；
+$P=\dfrac{\partial X}{\partial x}=\dfrac1{(1-x)^2}$；
+$Q=\dfrac{\partial P}{\partial x}=\dfrac{1.2}{(1-x)^3}$；
+$R=\dfrac{\partial Q}{\partial x}=\dfrac{1.2.3}{(1-x)^4}$；
+等等，
+由此得下列级数：
+\[
+\begin{aligned}
+\int\frac{a^x\partial x}{1-x}
+=a^x\Biggl(&\frac1{(1-x)la}
+-\frac1{(1-x)^2(la)^2}
++\frac{1.2}{(1-x)^3(la)^3}\\
+&-\frac{1.2.3}{(1-x)^4(la)^4}
++\text{等等}\Biggr).
+\end{aligned}
+\]
+若或把 $a^x$、或把分数 $\dfrac1{1-x}$ 展开成级数，
+便求得其他级数。
+而最方便的似乎是借设想级数求得的那一个：
+为简便起见，我们以数 $e$ 代替 $a$，
+以致 $le=1$，并置
+$\partial y=\dfrac{e^x\partial x}{1-x}$，即
+\[
+\frac{\partial y}{\partial x}(1-x)
+-1-x-\frac{x^2}{1.2}-\frac{x^3}{1.2.3}
+-\frac{x^4}{1.2.3.4}-\text{等等}=0.
+\]
+现在为 $y$ 设想这一级数
+\[
+y=\int\frac{e^x\partial x}{1-x}
+=A+Bx+Cx^2+Dx^3+Ex^4+Fx^5+\text{等等},
+\]
+作了代换，将有
+\[
+\left.
+\begin{aligned}
+&B+2Cx+3Dx^2+4Ex^3+5Fx^4+\text{等等}\\
+&\qquad-B-2C-3D-4E\\
+&-1-1-\tfrac12-\tfrac16-\tfrac1{24}
+\end{aligned}
+\right\}=0:
+\]
+由此求得这些定值：
+\[
+\begin{aligned}
+B&=1,\\
+C&=\tfrac12(1+1),\\
+D&=\tfrac13\left(1+1+\tfrac12\right),
+\end{aligned}
+\qquad
+\begin{aligned}
+E&=\tfrac14\left(1+1+\tfrac12+\tfrac16\right),\\
+F&=\tfrac15\left(1+1+\tfrac12+\tfrac16+\tfrac1{24}\right),\\
+&\qquad\text{等等}.
+\end{aligned}
+\]
+
+\section*{问题 22}
+\textbf{231.} 探究微分式 $\partial y=x^{nx}\partial x$ 的积分，
+并把它用无穷级数表示。
+
+\emph{解。} 这不能更方便地完成，
+除非把指数式 $x^{nx}$ 转化为无穷级数，
+它是
+\[
+x^{nx}=1+nx\,lx+\frac{n^2x^2(lx)^2}{1.2}
++\frac{n^3x^3(lx)^3}{1.2.3}
++\frac{n^4x^4(lx)^4}{1.2.3.4}+\text{等等},
+\]
+它乘以 $\partial x$，
+并逐项积分，将有：
+\[
+\begin{aligned}
+\int\partial x&=x;\\
+\int x\partial x\,lx
+&=x^2\left(\frac{lx}{2}-\frac1{2^2}\right);\\
+\int x^2\partial x\,(lx)^2
+&=x^3\left(\frac{(lx)^2}{3}
+-\frac{2lx}{3^2}+\frac{2.1}{3^3}\right);\\
+\int x^3\partial x\,(lx)^3
+&=x^4\left(\frac{(lx)^3}{4}
+-\frac{3(lx)^2}{4^2}
++\frac{3.2\,lx}{4^3}-\frac{3.2.1}{4^4}\right);\\
+\int x^4\partial x\,(lx)^4
+&=x^5\left(\frac{(lx)^4}{5}
+-\frac{4(lx)^3}{5^2}
++\frac{4.3(lx)^2}{5^3}
+-\frac{4.3.2\,lx}{5^4}
++\frac{4.3.2.1}{5^5}\right).\\
+&\qquad\text{等等}.
+\end{aligned}
+\]
+因此，若代入这些级数，
+并按 $lx$ 的幂排列，
+所求积分便用这些无数的无穷级数表示：
+\[
+\begin{aligned}
+y=\int x^{nx}\partial x
+={}&+x\left(1-\frac{nx}{2^2}
++\frac{n^2x^2}{3^3}-\frac{n^3x^3}{4^4}
++\frac{n^4x^4}{5^5}-\text{等等}\right)\\
+&+\frac{nx^2lx}{1}\left(\frac1{2^1}
+-\frac{nx}{3^2}+\frac{n^2x^2}{4^3}
+-\frac{n^3x^3}{5^4}+\frac{n^4x^4}{6^5}
+-\text{等等}\right)\\
+&+\frac{n^2x^3(lx)^2}{1.2}\left(\frac1{3^1}
+-\frac{nx}{4^2}+\frac{n^2x^2}{5^3}
+-\frac{n^3x^3}{6^4}+\frac{n^4x^4}{7^5}
+-\text{等等}\right)\\
+&+\frac{n^3x^4(lx)^3}{1.2.3}\left(\frac1{4^1}
+-\frac{nx}{5^2}+\frac{n^2x^2}{6^3}
+-\frac{n^3x^3}{7^4}+\frac{n^4x^4}{8^5}
+-\text{等等}\right)\\
+&\qquad\text{等等},
+\end{aligned}
+\]
+这一积分如此取定，
+使它在置 $x=0$ 时消失。
+
+\section*{推论}
+\textbf{232.} 因此，按这一法则进行积分，
+若置 $x=1$，
+积分 $\int x^{nx}\partial x$ 的值等于这一级数
+\[
+1-\frac{n}{2^2}+\frac{n^2}{3^3}
+-\frac{n^3}{4^4}+\frac{n^4}{5^5}
+-\frac{n^5}{6^6}+\text{等等},
+\]
+它因各项的整齐，完全值得注意。
+
+\section*{注释}
+\textbf{233.} 以同样方式求得这一式子的积分：
+\[
+y=\int x^{nx}x^m\partial x
+=\int x^m\partial x\left(1+nx\,lx
++\frac{n^2x^2(lx)^2}{1.2}
++\frac{n^3x^3(lx)^3}{1.2.3}+\text{等等}\right),
+\]
+因为逐项积分，将有：
+\[
+\begin{aligned}
+\int x^m\partial x&=\frac{x^{m+1}}{m+1};\\
+\int x^{m+1}\partial x\,(lx)
+&=x^{m+2}\left(\frac{lx}{m+2}-\frac1{(m+2)^2}\right);\\
+\int x^{m+2}\partial x\,(lx)^2
+&=x^{m+3}\left(\frac{(lx)^2}{m+3}
+-\frac{2lx}{(m+3)^2}+\frac{2.1}{(m+3)^3}\right);\\
+\int x^{m+3}\partial x\,(lx)^3
+&=x^{m+4}\left(\frac{(lx)^3}{m+4}
+-\frac{3(lx)^2}{(m+4)^2}
++\frac{3.2\,lx}{(m+4)^3}
+-\frac{3.2.1}{(m+4)^4}\right);\\
+&\qquad\text{等等}.
+\end{aligned}
+\]
+因此，若积分如此确定，
+使它在置 $x=0$ 时消失，
+而后再置 $x=1$，
+则对于这一情形，
+积分式 $\int x^{nx}x^m\partial x$ 的值
+将用这一颇为值得记取的级数表示：
+\[
+\frac1{m+1}-\frac{n}{(m+2)^2}
++\frac{nn}{(m+3)^3}-\frac{n^3}{(m+4)^4}
++\frac{n^4}{(m+5)^5}-\text{等等},
+\]
+它如显然可见，
+每当 $m$ 是负整数时便不能成立。
+
+我不再加上指数式子的其他例子，
+因为积分大多表示得太不整齐，
+而处理它们的方法已在这里说明。
+然而，那些容许绝对积分的式子
+仍值得特别注意，
+它们包含在这一形式 $e^x(\partial P+P\partial x)$ 中，
+它的积分显然是 $e^xP$。
+而在这样一些情形，
+很难给出求积分的法则，
+大多必须归于猜测。
+例如，若提出这一式子
+$\dfrac{e^xx\partial x}{(1+x)^2}$，
+便容易猜想，积分若给出，
+将有这样一种形式 $\dfrac{e^xz}{1+x}$。
+因此，它的微分
+$\dfrac{e^x[\partial z(1+x)+xz\partial x]}{(1+x)^2}$
+与那一个比较，
+给出 $\partial z(1+x)+xz\partial x=x\partial x$，
+在这里立刻显然 $z=1$，
+这一点若不是本身显然，
+便很难借法则认识。
+因此，我转到已经收入分析中的
+另一类超越式子，
+它们包含角，或角的正弦、或角的正切。
+
+% —— 本文件译至 §233（原书 p.129）为止，
+% 即全章 §189--§233（p.108--129，问题 18--22）译完；
+% 下一章为第五章，§234 起（p.130）。

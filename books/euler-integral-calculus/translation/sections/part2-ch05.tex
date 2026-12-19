@@ -1,0 +1,1391 @@
+% 欧拉《积分学原理》卷一 第二部分第五章
+% （原书结构：Liber prior, Sectio secunda
+%  De integratione aequationum differentialium 之 Caput V）
+% 底本：1824 年第三版（圣彼得堡）拉丁原文 vol1.pdf，
+% 章题页无页码，正文 p.365 起，§580 起；
+% 全章至 p.388、§605，下一章（Caput VI）自 p.389 起。
+% 本文件译全章 §580--§605（p.365--388）：
+% 问题 73（§580）及其推论 1--2（§581--§582）、
+% 附注 1--2（§583--§584；§583 条目号原书误印作 283）、
+% 问题 74（§585）及其推论 1--3（§586--§588）
+% 与附注（§589，末句在 p.376 首行）；
+% 问题 75（§590）及其推论 1--4（§591--§594）与附注（§595）、
+% 问题 76（§596）及其推论 1--3（§597--§599）与附注（§600）、
+% 问题 77（§601，原书条目号误印作 604）及其
+% 推论 1--3（§602--§604）与附注（§605，止于 p.388）。
+% 另：p.383 页眉误印作 353，p.385 页眉误印作 355；
+% §590「ipsius x」、§593「posito x=f」之 x 皆当作 z。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译；
+% 公式逐页对照底本页图核录，保留原书记号：
+% 微分记作 \partial x，平方写作 xx、yy，\surd\, 为根号，
+% l 为双曲对数（今自然对数），\Pi:z 为 z 的下述超越函数，
+% Ang.\,sin.\,z 为正弦等于 z 的角（今 arcsin z），
+% \mathfrak A、\mathfrak B 为原书德文字母记号，
+% integrale completum 译「完全积分」（今通解）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论形如 $\int\dfrac{P\,\partial x}
+{\surd(A+2Bx+Cxx)}$ 中所含超越量的比较}
+% De comparatione quantitatum transcendentium in forma
+% \int P\partial x/\surd(A+2Bx+Cxx) contentarum
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % §586 之例：A=1、C=-1 时 \Pi:z=Ang.sin.z，
+  % \Pi:r=\Pi:p+\Pi:q 给出圆弧的加法公式
+  % r=p\surd(1-qq)+q\surd(1-pp)（图中 p、q 为两角的正弦）。
+  \draw[->,gray] (-0.4,0) -- (4.6,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.4) -- (0,4.4) node[above] {$y$};
+  \draw[deepblue,thick] (0,0) arc[start angle=0,end angle=90,radius=3.6];
+  \fill[lightblue,opacity=0.45] (0,0) -- (25:3.6)
+    arc[start angle=25,end angle=60,radius=3.6] -- cycle;
+  \draw[softgreen,very thick] (0,0) -- (25:3.6);
+  \draw[softorange,very thick] (0,0) -- (60:3.6);
+  \draw[softred,thick,dashed] (25:3.6) -- ({3.6*cos(25)},0);
+  \draw[softpurple,thick,dashed] (60:3.6) -- ({3.6*cos(60)},0);
+  \draw[softgreen,thick] (1.1,0) arc[start angle=0,end angle=25,radius=1.1];
+  \draw[softorange,thick] (25:1.55)
+    arc[start angle=25,end angle=60,radius=1.55];
+  \node[softgreen] at (1.45,0.32) {$\Pi:p$};
+  \node[softorange] at (1.55,1.15) {$\Pi:q$};
+  \node[deepblue] at (3.15,3.15) {单位圆};
+  \node[softred] at (3.75,1.15) {$p=\sin\Pi:p$};
+  \node[softpurple] at (2.15,3.55) {$r=\sin(\Pi:p+\Pi:q)$};
+  \node[align=center,font=\small] at (2.1,-1.05)
+    {§586：$A=1$、$C=-1$ 时 $\Pi:z=\text{Ang.\,sin.\,}z$；\\
+     $\Pi:r=\Pi:p+\Pi:q$ 当且仅当
+     $r=p\surd(1-qq)+q\surd(1-pp)$};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 73}
+\textbf{580.} 给定 $x$ 与 $y$ 之间这个代数方程
+\[
+\alpha+2\beta(x+y)+\gamma(xx+yy)+2\delta xy=0,
+\]
+求出所给形式的一些积分式，使它们能彼此比较。
+
+\emph{解。} 对所给方程求微分，并由其微分
+\[
+2\beta\,\partial x+2\beta\,\partial y
++2\gamma x\,\partial x+2\gamma y\,\partial y
++2\delta x\,\partial y+2\delta y\,\partial x=0
+\]
+得到这个方程
+\[
+\partial x(\beta+\gamma x+\delta y)
++\partial y(\beta+\gamma y+\delta x)=0.
+\]
+设 $\beta+\gamma x+\delta y=p$ 与
+$\beta+\gamma y+\delta x=q$，由前者将有
+\[
+pp=\beta\beta+2\beta\gamma x+2\beta\delta y
++\gamma\gamma xx+2\gamma\delta xy+\delta\delta yy,
+\]
+从中减去所给方程乘以 $\gamma$，即
+\[
+0=\alpha\gamma+2\beta\gamma x+2\beta\gamma y
++\gamma\gamma xx+\gamma\gamma yy+2\gamma\delta xy,
+\]
+便得
+\[
+pp=\beta\beta-\alpha\gamma
++2\beta(\delta-\gamma)y+(\delta\delta-\gamma\gamma)yy.
+\]
+同样地将求得
+\[
+qq=\beta\beta-\alpha\gamma
++2\beta(\delta-\gamma)x+(\delta\delta-\gamma\gamma)xx,
+\]
+于是将有 $p\,\partial x+q\,\partial y=0$。
+今 $p$ 是 $y$ 的函数，$q$ 是 $x$ 的同类函数，设
+\[
+\beta\beta-\alpha\gamma=A,\qquad
+\beta(\delta-\gamma)=B,\qquad
+\delta\delta-\gamma\gamma=C;
+\]
+由此得到
+\[
+\delta-\gamma=\frac{B}{\beta},\qquad
+\delta+\gamma=\frac{C}{\delta-\gamma}=\frac{\beta C}{B},
+\]
+从而
+\[
+\delta=\frac{BB+\beta\beta C}{2B\beta},\qquad
+\gamma=\frac{\beta\beta C-BB}{2B\beta};
+\]
+而第一个式子给出
+\[
+\alpha=\frac{\beta\beta-A}{\gamma}
+=\frac{2B\beta(\beta\beta-A)}{\beta\beta C-BB}.
+\]
+取 $\alpha$、$\gamma$、$\delta$ 为这些值，方程
+$\dfrac{\partial x}{q}+\dfrac{\partial y}{p}=0$ 化为这个：
+\[
+\frac{\partial x}{\surd(A+2Bx+Cxx)}
++\frac{\partial y}{\surd(A+2By+Cyy)}=0;
+\]
+因此满足这个微分方程的是方程
+\begin{align*}
+&\frac{2B\beta(\beta\beta-A)}{\beta\beta C-BB}
++2\beta(x+y)
++\frac{\beta\beta C-BB}{2B\beta}(xx+yy)\\
+&\qquad+\frac{BB+\beta\beta C}{B\beta}xy=0,
+\end{align*}
+它因含有新的常数 $\beta$，将是所求微分方程的完全积分。
+
+但不必使那些式子恰好等于字母 $A$、$B$、$C$ 本身，
+只要它们与之成比例就够了，于是有
+\[
+\frac{\beta\beta-\alpha\gamma}{\beta(\delta-\gamma)}
+=\frac{A}{B},\qquad
+\frac{\delta+\gamma}{\beta}=\frac{C}{B}.
+\]
+因此
+\[
+\delta=\frac{\beta C}{B}-\gamma,\qquad
+\alpha=\frac{\beta\beta}{\gamma}
+-\frac{\beta A}{\gamma B}(\delta-\gamma),
+\]
+即
+\[
+\alpha=\frac{\beta\beta}{\gamma}
+-\frac{\beta\beta AC}{\gamma BB}+\frac{2\beta A}{B}.
+\]
+于是微分方程
+\[
+\frac{\partial x}{\surd(A+2Bx+Cxx)}
++\frac{\partial y}{\surd(A+2By+Cyy)}=0
+\]
+的完全积分是
+\begin{align*}
+&\beta\beta(BB-AC)+2\beta\gamma AB
++2\beta\gamma BB(x+y)+\gamma\gamma BB(xx+yy)\\
+&\qquad+2\gamma B(\beta C-\gamma B)xy=0,
+\end{align*}
+其中比 $\dfrac{\beta}{\gamma}$ 表示任意常数。
+
+\section*{推论 1}
+\textbf{581.} 由所给方程开方得
+\[
+y=\frac{-\beta-\delta x
++\surd(\beta\beta+2\beta\delta x+\delta\delta xx
+-\alpha\gamma-2\beta\gamma x-\gamma\gamma xx)}{\gamma},
+\]
+即以 $\alpha$ 与 $\delta$ 的值代入，
+\[
+y=-\frac{\beta}{\gamma}
+-\frac{(\beta C-\gamma B)}{\gamma B}x
++\surd\left(\frac{\beta\beta C-2\beta\gamma B}
+{\gamma\gamma BB}\right)(A+2Bx+Cxx).
+\]
+
+\section*{推论 2}
+\textbf{582.} 因此若 $x=0$，便有
+\[
+y=-\frac{\beta}{\gamma}
++\surd\frac{\beta\beta AC-2\beta\gamma AB}{\gamma\gamma BB},
+\]
+设这个值 $=a$，使
+\[
+\gamma Ba+\beta B=\surd(\beta\beta AC-2\beta\gamma AB);
+\]
+由此平方得
+\[
+\gamma\gamma BBaa+2\beta\gamma BBa+\beta\beta BB
+=\beta\beta AC-2\beta\gamma AB,
+\]
+从而
+\[
+\frac{\gamma}{\beta}
+=\frac{-A-Ba+\surd A(A+2Ba+Caa)}{Baa},
+\]
+即
+\[
+\frac{\beta}{\gamma}
+=\frac{B(A+Ba+\surd A(A+2Ba+Caa))}{AC-BB}.
+\]
+
+\section*{附注 1}
+\textbf{583.}〔原书条目号误印作 283。〕为使所设方程
+\[
+\alpha+2\beta(x+y)+\gamma(xx+yy)+2\delta xy=0
+\]
+满足微分方程
+\[
+\frac{\partial x}{\surd(A+2Bx+Cxx)}
++\frac{\partial y}{\surd(A+2By+Cyy)}=0,
+\]
+必须有
+\[
+\beta\beta-\alpha\gamma=mA,\qquad
+\beta(\delta-\gamma)=mB,\qquad
+\delta\delta-\gamma\gamma=mC,
+\]
+由此有
+\[
+\beta+\gamma y+\delta x
+=\surd m(A+2Bx+Cxx)
+\]
+与
+\[
+\beta+\gamma x+\delta y
+=\surd m(A+2By+Cyy).
+\]
+
+但由给定的 $A$、$B$、$C$，字母 $\alpha$、$\beta$、
+$\gamma$、$\delta$ 与 $m$ 中只有三个被确定；因此，
+因还剩两个未定量，所设方程即使除以任一系数，
+仍含有一个新的常数，由此它应视为完全积分。
+所以，即使微分方程的任何一边都不容许代数积分，
+完全积分却能代数地给出。任意常数的位置可以引入
+$y$ 的那个值，即它在置 $x=0$ 时所取的值：但因这个值
+可能成为虚的，将宜于这样确定那个常数：置 $x=a$ 时
+$y=b$，这样便能应用于一切情形。由此将有
+\[
+\frac{\beta+\gamma b+\delta a}{\beta+\gamma a+\delta b}
+=\surd\frac{A+2Ba+Caa}{A+2Bb+Cbb},
+\]
+由此得到
+\begin{align*}
+\beta={}&\bigl[(\gamma a+\delta b)
+\surd(A+2Ba+Caa)\\
+&-(\gamma b+\delta a)
+\surd(A+2Bb+Cbb)\bigr]\\
+&{}\big/\bigl[-\surd(A+2Ba+Caa)
++\surd(A+2Bb+Cbb)\bigr]
+\end{align*}
+与
+\[
+\surd m(A+2Ba+Caa)
+=\frac{(\delta-\gamma)(b-a)\surd(A+2Ba+Caa)}
+{\surd(A+2Bb+Cbb)-\surd(A+2Ba+Caa)},
+\]
+即
+\[
+\surd m=\frac{(\delta-\gamma)(b-a)}
+{\surd(A+2Bb+Cbb)-\surd(A+2Ba+Caa)}.
+\]
+为简便起见设
+\[
+\surd(A+2Ba+Caa)=\mathfrak A,\qquad
+\surd(A+2Bb+Cbb)=\mathfrak B,
+\]
+使
+\[
+\surd m=\frac{(\delta-\gamma)(b-a)}{\mathfrak B-\mathfrak A},
+\qquad
+\beta=\frac{\mathfrak A(\gamma a+\delta b)
+-\mathfrak B(\gamma b+\delta a)}
+{\mathfrak B-\mathfrak A},
+\]
+而方程 $\beta(\delta-\gamma)=mB$ 将取这个形式
+\[
+\mathfrak A(\gamma a+\delta b)
+-\mathfrak B(\gamma b+\delta a)
+=\frac{B(\delta-\gamma)(b-a)^{2}}{\mathfrak B-\mathfrak A},
+\]
+由此有
+\begin{align*}
+\bigl\{&+\gamma\mathfrak A\mathfrak B-\gamma A
+-\gamma B(a+b)-\gamma C(aa-ab+bb)\\
+&+\delta\mathfrak A\mathfrak B-\delta A
+-\delta B(a+b)-\delta Cab\bigr\}=0.
+\end{align*}
+因此设
+\begin{align*}
+\gamma&=n\mathfrak A\mathfrak B-nA-nB(a+b)-nCab,\\
+\delta&=nA+nB(a+b)+nC(aa-ab+bb)-n\mathfrak A\mathfrak B,\\
+\surd m&=n(b-a)(\mathfrak B-\mathfrak A),\\
+\beta&=nB(b-a)^{2},\qquad
+\text{因此}\quad
+\delta-\gamma=\frac{m}{n(b-a)^{2}},
+\end{align*}
+由此因 $\delta+\gamma=nC(b-a)^{2}$，
+必有 $\delta\delta-\gamma\gamma=mC$。
+还剩下使 $\alpha\gamma=\beta\beta-mA$，即
+\begin{align*}
+\alpha\gamma&=nnBB(b-a)^{4}
+-nnA(b-a)^{2}(\mathfrak B-\mathfrak A)^{2}\\
+&=nn(b-a)^{2}\bigl[BB(b-a)^{2}
+-A(\mathfrak B-\mathfrak A)^{2}\bigr].
+\end{align*}
+或者，因置 $x=a$ 时 $y=b$，也将有
+\[
+\alpha=-2\beta(a+b)-\gamma(aa+bb)-2\delta ab,
+\]
+从而
+\[
+\alpha=n(a-b)^{2}\bigl[A-B(a+b)-Cab-\mathfrak A\mathfrak B\bigr];
+\]
+于是我们所设的方程是
+\begin{align*}
+&(b-a)^{2}\bigl[A-B(a+b)-Cab-\mathfrak A\mathfrak B\bigr]
++2B(b-a)^{2}(x+y)\\
+&-\bigl[A+B(a+b)+Cab-\mathfrak A\mathfrak B\bigr](xx+yy)\\
+&+2\bigl[A+B(a+b)+C(aa-ab+bb)
+-\mathfrak A\mathfrak B\bigr]xy=0.
+\end{align*}
+
+\section*{附注 2}
+\textbf{584.} 若设 $\beta=0$，使方程为
+\[
+\alpha+\gamma(xx+yy)+2\delta xy=0,
+\]
+则有
+\[
+y=\frac{-\delta x
++\surd\bigl[-\alpha\gamma+(\delta\delta-\gamma\gamma)xx\bigr]}
+{\gamma}.
+\]
+因此设 $-\alpha\gamma=mA$ 与
+$\delta\delta-\gamma\gamma=mC$，使
+$\gamma y+\delta x=\surd m(A+Cxx)$，便有
+\[
+\frac{\partial x}{\surd(A+Cxx)}
++\frac{\partial y}{\surd(A+Cyy)}=0,
+\]
+这个方程的完全积分将是所设方程本身，
+对它将有 $\dfrac{C}{A}=\dfrac{\gamma\gamma-\delta\delta}
+{\alpha\gamma}$，即
+$\delta=\surd\bigl(\gamma\gamma-\dfrac{\alpha\gamma C}{A}\bigr)$。
+但若置 $x=0$ 时应有 $y=b$，因
+$\gamma b=\surd mA$，便有
+$\gamma=\dfrac{\surd mA}{b}$；此时
+$\alpha=-b\surd mA$，且
+$\delta=\surd\bigl(\dfrac{mA}{bb}+mC\bigr)$。
+因此将有这个方程
+\[
+\frac{y\surd mA}{b}
++\frac{x\surd m(A+Cbb)}{A}
+=\surd m(A+Cxx),
+\]
+它给出
+\[
+y=-x\surd\frac{A+Cbb}{A}+b\surd\frac{A+Cxx}{A},
+\]
+这就是那个微分方程的完全积分。因此，若 $x$ 取为负的，
+微分方程
+\[
+\frac{\partial x}{\surd(A+Cxx)}
+=\frac{\partial y}{\surd(A+Cyy)}
+\]
+的完全积分是
+\[
+y=x\surd\frac{A+Cbb}{A}+b\surd\frac{A+Cxx}{A}.
+\]
+若以同样方式在一般情形下进行计算，
+微分方程
+\[
+\frac{\partial x}{\surd(A+2Bx+Cxx)}
++\frac{\partial y}{\surd(A+2By+Cyy)}=0,
+\]
+若为简便起见设
+$\surd(A+2Bb+Cbb)=\mathfrak B$，其完全积分将是
+\begin{align*}
+&y\left(\surd A+\frac{Bb}{\surd A-\mathfrak B}\right)
++x\left(\mathfrak B+\frac{Bb}{\surd A-\mathfrak B}\right)\\
+&\qquad=\frac{Bbb}{\surd A-\mathfrak B}
++b\surd(A+2Bx+Cxx);
+\end{align*}
+由此，置 $B=0$，前面的情形显然随之而来。
+但借一个轻微的代换，这些含 $B$ 的式子
+可以化到 $B=0$ 的情形。
+
+\section*{问题 74}
+\textbf{585.} 若 $\Pi:z$ 表示 $z$ 的那个函数，
+它由式子 $\int\dfrac{\partial z}{\surd(A+Czz)}$ 的积分产生，
+这个积分这样取，使它在置 $z=0$ 时消失，
+建立这类函数之间的比较。
+
+\emph{解。} 考察这个微分方程
+\[
+\frac{\partial x}{\surd(A+Cxx)}
+=\frac{\partial y}{\surd(A+Cyy)},
+\]
+由此因按假设
+\[
+\int\frac{\partial x}{\surd(A+Cxx)}=\Pi:x,\qquad
+\int\frac{\partial y}{\surd(A+Cyy)}=\Pi:y,
+\]
+两个积分都这样取，使前者在置 $x=0$ 时消失，
+后者在置 $y=0$ 时消失，完全积分将是
+\[
+\Pi:y=\Pi:x+C.
+\]
+但我们前面已看到，这个积分是
+\[
+y=x\surd\frac{A+Cbb}{A}+b\surd\frac{A+Cxx}{A},
+\]
+其中置 $x=0$ 时 $y=b$，因此因 $\Pi:0=0$，将有
+\[
+\Pi:y=\Pi:x+\Pi:b;
+\]
+因此满足这个超越方程的是这个代数方程
+\[
+y=x\surd\frac{A+Cbb}{A}+b\surd\frac{A+Cxx}{A}.
+\]
+同样地，取 $b$ 为负的，方程
+\[
+\Pi:y=\Pi:x-\Pi:b
+\]
+与这个相合：
+\[
+y=x\surd\frac{A+Cbb}{A}-b\surd\frac{A+Cxx}{A},
+\]
+这样，两个这类函数的和与差都可以用一个同类函数表示。
+这里不再区分变量与常量，只要 $\Pi:z$ 表示 $z$ 的
+确定函数，即
+\[
+\Pi:z=\int\frac{\partial z}{\surd(A+Czz)},
+\]
+它如我们所设，在置 $z=0$ 时消失；采用这种记号，
+若有
+\[
+\Pi:r=\Pi:p+\Pi:q,
+\]
+必须有
+\[
+r=p\surd\frac{A+Cqq}{A}+q\surd\frac{A+Cpp}{A};
+\]
+而若有
+\[
+\Pi:r=\Pi:p-\Pi:q,
+\]
+必须有
+\[
+r=p\surd\frac{A+Cqq}{A}-q\surd\frac{A+Cpp}{A},
+\]
+在两种情形下消去无理式，都得到 $p$、$q$、$r$ 之间
+这个方程
+\[
+p^{4}+q^{4}+r^{4}-2ppqq-2pprr-2qqrr
+=\frac{4Cppqqrr}{A},
+\]
+它的形式提供这个性质：若 $p$、$q$、$r$ 是某个三角形的边，
+并对它作外接圆，其直径叫作 $T$，总有 $A+CTT=0$。
+而那个方程因它所含的多个根号，满足这个关系
+\[
+\Pi:p\pm\Pi:q\pm\Pi:r=0.
+\]
+
+\section*{推论 1}
+\textbf{586.} 由此立刻导出熟知的圆弧比较，
+置 $A=1$ 与 $C=-1$。此时便有
+\[
+\Pi:z=\int\frac{\partial z}{\surd(1-zz)}
+=\text{Ang.\,sin.\,}z,
+\]
+从而，要使
+\[
+\text{Ang.\,sin.\,}r
+=\text{Ang.\,sin.\,}p+\text{Ang.\,sin.\,}q,
+\]
+必须有
+\[
+r=p\surd(1-qq)+q\surd(1-pp),
+\]
+而要使
+\[
+\text{Ang.\,sin.\,}r
+=\text{Ang.\,sin.\,}p-\text{Ang.\,sin.\,}q,
+\]
+必须有
+\[
+r=p\surd(1-qq)-q\surd(1-pp),
+\]
+正如所知。
+
+\section*{推论 2}
+\textbf{587.} 若 $A=1$ 且 $C=1$，便有
+\[
+\Pi:z=\int\frac{\partial z}{\surd(1+zz)}
+=l\bigl[z+\surd(1+zz)\bigr],
+\]
+于是，要使
+\[
+l\bigl[r+\surd(1+rr)\bigr]
+=l\bigl[p+\surd(1+pp)\bigr]
++l\bigl[q+\surd(1+qq)\bigr],
+\]
+便有
+\[
+r=p\surd(1+qq)+q\surd(1+pp);
+\]
+而要使
+\[
+l\bigl[r+\surd(1+rr)\bigr]
+=l\bigl[p+\surd(1+pp)\bigr]
+-l\bigl[q+\surd(1+qq)\bigr],
+\]
+便有
+\[
+r=p\surd(1+qq)-q\surd(1+pp),
+\]
+正如由对数的性质自然可见。
+
+\section*{推论 3}
+\textbf{588.} 若在前面的一般式子中设 $q=p$，
+使 $\Pi:r=2\Pi:p$，便有
+\[
+r=2p\surd\frac{A+Cpp}{A}.
+\]
+由此再若
+\[
+q=2p\surd\frac{A+Cpp}{A},
+\]
+便有
+\[
+\Pi:r=\Pi:p+2\Pi:p=3\Pi:p,
+\]
+取
+\[
+r=p\surd\frac{A+Cqq}{A}+q\surd\frac{A+Cpp}{A}.
+\]
+但有
+\[
+\surd\frac{A+Cqq}{A}
+=\surd\left[1+\frac{4Cpp}{A}
+\left(1+\frac{Cpp}{A}\right)\right]
+=1+\frac{2Cpp}{A},
+\]
+于是要使 $\Pi:r=3\Pi:p$，便有
+\[
+r=p\left(1+\frac{2Cpp}{A}\right)
++2p\left(1+\frac{Cpp}{A}\right)
+=3p+\frac{4Cp^{3}}{A}.
+\]
+
+\section*{附注}
+\textbf{589.} 为使这种倍增能更容易继续下去，
+除了对应于方程
+\[
+\Pi:r=\Pi:p+\Pi:q
+\]
+的关系，即
+\[
+r=p\surd\frac{A+Cqq}{A}+q\surd\frac{A+Cpp}{A},
+\]
+还要注意方程
+\[
+\Pi:p=\Pi:r-\Pi:q,
+\]
+与它对应的关系是
+\[
+p=r\surd\frac{A+Cqq}{A}-q\surd\frac{A+Crr}{A};
+\]
+由此有
+\begin{align*}
+\surd\frac{A+Crr}{A}
+&=\frac{r}{q}\surd\frac{A+Cqq}{A}
+-\frac{p}{q}
+=\frac{p}{q}\left(\frac{A+Cqq}{A}\right)\\
+&\quad+\surd\left(\frac{A+Cpp}{A}\right)
+\left(\frac{A+Cqq}{A}\right)-\frac{p}{q},
+\end{align*}
+即
+\[
+\surd\frac{A+Crr}{A}
+=\frac{Cpq}{A}
++\surd\left(\frac{A+Cpp}{A}\right)
+\left(\frac{A+Cqq}{A}\right).
+\]
+因此，要使 $\Pi:r=\Pi:p+\Pi:q$，
+我们不但有
+\[
+r=p\surd\left(1+\frac{C}{A}qq\right)
++q\surd\left(1+\frac{C}{A}pp\right),
+\]
+而且有
+\[
+\surd\left(1+\frac{C}{A}rr\right)
+=\frac{C}{A}pq
++\surd\left(1+\frac{C}{A}pp\right)
+\left(1+\frac{C}{A}qq\right).
+\]
+为简便起见设
+$\surd\bigl(1+\dfrac{C}{A}pp\bigr)=P$，
+并取 $q=p$，使 $\Pi:r=2\Pi:p$，便有
+\[
+r=2Pp,\qquad
+\surd\left(1+\frac{C}{A}rr\right)
+=\frac{C}{A}pp+PP,
+\]
+把 $r$ 的这个值取作 $q$，将给出 $\Pi:r=3\Pi:p$，
+其中
+\[
+r=\frac{C}{A}p^{3}+3PPp,\qquad
+\surd\left(1+\frac{C}{A}rr\right)
+=\frac{3C}{A}Ppp+P^{3}.
+\]
+把 $r$ 的这个值再取作 $q$，将给出 $\Pi:r=4\Pi:p$，
+其中
+\[
+r=\frac{4C}{A}Pp^{3}+4P^{3}p,
+\]
+\[
+\surd\left(1+\frac{C}{A}rr\right)
+=\frac{CC}{AA}p^{4}+\frac{6C}{A}PPpp+P^{4}.
+\]
+以 $r$ 的这个值代入 $q$ 的位置，使得到
+$\Pi:r=5\Pi:p$，其中
+\[
+r=\frac{CC}{AA}p^{5}
++\frac{10C}{A}PPp^{3}+5P^{4}p,
+\]
+\[
+\surd\left(1+\frac{C}{A}rr\right)
+=\frac{5CC}{AA}Pp^{4}
++\frac{10C}{A}P^{3}pp+P^{5}.
+\]
+由此一般地可以断定，要使
+\[
+\Pi:r=n\Pi:p,
+\]
+必须有
+\begin{align*}
+r\surd\frac{C}{A}
+&=\tfrac12\left(P+p\surd\frac{C}{A}\right)^{n}
+-\tfrac12\left(P-p\surd\frac{C}{A}\right)^{n},\\
+\surd\left(1+\frac{C}{A}rr\right)
+&=\tfrac12\left(P+p\surd\frac{C}{A}\right)^{n}
++\tfrac12\left(P-p\surd\frac{C}{A}\right)^{n},
+\end{align*}
+即
+\[
+r=\frac{\surd A}{2\surd C}
+\left(P+p\surd\frac{C}{A}\right)^{n}
+-\frac{\surd A}{2\surd C}
+\left(P-p\surd\frac{C}{A}\right)^{n}.
+\]
+因此 $p$ 与 $r$ 之间的这个关系
+将满足这个微分方程
+\[
+\frac{\partial r}{\surd(A+Crr)}
+=\frac{n\,\partial p}{\surd(A+Cpp)}.
+\]
+
+同时须记住 $P=\surd\bigl(1+\dfrac{Cpp}{A}\bigr)$。
+
+\section*{问题 75}
+\textbf{590.} 若置
+$\displaystyle\int\frac{\partial z}{\surd(A+Czz)}=\Pi:z$，
+这个积分这样取，使它在置 $z=f$ 时消失，
+由此 $\Pi:z$ 成为 $z$ 的确定函数
+〔原书此处误作 $x$〕，建立这类函数之间的比较。
+
+\emph{解。} 考察这个微分方程
+\[
+\frac{\partial x}{\surd(A+Cxx)}
++\frac{\partial y}{\surd(A+Cyy)}=0,
+\]
+由此积分得
+\[
+\Pi:x+\Pi:y=\text{常数}.
+\]
+而积分也设为
+\[
+\alpha+\gamma(xx+yy)+2\delta xy=0,
+\]
+为使它成立，必须有
+\[
+-\alpha\gamma=Am,\qquad\text{且}\qquad
+\delta\delta-\gamma\gamma=Cm;
+\]
+此时将有
+\[
+\gamma x+\delta y=\surd m(A+Cyy),\qquad\text{且}\qquad
+\gamma y+\delta x=\surd m(A+Cxx).
+\]
+设积分中出现的常数这样确定：置 $x=a$ 时 $y=b$，
+则积分将是
+\[
+\Pi:x+\Pi:y=\Pi:a+\Pi:b.
+\]
+而为求得代数形式，为简便起见设
+\[
+\surd(A+Caa)=\mathfrak A,\qquad\text{且}\qquad
+\surd(A+Cbb)=\mathfrak B,
+\]
+则将有
+\[
+\gamma a+\delta b=\mathfrak B\surd m,\qquad\text{且}\qquad
+\gamma b+\delta a=\mathfrak A\surd m;
+\]
+由此推得
+\[
+\gamma=\frac{\mathfrak Ab-\mathfrak Ba}{bb-aa}\surd m,
+\qquad\text{且}\qquad
+\delta=\frac{\mathfrak Bb-\mathfrak Aa}{bb-aa}\surd m.
+\]
+因此代数积分方程将是
+\[
+(\mathfrak Ab-\mathfrak Ba)x+(\mathfrak Bb-\mathfrak Aa)y
+=(bb-aa)\surd(A+Cyy),
+\]
+即
+\[
+(\mathfrak Ab-\mathfrak Ba)y+(\mathfrak Bb-\mathfrak Aa)x
+=(bb-aa)\surd(A+Cxx).
+\]
+由此 $y$ 由 $x$ 这样确定：
+\[
+y=\frac{(\mathfrak Aa-\mathfrak Bb)x
++(bb-aa)\surd(A+Cxx)}{\mathfrak Ab-\mathfrak Ba},
+\]
+这个分数的分子分母同乘以 $\mathfrak Ab+\mathfrak Ba$，
+因
+\[
+\mathfrak A\mathfrak Abb-\mathfrak B\mathfrak Baa=A(bb-aa)
+\]
+且
+\begin{align*}
+&(\mathfrak Aa-\mathfrak Bb)(\mathfrak Ab+\mathfrak Ba)\\
+&\qquad=(\mathfrak A\mathfrak A-\mathfrak B\mathfrak B)ab
+-\mathfrak A\mathfrak B(bb-aa)
+=-(bb-aa)(Cab+\mathfrak A\mathfrak B),
+\end{align*}
+它化为
+\[
+y=-\frac{(Cab+\mathfrak A\mathfrak B)x}{A}
++\frac{(\mathfrak Ab+\mathfrak Ba)\surd(A+Cxx)}{A}.
+\]
+由此再推得
+\begin{align*}
+&(bb-aa)\surd(A+Cyy)=(\mathfrak Ab-\mathfrak Ba)x\\
+&\qquad-\frac{(\mathfrak Bb-\mathfrak Aa)^{2}x}
+{\mathfrak Ab-\mathfrak Ba}
++\frac{(\mathfrak Bb-\mathfrak Aa)(bb-aa)}
+{\mathfrak Ab-\mathfrak Ba}\surd(A+Cxx),
+\end{align*}
+即
+\[
+\surd(A+Cyy)=-\frac{C(bb-aa)}{\mathfrak Ab-\mathfrak Ba}x
++\frac{\mathfrak Bb-\mathfrak Aa}{\mathfrak Ab-\mathfrak Ba}
+\surd(A+Cxx);
+\]
+这里分子分母再同乘以 $\mathfrak Ab+\mathfrak Ba$，得
+\[
+\surd(A+Cyy)=-\frac{C(\mathfrak Ab+\mathfrak Ba)}{A}x
++\frac{(Cab+\mathfrak A\mathfrak B)}{A}\surd(A+Cxx).
+\]
+而式子 $\surd(A+Cyy)$ 的值必须宁可这样确定，
+而不是靠开方来确定，因为开方会带来含混。
+因此这个超越方程
+\[
+\Pi:r+\Pi:s=\Pi:p+\Pi:q
+\]
+给出下述代数确定式，若为简便起见我们设
+$\surd(A+Cpp)=P$、$\surd(A+Cqq)=Q$ 且
+$\surd(A+Crr)=R$，即要使
+\[
+\Pi:s=\Pi:p+\Pi:q-\Pi:r,
+\]
+将有
+\[
+s=\frac{-PQr-Cpqr+PRq+QRp}{A},\qquad\text{且}
+\]
+\[
+\surd(A+Css)=\frac{-CPqr-CQpr+CRpq+PQR}{A},
+\]
+即
+\[
+\surd(A+Css)=\frac{PQR+C(Rpq-Pqr-Qpr)}{A}.
+\]
+
+\section*{推论 1}
+\textbf{591.} 因为按假设 $\Pi:f=0$，若为简便起见设
+$\surd(A+Cff)=F$，且 $r=f$，使 $R=F$，这个方程
+\[
+\Pi:s=\Pi:p+\Pi:q
+\]
+给出
+\[
+s=\frac{F(Pq+Qp)-PQf-Cfpq}{A},\qquad\text{且}
+\]
+\[
+\surd(A+Css)=\frac{FPQ+CFpq-Cf(Pq+Qp)}{A}.
+\]
+
+\section*{推论 2}
+\textbf{592.} 若设 $q=f$ 且 $Q=F$，使 $\Pi:q=0$，这个方程
+\[
+\Pi:s=\Pi:p-\Pi:r
+\]
+给出
+\[
+s=\frac{F(Rp-Pr)+fPR-Cfpr}{A},\qquad\text{且}
+\]
+\[
+\surd(A+Css)=\frac{FPR-CFpr+Cf(Rp-Pr)}{A}.
+\]
+
+\section*{推论 3}
+\textbf{593.} 若 $C=0$ 且 $A=1$，将有
+\[
+\Pi:z=\int\partial z=z-f,
+\]
+因为积分必须这样取，使它在置 $z=f$ 时消失
+〔原书此处误作 $x=f$〕。
+此时因此将有 $P=1$、$Q=1$ 且 $R=1$；由此要使
+\[
+\Pi:s=\Pi:p+\Pi:q-\Pi:r,
+\]
+即 $s=p+q-r$，必须有
+\[
+s=-r+q+p,\qquad\text{且}\qquad\surd(1+0ss)=1,
+\]
+正如自明的那样。
+
+\section*{推论 4}
+\textbf{594.} 若取 $A=1$ 且 $C=-1$，并使
+$\Pi:z=\text{Ang.\,cos.\,}z$，使 $f=1$，将有
+\[
+\text{Arc.\,cos.\,}s=\text{Arc.\,cos.\,}p
++\text{Arc.\,cos.\,}q-\text{Arc.\,cos.\,}r,
+\]
+若有
+\[
+s=pqr-PQr+PRq+QRp,\qquad\text{且}
+\]
+\[
+\surd(1-ss)=PQR+Pqr+Qpr-Rpq,
+\]
+由此取 $r=1$，使 $R=0$，且
+$\text{Arc.\,cos.\,}r=0$，将有 $s=pq-PQ$ 且
+$\surd(1-ss)=Pq+Qp$。
+
+\section*{附注}
+\textbf{595.} 由此导出熟知的余弦规则，
+我不再更详尽地追述它们。但最容易的情形，
+即 $A=0$ 且 $C=1$，由此得
+$\Pi:z=\displaystyle\int\frac{\partial z}{z}=lz$，
+其中 $f=1$，似乎受到显著的困难困扰，
+因为 $s$ 与 $\surd(A+Czz)=z$ 的表达式趋于无穷。
+为克服这个不便，先把数 $A$ 看作无穷小，
+则将有
+\[
+P=\surd(pp+A)=p+\frac{A}{2p},\qquad
+Q=q+\frac{A}{2q},\qquad
+R=r+\frac{A}{2r}.
+\]
+因此要使 $ls=lp+lq-lr$，求得
+\begin{align*}
+As={}&-r\left(p+\frac{A}{2p}\right)
+\left(q+\frac{A}{2q}\right)-pqr\\
+&+q\left(p+\frac{A}{2p}\right)
+\left(r+\frac{A}{2r}\right)
++p\left(q+\frac{A}{2q}\right)
+\left(r+\frac{A}{2r}\right);
+\end{align*}
+而将各项展开，
+\[
+As=-\frac{Aqr}{2p}-\frac{Apr}{2q}
++\frac{Aqr}{2p}+\frac{Apq}{2r}
++\frac{Apr}{2q}+\frac{Apq}{2r},
+\]
+即 $s=\dfrac{pq}{r}$，正如对数的性质所要求的那样。
+此外，由所求得的公式不难推得这类超越函数的倍增，
+例如要使 $\Pi:y=n\Pi:x$，$x$ 与 $y$ 之间的关系
+将能代数地给出。
+
+\section*{问题 76}
+\textbf{596.} 若置
+$\Pi:z=\displaystyle\int
+\frac{\partial z(L+Mzz)}{\surd(A+Czz)}$，
+这个积分这样取，使它在置 $z=0$ 时消失，
+探究这类超越函数之间的比较。
+
+\emph{解。} 在两个变量 $x$ 与 $y$ 之间设定这个关系
+\[
+\alpha+\gamma(xx+yy)+2\delta xy=0,
+\]
+由此得
+\[
+y=\frac{-\delta x
++\surd\bigl[-\alpha\gamma+(\delta\delta-\gamma\gamma)xx\bigr]}
+{\gamma}.
+\]
+设 $-\alpha\gamma=Am$ 且 $\delta\delta-\gamma\gamma=Cm$，
+使
+\[
+\gamma y+\delta x=\surd m(A+Cxx),\qquad\text{且}\qquad
+\gamma x+\delta y=\surd m(A+Cyy).
+\]
+而对那个方程求微分，得
+\[
+\partial x(\gamma x+\delta y)
++\partial y(\gamma y+\delta x)=0,
+\]
+即
+\[
+\frac{\partial x}{\surd(A+Cxx)}
++\frac{\partial y}{\surd(A+Cyy)}=0.
+\]
+今设定
+\[
+\frac{\partial x(L+Mxx)}{\surd(A+Cxx)}
++\frac{\partial y(L+Myy)}{\surd(A+Cyy)}
+=\partial V\surd m,
+\]
+使积分得
+\[
+\Pi:x+\Pi:y=\text{常数}+V\surd m.
+\]
+因此因有
+\[
+\frac{\partial y}{\surd(A+Cyy)}
+=\frac{-\partial x}{\surd(A+Cxx)},
+\]
+将有
+\[
+\partial V\surd m=\frac{M\partial x(xx-yy)}{\surd(A+Cxx)},
+\]
+由此因
+\[
+y=\frac{\surd m(A+Cxx)-\delta x}{\gamma},
+\]
+将有
+\begin{align*}
+xx-yy=\frac{1}{\gamma\gamma}\bigl(&\gamma\gamma xx-mA-mCxx\\
+&-\delta\delta xx
++2\delta x\surd m(A+Cxx)\bigr).
+\end{align*}
+但 $\gamma\gamma-\delta\delta=-mC$，因此
+\[
+\partial V\surd m
+=\frac{M\partial x\bigl(2\delta x\surd m(A+Cxx)
+-mA-2mCxx\bigr)}{\gamma\gamma\surd(A+Cxx)},
+\]
+它的积分可以方便地取，因为得
+\[
+V\surd m=\frac{\delta Mxx\surd m}{\gamma\gamma}
+-\frac{Mmx}{\gamma\gamma}\surd(A+Cxx),
+\]
+这个式子因
+\[
+\surd m(A+Cxx)=\gamma y+\delta x,
+\]
+化为
+\[
+V\surd m
+=\frac{\delta Mxx-\gamma Mxy-\delta Mxx}{\gamma\gamma}\surd m
+=-\frac{Mxy}{\gamma}\surd m.
+\]
+因此我们将有
+\[
+\Pi:x+\Pi:y=\text{常数}-\frac{Mxy}{\gamma}\surd m,
+\]
+其中
+\[
+\gamma y+\delta x=\surd m(A+Cxx),\qquad\text{且}\qquad
+\gamma x+\delta y=\surd m(A+Cyy),
+\]
+并且此外
+\[
+-\alpha\gamma=Am,\qquad\text{且}\qquad
+\delta\delta-\gamma\gamma=Cm.
+\]
+为确定常数，我们取置 $x=0$ 时 $y=b$，使
+\[
+\Pi:x+\Pi:y=\Pi:b-\frac{Mxy}{\gamma}\surd m.
+\]
+此时则有
+\[
+\gamma b=\surd mA,\qquad\text{且}\qquad
+\delta b=\surd(mA+mCbb),
+\]
+因此
+\[
+\gamma=\frac{\surd mA}{b},\qquad\text{且}\qquad
+\delta=\frac{\surd(mA+mCbb)}{b}.
+\]
+由此因此我们断定，若有
+\[
+y\surd A+x\surd(A+Cbb)=b\surd(A+Cxx),
+\]
+以及与之归于同一的
+\[
+x\surd A+y\surd(A+Cbb)=b\surd(A+Cyy),
+\]
+将有
+\[
+\Pi:x+\Pi:y=\Pi:b-\frac{Mbxy}{\surd A},
+\]
+其中 $\Pi$ 表示其后所缀的量的这类函数，即
+\[
+\Pi:z=\int\frac{\partial z(L+Mzz)}{\surd(A+Czz)},
+\]
+这个积分这样取，使它在置 $z=0$ 时消失。
+这类函数的性质既已确立，并取消常量与变量之间的区别，
+将有
+\[
+\Pi:r=\Pi:p+\Pi:q+\frac{Mpqr}{\surd A},
+\]
+若有
+\[
+q\surd A+p\surd(A+Crr)=r\surd(A+Cpp),\qquad\text{且}
+\]
+\[
+p\surd A+q\surd(A+Crr)=r\surd(A+Cqq),
+\]
+由此得
+\[
+r=\frac{p\surd(A+Cqq)+q\surd(A+Cpp)}{\surd A},
+\qquad\text{且}
+\]
+\[
+\surd(A+Crr)
+=\frac{Cpq+\surd(A+Cpp)(A+Cqq)}{\surd A}.
+\]
+
+\section*{推论 1}
+\textbf{597.} 取 $z$ 为负的，有
+\[
+\Pi:-z=-\Pi:z,
+\]
+由此把量 $p$ 与 $q$ 取为负的，将得
+\[
+\Pi:p+\Pi:q+\Pi:r=\frac{Mpqr}{\surd A},
+\]
+若有
+\begin{align*}
+&p\surd A+q\surd(A+Crr)+r\surd(A+Cqq)=0,\quad\text{即}\\
+&q\surd A+p\surd(A+Crr)+r\surd(A+Cpp)=0,\quad\text{即}\\
+&r\surd A+p\surd(A+Cqq)+q\surd(A+Cpp)=0,\quad\text{或}\\
+&Cpq-\surd A(A+Crr)+\surd(A+Cpp)(A+Cqq)=0,
+\end{align*}
+由它构成这个关系
+\begin{align*}
+&Cpqr+p\surd(A+Cqq)(A+Crr)
++q\surd(A+Cpp)(A+Crr)\\
+&\qquad+r\surd(A+Cpp)(A+Cqq)=0.
+\end{align*}
+
+\section*{推论 2}
+\textbf{598.} 因此用这种方法可以给出三个这类函数
+$\Pi:z$，它们的和容许代数地表示；
+而我们关于和所证明的，也适用于两数之和减去第三数。
+
+\section*{推论 3}
+\textbf{599.} 若设 $L=A$ 且 $M=C$，所提出的函数
+$\Pi:z=\int\partial z\surd(A+Czz)$，
+表示一条曲线的面积，这条曲线的横坐标 $z$
+对应纵坐标 $\surd(A+Czz)$；
+而三个这类面积的和将这样代数地给出：
+\[
+\Pi:p+\Pi:q+\Pi:r=\frac{Cpqr}{\surd A},
+\]
+若在 $p$、$q$、$r$ 之间设定上面的关系。
+
+\section*{附注}
+\textbf{600.} 这个性质源于微分 $\partial V$
+容许积分。因为当有
+\[
+\partial V\surd m=\frac{M\partial x(xx-yy)}{\surd(A+Cxx)},
+\]
+因
+\[
+\surd m(A+Cxx)=\gamma y+\delta x,
+\]
+将有
+\[
+\partial V=\frac{M\partial x(xx-yy)}{\gamma y+\delta x},
+\]
+它的积分可以方便地由所设方程
+\[
+\alpha+\gamma(xx+yy)+2\delta xy=0
+\]
+确定。因为设
+\[
+xx+yy=tt,\qquad\text{且}\qquad xy=u,
+\]
+将有
+\[
+\alpha+\gamma tt+2\delta u=0,
+\]
+而取微分，
+\[
+x\partial x+y\partial y=t\partial t;\qquad
+x\partial y+y\partial x=\partial u,\qquad\text{且}\qquad
+\gamma t\partial t+\delta\partial u=0;
+\]
+由前两个推得
+\[
+(xx-yy)\partial x=xt\partial t-y\partial u,
+\qquad\text{且因}\qquad
+t\partial t=-\frac{\delta\partial u}{\gamma},
+\]
+将有
+\[
+(xx-yy)\partial x=-\frac{\partial u}{\gamma}(\delta x+\gamma y),
+\]
+以致有
+\[
+\frac{\partial x(xx-yy)}{\gamma y+\delta x}
+=-\frac{\partial u}{\gamma},
+\qquad\text{由此}\qquad
+\partial V=-\frac{M\partial u}{\gamma},
+\]
+由此显然随之而来
+\[
+V=-\frac{Mu}{\gamma}=-\frac{Mxy}{\gamma},
+\]
+正如我们在解中更费力地求出的那样。
+但这个运算将能方便地用于下一个问题，
+在那里我们要考察更复杂的式子。
+
+\section*{问题 77}
+\textbf{601.}〔原书条目号误印作 604。〕若置
+\[
+\Pi:z=\int\frac{\partial z(L+Mzz+Nz^{4}+Oz^{6}+\text{等等})}
+{\surd(A+Czz)},
+\]
+这个积分这样取，使它在置 $z=0$ 时消失，
+探究这类超越函数之间的比较。
+
+\emph{解。} 如前在变量 $x$ 与 $y$ 之间设定这个关系
+\[
+\alpha+\gamma(xx+yy)+2\delta xy=0,
+\]
+设
+\[
+-\alpha\gamma=Am,\qquad\text{且}\qquad
+\delta\delta-\gamma\gamma=Cm,
+\]
+则将得
+\[
+\gamma y+\delta x=\surd m(A+Cxx),\qquad\text{且}\qquad
+\gamma x+\delta y=\surd m(A+Cyy),
+\]
+而取微分，
+\[
+\frac{\partial x}{\surd(A+Cxx)}
++\frac{\partial y}{\surd(A+Cyy)}=0.
+\]
+今设定
+\begin{align*}
+&\frac{\partial x(L+Mxx+Nx^{4}+Ox^{6})}{\surd(A+Cxx)}\\
+&\qquad+\frac{\partial y(L+Myy+Ny^{4}+Oy^{6})}
+{\surd(A+Cyy)}=\partial V\surd m,
+\end{align*}
+使
+\[
+\Pi:x+\Pi:y=\text{常数}+V\surd m.
+\]
+但因
+\[
+\frac{\partial y}{\surd(A+Cyy)}
+=-\frac{\partial x}{\surd(A+Cxx)},
+\]
+这个方程化为
+\[
+\frac{\partial x\bigl[M(xx-yy)+N(x^{4}-y^{4})
++O(x^{6}-y^{6})\bigr]}{\surd(A+Cxx)}
+=\partial V\surd m,
+\]
+且因 $\surd m(A+Cxx)=\gamma y+\delta x$，化为这个：
+\[
+\frac{\partial x(xx-yy)\bigl[M+N(xx+yy)
++O(x^{4}+xxyy+y^{4})\bigr]}{\gamma y+\delta x}
+=\partial V.
+\]
+今设 $xx+yy=tt$ 且 $xy=u$，使有
+\[
+\alpha+\gamma tt+2\delta u=0,\qquad\text{且}\qquad
+\gamma t\partial t+\delta\partial u=0,
+\]
+即
+\[
+t\partial t=-\frac{\delta\partial u}{\gamma},
+\]
+并且因
+\[
+x\partial x+y\partial y=t\partial t,\qquad\text{且}\qquad
+x\partial y+y\partial x=\partial u,
+\]
+由此我们推得
+\[
+(xx-yy)\partial x=xt\partial t-y\partial u
+=-\frac{\partial u}{\gamma}(\gamma y+\delta x),
+\]
+因此
+\[
+\frac{\partial x(xx-yy)}{\gamma y+\delta x}
+=-\frac{\partial u}{\gamma},
+\]
+由此我们将有
+\[
+\partial V=-\frac{\partial u}{\gamma}
+\bigl[M+N(xx+yy)+O(x^{4}+xxyy+y^{4})\bigr].
+\]
+但有
+\[
+xx+yy=tt=\frac{-\alpha-\delta u}{\gamma},
+\qquad\text{且}
+\]
+\[
+x^{4}+xxyy+y^{4}=t^{4}-uu.
+\]
+而须注意 $\dfrac{\partial u}{\gamma}=-\dfrac{t\partial t}{\delta}$，
+由此我们断定
+\[
+\partial V=-\frac{M\partial u}{\gamma}
++\frac{Nt^{3}\partial t}{\delta}
++\frac{Ot^{5}\partial t}{\delta}
++\frac{Ouu\partial u}{\gamma},
+\]
+这样积分便得
+\[
+V=-\frac{Mu}{\gamma}+\frac{Nt^{4}}{4\delta}
++\frac{Ot^{6}}{6\delta}+\frac{Ou^{3}}{3\gamma}.
+\]
+而若今设 $x=0$ 时 $y=b$，将有
+$\gamma=\dfrac{\surd mA}{b}$、
+$\delta=\dfrac{\surd m(A+Cbb)}{b}$
+且 $\alpha=-b\surd mA$，此时则有
+\[
+y\surd A+x\surd(A+Cbb)=b\surd(A+Cxx),
+\]
+\[
+x\surd A+y\surd(A+Cbb)=b\surd(A+Cyy),\qquad\text{且}
+\]
+\[
+b\surd A=x\surd(A+Cyy)+y\surd(A+Cxx).
+\]
+由此因有
+\begin{align*}
+V={}&-\frac{Mbxy}{\surd mA}
++\frac{Nb(xx+yy)^{2}}{4\surd m(A+Cbb)}\\
+&+\frac{Ob(xx+yy)^{3}}{6\surd m(A+Cbb)}
++\frac{Obx^{3}y^{3}}{3\surd mA},
+\end{align*}
+我们的关系——前面的确定式满足它——
+在超越函数之间将是
+\begin{align*}
+\Pi:x+\Pi:y={}&\Pi:b-\frac{Mbxy}{\surd A}
++\frac{Nb(xx+yy)^{2}}{4\surd(A+Cbb)}\\
+&+\frac{Ob(xx+yy)^{3}}{6\surd(A+Cbb)}
++\frac{Obx^{3}y^{3}}{3\surd A}\\
+&-\frac{Nb^{5}}{4\surd(A+Cbb)}
+-\frac{Ob^{7}}{6\surd(A+Cbb)};
+\end{align*}
+这里须注意，在有理式方面有
+\[
+-b\surd A+\frac{(xx+yy)\surd A}{b}
++\frac{2xy\surd(A+Cbb)}{b}=0,
+\]
+即
+\[
+xx+yy=bb-\frac{2xy\surd(A+Cbb)}{\surd A}.
+\]
+由此推得
+\[
+(xx+yy)^{2}-b^{4}
+=-\frac{4bbxy\surd(A+Cbb)}{\surd A}
++\frac{4xxyy(A+Cbb)}{A},
+\qquad\text{且}
+\]
+\begin{align*}
+&(xx+yy)^{3}-b^{6}
+=-\frac{6b^{4}xy\surd(A+Cbb)}{\surd A}
++\frac{12bbxxyy(A+Cbb)}{A}\\
+&\qquad-\frac{8x^{3}y^{3}(A+Cbb)^{\frac{3}{2}}}{A\surd A};
+\end{align*}
+以致我们的方程是
+\begin{align*}
+\Pi:x+\Pi:y={}&\Pi:b-\frac{Mbxy}{\surd A}
+-\frac{Nb^{3}xy}{\surd A}
++\frac{Nbxxyy}{A}\surd(A+Cbb)
+-\frac{Ob^{4}xy}{\surd A}\\
+&+\frac{2Ob^{3}xxyy}{A}\surd(A+Cbb)
+-\frac{Obx^{3}y^{3}}{3A\surd A}(3A+4Cbb).
+\end{align*}
+
+\section*{推论 1}
+\textbf{602.} 若设 $b=r$、$x=-p$、$y=-q$，
+我们的方程将是
+\begin{align*}
+\Pi:p+\Pi:q+\Pi:r
+={}&\frac{pqr}{\surd A}(M+Nrr+Or^{4})\\
+&-\frac{ppqq\surd(A+Crr)}{A}(Nr+2Or^{3})\\
+&+\frac{Op^{3}q^{3}r}{3A\surd A}(3A+4Crr),
+\end{align*}
+其中
+\[
+pp+qq=rr-\frac{2pq}{\surd A}\surd(A+Crr),
+\]
+由此得
+\[
+\frac{\surd(A+Crr)}{\surd A}=\frac{rr-pp-qq}{2pq}.
+\]
+
+\section*{推论 2}
+\textbf{603.} 以这个值代入
+$\dfrac{\surd(A+Crr)}{\surd A}$，
+将得到下述方程，其中三个量 $p$、$q$、$r$
+同等地进入：
+\begin{align*}
+\Pi:p+\Pi:q+\Pi:r
+={}&\frac{Mpqr}{\surd A}
++\frac{Npqr}{2\surd A}(pp+qq+rr)\\
+&+\frac{Opqr}{3\surd A}
+(p^{4}+q^{4}+r^{4}+ppqq+pprr+qqrr),
+\end{align*}
+上面的式子满足它，或者这个有理式满足它：
+\[
+\frac{4Cppqqrr}{A}
+=p^{4}+q^{4}+r^{4}-2ppqq-2pprr-2qqrr.
+\]
+
+\section*{推论 3}
+\textbf{604.} 若我们还给积分式子的分子添上项 $Pz^{8}$，
+使有
+\[
+\Pi:z=\int\frac{\partial z(L+Mzz+Nz^{4}+Oz^{6}+Pz^{8})}
+{\surd(A+Czz)},
+\]
+则刚求得的方程还会多出一项
+\begin{align*}
+\frac{Ppqr}{4\surd A}\bigl(&p^{6}+q^{6}+r^{6}
++ppq^{4}+ppr^{4}+p^{4}qq\\
+&+p^{4}rr+q^{4}rr+qqr^{4}
++\tfrac{4}{3}ppqqrr\bigr).
+\end{align*}
+
+\section*{附注}
+\textbf{605.} 这些关系也可以由上面的化约导出，
+因为由此有
+$\Pi:z=E\displaystyle\int\frac{\partial z}{\surd(A+Czz)}$
+加上一个代数量，若这里依次以量 $p$、$q$、$r$ 代替 $z$，
+它们如我们前面所说明的那样彼此依赖，将有
+\[
+\int\frac{\partial p}{\surd(A+Cpp)}
++\int\frac{\partial q}{\surd(A+Cqq)}
++\int\frac{\partial r}{\surd(A+Crr)}=0;
+\]
+由此我们断定
+\[
+\Pi:p+\Pi:q+\Pi:r=f:p+f:q+f:r,
+\]
+其中 $f$ 表示其后所缀的量的某个代数函数；
+而这三个函数的和将归结到前面求得的表达式，
+只要顾及 $p$、$q$、$r$ 之间所给关系的规定：
+即由此字母 $C$ 应当消去。但这个化约将需要巨大的劳动。
+而这里尤其应当考察我所用的方法，
+它既然完全独特，似乎引向更艰难的问题。
+确实，我将在下一章讲授的超越函数的比较，
+似乎几乎不能用别的方法探究，
+由此这种方法的用处将在下一章中特别显现出来。
+
+% —— 本文件译完全章 §580--§605（原书 p.365--388）；
+% 下一章 Caput VI 自 p.389 起。

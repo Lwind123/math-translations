@@ -1,0 +1,1538 @@
+% 欧拉《积分学原理》卷一 第一部分第一节第九章
+% 底本：1824 年第三版（圣彼得堡）拉丁原文，正文 p.225 起，
+% §356 起（问题 43）；本文件译全章 §356--§396
+% （p.225--250，问题 43--48、定义、推论、附注、例题 1--5），
+% 其中 §375--§396（p.237 下半--250，记号 (p/q)、问题 46--48
+% 及 §396 附注）为续译；§396 末即第一部分第一节末，
+% 其后为第二节（原书 p.253 起，§397 起）。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 章题原文 De evolutione integralium per producta infinita，
+% 直译「积分按无穷乘积展开」。
+% 记号从原书：微分记作 \partial x，平方写作 xx、nn、mm，
+% 根号 \surd\,(1-xx) 即今 \sqrt{1-x^2}，左上小字为根指数；
+% i 在本章表示无穷大的数（numerus infinitus），不是虚数单位；
+% \mu、\nu、\alpha 为有限数；积分均如此确定：x=0 时为零，
+% 再置 x=1（或 z=\infty）取其值，今即定积分。
+% sin.、cos. 从原书缩写；\pi 为半圆周（半径为 1 时）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{积分按无穷乘积展开}
+% De evolutione integralium per producta infinita
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % Wallis 乘积的部分乘积逼近 pi/2（§356--357）
+  \draw[->,gray] (0,0) -- (6.4,0) node[right] {因子对数};
+  \draw[->,gray] (0,0) -- (0,3.6) node[above] {部分乘积};
+  \draw[softred,very thick,dashed] (0,3.14) -- (6.1,3.14)
+    node[right,softred] {$\dfrac{\pi}{2}$};
+  \fill[deepblue] (0.8,2.67) circle (3pt);
+  \fill[softorange] (1.8,2.84) circle (3pt);
+  \fill[softgreen] (2.8,2.93) circle (3pt);
+  \fill[softpurple] (3.8,2.97) circle (3pt);
+  \fill[deepblue] (4.8,3.00) circle (3pt);
+  \fill[softorange] (5.8,3.02) circle (3pt);
+  \draw[deepblue,thick]
+    (0.8,2.67) -- (1.8,2.84) -- (2.8,2.93)
+    -- (3.8,2.97) -- (4.8,3.00) -- (5.8,3.02);
+  \node[below] at (0.8,-0.08) {$1$};
+  \node[below] at (1.8,-0.08) {$2$};
+  \node[below] at (2.8,-0.08) {$3$};
+  \node[below] at (3.8,-0.08) {$4$};
+  \node[below] at (4.8,-0.08) {$5$};
+  \node[below] at (5.8,-0.08) {$6$};
+  \node[deepblue,above left] at (0.8,2.67)
+    {$\frac{2}{1}\cdot\frac{2}{3}$};
+  \node[align=center,font=\small] at (3.1,-1.05)
+    {$\dfrac{\pi}{2}=\dfrac{2\cdot2}{1\cdot3}\cdot
+     \dfrac{4\cdot4}{3\cdot5}\cdot\dfrac{6\cdot6}{5\cdot7}\cdots$
+     的部分乘积自下方逼近 $\dfrac{\pi}{2}$（§356）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 43}
+\textbf{356.} 把此积分
+$\displaystyle\int\frac{\partial x}{\surd(1-xx)}$ 在情形
+$x=1$ 时所取的值，展开为无穷乘积。
+
+\emph{解。} 正如我们在上面把较高的式化归为较简单的式，
+这里我们把式
+$\displaystyle\int\frac{\partial x}{\surd(1-xx)}$
+不断地引向更高的式。即当置 $x=1$ 时有
+\[
+\int\frac{x^{m-1}\partial x}{\surd(1-xx)}
+=\frac{m+1}{m}\int\frac{x^{m+1}\partial x}{\surd(1-xx)},
+\]
+便有
+\[
+\begin{aligned}
+\int\frac{\partial x}{\surd(1-xx)}
+&=\frac{2}{1}\int\frac{xx\,\partial x}{\surd(1-xx)}
+ =\frac{2\cdot4}{1\cdot3}
+   \int\frac{x^{4}\partial x}{\surd(1-xx)}\\
+&=\frac{2\cdot4\cdot6}{1\cdot3\cdot5}
+   \int\frac{x^{6}\partial x}{\surd(1-xx)}\quad\text{等等，}
+\end{aligned}
+\]
+由此我们断定，不定地〔即对任意 $i$〕将有
+\[
+\int\frac{\partial x}{\surd(1-xx)}
+=\frac{2\cdot4\cdot6\cdot8\cdots\cdots2i}
+       {1\cdot3\cdot5\cdot7\cdots\cdots(2i-1)}
+ \int\frac{x^{2i}\partial x}{\surd(1-xx)},
+\]
+甚至当为 $i$ 取无穷大的数时也是如此。
+现在以同样的方式，我们从式
+$\displaystyle\int\frac{x\partial x}{\surd(1-xx)}$
+上升，将求得
+\[
+\int\frac{x\partial x}{\surd(1-xx)}
+=\frac{3\cdot5\cdot7\cdot9\cdots\cdots(2i+1)}
+       {2\cdot4\cdot6\cdot8\cdots\cdots2i}
+ \int\frac{x^{2i+1}\partial x}{\surd(1-xx)},
+\]
+并且我注意到，若 $i$ 是无穷大的数，这两个式
+\[
+\int\frac{x^{2i}\partial x}{\surd(1-xx)}
+\quad\text{与}\quad
+\int\frac{x^{2i+1}\partial x}{\surd(1-xx)}
+\]
+将具有相等之比〔译注：即彼此相等〕。因为从主要的
+化归式〔即本节开头的递推式〕显然可见，若 $m$ 是
+无穷大的数，便有
+\[
+\int\frac{x^{m-1}\partial x}{\surd(1-xx)}
+=\int\frac{x^{m+1}\partial x}{\surd(1-xx)}
+=\int\frac{x^{m+3}\partial x}{\surd(1-xx)},
+\]
+从而一般地
+\[
+\int\frac{x^{m+\mu}\partial x}{\surd(1-xx)}
+=\int\frac{x^{m+\nu}\partial x}{\surd(1-xx)},
+\]
+无论 $\mu$ 与 $\nu$ 之间的差有多大，只要它是有限的。
+于是既然
+$\displaystyle\int\frac{x^{2i}\partial x}{\surd(1-xx)}
+ =\int\frac{x^{2i+1}\partial x}{\surd(1-xx)}$，
+若我们置
+\[
+\frac{2\cdot4\cdot6\cdots\cdots2i}
+     {1\cdot3\cdot5\cdots\cdots(2i-1)}=M
+\quad\text{与}\quad
+\frac{3\cdot5\cdot7\cdot9\cdots\cdots(2i+1)}
+     {2\cdot4\cdot6\cdot8\cdots\cdots2i}=N,
+\]
+便有
+$\displaystyle\int\frac{\partial x}{\surd(1-xx)}:
+ \int\frac{x\partial x}{\surd(1-xx)}=M:N$，
+此处置 $x=1$。但
+$\displaystyle\int\frac{x\partial x}{\surd(1-xx)}=1$，
+且
+$\displaystyle\int\frac{\partial x}{\surd(1-xx)}=\frac{\pi}{2}$，
+由此推得
+$\displaystyle\int\frac{\partial x}{\surd(1-xx)}=\frac{M}{N}$；
+因为乘积 $M$ 与 $N$ 由相等数目的因子构成，
+若我们以乘积 $N$ 的第一个因子 $\frac32$ 除乘积 $M$
+的第一个因子 $\frac21$，以 $\frac54$ 除 $\frac43$，
+如此等等，便有
+\[
+\frac{M}{N}
+=\frac{2\cdot2}{1\cdot3}\cdot\frac{4\cdot4}{3\cdot5}
+ \cdot\frac{6\cdot6}{5\cdot7}\cdot\frac{8\cdot8}{7\cdot9}
+ \quad\text{等等，}
+\]
+由此我们得到，在情形 $x=1$ 时，经由无穷乘积，
+\[
+\int\frac{\partial x}{\surd(1-xx)}
+=\frac{2\cdot2}{1\cdot3}\cdot\frac{4\cdot4}{3\cdot5}
+ \cdot\frac{6\cdot6}{5\cdot7}\cdot\frac{8\cdot8}{7\cdot9}
+ \quad\text{等等。}=\frac{\pi}{2}.
+\]
+
+\section*{推论 1}
+\textbf{357.} 所以对于 $\pi$ 本身的值，我们导出了
+同一个无穷乘积，它从前就已被沃利斯（Wallisius）
+发现，其真实性我们在《引论》〔译注：指《无穷分析引论》〕
+中也已确认，走的是极不相同的道路；于是将有
+\[
+\pi=2\cdot\frac{2\cdot2}{1\cdot3}\cdot\frac{4\cdot4}{3\cdot5}
+ \cdot\frac{6\cdot6}{5\cdot7}\cdot\frac{8\cdot8}{7\cdot9}
+ \quad\text{等等。}
+\]
+
+\section*{推论 2}
+\textbf{358.} 各个因子在这个乘积中按什么次序排列，
+是无关紧要的，只要不漏掉任何一个。于是把开头的
+几个单独取出来，其余的可以按应有的次序排列；
+例如
+\[
+\begin{aligned}
+\frac{\pi}{2}&=\frac21\times
+ \frac{2\cdot4}{3\cdot3}\cdot\frac{4\cdot6}{5\cdot5}
+ \cdot\frac{6\cdot8}{7\cdot7}\cdot\frac{8\cdot10}{9\cdot9}
+ \quad\text{等等，或}\\
+\frac{\pi}{2}&=\frac{2\cdot4}{1\cdot3}\times
+ \frac{2\cdot6}{3\cdot5}\cdot\frac{4\cdot8}{5\cdot7}
+ \cdot\frac{6\cdot10}{7\cdot9}\cdot\frac{8\cdot12}{9\cdot11}
+ \quad\text{等等，或}\\
+\frac{\pi}{2}&=\frac23\times
+ \frac{2\cdot4}{1\cdot5}\cdot\frac{4\cdot6}{3\cdot7}
+ \cdot\frac{6\cdot8}{5\cdot9}\cdot\frac{8\cdot10}{7\cdot11}
+ \quad\text{等等，或}\\
+\frac{\pi}{2}&=\frac{2\cdot4}{3\cdot5}\times
+ \frac{2\cdot6}{1\cdot7}\cdot\frac{4\cdot8}{3\cdot9}
+ \cdot\frac{6\cdot10}{5\cdot11}\cdot\frac{8\cdot12}{7\cdot13}
+ \quad\text{等等。}
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{359.} 所以这一展开的根据在于：
+积分
+$\displaystyle\int\frac{x^{i+\alpha}\partial x}{\surd(1-xx)}$
+的值，此处 $i$ 表示无穷大的数，无论有限数 $\alpha$
+如何变化，都是同一个。而这一点从化归式
+\[
+\int\frac{x^{i-1}\partial x}{\surd(1-xx)}
+=\frac{i+1}{i}\int\frac{x^{i+1}\partial x}{\surd(1-xx)}
+\]
+是显然的，若为 $\alpha$ 取相差为二的值。
+其次又毫无疑问，这个积分
+$\displaystyle\int\frac{x^{i+\alpha}\partial x}{\surd(1-xx)}$
+被包含在
+$\displaystyle\int\frac{x^{i}\partial x}{\surd(1-xx)}$
+与
+$\displaystyle\int\frac{x^{i+2}\partial x}{\surd(1-xx)}$
+之间，仿佛被包含在两个界限之间；这两个界限既然
+彼此相等，一切居中的式也必然与它们相等。
+而这一点更广泛地适用于更复杂的式，以致当 $i$
+表示无穷大的数时，有
+\[
+\int\frac{x^{i+\alpha}\partial x}{(1-x^{n})^{\frac{n-k}{n}}}
+=\int\frac{x^{i}\partial x}{(1-x^{n})^{\frac{n-k}{n}}}.
+\]
+因为既然有
+\[
+\int\frac{x^{m+n-1}\partial x}{(1-x^{n})^{\frac{n-k}{n}}}
+=\frac{m}{m+k}
+ \int\frac{x^{m-1}\partial x}{(1-x^{n})^{\frac{n-k}{n}}},
+\]
+这些式在置 $m=\infty$ 时是相等的；由此它们在
+$\alpha=n$、或 $\alpha=2n$、或 $\alpha=3n$ 等等情形
+下的相等也可看清；但若 $\alpha$ 取某个居中的值，
+该式本身的值也必须取一个介于那些相等的值之间的
+居中值，因此将与它们相等。于是这一原理确立之后，
+我们便能解下面的问题。
+
+\section*{问题 44}
+\textbf{360.} 把这两个积分
+\[
+\int x^{m-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}
+\quad\text{与}\quad
+\int x^{\mu-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}
+\]
+在情形 $x=1$ 时的比，用无穷多个因子的乘积表示出来。
+
+\emph{解。} 既然有
+\[
+\int x^{m-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}
+=\frac{m+k}{n}\int x^{m+n-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}
+\]
+〔译注：原书此处系数作 $\dfrac{m+k}{n}$，当为
+$\dfrac{m+k}{m}$ 之误印，下式分母亦作 $m$；
+译文照录原书，未默改〕，
+在情形 $x=1$ 时，这个积分的值将以下面的方式
+化归为一个无穷远的积分：
+\[
+\begin{aligned}
+&\int x^{m-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}\\
+&\qquad=\frac{(m+k)(m+k+n)(m+k+2n)\cdots\cdots(m+k+in)}
+ {m\;(m+n)\;(m+2n)\;\cdots\cdots(m+in)}
+ \int x^{m+in+n-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}},
+\end{aligned}
+\]
+此处我们假定 $i$ 表示无穷大的数。而以同样的方式，
+对于所提出的另一个式，将有
+\[
+\begin{aligned}
+&\int x^{\mu-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}\\
+&\qquad=\frac{(\mu+k)(\mu+k+n)(\mu+k+2n)\cdots\cdots(\mu+k+in)}
+ {\mu\;(\mu+n)\;(\mu+2n)\;\cdots\cdots(\mu+in)}
+ \int x^{\mu+in+n-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}},
+\end{aligned}
+\]
+而这两个最后的积分式，由于指数无穷大，将是相等的，
+尽管数 $m$ 与 $\mu$ 不相等；同时这两个无穷乘积
+又由相等数目的因子构成。因此，若逐个相除，
+即以第一个除第一个、第二个除第二个，所提出的
+两个积分的比将这样表示：
+\[
+\frac{\displaystyle\int x^{m-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}}
+     {\displaystyle\int x^{\mu-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}}
+=\frac{\mu(m+k)}{m(\mu+k)}
+ \cdot\frac{(\mu+n)(m+k+n)}{(m+n)(\mu+k+n)}
+ \cdot\frac{(\mu+2n)(m+k+2n)}{(m+2n)(\mu+k+2n)}
+ \quad\text{等等，}
+\]
+前提是两个积分都如此确定：置 $x=0$ 时它们消失，
+然后再置 $x=1$；而字母 $m,\mu,n,k$ 必须表示正数。
+
+\section*{推论 1}
+\textbf{361.} 若数 $m$ 与 $\mu$ 之差等于 $n$ 的倍数，
+在所求得的乘积中无穷多个因子将彼此消去，
+只剩下有限数目的因子；例如若 $\mu=m+n$，将有
+\[
+\frac{(m+n)(m+k)}{m(m+k+n)}
+\cdot\frac{(m+2n)(m+k+n)}{(m+n)(m+k+2n)}
+\cdot\frac{(m+3n)(m+k+2n)}{(m+2n)(m+k+3n)}
+\quad\text{等等，}
+\]
+它化为 $\dfrac{m+k}{m}$。
+
+\section*{推论 2}
+\textbf{362.} 而那个乘积的值必然是有限的，
+这一点既从它所表示其比的积分式看得出来，
+也从这一点看得出来：在各个因子中，分子与分母
+交替地较大和较小。
+
+\section*{推论 3}
+\textbf{363.} 若我们置 $m=1$、$\mu=3$、$n=4$ 且
+$k=2$，便有
+\[
+\frac{\displaystyle\int\frac{\partial x}{\surd(1-x^{4})}}
+     {\displaystyle\int\frac{xx\,\partial x}{\surd(1-x^{4})}}
+=\frac{3\cdot3}{1\cdot6}\cdot\frac{7\cdot7}{5\cdot10}
+ \cdot\frac{11\cdot11}{9\cdot14}\cdot\frac{15\cdot15}{13\cdot18}
+ \quad\text{等等。}
+\]
+而我们在上面求得，这两个式的乘积是
+$=\dfrac{\pi}{4}$。
+
+\section*{问题 45}
+\textbf{364.} 把此积分
+$\displaystyle\int x^{m-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}$
+在置 $x=1$ 时所取的值，用无穷乘积表示出来。
+
+\emph{解。} 既然在前一问题中，这个积分与另一个
+$\displaystyle\int x^{\mu-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}$
+的比已用无穷乘积给出，在后者中，指数 $\mu$ 应
+这样取，使积分能够展出〔即能用初等式表示〕。
+于是取 $\mu=n$，积分便成为
+\[
+C-\frac1k(1-x^{n})^{\frac{k}{n}}
+=\frac{1-(1-x^{n})^{\frac{k}{n}}}{k},
+\]
+如此确定：置 $x=0$ 时它消失；现在按条件所要求
+置 $x=1$，又因为这个积分将是 $=\dfrac1k$，
+我们便有，所提出的式在情形 $x=1$ 时的积分
+这样表示：
+\[
+\int x^{m-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}
+=\frac1k\cdot\frac{n(m+k)}{m(k+n)}
+ \cdot\frac{2n(m+k+n)}{(m+n)(k+2n)}
+ \cdot\frac{3n(m+k+2n)}{(m+2n)(k+3n)}
+ \quad\text{等等，}
+\]
+它把各个因子分开，可以这样表示：
+\[
+\int x^{m-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}
+=\frac{n}{mk}\cdot\frac{2n(m+k)}{(m+n)(k+n)}
+ \cdot\frac{3n(m+k+n)}{(m+2n)(k+2n)}
+ \cdot\frac{4n(m+k+2n)}{(m+3n)(k+3n)}
+ \quad\text{等等。}
+\]
+
+\section*{推论 1}
+\textbf{365.} 既然在这个表达式中字母 $m$ 与 $k$
+可以互换，由此还推出，这些积分在置 $x=1$ 时
+彼此相等：
+\[
+\int x^{m-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}
+=\int x^{k-1}\partial x\,(1-x^{n})^{\frac{m-n}{n}},
+\]
+这一相等我们上面在 §349 已经导出。
+
+\section*{推论 2}
+\textbf{366.} 既然我们的式的值，若 $m=n-k$，
+等于
+$\displaystyle\int\frac{z^{k-1}\partial z}{1+z^{n}}$
+在置 $z=\infty$ 时的值，若因 $m+k=n$ 我们置
+$m=\dfrac{n-\alpha}{2}$ 且 $k=\dfrac{n+\alpha}{2}$，
+将有
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{(1-x^{n})^{\frac{n+\alpha}{2n}}}
+&=\int\frac{x^{k-1}\partial x}{(1-x^{n})^{\frac{n-\alpha}{2n}}}
+ =\int\frac{z^{k-1}\partial z}{1+z^{n}}
+ =\int\frac{z^{m-1}\partial z}{1+z^{n}}\\
+&=\frac{4n}{nn-\alpha\alpha}
+ \cdot\frac{2\cdot4nn}{9nn-\alpha\alpha}
+ \cdot\frac{4\cdot6nn}{25nn-\alpha\alpha}
+ \cdot\frac{6\cdot8nn}{49nn-\alpha\alpha}
+ \quad\text{等等。}
+\end{aligned}
+\]
+这个乘积也可以这样展出：
+\[
+\frac{2}{\,n-\alpha\,}
+\cdot\frac{2n\cdot2n}{(n+\alpha)(3n-\alpha)}
+\cdot\frac{4n\cdot4n}{(3n+\alpha)(5n-\alpha)}
+\cdot\frac{6n\cdot6n}{(5n+\alpha)(7n-\alpha)}
+\quad\text{等等，}
+\]
+所以它也表示
+$\displaystyle\frac{\pi}{n\sin.\frac{m\pi}{n}}
+ =\frac{\pi}{n\cos.\frac{\alpha\pi}{2n}}$
+的值，依 §351。
+
+\section*{推论 3}
+\textbf{367.} 或者若简单地置 $k=n-m$，便有
+\[
+\int\frac{x^{m-1}\partial x}{(1-x^{n})^{\frac{m}{n}}}
+=\int\frac{x^{\,n-m-1}\partial x}{(1-x^{n})^{\frac{n-m}{n}}}
+=\int\frac{z^{m-1}\partial z}{1+z^{n}}
+=\int\frac{z^{\,n-m-1}\partial z}{1+z^{n}}
+\]
+\[
+=\frac{1}{\,n-m\,}\cdot\frac{nn}{m(2n-m)}
+ \cdot\frac{4nn}{(n+m)(3n-m)}
+ \cdot\frac{9nn}{(2n+m)(4n-m)}
+ \quad\text{等等，}
+\]
+这一形式是从前一形式产生的。于是这一相等成立，
+若置 $x=1$ 且 $z=\infty$。
+
+\section*{附注 1}
+\textbf{368.} 而在《引论》中，我为角的倍增曾求得
+\[
+\sin.\frac{m\pi}{n}
+=\frac{m\pi}{n}\Bigl(1-\frac{mm}{nn}\Bigr)
+ \Bigl(1-\frac{mm}{4nn}\Bigr)
+ \Bigl(1-\frac{mm}{9nn}\Bigr)
+ \Bigl(1-\frac{mm}{16nn}\Bigr)\quad\text{等等，}
+\]
+又既然
+$\sin.\dfrac{(n-m)\pi}{n}=\sin.\dfrac{m\pi}{n}$，
+因 $n-m=k$，也将有
+\[
+\sin.\frac{m\pi}{n}
+=\frac{k\pi}{n}\Bigl(1-\frac{kk}{nn}\Bigr)
+ \Bigl(1-\frac{kk}{4nn}\Bigr)
+ \Bigl(1-\frac{kk}{9nn}\Bigr)
+ \Bigl(1-\frac{kk}{16nn}\Bigr)\quad\text{等等，}
+\]
+它化为这一形式
+\[
+\sin.\frac{m\pi}{n}
+=\frac{k\pi}{n}\cdot\frac{(n-k)(n+k)}{nn}
+ \cdot\frac{(2n-k)(2n+k)}{4nn}
+ \cdot\frac{(3n-k)(3n+k)}{9nn}\quad\text{等等，}
+\]
+并把 $k$ 的值代回，
+\[
+\sin.\frac{m\pi}{n}
+=\frac{\pi}{n}(n-m)\cdot\frac{m(2n-m)}{nn}
+ \cdot\frac{(n+m)(3n-m)}{4nn}
+ \cdot\frac{(2n+m)(4n-m)}{9nn}\quad\text{等等，}
+\]
+由此显然可见，对于
+$\displaystyle\frac{\pi}{n\sin.\frac{m\pi}{n}}$
+求得的是同一个乘积，它表示我们的积分的值；
+这样我们便为上面经许多迂回所证明的那个卓越定理，
+有了新的证明，即
+\[
+\int\frac{x^{m-1}\partial x}{(1-x^{n})^{\frac{m}{n}}}
+=\int\frac{x^{\,n-m-1}\partial x}{(1-x^{n})^{\frac{n-m}{n}}}
+=\int\frac{z^{m-1}\partial z}{1+z^{n}}
+=\int\frac{z^{\,n-m-1}\partial z}{1+z^{n}}
+=\frac{\pi}{n\sin.\frac{m\pi}{n}}.
+\]
+
+\section*{附注 2}
+\textbf{369.} 为使我们的式更广泛地适用，
+我们置 $\dfrac{k}{n}=\dfrac{\mu}{\nu}$，即
+$k=\dfrac{\mu n}{\nu}$，便得到
+$\displaystyle\int x^{m-1}\partial x\,(1-x^{n})^{\frac{\mu}{\nu}-1}$
+\[
+\begin{aligned}
+&=\frac{\nu}{m\mu}
+ \cdot\frac{2(m\nu+n\mu)}{(m+n)(\mu+\nu)}
+ \cdot\frac{3\bigl[m\nu+n(\mu+\nu)\bigr]}{(m+2n)(\mu+2\nu)}
+ \cdot\frac{4\bigl[m\nu+n(\mu+2\nu)\bigr]}{(m+3n)(\mu+3\nu)}
+ \quad\text{等等}\\
+&=\frac{\nu}{m\mu}
+ \cdot\frac{2(m\nu+n\mu)}{(m+n)(\mu+\nu)}
+ \cdot\frac{3(m\nu+n\mu+n\nu)}{(m+2n)(\mu+2\nu)}
+ \cdot\frac{4(m\nu+n\mu+2n\nu)}{(m+3n)(\mu+3\nu)}
+ \cdot\frac{5(m\nu+n\mu+3n\nu)}{(m+4n)(\mu+4\nu)}
+ \quad\text{等等，}
+\end{aligned}
+\]
+在这个表达式中，字母 $m$、$n$ 与 $\mu$、$\nu$
+可以互换，只是第一个因子除外，它与余下的因子
+不按连续性的规律相连；若我们再乘以 $n$，
+可互换性便将是完全的，由此我们断定将有
+\[
+n\int x^{m-1}\partial x\,(1-x^{n})^{\frac{\mu}{\nu}-1}
+=\nu\int x^{\mu-1}\partial x\,(1-x^{\nu})^{\frac{m}{n}-1},
+\]
+这一相等在情形 $\nu=n$ 时化为上面所观察到的相等。
+此外，考察一下我们从 $\mu$ 与 $\nu$ 的值取出的
+主要情形，将是有益的。
+
+\section*{例题 1}
+\textbf{370.} 设 $\mu=1$ 且 $\nu=2$，便有
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{\surd(1-x^{n})}
+&=\frac{2}{m}\cdot\frac{2(2m+n)}{3(m+n)}
+ \cdot\frac{3(2m+3n)}{5(m+2n)}
+ \cdot\frac{4(2m+5n)}{7(m+3n)}\quad\text{等等}\\
+&=\frac{2}{n}\int\frac{\partial x}
+ {\sqrt[n]{(1-x^{2})^{\,n-m}}},
+\end{aligned}
+\]
+这个表达式这样表示更方便：
+\[
+\int\frac{x^{m-1}\partial x}{\surd(1-x^{n})}
+=\frac{2}{m}\cdot\frac{4(2m+n)}{3(2m+2n)}
+ \cdot\frac{6(2m+3n)}{5(2m+4n)}
+ \cdot\frac{8(2m+5n)}{7(2m+6n)}\quad\text{等等，}
+\]
+由此导出下面这些最特殊的情形：
+\[
+\begin{aligned}
+\int\frac{\partial x}{\surd(1-xx)}
+&=2\cdot\frac{2\cdot4}{3\cdot3}\cdot\frac{4\cdot6}{5\cdot5}
+ \cdot\frac{6\cdot8}{7\cdot7}\quad\text{等等}
+ =\int\frac{\partial x}{\surd(1-xx)},\\
+\int\frac{\partial x}{\surd(1-x^{3})}
+&=2\cdot\frac{4\cdot5}{3\cdot4}\cdot\frac{6\cdot11}{5\cdot7}
+ \cdot\frac{8\cdot17}{7\cdot10}\cdot\frac{10\cdot23}{9\cdot13}
+ \quad\text{等等}
+ =\frac23\int\frac{\partial x}{\sqrt[3]{(1-xx)^{2}}},\\
+\int\frac{x\partial x}{\surd(1-x^{3})}
+&=1\cdot\frac{4\cdot7}{3\cdot10}\cdot\frac{6\cdot13}{5\cdot16}
+ \cdot\frac{8\cdot19}{7\cdot22}\cdot\frac{10\cdot25}{9\cdot28}
+ \quad\text{等等}
+ =\frac23\int\frac{\partial x}{\sqrt[3]{1-xx}},\\
+\int\frac{\partial x}{\surd(1-x^{4})}
+&=2\cdot\frac{4\cdot3}{3\cdot5}\cdot\frac{6\cdot7}{5\cdot9}
+ \cdot\frac{8\cdot11}{7\cdot13}\cdot\frac{10\cdot15}{9\cdot17}
+ \quad\text{等等}
+ =\frac12\int\frac{\partial x}{\sqrt[4]{(1-xx)^{3}}},\\
+\int\frac{x\partial x}{\surd(1-x^{4})}
+&=1\cdot\frac{4\cdot6}{3\cdot6}\cdot\frac{6\cdot8}{5\cdot10}
+ \cdot\frac{8\cdot10}{7\cdot14}\cdot\frac{10\cdot16}{9\cdot18}
+ \quad\text{等等}
+ =\frac12\int\frac{\partial x}{\surd(1-xx)},\\
+\text{或}\qquad
+&=1\cdot\frac{2\cdot4}{3\cdot3}\cdot\frac{4\cdot6}{5\cdot5}
+ \cdot\frac{6\cdot8}{7\cdot7}\cdot\frac{8\cdot10}{9\cdot9}
+ \quad\text{等等，}\\
+\int\frac{xx\,\partial x}{\surd(1-x^{4})}
+&=\frac23\cdot\frac{4\cdot5}{3\cdot7}\cdot\frac{6\cdot9}{5\cdot11}
+ \cdot\frac{8\cdot13}{7\cdot15}\cdot\frac{10\cdot17}{9\cdot19}
+ \quad\text{等等}
+ =\frac12\int\frac{\partial x}{\sqrt[4]{1-xx}},\\
+\int\frac{x^{3}\partial x}{\surd(1-x^{4})}
+&=\frac24\cdot\frac{4\cdot6}{3\cdot8}\cdot\frac{6\cdot10}{5\cdot12}
+ \cdot\frac{8\cdot14}{7\cdot16}\cdot\frac{10\cdot18}{9\cdot20}
+ \quad\text{等等}=\frac12.
+\end{aligned}
+\]
+
+\section*{例题 2}
+\textbf{371.} 设 $\mu=1$ 且 $\nu=3$，便有
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{\sqrt[3]{(1-x^{n})^{2}}}
+&=\frac{3}{m}\cdot\frac{2(3m+n)}{4(m+n)}
+ \cdot\frac{3(3m+4n)}{7(m+2n)}
+ \cdot\frac{4(3m+7n)}{10(m+3n)}\quad\text{等等}\\
+&=\frac{3}{n}\int\frac{\partial x}
+ {\sqrt[n]{(1-x^{3})^{\,n-m}}},
+\end{aligned}
+\]
+由此导出下面这些最特殊的情形：
+\[
+\begin{aligned}
+\int\frac{\partial x}{\sqrt[3]{(1-xx)^{2}}}
+&=\frac32\cdot\frac{2\cdot5}{4\cdot3}\cdot\frac{3\cdot11}{7\cdot5}
+ \cdot\frac{4\cdot17}{10\cdot7}\cdot\frac{5\cdot23}{13\cdot9}
+ \quad\text{等等}
+ =\frac32\int\frac{\partial x}{\surd(1-x^{3})},\\
+\int\frac{\partial x}{\sqrt[3]{(1-x^{3})^{2}}}
+&=3\cdot\frac{2\cdot6}{4\cdot4}\cdot\frac{3\cdot15}{7\cdot7}
+ \cdot\frac{4\cdot24}{10\cdot10}\cdot\frac{5\cdot33}{13\cdot13}
+ \quad\text{等等}
+ =\int\frac{\partial x}{\sqrt[3]{(1-x^{3})^{2}}},\\
+\text{或}\quad
+\int\frac{x\partial x}{\sqrt[3]{(1-x^{3})^{2}}}
+&=\frac32\cdot\frac{2\cdot9}{4\cdot5}\cdot\frac{3\cdot18}{7\cdot8}
+ \cdot\frac{4\cdot27}{10\cdot11}\cdot\frac{5\cdot36}{13\cdot14}
+ \quad\text{等等}
+ =\int\frac{\partial x}{\sqrt[3]{1-x^{3}}},\\
+\text{或}\quad
+\int\frac{\partial x}{\sqrt[3]{(1-x^{4})^{2}}}
+&=3\cdot\frac{2\cdot7}{4\cdot5}\cdot\frac{3\cdot19}{7\cdot9}
+ \cdot\frac{4\cdot31}{10\cdot13}\cdot\frac{5\cdot43}{13\cdot17}
+ \quad\text{等等}
+ =\frac34\int\frac{\partial x}{\sqrt[4]{(1-x^{3})^{3}}},\\
+\int\frac{xx\,\partial x}{\sqrt[3]{(1-x^{4})^{2}}}
+&=1\cdot\frac{2\cdot13}{4\cdot7}\cdot\frac{3\cdot25}{7\cdot11}
+ \cdot\frac{4\cdot37}{10\cdot15}\cdot\frac{5\cdot49}{13\cdot19}
+ \quad\text{等等}
+ =\frac34\int\frac{\partial x}{\sqrt[4]{1-x^{3}}}.
+\end{aligned}
+\]
+
+\section*{例题 3}
+\textbf{372.} 设 $\mu=2$ 且 $\nu=3$，便有
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{\sqrt[3]{1-x^{n}}}
+&=\frac{3}{2m}\cdot\frac{2(3m+2n)}{5(m+n)}
+ \cdot\frac{3(3m+5n)}{8(m+2n)}
+ \cdot\frac{4(3m+8n)}{11(m+3n)}\quad\text{等等}\\
+&=\frac{3}{n}\int\frac{x\partial x}
+ {\sqrt[n]{(1-x^{3})^{\,n-m}}},
+\end{aligned}
+\]
+由此导出下面这些特殊情形：
+\[
+\begin{aligned}
+\int\frac{\partial x}{\sqrt[3]{1-xx}}
+&=\frac32\cdot\frac{2\cdot7}{5\cdot3}\cdot\frac{3\cdot13}{8\cdot5}
+ \cdot\frac{4\cdot19}{11\cdot7}\cdot\frac{5\cdot25}{14\cdot9}
+ \quad\text{等等}
+ =\frac32\int\frac{x\partial x}{\surd(1-x^{3})},\\
+\int\frac{\partial x}{\sqrt[3]{1-x^{3}}}
+&=\frac32\cdot\frac{2\cdot9}{5\cdot4}\cdot\frac{3\cdot18}{8\cdot7}
+ \cdot\frac{4\cdot27}{11\cdot10}\cdot\frac{5\cdot36}{14\cdot13}
+ \quad\text{等等}
+ =\int\frac{x\partial x}{\sqrt[3]{(1-x^{3})^{2}}},\\
+\text{或}\quad
+\int\frac{x\partial x}{\sqrt[3]{1-x^{3}}}
+&=\frac34\cdot\frac{2\cdot12}{5\cdot5}\cdot\frac{3\cdot21}{8\cdot8}
+ \cdot\frac{4\cdot30}{11\cdot11}\cdot\frac{5\cdot39}{14\cdot14}
+ \quad\text{等等}
+ =\int\frac{x\partial x}{\sqrt[3]{1-x^{3}}},\\
+\text{或}\quad
+\int\frac{\partial x}{\sqrt[3]{1-x^{4}}}
+&=\frac32\cdot\frac{2\cdot11}{5\cdot5}\cdot\frac{3\cdot23}{8\cdot9}
+ \cdot\frac{4\cdot35}{11\cdot13}\cdot\frac{5\cdot47}{14\cdot17}
+ \quad\text{等等}
+ =\frac34\int\frac{x\partial x}{\sqrt[4]{(1-x^{3})^{3}}},\\
+\int\frac{xx\,\partial x}{\sqrt[3]{1-x^{4}}}
+&=\frac12\cdot\frac{2\cdot17}{5\cdot7}\cdot\frac{3\cdot29}{8\cdot11}
+ \cdot\frac{4\cdot41}{11\cdot15}\cdot\frac{5\cdot53}{14\cdot19}
+ \quad\text{等等}
+ =\frac34\int\frac{x\partial x}{\sqrt[4]{1-x^{3}}}.
+\end{aligned}
+\]
+
+\section*{例题 4}
+\textbf{373.} 设 $\mu=1$ 且 $\nu=4$，便有
+\[
+\begin{aligned}
+\int\frac{x^{m-1}\partial x}{\sqrt[4]{(1-x^{n})^{3}}}
+&=\frac{4}{m}\cdot\frac{2(4m+n)}{5(m+n)}
+ \cdot\frac{3(4m+5n)}{9(m+2n)}
+ \cdot\frac{4(4m+9n)}{13(m+3n)}\quad\text{等等}\\
+&=\frac{4}{n}\int\frac{\partial x}
+ {\sqrt[n]{(1-x^{4})^{\,n-m}}},
+\end{aligned}
+\]
+由此产生下面这些特殊情形：
+\[
+\begin{aligned}
+\int\frac{\partial x}{\sqrt[4]{(1-xx)^{3}}}
+&=4\cdot\frac{2\cdot6}{5\cdot3}\cdot\frac{3\cdot14}{9\cdot5}
+ \cdot\frac{4\cdot22}{13\cdot7}\cdot\frac{5\cdot30}{17\cdot9}
+ \quad\text{等等}
+ =2\int\frac{\partial x}{\surd(1-x^{4})},\\
+\text{或}\qquad
+&=4\cdot\frac{4\cdot3}{5\cdot3}\cdot\frac{6\cdot7}{9\cdot5}
+ \cdot\frac{8\cdot11}{13\cdot7}\cdot\frac{10\cdot15}{17\cdot9}
+ \quad\text{等等，}\\
+\int\frac{\partial x}{\sqrt[4]{(1-x^{3})^{3}}}
+&=4\cdot\frac{2\cdot7}{5\cdot4}\cdot\frac{3\cdot19}{9\cdot7}
+ \cdot\frac{4\cdot31}{13\cdot10}\cdot\frac{5\cdot43}{17\cdot13}
+ \quad\text{等等}
+ =\frac43\int\frac{\partial x}{\sqrt[3]{(1-x^{4})^{2}}},\\
+\int\frac{x\partial x}{\sqrt[4]{(1-x^{3})^{3}}}
+&=2\cdot\frac{2\cdot11}{5\cdot5}\cdot\frac{3\cdot23}{9\cdot8}
+ \cdot\frac{4\cdot35}{13\cdot11}\cdot\frac{5\cdot47}{17\cdot14}
+ \quad\text{等等}
+ =\frac43\int\frac{\partial x}{\sqrt[3]{1-x^{4}}},\\
+\int\frac{\partial x}{\sqrt[4]{(1-x^{4})^{3}}}
+&=4\cdot\frac{2\cdot8}{5\cdot5}\cdot\frac{3\cdot24}{9\cdot9}
+ \cdot\frac{4\cdot40}{13\cdot13}\cdot\frac{5\cdot56}{17\cdot17}
+ \quad\text{等等}
+ =\int\frac{\partial x}{\sqrt[4]{(1-x^{4})^{3}}},\\
+\text{或}\qquad
+&=4\cdot\frac{4\cdot4}{5\cdot5}\cdot\frac{6\cdot12}{9\cdot9}
+ \cdot\frac{8\cdot20}{13\cdot13}\cdot\frac{10\cdot28}{17\cdot17}
+ \quad\text{等等，}\\
+\text{或}\qquad
+&=4\cdot\frac{2\cdot8}{5\cdot5}\cdot\frac{6\cdot12}{9\cdot9}
+ \cdot\frac{10\cdot16}{13\cdot13}\cdot\frac{14\cdot20}{17\cdot17}
+ \quad\text{等等，}\\
+\int\frac{xx\,\partial x}{\sqrt[4]{(1-x^{4})^{3}}}
+&=\frac43\cdot\frac{2\cdot16}{5\cdot7}\cdot\frac{3\cdot32}{9\cdot11}
+ \cdot\frac{4\cdot48}{13\cdot15}\cdot\frac{5\cdot64}{17\cdot19}
+ \quad\text{等等}
+ =\int\frac{\partial x}{\sqrt[4]{1-x^{4}}},\\
+\text{或}\qquad
+&=\frac43\cdot\frac{4\cdot8}{5\cdot7}\cdot\frac{8\cdot12}{9\cdot11}
+ \cdot\frac{12\cdot16}{13\cdot15}\cdot\frac{16\cdot20}{17\cdot19}
+ \quad\text{等等，}\\
+\text{或}\qquad
+&=\frac43\cdot\frac{4\cdot8}{5\cdot7}\cdot\frac{8\cdot12}{9\cdot11}
+ \cdot\frac{12\cdot16}{13\cdot15}\cdot\frac{16\cdot20}{17\cdot19}
+ \quad\text{等等。}
+\end{aligned}
+\]
+而在这些情形和前面的情形中，$\mu=3$ 且 $\nu=4$
+的情形已经包含在内了。
+
+\section*{附注}
+\textbf{374.} 此外，这些式——我在其中引入了字母
+$\mu$ 与 $\nu$——并不比最初所考虑的式更广泛；
+因为级数〔此处指乘积的因子列〕依赖于两个分数
+$\dfrac{m}{n}$ 与 $\dfrac{\mu}{\nu}$，它们既然总能
+化为公分母，考察这些式便足够了：
+\[
+\int\frac{x^{m-1}\partial x}{\sqrt[n]{(1-x^{n})^{\,n-k}}}
+=\int\frac{x^{k-1}\partial x}{\sqrt[n]{(1-x^{n})^{\,n-m}}}.
+\]
+于是，既然它们在情形 $x=1$ 时的值等于这个乘积
+\[
+\frac1k\cdot\frac{n(m+k)}{m(k+n)}
+\cdot\frac{2n(m+k+n)}{(m+n)(k+2n)}
+\cdot\frac{3n(m+k+2n)}{(m+2n)(k+3n)}
+\quad\text{等等，}
+\]
+若我们在各个因子中交换分子的因子，并把因子
+以别的方式分开，同一个乘积将取这一形式
+\[
+\frac{m+k}{mk}\cdot\frac{n(m+k+n)}{(m+n)(k+n)}
+\cdot\frac{2n(m+k+2n)}{(m+2n)(k+2n)}
+\cdot\frac{3n(m+k+3n)}{(m+3n)(k+3n)}
+\quad\text{等等，}
+\]
+它看来更便于记忆。以同样的方式，既然有
+\[
+\begin{aligned}
+\int\frac{x^{p-1}\partial x}{\sqrt[n]{(1-x^{n})^{\,n-q}}}
+&=\int\frac{x^{q-1}\partial x}{\sqrt[n]{(1-x^{n})^{\,n-p}}}\\
+&=\frac{p+q}{pq}\cdot\frac{n(p+q+n)}{(p+n)(q+n)}
+ \cdot\frac{2n(p+q+2n)}{(p+2n)(q+2n)}
+ \cdot\frac{3n(p+q+3n)}{(p+3n)(q+3n)}
+ \quad\text{等等，}
+\end{aligned}
+\]
+以前一形式除以后一形式，将有
+\[
+\begin{aligned}
+&\frac{\displaystyle\int x^{m-1}\partial x\,(1-x^{n})^{\frac{k-n}{n}}}
+ {\displaystyle\int x^{p-1}\partial x\,(1-x^{n})^{\frac{q-n}{n}}}\\
+&\qquad=\frac{pq(m+k)}{mk(p+q)}
+ \cdot\frac{(p+n)(q+n)(m+k+n)}{(m+n)(k+n)(p+q+n)}\\
+&\qquad\qquad\cdot
+ \frac{(p+2n)(q+2n)(m+k+2n)}{(m+2n)(k+2n)(p+q+2n)}
+ \quad\text{等等，}
+\end{aligned}
+\]
+它的所有因子都包含在同一规律之下。而由此可以
+导出这类式的卓越的比较；为使它们更容易被记住，
+为简洁起见，我将使用下面这一书写的简略记号。
+
+% §375 起记号 (p/q)：原书作括号内 p 在上、q 在下、中间有横线，
+% 与现代二项式系数形近而义异；下文以 \eul{p}{q} 排印。
+\newcommand{\eul}[2]{\left(\frac{#1}{#2}\right)}
+
+\section*{定义}
+\textbf{375.} 积分式
+$\displaystyle\int x^{p-1}\partial x\,(1-x^{n})^{\frac{q-n}{n}}$
+在置 $x=1$ 时所取的值，为简洁起见，我们用记号
+$\eul{p}{q}$ 表示；其中指数 $n$ 须理解为默含的，
+我在比较多个这类式时假定它相同。
+
+\section*{推论 1}
+\textbf{376.} 首先显然有 $\eul{p}{q}=\eul{q}{p}$，
+且两式都等于
+\[
+=\frac{p+q}{pq}\cdot\frac{n(p+q+n)}{(p+n)(q+n)}
+ \cdot\frac{2n(p+q+2n)}{(p+2n)(q+2n)}\quad\text{等等，}
+\]
+这些项的递进是明显的，因为分子与分母的各个因子
+都不断地以同一个数 $n$ 增加，以致由已知的第一项
+容易形成后续各项。
+
+\section*{推论 2}
+\textbf{377.} 其次，若 $p=n$，由于该式可积
+〔即能展出〕，显然有
+$\eul{n}{q}=\eul{q}{n}=\dfrac1q$，同样
+$\eul{p}{n}=\eul{n}{p}=\dfrac1p$。再者，既然
+\[
+\int x^{p-1}\partial x\,(1-x^{n})^{-\frac{p}{n}}
+=\frac{\pi}{n\sin.\dfrac{p\pi}{n}},
+\]
+由于 $q-n=-p$，即 $p+q=n$，将有
+\[
+\eul{p}{\,n-p\,}=\eul{\,n-p\,}{p}
+=\frac{\pi}{n\sin.\dfrac{p\pi}{n}}.
+\]
+因此，每当 $p=n$、或 $q=n$、或 $p+q=n$ 时，
+式 $\eul{p}{q}$ 的值便可绝对地给出。
+
+\section*{推论 3}
+\textbf{378.} 因为我们还求得了这一化归
+\[
+\int x^{p+n-1}\partial x\,(1-x^{n})^{\frac{q-n}{n}}
+=\frac{p}{p+q}
+ \int x^{p-1}\partial x\,(1-x^{n})^{\frac{q-n}{n}},
+\]
+由此推出
+$\eul{p+n}{q}=\dfrac{p}{p+q}\cdot\eul{p}{q}$；
+由此又有
+\[
+\eul{p}{q}=\eul{q}{p}
+=\frac{p-n}{p+q-n}\eul{p-n}{q}
+=\frac{q-n}{p+q-n}\eul{p}{q-n};
+\]
+其次还有
+\[
+\eul{p}{q}
+=\frac{(p-n)(q-n)}{(p+q-n)(p+q-2n)}
+ \cdot\eul{p-n}{q-n};
+\]
+由此，数 $p$ 与 $q$ 总能压低到 $n$ 以下。
+
+\section*{问题 46}
+\textbf{379.} 求由两个这类式得出的、彼此相等的
+不同乘积。
+
+\emph{解。} 因此求数 $a,b,c,d$ 与 $p,q,r,s$，使
+$\eul{a}{b}\eul{c}{d}=\eul{p}{q}\eul{r}{s}$，
+由于
+\[
+\begin{aligned}
+\eul{a}{b}&=\frac{a+b}{ab}\cdot
+ \frac{n(a+b+n)}{(a+n)(b+n)}\quad\text{等等，}\\
+\eul{c}{d}&=\frac{c+d}{cd}\cdot
+ \frac{n(c+d+n)}{(c+n)(d+n)}\quad\text{等等，}\\
+\eul{p}{q}&=\frac{p+q}{pq}\cdot
+ \frac{n(p+q+n)}{(p+n)(q+n)}\quad\text{等等，}\\
+\eul{r}{s}&=\frac{r+s}{rs}\cdot
+ \frac{n(r+s+n)}{(r+n)(s+n)}\quad\text{等等，}
+\end{aligned}
+\]
+若有
+\[
+\frac{(a+b)(c+d)}{abcd}=\frac{(p+q)(r+s)}{pqrs},
+\quad\text{即}\quad
+abcd(p+q)(r+s)=pqrs(a+b)(c+d),
+\]
+这将实现，如此使两边各有六个因子时，各个因子
+分别相等。因此在 $abcd$ 与 $pqrs$ 这两组四数中，
+至少须有两个彼此相等；于是设 $s=d$，必须使
+\[
+abc(p+q)(r+d)=pqr(a+b)(c+d).
+\]
+
+I. 取另一个因子 $r$，它不能等于 $c$ 本身，
+因为否则会有 $\eul{c}{d}=\eul{r}{s}$，设 $r=b$，使
+\[
+ac(p+q)(b+d)=pq(a+b)(c+d).
+\]
+这里 $p$ 与 $q$ 都不能等于 $p+q$，因此必须置：
+
+1.) 或 $p+q=a+b$，使 $ac(b+d)=pq(c+d)$；
+因为 $c$ 与 $(b+d)$ 都不能等于 $(c+d)$，
+否则或 $d=0$，或 $b=c$，而会有
+$\eul{r}{s}=\eul{c}{d}$，剩下 $a=c+d$，
+且 $pq=c(b+d)$；因此 $p=b+d$ 且 $q=c$，
+由此作成：
+\[
+\eul{c+d}{b}\eul{c}{d}=\eul{b+d}{c}\eul{b}{d}.
+\]
+
+2.) 或 $p+q=c+d$，于是 $ac(b+d)=pq(a+b)$；
+这里 $c$ 不能等于 $p$ 或 $q$，否则会有
+$\eul{p}{q}=\eul{c}{d}$，由此设 $c=a+b$，
+使 $pq=a(b+d)$；因此 $p=a$；$q=b+d$；
+$r=b$；$s=d$，从而
+\[
+\eul{a}{b}\eul{a+b}{d}=\eul{b+d}{a}\eul{b}{d}.
+\]
+
+II. 因为 $r=b$ 的情形由于 $a$ 与 $b$ 可互换
+而与前一情形无别，设 $r=p+q$，便有
+\[
+abc(d+p+q)=pq(a+b)(c+d).
+\]
+既然 $r$ 不能等于 $c$，因子 $d+p+q$ 不能置为
+等于 $p$、$q$ 或 $c+d$，因此剩下
+$d+p+q=a+b$，且 $abc=pq(c+d)$，
+其中因为 $c$ 不能等于 $c+d$，而 $p$ 与 $q$
+处境相同，设 $p=c$；将有 $q=a+b-c-d$，
+且 $ab=(c+d)(a+b-c-d)$；由此 $a=c+d$；
+$q=b$；$p=c$；$r=b+c$；$s=d$；这样便作成：
+\[
+\eul{c+d}{b}\eul{c}{d}=\eul{c}{b}\eul{b+c}{d}.
+\]
+
+\section*{推论 1}
+\textbf{380.} 这些解几乎归于同一结果，由此得出
+两个式的三个彼此相等的乘积：
+\[
+\eul{c}{d}\eul{c+d}{b}
+=\eul{c}{b}\eul{b+c}{d}
+=\eul{b}{d}\eul{b+d}{c},
+\]
+或用字母 $p,q,r$ 表示，
+\[
+\eul{p}{q}\eul{p+q}{r}
+=\eul{q}{r}\eul{q+r}{p}
+=\eul{p}{r}\eul{p+r}{q}.
+\]
+
+\section*{推论 2}
+\textbf{381.} 若把这些式展开为无穷乘积，将求得
+\[
+\begin{aligned}
+\eul{p}{q}\eul{p+q}{r}
+&=\frac{p+q+r}{pqr}
+ \cdot\frac{nn(p+q+r+n)}{(p+n)(q+n)(r+n)}\\
+&\qquad\cdot\frac{4nn(p+q+r+2n)}{(p+2n)(q+2n)(r+2n)}
+ \quad\text{等等，}
+\end{aligned}
+\]
+由此显然，三个字母 $p,q,r$ 可以任意彼此置换，
+由此便可推出那三个式。
+
+\section*{推论 3}
+\textbf{382.} 让我们恢复积分式本身，下面三个
+乘积将彼此相等
+\[
+\begin{aligned}
+&\int\frac{x^{p-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-q}}}
+ \cdot
+ \int\frac{x^{p+q-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-r}}}=\\
+&\int\frac{x^{q-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-r}}}
+ \cdot
+ \int\frac{x^{q+r-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-p}}}=\\
+&\int\frac{x^{p-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-r}}}
+ \cdot
+ \int\frac{x^{p+r-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-q}}}.
+\end{aligned}
+\]
+
+\section*{推论 4}
+\textbf{383.} 这里值得注意的情形是 $p+q=n$，
+因为此时由于
+$\eul{p+q}{r}=\eul{n}{r}=\dfrac1r$ 且
+$\eul{p}{q}=\dfrac{\pi}{n\sin.\dfrac{p\pi}{n}}$，
+这三个乘积将成为
+$=\dfrac{\pi}{nr\sin.\dfrac{p\pi}{n}}$。
+即是说将有
+\[
+\begin{aligned}
+&\int\frac{x^{\,n-p-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-r}}}
+ \cdot
+ \int\frac{x^{\,n-p+r-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-p}}}\\
+&\qquad=
+ \int\frac{x^{p-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-r}}}
+ \cdot
+ \int\frac{x^{p+r-1}\partial x}{\sqrt[n]{(1-x^{n})^{p}}}
+ =\frac{\pi}{nr\sin.\dfrac{p\pi}{n}}.
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{384.} 由两个式得出的乘积的这一三重性质
+最值得注意，把各种数代入 $p,q,r$ 的位置，
+将得到下面这些特殊等式：
+
+\begin{center}
+\small
+\begin{tabular}{c|c|c|l}
+$p$ & $q$ & $r$ & \\ \hline
+1 & 1 & 2 & $\eul{1}{1}\eul{2}{2}=\eul{2}{1}\eul{3}{1}$ \\
+1 & 2 & 2 & $\eul{2}{1}\eul{3}{2}=\eul{2}{2}\eul{4}{1}$ \\
+1 & 2 & 3 & $\eul{2}{1}\eul{3}{3}=\eul{3}{2}\eul{5}{1}
+              =\eul{3}{1}\eul{4}{2}$ \\
+1 & 1 & 3 & $\eul{1}{1}\eul{3}{2}=\eul{3}{1}\eul{4}{1}$ \\
+2 & 2 & 3 & $\eul{2}{2}\eul{4}{3}=\eul{3}{2}\eul{5}{2}$ \\
+1 & 3 & 3 & $\eul{3}{1}\eul{4}{3}=\eul{3}{3}\eul{6}{1}$ \\
+2 & 3 & 3 & $\eul{3}{2}\eul{5}{3}=\eul{3}{3}\eul{6}{2}$ \\
+1 & 1 & 4 & $\eul{1}{1}\eul{4}{2}=\eul{4}{1}\eul{5}{1}$ \\
+1 & 2 & 4 & $\eul{2}{1}\eul{4}{3}=\eul{4}{2}\eul{6}{1}
+              =\eul{4}{1}\eul{5}{2}$ \\
+1 & 3 & 4 & $\eul{3}{1}\eul{4}{4}=\eul{4}{1}\eul{5}{3}
+              =\eul{4}{3}\eul{7}{1}$ \\
+1 & 4 & 4 & $\eul{4}{1}\eul{5}{4}=\eul{4}{4}\eul{8}{1}$ \\
+2 & 2 & 4 & $\eul{2}{2}\eul{4}{4}=\eul{4}{2}\eul{6}{2}$ \\
+2 & 3 & 4 & $\eul{3}{2}\eul{5}{4}=\eul{4}{3}\eul{7}{2}
+              =\eul{4}{2}\eul{6}{3}$ \\
+2 & 4 & 4 & $\eul{4}{2}\eul{6}{4}=\eul{4}{4}\eul{8}{2}$ \\
+3 & 3 & 4 & $\eul{3}{3}\eul{6}{4}=\eul{4}{3}\eul{7}{3}$ \\
+3 & 4 & 4 & $\eul{4}{3}\eul{7}{4}=\eul{4}{4}\eul{8}{3}$. \\
+\end{tabular}
+\end{center}
+
+这些式对一切数 $n$ 都成立，而且若出现大于 $n$
+的数，我们在上面已看到它们能化归为较小的数。
+
+\section*{问题 47}
+\textbf{385.} 求由三个这类式得出的、彼此相等的
+不同乘积。
+
+\emph{解。} 考察乘积
+$\eul{p}{q}\eul{p+q}{r}\eul{p+q+r}{s}$，
+它展开后给出：
+\[
+\frac{p+q+r+s}{pqrs}
+\cdot\frac{n^{3}(p+q+r+s+n)}
+ {(p+n)(q+n)(r+n)(s+n)}
+\quad\text{等等，}
+\]
+显然，无论四个字母如何彼此交换，它都保持
+同一值。其次，同样的展开也从这个乘积得出：
+$\eul{p}{q}\eul{r}{s}\eul{p+q}{r+s}$，
+其中同样的置换成立。因此下面所有这些乘积
+彼此相等：
+{\small
+\[
+\begin{aligned}
+&\eul{p}{q}\eul{p+q}{r}\eul{p+q+r}{s};\quad
+ \eul{p}{r}\eul{p+r}{q}\eul{p+q+r}{s};\quad
+ \eul{p}{s}\eul{p+s}{q}\eul{p+q+s}{r};\\
+&\eul{p}{q}\eul{p+q}{s}\eul{p+q+s}{r};\quad
+ \eul{p}{r}\eul{p+r}{s}\eul{p+r+s}{q};\quad
+ \eul{p}{s}\eul{p+s}{r}\eul{p+r+s}{q};\\
+&\eul{q}{r}\eul{q+r}{p}\eul{p+q+r}{s};\quad
+ \eul{q}{s}\eul{q+s}{p}\eul{p+q+s}{r};\quad
+ \eul{r}{s}\eul{r+s}{p}\eul{p+r+s}{q};\\
+&\eul{q}{r}\eul{q+r}{s}\eul{q+r+s}{p};\quad
+ \eul{q}{s}\eul{q+s}{r}\eul{q+r+s}{p};\quad
+ \eul{r}{s}\eul{r+s}{q}\eul{q+r+s}{p}.
+\end{aligned}
+\]
+}
+另一形式的乘积借前一性质由此自然流出：
+因为有
+\[
+\eul{p+q}{r}\eul{p+q+r}{s}
+=\eul{r}{s}\eul{r+s}{p+q}.
+\]
+其次，这个乘积
+$\eul{p}{q}\eul{p+q}{r}\eul{p+r}{s}$
+展开后，第一项给出：
+$\dfrac{(p+q+r)(p+r+s)}{pqrs(p+r)}$，
+其中 $p$ 与 $r$ 以及 $q$ 与 $s$ 都可以彼此置换，
+以致有
+\[
+\eul{p}{q}\eul{p+q}{r}\eul{p+r}{s}
+=\eul{r}{s}\eul{r+s}{p}\eul{p+r}{q}.
+\]
+
+\section*{附注}
+\textbf{386.} 这些看来无论多么广泛，却不提供
+任何新的比较，因为它们都已包含在前面的比较中。
+事实上，最后一个等式
+\[
+\eul{p}{q}\eul{p+q}{r}\eul{p+r}{s}
+=\eul{r}{s}\eul{r+s}{p}\eul{p+r}{q}
+\]
+产生于下面两式的相乘：
+\[
+\begin{cases}
+\eul{p}{q}\eul{p+q}{r}=\eul{p}{r}\eul{p+r}{q}\\
+\eul{p}{r}\eul{p+r}{s}=\eul{r}{s}\eul{r+s}{p}.
+\end{cases}
+\]
+而前面那些等式的形成将从这个例子看清，等式
+\[
+\eul{p}{q}\eul{p+q}{r}\eul{p+q+r}{s}
+=\eul{r}{s}\eul{r+s}{p}\eul{p+r+s}{q}
+\]
+产生于下面两式的相乘：
+\[
+\begin{cases}
+\eul{p}{q}\eul{p+q}{r+s}
+ =\eul{r+s}{p}\eul{p+r+s}{q}\\
+\eul{p+q}{r}\eul{p+q+r}{s}
+ =\eul{r}{s}\eul{r+s}{p+q}.
+\end{cases}
+\]
+而这些比较主要用处在于把同阶、即对给定数 $n$
+的不同式的值彼此化归，使积分归结到极少数几个式；
+给定这几个，其余的便可由它们确定。
+
+\section*{问题 48}
+\textbf{387.} 展出最简单的式，使包含在形式
+$\displaystyle\eul{p}{q}
+ =\int\frac{x^{p-1}\partial x}{\sqrt[n]{(1-x^{n})^{n-q}}}$
+中的一切情形的积分都能化归到它们。
+
+\emph{解。} 首先有 $\eul{n}{p}=\dfrac1p$，
+由此得到这些情形
+\[
+\eul{n}{1}=1;\quad\eul{n}{2}=\frac12;\quad
+\eul{n}{3}=\frac13;\quad\eul{n}{4}=\frac14;\quad
+\eul{n}{5}=\frac15\quad\text{等等。}
+\]
+其次有
+$\eul{p}{\,n-p\,}
+ =\dfrac{\pi}{n\sin.\dfrac{p\pi}{n}}$，
+由此所有这些式的值都是已知的，我们把它们记作：
+\[
+\eul{n-1}{1}=\alpha;\quad\eul{n-2}{2}=\beta;\quad
+\eul{n-3}{3}=\gamma;\quad\eul{n-4}{4}=\delta
+\quad\text{等等。}
+\]
+但这些还不足以处理其余一切，此外还须把下面
+这些看作已知的：
+\[
+\eul{n-2}{1}=A;\quad\eul{n-3}{2}=B;\quad
+\eul{n-4}{3}=C;\quad\eul{n-5}{4}=D
+\quad\text{等等，}
+\]
+由这些，借上面证明的方程，其余一切便都能确定；
+因此特别记下下面这些方程将是有益的：
+\[
+\begin{aligned}
+\eul{n-a}{a}\eul{n}{b}
+ &=\eul{n-a}{b}\eul{n-a+b}{a};\\
+\eul{n-a}{a}\eul{n-a-b}{b}
+ &=\eul{n-b}{b}\eul{n-a-b}{a};\\
+\eul{n-a}{a}\eul{n-b-1}{b}\eul{n-a-b}{a-1}
+ &=\eul{n-b}{b}\eul{n-a}{a-1}\eul{n-a-b}{a}.
+\end{aligned}
+\]
+由其中第一式，置 $a=b+1$，求得
+\[
+\eul{n-1}{a}
+=\eul{n-a}{a}\eul{n}{a-1}:\eul{n-a}{a-1},
+\]
+其中 $\eul{n}{a-1}=\dfrac{1}{a-1}$
+〔冒号表示相除，下同〕，因此
+$\eul{n-1}{a}$ 由所假定的式确定。
+由第二式，置 $b=1$，推出
+\[
+\eul{n-a-1}{1}
+=\eul{n-1}{1}\eul{n-a-1}{a}:\eul{n-a}{a}.
+\]
+由第三式，置 $b=1$，求得
+\[
+\eul{n-a-1}{a-1}
+=\eul{n-1}{1}\eul{n-a}{a-1}\eul{n-a-1}{a}
+ :\eul{n-a}{a}\eul{n-2}{1},
+\]
+这样便求得一切形如 $\eul{n-a-2}{a}$ 的式；
+由此再在第三式中置 $b=2$，
+\[
+\eul{n-a-2}{a-1}
+=\eul{n-2}{2}\eul{n-a}{a-1}\eul{n-a-2}{a}
+ :\eul{n-a}{a}\eul{n-3}{2},
+\]
+由此求得形如 $\eul{n-a-3}{a}$ 的式，
+如此下去求得一切 $\eul{n-a-b}{a}$，
+因为这一形式包含一切。而借前面的方程，
+工作量大为缩减。因为一旦求得 $\eul{n-a-2}{a}$，
+由第一式便得出
+\[
+\eul{n-2}{a+2}
+=\eul{n-a-2}{a+2}\eul{n}{a}:\eul{n-a-2}{a},
+\]
+而由第二式得出
+\[
+\eul{n-a-2}{2}
+=\eul{n-2}{2}\eul{n-a-2}{a}:\eul{n-a}{a}.
+\]
+以同样方式，由已求得的形如 $\eul{n-a-3}{a}$
+的式，导出下面这些：
+\[
+\begin{aligned}
+\eul{n-3}{a+3}
+ &=\eul{n-a-3}{a+3}\eul{n}{a}:\eul{n-a-3}{a},\\
+\eul{n-a-3}{3}
+ &=\eul{n-3}{3}\eul{n-a-3}{a}:\eul{n-a}{a}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{388.} 由方程
+$\eul{n-1}{a}
+ =\dfrac{1}{a-1}\eul{n-a}{a}:\eul{n-a}{a-1}$
+确定出
+\[
+\begin{aligned}
+\eul{n-1}{2}=\frac{\beta}{1A};\quad
+\eul{n-1}{3}=\frac{\gamma}{2B};\\
+\eul{n-1}{4}=\frac{\delta}{3C};\quad
+\eul{n-1}{5}=\frac{\varepsilon}{4D};
+\quad\text{等等。}
+\end{aligned}
+\]
+而由方程
+$\eul{n-a-1}{1}
+ =\eul{n-1}{1}\eul{n-a-1}{a}:\eul{n-a}{a}$
+得到下面这些式：
+\[
+\begin{aligned}
+\eul{n-2}{1}=\frac{\alpha A}{\alpha};\quad
+\eul{n-3}{1}=\frac{\alpha B}{\beta};\\
+\eul{n-4}{1}=\frac{\alpha C}{\gamma};\quad
+\eul{n-5}{1}=\frac{\alpha D}{\delta};
+\quad\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{389.} 方程
+\[
+\eul{n-a-1}{a-1}
+=\eul{n-1}{1}\eul{n-a}{a-1}\eul{n-a-1}{a}
+ :\eul{n-a}{a}\eul{n-2}{1}
+\]
+给出
+\[
+\begin{aligned}
+\eul{n-3}{1}=\frac{\alpha AB}{\beta A};\quad
+\eul{n-4}{2}=\frac{\alpha BC}{\gamma A};\\
+\eul{n-5}{3}=\frac{\alpha CD}{\delta A};\quad
+\eul{n-6}{4}=\frac{\alpha DE}{\varepsilon A}
+\quad\text{等等，}
+\end{aligned}
+\]
+由此按
+$\eul{n-2}{a+2}
+ =\eul{n-a-2}{a+2}\eul{n}{a}:\eul{n-a-2}{a}$
+求得下面这些式：
+\[
+\begin{aligned}
+\eul{n-2}{3}=\frac{\gamma\beta A}{1\alpha AB};\quad
+\eul{n-2}{4}=\frac{\delta\gamma A}{2\alpha BC};\\
+\eul{n-2}{5}=\frac{\varepsilon\delta A}{3\alpha CD};\quad
+\eul{n-2}{6}=\frac{\zeta\varepsilon A}{4\alpha DE}
+\quad\text{等等，}
+\end{aligned}
+\]
+还有下面这些
+$\eul{n-a-2}{2}
+ =\eul{n-2}{2}\eul{n-a-2}{a}:\eul{n-a}{a}$，
+即：
+\[
+\begin{aligned}
+\eul{n-3}{2}=\frac{\beta\alpha AB}{\alpha\beta A};\quad
+\eul{n-4}{2}=\frac{\beta\alpha BC}{\beta\gamma A};\\
+\eul{n-5}{2}=\frac{\beta\alpha CD}{\gamma\delta A};\quad
+\eul{n-6}{2}=\frac{\beta\alpha DE}{\delta\varepsilon A}
+\quad\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{390.} 其次，方程
+\[
+\eul{n-a-2}{a-1}
+=\eul{n-2}{2}\eul{n-a}{a-1}\eul{n-a-2}{a}
+ :\eul{n-a}{a}\eul{n-3}{2}
+\]
+给出
+\[
+\begin{aligned}
+\eul{n-4}{1}&=\frac{\alpha\beta ABC}{\beta\gamma AB};\quad
+\eul{n-5}{2}=\frac{\alpha\beta BCD}{\gamma\delta AB};\\
+\eul{n-6}{3}&=\frac{\alpha\beta CDE}{\delta\varepsilon AB};\quad
+\eul{n-7}{4}=\frac{\alpha\beta DEF}{\varepsilon\zeta AB},
+\end{aligned}
+\]
+由此
+$\eul{n-3}{a+3}
+ =\eul{n-a-3}{a+3}\eul{n}{a}:\eul{n-a-3}{a}$
+给出
+\[
+\begin{aligned}
+\eul{n-3}{4}=\frac{\beta\gamma\delta AB}{1\alpha\beta ABC};\\
+\eul{n-3}{5}=\frac{\gamma\delta\varepsilon AB}{2\alpha\beta BCD};\quad
+\eul{n-3}{6}=\frac{\delta\varepsilon\zeta AB}{3\alpha\beta CDE}
+\quad\text{等等，}
+\end{aligned}
+\]
+而由
+$\eul{n-a-3}{3}
+ =\eul{n-3}{3}\eul{n-a-3}{a}:\eul{n-a}{a}$
+推出
+\[
+\begin{aligned}
+\eul{n-5}{3}=\frac{\alpha\beta\gamma BCD}{\beta\gamma\delta AB};\\
+\eul{n-6}{3}=\frac{\alpha\beta\gamma CDE}{\gamma\delta\varepsilon AB};\quad
+\eul{n-7}{3}=\frac{\alpha\beta\gamma DEF}{\delta\varepsilon\zeta AB}
+\quad\text{等等。}
+\end{aligned}
+\]
+
+\section*{例题 1}
+\textbf{391.} 展开包含在这一形式
+$\displaystyle\int\frac{x^{p-1}\partial x}
+ {\sqrt[2]{(1-x^{2})^{2-q}}}=\eul{p}{q}$
+中的情形，其中 $n=2$，此时有
+$\eul{p+2}{q}=\dfrac{p}{p+q}\eul{p}{q}$。
+显然，这些式全都能或用代数、或借角来处理；
+但用这些规则时，因为数 $p$ 与 $q$ 不应超过二，
+我们有一个依赖于圆〔即 $\pi$〕的式
+$\eul{1}{1}
+ =\dfrac{\pi}{2\sin.\dfrac{\pi}{2}}
+ =\dfrac{\pi}{2}=\alpha$，
+由此我们的情形将是：
+\[
+\begin{aligned}
+\eul{2}{1}&=1;\quad\eul{2}{2}=\frac12\\
+\eul{1}{1}&=\alpha.
+\end{aligned}
+\]
+
+\section*{例题 2}
+\textbf{392.} 展开包含在这一形式
+$\displaystyle\int\frac{x^{p-1}\partial x}
+ {\sqrt[3]{(1-x^{3})^{3-q}}}=\eul{p}{q}$
+中的情形，其中 $n=3$，此时有
+$\eul{p+3}{q}=\dfrac{p}{p+q}\eul{p}{q}$。
+这里其余情形化归到的主要情形是
+\[
+\eul{2}{1}
+=\frac{\pi}{3\sin.\dfrac{\pi}{3}}
+=\frac{2\pi}{3\surd 3}=\alpha
+\quad\text{与}\quad
+\eul{1}{1}=A
+=\int\frac{\partial x}{\sqrt[3]{(1-x^{3})^{2}}},
+\]
+给定后者，其余将是：
+\[
+\begin{aligned}
+\eul{3}{1}&=1;\quad\eul{3}{2}=\frac12;\quad
+\eul{3}{3}=\frac13\\
+\eul{2}{1}&=\alpha;\quad\eul{2}{2}=\frac{\alpha}{A}\\
+\eul{1}{1}&=A.
+\end{aligned}
+\]
+
+\section*{例题 3}
+\textbf{393.} 展开包含在这一形式
+$\displaystyle\int\frac{x^{p-1}\partial x}
+ {\sqrt[4]{(1-x^{4})^{4-q}}}=\eul{p}{q}$
+中的情形，其中 $n=4$，此时有
+$\eul{p+4}{q}=\dfrac{p}{p+q}\eul{p}{q}$。
+依赖于圆的有这两个：
+\[
+\eul{3}{1}
+=\frac{\pi}{4\sin.\dfrac{\pi}{4}}
+=\frac{\pi}{2\surd 2}=\alpha
+\quad\text{与}\quad
+\eul{2}{2}
+=\frac{\pi}{4\sin.\dfrac{2\pi}{4}}
+=\frac{\pi}{4}=\beta,
+\]
+此外还需要一个特殊的超越式 $\eul{2}{1}=A$，
+由此其余的这样确定：
+\[
+\begin{aligned}
+\eul{4}{1}&=1;\quad\eul{4}{2}=\frac12;\quad
+\eul{4}{3}=\frac13;\quad\eul{4}{4}=\frac14\\
+\eul{3}{1}&=\alpha;\quad\eul{3}{2}=\frac{\beta}{A};\quad
+\eul{3}{3}=\frac{\alpha}{2A}\\
+\eul{2}{1}&=A;\quad\eul{2}{2}=\beta\\
+\eul{1}{1}&=\frac{\alpha A}{\beta}.
+\end{aligned}
+\]
+
+\section*{例题 4}
+\textbf{394.} 展开包含在这一形式
+$\displaystyle\int\frac{x^{p-1}\partial x}
+ {\sqrt[5]{(1-x^{5})^{5-q}}}=\eul{p}{q}$
+中的情形，其中 $n=5$，此时有
+$\eul{p+5}{q}=\dfrac{p}{p+q}\eul{p}{q}$。
+依赖于圆的有这两个式：
+\[
+\eul{4}{1}
+=\frac{\pi}{5\sin.\dfrac{\pi}{5}}=\alpha
+\quad\text{与}\quad
+\eul{3}{2}
+=\frac{\pi}{5\sin.\dfrac{2\pi}{5}}=\beta,
+\]
+除此之外还须假定两个新的超越式
+$\eul{3}{1}=A$ 与 $\eul{2}{2}=B$，
+借它们，一切按下面方式确定：
+\[
+\begin{aligned}
+\eul{5}{1}&=1;\quad\eul{5}{2}=\frac12;\quad
+\eul{5}{3}=\frac13;\quad\eul{5}{4}=\frac14;\quad
+\eul{5}{5}=\frac15\\
+\eul{4}{1}&=\alpha;\quad\eul{4}{2}=\frac{\beta}{A};\quad
+\eul{4}{3}=\frac{\beta}{2B};\quad
+\eul{4}{4}=\frac{\alpha}{3A}\\
+\eul{3}{1}&=A;\quad\eul{3}{2}=\beta;\quad
+\eul{3}{3}=\frac{\beta\beta}{\alpha B}\\
+\eul{2}{1}&=\frac{\alpha B}{\beta};\quad\eul{2}{2}=B\\
+\eul{1}{1}&=\frac{\alpha A}{\beta}.
+\end{aligned}
+\]
+
+\section*{例题 5}
+\textbf{395.} 展开包含在这一形式
+$\displaystyle\int\frac{x^{p-1}\partial x}
+ {\sqrt[6]{(1-x^{6})^{6-q}}}=\eul{p}{q}$
+中的情形，其中 $n=6$。
+依赖于圆的有这三个式：
+\[
+\begin{aligned}
+\eul{5}{1}
+&=\frac{\pi}{6\sin.\dfrac{\pi}{6}}=\frac{\pi}{3}=\alpha;\quad
+\eul{4}{2}
+ =\frac{\pi}{6\sin.\dfrac{2\pi}{6}}
+ =\frac{\pi}{3\surd 3}=\beta;\\
+\eul{3}{3}
+&=\frac{\pi}{6\sin.\dfrac{3\pi}{6}}=\frac{\pi}{6}=\gamma,
+\end{aligned}
+\]
+其次假定这两个超越式：
+$\eul{4}{1}=A$ 与 $\eul{3}{2}=B$，
+借它们，一切按下面方式确定：
+\[
+\begin{aligned}
+\eul{6}{1}&=1;\quad\eul{6}{2}=\frac12;\quad
+\eul{6}{3}=\frac13;\quad\eul{6}{4}=\frac14;\quad
+\eul{6}{5}=\frac15;\quad\eul{6}{6}=\frac16\\
+\eul{5}{1}&=\alpha;\quad\eul{5}{2}=\frac{\beta}{A};\quad
+\eul{5}{3}=\frac{\gamma}{2B};\quad
+\eul{5}{4}=\frac{\beta}{3B};\quad
+\eul{5}{5}=\frac{\alpha}{4A}\\
+\eul{4}{1}&=A;\quad\eul{4}{2}=\beta;\quad
+\eul{4}{3}=\frac{\beta\gamma}{\alpha B};\quad
+\eul{4}{4}=\frac{\beta\gamma A}{2\alpha BB}\\
+\eul{3}{1}&=\frac{\alpha B}{\beta};\quad
+\eul{3}{2}=B;\quad\eul{3}{3}=\gamma\\
+\eul{2}{1}&=\frac{\alpha B}{\gamma};\quad
+\eul{2}{2}=\frac{\alpha BB}{\gamma A}\\
+\eul{1}{1}&=\frac{\alpha A}{\beta}.
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{396.} 这些确定可以任意继续下去，
+其中尤其应注意引入新的超越式种类的情形；
+其中第一个出现在 $n=3$ 时，即
+$\displaystyle\eul{1}{1}
+ =\int\frac{\partial x}{\sqrt[3]{(1-x^{3})^{2}}}$，
+我们上面已看到，它的值经由无穷乘积是
+\[
+=\frac31\cdot\frac{2\cdot6}{4\cdot4}
+ \cdot\frac{5\cdot9}{7\cdot7}
+ \cdot\frac{8\cdot12}{10\cdot10}
+ \quad\text{等等，}
+\]
+而由式 $\eul{1}{1}$，因 $n=3$，它也等于
+\[
+\frac{2}{1\cdot1}\cdot\frac{3\cdot5}{4\cdot4}
+\cdot\frac{6\cdot8}{7\cdot7}
+\cdot\frac{9\cdot11}{10\cdot10}
+\cdot\frac{12\cdot14}{13\cdot13}
+\quad\text{等等。}
+\]
+其次，从 $n=4$ 一类产生这个新的超越形式：
+\[
+\eul{2}{1}
+=\int\frac{x\partial x}{\sqrt[4]{(1-x^{4})^{3}}}
+=\int\frac{\partial x}{\sqrt[4]{(1-x^{4})^{2}}}
+=\int\frac{\partial x}{\surd(1-x^{4})},
+\]
+它等于这个无穷乘积
+\[
+\begin{aligned}
+&\frac{3}{1\cdot2}\cdot\frac{4\cdot7}{5\cdot6}
+ \cdot\frac{8\cdot11}{9\cdot10}
+ \cdot\frac{12\cdot15}{13\cdot14}
+ \cdot\frac{16\cdot19}{17\cdot18}
+ \quad\text{等等}\\
+&\qquad=\frac32\cdot\frac{2\cdot7}{5\cdot3}
+ \cdot\frac{4\cdot11}{9\cdot5}
+ \cdot\frac{6\cdot15}{13\cdot7}
+ \cdot\frac{8\cdot19}{17\cdot9}
+ \quad\text{等等。}
+\end{aligned}
+\]
+从 $n=5$ 一类，我们得到两个新的超越式
+\[
+\begin{aligned}
+\eul{3}{1}
+&=\int\frac{x^{2}\partial x}{\sqrt[5]{(1-x^{5})^{4}}}
+ =\int\frac{\partial x}{\sqrt[5]{(1-x^{5})^{2}}}\\
+&=\frac{4}{1\cdot3}\cdot\frac{5\cdot9}{6\cdot8}
+ \cdot\frac{10\cdot14}{11\cdot13}
+ \cdot\frac{15\cdot19}{16\cdot18}
+ \quad\text{等等，与}\\
+\eul{2}{2}
+&=\int\frac{x\partial x}{\sqrt[5]{(1-x^{5})^{3}}}
+ =\frac{4}{2\cdot2}\cdot\frac{5\cdot9}{7\cdot7}
+ \cdot\frac{10\cdot14}{12\cdot12}
+ \cdot\frac{15\cdot19}{17\cdot17}
+ \quad\text{等等，}
+\end{aligned}
+\]
+以致有
+\[
+\eul{3}{1}:\eul{2}{2}
+=\frac{2\cdot2}{1\cdot3}\cdot\frac{7\cdot7}{6\cdot8}
+ \cdot\frac{12\cdot12}{11\cdot13}
+ \cdot\frac{17\cdot17}{16\cdot18}
+ \quad\text{等等。}
+\]
+$n=6$ 一类提供这两个超越式：
+\[
+\begin{aligned}
+\text{1.}\quad\eul{4}{1}
+&=\int\frac{x^{3}\partial x}{\sqrt[6]{(1-x^{6})^{5}}}
+ =\int\frac{\partial x}{\sqrt[3]{1-x^{6}}}
+ =\frac12\int\frac{y\partial y}{\sqrt[6]{(1-y^{3})^{5}}},\\
+\text{2.}\quad\eul{3}{2}
+&=\int\frac{x^{2}\partial x}{\sqrt[3]{(1-x^{6})^{2}}}
+ =\int\frac{x\partial x}{\surd(1-x^{6})}
+ =\frac12\int\frac{\partial y}{\surd(1-y^{3})}\\
+&\qquad\qquad
+ =\frac13\int\frac{\partial z}{\sqrt[3]{(1-zz)^{2}}},
+\end{aligned}
+\]
+其中取 $y=xx$ 且 $z=x^{3}$。而应注意，
+在这些式与第一个式
+$\displaystyle\int\frac{\partial x}{\sqrt[3]{(1-x^{3})^{2}}}
+ =2\int\frac{y\partial y}{\sqrt[6]{(1-y^{6})^{4}}}
+ =2\eul{2}{2}$
+之间存在一个关系，即
+$2\gamma\eul{4}{1}\eul{3}{2}
+ =\alpha\eul{2}{2}\eul{2}{2}$，
+以致若把第一个式作为已知，
+这里只需再取其中一个便足够了。
+
+\begin{center}
+\rule{0.35\textwidth}{0.8pt}
+\end{center}
+
+% —— 本文件译 §356--§396（原书 p.225--250），即卷一
+% 第一部分第一节第九章全章译完；§396 末亦为第一节末，
+% 其后为第一部分第二节（原书 p.253 起，§397 起，
+% 论微分方程的积分），不在本文件内。

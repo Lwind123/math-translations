@@ -1,0 +1,1257 @@
+% 欧拉《积分学原理》卷一 第一部分 第二章
+% 底本：1824 年第三版（圣彼得堡），正文 p.48--75，§88--§125 及附录；
+% 本文件全章译完：§88--§125 及附录（Additamentum，p.73--75），
+% 其中 §111--§125 在 p.60 下半--73。
+% 记号从原书：微分记作 \partial x，平方写作 xx，l 为双曲对数，
+% Arc.\,tang.\ 为反正切，Arc.\,cos.\ 为反余弦，Arc.\,sin.\ 为反正弦。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{无理微分式的积分}
+% De integratione formularum differentialium irrationalium
+
+\section*{问题 6}
+\textbf{88.} 给定微分式
+$\partial y=\dfrac{\partial x}{\sqrt{(\alpha+\beta x+\gamma xx)}}$，
+求它的积分。
+
+\emph{解。} 量 $\alpha+\beta x+\gamma xx$ 或者有两个实因子
+（factores reales），或者没有。
+
+I. 在前一种情形，所给式将是这样的：
+$\partial y=\dfrac{\partial x}{\sqrt{(a+bx)(f+gx)}}$。
+为消去无理性（irrationalitas），置
+\[
+(a+bx)(f+gx)=(a+bx)^{2}zz,
+\]
+则 $x=\dfrac{f-azz}{bzz-g}$，由此
+\[
+\partial x=\frac{2(ag-bf)z\,\partial z}{(bzz-g)^{2}}
+\qquad\text{且}\qquad
+\sqrt{(a+bx)(f+gx)}=-\frac{(ag-bf)z}{bzz-g};
+\]
+于是 $\partial y=\dfrac{-2\partial z}{bzz-g}
+=\dfrac{2\partial z}{g-bzz}$，而
+$z=\sqrt{\dfrac{f+gx}{a+bx}}$。因此，若字母 $b$ 与 $g$
+带有相同的符号，积分将用对数（logarithmi）表示；
+若带有不同的符号，则用角度（anguli）表示。
+
+II. 在后一种情形，我们有
+$\partial y=\dfrac{\partial x}
+{\sqrt{(aa-2abx\cos\zeta+bbxx)}}$。置
+\[
+bbxx-2abx\cos\zeta+aa=(bx-az)^{2},
+\]
+则 $-2bx\cos\zeta+a=-2bxz+azz$，且
+$x=\dfrac{a(1-zz)}{2b(\cos\zeta-z)}$；由此
+\[
+\begin{aligned}
+\partial x&=\frac{a\,\partial z\,(1-2z\cos\zeta+zz)}
+{2b(\cos\zeta-z)^{2}},\\
+\sqrt{(aa-2abx\cos\zeta+bbxx)}
+&=\frac{a(1-2z\cos\zeta+zz)}{2(\cos\zeta-z)};
+\end{aligned}
+\]
+故 $\partial y=\dfrac{\partial z}{b(\cos\zeta-z)}$，且
+$y=-\dfrac{1}{b}\,l(\cos\zeta-z)$。而
+\[
+z=\frac{bx-\sqrt{(aa-2abx\cos\zeta+bbxx)}}{a},
+\]
+由此
+\[
+y=-\frac{1}{b}\,
+l\,\frac{a\cos\zeta-bx+\sqrt{(aa-2abx\cos\zeta+bbxx)}}{a},
+\]
+或
+\[
+y=\frac{1}{b}\,
+l\bigl[-a\cos\zeta+bx+\sqrt{(aa-2abx\cos\zeta+bbxx)}\bigr]+C.
+\]
+
+\section*{推论 1}
+\textbf{89.} 最后一种情形适用得更广，可以推广到微分式
+$\partial y=\dfrac{\partial x}{\sqrt{(\alpha+\beta x+\gamma xx)}}$，
+只要 $\gamma$ 是正的量：因为由 $b=\sqrt{\gamma}$ 与
+$a\cos\zeta=\dfrac{-\beta}{2\sqrt{\gamma}}$，得到
+\[
+y=\frac{1}{\sqrt{\gamma}}\,
+l\left[\frac{\beta}{2\sqrt{\gamma}}+x\sqrt{\gamma}
++\sqrt{(\alpha+\beta x+\gamma xx)}\right]+C,
+\]
+即
+\[
+y=\frac{1}{\sqrt{\gamma}}\,
+l\left[\tfrac{1}{2}\beta+\gamma x
++\sqrt{\gamma(\alpha+\beta x+\gamma xx)}\right]+C.
+\]
+
+\section*{推论 2}
+\textbf{90.} 对于前一种情形，既然
+\[
+\int\frac{2\partial z}{g-bzz}
+=\frac{1}{\sqrt{bg}}\,
+l\,\frac{\sqrt{g}+z\sqrt{b}}{\sqrt{g}-z\sqrt{b}}
+\qquad\text{且}\qquad
+\int\frac{2\partial z}{g+bzz}
+=\frac{2}{\sqrt{bg}}\,
+\text{Arc.\,tang.\,}\frac{z\sqrt{b}}{\sqrt{g}},
+\]
+我们将得到以下情形：
+\[
+\begin{aligned}
+\int\frac{\partial x}{\sqrt{(a+bx)(f+gx)}}
+&=\frac{1}{\sqrt{bg}}\,
+l\,\frac{\sqrt{g(a+bx)}+\sqrt{b(f+gx)}}
+        {\sqrt{g(a+bx)}-\sqrt{b(f+gx)}}+C,\\
+\int\frac{\partial x}{\sqrt{(bx-a)(f+gx)}}
+&=\frac{1}{\sqrt{bg}}\,
+l\,\frac{\sqrt{g(bx-a)}+\sqrt{b(f+gx)}}
+        {\sqrt{g(bx-a)}-\sqrt{b(f+gx)}}+C,\\
+\int\frac{\partial x}{\sqrt{(bx-a)(gx-f)}}
+&=\frac{1}{\sqrt{bg}}\,
+l\,\frac{\sqrt{g(bx-a)}+\sqrt{b(gx-f)}}
+        {\sqrt{g(bx-a)}-\sqrt{b(gx-f)}}+C,\\
+\int\frac{\partial x}{\sqrt{(a-bx)(f-gx)}}
+&=\frac{-1}{\sqrt{bg}}\,
+l\,\frac{\sqrt{g(a-bx)}+\sqrt{b(f-gx)}}
+        {\sqrt{g(a-bx)}-\sqrt{b(f-gx)}}+C,\\
+\int\frac{\partial x}{\sqrt{(a-bx)(f+gx)}}
+&=\frac{2}{\sqrt{bg}}\,
+\text{Arc.\,tang.\,}\frac{\sqrt{b(f+gx)}}{\sqrt{g(a-bx)}}+C,\\
+\int\frac{\partial x}{\sqrt{(a-bx)(gx-f)}}
+&=\frac{2}{\sqrt{bg}}\,
+\text{Arc.\,tang.\,}\frac{\sqrt{b(gx-f)}}{\sqrt{g(a-bx)}}+C.
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{91.} 这六个积分中，前四个全都包含在推论 1 的情形里，
+后两个则包含在这个式子中：
+$\partial y=\dfrac{\partial x}{\sqrt{(\alpha+\beta x-\gamma xx)}}$；
+因为对倒数第二个，设
+\[
+af=\alpha,\qquad ag-bf=\beta,\qquad bg=\gamma,
+\]
+由此推得
+\[
+y=\frac{1}{\sqrt{\gamma}}\,
+\text{Arc.\,tang.\,}
+\frac{2\sqrt{\gamma(\alpha+\beta x-\gamma xx)}}{\beta-2\gamma x},
+\]
+即那个弧须加倍。而用余弦表示，则有
+\[
+y=\frac{1}{\sqrt{\gamma}}\,
+\text{Arc.\,cos.\,}\frac{\beta-2\gamma x}
+{\sqrt{(\beta\beta+4\alpha\gamma)}}+C,
+\]
+其正确性由微分可见。
+
+\section*{注释 1}
+\textbf{92.} 由这个问题的解还可见，这个适用更广的式子
+$\dfrac{X\partial x}{\sqrt{(\alpha+\beta x+\gamma xx)}}$，
+若 $X$ 是 $x$ 的任一有理函数（functio rationalis），
+也能用前一章的规则积分。因为引入变量 $z$ 代替 $x$，
+使根式（formula radicalis）成为有理的，$X$ 也将变为
+$z$ 的有理函数。这在更一般的情形下也成立：若置
+$\sqrt{(\alpha+\beta x+\gamma xx)}=u$，而 $X$ 是两个量
+$x$ 与 $u$ 的任一有理函数，则用所作的代换，由于 $x$ 与
+$u$ 都写成 $z$ 的有理式，将得到一个有理微分式。
+这也可以这样表述：微分式 $X\partial x$，若函数 $X$
+除 $\sqrt{(\alpha+\beta x+\gamma xx)}$ 外不含其他无理量，
+其积分是可以给出的，因为它借助代换能化为有理微分式。
+
+\section*{注释 2}
+\textbf{93.} 而给定任一无理微分式，首先须看它能否借助
+某种代换（substitutio）化为有理式；若能成功，积分便可
+用前一章的规则完成：由此同时可以理解，积分若不是代数的
+（algebraicum），便不含对数与角度以外的超越量
+（quantitates transcendentes）。若找不到适于此目的的代换，
+就须放弃积分的劳作，因为我们既不能用代数方法、也不能用
+对数或角度来表示这个积分。例如，若 $X\partial x$ 是这样
+一个微分式，无论如何都化不到有理性，它的积分
+$\int X\partial x$ 就须归入一个新的超越函数类
+（novum genus functionum transcendentium），在那里我们
+别无他法，只能设法把它的值尽可能接近真值地给出。
+而一旦承认了这个新的超越量类，无数其他式子便能化到它
+上面并被积分。因此首先须致力于：对每一类，都标出一个
+最简单的式子（formula simplicissima），只要承认了它，
+其余式子的积分便能定出。由此我们被引向一个极重要的问题：
+更复杂的式子的积分应如何化为更简单的。着手此事之前，
+让我们先考察另一些式子，它们借助适当的代换能摆脱无理性；
+正如我们已经表明的：每当 $X$ 是量 $x$ 与
+$u=\sqrt{(\alpha+\beta x+\gamma xx)}$ 的有理函数，
+以致除形如 $\alpha+\beta x+\gamma xx$ 的式子的平方根外
+没有别的无理性进入时，微分式 $X\partial x$ 总能化为有理式。
+
+\section*{问题 7}
+\textbf{94.} 给定微分式 $X\partial x\,(a+bx)^{\mu/\nu}$，
+其中 $X$ 表示 $x$ 的任一有理函数，把它从无理性中解放出来。
+
+\emph{解。} 置 $a+bx=z^{\nu}$，使 $(a+bx)^{\mu/\nu}=z^{\mu}$；
+于是因为 $x=\dfrac{z^{\nu}-a}{b}$，作此代换后，函数 $X$
+将变为 $z$ 的有理函数，设为 $Z$；又因
+$\partial x=\dfrac{\nu}{b}z^{\nu-1}\partial z$，我们的微分式
+将取这个形式 $\dfrac{\nu}{b}Zz^{\mu+\nu-1}\partial z$，
+它既然是有理的，就能用上一章积分，且积分若不是代数的，
+将用对数与角度表示。
+
+\section*{推论 1}
+\textbf{95.} 用这个代换，事情还能更一般地完成：若置
+$(a+bx)^{1/\nu}=u$，而字母 $V$ 表示两个量 $x$ 与 $u$ 的
+任一有理函数；因为置 $x=\dfrac{u^{\nu}-a}{b}$ 后，
+$V$ 成为 $u$ 的有理函数，式子
+$V\partial x=\dfrac{\nu}{b}Vu^{\nu-1}\partial u$ 将是有理的。
+
+\section*{推论 2}
+\textbf{96.} 甚至，若同一量 $a+bx$ 的两个无理式，即
+$(a+bx)^{1/\nu}=u$ 与 $(a+bx)^{1/\eta}=v$，进入式子
+$X\partial x$，置 $a+bx=z^{\eta\nu}$，则
+$x=\dfrac{z^{\eta\nu}-a}{b}$、$u=z^{\eta}$、$v=z^{\nu}$；
+于是由于 $X$ 成为 $z$ 的有理函数，且
+$\partial x=\dfrac{\eta\nu}{b}z^{\eta\nu-1}\partial z$，
+用这个代换，式子 $X\partial x$ 将变为有理的。
+
+\section*{推论 3}
+\textbf{97.} 同样可以理解：若置
+\[
+(a+bx)^{1/\lambda}=u,\qquad
+(a+bx)^{1/\mu}=v,\qquad
+(a+bx)^{1/\nu}=t,\quad\text{等等，}
+\]
+而字母 $X$ 表示量 $x$、$u$、$v$、$t$ 等的任一有理函数，
+则作 $a+bx=z^{\lambda\mu\nu}$，微分式 $X\partial x$
+便成为有理的；因为这时
+\[
+x=\frac{z^{\lambda\mu\nu}-a}{b},\quad
+u=z^{\mu\nu},\quad v=z^{\lambda\nu},\quad
+t=z^{\lambda\mu},\ \text{等等，且}\quad
+\partial x=\frac{\lambda\mu\nu}{b}z^{\lambda\mu\nu-1}\partial z.
+\]
+
+\section*{例题}
+\textbf{98.} 给定这个式子
+$\partial y=\dfrac{x\,\partial x}
+{\sqrt[3]{(1+x)}-\sqrt{(1+x)}}$，
+作 $1+x=z^{6}$，求得
+$\partial y=\dfrac{-6z^{3}\partial z\,(1-z^{6})}{1-z}$，即
+\[
+\partial y=-6\,\partial z\,(z^{3}+z^{4}+z^{5}+z^{6}+z^{7}+z^{8});
+\]
+由此积分，
+\[
+y=C-\tfrac{3}{2}z^{4}-\tfrac{6}{5}z^{5}-z^{6}
+-\tfrac{6}{7}z^{7}-\tfrac{3}{4}z^{8}-\tfrac{2}{3}z^{9},
+\]
+再代回原值，
+\[
+\begin{aligned}
+y={}&C-\tfrac{3}{2}\sqrt[3]{(1+x)^{2}}
+-\tfrac{6}{5}\sqrt[6]{(1+x)^{5}}-1-x
+-\tfrac{6}{7}(1+x)\sqrt[6]{(1+x)}\\
+&-\tfrac{3}{4}(1+x)\sqrt[3]{(1+x)}
+-\tfrac{2}{3}(1+x)\sqrt{(1+x)},
+\end{aligned}
+\]
+这样积分便完全用代数方式表示出来了。
+
+\section*{问题 8}
+\textbf{99.} 给定微分式
+$X\partial x\left(\dfrac{a+bx}{f+gx}\right)^{\mu/\nu}$，
+其中 $X$ 表示 $x$ 的任一有理函数，把它从无理性中解放出来。
+
+\emph{解。} 置 $\dfrac{a+bx}{f+gx}=z^{\nu}$，则
+$\left(\dfrac{a+bx}{f+gx}\right)^{\mu/\nu}=z^{\mu}$，且
+$x=\dfrac{a-fz^{\nu}}{gz^{\nu}-b}$，以及
+$\partial x=\dfrac{\nu(bf-ag)z^{\nu-1}\partial z}{(gz^{\nu}-b)^{2}}$；
+这样，代替 $X$ 将出现 $z$ 的一个有理函数，设它为 $Z$，
+则我们的微分式将是
+\[
+=\frac{\nu(bf-ag)Zz^{\mu+\nu-1}\partial z}{(gz^{\nu}-b)^{2}},
+\]
+它既然是有理的，就能用第一章的规则积分。
+
+\section*{推论 1}
+\textbf{100.} 置 $\left(\dfrac{a+bx}{f+gx}\right)^{1/\nu}=u$，
+若 $X$ 是两个量 $x$ 与 $u$ 的任一有理函数，微分式
+$X\partial x$ 用所用的代换将化为有理式，因此它的积分是确定的。
+
+\section*{推论 2}
+\textbf{101.} 若 $X$ 既是 $x$ 的有理函数，又是任意多个
+这种量的有理函数：
+\[
+\left(\frac{a+bx}{f+gx}\right)^{1/\lambda}=u,\qquad
+\left(\frac{a+bx}{f+gx}\right)^{1/\mu}=v,\qquad
+\left(\frac{a+bx}{f+gx}\right)^{1/\nu}=t,
+\]
+则用代换 $\dfrac{a+bx}{f+gx}=z^{\lambda\mu\nu}$，
+微分式 $X\partial x$ 将成为有理的，由此
+\[
+x=\frac{a-fz^{\lambda\mu\nu}}{gz^{\lambda\mu\nu}-b},
+\qquad\text{且}\qquad
+u=z^{\mu\nu},\quad v=z^{\lambda\nu},\quad t=z^{\lambda\mu}.
+\]
+
+\section*{注释 1}
+\textbf{102.} 在这些情形中，化为有理性（reductio ad
+rationalitatem）之所以成功，即使有多个无理式在内，
+也是因为它们全都同时被同一个代换化为有理的，
+并且量 $x$ 本身也用新变量 $z$ 有理地表示出来。
+但若所给微分式含有两个无理式，它们不能同时借助同一个
+代换化为有理式，即使各自单独都能这样做，化归也不成立，
+除非能把微分式本身拆成两部分，每一部分只含一个无理式。
+例如，设所给微分式是
+\[
+\partial y=\frac{\partial x}
+{\sqrt{(1+xx)}-\sqrt{(1-xx)}},
+\]
+把它的分子与分母同乘以
+$\sqrt{(1+xx)}+\sqrt{(1-xx)}$，得到
+\[
+\partial y=\frac{\partial x\sqrt{(1-xx)}}{2xx}
++\frac{\partial x\sqrt{(1+xx)}}{2xx},
+\]
+其中每一部分单独都能化为有理式并被积分。而求得
+\[
+y=C-\frac{\sqrt{(1-xx)}-\sqrt{(1+xx)}}{2x}
++\tfrac{1}{2}\,l\bigl[x+\sqrt{(1+xx)}\bigr]
+-\tfrac{1}{2}\,\text{Arc.\,tang.\,}\frac{x}{\sqrt{(1-xx)}}.
+\]
+而在那里消去无理性最方便的办法，是在前一部分置
+$\sqrt{(1+xx)}=px$，在后一部分置 $\sqrt{(1-xx)}=qx$。
+因为由此虽有
+\[
+x=\frac{1}{\sqrt{(pp-1)}}\qquad\text{且}\qquad
+x=\frac{1}{\sqrt{(1+qq)}},
+\]
+却有理地得到
+\[
+\partial y=\frac{-pp\,\partial p}{2(pp-1)}
+-\frac{qq\,\partial q}{2(1+qq)}.
+\]
+
+\section*{注释 2}
+\textbf{103.} 关于哪些一般式子能从无理性中解放出来，
+几乎没有什么更多的可讲了，只要再加上这个情形：
+函数 $X$ 含有两个根式 $\sqrt{(a+bx)}$ 与 $\sqrt{(f+gx)}$。
+因为置 $(a+bx)=(f+gx)tt$，则 $x=\dfrac{a-ftt}{gtt-b}$，
+\[
+\sqrt{(a+bx)}=\frac{t\sqrt{(ag-bf)}}{\sqrt{(gtt-b)}},
+\qquad
+\sqrt{(f+gx)}=\frac{\sqrt{(ag-bf)}}{\sqrt{(gtt-b)}},
+\]
+于是微分式中将只剩一个无理式 $\sqrt{(gtt-b)}$，
+它用一个新的代换，按问题 6 中所讲的，便容易消去。
+
+这样，为进到别的事情，最值得考虑的首先是这个微分式
+\[
+x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu},
+\]
+它因其简单，在整个分析学（analysis）中有极广泛的用途；
+这里我们取字母 $m$、$n$、$\mu$、$\nu$ 表示整数，
+因为若不是整数，也容易化到这个形式。例如，若我们有
+$x^{-1/3}\partial x\,(a+b\sqrt{x})^{\mu/\nu}$，
+就须置 $x=u^{6}$，由此 $\partial x=6u^{5}\partial u$；
+于是得到
+\[
+6u^{3}\partial u\,(a+bu^{3})^{\mu/\nu}.
+\]
+其次，还可以取 $n$ 为正值：因为若它是负的，比如
+\[
+x^{m-1}\partial x\,(a+bx^{-n})^{\mu/\nu},
+\]
+置 $x=\dfrac{1}{u}$，式子便成为
+\[
+-u^{-m-1}\partial u\,(a+bu^{n})^{\mu/\nu},
+\]
+与主式相似；因此我们来考察它在哪些情形下能从无理性中解放出来。
+
+\section*{问题 9}
+\textbf{104.} 定出能把微分式
+\[
+x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+\]
+化到有理性的情形。
+
+\emph{解。} 首先显然，若 $\nu=1$，即 $\dfrac{\mu}{\nu}$
+是整数，式子本身就是有理的，不需要代换。而若
+$\dfrac{\mu}{\nu}$ 是分数，就须用代换，而且有两种。
+
+I. 置 $a+bx^{n}=u^{\nu}$，使 $(a+bx^{n})^{\mu/\nu}=u^{\mu}$，
+则
+\[
+x^{n}=\frac{u^{\nu}-a}{b},\qquad\text{由此}\qquad
+x^{m}=\left(\frac{u^{\nu}-a}{b}\right)^{m/n},
+\]
+因此
+\[
+x^{m-1}\partial x
+=\frac{\nu}{nb}u^{\nu-1}\partial u
+\left(\frac{u^{\nu}-a}{b}\right)^{(m-n)/n};
+\]
+于是我们的式子成为
+\[
+\frac{\nu}{nb}u^{\mu+\nu-1}\partial u
+\left(\frac{u^{\nu}-a}{b}\right)^{(m-n)/n}.
+\]
+由此可见，每当指数 $\dfrac{m-n}{n}$ 即 $\dfrac{m}{n}$
+是整数，无论正负，这个式子都是有理的。
+
+II. 置 $a+bx^{n}=x^{n}z^{\nu}$，使
+\[
+x^{n}=\frac{a}{z^{\nu}-b},
+\qquad\text{且}\qquad
+(a+bx^{n})^{\mu/\nu}
+=\frac{a^{\mu/\nu}z^{\mu}}{(z^{\nu}-b)^{\mu/\nu}};
+\]
+于是
+\[
+x^{m}=\frac{a^{m/n}}{(z^{\nu}-b)^{m/n}},
+\qquad\text{由此}\qquad
+x^{m-1}\partial x
+=\frac{-\nu a^{m/n}z^{\nu-1}\partial z}
+{n(z^{\nu}-b)^{m/n+1}}.
+\]
+因此我们的式子将是
+\[
+\frac{-\nu a^{m/n+\mu/\nu}z^{\mu+\nu-1}\partial z}
+{n(z^{\nu}-b)^{m/n+\mu/\nu+1}}.
+\]
+由此可见，每当 $\dfrac{m}{n}+\dfrac{\mu}{\nu}$ 是整数，
+这个形式就是有理的。容易理解，别的代换不适合这个目的。
+因此我们断定：这个无理式
+\[
+x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+\]
+能从无理性中解放出来，若 $\dfrac{m}{n}$ 或
+$\dfrac{m}{n}+\dfrac{\mu}{\nu}$ 是整数。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=0.85cm,
+  box/.style={draw=deepblue,fill=lightblue,rounded corners,thick,
+    minimum width=5.2cm,minimum height=0.95cm,align=center},
+  box2/.style={draw=softgreen,fill=lightgreen,rounded corners,thick,
+    minimum width=5.2cm,minimum height=0.95cm,align=center},
+  box3/.style={draw=softpurple,fill=lightpurple,rounded corners,thick,
+    minimum width=5.2cm,minimum height=0.95cm,align=center},
+  box4/.style={draw=softred,fill=lightorange,rounded corners,thick,
+    minimum width=5.2cm,minimum height=0.95cm,align=center}]
+  \node[box] (A) {二项微分式 $x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}$};
+  \node[box2,below left=1.05cm and -1.1cm of A] (B)
+    {$\dfrac{m}{n}$ 为整数\\置 $a+bx^{n}=u^{\nu}$};
+  \node[box3,below right=1.05cm and -1.1cm of A] (C)
+    {$\dfrac{m}{n}+\dfrac{\mu}{\nu}$ 为整数\\置 $a+bx^{n}=x^{n}z^{\nu}$};
+  \node[box2,below=of B] (D) {化为有理微分式};
+  \node[box3,below=of C] (E) {化为有理微分式};
+  \node[box4] (F) at ($(D)!0.5!(E)+(0,-1.45)$)
+    {两者皆非整数：不能化为有理式\\（§110：只能化归到同类最简式）};
+  \draw[->,very thick,softorange] (A)--(B);
+  \draw[->,very thick,softorange] (A)--(C);
+  \draw[->,very thick,softorange] (B)--(D);
+  \draw[->,very thick,softorange] (C)--(E);
+  \draw[->,very thick,softred,dashed] (A.east) -- ++(1.15,0)
+    |- (F.east);
+\end{tikzpicture}
+\caption{译者示意图：§104 的判别——二项微分式能化为有理式的
+两种情形及其代换。}
+\end{figure}
+
+\section*{推论 1}
+\textbf{105.} 若 $\dfrac{m}{n}$ 是整数，这个情形本身是容易的；
+因为置 $m=in$，并设 $x^{n}=v$，则 $x^{m}=v^{i}$；因此我们的
+式子是 $\dfrac{i}{m}v^{i-1}\partial v\,(a+bv)^{\mu/\nu}$，
+它由问题 7 解决。
+
+\section*{推论 2}
+\textbf{106.} 而若 $\dfrac{m}{n}$ 不是整数，要使化为有理性
+成立，就必须 $\dfrac{m}{n}+\dfrac{\mu}{\nu}$ 是整数：
+这不可能，除非 $\nu=n$，因此 $m+\mu$ 必须是 $n=\nu$ 的倍数。
+
+\section*{推论 3}
+\textbf{107.} 因此，若这个式子
+\[
+x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+\]
+能化到有理性，这个式子
+\[
+x^{m\pm\alpha n-1}\partial x\,(a+bx^{n})^{\mu/\nu\pm\beta}
+\]
+也容许同样的化归；无论为 $\alpha$ 与 $\beta$ 取什么整数。
+因此，为认识可化归的情形，只须置 $m<n$ 且 $\mu<\nu$。
+
+\section*{推论 4}
+\textbf{108.} 若 $m=0$，这个式子
+$\dfrac{\partial x}{x}(a+bx^{n})^{\mu/\nu}$
+永远由第一种情形化到有理性，置
+\[
+x^{n}=\frac{u^{\nu}-a}{b};
+\]
+因为它化为这个式子
+\[
+\frac{\nu u^{\mu+\nu-1}\partial u}{n(u^{\nu}-a)}.
+\]
+
+\section*{注释 1}
+\textbf{109.} 既然式子 $x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}$，
+每当 $m=in$（$i$ 表示任一正的或负的整数）时，
+永远能化到有理性，而这些情形本身是明白的，
+就值得更仔细地考察其余容许这种化归的情形。
+为此置 $\nu=n$ 且 $m<n$，又 $\mu<n$，
+而必须有 $m+\mu=n$：由此得到以下在各自类中最简单的、
+确实能化到有理性的形式：
+\[
+\begin{aligned}
+\text{I.}\quad& \partial x\,(a+bx^{2})^{1/2};\\
+\text{II.}\quad& \partial x\,(a+bx^{3})^{2/3};\qquad
+x\,\partial x\,(a+bx^{3})^{1/3};\\
+\text{III.}\quad& \partial x\,(a+bx^{4})^{3/4};\qquad
+xx\,\partial x\,(a+bx^{4})^{1/4};\\
+\text{IV.}\quad& \partial x\,(a+bx^{5})^{4/5};\qquad
+x\,\partial x\,(a+bx^{5})^{3/5};\\
+&x^{2}\partial x\,(a+bx^{5})^{2/5};\qquad
+x^{3}\partial x\,(a+bx^{5})^{1/5};\\
+\text{V.}\quad& \partial x\,(a+bx^{6})^{5/6};\qquad
+x^{4}\partial x\,(a+bx^{6})^{1/6};
+\end{aligned}
+\]
+由此以下这些也容许化归：
+\[
+\begin{aligned}
+&x^{\pm2\alpha}\partial x\,(a+bx^{2})^{1/2\pm\beta};\\
+&x^{\pm3\alpha}\partial x\,(a+bx^{3})^{2/3\pm\beta};\qquad
+x^{1\pm3\alpha}\partial x\,(a+bx^{3})^{1/3\pm\beta};\\
+&x^{\pm4\alpha}\partial x\,(a+bx^{4})^{3/4\pm\beta};\qquad
+x^{2\pm4\alpha}\partial x\,(a+bx^{4})^{1/4\pm\beta};\\
+&x^{\pm5\alpha}\partial x\,(a+bx^{5})^{4/5\pm\beta};\qquad
+x^{1\pm5\alpha}\partial x\,(a+bx^{5})^{3/5\pm\beta};\\
+&x^{2\pm5\alpha}\partial x\,(a+bx^{5})^{2/5\pm\beta};\qquad
+x^{3\pm5\alpha}\partial x\,(a+bx^{5})^{1/5\pm\beta};\\
+&x^{\pm6\alpha}\partial x\,(a+bx^{6})^{5/6\pm\beta};\qquad
+x^{4\pm6\alpha}\partial x\,(a+bx^{6})^{1/6\pm\beta}.
+\end{aligned}
+\]
+
+\section*{注释 2}
+\textbf{110.} 然而，即使式子
+$x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}$
+不能从无理性中解放出来，一切这种式子
+$x^{m\pm\alpha n-1}\partial x\,(a+bx^{n})^{\mu/\nu\pm\beta}$
+的积分却永远能化归到它上面，以致把它的积分看作已知的，
+这些式子的积分也能给出。这种化归既然在分析学中带来极大的
+用处，就必须在这里把它讲出来。此外，我们毫不怀疑地断言：
+除我们已经表明容许化到有理性的那些情形外，不存在别的情形，
+能用任何代换从无理性中解放出来。因为给定这个式子
+$\dfrac{\partial x}{\sqrt{(a+bx^{3})}}$，
+不能用 $z$ 的任一有理函数代替 $x$，使 $a+bx^{3}$ 容许开平方根
+（extractio radicis quadratae）：固然可以提出异议说，
+即使把 $x$ 换成 $z$ 的无理函数，只要在分母
+$\sqrt{(a+bx^{3})}$ 中含有相似的无理性，它消去影响
+$\partial x$ 的那个无理性，目的也能达到；
+正如在这个式子
+$\dfrac{\partial x}{\sqrt[3]{(a+bx^{3})}}$ 中，
+用代换
+\[
+x=\frac{\sqrt[3]{a}}{\sqrt[3]{(z^{3}-b)}},
+\]
+便发生了的那样；然而，在这里方便地发生的事，
+无论如何看不出在那个情形中怎样也能发生。
+但我并不想把这当作证明（demonstratio）。
+
+% —— §88--§110（原书 p.48--60 上半）至此；以下续译
+% §111--§125 及附录（p.60 下半--75）。
+
+\section*{问题 10}
+\textbf{111.} 把式子
+\[
+\int x^{m+n-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+\]
+的积分化归（reductio）到这个式子
+$\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}$ 的积分。
+
+\emph{解。} 考察函数 $x^{m}(a+bx^{n})^{\mu/\nu+1}$，
+它的微分既然是
+\[
+\left(ma x^{m-1}\partial x+mbx^{m+n-1}\partial x
++\frac{n(\mu+\nu)}{\nu}bx^{m+n-1}\partial x\right)
+(a+bx^{n})^{\mu/\nu},
+\]
+便有
+\[
+\begin{aligned}
+x^{m}(a+bx^{n})^{\mu/\nu+1}
+={}&ma\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}\\
+&+\frac{(m\nu+n\mu+n\nu)b}{\nu}
+\int x^{m+n-1}\partial x\,(a+bx^{n})^{\mu/\nu};
+\end{aligned}
+\]
+由此解出
+\[
+\begin{aligned}
+\int x^{m+n-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+={}&\frac{\nu x^{m}(a+bx^{n})^{\mu/\nu+1}}
+{(m\nu+n\mu+n\nu)b}\\
+&-\frac{m\nu a}{(m\nu+n\mu+n\nu)b}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{112.} 由此也既然有
+\[
+\begin{aligned}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+={}&\frac{x^{m}(a+bx^{n})^{\mu/\nu+1}}{ma}\\
+&-\frac{(m\nu+n\mu+n\nu)b}{m\nu a}
+\int x^{m+n-1}\partial x\,(a+bx^{n})^{\mu/\nu},
+\end{aligned}
+\]
+我们用 $m-n$ 代替 $m$，便得到这个化归：
+\[
+\begin{aligned}
+\int x^{m-n-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+={}&\frac{x^{m-n}(a+bx^{n})^{\mu/\nu+1}}{(m-n)a}\\
+&-\frac{(m\nu+n\mu)b}{(m-n)\nu a}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{113.} 因此，若承认积分
+$\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}$，
+这些式子 $\int x^{m\pm n-1}\partial x\,(a+bx^{n})^{\mu/\nu}$
+的积分也能给出；以同样的方式继续推进，所有这些式子
+\[
+\int x^{m\pm\alpha n-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+\]
+的积分都能给出。
+
+\section*{问题 11}
+\textbf{114.} 把式子
+$\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu+1}$ 的积分
+化归到这个式子
+$\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}$ 的积分。
+
+\emph{解。} 函数 $x^{m}(a+bx^{n})^{\mu/\nu+1}$ 的微分
+可以这样写出：
+\[
+\begin{aligned}
+&\left(ma-\frac{(m\nu+n\mu+n\nu)a}{\nu}\right)
+x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}\\
+&\qquad+\frac{m\nu+n\mu+n\nu}{\nu}
+x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu+1},
+\end{aligned}
+\]
+由此断定
+\[
+\begin{aligned}
+x^{m}(a+bx^{n})^{\mu/\nu+1}
+={}&-\frac{(n\mu+n\nu)a}{\nu}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}\\
+&+\frac{m\nu+n\mu+n\nu}{\nu}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu+1},
+\end{aligned}
+\]
+因此我们将有
+\[
+\begin{aligned}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu+1}
+={}&\frac{\nu x^{m}(a+bx^{n})^{\mu/\nu+1}}
+{m\nu+n(\mu+\nu)}\\
+&+\frac{n(\mu+\nu)a}{m\nu+n(\mu+\nu)}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{115.} 其次，由同一个方程我们解出：
+\[
+\begin{aligned}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+={}&\frac{-\nu x^{m}(a+bx^{n})^{\mu/\nu+1}}
+{n(\mu+\nu)a}\\
+&+\frac{m\nu+n(\mu+\nu)}{n(\mu+\nu)a}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu+1}.
+\end{aligned}
+\]
+现在我们用 $\mu-\nu$ 代替 $\mu$，以便得到这个化归
+\[
+\begin{aligned}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu-1}
+={}&\frac{-\nu x^{m}(a+bx^{n})^{\mu/\nu}}{n\mu a}\\
+&+\frac{m\nu+n\mu}{n\mu a}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{116.} 因此，若承认积分
+$\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}$，
+这些式子
+$\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu\pm1}$ 的积分
+也能给出；继续推进，这些式子
+$\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu\pm\beta}$ 的积分
+也能给出，这里 $\beta$ 表示任一整数。
+
+\section*{推论 3}
+\textbf{117.} 把这些与前面的结合起来，所有这些积分
+\[
+\int x^{m\pm\alpha n-1}\partial x\,
+(a+bx^{n})^{\mu/\nu\pm\beta}
+\]
+都能化归到积分
+$\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}$ 上，
+因此它们全都依赖于同一个超越函数
+（functio transcendens）。
+
+\section*{注释 1}
+\textbf{118.} 由形式 $x^{m}(a+bx^{n})^{\mu/\nu}$ 的微分
+这样安排：
+\[
+mx^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}
++\frac{n\mu}{\nu}bx^{m+n-1}\partial x\,
+(a+bx^{n})^{\mu/\nu-1},
+\]
+我们推出这个化归：
+\[
+\begin{aligned}
+\int x^{m+n-1}\partial x\,(a+bx^{n})^{\mu/\nu-1}
+={}&\frac{\nu x^{m}(a+bx^{n})^{\mu/\nu}}{n\mu b}\\
+&-\frac{m\nu}{n\mu b}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu};
+\end{aligned}
+\]
+此外还有这个逆的化归，为 $m$ 与 $\mu$ 写 $m-n$ 与
+$\mu+\nu$：
+\[
+\begin{aligned}
+\int x^{m-n-1}\partial x\,(a+bx^{n})^{\mu/\nu+1}
+={}&\frac{x^{m-n}(a+bx^{n})^{\mu/\nu+1}}{m-n}\\
+&-\frac{n(\mu+\nu)b}{\nu(m-n)}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}.
+\end{aligned}
+\]
+由此可见，化归由一次运算完成，而上面的式子则要求
+双重的化归；这样我们得到了六个化归，全都值得记住，
+因此我们把它们合在一起摆出来看：
+\[
+\begin{aligned}
+\text{I.}\quad
+&\int x^{m+n-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+=\frac{\nu x^{m}(a+bx^{n})^{\mu/\nu+1}}
+{[m\nu+n(\mu+\nu)]b}\\
+&\qquad-\frac{m\nu a}{[m\nu+n(\mu+\nu)]b}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu};\\[4pt]
+\text{II.}\quad
+&\int x^{m-n-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+=\frac{x^{m-n}(a+bx^{n})^{\mu/\nu+1}}{(m-n)a}\\
+&\qquad-\frac{(m\nu+n\mu)b}{(m-n)\nu a}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu};\\[4pt]
+\text{III.}\quad
+&\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu+1}
+=\frac{\nu x^{m}(a+bx^{n})^{\mu/\nu+1}}
+{m\nu+n(\mu+\nu)}\\
+&\qquad+\frac{n(\mu+\nu)a}{m\nu+n(\mu+\nu)}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu};\\[4pt]
+\text{IV.}\quad
+&\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu-1}
+=\frac{-\nu x^{m}(a+bx^{n})^{\mu/\nu}}{n\mu a}\\
+&\qquad+\frac{m\nu+n\mu}{n\mu a}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu};\\[4pt]
+\text{V.}\quad
+&\int x^{m+n-1}\partial x\,(a+bx^{n})^{\mu/\nu-1}
+=\frac{\nu x^{m}(a+bx^{n})^{\mu/\nu}}{n\mu b}\\
+&\qquad-\frac{m\nu}{n\mu b}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu};\\[4pt]
+\text{VI.}\quad
+&\int x^{m-n-1}\partial x\,(a+bx^{n})^{\mu/\nu+1}
+=\frac{x^{m-n}(a+bx^{n})^{\mu/\nu+1}}{m-n}\\
+&\qquad-\frac{n(\mu+\nu)b}{\nu(m-n)}
+\int x^{m-1}\partial x\,(a+bx^{n})^{\mu/\nu}.
+\end{aligned}
+\]
+（译者注：原书 p.65 化归 III 右端第一项印作负号、
+化归 VI 右端第一项分子印作 $x^{m-1}$，依 §114 与
+本条上文应如上。）
+
+\section*{注释 2}
+\textbf{119.} 关于这些化归，首先须注意：若后一个式子
+的系数（co\"efficiens）消失，前一个式子便能用代数
+方式积分（algebraice integrabilis）。于是
+\[
+\begin{aligned}
+\text{对 I，若 }m=0\ldots\quad
+&\int x^{n-1}\partial x\,(a+bx^{n})^{\mu/\nu}
+=\frac{\nu(a+bx^{n})^{\mu/\nu+1}}{n(\mu+\nu)b};\\
+\text{对 II，若 }\frac{\mu}{\nu}=\frac{-m}{n}\ldots\quad
+&\int x^{m-n-1}\partial x\,(a+bx^{n})^{-m/n}
+=\frac{x^{m-n}(a+bx^{n})^{-m/n+1}}{(m-n)a};\\
+\text{对 IV，若 }\frac{\mu}{\nu}=\frac{-m}{n}\ldots\quad
+&\int x^{m-1}\partial x\,(a+bx^{n})^{-m/n-1}
+=\frac{x^{m}(a+bx^{n})^{-m/n}}{ma};\\
+\text{对 V，若 }m=0\ldots\quad
+&\int x^{n-1}\partial x\,(a+bx^{n})^{\mu/\nu-1}
+=\frac{\nu(a+bx^{n})^{\mu/\nu}}{n\mu b}.
+\end{aligned}
+\]
+其次，那些使最后一个式子的系数成为无穷的情形也值得
+注意；这时化归便停止，前一个式子有它自己的积分，
+须单独求出。
+
+在第一种化归中，这发生在
+$\dfrac{\mu+\nu}{\nu}=\dfrac{-m}{n}$ 时，而式子
+\[
+\int x^{m+n-1}\partial x\,(a+bx^{n})^{-m/n-1},
+\]
+置 $a+bx^{n}=x^{n}z^{n}$，即 $x^{n}=\dfrac{a}{z^{n}-b}$，
+便变为 $\displaystyle\int\frac{-z^{-m-1}\partial z}{z^{n}-b}$，
+它的积分须按第一章定出。
+
+在第二种化归中，这发生在 $m=n$ 时，而式子
+$\displaystyle\int\frac{\partial x}{x}(a+bx^{n})^{\mu/\nu}$，
+置 $a+bx^{n}=z^{\nu}$，即 $x^{n}=\dfrac{z^{\nu}-a}{b}$，
+便变为
+$\displaystyle\int\frac{\nu z^{\mu+\nu-1}\partial z}
+{n(z^{\nu}-a)}$。
+
+在第三种化归中，这发生在
+$\dfrac{\mu}{\nu}=\dfrac{-m}{n}-1$ 时，而式子
+\[
+\int x^{m-1}\partial x\,(a+bx^{n})^{-m/n},
+\]
+置 $a+bx^{n}=x^{n}z^{n}$，即 $x^{n}=\dfrac{a}{z^{n}-b}$，
+便变为
+$\displaystyle\int\frac{-z^{-m-n-1}\partial z}{z^{n}-b}$，
+或置 $z=\dfrac{1}{u}$，变为
+\[
+\int\frac{u^{m+2n-1}\partial u}{1-bu^{n}}
+=\frac{-u^{m+n}}{(m+n)b}-\frac{u^{m}}{mbb}
++\frac{1}{bb}\int\frac{u^{m-1}\partial u}{1-bu^{n}}.
+\]
+（译者注：原书 p.66 最后一式分母印作 $a-bu^{n}$，
+依上文应为 $1-bu^{n}$。）
+
+在第四种化归中，这发生在 $\mu=0$ 时，而式子
+$\displaystyle\int\frac{x^{m-1}\partial x}{a+bx^{n}}$
+本身就是有理的。
+
+在第五种化归中，同样发生在 $\mu=0$ 时。
+
+而在第六种化归中，这发生在 $m=n$ 时，而式子
+$\displaystyle\int\frac{\partial x}{x}
+(a+bx^{n})^{\mu/\nu+1}$，置 $a+bx^{n}=z^{\nu}$，
+便变为
+$\displaystyle\frac{\nu}{n}
+\int\frac{z^{\mu+2\nu-1}\partial z}{z^{\nu}-a}$。
+
+\section*{例题 1}
+\textbf{120.} \emph{求这个式子
+$\displaystyle\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}}$
+的积分，其中为指数 $m$ 取正的数。}
+
+这里因 $a=1$、$b=-1$、$n=2$、$\mu=-1$、$\nu=2$，
+第一种化归给出：
+\[
+\int\frac{x^{m+1}\partial x}{\sqrt{(1-xx)}}
+=\frac{-x^{m}\sqrt{(1-xx)}}{m+1}
++\frac{m}{m+1}\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}};
+\]
+由此，依为 $m$ 取奇数还是偶数，我们将得到：
+
+对奇数：
+\[
+\begin{aligned}
+\int\frac{xx\,\partial x}{\sqrt{(1-xx)}}
+&=-\tfrac{1}{2}x\sqrt{(1-xx)}
++\tfrac{1}{2}\int\frac{\partial x}{\sqrt{(1-xx)}},\\
+\int\frac{x^{4}\partial x}{\sqrt{(1-xx)}}
+&=-\tfrac{1}{4}x^{3}\sqrt{(1-xx)}
++\tfrac{3}{4}\int\frac{x^{2}\partial x}{\sqrt{(1-xx)}},\\
+\int\frac{x^{6}\partial x}{\sqrt{(1-xx)}}
+&=-\tfrac{1}{6}x^{5}\sqrt{(1-xx)}
++\tfrac{5}{6}\int\frac{x^{4}\partial x}{\sqrt{(1-xx)}}.
+\end{aligned}
+\]
+对偶数：
+\[
+\begin{aligned}
+\int\frac{x^{3}\partial x}{\sqrt{(1-xx)}}
+&=-\tfrac{1}{3}x^{2}\sqrt{(1-xx)}
++\tfrac{2}{3}\int\frac{x\,\partial x}{\sqrt{(1-xx)}},\\
+\int\frac{x^{5}\partial x}{\sqrt{(1-xx)}}
+&=-\tfrac{1}{5}x^{4}\sqrt{(1-xx)}
++\tfrac{4}{5}\int\frac{x^{3}\partial x}{\sqrt{(1-xx)}},\\
+\int\frac{x^{7}\partial x}{\sqrt{(1-xx)}}
+&=-\tfrac{1}{7}x^{6}\sqrt{(1-xx)}
++\tfrac{6}{7}\int\frac{x^{5}\partial x}{\sqrt{(1-xx)}},
+\end{aligned}
+\]
+等等。
+
+现在既然
+$\displaystyle\int\frac{\partial x}{\sqrt{(1-xx)}}
+=\text{Arc.\,sin.\,}x$，且
+$\displaystyle\int\frac{x\,\partial x}{\sqrt{(1-xx)}}
+=-\sqrt{(1-xx)}$，
+我们将有以下积分。
+
+对前一列：
+\[
+\begin{aligned}
+\int\frac{\partial x}{\sqrt{(1-xx)}}
+&=\text{Arc.\,sin.\,}x,\\
+\int\frac{xx\,\partial x}{\sqrt{(1-xx)}}
+&=-\tfrac{1}{2}x\sqrt{(1-xx)}
++\tfrac{1}{2}\text{Arc.\,sin.\,}x,\\
+\int\frac{x^{4}\partial x}{\sqrt{(1-xx)}}
+&=-\left(\tfrac{1}{4}x^{3}
++\frac{1\cdot3}{2\cdot4}x\right)\sqrt{(1-xx)}
++\frac{1\cdot3}{2\cdot4}\text{Arc.\,sin.\,}x,\\
+\int\frac{x^{6}\partial x}{\sqrt{(1-xx)}}
+&=-\left(\tfrac{1}{6}x^{5}
++\frac{1\cdot5}{4\cdot6}x^{3}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}x\right)
+\sqrt{(1-xx)}\\
+&\qquad+\frac{1\cdot3\cdot5}{2\cdot4\cdot6}
+\text{Arc.\,sin.\,}x,\\
+\int\frac{x^{8}\partial x}{\sqrt{(1-xx)}}
+&=-\left(\tfrac{1}{8}x^{7}
++\frac{1\cdot7}{6\cdot8}x^{5}
++\frac{1\cdot5\cdot7}{4\cdot6\cdot8}x^{3}
++\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}x\right)
+\sqrt{(1-xx)}\\
+&\qquad+\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}
+\text{Arc.\,sin.\,}x.
+\end{aligned}
+\]
+对后一列：
+\[
+\begin{aligned}
+\int\frac{x\,\partial x}{\sqrt{(1-xx)}}
+&=-\sqrt{(1-xx)},\\
+\int\frac{x^{3}\partial x}{\sqrt{(1-xx)}}
+&=-\left(\tfrac{1}{3}x^{2}+\tfrac{2}{3}\right)
+\sqrt{(1-xx)},\\
+\int\frac{x^{5}\partial x}{\sqrt{(1-xx)}}
+&=-\left(\tfrac{1}{5}x^{4}
++\frac{1\cdot4}{3\cdot5}x^{2}
++\frac{2\cdot4}{3\cdot5}\right)\sqrt{(1-xx)},\\
+\int\frac{x^{7}\partial x}{\sqrt{(1-xx)}}
+&=-\left(\tfrac{1}{7}x^{6}
++\frac{1\cdot6}{5\cdot7}x^{4}
++\frac{1\cdot4\cdot6}{3\cdot5\cdot7}x^{2}
++\frac{2\cdot4\cdot6}{3\cdot5\cdot7}\right)
+\sqrt{(1-xx)}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{121.} 因此，一般地，对式子
+$\displaystyle\int\frac{x^{2i}\partial x}{\sqrt{(1-xx)}}$，
+若为简便起见置
+$\dfrac{1\cdot3\cdot5\cdots(2i-1)}
+{2\cdot4\cdot6\cdots2i}=J$，
+我们将有这个积分
+\[
+\begin{aligned}
+\int\frac{x^{2i}\partial x}{\sqrt{(1-xx)}}
+={}&J\,\text{Arc.\,sin.\,}x\\
+&-J\left(x+\frac{2}{3}x^{3}
++\frac{2\cdot4}{3\cdot5}x^{5}
++\frac{2\cdot4\cdot6}{3\cdot5\cdot7}x^{7}
++\cdots\right.\\
+&\qquad\left.
++\frac{2\cdot4\cdot6\cdots(2i-2)}
+{3\cdot5\cdot7\cdots(2i-1)}x^{2i-1}\right)
+\sqrt{(1-xx)}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{122.} 同样，对式子
+$\displaystyle\int\frac{x^{2i+1}\partial x}{\sqrt{(1-xx)}}$，
+若为简便起见置
+$\dfrac{2\cdot4\cdot6\cdots2i}
+{3\cdot5\cdot7\cdots(2i+1)}=K$，
+我们将有这个积分：
+\[
+\begin{aligned}
+\int\frac{x^{2i+1}\partial x}{\sqrt{(1-xx)}}
+={}&K\\
+&-K\left(1+\tfrac{1}{2}x^{2}
++\frac{1\cdot3}{2\cdot4}x^{4}
++\frac{1\cdot3\cdot5}{2\cdot4\cdot6}x^{6}
++\cdots\right.\\
+&\qquad\left.
++\frac{1\cdot3\cdot5\cdots(2i-1)}
+{2\cdot4\cdot6\cdots2i}x^{2i}\right)
+\sqrt{(1-xx)},
+\end{aligned}
+\]
+使积分在置 $x=0$ 时消失。
+
+\section*{例题 2}
+\textbf{123.} \emph{求式子
+$\displaystyle\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}}$
+的积分，在为 $m$ 取负数的情形下。}
+
+这里须用第二种化归，它给出：
+\[
+\int\frac{x^{m-3}\partial x}{\sqrt{(1-xx)}}
+=\frac{x^{m-2}\sqrt{(1-xx)}}{m-2}
++\frac{m-1}{m-2}
+\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}};
+\]
+由此可见，若 $m=1$，将有
+$\displaystyle\int\frac{\partial x}{xx\sqrt{(1-xx)}}
+=-\frac{\sqrt{(1-xx)}}{x}$。
+其次，若 $m=2$，式子
+$\displaystyle\int\frac{\partial x}{x\sqrt{(1-xx)}}$，
+作代换 $1-xx=zz$，便变为
+$\displaystyle\int\frac{-\partial z}{1-zz}$，它的积分是
+\[
+-\tfrac{1}{2}\,l\,\frac{1+z}{1-z}
+=-\tfrac{1}{2}\,l\,
+\frac{1+\sqrt{(1-xx)}}{1-\sqrt{(1-xx)}}
+=-l\,\frac{1+\sqrt{(1-xx)}}{x};
+\]
+由此我们得到双重的积分列：
+\[
+\begin{aligned}
+\int\frac{\partial x}{x\sqrt{(1-xx)}}
+&=-l\,\frac{1+\sqrt{(1-xx)}}{x}
+=l\,\frac{1-\sqrt{(1-xx)}}{x};\\
+\int\frac{\partial x}{x^{3}\sqrt{(1-xx)}}
+&=-\frac{\sqrt{(1-xx)}}{2xx}
++\tfrac{1}{2}\int\frac{\partial x}{x\sqrt{(1-xx)}},\\
+\int\frac{\partial x}{x^{5}\sqrt{(1-xx)}}
+&=-\frac{\sqrt{(1-xx)}}{4x^{4}}
++\tfrac{3}{4}\int\frac{\partial x}{x^{3}\sqrt{(1-xx)}};\\
+\int\frac{\partial x}{x^{7}\sqrt{(1-xx)}}
+&=-\frac{\sqrt{(1-xx)}}{6x^{6}}
++\tfrac{5}{6}\int\frac{\partial x}{x^{5}\sqrt{(1-xx)}},
+\end{aligned}
+\]
+等等。
+\[
+\begin{aligned}
+\int\frac{\partial x}{xx\sqrt{(1-xx)}}
+&=-\frac{\sqrt{(1-xx)}}{x};\\
+\int\frac{\partial x}{x^{4}\sqrt{(1-xx)}}
+&=-\frac{\sqrt{(1-xx)}}{3x^{3}}
++\tfrac{2}{3}\int\frac{\partial x}{xx\sqrt{(1-xx)}};\\
+\int\frac{\partial x}{x^{6}\sqrt{(1-xx)}}
+&=-\frac{\sqrt{(1-xx)}}{5x^{5}}
++\tfrac{4}{5}\int\frac{\partial x}{x^{4}\sqrt{(1-xx)}},
+\end{aligned}
+\]
+等等。（译者注：原书 p.70 第二列第二式左端印作
+$x^{5}$，依列的次序应为 $x^{4}$。）
+
+由此将有，如在前面两个推论中那样，
+\[
+\begin{aligned}
+\int\frac{\partial x}{x^{2i+1}\sqrt{(1-xx)}}
+={}&J\,l\,\frac{1-\sqrt{(1-xx)}}{x}
+-J\left[\frac{1}{xx}+\frac{2}{3x^{4}}
++\frac{2\cdot4}{3\cdot5x^{6}}+\cdots\right.\\
+&\left.\qquad\cdots
++\frac{2\cdot4\cdots(2i-2)}
+{3\cdot5\cdots(2i-1)x^{2i}}\right]\sqrt{(1-xx)};\\
+\int\frac{\partial x}{x^{2i}\sqrt{(1-xx)}}
+={}&C-K\left[\frac{1}{x}+\frac{1}{2x^{3}}
++\frac{1\cdot3}{2\cdot4x^{5}}+\cdots\right.\\
+&\left.\qquad\cdots
++\frac{1\cdot3\cdots(2i-1)}
+{2\cdot4\cdots2i\cdot x^{2i+1}}\right]\sqrt{(1-xx)}.
+\end{aligned}
+\]
+
+\section*{注释 1}
+\textbf{124.} 由此，这些式子
+\[
+\int x^{m-1}\partial x\,(1-xx)^{\mu/2}
+\]
+的积分，无论对一切数 $m$，还是对奇数 $\mu$，
+现在都容易给出。而我们的一般化归适用于这个情形，
+是这样的：
+\[
+\begin{aligned}
+\text{I.}\quad
+&\int x^{m+1}\partial x\,(1-xx)^{\mu/2}
+=\frac{-x^{m}(1-xx)^{\mu/2+1}}{m+\mu+2}\\
+&\qquad+\frac{m}{m+\mu+2}
+\int x^{m-1}\partial x\,(1-xx)^{\mu/2};\\[4pt]
+\text{II.}\quad
+&\int x^{m-3}\partial x\,(1-xx)^{\mu/2}
+=\frac{x^{m-2}(1-xx)^{\mu/2+1}}{m-2}\\
+&\qquad+\frac{m+\mu}{m-2}
+\int x^{m-1}\partial x\,(1-xx)^{\mu/2};\\[4pt]
+\text{III.}\quad
+&\int x^{m-1}\partial x\,(1-xx)^{\mu/2+1}
+=\frac{x^{m}(1-xx)^{\mu/2+1}}{m+\mu+2}\\
+&\qquad+\frac{\mu+2}{m+\mu+2}
+\int x^{m-1}\partial x\,(1-xx)^{\mu/2};\\[4pt]
+\text{IV.}\quad
+&\int x^{m-1}\partial x\,(1-xx)^{\mu/2-1}
+=\frac{-x^{m}(1-xx)^{\mu/2}}{\mu}\\
+&\qquad+\frac{m+\mu}{\mu}
+\int x^{m-1}\partial x\,(1-xx)^{\mu/2};\\[4pt]
+\text{V.}\quad
+&\int x^{m+1}\partial x\,(1-xx)^{\mu/2-1}
+=\frac{-x^{m}(1-xx)^{\mu/2}}{\mu}\\
+&\qquad+\frac{m}{\mu}
+\int x^{m-1}\partial x\,(1-xx)^{\mu/2};\\[4pt]
+\text{VI.}\quad
+&\int x^{m-3}\partial x\,(1-xx)^{\mu/2+1}
+=\frac{x^{m-2}(1-xx)^{\mu/2+1}}{m-2}\\
+&\qquad+\frac{\mu+2}{m-2}
+\int x^{m-1}\partial x\,(1-xx)^{\mu/2}.
+\end{aligned}
+\]
+因为置 $\mu=-1$，后面四个给出：
+\[
+\begin{aligned}
+\int x^{m-1}\partial x\sqrt{(1-xx)}
+&=\frac{x^{m}\sqrt{(1-xx)}}{m+1}
++\frac{1}{m+1}
+\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}};\\
+\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}^{3}}
+&=\frac{x^{m}}{\sqrt{(1-xx)}}
+-(m-1)\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}};\\
+\int\frac{x^{m+1}\partial x}{\sqrt{(1-xx)}^{3}}
+&=\frac{x^{m}}{\sqrt{(1-xx)}}
+-m\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}};\\
+\int x^{m-3}\partial x\sqrt{(1-xx)}
+&=\frac{x^{m-2}\sqrt{(1-xx)}}{m-2}
++\frac{1}{m-2}
+\int\frac{x^{m-1}\partial x}{\sqrt{(1-xx)}};
+\end{aligned}
+\]
+由此得到 $\mu=1$ 与 $\mu=-3$ 两种情形的积分，
+其余的再由此继续得到。
+
+\section*{注释 2}
+\textbf{125.} 对其他更复杂的无理式，几乎不能给出规则，
+使它们能化归到更简单的形式；每当这类式子出现时，
+化归若为它们所容许，大多会自行呈现。例如，若式子是
+这样的
+$\displaystyle\int\frac{P\partial x}{Q^{n+1}}$，
+无论 $n$ 是整数还是分数，它总能化归到另一个这种形式
+$\displaystyle\int\frac{S\partial x}{Q^{n}}$，
+后者无疑被看作更简单。因为既然有
+\[
+\partial\frac{R}{Q^{n}}
+=\frac{Q\partial R-nR\partial Q}{Q^{n+1}},
+\qquad\text{置}\quad
+\int\frac{P\partial x}{Q^{n+1}}=y,
+\]
+便有
+\[
+y+\frac{R}{Q^{n}}
+=\int\frac{P\partial x+Q\partial R-nR\partial Q}{Q^{n+1}}.
+\]
+现在这样定 $R$，使 $P\partial x+Q\partial R-nR\partial Q$
+能被 $Q$ 整除，或者因为 $Q\partial R$ 已经有因子 $Q$，
+使 $P\partial x-nR\partial Q=QT\partial x$，便将得到
+\[
+y+\frac{R}{Q^{n}}=\int\frac{\partial R+T\partial x}{Q^{n}},
+\qquad\text{即}\qquad
+\int\frac{P\partial x}{Q^{n+1}}
+=-\frac{R}{Q^{n}}+\int\frac{\partial R+T\partial x}{Q^{n}}.
+\]
+而总能这样定函数 $R$，使 $P\partial x-nR\partial Q$
+得到因子 $Q$；这虽然在一般情形下不能做到，
+但在例子中试着做，很快便会看出事情总是成功。
+这里我假定 $P$ 与 $Q$ 是整函数
+（functiones integrae），而为 $R$ 也总能求出这样的函数。
+若恰好 $\partial R+T\partial x=0$，
+所给式子将有代数积分，它将用这个方法求得；
+反之，这个形式还能进一步化归到其他形式，
+其中分母的指数不断减小一个单位；
+若 $n$ 是整数，事情最终化归到这种形式
+$\displaystyle\int\frac{V\partial x}{Q}$，
+它无疑是最简单的。因此，既然在这一章里几乎不能再
+提出什么来帮助无理式的积分，
+让我们来陈述用无穷级数（series infinitae）
+完成这些积分的方法。
+
+\section*{附录}
+% Additamentum
+
+\section*{问题}
+\emph{给定式子
+$\partial y=[x+\sqrt{(1+xx)}]^{n}\partial x$，
+求它的积分。}
+
+\emph{解。} 置 $x+\sqrt{(1+xx)}=u$，则
+$x=\dfrac{uu-1}{2u}$，且
+$\partial x=\dfrac{\partial u\,(uu+1)}{2uu}$；
+由此我们的式子
+\[
+\partial y=\tfrac{1}{2}u^{n-2}\partial u\,(uu+1),
+\]
+因此它的积分
+\[
+y=\frac{u^{n+1}}{2(n+1)}+\frac{u^{n-1}}{2(n-1)}
++\text{Const.},
+\]
+它因此总是代数的，除非 $n=1$，或 $n=-1$。
+
+\section*{推论 1}
+显然，这个适用更广的形式
+\[
+\partial y=[x+\sqrt{(1+xx)}]^{n}X\partial x
+\]
+也能用这个方法积分，只要 $X$ 是 $x$ 的有理函数
+（functio rationalis）。因为置
+$x=\dfrac{uu-1}{2u}$，代替 $X$ 便出现 $u$ 的一个
+有理函数，设它为 $U$，由此有
+\[
+\partial y=\tfrac{1}{2}Uu^{n-2}\partial u\,(uu+1),
+\]
+这个式子或者是有理的，若 $n$ 是整数；
+或者容易化归到有理性，若 $n$ 是分数。
+
+\section*{推论 2}
+既然 $\sqrt{(1+xx)}=\dfrac{uu+1}{2u}$；
+置 $\sqrt{(1+xx)}=v$，这个式子
+\[
+\partial y=[x+\sqrt{(1+xx)}]^{n}X\partial x
+\]
+也将被积分，若 $X$ 是量 $x$ 与 $v$ 的任一有理函数。
+因为作 $x=\dfrac{uu-1}{2u}$，函数 $X$ 便变为 $u$ 的
+有理函数，把它置为 $U$，将如前有
+$\partial y=\tfrac{1}{2}Uu^{n-2}\partial u\,(uu+1)$。
+
+\section*{例题}
+\emph{设所给式子是}
+\[
+\partial y=[ax+b\sqrt{(1+xx)}]\,
+[x+\sqrt{(1+xx)}]^{n}\partial x.
+\]
+置 $x=\dfrac{uu-1}{2u}$，则
+\[
+\partial y=
+\left(\frac{a(uu-1)+b(uu+1)}{2u}\right)
+\times\tfrac{1}{2}u^{n-2}\partial u\,(uu+1),
+\]
+即
+\[
+\partial y=\tfrac{1}{4}u^{n-3}\partial u\,
+\bigl[a(u^{4}-1)+b(u^{4}+2uu+1)\bigr],
+\]
+它的积分是：
+\[
+y=\frac{a+b}{4(n+2)}u^{n+2}+\frac{b}{2n}u^{n}
++\frac{b-a}{4(n-2)}u^{n-2}+\text{Const.},
+\]
+它是代数的，除非 $n=2$，或 $n=-2$，或还有 $n=0$。
+
+% —— 第二章（§88--§125 及附录，原书 p.48--75）全章译完。

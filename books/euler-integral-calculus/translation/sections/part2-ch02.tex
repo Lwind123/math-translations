@@ -1,0 +1,1330 @@
+% 欧拉《积分学原理》卷一 第二部分 第二章
+% （原书结构：Liber prior, Pars prima, Sectio secunda
+%  De integratione aequationum differentialium 之 Caput II）
+% 底本：1824 年第三版（圣彼得堡）拉丁原文，正文 p.276 起，
+% §443 起；本文件译全章 §443--§492（p.276--304）：
+% 前半 §443--§472（p.276--291 上半，问题 58--61、
+% 定理（乘子存在）、规则及其证明、例题与附注），
+% 后半 §473--§492（p.291 中部--304，问题 62--64
+% 及其推论、附注与例题 1--5）。原书 p.294 后一页
+% 页眉亦印作 296（应为 295），文句相续，无缺文；
+% 次章 Caput III 自 p.305、§493 起。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 章题原文 De integratione aequationum ope multiplicatorum，
+% 直译「借乘子积分微分方程」。
+% 记号从原书：微分记作 \partial x，平方写作 xx、yy，
+% 根号 \surd\,(xx+yy) 即今 \sqrt{x^2+y^2}；l 为双曲对数
+% （今自然对数）；Const. 为任意常数，C 亦然；
+% (\partial P/\partial y) 表示只让 y 变化时 P 的微分与
+% \partial y 之比（今偏导数）；\Phi:Z 表示 Z 的任意函数，
+% 冒号后为自变量；\mathfrak{X} 为原书的花体 X，
+% 表示仅含 x 的任意函数，与普通 X 区别。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{借乘子积分微分方程}
+% De integratione aequationum ope multiplicatorum
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % 乘子 L 使 L(P\partial x+Q\partial y)=\partial Z（§459--463）：
+  % 积分曲线即 Z=Const. 的等值线；再乘 Z 的任意函数
+  % \Phi:Z 仍为乘子（§463）。
+  \draw[->,gray] (-0.3,0) -- (6.4,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.3) -- (0,4.6) node[above] {$y$};
+  \draw[lightblue,very thick,domain=0.4:5.9,smooth]
+    plot (\x,{0.55+0.10*(\x-3)*(\x-3)});
+  \draw[softgreen,thick,domain=0.4:5.9,smooth]
+    plot (\x,{1.35+0.10*(\x-3)*(\x-3)});
+  \draw[softpurple,thick,domain=0.4:5.9,smooth]
+    plot (\x,{2.15+0.10*(\x-3)*(\x-3)});
+  \draw[softred,thick,domain=0.7:5.6,smooth]
+    plot (\x,{2.95+0.10*(\x-3)*(\x-3)});
+  \node[deepblue] at (5.95,1.15) {$Z=C_1$};
+  \node[softgreen] at (5.95,1.95) {$Z=C_2$};
+  \node[softpurple] at (5.95,2.75) {$Z=C_3$};
+  \node[softred] at (5.55,3.65) {$Z=C_4$};
+  \draw[softorange,very thick,->] (3.0,2.15) -- (3.0,3.05);
+  \node[softorange,align=left] at (4.15,2.62)
+    {乘子 $L$ 使\\$L(P\partial x+Q\partial y)=\partial Z$};
+  \node[align=center,font=\small] at (3.0,-1.25)
+    {方程 $P\partial x+Q\partial y=0$ 本身未必是某函数的微分；\\
+     乘以适当的乘子 $L$（§459）后成为 $\partial Z$，\\
+     积分即 $Z=\text{Const.}$；$L\Phi{:}Z$ 也是乘子（§463）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 58}
+\textbf{443.} 审查所给的微分方程，看它本身是否可积
+（\emph{per se integrabilis}），还是不可积。
+
+\emph{解。} 把方程的各项都移到等号的同一边，使它具有
+$P\partial x+Q\partial y=0$ 这一形式；若式子
+$P\partial x+Q\partial y$ 是二变量 $x$ 与 $y$ 的某个函数的
+真微分（\emph{verum differentiale}），方程本身便是可积的。
+而这何时发生，我们在微分学中已经表明：当只让 $y$ 变化时
+$P$ 的微分与 $\partial y$ 之比，等于只让 $x$ 变化时 $Q$ 的
+微分与 $\partial x$ 之比；即用我们在《微分学》中所用的记号，
+当
+\[
+\left(\frac{\partial P}{\partial y}\right)
+=\left(\frac{\partial Q}{\partial x}\right)
+\]
+时。因为若 $Z$ 是微分等于 $P\partial x+Q\partial y$ 的那个
+函数，则用这一记号有
+$P=\left(\dfrac{\partial Z}{\partial x}\right)$ 与
+$Q=\left(\dfrac{\partial Z}{\partial y}\right)$；由此便得出
+$\left(\dfrac{\partial P}{\partial y}\right)
+=\left(\dfrac{\partial\partial Z}{\partial x\partial y}\right)$ 与
+$\left(\dfrac{\partial Q}{\partial x}\right)
+=\left(\dfrac{\partial\partial Z}{\partial y\partial x}\right)$。
+而
+$\left(\dfrac{\partial\partial Z}{\partial x\partial y}\right)
+=\left(\dfrac{\partial\partial Z}{\partial y\partial x}\right)$，
+由此得出
+$\left(\dfrac{\partial P}{\partial y}\right)
+=\left(\dfrac{\partial Q}{\partial x}\right)$。
+因此，给定微分方程 $P\partial x+Q\partial y=0$，它本身是否
+可积，可用下法判别：用微分求出
+$\left(\dfrac{\partial P}{\partial y}\right)$ 与
+$\left(\dfrac{\partial Q}{\partial x}\right)$ 两值；若它们彼此
+相等，方程本身可积；若这两个值不相等，方程本身便不可积。
+
+\section*{推论 1}
+\textbf{444.} 因此，凡变量彼此分离的微分方程，本身都是
+可积的：因为它们将具有 $X\partial x+Y\partial y=0$ 这一形式，
+其中 $X$ 是仅含 $x$ 的函数，$Y$ 是仅含 $y$ 的函数，于是
+\[
+\left(\frac{\partial X}{\partial y}\right)=0
+\quad\text{且}\quad
+\left(\frac{\partial Y}{\partial x}\right)=0.
+\]
+
+\section*{推论 2}
+\textbf{445.} 反过来，若在所给微分方程
+$P\partial x+Q\partial y=0$ 中有
+$\left(\dfrac{\partial P}{\partial y}\right)=0$ 且
+$\left(\dfrac{\partial Q}{\partial x}\right)=0$，则其中变量
+彼此分离；因为字母 $P$ 将只是 $x$ 的函数，$Q$ 只是 $y$ 的
+函数。由此，已分离的方程仿佛构成本身可积方程的第一类。
+
+\section*{推论 3}
+\textbf{446.} 但显然也可能有
+$\left(\dfrac{\partial P}{\partial y}\right)
+=\left(\dfrac{\partial Q}{\partial x}\right)$，
+而这两个值都不等于零。因此存在本身可积、但其中变量并未
+分离的方程。
+
+\section*{附注}
+\textbf{447.} 这个判别法（\emph{criterium}），我们凭它认出
+本身可积的方程，在我们着手讲授的这一积分方法中极为重要。
+因为若发现方程本身可积，它的积分便可按已经讲过的规则
+求得；若方程本身不可积，则总会有一个量，用它乘方程，
+方程便成为本身可积的；由此，全部事务就化归为：给定任一
+本身不可积的方程，求出一个适当的乘子
+（\emph{multiplicator idoneus}），使它成为本身可积的；若这个
+乘子总能求得，这一积分方法便再无可求了。然而，这一探求
+极少成功，至今几乎还没有超出我们已经教过用变量分离来
+处理的那些方程；不过我并不怀疑，这一方法远胜于前一种，
+因为它似乎更合乎方程的本性，而且还通向更高阶的微分方程，
+在那里变量分离毫无用处。
+
+\section*{问题 59}
+\textbf{448.} 求一个已知本身可积的微分方程的积分。
+
+\emph{解。} 设微分方程为 $P\partial x+Q\partial y=0$，其中
+因 $\left(\dfrac{\partial P}{\partial y}\right)
+=\left(\dfrac{\partial Q}{\partial x}\right)$，
+$P\partial x+Q\partial y$ 是二变量 $x$ 与 $y$ 的某个函数的
+微分，设这个函数为 $Z$，使 $\partial Z=P\partial x+Q\partial y$。
+既然我们有方程 $\partial Z=0$，所求积分便是 $Z=C$。
+因此全部事务化归为求出这个函数 $Z$；既然已知
+$\partial Z=P\partial x+Q\partial y$，这不难做到。因为只让
+$x$ 变化、把另一变量 $y$ 看作常数时，有 $\partial Z=P\partial x$，
+这里我们有一个只含一个变量的简单微分式，按上一节的规则
+积分之，便给出 $Z=\int P\partial x+\text{Const.}$；但须注意，
+这里的常数中可以以任意方式含有 $y$；因此用 $Y$ 代替它，
+使 $Z=\int P\partial x+Y$。然后用同样的方式，只让 $y$ 变化、
+把 $x$ 看作常数，便有 $\partial Z=Q\partial y$，于是也有
+$Z=\int Q\partial y+\text{Const.}$，而这个常数将含有量 $x$，
+因此它是 $x$ 的函数，记作 $X$，便有 $Z=\int Q\partial y+X$。
+虽然函数 $X$ 与那里的函数 $Y$ 都没有被确定，但因为应当有
+$\int P\partial x+Y=\int Q\partial y+X$，由此二者都将被
+确定。因为 $\int P\partial x-\int Q\partial y=X-Y$，
+这个量 $\int P\partial x-\int Q\partial y$ 总能分成这样两部分，
+一部分只是 $x$ 的函数，另一部分只是 $y$ 的函数，由此 $X$ 与
+$Y$ 的值便自然得知。
+
+\section*{推论 1}
+\textbf{449.} 既然 $Q=\left(\dfrac{\partial Z}{\partial y}\right)$，
+并不需要两次积分。因为求得积分 $\int P\partial x$ 后，再对它
+微分、只让 $y$ 变化，设得出 $V\partial y$，则必须有
+$V\partial y+\partial Y=Q\partial y$，因此
+\[
+\partial Y=Q\partial y-V\partial y=(Q-V)\partial y.
+\]
+
+\section*{推论 2}
+\textbf{450.} 因此，本身可积的方程 $P\partial x+Q\partial y=0$
+的积分可这样完成。把 $y$ 看作常数，求积分 $\int P\partial x$，
+再对它微分、只让 $y$ 变化，设得出 $V\partial y$；则 $Q-V$
+将只是 $y$ 的函数；由此求 $Y=\int(Q-V)\partial y$，积分方程
+便是 $\int P\partial x+Y=\text{Const.}$
+
+\section*{推论 3}
+\textbf{451.} 或者把 $x$ 看作常数，求 $\int Q\partial y$，
+再对这个积分微分、只让 $y$ 变化而把 $x$ 看作常数，设得出
+$U\partial x$；则 $P-U$ 必定只是 $x$ 的函数；由此求
+$X=\int(P-U)\partial x$，所求积分方程便是
+$\int Q\partial y+X=\text{Const.}$
+
+\section*{推论 4}
+\textbf{452.} 由事情的本性显然可见，走哪一条路都一样，
+因为若所给微分方程本身可积，必定到达同一个积分方程。
+这时确实会发生：在前一种情形 $Q-V$ 只是 $y$ 的函数，
+在后一种情形 $P-U$ 只是 $x$ 的函数。
+
+\section*{附注}
+\textbf{453.} 这一积分方法甚至可以在尚未查明方程本身是否
+可积之前就试一试；因为若按推论 2 的方式得出 $Q-V$ 只是
+$y$ 的函数，或按推论 3 的方式得出 $P-U$ 只是 $x$ 的函数，
+这本身就表明方程本身可积。然而，最好还是先审查方程本身
+是否可积，即是否有
+$\left(\dfrac{\partial P}{\partial y}\right)
+=\left(\dfrac{\partial Q}{\partial x}\right)$；
+因为这一审查只靠微分便可完成。因此我们举出几个本身可积
+方程的例子，使不仅积分方法、而且我们提到的那些显著性质，
+都能更清楚地被理解。
+
+\section*{例题 1}
+\textbf{454.} \emph{积分本身可积的方程}
+\[
+\partial x(\alpha x+\beta y+\gamma)
++\partial y(\beta x+\delta y+\varepsilon)=0.
+\]
+
+这里既然
+$P=\alpha x+\beta y+\gamma$ 且 $Q=\beta x+\delta y+\varepsilon$，
+便有
+$\left(\dfrac{\partial P}{\partial y}\right)=\beta$ 且
+$\left(\dfrac{\partial Q}{\partial x}\right)=\beta$，
+由这一相等，本身可积性得到证实。因此按推论 2，把 $y$
+看作常数，求
+$\int P\partial x=\tfrac12\alpha xx+\beta yx+\gamma x$，
+便有 $V\partial y=\beta x\partial y$，且
+$(Q-V)\partial y=\partial y(\delta y+\varepsilon)=\partial Y$，
+因此 $Y=\tfrac12\delta yy+\varepsilon y$，由此积分是
+\[
+\tfrac12\alpha xx+\beta yx+\gamma x
++\tfrac12\delta yy+\varepsilon y=C.
+\]
+而按推论 3 的方式，把 $x$ 看作常数，有
+$\int Q\partial y=\beta xy+\tfrac12\delta yy+\varepsilon y$，
+它在把 $y$ 看作常数时给出 $U\partial x=\beta y\partial x$，
+由此 $(P-U)\partial x=(\alpha x+\gamma)\partial x$，
+且 $X=\tfrac12\alpha xx+\gamma x$，由此
+$\int Q\partial y+X=C$ 给出与前面相同的积分。由此同时也
+理解到
+\[
+\int P\partial x-\int Q\partial y
+=\tfrac12\alpha xx+\gamma x-\tfrac12\delta yy-\varepsilon y,
+\]
+它自然分成两个函数 $X-Y$。
+
+\section*{例题 2}
+\textbf{455.} \emph{积分本身可积的方程}
+\[
+\frac{\partial y}{y}
+=\frac{x\partial y-y\partial x}{y\surd(xx+yy)},\quad\text{即}\quad
+\frac{\partial x}{\surd(xx+yy)}
++\frac{\partial y}{y}
+\left(1-\frac{x}{\surd(xx+yy)}\right)=0.
+\]
+
+这里既然
+$P=\dfrac{1}{\surd(xx+yy)}$ 且
+$Q=\dfrac1y-\dfrac{x}{y\surd(xx+yy)}$，
+为认出本身可积性的标志，有
+\[
+\left(\frac{\partial P}{\partial y}\right)
+=\frac{-y}{(xx+yy)^{3/2}}
+\quad\text{且}\quad
+\left(\frac{\partial Q}{\partial x}\right)
+=\frac{-y}{(xx+yy)^{3/2}},
+\]
+这两个值确实相等。现在为求积分，用推论 2 的规则，
+我们将有
+$\int P\partial x=l\bigl[x+\surd(xx+yy)\bigr]$ 且
+$V\partial y=\dfrac{y\partial y}
+{\bigl(x+\surd(xx+yy)\bigr)\surd(xx+yy)}$，
+即分子分母同乘 $\surd(xx+yy)-x$，
+$V=\dfrac{\surd(xx+yy)-x}{y\surd(xx+yy)}
+=\dfrac1y-\dfrac{x}{y\surd(xx+yy)}$，
+由此 $Q-V=0$，且 $Y=\int(Q-V)\partial y=0$，
+这样所求积分是 $l\bigl[x+\surd(xx+yy)\bigr]=\text{Const.}$
+
+按推论 3 的规则，我们有
+$\int Q\partial y=ly-x\displaystyle\int
+\frac{\partial y}{y\surd(xx+yy)}$，
+而置 $y=\dfrac1z$，有
+$\displaystyle\int\frac{\partial y}{y\surd(xx+yy)}
+=-\int\frac{\partial z}{\surd(xxzz+1)}
+=-\frac1x\,l\bigl[xz-\surd(xxzz+1)\bigr]$，
+因此
+$\int Q\partial y
+=ly+l\,\dfrac{x+\surd(xx+yy)}{y}
+=l\bigl[x+\surd(xx+yy)\bigr]$，
+由此 $U\partial x=\dfrac{\partial x}{\surd(xx+yy)}$；
+由此 $(P-U)\partial x=0$。
+
+\section*{例题 3}
+\textbf{456.} \emph{积分本身可积的方程}
+\[
+(xx+yy-aa)\partial y+(aa+2xy+xx)\partial x=0.
+\]
+
+这里因此
+$P=aa+2xy+xx$，且 $Q=xx+yy-aa$，
+由此 $\left(\dfrac{\partial P}{\partial y}\right)=2x$ 且
+$\left(\dfrac{\partial Q}{\partial x}\right)=2x$，
+这一相等表明本身可积性。然后确实有
+$\int P\partial x=aax+xxy+\tfrac13x^3$ 且
+$V\partial y=xx\partial y$，
+由此 $(Q-V)\partial y=(yy-aa)\partial y$ 且
+$Y=\tfrac13y^3-aay$。因此积分是
+\[
+aax+xxy+\tfrac13x^3+\tfrac13y^3-aay=\text{Const.}
+\]
+另一种方式有
+$\int Q\partial y=xxy+\tfrac13y^3-aay$，由此
+$U\partial x=2xy\partial x$，因此
+$(P-U)\partial x=(aa+xx)\partial x$ 且
+$X=aax+\tfrac13x^3$，
+由此得出的积分与前面相同。
+
+\section*{附注}
+\textbf{457.} 在这些例子中，可以实际展出积分
+$\int P\partial x$，并由此指出它在只让 $y$ 变化时的微分
+$V\partial y$。但若这个积分 $\int P\partial x$ 不能展开
+（\emph{evolvi}），便看不出怎样能从中引出微分 $V\partial y$，
+因为式子 $\int P\partial x$ 本身含有任意常数，其中也把
+$y$ 包含在内。这时该怎样进行，我们来看。置
+$Z=\int P\partial x+Y$，而既然所求的是
+$\left(\dfrac{\partial\int P\partial x}{\partial y}\right)=V$，
+因 $\int P\partial x=Z-Y$，便有
+$V=\left(\dfrac{\partial Z}{\partial y}\right)
+-\dfrac{\partial Y}{\partial y}$。
+而 $\left(\dfrac{\partial\partial Z}{\partial x\partial y}\right)
+=\left(\dfrac{\partial P}{\partial y}\right)$，
+因此 $\left(\dfrac{\partial V}{\partial x}\right)
+=\left(\dfrac{\partial P}{\partial y}\right)$，
+因为 $\left(\dfrac{\partial Z}{\partial y}\right)
+=V+\dfrac{\partial Y}{\partial y}$。
+由此将有
+$V=\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$，
+量 $V$ 是通过积分这个式子
+$\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$
+求得的，其中 $y$ 被看作常数，而在求
+$\left(\dfrac{\partial P}{\partial y}\right)$ 的值时，
+是只让 $y$ 变化的。然而，既然这里又含有一个带 $y$ 的
+常数，我们所求的函数 $Y$ 便没有被确定。这一不便的原因
+显然在于积分 $\int P\partial x$ 与
+$\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$
+的含混之处，因为二者都接受 $y$ 的任意函数。补救办法是：
+让两个积分都由某一个条件来确定。这样，当我们取积分
+$\int P\partial x$ 使它在置 $x=f$ 时消失时，这里常数 $f$
+可以任意取，那么另一个积分
+$\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$
+也按同一法则取。做完这一步，
+$Q-\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$
+将只是 $y$ 的函数，方程 $P\partial x+Q\partial y=0$ 的
+积分将是
+\[
+\int P\partial x
++\int\partial y\left[
+Q-\int\partial x\left(\frac{\partial P}{\partial y}\right)
+\right]=\text{Const.},
+\]
+只要两个积分 $\int P\partial x$ 与
+$\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$，
+其中 $y$ 都被当作常数，都这样确定：当在二者中给 $x$ 赋予
+同一个值 $f$ 时，它们都消失。因此我们由此得出下面这条
+规则：
+
+\section*{本身可积方程的积分规则}
+% Regula pro integratione aequationis per se integrabilis
+\[
+P\partial x+Q\partial y=0,\quad\text{其中}\quad
+\left(\frac{\partial P}{\partial y}\right)
+=\left(\frac{\partial Q}{\partial x}\right).
+\]
+
+\textbf{458.} 把 $y$ 看作常数，求积分 $\int P\partial x$ 与
+$\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$，
+使二者都在给 $x$ 赋予某个确定的值、比如 $x=f$ 时消失。
+这时
+$Q-\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$
+将只是 $y$ 的函数，设它为 $Y$，所求积分便是
+$\int P\partial x+\int Y\partial y=\text{Const.}$
+
+或者，归结为同一回事，把 $x$ 看作常数，求积分
+$\int Q\partial y$ 与
+$\int\partial y\left(\dfrac{\partial Q}{\partial x}\right)$，
+使二者都在给 $y$ 赋予某个确定的值、比如 $y=g$ 时消失；
+这时 $P-\int\partial y\left(\dfrac{\partial Q}{\partial x}\right)$
+将只是 $x$ 的函数，记作 $X$，所求积分便是
+$\int Q\partial y+\int X\partial x=\text{Const.}$
+
+\emph{证明。} 这条规则的真理性从前面的论述便可看出，
+如果有人觉得我们是无根据地假定了两个式子
+$\int P\partial x$ 与
+$\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$
+必须按同一法则确定，即都在给 $x$ 赋予某个确定的值、
+比如 $x=f$ 时消失。但为了不让任何人以为另一次积分可以
+同样有理地按另一法则确定，我加上这个证明。第一次积分
+确实取决于我们的任意选择；因此假定它这样确定：积分
+$\int P\partial x$ 在置 $x=f$ 时消失；做完这一步，我断言
+另一个积分
+$\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$
+必然由同一条件确定。因为设 $\int P\partial x=Z$，
+$Z$ 是 $x$ 与 $y$ 的这样一个函数，它在置 $x=f$ 时消失；
+因此它将有因子 $f-x$，或它的某个正幂 $(f-x)^\lambda$，
+使 $Z=(f-x)^\lambda T$。现在，
+$\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$
+表示 $\left(\dfrac{\partial Z}{\partial y}\right)$ 的值，
+便有
+$\int\partial x\left(\dfrac{\partial P}{\partial y}\right)
+=(f-x)^\lambda\left(\dfrac{\partial T}{\partial y}\right)$，
+由此显然，这个积分在置 $x=f$ 时也消失，这样它的确定便
+不再留给我们的任意选择。置定这一点，本身可积方程
+$P\partial x+Q\partial y=0$ 的积分确实将是
+$\int P\partial x+\int Y\partial y=\text{Const.}$，
+其中
+$Y=Q-\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$；
+因为置 $\int P\partial x=Z$，当然是在这次积分中把 $y$
+当作常数，便得到方程 $Z+\int Y\partial y=\text{Const.}$，
+它就是所求积分，这甚至从微分本身便可看出。因为既然
+\[
+\partial Z=P\partial x
++\partial y\left(\frac{\partial Z}{\partial y}\right)
+=P\partial x
++\partial y\int\partial x
+\left(\frac{\partial P}{\partial y}\right),
+\]
+所求得方程的微分将是
+\[
+P\partial x
++\partial y\int\partial x
+\left(\frac{\partial P}{\partial y}\right)
++Y\partial y=0,
+\]
+而
+$Y=Q-\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$，
+由此得出 $P\partial x+Q\partial y=0$，这正是所给的微分方程。
+而
+$Q-\int\partial x\left(\dfrac{\partial P}{\partial y}\right)$
+只是 $y$ 的函数，这由此得出：微分方程本身可积。
+
+\section*{定理}
+\textbf{459.} 对每一个本身不可积的方程，总有一个量，
+方程乘以它便成为可积的。
+
+\emph{证明。} 设 $P\partial x+Q\partial y=0$ 是微分方程，
+并设想它的完全积分（\emph{integrale completum}），那将是
+$x$ 与 $y$ 之间的一个方程，其中进入一个任意常数。
+从这个方程解出这个任意常数本身，便得出这样一个方程：
+$\text{Const.}=x$ 与 $y$ 的某个函数，它微分后给出
+$0=M\partial x+N\partial y$，这个方程已经从那个任意常数
+经积分进入而被解放出来，因此这个微分方程必须与所给的
+一致，否则所假定的积分便不真。因此 $\partial x$ 与
+$\partial y$ 之比在两边得出的必须是同一个，由此将有
+$\dfrac{P}{Q}=\dfrac{M}{N}$，因此 $M=LP$ 且 $N=LQ$。
+而既然 $M\partial x+N\partial y$ 是 $x$ 与 $y$ 的某个函数
+经微分而生的真微分，便有
+$\left(\dfrac{\partial M}{\partial y}\right)
+=\left(\dfrac{\partial N}{\partial x}\right)$。
+因此，对方程 $P\partial x+Q\partial y=0$，确实将有一个
+乘子 $L$，使
+$\left(\dfrac{\partial LP}{\partial y}\right)
+=\left(\dfrac{\partial LQ}{\partial x}\right)$，
+即方程乘以 $L$ 后成为本身可积的。
+
+\section*{推论 1}
+\textbf{460.} 因此，对每一个方程 $P\partial x+Q\partial y=0$，
+都有这样一个函数 $L$，使
+$\left(\dfrac{\partial LP}{\partial y}\right)
+=\left(\dfrac{\partial LQ}{\partial x}\right)$，
+因此展开便是
+\[
+\begin{aligned}
+&L\left(\frac{\partial P}{\partial y}\right)
++P\left(\frac{\partial L}{\partial y}\right)
+=L\left(\frac{\partial Q}{\partial x}\right)
++Q\left(\frac{\partial L}{\partial x}\right),\\
+&\text{即}\quad
+L\left[
+\left(\frac{\partial P}{\partial y}\right)
+-\left(\frac{\partial Q}{\partial x}\right)
+\right]
+=Q\left(\frac{\partial L}{\partial x}\right)
+-P\left(\frac{\partial L}{\partial y}\right),
+\end{aligned}
+\]
+若这个函数 $L$ 被求得，微分方程
+$LP\partial x+LQ\partial y=0$ 本身便可积。
+
+\section*{推论 2}
+\textbf{461.} 在所给方程中，可以用 1 代替整个 $Q$，
+因为每一个方程都能用 $P\partial x+\partial y=0$ 这一形式
+表示。由此，求使它本身可积的乘子 $L$，取决于解这个方程：
+\[
+L\left(\frac{\partial P}{\partial y}\right)
+=\left(\frac{\partial L}{\partial x}\right)
+-P\left(\frac{\partial L}{\partial y}\right),
+\]
+其中须注意
+$\partial L=\partial x\left(\dfrac{\partial L}{\partial x}\right)
++\partial y\left(\dfrac{\partial L}{\partial y}\right)$。
+
+\section*{附注}
+\textbf{462.} 既然这里所求的是二变量 $x$ 与 $y$ 的函数，
+而我们丝毫不考察方程 $P\partial x+Q\partial y=0$ 所包含的
+它们的相互关系，这一探求便落入我们的第二册，在那里要
+探求这样一个函数：它由微分之间的某个给定关系得出。
+因为在这次探求中，我们并不留意所给方程，在那里式子
+$P\partial x+Q\partial y$ 等于零，而是绝对地求乘子 $L$，
+式子 $P\partial x+Q\partial y$ 乘以它便成为某个有限函数
+的真微分，设这个函数为 $Z$，使
+$\partial Z=LP\partial x+LQ\partial y$。求得这个乘子 $L$ 后，
+这时才考察等式 $P\partial x+Q\partial y=0$，由此得出结论：
+函数 $Z$ 必须等于一个常数。既然我们不能指望为每一个
+所给微分方程求出这类乘子，我们就逐一考察那些情形：
+在其中这样一个乘子是已知的，无论它是怎样求得的。
+不过，为更充分地运用这一方法，先指出下面这一点将有帮助：
+一旦我们认出某一个微分方程的一个乘子，便能从它推出
+无数个别的乘子，它们同样使方程本身可积。
+
+\section*{问题 60}
+\textbf{463.} 给定一个乘子 $L$，它使方程
+$P\partial x+Q\partial y=0$ 本身可积，求无数个别的乘子，
+它们起同样的作用。
+
+\emph{解。} 既然 $L(P\partial x+Q\partial y)$ 是某个函数
+$Z$ 的真微分，就按上面的规则求这个函数 $Z$，使
+$L(P\partial x+Q\partial y)=\partial Z$；现在显然，
+这个式子 $\partial Z$ 乘以 $Z$ 的任意一个函数——我们
+把它记作 $\Phi{:}Z$——之后，也将容许积分。既然式子
+$(P\partial x+Q\partial y)L\Phi{:}Z$ 也可积，
+$L\Phi{:}Z$ 也将是所给方程 $P\partial x+Q\partial y=0$
+的一个乘子，它使方程可积。因此，求得一个乘子 $L$ 后，
+用积分求 $Z=\int L(P\partial x+Q\partial y)$，
+然后表达式 $L\Phi{:}Z$，其中 $\Phi{:}Z$ 可以取 $Z$ 的
+任意函数，将给出无数个起同样作用的别的乘子。
+
+\section*{附注}
+\textbf{464.} 虽然对任一微分方程，认出一个乘子便已足够，
+但会出现这样的情形：手头有多个、甚至无穷多个乘子，
+非常有用。例如，若所给方程能方便地分成两部分，
+这样：$(P\partial x+Q\partial y)+(R\partial x+S\partial y)=0$，
+并且已知全部乘子，凭它们每一部分
+$P\partial x+Q\partial y$ 与 $R\partial x+S\partial y$
+分别被弄得可积，由此有时能得出使两部分都可积的共同乘子。
+因为设 $L\Phi{:}Z$ 是式子 $P\partial x+Q\partial y$ 的全部
+乘子的一般表达式，$M\Phi{:}V$ 是式子
+$R\partial x+S\partial y$ 的全部乘子的一般表达式，
+而既然 $\Phi{:}Z$ 与 $\Phi{:}V$ 表示量 $Z$ 与 $V$ 的任意
+函数，若能把它们取得使 $L\Phi{:}Z=M\Phi{:}V$，
+便将得到方程
+$P\partial x+Q\partial y+R\partial x+S\partial y=0$
+的一个适当乘子。但须理解，这只能在这样的情形中做到：
+使整个方程可积的乘子，也使它的每一部分分别可积。
+因此须小心，不要对这一方法寄望过高；当它不成功时，
+不要把方程看作不可解的，因为完全可能发生：整个方程有
+一个乘子，它却不适用于它的各个部分。这样，给定方程
+$P\partial x+Q\partial y=0$，使部分 $P\partial x$ 分别
+可积的乘子显然是 $\dfrac{X}{P}$，其中 $X$ 表示 $x$ 的任意
+函数；使另一部分 $Q\partial y$ 可积的乘子是
+$\dfrac{Y}{Q}$；虽然除本身显然的情形外，
+$\dfrac{X}{P}=\dfrac{Y}{Q}$ 即 $\dfrac{P}{Q}=\dfrac{X}{Y}$
+绝不可能发生，然而整个式子 $P\partial x+Q\partial y$
+确实总有一个乘子，凭它被弄得可积。
+
+\section*{例题 1}
+\textbf{465.} 求全部乘子，式子
+$\alpha y\partial x+\beta x\partial y$ 乘以它们便可积。
+
+第一个乘子自然出现，是 $\dfrac{1}{xy}$，它给出
+$\dfrac{\alpha\partial x}{x}+\dfrac{\beta\partial y}{y}$，
+其积分是 $\alpha lx+\beta ly=lx^\alpha y^\beta$。
+因此，它的任意函数 $\Phi{:}x^\alpha y^\beta$ 乘入
+$\dfrac{1}{xy}$，将给出适当的乘子，其一般形式因此是
+$\dfrac{1}{xy}\Phi{:}x^\alpha y^\beta$。因为量
+$x^\alpha y^\beta$ 的函数，也是同一量的对数的函数。
+因为若 $P$ 是 $p$ 的函数，而 $\Pi$ 是 $P$ 的函数，
+则 $\Pi$ 也是 $p$ 的函数，反之亦然。
+
+\section*{推论}
+\textbf{466.} 若取任意幂 $x^{n\alpha}y^{n\beta}$ 为函数，
+式子 $\alpha y\partial x+\beta x\partial y$ 乘以
+$x^{n\alpha-1}y^{n\beta-1}$ 便可积，在这一情形积分自然
+显现，确实是 $\dfrac1n x^{n\alpha}y^{n\beta}$。
+
+\section*{例题 2}
+\textbf{467.} 求全部乘子，它们使式子
+$Xy\partial x+\partial y$ 可积。
+
+第一个乘子 $\dfrac1y$ 自然出现，由此，既然
+$\int\left(X\partial x+\dfrac{\partial y}{y}\right)
+=\int X\partial x+ly$，即 $l\,e^{\int X\partial x}y$，
+这个量的全部函数，即 $e^{\int X\partial x}y$ 除以 $y$，
+将给出适当的乘子；由此全部乘子的一般表达式将是
+$=\dfrac1y\Phi{:}e^{\int X\partial x}y$。
+
+\section*{推论}
+\textbf{468.} 对式子 $Xy\partial x+\partial y$，
+$e^{\int X\partial x}$ 也是乘子，它只是 $x$ 的函数；
+因此，既然式子 $\mathfrak{X}\partial x$（其中
+$\mathfrak{X}$ 表示 $x$ 的任意函数）乘以它也可积，
+这个乘子也适用于式子
+$\partial y+Xy\partial x+\mathfrak{X}\partial x$。
+
+\section*{问题 61}
+\textbf{469.} 给定方程 $\partial y+Xy\partial x
+=\mathfrak{X}\partial x$，其中 $X$ 与 $\mathfrak{X}$ 是
+$x$ 的任意函数，求一个适当的乘子，并积分这个方程。
+
+\emph{解。} 既然另一端 $\mathfrak{X}\partial x$ 乘以 $x$ 的
+任意函数便可积，就看前一端 $\partial y+Xy\partial x$
+是否也能被这样一个乘子弄得可积。而乘子
+$e^{\int X\partial x}$ 能做到这一点，用上它，
+所求积分方程将是
+\[
+e^{\int X\partial x}y
+=\int e^{\int X\partial x}\mathfrak{X}\partial x,
+\quad\text{即}\quad
+y=e^{-\int X\partial x}
+\int e^{\int X\partial x}\mathfrak{X}\partial x,
+\]
+正如我们上面已经求得的。
+
+\section*{推论 1}
+\textbf{470.} 显然，若代替 $y$ 有 $y$ 的任意函数 $Y$，
+使方程为 $\partial Y+YX\partial x=\mathfrak{X}\partial x$，
+它乘以 $e^{\int X\partial x}$ 便可积，积分将是
+$e^{\int X\partial x}Y
+=\int e^{\int X\partial x}\mathfrak{X}\partial x$。
+
+\section*{推论 2}
+\textbf{471.} 因此，这个方程
+$\partial y+yX\partial x=y^n\mathfrak{X}\partial x$，
+因为用 $y^n$ 除之，它化为
+$\dfrac{\partial y}{y^n}+\dfrac{X\partial x}{y^{n-1}}
+=\mathfrak{X}\partial x$，其中置
+$\dfrac{1}{y^{n-1}}=Y$，因
+$-\dfrac{(n-1)\partial y}{y^n}=\partial Y$，即
+$\dfrac{\partial y}{y^n}=-\dfrac{\partial Y}{n-1}$，
+得出
+$-\dfrac{\partial Y}{n-1}+YX\partial x
+=\mathfrak{X}\partial x$，即
+\[
+\partial Y-(n-1)YX\partial x=-(n-1)\mathfrak{X}\partial x,
+\]
+它乘以 $e^{-(n-1)\int X\partial x}$ 便可积；其积分将是
+\[
+\begin{aligned}
+&e^{-(n-1)\int X\partial x}Y
+=-(n-1)\int e^{-(n-1)\int X\partial x}
+\mathfrak{X}\partial x,\\
+&\text{即}\quad
+\frac{1}{y^{n-1}}
+=-(n-1)e^{(n-1)\int X\partial x}
+\int e^{-(n-1)\int X\partial x}\mathfrak{X}\partial x.
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{472.} 既然对一端 $\partial y+yX\partial x$，
+一般乘子是 $\dfrac1y\Phi{:}e^{\int X\partial x}y$，
+取幂代替函数，适当的乘子将是
+$e^{m\int X\partial x}y^{m-1}$，给出积分
+$\dfrac1m e^{m\int X\partial x}y^m$。因此要做到：
+同一个乘子也使另一端 $y^n\mathfrak{X}\partial x$ 可积；
+取 $m-1=-n$、即 $m=1-n$ 时便发生这一点，由此这一端的
+积分成为 $\int e^{m\int X\partial x}\mathfrak{X}\partial x$，
+这样所求积分方程便得到：
+\[
+\frac{1}{1-n}e^{(1-n)\int X\partial x}y^{1-n}
+=\int e^{(1-n)\int X\partial x}\mathfrak{X}\partial x,
+\]
+它与刚才求得的完全一致。
+
+% —— §473 起续译（原书 p.291 中部--304）——
+
+\section*{问题 62}
+\textbf{473.} 给定微分方程
+\[
+\alpha y\partial x+\beta x\partial y
+=x^m y^n(\gamma y\partial x+\delta x\partial y),
+\]
+求一个适当的乘子，使它可积，并指出它的积分本身。
+
+\emph{解。} 分别考察两端；对于前一端
+$\alpha y\partial x+\beta x\partial y$，我们已经看到，
+全部适当的乘子都包含在这一形式
+$\dfrac{1}{xy}\Phi{:}x^\alpha y^\beta$ 之中。
+对于另一部分
+\[
+x^m y^n(\gamma y\partial x+\delta x\partial y),
+\]
+第一个乘子是 $\dfrac{1}{x^{m+1}y^{n+1}}$，由此得出
+$\dfrac{\gamma\partial x}{x}+\dfrac{\delta\partial y}{y}$，
+它的积分是 $lx^\gamma y^\delta$；因此，它的乘子的
+一般形式是
+$\dfrac{1}{x^{m+1}y^{n+1}}\Phi{:}x^\gamma y^\delta$。
+现在，为使这两个乘子彼此相等，取幂代替函数，令
+\[
+x^{\mu\alpha-1}y^{\mu\beta-1}
+=x^{\nu\gamma-m-1}y^{\nu\delta-n-1},
+\]
+由此必须置 $\mu\alpha=\nu\gamma-m$ 与
+$\mu\beta=\nu\delta-n$；由此得出
+\[
+\mu=\frac{\gamma n-\delta m}{\alpha\delta-\beta\gamma}
+\quad\text{与}\quad
+\nu=\frac{\alpha n-\beta m}{\alpha\delta-\beta\gamma}.
+\]
+因此乘子将是
+\[
+x^{\mu\alpha-1}y^{\mu\beta-1}
+=x^{\nu\gamma-m-1}y^{\nu\delta-n-1},
+\]
+由此我们的方程取这一形式
+\[
+x^{\mu\alpha-1}y^{\mu\beta-1}
+(\alpha y\partial x+\beta x\partial y)
+=x^{\nu\gamma-1}y^{\nu\delta-1}
+(\gamma y\partial x+\delta x\partial y);
+\]
+这里两端本身都是可积的，因此所求积分是
+\[
+\frac{1}{\mu}x^{\mu\alpha}y^{\mu\beta}
+=\frac{1}{\nu}x^{\nu\gamma}y^{\nu\delta}
++\text{Const.},
+\]
+它与前一章中求得的那个相合。
+
+\section*{推论 1}
+\textbf{474.} 因此，为简便起见，置
+\[
+\mu=\frac{\gamma n-\delta m}{\alpha\delta-\beta\gamma}
+\quad\text{与}\quad
+\nu=\frac{\alpha n-\beta m}{\alpha\delta-\beta\gamma},
+\]
+微分方程
+\[
+\alpha y\partial x+\beta x\partial y
+=x^m y^n(\gamma y\partial x+\delta x\partial y)
+\]
+的完全积分是
+\[
+\frac{1}{\mu}x^{\mu\alpha}y^{\mu\beta}
+=\frac{1}{\nu}x^{\nu\gamma}y^{\nu\delta}
++\text{Const.}
+\]
+
+\section*{推论 2}
+\textbf{475.} 若恰好 $\mu=0$，即 $\gamma n=\delta m$，
+积分将化归为对数，并且将是
+\[
+lx^\alpha y^\beta
+=\frac{1}{\nu}x^{\nu\gamma}y^{\nu\delta}
++\text{Const.}
+\]
+而若 $\nu=0$，即 $\alpha n=\beta m$，积分将是
+\[
+\frac{1}{\mu}x^{\mu\alpha}y^{\mu\beta}
+=lx^\gamma y^\delta+\text{Const.}
+\]
+
+\section*{附注}
+\textbf{476.} 然而，这里似乎要除外
+$\alpha\delta=\beta\gamma$ 的情形，因为这时
+$\mu$ 与 $\nu$ 两个数都成为无穷大。可是，若
+$\delta=\dfrac{\beta\gamma}{\alpha}$，我们的方程
+取这一形式：
+\[
+\begin{aligned}
+&\alpha y\partial x+\beta x\partial y
+=\frac{\gamma}{\alpha}x^m y^n
+(\alpha y\partial x+\beta x\partial y),\\
+&\text{即}\quad
+(\alpha y\partial x+\beta x\partial y)
+\left(1-\frac{\gamma}{\alpha}x^m y^n\right)=0,
+\end{aligned}
+\]
+它既然有两个因子，把每一个因子分别化为零，
+便导出双重的解。也就是说，前一个解生于
+$\alpha y\partial x+\beta x\partial y=0$，
+它的积分是 $x^\alpha y^\beta=\text{Const.}$；
+而另一个因子本身给出有限方程
+$1-\dfrac{\gamma}{\alpha}x^m y^n=0$，
+这两个解都满足方程。而这一点一般地应当记在
+一切可以分解成因子的微分方程上，在那里，
+正如在有限方程中一样，各个因子分别给出解。
+不过，有限的因子大多在着手积分之前就先用
+除法去掉，因为它们被认为不是从事物的本性、
+而只是由所进行的操作才加进来的，这样，
+正如在代数学中常常发生的那样，它们本会
+导向无用的解。
+
+\section*{问题 63}
+\textbf{477.} 给定一个齐次微分方程，求一个适当的
+乘子，使它可积，并由此求出它的积分。
+
+\emph{解。} 设所提出的方程是 $P\partial x+Q\partial y=0$，
+其中 $P$ 与 $Q$ 是 $x$ 与 $y$ 的 $n$ 维齐次函数，
+并求乘子 $L$，它也是齐次函数，其维数是 $\lambda$。
+既然式子 $L(P\partial x+Q\partial y)$ 是可积的，
+积分将是 $x$ 与 $y$ 的 $\lambda+n+1$ 维函数，
+把这个函数置为 $Z$，由齐次函数的本性将有
+\[
+LPx+LQy=(\lambda+n+1)Z.
+\]
+因此，若取 $\lambda=-n-1$，量 $LPx+LQy$ 将或者
+$=0$，或者是常数，由此我们得到
+$L=\dfrac{1}{Px+Qy}$，它因此是我们方程的一个
+适当的乘子。同一个结果也从变量分离得出：
+因为置 $y=ux$，将有 $P=x^nU$ 与 $Q=x^nV$，
+其中 $U$ 与 $V$ 只是 $u$ 本身的函数，而因
+$\partial y=u\partial x+x\partial u$，
+\[
+\begin{aligned}
+&\text{将有}\quad
+P\partial x+Q\partial y
+=x^nU\partial x+x^nVu\partial x+x^nVx\partial u,\\
+&\text{即}\quad
+P\partial x+Q\partial y
+=x^n(U+Vu)\partial x+x^{n+1}V\partial u.
+\end{aligned}
+\]
+而这个式子除以 $x^{n+1}(U+Vu)$ 便成为可积的，
+因此我们的式子 $P\partial x+Q\partial y$ 除以
+\[
+x^{n+1}(U+Vu)=Px+Qy,
+\]
+恢复 $U=\dfrac{P}{x^n}$、$V=\dfrac{Q}{x^n}$ 与
+$u=\dfrac{y}{x}$ 的值之后，便成为可积的；即
+适当的乘子是 $\dfrac{1}{Px+Qy}$，由此方程
+$\dfrac{P\partial x+Q\partial y}{Px+Qy}=0$
+永远本身可积。
+
+现在为求它的积分本身，把 $y$ 看作常数，积分式子
+$\displaystyle\int\frac{P\partial x}{Px+Qy}$，
+并按某个确定的法则确定它，使它在置 $x=f$ 时消失。
+然后为简便起见，置 $\dfrac{P}{Px+Qy}=R$，
+取 $\left(\dfrac{\partial R}{\partial y}\right)$ 的值，
+并按同一法则求积分
+$\displaystyle\int\partial x
+\left(\frac{\partial R}{\partial y}\right)$，
+仍把 $y$ 看作常数。这时
+$\dfrac{Q}{Px+Qy}
+-\displaystyle\int\partial x
+\left(\frac{\partial R}{\partial y}\right)$
+将只是 $y$ 本身的函数，即
+\[
+\frac{Q}{Px+Qy}
+-\int\partial x\left(\frac{\partial R}{\partial y}\right)=Y;
+\]
+由此所求积分将是
+\[
+\int\frac{P\partial x}{Px+Qy}
++\int Y\partial y=\text{Const.}
+\]
+
+\section*{推论 1}
+\textbf{478.} 因此，既然式子
+$\dfrac{P\partial x+Q\partial y}{Px+Qy}$ 本身可积，
+若为简便起见置
+\[
+\frac{P}{Px+Qy}=R
+\quad\text{与}\quad
+\frac{Q}{Px+Qy}=S,
+\]
+必须有
+$\left(\dfrac{\partial R}{\partial y}\right)
+=\left(\dfrac{\partial S}{\partial x}\right)$。
+而
+\[
+\begin{aligned}
+\left(\frac{\partial R}{\partial y}\right)
+&=\left[Qy\left(\frac{\partial P}{\partial y}\right)
+-Py\left(\frac{\partial Q}{\partial y}\right)
+-PQ\right]:(Px+Qy)^2\quad\text{与}\\
+\left(\frac{\partial S}{\partial x}\right)
+&=\left[Px\left(\frac{\partial Q}{\partial x}\right)
+-Qx\left(\frac{\partial P}{\partial x}\right)
+-PQ\right]:(Px+Qy)^2.
+\end{aligned}
+\]
+因此将有
+\[
+Qy\left(\frac{\partial P}{\partial y}\right)
+-Py\left(\frac{\partial Q}{\partial y}\right)
+=Px\left(\frac{\partial Q}{\partial x}\right)
+-Qx\left(\frac{\partial P}{\partial x}\right).
+\]
+
+\section*{推论 2}
+\textbf{479.} 这个等式也从齐次函数的本性得出。
+因为既然 $P$ 与 $Q$ 是 $x$ 与 $y$ 的 $n$ 维函数，
+因
+\[
+\partial P=\partial x\left(\frac{\partial P}{\partial x}\right)
++\partial y\left(\frac{\partial P}{\partial y}\right)
+\quad\text{与}\quad
+\partial Q=\partial x\left(\frac{\partial Q}{\partial x}\right)
++\partial y\left(\frac{\partial Q}{\partial y}\right),
+\]
+将有
+\[
+nP=x\left(\frac{\partial P}{\partial x}\right)
++y\left(\frac{\partial P}{\partial y}\right)
+\quad\text{与}\quad
+nQ=x\left(\frac{\partial Q}{\partial x}\right)
++y\left(\frac{\partial Q}{\partial y}\right).
+\]
+而求得的等式是
+\[
+Q\left[x\left(\frac{\partial P}{\partial x}\right)
++y\left(\frac{\partial P}{\partial y}\right)\right]
+=P\left[x\left(\frac{\partial Q}{\partial x}\right)
++y\left(\frac{\partial Q}{\partial y}\right)\right],
+\]
+它由此变成恒等式 $nPQ=nPQ$。
+
+\section*{推论 3}
+\textbf{480.} 若齐次方程 $P\partial x+Q\partial y=0$
+本身可积，并且 $P$ 与 $Q$ 是 $-1$ 维的函数，
+则 $Px+Qy$ 将是一个常数。例如，当方程是
+\[
+\frac{x\partial x+y\partial y}{xx+yy}=0
+\]
+这样的方程时，若用 $x$ 与 $y$ 代替 $\partial x$
+与 $\partial y$ 写下，便得出
+$\dfrac{xx+yy}{xx+yy}=1$。
+
+\section*{附注}
+\textbf{481.} 我们在微分学中已经表明，若 $V$ 是
+$x$ 与 $y$ 的 $n$ 维齐次函数，并置
+$\partial V=P\partial x+Q\partial y$，则有
+$Px+Qy=nV$。因此，若 $P\partial x+Q\partial y$
+是可积式子，并且 $P$ 与 $Q$ 是 $n-1$ 维齐次函数，
+积分立刻便得到，因为将有
+$V=\dfrac{1}{n}[Px+Qy]$，为此不需要任何积分。
+然而我们看到，这里必须除外 $n=0$ 的情形，
+正如在我们这个借乘子弄得可积的方程
+$\dfrac{P\partial x+Q\partial y}{Px+Qy}=0$ 中
+所发生的那样，在那里 $\partial x$ 与 $\partial y$
+乘以 $-1$ 维的函数，因为在这里积分不能不经
+积分而得到。这一例外的理由在于：可积式子
+$P\partial x+Q\partial y$（其中 $P$ 与 $Q$ 是
+$n-1$ 维齐次函数）的积分，只当 $n$ 不等于 $0$ 时，
+才是一个 $n$ 维齐次函数；因为唯有在这一情形中，
+才可能发生积分不是零维函数的事，正如在这个
+微分式子 $\dfrac{x\partial x+y\partial y}{xx+yy}$
+中所发生的那样，因为它的积分是
+$\tfrac12l(xx+yy)$。因此，式子
+$\dfrac{P\partial x+Q\partial y}{Px+Qy}$ 是可积的，
+这一点我们已经用特殊的方法、从可分离性的
+理由推导出来加以证明。然而，无论我们是从
+何处得知这一点的，在当前事务中都极值得注意：
+一切齐次方程 $P\partial x+Q\partial y=0$，
+借乘子 $\dfrac{1}{Px+Qy}$ 都被弄得本身可积。
+因此，人们希望有一种方法，凭它能先验地
+（\emph{a priori}）求得这个乘子；凭这种方法，
+分析学无疑将获得极大的增益。而只要还不能
+达到这一步，为尽可能多的情形仔细记下这类
+乘子，便将大有裨益；既然我们已经在两类方程中
+做到了这一点，就让我们为其余那些我们在上面
+已经教过积分的方程探求乘子；化归为变量分离
+本身将向我们揭示这些乘子，正如我们将在下面
+的问题中教导的那样。
+
+\section*{问题 64}
+\textbf{482.} 给定一个可以化归为变量分离的
+微分方程，求一个乘子，凭它方程被弄得本身可积。
+
+\emph{解。} 设 $P\partial x+Q\partial y=0$，
+它借某个确定的代换——即用另外两个变量 $t$ 与 $u$
+代替 $x$ 与 $y$——被调整到适合分离：因此设
+作了这个代换之后，$P\partial x+Q\partial y$ 成为
+$R\partial t+S\partial u$，而现在这个式子
+$R\partial t+S\partial u$ 若除以 $V$，便可分离，
+这样，在式子 $\dfrac{R\partial t+S\partial u}{V}$ 中，
+量 $\dfrac{R}{V}$ 是仅含 $t$ 的函数，
+$\dfrac{S}{V}$ 是仅含 $u$ 的函数。
+因此，既然式子 $\dfrac{R\partial t+S\partial u}{V}$
+本身可积，这个式子
+$\dfrac{P\partial x+Q\partial y}{V}$ 也将可积，
+因为它与前者相等，只要在 $V$ 中恢复变量 $x$ 与 $y$。
+因此，从方程 $P\partial x+Q\partial y=0$ 化归为
+可分离性，我们得知，使它可积的乘子是
+$\dfrac{1}{V}$，这样，对于那些我们能化归为
+变量分离的方程，我们便能指出使它们可积的乘子。
+
+\section*{推论 1}
+\textbf{483.} 因此，借乘子积分微分方程的方法，
+与先前借变量分离的方法同样广泛；因为分离本身，
+对于每一个它能成功的方程，都提供一个乘子。
+
+\section*{推论 2}
+\textbf{484.} 反过来，借乘子积分的方法比另一种
+方法更广泛，如果对于这类方程能指出乘子，
+而它们应当怎样化归为变量分离，却并不清楚。
+
+\section*{附注}
+\textbf{485.} 然而，虽然从化归为变量分离可以
+引出适当的乘子，却还不理解：乘子已知之后，
+变量分离应当怎样进行，因此也由于这个理由，
+借乘子积分的方法似乎远胜于另一种方法。因为，
+虽然至今正是分离本身把我们引向了乘子的发现，
+但毫无疑问，存在一条求乘子的道路，它完全不
+顾及变量分离，尽管这条道路至今还不为我们所知。
+而这条道路将逐渐变得更平坦，如果我们为尽可能
+多的方程认出适当的乘子；由此，让我们在下面
+附上的例题中，探求那些还能从变量分离中引出的
+乘子。
+
+\section*{例题 1}
+\textbf{486.} 给定一阶微分方程
+\[
+\partial x(\alpha x+\beta y+\gamma)
++\partial y(\delta x+\varepsilon y+\zeta)=0,
+\]
+为它指出一个适当的乘子。
+
+这个方程先这样为分离作准备：置
+$\alpha x+\beta y+\gamma=r$ 与
+$\delta x+\varepsilon y+\zeta=s$，因此
+$\alpha\partial x+\beta\partial y=\partial r$ 与
+$\delta\partial x+\varepsilon\partial y=\partial s$，
+由此产生
+\[
+\partial x=\frac{\varepsilon\partial r-\beta\partial s}
+{\alpha\varepsilon-\beta\delta}
+\quad\text{与}\quad
+\partial y=\frac{\alpha\partial s-\delta\partial r}
+{\alpha\varepsilon-\beta\delta},
+\]
+由此，我们的方程略去分母（因为它是常数），将是
+\[
+\varepsilon r\partial r-\beta r\partial s
++\alpha s\partial s-\delta s\partial r=0,
+\]
+它既然是齐次的，除以
+$\varepsilon rr-(\beta+\delta)sr+\alpha ss$，
+便成为可积的。同一个结果也从分离得出：
+因为置 $r=su$，得出
+\[
+\begin{aligned}
+&\varepsilon ssu\partial u+\varepsilon suu\partial s
+-\beta su\partial s+\alpha s\partial s
+-\delta ss\partial u-\delta su\partial s=0,\\
+&\text{即}\quad
+ss\partial u(\varepsilon u-\delta)
++s\partial s(\varepsilon uu-\beta u-\delta u+\alpha)=0,
+\end{aligned}
+\]
+它除以 $ss(\varepsilon uu-\beta u-\delta u+\alpha)$
+便可分离。因此，我们所提出的方程的乘子是
+\[
+\frac{1}{ss(\varepsilon uu-\beta u-\delta u+\alpha)}
+=\frac{1}{\varepsilon rr-\beta rs-\delta rs+\alpha ss}
+=\frac{1}{r(\varepsilon r-\beta s)+s(\alpha s-\delta r)},
+\]
+恢复各值之后，它成为
+\[
+\frac{1}{
+\begin{aligned}
+&(\alpha x+\beta y+\gamma)
+[(\alpha\varepsilon-\beta\delta)x+\gamma\varepsilon-\beta\zeta]\\
+&\qquad+(\delta x+\varepsilon y+\zeta)
+[(\alpha\varepsilon-\beta\delta)y+\alpha\zeta-\gamma\delta]
+\end{aligned}};
+\]
+展开之后，
+\[
+\frac{1}{
+\begin{aligned}
+&(\alpha\varepsilon-\beta\delta)
+[\alpha xx+(\beta+\delta)xy+\varepsilon yy+\gamma x+\zeta y]\\
+&\qquad+\alpha\zeta\zeta-(\beta+\delta)\gamma\zeta
++\gamma\gamma\varepsilon
++[\alpha\gamma\varepsilon-(\beta-\delta)\alpha\zeta
+-\gamma\delta\delta]x\\
+&\qquad+[\alpha\varepsilon\zeta
++(\beta-\delta)\gamma\varepsilon-\beta\beta\zeta]y
+\end{aligned}}.
+\]
+因此，下面这个方程将本身可积：
+\[
+\frac{\partial x(\alpha x+\beta y+\gamma)
++\partial y(\delta x+\varepsilon y+\zeta)}
+{(\alpha\varepsilon-\beta\delta)
+[\alpha xx+(\beta+\delta)xy+\varepsilon yy+\gamma x+\zeta y]
++Ax+By+C}=0,
+\]
+其中
+\[
+\begin{aligned}
+A&=\alpha\gamma\varepsilon-(\beta-\delta)\alpha\zeta-\gamma\delta\delta,\\
+B&=\alpha\varepsilon\zeta+(\beta-\delta)\gamma\varepsilon-\beta\beta\zeta,\\
+C&=\alpha\zeta\zeta-(\beta+\delta)\gamma\zeta+\gamma\gamma\varepsilon.
+\end{aligned}
+\]
+
+\section*{推论}
+\textbf{487.} 即使恰好 $\alpha\varepsilon-\beta\delta=0$，
+这个乘子也不受扰动，尽管用这一操作分离并不成功。
+因为设 $\alpha=ma$、$\beta=mb$、$\delta=na$、
+$\varepsilon=nb$，使得到这个方程
+\[
+\partial x[m(ax+by)+\gamma]
++\partial y[n(ax+by)+\zeta]=0,
+\]
+因 $A=a(na-mb)(m\zeta-n\gamma)$、
+$B=b(na-mb)(m\zeta-n\gamma)$ 与
+$C=(m\zeta-n\gamma)(a\zeta-b\gamma)$，
+略去公因子，乘子是
+\[
+\frac{1}{(na-mb)(ax+by)+a\zeta-b\gamma},
+\]
+这样，下面这个方程本身可积：
+\[
+\frac{(ax+by)(m\partial x+n\partial y)
++\gamma\partial x+\zeta\partial y}
+{(na-mb)(ax+by)+a\zeta-b\gamma}=0.
+\]
+
+\section*{例题 2}
+\textbf{488.} 给定微分方程
+\[
+y\partial x(c+nx)-\partial y(y+a+bx+nxx)=0,
+\]
+求一个适当的乘子。
+
+作代换
+$\dfrac{y(c+nx)}{y+a+bx+nxx}=u$，即
+$y=\dfrac{u(a+bx+nxx)}{c+nx-u}$，
+使我们的方程收缩为这一形式
+\[
+y\partial x(c+nx)-\frac{y\partial y(c+nx)}{u}=0,
+\]
+即 $\dfrac{y(c+nx)}{u}(u\partial x-\partial y)=0$，
+或 $\dfrac{yy(c+nx)}{u}
+\left(\dfrac{\partial y}{y}-\dfrac{u\partial x}{y}\right)=0$；
+因为这里必须十分小心，不要略去任何因子。
+而作了代换之后，求得
+\[
+\begin{aligned}
+\frac{\partial y}{y}-\frac{u\partial x}{y}
+&=\frac{\partial u}{u}
++\frac{\partial x(b+2nx)}{a+bx+nxx}
++\frac{\partial u-n\partial x}{c+nx-u}
+-\frac{\partial x(c+nx-u)}{a+bx+nxx}\\
+&=\frac{\partial u(c+nx)}{u(c+nx-u)}
+-\frac{\partial x\bigl(na+cc-bc+(b-2c)u+uu\bigr)}
+{(c+nx-u)(a+bx+nxx)}.
+\end{aligned}
+\]
+由此我们的方程将取这一形式
+\[
+\frac{yy(c+nx)^2}{u(c+nx-u)}
+\left(
+\frac{\partial u}{u}
+-\frac{\partial x\bigl(na+cc-bc+(b-2c)u+uu\bigr)}
+{(a+bx+nxx)(c+nx)}
+\right)=0,
+\]
+因此，它乘以这个乘子
+\[
+\frac{u(c+nx-u)}
+{yy(c+nx)^2\bigl(na+cc-bc+(b-2c)u+uu\bigr)}
+\]
+便可分离；因为这时得出
+\[
+\frac{\partial u}
+{u\bigl(na+cc-bc+(b-2c)u+uu\bigr)}
+-\frac{\partial x}{(a+bx+nxx)(c+nx)}=0.
+\]
+因此，为得到所求的乘子，只需在那里恢复 $u$ 的值；
+这时求得乘子
+\[
+\frac{a+bx+nxx}{
+\begin{aligned}
+&n(a+bx+nxx)y^3
++(a+bx+nxx)[2na-bc+n(b-2c)x]yy\\
+&\qquad+(na+cc-bc)(a+bx+nxx)^2y
+\end{aligned}},
+\]
+它化归为这一形式
+\[
+\frac{1}{
+ny^3+(2na-bc)yy+n(b-2c)xyy
++(na+cc-bc)(a+bx+nxx)y}.
+\]
+
+\section*{例题 3}
+\textbf{489.} 给定微分方程
+\[
+\frac{n\partial x(1+yy)\surd(1+yy)}{\surd(1+xx)}
++(x-y)\partial y=0,
+\]
+求一个使它可积的乘子。
+
+我们在上面（§435）置了
+$y=\dfrac{x-u}{1+xu}$，即 $u=\dfrac{x-y}{1+xy}$，
+由此有 $x-y=\dfrac{u(1+xx)}{1+xu}$，且
+$1+yy=\dfrac{(1+xx)(1+uu)}{(1+xu)^2}$，
+由此我们的方程取这一形式
+\[
+\frac{n\partial x(1+xx)(1+uu)^{3/2}}{(1+xu)^3}
++\frac{u\partial x(1+xx)(1+uu)-u\partial u(1+xx)^2}
+{(1+xu)^3}=0,
+\]
+它先乘以 $(1+xu)^3$，再除以
+\[
+(1+xx)^2(1+uu)\bigl[u+n\surd(1+uu)\bigr],
+\]
+便可分离。因此，我们方程的乘子将是
+\[
+\frac{(1+xu)^3}
+{(1+xx)^2(1+uu)\bigl[u+n\surd(1+uu)\bigr]},
+\]
+它先因 $1+uu=\dfrac{(1+yy)(1+xu)^2}{1+xx}$，变成
+\[
+\frac{1+xu}
+{(1+xx)(1+yy)\bigl[u+n\surd(1+uu)\bigr]}.
+\]
+现在，因 $u=\dfrac{x-y}{1+xy}$，有
+$\surd(1+uu)
+=\dfrac{\surd\bigl((1+xx)(1+yy)\bigr)}{1+xy}$，
+且 $1+xu=\dfrac{1+xx}{1+xy}$，因此我们的乘子
+收集为
+\[
+\frac{1}
+{(1+yy)\bigl[x-y+n\surd\bigl((1+xx)(1+yy)\bigr)\bigr]},
+\]
+这样，下面这个方程本身可积：
+\[
+\frac{n\partial x(1+yy)\surd(1+yy)
++(x-y)\partial y\surd(1+xx)}
+{(1+yy)\bigl[x-y+n\surd\bigl((1+xx)(1+yy)\bigr)\bigr]
+\surd(1+xx)}=0,
+\]
+它的积分我不再耽搁，因为我在上面已经展出了积分。
+
+\section*{例题 4}
+\textbf{490.} 下面这个方程提供另一个值得记下的例子：
+\[
+y\partial x-x\partial y
++ax^ny\partial y(x^n+b)^{1/n}=0,
+\]
+它若用这一形式表示：
+\[
+x\partial y-y\partial x+\frac{1}{b}x^{n+1}\partial y
+=\frac{1}{b}x^{n+1}\partial y
++ax^ny\partial y(x^n+b)^{1/n},
+\]
+便发生：两端都可积，如果乘以这个乘子
+\[
+\frac{y^{n-1}}
+{x^{n+1}+abx^ny(x^n+b)^{1/n}}.
+\]
+为从变量分离中求得它，采用这个不那么显眼的代换
+$\dfrac{x}{(x^n+b)^{1/n}}=vy$，由此有
+$x^n=\dfrac{bv^ny^n}{1-v^ny^n}$，由此方程
+\[
+\frac{y\partial x-x\partial y}{(x^n+b)^{1/n}}
++ax^ny\partial y=0
+\]
+变成下面这个：
+\[
+\frac{yy\partial v+v^{n+1}y^{n+1}\partial y
++abv^ny^{n+1}\partial y}{1-v^ny^n}=0,
+\]
+它乘以 $\dfrac{1-v^ny^n}{yyv^n(ab+v)}$ 便可分离：
+\[
+\frac{\partial v}{v^n(ab+v)}+y^{n-1}\partial y=0,
+\]
+由此收集出同一个乘子。
+
+\section*{例题 5}
+\textbf{491.} 给定微分方程
+\[
+\partial y+yy\partial x-\frac{a\partial x}{x^4}=0,
+\]
+求一个乘子，凭它方程被弄得可积。
+
+按照 §436，置 $x=\dfrac{1}{t}$，而因
+$\partial x=-\dfrac{\partial t}{tt}$，我们的式子将是
+$\partial y-\dfrac{yy\partial t}{tt}+att\partial t$，
+在其中再置 $y=t-ttz$，便得出
+$-tt(\partial z+zz\partial t-a\partial t)$，
+它除以 $tt(zz-a)$ 便可分离，因此我们的方程
+除以 $tt(zz-a)=\dfrac{(t-y)^2-at^4}{tt}$
+\[
+=(1-xy)^2-\frac{a}{xx}
+\]
+便成为可积的，由此乘子将是
+$=\dfrac{xx}{xx(1-xy)^2-a}$，而本身可积的方程是
+$\dfrac{x^4\partial y+x^4yy\partial x-a\partial x}
+{x^4(1-xy)^2-axx}=0$。
+现在把 $x$ 看作常数，由 $\partial y$ 产生的积分将是
+\[
+\frac{1}{2\surd a}\,
+l\frac{\surd a+x(1-xy)}{\surd a-x(1-xy)}+X,
+\]
+为得到 $X$ 的值，再微分之，便得出
+\[
+\frac{2xxy\partial x-\partial x}{xx(1-xy)^2-a}
++\partial X
+=\frac{x^4yy\partial x-a\partial x}
+{x^4(1-xy)^2-axx};
+\]
+由此
+\[
+\partial X
+=\frac{x^4yy\partial x-a\partial x-2x^3y\partial x+xx\partial x}
+{x^4(1-xy)^2-axx}
+=\frac{\partial x}{xx},
+\]
+且 $X=-\dfrac{1}{x}+C$；因此完全积分方程将是
+\[
+l\frac{\surd a+x(1-xy)}{\surd a-x(1-xy)}
+=\frac{2\surd a}{x}+C.
+\]
+
+\section*{附注}
+\textbf{492.} 看哪，这里有微分方程的许多情形，
+我们认得它们的乘子，考察这些情形，看来对这一
+显著的探求大有帮助。虽然我们还远没有一种确定的
+方法，为每一个情形求出适当的乘子；然而由此
+我们将能收集方程的形式，使它们借给定的乘子
+被弄得可积；既然这一事务在这一艰深的学说中
+看来将带来极大的用处，我们就在下一章中探求：
+哪些方程与给定的乘子相合？也就是说，这里
+展开的例题向我们提供乘子的适当形式，我们可以
+把我们的探求建立在它们之上。
+
+% —— 本文件译 §443--§492（原书 p.276--304），即
+% 第二部分第二章全章译完；次章 Caput III 自
+% p.305、§493 起。

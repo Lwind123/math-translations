@@ -1,0 +1,1393 @@
+% 欧拉《积分学原理》卷一 第一部分 第七章
+% 底本：1824 年第三版（圣彼得堡）拉丁原文，正文 p.178 起，
+% §297 起（问题 36、37）；本文件全章译完 §297--§329
+% （p.178--202，问题 36、37 及其推论、附注、例题），
+% §317 起为改进逼近法，至 p.202 章末。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 章题原文 Methodus generalis integralia quaecunque proxime
+% inveniendi，直译「求任意积分近似值的一般方法」。
+% 记号从原书：微分记作 \partial x，平方写作 xx、cc，
+% l 为双曲对数（即今自然对数），Ang.\,tang.\ 为正切等于
+% 所给量的角（今 arctan）；a 为 x 的起始值，\alpha 为小增量，
+% 两者不可混；{}'X、{}'x 表示级数、指标中倒数第二项。
+% §312 修正项原书作 (1-u)/(2mu)，与 §311 不合，
+% 译文照录并加译注，未默改。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{求任意积分近似值的一般方法}
+% Methodus generalis integralia quaecunque proxime inveniendi
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % 小区间上把 X 看作常量：左端值矩形和逼近积分（§297--303）
+  \fill[lightblue]   (0.6,0) rectangle (1.6,1.15);
+  \fill[lightorange] (1.6,0) rectangle (2.6,1.55);
+  \fill[lightgreen]  (2.6,0) rectangle (3.6,2.10);
+  \fill[lightpurple] (3.6,0) rectangle (4.6,2.85);
+  \draw[deepblue,thick] (0.6,0) rectangle (1.6,1.15);
+  \draw[softorange,thick] (1.6,0) rectangle (2.6,1.55);
+  \draw[softgreen,thick] (2.6,0) rectangle (3.6,2.10);
+  \draw[softpurple,thick] (3.6,0) rectangle (4.6,2.85);
+  \draw[deepblue,very thick,smooth]
+    plot coordinates {(0.6,1.15) (1.6,1.55) (2.6,2.10)
+                      (3.6,2.85) (4.6,3.85)};
+  \draw[->,gray] (0.2,0) -- (5.2,0) node[right] {$x$};
+  \draw[->,gray] (0.6,-0.35) -- (0.6,4.3) node[above] {$X$};
+  \node[below] at (0.6,-0.08) {$a$};
+  \node[below] at (1.6,-0.08) {$a'$};
+  \node[below] at (2.6,-0.08) {$a''$};
+  \node[below] at (3.6,-0.08) {$a'''$};
+  \node[below] at (4.6,-0.08) {$x$};
+  \node[deepblue] at (1.1,0.55) {$A$};
+  \node[softorange] at (2.1,0.75) {$A'$};
+  \node[softgreen] at (3.1,1.0) {$A''$};
+  \node[softpurple] at (4.1,1.35) {$A'''$};
+  \node[deepblue,above right] at (4.6,3.85) {函数 $X$};
+  \node[align=center,font=\small] at (2.6,-1.15)
+    {每小区间上把 $X$ 看作常量，矩形面积之和即积分的近似值；\\
+     区间越小越准，真值夹在左端和与右端和两界之间（§303）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 36}
+\textbf{297.} 求任意积分式（formula integralis）
+$y=\int X\partial x$ 的近似真值
+〔译注：proxime，近似地、逼近地〕。
+
+\emph{解。} 既然一切积分式就其本身而言都是不确定的，
+它总是这样来确定：若给变量 $x$ 一个确定的值，比如 $a$，
+积分本身 $y=\int X\partial x$ 便取得一个给定的值，
+比如 $b$。于是积分如此确定之后，问题归结为：
+若给变量 $x$ 另一个异于 $a$ 的任意值，
+积分 $y$ 那时将取的值应如何确定。
+我们先给 $x$ 一个与 $a$ 相差很小的值，
+比如 $x=a+\alpha$，使 $\alpha$ 是一个很小的量；
+因为函数 $X$ 变化很小，无论为 $x$ 写 $a$ 还是 $a+\alpha$，
+都可以把 $X$ 看作常量。
+于是微分式 $X\partial x$ 的积分将是 $Xx+\text{Const.}=y$；
+但因置 $x=a$ 时必须有 $y=b$，
+而 $X$ 的值仿佛保持不变，
+便有 $Xa+\text{Const.}=b$，
+因而 $\text{Const.}=b-Xa$，
+由此得 $y=b+X(x-a)$。
+所以若给 $x$ 值 $a+\alpha$，
+我们便得到 $y$ 的相应值，它是 $=b+\beta$
+〔译注：即 $\beta=X\alpha$〕；
+而现在用同样的方式，我们可从这一情形确定 $y$，
+若给 $x$ 另一个略大于 $a+\alpha$ 的值：
+即以 $a+\alpha$ 代替 $x$，
+由此产生的 $X$ 的值又可看作常量，
+于是 $y=b+\beta+X(x-a-\alpha)$。
+这一运算可以任意继续下去；
+为使它的道理看得更清楚，我们这样来表示：
+\[
+\begin{aligned}
+\text{若 }x&=a\ \text{则 }X=A\ \text{且 }y=b;\\
+\text{若 }x&=a'\ \text{则 }X=A'\ \text{且 }y=b'=b+A(a'-a);\\
+\text{若 }x&=a''\ \text{则 }X=A''\ \text{且 }y=b''=b'+A'(a''-a');\\
+\text{若 }x&=a'''\ \text{则 }X=A'''\ \text{且 }
+y=b'''=b''+A''(a'''-a'');\\
+&\text{等等，}
+\end{aligned}
+\]
+这里假定值 $a,a',a'',a'''$ 等等按很小的差（differentia）
+推进。于是 $b'=b+A(a'-a)$，
+因为已求得的式子 $y=b+X(x-a)$ 化为此式：
+当置 $x=a$ 时 $X=A$，
+然后给 $x$ 值 $=a'$，与之相应的是 $y=b'$；
+同样 $b''=b'+A'(a''-a')$；
+然后 $b'''=b''+A''(a'''-a'')$ 等等，
+如上所置。把先前的值代回去，我们将有：
+\[
+\begin{aligned}
+b'&=b+A(a'-a),\\
+b''&=b+A(a'-a)+A'(a''-a'),\\
+b'''&=b+A(a'-a)+A'(a''-a')+A''(a'''-a''),\\
+b''''&=b+A(a'-a)+A'(a''-a')+A''(a'''-a'')
+      +A'''(a''''-a'''),\\
+&\text{等等，}
+\end{aligned}
+\]
+由此，若 $x$ 无论超过 $a$ 多少，
+级数 $a',a'',a'''$ 等等递增地延续到 $x$，
+最后一个总和便给出 $y$ 的值。
+
+\section*{推论 1}
+\textbf{298.} 若 $x$ 所增加的增量（incrementum）取作相等，
+即 $=\alpha$，使 $a'=a+\alpha$，$a''=a+2\alpha$，
+$a'''=a+3\alpha$ 等等，
+把这些值代入 $x$，函数 $X$ 变为 $A,A',A'',A'''$ 等等，
+而其中最后一个，比如 $a+n\alpha$，是 $=x$，
+与之相应的 $X$ 则是 $X$ 本身，便有
+\[
+y=b+\alpha\bigl(A+A'+A''+A'''+\cdots+X\bigr)
+\]
+〔译注：原书如此，末项作 $X$；按 §299 的说法，
+求和至倒数第二项为止，见下〕。
+
+\section*{推论 2}
+\textbf{299.} 于是积分 $y$ 的值可由级数
+$A,A',A''\ldots X$ 的求和（summatio）得出，
+此级数的各项由式子 $X$ 构成，
+依次以 $a,a+\alpha,a+2\alpha\ldots a+n\alpha$ 代替 $x$。
+因为该级数的和乘以差 $\alpha$ 再加到 $b$ 上，
+便给出与 $x=a+n\alpha$ 相应的 $y$ 的值。
+
+\section*{推论 3}
+\textbf{300.} $x$ 的值按之递增的差取得越小，
+用这种方式确定的 $y$ 的值就越准确。
+因为级数的项 $A,A',A''$ 等等由此也按小差推进；
+否则这一确定将太不确定。
+
+\section*{推论 4}
+\textbf{301.} 于是这一逼近（approximatio）
+按级数论（doctrina serierum）可这样说明：
+由指标（index）$a,a',a'',a'''\ldots x$ 构成级数
+$A,A',A'',A'''\ldots X$，
+它的通项（terminus generalis）$X$
+由微分式 $\partial y=X\partial x$ 给出。
+然后设此级数中倒数第二项为 ${}'X$，
+与指标 ${}'x$ 相应，由此构成新级数
+\[
+A(a'-a);\quad A'(a''-a');\quad A''(a'''-a'');
+\quad\ldots\quad {}'X(x-{}'x),
+\]
+若设它的和 $=S$，则积分 $y=\int X\partial x=b+S$，
+近似地。
+
+\section*{附注 1}
+\textbf{302.} 积分通常就是用这种方式来解释的，
+据说它是一切微分式 $X\partial x$ 的值的求和，
+若依次给变量 $x$ 从某个给定的 $a$ 到 $x$ 的一切值，
+这些值按差 $\partial x$ 推进，
+而这一差必须取作无穷小。
+于是这种表示积分的方式，
+与几何学中把线设想为无穷多点的总和的方式相似；
+正如这一观念若正确地加以说明便可接受，
+积分的那种解释同样可以容忍，
+只要把它归结到真正的原理，如我们在这里所做的，
+以便避开一切吹毛求疵（cavillatio）。
+因为从所阐述的方法显然可见，
+积分确实可由求和近似得到，
+却不能确切地完成，
+除非把差取作无穷小，即取作零。
+积分这一名称——它也常称为求和——
+以及积分号 $\int$，都是从这一源头产生的，
+只要把事情说明白，它们完全可以保留。
+
+\section*{附注 2}
+\textbf{303.} 若对我们把从 $a$ 到 $x$ 的跳跃
+所分成的每一个区间（intervallum），
+量 $A,A',A'',A'''$ 等等确实是常量，
+我们便能准确地得到积分 $\int X\partial x$。
+所以误差恰恰在于：
+对每一个这样的区间，那些量都不是常量。
+就第一个区间而言，变量 $x$ 在其中从端点 $a$ 推进到 $a'$，
+$A$ 是与端点 $a$ 相应的 $X$ 的值，
+而与另一端点 $a'$ 相应的则是 $A'$；
+所以只要不是 $A'=A$，误差便潜入进来：
+因为在该区间之初 $X=A$，在末尾 $X=A'$，
+不如取 $A$ 与 $A'$ 之间的某个中间值，
+这将在下面讲授的本方法的修正中加以注意。
+同时在这里指出这一点将有帮助：
+对任一区间，取末端值与取始端值有同等的权利，
+由此同时看清：若一种方式犯了过大的误差，
+另一种方式多半犯不足的误差。
+由此便可得出两个表达式，
+其中一个将给出 $y$ 的过大的值，
+另一个给出过小的值，
+以致它们仿佛构成 $y$ 的真值的界限（limes）。
+所以按我们在 §301 中表示事情的方式，
+$y=\int X\partial x$ 的值将包含在这两界之间：
+\[
+\begin{aligned}
+&b+A(a'-a)+A'(a''-a')+A''(a'''-a'')+\cdots+{}'X(x-{}'x)
+\quad\text{与}\\
+&b+A'(a'-a)+A''(a''-a')+A'''(a'''-a'')+\cdots+X(x-{}'x),
+\end{aligned}
+\]
+知道这两界，便可更接近真理。
+
+\section*{附注 3}
+\textbf{304.} 我们已经指出，
+我们假定 $x$ 依次在其中递增的那些区间，
+之所以必须取得很小，
+是为使相应的值 $A,A',A'',A'''$ 等等彼此相差很小：
+由此尤其应当判断，
+那些区间 $a'-a$、$a''-a'$、$a'''-a''$ 等等
+彼此取作相等还是不相等为宜。
+因为在 $X$ 的值随 $x$ 改变而变化很小的地方，
+$x$ 所推进的区间可以安全地取得较大；
+而在 $x$ 只引入轻微改变、函数 $X$ 却剧烈变化的地方，
+区间必须取得最小。
+比如若 $X=\dfrac{1}{\sqrt{(1-x^3)}}$，
+显然，当 $x$ 非常接近于 1 时，
+无论取多么小的区间让 $x$ 在其中增加，
+函数 $X$ 都可能遭受最大的变化，
+因为最终取 $x=1$ 时，它甚至增长到无穷。
+所以在这种情形下，
+至少对 $X$ 在其一端变为无穷的那个区间，
+不能使用这一逼近；
+但这一不便很容易补救：
+借适当的代换（substitutio）把式子化为另一个式子，
+或者至少对这一区间施行一种特殊的积分。
+比如若所给的式子是 $\dfrac{x\partial x}{\sqrt{(1-x^3)}}$，
+对从 $x=1-\omega$ 到 $x=1$ 的区间，
+用那种方法求不出积分：
+但置 $x=1-z$，因为 $z$ 的端点是 $0$ 与 $\omega$，
+$z$ 将是一个最小的量，
+于是式子将是
+$\dfrac{\partial z(1-z)}{\sqrt{(3z-3zz+z^3)}}
+=\dfrac{\partial z}{\sqrt{3z}}$，
+它的积分 $\dfrac{2\sqrt{z}}{\sqrt{3}}$
+为该区间给出积分的一部分 $\dfrac{2\sqrt{\omega}}{\sqrt{3}}$。
+这一技巧（artificium）在一切这类情形下都可使用；
+而所描述的方法本身，则需要用几个例子来阐明。
+
+\section*{例题 1}
+\textbf{305.} 把积分 $y=\int x^n\partial x$ 如此取定，
+使它在置 $x=0$ 时消失，近似地表示它。
+
+这里 $a=0$ 且 $b=0$，而 $X=x^n$；
+现在让 $x$ 的值从 $0$ 起按公共差 $\alpha$ 递增，
+使
+\[
+\begin{array}{rcccccc}
+\text{指标}&0,&\alpha,&2\alpha,&3\alpha,&4\alpha&
+\ldots\ x,\\
+\text{级数}&0,&\alpha^n,&2^n\alpha^n,&3^n\alpha^n,&
+4^n\alpha^n&\ldots\ x^n,
+\end{array}
+\]
+而倒数第二项是 $(x-\alpha)^n$，
+所以积分 $y=\int x^n\partial x
+=\dfrac{1}{n+1}x^{n+1}$ 的界限是
+\[
+\alpha\bigl[0+\alpha^n+2^n\alpha^n+3^n\alpha^n
++\cdots+(x-\alpha)^n\bigr]
+\]
+与
+\[
+\alpha\bigl[\alpha^n+2^n\alpha^n+3^n\alpha^n
++\cdots+x^n\bigr],
+\]
+区间 $\alpha$ 取得越小，它们就越紧。
+于是若 $\alpha=1$，界限是
+\[
+0+1+2^n+3^n+4^n+\cdots+(x-1)^n
+\]
+与
+\[
+1+2^n+3^n+4^n+\cdots+x^n;
+\]
+若取 $\alpha=\frac12$，界限是
+\[
+\frac{1}{2^{n+1}}
+\bigl[0+1+2^n+3^n+4^n+\cdots+(2x-1)^n\bigr]
+\]
+与
+\[
+\frac{1}{2^{n+1}}
+\bigl[1+2^n+3^n+4^n+\cdots+(2x)^n\bigr];
+\]
+而若一般地 $\alpha=\frac1m$，界限是
+\[
+\frac{1}{m^{n+1}}
+\bigl[0+1+2^n+3^n+4^n+\cdots+(mx-1)^n\bigr]
+\]
+与
+\[
+\frac{1}{m^{n+1}}
+\bigl[1+2^n+3^n+4^n+\cdots+(mx)^n\bigr],
+\]
+后者超过前者的量是 $\dfrac{x^n}{m}$；
+由此可见，若数 $m$ 取作无穷，
+两界都将给出积分 $y=\dfrac{1}{n+1}x^{n+1}$ 的真值。
+
+\section*{推论 1}
+\textbf{306.} 所以级数
+$1+2^n+3^n+4^n+\cdots+(mx)^n$ 的和，
+数 $m$ 取得越大，就越接近
+$\dfrac{1}{n+1}(mx)^{n+1}$；
+所以置 $mx=z$，这一数列（progressio）
+\[
+1+2^n+3^n+4^n+\cdots+z^n
+\]
+的和，数 $z$ 越大，就越接近 $\dfrac{1}{n+1}z^{n+1}$。
+
+\section*{推论 2}
+\textbf{307.} 而由前一界限置 $mx=z$，
+同一量 $\dfrac{1}{n+1}z^{n+1}$ 近似地表示级数
+\[
+0+1+2^n+3^n+4^n+\cdots+(z-1)^n
+\]
+的和，由此取中间值将更准确：
+\[
+1+2^n+3^n+4^n+\cdots+(z-1)^n+\tfrac12z^n
+=\frac{1}{n+1}z^{n+1},
+\]
+即两边各加 $\frac12z^n$，我们将有
+\[
+1+2^n+3^n+4^n+\cdots+z^n
+=\frac{1}{n+1}z^{n+1}+\tfrac12z^n,
+\]
+近似地，这与关于这一数列的真和所知的结果相合。
+
+\section*{例题 2}
+\textbf{308.} 把积分 $y=\int\dfrac{\partial x}{x^n}$ 如此取定，
+使它在置 $x=1$ 时消失，近似地表示它。
+
+于是 $a=1$ 且 $b=0$，
+由此若从 $a$ 到 $x$ 的数列的区间定为 $=\alpha$，
+指标将是
+\[
+a,\quad a+\alpha,\quad a+2\alpha,\quad a+3\alpha,
+\quad\ldots\ldots\ x,
+\]
+级数的项是
+\[
+\frac{1}{a^n},\quad\frac{1}{(a+\alpha)^n},\quad
+\frac{1}{(a+2\alpha)^n},\quad\frac{1}{(a+3\alpha)^n},
+\quad\ldots\ldots\ \frac{1}{x^n}=X,
+\]
+其中倒数第二项是 $\dfrac{1}{(x-\alpha)^n}={}'X$。
+现在我们的积分是
+$y=\dfrac{1}{n-1}-\dfrac{1}{(n-1)x^{n-1}}$，
+它的值将包含在这两界之间：
+\[
+\alpha\left[1+\frac{1}{(1+\alpha)^n}
++\frac{1}{(1+2\alpha)^n}+\frac{1}{(1+3\alpha)^n}
++\cdots+\frac{1}{(x-\alpha)^n}\right]
+\]
+与
+\[
+\alpha\left[\frac{1}{(1+\alpha)^n}
++\frac{1}{(1+2\alpha)^n}+\frac{1}{(1+3\alpha)^n}
++\cdots+\frac{1}{x^n}\right].
+\]
+所以置 $\alpha=\frac1m$，这两界是
+\[
+m^{n-1}\left[\frac{1}{m^n}+\frac{1}{(m+1)^n}
++\frac{1}{(m+2)^n}+\frac{1}{(m+3)^n}
++\cdots+\frac{1}{(mx-1)^n}\right]
+\]
+与
+\[
+m^{n-1}\left[\frac{1}{(m+1)^n}+\frac{1}{(m+2)^n}
++\frac{1}{(m+3)^n}+\frac{1}{(m+4)^n}
++\cdots+\frac{1}{(mx)^n}\right],
+\]
+数 $m$ 取得越大，它们就越接近积分
+$\dfrac{1}{n-1}-\dfrac{1}{(n-1)x^{n-1}}$ 的值。
+但须注意，在 $n=1$ 的情形，积分将是 $=lx$。
+
+\section*{推论 1}
+\textbf{309.} 若我们置 $mx=m+z$，使 $x=\dfrac{m+z}{m}$，
+便产生这些数列：
+\[
+m^{n-1}\left(\frac{1}{m^n}+\frac{1}{(m+1)^n}
++\frac{1}{(m+2)^n}+\cdots+\frac{1}{(m+z-1)^n}\right)
+\]
+与
+\[
+m^{n-1}\left(\frac{1}{(m+1)^n}+\frac{1}{(m+2)^n}
++\frac{1}{(m+3)^n}+\cdots+\frac{1}{(m+z)^n}\right),
+\]
+它们的和一个大于、一个小于
+\[
+\frac{1}{n-1}-\frac{m^{n-1}}{(n-1)(m+z)^{n-1}}
+=\frac{(m+z)^{n-1}-m^{n-1}}{(n-1)(m+z)^{n-1}};
+\]
+而在 $n=1$ 的情形，这一表达式化为 $l\bigl(1+\frac{z}{m}\bigr)$。
+
+\section*{推论 2}
+\textbf{310.} 因前一数列大于后一数列，便有
+\[
+\begin{aligned}
+&\frac{1}{m^n}+\frac{1}{(m+1)^n}+\frac{1}{(m+2)^n}
++\cdots+\frac{1}{(m+z-1)^n}\\
+&\qquad>
+\frac{(m+z)^{n-1}-m^{n-1}}{(n-1)m^{n-1}(m+z)^{n-1}},\\
+&\frac{1}{(m+1)^n}+\frac{1}{(m+2)^n}
++\frac{1}{(m+3)^n}+\cdots+\frac{1}{(m+z)^n}\\
+&\qquad<
+\frac{(m+z)^{n-1}-m^{n-1}}{(n-1)m^{n-1}(m+z)^{n-1}};
+\end{aligned}
+\]
+在这里两边各加 $\dfrac{1}{m^n}$，
+在那里则加 $\dfrac{1}{(m+z)^n}$，
+并取算术平均（medium arithmeticum），便更准确地有
+\[
+\begin{aligned}
+&\frac{1}{m^n}+\frac{1}{(m+1)^n}+\frac{1}{(m+2)^n}
++\frac{1}{(m+3)^n}+\cdots+\frac{1}{(m+z)^n}\\
+&\qquad=
+\frac{(2m+n-1)(m+z)^n-(2z+2m-n+1)m^n}
+     {2(n-1)m^n(m+z)^n},
+\end{aligned}
+\]
+这一表达式在 $n=1$ 的情形化为
+$l\bigl(1+\frac{z}{m}\bigr)+\dfrac{1}{2m}
++\dfrac{1}{2(m+z)}$。
+
+\section*{推论 3}
+\textbf{311.} 置 $z=mv$，
+我们将有下述级数的和的近似表达式：
+\[
+\begin{aligned}
+&\frac{1}{m^n}+\frac{1}{(m+1)^n}+\frac{1}{(m+2)^n}
++\cdots+\frac{1}{m^n(1+v)^n}\\
+&\qquad=
+\frac{(2m+n-1)(1+v)^n-2m(1+v)+n-1}
+     {2(n-1)m^n(1+v)^n},
+\end{aligned}
+\]
+而在 $n=1$ 的情形，
+\[
+\frac1m+\frac{1}{m+1}+\frac{1}{m+2}+\cdots+\frac{1}{m+mv}
+=l(1+v)+\frac{2+v}{2m(1+v)};
+\]
+由此若 $v=1$，近似地有
+\[
+\begin{aligned}
+&\frac{1}{m^n}+\frac{1}{(m+1)^n}+\frac{1}{(m+2)^n}
++\cdots+\frac{1}{2^nm^n}\\
+&\qquad=
+\frac{2^n(2m+n-1)-4m+n-1}{2^{n+1}(n-1)m^n},
+\end{aligned}
+\]
+以及
+\[
+\frac1m+\frac{1}{m+1}+\frac{1}{m+2}+\cdots+\frac{1}{2m}
+=l2+\frac{3}{4m}.
+\]
+
+\section*{推论 4}
+\textbf{312.} 由此产生一条规则，
+近似地给出任意大的数的对数，
+而通常的级数只对与 1 相差很小的数有效。
+因为我们以 $u$ 代替 $1+v$，便有
+\[
+lu=\frac1m+\frac{1}{m+1}+\frac{1}{m+2}+\cdots
++\frac{1}{mu}-\frac{1-u}{2mu}
+\]
+〔译注：原书如此；据 §311 中 $n=1$ 的式子，
+修正项应为 $\dfrac{1+u}{2mu}$，疑原书误印〕，
+由此 $lu$ 确定得越准确，数 $m$ 取取得越大。
+
+\section*{例题 3}
+\textbf{313.} 把积分 $y=\int\dfrac{c\partial x}{cc+xx}$
+如此取定，使它在置 $x=0$ 时消失；
+近似地表示它。
+
+这一积分如我们所知是
+$y=\text{Ang.\,tang.\,}\dfrac{x}{c}$
+〔译注：正切等于 $x/c$ 的角，即今 $\arctan(x/c)$〕，
+为近似地表示这一值，有 $a=0$ 且 $b=0$；
+于是若假定 $x$ 的值从 $0$ 起按常差 $\alpha$ 递增，
+因 $X=\dfrac{c}{cc+xx}$，它的值将是
+\[
+\begin{array}{rccccc}
+\text{对指标}&0&\alpha&2\alpha&\ldots&x;\\
+&\dfrac1c&\dfrac{c}{cc+\alpha\alpha}&
+\dfrac{c}{cc+4\alpha\alpha}&\ldots&
+\dfrac{c}{cc+xx};
+\end{array}
+\]
+它的倒数第二项是 ${}'X=\dfrac{c}{cc+(x-\alpha)^2}$。
+所以我们的积分 $y=\text{Ang.\,tang.\,}\dfrac{x}{c}$
+的近似值是
+\[
+\alpha\left(\frac1c+\frac{c}{cc+\alpha\alpha}
++\frac{c}{cc+4\alpha\alpha}+\cdots
++\frac{c}{cc+(x-\alpha)^2}\right);
+\]
+而另一个近似的较小值——因为这一个太大了——是
+\[
+\alpha\left(\frac{c}{cc+\alpha\alpha}
++\frac{c}{cc+4\alpha\alpha}+\frac{c}{cc+9\alpha\alpha}
++\cdots+\frac{c}{cc+xx}\right).
+\]
+若取这两者之间的中间值，
+在那里加上 $\alpha\cdot\dfrac1c$，
+在这里加上 $\alpha\cdot\dfrac{c}{cc+xx}$，
+便更接近地有
+\[
+\begin{aligned}
+&\alpha\left(\frac{c}{cc}+\frac{c}{cc+\alpha\alpha}
++\frac{c}{cc+4\alpha\alpha}+\frac{c}{cc+9\alpha\alpha}
++\cdots+\frac{c}{cc+xx}\right)\\
+&\qquad=\text{Ang.\,tang.\,}\frac{x}{c}
++\frac{\alpha}{2}\left(\frac1c+\frac{c}{cc+xx}\right)\\
+&\qquad=\text{Ang.\,tang.\,}\frac{x}{c}
++\frac{\alpha(2cc+xx)}{2c(cc+xx)}.
+\end{aligned}
+\]
+所以对这一角，我们有近似真值
+\[
+\begin{aligned}
+\text{Ang.\,tang.\,}\frac{x}{c}
+&=\alpha c\left(\frac{1}{cc}+\frac{1}{cc+\alpha\alpha}
++\frac{1}{cc+4\alpha\alpha}+\cdots+\frac{1}{cc+xx}\right)\\
+&\qquad-\frac{\alpha(2cc+xx)}{2c(cc+xx)},
+\end{aligned}
+\]
+$\alpha$ 相对 $c$ 而言越小，它与真理的偏差就越小。
+所以若我们为 $c$ 取一个很大的数，
+便可为 $\alpha$ 取 1；
+由此置 $x=cv$，便有
+\[
+\begin{aligned}
+\text{Ang.\,tang.\,}v
+&=c\left(\frac{1}{cc}+\frac{1}{cc+1}+\frac{1}{cc+4}
++\frac{1}{cc+9}+\cdots+\frac{1}{cc+ccvv}\right)\\
+&\qquad-\frac{2+vv}{2c(1+vv)},
+\end{aligned}
+\]
+数 $c$ 取得越大，这就越确切。
+
+\section*{推论 1}
+\textbf{314.} 若我们置 $c=1$，
+在这一情形误差必定是显著的，便有
+\[
+\text{Ang.\,tang.\,}v
+=1+\frac{1}{1+1}+\frac{1}{1+4}+\frac{1}{1+9}
++\cdots+\frac{1}{1+vv}-\frac{2+vv}{2(1+vv)}.
+\]
+设 $v=1$，便有
+$\text{Ang.\,tang.\,}1=\dfrac{\pi}{4}
+=1+\dfrac12-\dfrac34=\dfrac34$，
+由此 $\pi=3$，这与真值相去不远；
+若我们置 $c=2$，便产生
+\[
+\begin{aligned}
+\text{Ang.\,tang.\,}v
+&=2\left(\frac14+\frac{1}{4+1}+\frac{1}{4+4}
++\frac{1}{4+9}+\cdots+\frac{1}{4+4vv}\right)\\
+&\qquad-\frac{2+vv}{4(1+vv)},
+\end{aligned}
+\]
+由此若 $v=1$，得
+\[
+\text{Ang.\,tang.\,}1=\frac{\pi}{4}
+=2\left(\frac14+\frac{1}{4+1}+\frac{1}{4+4}\right)
+-\frac38=\frac{23}{20}-\frac38=\frac{31}{40},
+\]
+于是 $\pi=\dfrac{31}{10}=3{,}1$，更接近了
+〔译注：原书用逗号作小数点，下同〕。
+
+\section*{推论 2}
+\textbf{315.} 设 $c=6$，便有
+\[
+\text{Ang.\,tang.\,}v
+=6\left(\frac{1}{36}+\frac{1}{36+1}+\frac{1}{36+4}
++\cdots+\frac{1}{36+36vv}\right)
+-\frac{2+vv}{12(1+vv)},
+\]
+由此若 $v=\frac12$ 且 $v=\frac13$，产生
+\[
+\begin{aligned}
+\text{Ang.\,tang.\,}\tfrac12
+&=6\left(\frac{1}{36}+\frac{1}{37}+\frac{1}{40}
++\frac{1}{45}\right)-\frac{3}{20},\\
+\text{Ang.\,tang.\,}\tfrac13
+&=6\left(\frac{1}{36}+\frac{1}{37}+\frac{1}{40}\right)
+-\frac{19}{120}.
+\end{aligned}
+\]
+但 $\text{Ang.\,tang.\,}\frac12
++\text{Ang.\,tang.\,}\frac13
+=\text{Ang.\,tang.\,}1=\dfrac{\pi}{4}$。
+所以
+\[
+\frac{\pi}{4}
+=12\left(\frac{1}{36}+\frac{1}{37}+\frac{1}{40}\right)
++\frac{2}{15}-\frac{37}{120}
+=\frac{1063}{1110}-\frac{7}{40}
+=\frac{695}{888},
+\]
+即 $\pi=\dfrac{695}{222}=3{,}1306$。
+
+\section*{推论 3}
+\textbf{316.} 而若在那里立刻置 $v=1$，便有
+\[
+\frac{\pi}{4}
+=6\left(\frac{1}{36}+\frac{1}{37}+\frac{1}{40}
++\frac{1}{45}+\frac{1}{52}+\frac{1}{61}
++\frac{1}{72}\right)-\frac18,
+\]
+由此得 $\pi=3{,}13690$，远更接近真理；
+因为多加几项，确实使人更接近真理。
+
+\section*{问题 37}
+\textbf{317.} 把前面阐述的逼近积分值的方法
+做得更完善，使之较少偏离真理。
+
+\emph{解。} 设 $y=\int X\partial x$ 为所提出的积分式，
+其值已知：若置 $x=a$，则 $y=b$，
+无论这值是由积分条件本身给定的，
+还是已经由若干运算从中推导出来的；
+现在给 $x$ 本身一个略超过 $a$ 的值，
+与 $a$ 相应的是 $y=b$，
+而当置 $x=a$ 时，$X$ 变成 $=A$。
+在上面的方法中我们假定，
+当 $x$ 略超过 $a$ 而增长时，$X$ 保持为常量 $=A$，
+因此 $\int X\partial x=A(x-a)$。
+但就 $X$ 不是常量而言，
+$\int X\partial x$ 不是 $=X(x-a)$，
+而实际上有
+$\int X\partial x=X(x-a)-\int(x-a)\partial X$。
+于是置 $\partial X=P\partial x$，
+便有 $\int(x-a)\partial X=\int P(x-a)\partial x$，
+而若现在 $P=\dfrac{\partial X}{\partial x}$，
+只要 $x$ 不多超过 $a$，我们把它看作常量，
+便有 $\int P(x-a)\partial x=\frac12P(x-a)^2$，
+于是
+$y=\int X\partial x=b+X(x-a)-\frac12P(x-a)^2$，
+此值已经更接近真理，
+即使对 $X$ 与 $P$ 取它们所取的值，
+无论置 $x=a$ 还是置 $x=a+\alpha$，
+即取较大的值，我们决定让 $x$ 增长到该较大的值：
+由此视我们置 $x=a$ 还是 $x=a+\alpha$ 而定，
+我们将得到两个界限，真理包含在它们之间。
+用同样方式我们还可以继续前进：
+因为 $P$ 也不是常量，便有
+$\int P(x-a)\partial x
+=\frac12P(x-a)^2-\frac12\int(x-a)^2\partial P$，
+由此若置 $\partial P=Q\partial x$，便有
+$\int(x-a)^2\partial P
+=\int Q(x-a)^2\partial x=\frac13Q(x-a)^3$，
+只要我们把 $Q$ 看作常量，于是
+\[
+y=\int X\partial x
+=b+X(x-a)-\frac12P(x-a)^2
++\frac12\cdot\frac13Q(x-a)^3.
+\]
+所以若用同一方法继续前进，置
+\[
+X=\frac{\partial y}{\partial x};\quad
+P=\frac{\partial X}{\partial x};\quad
+Q=\frac{\partial P}{\partial x};\quad
+R=\frac{\partial Q}{\partial x};\quad
+S=\frac{\partial R}{\partial x};\quad\text{等等，}
+\]
+我们将求得
+\[
+\begin{aligned}
+y={}&b+X(x-a)-\frac12P(x-a)^2
++\frac{1}{2\cdot3}Q(x-a)^3\\
+&-\frac{1}{2\cdot3\cdot4}R(x-a)^4
++\frac{1}{2\cdot3\cdot4\cdot5}S(x-a)^5-\text{等等。}
+\end{aligned}
+\]
+此级数收敛得很强，只要 $x$ 不多超过 $a$，
+而且若延续到无穷，它将给出 $y$ 的真值，
+只要在函数 $X,P,Q,R$ 等等中
+代入极端值 $x=a+\alpha$
+〔译注：即末端值〕。
+但若我们不愿把该级数延伸到无穷，
+最好按区间推进，
+给 $x$ 依次赋予值
+$a,a',a'',a''',a^{\mathrm{IV}},a^{\mathrm{V}}$ 等等，
+然后对每一个都必须求出
+与字母 $X,P,Q,R,S$ 等等相应的值，
+它们如下：
+\[
+\begin{array}{rllllll}
+\text{若 }x=&a,&a',&a'',&a''',&a^{\mathrm{IV}},&
+a^{\mathrm{V}},\text{ 等等，}\\
+\text{则 }X=&A,&A',&A'',&A''',&A^{\mathrm{IV}},&
+A^{\mathrm{V}},\text{ 等等，}\\
+\dfrac{\partial X}{\partial x}=P=&B,&B',&B'',&B''',&
+B^{\mathrm{IV}},&B^{\mathrm{V}},\text{ 等等，}\\
+\dfrac{\partial P}{\partial x}=Q=&C,&C',&C'',&C''',&
+C^{\mathrm{IV}},&C^{\mathrm{V}},\text{ 等等，}\\
+\dfrac{\partial Q}{\partial x}=R=&D,&D',&D'',&D''',&
+D^{\mathrm{IV}},&D^{\mathrm{V}},\text{ 等等，}\\
+&&&\text{等等。}
+\end{array}
+\]
+〔译注：原书 $B$ 行作 $B,B'',B',B'''\ldots$，
+$B'$ 与 $B''$ 次序疑互倒，译文按序〕
+然后设
+\[
+y=b,\ b',\ b'',\ b''',\ b^{\mathrm{IV}},\
+b^{\mathrm{V}},\ \text{等等，}
+\]
+这样确定之后，由前文可以推得：
+\[
+\begin{aligned}
+b'={}&b+A'(a'-a)-\tfrac12B'(a'-a)^2
++\tfrac16C'(a'-a)^3\\
+&-\tfrac{1}{24}D'(a'-a)^4+\text{等等，}\\
+b''={}&b'+A''(a''-a')-\tfrac12B''(a''-a')^2
++\tfrac16C''(a''-a')^3\\
+&-\tfrac{1}{24}D''(a''-a')^4+\text{等等，}\\
+b'''={}&b''+A'''(a'''-a'')
+-\tfrac12B'''(a'''-a'')^2
++\tfrac16C'''(a'''-a'')^3\\
+&-\tfrac{1}{24}D'''(a'''-a'')^4+\text{等等，}\\
+b^{\mathrm{IV}}={}&b'''+A^{\mathrm{IV}}(a^{\mathrm{IV}}-a''')
+-\tfrac12B^{\mathrm{IV}}(a^{\mathrm{IV}}-a''')^2
++\tfrac16C^{\mathrm{IV}}(a^{\mathrm{IV}}-a''')^3\\
+&-\tfrac{1}{24}D^{\mathrm{IV}}(a^{\mathrm{IV}}-a''')^4
++\text{等等，}\\
+&\text{等等，}
+\end{aligned}
+\]
+〔译注：原书第二式左端误作 $b'$、
+末项误作 $(a'-a')^4$，译文按序改正〕
+这些表达式一直延续下去，
+直到对 $x$ 的一个无论与初始 $a$ 相差多远的值，
+求得 $y$ 的值。
+
+
+\section*{推论 1}
+\textbf{318.} 于是这种逼近方法所用的是下述定理，
+其真理已在微分学中证明：
+若 $y$ 是 $x$ 的这样一个函数，
+置 $x=a$ 时它变成 $=b$，并置
+\[
+\frac{\partial y}{\partial x}=X,\quad
+\frac{\partial X}{\partial x}=P,\quad
+\frac{\partial P}{\partial x}=Q,\quad
+\frac{\partial Q}{\partial x}=R,\quad\text{等等，}
+\]
+则一般地有
+\[
+\begin{aligned}
+y={}&b+(x-a)-\frac12P(x-a)^2+\frac16Q(x-a)^3\\
+&-\frac{1}{24}R(x-a)^4+\frac{1}{120}S(x-a)^5
+-\text{等等}
+\end{aligned}
+\]
+〔译注：原书如此，首项漏 $X$，
+应为 $X(x-a)$，见 §317、§321〕。
+
+\section*{推论 2}
+\textbf{319.} 若我们想把此级数延续到无穷，
+就不必只取 $x$ 与 $a$ 相差很小的值。
+但为使该级数收敛得更强，
+把从 $a$ 到 $x$ 的跳跃分成区间，
+并对每一个区间施行这里描述的运算，
+是有益的。
+
+\section*{推论 3}
+\textbf{320.} 若我们使 $x$ 的值从 $a$ 起
+按常差 $=\alpha$ 增长，
+并设最后一个 $a+n\alpha=x$，使
+\[
+\begin{array}{rllllll}
+\text{若 }x=&a,&a+\alpha,&a+2\alpha,&a+3\alpha,&
+\ldots\ldots&x,\\
+\text{则 }X=&A,&A',&A'',&A''',&\ldots\ldots&X,\\
+\dfrac{\partial X}{\partial x}=P=&B,&B',&B'',&B''',&
+\ldots\ldots&P,\\
+\dfrac{\partial P}{\partial x}=Q=&C,&C',&C'',&C''',&
+\ldots\ldots&Q,\\
+\dfrac{\partial Q}{\partial x}=R=&D,&D',&D'',&D''',&
+\ldots\ldots&R,\\
+&&&\text{等等。}
+\end{array}
+\]
+〔译注：原书 $A$ 行第三项撇号脱落作 $A'$，
+译文按序作 $A''$〕
+由此
+\[
+y=b,\quad b',\quad b'',\quad b''',\quad
+\ldots\ldots y,
+\]
+则对值 $x=x$，把所有级数收集起来，便有
+\[
+\begin{aligned}
+y={}&b+\alpha\bigl(A'+A''+A'''+\cdots+X\bigr)\\
+&-\frac12\alpha^2\bigl(B'+B''+B'''+\cdots+P\bigr)\\
+&+\frac16\alpha^3\bigl(C'+C''+C'''+\cdots+Q\bigr)\\
+&-\frac{1}{24}\alpha^4\bigl(D'+D''+D'''+\cdots+R\bigr)\\
+&\text{等等}
+\end{aligned}
+\]
+〔译注：原书此处撇号多有脱落或不清，
+译文按序补足〕。
+
+\section*{附注 1}
+\textbf{321.} 推论 1 中提到的、
+这种逼近方法所依据的定理的证明，
+由微分的性质这样构成：
+设 $y$ 是 $x$ 的函数，
+置 $x=a$ 时 $y=b$；
+我们求 $y$ 的值，若 $x$ 无论超过 $a$ 多少：
+从它的最大值即 $x$ 开始，按微分下降；
+由微分显然有
+\[
+\begin{array}{r|l}
+\text{若 }x\text{ 为}&y\text{ 将为}\\
+\hline
+x-\partial x&
+y-\partial y+\partial\partial y-\partial^3y
++\partial^4y-\text{等等}\\
+x-2\partial x&
+y-2\partial y+3\partial\partial y-4\partial^3y
++5\partial^4y-\text{等等}\\
+x-3\partial x&
+y-3\partial y+6\partial\partial y-10\partial^3y
++15\partial^4y-\text{等等}\\
+\cdot&\qquad\cdot\\
+\cdot&\qquad\cdot\\
+\cdot&\qquad\cdot\\
+x-n\partial x&
+y-n\partial y+\dfrac{n(n+1)}{1\cdot2}\partial\partial y
+-\dfrac{n(n+1)(n+2)}{1\cdot2\cdot3}\partial^3y\\
+&+\dfrac{n(n+1)(n+2)(n+3)}{1\cdot2\cdot3\cdot4}
+\partial^4y-\text{等等。}
+\end{array}
+\]
+现在置 $x-n\partial x=a$，
+则 $n=\dfrac{x-a}{\partial x}$，
+因而是一个无穷数；
+那时为 $y$ 得出的值按假设必须是 $=b$，
+因此我们将有
+\[
+b=y-\frac{(x-a)\partial y}{\partial x}
++\frac{(x-a)^2\partial\partial y}{1\cdot2\,\partial x^2}
+-\frac{(x-a)^3\partial^3y}{1\cdot2\cdot3\,\partial x^3}
++\frac{(x-a)^4\partial^4y}
+{1\cdot2\cdot3\cdot4\,\partial x^4}-\text{等等。}
+\]
+若现在置
+\[
+\frac{\partial y}{\partial x}=X,\quad
+\frac{\partial X}{\partial x}=P,\quad
+\frac{\partial P}{\partial x}=Q,\quad
+\frac{\partial Q}{\partial x}=R,\quad\text{等等，}
+\]
+我们便如前求得
+\[
+y=b+X(x-a)-\frac12P(x-a)^2+\frac16Q(x-a)^3
+-\frac{1}{24}R(x-a)^4+\text{等等。}
+\]
+由此显然，若 $x$ 只极少超过 $a$，
+置 $y=b+X(x-a)$ 便足够，
+这正是起初提出的逼近的基础，
+即那个界限的基础，
+在该界限中 $X$ 由 $x$ 的较大值来确定。
+
+\section*{附注 2}
+\textbf{322.} 正如这一推理向我们揭示了
+上面指定的一个界限，
+它也将引我们到另一个界限。
+即如前我们从 $x$ 下降到 $a$，
+现在我们从 $a$ 上升到 $x$，
+\[
+\begin{array}{r|l}
+\text{若 }a\text{ 进到}&\text{则 }b\text{ 将进到}\\
+a+\partial a&b+\partial b\\
+a+2\partial a&b+2\partial b+\partial\partial b\\
+a+3\partial a&b+3\partial b+3\partial\partial b
++\partial^3b\\
+\cdot&\qquad\cdot\\
+\cdot&\qquad\cdot\\
+\cdot&\qquad\cdot\\
+a+n\partial a&
+b+n\partial b+\dfrac{n(n-1)}{1\cdot2}\partial\partial b
++\dfrac{n(n-1)(n-2)}{1\cdot2\cdot3}\partial^3b
++\text{等等。}
+\end{array}
+\]
+现在设 $a+n\partial a=x$，
+即 $n=\dfrac{x-a}{\partial a}$，
+而 $b$ 的值将变成 $=y$；
+又设 $A,B,C,D$ 等等是上述函数
+$X,P,Q,R$ 等等的值，
+若以 $a$ 代替 $x$ 写下，
+则对当前情形有
+$A=\dfrac{\partial b}{\partial a}$；
+$B=\dfrac{\partial\partial b}{\partial a^2}$；
+$C=\dfrac{\partial^3b}{\partial a^3}$；等等。
+因此我们将有
+\[
+y=b+A(x-a)+\frac12B(x-a)^2+\frac16C(x-a)^3
++\frac{1}{24}D(x-a)^4+\text{等等，}
+\]
+此级数除符号外与上面的级数完全相似；
+若 $x$ 只略超过 $a$，
+以致 $b+A(x-a)$ 足够准确地指出 $y$ 的值，
+上面指定的另一个界限便由此产生。
+但若我们如上面 §320 那样，
+把从 $a$ 到 $x$ 的进程按差 $\alpha$ 分成区间，
+并把各条级数中倒数第二项
+记作 ${}'X,{}'P,{}'Q,{}'R$ 等等，
+我们便将为 $y$ 得到仿佛另一个界限
+\[
+\begin{aligned}
+y={}&b+\alpha\bigl(A+A'+A''+\cdots+{}'X\bigr)\\
+&+\frac12\alpha^2\bigl(B+B'+B''+\cdots+{}'P\bigr)\\
+&+\frac16\alpha^3\bigl(C+C'+C''+\cdots+{}'Q\bigr)\\
+&+\frac{1}{24}\alpha^4\bigl(D+D'+D''+\cdots+{}'R\bigr)\\
+&\text{等等，}
+\end{aligned}
+\]
+这样，即使在这种改进的方法中，
+我们也将有两个界限，
+$y$ 的真值包含在它们之间。
+所以若我们取这两个界限之间的算术平均，
+我们将更接近地得到该值；
+由此将产生
+\[
+\begin{aligned}
+y={}&b+\alpha\bigl(A+A'+A''+\cdots+X\bigr)
+-\frac12\alpha(A+X)
++\frac14\alpha^2(B-P)\\
+&+\frac16\alpha^3\bigl(C+C'+C''+\cdots+Q\bigr)
+-\frac{1}{12}\alpha^3(C+Q)
++\frac{1}{48}\alpha^4(D-R)\\
+&+\frac{1}{120}\alpha^5\bigl(E+E'+E''+\cdots+S\bigr)
+-\frac{1}{240}\alpha^5(E+S)
++\frac{1}{1440}\alpha^6(F-T)\\
+&\text{等等。}
+\end{aligned}
+\]
+由此，上面的逼近只要加上项
+$\frac14\alpha^2(B-P)$，
+便会得到不小的修正。
+
+\section*{例题 1}
+\textbf{323.} 近似地表示任意数 $x$ 的对数。
+
+这里于是 $y=\int\dfrac{\partial x}{x}$，
+此积分如此取定，使置 $x=1$ 时消失：
+于是 $a=1$，$b=0$ 且 $X=\dfrac1x$。
+现在让我们从 1 按区间 $=\alpha$ 上升到 $x$，
+既然
+$P=\dfrac{\partial X}{\partial x}=-\dfrac{1}{xx}$；
+$Q=\dfrac{\partial P}{\partial x}=\dfrac{2}{x^3}$；
+$R=\dfrac{\partial Q}{\partial x}=-\dfrac{6}{x^4}$；
+对指标
+\[
+\begin{array}{rlllll}
+x=&1;&1+\alpha;&1+2\alpha;&1+3\alpha;&\ldots\ x,\\
+X=&1;&\dfrac{1}{1+\alpha};&\dfrac{1}{1+2\alpha};&
+\dfrac{1}{1+3\alpha};&\ldots\ \dfrac1x,\\
+P=&-1;&-\dfrac{1}{(1+\alpha)^2};&
+-\dfrac{1}{(1+2\alpha)^2};&
+-\dfrac{1}{(1+3\alpha)^2};&\ldots\ -\dfrac{1}{xx},\\
+Q=&2;&\dfrac{2}{(1+\alpha)^3};&
+\dfrac{2}{(1+2\alpha)^3};&
+\dfrac{2}{(1+3\alpha)^3};&\ldots\ +\dfrac{2}{x^3},\\
+R=&-6;&-\dfrac{6}{(1+\alpha)^4};&
+-\dfrac{6}{(1+2\alpha)^4};&
+-\dfrac{6}{(1+3\alpha)^4};&\ldots\ -\dfrac{6}{x^4},\\
+&&&\text{等等，}
+\end{array}
+\]
+由此我们得到
+\[
+\begin{aligned}
+lx={}&\alpha\left[1+\frac{1}{1+\alpha}
++\frac{1}{1+2\alpha}+\frac{1}{1+3\alpha}
++\cdots+\frac1x\right]\\
+&-\frac12\alpha\left(1+\frac1x\right)
+-\frac14\alpha\alpha\left(1-\frac{1}{xx}\right)\\
+&+\frac13\alpha^3\left[1+\frac{1}{(1+\alpha)^3}
++\frac{1}{(1+2\alpha)^3}+\frac{1}{(1+3\alpha)^3}
++\cdots+\frac{1}{x^3}\right]\\
+&-\frac16\alpha^3\left(1+\frac{1}{x^3}\right)
+-\frac18\alpha^4\left(1-\frac{1}{x^4}\right)\\
+&+\frac15\alpha^5\left[1+\frac{1}{(1+\alpha)^5}
++\frac{1}{(1+2\alpha)^5}+\frac{1}{(1+3\alpha)^5}
++\cdots+\frac{1}{x^5}\right]\\
+&-\frac{1}{10}\alpha^5\left(1+\frac{1}{x^5}\right)
+-\frac{1}{12}\alpha^6\left(1-\frac{1}{x^6}\right)\\
+&\text{等等。}
+\end{aligned}
+\]
+所以若我们取 $\alpha=\dfrac1m$，便有
+\[
+\begin{aligned}
+lx={}&\frac1m+\frac{1}{m+1}+\frac{1}{m+2}
++\cdots+\frac{1}{mx}\\
+&-\frac{(x+1)}{2mx}-\frac{(xx-1)}{4mmxx}\\
+&+\frac13\left[\frac{1}{m^3}+\frac{1}{(m+1)^3}
++\frac{1}{(m+2)^3}+\cdots+\frac{1}{(mx)^3}\right]\\
+&-\frac{(x^3+1)}{6m^3x^3}-\frac{(x^4-1)}{8m^4x^4}\\
+&+\frac15\left[\frac{1}{m^5}+\frac{1}{(m+1)^5}
++\frac{1}{(m+2)^5}+\cdots+\frac{1}{(mx)^5}\right]\\
+&-\frac{(x^5+1)}{10m^5x^5}-\frac{(x^6-1)}{12m^6x^6}\\
+&\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论}
+\textbf{324.} 若这些数列延续到无穷，
+后几部分的和将是
+\[
+=-\frac12l\frac{m}{m-1}
+-\frac12l\frac{mx+1}{mx}
+=-\frac12l\frac{mx+1}{(m-1)x},
+\]
+而前几部分的和
+$=\frac12l\dfrac{m+1}{m-1}$：
+由此，既然
+\[
+lx+\frac12l\frac{mx+1}{(m-1)x}
++\frac12l\frac{m-1}{m+1}
+=\frac12l\frac{x(mx+1)}{m+1},
+\]
+便有
+\[
+\begin{aligned}
+l\frac{x(mx+1)}{m+1}
+={}&2\left(\frac{1}{m+1}+\frac{1}{m+2}
++\frac{1}{m+3}+\cdots+\frac{1}{mx}\right)\\
+&+\frac23\left(\frac{1}{(m+1)^3}
++\frac{1}{(m+2)^3}+\frac{1}{(m+3)^3}
++\cdots+\frac{1}{m^3x^3}\right)\\
+&+\frac25\left(\frac{1}{(m+1)^5}
++\frac{1}{(m+2)^5}+\frac{1}{(m+3)^5}
++\cdots+\frac{1}{m^5x^5}\right)\\
+&\text{等等，}
+\end{aligned}
+\]
+这一表达式若延续到无穷，
+便给出 $\log.\dfrac{x(mx+1)}{m+1}$ 的真值。
+
+\section*{例题 2}
+\textbf{325.} 用这种方法近似地表示圆弧，
+其正切是 $=\dfrac{x}{c}$。
+
+问题于是关乎积分
+$y=\int\dfrac{c\partial x}{cc+xx}$，
+它置 $x=0$ 时消失；
+于是 $a=0$，且 $b=0$，而
+{\small
+\[
+\begin{aligned}
+X&=\frac{c}{cc+xx};\quad
+P=\frac{\partial X}{\partial x}
+=\frac{-2cx}{(cc+xx)^2};\quad
+Q=\frac{\partial P}{\partial x}
+=\frac{-2c(cc-3xx)}{(cc+xx)^3};\\
+R&=\frac{\partial Q}{\partial x}
+=\frac{6cx(3cc-4xx)}{(cc+xx)^4};\quad
+S=\frac{\partial R}{\partial x}
+=\frac{6c(3c^4-33ccxx+20x^4)}{(cc+xx)^5};
+\quad\text{等等，}
+\end{aligned}
+\]}
+这些形式延续到无穷给出
+\[
+\begin{aligned}
+y={}&\frac{cx}{cc+xx}+\frac{cx^3}{(cc+xx)^2}
+-\frac{cx^3(cc-3xx)}{3(cc+xx)^3}
+-\frac{cx^5(3cc-4xx)}{4(cc+xx)^4}\\
+&+\frac{cx^5(3c^4-33ccxx+20x^4)}
+{20(cc+xx)^5}+\text{等等。}
+\end{aligned}
+\]
+但若我们使 $x$ 按区间 $=1$ 增长，
+使 $\alpha=1$，便有
+{\small
+\[
+\begin{aligned}
+A&=\frac{c}{cc};&
+B&=0;&
+C&=\frac{-2c^3}{c^6};&
+D&=0;\\
+A'&=\frac{c}{cc+1};&
+B'&=\frac{-2c}{(cc+1)^2};&
+C'&=\frac{-2c(cc-3)}{(cc+1)^3};&
+D'&=\frac{6c(3cc-4)}{(cc+1)^4};\\
+A''&=\frac{c}{cc+4};&
+B''&=\frac{-4c}{(cc+4)^2};&
+C''&=\frac{-2c(cc-12)}{(cc+4)^3};&
+D''&=\frac{12c(3cc-16)}{(cc+4)^4};\\
+A'''&=\frac{c}{cc+9};&
+B'''&=\frac{-6c}{(cc+9)^2};&
+C'''&=\frac{-2c(cc-27)}{(cc+9)^3};&
+D'''&=\frac{18c(3cc-36)}{(cc+9)^4};\\
+&\cdot&&\cdot&&\cdot&&\cdot\\
+&\cdot&&\cdot&&\cdot&&\cdot\\
+&\cdot&&\cdot&&\cdot&&\cdot\\
+X&=\frac{c}{cc+xx};&
+P&=\frac{-2cx}{(cc+xx)^2};&
+Q&=\frac{-2c(cc-3xx)}{(cc+xx)^3};&
+R&=\frac{6cx(3cc-4xx)}{(cc+xx)^4};
+\end{aligned}
+\]}
+由此
+\[
+\begin{aligned}
+y={}&c\left(\frac{1}{cc}+\frac{1}{cc+1}
++\frac{1}{cc+4}+\frac{1}{cc+9}
++\cdots+\frac{1}{cc+xx}\right)\\
+&-\frac{1}{2c}-\frac{c}{2(cc+xx)}
++\frac{cx}{2(cc+xx)^2}\\
+&-\frac{c}{3}\left(\frac{1}{c^4}
++\frac{cc-3}{(cc+1)^3}+\frac{cc-12}{(cc+4)^3}
++\frac{cc-27}{(cc+9)^3}+\cdots
++\frac{cc-3xx}{(cc+xx)^3}\right)\\
+&+\frac{1}{6c^3}+\frac{c(cc-3xx)}{6(cc+xx)^3}
+-\frac{cx(3cc-4xx)}{8(cc+xx)^4}\\
+&\text{等等。}
+\end{aligned}
+\]
+
+\section*{推论}
+\textbf{326.} 于是置 $c=x=4$，
+使 $y=\text{Ang.\,tang.\,}1=\dfrac{\pi}{4}$，便有
+\[
+\begin{aligned}
+\frac{\pi}{4}={}&\frac14+\frac{4}{17}+\frac{4}{20}
++\frac{4}{25}+\frac18-\frac18-\frac{1}{16}
++\frac{1}{128}\\
+&-\frac43\left(\frac{1}{256}+\frac{13}{17^3}
++\frac{4}{20^3}-\frac{11}{25^3}
+-\frac{32}{32^3}\right)
++\frac{1}{384}-\frac{1}{1536}
++\frac{1}{128\cdot256},
+\end{aligned}
+\]
+其值与真理相去不远；
+但我举这些例子只是为说明之故，
+并非指望由此得到
+比其他方法所提供的更容易的逼近。
+
+\section*{例题 3}
+\textbf{327.} 把积分
+$y=\int\dfrac{e^{-\frac1x}\partial x}{x}$
+如此取定，使置 $x=0$ 时消失，
+近似地指定它。
+
+由上面阐述的化简，有
+\[
+\int\frac{e^{-\frac1x}\partial x}{x}
+=e^{-\frac1x}x-\int e^{-\frac1x}\partial x;
+\]
+而部分 $e^{-\frac1x}x$ 在置 $x=0$ 时消失。
+所以我们求积分 $z=\int e^{-\frac1x}\partial x$，
+因为求得它之后便有 $y=e^{-\frac1x}x-z$；
+而且我们上面已经指出，
+在这个例子中尝试其他逼近方法是徒劳的。
+于是既然置 $x=0$ 时 $z$ 消失，
+便有 $a=0$ 且 $b=0$，
+而 $X=e^{-\frac1x}$；由此
+$P=\dfrac{\partial X}{\partial x}
+=e^{-\frac1x}\dfrac{1}{xx}$；
+$Q=\dfrac{\partial P}{\partial x}
+=e^{-\frac1x}\left(\dfrac{1}{x^4}-\dfrac{2}{x^3}\right)$；
+$R=\dfrac{\partial Q}{\partial x}
+=e^{-\frac1x}\left(\dfrac{1}{x^6}-\dfrac{6}{x^5}
++\dfrac{6}{x^4}\right)$；
+$S=\dfrac{\partial R}{\partial x}
+=e^{-\frac1x}\left(\dfrac{1}{x^8}-\dfrac{12}{x^7}
++\dfrac{36}{x^6}-\dfrac{24}{x^5}\right)$；
+等等，把这些值延续到无穷，便有
+\[
+\begin{aligned}
+z=e^{-\frac1x}\Biggl[x-\frac12
+&+\frac16x^3\left(\frac{1}{x^4}-\frac{2}{x^3}\right)
+-\frac{1}{24}x^4\left(\frac{1}{x^6}-\frac{6}{x^5}
++\frac{6}{x^4}\right)\\
+&+\frac{1}{120}x^5\left(\frac{1}{x^8}
+-\frac{12}{x^7}+\frac{36}{x^6}-\frac{24}{x^5}\right)
+-\text{等等}\Biggr],
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+z=e^{-\frac1x}\Biggl[x-\frac12
+&+\frac16\left(\frac1x-2\right)
+-\frac{1}{24}\left(\frac{1}{x^2}-\frac6x+6\right)\\
+&+\frac{1}{120}\left(\frac{1}{x^3}
+-\frac{12}{x^2}+\frac{36}{x}-24\right)\\
+&-\frac{1}{720}\left(\frac{1}{x^4}
+-\frac{20}{x^3}+\frac{120}{x^2}
+-\frac{240}{x}+120\right)
++\text{等等}\Biggr].
+\end{aligned}
+\]
+此级数收敛得很少，无论给 $x$ 什么值。
+所以让我们按区间从 $0$ 上升到 $x$，
+依次置 $x$ 为 $0,\alpha,2\alpha,3\alpha$ 等等，
+这里须注意 $A=0$，$B=0$，$C=0$，$D=0$ 等等，
+而我们的规则给出
+\[
+\begin{aligned}
+z={}&\alpha\left(e^{-\frac1\alpha}
++e^{-\frac{1}{2\alpha}}+e^{-\frac{1}{3\alpha}}
++\cdots+e^{-\frac1x}\right)
+-\frac12\alpha e^{-\frac1x}
+-\frac14\alpha^2e^{-\frac1x}\frac{1}{xx}\\
+&+\frac16\alpha^3\Biggl[
+e^{-\frac1\alpha}\left(\frac{1}{\alpha^4}
+-\frac{2}{\alpha^3}\right)
++e^{-\frac{1}{2\alpha}}\left(\frac{1}{16\alpha^4}
+-\frac{2}{8\alpha^3}\right)\\
+&\qquad\qquad
++e^{-\frac{1}{3\alpha}}\left(\frac{1}{81\alpha^4}
+-\frac{2}{27\alpha^3}\right)+\cdots
++e^{-\frac1x}\left(\frac{1}{x^4}-\frac{2}{x^3}\right)
+\Biggr]\\
+&-\frac{1}{12}\alpha^3e^{-\frac1x}
+\left(\frac{1}{x^4}-\frac{2}{x^3}\right)
+-\frac{1}{48}\alpha^4e^{-\frac1x}
+\left(\frac{1}{x^6}-\frac{6}{x^5}+\frac{6}{x^4}\right).
+\end{aligned}
+\]
+若我们由此想确定 $x=1$ 情形下 $z$ 的值，
+并为 $\alpha$ 取小分数 $\dfrac1n$，
+我们将有
+\[
+\begin{aligned}
+z={}&\frac1n\left(e^{-\frac{n}{1}}+e^{-\frac{n}{2}}
++e^{-\frac{n}{3}}+e^{-\frac{n}{4}}
++\cdots+e^{-\frac{n}{n}}\right)
+-\frac{1}{2ne}-\frac{1}{4nne}\\
+&+\frac16\left[e^{-n}\frac{(n-2)}{1}
++e^{-\frac{n}{2}}\frac{(n-4)}{16}
++e^{-\frac{n}{3}}\frac{(n-6)}{81}
++\cdots+e^{-\frac{n}{n}}\frac{(n-2n)}{n^4}\right]\\
+&+\frac{1}{12n^3e}-\frac{1}{48n^4e}.
+\end{aligned}
+\]
+若这里为 $n$ 取一个中等大小的数，
+比如 $10$，
+$z$ 的值便求得精确到单位的百万分之一，
+而若为 $n$ 取 $20$，
+它将精确二十倍。
+
+\section*{附注 1}
+\textbf{328.} 这个例子足以显示
+这种逼近方法的卓越用途。
+然而仍有这样的情形，
+即使把变量 $x$ 在其中增长的整个空间
+分成最小的区间，
+也不能使用这种方法。
+这发生在：当给变量 $x$ 一个确定值时，
+函数 $X$ 对某个区间增长到无穷，
+而积分量本身 $y=\int X\partial x$
+在此情形却不变成无穷：
+比如若 $y=\int\dfrac{\partial x}{\sqrt{(a-x)}}$，
+这里 $X=\dfrac{1}{\sqrt{(a-x)}}$，
+它置 $x=a$ 时变成无穷，
+而积分 $y=C-2\sqrt{(a-x)}$
+在此情形是有限的。
+每当这种因子 $a-x$ 在分母中
+具有小于 $1$ 的指数时，这总是发生，
+因为那时同一因子在积分中转到分子；
+但若同一因子在分母中的指数是 $1$
+或甚至大于 $1$，
+那时积分本身在 $x=a$ 情形也变成无穷，
+在此情形既然逼近停止，
+这里只谈指数小于 $1$ 的情形；
+因为那时逼近确实受到扰乱。
+但这一不便很容易补救，
+因为既然这种微分式将具有形式
+$\dfrac{X\partial x}{(a-x)^{\lambda:\mu}}$，
+其中 $\lambda<\mu$，
+置 $a-x=z^\mu$，
+使 $x=a-z^\mu$ 且
+$\partial x=-\mu z^{\mu-1}\partial z$，
+我们的微分式将是
+$=-\mu Xz^{\mu-\lambda-1}\partial z$，
+它在 $x=a$ 即 $z=0$ 情形不再变成无穷。
+或者——这归结为同一回事——
+对函数 $X$ 变成无穷的那些区间，
+确实单独施行积分，置 $x=a-\omega$，
+那时式子 $X\partial x$ 将因 $\omega$ 极小
+而变得足够简单，以致积分毫无困难。
+比如若我们已经按区间从 $x=0$ 到 $x=a-\alpha$
+求得了
+$y=\int\dfrac{xx\partial x}{\sqrt{(a^4-x^4)}}$ 的值，
+对这最后一个区间置 $x=a-\omega$，
+将须积分
+$\dfrac{(a-\omega)^2\partial\omega}
+{\sqrt{(4a^3\omega-6aa\omega\omega
++4a\omega^3-\omega^4)}}$，
+它因 $\omega$ 极小而化为
+\[
+\frac{\partial\omega\sqrt{a}}{2\sqrt{\omega}}
+\left(1-\frac{\omega}{2a}
++\frac{7\omega\omega}{8aa}\right),
+\]
+其积分，取 $\omega=\alpha$，是
+\[
+\sqrt{a\alpha}-\frac{\alpha\sqrt{\alpha}}{6\sqrt{a}}
++\frac{7\alpha\alpha\sqrt{\alpha}}{4aa\sqrt{a}},
+\]
+〔译注：末项分母原书如此；
+按上式积分应为 $40a\sqrt{a}$，疑原书误印〕
+若它延续到更多项，
+不仅可用于最后一个区间，
+也可用于最后两个或更多区间，
+置 $\omega=2\alpha$ 或 $\omega=3\alpha$。
+对分母已经变得足够小的那些区间，
+使用这种方法比使用前面阐述的方法更好。
+
+\section*{附注 2}
+\textbf{329.} 有时还出现这一不便：
+分母在两种情形下消失，
+比如若
+$y=\int\dfrac{X\partial x}{\sqrt{(a-x)(x-b)}}$，
+这里变量 $x$ 必须始终包含在界限 $b$ 与 $a$ 之间，
+以致当它从 $b$ 增长到 $a$ 之后，
+接着又从 $a$ 减小到 $b$；
+同时积分 $y$ 却不断继续增长，
+因此其值不能方便地按区间确定。
+所以在此情形请来这一代换
+$x=\frac12(a+b)-\frac12(a-b)\cos.\Phi$，
+由此
+$\partial x=+\frac12(a-b)\partial\Phi\sin.\Phi$，
+且
+\[
+\begin{aligned}
+(a-x)(x-b)
+={}&\left[\frac12(a-b)+\frac12(a-b)\cos.\Phi\right]\\
+&\times\left[\frac12(a-b)-\frac12(a-b)\cos.\Phi\right],
+\end{aligned}
+\]
+即
+$(a-x)(x-b)=\frac14(a-b)^2\sin.^2\Phi$；
+由此产生 $y=\int X\partial\Phi$，
+它不再受任何不便困扰，
+因为可以让角 $\Phi$ 不断均匀地继续增大。
+这也适用于分母中两个因子
+指数不相同的情形，
+比如若
+$y=\int\dfrac{X\partial x}
+{\sqrt[2\lambda]{(a-x)^\mu(x-b)^\nu}}$，
+使 $\mu$ 与 $\nu$ 都小于 $2\lambda$，
+我假定此指数是偶数。
+若现在 $\mu$ 与 $\nu$ 不相等而 $\nu<\mu$，
+它们以下述方式化为相等，
+\[
+y=\int\frac{X\partial x\,
+\sqrt[2\lambda]{(x-b)^{\mu-\nu}}}
+{\sqrt[2\lambda]{(a-x)^\mu(x-b)^\mu}}.
+\]
+若现在如前置
+$x=\frac12(a+b)-\frac12(a-b)\cos.\Phi$，
+将得到
+\[
+y=\left(\frac{a-b}{2}\right)^{\frac{2\lambda-\mu-\nu}{2\lambda}}
+\int X\partial\Phi\,
+\sin.\Phi^{\frac{\lambda-\mu}{\lambda}}
+(1-\cos.\Phi)^{\frac{\mu-\nu}{2\lambda}},
+\]
+这里可以让角 $\Phi$ 无论延续多远，
+并使用按区间推进的方法。
+注意到这些之后，
+几乎再没有什么会阻碍这种逼近方法了。
+
+% —— 本文件全章译完：§297--§329（原书 p.178--202），
+% 问题 36、37 及其推论、附注、例题至章末。
