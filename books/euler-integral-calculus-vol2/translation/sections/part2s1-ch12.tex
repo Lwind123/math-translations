@@ -1,0 +1,621 @@
+% 欧拉《积分学原理》卷二 第一部分（Sectio prima）第十二章
+% De aequationum differentio-differentialium integratione
+% per approximationes
+% 《论二阶微分方程借近似的积分》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书
+% p.282--296 为本章正文（PDF 第 302--316 页），
+% §1082--§1099，问题 137--139、例 1--2；p.297 为
+% 第二部分（Pars secunda）扉页，p.298 为空白叶，
+% 下一章始于 p.299（§1100）。本文件全译本章正文，
+% 未见缺页或重复叶。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，二阶微分记作
+% \partial\partial y，平方写作 xx、yy、bb、ff；
+% l 为双曲对数（今自然对数），\surd 为根号，
+% \mathrm{sin.}、\mathrm{cos.} 照录；p=\partial y/\partial x，
+% q=\partial p/\partial x=V(x,y,p)。
+% 原书疑似误印处照录并加译注，未默改（见 §1092、
+% §1094、§1097）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论二阶微分方程借近似的积分}
+% De aequationum differentio-differentialium integratione
+% per approximationes
+
+\noindent\emph{译者按：本章原书 p.282--296，§1082--§1099，
+共问题 137--139 与例 1--2，本文件逐句全译；其后 p.297
+为第二部分扉页、p.298 为空白叶，下一章始于 p.299。
+下图为译者示意图。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§1082、§1088、§1094）：由初始值逐小区间
+  % 推进；c 消逝或无穷时改设幂式（必要时带对数）；
+  % 再计入 V 的变化作更精细的修正。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.8)
+    {初始值（§1082）：$x=a$，$y=b$，$p=\dfrac{\partial y}{\partial x}=c$\\
+     方程化为 $\partial p=V\partial x$，在初始值处 $V=F$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.0)
+    {小区间 $x=a+\omega$ 内视 $V$ 为常数 $F$：\\
+     $x=a+\omega$，$y=b+c\omega$，$p=c+F\omega$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.3)
+    {以新值作下一区间的初始值，逐区间推进\\
+     （§1082、§1096）；区间越小，误差越小（§1083）};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.4)
+    {更精细的修正（§1094）：计入
+     $\partial V=P\partial x+Q\partial y+R\partial p$};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.1)
+    {奇异情形（§1088、§1093）：$c=0$ 或 $c=\infty$ 时改设\\
+     $y=b+A(x-a)^{\lambda}$，必要时带
+     $[l(x-a)]^{\mu}$，定出 $A$、$\lambda$（及 $\mu$）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.5)
+    {若 $c$、$F$ 过大或无穷，须改取区间或改求倒数（§1084、§1085）；\\
+     极小区间内变化仍无穷的情形，常法失效（§1097）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 137}
+\textbf{1082.} 给定任一二阶微分方程
+（\emph{aequatio differentio-differentialis}），阐明应当
+据以借近似（\emph{approximationes}）求其积分的原理。
+
+\emph{解。} 设所提出的方程在两个变量 $x$ 与 $y$ 之间，
+并置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，
+则将给出一个在四个量 $x$、$y$、$p$ 与 $q$ 之间的方程，
+由它可以把 $q$ 定成三个量 $x$、$y$ 与 $p$ 的某个函数；
+把这个函数记作 $V$，便有 $q=V$，即 $\partial p=V\partial x$。
+这里首先应当注意：积分要成为确定的
+（\emph{determinata}），需要双重的确定
+（\emph{determinatio}），也就是说，可以仿佛任意地预先
+规定两个条件，使积分满足它们。也就是说，不像我们在
+一阶微分方程中看到的那样，只要求当 $x=a$ 时 $y=b$
+还不够，还可以再加上另一个条件，即当 $x=a$ 时，
+$p=\dfrac{\partial y}{\partial x}$ 也等于一个给定的量 $c$。
+因此，一旦定下这些确定条件——当 $x=a$ 时 $y=b$ 且
+$p=c$——整个积分的事情便归结为：给 $x$ 本身赋予任何
+别的值时，弄清与之相应的 $y$ 本身与 $p$ 本身的值；
+因为若我们做到了这一点，就完全确定了所提出方程的
+积分，再没有什么可要求了。但这在一般情形下是做不到
+的，近似的方法便在于：给 $x$ 本身赋予一个与 $a$ 相差
+极小的值，使 $x=a+\omega$，并探求量 $y$ 与 $p$ 的值
+将与初始值（\emph{valores primitivi}）$b$ 与 $c$ 相差
+多少。这里我们取作原理的是：当 $x$ 从 $a$ 增至
+$a+\omega$ 时，量 $y$ 与 $p$ 的值也只会改变得如此之少，
+以致函数 $V$ 由此不遭受任何显著的变化。因此，若我们
+设定当 $x=a$、$y=b$ 且 $p=c$ 时 $V=F$，那么当 $x$ 从
+$a$ 增至 $a+\omega$ 时，量 $V$ 就被认为保持同一个值 $F$。
+于是，既然在这个极小的区间
+（\emph{intervallum}）上我们有 $\partial p=F\partial x$，
+积分便得 $p=Fx+\mathrm{Const.}$。但因为当 $x=a$ 时
+必须有 $p=c$，故 $p=c+Fx-Fa$。现在设 $x=a+\omega$，
+我们便有 $p=c+F\omega$，这就是与值 $x=a+\omega$ 相应的
+$p$ 本身的值。进而，在这个极小区间上将有
+$\partial y=c\partial x$，因此 $y=b+cx-ac$，而对值
+$x=a+\omega$ 有 $y=b+c\omega$，这就是与值 $x=a+\omega$
+相合的 $y$ 本身的值。因此，若初始值是 $x=a$、$y=b$ 且
+$p=\dfrac{\partial y}{\partial x}=c$，并由它们得 $V=F$，
+则与它们相距一个极小区间的后续值将是
+\[
+x=a+\omega,\qquad y=b+c\omega,\qquad p=c+F\omega,
+\]
+若再把这些看作初始值，便可由此以类似的方式越过一个
+极小区间前进，这样最终越过任意大的区间的进程也将
+为人所知。
+
+\section*{推论 1}
+\textbf{1083.} 这些区间取得越小，偏离真值就越少，只要
+量 $c$ 与 $F$ 不是过大；但若它们竟增长到无穷，显然
+在量 $y$ 与 $p$ 中将犯下显著的错误。
+
+\section*{推论 2}
+\textbf{1084.} 若量 $c$ 或 $F$ 变得极大，则 $y$ 或 $p$
+增长所越过的区间可以取作给定的；这样，置
+$c\omega=\psi$，后续值将是
+\[
+x=a+\frac{\psi}{c},\qquad y=b+\psi\qquad\text{且}\qquad
+p=c+\frac{F\psi}{c}.
+\]
+而若 $F$ 是个极大的量，设 $p$ 本身的值在一个极小区间
+内增加 $\Phi$，使 $F\omega=\Phi$，则后续值将是
+$x=a+\dfrac{\Phi}{F}$、$y=b+\dfrac{c\Phi}{F}$ 且
+$p=c+\Phi$。
+
+\section*{推论 3}
+\textbf{1085.} 若 $b$ 是无穷的量，则为了确定 $y$ 本身
+的邻近值，最好定义
+\[
+\frac1y=\frac1{b+c\omega}=\frac1b-\frac{c\omega}{bb}
+=-\frac{c\omega}{bb},
+\]
+这个表达式要成为有限的，量 $c$ 也必须是无穷的；否则
+与 $x=a$ 相应的 $y$ 本身的值固然如此，与 $x=a+\omega$
+相应的值也将保持无穷。
+
+\section*{附注 1}
+\textbf{1086.} 每当某个问题的解依赖于某个二阶微分
+方程的积分时，问题的条件通常都提供双重的确定条件：
+其一是，当给 $x$ 本身赋予某个确定的值 $x=a$ 时，
+要求 $y$ 取得给定的值 $y=b$；其二是，比值
+$\dfrac{\partial y}{\partial x}=p$ 也取得给定的值 $p=c$。
+因此，若我们想在一般情形下积分某个二阶微分方程，
+便可以这样安排积分：当 $x=a$ 时 $y=b$ 且 $p=c$，
+而量 $a$、$b$、$c$ 依从我们的任意。不过，有时也可能
+发生这样的事：当 $x=a$ 时，$y$ 与 $p$ 本身的值并不
+完全依从我们的任意，而是从方程的性质已经取得给定的
+值，在这种情形下，确定条件的缺失由别的条件来补偿。
+例如，若提出这个方程
+\[
+\begin{aligned}
+&xx(a-bx)\partial\partial y-2x(2a-bx)\partial x\partial y\\
+&\qquad+2(3a-bx)y\,\partial x^{2}=6aa\,\partial x^{2},
+\end{aligned}
+\]
+无论它借积分如何确定，当 $x=0$ 时必然有 $y=a$ 且
+$\dfrac{\partial y}{\partial x}=p=b$；这样，对情形 $x=0$
+而言，量 $y$ 与 $p$ 的值绝不留给我们的任意。而完全
+积分（\emph{integrale completum}）求得为
+\[
+y=a+bx+\frac{(A+Bx)xx}{a-bx},
+\]
+其中即使常数 $A$ 与 $B$ 任意取，当 $x=0$ 时也总得出
+$y=a$ 且 $p=b$。因此，在这类情形下，若对 $x$ 本身的
+一个给定值，量 $y$ 与 $p$ 的值不容许我们任意决定，
+这并不奇怪。
+
+\section*{附注 2}
+\textbf{1087.} 上面阐明的借近似积分二阶微分方程的
+方法——当我们越过极小的区间前进时，正如我们在
+一阶微分方程中也做过的那样——在某些情形下会陷入
+困难，以致若不设法补救，便不能投入使用。首先，这
+发生在 $c=\infty$ 时，因为这时无论区间 $\omega$ 取
+得多么小，都无法知道 $y$ 本身或 $p$ 本身的值。类似的
+不便也会造成困扰：若当 $x=a$、$y=b$ 且 $p=c$ 时，
+函数 $V$ 成为无穷的，因而得出 $F=\infty$，在这种情形
+下 $p$ 本身的值便没有确定。其次，$c$ 或 $F$ 消逝
+（\emph{evanescit}，即趋于零）的情形也应当分别处理：
+因为这时 $y$ 与 $p$ 本身的值固然表示得足够准确，但
+既然它们不遭受任何变化，而变化是由 $\omega$ 的更高次
+幂表示的，探求变化本身便是有用的，以便在进程中
+较少偏离真值。而若量 $b$ 成为无穷的，我们已经注意到，
+应当探求 $y$ 本身的倒数 $\dfrac1y$ 来代替 $y$ 本身。
+因此，我们应当更仔细地考察，应当如何应对前面提到的
+那些困难。
+
+\section*{问题 138}
+\textbf{1088.} 若在逐区间进行积分时，对某个区间的
+开端，当 $x=a$、$y=b$ 且 $p=c$ 时，量 $c$ 或是消逝的
+或是无穷的，完成越过这个区间的积分。
+
+\emph{解。} 前面的近似曾给出 $y=b+c(x-a)$，由此若
+$c=0$，$y$ 本身的增量将由 $x-a$ 本身的更高次幂表示，
+即 $y=b+A(x-a)^{\lambda}$，其中 $\lambda>1$，并舍弃
+更高的幂次——由于区间 $x-a$ 极小，它们相对于这一项
+理应被忽略。而若 $c=\infty$，$y$ 本身的值可以用类似
+的方式表示为 $y=b+A(x-a)^{\lambda}$，其中 $\lambda<1$，
+但仍须大于零；因此在这两种情形下，探求都是相同的：
+从所提出的方程 $\partial p=V\partial x$ 定出系数 $A$
+与指数 $\lambda$。现在由那个方程我们导出
+\[
+\frac{\partial y}{\partial x}=p=\lambda A(x-a)^{\lambda-1}
+\qquad\text{且}\qquad
+\partial p=\lambda(\lambda-1)A(x-a)^{\lambda-2}\partial x,
+\]
+而且必须有：若在式子 $V\partial x$ 中置入
+\[
+y=b+A(x-a)^{\lambda}\qquad\text{且}\qquad
+p=\lambda A(x-a)^{\lambda-1},
+\]
+便产生同一个表达式，由此显然将有
+\[
+c=0\ \text{若}\ \lambda>1,\qquad\text{且}\qquad
+c=\infty\ \text{若}\ \lambda<1.
+\]
+既然现在 $V$ 是 $x$、$y$ 与 $p$ 本身的函数，便处处
+置 $x=a$，除非式子 $x-a$ 本身出现在其中——那要保留
+下来；再置 $y=b$，除非由此得出 $V=0$ 或 $V=\infty$：
+因为若发生这种情形，便为 $y$ 写上值 $b+A(x-a)^{\lambda}$，
+并以类似的方式为 $p$ 写上 $\lambda A(x-a)^{\lambda-1}$。
+而式子 $x-a$ 的较高次幂相对于较低次幂应当舍弃，
+这样对 $V$ 将产生这种形式的表达式 $C(x-a)^{\mu}$，
+它必须等于式子 $\lambda(\lambda-1)A(x-a)^{\lambda-2}$，
+由此既定出所取的系数 $A$，也定出指数 $\lambda$，因此
+接近真值的邻近值
+\[
+y=b+A(x-a)^{\lambda}\qquad\text{且}\qquad
+p=\lambda A(x-a)^{\lambda-1}
+\]
+将为人所知，它们偏离真值越少，$a$ 与 $x$ 之间的差
+取得越小。而 $\lambda=1$ 的情形本身是清楚的，已在
+前一个问题中处理过，因为这是量 $c$ 取得有限值的
+唯一情形。
+
+\section*{推论 1}
+\textbf{1089.} 若发生当 $c=\infty$ 时——在这种情形下
+必须有 $\lambda<1$——函数 $V$ 取得有限的值，而式子
+$\lambda(\lambda-1)A(x-a)^{\lambda-2}$ 无法与之相等，
+则这种情形本身并无困难，而且即使 $x$ 本身只超出 $a$
+极小一点，$y$ 本身的值也真的将成为无穷的。
+
+\section*{推论 2}
+\textbf{1090.} 这一点从例子 $\partial p=6x\,\partial x$
+可以更容易地看清，由此得
+\[
+\begin{aligned}
+p&=c+3xx-3aa=\frac{\partial y}{\partial x},\qquad\text{由此}\\
+y&=b+(c-3aa)(x-a)+x^{3}-a^{3},\qquad\text{即}\\
+y&=b-ac+2a^{3}+(c-3aa)x+x^{3}.
+\end{aligned}
+\]
+因此，若常数 $c$ 取作无穷的，则除情形 $x=a$ 外，
+$y$ 本身的值将永远是无穷的。
+
+\section*{推论 3}
+\textbf{1091.} 而若取 $c=0$——在这种情形下必须有
+$\lambda>1$——函数 $V$ 具有有限的值，而且甚至是常数，
+那么当 $x=a$ 且 $y=b$ 时，式子
+$\lambda(\lambda-1)A(x-a)^{\lambda-2}$ 将与它相等，
+只要取 $\lambda=2$，且 $2A$ 等于那个常数值。例如，
+在前面的例子中 $V=6a=2A$，由此 $A=3a$，邻近地将有
+$y=b+3a(x-a)^{2}$，这也与求得的积分相合：当 $c=0$ 时
+\[
+y=b+2a^{3}-3aax+x^{3}=b+(x+2a)(x-a)^{2},
+\]
+这个表达式在取 $x=a$ 时化为那一个。
+
+\section*{附注 1}
+\textbf{1092.} 当 $c=0$ 时，函数 $V$ 若在其中写上
+$x=a$、$y=b$ 且 $p=c=0$，将取得或无穷大的值，或有限
+的值，或甚至消逝的值。在第一种情形下，$V=\infty$，
+要使 $\lambda(\lambda-1)A(x-a)^{\lambda-2}$ 能与之相等，
+当取 $x=a$ 时必须有 $\lambda<2$，而 $\lambda>1$；但要
+由此定出量 $A$ 与 $\lambda$，必须在函数 $V$ 中写上
+\[
+y=b+A(x-a)^{\lambda}\qquad\text{且}\qquad
+p=\lambda A(x-a)^{\lambda-1},
+\]
+并同样写上 $x=a$，除非式子 $x-a$ 出现之处；以这种
+方式，因为按假设在情形 $x=a$ 时 $V=\infty$，那个值
+将得出 $=C(x-a)^{-\alpha}$，把它与
+$\lambda(\lambda-1)A(x-a)^{\lambda-2}$ 比较，便求得
+$A$ 与 $\lambda$，只要不产生 $\lambda<1$——这种情形
+与 $c=0$ 不能并存。在第二种情形下，得出 $V$ 等于一个
+有限的量，应当取 $\lambda=2$；而若在第三种情形下
+$V=0$，则应当取 $\lambda>2$，以便它的值包含在式子
+\[
+\lambda(\lambda-1)A(x-a)^{\lambda-2}
+\]
+之中。而若必须有 $c=\infty$，正如我们所见，函数 $V$
+不可能取得有限的值，更不可能取得消逝的值，除非我们
+愿意容许那些不合宜的情形，在其中 $y$ 始终保持无穷。
+于是这时函数 $V$ 必然取得无穷的值，应当与式子
+\[
+\lambda(\lambda-1)A(x-a)^{\lambda-2}
+\]
+比较，以致 $\lambda<1$。由此可见，量 $c$ 的确定并不
+总是留给我们的任意，有时它由方程本身的性质为我们
+所规定。例如，若提出这个方程
+$\partial\partial y=\dfrac{2\partial x^{2}}{(x-a)^{3}}$，
+则
+\[
+\frac{\partial y}{\partial x}=p=A-\frac1{(x-a)^{2}}
+\qquad\text{且}\qquad
+y=B+Ax+\frac1{x-a},
+\]
+由此置
+\[
+\begin{aligned}
+x&=a\ \text{得}\ c=A-\frac1{0^{2}}
+\qquad\text{且}\qquad
+b=B+Aa+\frac10,\qquad\text{因此}\\
+A&=c+\frac1{0^{2}},\qquad\text{且}\qquad
+B=b-ac-\frac{a}{0^{2}}+\frac10,
+\end{aligned}
+\]
+\emph{译注：原书 $B$ 的表达式末项作 $+\dfrac10$，按上文
+$b=B+Aa+\dfrac10$ 应作 $-\dfrac10$；此处照录。}
+因此，为了使积分方程不完全在无穷量中打转，字母 $b$
+与 $c$ 不能不是无穷的。
+
+\section*{附注 2}
+\textbf{1093.} 但我们已经注意到，无穷量与消逝量的
+一切阶次并不都包含在式子 $(x-a)^{\lambda}$ 之中——
+在情形 $x=a$ 时；例如表达式 $xx\,lx$，在情形 $x=0$
+时，无穷倍地超过二次幂 $x^{2}$，然而同时又无穷倍地
+小于幂 $x^{2-\alpha}$，无论分数 $\alpha$ 取多么小。
+因此，若我们想把前面的解中的式子安排得使它们通向
+无穷量与消逝量的一切阶次，就应当设定
+\[
+y=b+A(x-a)^{\lambda}[l(x-a)]^{\mu},
+\]
+由此得
+\[
+\frac{\partial y}{\partial x}=p
+=\lambda A(x-a)^{\lambda-1}[l(x-a)]^{\mu}
++\mu A(x-a)^{\lambda-1}[l(x-a)]^{\mu-1};
+\]
+而当 $x=a$ 时，前一部分与后一部分之比是 $l(x-a)$ 与
+$1$ 之比，即 $\infty:1$，由此只需取
+\[
+p=\lambda A(x-a)^{\lambda-1}[l(x-a)]^{\mu},
+\]
+由此以类似的方式收集得
+\[
+\frac{\partial p}{\partial x}
+=\lambda(\lambda-1)A(x-a)^{\lambda-2}[l(x-a)]^{\mu},
+\]
+这个表达式应当与函数 $V$ 比较——在其中写上 $x=a$、
+$y=b$ 且 $p=c$，或者毋宁说写上
+$y=b+A(x-a)^{\lambda}[l(x-a)]^{\mu}$ 且
+$p=\lambda A(x-a)^{\lambda-1}[l(x-a)]^{\mu}$——以便
+由此既知道常数 $A$，也知道指数 $\lambda$ 与 $\mu$。
+因此，在这一探求中应当记住这些，以便它扩展到更多
+的情形。
+
+\section*{问题 139}
+\textbf{1094.} 更准确地推进前面阐明的近似，以便即使
+取稍大一些的区间，也较少偏离真值。
+
+\emph{解。} 置 $\partial y=p\partial x$，把二阶微分方程
+表示成这种形式 $\dfrac{\partial p}{\partial x}=V$，由此
+我们先前是这样确定 $p$ 的：仿佛 $V$ 至少在一个极小的
+区间上是常数量，于是我们得到 $p=c+V(x-a)$，当然
+是在 $V$ 中置入了 $x=a$、$y=b$ 且 $p=c$ 之后——这些
+是在区间 $x-a=\omega$ 上要保持的初始值。但因为函数
+$V$ 在此期间并不是常数，因为它包含 $x$、$y$ 与 $p$，
+实际上将有
+\[
+p=c+V(x-a)-\int(x-a)\partial V.
+\]
+因此我们置
+\[
+\partial V=P\partial x+Q\partial y+R\partial p,
+\]
+以便
+\[
+\partial V=(P+Qp+RV)\partial x,
+\]
+现在我们把量 $P+Qp+RV$ 看作常数，它的值由置 $x=a$、
+$y=b$ 且 $p=c$ 得出；这样做之后，我们先前已取 $V$
+变为 $F$，于是将有
+\[
+p=c+F(x-a)-\frac12(P+Qc+RF)(x-a)^{2}.
+\]
+\emph{译注：原书此式及下式修正项前作 $-$ 号，并为下文
+例 1、例 2 所沿用；按 $V$ 在初始值处的展开，
+$p=c+F(x-a)+\frac12(P+Qc+RF)(x-a)^{2}+\cdots$，
+修正项应作 $+$ 号。此处照录原书。}
+由此进而因 $\partial y=p\partial x$，得
+\[
+y=b+c(x-a)+\frac12F(x-a)^{2}
+-\frac16(P+Qc+RF)(x-a)^{3},
+\]
+以类似的方式还可以进一步推进近似。而当量 $P$、$Q$、
+$R$ 与 $V$ 包含式子 $x-a$ 及其幂次、不再容许把它看作
+常数时，在积分中必须顾及这一点，由此在近似级数
+（\emph{series approximantes}）中，式子 $x-a$ 的幂次
+并不按次序上升。于是这时应当为 $p$ 取这种级数的开端
+\[
+p=c+A(x-a)^{\lambda},\qquad\text{由此得}\qquad
+y=b+c(x-a)+\frac{A}{\lambda+1}(x-a)^{\lambda+1},
+\]
+而因为
+\[
+\frac{\partial p}{\partial x}=\lambda A(x-a)^{\lambda-1},
+\]
+函数 $V$ 必须等于这个式子——在其中为 $y$ 与 $p$ 写上
+所取的值，并为 $x$ 写上 $a$，除非式子 $x-a$ 进入其中
+——以这种方式，既定出指数 $\lambda$，也定出系数 $A$。
+若 $c$ 或为 $0$ 或为 $\infty$，可以把它的情形纳入计算，
+置
+\[
+p=f(x-a)^{n}+A(x-a)^{\lambda},
+\]
+由此得
+\[
+y=b+\frac{f}{n+1}(x-a)^{n+1}
++\frac{A}{\lambda+1}(x-a)^{\lambda+1},
+\]
+若把这些值代入函数 $V$ 中 $x$ 与 $p$ 的位置
+\emph{译注：原书作「$x$ 与 $p$ 的位置」，按上下文应作
+「$y$ 与 $p$ 的位置」；此处照录。}，必须得出
+\[
+nf(x-a)^{n-1}+\lambda A(x-a)^{\lambda-1}.
+\]
+
+\section*{推论 1}
+\textbf{1095.} 以这种方式可以不断越过区间进一步
+前进，只要每一个区间不取得比使所犯的错误保持不显著
+更大；而且借这一修正，那些错误确实减小了，以致
+区间甚至可以取得更大一些。
+
+\section*{推论 2}
+\textbf{1096.} 也就是说，对第一个区间，初始值 $x=a$、
+$y=b$ 且 $p=c$ 任意取，而在区间末端求得的值提供
+第二个区间的初始值，由它们可以像第一个区间那样
+完成这个区间的计算；这样就应当不断进一步前进。
+
+\section*{附注}
+\textbf{1097.} 我们给出了这个问题双重的解，其中前一个
+虽然看来适用范围极广，但在某些情形下却不能投入使用；
+因此在那些情形下应当使用后一个解。不过，需要后一种
+方法的这类区间通常只有极少数，其余一切都可以借前一种
+方法完成。这发生在对某个区间量 $V$ 与 $c$ 或消逝或
+增长到无穷时；甚至还可能发生：无论区间取得多么小，
+量 $y$ 与 $p$ 都遭受无穷的变化，它们的表示需要一种
+完全特殊的确定。例如，若提出这个方程
+$\partial\partial y+\dfrac{y\,\partial x^{2}}{xx}=0$，
+从 $x=0$ 到 $x=\omega$ 的区间，即使 $\omega$ 取得极小，
+也显示 $y$ 与 $p$ 的值有无穷的变化；这一点从它的完全
+积分可以看清，因为它既然是
+\[
+y=Ax^{1/2}\,\mathrm{sin.}\,
+\left(\frac{\surd3}{2}lx+\alpha\right),
+\]
+由此
+\[
+p=\frac{A}{2\surd x}\,
+\mathrm{sin.}\,
+\left(\frac{\surd3}{2}lx+\alpha\right)
++\frac{A\surd3}{2\surd x}\,
+\mathrm{cos.}\,
+\left(\frac{\surd3}{2}lx+\alpha\right),
+\]
+即
+\[
+p=\frac{A}{\surd x}\,
+\mathrm{sin.}\,
+\left(\frac{\surd3}{2}lx+\alpha+60^{\circ}\right),
+\]
+显然若 $x=0$，固然将有 $y=0$，但 $p$ 本身的值却是不
+确定的。而给 $x$ 本身赋予极小的值，$y$ 固然将保持
+极小的值，但它在一个极小的区间内时而为正，时而消逝，
+时而为负——由于 $lx$ 所遭受的极大变化；而量 $p$ 在此
+期间则经历一切可能的变化。同一点从这个例子看得更
+清楚
+\[
+\partial\partial y+\frac{2\partial x\partial y}{x}
+-\frac{ffy\,\partial x^{2}}{x^{4}}=0,
+\]
+\emph{译注：原书此式末项前作 $-$ 号；按下文积分
+$y=A\,\mathrm{sin.}\,(\frac{f}{x}+\alpha)$ 应作 $+$ 号。
+此处照录。}
+它的积分是 $y=A\,\mathrm{sin.}\,(\dfrac{f}{x}+\alpha)$；
+因为当 $x$ 从 $0$ 增至 $\omega$ 时，角 $\dfrac{f}{x}+\alpha$
+将从无穷过渡到有限，而它的正弦在此期间将无穷多次
+经历从 $+1$ 到 $-1$ 的一切变化。因此，当这类区间出现
+时，寻常的近似方法失效并不奇怪，因为它们建立在这一
+原理之上：越过极小区间的变化也是极小的；但除去这些
+区间，所规定的解总是可以有效地使用。
+
+\section*{例 1}
+\textbf{1098.} 给定方程
+\[
+\partial\partial y+\frac{y\,\partial x^{2}}{fx}=0,
+\]
+借近似完成它的积分。
+
+既然 $\partial p=-\dfrac{y\,\partial x}{fx}$，便有
+$V=-\dfrac{y}{fx}$；因此，若对区间的开端有 $x=a$、
+$y=b$ 且 $p=c$，由此只前进一点点，按前一个解，由于
+\[
+P=\frac{y}{fxx}=\frac{b}{aaf},\qquad
+Q=\frac{-1}{fx}=\frac{-1}{af},\qquad\text{且}\qquad R=0,
+\]
+我们将有
+\[
+\begin{aligned}
+p&=c-\frac{b}{af}(x-a)
+-\frac12\left(\frac{b}{aaf}-\frac{c}{af}\right)(x-a)^{2}
+\qquad\text{且}\\
+y&=b+c(x-a)-\frac{b}{2af}(x-a)^{2}.
+\end{aligned}
+\]
+因此，取 $x-a=\omega$，对下一个区间，初始值将是
+\[
+\begin{aligned}
+a'&=a+\omega,\\
+b'&=b+c\omega-\frac{b\omega^{2}}{2af},
+\qquad\text{且}\qquad
+c'=c-\frac{b\omega}{af}-\frac{(b-ac)\omega\omega}{2aaf},
+\end{aligned}
+\]
+由此以类似的方式收集下一个区间的初始值。但若对某个
+区间有 $a=0$，运算必须以特殊的方式进行。也就是说，
+设对这个区间的开端 $x=0$、$y=b$ 且 $p=c$，设定
+\[
+p=c+Ax^{\lambda}\qquad\text{且}\qquad
+y=b+cx+\frac{Ax^{\lambda+1}}{\lambda+1},
+\]
+则
+\[
+\frac{\partial p}{\partial x}=\lambda Ax^{\lambda-1}
+=\frac{-y}{fx}=\frac{-b}{fx}-\frac{c}{f}
+-\frac{Ax^{\lambda}}{(\lambda+1)f},
+\]
+除非 $b=0$，这无法满足；因为将得出 $\lambda=0$ 且
+$A=\infty$，由此我们断定必须置 $y=b+Ax\,lx$，以便
+\[
+p=A\,lx+A\qquad\text{且}\qquad
+\frac{\partial p}{\partial x}=\frac{A}{x}
+=\frac{-b-Ax\,lx}{fx},
+\]
+由此 $A=-\dfrac{b}{f}$。但为了由此更准确地知道 $p$，
+我们设定
+\[
+y=b+Ax\,lx+Bx,\qquad\text{则}\qquad
+p=A\,lx+A+B\qquad\text{且}\qquad
+\frac{\partial p}{\partial x}=\frac{A}{x},
+\]
+由此如前断定 $A=-\dfrac{b}{f}$，而 $B$ 保持不确定，
+以致
+\[
+y=b-\frac{bx}{f}lx+Bx\qquad\text{且}\qquad
+p=-\frac{b}{f}lx-\frac{b}{f}+B,
+\]
+因此，除非 $b=0$，在情形 $x=0$ 时，量 $c$ 必然是无穷
+的。因此，若在区间的开端有 $x=0$、$y=b$ 且 $p=\infty$，
+则对它的末端、也就是下一个区间的开端，将有
+\[
+x=\omega,\qquad
+y=b-\frac{b\omega}{f}l\omega\qquad\text{且}\qquad
+p=-\frac{b}{f}l\omega.
+\]
+
+\section*{例 2}
+\textbf{1099.} 设提出这个方程
+\[
+xx\,\partial\partial y-2x\,\partial x\partial y
++2y\,\partial x^{2}=\frac{xxy\,\partial x^{2}}{ff},
+\]
+它应当借近似积分。
+
+既然
+\[
+\frac{\partial p}{\partial x}
+=\frac{2p}{x}-\frac{2y}{xx}+\frac{y}{ff}=V,
+\]
+便有
+\[
+P=\frac{-2p}{xx}+\frac{4y}{x^{3}},\qquad
+Q=\frac{-2}{xx}+\frac1{ff}\qquad\text{且}\qquad
+R=\frac2x.
+\]
+由此，若对任一区间的开端有 $x=a$、$y=b$、$p=c$，
+由于 $F=\dfrac{2c}{a}-\dfrac{2b}{aa}+\dfrac{b}{ff}$，便有
+\[
+\begin{aligned}
+p&=c+\left(\frac{2c}{a}-\frac{2b}{aa}+\frac{b}{ff}\right)(x-a)
+-\frac12\left(\frac{c}{ff}+\frac{2b}{aff}\right)(x-a)^{2},
+\qquad\text{且}\\
+y&=b+c(x-a)
++\frac12\left(\frac{2c}{a}-\frac{2b}{aa}+\frac{b}{ff}\right)(x-a)^{2};
+\end{aligned}
+\]
+由此计算可以容易地逐区间继续下去，只要 $a$ 不为 $0$。
+而在 $a=0$ 的这种情形下，区间很难借计算确定，因为
+这时不可能给量 $b$ 与 $c$ 赋予给定的值；这一点由此
+极容易理解：所提出方程的完全积分是
+\[
+y=Ae^{x/f}x+Be^{-x/f}x,
+\]
+因为置 $x=0$，必然有 $y=0$，除非我们愿意让系数 $A$
+与 $B$ 成为无穷的。而取 $b=0$，近似便在手边了。
+
+% 本文件止于 §1099；全章 §1082--§1099 已全译，
+% 正文原书 p.282--296，其后 p.297 为第二部分扉页、
+% p.298 为空白叶，下一章始于 p.299。

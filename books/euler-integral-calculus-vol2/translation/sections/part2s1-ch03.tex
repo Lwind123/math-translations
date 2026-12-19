@@ -1,0 +1,1247 @@
+% 欧拉《积分学原理》卷二 第一部分（Sectio prima）第三章
+% De aequationibus differentio-differentialibus homogeneis,
+% et quae ad eam formam reduci possunt
+% 《齐次二阶微分方程及可化归者》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书 p.47--72。
+% 本文件为全章：§790--§830（原书 p.47--72），
+% 即问题 97--100 及其推论、附注与例题；
+% 其中后半 §812--§830（原书 p.60--72）为问题 99、100
+% 及其推论、附注与例题，至章末。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx、yy、uu、pp；
+% l 为双曲对数（今自然对数），\surd 为根号，
+% sin.、cos.、tang.、cot. 从原书缩写，
+% Ang.\ tang.、Ang.\ cos. 为反正切、反余弦；
+% C、c、D、f、g、a、\alpha、\beta 为任意常数。
+% 原书疑似漏印处照录并加译注，未默改（见 §808、§819）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{齐次二阶微分方程及可化归者}
+% De aequationibus differentio-differentialibus homogeneis,
+% et quae ad eam formam reduci possunt
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  % 齐次性的几何图景（§790--§795）：置 y=ux、q=v/x 后 x 被消去；
+  % u=y/x 沿过原点的射线为常数，p 为积分曲线在该点的斜率，
+  % 方程化归为一阶方程 v\partial u=p\partial p-u\partial p。
+  \draw[->,gray] (-0.3,0) -- (6.4,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.3) -- (0,4.6) node[above] {$y$};
+  \draw[lightblue,very thick] (0,0) -- (5.8,1.16);
+  \draw[softgreen,thick] (0,0) -- (4.8,2.4);
+  \draw[softpurple,thick] (0,0) -- (3.6,3.6);
+  \draw[softred,thick] (0,0) -- (2.3,4.37);
+  \node[deepblue] at (5.55,0.75) {$u=\frac15$};
+  \node[softgreen] at (5.05,2.15) {$u=\frac12$};
+  \node[softpurple] at (3.15,2.85) {$u=1$};
+  \node[softred] at (2.65,4.1) {$u=\frac{19}{10}$};
+  \draw[softorange,very thick,domain=0.9:3.1,smooth]
+    plot (\x,{0.55*\x*\x-0.25});
+  \fill[deepblue] (2.2,2.41) circle (3pt);
+  \draw[deepblue,thick] (1.45,1.28) -- (2.95,3.55);
+  \node[deepblue,align=center] at (4.35,3.95)
+    {积分曲线，切线斜率 $p=\dfrac{\partial y}{\partial x}$};
+  \node[align=center,font=\small] at (3.05,-1.35)
+    {置 $y=ux$、$q=\dfrac{v}{x}$（§791）：$x$、$y$ 各一维、$p$ 零维、$q$ 负一维，\\
+     齐次方程中 $x$ 被消去，化归为一阶方程
+     $v\,\partial u=p\,\partial p-u\,\partial p$（§795--§796）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 97}
+\textbf{790.} 阐明齐次二阶微分方程（\emph{aequationes
+differentio-differenti\-ales homogeneae}）的性质，并置
+$\partial y=p\,\partial x$ 与 $\partial p=q\,\partial x$，
+使之适合于有限形式。
+
+\emph{解。} 取元素 $\partial x$ 为常量，以通常方式表示的
+二阶微分方程称为齐次的，如果不但对变量 $x$ 与 $y$ 本身，
+而且对它们的微分 $\partial x$ 与 $\partial y$、以及对
+$\partial\partial y$ 本身，各赋予一维（\emph{dimensio}），
+方程的每一项都含有相同数目的维数；例如在方程
+\[
+xx\,\partial\partial y+x\,\partial x^{2}+y\,\partial y^{2}=0
+\]
+中，每一项里都有三维。于是若置
+$\dfrac{\partial y}{\partial x}=p$，而
+$\dfrac{\partial\partial y}{\partial x^{2}}=q$，则字母 $p$
+不含任何维数，字母 $q$ 却含负一维。由此，化归为此处所取
+形式的方程将是齐次的，如果给字母 $x$ 与 $y$ 各赋予一维、
+给字母 $p$ 赋予零维、给字母 $q$ 赋予负一维，方程的每一项
+中都出现相同的维数。反过来，每当在四个量 $x$、$y$、$p$ 与
+$q$ 之间观察到这一性质，该方程便显然既是齐次的，又是以
+通常形式表示的。
+
+\section*{推论 1}
+\textbf{791.} 因此，若在 $x$、$y$、$p$ 与 $q$ 之间的这样一个
+齐次方程中置 $y=ux$ 与 $q=\dfrac{v}{x}$，一切项都将含有
+$x$ 的同一幂；用除法去掉它之后，便得出一个只含三个变量
+$u$、$v$ 与 $p$ 的方程。
+
+\section*{推论 2}
+\textbf{792.} 因此，$x$、$y$、$p$ 与 $q$ 四个量之间方程的
+齐次性判据（\emph{criterium}）就在于：置 $y=ux$ 与
+$q=\dfrac{v}{x}$ 之后，量 $x$ 从计算中完全被排除。
+
+\section*{推论 3}
+\textbf{793.} 于是作了这一代换之后，便得到 $u$、$v$ 与 $p$
+三个量之间的方程，由它可以任意地或用 $u$ 与 $v$ 定义 $p$，
+或用 $u$ 与 $p$ 定义 $v$，或用 $v$ 与 $p$ 定义 $u$。
+
+\section*{附注}
+\textbf{794.} 我们以类似的方式，在二阶微分方程中确立齐次性
+的概念，正如我们在一阶微分方程中所用的那样。在后者中，
+由于微分本身必须构成相同的维数，齐次性只从变量 $x$ 与 $y$
+本身来判定。但在二阶微分方程中，除了变量 $x$ 与 $y$ 本身，
+字母 $q$ 在维数计算中的地位也必须考虑，不过要给它赋予
+负一维；字母 $p$ 则根本不进入这一计算，因此无论它怎样
+牵涉进方程，都不扰乱齐次性。而透彻地认识齐次方程的性质
+是极其重要的，因为它们的求解可以化归为一阶微分方程的
+求解，从而若这一步成功，二阶微分方程本身的积分也就
+得到了，这我们将在下一个问题中更清楚地表明。
+
+\section*{问题 98}
+\textbf{795.} 给定一个齐次二阶微分方程，把它的求解化归为
+一阶微分方程的积分。
+
+\emph{解。} 置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$，把方程化归为四个有限量 $x$、$y$、
+$p$ 与 $q$ 之间的形式之后，再置 $y=ux$ 与 $q=\dfrac{v}{x}$；
+由于方程是齐次的，量 $x$ 将完全从计算中消失，于是得出
+$u$、$v$ 与 $p$ 三个量之间的方程，由它可以用其余两个量
+定义其中一个。于是既然 $\partial y=p\,\partial x$，便有
+$u\,\partial x+x\,\partial u=p\,\partial x$，由此
+$\dfrac{\partial x}{x}=\dfrac{\partial u}{p-u}$。再者，
+$\partial p=q\,\partial x$，故
+$\partial p=\dfrac{v\,\partial x}{x}$，因此
+$\dfrac{\partial x}{x}=\dfrac{\partial p}{v}$；由
+$\dfrac{\partial x}{x}$ 的这两个值，便收集得
+$\dfrac{\partial u}{p-u}=\dfrac{\partial p}{v}$。因此，若由
+那个方程用 $p$ 与 $u$ 定义量 $v$，便将得到 $p$ 与 $u$ 两个
+变量之间的一阶微分方程；若它的积分在我们力所能及之内，
+从而 $p$ 由 $u$ 已知，则方程
+$\dfrac{\partial x}{x}=\dfrac{\partial u}{p-u}$——其中变量
+$x$ 与 $u$ 已经分离——便可积分，从而 $x$ 由 $u$ 定义，
+由此 $y=ux$；或者若在积分中以 $\dfrac{y}{x}$ 代替 $u$，
+便得到所求的 $x$ 与 $y$ 之间的方程。
+
+\section*{推论 1}
+\textbf{796.} 因此，全部事务都化归为这个简单微分方程
+$v\,\partial u=p\,\partial p-u\,\partial p$ 的积分；若它能
+用上面所给的规则办妥，二阶微分方程的积分便同时得到。
+
+\section*{推论 2}
+\textbf{797.} 同时也清楚，这类方程的求解要求两次积分，
+由此将进入两个任意常数（\emph{quantitates arbitrariae
+constantes}），完全积分（\emph{integrale completum}）
+便由它们构成。
+
+\section*{推论 3}
+\textbf{798.} 即使 $v\,\partial u=p\,\partial p-u\,\partial p$
+的积分不能成功，把事情推进到这一步仍是大有收获的，因为
+上面已经给出一般方法，可以近似地指定一切一阶微分方程的
+积分。
+
+\section*{附注}
+\textbf{799.} 因此，值得考察方程
+$v\,\partial u=p\,\partial p-u\,\partial p$ 容许积分的那些
+情形；让我们考察 $v$ 应当是 $p$ 与 $u$ 的怎样的函数。
+第一，若 $v$ 是 $p$ 与 $u$ 的一维齐次函数，这件事便会
+发生，因为这时我们的方程是齐次的，可以按上面所陈述的
+规则化归为积分。再者，若 $v$ 是仅含 $p$ 的任意函数，
+积分也成功，因为这时另一个变量 $u$ 不超过一维，而方程
+$\partial u+\dfrac{u\,\partial p}{v}
+=\dfrac{p\,\partial p}{v}$ 的积分是
+\[
+e^{\int\frac{\partial p}{v}}u
+=\int e^{\int\frac{\partial p}{v}}\frac{p\,\partial p}{v}.
+\]
+第三，若 $v$ 是量 $p-u$ 的任意函数，也将可以完成积分。
+因为置 $p-u=s$，使 $v$ 是 $s$ 的函数，由于 $p=s+u$，
+我们的方程便是 $v\,\partial u=s\,\partial s+s\,\partial u$，
+因此 $\partial u=\dfrac{s\,\partial s}{v-s}$，而
+$u=\int\dfrac{s\,\partial s}{v-s}$，这一积分应归入简单
+微分式。第四，仍令 $s=p-u$，若 $P$、$Q$、$R$ 表示 $s$ 的
+任意函数，我们的方程 $v\,\partial u
+=s\,\partial s+s\,\partial u$ 便可处理，如果
+$v=s+\dfrac{Ps}{Qu+Ru^{n}}$，因为这时便有
+$P\,\partial u=Qu\,\partial s+Ru^{n}\,\partial s$。第五，
+也清楚，若以 $V$ 与 $U$ 表示 $u$ 的任意函数，而
+$v=s+Vss+Us^{n}$，积分也将在我们力所能及之内，因为
+我们的方程成为 $Vs\,\partial u+Us^{\,n-1}\,\partial u
+=\partial s$。而且一般地，若微分方程 $\partial s=Z\,\partial u$
+是可积的，其中 $Z$ 是 $s$ 与 $u$ 两个变量的函数，则由于
+我们的方程是 $\partial s=(v-s)\,\partial u$，我们将有
+$v=s+Z$，这适用于一切容许积分的情形。
+
+\section*{例题 1}
+\textbf{800.} 取元素 $\partial x$ 为常量，若提出这个方程
+$xx\,\partial\partial y=x\,\partial x\,\partial y
++ny\,\partial x^{2}$，求它的积分。
+
+置 $\partial y=p\,\partial x$ 与 $\partial p=q\,\partial x$，
+便有 $qxx=px+ny$，由此作 $y=ux$，得出 $qx=p+nu=v$，
+从而 $v$ 是 $p$ 与 $u$ 的函数，而我们的方程
+$(p+nu)\,\partial u=p\,\partial p-u\,\partial p$ 成为齐次的。
+于是既然 $nu\,\partial u+p\,\partial u+u\,\partial p
+=p\,\partial p$，积分便有
+\[
+C+nuu+2pu=pp,\qquad\text{即}\qquad
+p=u+\surd\,[C+(n+1)uu].
+\]
+于是我们将有
+$\dfrac{\partial x}{x}
+=\dfrac{\partial u}{\surd\,[C+(n+1)uu]}$，它再积分给出
+\[
+lx=\frac{1}{\surd\,(n+1)}\,
+l\,\frac{u\surd\,(n+1)+\surd\,[C+(n+1)uu]}{D},
+\qquad\text{即}\qquad
+Dx^{\surd\,(n+1)}
+=u\surd\,(n+1)+\surd\,[C+(n+1)uu],
+\]
+由此
+\[
+D^{2}x^{2\surd\,(n+1)}
+-2Dx^{\surd\,(n+1)}u\surd\,(n+1)=C.
+\]
+令 $D=f\surd\,(n+1)$ 且 $C=g(n+1)$，便得到
+\[
+ffx^{2\surd\,(n+1)}-2fx^{\surd\,(n+1)}u=g,
+\qquad\text{其中}\quad u=\frac{y}{x}.
+\]
+在 $n=-1$ 的情形，由于 $\dfrac{\partial x}{x}
+=\dfrac{\partial u}{\alpha}$，便有
+$\alpha l\dfrac{x}{\alpha}=u=\dfrac{y}{x}$，因此
+$y=\alpha x\,l\dfrac{x}{\alpha}$。而若 $n+1$ 是负数，
+积分也将涉及角。
+
+\section*{推论 1}
+\textbf{801.} 若 $n=0$，方程
+$xx\,\partial\partial y=x\,\partial x\,\partial y$ 的完全
+积分将是 $ffx^{2}-2fy=g$，这一情形本身是清楚的。因为由
+$\dfrac{\partial\partial y}{\partial y}
+=\dfrac{\partial x}{x}$ 得出
+$\dfrac{\partial y}{\partial x}=fx$ 与
+$2y=fxx-\dfrac{g}{f}$。
+
+\section*{推论 2}
+\textbf{802.} 若 $n=3$，方程
+$xx\,\partial\partial y=x\,\partial x\,\partial y
++3y\,\partial x^{2}$ 的完全积分是 $ffx^{4}-2fxy=g$。
+若以 $-2$ 代替 $\surd\,(n+1)$，也会发生同样的事，因为
+这时有
+\[
+\frac{ff}{x^{4}}-\frac{2fy}{x^{3}}=g
+\qquad\text{与}\qquad ff-2fxy=gx^{4},
+\]
+两者都归结为 $y=\dfrac{\alpha}{x}+\beta x^{3}$。
+
+\section*{例题 2}
+\textbf{803.} 取元素 $\partial x$ 为常量，若提出这个方程
+\[
+\frac{xx\,\partial\partial y}{\partial x}
+=\surd\,(mxx\,\partial y^{2}+nyy\,\partial x^{2}),
+\]
+求它的完全积分。
+
+由于 $\partial y=p\,\partial x$ 与 $\partial p=q\,\partial x$，
+我们将有 $qxx=\surd\,(mppxx+nyy)$，它在置 $y=ux$ 后变为
+$qx=\surd\,(mpp+nuu)=v$，因为 $q=\dfrac{v}{x}$。因此既然
+$\dfrac{\partial x}{x}=\dfrac{\partial u}{p-u}
+=\dfrac{\partial p}{v}$，便有
+\[
+\partial u\,\surd\,(mpp+nuu)=(p-u)\,\partial p,
+\]
+这是一个齐次方程。于是置 $p=su$，便得出
+\[
+\partial u\,\surd\,(mss+n)=(s-1)(s\,\partial u+u\,\partial s);
+\]
+由此
+\[
+\frac{\partial u}{u}
+=\frac{(s-1)\,\partial s}{\surd\,(mss+n)-ss+s},
+\]
+由它得
+\[
+\frac{\partial x}{x}=\frac{\partial u}{(s-1)u}
+=\frac{\partial s}{\surd\,(mss+n)-ss+s},
+\]
+从而 $u=\dfrac{y}{x}$ 与 $x$ 都由同一个变量 $s$ 定义。
+
+\section*{例题 3}
+\textbf{804.} 取元素 $\partial x$ 为常量，若提出这个方程
+$nx^{3}\,\partial\partial y=(y\,\partial x-x\,\partial y)^{2}$，
+求它的积分。
+
+置 $\partial y=p\,\partial x$ 与 $\partial p=q\,\partial x$，
+便有 $nx^{3}q=(y-px)^{2}=nxxv$，因为 $q=\dfrac{v}{x}$。
+若现在置 $y=ux$，便有
+\[
+nv=(u-p)^{2}\qquad\text{与}\qquad
+\frac{\partial x}{x}=\frac{\partial u}{p-u}
+=\frac{\partial p}{v}=\frac{n\,\partial p}{(p-u)^{2}},
+\]
+由此得到 $n\,\partial p=p\,\partial u-u\,\partial u$；它在
+作 $p-u=s$ 后变为 $n\,\partial u+n\,\partial s
+=s\,\partial u$，即 $\partial u=\dfrac{n\,\partial s}{s-n}$，
+由此 $u=n\,l\dfrac{s-n}{\alpha}$。而由于 $p-u=s$，便有
+\[
+\frac{\partial x}{x}=\frac{\partial u}{s}
+=\frac{n\,\partial s}{s(s-n)}
+\qquad\text{与}\qquad
+lx=l\frac{s-n}{\beta s},
+\]
+因此 $x=\dfrac{s-n}{\beta s}$，而
+$y=nx\,l\dfrac{s-n}{\alpha}$。于是既然
+$s=\dfrac{n}{1-\beta x}$，便有
+$y=nx\,l\dfrac{n\beta x}{\alpha(1-\beta x)}$。
+
+\section*{推论}
+\textbf{805.} 方程 $nx^{3}q=(y-px)^{2}$ 更容易求解：置
+$y-px=z$，由此 $-x\,\partial p=\partial z$；于是由于
+$q\,\partial x=\partial p$，便有
+\[
+nx^{3}\,\partial p=zz\,\partial x=-nxx\,\partial z,
+\]
+因此
+\[
+\frac{1}{x}=\frac{1}{\alpha}-\frac{n}{z},
+\qquad\text{即}\qquad
+\frac{x-\alpha}{\alpha x}=\frac{n}{y-px},
+\]
+故
+$y-px=\dfrac{n\alpha x}{x-\alpha}
+=\dfrac{y\,\partial x-x\,\partial y}{\partial x}$。于是
+\[
+\frac{y\,\partial x-x\,\partial y}{xx}
+=\frac{n\alpha\,\partial x}{x(x-\alpha)}
+\qquad\text{与}\qquad
+\frac{y}{x}=n\,l\frac{x}{x-\alpha}+C,
+\]
+如前。
+
+\section*{例题 4}
+\textbf{806.} 取 $\partial x$ 为常量，若提出这个方程
+\[
+(\partial x^{2}+\partial y^{2})
+\surd\,(\partial x^{2}+\partial y^{2})
+=n\,\partial x\,\partial\partial y\,\surd\,(xx+yy),
+\]
+求它的积分。
+
+置 $\partial y=p\,\partial x$ 与 $\partial p=q\,\partial x$，
+所提出的方程便取这一形式
+\[
+(1+pp)\surd\,(1+pp)=nq\surd\,(xx+yy),
+\]
+它在作 $y=ux$ 与 $q=\dfrac{v}{x}$ 后变为
+\[
+(1+pp)\surd\,(1+pp)=nv\surd\,(1+uu).
+\]
+于是既然 $\dfrac{\partial x}{x}=\dfrac{\partial u}{p-u}
+=\dfrac{\partial p}{v}$，由于
+$v=\dfrac{(1+pp)\surd\,(1+pp)}{n\surd\,(1+uu)}$，便有
+\[
+(1+pp)^{\frac32}\,\partial u
+=n(p-u)\,\partial p\,\surd\,(1+uu),
+\]
+它的求解并不自行显明。而把计算归结到角，令
+$p=\text{tang.}\,\Phi$ 与 $u=\text{tang.}\,\omega$，
+便有
+\[
+\partial p=\frac{\partial\Phi}{\text{cos.}\,\Phi^{2}},\qquad
+\partial u=\frac{\partial\omega}{\text{cos.}\,\omega^{2}},\qquad
+\surd\,(1+pp)=\frac{1}{\text{cos.}\,\Phi},\qquad
+\surd\,(1+uu)=\frac{1}{\text{cos.}\,\omega},
+\]
+以及
+$p-u=\dfrac{\text{sin.}\,(\Phi-\omega)}
+{\text{cos.}\,\Phi\,\text{cos.}\,\omega}$，由此
+\[
+\frac{1}{\text{cos.}\,\Phi^{3}}\cdot
+\frac{\partial\omega}{\text{cos.}\,\omega^{2}}
+=\frac{n\,\text{sin.}\,(\Phi-\omega)}
+{\text{cos.}\,\Phi\,\text{cos.}\,\omega}\cdot
+\frac{1}{\text{cos.}\,\omega}\cdot
+\frac{\partial\Phi}{\text{cos.}\,\Phi^{2}},
+\qquad\text{即}\qquad
+\partial\omega=n\,\partial\Phi\,\text{sin.}\,(\Phi-\omega)
+=\partial\Phi-(\partial\Phi-\partial\omega),
+\]
+故
+$\partial\Phi
+=\dfrac{\partial\Phi-\partial\omega}
+{1-n\,\text{sin.}\,(\Phi-\omega)}$。于是置
+$\Phi-\omega=\psi$，便有
+\[
+\Phi=\int\frac{\partial\psi}{1-n\,\text{sin.}\,\psi}
+\qquad\text{与}\qquad
+\omega=\int\frac{\partial\psi}{1-n\,\text{sin.}\,\psi}-\psi;
+\]
+由此，由于 $p=\text{tang.}\,\Phi$ 与
+$u=\text{tang.}\,\omega$，得到
+\[
+\frac{\partial x}{x}
+=\frac{\partial u\,\text{cos.}\,\Phi\,\text{cos.}\,\omega}
+{\text{sin.}\,\psi}
+=\frac{\partial\omega\,\text{cos.}\,\Phi}
+{\text{sin.}\,\psi\,\text{cos.}\,\omega}
+=\frac{n\,\partial\psi\,\text{cos.}\,\Phi}
+{\text{cos.}\,\omega\,(1-n\,\text{sin.}\,\psi)}.
+\]
+在 $n=1$ 的情形，有
+\[
+\partial\Phi=\frac{\partial\psi}{1-\text{sin.}\,\psi}
+=\frac{\partial\psi\,(1+\text{sin.}\,\psi)}
+{\text{cos.}\,\psi^{2}},\qquad
+\Phi=\text{tang.}\,\psi+\frac{1}{\text{cos.}\,\psi}
+=\frac{1+\text{sin.}\,\psi}{\text{cos.}\,\psi}+\alpha,
+\]
+\[
+\omega=\frac{1+\text{sin.}\,\psi}{\text{cos.}\,\psi}
++\alpha-\psi,
+\qquad\text{以及}\qquad
+\frac{\partial x}{x}
+=\frac{\partial\Phi\,\text{cos.}\,\Phi}{\text{cos.}\,\omega}
+=\frac{\partial\Phi\,\text{cos.}\,\Phi}
+{\text{cos.}\,\Phi\,\text{cos.}\,\psi
++\text{sin.}\,\Phi\,\text{sin.}\,\psi}.
+\]
+而由于 $\Phi-\alpha
+=\surd\,\dfrac{1+\text{sin.}\,\psi}{1-\text{sin.}\,\psi}$，
+便有
+\[
+\text{sin.}\,\psi
+=\frac{(\Phi-\alpha)^{2}-1}{(\Phi-\alpha)^{2}+1},\qquad
+\text{cos.}\,\psi
+=\frac{2(\Phi-\alpha)}{(\Phi-\alpha)^{2}+1}.
+\]
+故
+\[
+\frac{\partial x}{x}
+=\frac{\partial\Phi\,\text{cos.}\,\Phi\,
+[(\Phi-\alpha)^{2}+1]}
+{2(\Phi-\alpha)\,\text{cos.}\,\Phi
++(\Phi-\alpha)^{2}\,\text{sin.}\,\Phi-\text{sin.}\,\Phi}.
+\]
+
+\section*{推论 1}
+\textbf{807.} 若在 $n=1$ 的情形取常数 $\alpha$ 为无穷，
+便有 $\text{sin.}\,\psi=1$，由此 $\psi=90^{\circ}$ 而
+$\omega=\Phi-90^{\circ}$，这时
+$\dfrac{\partial x}{x}
+=\dfrac{\partial\Phi\,\text{cos.}\,\Phi}{\text{sin.}\,\Phi}$，
+因此 $x=a\,\text{sin.}\,\Phi$，而
+$u=-\text{cot.}\,\Phi$，故 $y=-a\,\text{cos.}\,\Phi$，
+而 $xx+yy=aa$。
+
+\section*{推论 2}
+\textbf{808.} 而在 $n=1$ 的同一情形，若常数 $\alpha$ 不取
+为无穷，$\dfrac{\partial x}{x}$ 所等于的那个分式的分子
+恰好是分母的微分；由此
+\[
+x=a\bigl[(\Phi-\alpha)^{2}\,\text{sin.}\,\Phi
+-\text{sin.}\,\Phi
++2(\Phi-\alpha)\,\text{cos.}\,\Phi\bigr].
+\]
+而这时
+$\omega=\Phi-\text{Ang.\ tang.}\,
+\dfrac{(\Phi-\alpha)^{2}-1}{2(\Phi-\alpha)}$，因此
+\[
+u=\frac{y}{x}=\text{tang.}\,\omega
+=\frac{\text{tang.}\,\Phi
+-\dfrac{(\Phi-\alpha)^{2}-1}{2(\Phi-\alpha)}}
+{1+\dfrac{(\Phi-\alpha)^{2}-1}{2(\Phi-\alpha)}
+\,\text{tang.}\,\Phi},
+\qquad\text{即}\qquad
+\frac{y}{x}
+=\frac{2(\Phi-\alpha)\,\text{sin.}\,\Phi
+-(\Phi-\alpha)^{2}\,\text{cos.}\,\Phi
++\text{cos.}\,\Phi}
+{(\Phi-\alpha)^{2}\,\text{sin.}\,\Phi
+-\text{sin.}\,\Phi
++2(\Phi-\alpha)\,\text{cos.}\,\Phi};
+\]
+从而
+\[
+y=-a\bigl[(\Phi-\alpha)^{2}\,\text{cos.}\,\Phi
+-\text{cos.}\,\Phi
+-2(\Phi-\alpha)\,\text{sin.}\,\Phi\bigr]
+\qquad\text{以及}\qquad
+\surd\,(xx+yy)=[(\Phi-\alpha)^{2}+1].
+\]
+（译注：末式原书如此，右端疑漏因子 $a$，即应为
+$a[(\Phi-\alpha)^{2}+1]$；照录未改。）
+
+\section*{附注 1}
+\textbf{809.} 一般情形下也可以完成积分。因为既然
+$\partial\Phi=\dfrac{\partial\psi}{1-n\,\text{sin.}\,\psi}$
+与 $\dfrac{\partial x}{x}
+=\dfrac{n\,\partial\Phi\,\text{cos.}\,\Phi}
+{\text{cos.}\,\omega}$，便有
+\[
+\Phi+\alpha=\frac{1}{\surd\,(1-nn)}\,
+\text{Ang.\ cos.}\,
+\frac{n-\text{sin.}\,\psi}{1-n\,\text{sin.}\,\psi};
+\]
+由此，置 $(\Phi+\alpha)\surd\,(1-nn)=\theta$，便有
+$\text{cos.}\,\theta
+=\dfrac{n-\text{sin.}\,\psi}{1-n\,\text{sin.}\,\psi}$；由此
+\[
+\text{sin.}\,\psi=\frac{n-\text{cos.}\,\theta}
+{1-n\,\text{cos.}\,\theta}
+\qquad\text{与}\qquad
+\text{cos.}\,\psi
+=\frac{\text{sin.}\,\theta\,\surd\,(1-nn)}
+{1-n\,\text{cos.}\,\theta}.
+\]
+而由于 $\omega=\Phi-\psi$，将得到
+\[
+\frac{\partial x}{x}
+=\frac{n\,\partial\Phi\,\text{cos.}\,\Phi\,
+(1-n\,\text{cos.}\,\theta)}
+{\text{cos.}\,\Phi\,\text{sin.}\,\theta\,\surd\,(1-nn)
++\text{sin.}\,\Phi\,(n-\text{cos.}\,\theta)}.
+\]
+现在既然 $\partial\theta
+=\partial\Phi\,\surd\,(1-nn)$，这个分母的微分是
+\begin{align*}
+&-\partial\Phi\,\text{sin.}\,\Phi\,\text{sin.}\,\theta\,
+\surd\,(1-nn)
++\partial\Phi\,\text{cos.}\,\Phi\,\text{cos.}\,\theta\,(1-nn)\\
+&\qquad+n\,\partial\Phi\,\text{cos.}\,\Phi
+-\partial\Phi\,\text{cos.}\,\Phi\,\text{cos.}\,\theta
++\partial\Phi\,\text{sin.}\,\Phi\,\text{sin.}\,\theta\,
+\surd\,(1-nn),
+\end{align*}
+它归结为 $n\,\partial\Phi\,\text{cos.}\,\Phi\,
+(1-n\,\text{cos.}\,\theta)$，即分子本身。于是
+\[
+x=a\bigl[\text{cos.}\,\Phi\,\text{sin.}\,\theta\,
+\surd\,(1-nn)
++\text{sin.}\,\Phi\,(n-\text{cos.}\,\theta)\bigr],
+\]
+即 $x=a\,\text{cos.}\,\omega\,(1-n\,\text{cos.}\,\theta)$，
+因此 $y=ux=a\,\text{sin.}\,\omega\,
+(1-n\,\text{cos.}\,\theta)$。于是取定角 $\theta$，求角
+$\psi$，使
+\[
+\text{sin.}\,\psi=\frac{n-\text{cos.}\,\theta}
+{1-n\,\text{cos.}\,\theta}
+\qquad\text{与}\qquad
+\text{cos.}\,\psi
+=\frac{\text{sin.}\,\theta}{1-n\,\text{cos.}\,\theta}
+\surd\,(1-nn),
+\]
+这时再令
+$\omega=\dfrac{\theta}{\surd\,(1-nn)}-\alpha-\psi$，
+完全积分便将是
+\[
+x=a(1-n\,\text{cos.}\,\theta)\,\text{cos.}\,\omega
+\qquad\text{与}\qquad
+y=a(1-n\,\text{cos.}\,\theta)\,\text{sin.}\,\omega.
+\]
+
+\section*{附注 2}
+\textbf{810.} 而若数 $n$ 大于一，这个积分便成为虚的；
+为消除这一不便，应当注意，方程
+$\partial\Phi=\dfrac{\partial\psi}{1-n\,\text{sin.}\,\psi}$
+的积分是
+\[
+\Phi+\alpha=\frac{1}{\surd\,(nn-1)}\,
+l\,\frac{\surd\,(n-1)\,(1+\text{sin.}\,\psi)
++\surd\,(n+1)\,(1-\text{sin.}\,\psi)}
+{\surd\,(n-1)\,(1+\text{sin.}\,\psi)
+-\surd\,(n+1)\,(1-\text{sin.}\,\psi)}.
+\]
+于是若置 $(\Phi+\alpha)\surd\,(nn-1)=\theta$，使
+$\partial\theta=\partial\Phi\,\surd\,(nn-1)$ 而
+$\omega=\Phi-\psi
+=\dfrac{\theta}{\surd\,(nn-1)}-\alpha-\psi$，便有
+\[
+\frac{e^{\theta}+1}{e^{\theta}-1}
+=\frac{\surd\,(n-1)\,(1+\text{sin.}\,\psi)}
+{\surd\,(n+1)\,(1-\text{sin.}\,\psi)}
+=\frac{(n-1)(1+\text{sin.}\,\psi)}
+{\text{cos.}\,\psi\,\surd\,(nn-1)};
+\]
+由此求得
+\[
+\text{sin.}\,\psi
+=\frac{e^{\theta}+2n+e^{-\theta}}
+{ne^{\theta}+2+ne^{-\theta}}
+\qquad\text{与}\qquad
+\text{cos.}\,\psi
+=\frac{(e^{\theta}-e^{-\theta})\surd\,(nn-1)}
+{ne^{\theta}+2+ne^{-\theta}},
+\]
+从而角 $\psi$、$\Phi$ 与 $\omega$ 由角 $\theta$ 定义。
+现在既然
+$\dfrac{\partial x}{x}
+=\dfrac{n\,\partial\Phi\,\text{cos.}\,\Phi}
+{\text{cos.}\,\omega}
+=\dfrac{n\,\partial\Phi\,\text{cos.}\,\Phi}
+{\text{cos.}\,\Phi\,\text{cos.}\,\psi
++\text{sin.}\,\Phi\,\text{sin.}\,\psi}$，便有
+\[
+\frac{\partial x}{x}
+=\frac{n\,\partial\Phi\,\text{cos.}\,\Phi\,
+(ne^{\theta}+2+ne^{-\theta})}
+{\text{cos.}\,\Phi\,(e^{\theta}-e^{-\theta})
+\surd\,(nn-1)
++\text{sin.}\,\Phi\,(e^{\theta}+2n+e^{-\theta})},
+\]
+其中又恰好发生：分子是分母本身的微分，如进行微分者
+很快将看出的那样。由此便有
+\[
+x=a\bigl[\text{cos.}\,\Phi\,(e^{\theta}-e^{-\theta})
+\surd\,(nn-1)
++\text{sin.}\,\Phi\,(e^{\theta}+2n+e^{-\theta})\bigr],
+\]
+即 $x=a\,\text{cos.}\,\omega\,
+(ne^{\theta}+2+ne^{-\theta})$，而由于
+$u=\dfrac{y}{x}=\text{tang.}\,\omega$，有
+$y=a\,\text{sin.}\,\omega\,
+(ne^{\theta}+2+ne^{-\theta})$。于是先由角 $\theta$ 求角
+$\psi$，使
+\[
+\text{sin.}\,\psi
+=\frac{e^{\theta}+2n+e^{-\theta}}
+{ne^{\theta}+2+ne^{-\theta}}
+\qquad\text{与}\qquad
+\text{cos.}\,\psi
+=\frac{(e^{\theta}-e^{-\theta})\surd\,(nn-1)}
+{ne^{\theta}+2+ne^{-\theta}},
+\]
+求得之后取角
+$\omega=\dfrac{\theta}{\surd\,(nn-1)}-\alpha-\psi$，
+则上面为 $x$ 与 $y$ 求得的公式便将给出完全积分，因为
+引入了两个常数 $a$ 与 $\alpha$。
+
+\section*{附注 3}
+\textbf{811.} 既然这里积分的主要部分似乎是偶然成功的，
+值得探究其原因，看积分的方法是否能更清楚地看透。因为
+既然 $\Phi=\psi+\omega$ 与
+$\partial\Phi=\dfrac{\partial\psi}{1-n\,\text{sin.}\,\psi}$，
+由此
+\[
+\partial\omega
+=\frac{n\,\partial\psi\,\text{sin.}\,\psi}
+{1-n\,\text{sin.}\,\psi}
+=n\,\partial\Phi\,\text{sin.}\,\psi,
+\]
+方程 $\dfrac{\partial x}{x}
+=\dfrac{n\,\partial\Phi\,\text{cos.}\,\Phi}
+{\text{cos.}\,\omega}$，由于
+$\text{cos.}\,\Phi=\text{cos.}\,\psi\,\text{cos.}\,\omega
+-\text{sin.}\,\psi\,\text{sin.}\,\omega$，便分解为
+\[
+\frac{\partial x}{x}
+=n\,\partial\Phi\,\text{cos.}\,\psi
+-\frac{n\,\partial\Phi\,\text{sin.}\,\psi\,
+\text{sin.}\,\omega}{\text{cos.}\,\omega},
+\]
+它由于 $\partial\Phi
+=\dfrac{\partial\psi}{1-n\,\text{sin.}\,\psi}$ 与
+$n\,\partial\Phi\,\text{sin.}\,\psi=\partial\omega$，
+取这一可积形式
+\[
+\frac{\partial x}{x}
+=\frac{n\,\partial\psi\,\text{cos.}\,\psi}
+{1-n\,\text{sin.}\,\psi}
+-\frac{\partial\omega\,\text{sin.}\,\omega}
+{\text{cos.}\,\omega},
+\]
+由它得出
+$x=\dfrac{a\,\text{cos.}\,\omega}{1-n\,\text{sin.}\,\psi}$
+与 $y=\dfrac{a\,\text{sin.}\,\omega}{1-n\,\text{sin.}\,\psi}$，
+因为 $y=ux=x\,\text{tang.}\,\omega$。看哪，于是一般地，
+我们方程的积分如下。让角 $\omega$ 与 $\psi$ 彼此保持
+这一关系：
+$\partial\omega
+=\dfrac{n\,\partial\psi\,\text{sin.}\,\psi}
+{1-n\,\text{sin.}\,\psi}$，这时便有
+\[
+x=\frac{a\,\text{cos.}\,\omega}{1-n\,\text{sin.}\,\psi}
+\qquad\text{与}\qquad
+y=\frac{a\,\text{sin.}\,\omega}{1-n\,\text{sin.}\,\psi}.
+\]
+而若置 $\surd\,(xx+yy)=z$，使 $x=z\,\text{cos.}\,\omega$
+与 $y=z\,\text{sin.}\,\omega$，便有
+$z=\dfrac{a}{1-n\,\text{sin.}\,\psi}$ 与
+$\text{sin.}\,\psi=\dfrac{z-a}{nz}$，由此
+$\partial\omega=\dfrac{(z-a)\,\partial\psi}{a}$。而
+$\partial\psi
+=\dfrac{a\,\partial z}{z\surd\,[nnzz-(z-a)^{2}]}$，故
+\[
+\partial\omega
+=\frac{(z-a)\,\partial z}{z\surd\,[nnzz-(z-a)^{2}]},
+\]
+从而角 $\omega$ 由 $z$ 定义。为去掉无理式，若置
+$\surd\,[nnzz-(z-a)^{2}]=s(nz+z-a)$，便有
+$z=\dfrac{a(s+1)}{(n+1)ss-n+1}$ 与
+$\partial\omega
+=\dfrac{sn\,\partial s\,(ss-1)}
+{(ss+1)[(n+1)ss-(n-1)]}$，即
+\[
+\partial\omega=\frac{2\,\partial s}{ss+1}
+-\frac{2\,\partial s}{(n+1)ss-n+1},
+\]
+这一积分是显明的。
+
+\section*{问题 99}
+\textbf{812.} 若一个二阶微分方程唯有给另一个变量 $y$
+赋予 $n$ 维时才成为齐次的，把它的积分化归为一阶
+微分方程。
+
+\emph{解。} 置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$，使之产生四个有限量 $x$、$y$、
+$p$ 与 $q$ 之间的方程；我们来看它在齐次性方面应当
+如何构成。首先，由于给 $x$ 计一维时变量 $y$ 有 $n$ 维，
+量 $p=\dfrac{\partial y}{\partial x}$ 应赋予 $n-1$ 维，
+量 $q=\dfrac{\partial p}{\partial x}$ 则应赋予 $n-2$ 维。
+因此我们置
+\[
+y=x^{n}u,\qquad p=x^{n-1}t,\qquad\text{与}\qquad
+q=x^{n-2}v,
+\]
+而由于 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$，我们将有
+$x\,\partial u+nu\,\partial x=t\,\partial x$ 与
+$x\,\partial t+(n-1)t\,\partial x=v\,\partial x$，由此
+收集得
+\[
+\frac{\partial x}{x}=\frac{\partial u}{t-nu}
+=\frac{\partial t}{v-(n-1)t},
+\]
+因此
+\[
+\partial u\,[v-(n-1)t]=\partial t\,(t-nu).
+\]
+而在 $x$、$y$、$p$ 与 $q$ 之间的方程中作了上述代换
+之后，按假设变量 $x$ 将从计算中被排除，于是得出
+只含三个变量 $u$、$t$ 与 $v$ 的方程，由它可以用
+$t$ 与 $u$ 两个量定义字母 $v$。代入这个值之后，便
+得到两个变量 $u$ 与 $t$ 之间的一阶微分方程，由它
+$t$ 可以用 $u$ 确定；再借助方程
+$\dfrac{\partial x}{x}=\dfrac{\partial u}{t-nu}$，
+$x$ 将用 $u$ 定义，由此由于 $u=\dfrac{y}{x^{n}}$，
+便得到 $x$ 与 $y$ 之间的积分方程，而且由于作了
+两次积分，它是完全的。
+
+\section*{推论 1}
+\textbf{813.} 因此，以这种方式可以处理的 $x$、$y$、
+$p$ 与 $q$ 之间的方程，其判据就在于：置 $y=x^{n}u$、
+$p=x^{n-1}t$ 与 $q=x^{n-2}v$ 之后，指数 $n$ 能作
+这样的确定，使变量 $x$ 完全通过除法从计算中退出。
+
+\section*{推论 2}
+\textbf{814.} 若 $n=0$，方程的构成是这样的：给 $y$
+本身及其微分赋予零维，它便成为齐次的。也就是说，
+在这个情形下，唯有变量 $x$ 与其微分被认为构成
+维数。
+
+\section*{推论 3}
+\textbf{815.} 反过来，若维数唯从变量 $y$ 估量，以致
+它与其微分 $\partial y$ 与 $\partial\partial y$ 处处
+构成相同数目的维数，指数 $n$ 将成为无穷。
+
+\section*{附注}
+\textbf{816.} 若唯有变量 $x$ 与其微分处处完成相同
+数目的维数，由于 $n=0$ 便有 $u=y$，而在 $x$、$y$、
+$p$ 与 $q$ 之间的方程中宜置 $p=\dfrac{t}{x}$ 与
+$q=\dfrac{v}{xx}$；这样作了之后，变量 $x$ 将从计算中
+被逐出，并得出 $y$、$t$ 与 $v$ 之间的方程，借助它，
+微分方程 $\partial y\,(v+t)=t\,\partial t$ 将化归为
+只有两个变量；它解出之后便有
+$\dfrac{\partial x}{x}=\dfrac{\partial y}{t}$，其中
+由于 $t$ 由 $y$ 给出，积分没有任何困难。但在另一个
+情形下，即变量 $y$ 单独与其微分处处有相等的维数，
+因此指数 $n$ 应当取为无穷，求解必须以另一种方式
+安排，我们不久将讲授这种方式，除非愿意通过交换
+变量 $x$ 与 $y$ 把这个情形化归为前一个情形。
+
+\section*{例题 1}
+\textbf{817.} 取元素 $\partial x$ 为常量，若提出这个
+方程 $xx\,\partial\partial y
+=\alpha y\,\partial x^{2}+\beta x\,\partial x\,\partial y$，
+求它的积分。
+
+这里应注意这一条件：唯有变量 $x$ 与其微分
+$\partial x$ 处处构成两维，于是将有 $n=0$。因此，
+由于置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$ 后我们有
+$qxx=\alpha y+\beta px$，我们置 $p=\dfrac{t}{x}$ 与
+$q=\dfrac{v}{xx}$，便有 $v=\alpha y+\beta t$，由此
+我们得到这个微分方程
+\[
+\alpha y\,\partial y+(\beta+1)t\,\partial y=t\,\partial t,
+\]
+由于它的齐次性，我们作 $t=yz$，便有
+\[
+\alpha\,\partial y+(\beta+1)z\,\partial y
+=yz\,\partial z+zz\,\partial y,
+\qquad\text{即}\qquad
+\frac{\partial y}{y}
+=\frac{z\,\partial z}{\alpha+(\beta+1)z-zz}.
+\]
+令 $\alpha+(\beta+1)z-zz=(f+z)(g-z)$，使
+\[
+\alpha=fg\qquad\text{与}\qquad\beta+1=g-f,
+\]
+便将求得
+\[
+\frac{\partial y}{y}
+=\frac{-f}{f+g}\cdot\frac{\partial z}{f+z}
++\frac{g}{f+g}\cdot\frac{\partial z}{g-z};
+\]
+由此积分收集得
+\[
+ly=C-\frac{f}{f+g}\,l(f+z)-\frac{g}{f+g}\,l(g-z),
+\qquad\text{即}\qquad
+y(f+z)^{\frac{f}{f+g}}(g-z)^{\frac{g}{f+g}}=a.
+\]
+再者，
+\[
+\frac{\partial x}{x}=\frac{\partial y}{yz}
+=\frac{\partial z}{(f+z)(g-z)},
+\qquad\text{即}\qquad
+\frac{\partial x}{x}
+=\frac{1}{f+g}\cdot\frac{\partial z}{f+z}
++\frac{1}{f+g}\cdot\frac{\partial z}{g-z},
+\]
+由此
+\[
+x=b\left(\frac{f+z}{g-z}\right)^{\frac{1}{f+g}},
+\qquad\text{即}\qquad
+\frac{f+z}{g-z}=\left(\frac{x}{b}\right)^{f+g}.
+\]
+由此，由于
+$z=\dfrac{gx^{f+g}-fb^{f+g}}{b^{f+g}+x^{f+g}}$，
+把这个值代入那里，便有
+\[
+(f+g)b^{g}x^{f}y=a\bigl(b^{f+g}+x^{f+g}\bigr),
+\qquad\text{即置}\quad\frac{a}{f+g}=c,
+\]
+\[
+y=c\left(\frac{b^{f}}{x^{f}}+\frac{x^{g}}{b^{g}}\right);
+\]
+而 $g-f=\beta+1$ 且
+$g+f=\surd\,[(\beta+1)^{2}+4\alpha]$。
+
+\section*{推论}
+\textbf{818.} 由于在所提出的方程中，两个变量 $x$
+与 $y$ 同时也处处有同样多的维数，也可以按照前一个
+问题的规则来处理它。
+
+\section*{例题 2}
+\textbf{819.} 置 $\partial x$ 为常量，若一个二阶
+微分方程只有两项，如
+\[
+\partial\partial y
+=cx^{\alpha}y^{\beta}\,\partial x^{2-\gamma}\partial y^{\gamma},
+\]
+求它的积分。
+
+置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$，便有这一形式
+$q=cx^{\alpha}y^{\beta}p^{\gamma}$，其中可以这样定义
+指数 $n$，使置 $y=x^{n}u$、$p=x^{n-1}t$ 与
+$q=x^{n-2}v$ 之后，变量 $x$ 能通过除法去掉，因为
+必须取
+\[
+\alpha+\beta+\gamma(n-1)-n+2=0,
+\qquad\text{即}\qquad
+n=\frac{-\alpha+\gamma-2}{\beta+\gamma-1};
+\]
+（译注：前一式原书如此，$\beta$ 后疑漏印 $n$，
+即应为 $\alpha+\beta n+\gamma(n-1)-n+2=0$，后一式
+正由此得出；照录未改。）
+这时便有 $v=cu^{\beta}t^{\gamma}$。因此，待解的一阶
+微分方程将是
+\[
+cu^{\beta}t^{\gamma}\,\partial u-(n-1)t\,\partial u
+=t\,\partial t-nu\,\partial t,
+\]
+由它把变量 $t$ 用 $u$ 确定之后，必须积分这个式子
+$\dfrac{\partial x}{x}=\dfrac{\partial u}{t-nu}$；
+这样作了之后，由于 $u=\dfrac{y}{x^{n}}$，便得到
+所求的 $x$ 与 $y$ 之间的积分方程。
+
+唯有 $\beta+\gamma=1$ 的情形，其中 $n$ 成为无穷，
+要求下面将要阐述的特殊处理，除非同时有
+$\gamma=\alpha+2$，因为这时指数 $n$ 完全留给我们
+任意决定，而方程将是齐次的。
+
+\section*{例题 3}
+\textbf{820.} 取元素 $\partial x$ 为常量，若提出这个
+方程
+\[
+x^{4}\partial\partial y
+=x^{3}\partial x\,\partial y+2xy\,\partial x\,\partial y
+-4yy\,\partial x^{2},
+\]
+求它的积分。
+
+这里显然，若给 $y$ 本身及其微分 $\partial y$ 与
+$\partial\partial y$ 赋予两维，而给 $x$ 本身与
+$\partial x$ 各赋予一维，在一切项中便得到六维。
+因此，由于置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$ 后我们有这个方程
+\[
+x^{4}q=x^{3}p+2xyp-4yy,
+\]
+我们作 $y=x^{2}u$、$p=xt$ 与 $q=v$，便得出
+\[
+v=t+2ut-4uu.
+\]
+而由于 $n=2$，我们的微分方程将是
+$\partial u\,(v-t)=\partial t\,(t-2u)$，它变为
+\[
+2u\,\partial u\,(t-2u)=\partial t\,(t-2u),
+\]
+由此我们推出或 $t=2u$，或 $t=uu+c$；我们把这两个
+情形分别展开。
+
+1) 若 $t=2u$，由于
+$\dfrac{\partial x}{x}=\dfrac{\partial u}{t-2u}$，
+便有 $\partial u=0$，因此 $u=C$，从而 $y=Cxx$，
+这是一个特积分，无疑满足所提出的方程。
+
+2) 令 $t=uu+c$，便有
+$\dfrac{\partial x}{x}
+=\dfrac{\partial u}{uu-2u+c}$，其中有三个情形
+要考虑：
+
+第一，若常数 $c=1$，便有
+\[
+l\frac{x}{a}=\frac{1}{1-u}=\frac{xx}{xx-y},
+\qquad\text{即}\qquad
+xx=(xx-y)\,l\frac{x}{a}.
+\]
+
+第二，若常数 $c=1-ff$，便有
+$\dfrac{\partial x}{x}
+=\dfrac{\partial u}{(u-1)^{2}-ff}$，由此
+\[
+lx=\frac{-1}{2f}\,
+l\frac{f+u-1}{f-u+1}+C,
+\]
+因此由于 $u=\dfrac{y}{xx}$，便有
+\[
+x=a\left(\frac{(f+1)xx-y}{(f-1)xx+y}\right)^{\frac{1}{2f}}.
+\]
+
+第三，若常数 $c=1+ff$，因此
+$\dfrac{\partial x}{x}
+=\dfrac{\partial u}{(u-1)^{2}+ff}$，它积分给出
+\[
+l\frac{x}{a}=\frac{1}{f}\,
+\text{Ang.\ tang.}\,\frac{u-1}{f},
+\qquad\text{即}\qquad
+\frac{u-1}{f}=\frac{y-xx}{fxx}
+=\text{tang.}\,f\,l\frac{x}{a}.
+\]
+
+因此，依照任意常数 $c$ 的情形，积分或以代数方式
+成功，或依赖于对数，或依赖于角，由此它不能用
+一般形式表示。
+
+\section*{附注}
+\textbf{821.} 然而，起初求得的特积分 $y=Cxx$，
+被发现并不包含在构成完全积分的这些形式中的任何
+一个里面；但它仍然满足所提出的二阶微分方程。
+因此，这个例子更清楚地阐明了我们上面就这一悖论
+所议论的：有时一个有限方程满足微分方程，却根本
+不包含在完全积分中。于是我们看到，同一悖论在
+二阶微分方程中也有其位置。而那个方程 $y=Cxx$
+是否应当接纳为积分之列，是另一个问题，它似乎
+尚未完全解决；在这里，所提出的方程本身固然应当
+看作好像有因子一样，方程 $y=Cxx$ 从其中一个因子
+产生，但我们远不能满足于这一解释。毋宁说，问题
+本身——无论它是几何问题还是其他学科的问题，
+其求解引出了这样一个方程——似乎应当仔细斟酌；
+在那里通常不难判断：凡满足微分方程的，是否也
+适合问题本身，还是不适合？例如，若要确定一个
+重物从高度 $=a$ 处落下的下降，而它现在距地面的
+高度是 $x$，那里的速度将如 $\surd\,(a-x)$，而
+时间元素 $\partial t=\dfrac{-\partial x}{\surd\,(a-x)}$。
+这里显然，置 $x=a$ 便满足那个微分方程，以致时间
+$t$ 保持不确定，但这却全然不适合问题，问题只能
+由真正的积分 $t=2\surd\,(a-x)$ 解决。
+
+\section*{问题 100}
+\textbf{822.} 若在一个二阶微分方程中，变量 $y$
+与其微分 $\partial y$ 与 $\partial\partial y$ 处处
+完成相同数目的维数，把它的积分化归为一阶微分
+方程。
+
+\emph{解。} 置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$，方程的构成将是这样的：
+在其中，三个变量 $y$、$p$、$q$ 处处获得相同数目
+的维数，另一个变量 $x$ 则完全不进入维数的计算。
+因此，若置 $p=uy$ 与 $q=vy$，一切项中都将有 $y$
+的同一幂；通过除法去掉它之后，便得到只含三个
+变量 $x$、$u$ 与 $v$ 的方程，由它可以用其余两个
+量定义其中一个，以致 $v$ 等于 $x$ 与 $u$ 的某个
+函数。现在由于 $p=uy$，便有 $\partial y=uy\,\partial x$，
+而由于 $\partial p=q\,\partial x$，便有
+$u\,\partial y+y\,\partial u=vy\,\partial x$，由此
+得出
+\[
+\frac{\partial y}{y}=u\,\partial x
+\qquad\text{与}\qquad
+\frac{\partial y}{y}=\frac{v\,\partial x-\partial u}{u},
+\]
+因此 $\partial u+uu\,\partial x=v\,\partial x$，这个
+微分方程只包含两个变量 $x$ 与 $u$。因此，若能积分
+它，从而由此得知 $x$ 与 $u$ 之间的关系，剩下的是
+求式子 $u\,\partial x$ 的积分；求得之后便有
+$ly=\int u\,\partial x$，于是产生 $x$ 与 $y$ 之间的
+积分方程，它由于作了两次积分，将包含两个任意
+常数，因此将展示完全积分。
+
+\section*{推论 1}
+\textbf{823.} 因此，这类方程的积分化归为这样一个
+微分方程 $\partial u+uu\,\partial x=v\,\partial x$；
+若它的求解成功，同时便得到它们的积分，因为式子
+$u\,\partial x$ 的积分没有困难。
+
+\section*{推论 2}
+\textbf{824.} 由于 $\dfrac{\partial y}{y}=u\,\partial x$，
+便有 $y=e^{\int u\,\partial x}$；通过这一代换，
+所提出的二阶微分方程立刻化归为一阶微分方程，
+因为将有
+\[
+\frac{\partial y}{\partial x}=p=e^{\int u\,\partial x}u,
+\qquad\text{与}\qquad
+\frac{\partial p}{\partial x}=q
+=\frac{e^{\int u\,\partial x}
+(\partial u+uu\,\partial x)}{\partial x},
+\]
+而这时指数式子自发地从方程中退出。
+
+\section*{推论 3}
+\textbf{825.} 反过来，给定一阶微分方程
+$\partial u+uu\,\partial x=v\,\partial x$，其中 $v$
+是 $x$ 与 $u$ 的任意函数，它置
+$u=\dfrac{\partial y}{y\,\partial x}$ 后，便变换为
+这样一个二阶微分方程：在其中，变量 $y$ 与其微分
+$\partial y$ 与 $\partial\partial y$ 处处构成相同
+数目的维数。
+
+\section*{附注 1}
+\textbf{826.} 把一阶微分方程化归为二阶，似乎违背
+分析的法则，然而它有时并非无用；因为若能以另一种
+方法处理这类二阶微分方程，当它们的积分或用级数
+或以有限形式展示时，一阶微分方程的积分同时也就
+得知，而其道理通常很难从别处看清。而在下文中我们
+将看到，这类二阶微分方程——在其中另一个变量 $y$
+不超过一维——可以用级数方便地积分，而且这些
+级数有时甚至会中断，以致积分以有限表达式展示。
+再者，给定这样一个一阶微分方程
+$\partial u+uu\,\partial x=v\,\partial x$，代换
+$u=\dfrac{\partial y}{y\,\partial x}$ 之所以更值得
+注意，是因为取元素 $\partial x$ 为常量时有
+\[
+\partial u=\frac{\partial\partial y}{y\,\partial x}
+-\frac{\partial y^{2}}{yy\,\partial x},
+\qquad\text{因此}\qquad
+\partial u+uu\,\partial x
+=\frac{\partial\partial y}{y\,\partial x},
+\]
+以致两项以这种方式合并为一项。
+
+\section*{附注 2}
+\textbf{827.} 这里尤其有益于注意方程
+$\partial u+uu\,\partial x=v\,\partial x$ 容许积分的
+那些情形。为此，令 $\partial u=V\,\partial x$ 为
+可解方程的一般形式，而 $V$ 是 $x$ 与 $u$ 的某个
+函数；显然，若 $v=uu+V$，积分便成功。因此，
+第一，这将发生在 $V=\dfrac{X}{U}$ 时，其中 $X$
+表示 $x$ 的函数，$U$ 表示 $u$ 的函数。第二，若
+$V$ 是 $x$ 与 $u$ 的零维齐次函数。第三，若 $X$ 与
+$\Xi$ 表示 $x$ 的任意函数，而 $V=Xu+\Xi u^{n}$。
+第四，若 $P$ 与 $Q$ 表示 $u$ 的任意函数，而
+$V=\dfrac{1}{Px+Qx^{n}}$。以类似的方式，从其他
+可积形式将推出其他情形。
+
+\section*{例题 1}
+\textbf{828.} 取元素 $\partial x$ 为常量，若提出这个
+方程
+\[
+\alpha y\,\partial\partial y+\beta\,\partial y^{2}
+=\frac{y\,\partial x\,\partial y}{\surd\,(aa+xx)},
+\]
+求它的积分。
+
+置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$，得出
+\[
+\alpha yq+\beta pp=\frac{yp}{\surd\,(aa+xx)},
+\]
+它作 $p=uy$ 与 $q=vy$ 后，变为
+\[
+\alpha v+\beta uu=\frac{u}{\surd\,(aa+xx)},
+\qquad\text{即}\qquad
+v=\frac{u}{\alpha\surd\,(aa+xx)}-\frac{\beta uu}{\alpha},
+\]
+由此必须解这个方程
+\[
+\partial u+uu\,\partial x
+=\frac{u\,\partial x}{\alpha\surd\,(aa+xx)}
+-\frac{\beta uu\,\partial x}{\alpha}.
+\]
+置 $u=\dfrac{1}{s}$，便有
+\[
+\partial s+\frac{s\,\partial x}{\alpha\surd\,(aa+xx)}
+=\left(1+\frac{\beta}{\alpha}\right)\partial x,
+\]
+它乘以 $[x+\surd\,(aa+xx)]^{\frac{1}{\alpha}}$ 并
+积分，给出
+\[
+s[x+\surd\,(aa+xx)]^{\frac{1}{\alpha}}
+=\left(1+\frac{\beta}{\alpha}\right)
+\int\partial x\,[x+\surd\,(aa+xx)]^{\frac{1}{\alpha}}.
+\]
+令 $x+\surd\,(aa+xx)=t^{\alpha}$，便有
+$aa=t^{2\alpha}-2t^{\alpha}x$，由此
+\[
+x=\frac{t^{2\alpha}-aa}{2t^{\alpha}}
+=\tfrac12t^{\alpha}-\tfrac12aa\,t^{-\alpha}
+\qquad\text{与}\qquad
+\partial x=\frac{\alpha}{2}\,\partial t\,
+\bigl(t^{\alpha-1}+aa\,t^{-\alpha-1}\bigr);
+\]
+以致
+\[
+st=\left(1+\frac{\beta}{\alpha}\right)
+\int\frac{\alpha}{2}\,\partial t\,
+\bigl(t^{\alpha}+aa\,t^{-\alpha}\bigr),
+\qquad\text{即}\qquad
+st=C+\frac{\alpha+\beta}{2}
+\left(\frac{t^{\alpha+1}}{\alpha+1}
++\frac{aa\,t^{1-\alpha}}{1-\alpha}\right).
+\]
+再者，$\dfrac{\partial y}{y}=u\,\partial x
+=\dfrac{\partial x}{s}$；而由微分方程有
+\[
+\left(1+\frac{\beta}{\alpha}\right)\frac{\partial x}{s}
+=\frac{\partial s}{s}
++\frac{\partial x}{\alpha\surd\,(aa+xx)},
+\]
+由此
+\[
+\left(1+\frac{\beta}{\alpha}\right)ly
+=ls+\frac{1}{\alpha}\,l[x+\surd\,(aa+xx)]=lst+D,
+\]
+因此 $y=B(st)^{\frac{\alpha}{\alpha+\beta}}$。于是取
+$C=\dfrac{\alpha+\beta}{2}A$，便有
+\[
+y=B\left(A+\frac{t^{\alpha+1}}{\alpha+1}
++\frac{aa\,t^{1-\alpha}}{1-\alpha}\right)
+^{\frac{\alpha}{\alpha+\beta}},
+\]
+其中
+$x=\tfrac12\bigl(t^{\alpha}-aa\,t^{-\alpha}\bigr)$，
+或 $t=[x+\surd\,(aa+xx)]^{\frac{1}{\alpha}}$，以致
+$x$ 与 $y$ 之间的方程是
+\[
+Cy^{\frac{\alpha+\beta}{\alpha}}
+=A+\frac{1}{\alpha+1}
+[x+\surd\,(aa+xx)]^{\frac{\alpha+1}{\alpha}}
++\frac{aa}{1-\alpha}
+[x+\surd\,(aa+xx)]^{\frac{1-\alpha}{\alpha}}.
+\]
+
+\section*{附注}
+\textbf{829.} 同一个例题的构成是这样的：它能以
+另一种方式极容易地解出；因为方程
+\[
+\alpha yq+\beta pp=\frac{yp}{\surd\,(aa+xx)},
+\]
+若乘以 $\dfrac{\partial x}{yp}$，由于
+$q\,\partial x=\partial p$ 与 $p\,\partial x=\partial y$，
+便变为
+\[
+\frac{\alpha\,\partial p}{p}+\frac{\beta\,\partial y}{y}
+=\frac{\partial x}{\surd\,(aa+xx)},
+\]
+它的每一项都是可积的。因此得出
+\[
+p^{\alpha}y^{\beta}=C[x+\surd\,(aa+xx)],
+\qquad\text{由此}\qquad
+y^{\frac{\beta}{\alpha}}\partial y
+=C\,\partial x\,[x+\surd\,(aa+xx)]^{\frac{1}{\alpha}},
+\]
+这个方程再积分，便给出先前求得的积分。因此，
+以这种方式可解的方程的一般形式是
+$P\,\partial p+Y\,\partial y+X\,\partial x=0$，其中
+$P$ 是 $p$ 的函数，$Y$ 是 $y$ 的函数，$X$ 是 $x$
+的函数；它按我们的习惯表示为 $Pq+Yp+X=0$。
+由此便看清，二阶微分方程如何也能借助合适的乘子
+引向积分；这一方法，由于它在一阶微分方程中已经
+显示出显著的用途，似乎更应当加以培养，因为它
+也适用于更高阶的微分方程，我们将在下文中试图
+更充分地论述这一论题。
+
+\section*{例题 2}
+\textbf{830.} 取元素 $\partial x$ 为常量，若提出这个
+方程
+\[
+xy\,\partial\partial y
+=y\,\partial x\,\partial y+x\,\partial y^{2}
++\frac{bx\,\partial y^{2}}{\surd\,(aa-xx)},
+\]
+求它的积分。
+
+置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$，便有
+\[
+xyq=yp+xpp+\frac{bxpp}{\surd\,(aa-xx)},
+\]
+它作 $p=uy$ 与 $q=vy$ 后，变为
+\[
+xv=u+uux+\frac{buux}{\surd\,(aa-xx)};
+\]
+由此产生这个微分方程
+\[
+\partial u+uu\,\partial x
+=\frac{u\,\partial x}{x}+uu\,\partial x
++\frac{buu\,\partial x}{\surd\,(aa-xx)},
+\qquad\text{即}\qquad
+\frac{x\,\partial u-u\,\partial x}{uu}
+=\frac{bx\,\partial x}{\surd\,(aa-xx)},
+\]
+它的积分是
+\[
+C-\frac{x}{u}=-b\surd\,(aa-xx),
+\qquad\text{即}\qquad
+u=\frac{x}{C+b\surd\,(aa-xx)},
+\qquad\text{因此}\qquad
+\frac{\partial y}{y}
+=\frac{x\,\partial x}{C+b\surd\,(aa-xx)}.
+\]
+置 $\surd\,(aa-xx)=t$，使 $x\,\partial x=-t\,\partial t$，
+便有
+\[
+\frac{\partial y}{y}=\frac{-t\,\partial t}{C+bt}
+=-\frac{\partial t}{b}+\frac{C\,\partial t}{b(C+bt)},
+\qquad\text{与}\qquad
+ly=-\frac{t}{b}+\frac{C}{bb}\,l(C+bt)+lc.
+\]
+令 $C=nbb$，便有
+\[
+l\frac{y}{c}=-\frac{\surd\,(aa-xx)}{b}
++nl\frac{nb+\surd\,(aa-xx)}{b},
+\]
+其中 $c$ 与 $n$ 是任意常数。

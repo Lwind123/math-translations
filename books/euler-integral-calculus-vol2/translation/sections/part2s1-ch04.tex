@@ -1,0 +1,1120 @@
+% 欧拉《积分学原理》卷二 第一部分（Pars secunda）第一节（Sectio prior）
+% 第四章《另一变量只有一个维数的二阶微分方程》
+% De aequationibus differentio-differentialibus in quibus altera
+% variabilis unicam habet dimensionem
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书 p.73--96。
+% 本文件为全章：§831--§864（原书 p.73--96），
+% 即问题 101--106、定理（§837）及其推论、附注与例全部；
+% 其中 §831--§850 为前半（p.73--84 上半），
+% §851--§864 为后半（p.84 下半--96），自问题 104 接续。
+% 扫描本中原书 p.76--77 重复出现一次
+% （PDF 第 84--85 页），译文只收一次。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，二阶微分记作 \partial\partial y，
+% 平方写作 xx、uu、zz、tt；l 为双曲对数（今自然对数），
+% \surd 为根号，sin.、cos.、tang. 从原书缩写；
+% P、Q、R、S、X、M、N、T、V、\Theta 等为 x（或 t）的函数，
+% u、v、s、t 为新引入的未知量，\Phi=fx\sin\zeta（§857）或
+% \Phi=ft\sin\zeta（§861）；
+% \alpha、\beta、C、c、f、g、a、b、n、\gamma、\delta、\zeta、
+% \lambda、\omega 为常数（§855 中 \alpha、\beta 亦为常数）。
+% 原书疑似漏印、误印处照录并加译注，未默改
+% （见 §836、§854、§861）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{另一变量只有一个维数的二阶微分方程}
+% De aequationibus differentio-differentialibus in quibus altera
+% variabilis unicam habet dimensionem
+
+\noindent\textbf{译者注。}本章原书共 p.73--96，本文件译全章
+§831--§864：先把
+$\partial\partial y+P\,\partial x\,\partial y+Qy\,\partial x^{2}=0$
+化归为黎卡提（Riccati）型一阶方程
+$\partial u+uu\,\partial x+Pu\,\partial x+Q\,\partial x=0$
+（问题 101），再证两个特积分叠加得完全积分（§837），
+解常系数（问题 102）与欧拉型（问题 103）两类方程；
+后半（§851--§864）处理非齐次方程
+$\partial\partial y+P\,\partial y\,\partial x+Qy\,\partial x^{2}
+=X\,\partial x^{2}$（问题 104），
+给出常系数情形按特征方程 $tt+At+B=0$ 三种情形的
+完全积分（问题 105，§856--§860），
+最后以代换 $x^{n}\,\partial x=\partial t$ 化归
+$\partial\partial y-\dfrac{n\,\partial y\,\partial x}{x}
++Ax^{n}\,\partial y\,\partial x+Bx^{2n}y\,\partial x^{2}
+=X\,\partial x^{2}$（问题 106）。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  % §837 与 §842：两个特积分 M、N 叠加得完全积分 y=\alpha M+\beta N；
+  % 图示虚根情形的两个特积分 e^{-Ax/2}\cos mx、e^{-Ax/2}\sin mx
+  % 及其叠加（取 A=4/5、m=2、\alpha=1、\beta=1/2）。
+  \draw[->,gray] (-0.3,0) -- (6.6,0) node[right] {$x$};
+  \draw[->,gray] (0,-1.7) -- (0,1.9) node[above] {$y$};
+  \draw[deepblue,thick,domain=0:6.2,samples=200,smooth]
+    plot (\x,{exp(-0.4*\x)*cos(2*\x r)});
+  \draw[softgreen,thick,domain=0:6.2,samples=200,smooth]
+    plot (\x,{exp(-0.4*\x)*sin(2*\x r)});
+  \draw[softorange,very thick,domain=0:6.2,samples=200,smooth]
+    plot (\x,{exp(-0.4*\x)*(cos(2*\x r)+0.5*sin(2*\x r))});
+  \node[deepblue] at (1.15,1.45) {$M=e^{-\frac12Ax}\text{cos.}\,mx$};
+  \node[softgreen] at (3.3,1.15) {$N=e^{-\frac12Ax}\text{sin.}\,mx$};
+  \node[softorange] at (4.6,-1.25) {$y=\alpha M+\beta N$};
+  \node[align=center,font=\small] at (3.1,-2.45)
+    {两个特积分 $y=M$、$y=N$ 叠加得完全积分
+     $y=\alpha M+\beta N$（§837）；\\
+     虚根时即衰减振荡（§842，图中 $A=\frac45$、$m=2$）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 101}
+\textbf{831.} 取元素 $\partial x$ 为常量，若提出这一形式的
+方程 $\partial\partial y+P\,\partial x\,\partial y
++Qy\,\partial x^{2}=0$，其中 $P$ 与 $Q$ 是 $x$ 的任意函数，
+把它化归为一阶微分方程。
+
+\emph{解。} 置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$，所提出的方程取这一形式
+$q+Pp+Qy=0$，其中若按前面所陈述的方法置 $p=uy$ 与
+$q=vy$，我们便在 $x$、$u$ 与 $v$ 之间得到这一方程
+$v+Pu+Q=0$，由此 $v=-Pu-Q$。而这时便有
+$\partial y=uy\,\partial x$ 与
+$u\,\partial y+y\,\partial u=vy\,\partial x$，以致
+\[
+\frac{\partial y}{y}=u\,\partial x
+=\frac{v\,\partial x-\partial u}{u},
+\]
+因此，以 $v$ 的值代入，便有
+$\partial u+uu\,\partial x+P u\,\partial x+Q\,\partial x=0$。
+这个方程解出之后，便有 $ly=\int u\,\partial x$。或者，不用
+这些代换，直接在所提出的方程本身中置
+$y=e^{\int u\,\partial x}$，由此便有
+$\partial y=e^{\int u\,\partial x}u\,\partial x$ 与
+$\partial\partial y
+=e^{\int u\,\partial x}(\partial u\,\partial x+uu\,\partial x^{2})$；
+而由于作了代换之后，指数式子 $e^{\int u\,\partial x}$ 从
+计算中被去掉，便得到前面那个一阶微分方程
+$\partial u+uu\,\partial x+P u\,\partial x+Q\,\partial x=0$，
+所提出的二阶微分方程的积分便取决于它的求解。
+
+\section*{推论 1}
+\textbf{832.} 这个一阶微分方程可以用许多方式变换成与它
+自身几乎相似的其他形式。例如，若置 $u=Mz$，便得出
+\[
+M\,\partial z+z(\partial M+PM\,\partial x)
++MMzz\,\partial x+Q\,\partial x=0;
+\]
+其中可以为 $M$ 取 $x$ 的这样一个函数，使被字母 $z$ 本身
+所乘的那一项消失，这在
+$\partial M+MP\,\partial x=0$、即 $M=Ce^{-\int P\,\partial x}$
+时发生。
+
+\section*{推论 2}
+\textbf{833.} 置 $u=\dfrac{K}{z}$，也得出类似的形式；因为
+这时便有
+\begin{align*}
+&-\frac{K\,\partial z}{zz}+\frac{\partial K}{z}
++\frac{KK\,\partial x}{zz}+\frac{KP\,\partial x}{z}
++Q\,\partial x=0,\\
+\text{即}\qquad
+&K\,\partial z-z(\partial K+KP\,\partial x)
+-Qzz\,\partial x-KK\,\partial x=0,
+\end{align*}
+其中第二项，取 $K=Ce^{-\int P\,\partial x}$ 时，同样消失。
+
+\section*{推论 3}
+\textbf{834.} 类似的变换可以更一般地进行：置
+$u=K+Mz$，因为这时便得出
+\begin{align*}
+&\partial K+M\,\partial z+z\,\partial M+KK\,\partial x
++2KMz\,\partial x+MMzz\,\partial x\\
+&\qquad+KP\,\partial x+MPz\,\partial x+Q\,\partial x=0,
+\end{align*}
+它整理后给出
+\begin{align*}
+&M\,\partial z+z(\partial M+2KM\,\partial x+MP\,\partial x)
++MMzz\,\partial x\\
+&\qquad+\partial K+KK\,\partial x+KP\,\partial x
++Q\,\partial x=0;
+\end{align*}
+由此，取
+$M=Ce^{-\int\partial x\,(2K+P)}$、即
+$K=\dfrac{-\partial M-MP\,\partial x}{2M\,\partial x}$，
+第二项便被去掉。
+
+\section*{推论 4}
+\textbf{835.} 若置 $u=\dfrac{K+Mz}{L+Nz}$，还得出更一般的
+类似形式，由此便有
+\begin{align*}
+&\partial z(LM-KN)+L\,\partial K-K\,\partial L
++z(L\,\partial M-M\,\partial L+N\,\partial K-K\,\partial N)\\
+&\qquad+zz(N\,\partial M-M\,\partial N)
++(K+Mz)^{2}\,\partial x
++P(K+Mz)(L+Nz)\,\partial x\\
+&\qquad+Q(L+Nz)^{2}\,\partial x=0,
+\end{align*}
+它化归为这一形式
+\begin{align*}
+0={}&\partial z(LM-KN)\\
+&+z\bigl\{L\,\partial M-M\,\partial L+N\,\partial K-K\,\partial N\\
+&\qquad\qquad+2KM\,\partial x+P(KN+LM)\,\partial x
++2LNQ\,\partial x\bigr\}\\
+&+zz(N\,\partial M-M\,\partial N+MM\,\partial x
++MNP\,\partial x+NNQ\,\partial x)\\
+&+L\,\partial K-K\,\partial L+KK\,\partial x
++KLP\,\partial x+LLQ\,\partial x;
+\end{align*}
+其中可以为 $K$、$L$、$M$ 与 $N$ 取 $x$ 的这样一些函数，
+使所得到的形式最便于处理。
+
+\section*{附注}
+\textbf{836.} 既然这类二阶微分方程——在其中变量 $y$ 只有
+一个维数——极其频繁地出现，几何学家们理应如此致力于
+求解方程
+$\partial u+uu\,\partial x+P u\,\partial x+Q\,\partial x=0$，
+投入了这么多研究与功夫；它也可以用更一般的形式这样
+表示：
+$\partial z+Pz\,\partial x+Rzz\,\partial x+Q\,\partial x=0$，
+它的一个出色情形 $\partial z+zz\,\partial x=ax^{n}\,\partial x$，
+从前黎卡提伯爵（Comes Riccati）曾提出来，作为分析学
+不可轻视的一项增进。而在这个情形的种种变换之中，
+代换 $x=t^{\frac{2}{n+2}}$ 尤其值得注意，它给出
+\[
+\partial z+\frac{2}{n+2}\,zz\,t^{\frac{-n}{n+2}}\,\partial t
+=\frac{2a}{n+2}\,t^{\frac{n}{n+2}}\,\partial t;
+\]
+由此，置 $z=Ct^{\frac{n}{n+2}}v$，便得出
+（译注：原书此处 $v$ 疑漏印；下式中 $\partial v$ 一项表明
+应有此因子，照补并注明。）
+\begin{align*}
+&(n+2)Ct^{\frac{n}{n+2}}\,\partial v
++Cn\,t^{\frac{-2}{n+2}}v\,\partial t
++2CCt^{\frac{n}{n+2}}vv\,\partial t
+=2a\,t^{\frac{n}{n+2}}\,\partial t,\\
+&\text{即}\qquad
+(n+2)C\,\partial v+\frac{nCv\,\partial t}{t}
++2CCvv\,\partial t=2a\,\partial t,
+\end{align*}
+以致这里不再出现 $t$ 的不确定幂。若在这里再置
+$v=\dfrac{\alpha}{t}+s$，便有
+\begin{align*}
+&-\frac{(n+2)C\alpha\,\partial t}{tt}
++(n+2)C\,\partial s+\frac{nCs\,\partial t}{t}
++2CCss\,\partial t=2a\,\partial t,\\
+&\qquad+\frac{nC\alpha\,\partial t}{tt}
+\qquad\qquad\qquad+\frac{4CC\alpha s\,\partial t}{t}\\
+&\qquad+\frac{2CC\alpha\alpha\,\partial t}{tt},
+\end{align*}
+其中若取 $\alpha=\dfrac{-n}{4C}$，便产生
+\[
+(n+2)C\,\partial s+2CCss\,\partial t
+=2a\,\partial t-\frac{n(n+4)\,\partial t}{8tt},
+\]
+这一形式似乎是最简单的。
+
+\section*{定理}
+\textbf{837.} 取元素 $\partial x$ 为常量，若特积分
+$y=M$ 与 $y=N$ 满足二阶微分方程
+$\partial\partial y+P\,\partial x\,\partial y
++Qy\,\partial x^{2}=0$，
+以致比 $M:N$ 不是常量，则它的完全积分将是
+$y=\alpha M+\beta N$。
+
+\emph{证明。} 既然值 $y=M$ 与 $y=N$ 满足所提出的方程，
+便有
+\[
+\partial\partial M+P\,\partial x\,\partial M
++QM\,\partial x^{2}=0
+\qquad\text{与}\qquad
+\partial\partial N+P\,\partial x\,\partial N
++QN\,\partial x^{2}=0,
+\]
+由此显然，置 $y=\alpha M+\beta N$，方程也得到满足，
+因为这时便有
+\[
+\left.
+\begin{aligned}
+&+\alpha(\partial\partial M+P\,\partial x\,\partial M
++QM\,\partial x^{2})\\
+&+\beta(\partial\partial N+P\,\partial x\,\partial N
++QN\,\partial x^{2})
+\end{aligned}
+\right\}=0.
+\]
+而既然这个积分 $y=\alpha M+\beta N$ 包含两个常数
+$\alpha$ 与 $\beta$，它们可以任意确定，它就必然是完全的，
+除非 $N$ 是 $M$ 的倍数。
+
+\section*{推论 1}
+\textbf{838.} 因此，由这类方程的两个已知的特积分，
+可以构成它的完全积分，只要那两个特积分彼此不同。
+
+\section*{推论 2}
+\textbf{839.} 既然置 $y=e^{\int u\,\partial x}$、即
+$u=\dfrac{\partial y}{y\,\partial x}$，便得出
+$\partial u+uu\,\partial x+P u\,\partial x+Q\,\partial x=0$。
+若值 $u=\dfrac{\partial M}{M\,\partial x}$ 与
+$u=\dfrac{\partial N}{N\,\partial x}$ 满足这个方程，
+值 $u=\dfrac{\alpha\,\partial M+\beta\,\partial N}
+{(\alpha M+\beta N)\,\partial x}$ 也将满足它。
+
+\section*{推论 3}
+\textbf{840.} 因此，若方程
+$\partial u+uu\,\partial x+P u\,\partial x+Q\,\partial x=0$
+有两个特积分 $u=R$ 与 $u=S$，由于
+$M=e^{\int R\,\partial x}$ 与 $N=e^{\int S\,\partial x}$，
+完全积分将是
+\[
+u=\frac{\alpha e^{\int R\,\partial x}R
++\beta e^{\int S\,\partial x}S}
+{\alpha e^{\int R\,\partial x}
++\beta e^{\int S\,\partial x}},
+\qquad\text{或}\qquad
+u=R+\frac{\beta e^{\int S\,\partial x}(S-R)}
+{\alpha e^{\int R\,\partial x}
++\beta e^{\int S\,\partial x}}.
+\]
+
+\section*{附注}
+\textbf{841.} 这一观察极其重要：在这类方程中，由两个
+已知的特积分可以给出完全积分。而通常，在一个已知的
+特积分中往往含有根号，由于它的二义性，两个特积分
+同时就为人所知。于是，若值 $u=T+\surd\,V$ 满足方程
+$\partial u+uu\,\partial x+P u\,\partial x+Q\,\partial x=0$，
+$u=T-\surd\,V$ 也将满足它，由此完全积分将是
+\[
+u=T+\surd\,V
+-\frac{2\beta\surd\,V}{\alpha e^{2\int\partial x\surd\,V}+\beta},
+\qquad\text{或}\qquad
+u=T+\frac{\alpha e^{2\int\partial x\surd\,V}\surd\,V
+-\beta\surd\,V}
+{\alpha e^{2\int\partial x\surd\,V}+\beta}.
+\]
+而若 $\surd\,V$ 恰好是虚的，例如
+$\surd\,V=X\surd\,-1$，由于
+$e^{\pm\int\partial x\surd\,V}
+=\text{cos.}\int X\,\partial x
+\pm\surd\,-1\cdot\text{sin.}\int X\,\partial x$，便有
+\[
+u=T+\frac{(\alpha-\beta)\,\text{cos.}\int X\,\partial x
++(\alpha+\beta)\,\text{sin.}\int X\,\partial x\cdot\surd\,-1}
+{(\alpha+\beta)\,\text{cos.}\int X\,\partial x
++(\alpha-\beta)\,\text{sin.}\int X\,\partial x\cdot\surd\,-1}
+\,X\surd\,-1,
+\]
+或者，置 $(\alpha-\beta)\surd\,-1=\gamma$ 与
+$\alpha+\beta=\delta$，
+\begin{align*}
+u&=T+\frac{\gamma\,\text{cos.}\int X\,\partial x
+-\delta\,\text{sin.}\int X\,\partial x}
+{\delta\,\text{cos.}\int X\,\partial x
++\gamma\,\text{sin.}\int X\,\partial x}\cdot X,\\
+\text{或甚至}\qquad
+u&=T+X\,\text{tang.}\left(\int X\,\partial x+\zeta\right).
+\end{align*}
+
+\section*{问题 102}
+\textbf{842.} 取元素 $\partial x$ 为常量，求这个二阶微分
+方程的完全积分：
+$\partial\partial y+A\,\partial y\,\partial x
++By\,\partial x^{2}=0$。
+
+\emph{解。} 置 $y=e^{\int u\,\partial x}$，便得出这个方程
+$\partial u+uu\,\partial x+Au\,\partial x+B\,\partial x=0$，
+或者 $\partial x=\dfrac{-\partial u}{uu+Au+B}$，
+给 $u$ 本身赋予这样一个常数值、使
+$uu+Au+B=0$ 时，它便得到满足；这样的值是
+$u=-\tfrac12A\pm\surd\,(\tfrac14AA-B)$。
+因此，既然有两个特积分 $y=e^{\int u\,\partial x}$，
+置 $\surd\,(\tfrac14AA-B)=n$，完全积分便将是
+\[
+y=e^{-\frac12Ax}\bigl(\alpha e^{nx}+\beta e^{-nx}\bigr),
+\]
+而若 $n$ 是虚数，例如 $n=m\surd\,-1$，便有
+$y=e^{-\frac12Ax}
+(\alpha\,\text{cos.}\,mx+\beta\,\text{sin.}\,mx)
+=Ce^{-\frac12Ax}\,\text{sin.}\,(mx+\gamma)$。
+而若 $n=0$，便得出 $y=e^{-\frac12Ax}(\alpha+\beta x)$。
+
+\section*{推论 1}
+\textbf{843.} 因此，为求所提出的方程的积分，必须解
+代数方程 $uu+Au+B=0$；它由所提出的
+$\partial\partial y+A\,\partial y\,\partial x
++By\,\partial x^{2}=0$ 产生，如果以 $u^{0}$、$u^{1}$、
+$u^{2}$ 代替 $y$、$\partial y$、$\partial\partial y$ 写入，
+并抛开元素 $\partial x$；这时那个方程的两个根便给出
+完全积分。
+
+\section*{推论 2}
+\textbf{844.} 也就是说，若方程 $uu+Au+B=0$ 的因子是
+$(u+f)(u+g)$，由于值 $u=-f$ 与 $u=-g$，完全积分将是
+$y=\alpha e^{-fx}+\beta e^{-gx}$。而若 $g=f$，便有
+$y=e^{-fx}(\alpha+\beta x)$。
+
+\section*{推论 3}
+\textbf{845.} 若方程 $uu+Au+B=0$ 有虚因子，在这种情形下
+它将有这一形式 $uu+2fu\,\text{cos.}\,\zeta+ff=0$，
+便有 $u=-f\,\text{cos.}\,\zeta
+\pm f\surd\,-1\cdot\text{sin.}\,\zeta$，
+由此完全积分将是
+\begin{align*}
+y&=e^{-fx\,\text{cos.}\,\zeta}
+\bigl(\alpha\,\text{cos.}\,fx\,\text{sin.}\,\zeta
++\beta\,\text{sin.}\,fx\,\text{sin.}\,\zeta\bigr),\\
+\text{或者}\qquad
+y&=Ce^{-fx\,\text{cos.}\,\zeta}\,
+\text{sin.}\,(fx\,\text{sin.}\,\zeta+\gamma).
+\end{align*}
+
+\section*{附注}
+\textbf{846.} 同一个完全积分也可以用通常的方法由方程
+$\partial x=\dfrac{-\partial u}{uu+Au+B}$ 求得：因为置
+$uu+Au+B=(u+f)(u+g)$，便有
+$(g-f)\,\partial x
+=\dfrac{\partial u}{u+g}-\dfrac{\partial u}{u+f}$ 与
+$Ce^{(g-f)x}=\dfrac{u+g}{u+f}$，由此便有
+\[
+u=\frac{g-Cfe^{(g-f)x}}{Ce^{(g-f)x}-1},
+\qquad\text{或者}\qquad
+u=\frac{-\alpha fe^{gx}+\beta ge^{fx}}
+{\alpha e^{gx}-\beta e^{fx}}.
+\]
+而这时便有
+\[
+\int u\,\partial x
+=-\int\frac{\alpha fe^{(g-f)x}-\beta g}
+{\alpha e^{(g-f)x}-\beta}\,\partial x
+=-\int\frac{u\,\partial u}{(u+f)(u+g)},
+\]
+因此
+$\int u\,\partial x
+=\dfrac{f}{g-f}\,l(u+f)-\dfrac{g}{g-f}\,l(u+g)$。
+由此
+$y=e^{\int u\,\partial x}
+=C(u+f)^{\frac{f}{g-f}}(u+g)^{\frac{-g}{g-f}}$。
+而有
+$u+f=\dfrac{\beta(g-f)e^{fx}}{\alpha e^{gx}-\beta e^{fx}}$
+与
+$u+g=\dfrac{\alpha(g-f)e^{gx}}{\alpha e^{gx}-\beta e^{fx}}$，
+由此，改变常数 $C$，收集得
+\[
+y=\frac{Ce^{\frac{ffx}{g-f}}e^{\frac{-ggx}{g-f}}}
+{(\alpha e^{gx}-\beta e^{fx})^{\frac{f-g}{g-f}}}
+=Ce^{-(f+g)x}\bigl(\alpha e^{gx}-\beta e^{fx}\bigr),
+\]
+或者 $y=\alpha e^{-fx}+\beta e^{-gx}$，如前。由此便清楚，
+由两个特积分构成完全积分，带来了多大的帮助。
+
+\section*{问题 103}
+\textbf{847.} 取元素 $\partial x$ 为常量，若提出这个二阶
+微分方程
+$\partial\partial y+\dfrac{A\,\partial y\,\partial x}{x}
++\dfrac{By\,\partial x^{2}}{xx}=0$，
+求它的完全积分。
+
+\emph{解。} 置 $\partial y=p\,\partial x$ 与
+$\partial p=q\,\partial x$，使我们有
+$q+\dfrac{Ap}{x}+\dfrac{By}{xx}=0$，或者
+$q=\dfrac{-Ap}{x}-\dfrac{By}{xx}$。
+现在令 $p=\dfrac{uy}{x}$，便有
+$\partial y=\dfrac{uy\,\partial x}{x}$，以及
+$\partial p=\dfrac{u\,\partial y+y\,\partial u}{x}
+-\dfrac{uy\,\partial x}{xx}
+=\dfrac{-Auy\,\partial x}{xx}
+-\dfrac{By\,\partial x}{xx}$，
+由此我们收集得
+\begin{align*}
+\frac{\partial y}{y}&=\frac{u\,\partial x}{x}
+=\frac{u\,\partial x-B\,\partial x-x\,\partial u}{xu+Ax},\\
+\text{或者}\qquad
+&x\,\partial u+B\,\partial x+uu\,\partial x
++(A-1)u\,\partial x=0,
+\end{align*}
+由此 $\dfrac{\partial x}{x}
+=\dfrac{-\partial u}{uu+(A-1)u+B}$；
+置 $uu+(A-1)u+B=0$，它便得到特满足。
+
+先令 $uu+(A-1)u+B=(u+f)(u+g)$，便特有
+$ly=-flx$ 与 $y=x^{-f}$，同样 $y=x^{-g}$，由此完全积分
+将是 $y=\alpha x^{-f}+\beta x^{-g}$。
+若 $g=f$，令 $g=f-\omega$，$\omega$ 趋于消失，便有
+$x^{-g}=x^{-f}\cdot x^{\omega}=x^{-f}(1+\omega lx)$，
+因此在这种情形下便有 $y=x^{-f}(\alpha+\beta lx)$。
+最后令 $uu+(A-1)u+B=uu+2fu\,\text{cos.}\,\zeta+ff$，
+便有 $u=-f(\text{cos.}\,\zeta
+\pm\surd\,-1\cdot\text{sin.}\,\zeta)$，
+因此特有
+$y=x^{-f\,\text{cos.}\,\zeta
+\pm f\surd\,-1\cdot\text{sin.}\,\zeta}
+=x^{-f\,\text{cos.}\,\zeta}
+\bigl[\text{cos.}\,(f\,\text{sin.}\,\zeta\cdot lx)
+\pm\surd\,-1\cdot
+\text{sin.}\,(f\,\text{sin.}\,\zeta\cdot lx)\bigr]$，
+所以完全积分是
+$y=Cx^{-f\,\text{cos.}\,\zeta}\,
+\text{sin.}\,(f\,\text{sin.}\,\zeta\cdot lx+\gamma)$。
+
+\section*{推论 1}
+\textbf{848.} 因此，这个方程
+$\partial\partial y
++\dfrac{(f+g+1)\,\partial y\,\partial x}{x}
++\dfrac{fgy\,\partial x^{2}}{xx}=0$
+的完全积分是 $y=\alpha x^{-f}+\beta x^{-g}$。
+而这个方程
+$\partial\partial y
++\dfrac{(2f+1)\,\partial y\,\partial x}{x}
++\dfrac{ffy\,\partial x^{2}}{xx}=0$
+的完全积分是 $y=x^{-f}(\alpha+\beta lx)$。
+
+\section*{推论 2}
+\textbf{849.} 而若所提出的方程有这样的形式
+$\partial\partial y
++\dfrac{(1+2f\,\text{cos.}\,\zeta)\,\partial y\,\partial x}{x}
++\dfrac{ffy\,\partial x^{2}}{xx}=0$，
+则它的完全积分将是
+$y=Cx^{-f\,\text{cos.}\,\zeta}\,
+\text{sin.}\,(f\,\text{sin.}\,\zeta\cdot lx+\gamma)$。
+
+\section*{附注}
+\textbf{850.} 这个二阶微分方程也容许类似的求解：
+$\partial\partial y-\dfrac{n\,\partial y\,\partial x}{x}
++Ax^{n}\,\partial y\,\partial x
++Bx^{2n}y\,\partial x^{2}=0$。
+因为置 $\partial y=x^{n}yu\,\partial x$，而由于
+$\partial\partial y=x^{n}y\,\partial x\,\partial u
++nx^{n-1}yu\,\partial x^{2}
++x^{2n}yuu\,\partial x^{2}$，
+用 $y$ 除，便有
+\begin{align*}
+&x^{n}\,\partial x\,\partial u
++nx^{n-1}u\,\partial x^{2}
++x^{2n}uu\,\partial x^{2}
+-nx^{n-1}u\,\partial x^{2}\\
+&\qquad+Ax^{2n}u\,\partial x^{2}
++Bx^{2n}\,\partial x^{2}=0,
+\end{align*}
+由此
+$\partial u+x^{n}uu\,\partial x
++Ax^{n}u\,\partial x+Bx^{n}\,\partial x=0$，
+因此 $x^{n}\,\partial x
+=\dfrac{-\partial u}{uu+Au+B}$，
+置 $uu+Au+B=0$，它便得到特满足，由此 $u$ 取得两个
+常数值，其一为 $u=-f$，另一为 $u=-g$。因此特积分
+将是
+\[
+y=e^{\frac{-fx^{n+1}}{n+1}}
+\qquad\text{与}\qquad
+y=e^{\frac{-gx^{n+1}}{n+1}}.
+\]
+为简短起见，令 $\dfrac{x^{n+1}}{n+1}=t$，完全积分便
+将是 $y=\alpha e^{-ft}+\beta e^{-gt}$，即在
+$uu+Au+B=(u+f)(u+g)$ 的情形下。而在
+$uu+Au+B=(u+f)^{2}$ 的情形下，便有
+$y=e^{-ft}(\alpha+\beta t)$。而在
+$uu+Au+B=uu+2fu\,\text{cos.}\,\zeta+ff$ 的情形下，
+$y=Ce^{-ft\,\text{cos.}\,\zeta}\,
+\text{sin.}\,(ft\,\text{sin.}\,\zeta+\gamma)$。
+这一积分甚至可以推广到这一形式：为 $X$ 取 $x$ 的
+任意函数，
+$\partial\partial y-\dfrac{\partial X\,\partial y}{X}
++AX\,\partial y\,\partial x
++BXXy\,\partial x^{2}=0$。
+因为置 $\partial y=Xuy\,\partial x$、即
+$\dfrac{\partial y}{y}=Xu\,\partial x$，便有
+$X\,\partial x=\dfrac{-\partial u}{uu+Au+B}$，
+由此，置 $\int X\,\partial x=t$，完全积分便将如前。
+也就是说：
+
+1) 若 $A=f+g$ 且 $B=fg$，积分将是
+$y=\alpha e^{-ft}+\beta e^{-gt}$；
+
+2) 若 $A=2f$ 且 $B=ff$，积分将是
+$y=e^{-ft}(\alpha+\beta t)$；
+
+3) 若 $A=2f\,\text{cos.}\,\zeta$ 且 $B=ff$，积分将是
+$y=Ce^{-ft\,\text{cos.}\,\zeta}\,
+\text{sin.}\,(ft\,\text{sin.}\,\zeta+\gamma)$。
+
+\section*{问题 104}
+\textbf{851.} 取元素 $\partial x$ 为常量，若 $P$、$Q$ 与 $X$
+表示 $x$ 的任意函数，把这一二阶微分方程
+$\partial\partial y+P\,\partial y\,\partial x
++Qy\,\partial x^{2}=X\,\partial x^{2}$
+的积分化归为一阶微分方程。
+
+\emph{解。} 这里我们用一种特殊的方式进行，引入两个新的
+未知量代替 $y$。也就是说，置 $y=uv$，而由于
+$\partial y=u\,\partial v+v\,\partial u$ 与
+$\partial\partial y=u\,\partial\partial v
++2\,\partial u\,\partial v+v\,\partial\partial u$，
+我们的方程取这一形式
+\begin{align*}
+&u\,\partial\partial v+2\,\partial u\,\partial v
++v\,\partial\partial u+P u\,\partial x\,\partial v
++P v\,\partial x\,\partial u\\
+&\qquad+Q u v\,\partial x^{2}=X\,\partial x^{2}.
+\end{align*}
+现在，另一个量 $v$ 这样确定，使被字母 $u$ 本身所乘的
+那些项消失，这在
+$\partial\partial v+P\,\partial x\,\partial v
++Qv\,\partial x^{2}=0$ 时发生，
+由此按前面所述，$v$ 由 $x$ 确定；这样做之后，剩下这一
+方程
+$2\,\partial u\,\partial v+v\,\partial\partial u
++P v\,\partial x\,\partial u=X\,\partial x^{2}$，
+由此，既然 $v$ 已经由 $x$ 给出，量 $u$ 必须确定。
+置 $\partial u=s\,\partial x$，便有
+$v\,\partial s+2s\,\partial v+P s v\,\partial x
+=X\,\partial x$，
+它乘以 $v e^{\int P\,\partial x}$ 后变得可积；因为由此产生
+$v v s e^{\int P\,\partial x}
+=\int e^{\int P\,\partial x}X v\,\partial x$，
+因此
+\[
+s=\frac{e^{-\int P\,\partial x}}{v v}
+\int e^{\int P\,\partial x}X v\,\partial x
+\qquad\text{与}\qquad
+u=\int\frac{e^{-\int P\,\partial x}\,\partial x}{v v}
+\int e^{\int P\,\partial x}X v\,\partial x.
+\]
+因此，当未知量 $v$ 已由方程
+$\partial\partial v+P\,\partial x\,\partial v
++Qv\,\partial x^{2}=0$ 确定之后，
+所提出的方程的积分将是
+\[
+y=v\int\frac{e^{-\int P\,\partial x}\,\partial x}{v v}
+\int e^{\int P\,\partial x}X v\,\partial x.
+\]
+
+\section*{推论 1}
+\textbf{852.} 为了把积分化归为一阶微分方程，置
+$v=e^{\int t\,\partial x}$，量 $t$ 将由这一方程确定：
+$\partial t+tt\,\partial x+P t\,\partial x+Q\,\partial x=0$，
+这样做之后，所求的积分便将是
+\[
+y=e^{\int t\,\partial x}
+\int e^{-\int(P+2t)\,\partial x}\,\partial x
+\int e^{\int(P+t)\,\partial x}X\,\partial x.
+\]
+
+\section*{推论 2}
+\textbf{853.} 既然
+$(P+t)\,\partial x=-\dfrac{\partial t}{t}
+-\dfrac{Q\,\partial x}{t}$，
+便有
+$e^{\int(P+t)\,\partial x}
+=\dfrac{1}{t}e^{-\int\frac{Q\,\partial x}{t}}$，
+由此
+\[
+y=e^{\int t\,\partial x}
+\int e^{\int\frac{Q\,\partial x}{t}-\int t\,\partial x}
+t\,\partial x
+\int e^{-\int\frac{Q\,\partial x}{t}}X\,\frac{\partial x}{t},
+\]
+其中双重积分导致完全积分。
+
+\section*{附注 1}
+\textbf{854.} 同一个积分也可以用另一种更接近前面所用
+方法的方式进行。也就是说，为所提出的方程置
+$\partial y=t y\,\partial x+v\,\partial x$，
+其中 $v$ 表示 $x$ 的某个函数，要由函数 $X$ 确定。
+既然这时
+$\partial\partial y=y\,\partial t\,\partial x
++t\,\partial x\,(t y\,\partial x+v\,\partial x)
++\partial v\,\partial x$，
+作了代换之后便有
+\begin{align*}
+\bigl\{&y\,\partial t\,\partial x+tt y\,\partial x^{2}
++P t y\,\partial x^{2}+Qy\,\partial x^{2}\\
+&+t v\,\partial x^{2}+\partial v\,\partial x
++P v\,\partial x^{2}+X\,\partial x^{2}\bigr\}=0,
+\end{align*}
+（译注：原书末项印作 $+X\,\partial x^{2}$；由所提出的
+方程移项，并与下文第二式对照，应为 $-X\,\partial x^{2}$。
+照录并注明。）
+这个方程的两个部分——既被 $y$ 所乘的那部分，也另一
+不含 $y$ 的部分——分别令其等于零，由此我们得到这两
+个方程
+\begin{align*}
+&\partial t+tt\,\partial x+P t\,\partial x+Q\,\partial x=0
+\qquad\text{与}\\
+&\partial v+t v\,\partial x+P v\,\partial x=X\,\partial x,
+\end{align*}
+其中前一个如前必须确定 $t$ 关于 $x$ 的关系，而这时由
+后一个便有
+$e^{\int(P+t)\,\partial x}v
+=\int e^{\int(P+t)\,\partial x}X\,\partial x$。
+现在由所取的方程
+$\partial y-t y\,\partial x=v\,\partial x$ 收集得
+$e^{-\int t\,\partial x}y
+=\int e^{-\int t\,\partial x}v\,\partial x$，
+其中若以刚刚求得的值代替 $v$，便得到前面的积分形式。
+
+\section*{附注 2}
+\textbf{855.} 由这一运算似乎得出：所提出的方程
+$\partial\partial y+P\,\partial y\,\partial x
++Qy\,\partial x^{2}=X\,\partial x^{2}$
+的积分必然取决于这一方程
+$\partial\partial v+P\,\partial v\,\partial x
++Qv\,\partial x^{2}=0$ 的积分，
+因为承认了后者，前者便可以给出。然而绝不能由此反过
+来推断：若后者的求解超出我们的力量，前者也无论如何
+不能积分；倒不如说，很容易给出无穷多个情形，其中前
+者容许积分，而后者却不可解。因为令 $P=0$ 与 $Q=\alpha x$，
+而且确知后一个方程
+$\partial\partial v+\alpha x v\,\partial x^{2}=0$
+至今还不能用任何方法求解，因为置
+$v=e^{\int t\,\partial x}$，它化为
+$\partial t+tt\,\partial x+\alpha x\,\partial x=0$；
+然而由此并不推出前一个方程
+$\partial\partial y+\alpha x y\,\partial x^{2}
+=X\,\partial x^{2}$
+永远是不可处理的。因为可以为 $X$ 指定无穷多个情形，
+使积分成功。因为为 $y$ 取 $x$ 的任意函数，便将为 $X$
+求得这样一个函数，使为 $y$ 所取的值满足方程。例如置
+$y=\dfrac{\beta x}{\alpha}$，由于 $\partial\partial y=0$，
+便有 $X=\beta x x$，于是积分 $y=\dfrac{\beta x}{\alpha}$
+无疑满足方程
+$\partial\partial y+\alpha x y\,\partial x^{2}
+=\beta x x\,\partial x^{2}$。
+然而这个积分只是特积分，是否也能给出完全积分，仍留
+有疑问。而置 $y=\dfrac{\beta x}{\alpha}+z$，
+为求完全积分，便产生
+$\partial\partial z+\alpha x z\,\partial x^{2}=0$，
+它既然拒绝求解，便显然，完全积分一般也不能给出，
+除非另一个方程同时容许积分。
+
+\section*{问题 105}
+\textbf{856.} 取元素 $\partial x$ 为常量，求这一二阶微分
+方程的完全积分：
+$\partial\partial y+A\,\partial y\,\partial x
++By\,\partial x^{2}=X\,\partial x^{2}$，
+其中 $X$ 表示 $x$ 的任意函数。
+
+\emph{解。} 置 $y=uv$，所提出的方程分解为下面两个方程
+\begin{align*}
+&\partial\partial v+A\,\partial v\,\partial x
++Bv\,\partial x^{2}=0\qquad\text{与}\\
+&v\,\partial\partial u+2\,\partial v\,\partial u
++A v\,\partial x\,\partial u=X\,\partial x^{2}.
+\end{align*}
+因此，若由前一个方程确定 $v$ 关于 $x$ 的值，完全积分
+由后一个方程将是这样：由于 $P=A$，便有
+\[
+y=v\int\frac{e^{-Ax}\,\partial x}{v v}
+\int e^{Ax}X v\,\partial x,
+\]
+其中，既然双重积分产生完全积分，只需为 $v$ 取前一个
+方程的特积分，这一点由下面的一般求解也将清楚。因为
+既然为求解前一个方程必须构成这个二次方程
+$tt+At+B=0$，宜按它的性质展开三种情形。
+
+I. 若 $tt+At+B=(t+f)(t+g)$，使 $A=f+g$ 且 $B=fg$，
+便有 $v=\alpha e^{-fx}+\beta e^{-gx}$。先只取特积分
+$v=e^{-fx}$，而由于 $A=f+g$，便有
+\[
+y=e^{-fx}\int e^{(f-g)x}\,\partial x
+\int e^{gx}X\,\partial x;
+\]
+令 $e^{(f-g)x}\,\partial x=\partial R$ 与
+$\int e^{gx}X\,\partial x=S$，使
+$y=e^{-fx}\int S\,\partial R
+=e^{-fx}\bigl(RS-\int R\,\partial S\bigr)$；
+而 $R=\dfrac{1}{f-g}e^{(f-g)x}$，由此收集得
+\[
+y=\frac{1}{f-g}e^{-gx}S
+-\frac{1}{f-g}e^{-fx}\int e^{fx}X\,\partial x,
+\]
+即
+\[
+(f-g)y=e^{-gx}\int e^{gx}X\,\partial x
+-e^{-fx}\int e^{fx}X\,\partial x,
+\]
+这个积分若我们用了另一个特积分 $v=e^{-gx}$，
+也会同样产生。
+
+而一般地，取 $v=\alpha e^{-fx}+\beta e^{-gx}$，如前置
+$\dfrac{e^{-(f+g)x}\,\partial x}{v v}=\partial R$，与
+$\int e^{(f+g)x}X v\,\partial x=S$，
+使同样 $y=v\int S\,\partial R
+=v\bigl(RS-\int R\,\partial S\bigr)$。
+设想 $R=\dfrac{C e^{\lambda x}}{v}$，而由于
+$\partial v=-\partial x\,
+\bigl(\alpha f e^{-fx}+\beta g e^{-gx}\bigr)$，
+便有
+\[
+\partial R=\frac{C e^{\lambda x}\,\partial x\,
+\bigl(\alpha\lambda e^{-fx}+\beta\lambda e^{-gx}
++\alpha f e^{-fx}+\beta g e^{-gx}\bigr)}{v v}.
+\]
+现在令 $\lambda=-g$，且 $C\alpha(f-g)=1$，使 $\partial R$
+取得给定的值，由于 $C=\dfrac{1}{\alpha(f-g)}$，便有
+$R=\dfrac{e^{-gx}}{\alpha(f-g)v}$，与
+$R\,\partial S=\dfrac{1}{\alpha(f-g)}e^{fx}X\,\partial x$；
+而这时
+$S=\alpha\int e^{gx}X\,\partial x
++\beta\int e^{fx}X\,\partial x$，
+由此构成
+\begin{align*}
+y=v\Biggl(&\frac{e^{-gx}}{(f-g)v}
+\int e^{gx}X\,\partial x
++\frac{\beta e^{-gx}}{\alpha(f-g)v}
+\int e^{fx}X\,\partial x\\
+&-\frac{1}{\alpha(f-g)}
+\int e^{fx}X\,\partial x\Biggr),
+\end{align*}
+即完全如前
+$(f-g)y=e^{-gx}\int e^{gx}X\,\partial x
+-e^{-fx}\int e^{fx}X\,\partial x$。
+
+II. 若 $tt+At+B=(t+f)^{2}$，即 $A=2f$ 且 $B=ff$，
+便由前一个方程有 $v=e^{-fx}(\alpha+\beta x)$。如前置
+$\dfrac{e^{-2fx}\,\partial x}{v v}=\partial R$，与
+$\int e^{2fx}X v\,\partial x=S$，
+使 $y=v\bigl(RS-\int R\,\partial S\bigr)$。
+既然这时 $\partial R=\dfrac{\partial x}{(\alpha+\beta x)^{2}}$，
+便有
+$R=-\dfrac{1}{\beta(\alpha+\beta x)}
+=-\dfrac{e^{-fx}}{\beta v}$，与
+\[
+S=\alpha\int e^{fx}X\,\partial x
++\beta\int e^{fx}X x\,\partial x
+=\int e^{fx}X\,\partial x\,(\alpha+\beta x),
+\]
+因此
+\[
+vRS=-\frac{\alpha}{\beta}e^{-fx}
+\int e^{fx}X\,\partial x
+-e^{-fx}\int e^{fx}X x\,\partial x,
+\]
+与 $\int R\,\partial S
+=-\dfrac{1}{\beta}\int e^{fx}X\,\partial x$，
+由此构成
+\[
+y=e^{-fx}x\int e^{fx}X\,\partial x
+-e^{-fx}\int e^{fx}X x\,\partial x;
+\]
+即，既然
+$\partial.\,e^{fx}y
+=\partial x\int e^{fx}X\,\partial x$，
+便更简洁地有
+$y=e^{-fx}\int\partial x\int e^{fx}X\,\partial x$。
+
+III. 若 $tt+At+B=tt+2ft\,\text{cos.}\,\zeta+ff$，
+即 $A=2f\,\text{cos.}\,\zeta$ 且 $B=ff$，便有
+$v=e^{-fx\,\text{cos.}\,\zeta}\,
+\text{sin.}\,(fx\,\text{sin.}\,\zeta+\gamma)$。
+置
+\begin{align*}
+\frac{e^{-2fx\,\text{cos.}\,\zeta}\,\partial x}{v v}
+&=\frac{\partial x}
+{\text{sin.}^{2}(fx\,\text{sin.}\,\zeta+\gamma)}
+=\partial R\qquad\text{与}\\
+e^{2fx\,\text{cos.}\,\zeta}X v\,\partial x
+&=e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{sin.}\,(fx\,\text{sin.}\,\zeta+\gamma)
+=\partial S,
+\end{align*}
+使得到 $y=vRS-v\int R\,\partial S$。而
+\[
+R=-\frac{1}{f\,\text{sin.}\,\zeta}\cdot
+\frac{\text{cos.}\,(fx\,\text{sin.}\,\zeta+\gamma)}
+{\text{sin.}\,(fx\,\text{sin.}\,\zeta+\gamma)};
+\]
+由此
+\begin{align*}
+vRS={}&-\frac{1}{f\,\text{sin.}\,\zeta}
+e^{-fx\,\text{cos.}\,\zeta}\,
+\text{cos.}\,(fx\,\text{sin.}\,\zeta+\gamma)\\
+&\times\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{sin.}\,(fx\,\text{sin.}\,\zeta+\gamma)
+\end{align*}
+与
+\[
+\int R\,\partial S
+=-\frac{1}{f\,\text{sin.}\,\zeta}
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{cos.}\,(fx\,\text{sin.}\,\zeta+\gamma).
+\]
+因此将得到
+\begin{align*}
+f y\,\text{sin.}\,\zeta
+={}&+e^{-fx\,\text{cos.}\,\zeta}\,
+\text{sin.}\,(fx\,\text{sin.}\,\zeta+\gamma)\\
+&\qquad\times\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{cos.}\,(fx\,\text{sin.}\,\zeta+\gamma)\\
+&-e^{-fx\,\text{cos.}\,\zeta}\,
+\text{cos.}\,(fx\,\text{sin.}\,\zeta+\gamma)\\
+&\qquad\times\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{sin.}\,(fx\,\text{sin.}\,\zeta+\gamma).
+\end{align*}
+
+\section*{推论 1}
+\textbf{857.} 在这最后一个积分中，若置
+$fx\,\text{sin.}\,\zeta=\Phi$，便有
+\begin{align*}
+&f e^{fx\,\text{cos.}\,\zeta}y\,\text{sin.}\,\zeta=\\
+&\quad\bigl(\text{sin.}\,\gamma\,\text{cos.}\,\Phi
++\text{cos.}\,\gamma\,\text{sin.}\,\Phi\bigr)\\
+&\qquad\times\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\bigl(\text{cos.}\,\gamma\,\text{cos.}\,\Phi
+-\text{sin.}\,\gamma\,\text{sin.}\,\Phi\bigr)\\
+&\quad+\bigl(\text{sin.}\,\gamma\,\text{sin.}\,\Phi
+-\text{cos.}\,\gamma\,\text{cos.}\,\Phi\bigr)\\
+&\qquad\times\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\bigl(\text{sin.}\,\gamma\,\text{cos.}\,\Phi
++\text{cos.}\,\gamma\,\text{sin.}\,\Phi\bigr),
+\end{align*}
+即
+\begin{align*}
+&f e^{fx\,\text{cos.}\,\zeta}y\,\text{sin.}\,\zeta=\\
+&\quad+\text{sin.}\,\gamma\,\text{cos.}\,\gamma\,
+\text{cos.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{cos.}\,\Phi\\
+&\qquad-\text{sin.}^{2}\gamma\,\text{cos.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{sin.}\,\Phi\\
+&\quad+\text{cos.}^{2}\gamma\,\text{sin.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{cos.}\,\Phi\\
+&\qquad-\text{sin.}\,\gamma\,\text{cos.}\,\gamma\,
+\text{sin.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{sin.}\,\Phi\\
+&\quad+\text{sin.}^{2}\gamma\,\text{sin.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{cos.}\,\Phi\\
+&\qquad+\text{sin.}\,\gamma\,\text{cos.}\,\gamma\,
+\text{sin.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{sin.}\,\Phi\\
+&\quad-\text{sin.}\,\gamma\,\text{cos.}\,\gamma\,
+\text{cos.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{cos.}\,\Phi\\
+&\qquad-\text{cos.}^{2}\gamma\,\text{cos.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{sin.}\,\Phi,
+\end{align*}
+由此显然，角 $\gamma$ 完全从计算中消失；因为这时
+\begin{align*}
+f e^{fx\,\text{cos.}\,\zeta}y\,\text{sin.}\,\zeta
+={}&\text{sin.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{cos.}\,\Phi\\
+&-\text{cos.}\,\Phi
+\int e^{fx\,\text{cos.}\,\zeta}X\,\partial x\,
+\text{sin.}\,\Phi.
+\end{align*}
+
+\section*{推论 2}
+\textbf{858.} 既然我们用两个待积的形式代替了一个方程，
+我们已经看到，只需其中一个的积分至少是特积分已知便
+足够。因为在前面两种情形中，提供完全积分的常数
+$\alpha$ 与 $\beta$ 都自发地从计算中消失了，而在第三种
+情形中，常数 $\gamma$ 同样消失了。
+
+\section*{例}
+\textbf{859.} 取元素 $\partial x$ 为常量，求这一方程的积分
+\begin{align*}
+&\partial\partial y+A\,\partial y\,\partial x
++By\,\partial x^{2}\\
+&\qquad=\partial x^{2}\,
+\bigl[n(n-1)x^{n-2}+nA x^{n-1}+B x^{n}\bigr].
+\end{align*}
+这个例子是这样安排的，使值 $y=x^{n}$ 显然满足它，
+它构成它的特积分。因此为求完全积分，令 $A=f+g$ 且
+$B=fg$；而由于
+$X=fg x^{n}+n(f+g)x^{n-1}+n(n-1)x^{n-2}$，便有
+\[
+\int e^{gx}X\,\partial x
+=f e^{gx}x^{n}+n e^{gx}x^{n-1}+\alpha,
+\]
+与
+\[
+\int e^{fx}X\,\partial x
+=g e^{fx}x^{n}+n e^{fx}x^{n-1}+\beta,
+\]
+由此按所求得的形式产生完全积分
+\begin{align*}
+(f-g)y={}&f x^{n}+n x^{n-1}+\alpha e^{-gx}\\
+&-g x^{n}-n x^{n-1}-\beta e^{-fx},
+\end{align*}
+即
+$y=x^{n}+\dfrac{\alpha}{f-g}e^{-gx}
+-\dfrac{\beta}{f-g}e^{-fx}$，
+或者改变常数的形式，$y=x^{n}+\alpha e^{-fx}+\beta e^{-gx}$。
+若 $g=f$，置 $g=f+\omega$，$\omega=0$，而由于
+$e^{-gx}=e^{-fx}\cdot e^{-\omega x}
+=e^{-fx}(1-\omega x)$，
+由此以 $\alpha$ 与 $\beta$ 代替 $\alpha+\beta$ 与
+$-\beta\omega$，便有 $y=x^{n}+e^{-fx}(\alpha+\beta x)$。
+而若 $f=a+b\surd\,-1$ 且 $g=a-b\surd\,-1$，既然
+$y=x^{n}+e^{-ax}
+\bigl(\alpha e^{-bx\surd\,-1}
++\beta e^{bx\surd\,-1}\bigr)$，
+由于
+$e^{\pm bx\surd\,-1}
+=\text{cos.}\,bx\pm\surd\,-1\cdot\text{sin.}\,bx$，
+改变常数的形式，我们将有
+$y=x^{n}+e^{-ax}
+\bigl(\alpha\,\text{cos.}\,bx
++\beta\,\text{sin.}\,bx\bigr)$。
+
+\section*{附注}
+\textbf{860.} 而一般地，若这一类方程
+$\partial\partial y+A\,\partial y\,\partial x
++By\,\partial x^{2}=X\,\partial x^{2}$
+的特积分、即满足它的值 $y=t$ 已知，置 $y=t+z$，
+完全积分便容易求得。因为按假设既然
+$\partial\partial t+A\,\partial t\,\partial x
++Bt\,\partial x^{2}=X\,\partial x^{2}$，
+作了这一代换之后便产生
+$\partial\partial z+A\,\partial z\,\partial x
++Bz\,\partial x^{2}=0$，
+由此若 $A=f+g$ 且 $B=fg$，便收集得
+$z=\alpha e^{-fx}+\beta e^{-gx}$，
+这样完全积分便将是
+$y=t+\alpha e^{-fx}+\beta e^{-gx}$，
+正如我们在所举的例子中也求得的那样。
+
+\section*{问题 106}
+\textbf{861.} 取元素 $\partial x$ 为常量，若提出这一二阶
+微分方程
+$\partial\partial y-\dfrac{n\,\partial y\,\partial x}{x}
++A x^{n}\,\partial y\,\partial x
++B x^{2n}y\,\partial x^{2}=X\,\partial x^{2}$，
+其中 $X$ 是 $x$ 的任意函数，探究它的完全积分。
+
+\emph{解。} 这个方程的求解如上可以由置 $y=uv$ 导出，
+但这里我们用另一种方法，用一个简单的代换把它化归为
+前一个问题的形式。也就是说，置 $x^{n}\,\partial x=\partial t$，
+使 $x^{n+1}=(n+1)t$，通过这一代换，函数 $X$ 化为 $T$，
+即 $t$ 的某个函数。（译注：原书此处作 $T$，下文改用
+$\Theta$ 表示 $Xx^{-2n}$；照录。）
+而为了使元素 $\partial x$ 为常量的假设不致受到干扰，
+我们置 $\partial y=p\,\partial x$ 与 $\partial p=q\,\partial x$，
+去掉这一条件，并将有
+$q-\dfrac{np}{x}+A x^{n}p+B x^{2n}y=X$。
+现在既然 $\partial x=\dfrac{\partial t}{x^{n}}$，便有
+$p=\dfrac{x^{n}\,\partial y}{\partial t}$，由此，
+取元素 $\partial t$ 为常量，
+\[
+\partial p
+=\frac{n x^{n-1}\,\partial x\,\partial y}{\partial t}
++\frac{x^{n}\,\partial\partial y}{\partial t}
+=q\,\partial x=\frac{q\,\partial t}{x^{n}},
+\]
+因此
+$q=\dfrac{n x^{n-1}\,\partial y}{\partial t}
++\dfrac{x^{2n}\,\partial\partial y}{\partial t^{2}}$，
+这样我们的方程便将是
+\begin{align*}
+\frac{x^{2n}\,\partial\partial y}{\partial t^{2}}
+={}&\frac{n x^{n-1}\,\partial y}{\partial t}
+-\frac{n x^{n-1}\,\partial y}{\partial t}
++\frac{A x^{2n}\,\partial y}{\partial t}
++B x^{2n}y=X.
+\end{align*}
+（译注：原书此式首个等号疑为加号之误：按上文 $q$ 的
+表达式代入，应作
+$\dfrac{x^{2n}\,\partial\partial y}{\partial t^{2}}
++\dfrac{n x^{n-1}\,\partial y}{\partial t}
+-\dfrac{n x^{n-1}\,\partial y}{\partial t}
++\dfrac{A x^{2n}\,\partial y}{\partial t}
++B x^{2n}y=X$。照录并注明。）
+令 $Xx^{-2n}=\Theta$，这个量，置 $x^{n+1}=(n+1)t$ 后，
+可以看作 $t$ 的函数，这样便有
+$\partial\partial y+A\,\partial y\,\partial t
++By\,\partial t^{2}=\Theta\,\partial t^{2}$，
+在这个方程中，元素 $\partial t$ 被取为常量，因此它的
+积分由前面所述给出。
+
+I. 若 $A=f+g$ 且 $B=fg$，积分便将是
+\[
+(f-g)y=e^{-gt}\int e^{gt}\Theta\,\partial t
+-e^{-ft}\int e^{ft}\Theta\,\partial t;
+\]
+其中代回 $\partial t=x^{n}\,\partial x$ 与
+$\Theta=Xx^{-2n}$ 的值，为简短起见保留
+$t=\dfrac{1}{n+1}x^{n+1}$，$y$ 的值用 $x$ 表示将是这样：
+\[
+(f-g)y=e^{-gt}\int e^{gt}x^{-n}X\,\partial x
+-e^{-ft}\int e^{ft}x^{-n}X\,\partial x.
+\]
+
+II. 若 $A=2f$ 且 $B=ff$，积分便将是
+$y=e^{-ft}t\int e^{ft}\Theta\,\partial t
+-e^{-ft}\int e^{ft}\Theta t\,\partial t$，即
+$y=e^{-ft}\int\partial t\int e^{ft}\Theta\,\partial t$，
+它用 $x$ 表示因此将是这样：
+\[
+y=e^{-ft}\int x^{n}\,\partial x
+\int e^{ft}x^{-n}X\,\partial x.
+\]
+
+III. 最后若 $A=2f\,\text{cos.}\,\zeta$ 且 $B=ff$，
+积分便将是
+\begin{align*}
+&f e^{ft\,\text{cos.}\,\zeta}y\,\text{sin.}\,\zeta\\
+&\qquad=\text{sin.}\,\Phi
+\int e^{ft\,\text{cos.}\,\zeta}\Theta\,\partial t\,
+\text{cos.}\,\Phi
+-\text{cos.}\,\Phi
+\int e^{ft\,\text{cos.}\,\zeta}\Theta\,\partial t\,
+\text{sin.}\,\Phi,
+\end{align*}
+其中 $\Phi=ft\,\text{sin.}\,\zeta$，即
+$\Phi=\dfrac{f\,\text{sin.}\,\zeta}{n+1}x^{n+1}$，
+由于 $t=\dfrac{1}{n+1}x^{n+1}$。
+因此所提出的方程的积分将是
+\begin{align*}
+&f e^{ft\,\text{cos.}\,\zeta}y\,\text{sin.}\,\zeta\\
+&\qquad=\text{sin.}\,\Phi
+\int e^{ft\,\text{cos.}\,\zeta}x^{-n}X\,\partial x\,
+\text{cos.}\,\Phi
+-\text{cos.}\,\Phi
+\int e^{ft\,\text{cos.}\,\zeta}x^{-n}X\,\partial x\,
+\text{sin.}\,\Phi.
+\end{align*}
+
+\section*{推论 1}
+\textbf{862.} 若 $n=0$，所提出的方程化为我们在前一个
+问题中处理过的那一个，并有 $t=x$，由此积分也化为
+同一个。
+
+\section*{推论 2}
+\textbf{863.} 而若 $n=-1$，我们的方程化为
+$\partial\partial y+(A+1)\dfrac{\partial y\,\partial x}{x}
++\dfrac{By\,\partial x^{2}}{xx}=X\,\partial x^{2}$，
+其中因此 $t=lx$ 且 $e^{\lambda t}=x^{\lambda}$，
+而这时在第三种情形中，角
+$\Phi=f\,\text{sin.}\,\zeta\cdot lx$。
+
+\section*{附注}
+\textbf{864.} 我们在这里所用的积分这类微分方程的方法，
+看起来不够自然，因为它被限制在几乎只有这些形式上。
+因此，既然在一阶微分方程中，求得使它们本身可积的
+因子，看起来曾许诺带来显著的成果，我们也试图表明它
+在二阶微分方程中的用处。这里固然不能指望任何如此
+绝对的东西，以致它适用于一切形式的方程，但无论我们
+所能做到的多么微小，它都应被看作分析学的一项不可
+轻视的增进。而用这一方法，那些其中另一个变量 $y$
+连同它的诸微分从不超出一个维数的微分方程，尤其可以
+相当方便地处理，由此也将看清应当如何进一步发展这一
+方法。
+
+\noindent\textbf{译者注（本章完）。}以上为本章全部
+§831--§864（原书 p.73--96）：问题 101--106、定理
+（§837）及其推论、附注与例（§859）。其中
+§851--§864（原书 p.84 下半--96）为本次续译，
+自问题 104 接 §850 之后，至 §864 附注章末。

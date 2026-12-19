@@ -1,0 +1,158 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8
+%
+% 欧拉《积分学原理》卷二中文译本主文件
+% 底本：Leonhard Euler, Institutionum Calculi Integralis, Volumen Secundum,
+%       Editio altera et correctior, Petropoli, 1792（拉丁原文，公有领域）。
+%
+% 排版模板：李文威《代数学方法》卷一 AJbook 文档类及配套设置档，
+% 源出 https://github.com/wenweili/AlJabr-1 ，依 CC BY 4.0 使用并署名：
+% Copyright 2018  李文威 (Wen-Wei Li).
+% Permission is granted to copy, distribute and/or modify this
+% document under the terms of the Creative Commons
+% Attribution 4.0 International (CC BY 4.0)
+% http://creativecommons.org/licenses/by/4.0/
+% 本工程改动：封面重写（coverpage.tex）、版面 A4、正文四号 14pt、
+% 彩色 TikZ 配色；AJbook.cls 等模板文件本身未改动。
+%
+% 编译（TinyTeX，PATH 见 ~/workspace/tools/latex-env/README.md）：
+%   export PATH=$HOME/workspace/tools/TinyTeX/bin/x86_64-linux:$PATH
+%   xelatex -shell-escape -interaction=nonstopmode main.tex
+%   biber main
+%   xelatex -shell-escape -interaction=nonstopmode main.tex
+%   xelatex -shell-escape -interaction=nonstopmode main.tex
+% （-shell-escape 供 imakeidx 调用 texindy 生成名词索引。）
+
+\documentclass[
+	draftmark = false,
+	colors = true,		% 链接带颜色
+	geometry = a4,		% AJbook 默认 b5；手机阅读改 A4
+	coverpage = coverpage.tex,
+	fontsetup = font-setup-open.tex,
+	titlesetup = titles-setup.tex
+]{AJbook}
+
+% ---- 模板配套宏包 ----
+\usepackage{myarrows}	% 自定义可伸缩箭头（载入 tikz-cd）
+\usepackage{mycommand}	% 李文威惯用命令（\dd、\R 等）
+
+% 本机 Noto Sans CJK SC 无 Black / Medium 字重（font-setup-open.tex 中
+% sectionfont、pffont 的 BoldFont 指向之），在此以 Bold 替代，
+% 模板文件本身不改动。
+\setCJKfamilyfont{sectionfont}[BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+\setCJKfamilyfont{pffont}[BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+
+% ---- 常用宏包 ----
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelsep=quad}
+
+% ---- 彩色 TikZ 配色 ----
+% 取自已验收的颜色样板 ~/workspace/tools/color-sample/color-sample.tex：
+% 深蓝曲线、浅蓝填充、橙色强调、绿/红/紫辅助；图内标注用中文。
+% AJbook 已载入 tikz 与 xcolor（dvipsnames）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,positioning}
+
+% ---- 正文字号：四号 14pt ----
+% AJbook.cls 硬编码 \LoadClass[10pt]{book}，故在此整体重定义字号阶梯：
+% 正文 \normalsize = 14pt（四号），其余各级按比例放大；
+% 行距 stretch 1.2（覆盖 AJbook 的 onehalfspacing），
+% 正文实际基线距 = 17pt x 1.2 = 20.4pt。
+\makeatletter
+\renewcommand\tiny{\@setfontsize\tiny{8.5}{10}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{9.5}{11.5}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{11}{13.5}}
+\renewcommand\small{\@setfontsize\small{12}{14.5}}
+\renewcommand\normalsize{\@setfontsize\normalsize{14}{17}}
+\renewcommand\large{\@setfontsize\large{16}{19}}
+\renewcommand\Large{\@setfontsize\Large{18}{22}}
+\renewcommand\LARGE{\@setfontsize\LARGE{21}{26}}
+\renewcommand\huge{\@setfontsize\huge{25}{30}}
+\renewcommand\Huge{\@setfontsize\Huge{29}{35}}
+\makeatother
+\setstretch{1.2}
+\normalsize
+\setlength{\parindent}{2em}
+
+% ---- 名词索引（imakeidx + texindy，中文条目带拼音排序键）----
+% 用法示例：\index{jifen@积分}、\index{weifenfangcheng@微分方程}
+\usepackage[xindy]{imakeidx}
+\makeindex[
+	columns=2,
+	program=texindy,
+	intoc=true,
+	options=-C utf8,
+	title={名词索引}]
+
+% ---- 超链接与 PDF 信息 ----
+\usepackage[unicode, bookmarksnumbered]{hyperref}
+\hypersetup{
+	pdfauthor = {Leonhard Euler（欧拉）},
+	pdftitle = {积分学原理 卷二（全译本）},
+	pdfkeywords = {Euler, Institutionum Calculi Integralis, 积分学},
+	CJKbookmarks = true}
+
+% ---- 参考文献（AJbook 已载入 biblatex + biber）----
+\addbibresource{references.bib}
+
+% 公式按节编号（与模板示例一致；正文片段如另有约定以片段为准）
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thesection--\arabic{equation}}
+
+\begin{document}
+
+% 封面（coverpage.tex）+ 目录，由 AJbook 的 \frontmatter 自动制作
+\frontmatter
+
+\mainmatter
+
+% ---- 正文片段 ----
+% 第一节：二阶微分方程（第一至十二章）
+\chapter*{第一节　论只含两个变量的二阶微分方程的求解}
+\addcontentsline{toc}{chapter}{第一节　论只含两个变量的二阶微分方程的求解}
+\noindent\emph{拉丁原文：Sectio prior, de resolutione aequationum
+differentialium secundi gradus duas tantum variabiles involventium。
+本节条目 §706 起。}
+
+\include{sections/part2s1-ch01}
+\include{sections/part2s1-ch02}
+\include{sections/part2s1-ch03}
+\include{sections/part2s1-ch04}
+\include{sections/part2s1-ch05}
+\include{sections/part2s1-ch06}
+\include{sections/part2s1-ch07}
+\include{sections/part2s1-ch08}
+\include{sections/part2s1-ch09}
+\include{sections/part2s1-ch10}
+\include{sections/part2s1-ch11}
+\include{sections/part2s1-ch12}
+
+% 第二节：三阶及更高阶微分方程（第一至五章；节标题在 part2s2-ch01 开头）
+\include{sections/part2s2-ch01}
+\include{sections/part2s2-ch02}
+\include{sections/part2s2-ch03}
+\include{sections/part2s2-ch04}
+\include{sections/part2s2-ch05}
+
+\backmatter
+
+% 参考文献
+\printbibliography[heading=bibintoc]
+
+% 名词索引
+{\footnotesize
+\indexprologue{中文术语按汉语拼音排序（条目须带拼音排序键）。}
+\printindex}
+
+\end{document}

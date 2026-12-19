@@ -1,0 +1,1460 @@
+% 欧拉《积分学原理》卷二 第二节（Sectio secunda）第四章
+% Applicatio methodi integrandi in capite praecedente traditae
+% ad exempla
+% 《前章所授积分法在诸例上的应用》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书
+% p.372--398（下一章始于 p.399），§1189--§1225，
+% 问题 156--163。本文件逐页、逐句全译全章，不跳节；
+% 底本此段无缺页、无重复叶（PDF 第 392--418 页与原书
+% p.372--398 一一对应，PDF 第 419 页为第五章 p.399）。
+% 自拉丁原文直译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx、zz、aa；
+% l 为双曲对数（今自然对数），\surd 为根号，
+% sin./cos./tang. 照录，\pi 为等于两直角的角；
+% 花体 \mathfrak{A}、\mathfrak{P}、\mathfrak{Q} 等
+% 为原书的系数记号。
+% 原书误印照录并加译注，未默改：p.385 页眉误作
+% CAPVT V.（应为 IV.）；§1196 印式第二积分疑漏因子 2。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{前章所授积分法在诸例上的应用}
+% Applicatio methodi integrandi in capite praecedente
+% traditae ad exempla
+
+\noindent\emph{译者按：本章原书 p.372--398，
+§1189--§1225，共问题 156--163，本文件逐句全译。
+前章的方法是：由微分方程作代数式 $P$（\emph{formula
+algebraica}），把它分解为一次因子与二次（双重）因子
+（\emph{factor simplex}、\emph{factor duplex}），
+每个因子给出积分的一个部分（\emph{pars integralis}），
+诸部分相加得完全积分（\emph{integrale completum}）。
+本章把这一方法用到八个具体的方程族上，并屡屡让
+$n=\infty$，由此得到无穷阶方程、级数求和与
+Fourier 型展开的雏形。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§1189 起）：作代数式 P，分解因子，
+  % 一次因子给指数型积分部分，二次因子借
+  % 𝔓+𝔔√-1 化为 sin./cos. 的实形式，逐角求和；
+  % n=∞ 时得无穷级数与求和公式。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {所给常系数方程（§1189）\\
+     $X=a^{n}y+\dfrac{\partial^{n}y}{\partial x^{n}}$ 等八族};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {作代数式 $P$ 并分解因子\\
+     如 $P=a^{n}+z^{n}$、$P=1+z+\cdots+z^{n}$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {一次因子给 $\dfrac{1}{\mathfrak{A}}e^{-\alpha x}
+     \int e^{\alpha x}X\partial x$\\
+     二次因子 $aa-2az\,\mathrm{cos.}\,\theta+zz$
+     借 $\mathfrak{P}+\mathfrak{Q}\surd-1$ 化实};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {对 $\theta=\dfrac{\pi}{n},\dfrac{3\pi}{n},\cdots$
+     逐个代入，诸积分部分相加};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {令 $n=\infty$：无穷阶方程、级数求和\\
+     与 $\mathrm{sin.}$、$\mathrm{cos.}$ 的无穷展开
+     （§1195、§1209、§1213）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {问题 156--163（§1189--§1225）；\\
+     译者示意图，非原书图};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 156}
+\textbf{1189.} 设所提出的是微分方程
+\[
+X=a^{n}y+\frac{\partial^{n}y}{\partial x^{n}},
+\]
+求它的完全积分。
+
+\emph{解。} 这里于是 $P=a^{n}+z^{n}$，首先应注意，
+若 $n$ 是奇数，一次因子是 $a+z$，由此产生积分部分
+$\dfrac{1}{\mathfrak{A}}e^{-ax}\int e^{ax}X\partial x$，
+其中 $\mathfrak{A}$ 的值由形式 $\dfrac{P}{a+z}$ 在置
+$z=-a$ 时得出；这个值既然也等于
+$\dfrac{\partial P}{\partial z}=nz^{n-1}$，而 $n-1$ 是
+偶数，将是 $\mathfrak{A}=na^{n-1}$，因此这一积分
+部分是
+\[
+\frac{1}{na^{n-1}}e^{-ax}\int e^{ax}X\partial x.
+\]
+其余因子全都包含在这一形式
+$aa-2az\,\mathrm{cos.}\,\theta+zz$ 之中，其中
+$\theta=\dfrac{(2i+1)\pi}{n}$，$i$ 表示任一整数，
+而 $\pi$ 是等于两直角的角。把这一形式与问题 153
+及推论 1 相比较，便有 $f=-a$，并且由于
+$z=a(\mathrm{cos.}\,\theta+\surd-1\cdot
+\mathrm{sin.}\,\theta)$，由形式
+$\dfrac{\partial P}{\partial z}$ 收集得
+\[
+\mathfrak{P}=na^{n-1}\mathrm{cos.}\,(n-1)\theta
+\qquad\text{且}\qquad
+\mathfrak{Q}=na^{n-1}\mathrm{sin.}\,(n-1)\theta;
+\]
+既然 $\mathrm{cos.}\,n\theta=-1$ 且
+$\mathrm{sin.}\,n\theta=0$，将有
+$\mathfrak{P}=-na^{n-1}\mathrm{cos.}\,\theta$ 且
+$\mathfrak{Q}=na^{n-1}\mathrm{sin.}\,\theta$。
+因此置 $fx\,\mathrm{sin.}\,\theta
+=-ax\,\mathrm{sin.}\,\theta=\Phi$，由任一双重因子
+产生的积分部分是
+\[
+\begin{aligned}
+\frac{2e^{ax\,\mathrm{cos.}\,\theta}}{na^{n-1}}
+\Bigl\{&(-\mathrm{cos.}\,\theta\,\mathrm{cos.}\,\Phi
+-\mathrm{sin.}\,\theta\,\mathrm{sin.}\,\Phi)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{cos.}\,\Phi\\
+&+(-\mathrm{cos.}\,\theta\,\mathrm{sin.}\,\Phi
++\mathrm{sin.}\,\theta\,\mathrm{cos.}\,\Phi)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{sin.}\,\Phi\Bigr\},
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+\frac{-2e^{ax\,\mathrm{cos.}\,\theta}}{na^{n-1}}
+\bigl[&\mathrm{cos.}\,(\theta-\Phi)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{cos.}\,\Phi\\
+&-\mathrm{sin.}\,(\theta-\Phi)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{sin.}\,\Phi\bigr],
+\end{aligned}
+\]
+而把 $\Phi$ 的值代回，
+\[
+\begin{aligned}
+\frac{-2e^{ax\,\mathrm{cos.}\,\theta}}{na^{n-1}}
+\Bigl\{&\mathrm{cos.}\,(\theta+ax\,\mathrm{sin.}\,\theta)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{cos.}\,(ax\,\mathrm{sin.}\,\theta)\\
+&+\mathrm{sin.}\,(\theta+ax\,\mathrm{sin.}\,\theta)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{sin.}\,(ax\,\mathrm{sin.}\,\theta)\Bigr\}.
+\end{aligned}
+\]
+现在依次为 $\theta$ 代入角
+$\dfrac{\pi}{n}$、$\dfrac{3\pi}{n}$、
+$\dfrac{5\pi}{n}$、$\dfrac{7\pi}{n}$ 等等，
+只要它们小于 $\pi$ 本身；所有这些形式收集成一个
+总和，在 $n$ 是奇数的情形下还须另外加上首先找到的
+形式 $\dfrac{1}{na^{n-1}}e^{-ax}\int e^{ax}X\partial x$，
+便将给出所求的积分。
+
+\section*{推论 1}
+\textbf{1190.} 在 $n$ 是奇数的情形下，$\theta$ 的
+最后一个值本会是 $\pi$，而我们已吩咐在这里略去它；
+因为若由此取 $ax\,\mathrm{sin.}\,\theta=0$ 且
+$\mathrm{cos.}\,\theta=-1$，便会得出最后的积分部分
+$\dfrac{2e^{-ax}}{na^{n-1}}\int e^{ax}X\partial x$，
+是应取者的两倍；其理由是，取 $\theta=\pi$ 时，
+公式 $aa-2az\,\mathrm{cos.}\,\theta+zz$ 不再是
+因子本身，而是它的平方根 $a+z$，因此这一情形
+必须单独抽取出来。
+
+\section*{推论 2}
+\textbf{1191.} 若 $X=0$，积分公式便化为任意常数，
+而由因子 $aa-2az\,\mathrm{cos.}\,\theta+zz$ 产生
+这一积分部分
+\[
+\frac{-2e^{ax\,\mathrm{cos.}\,\theta}}{na^{n-1}}
+\bigl[\mathfrak{A}\,\mathrm{cos.}\,
+(\theta+ax\,\mathrm{sin.}\,\theta)
++\mathfrak{B}\,\mathrm{sin.}\,
+(\theta+ax\,\mathrm{sin.}\,\theta)\bigr],
+\]
+它化为这一形式
+$\mathfrak{A}e^{ax\,\mathrm{cos.}\,\theta}
+\mathrm{cos.}\,(\zeta+ax\,\mathrm{sin.}\,\theta)$，
+其中 $\zeta$ 表示任一常角，正如上面已经找到的。
+
+\section*{问题 157}
+\textbf{1192.} 设所提出的是微分方程
+\[
+X=a^{n}y-\frac{\partial^{n}y}{\partial x^{n}},
+\]
+求它的完全积分。
+
+\emph{解。} 由此产生的代数形式 $P=a^{n}-z^{n}$
+总有因子 $a-z$，由此产生积分部分
+$\dfrac{1}{\mathfrak{A}}e^{ax}\int e^{-ax}X\partial x$，
+其中 $\mathfrak{A}=\dfrac{P}{a-z}$，置 $z=a$。
+既然也 $\mathfrak{A}=\dfrac{\partial P}{\partial z}
+=-nz^{n-1}$，将有 $\mathfrak{A}=-na^{n-1}$，
+因此这一积分部分是
+\[
+\frac{-1}{na^{n-1}}e^{ax}\int e^{-ax}X\partial x.
+\]
+其次若 $n$ 是偶数，从而 $n-1$ 是奇数，因子也将是
+$a+z$，它提供积分部分
+$\dfrac{1}{na^{n-1}}e^{-ax}\int e^{ax}X\partial x$。
+$P$ 本身的其余因子全是双重的，形式为
+$aa-2az\,\mathrm{cos.}\,\theta+zz$，其中角
+$\theta=\dfrac{2i\pi}{n}$；它与上面所用的一般形式
+$ff+2fz\,\mathrm{cos.}\,\theta+zz$ 相比较，给出
+$f=-a$，而由形式 $\dfrac{\partial P}{\partial z}
+=-nz^{n-1}$ 必须求公式
+$\mathfrak{P}+\mathfrak{Q}\surd-1$，置
+$z=a(\mathrm{cos.}\,\theta+\surd-1\cdot
+\mathrm{sin.}\,\theta)$，由此收集得
+$\mathfrak{P}=-na^{n-1}\mathrm{cos.}\,(n-1)\theta$
+且 $\mathfrak{Q}=-na^{n-1}\mathrm{sin.}\,(n-1)\theta$，
+即由于 $\mathrm{cos.}\,n\theta=1$ 且
+$\mathrm{sin.}\,n\theta=0$，
+$\mathfrak{P}=-na^{n-1}\mathrm{cos.}\,\theta$ 且
+$\mathfrak{Q}=+na^{n-1}\mathrm{sin.}\,\theta$。
+现在置角 $-ax\,\mathrm{sin.}\,\theta=\Phi$，
+便产生积分部分
+\[
+\begin{aligned}
+\frac{2e^{ax\,\mathrm{cos.}\,\theta}}{na^{n-1}}
+\Bigl\{&(-\mathrm{cos.}\,\theta\,\mathrm{cos.}\,\Phi
+-\mathrm{sin.}\,\theta\,\mathrm{sin.}\,\Phi)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{cos.}\,\Phi\\
+&+(-\mathrm{cos.}\,\theta\,\mathrm{sin.}\,\Phi
++\mathrm{sin.}\,\theta\,\mathrm{cos.}\,\Phi)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{sin.}\,\Phi\Bigr\},
+\end{aligned}
+\]
+它如前化为这一形式
+\[
+\begin{aligned}
+\frac{-2e^{ax\,\mathrm{cos.}\,\theta}}{na^{n-1}}
+\Bigl\{&\mathrm{cos.}\,(\theta+ax\,\mathrm{sin.}\,\theta)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{cos.}\,(ax\,\mathrm{sin.}\,\theta)\\
+&+\mathrm{sin.}\,(\theta+ax\,\mathrm{sin.}\,\theta)
+\int e^{-ax\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{sin.}\,(ax\,\mathrm{sin.}\,\theta)\Bigr\}.
+\end{aligned}
+\]
+这里现在依次为 $\theta$ 写下角
+$\dfrac{2\pi}{n}$、$\dfrac{4\pi}{n}$、
+$\dfrac{6\pi}{n}$ 等等，只要它们小于 $\pi$；
+所有这些部分与首先找到的部分、以及若 $n$ 是偶数
+还有另一部分，收集成一个总和，便将给出所求的
+积分，即 $y$ 本身的值。
+
+\section*{推论}
+\textbf{1193.} 既然一般的双重因子
+$aa-2az\,\mathrm{cos.}\,\theta+zz$ 在
+$\theta=0$ 与 $\theta=\pi$ 的情形下提供的不是
+实一次因子 $a-z$ 与 $a+z$ 本身，而是它们的平方，
+这便是由此抽出的积分部分为何成为应取者的两倍的
+理由。
+
+\section*{问题 158}
+\textbf{1194.} 设所提出的是微分方程
+\[
+X=y+\frac{\partial y}{\partial x}
++\frac{\partial\partial y}{\partial x^{2}}
++\frac{\partial^{3}y}{\partial x^{3}}+\cdots\cdots
++\frac{\partial^{n}y}{\partial x^{n}},
+\]
+求它的完全积分。
+
+\emph{解。} 由此产生的代数形式是
+$P=1+z+z^{2}+z^{3}+\cdots\cdots+z^{n}$，
+必须考察它的全部因子。既然
+$P=\dfrac{1-z^{n+1}}{1-z}$，形式 $1-z^{n+1}$ 的
+因子便与之相合，只是除去 $1-z$；由此首先清楚，
+若 $n+1$ 是偶数，一次因子将是 $1+z$，由此产生
+积分部分
+$\dfrac{1}{\mathfrak{A}}e^{-x}\int e^{x}X\partial x$，
+其中 $\mathfrak{A}=\dfrac{P}{1+z}$，置 $z=-1$。
+因此也将有 $\mathfrak{A}=\dfrac{(n+1)z^{n}}{2z}$，
+从而 $\mathfrak{A}=\dfrac12(n+1)$，以致这一积分
+部分是 $\dfrac{2}{n+1}e^{-x}\int e^{x}X\partial x$。
+
+而双重因子的形式是
+$1-2z\,\mathrm{cos.}\,\theta+zz$，取角
+$\theta=\dfrac{2i\pi}{n+1}$，以致按 §1176 有
+$f=-1$。考虑形式
+\[
+\frac{\partial P}{\partial z}
+=\frac{1-(n+1)z^{n}+nz^{n+1}}{(1-z)^{2}},
+\]
+它在置 $z=\mathrm{cos.}\,\theta+\surd-1\cdot
+\mathrm{sin.}\,\theta$ 时，被取来化入
+$\mathfrak{P}+\mathfrak{Q}\surd-1$，于是将有
+\[
+\begin{aligned}
+\mathfrak{P}+\mathfrak{Q}\surd-1
+={}&\bigl[1-(n+1)(\mathrm{cos.}\,n\theta
++\surd-1\cdot\mathrm{sin.}\,n\theta)\\
+&+n(\mathrm{cos.}\,(n+1)\theta
++\surd-1\cdot\mathrm{sin.}\,(n+1)\theta)\bigr]\\
+&\big/\bigl[1-2\mathrm{cos.}\,\theta
++\mathrm{cos.}\,\theta^{2}-\mathrm{sin.}\,\theta^{2}
+-2\surd-1\cdot\mathrm{sin.}\,\theta
+(1-\mathrm{cos.}\,\theta)\bigr].
+\end{aligned}
+\]
+但既然 $\mathrm{sin.}\,(n+1)\theta=0$ 且
+$\mathrm{cos.}\,(n+1)\theta=1$，将有
+$\mathrm{sin.}\,n\theta=-\mathrm{sin.}\,\theta$ 且
+$\mathrm{cos.}\,n\theta=\mathrm{cos.}\,\theta$，
+因此
+\[
+\begin{aligned}
+\mathfrak{P}+\mathfrak{Q}\surd-1
+&=\frac{n+1-(n+1)\mathrm{cos.}\,\theta
++(n+1)\surd-1\cdot\mathrm{sin.}\,\theta}
+{1-2\mathrm{cos.}\,\theta+2\mathrm{cos.}\,\theta^{2}
+-2\surd-1\cdot\mathrm{sin.}\,\theta
+(1-\mathrm{cos.}\,\theta)},\quad\text{即}\\
+\mathfrak{P}+\mathfrak{Q}\surd-1
+&=\frac{n+1}{2(1-\mathrm{cos.}\,\theta)}\cdot
+\frac{1-\mathrm{cos.}\,\theta
++\surd-1\cdot\mathrm{sin.}\,\theta}
+{-\mathrm{cos.}\,\theta-\surd-1\cdot
+\mathrm{sin.}\,\theta};
+\end{aligned}
+\]
+把这一分式的分子与分母乘以
+$-\mathrm{cos.}\,\theta+\surd-1\cdot
+\mathrm{sin.}\,\theta$，便将得出
+\[
+\mathfrak{P}+\mathfrak{Q}\surd-1
+=\frac{-(n+1)\bigl[1+\mathrm{cos.}\,\theta
+-2\mathrm{cos.}\,\theta^{2}
+-\surd-1\cdot\mathrm{sin.}\,\theta
+(1-2\mathrm{cos.}\,\theta)\bigr]}
+{2(1-\mathrm{cos.}\,\theta)},
+\]
+以致
+\[
+\mathfrak{P}=-\tfrac12(n+1)(1+2\mathrm{cos.}\,\theta)
+\quad\text{且}\quad
+\mathfrak{Q}=\tfrac12(n+1)
+\frac{\mathrm{sin.}\,\theta\,
+(1-2\mathrm{cos.}\,\theta)}
+{1-\mathrm{cos.}\,\theta},
+\]
+由此
+$\mathfrak{P}\mathfrak{P}+\mathfrak{Q}\mathfrak{Q}
+=\dfrac{(n+1)^{2}}{2(1-\mathrm{cos.}\,\theta)}$。
+其次置角 $-x\,\mathrm{sin.}\,\theta=\Phi$，收集得
+\[
+\begin{aligned}
+\mathfrak{P}\,\mathrm{cos.}\,\Phi
+-\mathfrak{Q}\,\mathrm{sin.}\,\Phi
+&=\frac{-(n+1)\bigl[\mathrm{cos.}\,(\theta-\Phi)
+-\mathrm{cos.}\,(2\theta-\Phi)\bigr]}
+{2(1-\mathrm{cos.}\,\theta)},\\
+\mathfrak{P}\,\mathrm{sin.}\,\Phi
++\mathfrak{Q}\,\mathrm{cos.}\,\Phi
+&=\frac{+(n+1)\bigl[\mathrm{sin.}\,(\theta-\Phi)
+-\mathrm{sin.}\,(2\theta-\Phi)\bigr]}
+{2(1-\mathrm{cos.}\,\theta)},
+\end{aligned}
+\]
+而既然
+$\mathrm{cos.}\,a-\mathrm{cos.}\,b
+=2\,\mathrm{sin.}\,\dfrac{a+b}{2}\,
+\mathrm{sin.}\,\dfrac{b-a}{2}$，且
+$\mathrm{sin.}\,a-\mathrm{sin.}\,b
+=-2\,\mathrm{sin.}\,\dfrac{b-a}{2}\,
+\mathrm{cos.}\,\dfrac{a+b}{2}$，
+由此便有
+\[
+\begin{aligned}
+\mathfrak{P}\,\mathrm{cos.}\,\Phi
+-\mathfrak{Q}\,\mathrm{sin.}\,\Phi
+&=\frac{-(n+1)\,\mathrm{sin.}\,
+\frac12(3\theta-2\Phi)}
+{2\,\mathrm{sin.}\,\frac12\theta}\qquad\text{且}\\
+\mathfrak{P}\,\mathrm{sin.}\,\Phi
++\mathfrak{Q}\,\mathrm{cos.}\,\Phi
+&=\frac{-(n+1)\,\mathrm{cos.}\,
+\frac12(3\theta-2\Phi)}
+{2\,\mathrm{sin.}\,\frac12\theta},
+\end{aligned}
+\]
+由此所求的积分部分将是
+\[
+\begin{aligned}
+\frac{-4}{n+1}e^{x\,\mathrm{cos.}\,\theta}
+\mathrm{sin.}\,\tfrac12\theta
+\Bigl\{&\mathrm{sin.}\,\tfrac12
+(3\theta+2x\,\mathrm{sin.}\,\theta)
+\int e^{-x\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{cos.}\,(x\,\mathrm{sin.}\,\theta)\\
+&-\mathrm{cos.}\,\tfrac12
+(3\theta+2x\,\mathrm{sin.}\,\theta)
+\int e^{-x\,\mathrm{cos.}\,\theta}X\partial x\,
+\mathrm{sin.}\,(x\,\mathrm{sin.}\,\theta)\Bigr\}.
+\end{aligned}
+\]
+因此依次为 $\theta$ 代入角
+$\dfrac{2\pi}{n+1}$、$\dfrac{4\pi}{n+1}$、
+$\dfrac{6\pi}{n+1}$ 等等，只要它们小于 $\pi$，
+并把所有这些部分收集成一个总和；若 $n+1$ 是偶数，
+还须另外加上 $\dfrac{2}{n+1}e^{-x}\int e^{x}X\partial x$，
+这样便将得到 $y$ 本身的值。
+
+\section*{推论 1}
+\textbf{1195.} 若所提出的方程推进到无穷，以致 $n$
+是无穷大的数，先前的角 $\theta$ 全都是无穷小，
+因此数目无穷，直到偶数 $2i$ 开始与 $n+1$ 有有限的
+比为止；那时为 $\theta$ 将接续一切有限的角，
+它们按算术级数递增，其差是 $\dfrac{2\pi}{n+1}$，
+一直到 $\pi$，其数目同样是无穷的。
+
+\section*{推论 2}
+\textbf{1196.} 只要角 $\theta$ 是无穷小，由它产生的
+积分部分便取这一形式
+\[
+\frac{-\theta\theta e^{x}}{n+1}
+\Bigl[(3+2x)\int e^{-x}X\partial x
+-\int e^{-x}Xx\partial x\Bigr],
+\]
+\emph{译注：原书此式第二积分前印作 $1$；按上文
+$\theta\to0$ 的展开复核，应为
+$2\int e^{-x}Xx\partial x$，疑原书漏印因子 $2$，
+此处照录。}
+它既然被无穷大的立方所除，这类公式的无穷多
+也应视为消失的。
+
+\section*{推论 3}
+\textbf{1197.} 若 $X=0$，这一方程
+$0=y+\dfrac{\partial y}{\partial x}
++\dfrac{\partial\partial y}{\partial x^{2}}
++\dfrac{\partial^{3}y}{\partial x^{3}}+\cdots\cdots
++\dfrac{\partial^{n}y}{\partial x^{n}}$
+的积分将是，而它的任一部分是
+\[
+e^{x\,\mathrm{cos.}\,\theta}
+\Bigl[\mathfrak{A}\,\mathrm{sin.}\,
+\tfrac12(3\theta+2x\,\mathrm{sin.}\,\theta)
++\mathfrak{B}\,\mathrm{cos.}\,
+\tfrac12(3\theta+2x\,\mathrm{sin.}\,\theta)\Bigr],
+\]
+即更简单地
+$\mathfrak{A}e^{x\,\mathrm{cos.}\,\theta}
+\mathrm{cos.}\,(\zeta+x\,\mathrm{sin.}\,\theta)$。
+因此既然若 $n$ 是无穷大的数，为 $\theta$ 可以取
+任一角，那一方程的任一特积分将是
+$y=\mathfrak{A}e^{x\,\mathrm{cos.}\,\theta}
+\mathrm{cos.}\,(x\,\mathrm{sin.}\,\theta+\zeta)$，
+为 $\zeta$ 也取任一角。
+
+\section*{附注}
+\textbf{1198.} 但这一推进到无穷的微分方程
+\[
+X=y+\frac{\partial y}{\partial x}
++\frac{\partial\partial y}{\partial x^{2}}
++\frac{\partial^{3}y}{\partial x^{3}}+\mathrm{etc.},
+\]
+其中 $X$ 表示 $x$ 的任一函数，它的积分是否能比用
+无数消失部分之和更方便地表示出来，这个问题属于
+更高的探究，而分析的界限似乎尚未推进到足以达到
+这一目的。固然，在 $X$ 是整有理函数的情形下，
+例如 $X=a+bx+cx^{2}+dx^{3}+ex^{4}+\mathrm{etc.}$，
+事情没有任何困难，因为取
+$y=\alpha+\beta x+\gamma x^{2}+\delta x^{3}
++\varepsilon x^{4}+\mathrm{etc.}+v$，
+系数 $\alpha$、$\beta$、$\gamma$ 等总能这样确定，
+使代入后得出这样一个方程
+$0=v+\dfrac{\partial v}{\partial x}
++\dfrac{\partial\partial v}{\partial x^{2}}
++\dfrac{\partial^{3}v}{\partial x^{3}}+\mathrm{etc.}$，
+它的特积分是值
+$v=\mathfrak{A}e^{x\,\mathrm{cos.}\,\theta}
+\mathrm{cos.}\,(x\,\mathrm{sin.}\,\theta+\zeta)$，
+为 $\theta$ 与 $\zeta$ 取任一角。但由这种给定的
+$X$ 的值，找出 $\alpha=a-b$、$\beta=b-2c$、
+$\gamma=c-3d$、$\delta=d-4e$、$\varepsilon=e-5f$
+等等。但一般地，既然
+$\dfrac{\partial X}{\partial x}
+=\dfrac{\partial y}{\partial x}
++\dfrac{\partial\partial y}{\partial x^{2}}
++\dfrac{\partial^{3}y}{\partial x^{3}}+\mathrm{etc.}$，
+显然总是，置 $y=X-\dfrac{\partial X}{\partial x}+v$，
+那一方程便变换为
+$0=v+\dfrac{\partial v}{\partial x}
++\dfrac{\partial\partial v}{\partial x^{2}}
++\dfrac{\partial^{3}v}{\partial x^{3}}+\mathrm{etc.}$
+
+\section*{推论}
+\textbf{1199.} 因此出乎意料地，我们得到了这一推进
+到无穷的微分方程
+$X=y+\dfrac{\partial y}{\partial x}
++\dfrac{\partial\partial y}{\partial x^{2}}
++\dfrac{\partial^{3}y}{\partial x^{3}}
++\dfrac{\partial^{4}y}{\partial x^{4}}+\mathrm{etc.}$
+的完全积分；我们现在知道对它有
+\[
+y=X-\frac{\partial X}{\partial x}
++\mathfrak{A}e^{x\,\mathrm{cos.}\,\theta}
+\mathrm{cos.}\,(x\,\mathrm{sin.}\,\theta+\zeta),
+\]
+最后一项由于角 $\theta$ 与 $\zeta$ 是任意的，
+可以无穷地倍增。而这一形式应判定为与那个由其
+解法产生的极其复杂的形式等价。
+
+\section*{问题 159}
+\textbf{1200.} 设所提出的是微分方程
+\[
+X=y+\frac{n}{a}\frac{\partial y}{\partial x}
++\frac{n(n-1)}{1\cdot2a^{2}}
+\frac{\partial\partial y}{\partial x^{2}}
++\frac{n(n-1)(n-2)}{1\cdot2\cdot3a^{3}}
+\frac{\partial^{3}y}{\partial x^{3}}+\mathrm{etc.},
+\]
+其中 $n$ 是正整数，以致项数有限，求它的完全积分。
+
+\emph{解。} 这里要考虑的代数形式是
+$P=1+\dfrac{n}{a}z+\dfrac{n(n-1)}{1\cdot2}
+\dfrac{z^{2}}{a^{2}}+\mathrm{etc.}
+=\left(1+\dfrac{z}{a}\right)^{n}$，
+它因此只有彼此相等的一次因子 $z+a$。既然因此
+$\dfrac{P}{(a+z)^{n}}=\dfrac{1}{a^{n}}$，由 §1163
+立即收集得所求的积分
+\[
+y=a^{n}e^{-ax}\int\partial x\int\partial x
+\int\partial x\cdots\cdots\int e^{ax}X\partial x,
+\]
+直到积分号的数目等于指数 $n$ 为止。但这一形式
+可以用下面的方式分解为简单积分，借助于我们所知
+的一般化约
+$\int\partial x\int V\partial x
+=x\int V\partial x-\int Vx\partial x$，
+由此
+\[
+\begin{aligned}
+\int\partial x\int e^{ax}X\partial x
+&=x\int e^{ax}X\partial x-\int e^{ax}Xx\partial x,\\
+\int\partial x\int\partial x\int e^{ax}X\partial x
+&=\tfrac12x^{2}\int e^{ax}X\partial x
+-x\int e^{ax}Xx\partial x+\int e^{ax}Xx^{2}\partial x,\\
+\int\partial x\int\partial x\int\partial x
+\int e^{ax}X\partial x
+&=\frac{x^{3}}{1\cdot2\cdot3}\int e^{ax}X\partial x
+-\frac{x^{2}}{2}\int e^{ax}Xx\partial x\\
+&\qquad+x\int e^{ax}Xx^{2}\partial x
+-\int e^{ax}Xx^{3}\partial x,\qquad\mathrm{etc.}
+\end{aligned}
+\]
+因此既然积分号的数目 $=n$，我们断定将有
+\[
+\begin{aligned}
+y=\frac{a^{n}e^{-ax}}{1\cdot2\cdot3\cdots(n-1)}
+\Bigl[&x^{n-1}\int e^{ax}X\partial x
+-\frac{n-1}{1}x^{n-2}\int e^{ax}Xx\partial x\\
+&+\frac{(n-1)(n-2)}{1\cdot2}x^{n-3}
+\int e^{ax}Xx^{2}\partial x-\mathrm{etc.}\Bigr],
+\end{aligned}
+\]
+其中既然每个积分都包含一个任意常数，显然这一
+积分是完全的。
+
+\section*{推论 1}
+\textbf{1201.} 因此若 $X=0$，所提出的微分方程的
+完全积分将是
+$y=e^{-ax}(\mathfrak{A}x^{n-1}+\mathfrak{B}x^{n-2}
++\mathfrak{C}x^{n-3}+\mathfrak{D}x^{n-4}
++\mathrm{etc.}+\mathfrak{M}x+\mathfrak{N})$，
+其中任意常数 $\mathfrak{A}$、$\mathfrak{B}$、
+$\mathfrak{C}$ 等的数目处处 $=n$。
+
+\section*{推论 2}
+\textbf{1202.} 若 $n$ 是无穷大的数，同时量 $a$ 也
+取为无穷大，以致 $a=nc$，要积分的方程便推进到
+无穷，并且将是
+\[
+X=y+\frac{1}{c}\frac{\partial y}{\partial x}
++\frac{1}{1\cdot2c^{2}}
+\frac{\partial\partial y}{\partial x^{2}}
++\frac{1}{1\cdot2\cdot3c^{3}}
+\frac{\partial^{3}y}{\partial x^{3}}+\mathrm{etc.}
+\]
+但积分方程应用于这一情形并不提供任何光明。
+
+\section*{推论 3}
+\textbf{1203.} 但 $y$ 无论是 $x$ 的什么函数，显然
+若在 $x$ 的位置写 $x+\dfrac{1}{c}$，它便化为
+$y+\dfrac{1}{c}\dfrac{\partial y}{\partial x}
++\dfrac{1}{1\cdot2c^{2}}
+\dfrac{\partial\partial y}{\partial x^{2}}
++\dfrac{1}{1\cdot2\cdot3c^{3}}
+\dfrac{\partial^{3}y}{\partial x^{3}}+\mathrm{etc.}$；
+它既然应当等于 $X$，反过来便清楚，$y$ 等于 $x$ 的
+那个函数，它由 $X$ 产生，若在 $X$ 中在 $x$ 的位置
+写 $x-\dfrac{1}{c}$。
+
+\section*{附注 1}
+\textbf{1204.} 为了使这一点更容易显现，观察到，
+若所提出的是这种方程
+$X=Ay+B\dfrac{\partial y}{\partial x}
++C\dfrac{\partial\partial y}{\partial x^{2}}
++D\dfrac{\partial^{3}y}{\partial x^{3}}+\mathrm{etc.}$，
+总是不用任何积分，便能用逼近法
+（\emph{per approximationem}）以这种方式找到一个
+特积分：置
+$y=\alpha X+\beta\dfrac{\partial X}{\partial x}
++\gamma\dfrac{\partial\partial X}{\partial x^{2}}
++\delta\dfrac{\partial^{3}X}{\partial x^{3}}
++\mathrm{etc.}$，
+作了代入后将有
+\[
+\begin{aligned}
+X={}&A\alpha X+A\beta\frac{\partial X}{\partial x}
++A\gamma\frac{\partial\partial X}{\partial x^{2}}
++A\delta\frac{\partial^{3}X}{\partial x^{3}}
++\mathrm{etc.}\\
+&+B\alpha\phantom{X}+B\beta\phantom{\frac{\partial X}{\partial x}}
++B\gamma\\
+&+C\alpha\phantom{X}+C\beta\\
+&+D\alpha,
+\end{aligned}
+\]
+于是系数 $\alpha$、$\beta$、$\gamma$、$\delta$ 等
+这样确定，使 $\alpha=\dfrac{1}{A}$，其余则
+\[
+\begin{aligned}
+\beta&=-\frac{B\alpha}{A}=-\frac{B}{A^{2}},\\
+\gamma&=\frac{-C\alpha-B\beta}{A}
+=-\frac{C}{A^{2}}+\frac{B^{2}}{A^{3}},\\
+\delta&=\frac{-D\alpha-C\beta-B\gamma}{A}
+=-\frac{D}{A^{2}}+\frac{2BC}{A^{3}}-\frac{B^{3}}{A^{4}},\\
+\varepsilon&=\frac{-E\alpha-D\beta-C\gamma-B\delta}{A}
+=-\frac{E}{A^{2}}+\frac{2BD+C^{2}}{A^{3}}
+-\frac{3B^{2}C}{A^{4}}+\frac{B^{4}}{A^{5}},
+\qquad\mathrm{etc.}
+\end{aligned}
+\]
+它们若适应于问题中的情形，便成为
+$y=X-\dfrac{1}{c}\dfrac{\partial X}{\partial x}
++\dfrac{1}{1\cdot2c^{2}}
+\dfrac{\partial\partial X}{\partial x^{2}}
+-\dfrac{1}{1\cdot2\cdot3c^{3}}
+\dfrac{\partial^{3}X}{\partial x^{3}}+\mathrm{etc.}$
+由此在 $n=\infty$ 且 $a=nc$ 的情形下收集得
+$y=X-\dfrac{1}{c}\dfrac{\partial X}{\partial x}
++\dfrac{1}{1\cdot2c^{2}}
+\dfrac{\partial\partial X}{\partial x^{2}}
+-\dfrac{1}{1\cdot2\cdot3c^{3}}
+\dfrac{\partial^{3}X}{\partial x^{3}}+\mathrm{etc.}$，
+这一表达式即使推进到无穷，也显然确定 $x$ 的那个
+函数，它由 $X$ 产生，若在 $x$ 的位置写
+$x-\dfrac{1}{c}$。但若我们用记号 $X'$ 称呼这一
+新函数，并置 $y=X'+v$，推论 2 的方程便化为
+$0=v+\dfrac{1}{c}\dfrac{\partial v}{\partial x}
++\dfrac{1}{1\cdot2c^{2}}
+\dfrac{\partial\partial v}{\partial x^{2}}
++\dfrac{1}{1\cdot2\cdot3c^{3}}
+\dfrac{\partial^{3}v}{\partial x^{3}}+\mathrm{etc.}$，
+它的任一特积分是 $v=\mathfrak{A}e^{-ncx}x^{m}$，
+其中 $n$ 是无穷大的数，而 $m$ 是任一正整数。
+
+\section*{附注 2}
+\textbf{1205.} 这些把我引向关于级数求和的下述
+思考。设即有任一系列
+\[
+\begin{array}{ccccccc}
+1&2&3&4&&&x\\
+A,&B,&C,
+&D,&\cdots\cdots\cdots,&T,
+\end{array}
+\]
+其中与指数 $x$ 相应的项是 $T$，
+$x$ 的任一函数。置所有这些项之和
+$A+B+C
++D+\cdots\cdots+T=y$，
+并且显然 $y$ 将是 $x$ 的这样一个函数：若在其中
+在 $x$ 的位置写 $x-1$，便将得出同一个和减去
+最后一项，即 $y-T$。但在 $x$ 的位置
+写 $x-1$，函数 $y$ 便化为
+$y-\dfrac{\partial y}{\partial x}
++\dfrac{\partial\partial y}{1\cdot2\partial x^{2}}
+-\dfrac{\partial^{3}y}{1\cdot2\cdot3\partial x^{3}}
++\mathrm{etc.}$，
+由此产生方程
+$T=\dfrac{\partial y}{\partial x}
+-\dfrac{\partial\partial y}{1\cdot2\partial x^{2}}
++\dfrac{\partial^{3}y}{1\cdot2\cdot3\partial x^{3}}
+-\mathrm{etc.}$，
+它一经积分，置 $\int T\partial x=X$，
+便成为
+$X=y-\dfrac{1}{1\cdot2}\dfrac{\partial y}{\partial x}
++\dfrac{1}{1\cdot2\cdot3}
+\dfrac{\partial\partial y}{\partial x^{2}}
+-\dfrac{1}{1\cdot2\cdot3\cdot4}
+\dfrac{\partial^{3}y}{\partial x^{3}}+\mathrm{etc.}$，
+让我们看看它应当如何积分，当我们把它弄得
+稍微更一般一些的时候。
+
+\section*{问题 160}
+\textbf{1206.} 设所提出的是微分方程
+\[
+X=\frac{n}{a}y-\frac{n(n-1)}{1\cdot2a^{2}}
+\frac{\partial y}{\partial x}
++\frac{n(n-1)(n-2)}{1\cdot2\cdot3a^{3}}
+\frac{\partial\partial y}{\partial x^{2}}-\mathrm{etc.},
+\]
+求它的完全积分。
+
+\emph{解。} 由此形成这一代数量
+\[
+P=\frac{n}{a}-\frac{n(n-1)}{1\cdot2a^{2}}z
++\frac{n(n-1)(n-2)}{1\cdot2\cdot3a^{3}}zz
+-\mathrm{etc.}
+=\frac{1-\left(1-\dfrac{z}{a}\right)^{n}}{z},
+\]
+即 $P=\dfrac{a^{n}-(a-z)^{n}}{a^{n}z}$，
+它的任一双重因子将有形式
+$aa-2a(a-z)\,\mathrm{cos.}\,2\zeta+(a-z)^{2}$，
+其中角 $2\zeta=\dfrac{2i\pi}{n}$。但这一形式化为
+$2aa(1-\mathrm{cos.}\,2\zeta)
+-2az(1-\mathrm{cos.}\,2\zeta)+zz$，
+即 $4aa\,\mathrm{sin.}\,\zeta^{2}
+-4az\,\mathrm{sin.}\,\zeta^{2}+zz$，
+它与一般形式 $ff+2fz\,\mathrm{cos.}\,\theta+zz$
+相比较，给出 $f=2a\,\mathrm{sin.}\,\zeta$，且
+$\mathrm{cos.}\,\theta=-\mathrm{sin.}\,\zeta$，
+由此 $\theta=90^{\circ}+\zeta$，且
+$\mathrm{sin.}\,\theta=\mathrm{cos.}\,\zeta$，
+其中 $\zeta=\dfrac{i\pi}{n}$。现在为了找到由此
+产生的积分部分，考虑形式
+\[
+\frac{\partial P}{\partial z}
+=\frac{-a^{n}+\bigl[a+(n-1)z\bigr](a-z)^{n-1}}
+{a^{n}zz},
+\]
+在其中置
+$z=-f(\mathrm{cos.}\,\theta+\surd-1\cdot
+\mathrm{sin.}\,\theta)$，即
+$z=2a\,\mathrm{sin.}\,\zeta\,
+(\mathrm{sin.}\,\zeta-\surd-1\cdot
+\mathrm{cos.}\,\zeta)
+=a(1-\mathrm{cos.}\,2\zeta-\surd-1\cdot
+\mathrm{sin.}\,2\zeta)$，
+以致 $a-z=a(\mathrm{cos.}\,2\zeta+\surd-1\cdot
+\mathrm{sin.}\,2\zeta)$，
+便得出
+\[
+\begin{aligned}
+\mathfrak{P}+\mathfrak{Q}\surd-1
+={}&\bigl[-1+\bigl[n-(n-1)(\mathrm{cos.}\,2\zeta
++\surd-1\cdot\mathrm{sin.}\,2\zeta)\bigr]\\
+&\times\bigl(\mathrm{cos.}\,2(n-1)\zeta
++\surd-1\cdot\mathrm{sin.}\,2(n-1)\zeta\bigr)\bigr]\\
+&\big/\bigl[-4aa\,\mathrm{sin.}\,\zeta^{2}
+(\mathrm{cos.}\,2\zeta+\surd-1\cdot
+\mathrm{sin.}\,2\zeta)\bigr].
+\end{aligned}
+\]
+\emph{译注：原书 p.385 页眉误作 CAPVT V.，
+应为 CAPVT IV.，此处照录并注明。}
+但既然 $\mathrm{cos.}\,2n\zeta=1$ 且
+$\mathrm{sin.}\,2n\zeta=0$，将有
+$\mathrm{cos.}\,2(n-1)\zeta=\mathrm{cos.}\,2\zeta$
+且 $\mathrm{sin.}\,2(n-1)\zeta
+=-\mathrm{sin.}\,2\zeta$，
+因此
+\[
+\mathfrak{P}+\mathfrak{Q}\surd-1
+=\frac{-n+n(\mathrm{cos.}\,2\zeta
+-\surd-1\cdot\mathrm{sin.}\,2\zeta)}
+{-4aa\,\mathrm{sin.}\,\zeta^{2}
+(\mathrm{cos.}\,2\zeta+\surd-1\cdot
+\mathrm{sin.}\,2\zeta)},
+\]
+它化为这一形式
+\[
+\mathfrak{P}+\mathfrak{Q}\surd-1
+=\frac{n}{4aa\,\mathrm{sin.}\,\zeta^{2}}
+\bigl(\mathrm{cos.}\,2\zeta
+-\surd-1\cdot\mathrm{sin.}\,2\zeta
+-\mathrm{cos.}\,4\zeta
++\surd-1\cdot\mathrm{sin.}\,4\zeta\bigr),
+\]
+由此断定
+\[
+\begin{aligned}
+\mathfrak{P}&=\frac{n}{4aa\,\mathrm{sin.}\,\zeta^{2}}
+(\mathrm{cos.}\,2\zeta-\mathrm{cos.}\,4\zeta)
+=\frac{n}{2aa\,\mathrm{sin.}\,\zeta}\,
+\mathrm{sin.}\,3\zeta,\\
+\mathfrak{Q}&=-\frac{n}{4aa\,\mathrm{sin.}\,\zeta^{2}}
+(\mathrm{sin.}\,2\zeta-\mathrm{sin.}\,4\zeta)
+=\frac{n}{2aa\,\mathrm{sin.}\,\zeta}\,
+\mathrm{cos.}\,3\zeta,
+\end{aligned}
+\]
+于是
+$\mathfrak{P}\mathfrak{P}+\mathfrak{Q}\mathfrak{Q}
+=\dfrac{nn}{4a^{4}\mathrm{sin.}\,\zeta^{2}}$，
+并且置 $\Phi=2ax\,\mathrm{sin.}\,\zeta\,
+\mathrm{cos.}\,\zeta=ax\,\mathrm{sin.}\,2\zeta$，
+将有
+$\mathfrak{P}\,\mathrm{cos.}\,\Phi
+-\mathfrak{Q}\,\mathrm{sin.}\,\Phi
+=\dfrac{n}{2aa\,\mathrm{sin.}\,\zeta}\,
+\mathrm{sin.}\,(3\zeta-\Phi)$ 且
+$\mathfrak{P}\,\mathrm{sin.}\,\Phi
++\mathfrak{Q}\,\mathrm{cos.}\,\Phi
+=\dfrac{n}{2aa\,\mathrm{sin.}\,\zeta}\,
+\mathrm{cos.}\,(3\zeta-\Phi)$。
+因此由此产生的积分部分将是
+\[
+\begin{aligned}
+\frac{4aa\,\mathrm{sin.}\,\zeta}{n}
+e^{2ax\,\mathrm{sin.}\,\zeta^{2}}
+\Bigl\{&\mathrm{sin.}\,(3\zeta-\Phi)
+\int e^{-2ax\,\mathrm{sin.}\,\zeta^{2}}X\partial x\,
+\mathrm{cos.}\,\Phi\\
+&+\mathrm{cos.}\,(3\zeta-\Phi)
+\int e^{-2ax\,\mathrm{sin.}\,\zeta^{2}}X\partial x\,
+\mathrm{sin.}\,\Phi\Bigr\},
+\end{aligned}
+\]
+其中依次为 $\zeta$ 必须写下这些角
+$\dfrac{\pi}{n}$、$\dfrac{2\pi}{n}$、
+$\dfrac{3\pi}{n}$、$\dfrac{4\pi}{n}$ 等等，
+只要它们小于直角；但若 $n$ 是偶数，还须另外加上
+$-\dfrac{2aa}{n}e^{2ax}\int e^{-2ax}X\partial x$，
+这样便将收集得 $y$ 本身的真值。
+
+\section*{推论 1}
+\textbf{1207.} 若 $X=0$，由任一角 $\zeta$ 产生的
+部分便取这一形式
+$e^{2ax\,\mathrm{sin.}\,\zeta^{2}}
+\bigl[\mathfrak{A}\,\mathrm{sin.}\,
+(3\zeta-ax\,\mathrm{sin.}\,2\zeta)
++\mathfrak{B}\,\mathrm{cos.}\,
+(3\zeta-ax\,\mathrm{sin.}\,2\zeta)\bigr]$，
+即这一形式
+$\mathfrak{A}e^{2ax\,\mathrm{sin.}\,\zeta^{2}}
+\mathrm{sin.}\,(\alpha+ax\,\mathrm{sin.}\,2\zeta)$，
+其中 $\alpha$ 表示任一常角。
+
+\section*{推论 2}
+\textbf{1208.} 找到任一特积分 $y=V$，它满足所提出
+的方程，若然后置 $y=V+v$，便将产生这一方程
+$0=\dfrac{n}{a}v-\dfrac{n(n-1)}{1\cdot2a^{2}}
+\dfrac{\partial v}{\partial x}
++\dfrac{n(n-1)(n-2)}{1\cdot2\cdot3a^{3}}
+\dfrac{\partial\partial v}{\partial x^{2}}
+-\mathrm{etc.}$，
+由此完全积分将是
+$y=V+\mathfrak{A}e^{2ax\,\mathrm{sin.}\,\zeta^{2}}
+\mathrm{sin.}\,(\alpha+ax\,\mathrm{sin.}\,2\zeta)$，
+最后一部分按 $\zeta$ 的一切值倍增。
+
+\section*{推论 3}
+\textbf{1209.} 若取 $n=\infty$ 且 $a=n$，以致产生
+推进到无穷的微分方程
+\[
+X=y-\frac{1}{1\cdot2}\frac{\partial y}{\partial x}
++\frac{1}{1\cdot2\cdot3}
+\frac{\partial\partial y}{\partial x^{2}}
+-\frac{1}{1\cdot2\cdot3\cdot4}
+\frac{\partial^{3}y}{\partial x^{3}}-\mathrm{etc.},
+\]
+$y$ 将是级数的求和项（\emph{terminus summatorius}），
+其与指数 $x$ 相应的通项是
+$T=\dfrac{\partial X}{\partial x}$。
+因此只要角 $\zeta=\dfrac{i\pi}{n}$ 是无穷小，
+由于 $\Phi=2i\pi x$，任一积分部分是
+\[
+\begin{aligned}
+4i\pi e^{\frac{2ii\pi\pi}{n}x}
+\Bigl\{&\mathrm{sin.}\,
+\left(\frac{3i\pi}{n}-2i\pi x\right)
+\int e^{-\frac{2ii\pi\pi}{n}x}X\partial x\,
+\mathrm{cos.}\,(2i\pi x)\\
+&+\mathrm{cos.}\,
+\left(\frac{3i\pi}{n}-2i\pi x\right)
+\int e^{-\frac{2ii\pi\pi}{n}x}X\partial x\,
+\mathrm{sin.}\,(2i\pi x)\Bigr\},
+\end{aligned}
+\]
+而略去消失的项，
+$4i\pi\bigl[\mathrm{cos.}\,(2i\pi x)
+\int X\partial x\,\mathrm{sin.}\,(2i\pi x)
+-\mathrm{sin.}\,(2i\pi x)
+\int X\partial x\,\mathrm{cos.}\,(2i\pi x)\bigr]$；
+若现在在这里依次为 $i$ 代入一切整数 $1$、$2$、$3$
+等等，以这种方式产生的一切公式之和将给出 $y$
+本身的真而完全的值。
+
+\section*{附注}
+\textbf{1210.} 但对于所提出的方程，用上面指明的
+方法，可以用微分级数找到一个特积分，置
+$y=\mathfrak{A}X+\mathfrak{B}\dfrac{\partial X}{\partial x}
++\mathfrak{C}\dfrac{\partial\partial X}{\partial x^{2}}
++\mathfrak{D}\dfrac{\partial^{3}X}{\partial x^{3}}
++\mathfrak{E}\dfrac{\partial^{4}X}{\partial x^{4}}
++\mathrm{etc.}$；
+因为作了代入后找出
+\[
+\begin{aligned}
+\mathfrak{A}=\frac{a}{n},\quad
+\mathfrak{B}=\frac{n-1}{2n},\quad
+\mathfrak{C}=\frac{nn-1}{12an},\quad
+\mathfrak{D}=\frac{nn-1}{24aan},\\
+\mathfrak{E}=\frac{-(nn-1)(nn-19)}{720a^{3}n},
+\qquad\mathrm{etc.}
+\end{aligned}
+\]
+固然难以一般地指定这一级数的递进规律。但对于
+$n=\infty$ 且 $a=n$ 的情形，它在级数学说中尤其
+值得注意，这些系数如此：
+$\mathfrak{A}=1$、$\mathfrak{B}=\dfrac12$、
+$\mathfrak{C}=\dfrac{1}{12}$、$\mathfrak{D}=0$、
+$\mathfrak{E}=-\dfrac{1}{720}$ 等等，
+由此产生那个形式本身，我曾经一般地为求和项给出
+过它。但承认这一求和项适合 $V$，方程 $y=V$ 那时
+将是所提出方程的一个特积分，而完全积分则很容易
+展出，只要为 $i$ 依次写下 $1$、$2$、$3$、$4$ 等等
+一切数，把这种公式
+$\mathfrak{A}\,\mathrm{sin.}\,(\alpha+2i\pi x)$
+全都加到 $V$ 上，其中为任一角 $\alpha$ 可以任意
+取。但这些值每一个都满足方程
+$0=v-\dfrac{1}{1\cdot2}\dfrac{\partial v}{\partial x}
++\dfrac{1}{1\cdot2\cdot3}
+\dfrac{\partial\partial v}{\partial x^{2}}
+-\dfrac{1}{1\cdot2\cdot3\cdot4}
+\dfrac{\partial^{3}v}{\partial x^{3}}+\mathrm{etc.}$，
+这一点很容易显示。为简短起见置 $2i\pi=m$，
+以致 $v=\mathrm{sin.}\,(\alpha+mx)$，作了代入后
+应当成为
+\[
+0=\begin{cases}
+\mathrm{sin.}\,(\alpha+mx)
+\left(1-\dfrac{mm}{1\cdot2\cdot3}
++\dfrac{m^{4}}{1\cdot2\cdot3\cdot4\cdot5}
+-\mathrm{etc.}\right)
+=\mathrm{sin.}\,(\alpha+mx)\dfrac{1}{m}
+\mathrm{sin.}\,m,\\[4pt]
+\mathrm{cos.}\,(\alpha+mx)
+\left(-\dfrac{m}{1\cdot2}
++\dfrac{m^{3}}{1\cdot2\cdot3\cdot4}
+-\mathrm{etc.}\right)
+=\mathrm{cos.}\,(\alpha+mx)\dfrac{1}{m}
+(\mathrm{cos.}\,m-1).
+\end{cases}
+\]
+但既然 $m=2i\pi$，显然既 $\mathrm{sin.}\,m=0$，
+也 $\mathrm{cos.}\,m-1=0$。
+
+\section*{问题 161}
+\textbf{1211.} 设所提出的是微分方程
+\[
+X=y+\frac{n(n-1)}{1\cdot2}
+\frac{\partial\partial y}{a^{2}\partial x^{2}}
++\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}
+\frac{\partial^{4}y}{a^{4}\partial x^{4}}+\mathrm{etc.},
+\]
+求它的完全积分。
+
+\emph{解。} 这里要形成的代数量是
+$P=1+\dfrac{n(n-1)}{1\cdot2}\dfrac{zz}{a^{2}}
++\dfrac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}
+\dfrac{z^{4}}{a^{4}}+\mathrm{etc.}$，
+它显然化为这一形式
+$P=\dfrac12\left(1+\dfrac{z}{a}\right)^{n}
++\dfrac12\left(1-\dfrac{z}{a}\right)^{n}
+=\dfrac{(a+z)^{n}+(a-z)^{n}}{2a^{n}}$，
+它的任一三项因子是
+$(a+z)^{2}-2(aa-zz)\,\mathrm{cos.}\,2\zeta+(a-z)^{2}$，
+取 $2\zeta=\dfrac{(2i+1)\pi}{n}$，即
+$\zeta=\dfrac{(2i+1)\pi}{2n}$。但这一形式化为
+$2aa(1-\mathrm{cos.}\,2\zeta)
++2zz(1+\mathrm{cos.}\,2\zeta)
+=4aa\,\mathrm{sin.}\,\zeta^{2}
++4zz\,\mathrm{cos.}\,\zeta^{2}$，
+这一因子一般地以这种方式表示：
+$aa\,\mathrm{tang.}\,\zeta^{2}+zz$，
+于是与一般形式 $ff+2fz\,\mathrm{cos.}\,\theta+zz$
+相比较，给出 $f=-a\,\mathrm{tang.}\,\zeta$ 且
+$\theta=90^{\circ}$，由此
+$\Phi=-ax\,\mathrm{tang.}\,\zeta$（§1177），
+而要为 $z$ 代入的值
+$-f(\mathrm{cos.}\,\theta+\surd-1\cdot
+\mathrm{sin.}\,\theta)
+=a\,\mathrm{tang.}\,\zeta\cdot\surd-1$，
+以这种方式
+$\dfrac{\partial P}{\partial z}
+=\dfrac{n(a+z)^{n-1}-n(a-z)^{n-1}}{2a^{n}}$
+被置来化入 $\mathfrak{P}+\mathfrak{Q}\surd-1$，
+由此
+\[
+\begin{aligned}
+\mathfrak{P}+\mathfrak{Q}\surd-1
+&=\frac{n}{2a}\Bigl[(1+\mathrm{tang.}\,\zeta
+\cdot\surd-1)^{n-1}
+-(1-\mathrm{tang.}\,\zeta\cdot\surd-1)^{n-1}\Bigr]\\
+&=\frac{n}{2a\,\mathrm{cos.}\,\zeta^{n-1}}
+\bigl[\mathrm{cos.}\,(n-1)\zeta
++\surd-1\cdot\mathrm{sin.}\,(n-1)\zeta\\
+&\qquad\qquad-\mathrm{cos.}\,(n-1)\zeta
++\surd-1\cdot\mathrm{sin.}\,(n-1)\zeta\bigr],
+\end{aligned}
+\]
+因此 $\mathfrak{P}=0$ 且
+$\mathfrak{Q}=\dfrac{n\,\mathrm{sin.}\,(n-1)\zeta}
+{a\,\mathrm{cos.}\,\zeta^{n-1}}$。但由于
+$n\zeta=\dfrac{(2i+1)\pi}{2}$，由此
+$\mathrm{cos.}\,n\zeta=0$ 且
+$\mathrm{sin.}\,n\zeta=\pm1$，视 $i$ 是偶数还是
+奇数而定，将有
+$\mathrm{sin.}\,(n-1)\zeta=\pm\mathrm{cos.}\,\zeta$，
+因此 $\mathfrak{Q}=\dfrac{\pm n}
+{a\,\mathrm{cos.}\,\zeta^{n-2}}$。因此由于
+$\mathrm{cos.}\,\theta=0$，由这一因子产生的积分
+部分是
+\[
+\pm\frac{2a\,\mathrm{cos.}\,\zeta^{n-2}}{n}
+\bigl(\mathrm{cos.}\,\Phi\int X\partial x\,
+\mathrm{sin.}\,\Phi
+-\mathrm{sin.}\,\Phi\int X\partial x\,
+\mathrm{cos.}\,\Phi\bigr),
+\]
+即由于 $\Phi=-ax\,\mathrm{tang.}\,\zeta$，
+\[
+\begin{aligned}
+\pm\frac{2a\,\mathrm{cos.}\,\zeta^{n-2}}{n}
+\Bigl\{&\mathrm{sin.}\,(ax\,\mathrm{tang.}\,\zeta)
+\int X\partial x\,
+\mathrm{cos.}\,(ax\,\mathrm{tang.}\,\zeta)\\
+&-\mathrm{cos.}\,(ax\,\mathrm{tang.}\,\zeta)
+\int X\partial x\,
+\mathrm{sin.}\,(ax\,\mathrm{tang.}\,\zeta)\Bigr\},
+\end{aligned}
+\]
+其中依次为 $\zeta$ 代入角
+$\dfrac{\pi}{2n}$、$\dfrac{3\pi}{2n}$、
+$\dfrac{5\pi}{2n}$、$\dfrac{7\pi}{2n}$ 等等，
+只要它们小于直角，对于它们那里必须交替地写下
+$+$ 与 $-$ 号；所有这些部分收集成一个总和，
+便将给出 $y$ 本身的完全值，只要由角
+$\zeta=\dfrac{\pi}{2}$ 产生的最后一部分——它在
+$n$ 是奇数时发生——只取它的一半。
+
+\section*{推论 1}
+\textbf{1212.} 立即把它适应于 $n=\infty$ 且
+$a=nc$ 的情形，以致所提出的是这一微分方程
+\[
+X=y+\frac{1}{1\cdot2c^{2}}
+\frac{\partial\partial y}{\partial x^{2}}
++\frac{1}{1\cdot2\cdot3\cdot4c^{4}}
+\frac{\partial^{4}y}{\partial x^{4}}+\mathrm{etc.}
+\]
+到无穷。既然因此这里 $\zeta$ 本身的值是无穷小，
+将有 $\mathrm{cos.}\,\zeta=1$ 且
+$\mathrm{tang.}\,\zeta=\zeta
+=\dfrac{(2i+1)\pi}{2n}$，由此
+$ax\,\mathrm{tang.}\,\zeta
+=\dfrac{(2i+1)\pi cx}{2}$，为这个角我们写 $\omega$。
+因此任一积分部分
+$\pm2c\bigl(\mathrm{sin.}\,\omega\int X\partial x\,
+\mathrm{cos.}\,\omega
+-\mathrm{cos.}\,\omega\int X\partial x\,
+\mathrm{sin.}\,\omega\bigr)$，
+其中含糊的符号彼此相应。
+
+\section*{推论 2}
+\textbf{1213.} 若只置角 $\dfrac{\pi cx}{2}=\Phi$，
+全部积分将如此表示：
+\[
+\begin{aligned}
+\frac{y}{2c}={}&+\mathrm{sin.}\,\Phi
+\int X\partial x\,\mathrm{cos.}\,\Phi
+-\mathrm{cos.}\,\Phi
+\int X\partial x\,\mathrm{sin.}\,\Phi\\
+&-\mathrm{sin.}\,3\Phi
+\int X\partial x\,\mathrm{cos.}\,3\Phi
++\mathrm{cos.}\,3\Phi
+\int X\partial x\,\mathrm{sin.}\,3\Phi\\
+&+\mathrm{sin.}\,5\Phi
+\int X\partial x\,\mathrm{cos.}\,5\Phi
+-\mathrm{cos.}\,5\Phi
+\int X\partial x\,\mathrm{sin.}\,5\Phi\\
+&-\mathrm{sin.}\,7\Phi
+\int X\partial x\,\mathrm{cos.}\,7\Phi
++\mathrm{cos.}\,7\Phi
+\int X\partial x\,\mathrm{sin.}\,7\Phi\\
+&\mathrm{etc.},
+\end{aligned}
+\]
+这些公式要推进到无穷。
+
+\section*{推论 3}
+\textbf{1214.} 若置 $c=b\surd-1$，以致有这一无穷
+方程
+\[
+X=y-\frac{\partial\partial y}{1\cdot2b^{2}\partial x^{2}}
++\frac{\partial^{4}y}{1\cdots4bb\partial x^{4}}
+-\frac{\partial^{6}y}{1\cdots6b^{3}\partial x^{6}}
++\mathrm{etc.},
+\]
+而若把角 $\dfrac{\pi bx}{2}$ 称为 $\psi$，
+完全积分将是
+\[
+\begin{aligned}
+\frac{y}{2b}={}&+e^{-\psi}\int e^{\psi}X\partial x
+-e^{\psi}\int e^{-\psi}X\partial x\\
+&-e^{-3\psi}\int e^{3\psi}X\partial x
++e^{3\psi}\int e^{-3\psi}X\partial x\\
+&+e^{-5\psi}\int e^{5\psi}X\partial x
+-e^{5\psi}\int e^{-5\psi}X\partial x\\
+&\mathrm{etc.}
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{1215.} 若对于推论 1 的方程，用上面展出的
+方法，我们寻求用 $X$ 本身的微分表示的特积分，
+并为此目的置
+$y=\mathfrak{A}X
+-\mathfrak{B}\dfrac{\partial\partial X}
+{c^{2}\partial x^{2}}
++\mathfrak{C}\dfrac{\partial^{4}X}
+{c^{4}\partial x^{4}}
+-\mathfrak{D}\dfrac{\partial^{6}X}
+{c^{6}\partial x^{6}}
++\mathfrak{E}\dfrac{\partial^{8}X}
+{c^{8}\partial x^{8}}-\mathrm{etc.}$，
+我们将找出这些系数的值
+$\mathfrak{A}=1$、$\mathfrak{B}=\dfrac{1}{1\cdot2}$、
+$\mathfrak{C}=\dfrac{5}{1\cdots4}$、
+$\mathfrak{D}=\dfrac{61}{1\cdots6}$、
+$\mathfrak{E}=\dfrac{1385}{1\cdots8}$、
+$\mathfrak{F}=\dfrac{50521}{1\cdots10}$ 等等。
+而这一值若置 $=V$，把角 $\dfrac{\pi cx}{2}=\Phi$
+称呼之后，完全积分将是
+$y=V+\mathfrak{A}\,\mathrm{sin.}\,(\alpha+\Phi)
++\mathfrak{B}\,\mathrm{sin.}\,(\beta+3\Phi)
++\mathfrak{C}\,\mathrm{sin.}\,(\gamma+5\Phi)
++\mathfrak{D}\,\mathrm{sin.}\,(\delta+7\Phi)
++\mathrm{etc.}$
+
+\section*{问题 162}
+\textbf{1216.} 设所提出的是微分方程
+\[
+\begin{aligned}
+X={}&y+\frac{n(n-1)}{1\cdot2}
+\frac{\partial y}{a^{2}\partial x}
++\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4}
+\frac{\partial\partial y}{a^{4}\partial x^{2}}\\
+&+\frac{n(n-1)(n-2)(n-3)(n-4)(n-5)}
+{1\cdots6}\frac{\partial^{3}y}{a^{6}\partial x^{3}}
++\mathrm{etc.},
+\end{aligned}
+\]
+求它的完全积分。
+
+\emph{解。} 这里要形成的代数量是
+\[
+P=1+\frac{n(n-1)}{1\cdot2a^{2}}z
++\frac{n(n-1)(n-2)(n-3)}{1\cdot2\cdot3\cdot4a^{4}}zz
++\mathrm{etc.}
+=\tfrac12\left(1+\frac{\surd z}{a}\right)^{n}
++\tfrac12\left(1-\frac{\surd z}{a}\right)^{n},
+\]
+正如它由前一问题产生，若在其中在 $z$ 的位置写
+$\surd z$，取角 $\zeta=\dfrac{(2i+1)\pi}{2n}$，
+任一因子将是 $aa\,\mathrm{tang.}\,\zeta^{2}+z$，
+以致这一形式的一切因子都成为实的一次因子。
+因此把这一因子与公式 $\alpha+z$ 相比较，
+将有 $\alpha=aa\,\mathrm{tang.}\,\zeta^{2}$，
+并且取 $\mathfrak{A}=\dfrac{P}{\alpha+z}$，
+置 $z=-\alpha$，由这一因子产生的积分部分将是
+$\dfrac{1}{\mathfrak{A}}e^{-\alpha x}
+\int e^{\alpha x}X\partial x$。但由于 $P$ 在置
+$z=-\alpha$ 时消失，也将有
+$\mathfrak{A}=\dfrac{\partial P}{\partial z}$；
+而微分后
+$\dfrac{\partial P}{\partial z}
+=\dfrac{n}{4a\surd z}
+\bigl[(1+\dfrac{\surd z}{a})^{n-1}
+-(1-\dfrac{\surd z}{a})^{n-1}\bigr]$。
+因此既然必须置
+$\dfrac{\surd z}{a}=\mathrm{tang.}\,\zeta
+\cdot\surd-1$，将有
+$1+\dfrac{\surd z}{a}
+=\dfrac{\mathrm{cos.}\,\zeta
++\surd-1\cdot\mathrm{sin.}\,\zeta}
+{\mathrm{cos.}\,\zeta}$ 且
+$1-\dfrac{\surd z}{a}
+=\dfrac{\mathrm{cos.}\,\zeta
+-\surd-1\cdot\mathrm{sin.}\,\zeta}
+{\mathrm{cos.}\,\zeta}$，
+由此
+$\mathfrak{A}
+=\dfrac{n}{4aa\,\mathrm{tang.}\,\zeta\cdot\surd-1}
+\cdot\dfrac{2\surd-1\cdot
+\mathrm{sin.}\,(n-1)\zeta}
+{\mathrm{cos.}\,\zeta^{n-1}}
+=\dfrac{n\,\mathrm{sin.}\,(n-1)\zeta}
+{2aa\,\mathrm{sin.}\,\zeta\,
+\mathrm{cos.}\,\zeta^{n-2}}$。
+现在应观察到 $n\zeta=\dfrac{(2i+1)\pi}{2}$，
+（其中上号在 $i$ 是偶数时有效，下号在 $i$ 是奇数
+时有效；）那时此外 $\mathrm{cos.}\,n\zeta=0$，
+由此 $\mathrm{sin.}\,(n-1)\zeta
+=\pm\mathrm{cos.}\,\zeta$，由此做成
+$\mathfrak{A}=\dfrac{\pm n}
+{2aa\,\mathrm{sin.}\,\zeta\,
+\mathrm{cos.}\,\zeta^{n-3}}$，
+而所求的积分部分将得到为
+$\pm\dfrac{2aa\,\mathrm{sin.}\,\zeta\,
+\mathrm{cos.}\,\zeta^{n-3}}{n}
+e^{-aa x\,\mathrm{tang.}\,\zeta^{2}}
+\int e^{aa x\,\mathrm{tang.}\,\zeta^{2}}X\partial x$。
+因此现在依次为 $\zeta$ 本身代入值
+$\dfrac{\pi}{2n}$、$\dfrac{3\pi}{2n}$、
+$\dfrac{5\pi}{2n}$、$\dfrac{7\pi}{2n}$ 等等，
+只要它们不超过直角，而所有这些部分收集成一个
+总和，便将给出完全积分，即 $y$ 本身的值。
+
+\section*{推论 1}
+\textbf{1217.} 若置 $n=\infty$ 且 $a=nc$，
+所提出的方程便推进到无穷，并且将是
+\[
+X=y+\frac{1}{1\cdot2c^{2}}\frac{\partial y}{\partial x}
++\frac{1}{1\cdot2\cdot3\cdot4c^{4}}
+\frac{\partial\partial y}{\partial x^{2}}
++\frac{1}{1\cdots6c^{6}}
+\frac{\partial^{3}y}{\partial x^{3}}+\mathrm{etc.},
+\]
+而由此产生的代数形式
+$P=1+\dfrac{z}{1\cdot2c^{2}}
++\dfrac{zz}{1\cdot2\cdot3\cdot4c^{4}}
++\dfrac{z^{3}}{1\cdots6c^{6}}+\mathrm{etc.}
+=\dfrac12e^{\surd z/c}+\dfrac12e^{-\surd z/c}$，
+它的一切一次因子都是实的，并且由于 $\zeta$ 无穷小，
+将有 $\mathrm{tang.}\,\zeta=\zeta
+=\dfrac{(2i+1)\pi}{2n}$，由此因子的一般形式
+$z+\dfrac{(2i+1)^{2}}{4}\pi\pi cc$，
+即 $1+\dfrac{4z}{(2i+1)^{2}\pi\pi cc}$。
+
+\section*{推论 2}
+\textbf{1218.} 为简短起见置角
+$\dfrac{2i+1}{2}\pi=\theta$，将有
+$aa\,\mathrm{tang.}\,\zeta^{2}=\theta\theta cc$，
+但此外 $\mathrm{cos.}\,\zeta=1$ 且
+$\dfrac{2aa\,\mathrm{sin.}\,\zeta}{n}=2\theta cc$，
+由此任一积分部分将是
+$\pm2\theta cc\,e^{-\theta\theta ccx}
+\int e^{\theta\theta ccx}X\partial x$，
+其中依次为 $\theta$ 必须写下所有这些角
+$\dfrac{\pi}{2}$、$\dfrac{3\pi}{2}$、
+$\dfrac{5\pi}{2}$、$\dfrac{7\pi}{2}$、
+$\dfrac{9\pi}{2}$ 等等。
+
+\section*{推论 3}
+\textbf{1219.} 同样这里无论 $cc$ 取为负还是正；
+由此这一无穷微分方程
+$X=y+\dfrac{1}{1\cdot2b}\dfrac{\partial y}{\partial x}
++\dfrac{1}{1\cdot2\cdot3\cdot4bb}
+\dfrac{\partial\partial y}{\partial x^{2}}
++\dfrac{1}{1\cdots6b^{3}}
+\dfrac{\partial^{3}y}{\partial x^{3}}+\mathrm{etc.}$
+的积分将是
+$y=2\theta b\,e^{-\theta\theta bx}
+\int e^{\theta\theta bx}X\partial x$，
+在 $\theta$ 的位置依次写下所有这些角，符号的
+含糊现在已经除去：
+$+\dfrac{\pi}{2}$、$-\dfrac{3\pi}{2}$、
+$+\dfrac{5\pi}{2}$、$-\dfrac{7\pi}{2}$、
+$+\dfrac{9\pi}{2}$ 等等，
+由此若 $X=0$，任一特积分是
+$y=\mathfrak{A}e^{-\theta\theta bx}$。
+
+\section*{问题 163}
+\textbf{1220.} 设所提出的是微分方程
+\[
+\begin{aligned}
+X={}&\frac{n}{a}\frac{\partial y}{\partial x}
++\frac{n(n-1)(n-2)}{1\cdot2\cdot3}
+\frac{\partial\partial y}{a^{3}\partial x^{2}}\\
+&+\frac{n(n-1)(n-2)(n-3)(n-4)}{1\cdots5}
+\frac{\partial^{3}y}{a^{5}\partial x^{3}}+\mathrm{etc.},
+\end{aligned}
+\]
+求它的完全积分。
+
+\emph{解。} 虽然这一方程乘以 $\partial x$ 后
+自发地积分一次，然而还是值得保留这一形式，
+由此成为
+\[
+P=\frac{nz}{a}+\frac{n(n-1)(n-2)}{1\cdot2\cdot3}
+\frac{zz}{a^{3}}
++\frac{n(n-1)(n-2)(n-3)(n-4)}{1\cdots5}
+\frac{z^{3}}{a^{5}}+\mathrm{etc.},
+\]
+它显然可以如此展出：
+$P=\dfrac{\surd z}{2}
+\bigl[(1+\dfrac{\surd z}{a})^{n}
+-(1-\dfrac{\surd z}{a})^{n}\bigr]$，
+它的一个因子固然立即呈现自己，即 $z$；其余的
+则包含在这一形式之中
+$\left(1+\dfrac{\surd z}{a}\right)^{2}
+-2\left(1-\dfrac{z}{aa}\right)
+\mathrm{cos.}\,2\zeta
++\left(1-\dfrac{\surd z}{a}\right)^{2}$，
+取角 $2\zeta=\dfrac{2i\pi}{n}$，即
+$\zeta=\dfrac{i\pi}{n}$，但这一形式将化为
+$2(1-\mathrm{cos.}\,2\zeta)
++\dfrac{2z}{aa}(1+\mathrm{cos.}\,2\zeta)$，
+由此清楚，一般地因子将是
+$aa\,\mathrm{tang.}\,\zeta^{2}+z$，
+它也包含那第一个 $z$ 本身，取 $i=0$。由此置
+$aa\,\mathrm{tang.}\,\zeta^{2}=\alpha$，
+与这一因子相应的积分部分将是
+$\dfrac{1}{\mathfrak{A}}e^{-\alpha x}
+\int e^{\alpha x}X\partial x$，
+若置 $z=-\alpha=-aa\,\mathrm{tang.}\,\zeta^{2}$，
+即 $\surd z=a\,\mathrm{tang.}\,\zeta\cdot\surd-1$，
+取
+\[
+\begin{aligned}
+\mathfrak{A}=\frac{\partial P}{\partial z}
+={}&\frac{1}{4\surd z}
+\Bigl[\left(1+\frac{\surd z}{a}\right)^{n}
+-\left(1-\frac{\surd z}{a}\right)^{n}\Bigr]\\
+&+\frac{n}{4a}
+\Bigl[\left(1+\frac{\surd z}{a}\right)^{n-1}
++\left(1-\frac{\surd z}{a}\right)^{n-1}\Bigr].
+\end{aligned}
+\]
+但
+$\left(1+\dfrac{\surd z}{a}\right)^{n}
+=\dfrac{\mathrm{cos.}\,n\zeta
++\surd-1\cdot\mathrm{sin.}\,n\zeta}
+{\mathrm{cos.}\,\zeta^{n}}$，且
+$\left(1-\dfrac{\surd z}{a}\right)^{n}
+=\dfrac{\mathrm{cos.}\,n\zeta
+-\surd-1\cdot\mathrm{sin.}\,n\zeta}
+{\mathrm{cos.}\,\zeta^{n}}$，
+因此将成为
+$\mathfrak{A}
+=\dfrac{\mathrm{sin.}\,n\zeta}
+{2a\,\mathrm{tang.}\,\zeta\,
+\mathrm{cos.}\,\zeta^{n}}
++\dfrac{n\,\mathrm{cos.}\,(n-1)\zeta}
+{2a\,\mathrm{cos.}\,\zeta^{n-1}}
+=\dfrac{\pm n}{2a\,\mathrm{cos.}\,\zeta^{n-1}}$，
+由于 $\mathrm{sin.}\,n\zeta=0$ 且
+$\mathrm{cos.}\,n\zeta=\pm1$，视数 $i$ 是偶数还是
+奇数而定。因此任一积分部分将如此表示：
+$\pm\dfrac{2a\,\mathrm{cos.}\,\zeta^{n-1}}{n}
+e^{-\alpha x}\int e^{\alpha x}X\partial x$，
+其中 $\alpha=aa\,\mathrm{tang.}\,\zeta^{2}$。
+现在依次为角 $\zeta$ 赋予这些值
+$\dfrac{0\pi}{n}$、$\dfrac{1\pi}{n}$、
+$\dfrac{2\pi}{n}$、$\dfrac{3\pi}{n}$，
+只要它们不超过直角 $\dfrac{\pi}{2}$，
+而所有这些公式连同它们的符号投入一个总和，
+便将给出 $y$ 的完全值。
+
+\section*{推论 1}
+\textbf{1221.} 因此第一个积分部分由角 $\zeta=0$
+产生，由此它将是
+$+\dfrac{2a}{n}\int X\partial x$，
+但它的位置由于上面关于一次因子所举的理由，
+只应当取一半，以致这一第一部分成为
+$=\dfrac{a}{n}\int X\partial x$，
+这一点也由此清楚：置 $z=0$，显然成为
+$\dfrac{P}{z}=\dfrac{n}{a}$。
+
+\section*{推论 2}
+\textbf{1222.} 关于最后一部分也必须如此看待，
+若它由值 $\zeta=\dfrac{\pi}{2}$ 产生，
+这在 $n$ 是偶数时发生。但由于在这一情形下
+$\mathrm{cos.}\,\zeta=0$，这一整个积分部分
+自行消失。
+
+\section*{推论 3}
+\textbf{1223.} 若 $X=0$，任一积分部分将是
+$\mathfrak{A}e^{-aa\,\mathrm{tang.}\,\zeta^{2}x}$，
+其中 $\mathfrak{A}$ 表示任意常数量；因此这一方程
+的特积分将是
+$y=\mathfrak{A}e^{-aa\,\mathrm{tang.}\,\zeta^{2}x}$，
+只要取角 $\zeta=\dfrac{i\pi}{n}$。
+
+\section*{附注}
+\textbf{1224.} 由此置 $n=\infty$ 且 $a=n\surd b$，
+这一推进到无穷的微分方程便可以积分：
+\[
+\frac{X}{\surd b}=\frac{\partial y}{\partial x}
++\frac{\partial\partial y}{1\cdot2\cdot3b\partial x^{2}}
++\frac{\partial^{3}y}{1\cdots5b^{2}\partial x^{3}}
++\frac{\partial^{4}y}{1\cdots7b^{3}\partial x^{4}}
++\mathrm{etc.},
+\]
+即甚至这一由它经一次积分产生的方程
+$\surd b\int X\partial x
+=y+\dfrac{\partial y}{1\cdot2\cdot3b\partial x}
++\dfrac{\partial\partial y}{1\cdots5b^{2}\partial x^{2}}
++\dfrac{\partial^{3}y}{1\cdots7b^{3}\partial x^{3}}
++\mathrm{etc.}$
+因为既然角 $\zeta=\dfrac{i\pi}{n}$ 无穷小，
+将有 $\mathrm{cos.}\,\zeta=1$ 且
+$a\,\mathrm{tang.}\,\zeta=a\zeta=i\pi\surd b$，
+因此 $\alpha=aa\,\mathrm{tang.}\,\zeta^{2}
+=ii\pi\pi b$，将得到任一积分部分
+$\pm2\surd b\cdot e^{-ii\pi\pi bx}
+\int e^{ii\pi\pi bx}X\partial x$，
+由此由 $i=0$ 产生的第一部分，由于上面所举的
+理由化为一半，完全积分将是
+\[
+\begin{aligned}
+\frac{y}{\surd b}={}&\int X\partial x
+-2e^{-\pi\pi bx}\int e^{\pi\pi bx}X\partial x
++2e^{-4\pi\pi bx}\int e^{4\pi\pi bx}X\partial x\\
+&-2e^{-9\pi\pi bx}\int e^{9\pi\pi bx}X\partial x
++2e^{-16\pi\pi bx}\int e^{16\pi\pi bx}X\partial x
+-\mathrm{etc.}
+\end{aligned}
+\]
+
+\section*{例题}
+\textbf{1225.} 设 $n=6$ 且 $a=1$，以致提出要积分
+这一方程
+$X=\dfrac{6\partial y}{\partial x}
++\dfrac{20\partial\partial y}{\partial x^{2}}
++\dfrac{6\partial^{3}y}{\partial x^{3}}$，即
+$\int X\partial x=6y+\dfrac{20\partial y}{\partial x}
++\dfrac{6\partial\partial y}{\partial x^{2}}$。
+因此为角 $\zeta$ 以及由此依赖的值是
+\[
+\begin{aligned}
+\zeta&=0,\ 30^{\circ},\ 60^{\circ}\\
+\mathrm{cos.}\,\zeta&=1,\ \frac{\surd3}{2},\ \frac12,\\
+\alpha&=0,\ \frac13,\ 3,
+\end{aligned}
+\]
+由此收集得所求的积分
+\[
+y=\frac16\int X\partial x
+-\frac{3\surd3}{32}e^{-\frac13x}
+\int e^{\frac13x}X\partial x
++\frac{1}{96}e^{-3x}\int e^{3x}X\partial x,
+\]
+它也将对尝试者显明是满足方程的。

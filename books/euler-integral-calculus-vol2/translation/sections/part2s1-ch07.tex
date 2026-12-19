@@ -1,0 +1,1529 @@
+% 欧拉《积分学原理》卷二 第一部分（Sectio prima）第七章
+% De resolutione aequationis ∂∂y + a x^n y ∂x^2 = 0
+% per series infinitas
+% 《论借无穷级数解方程 ∂∂y + a x^n y ∂x^2 = 0》
+% 底本：source/vol2.pdf（拉丁原文，公有领域，第二版），
+% 原书 p.151--182，§929--§966，问题 117--121。
+% 本文件全译全章。扫描 PDF 页码与原书页码之差在本章为 10
+% （原书 p.151 为 PDF 第 161 页，p.182 为 PDF 第 192 页），
+% 本章范围内未见缺页或重复叶。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，二阶微分 \partial\partial y，
+% 平方写作 xx、yy、cc、bb；l 为双曲对数（今自然对数），
+% \surd 为根号，sin./cos. 照录，e 为指数函数的底，
+% f\colon x 表示 x 的函数。花体字母 \mathfrak{A}、\mathfrak{B}
+% 等照原书与正体字母 A、B 等相区别。
+% 原书多以连乘形式写分母（如 1.2.3、3.5.7），译文在若干
+% 系数与表中将其化简为普通分数或整数，数值经符号计算复核，
+% 未改变原意；原书疑似误印处照录并加译注（见 §944、§966）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论借无穷级数解方程 $\partial\partial y+ax^{n}y\,\partial x^{2}=0$}
+% De resolutione aequationis ∂∂y + a x^n y ∂x^2 = 0
+% per series infinitas
+
+\noindent\emph{译者按：本章原书 p.151--182，§929--§966，
+共问题 117--121，本文件逐句全译。章末两张表（§959、§965）
+原书以连乘记系数，译文改记其数值；下图为译者示意图，
+概括本章由级数解到有限积分与里卡蒂方程的路线。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.8)
+    {方程 $\partial\partial y+ax^{n}y\,\partial x^{2}=0$（§929）\\
+     设 $y$ 为 $x$ 的幂级数，指数差为 $n+2$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.1)
+    {$\lambda=0$ 与 $\lambda=1$ 给出两条级数，合成完全积分\\
+     （§929--§932）；$m=\pm i/2$ 时须引入 $lx$（§934--§939）};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.4)
+    {代换 $y=e^{\int p\,\partial x}z$，取 $pp+ax^{n}=0$（§940）\\
+     级数在 $n=-4i/(2i\pm1)$ 时截断为有限式};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.3)
+    {有限式写成 $P$、$Q$ 与 $e^{\pm ct}$ 或 $\mathrm{sin.}\,bt$、
+     $\mathrm{cos.}\,bt$ 的组合（§944--§955）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {置 $u=\dfrac{\partial y}{y\,\partial x}$ 化为里卡蒂方程\\
+     $\partial u+uu\,\partial x\pm cc\,x^{-4i/(2i+1)}\partial x=0$
+     （§956--§966）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {$i$ 为任意整数；$P$、$Q$、$R$、$S$ 为截断多项式，\\
+     满足 $PR-QS=t^{2i}$（§960）或 $PR+QS=t^{2i}$（§963）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 117}
+\textbf{929.} 取元素 $\partial x$ 为常量，借无穷级数积分
+二阶微分方程（\emph{aequatio differentio-differentialis}）
+$\partial\partial y+ax^{n}y\,\partial x^{2}=0$。
+
+\emph{解。} 我们在此寻求一条按 $x$ 的幂次行进的级数，
+它表出 $y$ 的值；因为在我们方程的一项中，量 $x$ 连同其
+微分 $\partial x$ 占据零维，在另一项中却占据 $n+2$ 维，
+显然 $x$ 的幂次的指数必须以差 $n+2$ 上升或下降。
+
+I. 先让指数上升，设级数为
+\[
+y=Ax^{\lambda}+Bx^{\lambda+n+2}+Cx^{\lambda+2n+4}+\text{etc.},
+\]
+则将有
+\[
+\begin{aligned}
+\frac{\partial\partial y}{\partial x^{2}}
+&=\lambda(\lambda-1)Ax^{\lambda-2}
++(\lambda+n+2)(\lambda+n+1)Bx^{\lambda+n}+\text{etc.},\\
+ax^{n}y&=\phantom{\lambda(\lambda-1)Ax^{\lambda-2}+{}}aAx^{\lambda+n}
++\text{etc.},
+\end{aligned}
+\]
+由此可见，单独的首项必须消失，即须
+$\lambda(\lambda-1)=0$。因此必须取 $\lambda=0$ 或
+$\lambda=1$，这样便得到双重级数
+\[
+\begin{aligned}
+y={}&A+Bx^{n+2}+Cx^{2n+4}+Dx^{3n+6}+Ex^{4n+8}+\text{etc.}\\
+&+\mathfrak{A}x+\mathfrak{B}x^{n+3}
++\mathfrak{C}x^{2n+5}+\mathfrak{D}x^{3n+7}
++\mathfrak{E}x^{4n+9}+\text{etc.}
+\end{aligned}
+\]
+于是作了代换之后必须有
+\[
+\begin{aligned}
+0={}&(n+2)(n+1)Bx^{n}+(2n+4)(2n+3)Cx^{2n+2}
++(3n+6)(3n+5)Dx^{3n+4}+\text{etc.}\\
+&+aA\phantom{x^{n}}+aBx^{n+2}\phantom{{}+(2n+4)(2n+3)C}
++aCx^{2n+4},\\
+0={}&(n+3)(n+2)\mathfrak{B}x^{n+1}
++(2n+5)(2n+4)\mathfrak{C}x^{2n+3}
++(3n+7)(3n+6)\mathfrak{D}x^{3n+5}+\text{etc.}\\
+&+a\mathfrak{A}\phantom{x^{n+1}}
++a\mathfrak{B}x^{n+3}\phantom{{}+(2n+5)(2n+4)\mathfrak{C}}
++a\mathfrak{C}x^{2n+5},
+\end{aligned}
+\]
+由此，字母 $A$ 与 $\mathfrak{A}$ 留给我们任意取定，其余
+字母由它们如此确定：
+\[
+\begin{aligned}
+B&=\frac{-aA}{(n+2)(n+1)},&
+C&=\frac{-aB}{2(2n+3)(n+2)},&
+D&=\frac{-aC}{3(3n+5)(n+2)},\ \text{etc.}\\
+\mathfrak{B}&=\frac{-a\mathfrak{A}}{(n+3)(n+2)},&
+\mathfrak{C}&=\frac{-a\mathfrak{B}}{2(2n+5)(n+2)},&
+\mathfrak{D}&=\frac{-a\mathfrak{C}}{3(3n+7)(n+2)},\ \text{etc.}
+\end{aligned}
+\]
+这样完全积分（\emph{integrale completum}）将如此表出：
+\[
+\begin{aligned}
+y={}&A-\frac{aAx^{n+2}}{1(n+1)(n+2)}
++\frac{a^{2}Ax^{2n+4}}
+{1\cdot2\,(n+1)(2n+3)(n+2)^{2}}\\
+&-\frac{a^{3}Ax^{3n+6}}
+{1\cdot2\cdot3\,(n+1)(2n+3)(3n+5)(n+2)^{3}}
++\text{etc.}\\
+&+\mathfrak{A}x-\frac{a\mathfrak{A}x^{n+3}}
+{1(n+3)(n+2)}
++\frac{a^{2}\mathfrak{A}x^{2n+5}}
+{1\cdot2\,(n+3)(2n+5)(n+2)^{2}}\\
+&-\frac{a^{3}\mathfrak{A}x^{3n+7}}
+{1\cdot2\cdot3\,(n+3)(2n+5)(3n+7)(n+2)^{3}}
++\text{etc.}
+\end{aligned}
+\]
+
+II. 现在让指数下降，设级数为
+$y=Ax^{\lambda}+Bx^{\lambda-n-2}+Cx^{\lambda-2n-4}+\text{etc.}$，
+将有
+\[
+\begin{aligned}
+\frac{\partial\partial y}{\partial x^{2}}
+&=\lambda(\lambda-1)Ax^{\lambda-2}
++(\lambda-n-2)(\lambda-n-3)Bx^{\lambda-n-4}+\text{etc.},\\
+ax^{n}y&=aAx^{\lambda+n}+aBx^{\lambda-2}+\text{etc.},
+\end{aligned}
+\]
+其中因项 $x^{\lambda+n}$ 没有与之同类的项，它不能被消去，
+以致由此得不到方程的任何解。
+
+\section*{推论 1}
+\textbf{930.} 为 $y$ 求得的双重级数，由于字母 $A$ 与
+$\mathfrak{A}$ 留给我们任意取定，展现了二阶微分方程
+$\partial\partial y+ax^{n}y\,\partial x^{2}=0$ 的完全积分；
+而给字母 $A$ 与 $\mathfrak{A}$ 以给定的值，则产生特积分
+（\emph{integralia particularia}）。
+
+\section*{推论 2}
+\textbf{931.} 若置 $n+2=m$，即 $n=m-2$，这个方程
+$\partial\partial y+ax^{m-2}y\,\partial x^{2}=0$ 的完全积分
+将更方便地表为
+\[
+y=\left\{
+\begin{aligned}
+&A-\frac{aAx^{m}}{1(m-1)m}
++\frac{a^{2}Ax^{2m}}{1\cdot2\,(m-1)(2m-1)m^{2}}
+-\frac{a^{3}Ax^{3m}}
+{1\cdot2\cdot3\,(m-1)(2m-1)(3m-1)m^{3}}+\text{etc.}\\
+&+\mathfrak{A}x-\frac{a\mathfrak{A}x^{m+1}}
+{1(m+1)m}
++\frac{a^{2}\mathfrak{A}x^{2m+1}}
+{1\cdot2\,(m+1)(2m+1)m^{2}}
+-\frac{a^{3}\mathfrak{A}x^{3m+1}}
+{1\cdot2\cdot3\,(m+1)(2m+1)(3m+1)m^{3}}+\text{etc.}
+\end{aligned}
+\right.
+\]
+
+\section*{推论 3}
+\textbf{932.} 若指数 $m$ 为正且大于一，这些级数收敛得
+越好，给量 $x$ 的值越小；而在其他情形下，实践中不能
+使用这些级数，除非它们本身能变换为其他收敛的级数。
+
+\section*{附注 1}
+\textbf{933.} 然而有些情形，这些级数完全失去用处，这
+发生在分母的某个因子消失时，于是其后所有项都涨到无穷，
+在这种情形下必须把级数变换为其他形式。这里首先出现
+$m=0$ 即 $n=-2$ 的情形，其中两条级数除首项外所有项
+都是无穷的；但在这一情形下，方程
+$\partial\partial y+\dfrac{ay\,\partial x^{2}}{xx}=0$，
+因它是齐次的，容许一种特殊的积分：因为可以求得 $x$ 的
+一个幂，代入 $y$ 后满足方程。也就是说，置
+$y=x^{\lambda}$，将产生
+$\lambda(\lambda-1)x^{\lambda-2}+ax^{\lambda-2}=0$，
+即 $\lambda\lambda-\lambda+a=0$，由此收集得
+$\lambda=\frac12\pm\surd\!\left(\frac14-a\right)$，
+因这一双重值，完全积分是
+\[
+y=Ax^{\frac12+\surd(\frac14-a)}
++Bx^{\frac12-\surd(\frac14-a)},
+\]
+这个方程在 $a>\frac14$ 的情形下化为这种形式
+\[
+y=Ax^{\frac12}\,
+\mathrm{sin.}\!\left[\left(a-\tfrac14\right)^{\frac12}lx+\alpha\right],
+\]
+由此可见，在 $a=\frac14$ 的情形下将有
+$y=(A+Blx)\surd x$。
+
+\section*{附注 2}
+\textbf{934.} 其余导致不便的情形是：或 $m=\dfrac{i}{2}$，
+或 $m=-\dfrac{i}{2}$，其中 $i$ 表示任意整数。在
+$m=\dfrac{i}{2}$ 的情形下只有前一条级数不合用，而在
+$m=-\dfrac{i}{2}$ 的情形下只有后一条不合用。因此在前一
+情形下置 $A=0$，在后一情形下置 $\mathfrak{A}=0$，至少
+得到一条合适的级数，展现一个特积分。而已知一个特积分
+$y=P$，由此方程
+$\partial\partial y+ax^{m-2}y\,\partial x^{2}=0$ 的完全积分
+借置 $y=Pz$ 抽出，由此有
+$P\partial\partial z+2\partial P\partial z
++z\partial\partial P+ax^{m-2}Pz\,\partial x^{2}=0$，
+但由假设有
+$\partial\partial P+ax^{m-2}P\,\partial x^{2}=0$，
+因此产生
+$P\partial\partial z+2\partial P\partial z=0$，
+即 $PP\,\partial z=C\,\partial x$ 且
+$z=C\int\dfrac{\partial x}{PP}$。
+但因 $P$ 是无穷级数，由此不能认识 $z$ 的值。然而在所
+提到的那些情形下，积分的一部分包含 $x$ 的对数，这
+由此可以理解：$\dfrac{z}{a}$ 等价于 $lx$。因此在方程
+$\partial\partial y+ax^{m-2}y\,\partial x^{2}=0$ 中置
+$y=p+qlx$，因
+$\partial y=\partial p+\dfrac{q\,\partial x}{x}
++\partial q\,lx$，将有
+\[
+\partial\partial p+\frac{2\partial x\partial q}{x}
+-\frac{q\,\partial x^{2}}{xx}
++\partial\partial q\,lx
++apx^{m-2}\partial x^{2}
++aqx^{m-2}\partial x^{2}lx=0,
+\]
+其中包含 $lx$ 的部分必须分别消失；这样便有这两条方程
+\[
+\partial\partial q+aqx^{m-2}\partial x^{2}=0
+\quad\text{与}\quad
+\partial\partial p+\frac{2\partial x\partial q}{x}
+-\frac{q\,\partial x^{2}}{xx}
++apx^{m-2}\partial x^{2}=0,
+\]
+其中为 $q$ 必须取上面两条级数中在所给情形下没有不便的
+那一条，而它确定之后，量 $p$ 由后一条方程借级数表出。
+我们将在下面的例子中展开这类情形；只需注意，那一运算
+同样进行，即使在 $lx$ 的位置取 $lx+\alpha$，以致求得
+$p$ 与 $q$ 后将有 $y=\alpha q+p+qlx$，即 $y=p+ql\beta x$。
+
+\section*{例 1}
+\textbf{935.} 置 $m=1$，借级数解这个方程
+$\partial\partial y+\dfrac{ay\,\partial x^{2}}{x}=0$。
+
+置 $y=p+qlx$，必须取
+\[
+q=\mathfrak{A}x-\frac{a\mathfrak{A}x^{2}}{2}
++\frac{a^{2}\mathfrak{A}x^{3}}{12}
+-\frac{a^{3}\mathfrak{A}x^{4}}{144}+\text{etc.},
+\]
+为简短起见我们置
+$q=\mathfrak{A}x+\mathfrak{B}x^{2}
++\mathfrak{C}x^{3}+\mathfrak{D}x^{4}+\text{etc.}$，
+而量 $p$ 必须由这条方程求得：
+$\dfrac{\partial\partial p}{\partial x^{2}}
++\dfrac{2\partial q}{x\,\partial x}
+-\dfrac{q}{xx}+\dfrac{ap}{x}=0$。
+于是我们设 $p=A+Bx+Cx^{2}+Dx^{3}+Ex^{4}+\text{etc.}$，
+作了代换之后将有（各列依次为 $x^{-1}$、$x^{0}$、$x$、
+$x^{2}$、$x^{3}$、$x^{4}$ 的系数）
+\[
+\left.
+\begin{aligned}
+&2C+6Dx+12Exx+20Fx^{3}+30Gx^{4}\\
+&+2\mathfrak{A}+4\mathfrak{B}+6\mathfrak{C}
++8\mathfrak{D}+10\mathfrak{E}+12\mathfrak{F}\\
+&-\mathfrak{A}-\mathfrak{B}-\mathfrak{C}
+-\mathfrak{D}-\mathfrak{E}-\mathfrak{F}\\
+&+aA+aB+aC+aD+aE+aF
+\end{aligned}
+\right\}=0.
+\]
+既然系数 $\mathfrak{A}$、$\mathfrak{B}$、$\mathfrak{C}$、
+$\mathfrak{D}$ 等已给出，将有 $A=-\dfrac{\mathfrak{A}}{a}$；
+量 $B$ 不被确定，而
+\[
+\begin{aligned}
+C&=\frac{-3\mathfrak{B}-aB}{2}
+=\frac{3a\mathfrak{A}}{4}-\frac{aB}{2},\\
+D&=\frac{-5\mathfrak{C}-aC}{6}
+=\frac{-5a^{2}\mathfrak{A}}{72}-\frac{aC}{6},\\
+E&=\frac{-7\mathfrak{D}-aD}{12},\qquad
+F=\frac{-9\mathfrak{E}-aE}{20},\ \text{etc.}
+\end{aligned}
+\]
+其中为 $B$ 可以写 $0$，因为在积分 $y=p+qlx$ 中我们
+加上由字母 $B$ 产生的部分 $\alpha q$，以致
+$p=A+Cx^{2}+Dx^{3}+Ex^{4}+Fx^{5}+\text{etc.}$。
+由此将有
+\[
+C=\frac{3a\mathfrak{A}}{4},\quad
+D=\frac{-7a^{2}\mathfrak{A}}{36},\quad
+E=\frac{35a^{3}\mathfrak{A}}{1728},\quad
+F=\frac{-101a^{4}\mathfrak{A}}{86400},\ \text{etc.},
+\]
+其中应注意
+$14=3\cdot3+5\cdot1$，$70=4\cdot14+7\cdot1\cdot2$，
+$404=5\cdot70+9\cdot1\cdot2\cdot3$，而对下一项
+$2688=6\cdot404+11\cdot1\cdot2\cdot3\cdot4$；
+且 $y=p+\alpha q+qlx$。
+
+\section*{例 2}
+\textbf{936.} 置 $m=-1$，借级数解这个方程
+$\partial\partial y+\dfrac{ay\,\partial x^{2}}{x^{3}}=0$。
+
+置 $y=p+\alpha q+qlx$，必须取
+\[
+q=A-\frac{aA}{2x}+\frac{a^{2}A}{12xx}
+-\frac{a^{3}A}{144x^{3}}+\text{etc.},
+\]
+为简短起见我们置
+$q=A+\dfrac{B}{x}+\dfrac{C}{xx}+\dfrac{D}{x^{3}}
++\dfrac{E}{x^{4}}+\text{etc.}$，
+而量 $p$ 必须由这条方程确定：
+$\partial\partial p+\dfrac{2\partial x\partial q}{x}
+-\dfrac{q\,\partial x^{2}}{xx}
++\dfrac{ap\,\partial x^{2}}{x^{3}}=0$。
+于是我们设
+$p=\mathfrak{A}x+\mathfrak{B}
++\dfrac{\mathfrak{C}}{x}+\dfrac{\mathfrak{D}}{xx}
++\dfrac{\mathfrak{E}}{x^{3}}+\dfrac{\mathfrak{F}}{x^{4}}
++\text{etc.}$，
+由此作了代换之后产生（各列依次为 $x^{-2}$、$x^{-3}$、
+$x^{-4}$、$x^{-5}$、$x^{-6}$、$x^{-7}$ 的系数）
+\[
+\left.
+\begin{aligned}
+&\frac{a\mathfrak{A}}{xx}+\frac{a\mathfrak{B}}{x^{3}}
++\frac{a\mathfrak{C}}{x^{4}}+\frac{a\mathfrak{D}}{x^{5}}
++\frac{a\mathfrak{E}}{x^{6}}+\frac{a\mathfrak{F}}{x^{7}}
++\text{etc.}\\
+&-A-B-C-D-E-F\\
+&\phantom{-A}-2B-4C-6D-8E-10F\\
+&\phantom{-A-B}+2\mathfrak{C}+6\mathfrak{D}
++12\mathfrak{E}+20\mathfrak{F}+30\mathfrak{G}
+\end{aligned}
+\right\}=0,
+\]
+系数 $\mathfrak{A}$、$\mathfrak{B}$、$\mathfrak{C}$、
+$\mathfrak{D}$、$\mathfrak{E}$ 等如此确定，以致
+$\mathfrak{A}=\dfrac{A}{a}$；第二个 $\mathfrak{B}$ 不被
+确定，而
+\[
+\begin{aligned}
+\mathfrak{C}&=\frac{-3B-a\mathfrak{B}}{2}
+=\frac{3aA}{4}-\frac{a\mathfrak{B}}{2},\\
+\mathfrak{D}&=\frac{-5C-a\mathfrak{C}}{6},\qquad
+\mathfrak{E}=\frac{-7D-a\mathfrak{D}}{12},\qquad
+\mathfrak{F}=\frac{-9E-a\mathfrak{E}}{20},\ \text{etc.}
+\end{aligned}
+\]
+若取 $\mathfrak{B}=0$，这不损于一般性，以致
+$p=\mathfrak{A}x+\dfrac{\mathfrak{C}}{x}
++\dfrac{\mathfrak{D}}{xx}+\dfrac{\mathfrak{E}}{x^{3}}
++\dfrac{\mathfrak{F}}{x^{4}}+\text{etc.}$，将有
+\[
+\mathfrak{C}=\frac{3aA}{4},\quad
+\mathfrak{D}=\frac{7a^{2}A}{36},\quad
+\mathfrak{E}=\frac{-35a^{3}A}{1728},\quad
+\mathfrak{F}=\frac{101a^{4}A}{86400},\ \text{etc.},
+\]
+这些值与前面的相似。
+
+\section*{例 3}
+\textbf{937.} 置 $m=\dfrac12$，借级数解这个方程
+$\partial\partial y+\dfrac{ay\,\partial x^{2}}{x\surd x}=0$。
+
+置 $y=p+\alpha q+qlx$，必须取
+\[
+q=\mathfrak{A}x-\frac{4a\mathfrak{A}}{3}x^{3/2}
++\frac{2a^{2}\mathfrak{A}}{3}xx
+-\frac{8a^{3}\mathfrak{A}}{45}x^{5/2}
++\frac{4a^{4}\mathfrak{A}}{135}x^{3}-\text{etc.},
+\]
+为简短起见写
+$q=\mathfrak{A}x+\mathfrak{B}x^{3/2}
++\mathfrak{C}xx+\mathfrak{D}x^{5/2}
++\mathfrak{E}x^{3}+\mathfrak{F}x^{7/2}
++\mathfrak{G}x^{4}+\text{etc.}$，
+而量 $p$ 必须由这条方程确定：
+$\partial\partial p+\dfrac{2\partial x\partial q}{x}
+-\dfrac{q\,\partial x^{2}}{xx}
++\dfrac{ap\,\partial x^{2}}{x\surd x}=0$。
+于是我们设
+$p=\Delta+Ax^{1/2}+Bx+Cx^{3/2}+Dxx+Ex^{5/2}
++Fx^{3}+\text{etc.}$，
+作了代换之后将产生
+\[
+\left.
+\begin{aligned}
+&\frac{a\Delta}{x\surd x}+\frac{aA}{x}
++\frac{aB}{\surd x}+aC+aD\surd x+aEx+aFx\surd x\\
+&\phantom{\frac{a\Delta}{x\surd x}}
+-\mathfrak{A}-\mathfrak{B}-\mathfrak{C}-\mathfrak{D}
+-\mathfrak{E}-\mathfrak{F}\\
+&\phantom{\frac{a\Delta}{x\surd x}}
++2\mathfrak{A}+3\mathfrak{B}+4\mathfrak{C}
++5\mathfrak{D}+6\mathfrak{E}+7\mathfrak{F}\\
+&-\frac14A+0+\frac34C+2D+\frac{15}{4}E+6F+\frac{35}{4}G
+\end{aligned}
+\right\}=0.
+\]
+由此收集得 $A=-\dfrac{\mathfrak{A}}{a}$，
+$\Delta=-\dfrac{\mathfrak{A}}{4aa}$，而 $B$ 不被确定；
+此外
+\[
+\begin{aligned}
+C&=\frac{-4aB-8\mathfrak{B}}{3}
+=\frac{-4aB}{3}+\frac{32a\mathfrak{A}}{9},\\
+D&=\frac{-aC-3\mathfrak{C}}{2},\\
+E&=\frac{-4aD-16\mathfrak{D}}{15},\qquad
+F=\frac{-aE-5\mathfrak{E}}{6},\ \text{etc.}
+\end{aligned}
+\]
+若现在置 $B=0$，以致
+$p=-\dfrac{\mathfrak{A}}{4aa}
+-\dfrac{\mathfrak{A}}{a}\surd x
++Cx\surd x+Dxx+Ex^{2}\surd x+Fx^{3}+\text{etc.}$，
+将有
+\[
+C=\frac{32a\mathfrak{A}}{9},\quad
+D=\frac{-25a^{2}\mathfrak{A}}{9},\quad
+E=\frac{628a^{3}\mathfrak{A}}{675},\quad
+F=\frac{-364a^{4}\mathfrak{A}}{2025},\ \text{etc.},
+\]
+其中应注意
+$100=2\cdot4\cdot8+1\cdot3\cdot3\cdot12$，
+$1884=3\cdot5\cdot100+1\cdot3\cdot2\cdot4\cdot16$，
+$52416=4\cdot6\cdot1884+1\cdot3\cdot2\cdot4\cdot3\cdot5\cdot20$。
+
+\section*{例 4}
+\textbf{938.} 置 $m=-\dfrac12$，借级数解这个方程
+$\partial\partial y+\dfrac{ay\,\partial x^{2}}{xx\surd x}=0$。
+
+置 $y=p+\alpha q+qlx$，必须取
+\[
+q=A-\frac{4aA}{3\surd x}+\frac{2a^{2}A}{3x}
+-\frac{8a^{3}A}{45x\surd x}+\text{etc.},
+\]
+为简短起见我们写
+$q=A+Bx^{-1/2}+Cx^{-1}+Dx^{-3/2}+Ex^{-2}
++Fx^{-5/2}+\text{etc.}$，
+而字母 $p$ 必须由这条方程确定：
+$\partial\partial p+\dfrac{2\partial x\partial q}{x}
+-\dfrac{q\,\partial x^{2}}{xx}
++\dfrac{ap\,\partial x^{2}}{xx\surd x}=0$。
+于是我们设
+$p=\Delta x+\mathfrak{A}\surd x+\mathfrak{B}
++\dfrac{\mathfrak{C}}{\surd x}
++\dfrac{\mathfrak{D}}{x}
++\dfrac{\mathfrak{E}}{x\surd x}
++\dfrac{\mathfrak{F}}{xx}
++\dfrac{\mathfrak{G}}{x^{2}\surd x}+\text{etc.}$，
+作了代换之后产生
+\[
+\left.
+\begin{aligned}
+&\frac{a\Delta}{x\surd x}+\frac{a\mathfrak{A}}{xx}
++\frac{a\mathfrak{B}}{xx\surd x}
++\frac{a\mathfrak{C}}{x^{3}}
++\frac{a\mathfrak{D}}{x^{3}\surd x}
++\frac{a\mathfrak{E}}{x^{4}}
++\frac{a\mathfrak{F}}{x^{4}\surd x}\\
+&\phantom{\frac{a\Delta}{x\surd x}}
+-A-B-C-D-E-F\\
+&\phantom{\frac{a\Delta}{x\surd x}-A}
+-B-2C-3D-4E-5F\\
+&-\frac14\mathfrak{A}\phantom{{}+\frac{a\mathfrak{A}}{xx}}
++\frac34\mathfrak{C}+2\mathfrak{D}
++\frac{15}{4}\mathfrak{E}+6\mathfrak{F}
++\frac{35}{4}\mathfrak{G}
+\end{aligned}
+\right\}=0,
+\]
+由此收集得下面的确定：
+$\mathfrak{A}=\dfrac{A}{a}$ 且
+$\Delta=\dfrac{\mathfrak{A}}{4a}=\dfrac{A}{4aa}$，
+而 $\mathfrak{B}$ 不被确定；此外
+\[
+\begin{aligned}
+\mathfrak{C}&=\frac{-4a\mathfrak{B}+8B}{3}
+=\frac{-4a\mathfrak{B}}{3}-\frac{32aA}{9},\\
+\mathfrak{D}&=\frac{-a\mathfrak{C}+3C}{2},\qquad
+\mathfrak{E}=\frac{-4a\mathfrak{D}+16D}{15},\qquad
+\mathfrak{F}=\frac{-a\mathfrak{E}+5E}{6},
+\ \text{etc.}
+\end{aligned}
+\]
+若现在取 $\mathfrak{B}=0$，将有
+\[
+\mathfrak{C}=\frac{-32aA}{9},\quad
+\mathfrak{D}=\frac{25a^{2}A}{9},\quad
+\mathfrak{E}=\frac{-628a^{3}A}{675},\ \text{etc.},
+\]
+这些数如前行进。
+
+\section*{附注}
+\textbf{939.} 由这些例子可以看出，在其余
+$m=\pm\dfrac{i}{2}$ 的情形下，解方程
+$\partial\partial y+ax^{m-2}y\,\partial x^{2}=0$ 的级数
+必须如何求得；其中应注意，若 $m=+\dfrac{i}{2}$，为 $q$
+必须取这条级数
+\[
+q=\mathfrak{A}x+\mathfrak{B}x^{1+i/2}
++\mathfrak{C}x^{1+i}+\mathfrak{D}x^{1+3i/2}+\text{etc.},
+\]
+而 $p$ 的形式须以这样的级数表出
+$p=A+Bx^{i/2}+Cx^{i}+Dx^{3i/2}+\text{etc.}$，
+其系数如前由上面的方程确定。而若 $m=-\dfrac{i}{2}$，
+为 $q$ 取级数
+$q=A+Bx^{-i/2}+Cx^{-i}+Dx^{-3i/2}+\text{etc.}$，
+而为 $p$ 宜取这种形式
+$p=\mathfrak{A}x+\mathfrak{B}x^{1-i/2}
++\mathfrak{C}x^{1-i}+\mathfrak{D}x^{1-3i/2}+\text{etc.}$，
+由此同样可以确定除一个以外的各个系数。而且这一技巧
+（\emph{artificium}）在一般地解方程时，每当走到系数在
+某些情形下涨到无穷的级数时，都必须记住，这多半是引入
+对数的征兆。然而同一个方程
+$\partial\partial y+ax^{n}y\,\partial x^{2}=0$ 也可以用
+其他方式借级数解，只要先把它变换为另一种形式，其中
+可能发生级数在某些情形下截断（\emph{abrumpatur}），
+在这些情形下甚至可以指定真正的积分；我们在此阐明一种
+极值得注意的这种变换。
+
+\section*{问题 118}
+\textbf{940.} 把二阶微分方程
+$\partial\partial y+ax^{n}y\,\partial x^{2}=0$ 变换为另一种
+形式，其借无穷级数的解可以方便地进行。
+
+\emph{解。} 我们使用代换 $y=e^{\int p\,\partial x}z$，
+其中 $p$ 是 $x$ 的某个函数，提供一个方便可解的方程。
+于是有
+\[
+\partial y=e^{\int p\,\partial x}(\partial z+pz\,\partial x)
+\quad\text{与}\quad
+\partial\partial y=e^{\int p\,\partial x}
+(\partial\partial z+2p\,\partial x\partial z
++z\,\partial x\partial p+ppz\,\partial x^{2}),
+\]
+由此所提出的方程化为
+\[
+\partial\partial z+2p\,\partial x\partial z
++z\,\partial x\partial p+ppz\,\partial x^{2}
++ax^{n}z\,\partial x^{2}=0,
+\]
+其中 $p$ 如此取定，使 $pp+ax^{n}=0$，即
+$p=x^{n/2}\surd(-a)$。因此我们置 $a=-cc$ 且 $n=2m$，
+使所提出的方程为
+$\partial\partial y-ccx^{2m}y\,\partial x^{2}=0$，
+它置 $p=cx^{m}$ 且
+$y=e^{\int p\,\partial x}z
+=e^{\frac{c}{m+1}x^{m+1}}z$ 后，引入这种形式
+\[
+\partial\partial z+2cx^{m}\partial x\partial z
++mcx^{m-1}z\,\partial x^{2}=0,
+\]
+其中因 $x$ 占据零维或 $m+1$ 维，我们设 $z$ 的值为
+$z=Ax^{\lambda}+Bx^{\lambda+m+1}
++Cx^{\lambda+2m+2}+\text{etc.}$，
+代入后有
+\[
+\lambda(\lambda-1)Ax^{\lambda-2}
++\bigl[(\lambda+m+1)(\lambda+m)B
++2\lambda Ac+mAc\bigr]x^{\lambda+m-1}=0,
+\]
+由此可见必须取 $\lambda=0$ 或 $\lambda=1$。因此我们
+得到双重级数
+\[
+\begin{aligned}
+z={}&A+Bx^{m+1}+Cx^{2m+2}+Dx^{3m+3}+Ex^{4m+4}+\text{etc.}\\
+&+\mathfrak{A}x+\mathfrak{B}x^{m+2}
++\mathfrak{C}x^{2m+3}+\mathfrak{D}x^{3m+4}
++\mathfrak{E}x^{4m+5}+\text{etc.},
+\end{aligned}
+\]
+代入后有
+\[
+\begin{aligned}
+0={}&(m+1)mBx^{m-1}+2(m+1)(2m+1)Cx^{2m}
++3(m+1)(3m+2)Dx^{3m+1}+\text{etc.}\\
+&+mAc+2(m+2)Bc+3(m+3)Cc+4(m+4)Dc,\\
+0={}&(m+1)(m+2)\mathfrak{B}x^{m}
++2(m+1)(2m+3)\mathfrak{C}x^{2m+1}
++3(m+1)(3m+4)\mathfrak{D}x^{3m+2}+\text{etc.}\\
+&+2\mathfrak{A}c+2(m+3)\mathfrak{B}c
++3(m+4)\mathfrak{C}c+4(m+5)\mathfrak{D}c,
+\end{aligned}
+\]
+由此两边的系数以下面的方式确定：
+\[
+\begin{array}{l|l}
+B=\dfrac{-mAc}{m(m+1)}, &
+\mathfrak{B}=\dfrac{-(m+2)\mathfrak{A}c}{(m+1)(m+2)},\\[8pt]
+C=\dfrac{-(3m+2)Bc}{2(2m+1)(m+1)}, &
+\mathfrak{C}=\dfrac{-(3m+4)\mathfrak{B}c}
+{2(2m+3)(m+1)},\\[8pt]
+D=\dfrac{-(5m+4)Cc}{3(3m+2)(m+1)}, &
+\mathfrak{D}=\dfrac{-(5m+6)\mathfrak{C}c}
+{3(3m+4)(m+1)},\\[8pt]
+E=\dfrac{-(7m+6)Dc}{4(4m+3)(m+1)}, &
+\mathfrak{E}=\dfrac{-(7m+8)\mathfrak{D}c}
+{4(4m+5)(m+1)},\\
+\text{etc.} & \text{etc.}
+\end{array}
+\]
+其中两个系数 $A$ 与 $\mathfrak{A}$ 保持不确定，以致这
+应被看作完全积分。
+
+\emph{另一种解法。} 取指数下降的级数，必须有
+$2\lambda+m=0$，即 $m=-2\lambda$，以致我们的方程为
+$\partial\partial y-ccx^{-4\lambda}y\,\partial x^{2}=0$，
+它置 $p=cx^{-2\lambda}$ 且
+$y=e^{\int p\,\partial x}z
+=e^{\frac{-c}{2\lambda-1}x^{1-2\lambda}}z$ 后，化为
+\[
+\partial\partial z+2cx^{-2\lambda}\partial x\partial z
+-2\lambda cx^{-2\lambda-1}z\,\partial x^{2}=0.
+\]
+因此我们置
+$z=Ax^{\lambda}+Bx^{3\lambda-1}+Cx^{5\lambda-2}
++Dx^{7\lambda-3}+\text{etc.}$，
+作了代换之后产生
+\[
+\left.
+\begin{aligned}
+&\lambda(\lambda-1)Ax^{\lambda-2}
++(3\lambda-1)(3\lambda-2)Bx^{3\lambda-3}
++(5\lambda-2)(5\lambda-3)Cx^{5\lambda-4}\\
+&\qquad+(7\lambda-3)(7\lambda-4)Dx^{7\lambda-5}\\
+&+2(2\lambda-1)Bcx^{\lambda-2}
++4(2\lambda-1)Ccx^{3\lambda-3}
++6(2\lambda-1)Dcx^{5\lambda-4}\\
+&\qquad+8(2\lambda-1)Ecx^{7\lambda-5}
+\end{aligned}
+\right\}=0,
+\]
+由此系数如此确定：
+\[
+\begin{aligned}
+B&=\frac{-\lambda(\lambda-1)A}{2(2\lambda-1)c},\\
+C&=\frac{-(3\lambda-1)(3\lambda-2)B}{4(2\lambda-1)c}
+=\frac{\lambda(\lambda-1)(3\lambda-1)(3\lambda-2)A}
+{8(2\lambda-1)^{2}c^{2}},\\
+D&=\frac{-(5\lambda-2)(5\lambda-3)C}{6(2\lambda-1)c},
+\qquad
+E=\frac{-(7\lambda-3)(7\lambda-4)D}{8(2\lambda-1)c},
+\ \text{etc.}
+\end{aligned}
+\]
+这里只有一个字母 $A$ 的值留给我们任意取定，由此这条
+级数只展现一个特积分。
+
+\section*{推论 1}
+\textbf{941.} 由前一种解法可见，一条级数每当
+$(2i+1)m+2i=0$，即 $m=\dfrac{-2i}{2i+1}$ 时截断，
+另一条则每当 $(2i-1)m+2i=0$，即
+$m=\dfrac{-2i}{2i-1}$ 时截断，其中 $i$ 表示任意整数。
+因此在这些情形下，至少特积分可以有限地表出。
+
+\section*{推论 2}
+\textbf{942.} 另一种解法每当
+$(2i+1)\lambda-i=0$ 或 $(2i-1)\lambda-i=0$ 时提供
+有限的级数，即 $\lambda=\dfrac{i}{2i\pm1}$ 且
+$m=\dfrac{-2i}{2i\pm1}$，如前。在其余情形下，这条
+级数则伸展到无穷。
+
+\section*{推论 3}
+\textbf{943.} 因此，这个方程
+$\partial\partial y-ccx^{n}y\,\partial x^{2}=0$，
+从而置 $y=e^{\int u\,\partial x}$ 后这个方程
+$\partial u+uu\,\partial x=ccx^{n}\partial x$
+也容许至少特积分的情形是
+$n=\dfrac{-4i}{2i\pm1}$，其中为 $i$ 取任意整数。
+
+\section*{附注}
+\textbf{944.} 而找到一个特积分就足够了，因为由此可以
+容易地抽出完全积分。因为积分中含有 $c$，而微分方程
+只含 $c$ 的平方 $cc$，无论在积分中取 $+c$ 还是 $-c$，
+都同样如此。由此若特积分是 $y=P+cQ$，则
+$y=P-cQ$ 也是特积分，由此完全积分将是
+$y=\alpha(P+cQ)+\beta(P-cQ)$，即 $y=\alpha P+\beta cQ$。
+为使这些更清楚，我们把它们应用于方程
+$\partial\partial y-ccx^{-4\lambda}y\,\partial x^{2}=0$
+的另一种解法，为它我们为简短起见置
+$\dfrac{1}{1-2\lambda}x^{1-2\lambda}=t$，置
+$y=e^{ct}z$，并求得
+\[
+\begin{aligned}
+z={}&Ax^{\lambda}
+-\frac{\lambda(\lambda-1)A}{2(2\lambda-1)c}x^{3\lambda-1}
++\frac{\lambda(\lambda-1)(3\lambda-1)(3\lambda-2)A}
+{8(2\lambda-1)^{2}c^{2}}x^{5\lambda-2}\\
+&-\frac{\lambda(\lambda-1)(3\lambda-1)(3\lambda-2)
+(5\lambda-2)(5\lambda-3)A}
+{48(2\lambda-1)^{3}c^{3}}x^{7\lambda-3}+\text{etc.}
+\end{aligned}
+\]
+\emph{译注：原书此式第二项分母作 $2(2\lambda-1)c$，
+与 §940 另一种解法一致；系数经复核无误。}
+为这一表达式，把能被 $c$ 的偶次幂整除的项与能被奇次幂
+整除的项分开，我们写 $z=P-cQ$，以致现在 $P$ 与 $Q$
+只含 $c$ 的偶次幂，于是有一个特积分
+$y=e^{ct}(P-cQ)$，另一个是 $y=e^{-ct}(P+cQ)$，由此
+完全积分将是
+\[
+y=\alpha e^{ct}(P-cQ)+\beta e^{-ct}(P+cQ)
+=\tfrac12P(\alpha e^{ct}+\beta e^{-ct})
+-\tfrac12cQ(\alpha e^{ct}-\beta e^{-ct})
+\]
+（重新命名常数 $\alpha$、$\beta$ 后，下文省去因子
+$\frac12$）。由此若 $c$ 是虚数，即 $cc=-bb$，以致方程为
+$\partial\partial y+bbx^{-4\lambda}y\,\partial x^{2}=0$，
+将有 $z=P-bQ\surd(-1)$ 且
+$e^{bt\surd(-1)}=\mathrm{cos.}\,bt
++\surd(-1)\,\mathrm{sin.}\,bt$，因此
+\[
+\begin{aligned}
+y={}&P\!\left(\frac{\alpha+\beta}{2}\mathrm{cos.}\,bt
++\frac{\alpha-\beta}{2}\surd(-1)\,\mathrm{sin.}\,bt\right)\\
+&-bQ\!\left(\frac{\alpha-\beta}{2}\mathrm{cos.}\,bt
++\frac{\alpha+\beta}{2}\surd(-1)\,\mathrm{sin.}\,bt\right)
+\surd(-1).
+\end{aligned}
+\]
+置 $\dfrac{\alpha+\beta}{2}=\gamma$ 且
+$\dfrac{\alpha-\beta}{2}\surd(-1)=\delta$，在这一情形下
+完全积分将如此表出：
+\[
+\begin{aligned}
+y&=P(\gamma\,\mathrm{cos.}\,bt+\delta\,\mathrm{sin.}\,bt)
+-bQ(\delta\,\mathrm{cos.}\,bt-\gamma\,\mathrm{sin.}\,bt),\\
+\text{即}\quad
+y&=(\gamma P-\delta bQ)\mathrm{cos.}\,bt
++(\delta P+\gamma bQ)\mathrm{sin.}\,bt.
+\end{aligned}
+\]
+因此我们展开以这种方式可积的情形。
+
+\section*{例 1}
+\textbf{945.} 求方程
+$\partial\partial y-ccy\,\partial x^{2}=0$ 的积分。
+
+这里 $\lambda=0$ 且 $z=A$，以及 $t=x$，由此因 $P=A$ 且
+$Q=0$，完全积分将是 $y=\alpha e^{cx}+\beta e^{-cx}$。
+而在 $cc=-bb$ 的情形下，方程
+$\partial\partial y+bby\,\partial x^{2}=0$ 的积分是
+$y=\gamma\,\mathrm{cos.}\,bx+\delta\,\mathrm{sin.}\,bx$。
+
+\section*{例 2}
+\textbf{946.} 求方程
+$\partial\partial y-ccx^{-4}y\,\partial x^{2}=0$ 的积分。
+
+这里因 $\lambda=1$ 有 $z=Ax$，且 $t=-\dfrac1x$，由此因
+$P=x$ 且 $Q=0$，有 $y=(\alpha e^{ct}+\beta e^{-ct})x$。
+而在 $cc=-bb$ 的情形下，方程
+$\partial\partial y+bbx^{-4}y\,\partial x^{2}=0$ 的积分是
+$y=(\alpha\,\mathrm{cos.}\,bt
++\beta\,\mathrm{sin.}\,bt)x$，其中 $t=-\dfrac1x$。
+
+\section*{例 3}
+\textbf{947.} 求方程
+$\partial\partial y-ccx^{-4/3}y\,\partial x^{2}=0$ 的积分。
+
+因 $\lambda=\dfrac13$，有 $B=-\dfrac{A}{3c}$，且
+$z=Ax^{1/3}-\dfrac{A}{3c}$，以及 $t=3x^{1/3}$，由此
+$P=x^{1/3}$ 且 $Q=\dfrac{1}{3cc}$。因此积分将是
+\[
+y=(\alpha e^{ct}+\beta e^{-ct})x^{1/3}
+-(\alpha e^{ct}-\beta e^{-ct})\frac{1}{3c}.
+\]
+而在 $cc=-bb$ 的情形下，方程
+$\partial\partial y+bbx^{-4/3}y\,\partial x^{2}=0$ 的
+积分是
+\[
+y=(\alpha\,\mathrm{cos.}\,bt
++\beta\,\mathrm{sin.}\,bt)x^{1/3}
++\frac{1}{3b}(\beta\,\mathrm{cos.}\,bt
+-\alpha\,\mathrm{sin.}\,bt).
+\]
+
+\section*{例 4}
+\textbf{948.} 求方程
+$\partial\partial y-ccx^{-8/3}y\,\partial x^{2}=0$ 的积分。
+
+因 $\lambda=\dfrac23$，有 $B=\dfrac{A}{3c}$ 且
+$z=Ax^{2/3}+\dfrac{Ax}{3c}$，以致 $P=x^{2/3}$ 且
+$Q=-\dfrac{x}{3cc}$。于是置 $t=-3x^{-1/3}$，积分如此表出：
+\[
+y=x^{2/3}(\alpha e^{ct}+\beta e^{-ct})
++\frac{x}{3c}(\alpha e^{ct}-\beta e^{-ct}).
+\]
+而在 $cc=-bb$ 的情形下，方程
+$\partial\partial y+bbx^{-8/3}y\,\partial x^{2}=0$ 的
+积分是
+\[
+y=x^{2/3}(\alpha\,\mathrm{cos.}\,bt
++\beta\,\mathrm{sin.}\,bt)
+-\frac{x}{3b}(\beta\,\mathrm{cos.}\,bt
+-\alpha\,\mathrm{sin.}\,bt).
+\]
+
+\section*{例 5}
+\textbf{949.} 求方程
+$\partial\partial y-ccx^{-12/5}y\,\partial x^{2}=0$ 的积分。
+
+因 $\lambda=\dfrac35$，有 $B=\dfrac{3A}{5c}$ 且
+$C=\dfrac{3A}{25cc}$，由此
+$z=Ax^{3/5}+\dfrac{3A}{5c}x^{4/5}
++\dfrac{3A}{25cc}x$，因此
+$P=x^{3/5}+\dfrac{3x}{25cc}$ 且
+$Q=\dfrac{-3x^{4/5}}{5cc}$。
+于是置 $t=-5x^{-1/5}$，积分将是
+\[
+y=\left(x^{3/5}+\frac{3x}{25cc}\right)
+(\alpha e^{ct}+\beta e^{-ct})
++\frac{3x^{4/5}}{5c}(\alpha e^{ct}-\beta e^{-ct}),
+\]
+而在 $cc=-bb$ 的情形下，方程
+$\partial\partial y+bbx^{-12/5}y\,\partial x^{2}=0$ 的
+积分是
+\[
+y=\left(x^{3/5}-\frac{3x}{25bb}\right)
+(\alpha\,\mathrm{cos.}\,bt+\beta\,\mathrm{sin.}\,bt)
+-\frac{3x^{4/5}}{5b}
+(\beta\,\mathrm{cos.}\,bt-\alpha\,\mathrm{sin.}\,bt).
+\]
+
+\section*{问题 119}
+\textbf{950.} 指定二阶微分方程
+$\partial\partial y+ccx^{\frac{-4i}{2i-1}}y\,\partial x^{2}=0$
+的完全积分，其中 $i$ 表示任意整数。
+\emph{译注：原书题面此处作 $+cc$，下文解法与 §951、
+§952 对照表明应为 $-cc$（$+bb$ 的情形在 §951）；
+此处照录原书，解法按 $-cc$ 写。}
+
+\emph{解。} 为简短起见设
+$t=-(2i-1)x^{\frac{-1}{2i-1}}$，由此有
+$x^{\frac{i}{2i-1}}=-\dfrac{(2i-1)^{i}}{t^{i}}$ 量级的关系，
+置 $y=e^{ct}z$ 后，为 $z$ 的值借级数求得
+\[
+z=Ax^{\frac{i}{2i-1}}+Bx^{\frac{i+1}{2i-1}}
++Cx^{\frac{i+2}{2i-1}}+Dx^{\frac{i+3}{2i-1}}+\text{etc.},
+\]
+因 $\lambda=\dfrac{i}{2i-1}$，这些系数如此确定：
+\[
+B=\frac{i(i-1)A}{2(2i-1)c},\qquad
+C=\frac{(i+1)i(i-1)(i-2)A}{2\cdot4\,(2i-1)^{2}c^{2}},\qquad
+D=\frac{(i+2)(i+1)i(i-1)(i-2)(i-3)A}
+{2\cdot4\cdot6\,(2i-1)^{3}c^{3}},\ \text{etc.},
+\]
+代入这些，并引入 $x^{\frac{1}{2i-1}}=-\dfrac{2i-1}{t}$，
+将有
+\[
+\begin{aligned}
+z=\frac{A}{t^{i}}\Bigl(1
+&-\frac{i(i-1)}{2ct}
++\frac{(i+1)i(i-1)(i-2)}{2\cdot4\,c^{2}t^{2}}\\
+&-\frac{(i+2)(i+1)i(i-1)(i-2)(i-3)}
+{2\cdot4\cdot6\,c^{3}t^{3}}+\text{etc.}\Bigr)
+\end{aligned}
+\]
+（常数 $A$ 重新命名，吸收 $(2i-1)$ 的幂与符号），或
+以这种方式
+\[
+z=\frac{A}{t^{i}}\left(1-\frac{i(i-1)}{2ct}
++\frac{(i+1)i(i-1)(i-2)}{2\cdot4\,c^{2}t^{2}}
+-\text{etc.}\right).
+\]
+而由此所提出方程的完全积分将如此表出：
+\[
+\begin{aligned}
+y={}&t^{-i}\left(1
++\frac{(i+1)i(i-1)(i-2)}{2\cdot4\,c^{2}t^{2}}
++\frac{(i+3)(i+2)(i+1)i(i-1)(i-2)(i-3)(i-4)}
+{2\cdot4\cdot6\cdot8\,c^{4}t^{4}}+\text{etc.}\right)
+(\alpha e^{ct}+\beta e^{-ct})\\
+&-t^{-i}\left(\frac{i(i-1)}{2ct}
++\frac{(i+2)(i+1)i(i-1)(i-2)(i-3)}
+{2\cdot4\cdot6\,c^{3}t^{3}}+\text{etc.}\right)
+(\alpha e^{ct}-\beta e^{-ct}),
+\end{aligned}
+\]
+其中在两条级数中，各个项的形成规律都是明显的。
+
+\section*{推论 1}
+\textbf{951.} 由此，那个方程
+$\partial\partial y+bbx^{\frac{-4i}{2i-1}}y\,\partial x^{2}=0$
+的完全积分也如此：保持
+$t=-(2i-1)x^{\frac{-1}{2i-1}}$，有
+\[
+\begin{aligned}
+y={}&t^{-i}\left(1
+-\frac{(i+1)i(i-1)(i-2)}{2\cdot4\,b^{2}t^{2}}
++\frac{(i+3)(i+2)(i+1)i(i-1)(i-2)(i-3)(i-4)}
+{2\cdot4\cdot6\cdot8\,b^{4}t^{4}}-\text{etc.}\right)
+(\alpha\,\mathrm{cos.}\,bt+\beta\,\mathrm{sin.}\,bt)\\
+&+t^{-i}\left(\frac{i(i-1)}{2bt}
+-\frac{(i+2)(i+1)i(i-1)(i-2)(i-3)}
+{2\cdot4\cdot6\,b^{3}t^{3}}+\text{etc.}\right)
+(\beta\,\mathrm{cos.}\,bt-\alpha\,\mathrm{sin.}\,bt).
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{952.} 若 $i$ 是负数，这一积分同样成功，因为
+方程 $\partial\partial y-ccx^{\frac{-4i}{2i+1}}y\,\partial x^{2}=0$
+置 $t=(2i+1)x^{\frac{1}{2i+1}}$ 后，积分将是
+\[
+\begin{aligned}
+y={}&t^{i}\left(1
++\frac{i(i-1)(i+1)(i+2)}{2\cdot4\,c^{2}t^{2}}
++\frac{i(i-1)(i-2)(i-3)(i+1)(i+2)(i+3)(i+4)}
+{2\cdot4\cdot6\cdot8\,c^{4}t^{4}}+\text{etc.}\right)
+(\alpha e^{ct}+\beta e^{-ct})\\
+&-t^{i}\left(\frac{i(i+1)}{2ct}
++\frac{i(i-1)(i-2)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\,c^{3}t^{3}}+\text{etc.}\right)
+(\alpha e^{ct}-\beta e^{-ct}).
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{953.} 以类似方式，这个方程
+$\partial\partial y+bbx^{\frac{-4i}{2i+1}}y\,\partial x^{2}=0$
+置 $t=(2i+1)x^{\frac{1}{2i+1}}$ 后，完全积分将是
+\[
+\begin{aligned}
+y={}&t^{i}\left(1
+-\frac{i(i-1)(i+1)(i+2)}{2\cdot4\,b^{2}t^{2}}
++\frac{i(i-1)(i-2)(i-3)(i+1)(i+2)(i+3)(i+4)}
+{2\cdot4\cdot6\cdot8\,b^{4}t^{4}}-\text{etc.}\right)
+(\alpha\,\mathrm{cos.}\,bt+\beta\,\mathrm{sin.}\,bt)\\
+&+t^{i}\left(\frac{i(i+1)}{2bt}
+-\frac{i(i-1)(i-2)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\,b^{3}t^{3}}+\text{etc.}\right)
+(\beta\,\mathrm{cos.}\,bt-\alpha\,\mathrm{sin.}\,bt).
+\end{aligned}
+\]
+
+\section*{推论 4}
+\textbf{954.} 在含正弦与余弦的公式中，若置
+$\alpha=C\,\mathrm{sin.}\,\zeta$ 且
+$\beta=C\,\mathrm{cos.}\,\zeta$，我们的表达式如此收缩，
+以致
+$\alpha\,\mathrm{cos.}\,bt+\beta\,\mathrm{sin.}\,bt
+=C\,\mathrm{sin.}\,(bt+\zeta)$ 且
+$\beta\,\mathrm{cos.}\,bt-\alpha\,\mathrm{sin.}\,bt
+=C\,\mathrm{cos.}\,(bt+\zeta)$，
+以致现在这里 $C$ 与 $\zeta$ 是给出完全积分的任意常数。
+
+\section*{附注}
+\textbf{955.} 由此我们得到一个极好的辅助，用以认识
+这一一阶微分方程
+$\partial u+uu\,\partial x+ax^{n}\partial x=0$
+的可积情形，并同时确定其完全积分；因为这一方程由
+$\partial\partial y+ax^{n}y\,\partial x^{2}=0$ 置
+$y=e^{\int u\,\partial x}$ 产生，由此反过来置
+$u=\dfrac{\partial y}{y\,\partial x}$ 也产生这一方程。
+因此，既然在指数 $n=\dfrac{-4i}{2i\pm1}$ 的情形下可以
+指定那一积分，在同样的情形下也可以指定一阶微分方程的
+积分，其中宜展开两种情形，视 $a$ 是负数 $a=-cc$ 还是
+正数 $a=+bb$ 而定。因此处理这两种情形是值得的。
+
+\section*{问题 120}
+\textbf{956.} $i$ 表示任意整数，无论正负，求这个方程
+的积分
+$\partial u+uu\,\partial x
+-ccx^{\frac{-4i}{2i+1}}\partial x=0$。
+
+\emph{解。} 置 $u=\dfrac{\partial y}{y\,\partial x}$，
+这一方程变换为
+$\partial\partial y-ccx^{\frac{-4i}{2i+1}}y\,\partial x^{2}=0$，
+取元素 $\partial x$ 为常量，其积分我们已指定。也就是说，
+置 $t=(2i+1)x^{\frac{1}{2i+1}}$，有
+\[
+\begin{aligned}
+y={}&(\alpha e^{ct}+\beta e^{-ct})
+\left(t^{i}+\frac{i(i-1)(i+1)(i+2)}{2\cdot4\,c^{2}}t^{i-2}
++\text{etc.}\right)\\
+&-(\alpha e^{ct}-\beta e^{-ct})
+\left(\frac{i(i+1)}{2c}t^{i-1}
++\frac{i(i-1)(i-2)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\,c^{3}}t^{i-3}+\text{etc.}\right).
+\end{aligned}
+\]
+为简短起见我们置
+$y=(\alpha e^{ct}+\beta e^{-ct})P
+-(\alpha e^{ct}-\beta e^{-ct})Q$，
+而因 $\partial t=x^{\frac{-2i}{2i+1}}\partial x$，即
+$\partial x=x^{\frac{2i}{2i+1}}\partial t$，将有
+\[
+\frac{\partial y}{\partial x}
+=\frac{(\alpha e^{ct}+\beta e^{-ct})
+(\partial P-cQ\,\partial t)
++(\alpha e^{ct}-\beta e^{-ct})
+(cP\,\partial t-\partial Q)}
+{x^{\frac{2i}{2i+1}}\partial t},
+\]
+即
+\[
+\frac{\partial y}{\partial x}
+=\frac{\alpha e^{ct}
+(\partial P+cP\,\partial t-\partial Q-cQ\,\partial t)
++\beta e^{-ct}
+(\partial P-cP\,\partial t+\partial Q-cQ\,\partial t)}
+{x^{\frac{2i}{2i+1}}\partial t}.
+\]
+但有
+\[
+\begin{aligned}
+\frac{\partial P}{\partial t}
+&=it^{i-1}
++\frac{i(i-1)(i-2)(i+1)(i+2)}{2\cdot4\,c^{2}}t^{i-3}
++\frac{i(i-1)(i-2)(i-3)(i-4)(i+1)(i+2)(i+3)(i+4)}
+{2\cdot4\cdot6\cdot8\,c^{4}}t^{i-5}+\text{etc.},\\
+cQ&=\frac{i(i+1)}{2}t^{i-1}
++\frac{i(i-1)(i-2)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\,c^{2}}t^{i-3}+\text{etc.},\\
+cP&=ct^{i}
++\frac{i(i-1)(i+1)(i+2)}{2\cdot4\,c}t^{i-2}
++\frac{i(i-1)(i-2)(i-3)(i+1)(i+2)(i+3)(i+4)}
+{2\cdot4\cdot6\cdot8\,c^{3}}t^{i-4}+\text{etc.},\\
+\frac{\partial Q}{\partial t}
+&=\frac{i(i+1)(i-1)}{2c}t^{i-2}
++\frac{i(i-1)(i-2)(i-3)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\,c^{3}}t^{i-4}+\text{etc.},
+\end{aligned}
+\]
+由此收集得
+\[
+\begin{aligned}
+\frac{\partial P-cQ\,\partial t}{\partial t}
+&=-\frac{i(i-1)}{2}t^{i-1}
+-\frac{i(i-3)(i-2)(i-1)(i+1)(i+2)}
+{2\cdot4\cdot6\,c^{2}}t^{i-3}-\text{etc.},\\
+\frac{cP\,\partial t-\partial Q}{\partial t}
+&=ct^{i}
++\frac{i(i-2)(i-1)(i+1)}{2\cdot4\,c}t^{i-2}
++\frac{i(i-4)(i-3)(i-2)(i-1)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\cdot8\,c^{3}}t^{i-4}+\text{etc.}
+\end{aligned}
+\]
+为缩写起见我们置
+\[
+\begin{aligned}
+P&=t^{i}+\frac{i(i-1)(i+1)(i+2)}{2\cdot4\,c^{2}}t^{i-2}
++\frac{i(i-1)(i-2)(i-3)(i+1)(i+2)(i+3)(i+4)}
+{2\cdot4\cdot6\cdot8\,c^{4}}t^{i-4}+\text{etc.},\\
+Q&=\frac{i(i+1)}{2c}t^{i-1}
++\frac{i(i-1)(i-2)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\,c^{3}}t^{i-3}
++\frac{i(i-1)(i-2)(i-3)(i-4)(i+1)(i+2)(i+3)(i+4)(i+5)}
+{2\cdot4\cdot6\cdot8\cdot10\,c^{5}}t^{i-5}+\text{etc.},\\
+R&=t^{i}+\frac{i(i-2)(i-1)(i+1)}{2\cdot4\,c^{2}}t^{i-2}
++\frac{i(i-4)(i-3)(i-2)(i-1)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\cdot8\,c^{4}}t^{i-4}+\text{etc.},\\
+S&=\frac{i(i-1)}{2c}t^{i-1}
++\frac{i(i-3)(i-2)(i-1)(i+1)(i+2)}
+{2\cdot4\cdot6\,c^{3}}t^{i-3}
++\frac{i(i-5)(i-4)(i-3)(i-2)(i-1)(i+1)(i+2)(i+3)(i+4)}
+{2\cdot4\cdot6\cdot8\cdot10\,c^{5}}t^{i-5}+\text{etc.},
+\end{aligned}
+\]
+以致
+\[
+\frac{\partial y}{\partial x}
+=\frac{(\alpha e^{ct}+\beta e^{-ct})(-cS)
++(\alpha e^{ct}-\beta e^{-ct})(cR)}
+{x^{\frac{2i}{2i+1}}}.
+\]
+因此因 $u=\dfrac{\partial y}{y\,\partial x}$，我们方程的
+完全积分将是
+\[
+\frac1c x^{\frac{2i}{2i+1}}u
+=\frac{(\alpha e^{ct}-\beta e^{-ct})R
+-(\alpha e^{ct}+\beta e^{-ct})S}
+{(\alpha e^{ct}+\beta e^{-ct})P
+-(\alpha e^{ct}-\beta e^{-ct})Q},
+\]
+即
+\[
+\frac1c x^{\frac{2i}{2i+1}}u
+=\frac{\alpha e^{ct}(R-S)-\beta e^{-ct}(R+S)}
+{\alpha e^{ct}(P-Q)+\beta e^{-ct}(P+Q)},
+\]
+它因常数 $\alpha:\beta$ 的比任意而是完全的。
+
+\section*{推论 1}
+\textbf{957.} 四个公式 $P$、$Q$、$R$、$S$，它们每一个
+在 $i$ 是整数的情形下都截断，如此彼此依赖，以致首先
+$R=P-\dfrac{\partial Q}{c\,\partial t}$ 且
+$S=Q-\dfrac{\partial P}{c\,\partial t}$；
+而后
+$\partial P+\partial R=\dfrac{2iR\,\partial t}{t}$ 且
+$\partial Q+\partial S=\dfrac{2iS\,\partial t}{t}$。
+
+\section*{推论 2}
+\textbf{958.} 因此置 $\alpha=0$ 或 $\beta=0$，可以
+展现方程
+$\partial u+uu\,\partial x
+-ccx^{\frac{-4i}{2i+1}}\partial x=0$
+的代数特积分，它们是
+$\dfrac1c x^{\frac{2i}{2i+1}}u=\dfrac{R-S}{P-Q}$ 与
+$\dfrac1c x^{\frac{2i}{2i+1}}u=\dfrac{-R-S}{P+Q}$，
+因此它们可以由这一个公式包含：
+$\dfrac1c x^{\frac{2i}{2i+1}}u
+=\dfrac{-S\pm R}{P\mp Q}$。
+
+\section*{附注 1}
+\textbf{959.} 对数 $i$ 的各种值，量 $t$ 以及字母
+$P$、$Q$、$R$、$S$ 将以下面的方式表现：首先若 $i=0$，
+将有 $t=x$，以及 $P=1$、$Q=0$、$R=1$ 且 $S=0$；其余
+情形我们在下表中表示（原书以连乘记系数，如
+$3\cdot5\cdot7=105$，译文记其数值）：
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}l|l@{}}
+\begin{minipage}[t]{0.47\textwidth}
+$i=-1,\ t=-\frac1x$\\
+$P=\frac{1}{t}$,\\
+$Q=0$,\\
+$R=\frac{1}{t}$,\\
+$S=\frac{1}{c t^{2}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=1,\ t=3 x^{1/3}$\\
+$P=t$,\\
+$Q=\frac{1}{c}$,\\
+$R=t$,\\
+$S=0$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-2,\ t=\frac{-3}{x^{1/3}}$\\
+$P=\frac{1}{t^{2}}$,\\
+$Q=\frac{1}{c t^{3}}$,\\
+$R=\frac{1}{t^{2}}+\frac{3}{c^{2} t^{4}}$,\\
+$S=\frac{3}{c t^{3}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=2,\ t=5 x^{1/5}$\\
+$P=t^{2}+\frac{3}{c^{2}}$,\\
+$Q=\frac{3t}{c}$,\\
+$R=t^{2}$,\\
+$S=\frac{t}{c}$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-3,\ t=\frac{-5}{x^{1/5}}$\\
+$P=\frac{1}{t^{3}}+\frac{3}{c^{2} t^{5}}$,\\
+$Q=\frac{3}{c t^{4}}$,\\
+$R=\frac{1}{t^{3}}+\frac{15}{c^{2} t^{5}}$,\\
+$S=\frac{6}{c t^{4}}+\frac{15}{c^{3} t^{6}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=3,\ t=7 x^{1/7}$\\
+$P=t^{3}+\frac{15t}{c^{2}}$,\\
+$Q=\frac{6t^{2}}{c}+\frac{15}{c^{3}}$,\\
+$R=t^{3}+\frac{3t}{c^{2}}$,\\
+$S=\frac{3t^{2}}{c}$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-4,\ t=\frac{-7}{x^{1/7}}$\\
+$P=\frac{1}{t^{4}}+\frac{15}{c^{2} t^{6}}$,\\
+$Q=\frac{6}{c t^{5}}+\frac{15}{c^{3} t^{7}}$,\\
+$R=\frac{1}{t^{4}}+\frac{45}{c^{2} t^{6}}+\frac{105}{c^{4} t^{8}}$,\\
+$S=\frac{10}{c t^{5}}+\frac{105}{c^{3} t^{7}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=4,\ t=9 x^{1/9}$\\
+$P=t^{4}+\frac{45t^{2}}{c^{2}}+\frac{105}{c^{4}}$,\\
+$Q=\frac{10t^{3}}{c}+\frac{105t}{c^{3}}$,\\
+$R=t^{4}+\frac{15t^{2}}{c^{2}}$,\\
+$S=\frac{6t^{3}}{c}+\frac{15t}{c^{3}}$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-5,\ t=\frac{-9}{x^{1/9}}$\\
+$P=\frac{1}{t^{5}}+\frac{45}{c^{2} t^{7}}+\frac{105}{c^{4} t^{9}}$,\\
+$Q=\frac{10}{c t^{6}}+\frac{105}{c^{3} t^{8}}$,\\
+$R=\frac{1}{t^{5}}+\frac{105}{c^{2} t^{7}}+\frac{945}{c^{4} t^{9}}$,\\
+$S=\frac{15}{c t^{6}}+\frac{420}{c^{3} t^{8}}+\frac{945}{c^{5} t^{10}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=5,\ t=11 x^{1/11}$\\
+$P=t^{5}+\frac{105t^{3}}{c^{2}}+\frac{945t}{c^{4}}$,\\
+$Q=\frac{15t^{4}}{c}+\frac{420t^{2}}{c^{3}}+\frac{945}{c^{5}}$,\\
+$R=t^{5}+\frac{45t^{3}}{c^{2}}+\frac{105t}{c^{4}}$,\\
+$S=\frac{10t^{4}}{c}+\frac{105t^{2}}{c^{3}}$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-6,\ t=\frac{-11}{x^{1/11}}$\\
+$P=\frac{1}{t^{6}}+\frac{105}{c^{2} t^{8}}+\frac{945}{c^{4} t^{10}}$,\\
+$Q=\frac{15}{c t^{7}}+\frac{420}{c^{3} t^{9}}+\frac{945}{c^{5} t^{11}}$,\\
+$R=\frac{1}{t^{6}}+\frac{210}{c^{2} t^{8}}+\frac{4725}{c^{4} t^{10}}+\frac{10395}{c^{6} t^{12}}$,\\
+$S=\frac{21}{c t^{7}}+\frac{1260}{c^{3} t^{9}}+\frac{10395}{c^{5} t^{11}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=6,\ t=13 x^{1/13}$\\
+$P=t^{6}+\frac{210t^{4}}{c^{2}}+\frac{4725t^{2}}{c^{4}}+\frac{10395}{c^{6}}$,\\
+$Q=\frac{21t^{5}}{c}+\frac{1260t^{3}}{c^{3}}+\frac{10395t}{c^{5}}$,\\
+$R=t^{6}+\frac{105t^{4}}{c^{2}}+\frac{945t^{2}}{c^{4}}$,\\
+$S=\frac{15t^{5}}{c}+\frac{420t^{3}}{c^{3}}+\frac{945t}{c^{5}}$
+\end{minipage} \\ \hline
+\end{tabular}\end{center}
+
+\section*{附注 2}
+\textbf{960.} 当更仔细地考察这些公式时，字母
+$P$、$Q$、$R$、$S$ 的值之间出现一种新的关系，它在于
+恒有 $PR-QS=t^{2i}$，其真实性首先固然由归纳
+（\emph{inductio}）察觉，而后也可以由上面给出的关系
+证明。因为若把值
+$R=P-\dfrac{\partial Q}{c\,\partial t}$ 与
+$S=Q-\dfrac{\partial P}{c\,\partial t}$ 代入方程
+$\partial P+\partial R=\dfrac{2iR\,\partial t}{t}$ 与
+$\partial Q+\partial S=\dfrac{2iS\,\partial t}{t}$，
+产生这两条方程
+\[
+2\partial P-\frac{\partial\partial Q}{c\,\partial t}
+=\frac{2iP\,\partial t}{t}-\frac{2i\,\partial Q}{ct}
+\quad\text{与}\quad
+2\partial Q-\frac{\partial\partial P}{c\,\partial t}
+=\frac{2iQ\,\partial t}{t}-\frac{2i\,\partial P}{ct},
+\]
+其中前者乘以 $P$，后者乘以 $-Q$，合起来给出
+\[
+2P\partial P-2Q\partial Q
++\frac{Q\,\partial\partial P-P\,\partial\partial Q}
+{c\,\partial t}
+=\frac{2i\,\partial t}{t}(PP-QQ)
++\frac{2i}{ct}(Q\partial P-P\partial Q).
+\]
+置 $PP-QQ=M$ 且
+$\dfrac{Q\,\partial P-P\,\partial Q}{c\,\partial t}=N$，
+将有 $\partial M+\partial N
+=\dfrac{2i\,\partial t}{t}(M+N)$，即
+$\dfrac{\partial M+\partial N}{M+N}
+=\dfrac{2i\,\partial t}{t}$，由此积分得 $M+N=Ct^{2i}$。
+但 $M+N=P\!\left(P-\dfrac{\partial Q}{c\,\partial t}\right)
+-Q\!\left(Q-\dfrac{\partial P}{c\,\partial t}\right)
+=PR-QS$；而显然为常数 $C$ 必须取单位。
+
+\section*{问题 121}
+\textbf{961.} $i$ 表示任意整数，无论正负，求这个方程
+的完全积分
+$\partial u+uu\,\partial x
++bbx^{\frac{-4i}{2i+1}}\partial x=0$。
+
+\emph{解。} 置 $u=\dfrac{\partial y}{y\,\partial x}$，
+这一方程变换为
+$\partial\partial y+bbx^{\frac{-4i}{2i+1}}y\,\partial x^{2}=0$，
+取元素 $\partial x$ 为常量，其积分已在上面指定。
+也就是说，置 $t=(2i+1)x^{\frac{1}{2i+1}}$，我们求得
+（§953、§954）
+\[
+\begin{aligned}
+y={}&C\left(t^{i}
+-\frac{i(i-1)(i+1)(i+2)}{2\cdot4\,b^{2}}t^{i-2}
++\frac{i(i-1)(i-2)(i-3)(i+1)(i+2)(i+3)(i+4)}
+{2\cdot4\cdot6\cdot8\,b^{4}}t^{i-4}-\text{etc.}\right)
+\mathrm{sin.}\,(bt+\zeta)\\
+&+C\left(\frac{i(i+1)}{2b}t^{i-1}
+-\frac{i(i-1)(i-2)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\,b^{3}}t^{i-3}+\text{etc.}\right)
+\mathrm{cos.}\,(bt+\zeta),
+\end{aligned}
+\]
+代替它，为简短起见我们写
+$y=CP\,\mathrm{sin.}\,(bt+\zeta)
++CQ\,\mathrm{cos.}\,(bt+\zeta)$。
+由此因 $\partial t=x^{\frac{-2i}{2i+1}}\partial x$，即
+$\partial x=x^{\frac{2i}{2i+1}}\partial t$，将有
+\[
+\frac{\partial y}{\partial x}
+=\frac{C(\partial P-bQ\,\partial t)
+\mathrm{sin.}\,(bt+\zeta)
++C(\partial Q+bP\,\partial t)
+\mathrm{cos.}\,(bt+\zeta)}
+{x^{\frac{2i}{2i+1}}\partial t},
+\]
+由此因 $u=\dfrac{\partial y}{y\,\partial x}$，将有
+\[
+u=\frac{(\partial P-bQ\,\partial t)
+\mathrm{sin.}\,(bt+\zeta)
++(\partial Q+bP\,\partial t)
+\mathrm{cos.}\,(bt+\zeta)}
+{x^{\frac{2i}{2i+1}}\partial t\,
+[P\,\mathrm{sin.}\,(bt+\zeta)
++Q\,\mathrm{cos.}\,(bt+\zeta)]}.
+\]
+我们置 $P+\dfrac{\partial Q}{b\,\partial t}=R$ 且
+$Q-\dfrac{\partial P}{b\,\partial t}=S$，以致
+\[
+\frac1b x^{\frac{2i}{2i+1}}u
+=\frac{R\,\mathrm{cos.}\,(bt+\zeta)
+-S\,\mathrm{sin.}\,(bt+\zeta)}
+{P\,\mathrm{sin.}\,(bt+\zeta)
++Q\,\mathrm{cos.}\,(bt+\zeta)},
+\]
+其中
+\[
+\begin{aligned}
+P&=t^{i}-\frac{i(i-1)(i+1)(i+2)}{2\cdot4\,b^{2}}t^{i-2}
++\frac{i(i-1)(i-2)(i-3)(i+1)(i+2)(i+3)(i+4)}
+{2\cdot4\cdot6\cdot8\,b^{4}}t^{i-4}-\text{etc.},\\
+Q&=\frac{i(i+1)}{2b}t^{i-1}
+-\frac{i(i-1)(i-2)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\,b^{3}}t^{i-3}
++\frac{i(i-1)(i-2)(i-3)(i-4)(i+1)(i+2)(i+3)(i+4)(i+5)}
+{2\cdot4\cdot6\cdot8\cdot10\,b^{5}}t^{i-5}-\text{etc.},\\
+R&=t^{i}-\frac{i(i-2)(i-1)(i+1)}{2\cdot4\,b^{2}}t^{i-2}
++\frac{i(i-4)(i-3)(i-2)(i-1)(i+1)(i+2)(i+3)}
+{2\cdot4\cdot6\cdot8\,b^{4}}t^{i-4}-\text{etc.},\\
+S&=\frac{i(i-1)}{2b}t^{i-1}
+-\frac{i(i-3)(i-2)(i-1)(i+1)(i+2)}
+{2\cdot4\cdot6\,b^{3}}t^{i-3}
++\frac{i(i-5)(i-4)(i-3)(i-2)(i-1)(i+1)(i+2)(i+3)(i+4)}
+{2\cdot4\cdot6\cdot8\cdot10\,b^{5}}t^{i-5}-\text{etc.},
+\end{aligned}
+\]
+而因角 $\zeta$ 的引入，这一积分将是完全的。
+
+\section*{推论 1}
+\textbf{962.} 因此四个字母 $P$、$Q$、$R$、$S$ 的值
+如此彼此依赖，以致首先
+$R=P+\dfrac{\partial Q}{b\,\partial t}$ 且
+$S=Q-\dfrac{\partial P}{b\,\partial t}$；
+而后也显然有
+$\partial P+\partial R=\dfrac{2iR\,\partial t}{t}$ 且
+$\partial Q+\partial S=\dfrac{2iS\,\partial t}{t}$。
+
+\section*{推论 2}
+\textbf{963.} 此外也收集得 $PR+QS=t^{2i}$，这一等式
+由前一个问题的公式取 $cc=-bb$ 推出，其中 $Q$ 与 $S$
+化为 $Q\surd(-1)$ 与 $S\surd(-1)$。
+
+\section*{推论 3}
+\textbf{964.} 这一情形与前一情形还有这点不同：这里
+不给出代数的特积分。因为无论给常数角 $\zeta$ 什么值，
+积分总是包含某个角的正弦与余弦。
+
+\section*{附注 1}
+\textbf{965.} 既然方程
+$\partial u+uu\,\partial x
++bbx^{\frac{-4i}{2i+1}}\partial x=0$ 的完全积分，
+置 $t=(2i+1)x^{\frac{1}{2i+1}}$ 后，是
+\[
+\frac1b x^{\frac{2i}{2i+1}}u
+=\frac{R\,\mathrm{cos.}\,(bt+\zeta)
+-S\,\mathrm{sin.}\,(bt+\zeta)}
+{P\,\mathrm{sin.}\,(bt+\zeta)
++Q\,\mathrm{cos.}\,(bt+\zeta)},
+\]
+对数 $i$ 的各个值，量 $t$ 连同字母 $P$、$Q$、$R$、$S$
+将以下面的方式表现。首先若 $i=0$，将有 $t=x$、$P=1$、
+$Q=0$、$R=1$ 且 $S=0$，以致积分是
+$\dfrac1b u=\dfrac{\mathrm{cos.}\,(bx+\zeta)}
+{\mathrm{sin.}\,(bx+\zeta)}$；其余情形下表展现：
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}l|l@{}}
+\begin{minipage}[t]{0.47\textwidth}
+$i=-1,\ t=-\frac1x$\\
+$P=\frac{1}{t}$,\\
+$Q=0$,\\
+$R=\frac{1}{t}$,\\
+$S=\frac{1}{b t^{2}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=1,\ t=3 x^{1/3}$\\
+$P=t$,\\
+$Q=\frac{1}{b}$,\\
+$R=t$,\\
+$S=0$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-2,\ t=\frac{-3}{x^{1/3}}$\\
+$P=\frac{1}{t^{2}}$,\\
+$Q=\frac{1}{b t^{3}}$,\\
+$R=\frac{1}{t^{2}}-\frac{3}{b^{2} t^{4}}$,\\
+$S=\frac{3}{b t^{3}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=2,\ t=5 x^{1/5}$\\
+$P=t^{2}-\frac{3}{b^{2}}$,\\
+$Q=\frac{3t}{b}$,\\
+$R=t^{2}$,\\
+$S=\frac{t}{b}$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-3,\ t=\frac{-5}{x^{1/5}}$\\
+$P=\frac{1}{t^{3}}-\frac{3}{b^{2} t^{5}}$,\\
+$Q=\frac{3}{b t^{4}}$,\\
+$R=\frac{1}{t^{3}}-\frac{15}{b^{2} t^{5}}$,\\
+$S=\frac{6}{b t^{4}}-\frac{15}{b^{3} t^{6}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=3,\ t=7 x^{1/7}$\\
+$P=t^{3}-\frac{15t}{b^{2}}$,\\
+$Q=\frac{6t^{2}}{b}-\frac{15}{b^{3}}$,\\
+$R=t^{3}-\frac{3t}{b^{2}}$,\\
+$S=\frac{3t^{2}}{b}$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-4,\ t=\frac{-7}{x^{1/7}}$\\
+$P=\frac{1}{t^{4}}-\frac{15}{b^{2} t^{6}}$,\\
+$Q=\frac{6}{b t^{5}}-\frac{15}{b^{3} t^{7}}$,\\
+$R=\frac{1}{t^{4}}-\frac{45}{b^{2} t^{6}}+\frac{105}{b^{4} t^{8}}$,\\
+$S=\frac{10}{b t^{5}}-\frac{105}{b^{3} t^{7}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=4,\ t=9 x^{1/9}$\\
+$P=t^{4}-\frac{45t^{2}}{b^{2}}+\frac{105}{b^{4}}$,\\
+$Q=\frac{10t^{3}}{b}-\frac{105t}{b^{3}}$,\\
+$R=t^{4}-\frac{15t^{2}}{b^{2}}$,\\
+$S=\frac{6t^{3}}{b}-\frac{15t}{b^{3}}$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-5,\ t=\frac{-9}{x^{1/9}}$\\
+$P=\frac{1}{t^{5}}-\frac{45}{b^{2} t^{7}}+\frac{105}{b^{4} t^{9}}$,\\
+$Q=\frac{10}{b t^{6}}-\frac{105}{b^{3} t^{8}}$,\\
+$R=\frac{1}{t^{5}}-\frac{105}{b^{2} t^{7}}+\frac{945}{b^{4} t^{9}}$,\\
+$S=\frac{15}{b t^{6}}-\frac{420}{b^{3} t^{8}}+\frac{945}{b^{5} t^{10}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=5,\ t=11 x^{1/11}$\\
+$P=t^{5}-\frac{105t^{3}}{b^{2}}+\frac{945t}{b^{4}}$,\\
+$Q=\frac{15t^{4}}{b}-\frac{420t^{2}}{b^{3}}+\frac{945}{b^{5}}$,\\
+$R=t^{5}-\frac{45t^{3}}{b^{2}}+\frac{105t}{b^{4}}$,\\
+$S=\frac{10t^{4}}{b}-\frac{105t^{2}}{b^{3}}$
+\end{minipage} \\ \hline
+\begin{minipage}[t]{0.47\textwidth}
+$i=-6,\ t=\frac{-11}{x^{1/11}}$\\
+$P=\frac{1}{t^{6}}-\frac{105}{b^{2} t^{8}}+\frac{945}{b^{4} t^{10}}$,\\
+$Q=\frac{15}{b t^{7}}-\frac{420}{b^{3} t^{9}}+\frac{945}{b^{5} t^{11}}$,\\
+$R=\frac{1}{t^{6}}-\frac{210}{b^{2} t^{8}}+\frac{4725}{b^{4} t^{10}}-\frac{10395}{b^{6} t^{12}}$,\\
+$S=\frac{21}{b t^{7}}-\frac{1260}{b^{3} t^{9}}+\frac{10395}{b^{5} t^{11}}$
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+$i=6,\ t=13 x^{1/13}$\\
+$P=t^{6}-\frac{210t^{4}}{b^{2}}+\frac{4725t^{2}}{b^{4}}-\frac{10395}{b^{6}}$,\\
+$Q=\frac{21t^{5}}{b}-\frac{1260t^{3}}{b^{3}}+\frac{10395t}{b^{5}}$,\\
+$R=t^{6}-\frac{105t^{4}}{b^{2}}+\frac{945t^{2}}{b^{4}}$,\\
+$S=\frac{15t^{5}}{b}-\frac{420t^{3}}{b^{3}}+\frac{945t}{b^{5}}$
+\end{minipage} \\ \hline
+\end{tabular}\end{center}
+
+\section*{附注 2}
+\textbf{966.} 求得的积分形式提供一种方式，把所提出的
+方程 $\partial u+uu\,\partial x
++Ax^{\frac{-4i}{2i+1}}\partial x=0$ 变换为更简单的形式。
+因为首先置 $x^{\frac{2i}{2i+1}}u=v$，即
+$u=x^{\frac{-2i}{2i+1}}v$，将产生
+\[
+x^{\frac{-2i}{2i+1}}\partial v
+-\frac{2i}{2i+1}x^{\frac{-4i-1}{2i+1}}v\,\partial x
++x^{\frac{-4i}{2i+1}}vv\,\partial x
++Ax^{\frac{-4i}{2i+1}}\partial x=0,
+\]
+即
+$\partial v-\dfrac{2i}{2i+1}\dfrac{v\,\partial x}{x}
++x^{\frac{-2i}{2i+1}}vv\,\partial x
++Ax^{\frac{-4i}{2i+1}}\partial x=0$。
+\emph{译注：原书此式第二项分母作 $2i+1$，与上式一致。}
+此外置 $t=(2i+1)x^{\frac{1}{2i+1}}$，将有
+$\partial t=x^{\frac{-2i}{2i+1}}\partial x$ 且
+$\dfrac{\partial t}{t}=\dfrac{1}{2i+1}\dfrac{\partial x}{x}$，
+由此有
+$\partial v-\dfrac{2iv\,\partial t}{t}
++vv\,\partial t+A\,\partial t=0$。
+此外设 $v=\dfrac{i}{t}+z$，以致产生
+\[
+-\frac{i\,\partial t}{tt}+\partial z
+-\frac{2i(i\,\partial t)}{tt}
+-\frac{2iz\,\partial t}{t}
++\frac{2iz\,\partial t}{t}
++zz\,\partial t+A\,\partial t=0,
+\]
+即 $\partial z+zz\,\partial t
+-\dfrac{i(i+1)\partial t}{tt}+A\,\partial t=0$，
+它因此每当 $i$ 是整数时是可积的。以类似方式，这个方程
+$\partial u+uu\,\partial x+Ax^{n}\partial x=0$ 可以更
+一般地如此变换：置 $u=x^{\lambda}v$ 且
+$v=z-\dfrac12\lambda x^{-\lambda-1}$，得到
+$\partial z+x^{\lambda}zz\,\partial x
++\dfrac14\lambda(\lambda+2)x^{-\lambda-2}\partial x
++Ax^{n-\lambda}\partial x=0$，
+它再置 $x^{\lambda}\partial x=\partial t$，即
+$x^{\lambda+1}=(\lambda+1)t$，化为
+\[
+\partial z+zz\,\partial t
++\frac{\lambda(\lambda+2)}{4(\lambda+1)^{2}}
+\frac{\partial t}{tt}
++A(\lambda+1)^{\frac{n-2\lambda}{\lambda+1}}
+t^{\frac{n-2\lambda}{\lambda+1}}\partial t=0,
+\]
+这一方程每当 $n=\dfrac{-4i}{2i+1}$ 时是可积的；由此
+任意取数 $\lambda$，可以展现无数的形式。若取
+$\lambda=-1$，有 $t=lx$ 且
+$\partial z+zz\,\partial t-\dfrac14\partial t
++Ae^{(n+1)t}\partial t=0$。
+
+% 本文件止于 §966；全章 §929--§966 已全译，
+% 原书 p.151--182，问题 117--121。

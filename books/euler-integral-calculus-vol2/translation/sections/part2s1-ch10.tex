@@ -1,0 +1,1347 @@
+% 欧拉《积分学原理》卷二 第一节（Sectio prima）第十章
+% De constructione aequationum differentio-differentialium
+% per quadraturas curvarum
+% 《论借曲线求积构造二阶微分方程》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书 p.230--255，
+% §1017--§1058，问题 129--132；下一章（Caput XI）始于原书 p.256。
+% 本文件全译全章。底本此段页码连续，无缺页、无重复叶；
+% 原书本章无图版，章首图为译者示意图。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，二阶微分记作 \partial\partial y，
+% 平方写作 xx、uu、aa 等；l 为双曲对数（今自然对数），
+% \surd 为根号，sin.、cos.、Ang.\ sin.、Ang.\ cos. 照录；
+% \left(\dfrac{\partial y}{\partial u}\right) 等括弧式表示
+% 只就一个变量取微分所得的微分之比；f\colon x 表示 x 的函数。
+% 原书疑似误印处照录并加译注，未默改（见正文各译注）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论借曲线求积构造二阶微分方程}
+% De constructione aequationum differentio-differentialium
+% per quadraturas curvarum
+
+\noindent\emph{译者按：本章原书 p.230--255，§1017--§1058，
+共问题 129--132，本文件逐句全译。原书本章无图版，
+下图为译者示意图，概括本章「构造」
+（\emph{constructio}）的方法。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§1017、§1023--§1024、§1048、§1058）：
+  % 先取积分式 y=\int V\partial x（u 在积分中为常量），
+  % 积分后令 x=a 得 u 的函数 y；对 u 微分，
+  % 比较系数定出 L、M、N，使 y 满足二阶微分方程，
+  % 于是该方程的积分由求积（quadratura）给出。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {取积分式 $y=\int V\partial x$（§1017）\\
+     $V$ 为 $x$、$u$ 的函数，积分时 $u$ 为常量};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {积分后令 $x=a$（或 $x=b$），\\
+     $y$ 成为 $u$ 的函数；积分在 $x=0$ 处消失};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {就 $u$ 微分：
+     $\left(\dfrac{\partial y}{\partial u}\right)
+     =\int\partial x\left(\dfrac{\partial V}{\partial u}\right)$，
+     $\left(\dfrac{\partial\partial y}{\partial u^{2}}\right)
+     =\int\partial x\left(\dfrac{\partial\partial V}
+     {\partial u^{2}}\right)$（§1020--§1022）};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.7)
+    {比较系数，定 $L$、$M$、$N$（$u$ 的函数），\\
+     使 $\int\partial x\left[L
+     \left(\dfrac{\partial\partial V}{\partial u^{2}}\right)
+     +M\left(\dfrac{\partial V}{\partial u}\right)+NV\right]$
+     自行可积分（§1023--§1024）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.4)
+    {得二阶方程
+     $L\dfrac{\partial\partial y}{\partial u^{2}}
+     +M\dfrac{\partial y}{\partial u}+Ny=U$，\\
+     其积分由曲线求积（\emph{quadratura}）给出};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.7)
+    {例题 1--5（§1027--§1047）与问题 131、132
+     （§1049--§1057）\\
+     都是取定 $V$ 的形状后按此法构造方程};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 129}
+\textbf{1017.} 若 $y=\int V\partial x$，其中 $V$ 表示两个量
+$x$ 与 $u$ 的任一函数，而后者 $u$ 在积分中被看作常量，
+积分之后则令 $x=a$，使 $y$ 等于 $u$ 的某个函数；若此时
+把 $u$ 取作变量，求 $\dfrac{\partial y}{\partial u}$ 的值。
+
+\emph{解。} 既然 $\int V\partial x$ 展现 $x$ 与 $u$ 两个量
+的某个函数，它在取 $u$ 为常量时的微分是 $V\partial x$，
+若把 $u$ 与 $x$ 都当作变量处理，方程 $y=\int V\partial x$
+的微分将有这种形式 $\partial y=V\partial x+U\partial u$，
+它既然是真微分（\emph{differentiale verum}），就必须有
+$\left(\dfrac{\partial V}{\partial u}\right)
+=\left(\dfrac{\partial U}{\partial x}\right)$。
+而既然 $V$ 是 $x$ 与 $u$ 的给定函数，置
+$\partial V=P\partial x+Q\partial u$，将有
+$\left(\dfrac{\partial V}{\partial u}\right)=Q$，因此
+$\left(\dfrac{\partial U}{\partial x}\right)=Q$。
+由此再把 $u$ 看作常量，将有 $\partial U=Q\partial x$，
+且 $U=\int Q\partial x$，在这一积分中只有 $x$ 被当作变量。
+因此若把这个值 $\int Q\partial x$ 看作已知的——因为它可以
+借求积（\emph{quadraturae}）指定——将有
+$\partial y=V\partial x+\partial u\int Q\partial x$。
+而我们所求的是 $y$ 的那个只由 $u$ 的可变性产生的微分；
+它既然是 $\partial y=\partial u\int Q\partial x$，
+所求的值将是 $\dfrac{\partial y}{\partial u}=\int Q\partial x$，
+当然，积分之后同样要令 $x=a$。
+
+\section*{推论 1}
+\textbf{1018.} 既然 $y=\int V\partial x$ 是 $x$ 与 $u$ 的函数，
+而通过对式子 $V\partial x$ 的积分——其中 $u$ 被看作
+常量——$u$ 的任一函数都可以以常量的身份加入，函数 $y$
+本身将是不确定的；但只要积分 $\int V\partial x$ 被这样
+取定，使它在令 $x=0$ 时消失，$y$ 便立刻被确定。
+
+\section*{推论 2}
+\textbf{1019.} 遵守了这一条件，令 $x=0$ 时 $y$ 将消失，
+无论给另一个量 $u$ 什么值；因此在使 $x=0$ 时，也将有
+$y+\partial u\left(\dfrac{\partial y}{\partial u}\right)=0$，
+故也有 $\left(\dfrac{\partial y}{\partial u}\right)=0$。
+由此可见，$\int Q\partial x=\dfrac{\partial y}{\partial u}$
+也应当这样取定，使它在令 $x=0$ 时消失。
+
+\section*{推论 3}
+\textbf{1020.} 既然 $y=\int V\partial x$，将有
+$\left(\dfrac{\partial y}{\partial x}\right)=V$，由此
+\[
+\left(\frac{\partial\partial y}{\partial u\,\partial x}\right)
+=\left(\frac{\partial V}{\partial u}\right).
+\]
+而若置 $\left(\dfrac{\partial y}{\partial u}\right)=Z$，
+也将有
+$\left(\dfrac{\partial\partial y}{\partial u\,\partial x}\right)
+=\left(\dfrac{\partial Z}{\partial x}\right)$，
+故 $\left(\dfrac{\partial Z}{\partial x}\right)
+=\left(\dfrac{\partial V}{\partial u}\right)$。
+因此把 $u$ 看作常量，将有
+$\partial Z=\partial x\left(\dfrac{\partial V}{\partial u}\right)$，
+且 $Z=\int\partial x\left(\dfrac{\partial V}{\partial u}\right)$，
+因此
+\[
+\left(\frac{\partial y}{\partial u}\right)
+=\int\partial x\left(\frac{\partial V}{\partial u}\right).
+\]
+
+\section*{推论 4}
+\textbf{1021.} 因此，若积分都这样完成，使积分在令 $x=0$
+时消失，再令 $x=a$，则无论是值 $y=\int V\partial x$，
+还是 $\dfrac{\partial y}{\partial u}
+=\int\partial x\left(\dfrac{\partial y}{\partial x}\right)$，
+都将是 $u$ 的确定函数。
+\emph{译注：原书此处作
+$\left(\dfrac{\partial y}{\partial x}\right)$，按 §1020
+应作 $\left(\dfrac{\partial V}{\partial u}\right)$；
+此处照录。}
+
+\section*{推论 5}
+\textbf{1022.} 以类似的方式继续前进，将有
+\[
+\frac{\partial\partial y}{\partial u^{2}}
+=\int\partial x\left(\frac{\partial\partial V}{\partial u^{2}}\right).
+\]
+因此若 $L$、$M$ 与 $N$ 表示 $u$ 的任一函数，将有
+\[
+\frac{L\partial\partial y}{\partial u^{2}}
++\frac{M\partial y}{\partial u}+Ny
+=\int\partial x\left[L\left(\frac{\partial\partial V}
+{\partial u^{2}}\right)
++M\left(\frac{\partial V}{\partial u}\right)+NV\right],
+\]
+而全部事情归结为：使这个式子容许积分。
+
+\section*{附注}
+\textbf{1023.} 也就是说，给定 $u$ 的函数 $L$、$M$、$N$，
+必须求两个变量 $x$ 与 $u$ 的函数 $V$，使把 $u$ 看作常量时，
+式子
+\[
+\left[L\left(\frac{\partial\partial V}{\partial u^{2}}\right)
++M\left(\frac{\partial V}{\partial u}\right)+NV\right]\partial x
+\]
+绝对地（\emph{absolute}）变为可积分的，它的积分为了
+确定起见这样取定，使它在令 $x=0$ 时消失。然后再令
+$x=a$，若那个积分在这种情形下也消失，将有
+\[
+\frac{L\partial\partial y}{\partial u^{2}}
++\frac{M\partial y}{\partial u}+Ny=0,
+\]
+由此，按所指明的方式取的值 $y=\int V\partial x$ 满足
+这个方程。而给定函数 $L$、$M$ 与 $N$、求函数 $V$ 的
+问题是极不确定的，凭迄今所知的方法还不能一般地解决；
+因此适宜于以相反的方式处理它：取定函数 $V$，再求另外
+的 $L$、$M$ 与 $N$。由此我们将得到二阶微分方程，
+我们能以这种方式指定它们的积分；若它们不能用其他方法
+处理，这便提供显著的收获。而若那个积分
+\[
+\int\left[L\left(\frac{\partial\partial V}{\partial u^{2}}\right)
++M\left(\frac{\partial V}{\partial u}\right)+NV\right]\partial x
+\]
+在令 $x=a$ 时不消失，而是展现 $u$ 的给定函数 $U$，
+则值 $y=\int V\partial x$ 将适合这个方程
+\[
+\frac{L\partial\partial y}{\partial u^{2}}
++\frac{M\partial y}{\partial u}+Ny=U,
+\]
+它既然能以无穷多种方式变换为其他形式，这些方程的
+积分也将为人所知；在这里同时还方便地发生：即使只得到
+特积分（\emph{integrale tantum particulare}），由此也
+多半能毫不困难地收集到完全积分
+（\emph{integrale completum}）。
+
+\section*{问题 130}
+\textbf{1024.} 求这种形式的二阶微分方程
+$\dfrac{L\partial\partial y}{\partial u^{2}}
++\dfrac{M\partial y}{\partial u}+Ny=U$，其中 $L$、$M$、
+$N$ 与 $U$ 是 $u$ 的函数，它的元素 $\partial u$ 在这里
+被取作常量，其积分可以借求积的构造展现出来。
+
+\emph{解。} 取两个变量 $u$ 与 $x$ 的任一函数，设它为 $V$，
+把量 $u$ 看作常量，取积分 $\int V\partial x$，使它在令
+$x=0$ 时消失，然后令 $x=a$，其中 $a$ 表示任一常量，
+使 $\int V\partial x$ 现在表出只含 $u$ 的某个函数，
+量 $y$ 等于它，于是 $y=\int V\partial x$。既然现在有
+\[
+\frac{\partial y}{\partial u}
+=\int\partial x\left(\frac{\partial V}{\partial u}\right),
+\qquad\text{且}\qquad
+\frac{\partial\partial y}{\partial u^{2}}
+=\int\partial x\left(\frac{\partial\partial V}{\partial u^{2}}\right),
+\]
+这些积分同样这样取定，使它们在令 $x=0$ 时消失，
+然后令 $x=a$；求 $u$ 的函数 $L$、$M$、$N$，使这个式子
+\[
+\int\partial x\left[L\left(\frac{\partial\partial V}
+{\partial u^{2}}\right)
++M\left(\frac{\partial V}{\partial u}\right)+NV\right]
+\]
+绝对地变为可积分的，它的积分这样确定，使在令 $x=a$
+时它成为 $=U$。若这已做到，显然所取的式子
+$y=\int V\partial x$ 满足二阶微分方程
+\[
+\frac{L\partial\partial y}{\partial u^{2}}
++\frac{M\partial y}{\partial u}+Ny=U.
+\]
+
+\section*{推论 1}
+\textbf{1025.} 因此，函数 $V$ 的取定并不完全听任我们的
+任意，而主要须注意这一点：使这种形式
+\[
+\int\partial x\left[L\left(\frac{\partial\partial V}
+{\partial u^{2}}\right)
++M\left(\frac{\partial V}{\partial u}\right)+NV\right]
+\]
+本身变为可积分的。
+
+\section*{推论 2}
+\textbf{1026.} 因此，无穷多不适合这一目的的形式立刻
+被排除，例如 $V=UP$，其中 $U$ 是 $u$ 的函数，而 $P$
+只是 $x$ 的函数；因为这时将有
+$y=U\int P\partial x$、
+$\dfrac{\partial y}{\partial u}
+=\dfrac{\partial U}{\partial u}\int P\partial x$ 且
+$\dfrac{\partial\partial y}{\partial u^{2}}
+=\dfrac{\partial\partial U}{\partial u^{2}}\int P\partial x$，
+因为它们包含同一个积分，以致由它们的结合不能构成
+绝对可积分的式子。
+
+\section*{例题 1}
+\textbf{1027.} 设 $V=x^{n}\surd\dfrac{uu+xx}{cc-xx}$，且
+$y=\int x^{n}\partial x\surd\dfrac{uu+xx}{cc-xx}$，
+积分在令 $x=0$ 时消失，然后使 $x=a$。
+
+于是将有
+\[
+\left(\frac{\partial V}{\partial u}\right)
+=x^{n}\frac{u}{\surd(uu+xx)(cc-xx)}
+\quad\text{且}\quad
+\left(\frac{\partial\partial V}{\partial u^{2}}\right)
+=x^{n}\frac{xx}{(uu+xx)^{3/2}\surd(cc-xx)},
+\]
+而这个式子必须被弄成可积分的
+\[
+x^{n}\partial x\left(
+\frac{Lxx}{(uu+xx)^{3/2}\surd(cc-xx)}
++\frac{Mu}{\surd(uu+xx)(cc-xx)}
++N\surd\frac{uu+xx}{cc-xx}\right),
+\]
+即
+\[
+\frac{x^{n}\partial x}{(uu+xx)^{3/2}\surd(cc-xx)}
+\left[Lxx+Mu(uu+xx)+N(uu+xx)^{2}\right].
+\]
+设积分 $=\dfrac{x^{n+1}\surd(cc-xx)}{\surd(uu+xx)}$，
+它的微分既然是
+\[
+\frac{(n+1)x^{n}(cc-xx)(uu+xx)-x^{n+2}(uu+xx)
+-x^{n+2}(cc-xx)}{(uu+xx)^{3/2}\surd(cc-xx)}\cdot\partial x,
+\]
+即
+\[
+\frac{x^{n}\partial x}{(uu+xx)^{3/2}\surd(cc-xx)}
+\left\{\begin{aligned}
+&(n+1)ccuu+(n+1)ccxx-(n+1)uuxx-(n+1)x^{4}\\
+&\qquad\qquad-ccxx\qquad-uuxx
+\end{aligned}\right\},
+\]
+若把它与所提出的式子比较，将有
+\[
+\begin{aligned}
+Mu^{3}+Nu^{4}&=(n+1)ccuu,\\
+L+Mu+2Nuu&=ncc-(n+2)uu\quad\text{且}\\
+N&=-(n+1).
+\end{aligned}
+\]
+由此抽出
+$Mu=(n+1)(cc+uu)$，即 $M=\dfrac{(n+1)(cc+uu)}{u}$，且
+\[
+L=-(n+1)(cc+uu)+2(n+1)uu+ncc-(n+2)uu,
+\]
+即 $L=-cc-uu$。因此我们将有
+\[
+\frac{(cc+uu)\partial\partial y}{\partial u^{2}}
++\frac{(n+1)(cc+uu)\partial y}{u\,\partial u}
+-(n+1)y
+=\frac{a^{n+1}\surd(cc-aa)}{\surd(aa+uu)},
+\]
+\emph{译注：原书此式如此印；按上文 $L=-cc-uu$、
+$M=\dfrac{(n+1)(cc+uu)}{u}$、$N=-(n+1)$，
+左端第一项应作
+$-\dfrac{(cc+uu)\partial\partial y}{\partial u^{2}}$；
+此处照录。}
+这个方程由
+$y=\int x^{n}\partial x\surd\dfrac{uu+xx}{cc-xx}$ 满足，
+积分按所指明的方式完成。
+
+\section*{推论 1}
+\textbf{1028.} 因此取 $a=c$，积分式
+\[
+y=\int x^{n}\partial x\surd\frac{uu+xx}{cc-xx},
+\]
+在积分之后令 $x=c$，将展现这个方程的积分
+\[
+u(cc+uu)\partial\partial y-(n+1)(cc+uu)\partial u\partial y
++(n+1)uy\,\partial u^{2}=0,
+\]
+即
+\[
+\partial\partial y-\frac{(n+1)\partial u\partial y}{u}
++\frac{(n+1)y\,\partial u^{2}}{cc+uu}=0.
+\]
+
+\section*{推论 2}
+\textbf{1029.} 若 $n=1$，通过积分求得
+\[
+\begin{aligned}
+\int x\partial x\surd\frac{uu+xx}{cc-xx}
+={}&\frac14(cc+uu)\,
+\mathrm{Ang.\ sin.}\,\frac{2xx-cc+uu}{cc+uu}\\
+&-\frac12\surd(ccuu+ccxx-uuxx-x^{4})\\
+&-\frac14(cc+uu)\,
+\mathrm{Ang.\ sin.}\,\frac{-cc+uu}{cc+uu}
++\frac12cu,
+\end{aligned}
+\]
+而令 $x=c$，得
+$y=\dfrac14(cc+uu)\,
+\mathrm{Ang.\ cos.}\,\dfrac{uu-cc}{cc+uu}+\dfrac12cu$，
+由此
+\[
+\frac{\partial y}{\partial u}
+=\frac12u\,\mathrm{Ang.\ cos.}\,\frac{uu-cc}{cc+uu}
+\quad\text{且}\quad
+\frac{\partial\partial y}{\partial u^{2}}
+=\frac12\mathrm{Ang.\ cos.}\,\frac{uu-cc}{cc+uu}
+-\frac{cu}{cc+uu},
+\]
+这些式子显然满足方程
+$\partial\partial y-\dfrac{2\partial u\partial y}{u}
++\dfrac{2y\,\partial u^{2}}{cc+uu}=0$。
+
+\section*{推论 3}
+\textbf{1030.} 在这种情形下，积分也可以这样表出
+\[
+y=\frac14(cc+uu)\,
+\mathrm{Ang.\ sin.}\,\frac{2cu}{cc+uu}+\frac12cu,
+\]
+即，既然它的任一倍数同样满足，
+$y=(cc+uu)\,\mathrm{Ang.\ sin.}\,\dfrac{2cu}{cc+uu}+2cu$，
+而 $y=cc+uu$ 也满足，因此完全积分是
+\[
+y=\alpha(cc+uu)\,
+\mathrm{Ang.\ sin.}\,\frac{2cu}{cc+uu}
++2\alpha cu+\beta(cc+uu).
+\]
+
+\section*{附注}
+\textbf{1031.} 值 $y=cc+uu$ 满足这一点，可以从所求得的
+积分推断出来，因为
+$\mathrm{Ang.\ sin.}\,\dfrac{2cu}{cc+uu}$ 是多值函数
+（\emph{functio multiplex}），可以增加 $2\pi$ 这一项，
+积分本身可以增加 $2\pi(cc+uu)$ 这一项。而一般地，
+两个积分之差也满足，因此 $y=2\pi(cc+uu)$ 也必须满足，
+一般地 $y=\beta(cc+uu)$。从这种情形更容易看清，
+所取的值如何满足一般方程，即使它不能通过积分展开。
+显然 $n+1$ 必须是正数，因为否则积分在令 $x=0$ 时
+消失这一条件无法满足。
+
+\section*{例题 2}
+\textbf{1032.} 取 $V=x^{n-1}(uu+xx)^{\mu}(cc-xx)^{\nu}$，
+将有
+\[
+\left(\frac{\partial V}{\partial u}\right)
+=2\mu ux^{n-1}(uu+xx)^{\mu-1}(cc-xx)^{\nu}
+\quad\text{且}
+\]
+\[
+\begin{aligned}
+\left(\frac{\partial\partial V}{\partial u^{2}}\right)
+&=2\mu x^{n-1}(cc-xx)^{\nu}
+\left[(uu+xx)^{\mu-1}
++2(\mu-1)uu(uu+xx)^{\mu-2}\right]\\
+\text{即}\quad
+&=2\mu x^{n-1}(cc-xx)^{\nu}(uu+xx)^{\mu-2}
+\left[(2\mu-1)uu+xx\right].
+\end{aligned}
+\]
+因此，这个式子必须绝对地被弄成可积分的
+\[
+\begin{aligned}
+&\int x^{n-1}\partial x(cc-xx)^{\nu}(uu+xx)^{\mu-2}\times\\
+&\qquad\left(2\mu\left[(2\mu-1)uu+xx\right]L
++2\mu u(uu+xx)M+(uu+xx)^{2}N\right),
+\end{aligned}
+\]
+即
+\[
+\int x^{n-1}\partial x(cc-xx)^{\nu}(uu+xx)^{\mu-2}
+\left\{\begin{aligned}
+&2\mu(2\mu-1)Luu+2\mu Lxx+Nx^{4}\\
+&+2\mu Mu^{3}\qquad+2\mu Muxx\\
+&+Nu^{4}\qquad\quad+2Nuuxx
+\end{aligned}\right\}.
+\]
+设积分 $x^{n}(uu+xx)^{\mu-1}(cc-xx)^{\nu+1}$，
+它的微分既然是
+\[
+\begin{aligned}
+&x^{n-1}\partial x(uu+xx)^{\mu-2}(cc-xx)^{\nu}\times\\
+&\left[n(uu+xx)(cc-xx)+2(\mu-1)xx(cc-xx)
+-2(\nu+1)xx(uu+xx)\right],
+\end{aligned}
+\]
+将有
+\[
+\begin{aligned}
+2\mu(2\mu-1)Luu+2\mu Mu^{3}+Nu^{4}&=nccuu,\\
+2\mu L+2\mu Mu+2Nuu
+&=ncc-nuu+2(\mu-1)cc-2(\nu+1)uu,\\
+N&=-n-2(\mu-1)-2(\nu+1)=-n-2\mu-2\nu.
+\end{aligned}
+\]
+而第一式
+$2\mu(2\mu-1)L+2\mu Mu+Nuu=ncc$
+减去第二式给出
+\[
+\begin{aligned}
+4\mu(\mu-1)L-Nuu&=(n+2\nu+2)uu-2(\mu-1)cc,\quad\text{即}\\
+4\mu(\mu-1)L&=-2(\mu-1)(uu+cc),
+\end{aligned}
+\]
+由此 $L=\dfrac{-cc-uu}{2\mu}$，这个值代入第一式给出
+\[
+-(2\mu-1)(cc+uu)+2\mu Mu-(n+2\mu+2\nu)uu=ncc,
+\]
+即
+$2\mu Mu=(n+2\mu-1)cc+(n+4\mu+2\nu-1)uu$。
+因此
+\[
+M=\frac{(n+2\mu-1)(cc+uu)}{2\mu u}+\frac{\mu+\nu}{\mu}u.
+\]
+若 $n>0$，上面的积分在令 $x=0$ 时消失，因此若我们令
+$x=a$，将产生这个方程
+\[
+\begin{aligned}
+&-\frac{(cc+uu)\partial\partial y}{2\mu\,\partial u^{2}}
++\frac{(n+2\mu-1)(cc+uu)\partial y}{2\mu u\,\partial u}
++\frac{(\mu+\nu)u\,\partial y}{\mu\,\partial u}\\
+&\qquad-(n+2\mu+2\nu)y
+=a^{n}(aa+uu)^{\mu-1}(cc-aa)^{\nu+1},
+\end{aligned}
+\]
+它的积分是
+$y=\int x^{n-1}\partial x(uu+xx)^{\mu}(cc-xx)^{\nu}$，
+这个积分这样取定，使它在令 $x=0$ 时消失，然后令 $x=a$。
+
+\section*{推论 1}
+\textbf{1033.} 若取 $a=c$，使最后一部分成为 $=0$，
+只要指数 $\nu+1$ 大于零，式子
+$y=\int x^{n-1}\partial x(uu+xx)^{\mu}(cc-xx)^{\nu}$，
+在令 $x=c$、积分这样完成使在 $x=0$ 的情形下 $y=0$
+之后，将是这个方程的积分
+\[
+\begin{aligned}
+&u(cc+uu)\partial\partial y
+-(n+2\mu-1)(cc+uu)\partial u\partial y
+-2(\mu+\nu)uu\,\partial u\partial y\\
+&\qquad+2\mu(n+2\mu+2\nu)uy\,\partial u^{2}=0.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{1034.} 设 $n+2\mu-1=\alpha$，且
+$n+4\mu+2\nu-1=\beta$，将有 $2\mu=\alpha+1-n$ 且
+$2\nu=\beta+1-n-2\alpha-2+2n=\beta-1+n-2\alpha$，
+而方程
+\[
+u(cc+uu)\partial\partial y-(\alpha cc+\beta uu)\partial u\partial y
++(\alpha+1-n)(\beta-\alpha+n)uy\,\partial u^{2}=0
+\]
+的积分将是
+\[
+y=\int x^{n-1}\partial x
+(uu+xx)^{\frac{\alpha+1-n}{2}}
+(cc-xx)^{\frac{\beta-1+n-2\alpha}{2}},
+\]
+令 $x=c$，只要 $n>0$ 且 $\beta-1+n>2\alpha$。
+
+\section*{附注}
+\textbf{1035.} 这一构造极广泛地适用于这个方程
+\[
+xx(a+bx^{n})\partial\partial z
++x(c+ex^{n})\partial x\partial z+(f+gx^{n})z\,\partial x^{2}=0,
+\]
+因为首先在这里可以不损害广泛性地取 $n=2$，置
+$x^{n}=uu$。然后，正如我们在上面 §997 所见，置
+\[
+z=x^{\frac{a-c}{a}+b}
+(a+bx^{n})^{\frac{bc-ae}{nab}+1}y,
+\]
+方程将化为这个
+\[
+\begin{aligned}
+&xx(a+bx^{n})\partial\partial y
++x\left[2a-c+2ab+(2b-e+2nb+2bb)x^{n}\right]
+\partial x\partial y\\
+&\qquad+\left[f+ab-cb+abb
++\left(g+(b-e+nb+bb)(n+b)\right)x^{n}\right]y\,\partial x^{2}=0,
+\end{aligned}
+\]
+在这里若这样取 $b$，使 $abb+(a-c)b+f=0$，便产生那种
+形式的方程，我们已给出它的构造。而在特殊情形下可能
+出现困难，下面的例题用来克服它们。
+
+\section*{例题 3}
+\textbf{1036.} 设 $V=e^{mux}x^{n}(c-x)^{\nu}$，将有
+$\left(\dfrac{\partial V}{\partial u}\right)
+=me^{mux}x^{n+1}(c-x)^{\nu}$ 且
+$\left(\dfrac{\partial\partial V}{\partial u^{2}}\right)
+=mme^{mux}x^{n+2}(c-x)^{\nu}$。
+
+因此，这个式子必须被弄成可积分的
+\[
+e^{mux}x^{n}\partial x(c-x)^{\nu}(mmLxx+mMx+N),
+\]
+设它的积分 $=e^{mux}x^{n+1}(c-x)^{\nu+1}$，它的微分
+因此必须与那个式子相等；它既然是
+\[
+e^{mux}x^{n}\partial x(c-x)^{\nu}
+\left[mux(c-x)+(n+1)(c-x)-(\nu+1)x\right],
+\]
+将有
+$N=(n+1)c$、$mM=mcu-(n+\nu+2)$、$mmL=-mu$。
+现在令 $x=a$，式子
+$y=\int e^{mux}x^{n}\partial x(c-x)^{\nu}$
+将是这个方程的积分
+\[
+-\frac{u\,\partial\partial y}{m\,\partial u^{2}}
++\frac{cu\,\partial y}{\partial u}
+-\frac{(n+\nu+2)\partial y}{m\,\partial u}
++(n+1)cy=e^{mau}a^{n+1}(c-a)^{\nu+1}.
+\]
+这里可以置 $m=1$，并取 $c=a$，方程
+\[
+u\partial\partial y-au\,\partial u\partial y
++(n+\nu+2)\partial u\partial y-(n+1)ay\,\partial u^{2}=0
+\]
+的积分是 $y=\int e^{ux}x^{n}\partial x(a-x)^{\nu}$，
+在积分之后令 $x=a$，只要 $\nu+1>0$，且 $n+1>0$，
+使积分在令 $x=0$ 时能被弄成消失的。
+
+\section*{推论 1}
+\textbf{1037.} 若在这里置 $y=e^{\int z\partial u}$，将有
+\[
+u\partial z+uzz\,\partial u-auz\,\partial u
++(n+\nu+2)z\,\partial u-(n+1)a\,\partial u=0,
+\]
+它的积分是
+\[
+z=\frac{\partial y}{y\,\partial u}
+=\frac{\int e^{ux}x^{n+1}\partial x(a-x)^{\nu}}
+{\int e^{ux}x^{n}\partial x(a-x)^{\nu}}.
+\]
+而那个方程，置 $z=\frac12a+v$，变换为这个
+\[
+u\partial v+uvv\,\partial u+(n+\nu+2)v\,\partial u
+-\frac14aau\,\partial u-\frac12(n-\nu)a\,\partial u=0,
+\]
+它置 $v=u^{-n-\nu-2}s$ 后化为这个
+\[
+u^{-n-\nu-1}\partial s+u^{-2n-2\nu-3}ss\,\partial u
+-\frac14aau\,\partial u-\frac12(n-\nu)a\,\partial u=0.
+\]
+
+\section*{推论 2}
+\textbf{1038.} 再设
+$u^{-n-\nu-2}\partial u=\partial t$，即
+$u^{-n-\nu-1}=-(n+\nu+1)t$，使
+\[
+\partial s+ss\,\partial t
+-\frac14aa\,u^{2n+2\nu+4}\partial t
+-\frac12(n-\nu)u^{2n+2\nu+3}\partial t=0,
+\]
+因此这个方程也可以构造。或者设 $-(n+\nu+1)t=r$，将有
+\[
+\begin{aligned}
+&\partial s-\frac{ss\,\partial r}{n+\nu+1}
++\frac{aa\,r^{\frac{-2n-2\nu-4}{\,n+\nu+1\,}}\partial r}
+{4(n+\nu+1)}\\
+&\qquad+\frac{(n-\nu)
+r^{\frac{-2n-2\nu-3}{\,n+\nu+1\,}}\partial r}
+{2(n+\nu+1)}=0,
+\end{aligned}
+\]
+它置 $s=-(n+\nu+1)q$ 后化为
+\[
+\partial q+qq\,\partial r
+-\frac{aa\,r^{\frac{-2n-2\nu-4}{\,n+\nu+1\,}}\partial r
+-2(n-\nu)r^{\frac{-2n-2\nu-3}{\,n+\nu+1\,}}\partial r}
+{4(n+\nu+1)^{2}}=0,
+\]
+在这里
+$u=r^{\frac{-1}{\,n+\nu+1\,}}$ 且
+$z=\frac12a-(n+\nu+1)r^{\frac{n+\nu+2}{\,n+\nu+1\,}}q$。
+
+\section*{附注}
+\textbf{1039.} 既然二阶微分方程
+\[
+\frac{\partial\partial y}{\partial u^{2}}
+-a\frac{\partial y}{\partial u}
++\frac{(n+\nu+2)\partial y}{u\,\partial u}
+-\frac{(n+1)ay}{u}=0
+\]
+的积分是 $y=\int e^{ux}x^{n}\partial x(a-x)^{\nu}$，
+让我们看，这个方程本身如何能变换为其他形式。
+先设 $u=\alpha t^{\lambda}$，因此
+$\partial u=\alpha\lambda t^{\lambda-1}\partial t$，
+由此得
+\[
+\frac{1}{\alpha\lambda}
+\partial.\frac{\partial y}{t^{\lambda-1}\partial t}
+-a\partial y+\frac{(n+\nu+2)\partial y}{\alpha t^{\lambda}}
+-\frac{\lambda(n+1)ay\,\partial t}{t}=0;
+\]
+现在取元素 $\partial t$ 为常量，将有
+\[
+\begin{aligned}
+&\frac{\partial\partial y}{\alpha\lambda t^{\lambda-1}\partial t}
+-\frac{(\lambda-1)\partial y}{\alpha\lambda t^{\lambda}}
+-a\partial y+\frac{(n+\nu+2)\partial y}{\alpha t^{\lambda}}
+-\frac{\lambda(n+1)ay\,\partial t}{t}=0,\\
+\text{即}\quad
+&\partial\partial y-\alpha\lambda at^{\lambda-1}\partial t\partial y
++\frac{(\lambda n+\lambda\nu+\lambda+1)\partial t\partial y}{t}\\
+&\qquad-\alpha\lambda\lambda(n+1)at^{\lambda-2}y\,\partial t^{2}=0,
+\end{aligned}
+\]
+它的积分是
+$y=\int e^{\alpha t^{\lambda}x}x^{n}\partial x(a-x)^{\nu}$。
+
+再置 $\dfrac{\partial y}{y}=P\partial t+\dfrac{\partial z}{z}$，
+使 $z=e^{-\int P\partial t}y$，将有
+\[
+\begin{aligned}
+&\partial\partial z+2P\partial t\partial z
+-\alpha\lambda at^{\lambda-1}\partial t\partial z
++(\lambda n+\lambda\nu+\lambda+1)
+\frac{\partial t\partial z}{t}
++z\partial t\partial P\\
+&\quad+z\partial t^{2}\left[PP-\alpha\lambda at^{\lambda-1}P
++\frac{(\lambda n+\lambda\nu+\lambda+1)P}{t}
+-\alpha\lambda\lambda(n+1)at^{\lambda-2}\right]=0.
+\end{aligned}
+\]
+为了去掉被元素 $\partial z$ 影响的项，设
+\[
+P=\frac12\alpha\lambda at^{\lambda-1}
+-\frac{\lambda n+\lambda\nu+\lambda+1}{2t},
+\]
+于是将产生这个方程
+\[
+\begin{aligned}
+\partial\partial z-z\partial t^{2}\left[
+\frac{(\lambda n+\lambda\nu+\lambda)^{2}-1}{4tt}
++\frac12\alpha\lambda\lambda(n-\nu)at^{\lambda-2}
++\frac14\alpha\alpha\lambda\lambda aa\,t^{2\lambda-2}
+\right]=0,
+\end{aligned}
+\]
+因此它的积分是
+\[
+z=e^{-\frac12\alpha at^{\lambda}}
+t^{\frac{\lambda n+\lambda\nu+\lambda+1}{2}}
+\int e^{\alpha t^{\lambda}x}x^{n}\partial x(a-x)^{\nu}.
+\]
+因此，若 $\nu=n$，$\lambda\lambda(2n+1)^{2}-1=0$，
+即 $\lambda=\dfrac{\pm1}{2n+1}$，且
+$\alpha=\pm\dfrac{2}{\lambda}=\pm2(2n+1)$，
+将有这个方程
+\[
+\partial\partial z-aaz\,t^{\frac{\pm2}{2n+1}-2}\partial t^{2}=0,
+\]
+它的积分是
+\[
+\begin{aligned}
+z={}&e^{\mp(2n+1)at^{\frac{\pm1}{2n+1}}}
+t^{\pm\frac12+\frac12}\\
+&\times\int e^{\pm2(2n+1)t^{\frac{\pm1}{2n+1}}x}
+x^{n}\partial x(a-x)^{n}.
+\end{aligned}
+\]
+或者，这个方程
+$\partial\partial z-aa\,t^{2\lambda-2}z\,\partial t^{2}=0$
+的积分是
+\[
+z=e^{-\frac{a}{\lambda}t^{\lambda}}t
+\int e^{\frac{2x}{\lambda}t^{\lambda}}
+x^{\pm\frac{1}{2\lambda}-\frac12}
+\partial x(a-x)^{\pm\frac{1}{2\lambda}-\frac12};
+\]
+由此我们抓住机会，更一般地探究这类积分。
+
+\section*{例题 4}
+\textbf{1040.} 若 $P$ 与 $Q$ 是 $u$ 的任一函数，并取
+\[
+y=P\int e^{Qx}x^{n-1}\partial x(a-x)^{\nu-1},
+\]
+当然在积分之后令 $x=a$，$y$ 的这个值将是某个
+二阶微分方程
+$\dfrac{L\partial\partial y}{\partial u^{2}}
++\dfrac{M\partial y}{\partial u}+Ny=0$
+的积分，这个方程是所求的。
+
+为了缩短计算，我们置 $\partial P=P'\partial u$ 且
+$\partial P'=P''\partial u$，同样 $\partial Q=Q'\partial u$
+且 $\partial Q'=Q''\partial u$。由此将有
+\[
+\begin{aligned}
+\frac{\partial y}{\partial u}
+={}&P'\int e^{Qx}x^{n-1}\partial x(a-x)^{\nu-1}
++PQ'\int e^{Qx}x^{n}\partial x(a-x)^{\nu-1}
+\quad\text{且}\\
+\frac{\partial\partial y}{\partial u^{2}}
+={}&P''\int e^{Qx}x^{n-1}\partial x(a-x)^{\nu-1}
++2P'Q'\int e^{Qx}x^{n}\partial x(a-x)^{\nu-1}\\
+&+PQ''\int e^{Qx}x^{n}\partial x(a-x)^{\nu-1}
++PQ'Q'\int e^{Qx}x^{n+1}\partial x(a-x)^{\nu-1},
+\end{aligned}
+\]
+由此收集得
+\[
+\begin{aligned}
+&\frac{L\partial\partial y}{\partial u^{2}}
++\frac{M\partial y}{\partial u}+Ny\\
+&=\int e^{Qx}x^{n-1}\partial x(a-x)^{\nu-1}
+\left\{\begin{aligned}
+&LP''+2LP'Q'x+LPQ''x+LPQ'Q'xx\\
+&+MP'+MPQ'x+NP
+\end{aligned}\right\},
+\end{aligned}
+\]
+设这个积分 $=e^{Qx}x^{n}(a-x)^{\nu}$，使它在令 $x=a$
+时消失，只要 $\nu>0$，正如它在 $x=0$ 的情形下也消失，
+只要 $n>0$。既然这个式子的微分是
+\[
+e^{Qx}x^{n-1}\partial x(a-x)^{\nu-1}
+\left[Qx(a-x)+na-(n+\nu)x\right],
+\]
+它与所求得的形式比较，给出
+\[
+\begin{aligned}
+LP''+MP'+NP&=na,\\
+2LP'Q'+LPQ''+MPQ'&=aQ-(n+\nu),\quad\text{且}\\
+LPQ'Q'&=-Q,\qquad\text{故}\qquad
+L=\frac{-Q}{PQ'Q'},
+\end{aligned}
+\]
+由此
+\[
+\begin{aligned}
+M&=\frac{aQ}{PQ'}-\frac{n+\nu}{PQ'}
++\frac{2P'Q}{PPQ'Q'}+\frac{QQ''}{PQ'Q'Q'}
+\quad\text{且}\\
+N&=\frac{na}{P}+\frac{P''Q}{PPQ'Q'}-\frac{MP'}{P};
+\end{aligned}
+\]
+这样二阶微分方程便已知了。
+
+\section*{推论 1}
+\textbf{1041.} 若我们愿意使 $M=0$，将有
+\[
+aQ-(n+\nu)+\frac{2P'Q}{PQ'}+\frac{QQ''}{Q'Q'}=0,
+\]
+它乘以 $\dfrac{Q'\partial u}{Q}$ 后化为这个
+\[
+\frac{2\partial P}{P}+a\partial Q
+-\frac{(n+\nu)\partial Q}{Q}+\frac{\partial Q'}{Q'}=0,
+\]
+它的积分是
+$\dfrac{e^{aQ}P^{2}Q'}{Q^{n+\nu}}=\mathrm{Const.}$，
+即
+$P=Ce^{-\frac12aQ}Q^{\frac{n+\nu}{2}}
+\surd\dfrac{\partial u}{\partial Q}$。
+
+\section*{推论 2}
+\textbf{1042.} 设 $Q=2\alpha u^{\lambda}$，将有
+$Q'=2\alpha\lambda u^{\lambda-1}$，且
+$P=Ce^{-\alpha au^{\lambda}}
+u^{\frac{\lambda(n+\nu-1)+1}{2}}$，由此
+\[
+L=-\frac{1}{2\alpha\lambda\lambda}
+e^{\alpha au^{\lambda}}
+u^{\frac{-\lambda(n+\nu+1)+3}{2}},
+\qquad\text{且}\qquad
+N=\frac{na}{P}
++\frac{Q}{PPQ'Q'}\cdot
+\frac{\partial\partial P}{\partial u^{2}},
+\]
+而 $\dfrac{Q}{Q'Q'}=\dfrac{u^{-\lambda+2}}
+{2\alpha\lambda\lambda}$，且由于
+\[
+\frac{\partial P}{P}
+=-\alpha\lambda au^{\lambda-1}\partial u
++\frac{\lambda(n+\nu-1)+1}{2}\cdot\frac{\partial u}{u},
+\]
+将有
+\[
+\begin{aligned}
+\frac{\partial\partial P}{P}
+={}&-\alpha\lambda(\lambda-1)au^{\lambda-2}\partial u^{2}
+-\frac{\lambda(n+\nu-1)+1}{2}\cdot\frac{\partial u^{2}}{uu}
++\alpha\alpha\lambda\lambda aau^{2\lambda-2}\partial u^{2}\\
+&-\alpha\lambda a\left[\lambda(n+\nu-1)+1\right]
+u^{\lambda-2}\partial u^{2}
++\frac{\left[\lambda(n+\nu-1)+1\right]^{2}}{4}
+\cdot\frac{\partial u^{2}}{uu},
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+\frac{\partial\partial P}{P}
+={}&\alpha\alpha\lambda\lambda aau^{2\lambda-2}\partial u^{2}
+-\alpha\lambda\lambda(n+\nu)au^{\lambda-2}\partial u^{2}\\
+&+\frac{\lambda\lambda(n+\nu-1)^{2}-1}{4}
+\cdot\frac{\partial u^{2}}{uu},
+\end{aligned}
+\]
+由此
+\[
+\begin{aligned}
+&na+\frac{Q}{Q'Q'}\cdot
+\frac{\partial\partial P}{P\,\partial u^{2}}
+=\frac12\alpha aau^{\lambda}+\frac12(n-\nu)a\\
+&\qquad\qquad
++\frac{\lambda\lambda(n+\nu-1)^{2}-1}
+{8\alpha\lambda\lambda}u^{-\lambda},
+\qquad\text{且}\\
+&N=e^{\alpha au^{\lambda}}
+u^{\frac{-\lambda(n+\nu-1)-1}{2}}
+\left[\frac12\alpha aau^{\lambda}+\frac12(n-\nu)a
++\frac{\lambda\lambda(n+\nu-1)^{2}-1}
+{8\alpha\lambda\lambda}u^{-\lambda}\right].
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{1043.} 由此将有
+\[
+\frac{N}{L}=-2\alpha\lambda\lambda u^{\lambda-2}
+\left[\frac12\alpha aau^{\lambda}+\frac12(n-\nu)a
++\frac{\lambda\lambda(n+\nu-1)^{2}-1}
+{8\alpha\lambda\lambda}u^{-\lambda}\right],
+\]
+而这个方程
+\[
+\begin{aligned}
+\frac{\partial\partial y}{\partial u^{2}}
+=y\left[\alpha\alpha\lambda\lambda aau^{2\lambda-2}
++\alpha\lambda\lambda(n-\nu)au^{\lambda-2}
++\frac{\lambda\lambda(n+\nu-1)^{2}-1}{4uu}\right]
+\end{aligned}
+\]
+的积分是
+\[
+y=e^{-\alpha au^{\lambda}}
+u^{\frac{\lambda(n+\nu-1)+1}{2}}
+\int e^{2\alpha u^{\lambda}x}x^{n-1}\partial x(a-x)^{\nu-1}.
+\]
+我们置 $\alpha=\dfrac{1}{\lambda}$，
+$\lambda(n-\nu)=f$，即 $\nu=n-\dfrac{f}{\lambda}$，且
+$\dfrac{\lambda\lambda(n+\nu-1)^{2}-1}{4}=g$，
+由此得
+$n=\dfrac{f+\lambda+\surd(1+4g)}{2\lambda}$ 且
+$\nu=\dfrac{-f+\lambda+\surd(1+4g)}{2\lambda}$，
+而这个方程
+\[
+\partial\partial y
+=y\,\partial u^{2}\left(aau^{2\lambda-2}
++afu^{\lambda-2}+gu^{-2}\right)
+\]
+的积分是
+\[
+\begin{aligned}
+&y=e^{-\frac{a}{\lambda}u^{\lambda}}
+u^{\frac{\lambda(n+\nu-1)+1}{2}}
+\int e^{\frac{2}{\lambda}u^{\lambda}x}
+x^{n-1}\partial x(a-x)^{\nu-1},
+\quad\text{即}\\
+&y=e^{-\frac{a}{\lambda}u^{\lambda}}
+u^{\frac{1+\surd(1+4g)}{2}}
+\int e^{\frac{2}{\lambda}u^{\lambda}x}
+x^{\frac{f-\lambda+\surd(1+4g)}{2\lambda}}
+\partial x(a-x)^{\frac{-f-\lambda+\surd(1+4g)}{2\lambda}}.
+\end{aligned}
+\]
+
+\section*{推论 4}
+\textbf{1044.} 若我们置 $\alpha=-\dfrac{1}{\lambda}$，
+$\lambda(n-\nu)=-f$，且
+$\dfrac{\lambda\lambda(n+\nu-1)^{2}-1}{4}=g$，将有
+$n=\dfrac{-f+\lambda+\surd(1+4g)}{2\lambda}$ 且
+$\nu=\dfrac{f+\lambda+\surd(1+4g)}{2\lambda}$，
+由此，这个与前一个一致的方程
+\[
+\partial\partial y
+=y\,\partial u^{2}\left(aau^{2\lambda-2}
++afu^{\lambda-2}+gu^{-2}\right)
+\]
+的积分将是
+\[
+y=e^{\frac{a}{\lambda}u^{\lambda}}
+u^{\frac{1+\surd(1+4g)}{2}}
+\int e^{-\frac{2}{\lambda}u^{\lambda}x}
+x^{\frac{-f-\lambda+\surd(1+4g)}{2\lambda}}
+\partial x(a-x)^{\frac{f-\lambda+\surd(1+4g)}{2\lambda}},
+\]
+在这里必须 $n>0$ 且 $\nu>0$。
+
+\section*{例题 5}
+\textbf{1045.} 若我们置
+$y=\int\partial x(aa-xx)^{\nu-1}\mathrm{cos.}\,\alpha u^{\lambda}x$，
+在积分之后令 $x=a$，使 $y$ 等于 $u$ 的某个确定函数，
+求它所满足的二阶微分方程。
+
+既然
+\[
+\begin{aligned}
+\frac{\partial y}{\partial u}
+&=-\alpha\lambda u^{\lambda-1}
+\int x\partial x(aa-xx)^{\nu-1}
+\mathrm{sin.}\,\alpha u^{\lambda}x,
+\quad\text{且}\\
+\frac{\partial\partial y}{\partial u^{2}}
+&=\int x\partial x(aa-xx)^{\nu-1}
+\left[-\alpha\lambda(\lambda-1)u^{\lambda-2}
+\mathrm{sin.}\,\alpha u^{\lambda}x\right.\\
+&\qquad\left.
+-\alpha\alpha\lambda\lambda u^{2\lambda-2}x
+\,\mathrm{cos.}\,\alpha u^{\lambda}x\right],
+\end{aligned}
+\]
+由此将有
+\[
+\begin{aligned}
+&\frac{L\partial\partial y}{\partial u^{2}}
++\frac{M\partial y}{\partial u}+Ny\\
+&=\int(aa-xx)^{\nu-1}\partial x
+\left\{\begin{aligned}
+&N\mathrm{cos.}\,\alpha u^{\lambda}x
+-\alpha\lambda Mu^{\lambda-1}x
+\,\mathrm{sin.}\,\alpha u^{\lambda}x\\
+&-\alpha\lambda(\lambda-1)Lu^{\lambda-2}x
+\,\mathrm{sin.}\,\alpha u^{\lambda}x\\
+&-\alpha\alpha\lambda\lambda Lu^{2\lambda-2}xx
+\,\mathrm{cos.}\,\alpha u^{\lambda}x
+\end{aligned}\right\}.
+\end{aligned}
+\]
+设积分 $=(aa-xx)^{\nu}\mathrm{sin.}\,\alpha u^{\lambda}x$，
+它无论令 $x=0$ 还是 $x=a$ 都消失，作了比较之后求得
+\[
+L=\frac{u^{-\lambda+2}}{\alpha\lambda\lambda},\qquad
+M=\frac{2\lambda\nu-\lambda+1}{\alpha\lambda\lambda}
+u^{-\lambda+1},\qquad
+N=\alpha aau^{\lambda}.
+\]
+因此，这个方程
+\[
+\frac{\partial\partial y}{\partial u^{2}}
++(2\lambda\nu-\lambda+1)\frac{\partial y}{u\,\partial u}
++\alpha\alpha\lambda\lambda aau^{2\lambda-2}y=0
+\]
+的积分是
+$y=\int\partial x(aa-xx)^{\nu-1}
+\mathrm{cos.}\,\alpha u^{\lambda}x$。
+
+\section*{推论 1}
+\textbf{1046.} 因此，若 $\nu=\dfrac{\lambda-1}{2\lambda}$
+且 $\alpha=\dfrac{1}{\lambda}$，这个方程
+$\dfrac{\partial\partial y}{\partial u^{2}}
++aau^{2\lambda-2}y=0$
+的积分是
+\[
+y=\int\partial x(aa-xx)^{\frac{-\lambda-1}{2\lambda}}
+\mathrm{cos.}\,\frac{1}{\lambda}u^{\lambda}x,
+\]
+当然在积分之后令 $x=a$，积分这样取定，使它在令
+$x=0$ 时消失。
+
+\section*{推论 2}
+\textbf{1047.} 因此，若 $\dfrac{-\lambda-1}{2\lambda}=i$
+是整数，即 $\lambda=\dfrac{-1}{2i+1}$，这个方程
+\[
+\partial\partial y
++aau^{\frac{-4i-4}{2i+1}}y\,\partial u^{2}=0
+\]
+的积分是
+$y=\int\partial x(aa-xx)^{i}
+\mathrm{cos.}\,\dfrac{1}{\lambda}u^{\lambda}x$，
+它确实可以展现出来。也就是说，上面指出的可积分
+情形产生了。
+
+\section*{附注}
+\textbf{1048.} 既然我们置 $y=\int V\partial x$，其中
+$V$ 是 $u$ 与 $x$ 的任一函数，而在这次积分中只有 $x$
+被当作变量处理，就不必把积分绝对地这样确定，使它在
+令 $x=0$ 时消失，而只要它在某个情形 $x=b$ 时消失
+便足够；这样做之后，再令 $x=a$，使 $y$ 等于 $u$ 的
+某个函数，这个函数可以借求积指定，因为在这里我们
+理应要求容许我们积分更简单的式子。而 $y$ 的这个用
+$u$ 表出的值，展现某个二阶微分方程的积分
+\[
+L\partial\partial y+M\partial u\partial y
++Ny\,\partial u^{2}=U\partial u^{2},
+\]
+而在这里必须使这个式子
+\[
+\int\partial x\left[L\left(\frac{\partial\partial V}
+{\partial u^{2}}\right)
++M\left(\frac{\partial V}{\partial u}\right)+NV\right]
+\]
+实际上能够积分，这个积分同样这样取定，使它在令
+$x=b$ 时消失，然后令 $x=a$ 时它成为 $=U$。
+
+\section*{问题 131}
+\textbf{1049.} 若 $P$ 与 $Q$ 是 $x$ 的函数，而 $K$ 是
+$u$ 的函数，并置
+\[
+y=\int P\partial x(K+Q)^{n},
+\]
+积分这样取定，使它在 $x=b$ 的情形下消失，然后令
+$x=a$，使 $y$ 成为 $u$ 的函数，求 $y$ 的那个值所
+满足的、$y$ 与 $u$ 之间的二阶微分方程。
+
+\emph{解。} 设 $\partial K=K'\partial u$ 且
+$\partial K'=K''\partial u$，而由于
+$y=\int(K+Q)^{n}P\partial x$，将有
+$\dfrac{\partial y}{\partial u}
+=\int nK'(K+Q)^{n-1}P\partial x$，
+再微分，
+\[
+\frac{\partial\partial y}{\partial u^{2}}
+=\int\left[nK''(K+Q)^{n-1}
++n(n-1)K'K'(K+Q)^{n-2}\right]P\partial x,
+\]
+由此，若 $L$、$M$、$N$ 表示 $u$ 的函数，这个式子将是
+\[
+\begin{aligned}
+&\frac{L\partial\partial y}{\partial u^{2}}
++\frac{M\partial y}{\partial u}+Ny\\
+&=\int P\partial x(K+Q)^{n-2}\times\\
+&\qquad\left[N(K+Q)^{2}+nMK'(K+Q)
++nLK''(K+Q)+n(n-1)LK'K'\right]\\
+&=\int P\partial x(K+Q)^{n-2}
+\left\{\begin{aligned}
+&NKK+nMKK'+nLKK''+n(n-1)LK'K'\\
+&+2NKQ+nMK'Q+nLK''Q+NQQ
+\end{aligned}\right\},
+\end{aligned}
+\]
+它既然必须是可积分的，设积分
+$=R(K+Q)^{n-1}+\mathrm{Const.}$，
+使它如前在令 $x=b$ 时消失，其中 $R$ 只是 $x$ 的函数。
+这种形式的微分既然是
+$(K+Q)^{n-2}\left[K\partial R+Q\partial R+(n-1)R\partial Q\right]$，
+就必须有
+\[
+\begin{aligned}
+&\left[NKK+nMKK'+nLKK''+n(n-1)LK'K'\right]P\partial x\\
+&\qquad+(2NK+nMK'+nLK'')PQ\partial x+NPQQ\partial x\\
+&\qquad=K\partial R+Q\partial R+(n-1)R\partial Q.
+\end{aligned}
+\]
+因此，这里必须有两类项，一些完全不含 $u$，另一些
+被函数 $K$ 影响，适宜于把它们分别相等。为此我们置
+\[
+\begin{aligned}
+NKK+nMKK'+nLKK''+n(n-1)LK'K'&=A+\alpha K,\\
+2NK+nMK'+nLK'&=B+\beta K,\qquad\text{且}\\
+N&=C+\gamma K.
+\end{aligned}
+\]
+\emph{译注：原书第二式作 $nLK'$，按上文应作 $nLK''$；
+此处照录。}
+从前两式消去 $M$，收集得
+$-NKK+n(n-1)LK'K'=A+\alpha K-BK-\beta KK$，
+由此由于 $N=C+\gamma K$，推得
+\[
+L=\frac{A+(\alpha-B)K-(\beta-C)KK+\gamma K^{3}}
+{n(n-1)K'K'},
+\]
+由此
+$M=\dfrac{B+\beta K-2NK-nLK''}{nK'}$，
+这样字母 $L$、$M$ 与 $N$ 由函数 $K$ 确定，而
+$A$、$\alpha$、$B$、$\beta$、$C$、$\gamma$ 表示任一常数。
+而现在还剩下使
+\[
+\begin{aligned}
+&(A+\alpha K)P\partial x+(B+\beta K)PQ\partial x
++(C+\gamma K)PQQ\partial x\\
+&\qquad=K\partial R+Q\partial R+(n-1)R\partial Q,
+\end{aligned}
+\]
+由此把两类项分别相等，得
+\[
+\begin{aligned}
+P\partial x(A+BQ+CQQ)&=Q\partial R+(n-1)R\partial Q,\\
+P\partial x(\alpha+\beta Q+\gamma QQ)&=\partial R,
+\end{aligned}
+\]
+因此
+$\dfrac{A+BQ+CQQ}{\alpha+\beta Q+\gamma QQ}
+=Q+\dfrac{(n-1)R\partial Q}{\partial R}$，即
+\[
+\frac{(n-1)R\partial Q}{\partial R}
+=\frac{A+(B-\alpha)Q+(C-\beta)QQ-\gamma Q^{3}}
+{\alpha+\beta Q+\gamma QQ},
+\qquad\text{故}\qquad
+\frac{\partial R}{R}
+=\frac{(n-1)\partial Q(\alpha+\beta Q+\gamma QQ)}
+{A+(B-\alpha)Q+(C-\beta)QQ-\gamma Q^{3}},
+\]
+由此函数 $R$ 由函数 $Q$ 确定；然后将有
+$P\partial x=\dfrac{(n-1)R\partial Q}
+{A+(B-\alpha)Q+(C-\beta)QQ-\gamma Q^{3}}$。
+现在让那个积分 $R(K+Q)^{n-1}+\mathrm{Const.}$ 在令
+$x=a$ 时化为函数 $U$，而起初所取的值
+\[
+y=\int\frac{(n-1)R\partial Q(K+Q)^{n}}
+{A+(B-\alpha)Q+(C-\beta)QQ-\gamma Q^{3}}
+\]
+将是这个二阶微分方程的积分
+$L\partial\partial y+M\partial u\partial y
++Ny\,\partial u^{2}=U\partial u^{2}$。
+
+\section*{推论 1}
+\textbf{1050.} 既然对于 $Q$ 可以取 $x$ 的任一函数，
+没有什么妨碍我们取 $Q=x$。于是必须从这个方程求 $R$
+\[
+\frac{\partial R}{R}
+=\frac{(n-1)\partial x(\alpha+\beta x+\gamma xx)}
+{A+(B-\alpha)x+(C-\beta)xx-\gamma x^{3}},
+\]
+而取 $K$ 为 $u$ 的任一函数，将有
+\[
+y=(n-1)\int\frac{R\partial x(K+x)^{n}}
+{A+(B-\alpha)x+(C-\beta)xx-\gamma x^{3}},
+\]
+其中积分这样取定，使它在令 $x=b$ 时消失，然后必须
+令 $x=a$。
+
+\section*{推论 2}
+\textbf{1051.} 而二阶微分方程由函数 $K$ 这样构成，
+使
+\[
+\begin{aligned}
+L&=\frac{A-(B-\alpha)K+(C-\beta)KK+\gamma K^{3}}
+{n(n-1)\partial K^{2}}\,\partial u^{2},\\
+M&=\frac{B-(2C-\beta)K-2\gamma K^{2}}{n\partial K}\,
+\partial u-\frac{L\partial\partial K}{\partial u\,\partial K},
+\qquad\text{且}\qquad N=C+\gamma K.
+\end{aligned}
+\]
+然后，在式子 $R(K+x)^{n-1}+\mathrm{Const.}$ 这样构成、
+使它在令 $x=b$ 时消失之后，令 $x=a$，由此产生的
+$u$ 的函数称为 $U$，二阶微分方程将是
+$L\partial\partial y+M\partial u\partial y
++Ny\,\partial u^{2}=U\partial u^{2}$。
+
+\section*{推论 3}
+\textbf{1052.} 若式子 $R(K+x)^{n-1}+\mathrm{Const.}$
+这样比较，使它无论在 $x=b$ 还是 $x=a$ 的情形下都
+消失，或者毋宁说，这些积分限这样构成，使这件事发生，
+则为 $y$ 所取的式子将满足这个方程
+$L\partial\partial y+M\partial u\partial y
++Ny\,\partial u^{2}=0$，
+它若随后变换为其他形式，它们的积分也将能够指定。
+
+\section*{问题 132}
+\textbf{1053.} 若 $P$、$Q$ 是 $x$ 的函数，而 $K$ 是 $u$
+的函数，并置 $y=\int e^{KQ}P\partial x$，积分这样取定，
+使它在 $x=b$ 的情形下消失，然后令 $x=a$，$y$ 将等于
+$u$ 的函数，它将满足某个二阶微分方程；必须求出这个方程。
+
+\emph{解。} 既然 $y=\int e^{KQ}P\partial x$，将有
+$\dfrac{\partial y}{\partial u}
+=\int e^{KQ}K'PQ\partial x$，且
+$\dfrac{\partial\partial y}{\partial u^{2}}
+=\int e^{KQ}P\partial x(K''Q+K'K'QQ)$，
+由此得
+\[
+\frac{L\partial\partial y}{\partial u^{2}}
++\frac{M\partial y}{\partial u}+Ny
+=\int e^{KQ}P\partial x
+\left(N+MK'Q+LK''Q+LK'K'QQ\right),
+\]
+设它的积分 $e^{KQ}R+\mathrm{Const.}$，这个式子在令
+$x=b$ 时消失，就必须有
+$\partial R+KR\partial Q
+=P\partial x\left[N+(MK'+LK'')Q+LK'K'QQ\right]$，
+而由于前面引述的理由，我们设
+$LK'K'=A+\alpha K$、$MK'+LK''=B+\beta K$、$N=C+\gamma K$，
+将有
+$L=\dfrac{A+\alpha K}{K'K'}$ 且
+$M=\dfrac{B+\beta K}{K'}-\dfrac{LK''}{K'}$，
+而我们将得到这些方程
+\[
+\partial R=P\partial x(C+BQ+AQQ),\qquad
+R\partial Q=P\partial x(\gamma+\beta Q+\alpha QQ),
+\]
+由此收集得
+$\dfrac{\partial R}{R}
+=\dfrac{\partial Q(C+BQ+AQQ)}{\gamma+\beta Q+\alpha QQ}$，
+求得函数 $R$ 后，将有
+$P\partial x=\dfrac{R\partial Q}{\gamma+\beta Q+\alpha QQ}$，
+使
+$y=\int e^{KQ}\dfrac{R\partial Q}{\gamma+\beta Q+\alpha QQ}$。
+若现在式子 $e^{KQ}R+\mathrm{Const.}$ 在令 $x=a$ 时
+化为函数 $U$，这个积分所适合的二阶微分方程将是
+$L\partial\partial y+M\partial u\partial y
++Ny\,\partial u^{2}=U\partial u^{2}$。
+
+\section*{推论 1}
+\textbf{1054.} 这里可以如前用 $x$ 代替 $Q$ 写出，
+由此得
+$\dfrac{\partial R}{R}
+=\dfrac{\partial x(C+Bx+Axx)}{\gamma+\beta x+\alpha xx}$，
+且 $y=\int e^{Kx}\cdot\dfrac{R\partial x}
+{\gamma+\beta x+\alpha xx}$，
+而 $U$ 由形式 $e^{Kx}R+\mathrm{Const.}$ 在令 $x=a$
+时产生。而 $R$ 的值，依系数 $\alpha$、$\beta$、$\gamma$
+的情形，可以取各种形式。
+
+\section*{推论 2}
+\textbf{1055.} 而对于 $K$ 可以取 $u$ 的任一函数，
+二阶微分方程依它的性质而定。而将有
+\[
+\begin{aligned}
+L&=\frac{A+\alpha K}{\partial K^{2}}\,\partial u^{2},\\
+M&=\frac{B+\beta K}{\partial K}\,\partial u
+-\frac{(A+\alpha K)\partial u\,\partial\partial K}
+{\partial K^{3}},
+\qquad\text{且}\qquad N=C+\gamma K,
+\end{aligned}
+\]
+由此二阶微分方程是
+\[
+\frac{(A+\alpha K)\partial\partial y}{\partial K^{2}}
++\frac{(B+\beta K)\partial y}{\partial K}
+-\frac{(A+\alpha K)\partial\partial K\,\partial y}
+{\partial K^{3}}+(C+\gamma K)y=U.
+\]
+
+\section*{推论 3}
+\textbf{1056.} 既然这里 $u$ 也退出计算，为 $K$ 取它的
+何种函数都一样，甚至可以不损害广泛性地置 $K=u$，
+只要顾及被取作常量的元素之比。
+
+\section*{附注 1}
+\textbf{1057.} 因此，若取 $K=u$，并取元素 $\partial u$
+为常量，使 $\partial\partial K=0$，由此可以构造这个方程
+\[
+\frac{(A+\alpha u)\partial\partial y}{\partial u^{2}}
++\frac{(B+\beta u)\partial y}{\partial u}
++(C+\gamma u)y=U,
+\]
+其中 $U$ 是我们所描述的那种 $u$ 的函数。而以类似的
+方式，由前一个问题可以构造这个方程
+\[
+\begin{aligned}
+&\left[A-(B-\alpha)u+(C-\beta)uu+\gamma u^{3}\right]
+\frac{\partial\partial y}{\partial u^{2}}\\
+&\qquad+(n-1)\left[B-(2C-\beta)u-2\gamma uu\right]
+\frac{\partial y}{\partial u}
++n(n-1)(C+\gamma u)y=U,
+\end{aligned}
+\]
+它应被认为同样广泛，仿佛我们曾用 $u$ 的任一函数
+代替 $K$ 写出一样。因为由此，用 $t$ 的任一函数代替
+$u$ 写出，并取 $\partial t$ 为常量，所有那些形式都
+可以导出。由此这个方程比上面我们一般地借无穷级数
+解出的那个方程广泛得多。而这些方程多半如此构成，
+以致它们的积分不能用其他方法完成，因此这一方法
+显得完全值得几何学家倾注全部力量去进一步培植它。
+
+\section*{附注 2}
+\textbf{1058.} 在探究这类构造时，我是这样做的：
+起初我仿佛凭猜测（\emph{coniectura}）取了某个微分式
+$\int V\partial x=y$，其中 $V$ 是 $u$ 与 $x$ 本身的
+某个确定函数，而 $u$ 在那里被看作常量；由此，给 $x$
+赋予一个给定值之后，我便到达 $u$ 与 $y$ 之间的一个
+二阶微分方程，所取的那个式子满足它。而这里应注意，
+那个积分式并不完全取决于我们的任意，而必须具有
+某种确定的性质，使展开做完之后，事情被引到一个
+二阶微分方程。只要我们把这一选择只交给猜测，
+这类式子中很少会呈现在心中、能引向所提出的目标的；
+更不能指望以这种方式有朝一日能到达一个给定的
+二阶微分方程，而我们在这里所传授的构造，似乎主要
+应归于偶然。因此，既然我们离解决这个问题还极远——
+在这个问题中，给定某个二阶微分方程，求那个提供
+它的积分的式子，而这个问题是否终有一日会得到解决，
+显得极不确定——就更应致力于至少对于特殊情形，
+尝试从所提出方程的性质导出积分式（\emph{formula
+integrans}）的探究，从而以某种方式为直接求解铺路。
+而为此，无穷级数——我们上面已教过借它们解这类
+方程——可以有益地运用；因此在下一章，我将阐述
+从包含某个二阶微分方程之解的无穷级数中探究那个
+积分式的方法。
+
+% 本文件止于 §1058；全章 §1017--§1058 已全译。

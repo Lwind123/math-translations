@@ -1,0 +1,1421 @@
+% 欧拉《积分学原理》卷二 第一节（Sectio prima）第十一章
+% De constructione aequationum differentio-differentialium
+% ex earum resolutione per series infinitas petita
+% 《论由二阶微分方程借无穷级数的解求其构造》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书 p.256--281
+% （PDF 第 276--301 页；下一章 Caput XII 始于原书 p.282，
+% PDF 第 302 页），§1059--§1081，
+% 问题 133、134、135、136。本文件全译全章，不跳节。
+% 底本此范围内无缺页、无重复叶，页眉页码 256--281 连续。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx、tt、ss；
+% l 为双曲对数（今自然对数），\surd 为根号，
+% \mathfrak{A}、\mathfrak{B} 等为第二组系数，
+% \mathfrak{a}、\mathfrak{b} 为下文定义的缩写量；
+% 积分号 \int 后原书常不写被积函数的括号，照录其意。
+% 原书疑似误印处照录并加译注，未默改（见 §1069 条件式、
+% §1073 条目号）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论由二阶微分方程借无穷级数的解求其构造}
+% De constructione aequationum differentio-differentialium
+% ex earum resolutione per series infinitas petita
+
+\noindent\emph{译者按：本章原书 p.256--281，§1059--§1081，
+共问题 133、134、135、136，本文件逐句全译。所谓「构造」
+（\emph{constructio}），即把解表为定限积分公式。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 译者示意图：本章路线（§1059、§1064、§1069、§1077）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {单组系数级数（问题 133，§1059）\\
+     $N=\dfrac{(i-1)m+b}{in+k}M$，和 $z$ 化为一阶方程再积分};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {双组系数级数（问题 134，§1064）\\
+     再对 $x$ 积分一次，端点处 $Q=0$ 定出积分限};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {应用于二阶方程（问题 135，§1069）\\
+     升幂、降幂级数各两种构造，共十六种（§1075）};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {反过来：由积分公式定方程（问题 136，§1077）\\
+     $y=C\int(1+t)^{\nu-1}(a+tx)^{\lambda}\partial t$};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {定限积分化为代数式（§1079--§1081）\\
+     $y=\dfrac{D(a-x)^{\lambda+\nu}}{x^{\nu}}$，引出插值问题};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {译者示意图（非原书图）：级数解的系数规律\\
+     $\longrightarrow$ 定限积分构造 $\longrightarrow$ 方程本身};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 133}
+\textbf{1059.} 给定无穷级数
+\[
+A+Bs+Cs^{2}+\cdots+Ms^{i-1}+Ns^{i}+\text{etc.},
+\]
+其中
+$B=\dfrac{0m+b}{1n+k}A$，$C=\dfrac{1m+b}{2n+k}B$，
+$D=\dfrac{2m+b}{3n+k}C$，一般地
+$N=\dfrac{(i-1)m+b}{in+k}M$，把它的和用积分公式表出。
+
+\emph{解。} 设所求的和为 $z$，使
+\[
+z=A+Bs+Cs^{2}+Ds^{3}+\cdots+Ms^{i-1}+Ns^{i}+\text{etc.},
+\]
+微分后将有
+\[
+\frac{s\partial z}{\partial s}
+=0A+1Bs+2Cs^{2}+3Ds^{3}+\cdots+(i-1)Ms^{i-1}+iNs^{i}
++\text{etc.},
+\]
+它与前式组合给出
+\[
+\begin{aligned}
+\frac{ms\partial z}{\partial s}+bz
+={}&bA+(m+b)Bs+(2m+b)Cs^{2}+\cdots\\
+&+[(i-1)m+b]Ms^{i-1}+(im+b)Ns^{i}+\text{etc.}
+\end{aligned}
+\]
+其次，同样地也有
+\[
+\begin{aligned}
+\frac{ns\partial z}{\partial s}+kz
+={}&kA+(n+k)Bs+(2n+k)Cs^{2}+\cdots\\
+&+[(i-1)n+k]Ms^{i-1}+(in+k)Ns^{i}+\text{etc.},
+\end{aligned}
+\]
+因此，由于 $(n+k)B=bA$、$(2n+k)C=(m+b)B$ 等等，将有
+\[
+\frac{ns\partial z}{\partial s}+kz
+=kA+bAs+(m+b)Bs^{2}+(2m+b)Cs^{3}+\text{etc.},
+\]
+由此显然得出
+\[
+\frac{ns\partial z}{\partial s}+kz
+=kA+\frac{ms^{2}\partial z}{\partial s}+bsz,
+\qquad\text{即}\qquad
+s\partial z\,(n-ms)+z\partial s\,(k-bs)=kA\partial s,
+\]
+也就是
+\[
+\partial z+\frac{z\partial s\,(k-bs)}{s(n-ms)}
+=\frac{kA\partial s}{s(n-ms)}.
+\]
+而今既然
+\[
+\frac{\partial s\,(k-bs)}{s(n-ms)}
+=\frac{k\partial s}{ns}+\frac{(mk-nb)\partial s}{n(n-ms)},
+\]
+这个方程乘以
+$s^{k/n}(n-ms)^{(nb-mk)/(mn)}$ 后变为可积分的，并给出
+\[
+(n-ms)^{\frac{nb-mk}{mn}}s^{\frac{k}{n}}z
+=Ak\int s^{\frac{k}{n}-1}\partial s\,
+(n-ms)^{\frac{nb-mk}{mn}-1},
+\]
+这个积分必须这样取，使置 $s=0$ 时 $z=A$；注意到这一点，
+我们将有
+\[
+z=Aks^{-\frac{k}{n}}(n-ms)^{\frac{mk-nb}{mn}}
+\int s^{\frac{k}{n}-1}\partial s\,
+(n-ms)^{\frac{nb-mk}{mn}-1}.
+\]
+
+\section*{推论 1}
+\textbf{1060.} 情形 $m=0$ 需要特别的解法，此时
+\[
+\partial z+\frac{z\partial s\,(k-bs)}{ns}
+=\frac{Ak\partial s}{ns},
+\]
+它乘以 $s^{k/n}e^{-bs/n}$ 后给出
+\[
+e^{-\frac{bs}{n}}s^{\frac{k}{n}}z
+=\frac{Ak}{n}\int e^{-\frac{bs}{n}}s^{\frac{k}{n}-1}\partial s,
+\]
+因此
+\[
+z=\frac{Ak}{n}e^{\frac{bs}{n}}s^{-\frac{k}{n}}
+\int e^{-\frac{bs}{n}}s^{\frac{k}{n}-1}\partial s,
+\]
+积分这样取，使置 $s=0$ 时 $z=A$。
+
+\section*{推论 2}
+\textbf{1061.} 情形 $n=0$ 也必须单独解出，因为方程
+\[
+\partial z+\frac{z\partial s\,(bs-k)}{mss}
+=-\frac{Ak\partial s}{mss}
+\]
+必须乘以 $s^{b/m}e^{k/(ms)}$，并求得积分
+\[
+e^{\frac{k}{ms}}s^{\frac{b}{m}}z
+=-\frac{Ak}{m}\int e^{\frac{k}{ms}}s^{\frac{b}{m}-2}\partial s,
+\]
+因此
+\[
+z=-\frac{Ak}{m}e^{-\frac{k}{ms}}s^{-\frac{b}{m}}
+\int e^{\frac{k}{ms}}s^{\frac{b}{m}-2}\partial s.
+\]
+
+\section*{推论 3}
+\textbf{1062.} 若同时 $m=0$ 且 $n=0$，由于
+$N=\dfrac{b}{k}M$，级数将是几何级数，而我们的方程将是
+$z\partial s\,(k-bs)=Ak\partial s$，即
+$z=\dfrac{Ak}{k-bs}$，正如事情的性质显然所要求的那样。
+
+\section*{附注}
+\textbf{1063.} 这里尤其值得注意的是 $k=0$ 的情形，此时和
+$z$ 可以不用积分号表出；因为将有
+\[
+(n-ms)^{\frac{b}{m}}z=\mathrm{Const.},
+\]
+而由于若 $s=0$ 必须 $z=A$，将有
+$\mathrm{Const.}=An^{b/m}$，因此
+$z=An^{b/m}(n-ms)^{-b/m}$，即
+$z=A\left(\dfrac{n}{\,n-ms\,}\right)^{b/m}$，或者也有
+$z=A\left(1-\dfrac{ms}{n}\right)^{-b/m}$。
+
+然而在 $k=n$ 的情形积分也成功，因为将有
+\[
+(n-ms)^{\frac{b}{m}-1}sz
+=An\int\partial s\,(n-ms)^{\frac{b}{m}-2},
+\]
+这个积分是
+$=\mathrm{Const.}-\dfrac{An(n-ms)^{b/m-1}}{b-m}$，而由于置
+$s=0$ 时 $z=A$，将有
+$0=\mathrm{Const.}-\dfrac{A}{b-m}n^{b/m}$，由此
+\[
+z=\frac{An}{(b-m)s}
+\left[\left(\frac{n}{n-ms}\right)^{\frac{b}{m}-1}-1\right]
+=\frac{An}{(b-m)s}
+\left[\left(1-\frac{ms}{n}\right)^{1-\frac{b}{m}}-1\right].
+\]
+其次显然，$k=2n$ 的情形积分也能完成，此时既然
+\[
+(n-ms)^{\frac{b}{m}-2}ssz
+=2An\int s\partial s\,(n-ms)^{\frac{b}{m}-3},
+\]
+这个积分将是
+\[
+\begin{aligned}
+&=\mathrm{Const.}
+-\frac{2Ans}{b-2m}(n-ms)^{\frac{b}{m}-2}
++\frac{2An}{b-2m}\int\partial s\,(n-ms)^{\frac{b}{m}-2}
+\qquad\text{或}\\
+&=\mathrm{Const.}
+-\frac{2Ans}{b-2m}(n-ms)^{\frac{b}{m}-2}
+-\frac{2An(n-ms)^{\frac{b}{m}-1}}{(b-m)(b-2m)};
+\end{aligned}
+\]
+其中
+$\mathrm{Const.}=\dfrac{2An^{b/m}}{(b-m)(b-2m)}$，因此
+\[
+z=\frac{2Ann}{(b-m)(b-2m)ss}
+\left[\left(\frac{n}{n-ms}\right)^{\frac{b}{m}-2}
+-1-\frac{(b-2m)s}{n}\right],
+\]
+同样地，$k=3n$、$k=4n$ 等情形的积分也得以完成。
+
+\section*{问题 134}
+\textbf{1064.} 给定这样一个无穷级数
+\[
+A\mathfrak{A}+B\mathfrak{B}u+C\mathfrak{C}u^{2}
++D\mathfrak{D}u^{3}+\cdots
++M\mathfrak{M}u^{i-1}+N\mathfrak{N}u^{i}+\text{etc.},
+\]
+系数的规律是
+\[
+\begin{aligned}
+B&=\frac{0m+b}{1n+k}A,\quad
+C=\frac{1m+b}{2n+k}B,\quad
+D=\frac{2m+b}{3n+k}C,\ \ldots\
+N=\frac{(i-1)m+b}{in+k}M,\\
+\mathfrak{B}&=\frac{0\mu+\eta}{1\nu+\theta}\mathfrak{A},\quad
+\mathfrak{C}=\frac{1\mu+\eta}{2\nu+\theta}\mathfrak{B},\quad
+\mathfrak{D}=\frac{2\mu+\eta}{3\nu+\theta}\mathfrak{C},
+\ \ldots\
+\mathfrak{N}=\frac{(i-1)\mu+\eta}{i\nu+\theta}\mathfrak{M},
+\end{aligned}
+\]
+把它的和用积分公式表出。
+
+\emph{解。} 设和为
+\[
+y=A\mathfrak{A}+B\mathfrak{B}u+C\mathfrak{C}u^{2}
++D\mathfrak{D}u^{3}+E\mathfrak{E}u^{4}+\text{etc.},
+\]
+考虑这样构成的级数
+\[
+z=A+Bux+Cu^{2}x^{2}+Du^{3}x^{3}+Eu^{4}x^{4}+\text{etc.},
+\]
+它的和在置 $ux=s$ 时，如我们刚才求得的，是
+\[
+z=Aks^{-\frac{k}{n}}(n-ms)^{\frac{mk-nb}{mn}}
+\int s^{\frac{k}{n}-1}\partial s\,
+(n-ms)^{\frac{nb-mk}{mn}-1},
+\]
+积分这样确定，使置 $s=0$ 时 $z=A$。
+
+构成这样一个积分公式
+\[
+V=\int Pz\partial x
+=\int P\partial x\,
+(A+Bux+Cu^{2}x^{2}+Du^{3}x^{3}+\text{etc.}),
+\]
+其中 $u$ 看作常量，而为 $P$ 取 $x$ 的这样一个函数，使
+\[
+\int P\partial x=\frac{\mathfrak{A}}{\mathfrak{A}}\int P\partial x,
+\qquad
+\int Px\partial x=\frac{\mathfrak{B}}{\mathfrak{A}}\int P\partial x,
+\qquad
+\int Px^{2}\partial x
+=\frac{\mathfrak{C}}{\mathfrak{A}}\int P\partial x,
+\quad\text{etc.},
+\]
+当然是在这些按给定规律取的积分中，给变量 $x$ 赋予某个
+给定值之后。于是既然由此有
+$\int Px\partial x=\dfrac{\mathfrak{B}}{\mathfrak{A}}\int P\partial x$、
+$\int Px^{2}\partial x
+=\dfrac{\mathfrak{C}}{\mathfrak{A}}\int P\partial x$、
+$\int Px^{3}\partial x
+=\dfrac{\mathfrak{D}}{\mathfrak{A}}\int P\partial x$ 等等，
+将有
+\[
+V=\left(A+\frac{B\mathfrak{B}}{\mathfrak{A}}u
++\frac{C\mathfrak{C}}{\mathfrak{A}}u^{2}
++\frac{D\mathfrak{D}}{\mathfrak{A}}u^{3}
++\text{etc.}\right)\int P\partial x,
+\]
+由此显然
+\[
+y=\frac{\mathfrak{A}V}{\int P\partial x}
+=\frac{\mathfrak{A}\int Pz\partial x}{\int P\partial x}.
+\]
+因此，既然 $z$ 的值已知，只剩下求出具有上述条件的
+$x$ 的函数 $P$。
+
+而一般地必须有
+\[
+\int Px^{i}\partial x
+=\frac{\mathfrak{N}}{\mathfrak{A}}\int P\partial x
+=\frac{(i-1)\mu+\eta}{i\nu+\theta}
+\int Px^{i-1}\partial x,
+\]
+这个等式既然只需要在某个特定情形、即给 $x$ 赋予给定值时
+成立就够了，我们便一般地设
+\[
+(i\nu+\theta)\int Px^{i}\partial x
+=[(i-1)\mu+\eta]\int Px^{i-1}\partial x+x^{i}Q,
+\]
+使对于积分的端点有 $Q=0$。于是微分后我们将有
+\[
+(i\nu+\theta)Px^{i}\partial x
+=(i\mu-\mu+\eta)Px^{i-1}\partial x
++x^{i}\partial Q+ix^{i-1}Q\partial x,
+\]
+即除以 $x^{i-1}$，
+\[
+(i\nu+\theta)Px\partial x
+=(i\mu-\mu+\eta)P\partial x+x\partial Q+iQ\partial x,
+\]
+这个等式既然必须对 $i$ 的一切值同样成立，由此我们得到
+两个方程
+\[
+\nu Px\partial x=\mu P\partial x+Q\partial x,
+\qquad\text{与}\qquad
+\theta Px\partial x=(\eta-\mu)P\partial x+x\partial Q;
+\]
+由此以两种方式收集得
+\[
+P\partial x=\frac{Q\partial x}{\nu x-\mu},
+\qquad\text{与}\qquad
+P\partial x=\frac{x\partial Q}{\theta x-(\eta-\mu)},
+\]
+这样把一个值除以另一个值，
+\[
+\frac{x\partial Q}{Q\partial x}
+=\frac{\theta x+\mu-\eta}{\nu x-\mu},
+\qquad\text{即}\qquad
+\frac{\partial Q}{Q}
+=\frac{\partial x\,(\theta x+\mu-\eta)}{x(\nu x-\mu)},
+\]
+它展开为
+\[
+\frac{\partial Q}{Q}
+=\frac{\eta-\mu}{\mu x}\partial x
++\frac{\theta\mu+\mu\nu-\eta\nu}{\mu(\nu x-\mu)}\partial x;
+\]
+由此积分求得
+\[
+Q=x^{\frac{\eta-\mu}{\mu}}
+(\nu x-\mu)^{\frac{\theta\mu-\eta\nu}{\mu\nu}+1}
+\quad\text{乘以常数},
+\]
+即
+\[
+Q=-x^{\frac{\eta}{\mu}-1}
+(\mu-\nu x)^{\frac{\theta\mu-\eta\nu}{\mu\nu}+1},
+\]
+由此
+\[
+P\partial x
+=x^{\frac{\eta}{\mu}-1}\partial x\,
+(\mu-\nu x)^{\frac{\theta\mu-\eta\nu}{\mu\nu}}.
+\]
+于是既然
+\[
+\begin{aligned}
+(i\nu+\theta)\int Px^{i}\partial x
+={}&[(i-1)\mu+\eta]\int Px^{i-1}\partial x\\
+&-x^{i+\frac{\eta}{\mu}-1}
+(\mu-\nu x)^{\frac{\theta\mu-\eta\nu}{\mu\nu}+1},
+\end{aligned}
+\]
+若这些积分这样取，使它们在置 $x=0$ 时消失，然后再置
+$x=\dfrac{\mu}{\nu}$，便如我们的假设所要求的那样有
+\[
+\int Px^{i}\partial x
+=\frac{(i-1)\mu+\eta}{i\nu+\theta}
+\int Px^{i-1}\partial x;
+\]
+而为此必须有
+$i+\dfrac{\eta}{\mu}-1>0$ 与
+$\dfrac{\theta\mu-\eta\nu}{\mu\nu}+1>0$。
+
+若这个条件成立，所给级数的和便这样表出，使
+\[
+\begin{aligned}
+&y\int x^{\frac{\eta}{\mu}-1}\partial x\,
+(\mu-\nu x)^{\frac{\theta\mu-\eta\nu}{\mu\nu}}\\
+&\qquad=\mathfrak{A}\int x^{\frac{\eta}{\mu}-1}z\partial x\,
+(\mu-\nu x)^{\frac{\theta\mu-\eta\nu}{\mu\nu}},
+\end{aligned}
+\]
+其中
+\[
+z=Aks^{-\frac{k}{n}}(n-ms)^{\frac{mk-nb}{mn}}
+\int s^{\frac{k}{n}-1}\partial s\,
+(n-ms)^{\frac{nb-mk}{mn}-1},
+\]
+这个积分这样取，使置 $s=0$ 时 $z=A$。而求得这个积分后，
+为 $s$ 写 $ux$，并把 $z$ 的这个值代入那个公式，必须把量
+$u$ 当作常量来处理，直到所规定的那些积分完成为止；因为
+那时为 $y$ 将得出 $u$ 的函数，表出所给级数的和。
+
+\section*{推论 1}
+\textbf{1065.} 由于在我们级数的成对系数中假定了相似的
+递进规律，各个级数 $A$、$B$、$C$、$D$ 等与
+$\mathfrak{A}$、$\mathfrak{B}$、$\mathfrak{C}$、
+$\mathfrak{D}$ 等可以彼此互换，由此用这种方法得到表出
+级数和的双重公式。
+
+\section*{推论 2}
+\textbf{1066.} 虽然函数 $Q$ 不进入计算，然而必须知道它，
+因为积分的端点必须由它的性质来确定，使对于两个端点都有
+$Q=0$。这些端点即 $x=0$ 与 $x=\dfrac{\mu}{\nu}$，只要有
+$i+\dfrac{\eta}{\mu}-1>0$ 与
+$\dfrac{\theta\mu-\eta\nu}{\mu\nu}+1>0$，
+其中 $i$ 是正整数。
+
+\section*{推论 3}
+\textbf{1067.} 对于函数 $Q$，$\mu=0$ 或 $\nu=0$ 的情形
+必须单独展开。前者 $\mu=0$ 时，
+\[
+\frac{\partial Q}{Q}
+=\frac{\partial x\,(\theta x-\eta)}{\nu xx}
+=\frac{\theta\partial x}{\nu x}
+-\frac{\eta\partial x}{\nu xx},
+\qquad\text{由此}\qquad
+Q=e^{-\frac{\eta}{\nu x}}x^{\frac{\theta}{\nu}}.
+\]
+后者 $\nu=0$ 时，
+\[
+\frac{\partial Q}{Q}
+=\frac{\partial x\,(\theta x+\mu-\eta)}{-\mu x}
+=-\frac{\theta\partial x}{\mu}
++\frac{\eta-\mu}{\mu}\cdot\frac{\partial x}{x},
+\qquad\text{因此}\qquad
+Q=e^{-\frac{\theta x}{\mu}}x^{\frac{\eta}{\mu}-1}.
+\]
+
+\section*{附注}
+\textbf{1068.} 以这种方式安排的构造，与我们在上一章所
+传授的那些完全相似，因为事情也化归为这样一个积分公式
+$\int V\partial x$，其中 $V$ 是两个变量 $u$ 与 $x$ 的函数，
+其中 $u$ 在积分本身中看作常量，积分之后则给 $x$ 赋予某个
+给定值。然而这种构造延伸到上一方法所不包含的情形，因为
+可能发生量 $z$ 包含最超越的函数。反过来我们也看到，
+前一方法可以应用于这样一些方程，它们不能借我们这里所
+处理的这类级数展开，由此看来，从这一源泉可以为分析汲取
+不可轻视的增益。
+
+\section*{问题 135}
+\textbf{1069.} 给定二阶微分方程
+\[
+xx(a+bx^{n})\partial\partial y
++x(c+ex^{n})\partial x\partial y
++(f+gx^{n})y\partial x^{2}=0,
+\]
+用积分公式构造 $y$ 的值。
+
+\emph{解法 I。} 我们在上面（§967）把这个方程这样展开为
+级数：置
+\[
+y=x^{\lambda}
+(A+Bx^{n}+Cx^{2n}+Dx^{3n}+Ex^{4n}+\text{etc.}),
+\]
+第一个指数 $\lambda$ 必须取这个方程的根
+\[
+\lambda(\lambda-1)a+\lambda c+f=0,
+\]
+然后为简短起见置
+$\lambda(\lambda-1)b+\lambda e+g=\mathfrak{b}$，便有
+\[
+\begin{aligned}
+B&=\frac{-\mathfrak{b}}
+{n[\,na+(2\lambda-1)a+c\,]}A,\\
+C&=\frac{-nnb-(2\lambda-1)nb-ne-\mathfrak{b}}
+{2n[\,2na+(2\lambda-1)a+c\,]}B,\\
+D&=\frac{-4nnb-2(2\lambda-1)nb-2ne-\mathfrak{b}}
+{3n[\,3na+(2\lambda-1)a+c\,]}C,
+\end{aligned}
+\]
+因此，置该级数任意两个相邻项为
+$Mx^{(i-1)n}+Nx^{in}$，一般地
+\[
+N=\frac{-(i-1)^{2}nnb-(2\lambda-1)(i-1)nb-(i-1)ne-\mathfrak{b}}
+{in[\,ina+(2\lambda-1)a+c\,]}M,
+\]
+其中既然分母已经具有我们先前假定的那种因子，我们也把
+分子分解为因子；把它置为零，求得
+\[
+(i-1)n=-\frac12(2\lambda-1)-\frac{e}{2b}
+\pm\surd\left[\frac14(2\lambda-1)^{2}
++\frac{(\lambda-1)e}{2b}+\frac{ee}{4bb}
+-\frac{\mathfrak{b}}{b}\right],
+\]
+即
+\[
+(i-1)n=-\frac12(2\lambda-1)-\frac{e}{2b}
+\pm\frac{1}{2b}\surd\bigl[(b-e)^{2}-4bg\bigr].
+\]
+为简短起见置
+$\surd\bigl[(b-e)^{2}-4bg\bigr]=q$，使
+\[
+(i-1)n=\frac{-(2\lambda-1)b-e\pm q}{2b},
+\]
+我们的关系将成为
+\[
+N=\frac{-\bigl[(i-1)nb+\frac12(2\lambda-1)b
++\frac12e-\frac12q\bigr]
+\bigl[(i-1)nb+\frac12(2\lambda-1)b
++\frac12e+\frac12q\bigr]}
+{inb[\,ina+(2\lambda-1)a+c\,]}M.
+\]
+现在置 $x^{n}=u$，并把求得的级数这样表示
+\[
+\frac{y}{x^{\lambda}}
+=A\mathfrak{A}+B\mathfrak{B}u+C\mathfrak{C}u^{2}
++\cdots+M\mathfrak{M}u^{i-1}+N\mathfrak{N}u^{i}
++\text{etc.},
+\]
+这两组系数的规律将是这样
+\[
+N=\frac{(i-1)nb+\frac12(2\lambda-1)b+\frac12e-\frac12q}
+{-inb}M
+\qquad\text{与}\qquad
+\mathfrak{N}
+=\frac{(i-1)nb+\frac12(2\lambda-1)b+\frac12e+\frac12q}
+{ina+(2\lambda-1)a+c}\mathfrak{M}.
+\]
+于是既然这个级数与我们先前构造的那个相似，我们作一
+比较，将有
+\[
+\begin{aligned}
+m&=nb, &
+b&=\tfrac12(2\lambda-1)b+\tfrac12e-\tfrac12q,\\
+n&=-nb, & k&=0;\\
+\mu&=nb, &
+\eta&=\tfrac12(2\lambda-1)b+\tfrac12e+\tfrac12q,\\
+\nu&=na, & \theta&=(2\lambda-1)a+c.
+\end{aligned}
+\]
+\emph{译注：此处欧拉重用字母 $b$、$n$ 表示问题 134 的
+参数，与原方程的系数 $b$ 及指数 $n$ 同名；右端仍是原
+系数，下文照录。}
+因此先求量 $z$，并为了不使字母 $x$ 造成歧义，用字母 $t$
+代替前一问题中所用的字母 $x$，设 $ut=s$；由于 $k=0$，
+由 §1063 将有
+\[
+z=A(1+s)^{\frac{-(2\lambda-1)b-e+q}{2nb}}
+=A(1+ut)^{\frac{-(2\lambda-1)b-e+q}{2nb}}.
+\]
+求得这个值后，在随后的积分中把量 $u$ 当作常量处理；
+而既然上面是 $y$ 的地方这里是 $\dfrac{y}{x^{\lambda}}$，
+上面是 $x$ 的地方是 $t$，将有
+\[
+\begin{aligned}
+&\frac{y}{x^{\lambda}}\int t^{\frac{\eta}{\mu}-1}\partial t\,
+(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}}\\
+&\qquad=\mathfrak{A}\int t^{\frac{\eta}{\mu}-1}z\partial t\,
+(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}},
+\end{aligned}
+\]
+其中既然 $u=x^{n}$，这个值可以立刻为 $u$ 写出，使
+\[
+z=A(1+x^{n}t)^{\frac{-(2\lambda-1)b-e+q}{2nb}},
+\]
+而在这些积分中字母 $x$ 必须看作常量。
+
+而若有
+$i+\dfrac{\eta}{\mu}-1>0$ 与
+$\dfrac{\theta\mu-\eta\nu}{\mu\nu}+1>0$，
+这些积分必须这样取，使它们在置 $t=0$ 时消失，此后给
+$t$ 赋予值 $t=\dfrac{\mu}{\nu}=\dfrac{b}{a}$。既然 $i$ 的
+最小值是单位，只需有
+\[
+\frac{(2\lambda-1)b+e-q}{2nb}>0,
+\qquad\text{然后}\qquad
+\frac{(2\lambda+1)ab+2bc-ae-aq}{2nab}+1>0.
+\]
+\emph{译注：原书此二条件如此印；按上文
+$\eta=\frac12(2\lambda-1)b+\frac12e+\frac12q$、
+$\mu=nb$、$\theta=(2\lambda-1)a+c$、$\nu=na$ 复核，
+$i=1$ 时第一式应作
+$\dfrac{(2\lambda-1)b+e+q}{2nb}>0$，第二式分子应作
+$(2\lambda-1)ab+2bc-ae-aq$；此处照录原书。}
+而今既然
+\[
+\int t^{\frac{\eta}{\mu}-1}\partial t\,
+(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}}
+\]
+成为一个常量，而 $y$ 的任一倍数同样满足我们的方程，
+它的积分便这样表出
+\[
+y=Cx^{\lambda}\int t^{\frac{\eta}{\mu}-1}z\partial t\,
+(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}},
+\]
+其中
+\[
+z=(1+x^{n}t)^{\frac{-(2\lambda-1)b-e+q}{2nb}}.
+\]
+
+\emph{解法 II。}
+\textbf{1071.} 若我们把成对的系数彼此互换，使
+\[
+\begin{aligned}
+m&=nb, &
+b&=\tfrac12(2\lambda-1)b+\tfrac12e+\tfrac12q,\\
+n&=na, & k&=(2\lambda-1)a+c,\\
+\mu&=nb, &
+\eta&=\tfrac12(2\lambda-1)b+\tfrac12e-\tfrac12q,\\
+\nu&=-nb, & \theta&=0,
+\end{aligned}
+\]
+并从方程
+$\lambda(\lambda-1)a+\lambda c+f=0$ 取 $\lambda$。
+先置 $x^{n}t=s$，并求 $z$ 使
+\[
+z=Aks^{-\frac{k}{n}}(n-ms)^{\frac{mk-nb}{mn}}
+\int s^{\frac{k}{n}-1}\partial s\,
+(n-ms)^{\frac{nb-mk}{mn}-1},
+\]
+积分这样确定，使置 $s=0$ 时 $z=A$，这个值 $A$ 当然是
+任意的；然后把 $x$ 看作常量，将有
+\[
+y=Cx^{\lambda}\int t^{\frac{\eta}{\mu}-1}z\partial t\,
+(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}},
+\]
+积分这样取，使它在置 $t=0$ 时消失；然后置
+$t=\dfrac{\mu}{\nu}$，只要有
+$\dfrac{\eta}{\mu}>0$ 与 $1-\dfrac{\eta}{\mu}>0$，
+因为 $\theta=0$；其中注意，$z$ 由这个微分方程定义
+\[
+\frac{\partial z}{\partial s}
+=\frac{Ak-z(k-bs)}{s(n-ms)}.
+\]
+\emph{译注：原书自解法 I（§1069）直接跳到解法 II 的
+§1071，未见 §1070；此处照录其编号。}
+
+\emph{解法 III。}
+\textbf{1072.} 我们借降幂级数这样解所提出的方程：置
+\[
+y=x^{\lambda}
+(A+Bx^{-n}+Cx^{-2n}+Dx^{-3n}+\text{etc.}),
+\]
+指数 $\lambda$ 必须由这个方程定义
+\[
+\lambda(\lambda-1)b+\lambda e+g=0,
+\]
+然后置
+$\lambda(\lambda-1)a+\lambda c+f=\mathfrak{a}$，便有
+\[
+\begin{aligned}
+B&=\frac{-\mathfrak{a}}
+{n[\,nb-(2\lambda-1)b-e\,]}A,\\
+C&=\frac{-nna+(2\lambda-1)na+nc-\mathfrak{a}}
+{2n[\,2nb-(2\lambda-1)b-e\,]}B,
+\end{aligned}
+\]
+而一般地
+\[
+N=\frac{-(i-1)^{2}nna+(2\lambda-1)(i-1)na+(i-1)nc-\mathfrak{a}}
+{ina[\,inb-(2\lambda-1)b-e\,]}M,
+\]
+这个等式在置
+$\surd\bigl[(a-c)^{2}-4af\bigr]=p$ 后，这样借因子表出
+\[
+N=\frac{-\bigl[(i-1)na-\frac12(2\lambda-1)a
+-\frac12c-\frac12p\bigr]
+\bigl[(i-1)na-\frac12(2\lambda-1)a
+-\frac12c+\frac12p\bigr]}
+{ina[\,inb-(2\lambda-1)b-e\,]}M.
+\]
+而若现在置 $x^{-n}=u$，并构成这样一个级数
+\[
+\frac{y}{x^{\lambda}}
+=A\mathfrak{A}+B\mathfrak{B}u+C\mathfrak{C}u^{2}
++\cdots+M\mathfrak{M}u^{i-1}+N\mathfrak{N}u^{i}
++\text{etc.},
+\]
+将有
+\[
+N=\frac{(i-1)na-\frac12(2\lambda-1)a-\frac12c-\frac12p}
+{-ina}M,
+\qquad\text{与}\qquad
+\mathfrak{N}
+=\frac{(i-1)na-\frac12(2\lambda-1)a-\frac12c+\frac12p}
+{inb-(2\lambda-1)b-e}\mathfrak{M},
+\]
+而与一般构造作了比较，我们将有
+\[
+\begin{aligned}
+m&=na, &
+b&=-\tfrac12(2\lambda-1)a-\tfrac12c-\tfrac12p,\\
+n&=-na, & k&=0,\\
+\mu&=na, &
+\eta&=-\tfrac12(2\lambda-1)a-\tfrac12c+\tfrac12p,\\
+\nu&=nb, & \theta&=-(2\lambda-1)b-e.
+\end{aligned}
+\]
+由此置 $s=ut=x^{-n}t$，将有
+\[
+z=A(1+s)^{-\frac{b}{m}}=A(1+x^{-n}t)^{-\frac{b}{m}},
+\]
+求得这个值后，若现在只把量 $t$ 当作变量，便产生这个构造
+\[
+y=Cx^{\lambda}\int t^{\frac{\eta}{\mu}-1}z\partial t\,
+(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}},
+\]
+其中积分的端点必须这样确定，使在两端都有
+\[
+t^{\frac{\eta}{\mu}}
+(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}+1}=0.
+\]
+
+\emph{解法 IV。}
+\textbf{1073.} 这里成对的系数也可以互换，使
+\[
+\begin{aligned}
+m&=na, &
+b&=-\tfrac12(2\lambda-1)a-\tfrac12c+\tfrac12p,\\
+n&=nb, & k&=-(2\lambda-1)b-e,\\
+\mu&=na, &
+\eta&=-\tfrac12(2\lambda-1)a-\tfrac12c-\tfrac12p,\\
+\nu&=-na, & \theta&=0,
+\end{aligned}
+\]
+并如前从方程
+$\lambda(\lambda-1)b+\lambda e+g=0$ 取 $\lambda$，
+且置 $\surd\bigl[(a-c)^{2}-4af\bigr]=p$，设
+$s=x^{-n}t$，并从这个方程求 $z$
+\[
+\frac{\partial z}{\partial s}
+=\frac{Ak-z(k-bs)}{s(n-ms)},
+\]
+使置 $s=0$ 时 $z=A$，由此
+\[
+z=Aks^{-\frac{k}{n}}(n-ms)^{\frac{mk-nb}{mn}}
+\int s^{\frac{k}{n}-1}\partial s\,
+(n-ms)^{\frac{nb-mk}{mn}-1},
+\]
+然后把 $x$ 看作常量，将有
+\[
+y=Cx^{\lambda}\int t^{\frac{\eta}{\mu}-1}z\partial t\,
+(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}},
+\]
+其中积分的两个端点必须这样取，使在两端都有
+\[
+t^{\frac{\eta}{\mu}}
+(\mu-\nu t)^{\frac{\theta\mu-\eta\nu}{\mu\nu}+1}=0.
+\]
+\emph{译注：原书此条目号印作「1703」，按次序应为
+§1073；此处照录其序、改从次序编号并注明。}
+
+\section*{附注}
+\textbf{1074.} 这些构造中的每一个通常都可以以多种方式
+给出，因为不但 $\lambda$ 可以有两个值，而且根式
+$p$ 与 $q$ 也享有符号的歧义。而这些构造以不同于先前
+构造的方式完成事情；为了使这一点更清楚地显现，我们
+考虑方程
+\[
+xx(1-xx)\partial\partial y-x(1+xx)\partial x\partial y
++xxy\partial x^{2}=0;
+\]
+即 $a=1$、$b=-1$、$c=-1$、$e=-1$、$f=0$ 且 $g=1$，
+并且 $n=2$；由此对于前两种构造有
+$\lambda(\lambda-1)-\lambda=0$，因此或 $\lambda=0$ 或
+$\lambda=2$，然后 $q=\pm2$。于是第一种构造给出
+$\lambda=0$、$m=-2$、$b=\mp1$、$n=2$、$k=0$、
+$\mu=-2$、$\eta=\pm1$、$\nu=2$、$\theta=-2$；由此
+收集得
+\[
+z=(1+xxt)^{\mp\frac12},
+\qquad\text{与}\qquad
+y=C\int t^{\mp\frac12-1}z\partial t\,(1+t)^{\pm\frac12-1}.
+\]
+取下面的符号，使
+\[
+z=\surd(1+xxt)
+\qquad\text{与}\qquad
+y=C\int\frac{z\partial t}{(1+t)\surd[t(1+t)]}.
+\]
+让我们看这些公式如何满足方程。也就是说，只取 $x$ 为
+变量，有
+\[
+\frac{\partial z}{\partial x}
+=\frac{xt}{\surd(1+xxt)}
+\qquad\text{与}\qquad
+\frac{\partial\partial z}{\partial x^{2}}
+=\frac{t}{(1+xxt)^{3/2}},
+\]
+由此
+\[
+\frac{\partial y}{\partial x}
+=C\int\frac{xt\partial t}
+{t^{1/2}(1+t)^{3/2}(1+xxt)^{1/2}}
+\qquad\text{与}\qquad
+\frac{\partial\partial y}{\partial x^{2}}
+=C\int\frac{t\partial t}
+{t^{1/2}(1+t)^{3/2}(1+xxt)^{3/2}},
+\]
+由此得出
+\[
+\begin{aligned}
+&xx(1-xx)\frac{\partial\partial y}{\partial x^{2}}
+-x(1+xx)\frac{\partial y}{\partial x}+xxy\\
+&\qquad=C\int\frac{xx\partial t\,(1-xxtt)}
+{t^{1/2}(1+t)^{3/2}(1+xxt)^{3/2}},
+\end{aligned}
+\]
+这个公式的积分是
+$\dfrac{2Cxx\surd t}{\surd(1+t)\surd(1+xxt)}$；它既然在
+$t=0$ 的情形和 $t=\infty$ 的情形都消失，我们方程的构造
+\[
+y=C\int\frac{z\partial t}{(1+t)\surd[t(1+t)]}
+=C\int\frac{\partial t\surd(1+xxt)}{(1+t)\surd[t(1+t)]},
+\]
+必须这样完成：把 $x$ 取为常量，积分这样进行，使积分在
+置 $t=0$ 时消失，此后置 $t=\infty$，而为 $y$ 得出的
+$x$ 的函数将满足所提出的方程。
+
+而若我们选取第二种构造，取 $\lambda=0$，将有
+$m=-2$、$b=\pm1$、$n=2$、$k=-2$、$\mu=-2$、
+$\eta=\mp1$、$\nu=2$、$\theta=0$，而 $z$ 必须由这个
+方程定义
+\[
+\frac{\partial z}{\partial s}
+=\frac{-2A+z(2\pm s)}{s(2+2s)},
+\]
+其中 $s=xxt$，使置 $s=0$ 时 $z=A$。取上面的符号，
+既然
+\[
+\partial z-\frac{z\partial s\,(2+s)}{2s(1+s)}
+=\frac{-A\partial s}{s(1+s)};
+\]
+乘以 $\dfrac{\surd(1+s)}{s}$，积分将是
+\[
+\frac{z\surd(1+s)}{s}
+=\mathrm{Const.}-A\int\frac{\partial s}{ss\surd(1+s)},
+\qquad\text{即}\qquad
+z=A-\frac{As}{\surd(1+s)}
+\,l\,\frac{1+\surd(1+s)}{\surd s}
++\frac{Bs}{\surd(1+s)},
+\]
+它在置 $s=0$ 时给出 $z=A$，无论 $B$ 是什么。其次有
+\[
+y=C\int t^{\frac12-1}z\partial t\,(1+t)^{-\frac12}
+\qquad\text{即}\qquad
+y=C\int\frac{z\partial t}{\surd[t(1+t)]},
+\]
+这个值如何满足方程，不容易显示出来；这也正是这种方法
+更值得培植的缘故。
+
+\section*{例题}
+\textbf{1075.} 给出由前一问题产生的、二阶微分方程
+\[
+xx(1-xx)\partial\partial y-x(1+xx)\partial x\partial y
++xxy\partial x^{2}=0
+\]
+的种种构造。
+
+由于 $n=2$、$a=1$、$b=-1$、$c=-1$、$e=-1$、$f=0$ 且
+$g=1$，对于第一种构造我们有或 $\lambda=0$ 或
+$\lambda=2$，由此我们得到。
+
+1.) 若 $\lambda=0$，如我们刚才求得的
+$m=-2$、$b=\mp1$、$n=2$、$k=0$、$\mu=-2$、
+$\eta=\pm1$、$\nu=2$、$\theta=-2$，由此
+\[
+z=(1+xxt)^{\mp\frac12}
+\qquad\text{与}\qquad
+y=C\int t^{\mp\frac12-1}z\partial t\,(1+t)^{\pm\frac12-1},
+\]
+这样产生双重构造
+\[
+\begin{aligned}
+\text{其一}\quad&
+z=\surd(1+xxt)
+&&\text{与}\quad
+y=C\int\frac{z\partial t}{(1+t)\surd[t(1+t)]},\\
+\text{其二}\quad&
+z=\frac{1}{\surd(1+xxt)}
+&&\text{与}\quad
+y=C\int\frac{z\partial t}{t\surd[t(1+t)]}.
+\end{aligned}
+\]
+
+2.) 若 $\lambda=2$，由于 $q=\pm2$，将有
+$m=-2$、$b=-2\mp1$、$n=2$、$k=0$、$\mu=-2$、
+$\eta=-2\pm1$、$\nu=2$、$\theta=2$，由此
+\[
+z=(1+xxt)^{\frac{-2\mp1}{2}}
+\qquad\text{与}\qquad
+y=Cx^{2}\int t^{1\mp\frac12-1}z\partial t\,(1+t)^{\pm\frac12},
+\]
+这样得到双重构造
+\[
+\begin{aligned}
+\text{其一}\quad&
+z=(1+xxt)^{-3/2}
+&&\text{与}\quad
+y=Cx^{2}\int\frac{z\partial t\surd(1+t)}{\surd t},\\
+\text{其二}\quad&
+z=(1+xxt)^{-1/2}
+&&\text{与}\quad
+y=Cx^{2}\int\frac{z\partial t\surd t}{\surd(1+t)}.
+\end{aligned}
+\]
+
+对于一般的第二种构造我们有：
+
+3.) 若 $\lambda=0$，互换那些指标，
+$m=-2$、$b=\pm1$、$n=2$、$k=-2$、$\mu=-2$、
+$\eta=\mp1$、$\nu=2$、$\theta=0$，由此置 $xxt=s$，
+先从这个方程求 $z$
+\[
+\frac{\partial z}{\partial s}
+=\frac{-2A+z(2\pm s)}{2s(1+s)},
+\]
+使置 $s=0$ 时 $z=A$；然后将有
+\[
+y=C\int t^{\pm\frac12-1}z\partial t\,(1+t)^{\mp\frac12}.
+\]
+由此产生双重构造
+\[
+\begin{aligned}
+\text{其一}\quad&
+\frac{\partial z}{\partial s}
+=\frac{-2A+z(2+s)}{2s(1+s)}
+&&\text{与}\quad
+y=C\int\frac{z\partial t}{\surd[t(1+t)]},\\
+\text{其二}\quad&
+\frac{\partial z}{\partial s}
+=\frac{-2A+z(2-s)}{2s(1+s)}
+&&\text{与}\quad
+y=C\int\frac{z\partial t\surd(1+t)}{t\surd t}.
+\end{aligned}
+\]
+
+4.) 若 $\lambda=2$，我们将有
+$m=-2$、$b=-2\pm1$、$n=2$、$k=2$、$\mu=-2$、
+$\eta=-2\mp1$、$\nu=2$、$\theta=0$，并如前置
+$xxt=s$，从这个方程求 $z$
+\[
+\frac{\partial z}{\partial s}
+=\frac{2A-z[\,2+(2\mp1)s\,]}{2s(1+s)},
+\qquad\text{并将有}\qquad
+y=Cx^{2}\int t^{\pm\frac12}z\partial t\,
+(1+t)^{\frac{-2\mp1}{2}};
+\]
+因此也得出双重构造
+\[
+\begin{aligned}
+\text{其一}\quad&
+\frac{\partial z}{\partial s}
+=\frac{2A-z(2+s)}{2s(1+s)}
+&&\text{与}\quad
+y=Cx^{2}\int\frac{z\partial t\surd t}{(1+t)\surd(1+t)},\\
+\text{其二}\quad&
+\frac{\partial z}{\partial s}
+=\frac{2A-z(2+3s)}{2s(1+s)}
+&&\text{与}\quad
+y=Cx^{2}\int\frac{z\partial t}{\surd[t(1+t)]}.
+\end{aligned}
+\]
+
+从第三种解法我们先收集到
+$-\lambda(\lambda-1)-\lambda+1=0$，即 $\lambda\lambda=1$，
+因此
+\[
+\lambda=\pm1
+\qquad\text{与}\qquad
+p=\surd4=\pm2;
+\]
+于是
+
+5.) 若取 $\lambda=+1$，将有
+$m=2$、$b=\mp1$、$n=-2$、$k=0$、$\mu=2$、
+$\eta=\pm1$、$\nu=-2$、$\theta=2$，由此
+\[
+z=\left(1+\frac{t}{xx}\right)^{\pm\frac12}
+\qquad\text{与}\qquad
+y=Cx\int t^{\pm\frac12-1}z\partial t\,
+(1+t)^{-1\mp\frac12},
+\]
+以致又有双重构造
+\[
+\begin{aligned}
+\text{其一}\quad&
+z=\frac{1}{x}\surd(xx+t)
+&&\text{与}\quad
+y=Cx\int\frac{z\partial t}{(1+t)\surd[t(1+t)]},\\
+\text{其二}\quad&
+z=\frac{x}{\surd(xx+t)}
+&&\text{与}\quad
+y=Cx\int\frac{z\partial t}{t\surd[t(1+t)]}.
+\end{aligned}
+\]
+
+6.) 若取 $\lambda=-1$，将有
+$m=2$、$b=2\mp1$、$n=-2$、$k=0$、$\mu=2$、
+$\eta=2\pm1$、$\nu=-2$、$\theta=-2$，由此
+\[
+z=\left(1+\frac{t}{xx}\right)^{-1\pm\frac12}
+\qquad\text{与}\qquad
+y=\frac{C}{x}\int t^{\pm\frac12}z\partial t\,
+(1+t)^{\mp\frac12},
+\]
+由此流出两种构造
+\[
+\begin{aligned}
+\text{其一}\quad&
+z=\frac{x}{\surd(xx+t)}
+&&\text{与}\quad
+y=\frac{C}{x}\int\frac{z\partial t\surd t}{\surd(1+t)},\\
+\text{其二}\quad&
+z=\frac{x^{3}}{(xx+t)^{3/2}}
+&&\text{与}\quad
+y=\frac{C}{x}\int\frac{z\partial t\surd(1+t)}{\surd t}.
+\end{aligned}
+\]
+
+最后从第四种解法我们断定
+
+7.) 若 $\lambda=+1$，
+$m=2$、$b=\pm1$、$n=-2$、$k=2$、$\mu=2$、
+$\eta=\mp1$、$\nu=-2$、$\theta=0$。
+现在置 $s=\dfrac{t}{xx}$，从这个方程求 $z$
+\[
+\frac{\partial z}{\partial s}
+=\frac{-2A+z(2\mp s)}{2s(1+s)},
+\]
+使置 $s=0$ 时 $z=A$，然后将有
+\[
+y=Cx\int t^{\mp\frac12-1}z\partial t\,(1+t)^{\pm\frac12},
+\]
+由此双重构造
+\[
+\begin{aligned}
+\text{其一}\quad&
+\frac{\partial z}{\partial s}
+=\frac{-2A+z(2-s)}{2s(1+s)}
+&&\text{与}\quad
+y=Cx\int\frac{z\partial t\surd(1+t)}{t\surd t},\\
+\text{其二}\quad&
+\frac{\partial z}{\partial s}
+=\frac{-2A+z(2+s)}{2s(1+s)}
+&&\text{与}\quad
+y=Cx\int\frac{z\partial t}{\surd[t(1+t)]}.
+\end{aligned}
+\]
+
+8.) 若 $\lambda=-1$，将有
+$m=2$、$b=2\pm1$、$n=-2$、$k=-2$、$\mu=2$、
+$\eta=2\mp1$、$\nu=-2$、$\theta=0$，而置
+$\dfrac{t}{xx}=s$，必须从这个方程求 $z$
+\[
+\frac{\partial z}{\partial s}
+=\frac{+2A-z[\,2+(2\pm1)s\,]}{2s(1+s)},
+\]
+使置 $s=0$ 时 $z=A$，此后将有
+\[
+y=\frac{C}{x}\int t^{\mp\frac12}z\partial t\,
+(1+t)^{-1\pm\frac12};
+\]
+这样产生双重构造
+\[
+\begin{aligned}
+\text{其一}\quad&
+\frac{\partial z}{\partial s}
+=\frac{2A-z(2+3s)}{2s(1+s)}
+&&\text{与}\quad
+y=\frac{C}{x}\int\frac{z\partial t}{\surd[t(1+t)]},\\
+\text{其二}\quad&
+\frac{\partial z}{\partial s}
+=\frac{2A-z(2+s)}{2s(1+s)}
+&&\text{与}\quad
+y=\frac{C}{x}\int\frac{z\partial t\surd t}
+{(1+t)\surd(1+t)}.
+\end{aligned}
+\]
+总之，我们一共得到了十六种构造。
+
+\section*{附注}
+\textbf{1076.} 让我们试着显示，这些看来较为艰难的构造
+如何满足所提出的方程；为此我们选取第 4 号的后一种
+构造，它有
+\[
+\partial z+\frac{z\partial s\,(2+3s)}{2s(1+s)}
+=\frac{A\partial s}{s(1+s)},
+\]
+它乘以 $s\surd(1+s)$ 后给出积分
+\[
+sz\surd(1+s)=A\int\frac{\partial s}{\surd(1+s)}
+=2A\surd(1+s)+B,
+\qquad\text{即}\qquad
+z=\frac{2A}{s}+\frac{B}{s\surd(1+s)}.
+\]
+现在为了使置 $s=0$ 时 $z=A$，必须 $B=-2A$，使
+\[
+z=\frac{2A[\surd(1+s)-1]}{s\surd(1+s)}
+=\frac{2A}{txx}-\frac{2A}{txx\surd(1+txx)}.
+\]
+由此
+\[
+\begin{aligned}
+\left(\frac{\partial z}{\partial x}\right)
+&=-\frac{4A}{tx^{3}}
++\frac{2A(2+3txx)}{tx^{3}(1+txx)^{3/2}}
+\qquad\text{与}\\
+\left(\frac{\partial\partial z}{\partial x^{2}}\right)
+&=\frac{12A}{tx^{4}}
+-\frac{6A(2+5txx+4ttx^{4})}{tx^{4}(1+txx)^{5/2}}.
+\end{aligned}
+\]
+而今既然 $y=C\int\dfrac{xxz\partial t}{\surd[t(1+t)]}$，
+将有
+\[
+\begin{aligned}
+\left(\frac{\partial y}{\partial x}\right)
+={}&2C\int\frac{xz\partial t}{\surd[t(1+t)]}
++C\int\frac{xx\partial t}{\surd[t(1+t)]}
+\cdot\left(\frac{\partial z}{\partial x}\right)
+\qquad\text{与}\\
+\left(\frac{\partial\partial y}{\partial x^{2}}\right)
+={}&2C\int\frac{z\partial t}{\surd[t(1+t)]}
++4C\int\frac{x\partial t}{\surd[t(1+t)]}
+\left(\frac{\partial z}{\partial x}\right)\\
+&+C\int\frac{xx\partial t}{\surd[t(1+t)]}
+\left(\frac{\partial\partial z}{\partial x^{2}}\right),
+\end{aligned}
+\]
+由此
+\[
+\begin{aligned}
+&x(1-xx)\frac{\partial\partial y}{\partial x^{2}}
+-x(1+xx)\frac{\partial y}{\partial x}+xxy\\
+&\qquad=C\int\frac{\partial t}{\surd t\,(1+t)}
+\cdot\left(\frac{2Axx}{t}
+-\frac{2Axx(1+4txx+3ttxx)}{t(1+txx)^{5/2}}\right),
+\end{aligned}
+\]
+这个积分是
+\[
+\begin{aligned}
+&\frac{-4ACxx\surd(1+t)}{\surd t}
++\frac{4ACxx\surd(1+t)}{(1+txx)^{1/2}\surd t}\\
+&\qquad=\frac{4ACxx\surd(1+t)}{\surd t}
+\left(\frac{1}{(1+txx)^{1/2}}-1\right),
+\end{aligned}
+\]
+而它可以以这种形式表出
+\[
+-2Cx^{4}\left[3z+x\left(\frac{\partial z}{\partial x}\right)\right]
+\surd t\,(1+t)
+\]
+或者也以这种方式
+\[
+-2Cx^{4}\left(\frac{2A+z}{1+txx}\right)\surd t\,(1+t).
+\]
+而这个表达式变为 $0$，先是若 $t=-1$，其次也若 $t=0$，
+由此为 $y$ 求得的值
+\[
+y=D\int\frac{\partial t}{t\surd[t(1+t)]}
+\left(1-\frac{1}{\surd(1+txx)}\right)
+\]
+必须这样借积分来定义，使它在置 $t=0$ 时消失；然后置
+$t=-1$。或者置 $t=-v$，将有
+\[
+y=D\int\frac{\partial v}{v\surd[v(1-v)]}
+\left(1-\frac{1}{\surd(1-vxx)}\right)
+\]
+积分这样取，使它在置 $v=0$ 时消失，然后置 $v=1$。
+
+这个例题足以显示，所给出的构造如何满足二阶微分方程；
+然而若量 $z$ 超越地、即借对数表出，则一致性只能借
+过于繁琐的计算来宣示。
+
+\section*{问题 136}
+\textbf{1077.} 置
+$y=C\int(1+t)^{\nu-1}(a+tx)^{\lambda}\partial t$，
+在这个积分中量 $x$ 看作常量，积分借下文要探究的端点
+来定义，使 $y$ 等于 $x$ 的某个函数；求这种形式的
+二阶微分方程
+\[
+Lxx\cdot\frac{\partial\partial y}{\partial x^{2}}
++Mx\cdot\frac{\partial y}{\partial x}+Ny=0,
+\]
+使那个函数满足它。
+
+\emph{解。} 既然由先前确立的原理
+\[
+\frac{\partial y}{\partial x}
+=C\int\lambda t(1+t)^{\nu-1}(a+tx)^{\lambda-1}\partial t
+\qquad\text{与}
+\]
+\[
+\frac{\partial\partial y}{\partial x^{2}}
+=C\int\lambda(\lambda-1)tt(1+t)^{\nu-1}
+(a+tx)^{\lambda-2}\partial t,
+\]
+将有
+\[
+\begin{aligned}
+&Lxx\cdot\frac{\partial\partial y}{\partial x^{2}}
++Mx\cdot\frac{\partial y}{\partial x}+Ny\\
+&\qquad=C\int(1+t)^{\nu-1}(a+tx)^{\lambda-2}\partial t
+\times\bigl[\lambda(\lambda-1)Lttxx
++\lambda Mtx(a+tx)+N(a+tx)^{2}\bigr]\\
+&\qquad=C\int(1+t)^{\nu-1}(a+tx)^{\lambda-2}\partial t
+\left\{
+\begin{aligned}
+&Naa+2Natx+Nttxx\\
+&\qquad+\lambda Matx+\lambda Mttxx\\
+&\qquad\qquad+\lambda(\lambda-1)Lttxx
+\end{aligned}
+\right\},
+\end{aligned}
+\]
+这个公式在取 $x$ 为常量时必须是绝对可积分的。因此设
+积分是
+\[
+C(1+t)^{\nu}(a+tx)^{\lambda-1}(Paa+Qatx),
+\]
+其中 $P$ 与 $Q$ 表示 $x$ 的任意函数；它的微分将是
+\[
+\begin{aligned}
+&C(1+t)^{\nu-1}(a+tx)^{\lambda-2}\partial t\\
+&\quad\times\bigl[\nu(a+tx)(Paa+Qatx)
++(\lambda-1)x(1+t)(Paa+Qatx)
++Qax(1+t)(a+tx)\bigr]\\
+&=C(1+t)^{\nu-1}(a+tx)^{\lambda-2}\partial t
+\left\{
+\begin{aligned}
+&+\nu Pa^{3} &&+\nu Qaatx &&+\nu Qattxx\\
+&+(\lambda-1)Paax &&+\nu Paatx
+&&+(\lambda-1)Qattxx\\
+&+Qaax &&+(\lambda-1)Paatx &&+Qattxx\\
+& &&+(\lambda-1)Qatxx\\
+& &&+Qaatx\\
+& &&+Qatxx
+\end{aligned}
+\right\},
+\end{aligned}
+\]
+这个形式与那个形式比较，我们得到
+\[
+\begin{aligned}
+N&=\nu Pa+(\lambda-1)Px+Qx,\\
+2N+\lambda M&=(\nu+1)Qa+(\lambda+\nu-1)Pa+\lambda Qx,\\
+N+\lambda M+\lambda(\lambda-1)L&=(\lambda+\nu)Qa,
+\end{aligned}
+\]
+这些方程中末一个减去中间一个给出
+\[
+\lambda(\lambda-1)L
+=-(\lambda-1)Pa+(\lambda-1)Px
++(\lambda-1)Qa-(\lambda-1)Qx;
+\]
+由此
+\[
+\lambda L=(a-x)(Q-P),
+\qquad\text{即}\qquad
+L=\frac{1}{\lambda}(a-x)(Q-P),
+\]
+而第二个减去第一个的二倍，给出
+\[
+\begin{aligned}
+\lambda M
+&=(\lambda-\nu-1)Pa-2(\lambda-1)Px
++(\nu+1)Qa+(\lambda-2)Qx,\\
+\text{即}\qquad
+\lambda M
+&=[(\nu+1)a+(\lambda-2)x](Q-P)+\lambda(a-x)P.
+\end{aligned}
+\]
+因此，为 $P$ 与 $Q$ 取 $x$ 的任意函数，若函数
+$L$、$M$、$N$ 这样定义，使
+\[
+\begin{aligned}
+L&=\frac{1}{\lambda}(a-x)(Q-P),\\
+M&=\frac{1}{\lambda}[(\nu+1)a+(\lambda-2)x](Q-P)+(a-x)P,\\
+N&=x(Q-P)+(\nu a+\lambda x)P,
+\end{aligned}
+\]
+则积分公式
+\[
+y=C\int(1+t)^{\nu-1}(a+tx)^{\lambda}\partial t,
+\]
+把 $x$ 当作常量来处理，将满足二阶微分方程
+\[
+Lxx\partial\partial y+Mx\partial x\partial y
++Ny\partial x^{2}=0,
+\]
+只要积分的端点这样确定，使在两端这个表达式都消失
+\[
+(1+t)^{\nu}(a+tx)^{\lambda-1}(Pa+Qtx).
+\]
+\emph{译注：原书此处作 $(Pa+Qtx)$，上文设积分时作
+$(Paa+Qatx)$，相差因子 $a$；此处照录。}
+而应注意，这些端点必须不依赖于 $x$。首先显然，这个
+表达式在 $t=-1$ 的情形变为 $0$，只要 $\nu>0$。其次，
+置 $t=\infty$ 它也将消失，只要
+$\nu+\lambda-1+1$ 是负数，即 $\nu+\lambda<0$。因此，
+若 $\nu>0$ 且 $\nu+\lambda<0$，积分
+\[
+y=C\int(1+t)^{\nu-1}(a+tx)^{\lambda}\partial t
+\]
+必须这样取，使它在置 $t=-1$ 时消失，然后置
+$t=\infty$，而为 $y$ 得出的 $x$ 的函数将满足所提出的
+方程。
+
+\section*{推论 1}
+\textbf{1078.} 由于函数 $P$ 与 $Q$ 不进入为 $y$ 所取的
+积分公式，显然，同一个公式满足一切二阶微分方程，
+无论给字母 $P$ 与 $Q$ 赋予什么值。
+
+\section*{推论 2}
+\textbf{1079.} 因此取 $Q=P$，同一个积分公式
+\[
+y=C\int(1+t)^{\nu-1}(a+tx)^{\lambda}\partial t
+\]
+也满足这个一阶微分方程
+\[
+(a-x)x\partial y+(\nu a+\lambda x)y\partial x=0.
+\]
+而它的积分是
+\[
+y=\frac{D(a-x)^{\lambda+\nu}}{x^{\nu}},
+\]
+因此这个值一般也满足我们的二阶微分方程，这一点试一试
+立刻就会显现。
+
+\section*{推论 3}
+\textbf{1080.} 因此这个积分值
+\[
+y=C\int(1+t)^{\nu-1}(a+tx)^{\lambda}\partial t,
+\]
+按确定的端点取，必须与代数公式
+$y=\dfrac{D(a-x)^{\lambda+\nu}}{x^{\nu}}$ 一致，
+只要 $\nu>0$ 且 $\lambda+\nu<0$。
+
+\section*{附注}
+\textbf{1081.} 因此，这个问题所给出的积分并没有多少
+隐秘之处。然而积分公式
+$y=C\int(1+t)^{\nu-1}(a+tx)^{\lambda}\partial t$
+化归为 $y=\dfrac{D(a-x)^{\lambda+\nu}}{x^{\nu}}$，
+它所化归到的那个式子，倒更值得注意——如果积分这样取，
+使它在置 $t=-1$ 时消失，再置 $t=\infty$。因此置
+$\lambda+\nu=-\mu$，使 $\mu$ 与 $\nu$ 是正数，将有
+\[
+C\int\frac{(1+t)^{\nu-1}\partial t}{(a+tx)^{\mu+\nu}}
+=\frac{D}{x^{\nu}(a-x)^{\mu}}.
+\]
+或者置 $1+t=z$，将有
+\[
+C\int\frac{z^{\nu-1}\partial z}{(a-x+xz)^{\mu+\nu}}
+=\frac{D}{x^{\nu}(a-x)^{\mu}},
+\]
+这个积分的端点是 $z=0$ 与 $z=\infty$。然而这个观察也
+没有多大分量，因为置 $a-x=ux$，有
+\[
+\frac{C}{x^{\mu+\nu}}
+\int\frac{z^{\nu-1}\partial z}{(u+z)^{\mu+\nu}}
+=\frac{D}{x^{\mu+\nu}u^{\mu}},
+\]
+因此这个公式
+$\int\dfrac{z^{\nu-1}\partial z}{(u+z)^{\mu+\nu}}$，
+这样积分使它在置 $z=0$ 时消失，若然后置 $z=\infty$，
+将取这种形式 $\dfrac{A}{u^{\mu}}$，其中 $A$ 表示一个
+不依赖于 $u$ 的常量。而它依赖于指数 $\mu$ 与 $\nu$，
+其规律可以从一些情形容易地观察到。也就是说，置
+\[
+\int\frac{z^{\nu-1}\partial z}{(u+z)^{\mu+\nu}}
+=\frac{A}{u^{\mu}},
+\]
+若 $\nu=1$，那个积分给出
+$-\dfrac{1}{\mu(u+z)^{\mu}}+\dfrac{1}{\mu u^{\mu}}$，
+而置 $z=\infty$，得出 $\dfrac{1}{\mu u^{\mu}}$，以致在
+这个情形 $A=\dfrac{1}{\mu}$。若 $\nu=2$，积分也成功，
+并求得 $A=\dfrac{1}{\mu(\mu+1)}$；若 $\nu=3$，有
+$A=\dfrac{1\cdot2}{\mu(\mu+1)(\mu+2)}$；若 $\nu=4$，有
+\[
+A=\frac{1\cdot2\cdot3}{\mu(\mu+1)(\mu+2)(\mu+3)},
+\]
+由此我们一般地断定将有
+\[
+A=\frac{1\cdot2\cdot3\cdots(\nu-1)}
+{\mu(\mu+1)(\mu+2)\cdots(\mu+\nu-1)}.
+\]
+因此，按所规定的规则进行积分，将有
+\[
+\frac{1}{\mu+1}\cdot\frac{2}{\mu+2}\cdot\frac{3}{\mu+3}
+\cdots\frac{\nu-1}{\mu+\nu-1}
+=\mu u^{\mu}\int\frac{z^{\nu-1}\partial z}{(u+z)^{\mu+\nu}}.
+\]
+而若指数 $\nu$ 不是整数，$A$ 的值将借这个公式经由
+前行因子的插值来定义。也就是说，若指数 $\nu$ 包含
+分数 $\frac12$，圆的求积便进入其中；而关于这类插值，
+我们在别处已经更充分地论述过，这里也不是更详尽地
+追究这个论题的地方。剩下的是本节的最后一章，其中将
+讲授二阶微分方程借近似的积分。
+
+% 本文件止于 §1081；全章 §1059--§1081（原书 p.256--281）
+% 已全译。原书 §1070 缺号、§1073 误印作 1703，
+% 均已在正文注明。

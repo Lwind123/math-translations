@@ -1,0 +1,838 @@
+% 欧拉《积分学原理》卷二 第一部分（Pars secunda）第一节（Sectio prior）
+% 第一章《简单二阶微分式的积分》
+% De integratione formularum differentialium secundi gradus simplicium
+% 底本：~/workspace/math-translations-repo/books/euler-integral-calculus-vol2/source/vol2.pdf
+%       （466 页扫描；第二版，圣彼得堡帝国科学院；拉丁原文，公有领域）。
+%       原书正文 p.3--21 = PDF 第 9--27 页，条目 §706--§749；
+%       下一章（Caput II）始于原书 p.22 = PDF 第 28 页（§750）。
+% 本文件范围：§706--§749 全章（原书 p.3--21，PDF 第 9--27 页），
+%       即定义、附注、简单式三类，问题 92（q=P，§719--732）、
+%       问题 93（q=X，§733--740）、问题 94（q=Y，§741--749）
+%       及其推论、附注与例题全部。
+% 译法：据拉丁原文逐句译，不转译 Ian Bruce 英译；条目编号、问题编号
+%       （Problema 92）照录原书；记号从原书：微分记作 \partial x，
+%       二阶微分记作 \partial\partial x，平方写作 xx、pp、aa，
+%       l 为双曲对数（即今自然对数），Ang.\,tang. 为反正切，
+%       sin.、cos. 照录原书缩写。术语首见注拉丁原文。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{简单二阶微分式的积分}
+% De integratione formularum differentialium secundi gradus simplicium
+
+\noindent\textbf{译者注。}本章原书共 §706--§749（p.3--21），本文件
+全译：先立 $p$、$q$ 两个有限量以取代一、二阶微分之比，
+说明为何抛弃「取某个微分为常数」的旧写法，再把简单式分为
+$q=P$、$q=X$、$q=Y$ 三类，并依次完整解出问题 92（$q=P$）、
+问题 93（$q=X$）与问题 94（$q=Y$）及其推论、附注与例题。
+
+\section*{定义}
+\textbf{706.} 设有两个变量 $x$ 与 $y$，若称 $\partial y=p\partial x$ 且
+$\partial p=q\partial x$，则任一界定量 $x$、$y$、$p$ 与 $q$ 之间关系的
+方程，称为两个变量 $x$ 与 $y$ 之间的\emph{二阶微分方程}
+（aequatio differentialis secundi gradus）。
+
+\section*{推论 1}
+\textbf{707.} 因此，正如字母 $p$ 蕴含一阶微分之比，因为
+$p=\dfrac{\partial y}{\partial x}$；字母 $q=\dfrac{\partial p}{\partial x}$
+也蕴含二阶微分之比。因为如通常所做的那样取元素 $\partial x$ 为常数，
+则有 $\partial p=\dfrac{\partial\partial y}{\partial x}$，故
+$q=\dfrac{\partial\partial y}{\partial x^{2}}$。
+
+\section*{推论 2}
+\textbf{708.} 因此，所给方程中只要含有字母 $q$，它就是二阶微分的。
+因为若 $q$ 不在其中，则因只有 $p$，它便只是一阶微分的；而若 $p$ 与 $q$
+都不在其中，方程便只是 $x$ 与 $y$ 之间的方程，此外再无所求。
+
+\section*{推论 3}
+\textbf{709.} 因此所需要的是一种方法：给定任一方程，其中除两个变量
+$x$ 与 $y$ 外，还含有量 $p=\dfrac{\partial y}{\partial x}$ 与
+$q=\dfrac{\partial p}{\partial x}$，由此求出 $x$ 与 $y$ 本身之间的关系，
+从而看清 $y$ 是 $x$ 的什么函数，或反过来。
+
+\section*{附注 1}
+\textbf{710.} 这样引入字母 $q$，便使\emph{微分之微分方程}
+（aequationes differentio-differentiales）摆脱了那个条件——通常总要
+取某个一阶微分为常数。因为当它们被化归为纯粹的有限量、而这些有限量
+表示一阶微分之比时，「常微分」的考虑便根本无从谈起。因此，当
+微分之微分方程按通常方式写出、即取某个微分为常数时，引入字母
+$p=\dfrac{\partial y}{\partial x}$ 与 $q=\dfrac{\partial p}{\partial x}$，
+微分的形态便被完全去掉，方程只含有限量。反过来，给定有限量
+$x$、$y$、$p$、$q$ 之间的方程，它也能以无穷多种方式化为通常形式，
+视取哪一个微分为常数而定；然而这些形态各异的形式彼此完全一致，
+甚至不取任何微分为常数，也能展开为通常形式。
+
+\section*{附注 2}
+\textbf{711.} 因此首先宜简要说明：按通常方式用二阶微分写出的方程，
+无论取哪一个微分为常数，如何化归为我们的形式。设 $\partial s$ 是这个
+取为常数的微分，于是它对 $\partial x$ 的比——因
+$\dfrac{\partial y}{\partial x}=p$——由 $p$ 以及也许 $x$、$y$ 本身给出；
+故置 $\partial s=v\partial x$，使 $v$ 成为有限量。现在，方程中出现
+$\partial\partial x$ 与 $\partial\partial y$，或至少二者之一；以
+$\partial s\,\partial.\dfrac{1}{v}$ 代替 $\partial\partial x$，因为
+$\partial s$ 为常数时恒有
+$\partial s\cdot\partial.\dfrac{\partial x}{\partial s}=\partial\partial x$。
+于是
+\[
+\partial\partial x=\partial s\,\partial.\frac{1}{v}
+=-\frac{\partial s\,\partial v}{vv}.
+\]
+同样，以 $\partial s\,\partial.\dfrac{p}{v}$ 代替 $\partial\partial y$，
+即 $\partial s\,\partial.\dfrac{\partial y}{\partial s}$，得
+\[
+\partial\partial y=\frac{\partial s\,(v\partial p-p\partial v)}{vv}.
+\]
+既然 $v$ 由 $p$、$x$ 与 $y$ 给出，便有
+\[
+\partial v=M\partial x+N\partial y+P\partial p
+=\partial x\,(M+Np+Pq),
+\]
+因为 $\partial p=q\partial x$；于是
+\[
+\partial\partial x=-\frac{\partial x^{2}}{v}\,(M+Np+Pq)
+\qquad\text{且}\qquad
+\partial\partial y=\frac{\partial x^{2}}{v}\,
+\bigl(qv-Mp-Np^{2}-Ppq\bigr),
+\]
+把这些值代入方程中代替 $\partial\partial x$ 与 $\partial\partial y$，
+便只剩一阶微分；把它们全都化归到 $\partial x$ 后，方程经相除便完全
+摆脱微分。其次反过来，给定 $x$、$y$、$p$ 与 $q$ 之间的这类方程，
+取某个元素 $\partial s$ 为常数而展开为通常形式：先处处以
+$\dfrac{\partial y}{\partial x}$ 代替 $p$，以
+$\dfrac{1}{\partial x}\partial.\dfrac{\partial y}{\partial x}
+=\dfrac{\partial x\,\partial\partial y-\partial y\,\partial\partial x}
+{\partial x^{3}}$
+代替 $q$，这里尚未考虑任何常元素。但因 $\partial s=v\partial x$ 为常数，
+还有
+\[
+v\partial\partial x+\partial v\,\partial x=0,
+\qquad\text{即因}\qquad
+\partial v=M\partial x+N\partial y+P\partial.\frac{\partial y}{\partial x},
+\]
+\[
+v\partial\partial x+M\partial x^{2}+N\partial x\,\partial y
++\frac{P\,(\partial x\,\partial\partial y-\partial y\,\partial\partial x)}
+{\partial x}=0,
+\]
+由此可任意消去 $\partial\partial x$ 或 $\partial\partial y$；而若两者
+都不消去，则可写出无穷多个等价形式。
+
+\section*{附注 3}
+\textbf{712.} 由此便清楚看出我们在此把微分之微分方程化归到的有限形式，
+优于通常的写法：因为同一方程按通常方式可依取哪一个元素为常数而
+以无穷多种方式表示，而按我们的方式，同一方程永远化归为唯一的形式。
+所以若按我们的方式得出不同的方程，便确知它们也表示变量 $x$ 与 $y$
+之间不同的关系；反之，按通常方式，形态极不相同的微分之微分方程
+却能表示同一关系，从中往往很难挑出最适于求解的那一个。
+既然这里所需要的是一种方法，凭它给定 $x$、$y$、$p$ 与 $q$ 四个量之间
+的任一方程，便能界定两个变量 $x$ 与 $y$ 之间的关系，而这一问题看来
+超出了人的力量，便须从最简单的情形开始。最简单的情形无疑是：
+所给方程中只有两个量，即或只有 $x$ 与 $q$，或只有 $y$ 与 $q$，
+或只有 $p$ 与 $q$；也就是说，$q$ 等于仅 $x$ 的函数、或仅 $y$ 的函数、
+或仅 $p$ 的函数；我们决定在本章展开这些情形。
+
+\section*{定义}
+\textbf{713.} \emph{简单微分之微分式}（formula differentio-differentialis
+simplex）是这样的：置 $\partial y=p\partial x$ 且 $\partial p=q\partial x$ 时，
+量 $q$ 等于仅 $x$ 的函数、或仅 $y$ 的函数、或仅 $p$ 的函数。
+
+\section*{推论 1}
+\textbf{714.} 因此我们有三类简单微分之微分式，本章宜讲授它们的求解，
+视量 $q$ 由仅 $p$ 的函数、或仅 $x$ 的函数、或仅 $y$ 的函数界定而定。
+
+\section*{推论 2}
+\textbf{715.} 因此若 $X$ 表示仅 $x$ 的函数，$Y$ 表示仅 $y$ 的函数，
+$P$ 表示仅 $p$ 的函数，则这些简单式的三类是
+\[
+1)\ q=X,\qquad 2)\ q=Y,\qquad 3)\ q=P;
+\]
+其中包含最简单的情形 $q=\mathrm{Const.}$（常数）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=0.8cm,
+  box/.style={draw=deepblue,fill=lightblue,rounded corners,thick,
+    minimum width=5.2cm,minimum height=0.9cm,align=center},
+  box2/.style={draw=softgreen,fill=lightgreen,rounded corners,thick,
+    minimum width=3.4cm,minimum height=0.9cm,align=center},
+  box3/.style={draw=softpurple,fill=lightpurple,rounded corners,thick,
+    minimum width=3.4cm,minimum height=0.9cm,align=center},
+  box4/.style={draw=softorange,fill=lightorange,rounded corners,thick,
+    minimum width=3.4cm,minimum height=0.9cm,align=center}]
+  \node[box] (A) {二阶微分方程：$x,\ y,\ p=\dfrac{\partial y}{\partial x},\
+    q=\dfrac{\partial p}{\partial x}$};
+  \node[box,below=of A] (B) {简单式：$q$ 只等于一个量的函数（§713--715）};
+  \node[box2,below left=1.0cm and 0.6cm of B] (C)
+    {$q=P$（仅 $p$ 的函数）\\问题 92，§719--732\\本文件已译};
+  \node[box3,below=1.0cm of B] (D)
+    {$q=X$（仅 $x$ 的函数）\\问题 93，§733--740\\本文件已译};
+  \node[box4,below right=1.0cm and 0.6cm of B] (E)
+    {$q=Y$（仅 $y$ 的函数）\\问题 94，§741--749\\本文件已译};
+  \draw[->,very thick,softorange] (A)--(B);
+  \draw[->,very thick,softgreen] (B)--(C);
+  \draw[->,very thick,softpurple] (B)--(D);
+  \draw[->,very thick,softred] (B)--(E);
+\end{tikzpicture}
+\caption{译者示意图：§706--715 的化归与简单式三类；本文件全译
+问题 92（$q=P$）、问题 93（$q=X$）与问题 94（$q=Y$），即 §706--§749。}
+\end{figure}
+
+\section*{推论 3}
+\textbf{716.} 若想把这些式子按通常方式写出，因
+$q=\dfrac{\partial p}{\partial x}
+=\dfrac{1}{\partial x}\partial.\dfrac{\partial y}{\partial x}$，
+取元素 $\partial x$ 为常数，则 $q=\dfrac{\partial\partial y}{\partial x^{2}}$；
+取元素 $\partial y$ 为常数，则
+$q=-\dfrac{\partial y\,\partial\partial x}{\partial x^{3}}$；
+若不取任何元素为常数，则
+$q=\dfrac{\partial x\,\partial\partial y-\partial y\,\partial\partial x}
+{\partial x^{3}}$，
+这些都使这些式子的简单性大为晦暗。
+
+\section*{推论 4}
+\textbf{717.} 若取元素 $\sqrt{(\partial x^{2}+\partial y^{2})}$ 为常数——
+这是常做的——则 $\partial x\,\partial\partial x
++\partial y\,\partial\partial y=0$；由此 $q$ 的最后一个值，
+或因 $\partial\partial y=-\dfrac{\partial x\,\partial\partial x}{\partial y}$
+而化为
+$q=-\dfrac{(\partial x^{2}+\partial y^{2})\,\partial\partial x}
+{\partial x^{3}\,\partial y}$，
+或因 $\partial\partial x=-\dfrac{\partial y\,\partial\partial y}{\partial x}$
+而化为
+\[
+q=\frac{(\partial x^{2}+\partial y^{2})\,\partial\partial y}{\partial x^{4}}.
+\]
+
+\section*{附注}
+\textbf{718.} 因此，我们完全抛弃写微分之微分方程的通行方式——因为
+本来相当简单的式子由此可能变得极其复杂——而采用这里确立的方式，
+并由此讲授这类简单式的求解。
+
+\section*{问题 92}
+\textbf{719.} 置 $\partial y=p\partial x$ 且 $\partial p=q\partial x$，
+若 $q$ 等于 $p$ 的任一函数，求变量 $x$ 与 $y$ 本身之间的关系。
+
+\emph{解。}于是设 $q=P$，$P$ 表示 $p$ 的任一函数：因为
+$q=\dfrac{\partial p}{\partial x}$，便有 $\partial p=P\partial x$，由此
+\[
+\partial x=\frac{\partial p}{P},
+\qquad\text{且}\qquad
+\partial y=p\partial x=\frac{p\,\partial p}{P}.
+\]
+由此积分得
+\[
+x=a+\int\frac{\partial p}{P},
+\qquad\text{且}\qquad
+y=b+\int\frac{p\,\partial p}{P};
+\]
+这样 $x$ 与 $y$ 都由同一个新变量 $p$ 界定。又因两次积分引入了两个
+新常数 $a$ 与 $b$，这个积分应视为\emph{完全的}（completum）。
+
+\section*{推论 1}
+\textbf{720.} 方程 $q=P$——我们在此讲授它的积分——若化为通常形式，
+取 $\partial x$ 为常数，则因 $q=\dfrac{\partial\partial y}{\partial x^{2}}$，
+它将变为 $\partial\partial y=\partial x^{2}\,f{:}\dfrac{\partial y}{\partial x}$；
+这是一个微分之微分方程，其中变量 $x$ 与 $y$ 本身不出现。
+
+\section*{推论 2}
+\textbf{721.} 若取元素 $\partial y$、或另一个不含 $x$ 与 $y$ 本身的微分
+表达式——如 $\sqrt{(\partial x^{2}+\partial y^{2})}$——为常数，
+也会得出这样的形式。因此用这种方式，凡 $x$ 与 $y$ 本身不进入其中的
+微分之微分方程，都能积分。
+
+\section*{推论 3}
+\textbf{722.} 但若取这类元素 $y\partial x-x\partial y$ 为常数，
+使 $y\partial\partial x-x\partial\partial y=0$，则因
+\[
+q=\frac{1}{\partial x}\partial.\frac{\partial y}{\partial x}
+=\frac{\partial x\,\partial\partial y-\partial y\,\partial\partial x}
+{\partial x^{3}},
+\]
+便有
+\[
+q=\frac{(y\partial x-x\partial y)\,\partial\partial x}{x\,\partial x^{3}}
+=\frac{(y\partial x-x\partial y)\,\partial\partial y}{y\,\partial x^{3}},
+\]
+这个表达式若等于仅 $p=\dfrac{\partial x}{\partial y}$ 的函数，
+便能积分。\footnote{译注：原书此处作 $p=\dfrac{\partial x}{\partial y}$，
+与 §706 的定义 $p=\dfrac{\partial y}{\partial x}$ 互为倒数，疑为误印；
+照录原书，不擅改。}
+
+\section*{推论 4}
+\textbf{723.} 若 $P$ 是常数，使 $q=f$，则
+$x=a+\dfrac{p}{f}$ 且 $y=b+\dfrac{pp}{2f}$，
+由此
+\[
+y=b+\frac{1}{2}f(x-a)^{2},
+\qquad\text{即}\qquad
+y=\frac{1}{2}fxx-afx+\frac{1}{2}aaf+b,
+\]
+或改变常数的形式，$y=\dfrac{1}{2}fxx+Cx+D$。
+
+\section*{附注}
+\textbf{724.} 既然微分之微分方程需要两次积分，若两次都完整地进行，
+便引入两个新的任意常数；判断这类积分是否完全的标准正在于此。
+因为正如一阶微分方程的完全积分含一个任意常数，若微分方程是二阶的，
+完全积分中便进入两个新常数；若微分方程是三阶或更高阶的，
+则进入三个或更多。而那些求解导向这类高阶微分方程的问题，
+其性质使解的确定需要同样数目的常数。于是，在方程 $q=f$ 中，
+或取 $\partial x$ 为常数时 $\partial\partial y=f\partial x^{2}$ 中，
+完全积分方程 $y=\dfrac{1}{2}fxx+Cx+D$ 含有两个新常数 $C$ 与 $D$，
+这一点在下面附的例题中也会显明。
+
+\section*{例 1}
+\textbf{725.} 求微分之微分方程 $a\partial\partial y=\partial x\,\partial y$
+的完全积分，其中元素 $\partial x$ 取为常数。
+
+置 $\partial y=p\partial x$ 且 $\partial p=q\partial x$，
+则 $\partial\partial y=q\partial x^{2}$，由此 $aq=p$，且
+$P=\dfrac{p}{a}$。因此积分给出
+\[
+x=\int\frac{a\,\partial p}{p}=C+alp
+\qquad\text{且}\qquad
+y=\int a\,\partial p=D+ap.
+\]
+于是因 $p=\dfrac{y-D}{a}$，便有 $x=C+al\dfrac{y-D}{a}$，
+这是含有两个常数 $C$ 与 $D$ 的完全积分方程。
+
+\section*{例 2}
+\textbf{726.} 取 $\partial x$ 为常数，求 $x$ 与 $y$ 之间的方程，
+使
+\[
+\frac{(\partial x^{2}+\partial y^{2})
+\sqrt{(\partial x^{2}+\partial y^{2})}}{-\partial x\,\partial\partial y}=a.
+\]
+
+置 $\partial y=p\partial x$，因 $\partial x$ 为常数，
+有 $\partial\partial y=\partial p\,\partial x$，于是我们的方程是
+$\dfrac{(1+pp)\sqrt{(1+pp)}}{-\partial p}\,\partial x=a$，由此
+\[
+\partial x=\frac{-a\,\partial p}{(1+pp)^{\frac{3}{2}}}
+\qquad\text{且}\qquad
+\partial y=\frac{-ap\,\partial p}{(1+pp)^{\frac{3}{2}}}.
+\]
+因此经积分得
+\[
+x=A-\frac{ap}{\sqrt{(1+pp)}},
+\qquad\text{且}\qquad
+y=B+\frac{a}{\sqrt{(1+pp)}};
+\]
+由此断定
+\[
+(A-x)^{2}+(y-B)^{2}=aa.
+\]
+
+\section*{推论}
+\textbf{727.} 若 $x$ 与 $y$ 表示曲线（linea curva）的直角坐标
+（coordinatae rectangulae），则式子
+$\dfrac{(\partial x^{2}+\partial y^{2})
+\sqrt{(\partial x^{2}+\partial y^{2})}}{-\partial x\,\partial\partial y}$
+表示它的\emph{密切圆半径}（radius osculi）；因此，要使它为常数 $=a$，
+所求得的积分方程便指示应作半径为 $a$ 的圆。
+
+\section*{例 3}
+\textbf{728.} 置 $\partial s=\sqrt{(\partial x^{2}+\partial y^{2})}$，
+并取它为常数，求 $x$ 与 $y$ 之间的方程，使
+$\dfrac{\partial s\,\partial y}{\partial\partial x}
+=\dfrac{a\,\partial x}{\partial y}$。
+
+置 $\partial y=p\partial x$，则 $\partial s=\partial x\sqrt{(1+pp)}$，
+且因 $\partial s$ 为常数，
+\[
+\partial\partial x\sqrt{(1+pp)}
++\frac{p\,\partial x\,\partial p}{\sqrt{(1+pp)}}=0,
+\qquad\text{即}\qquad
+\partial\partial x=\frac{-p\,\partial x\,\partial p}{1+pp},
+\]
+由此所给方程化为
+\[
+\frac{p\,\partial x^{2}\sqrt{(1+pp)}}{-p\,\partial x\,\partial p}\,(1+pp)
+=\frac{a}{p},
+\qquad\text{即}\qquad
+\partial x=\frac{-a\,\partial p}{p(1+pp)^{\frac{3}{2}}},
+\qquad\text{且}\qquad
+\partial y=\frac{-a\,\partial p}{(1+pp)^{\frac{3}{2}}},
+\]
+故
+\[
+y=D-\frac{ap}{\sqrt{(1+pp)}}.
+\]
+但对那个式子置 $p=\dfrac{1}{r}$，便有
+\[
+\partial x=\frac{arr\,\partial r}{(1+rr)^{\frac{3}{2}}}
+=\frac{a\,\partial r}{\sqrt{(1+rr)}}
+-\frac{a\,\partial r}{(1+rr)^{\frac{3}{2}}};
+\]
+由此积分得
+\[
+x=C-\frac{ar}{\sqrt{(1+rr)}}+al\bigl[r+\sqrt{(1+rr)}\bigr],
+\qquad\text{即}\qquad
+x=C-\frac{a}{\sqrt{(1+pp)}}+al\,\frac{1+\sqrt{(1+pp)}}{p}.
+\]
+
+\section*{例 4}
+\textbf{729.} 置 $\partial s=\sqrt{(\partial x^{2}+\partial y^{2})}$，
+并取这个元素为常数，须使
+$\dfrac{\partial s\,\partial y}{\partial\partial x}
+=a\,\mathrm{Ang.\,tang.}\,\dfrac{\partial y}{\partial x}$。
+
+若如前置 $\partial y=p\partial x$，便产生这个待积方程
+\[
+\frac{-\partial x\,(1+pp)^{\frac{3}{2}}}{\partial p}
+=a\,\mathrm{Ang.\,tang.}\,p,
+\qquad\text{即}\qquad
+\partial x=\frac{-a\,\partial p}{(1+pp)^{\frac{3}{2}}}\,
+\mathrm{Ang.\,tang.}\,p,
+\qquad\text{且}\qquad
+\partial y=\frac{-ap\,\partial p}{(1+pp)^{\frac{3}{2}}}\,
+\mathrm{Ang.\,tang.}\,p.
+\]
+现在因 $\partial.\mathrm{Ang.\,tang.}\,p=\dfrac{\partial p}{1+pp}$，便有
+\[
+x=\frac{-ap}{\sqrt{(1+pp)}}\,\mathrm{Ang.\,tang.}\,p
+-a\int\frac{p\,\partial p}{(1+pp)^{\frac{3}{2}}},
+\qquad\text{且}\qquad
+y=\frac{a}{\sqrt{(1+pp)}}\,\mathrm{Ang.\,tang.}\,p
+-a\int\frac{\partial p}{(1+pp)^{\frac{3}{2}}}.
+\]
+因此得
+\[
+x=C-\frac{ap}{\sqrt{(1+pp)}}
+-\frac{ap}{\sqrt{(1+pp)}}\,\mathrm{Ang.\,tang.}\,p,
+\qquad\text{且}\qquad
+y=D-\frac{a}{\sqrt{(1+pp)}}
++\frac{a}{\sqrt{(1+pp)}}\,\mathrm{Ang.\,tang.}\,p.
+\]
+
+\section*{推论 1}
+\textbf{730.} 若 $x$ 是曲线的横坐标（abscissa），$y$ 是纵坐标
+（applicata），则密切圆半径应与曲线的切线同轴所成的角成比例；
+由此可见，这条曲线将是某种螺线（spiralis），绕横坐标的原点展开。
+
+\section*{推论 2}
+\textbf{731.} 若那个正切为 $p$ 的角置为 $\Phi$，则
+$p=\mathrm{tang.}\,\Phi$，由此
+\[
+x=C-a\,\mathrm{cos.}\,\Phi-a\Phi\,\mathrm{sin.}\,\Phi,
+\qquad\text{且}\qquad
+y=D-a\,\mathrm{sin.}\,\Phi+a\Phi\,\mathrm{cos.}\,\Phi;
+\]
+由此得
+\[
+x\,\mathrm{cos.}\,\Phi+y\,\mathrm{sin.}\,\Phi
+=C\,\mathrm{cos.}\,\Phi+D\,\mathrm{sin.}\,\Phi-a.
+\]
+
+\section*{推论 3}
+\textbf{732.} 要使取 $\Phi=0$ 时 $x$ 与 $y$ 都消失，须取 $C=a$ 且 $D=0$，
+于是
+\[
+x=a-a\,\mathrm{cos.}\,\Phi-a\Phi\,\mathrm{sin.}\,\Phi,
+\qquad\text{且}\qquad
+y=-a\,\mathrm{sin.}\,\Phi+a\Phi\,\mathrm{cos.}\,\Phi;
+\]
+由此，当角 $\Phi$ 极小时，
+\[
+x=-\frac{1}{2}a\Phi\Phi+\frac{1}{8}a\Phi^{4}
+\qquad\text{且}\qquad
+y=-\frac{1}{3}a\Phi^{3}+\frac{1}{30}\Phi^{5},
+\]
+\footnote{译注：原书末项作 $\dfrac{1}{30}\Phi^{5}$，漏印因子 $a$；
+按展开应为 $\dfrac{1}{30}a\Phi^{5}$。照录原书。}
+因此近似地
+\[
+\frac{x^{3}}{yy}=-\frac{9}{8}a,
+\qquad\text{即}\qquad
+yy=-\frac{8x^{3}}{9a}.
+\]
+
+\section*{问题 93}
+\textbf{733.} 置 $\partial y=p\partial x$ 且 $\partial p=q\partial x$，
+若量 $q$ 等于 $x$ 的函数、设它为 $X$，求两个变量 $x$ 与 $y$ 之间的关系。
+
+\emph{解。}既然 $q=X$，便有 $q\partial x=\partial p=X\partial x$，
+由此积分得 $p=\int X\partial x+C$，再因 $\partial y=p\partial x$，得
+\[
+y=\int\partial x\int X\partial x+Cx+D.
+\]
+但
+\[
+\int\partial x\int X\partial x=x\int X\partial x-\int Xx\partial x,
+\]
+取微分便一望而知。因此，含两个变量 $x$ 与 $y$ 之间关系的
+完全积分方程是
+\[
+y=x\int X\partial x-\int Xx\partial x+Cx+D,
+\]
+其中含有两个任意常数 $C$ 与 $D$。因此，若两个微分式 $X\partial x$
+与 $Xx\partial x$ 都容许积分，这个方程便将是代数的。
+
+\section*{推论 1}
+\textbf{734.} 因此若 $q=0$，或取 $\partial x$ 为常数时
+$\partial\partial y=0$，使 $X=0$，则完全积分方程将是 $y=Cx+D$。
+
+\section*{推论 2}
+\textbf{735.} 因此，用这种方式能积分的微分之微分方程，
+取 $\partial x$ 为常数时，包含在这一形式
+$\partial\partial y=X\partial x^{2}$ 之中；由此第一次积分给出
+$\partial y=\partial x\int X\partial x+C$，\footnote{译注：原书此处
+作 $+C$，按上下文应为 $+C\partial x$（因 $\dfrac{\partial y}{\partial x}
+=\int X\partial x+C$）；照录原书。}
+第二次积分给出 $y=\int\partial x\int X\partial x+Cx+D$。
+
+\section*{推论 3}
+\textbf{736.} 但若取微分 $\partial y$ 为常数，因
+$p=\dfrac{\partial y}{\partial x}$，便有
+$\partial p=-\dfrac{\partial y\,\partial\partial x}{\partial x^{2}}
+=q\partial x$，
+用这种方式积分的方程的形式将是 $-\partial y\,\partial\partial x
+=X\partial x^{3}$。
+
+\section*{推论 4}
+\textbf{737.} 若元素 $\partial s=\sqrt{(\partial x^{2}+\partial y^{2})}$
+为常数，因 $\partial x\,\partial\partial x
++\partial y\,\partial\partial y=0$，便有
+\[
+\partial p=\frac{\partial x\,\partial\partial y
+-\partial y\,\partial\partial x}{\partial x^{2}}
+=\frac{-\partial s^{2}\,\partial\partial x}
+{\partial x^{2}\,\partial y}=q\partial x.
+\]
+由此，用这种方式积分的方程的形式是
+\[
+-\partial s^{2}\,\partial\partial x=X\partial x^{3}\,\partial y.
+\]
+或因又有
+\[
+\partial p=q\partial x
+=+\frac{\partial s^{2}\,\partial\partial y}{\partial x^{3}},
+\]
+它将是 $\partial s^{2}\,\partial\partial y=X\partial x^{4}$。
+
+\section*{附注}
+\textbf{738.} 在此便显明：把微分之微分方程从通常形式——其中某个元素
+被取为常数——中解放出来，并化归为这里确立的形式，是何等重要。
+因为若提出这一方程 $\partial s^{2}\,\partial\partial y=X\partial x^{4}$，
+其中元素 $\partial s=\sqrt{(\partial x^{2}+\partial y^{2})}$ 被取为常数，
+便不容易看出应如何着手积分。而按我们的方法，若置
+$\partial y=p\partial x$，使
+\[
+\partial s=\partial x\sqrt{(1+pp)}
+\qquad\text{且}\qquad
+\partial\partial y=p\,\partial\partial x+\partial x\,\partial p,
+\]
+那个方程便取这一形式
+\[
+\partial x^{2}(1+pp)\,(p\,\partial\partial x+\partial x\,\partial p)
+=X\partial x^{4},
+\qquad\text{即}\qquad
+(p\,\partial\partial x+\partial x\,\partial p)(1+pp)=X\partial x^{2}.
+\]
+但因 $\partial s$、从而 $\partial s^{2}=\partial x^{2}(1+pp)$ 为常数，
+便有
+\[
+\partial\partial x\,(1+pp)+p\,\partial x\,\partial p=0,
+\qquad\text{即}\qquad
+\partial\partial x=\frac{-p\,\partial x\,\partial p}{1+pp},
+\]
+因此
+\[
+p\,\partial\partial x+\partial x\,\partial p
+=\frac{\partial x\,\partial p}{1+pp},
+\]
+于是 $\partial p=X\partial x$，这个方程如今极易处理。
+在此当然须援引上面关于简单微分式积分所讲授的那些内容。
+
+\section*{例 1}
+\textbf{739.} 取 $\partial x$ 为常数，若
+$\partial\partial y=\alpha x^{n}\partial x^{2}$，求完全积分。
+
+因 $\dfrac{\partial\partial y}{\partial x}=\alpha x^{n}\partial x$，
+且 $\partial x$ 为常数，积分便有
+$\dfrac{\partial y}{\partial x}
+=\dfrac{\alpha}{n+1}x^{n+1}+C$，
+由此再积分得
+\[
+y=\frac{\alpha}{(n+1)(n+2)}x^{n+2}+Cx+D;
+\]
+其中情形 $n=-1$ 与 $n=-2$ 须分别展开。
+
+I. 因此若 $n=-1$，便有
+$\dfrac{\partial\partial y}{\partial x}=\dfrac{\alpha\partial x}{x}$，
+由此 $\dfrac{\partial y}{\partial x}=\alpha lx+C$；
+于是因 $\partial y=\alpha\partial x\,lx+C\partial x$，
+再积分便有 $y=\alpha xlx-\alpha x+Cx+D$，
+或以 $C$ 代替 $C-\alpha$ 写之，得 $y=\alpha xlx+Cx+D$。
+
+II. 若 $n=-2$ 且
+$\dfrac{\partial\partial y}{\partial x}=\dfrac{\alpha\partial x}{xx}$，
+便有 $\dfrac{\partial y}{\partial x}=\dfrac{-\alpha}{x}+C$，
+由此 $y=-\alpha lx+Cx+D$。
+
+\section*{例 2}
+\textbf{740.} 置 $\partial s=\sqrt{(\partial x^{2}+\partial y^{2})}$
+为常数，若
+\[
+\frac{\partial s^{2}\,\partial\partial y}{\partial x^{4}}
+=\frac{1}{a}\,\mathrm{cos.}\,\frac{x}{c},
+\]
+求完全积分。
+
+由上文可知 $\dfrac{\partial s^{2}\,\partial\partial y}{\partial x^{4}}=q$，
+于是所提出的方程是 $q=\dfrac{1}{a}\,\mathrm{cos.}\,\dfrac{x}{c}$，
+由此
+\[
+q\partial x=\partial p=\frac{\partial x}{a}\,
+\mathrm{cos.}\,\frac{x}{c},
+\]
+积分得
+\[
+p=\frac{c}{a}\,\mathrm{sin.}\,\frac{x}{c}+C
+=\frac{\partial y}{\partial x}.
+\]
+因此得
+\[
+y=-\frac{cc}{a}\,\mathrm{cos.}\,\frac{x}{c}+Cx+D,
+\]
+这便是完全积分方程。
+
+\section*{问题 94}
+\textbf{741.} 置 $\partial y=p\partial x$ 且 $\partial p=q\partial x$，
+若量 $q$ 等于仅 $y$ 的任一函数、设它为 $Y$，
+求 $x$ 与 $y$ 之间的完全积分方程。
+
+\emph{解。}因 $q=Y=\dfrac{\partial p}{\partial x}$，便有
+$\partial x=\dfrac{\partial p}{Y}$，由此
+$p\partial x=\partial y=\dfrac{p\,\partial p}{Y}$；
+于是构成 $p$ 与 $y$ 之间这个已分离的方程 $p\partial p=Y\partial y$，
+它积分后给出
+\[
+\frac{1}{2}pp=\int Y\partial y+\frac{1}{2}C
+\qquad\text{且}\qquad
+p=\sqrt{(C+2\int Y\partial y)}=\frac{\partial y}{\partial x}.
+\]
+由此进而断定
+$x=\int\dfrac{\partial y}{\sqrt{(C+2\int Y\partial y)}}$，
+这次积分又引入一个任意常数，于是用这种方式便得到
+$x$ 与 $y$ 之间的完全积分方程。
+
+\section*{推论 1}
+\textbf{742.} 因 $q=\dfrac{\partial p}{\partial x}$ 且
+$\partial x=\dfrac{\partial y}{p}$，便有
+$q=\dfrac{p\,\partial p}{\partial y}$。
+因此，所提出的方程既是 $q=Y$，便有
+$\dfrac{p\,\partial p}{\partial y}=Y$，
+由此 $p\partial p=Y\partial y$，
+于是前面的积分自然导出。
+
+\section*{推论 2}
+\textbf{743.} 取元素 $\partial x$ 为常数，因
+$q=\dfrac{\partial\partial y}{\partial x^{2}}$，
+在此积分的方程将有这一形式 $\partial\partial y=Y\partial x^{2}$，
+它的积分若乘以 $\partial y$ 便显明了；因为
+\[
+\frac{1}{2}\partial y^{2}
+=\partial x^{2}\int Y\partial y+\frac{1}{2}C\partial x^{2},
+\]
+这是因 $\partial x$ 为常数；由此
+$\partial x=\dfrac{\partial y}{\sqrt{(C+2\int Y\partial y)}}$，
+如前。
+
+\section*{附注}
+\textbf{744.} 看，这便是微分方程的一个范例：它们靠一个合适的
+积分因子（multiplicator）而变得可积；由此可知，这种方法
+在这些方程中也能有用处。不过下文将有机会更充分地阐发这种方法，
+因为它在高阶微分方程中的用处尤其显著，在那里变量分离
+帮不上任何忙。也正因如此，我们在上面已经推荐了这种
+靠积分因子积分的方法，并把它远远置于靠分离进行的方法之上。
+
+\section*{例 1}
+\textbf{745.} 置 $\partial x$ 为常数，若 $aa\,\partial\partial y
+=y\partial x^{2}$，求完全积分。
+
+把所提出的方程乘以 $2\partial y$，便得出
+\[
+2aa\,\partial y\,\partial\partial y=2y\partial y\,\partial x^{2},
+\]
+它因 $\partial x$ 为常数，将有积分
+\[
+aa\,\partial y^{2}=yy\,\partial x^{2}+C\partial x^{2},
+\]
+由此得
+\[
+\partial x=\frac{a\partial y}{\sqrt{(yy+C)}},
+\]
+它再积分给出
+\[
+x=al\bigl[y+\sqrt{(yy+C)}\bigr]-alb,
+\]
+由此断定——取 $e$ 为其对数等于 $1$ 的数——将有
+\[
+be^{\frac{x}{a}}=y+\sqrt{(yy+C)},
+\]
+去掉无理性得
+\[
+bbe^{\frac{2x}{a}}-2bye^{\frac{x}{a}}=C,
+\]
+于是
+\[
+y=\frac{1}{2}be^{\frac{x}{a}}-\frac{C}{2b}e^{-\frac{x}{a}};
+\]
+而改变常数 $C$ 与 $b$ 的形式，得
+\[
+y=Ce^{\frac{x}{a}}+De^{-\frac{x}{a}},
+\]
+这便是完全积分方程。
+
+\section*{例 2}
+\textbf{746.} 置 $\partial x$ 为常数，若
+$aa\,\partial\partial y+y\partial x^{2}=0$，求完全积分。
+
+乘以 $2\partial y$ 后，方程
+\[
+2aa\,\partial y\,\partial\partial y+2y\partial y\,\partial x^{2}=0
+\]
+的积分是
+\[
+aa\,\partial y^{2}+yy\,\partial x^{2}=cc\,\partial x^{2},
+\]
+由此导出
+\[
+\partial x=\frac{a\partial y}{\sqrt{(cc-yy)}},
+\]
+它再积分给出
+\[
+x=a\,\mathrm{Ang.\,sin.}\,\frac{y}{c}+b.
+\]
+因此将有
+\[
+\frac{y}{c}=\mathrm{sin.}\,\frac{x-b}{a}
+=\mathrm{cos.}\,\frac{b}{a}\,\mathrm{sin.}\,\frac{x}{a}
+-\mathrm{sin.}\,\frac{b}{a}\,\mathrm{cos.}\,\frac{x}{a};
+\]
+或改变常数 $b$ 与 $c$，使
+$c\,\mathrm{cos.}\,\dfrac{b}{a}=C$ 且
+$-c\,\mathrm{sin.}\,\dfrac{b}{a}=D$，便有
+\[
+y=C\,\mathrm{sin.}\,\frac{x}{a}+D\,\mathrm{cos.}\,\frac{x}{a}.
+\]
+或保留第一种形式，我们有
+\[
+y=C\,\mathrm{sin.}\,\Bigl(\frac{x}{a}+\alpha\Bigr).
+\]
+
+\section*{推论}
+\textbf{747.} 这个例题本可由前一个解出；因为
+\[
+e^{u\sqrt{-1}}=\mathrm{cos.}\,u+\sqrt{-1}\,\mathrm{sin.}\,u
+\qquad\text{且}\qquad
+e^{-u\sqrt{-1}}=\mathrm{cos.}\,u-\sqrt{-1}\,\mathrm{sin.}\,u,
+\]
+反过来
+\[
+\mathrm{cos.}\,(u\sqrt{-1})=\frac{1}{2}e^{u}+\frac{1}{2}e^{-u}
+\qquad\text{且}\qquad
+\mathrm{sin.}\,(u\sqrt{-1})
+=\frac{1}{2\sqrt{-1}}e^{u}-\frac{1}{2\sqrt{-1}}e^{-u}.
+\]
+\footnote{译注：原书后两式作 $\mathrm{cos.}\,u\sqrt{-1}$、
+$\mathrm{sin.}\,u\sqrt{-1}$，无括号；按文意为
+$\mathrm{cos.}\,(u\sqrt{-1})$、$\mathrm{sin.}\,(u\sqrt{-1})$，
+译文补括号。}
+
+\section*{例 3}
+\textbf{748.} 置 $\partial x$ 为常数，若
+$\partial\partial y\sqrt{ay}=\partial x^{2}$，求完全积分。
+
+既然 $2\partial y\,\partial\partial y
+=\dfrac{2\partial y}{\sqrt{ay}}\cdot\partial x^{2}$，
+积分便有
+\[
+\partial y^{2}=\frac{4\partial x^{2}\sqrt{y}}{\sqrt{a}}
++4n\partial x^{2}
+=\frac{4\partial x^{2}\,(\sqrt{y}+n\sqrt{a})}{\sqrt{a}},
+\]
+由此得
+\[
+2\partial x
+=\frac{\partial y\sqrt[4]{a}}{\sqrt{(\sqrt{y}+n\sqrt{a})}}.
+\]
+为方便起见，设 $n\sqrt{a}=b$ 且 $\sqrt{y}=z$，使
+\[
+\partial y=2z\partial z
+\qquad\text{且}\qquad
+\frac{\partial x\sqrt{n}}{\sqrt{b}}=\frac{z\partial z}{\sqrt{(b+z)}},
+\]
+它的积分是
+\[
+\frac{x\sqrt{n}}{\sqrt{b}}=\frac{2}{3}(z-2b)\sqrt{(b+z)}+C,
+\]
+即还原回去
+\[
+\frac{x}{\sqrt[4]{a}}
+=\frac{2}{3}(\sqrt{y}-2\sqrt{c})\sqrt{(\sqrt{y}+\sqrt{c})}+C,
+\]
+其中 $c$ 与 $C$ 是两个任意常数。因此
+\[
+\frac{3(x+f)}{2\sqrt[4]{a}}
+=(\sqrt{y}-2\sqrt{c})\sqrt{(\sqrt{y}+\sqrt{c})},
+\]
+这里置 $C=\dfrac{-f}{\sqrt[4]{a}}$；两边平方得
+\[
+\frac{9(x+f)^{2}}{4\sqrt{a}}
+=y\sqrt{y}-3y\sqrt{c}+4c\sqrt{c}.
+\]
+
+\section*{附注}
+\textbf{749.} 因此，用这种方式积分的方程的通常形式，
+取元素 $\partial x$ 为常数时，是 $\partial\partial y=Y\partial x^{2}$，
+它乘以 $\partial y$ 后显然变得可积。但若取元素 $\partial y$ 为常数，
+因 $q=\dfrac{\partial p}{\partial x}$ 且
+$p=\dfrac{\partial y}{\partial x}$，便有
+$q=-\dfrac{\partial y\,\partial\partial x}{\partial x^{3}}$，
+由此通常形式是 $\partial y\,\partial\partial x=-Y\partial x^{3}$。
+其次，取元素 $\partial s=\sqrt{(\partial x^{2}+\partial y^{2})}$
+为常数，使 $\partial x\,\partial\partial x
++\partial y\,\partial\partial y=0$，
+因 $\partial p
+=\dfrac{\partial x\,\partial\partial y
+-\partial y\,\partial\partial x}{\partial x^{2}}$，
+便或有 $q=-\dfrac{\partial s^{2}\,\partial\partial x}
+{\partial x^{3}\,\partial y}$，
+或有 $q=\dfrac{\partial s^{2}\,\partial\partial y}{\partial x^{4}}$，
+由此产生这一形式
+\[
+-\frac{\partial s^{2}\,\partial\partial x}
+{\partial x^{3}\,\partial y}=Y
+\qquad\text{或}\qquad
+\frac{\partial s^{2}\,\partial\partial y}{\partial x^{4}}=Y,
+\]
+它们乘以 $\partial y$ 后也变得可积，尽管这如今不那么显明了。
+同样，若取元素 $y\partial x$ 为常数，使
+$y\,\partial\partial x+\partial x\,\partial y=0$ 且
+$\partial\partial x=-\dfrac{\partial x\,\partial y}{y}$，
+因 $\partial p=\dfrac{\partial\partial y}{\partial x}
++\dfrac{\partial y^{2}}{y\partial x}$，
+便产生这一形式 $y\,\partial\partial y+\partial y^{2}
+=Yy\,\partial x^{2}$，
+它的前一个成员若乘以 $y\partial y$ 与 $y\partial x$ 的任一函数，
+便变得可积，因此乘以 $\dfrac{y\partial y}{yy\,\partial x^{2}}$ 亦然；
+靠这个积分因子，另一个成员 $Yy\,\partial x^{2}$ 同时也变得可积。
+于是，这些毫无困难的微分之微分方程的最简单情形处理完毕之后，
+我们便进到较难的情形；首先进到这样的方程：两个变量 $x$ 与 $y$
+中有一个本身不在其中，于是所提出的方程只含三个字母
+$x$、$p$ 与 $q$，或 $y$、$p$ 与 $q$，因为两者的情形
+大体上是同样安排的。
+
+\noindent\textbf{译者注（本章完）。}以上为本章后半 §733--§749
+（原书 p.13 下半--21），问题 93（$q=X$）与问题 94（$q=Y$）
+至此完整；本文件 §706--§749 全章译毕。下一章（Caput II）
+始于原书 p.22（§750）。

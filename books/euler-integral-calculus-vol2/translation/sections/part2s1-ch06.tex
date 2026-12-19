@@ -1,0 +1,1343 @@
+% 欧拉《积分学原理》卷二 第一部分（Sectio prima）第六章
+% De integratione aliarum aequationum differentio-differentialium
+% per idoneos multiplicatores instituenda
+% 《论借合适的乘子积分其他二阶微分方程》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书 p.127--150，
+% §906--§928，问题 112--116。本文件全译全章：
+% §906--§919（原书 p.127--138，问题 112、113、114）与
+% §920--§928（原书 p.139--150，问题 115、116，续译补全，
+% 已替换原「后半注释」提要）。
+% 底本扫描 p.130--131 两叶重复出现（PDF 第 138--139 页与
+% 第 140--141 页相同），译时只取一次。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx、yy、uu、pp；
+% l 为双曲对数（今自然对数），\surd 为根号，
+% Ang.\ tang. 为反正切，f\colon x 表示 x 的函数；
+% (\partial L/\partial y) 等括弧式表示取 x 为常量时的偏微分之比。
+% 原书疑似误印处照录并加译注，未默改（见 §912、§916、
+% §920、§921、§922、§927）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论借合适的乘子积分其他二阶微分方程}
+% De integratione aliarum aequationum differentio-differentialium
+% per idoneos multiplicatores instituenda
+
+\noindent\emph{译者按：本章原书 p.127--150，§906--§928，
+共问题 112--116，本文件逐句全译；其中后半 §920--§928
+（p.139--150，问题 115--116）为续译补全，已替换原注释提要。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§906、§911、§915）：试设乘子形式，令乘积的
+  % 积分取预定形状，比较微分消去高次微分项，定出乘子，
+  % 得一阶积分，再分离变量完成第二次积分。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {所给二阶方程（§906）\\
+     $\partial\partial y+\dfrac{Ay\,\partial x^{2}}
+     {(Byy+C+2Dx+Exx)^{2}}=0$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {试设乘子 $2P\,\partial y+2Qy\,\partial x$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {令乘积的积分为\\
+     $P\partial y^{2}+2Qy\,\partial x\partial y
+     +V\partial x^{2}=\mathrm{Const.}\,\partial x^{2}$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {比较微分，消去 $\partial y^{2}$ 项，定出 $P$、$Q$、$V$};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {得一阶积分，置 $y=ux$ 或 $y=uz$ 分离变量再积分\\
+     （§908--§910）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {问题 113 把乘子推广为 $My\,\partial x+N\partial y$（§911），\\
+     问题 114 试用三次乘子
+     $3L\partial y^{2}+2M\partial x\partial y+N\partial x^{2}$（§915），\\
+     问题 115、116 续试更高次乘子并定一般条件（§920、§923）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 112}
+\textbf{906.} 取元素 $\partial x$ 为常量，若所提出的是这样
+一个方程
+\[
+\partial\partial y+
+\frac{Ay\,\partial x^{2}}{(Byy+C+2Dx+Exx)^{2}}=0,
+\]
+求一个乘子（\emph{multiplicator}），使方程借它变为可积分的。
+
+\emph{解。} 试取这样形式的乘子 $2P\,\partial y+2Qy\,\partial x$，
+其中 $P$ 与 $Q$ 是 $x$ 的函数；并设乘积
+\[
+2\partial\partial y\,(P\partial y+Qy\,\partial x)
++\frac{2Ay\,\partial x^{2}(P\partial y+Qy\,\partial x)}
+{(Byy+C+2Dx+Exx)^{2}}=0
+\]
+的积分取为
+\[
+P\partial y^{2}+2Qy\,\partial x\partial y+V\partial x^{2}
+=\mathrm{Const.}\,\partial x^{2},
+\]
+其中 $V$ 是同时包含两个变量 $x$ 与 $y$ 的函数。于是作了
+相等之后将有
+\[
+\begin{aligned}
+&+\partial P\partial y^{2}+2y\,\partial x\partial Q\partial y
++2Q\partial x\partial y^{2}+\partial x^{2}\partial V\\
+&\qquad-\frac{2Ay\,\partial x^{2}(P\partial y+Qy\,\partial x)}
+{(Byy+C+2Dx+Exx)^{2}}=0,
+\end{aligned}
+\]
+此式经积分不能给出 $V$ 的值，除非
+$\partial P+2Q\partial x=0$；这时将有
+\[
+\partial V=
+\frac{Ay\,(2P\partial y-y\partial P)}
+{(Byy+C+2Dx+Exx)^{2}}-2y\,\partial y\cdot\frac{\partial Q}{\partial x},
+\]
+此式若容许积分，则就 $y$ 的可变性而言，其积分将是
+\[
+\frac{-AP}{B(Byy+C+2Dx+Exx)}-yy\cdot\frac{\partial Q}{\partial x}=V.
+\]
+于是取 $y$ 为常量，必须有
+\[
+\begin{aligned}
+&-\frac{A\partial P(Byy+C+2Dx+Exx)+2AP\partial x(D+Ex)}
+{B(Byy+C+2Dx+Exx)^{2}}
+-yy\cdot\frac{\partial\partial Q}{\partial x}\\
+&\qquad=\frac{-Ayy\partial P}{(Byy+C+2Dx+Exx)^{2}},
+\end{aligned}
+\]
+当 $\dfrac{\partial\partial Q}{\partial x^{2}}=0$ 且
+\[
+-\partial P(C+2Dx+Exx)+2P\partial x(D+Ex)=0
+\]
+时，此式得到满足；须看这两个条件能否同时成立。后者给出
+$\dfrac{\partial P}{P}=\dfrac{2D\partial x+2Ex\partial x}
+{C+2Dx+Exx}$，因此 $P=C+2Dx+Exx$，由此得
+\[
+Q=-\frac{\partial P}{2\partial x}=-D-Ex,\qquad
+\text{故}\qquad
+\frac{\partial Q}{\partial x}=-E,\qquad
+\frac{\partial\partial Q}{\partial x^{2}}=0.
+\]
+因此所求的乘子是
+\[
+2\partial y\,(C+2Dx+Exx)-2y\,\partial x(D+Ex),
+\]
+由此得到积分
+\[
+\begin{aligned}
+&\frac{\partial y^{2}}{\partial x^{2}}(C+2Dx+Exx)
+-\frac{2y\partial y}{\partial x}(D+Ex)\\
+&\qquad-\frac{A(C+2Dx+Exx)}{B(Byy+C+2Dx+Exx)}+Eyy
+=\mathrm{Const.},
+\end{aligned}
+\]
+或两边各加 $\dfrac{A}{B}$，
+\[
+\begin{aligned}
+&\frac{\partial y^{2}}{\partial x^{2}}(C+2Dx+Exx)
+-\frac{2y\partial y}{\partial x}(D+Ex)\\
+&\qquad+\frac{Ayy}{Byy+C+2Dx+Exx}+Eyy=\mathrm{Const.}
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{907.} 因此这个方程
+$\partial\partial y+\dfrac{aay\,\partial x^{2}}{(yy+xx)^{2}}=0$，
+其中 $A=aa$、$B=1$、$C=0$、$D=0$、$E=1$，借乘子
+$2xx\,\partial y-2yx\,\partial x$ 变为可积分的，其积分将是
+\[
+\frac{xx\,\partial y^{2}}{\partial x^{2}}
+-\frac{2xy\partial y}{\partial x}+yy+\frac{aayy}{yy+xx}=bb.
+\]
+
+\section*{推论 2}
+\textbf{908.} 若在此置 $y=ux$，因 $\partial y=u\partial x+x\partial u$，
+我们将有
+\[
+\begin{aligned}
+&xxuu+\frac{2ux^{3}\partial u}{\partial x}
++\frac{x^{4}\partial u^{2}}{\partial x^{2}}
++\frac{aauu}{1+uu}=bb\\
+&-2xxuu-\frac{2ux^{3}\partial u}{\partial x}\\
+&+xxuu,
+\end{aligned}
+\]
+即
+\[
+\frac{x^{4}\partial u^{2}}{\partial x^{2}}
+=\frac{bb+(bb-aa)uu}{1+uu},
+\]
+因此
+$\dfrac{\partial x}{xx}
+=\dfrac{\partial u\surd(1+uu)}
+{\surd[bb+(bb-aa)uu]}$，
+由此 $x$ 与 $y$ 都由 $u$ 确定。
+
+\section*{推论 3}
+\textbf{909.} 用类似的方法，一般情形下的积分也能完成。
+因为为简短起见，设 $C+2Dx+Exx=Bzz$，则
+$D+Ex=\dfrac{Bz\partial z}{\partial x}$，我们的方程将成为
+\[
+\frac{Bzz\,\partial y^{2}}{\partial x^{2}}
+-\frac{2Byz\,\partial y\partial z}{\partial x^{2}}
++Eyy+\frac{Ayy}{B(yy+zz)}=\frac{K}{B},
+\]
+置 $y=uz$ 后，它化为
+\[
+\frac{Bz^{4}\partial u^{2}}{\partial x^{2}}
+-\frac{Buuzz\,\partial z^{2}}{\partial x^{2}}
++Euuzz+\frac{Auu}{B(1+uu)}=\frac{K}{B}.
+\]
+但 $\dfrac{zz\,\partial z^{2}}{\partial x^{2}}
+=\dfrac{(D+Ex)^{2}}{BB}$，由此产生
+\[
+\frac{Bz^{4}\partial u^{2}}{\partial x^{2}}
++\frac{CE-DD}{B}uu
+=\frac{K+(K-A)uu}{B(1+uu)},
+\]
+即
+\[
+\frac{BBz^{4}\partial u^{2}}{\partial x^{2}}
+=\frac{K+(K-A+DD-CE)uu+(DD-CE)u^{4}}{1+uu},
+\]
+于是代回 $z$ 的值，便有
+\[
+\frac{\partial x}{C+2Dx+Exx}
+=\frac{\partial u\surd(1+uu)}
+{\surd[K+(K-A+DD-CE)uu+(DD-CE)u^{4}]},
+\]
+这样 $x$ 便由 $u$ 确定，由此也有
+$y=uz=u\surd\dfrac{C+2Dx+Exx}{B}$。
+
+\section*{附注}
+\textbf{910.} 由此可见那个代换，借它不但所提出的二阶微分
+方程本身，而且乘子，都应当化归为更方便的形式。因为为
+缩写起见置 $C+2Dx+Exx=Bzz$，我们的方程
+\[
+\partial\partial y+\frac{Ay\,\partial x^{2}}{B^{2}(yy+zz)^{2}}=0
+\]
+借代换 $y=uz$ 变换为
+\[
+z\partial\partial u+2\partial z\partial u+u\partial\partial z
++\frac{Au\,\partial x^{2}}{BBz^{3}(1+uu)^{2}}=0,
+\]
+它的乘子是 $2B(zz\,\partial y-yz\,\partial z)$，即
+$2Bz^{3}\partial u$，或简单地 $z^{3}\partial u$。而既然
+$\partial z=\dfrac{\partial x(D+Ex)}{Bz}$，便有
+\[
+\partial\partial z
+=\frac{E\partial x^{2}}{Bz}
+-\frac{\partial x\partial z(D+Ex)}{Bzz}
+=\frac{E\partial x^{2}}{Bz}
+-\frac{\partial x^{2}(D+Ex)^{2}}{BBz^{3}}
+=\frac{(CE-DD)\partial x^{2}}{BBz^{3}},
+\]
+于是 $z^{3}\partial\partial z=\dfrac{CE-DD}{BB}\partial x^{2}$，
+由此我们的方程乘以 $z^{3}\partial u$ 后取这种形式
+\[
+z^{4}\partial u\partial\partial u+2z^{3}\partial z\partial u^{2}
++\frac{CE-DD}{BB}u\partial u\partial x^{2}
++\frac{Au\,\partial u\partial x^{2}}{BB(1+uu)^{2}}=0,
+\]
+显然可积分，其积分是
+\[
+\frac12 z^{4}\partial u^{2}
++\frac{CE-DD}{2BB}uu\,\partial x^{2}
+-\frac{A\partial x^{2}}{2BB(1+uu)}
+=\frac12\mathrm{Const.}\,\partial x^{2},
+\]
+它的再次积分，因 $z$ 是 $x$ 的函数，立刻映入眼帘，因为
+\[
+zz\,\partial u
+=\partial x\surd\left(\mathrm{Const.}
++\frac{DD-CE}{BB}uu+\frac{A}{BB(1+uu)}\right),
+\]
+其中变量 $u$ 与 $x$ 自行分离。此外此处应注意，为 $z$ 所取的
+函数满足方程 $z^{3}\partial\partial z=\alpha\partial x^{2}$，
+然而它的道理并不明显。但把这个方程乘以
+$\dfrac{2\partial x}{z^{3}}$，得出
+$2\partial z\partial\partial z
+=\dfrac{2\alpha\partial x^{2}\partial z}{z^{3}}$，
+它的积分是 $\partial z^{2}=\beta\partial x^{2}
+-\dfrac{\alpha\partial x^{2}}{zz}$，即
+$\partial x=\dfrac{z\partial z}{\surd(\beta zz-\alpha)}$，
+由此进而得 $\beta x+\gamma=\surd(\beta zz-\alpha)$，因此
+\[
+\beta zz=\alpha+\gamma\gamma+2\beta\gamma x+\beta\beta xx,
+\]
+这正是我们的形式。
+
+\section*{问题 113}
+\textbf{911.} 取元素 $\partial x$ 为常量，求二阶微分方程的
+更一般形式，使它们借这种乘子 $My\,\partial x+N\partial y$
+变为可积分的。
+
+\emph{解。} 因为乘子借代换 $y=Ru$ 可以变换为最简单的形式
+$S\partial u$，在这一代换下，二阶微分方程本身取这种形式
+\[
+\partial\partial u+P\partial x\partial u+\frac{U\partial x^{2}}{S}=0,
+\]
+它的最后一项乘以 $S\partial u$ 后自行可积分，如果 $U$ 表示
+$u$ 的任一函数，而 $R$、$S$ 与 $P$ 是 $x$ 的函数。于是既然方程
+\[
+S\partial u\partial\partial u+PS\partial x\partial u^{2}
++U\partial x^{2}\partial u=0
+\]
+应当是可积分的，置其积分为
+$\frac12 S\partial u^{2}+\partial x^{2}\int U\partial u
+=\frac12 C\partial x^{2}$，就必须有
+$\frac12\partial S\partial u^{2}=PS\partial x\partial u^{2}$，
+即 $P\partial x=\dfrac{\partial S}{2S}$。因此这一一般形式
+\[
+\partial\partial u+\frac{\partial S\partial u}{2S}
++\frac{U\partial x^{2}}{S}=0
+\]
+乘以 $S\partial u$ 后将给出积分
+$S\partial u^{2}=\partial x^{2}(C-2\int U\partial u)$，
+它再次积分给出
+$\int\dfrac{\partial x}{\surd S}
+=\int\dfrac{\partial u}{\surd(C-2\int U\partial u)}$。
+
+既然这些是明显的，我们置 $u=\dfrac{y}{R}$，回到更复杂的
+形式，于是现在 $U$ 是 $\dfrac{y}{R}$ 的函数。现在有
+\[
+\partial u=\frac{\partial y}{R}-\frac{y\partial R}{RR},
+\qquad
+\partial\partial u=\frac{\partial\partial y}{R}
+-\frac{2\partial R\partial y}{RR}
+-\frac{y\partial\partial R}{RR}
++\frac{2y\partial R^{2}}{R^{3}},
+\]
+由此我们的方程成为
+\[
+\begin{aligned}
+&\frac{\partial\partial y}{R}
+-\frac{2\partial R\partial y}{RR}
+-\frac{y\partial\partial R}{RR}
++\frac{2y\partial R^{2}}{R^{3}}
++\frac{U\partial x^{2}}{S}=0,\\
+&\qquad+\frac{\partial S\partial y}{2RS}
+\qquad\qquad-\frac{y\partial R\partial S}{2RRS},
+\end{aligned}
+\]
+它乘以 $\dfrac{S}{RR}(R\partial y-y\partial R)$ 后变为可积分的。
+于是为了接近上面提出的形式，我们设 $S=\alpha R^{4}$，
+方程
+\[
+\frac{\partial\partial y}{R}
+-\frac{y\partial\partial R}{RR}
++\frac{U\partial x^{2}}{\alpha R^{4}}=0
+\]
+乘以 $\alpha RR(R\partial y-y\partial R)$ 后变为可积分的。
+或者说，这个方程
+\[
+R\partial\partial y-y\partial\partial R
++\frac{\partial x^{2}}{RR}f\colon\frac{y}{R}=0
+\]
+乘以 $R\partial y-y\partial R$ 后成为可积分的。为了使通向
+积分的道路更加隐蔽，置
+$f\colon\dfrac{y}{R}=\dfrac{\alpha y}{R}+V$，使 $V$ 成为
+$y$ 与 $R$ 的零维齐次函数，并置
+$y\partial\partial R=\dfrac{\alpha y\,\partial x^{2}}{R^{3}}$，
+使之成为
+\[
+R\partial\partial y+\frac{V\partial x^{2}}{RR}=0,
+\qquad\text{即}\qquad
+\partial\partial y+\frac{V\partial x^{2}}{R^{3}}=0,
+\]
+它借乘子 $R(R\partial y-y\partial R)$ 变为可积分的。但既然
+$\partial\partial R=\dfrac{\alpha\partial x^{2}}{R^{3}}$，
+正如我们上面所见，将有
+$R=\surd(\alpha+2\beta x+\gamma xx)$；于是当 $V$ 是 $y$ 与
+$R=\surd(\alpha+2\beta x+\gamma xx)$ 的零维齐次函数时，方程
+\[
+\partial\partial y+
+\frac{V\partial x^{2}}{(\alpha+2\beta x+\gamma xx)^{3/2}}=0
+\]
+借乘子
+$(\alpha+2\beta x+\gamma xx)\partial y-(\beta+\gamma x)y\,\partial x$
+变为可积分的。
+
+\section*{推论 1}
+\textbf{912.} 而置 $R=\surd(\alpha+2\beta x+\gamma xx)$，
+我们的方程乘以 $RR\,\partial y-Ry\,\partial R$ 后成为
+\[
+RR\,\partial y\partial\partial y-Ry\,\partial R\partial y
++\frac{V\partial x^{2}(R\partial y-y\partial R)}{RR}=0,
+\]
+它的积分是
+\[
+\frac12 RR\,\partial y^{2}-Ry\,\partial R\partial y
++\int y\partial y\,(R\partial\partial R+\partial R^{2})
++\partial x^{2}\int V\partial.\frac{y}{R}
+=\mathrm{Const.}\,\partial x^{2},
+\]
+其中
+$R\partial\partial R+\partial R^{2}
+=\partial.R\partial R=\partial.(\beta+\gamma x)\partial x
+=\gamma\partial x^{2}$，
+这样积分便是
+\[
+RR\,\partial y^{2}-2Ry\,\partial R\partial y
++\gamma yy\,\partial x^{2}\int V\partial.\frac{y}{R}
+=\mathrm{Const.}\,\partial x^{2}.
+\]
+\emph{译注：原书此式 $\gamma yy\,\partial x^{2}$ 后漏印
+$+2\partial x^{2}$，按上式两倍及 §913 应作
+$+\gamma yy\,\partial x^{2}+2\partial x^{2}\int V\partial.\frac{y}{R}$；
+此处照录原书。}
+
+\section*{推论 2}
+\textbf{913.} 因为 $V$ 是 $\dfrac{y}{R}$ 的函数，
+式子 $\int V\partial.\dfrac{y}{R}$ 的积分是已知的。而为了
+进一步积分，置 $y=Ru$ 且 $\int V\partial u=U$，将有
+\[
+R^{4}\partial u^{2}-RRuu\,\partial R^{2}
++\gamma RRuu\,\partial x^{2}+2U\partial x^{2}=G\partial x^{2},
+\]
+即 $R^{4}\partial u^{2}
+=\partial x^{2}[G-2U+(\beta\beta-\alpha\gamma)uu]$，
+由此
+\[
+\frac{\partial x}{\alpha+2\beta x+\gamma xx}
+=\frac{\partial u}
+{\surd[G-2U+(\beta\beta-\alpha\gamma)uu]},
+\]
+进而 $y=u\surd(\alpha+2\beta x+\gamma xx)$。
+
+\section*{附注}
+\textbf{914.} 因此这个方程
+$\partial\partial y+\dfrac{V\partial x^{2}}{R^{3}}=0$，
+其中 $R=\surd(\alpha+2\beta x+\gamma xx)$，比我们在前一个
+问题中所处理的那一个宽广得多，因为此处可以为 $V$ 取 $y$ 与
+$R$ 的任一零维齐次函数。因为若取
+$V=\dfrac{AR^{3}y}{(Byy+RR)^{2}}$，最初所处理的那个方程
+本身便产生。此外，由我们引出那个方程的方法可以看出，
+它是通过限制而被引到这一隐蔽形式的，因为它所由生的那个
+方程
+\[
+R\partial\partial y-y\partial\partial R
++\frac{\partial x^{2}}{RR}f\colon\frac{y}{R}=0
+\]
+若乘以 $R\partial y-y\partial R$，显然容许积分。因为有
+$R\partial\partial y-y\partial\partial R
+=\partial.(R\partial y-y\partial R)$ 与
+$\dfrac{R\partial y-y\partial R}{RR}=\partial.\dfrac{y}{R}$，
+由此作了乘法之后我们将有
+\[
+(R\partial y-y\partial R)\partial.(R\partial y-y\partial R)
++\partial x^{2}f\colon\frac{y}{R}\,\partial.\frac{y}{R}=0,
+\]
+这个方程的两个部分各自都可积分。而在由此引出的方程中，
+可积性就不那么明显了；在后面的方程中，积分还要隐蔽得多。
+
+\section*{问题 114}
+\textbf{915.} 取元素 $\partial x$ 为常量，借使之变为可积分的
+乘子，完成这个方程
+\[
+yy\,\partial\partial y+y\partial y^{2}+Ax\,\partial x^{2}=0
+\]
+的积分。
+
+\emph{解。} 此处试用这种形式的乘子 $L\partial y+M\partial x$
+是徒劳的；于是试用这种形式
+$3L\partial y^{2}+2M\partial x\partial y+N\partial x^{2}$，
+并设乘积的积分为
+\[
+Lyy\,\partial y^{3}+Myy\,\partial x\partial y^{2}
++Nyy\,\partial x^{2}\partial y+V\partial x^{3}=C\partial x^{3},
+\]
+它的微分引向这个方程
+\[
+\begin{aligned}
+\partial x^{3}\partial V
+={}&3Ly\,\partial y^{4}+2My\,\partial x\partial y^{3}
++Ny\,\partial x^{2}\partial y^{2}
++2AMx\,\partial x^{3}\partial y+ANx\,\partial x^{4}\\
+&-2Ly\,\partial y^{4}
+-yy\,\partial x\partial y^{3}\left(\frac{\partial L}{\partial x}\right)
++3ALx\,\partial x^{2}\partial y^{2}
+-yy\,\partial x^{3}\partial y
+\left(\frac{\partial N}{\partial x}\right)\\
+&-yy\,\partial y^{4}\left(\frac{\partial L}{\partial y}\right)
+-2My\,\partial x\partial y^{3}
+-yy\,\partial x^{2}\partial y^{2}
+\left(\frac{\partial M}{\partial x}\right)\\
+&-yy\,\partial x\partial y^{3}
+\left(\frac{\partial M}{\partial y}\right)
+-2Ny\,\partial x^{2}\partial y^{2}\\
+&-yy\,\partial x^{2}\partial y^{2}
+\left(\frac{\partial N}{\partial y}\right),
+\end{aligned}
+\]
+此式要容许积分，含 $\partial y^{4}$、$\partial y^{3}$ 与
+$\partial y^{2}$ 的项必须消失：由此首先推得
+$L-y\left(\dfrac{\partial L}{\partial y}\right)=0$，其中
+$\left(\dfrac{\partial L}{\partial y}\right)$ 由取 $x$ 为常量时
+$L$ 的微分产生。于是把 $x$ 看作常量，将有
+$\dfrac{\partial L}{L}=\dfrac{\partial y}{y}$，因此
+$L=yf\colon x$。但我们略去这个 $x$ 的函数，或者说以单位
+代替它，使 $L=y$ 且
+$\left(\dfrac{\partial L}{\partial x}\right)=0$：于是其次必须有
+$\left(\dfrac{\partial M}{\partial y}\right)=0$。因此我们取
+$M=0$，尽管 $M$ 本可以表示 $x$ 的任一函数，因为我们将看到，
+以这种方式事情可以办成。于是第三，我们将有
+\[
+-Ny+3Axy-yy\left(\frac{\partial N}{\partial y}\right)=0;
+\]
+于是取 $x$ 为常量，将有
+$3Ax\,\partial y=N\partial y+y\partial N$，因此
+$Ny=3Axy$，即 $N=3Ax$，其中我们再次略去那个将以常量
+身份进入的 $x$ 的函数。于是既然迄今我们已求得 $L=y$、
+$M=0$ 与 $N=3Ax$，将有
+$\partial V=-3Ayy\,\partial y+3AAxx\,\partial x$，此式自行
+可积分，即 $V=-Ay^{3}+AAx^{3}$；使我们的方程变为可积分的
+乘子将是 $3y\partial y^{2}+3Ax\partial x^{2}$，乘积的积分
+将得到
+\[
+y^{3}\partial y^{3}+3Axyy\,\partial x^{2}\partial y
+-Ay^{3}\partial x^{3}+AAx^{3}\partial x^{3}=C\partial x^{3},
+\]
+它因常数 $C$ 而是完全积分（\emph{integrale completum}）。
+
+\section*{推论 1}
+\textbf{916.} 这个积分的第一部分可以方便地分解为三个
+因子。若设式子 $z^{3}-A$ 的因子为
+$(z-\alpha)(z-\beta)(z-\gamma)$，使
+\[
+\alpha=\sqrt[3]{A},\qquad
+\beta=\frac{-1+\surd-3}{2}\sqrt[3]{A},\qquad
+\gamma=\frac{-1-\surd-3}{2}\sqrt[3]{A},
+\]
+则所求得的积分将是
+\[
+\left(\frac{y\partial y}{\partial x}-\alpha y+\alpha\alpha x\right)
+\left(\frac{y\partial y}{\partial x}-\beta y+\beta\beta x\right)
+\left(\frac{y\partial y}{\partial x}-\gamma y+\gamma\gamma x\right)=C,
+\]
+其中 $\alpha+\beta+\gamma=0$、
+$\alpha\beta+\alpha\gamma+\beta\gamma=0$ 且 $\alpha\beta\gamma=1$。
+\emph{译注：原书作 $\alpha\beta\gamma=1$，按上文
+$\alpha$、$\beta$、$\gamma$ 的定义应为 $\alpha\beta\gamma=A$；
+此处照录。}
+因为置 $\dfrac{y\partial y}{\partial x}=z$，便有这种形式
+\[
+z^{3}+3Axyz-Ay^{3}+AAx^{3},
+\]
+它的因子若置为 $z-p-q$，便得
+$z^{3}-3pqz-p^{3}-q^{3}=0$，因此
+$p=y\sqrt[3]{A}$ 且 $q=-x\sqrt[3]{A^{2}}$。
+
+\section*{推论 2}
+\textbf{917.} 于是取常数 $C=0$，得到三个特积分
+（\emph{integralia particularia}）
+\[
+y\partial y-\alpha y\,\partial x+\alpha\alpha x\,\partial x=0,
+\]
+并以 $\beta$ 与 $\gamma$ 代替 $\alpha$ 写出，
+\[
+y\partial y-\beta y\,\partial x+\beta\beta x\,\partial x=0,
+\qquad
+y\partial y-\gamma y\,\partial x+\gamma\gamma x\,\partial x=0,
+\]
+它们置 $y=ux$ 后给出
+$\dfrac{\partial x}{x}=\dfrac{-u\partial u}{uu-\alpha u+\alpha\alpha}$，
+进而积分得
+\[
+lx=l\frac{\alpha}{\surd(\alpha\alpha-\alpha u+uu)}
+-\frac{1}{\surd 3}\,
+\mathrm{Ang.\ tang.}\,\frac{u\surd 3}{2\alpha-u}
++\mathrm{Const.}
+\]
+
+\section*{附注 1}
+\textbf{918.} 而所求得的一阶微分方程很难再次积分。它固然
+可以摆脱微分的幂：置 $\partial y=p\partial x$ 与 $y=ux$，
+由此得 $\dfrac{\partial x}{x}=\dfrac{\partial u}{p-u}$，
+便产生
+\[
+x^{3}(u^{3}p^{3}+3Auup-Au^{3}+AA)=C,
+\]
+它取对数后微分给出
+\[
+\frac{\partial x}{x}
++\frac{uu\,\partial p(upp+A)
++u\partial u(up^{3}+2Ap-Au)}
+{u^{3}p^{3}+3Auup-Au^{3}+AA}=0,
+\]
+以 $\dfrac{\partial u}{p-u}$ 代替 $\dfrac{\partial x}{x}$ 写出后，
+它化为
+\[
+\partial u(upp+A)^{2}+uu(p-u)\partial p(upp+A)=0,
+\]
+除以 $upp+A$ 后产生
+$A\partial u+upp\,\partial u+puu\,\partial p-u^{3}\partial p=0$，
+它置 $p=\dfrac{q}{u}$ 后变得稍简单些，即
+\[
+A\partial u+q\partial q+qu\,\partial u-uu\,\partial q=0,
+\]
+而置 $A=m^{3}$ 时，尽管 $q=mu-mm$ 特别地满足它，然而由此
+似乎很难抽出完全积分。此外，$p$ 与 $u$ 之间的这同一个方程
+直接由所提出的二阶微分方程引出，因为在该方程中，两个
+变量 $x$ 与 $y$ 处处构成相同数目的维数。因为置
+$\partial y=p\partial x$ 与 $y=ux$，它化为
+$uux\,\partial p+upp\,\partial x+A\partial x=0$，即
+$\dfrac{\partial x}{x}=\dfrac{-uu\,\partial p}{A+upp}
+=\dfrac{\partial u}{p-u}$，
+这正是前面的方程。
+
+\section*{附注 2}
+\textbf{919.} 然而所提出的方程仍可完全积分，由此那些我们
+从它引出的方程也可完全积分。但这是以一种完全特殊的方式
+做到的，甚至把那个方程提升到三阶微分。因为既然有
+\[
+y\partial.\frac{y\partial y}{\partial x}+Ax\,\partial x=0,
+\]
+设 $\dfrac{\partial x}{y}=\partial v$，使之成为
+$y\partial.\dfrac{\partial y}{\partial v}+Ax\,\partial x=0$，
+即 $\partial.\dfrac{\partial y}{\partial v}+Ax\,\partial v=0$，
+它取元素 $\partial v$ 为常量、再次微分后给出
+$\dfrac{\partial^{3}y}{\partial v^{3}}+A\partial x\partial v=0$，
+即 $\partial^{3}y+Ay\,\partial v^{3}=0$：这一形式如此构成，
+以致若 $y=P$、$y=Q$、$y=R$ 特别地满足它，
+$y=DP+EQ+FR$ 也满足它。而若 $\alpha^{3}=A$，
+$y=e^{-\alpha v}$ 满足它；于是既然在推论 1 中三个字母
+$\alpha$、$\beta$、$\gamma$ 具有同一条件，将得到完全积分
+\[
+y=De^{-\alpha v}+Ee^{-\beta v}+Fe^{-\gamma v};
+\]
+由此因 $Ax=-\dfrac{\partial\partial y}{\partial v^{2}}$，将有
+\[
+x=\frac{-D\alpha\alpha e^{-\alpha v}
+-E\beta\beta e^{-\beta v}-F\gamma\gamma e^{-\gamma v}}{A},
+\]
+或改变常数，因 $A=\alpha^{3}=\beta^{3}=\gamma^{3}$，
+\[
+x=+\mathfrak{A}e^{-\alpha v}+\mathfrak{B}e^{-\beta v}
++\mathfrak{C}e^{-\gamma v},\qquad
+y=-\mathfrak{A}\alpha e^{-\alpha v}
+-\mathfrak{B}\beta e^{-\beta v}
+-\mathfrak{C}\gamma e^{-\gamma v}.
+\]
+因此方程 $A\partial u+q\partial q+qu\,\partial u-uu\,\partial q=0$
+的完全积分包含在这些式子中：
+\[
+\begin{aligned}
+u&=\frac{-\mathfrak{A}\alpha e^{-\alpha v}
+-\mathfrak{B}\beta e^{-\beta v}
+-\mathfrak{C}\gamma e^{-\gamma v}}
+{\mathfrak{A}e^{-\alpha v}+\mathfrak{B}e^{-\beta v}
++\mathfrak{C}e^{-\gamma v}},\\
+q&=\frac{\mathfrak{A}\alpha\alpha e^{-\alpha v}
++\mathfrak{B}\beta\beta e^{-\beta v}
++\mathfrak{C}\gamma\gamma e^{-\gamma v}}
+{\mathfrak{A}e^{-\alpha v}+\mathfrak{B}e^{-\beta v}
++\mathfrak{C}e^{-\gamma v}},
+\end{aligned}
+\]
+因为 $q=pu=\dfrac{y\partial y}{x\partial x}
+=\dfrac{\partial y}{x\partial v}$；这是一个显著的例子，
+说明一种积分用直接方法几乎无法完成。
+
+\section*{问题 115}
+\textbf{920.} 取元素 $\partial x$ 为常量，若所提出的是这样
+一个方程 $2y^{3}\partial\partial y+yy\,\partial y^{2}
++X\partial x^{2}=0$，其中 $X=\alpha+\beta x+\gamma xx$，
+求一个乘子，使它变为可积分的。
+
+\emph{解。} 此处试用这种形式的乘子
+$L\partial y+M\partial x$ 与
+$L\partial y^{2}+M\partial x\partial y+N\partial x^{2}$
+是徒劳的；于是我们取这种形式的乘子
+\[
+2L\partial y^{3}+M\partial x^{2}\partial y+N\partial x^{3},
+\]
+并设积分为
+\[
+Ly^{3}\partial y^{4}+My^{3}\partial x^{2}\partial y^{2}
++2Ny^{3}\partial x^{3}\partial y+S\partial x^{4}=0,
+\]
+\emph{译注：原书此处作 $=0$，后文积分作 $=C\partial x^{4}$；
+此处照录。}
+由此经微分收集得
+\[
+\begin{aligned}
+\partial x^{4}\partial S
+={}&2Lyy\,\partial y^{5}+Myy\,\partial x^{2}\partial y^{3}
++Nyy\,\partial x^{3}\partial y^{2}
++MX\partial x^{4}\partial y+NX\partial x^{5}\\
+&-3Lyy\,\partial y^{5}+2LX\partial x^{2}\partial y^{3}
+-y^{3}\partial x^{3}\partial y^{2}
+\left(\frac{\partial M}{\partial x}\right)
+-2y^{3}\partial x^{4}\partial y
+\left(\frac{\partial N}{\partial x}\right)\\
+&-y^{3}\partial y^{5}\left(\frac{\partial L}{\partial y}\right)
+-3Myy\,\partial x^{2}\partial y^{3}
+-6Nyy\,\partial x^{3}\partial y^{2}\\
+&-y^{3}\partial x^{2}\partial y^{3}
+\left(\frac{\partial M}{\partial y}\right)
+-2y^{3}\partial x^{3}\partial y^{2}
+\left(\frac{\partial N}{\partial y}\right),
+\end{aligned}
+\]
+其中我们取 $L$ 只是 $y$ 的函数。于是为了消去含
+$\partial y^{5}$ 的项，将有
+\[
+-L-\frac{y\partial L}{\partial y}=0\qquad\text{且}\qquad
+L=\frac{1}{y}.
+\]
+其次，为消去被 $\partial y^{3}$ 影响的项，将有
+\[
+-2Myy+\frac{2X}{y}
+-y^{3}\left(\frac{\partial M}{\partial y}\right)=0,
+\]
+取 $x$ 为常量时
+\[
+\partial M+\frac{2M\partial y}{y}=\frac{2X\partial y}{y^{4}},
+\]
+它乘以 $yy$ 并积分后给出
+\[
+Myy=P-\frac{2X}{y}\qquad\text{且}\qquad
+M=\frac{P}{yy}-\frac{2X}{y^{3}},
+\]
+其中 $P$ 表示 $x$ 的任一函数。现在为去掉 $\partial y^{2}$
+的项，将有
+\[
+-5Nyy-y\frac{\partial P}{\partial x}
++\frac{2\partial X}{\partial x}
+-2y^{3}\left(\frac{\partial N}{\partial y}\right)=0,
+\]
+取 $x$ 为常量时
+\[
+2y^{3}\partial N+5Nyy\,\partial y
+=\frac{2\partial X}{\partial x}\partial y
+-\frac{\partial P}{\partial x}\cdot y\partial y,
+\]
+它除以 $\surd y$ 并积分后给出
+\[
+2Ny^{5/2}=\frac{4\partial X}{\partial x}\surd y
+-\frac{2\partial P}{3\partial x}y\surd y,
+\]
+略去应加的 $x$ 的函数，因为无理式 $\surd y$ 不进入计算。
+于是将有 $N=\dfrac{2\partial X}{yy\,\partial x}
+-\dfrac{\partial P}{3y\,\partial x}$，因此
+\[
+\partial S=\partial y\left(\frac{PX}{yy}-\frac{2XX}{y^{3}}
+-\frac{4y\,\partial\partial X}{\partial x^{2}}
++\frac{2yy\,\partial\partial P}{3\partial x^{2}}\right)
++\frac{2X\partial X}{yy}-\frac{X\partial P}{3y},
+\]
+由此积分得
+\[
+\begin{aligned}
+S={}&\frac{XX}{yy}-\frac{PX}{y}
+-\frac{2yy\,\partial\partial X}{\partial x^{2}}
++\frac{2y^{3}\partial\partial P}{9\partial x^{2}}\\
+&+\int\left(\frac{P\partial X}{y}+\frac{2X\partial P}{3y}
++\frac{2yy\,\partial^{3}X}{\partial x^{2}}
+-\frac{2y^{3}\partial^{3}P}{9\partial x^{2}}\right),
+\end{aligned}
+\]
+若 $P=0$，它将被有限地表出，因为由
+$X=\alpha+\beta x+\gamma xx$ 有 $\partial^{3}X=0$。因此我们有
+\[
+L=\frac{1}{y},\qquad M=-\frac{2X}{y^{3}},\qquad\text{且}\qquad
+N=\frac{2\partial X}{yy\,\partial x},
+\]
+以及
+\[
+S=\frac{XX}{yy}
+-\frac{2yy\,\partial\partial X}{\partial x^{2}}+\mathrm{Const.},
+\]
+由此积分方程是
+\[
+y^{2}\partial y^{4}-2X\partial x^{2}\partial y^{2}
++4y\,\partial X\partial x^{2}\partial y
++\frac{XX\partial x^{4}}{yy}
+-2yy\,\partial x^{2}\partial\partial X=C\partial x^{4}.
+\]
+因此所提出的方程
+\[
+2y^{3}\partial\partial y+yy\,\partial y^{2}
++\partial x^{2}(\alpha+\beta x+\gamma xx)=0
+\]
+乘以
+\[
+\frac{2\partial y^{3}}{y}
+-\frac{2(\alpha+\beta x+\gamma xx)\partial x^{2}\partial y}{y^{3}}
++\frac{2\partial x^{3}(\beta+2\gamma x)}{yy}
+\]
+后变为可积分的，而这时积分是
+\[
+\begin{aligned}
+&y^{2}\partial y^{4}
+-2\partial x^{2}\partial y^{2}(\alpha+\beta x+\gamma xx)
++4y\,\partial x^{3}\partial y(\beta+2\gamma x)\\
+&\qquad-4\gamma yy\,\partial x^{4}
++\frac{(\alpha+\beta x+\gamma xx)^{2}\partial x^{4}}{yy}
+=C\partial x^{4},
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+&[yy\,\partial y^{2}-(\alpha+\beta x+\gamma xx)\partial x^{2}]^{2}
++4y^{3}\partial x^{3}\partial y(\beta+2\gamma x)\\
+&\qquad-4\gamma y^{4}\partial x^{4}=Cyy\,\partial x^{4}.
+\end{aligned}
+\]
+
+\section*{附注 1}
+\textbf{921.} 这个积分如此纠缠，以致看来几乎不能用别的方法
+求得，然而它也如此构成，以致看不出进一步积分它的方法，
+因此第一次积分应被判定为只带来了很少的收获。不过，正如
+在前一个问题中我们从另一个来源汲取了完全积分，在这里
+也可以用类似的方式抽出积分；这一点尤其值得注意，因为
+所提出的方程就其本身来看是极难解的。也就是说，我们同样
+置 $\partial x=y\partial v$，而既然有
+\[
+\partial\partial y=\partial x\,\partial.\frac{\partial y}{\partial x}
+=y\partial v\,\partial.\frac{\partial y}{y\partial v},
+\]
+现在取元素 $\partial v$ 为常量，将有
+\[
+\partial\partial y
+=y\partial v\left(\frac{\partial\partial y}{y\partial v^{2}}
+-\frac{\partial y^{2}}{yy\,\partial v}\right)
+=\partial\partial y-\frac{\partial y^{2}}{y}.
+\]
+由此我们的方程取这种形式
+\[
+\begin{aligned}
+&2y^{3}\partial\partial y-yy\,\partial y^{2}
++yy\,\partial v^{2}(\alpha+\beta x+\gamma xx)=0,\quad\text{即}\\
+&2y\partial\partial y-\partial y^{2}
++\partial v^{2}(\alpha+\beta x+\gamma xx)=0,
+\end{aligned}
+\]
+它再次微分后给出
+\[
+\begin{aligned}
+&2y\partial^{3}y+y\partial v^{3}(\beta+2\gamma x)=0,\quad\text{即}\\
+&2\partial^{3}y+\partial v^{3}(\beta+2\gamma x)=0,
+\end{aligned}
+\]
+再微分一次，将产生
+\[
+2\partial^{4}y+2\gamma y\,\partial v^{4}=0,\qquad\text{即}\qquad
+\partial^{4}y+\gamma y\,\partial v^{4}=0;
+\]
+若能从别处解出这个方程，并把 $y$ 的值用 $v$ 表出，则将有
+$x=\int y\partial v$，即不用积分，
+$x=-\dfrac{\partial^{3}y}{\gamma\,\partial v^{3}}
+-\dfrac{\beta}{2\gamma}$。而显然，$y=e^{\lambda v}$ 满足这个
+四阶微分方程，若 $\lambda^{4}+\gamma=0$。于是我们置
+$\gamma=-n^{4}$，$\lambda$ 的四个值将是 $\lambda=\pm n$ 与
+$\lambda=\pm n\surd-1$，由此它的完全积分是
+\[
+y=Ae^{nv}+Be^{-nv}+C\,\mathrm{sin.}\,(nv+\zeta),
+\]
+由此
+\[
+x=+\frac{A}{n}e^{nv}-\frac{B}{n}e^{-nv}
+-\frac{C}{n}\mathrm{cos.}\,(nv+\zeta)+\frac{\beta}{2n^{4}},
+\]
+因此这些值也将满足所提出的 $x$ 与 $y$ 之间的方程，只要
+常数 $A$、$B$、$C$ 与 $\zeta$ 被取为彼此依赖的，使它们也
+适合于量 $\alpha$。也就是说，代入这些值后必须有
+\[
+\alpha+\beta x-n^{4}xx
++\frac{2y\partial\partial y-\partial y^{2}}{\partial v^{2}}=0;
+\]
+在此只需考虑常数项，其中还应算入那些含有角 $nv+\zeta$
+的正弦或余弦的平方的项，因为由它们的组合会产生一个
+常数量。于是既然有
+\[
+\begin{aligned}
+2y&=2Ae^{nv}+2Be^{-nv}+2C\,\mathrm{sin.}\,(nv+\zeta),\\
+\frac{\partial\partial y}{\partial v^{2}}
+&=nnAe^{nv}+nnBe^{-nv}-nnC\,\mathrm{sin.}\,(nv+\zeta),\\
+\frac{\partial y}{\partial v}
+&=nAe^{nv}-nBe^{-nv}+nC\,\mathrm{cos.}\,(nv+\zeta),\\
+x&=\frac{A}{n}e^{nv}-\frac{B}{n}e^{-nv}
+-\frac{C}{n}\mathrm{sin.}\,(nv+\zeta)+\frac{\beta}{2n^{4}},
+\end{aligned}
+\]
+\emph{译注：原书此行 $x$ 式中作 $\mathrm{sin.}$，按上文应作
+$\mathrm{cos.}$；此处照录。}
+取所说的项，将有
+\[
+\begin{aligned}
+\beta x&=\frac{\beta\beta}{2n^{4}},\\
+-n^{4}xx&=2nnAB-nnCC\,\mathrm{cos.}\,(nv+\zeta)^{2}
+-\frac{\beta\beta}{4n^{4}},\\
+\frac{2y\partial\partial y}{\partial v^{2}}
+&=4nnAB-2nnCC\,\mathrm{sin.}\,(nv+\zeta)^{2},\\
+-\frac{\partial y^{2}}{\partial v^{2}}
+&=2nnAB-nnCC\,\mathrm{cos.}\,(nv+\zeta)^{2},
+\end{aligned}
+\]
+因此
+\[
+\alpha+8nnAB-2nnCC+\frac{\beta\beta}{4n^{4}}=0,
+\]
+所以
+\[
+C=\surd\left(\frac{\alpha}{2nn}+\frac{\beta\beta}{8n^{6}}+4AB\right),
+\]
+或
+\[
+\begin{aligned}
+\alpha&=2nn(CC-4AB)-\frac{\beta\beta}{4n^{4}}\quad\text{且}\\
+\alpha+\beta x+\gamma xx
+&=2nn(CC-AB)-\left(\frac{\beta}{2nn}-nnx\right)^{2}.
+\end{aligned}
+\]
+\emph{译注：原书末式作 $CC-AB$，按上式应作 $CC-4AB$；
+此处照录。}
+因此三个常数 $A$、$B$ 与 $\zeta$ 仍是不确定的，以致毫无
+疑问，为 $x$ 与 $y$ 给出的公式展现了完全积分。
+
+\section*{附注 2}
+\textbf{922.} 我们在这两个问题中所处理的二阶微分方程，
+可以化归为类似的形式。因为前一个
+\[
+y(y\partial\partial y+\partial y^{2})+X\partial x^{2}=0,
+\]
+其中 $X=Ax$ 或 $X=\alpha+\beta x$，若置
+$y\partial y=\frac12\partial z$，即 $yy=z$，便取这种形式
+\[
+\frac12\partial\partial z\surd z+X\partial x^{2}=0,
+\]
+它借乘子 $\dfrac{3\partial z^{2}}{4\surd z}+3X\partial x^{2}$
+变为可积分的。而另一个方程
+\[
+yy(2y\partial\partial y+\partial y^{2})+X\partial x^{2}=0,
+\]
+其中 $X=\alpha+\beta x+\gamma xx$，置 $y=z^{2/3}$ 后，
+有
+\[
+\partial y=\frac23z^{-1/3}\partial z\quad\text{且}\quad
+\partial\partial y=\frac23z^{-1/3}\partial\partial z
+-\frac29z^{-4/3}\partial z^{2},
+\]
+由此 $2y\partial\partial y+\partial y^{2}
+=\frac43z^{1/3}\partial\partial z$，这样方程取这种形式
+$\frac43z^{5/3}\partial\partial z+X\partial x^{2}=0$，它借
+这个乘子变为可积分的
+\[
+\frac{16\partial z^{3}}{27z^{5/3}}
+-\frac{4X\partial x^{2}\partial z}{3z^{7/3}}
++\frac{2\partial X\partial x^{2}}{z^{4/3}}.
+\]
+由此我们收集到：对于方程
+$\partial\partial z+\dfrac{2X\partial x^{2}}{\surd z}=0$，
+乘子将是 $\partial z^{2}+X\partial x^{2}\surd z$；
+\emph{译注：原书此处乘子作 $\partial z^{2}+X\partial x^{2}\surd z$，
+按上文与下表应作 $\partial z^{2}+4X\partial x^{2}\surd z$；
+此处照录。}
+而对于方程
+\[
+\partial\partial z+\frac{3X\partial x^{2}}{4z\sqrt[3]{zz}}=0,
+\]
+乘子将是
+\[
+\partial z^{3}-\frac{9X\partial x^{2}\partial z}{4\sqrt[3]{zz}}
++\frac{27}{8}\partial X\partial x^{2}\sqrt[3]{z},
+\]
+即一览之下
+\[
+\begin{array}{l|l}
+\text{对于方程} & \text{乘子将是}\\
+\partial\partial z+\dfrac{X\partial x^{2}}{\surd z}=0,
+& \partial z^{2}+2X\partial x^{2}\surd z,\\[6pt]
+\partial\partial z+\dfrac{X\partial x^{2}}{z\sqrt[3]{zz}}=0,
+& \partial z^{3}+\dfrac{3X\partial x^{2}\partial z}{\sqrt[3]{zz}}
++\dfrac92\partial X\partial x^{2}\sqrt[3]{z}.
+\end{array}
+\]
+\emph{译注：原书表中第二行乘子中间项作 $+$ 号，按上文
+应作 $-$ 号；此处照录。}
+
+此外，这些积分极值得注意，因为它们可以由更高阶的微分
+方程完成。于是，当由这个方程——其中 $\partial v$ 为常量——
+\[
+\partial^{3}y+A\partial v\partial\partial y
++B\partial v^{2}\partial y+Cy\,\partial v^{3}=0
+\]
+有
+\[
+y=\mathfrak{A}e^{\alpha v}+\mathfrak{B}e^{\beta v}
++\mathfrak{C}e^{\gamma v},
+\]
+若 $\alpha$、$\beta$、$\gamma$ 是这个方程的根
+\[
+r^{3}+Ar^{2}+Br+C=0,
+\]
+我们置 $\partial v=\dfrac{\partial x}{y}$，而既然有
+\[
+\partial\partial y=\partial v\,\partial\frac{\partial y}{\partial v}
+=\frac{\partial x}{y}\partial.\frac{y\partial y}{\partial x}
+\quad\text{且}
+\]
+\[
+\partial^{3}y
+=\partial v^{2}\partial.\frac{\partial\partial y}{\partial v^{2}}
+=\partial v^{2}\partial.\left(\frac{1}{\partial v}
+\partial.\frac{\partial y}{\partial v}\right)
+=\frac{\partial x^{2}}{yy}\partial.\left(\frac{y}{\partial x}
+\partial.\frac{y\partial y}{\partial x}\right),
+\]
+若现在我们取 $\partial x$ 为常量，将有
+\[
+\partial\partial y=\partial\partial y+\frac{\partial y^{2}}{y}
+\quad\text{且}\quad
+\partial^{3}y=\frac{1}{yy}\partial.y(y\partial\partial y+\partial y^{2})
+=\partial^{3}y+\frac{4\partial y\partial\partial y}{y}
++\frac{\partial y^{3}}{yy},
+\]
+由此乘以 $yy$，
+\[
+\begin{aligned}
+&yy\,\partial^{3}y+4y\partial y\partial\partial y+\partial y^{3}
++A\partial x(y\partial\partial y+\partial y^{2})\\
+&\qquad+B\partial x^{2}\partial y+C\partial x^{3}=0,
+\end{aligned}
+\]
+它积分后给出
+\[
+yy\,\partial\partial y+y\partial y^{2}+Ay\,\partial x\partial y
++By\,\partial x^{2}+(Cx+D)\partial x^{2}=0,
+\]
+因此它可以借上面的方法积分。
+
+\section*{问题 116}
+\textbf{923.} 确定函数 $P$、$Q$、$R$ 与 $L$、$M$、$N$ 的条件，
+使这个二阶微分方程
+\[
+\partial\partial y+P\partial y^{2}+Q\partial x\partial y
++R\partial x^{2}=0
+\]
+借乘子
+\[
+3L\partial y^{2}+2M\partial x\partial y+N\partial x^{2}
+\]
+变为可积分的。
+
+\emph{解。} 作了乘法之后，含 $\partial\partial y$ 的项的
+积分给出
+\[
+L\partial y^{3}+M\partial x\partial y^{2}+N\partial x^{2}\partial y,
+\]
+因此设积分为
+\[
+L\partial y^{3}+M\partial x\partial y^{2}+N\partial x^{2}\partial y
++V\partial x^{3}=C\partial x^{3},
+\]
+它的微分必须与所提出的式子乘以乘子后相等，由此产生
+\[
+\begin{aligned}
+\partial x^{3}\partial V
+={}&\left[3LP-\left(\frac{\partial L}{\partial y}\right)\right]
+\partial y^{4}\\
+&+\left[3LQ+2MP-\left(\frac{\partial L}{\partial x}\right)
+-\left(\frac{\partial M}{\partial y}\right)\right]
+\partial x\partial y^{3}\\
+&+\left[3LR+2MQ+NP-\left(\frac{\partial M}{\partial x}\right)
+-\left(\frac{\partial N}{\partial y}\right)\right]
+\partial x^{2}\partial y^{2}\\
+&+\left[2MR+NQ-\left(\frac{\partial N}{\partial x}\right)\right]
+\partial x^{3}\partial y+NR\partial x^{4}.
+\end{aligned}
+\]
+这里因此必须有
+\[
+\begin{aligned}
+3LP-\left(\frac{\partial L}{\partial y}\right)&=0,\\
+3LQ+2MP-\left(\frac{\partial L}{\partial x}\right)
+-\left(\frac{\partial M}{\partial y}\right)&=0,\\
+3LR+2MQ+NP-\left(\frac{\partial M}{\partial x}\right)
+-\left(\frac{\partial N}{\partial y}\right)&=0.
+\end{aligned}
+\]
+而这时将有
+\[
+\partial V=\left[2MR+NQ
+-\left(\frac{\partial N}{\partial x}\right)\right]\partial y
++NR\partial x,
+\]
+这个式子必须是可积分的。而由那些方程收集得
+\[
+P=\frac{1}{3L}\left(\frac{\partial L}{\partial y}\right),\qquad
+Q=\frac{1}{3L}\left(\frac{\partial L}{\partial x}\right)
++\frac{1}{3L}\left(\frac{\partial M}{\partial y}\right)
+-\frac{2M}{9LL}\left(\frac{\partial L}{\partial y}\right)
+\quad\text{且}
+\]
+\[
+\begin{aligned}
+R={}&\frac{1}{3L}\left(\frac{\partial M}{\partial x}\right)
++\frac{1}{3L}\left(\frac{\partial N}{\partial y}\right)
+-\frac{N}{9LL}\left(\frac{\partial L}{\partial y}\right)
+-\frac{2M}{9LL}\left(\frac{\partial L}{\partial x}\right)\\
+&-\frac{2M}{9LL}\left(\frac{\partial M}{\partial y}\right)
++\frac{4MM}{27L^{3}}\left(\frac{\partial L}{\partial y}\right).
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{924.} 若 $L$、$M$ 与 $N$ 只是 $x$ 的函数，将有
+$P=0$、$Q=\dfrac{\partial L}{3L\partial x}$ 与
+$R=\dfrac{\partial M}{3L\partial x}
+-\dfrac{2M\partial L}{9LL\partial x}$，由此
+\[
+\partial V=\left(\frac{2M\partial M}{3L\partial x}
+-\frac{4MM\partial L}{9LL\partial x}
++\frac{N\partial L}{3L\partial x}
+-\frac{\partial N}{\partial x}\right)\partial y
++\frac{N\partial M}{3L}-\frac{2MN\partial L}{9LL},
+\]
+而 $\partial y$ 的系数必须是常数。因此除以 $L^{1/3}$，
+将有
+\[
+\frac{C\partial x}{\sqrt[3]{L}}
+=\frac{2M\partial M}{3L\sqrt[3]{L}}
+-\frac{4MM\partial L}{9LL\sqrt[3]{L}}
++\frac{N\partial L}{3L\sqrt[3]{L}}
+-\frac{\partial N}{\sqrt[3]{L}},
+\]
+积分得
+\[
+C\int\frac{\partial x}{\sqrt[3]{L}}
+=\frac{MM}{3L\sqrt[3]{L}}-\frac{N}{\sqrt[3]{L}},\qquad
+\text{即}\qquad
+N=\frac{MM}{3L}-C\sqrt[3]{L}\int\frac{\partial x}{\sqrt[3]{L}},
+\]
+因此
+\[
+V=Cy+\int\left(\frac{\partial M}{3L}
+-\frac{2M\partial L}{9LL}\right)
+\left(\frac{MM}{3L}
+-C\sqrt[3]{L}\int\frac{\partial x}{\sqrt[3]{L}}\right).
+\]
+
+\section*{推论 2}
+\textbf{925.} 设 $M=S\sqrt[3]{L^{2}}$，将有
+\[
+\partial M=\partial S\sqrt[3]{L^{2}}+\frac{2S\partial L}{3\sqrt[3]{L}},
+\qquad\text{且}
+\]
+\[
+\begin{aligned}
+V&=Cy+\frac13\int\frac{\partial S}{\sqrt[3]{L}}
+\left(\frac13SS\sqrt[3]{L}
+-C\sqrt[3]{L}\int\frac{\partial x}{\sqrt[3]{L}}\right),\quad\text{即}\\
+V&=Cy+\frac{1}{27}S^{3}
+-\frac13C\int\partial S\int\frac{\partial x}{\sqrt[3]{L}},
+\end{aligned}
+\]
+而这时
+\[
+N=\frac13SS\sqrt[3]{L}
+-C\sqrt[3]{L}\int\frac{\partial x}{\sqrt[3]{L}}
+=\left(\frac13SS-C\int\frac{\partial x}{\sqrt[3]{L}}\right)\sqrt[3]{L},
+\]
+以及 $P=0$、$Q=\dfrac{\partial L}{3L\partial x}$ 与
+$R=\dfrac{\partial S}{3\partial x\sqrt[3]{L}}$。因此这个方程
+\[
+\partial\partial y+\frac{\partial L\partial y}{3L}
++\frac{\partial S\partial x}{3\sqrt[3]{L}}=0
+\]
+借乘子
+\[
+3L\partial y^{2}+2S\partial x\partial y\sqrt[3]{L^{2}}
++\partial x^{2}\left(\frac13SS
+-C\int\frac{\partial x}{\sqrt[3]{L}}\right)\sqrt[3]{L}
+\]
+变为可积分的；积分是
+\[
+\begin{aligned}
+&L\partial y^{3}+S\partial x\partial y^{2}\sqrt[3]{LL}
++\partial x^{2}\partial y\left(\frac13SS
+-C\int\frac{\partial x}{\sqrt[3]{L}}\right)\sqrt[3]{L}
++Cy\,\partial x^{3}\\
+&\qquad+\frac{1}{27}S^{3}\partial x^{3}
+-\frac13C\partial x^{3}\int\partial S
+\int\frac{\partial x}{\sqrt[3]{L}}=0.
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{926.} 这里无论为常数 $C$ 取什么值，都必须产生
+同一个积分。由此若 $C=0$，方程
+\[
+\partial\partial y+\frac{\partial L\partial y}{3L}
++\frac{\partial S\partial x}{3\sqrt[3]{L}}=0
+\]
+的乘子将是
+\[
+3L\partial y^{2}+2S\partial x\partial y\sqrt[3]{L^{2}}
++\frac13SS\partial x^{2}\sqrt[3]{L},
+\]
+积分是
+\[
+L\partial y^{3}+S\partial x\partial y^{2}\sqrt[3]{LL}
++\frac13SS\partial x^{2}\partial y\sqrt[3]{L}
++\frac{1}{27}S^{3}\partial x^{3}=D\partial x^{3},
+\]
+即 $\left(\partial y\sqrt[3]{L}+\frac13S\partial x\right)^{3}
+=D\partial x^{3}$。
+
+\section*{附注 1}
+\textbf{927.} 由同样的条件，若给出函数 $P$、$Q$ 与 $R$，
+也可以确定函数 $L$、$M$、$N$——就最后一个可积性条件
+所容许的而言。例如若 $P=\dfrac{n}{y}$、$Q=0$，且 $R$ 只是
+$x$ 的函数，设 $R=X$，使有这个方程
+\[
+\partial\partial y+\frac{n\partial y^{2}}{y}+X\partial x^{2}=0,
+\]
+若取它的乘子为
+\[
+3L\partial y^{2}+2M\partial x\partial y+N\partial x^{2},
+\]
+使积分是
+\[
+L\partial y^{3}+M\partial x\partial y^{2}+N\partial x^{2}\partial y
++V\partial x^{3}=C\partial x^{3},
+\]
+首先将有 $\dfrac{3nL}{y}
+-\left(\dfrac{\partial L}{\partial y}\right)=0$，取 $x$ 为常量时
+$\dfrac{\partial L}{L}=\dfrac{3n\partial y}{y}$，由此
+$L=Sy^{3n}$，其中 $S$ 表示 $x$ 的函数。其次有
+\[
+\frac{2nM}{y}-y^{3n}\frac{\partial S}{\partial x}
+-\left(\frac{\partial M}{\partial y}\right)=0,
+\]
+取 $x$ 为常量时
+\[
+\partial M-\frac{2nM\partial y}{y}
++\frac{\partial S}{\partial x}\cdot y^{3n}\partial y=0,
+\]
+它乘以 $y^{-2n}$ 并积分后给出
+\[
+y^{-2n}M+\frac{\partial S}{(n+1)\partial x}y^{n+1}
+=T\ \text{（$x$ 的函数）}.
+\]
+因此
+\[
+M=Ty^{2n}-\frac{\partial S}{(n+1)\partial x}y^{3n+1}.
+\]
+第三，必须有
+\[
+3SXy^{3n}+\frac{nN}{y}-\frac{\partial T}{\partial x}\cdot y^{2n}
++\frac{\partial\partial S}{(n+1)\partial x^{2}}\cdot y^{3n+1}
+-\frac{\partial N}{\partial y}=0,
+\]
+由此取 $x$ 为常量时
+\[
+\partial N+\frac{nN\partial y}{y}
++\frac{\partial T}{\partial x}\cdot y^{2n}\partial y
+-\frac{\partial\partial S}{(n+1)\partial x^{2}}y^{3n+1}\partial y
+-3SXy^{3n}\partial y=0,
+\]
+\emph{译注：原书此式 $\dfrac{nN\partial y}{y}$ 前作 $+$ 号，
+按上式及下文积分应作 $-$ 号；此处照录。}
+它乘以 $y^{-n}$ 并积分后给出
+\[
+y^{-n}N+\frac{\partial T}{(n+1)\partial x}y^{n+1}
+-\frac{\partial\partial S}{2(n+1)^{2}\partial x^{2}}y^{2n+2}
+-\frac{3SX}{2n+1}y^{2n+1}=Uf\colon x,
+\]
+即
+\[
+N=Uy^{n}-\frac{\partial T}{(n+1)\partial x}y^{2n+1}
++\frac{\partial\partial S}{2(n+1)^{2}\partial x^{2}}y^{3n+2}
++\frac{3SX}{2n+1}y^{3n+1}.
+\]
+而由这些有
+\[
+\begin{aligned}
+\partial V={}&\partial y\left\{
+2TXy^{2n}-\frac{2X\partial S}{(n+1)\partial x}y^{3n+1}
+-\frac{\partial U}{\partial x}\cdot y^{n}
++\frac{\partial\partial T}{(n+1)\partial x^{2}}y^{2n+1}\right.\\
+&\qquad\left.
+-\frac{\partial^{3}S}{2(n+1)^{2}\partial x^{3}}y^{3n+2}
+-\frac{3\partial.SX}{(2n+1)\partial x}y^{3n+1}\right\}\\
+&+X\partial x\left(Uy^{n}
+-\frac{\partial T}{(n+1)\partial x}y^{2n+1}\right.\\
+&\qquad\left.
++\frac{\partial\partial S}{2(n+1)^{2}\partial x^{2}}y^{3n+2}
++\frac{3SX}{2n+1}y^{3n+1}\right),
+\end{aligned}
+\]
+这个式子要容许积分，必须有
+\[
+\begin{aligned}
+&2y^{2n}\partial.TX
+-2y^{3n+1}\cdot\frac{\partial.X\partial S}{(n+1)\partial x}
+-y^{n}\cdot\frac{\partial\partial U}{\partial x}
++y^{2n+1}\cdot\frac{\partial^{3}T}{(n+1)\partial x^{2}}\\
+&-y^{3n+2}\cdot
+\frac{\partial^{4}S}{2(n+1)^{2}\partial x^{3}}
+-3y^{3n+1}\frac{\partial\partial.SX}{(2n+1)\partial x}
+-nUXy^{n-1}\partial x\\
+&+\frac{(2n+1)X\partial T}{n+1}y^{2n}
+-\frac{(3n+2)X\partial\partial S}{2(n+1)^{2}\partial x}y^{3n+1}
+-\frac{3(3n+1)SXX\partial x}{2n+1}y^{3n}=0,
+\end{aligned}
+\]
+这里因此 $y$ 的各个幂次，就它们互不相等而言，必须分别
+被消去。因此幂次 $y^{n-1}$ 给出 $U=0$；由此幂次 $y^{n}$
+也被化为零。幂次 $y^{2n}$ 给出
+\[
+(2n+2)T\partial X+(2n+2)X\partial T+(2n+1)X\partial T=0,
+\]
+即 $X^{2n+2}T^{4n+3}=A$；而幂次 $y^{2n+1}$ 给出
+$\partial^{3}T=0$，即 $T=\alpha+\beta x+\gamma xx$。而幂次
+$y^{3n}$ 要求 $S=0$，除非 $n=-\frac13$；在这种情形下，
+幂次 $y^{3n+1}$ 与 $y^{3n+2}$ 也自行消失。于是既然
+$U=0$、$S=0$ 且 $T=\alpha+\beta x+\gamma xx$，由此
+$X=B(\alpha+\beta x+\gamma xx)^{\frac{-4n-3}{2n+2}}$，
+这个方程
+\[
+\partial\partial y+\frac{n\partial y^{2}}{y}
++B(\alpha+\beta x+\gamma xx)^{\frac{-4n-3}{2n+2}}\partial x^{2}=0
+\]
+借乘子
+\[
+2(\alpha+\beta x+\gamma xx)y^{2n}\partial y
+-\frac{\partial x(\beta+2\gamma x)}{n+1}y^{2n+1}
+\]
+变为可积分的。
+\emph{译注：原书乘子如此印；按上文 $L$、$M$、$N$ 之值，
+应作 $2(\alpha+\beta x+\gamma xx)y^{2n}\partial x\partial y
+-\dfrac{\partial x^{2}(\beta+2\gamma x)}{n+1}y^{2n+1}$；
+此处照录。}
+
+\section*{附注 2}
+\textbf{928.} 尽管这一方法远未得到充分培植，然而本章所给的
+例证已充分表明，我们可望从中得到多大的进展，因此它的
+培植似乎极应推荐给几何学家。既然适用于二阶微分方程
+求解的方法已经相当清楚地阐明，我们便进到下一章，在那里
+我们将展示这类方程借无穷级数的积分——就其能够方便地
+做到而言。
+
+% 本文件止于 §928；全章 §906--§928 已全译，
+% 其中 §920--§928（原书 p.139--150）为续译补全，
+% 已替换原「后半注释」提要。

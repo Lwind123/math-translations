@@ -1,0 +1,1540 @@
+% 欧拉《积分学原理》卷二 第一节（Sectio prima）第八章
+% De aliarum aequationum differentio-differentialium
+% resolutione per series infinitas
+% 《论其他二阶微分方程借无穷级数的求解》
+% 底本：source/vol2.pdf（拉丁原文公版，第二版），原书
+% p.183--210，§967--§992，问题 122--124。本文件全译全章。
+% 定位：原书 p.183--207 为 PDF 第 193--217 页，p.208--210
+% 为 PDF 第 228--230 页，下一章始于原书 p.211（PDF 第
+% 231 页）。底本扫描在原书 p.207 之后重复插入 p.198--207
+% 十叶（PDF 第 218--227 页与第 208--217 页相同），译时
+% 只取一次；本章无缺页。原书 p.200 一叶扫描略斜、左缘
+% 有重影，文字仍可辨，并与重复叶互校。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x、\partial\partial y，
+% 平方写作 xx，l 为双曲对数（今自然对数），
+% sin./cos. 照录；系数依次为 a,b；c,e；f,g，
+% 哥特字母 \mathfrak{A},\mathfrak{B},\dots\ 与
+% \mathfrak{b} 照原书。术语首见括号注拉丁文。
+% 原书疑似误印处照录并加译注，未默改（见 §973、§976、
+% §981、§992）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论其他二阶微分方程借无穷级数的求解}
+% De aliarum aequationum differentio-differentialium
+% resolutione per series infinitas
+
+\noindent\emph{译者按：本章原书 p.183--210，§967--§992，
+共问题 122--124，本文件逐句全译。底本扫描在 p.207 后
+重复 p.198--207 十叶，只译一次；无缺页。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 译者示意图：本章三条路线（§967、§973、§985）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.8)
+    {一般形式（§967）\\
+     $xx(a+bx^{n})\partial\partial y
+     +x(c+ex^{n})\partial x\partial y
+     +(f+gx^{n})y\partial x^{2}=0$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.0)
+    {试设升幂级数 $y=Ax^{\lambda}+Bx^{\lambda+n}+\cdots$\\
+     由 $\lambda(\lambda-1)a+\lambda c+f=0$ 定 $\lambda$，
+     递推定系数};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (-2.6,0.9)
+    {两根相等或差被 $n$ 整除（§973）\\
+     引入对数：$y=u+\alpha v+v\,lx$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (2.6,0.9)
+    {两根为虚数（§985）\\
+     $y=v\,\mathrm{sin.}\,\mu lx
+     +u\,\mathrm{cos.}\,\mu lx$};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-1.2)
+    {两条级数合并为完全积分\\
+     （\emph{integrale completum}）；\\
+     系数中途为零时级数截断为有限形式};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softorange] (b) -- (d);
+  \draw[->,very thick,softgreen] (c) -- (e);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-2.7)
+    {译者示意图。降幂级数与升幂级数互为镜像（§967 另法），\\
+     特殊情形下对数项消失、积分成为代数形式（§980--§983）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 122}
+\textbf{967.} 展示那些可以方便地借级数求解的二阶微分
+方程（\emph{aequationes differentio-differentiales}）的
+一般形式，并求出它们的积分。
+
+\emph{解。} 首先，其他方程不能方便地借级数求解，除非
+其中另一个变量 $y$ 连同它的微分 $\partial y$ 与
+$\partial\partial y$ 处处至多占一维；因为若在任何地方
+进入多于一维，为 $y$ 代入无穷级数时我们就会陷入过于
+繁重的计算。这类方程因此包含在这一形式中
+\[
+\partial\partial y+M\partial x\partial y+Ny\partial x^{2}
+=X\partial x^{2}.
+\]
+而为了使所设级数的每一项只由前一项确定——这是求解
+最值得注意的情形——就另一个变量 $x$ 而言，只应有
+两类项，如果我们看 $x$ 连同它的微分 $\partial x$ 所构成
+的维数的话。因此首先，略去项 $X\partial x^{2}$，以这种
+方式可求解的方程包含在这一形式中
+\[
+xx(a+bx^{n})\partial\partial y+x(c+ex^{n})\partial x\partial y
++(f+gx^{n})y\partial x^{2}=0.
+\]
+为求解它，我们设
+\[
+y=Ax^{\lambda}+Bx^{\lambda+n}+Cx^{\lambda+2n}
++Dx^{\lambda+3n}+\text{etc.},
+\]
+作了代入之后，下列级数之和必须化为零
+\[
+\begin{aligned}
+&\lambda(\lambda-1)Aax^{\lambda}
++(\lambda+n)(\lambda+n-1)Bax^{\lambda+n}
++(\lambda+2n)(\lambda+2n-1)Cax^{\lambda+2n}+\text{etc.}\\
+&\qquad\qquad+\lambda(\lambda-1)Ab
+\qquad\qquad+(\lambda+n)(\lambda+n-1)Bb\\
+&+\lambda Ac\qquad\qquad+(\lambda+n)Bc
+\qquad\qquad+(\lambda+2n)Cc\\
+&\qquad\qquad+\lambda Ae\qquad\qquad+(\lambda+n)Be\\
+&+Af\qquad\qquad+Bf\qquad\qquad+Cf\\
+&\qquad\qquad+Ag\qquad\qquad+Bg.
+\end{aligned}
+\]
+这里因此首先，指数 $\lambda$ 必须这样取，使
+\[
+\lambda(\lambda-1)a+\lambda c+f=0,
+\]
+然后对其余系数必须有
+\[
+\begin{aligned}
+\bigl[(\lambda+n)(\lambda+n-1)a+(\lambda+n)c+f\bigr]B
+&=-\bigl[\lambda(\lambda-1)b+\lambda e+g\bigr]A,\\
+\bigl[(\lambda+2n)(\lambda+2n-1)a+(\lambda+2n)c+f\bigr]C
+&=-\bigl[(\lambda+n)(\lambda+n-1)b+(\lambda+n)e+g\bigr]B,\\
+\bigl[(\lambda+3n)(\lambda+3n-1)a+(\lambda+3n)c+f\bigr]D
+&=-\bigl[(\lambda+2n)(\lambda+2n-1)b+(\lambda+2n)e+g\bigr]C,\\
+&\text{etc.}
+\end{aligned}
+\]
+因此既然有 $\lambda(\lambda-1)a+\lambda c+f=0$，若为
+简短起见我们置 $\lambda(\lambda-1)b+\lambda e+g
+=\mathfrak{b}$，便有
+\[
+\begin{aligned}
+\bigl[n(n+2\lambda-1)a+nc\bigr]B&=-\mathfrak{b}A,\\
+\bigl[2n(2n+2\lambda-1)a+2nc\bigr]C
+&=-\bigl[n(n+2\lambda-1)b+ne+\mathfrak{b}\bigr]B,\\
+\bigl[3n(3n+2\lambda-1)a+3nc\bigr]D
+&=-\bigl[2n(2n+2\lambda-1)b+2ne+\mathfrak{b}\bigr]C,\\
+&\text{etc.}
+\end{aligned}
+\]
+因此除非 $a=0$，为 $\lambda$ 求得两个值，即
+\[
+\lambda=\frac{a-c\pm\surd\bigl[(a-c)^{2}-4af\bigr]}{2a},
+\]
+为 $y$ 求得两条级数，它们以任意方式合并，都给出所
+提出方程的完全积分。
+
+\emph{另法。} 所提出的方程是
+\[
+xx(a+bx^{n})\partial\partial y+x(c+ex^{n})\partial x\partial y
++(f+gx^{n})y\partial x^{2}=0,
+\]
+级数也可以按逆序设为
+\[
+y=Ax^{\lambda}+Bx^{\lambda-n}+Cx^{\lambda-2n}
++Dx^{\lambda-3n}+\text{etc.},
+\]
+由此产生须化为零的式子
+\[
+\begin{aligned}
+&+\lambda(\lambda-1)Abx^{\lambda}
++(\lambda-n)(\lambda-n-1)Bbx^{\lambda-n}
++(\lambda-2n)(\lambda-2n-1)Cbx^{\lambda-2n}+\text{etc.}\\
+&\qquad\qquad+\lambda(\lambda-1)Aa
+\qquad\qquad+(\lambda-n)(\lambda-n-1)Ba\\
+&+\lambda Ae\qquad\qquad+(\lambda-n)Be
+\qquad\qquad+(\lambda-2n)Ce\\
+&\qquad\qquad+\lambda Ac\qquad\qquad+(\lambda-n)Bc\\
+&+Ag\qquad\qquad+Bg\qquad\qquad+Cg\\
+&\qquad\qquad+Af\qquad\qquad+Bf.
+\end{aligned}
+\]
+这里因此必须这样取指数 $\lambda$，使
+\[
+\lambda(\lambda-1)b+\lambda e+g=0.
+\]
+然后若我们置 $\lambda(\lambda-1)a+\lambda c+f
+=\mathfrak{b}$，系数的确定将如下
+\[
+\begin{aligned}
+n\bigl[(n-2\lambda+1)b-e\bigr]B&=-\mathfrak{b}A,\\
+2n\bigl[(2n-2\lambda+1)b-e\bigr]C
+&=-\bigl[n(n-2\lambda+1)a-ne+\mathfrak{b}\bigr]B,\\
+3n\bigl[(3n-2\lambda+1)b-e\bigr]D
+&=-\bigl[2n(2n-2\lambda+1)a-2ne+\mathfrak{b}\bigr]C,\\
+&\text{etc.}
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{968.} 由前一种求解，若 $i$ 表示一个正整数，
+所设级数将在某处中断，如果有
+\[
+in(in+2\lambda-1)b+ine+\mathfrak{b}=0,
+\]
+或
+\[
+(\lambda+in)(\lambda+in-1)b+(\lambda+in)e+g=0,
+\]
+即
+\[
+\left.
+\begin{aligned}
+&\lambda\lambda b+\lambda(2in-1)b+in(in-1)b\\
+&\qquad+\lambda e\qquad\qquad+ine+g
+\end{aligned}
+\right\}=0.
+\]
+
+\section*{推论 2}
+\textbf{969.} 因此我们的方程容许积分，如果字母 $f$ 与
+$g$ 这样配合，使
+\[
+f=-\lambda(\lambda-1)a-\lambda c\qquad\text{且}\qquad
+g=-(\lambda+in)(\lambda+in-1)b-(\lambda+in)e.
+\]
+或者，取两个数 $\mu$ 与 $\nu$，使 $\nu-\mu$ 能被指数
+$n$ 整除，如果有
+\[
+f=-\mu(\mu-1)a-\mu c\qquad\text{且}\qquad
+g=-\nu(\nu-1)b-\nu e.
+\]
+
+\section*{推论 3}
+\textbf{970.} 既然由此
+\[
+\mu=\frac{a-c+\surd\bigl[(a-c)^{2}-4af\bigr]}{2a}
+\qquad\text{且}\qquad
+\nu=\frac{b-e+\surd\bigl[(b-e)^{2}-4bg\bigr]}{2b},
+\]
+方程将有代数积分，如果 $\nu-\mu=in$，其中 $i$ 表示
+正整数；即如果
+\[
+in=\frac{c}{2a}-\frac{e}{2b}
+\pm\frac{\surd\bigl[(b-e)^{2}-4bg\bigr]}{2b}
+\mp\frac{\surd\bigl[(a-c)^{2}-4af\bigr]}{2a}.
+\]
+
+\section*{推论 4}
+\textbf{971.} 而在求级数时若发生指数 $\lambda$ 成为
+虚数的情形，应当注意
+\[
+x^{\alpha+\beta\surd-1}=x^{\alpha}e^{\beta\surd-1\,lx}
+=x^{\alpha}\bigl(\mathrm{cos.}\,\beta lx
++\surd-1\,\mathrm{sin.}\,\beta lx\bigr),
+\]
+由此两条级数将能这样合并，使积分取得实形式。
+
+\section*{附注}
+\textbf{972.} 两种求解一般地看，都为变量 $y$ 提供双重
+级数，对应于指数 $\lambda$ 的双重值，它们的合并展示
+完全积分。也就是说，前一种求解为指数 $\lambda$ 提供
+这两个值
+\[
+\lambda=\frac{a-c\pm\surd\bigl[(a-c)^{2}-4af\bigr]}{2a},
+\]
+后一种求解则提供
+\[
+\lambda=\frac{b-e\pm\surd\bigl[(b-e)^{2}-4bg\bigr]}{2b},
+\]
+这样完全积分便能以双重方式表出；这两种形式虽然极不
+相同，甚至有时一种按虚指数推进、另一种有实指数，
+却必须彼此等价。甚至还可能发生，一种求解或甚至两种
+求解都不适于展示完全积分，因为它只提供一条级数。
+这种不便对两种求解都可能以双重方式发生；也就是说，
+对前一种求解，其中指数 $\lambda$ 必须由这个方程确定
+\[
+\lambda(\lambda-1)a+\lambda c+f=0,
+\]
+由此只能为 $\lambda$ 求出一个值，如果或者 $a=0$，
+或者 $4af=(a-c)^{2}$；前一情形只有 $\lambda=-\dfrac{f}{c}$，
+另一个 $\lambda$ 值仿佛趋于无穷。后一情形 $\lambda$ 的
+两个值彼此相等，即 $\lambda=\dfrac{a-c}{2a}$。同样的
+不便在后一种求解中发生，如果或者 $b=0$，或者
+$4bg=(b-e)^{2}$；由此可见，可能一种求解受这种不便
+之累而另一种不受，甚至两种都受其污染。因此应当展示，
+在这些情形下完全积分应当怎样求出，我们也要把
+$\lambda$ 的两个值都成为虚数的情形归到这里，因为为
+去掉虚形式，需要一种特殊的技巧。最后，当 $\lambda$
+的两个值的差能被指数 $n$ 整除时，展示 $y$ 的两条级数
+也受到困难，这类情形的展开也值得说明。
+
+\section*{问题 123}
+\textbf{973.} 所提出的二阶微分方程是
+\[
+xx(a+bx^{n})\partial\partial y+x(c+ex^{n})\partial x\partial y
++(f+gx^{n})y\partial x^{2}=0,
+\]
+如果发生为 $y$ 所设的两条升幂级数或者合并为一条、
+或者一条成为不可能的情形，借级数表出完全积分。
+
+\emph{解。} 设级数
+\[
+y=Ax^{\lambda}+Bx^{\lambda+n}+Cx^{\lambda+2n}
++Dx^{\lambda+3n}+\text{etc.},
+\]
+如果发生 $\lambda$ 由方程
+\[
+\lambda(\lambda-1)a+\lambda c+f=0
+\]
+得到的两个值或者相等、或者差能被 $n$ 整除的情形，
+$y$ 的值除 $x$ 的幂之外还将包含 $x$ 的对数。因此为
+求解方程，我们立即置 $y=u+v\,lkx$，使
+$y=u+v\,lx+\alpha v$，其中 $\alpha$ 表示任意常数。
+由此将有
+\[
+\begin{aligned}
+\partial y&=\partial u+\frac{v\partial x}{x}
++\partial v\,lkx,\\
+\partial\partial y&=\partial\partial u
++\frac{2\partial x\partial v}{x}
+-\frac{v\partial x^{2}}{xx}
++\partial\partial v\,lkx,
+\end{aligned}
+\]
+代入这些值之后，我们的方程将取这种形式
+\[
+\left.
+\begin{aligned}
+&xx(a+bx^{n})\partial\partial u
++2x(a+bx^{n})\partial x\partial v
+-(a+bx^{n})v\partial x^{2}\\
+&\qquad+x(c+ex^{n})\partial x\partial u
++(c+ex^{n})v\partial x^{2}\\
+&\qquad\qquad\qquad+(f+gx^{n})u\partial x^{2}\\
+&+\bigl[xx(a+bx^{n})\partial\partial v
++x(c+ex^{n})\partial x\partial v
++(f+gx^{n})v\partial x^{2}\bigr]lkx
+\end{aligned}
+\right\}=0,
+\]
+\emph{译注：原书此处及下文对数作 $lkx$，即 $l(kx)$，
+$\alpha=lk$；§974 起写作 $lx$ 并把 $\alpha v$ 单列，
+此处照录。}
+其中被对数影响的后一部分必须单独等于零。因此置
+\[
+v=Ax^{\lambda}+Bx^{\lambda+n}+Cx^{\lambda+2n}
++Dx^{\lambda+3n}+\text{etc.},
+\]
+给指数 $\lambda$ 由方程
+\[
+\lambda(\lambda-1)a+\lambda c+f=0
+\]
+赋予那个不受任何不便影响的值；对其余系数，置
+$\lambda(\lambda-1)b+\lambda e+g=n\mathfrak{b}$，
+将如下
+\[
+\begin{aligned}
+\bigl[(n+2\lambda-1)a+c\bigr]B+\mathfrak{b}A&=0,\\
+2\bigl[(2n+2\lambda-1)a+c\bigr]C
++\bigl[(n+2\lambda-1)b+e\bigr]B+\mathfrak{b}B&=0,\\
+3\bigl[(3n+2\lambda-1)a+c\bigr]D
++2\bigl[(2n+2\lambda-1)b+e\bigr]C+\mathfrak{b}C&=0,\\
+4\bigl[(4n+2\lambda-1)a+c\bigr]E
++3\bigl[(3n+2\lambda-1)b+e\bigr]D+\mathfrak{b}D&=0,\\
+&\text{etc.}
+\end{aligned}
+\]
+这样确定了这些系数、其中第一个 $A$ 留给我们任意
+决定之后，我们置
+\[
+u=\Delta+\mathfrak{A}x^{\lambda}
++\mathfrak{B}x^{\lambda+n}
++\mathfrak{C}x^{\lambda+2n}
++\mathfrak{D}x^{\lambda+3n}+\text{etc.},
+\]
+这个值连同为 $v$ 求得的级数代入前一个方程之后，
+下列级数必须化为零
+\[
+\begin{aligned}
+&xx(a+bx^{n})\frac{\partial\partial\Delta}{\partial x^{2}}
++\lambda(\lambda-1)\mathfrak{A}ax^{\lambda}
++(\lambda+n)(\lambda+n-1)\mathfrak{B}ax^{\lambda+n}
++(\lambda+2n)(\lambda+2n-1)\mathfrak{C}ax^{\lambda+2n}
++\text{etc.}\\
+&+x(c+ex^{n})\frac{\partial\Delta}{\partial x}
+\qquad\qquad+\lambda(\lambda-1)\mathfrak{A}b
+\qquad\qquad+(\lambda+n)(\lambda+n-1)\mathfrak{B}b\\
+&\qquad\qquad+\lambda\mathfrak{A}c
+\qquad\qquad+(\lambda+n)\mathfrak{B}c
+\qquad\qquad+(\lambda+2n)\mathfrak{C}c\\
+&+(f+gx^{n})\Delta
+\qquad\qquad+\lambda\mathfrak{A}e
+\qquad\qquad+(\lambda+n)\mathfrak{B}e\\
+&\qquad\qquad+\mathfrak{A}f\qquad\qquad
++\mathfrak{B}f\qquad\qquad+\mathfrak{C}f\\
+&\qquad\qquad\qquad\qquad+\mathfrak{A}g
+\qquad\qquad+\mathfrak{B}g\\
+&\qquad\qquad+2\lambda Aa\qquad\qquad
++2(\lambda+n)Ba\qquad\qquad+2(\lambda+2n)Ca\\
+&\qquad\qquad\qquad\qquad+2\lambda Ab
+\qquad\qquad+2(\lambda+n)Bb\\
+&\qquad\qquad\qquad\qquad+B(c-a)
+\qquad\qquad+C(c-a)\\
+&\qquad\qquad+A(c-a)\qquad\qquad
++A(e-b)\qquad\qquad+B(e-b).
+\end{aligned}
+\]
+而既然有
+\[
+\lambda(\lambda-1)a+\lambda c+f=0\qquad\text{且}\qquad
+\lambda(\lambda-1)b+\lambda e+g=n\mathfrak{b},
+\]
+这个式子将变换为这种形式
+\[
+\begin{aligned}
+&xx(a+bx^{n})\frac{\partial\partial\Delta}{\partial x^{2}}
++x(c+ex^{n})\frac{\partial\Delta}{\partial x}
++(f+gx^{n})\Delta\\
+&+\bigl[(2\lambda-1)a+c\bigr]Ax^{\lambda}
++\bigl[(2n+2\lambda-1)a+c\bigr]Bx^{\lambda+n}
++\bigl[(4n+2\lambda-1)a+c\bigr]Cx^{\lambda+2n}
++\text{etc.}\\
+&\qquad\qquad+\bigl[(2\lambda-1)b+e\bigr]A
+\qquad\qquad+\bigl[(2n+2\lambda-1)b+e\bigr]B\\
+&\qquad\qquad+n\bigl[(n+2\lambda-1)a+c\bigr]\mathfrak{B}
+\qquad+2n\bigl[(2n+2\lambda-1)a+c\bigr]\mathfrak{C}\\
+&\qquad\qquad\qquad\qquad\qquad
++n\bigl[(n+2\lambda-1)b+e\bigr]\mathfrak{B}\\
+&\qquad\qquad+n\mathfrak{b}\mathfrak{A}
+\qquad\qquad+n\mathfrak{b}\mathfrak{B},
+\end{aligned}
+\]
+其中 $\Delta$ 表示级数
+$\mathfrak{A}x^{\lambda}+\mathfrak{B}x^{\lambda+n}+\text{etc.}$
+中要略去的某些项，这样按逆序便有
+\[
+\Delta=\mathfrak{a}x^{\lambda-n}
++\mathfrak{b}x^{\lambda-2n}
++\mathfrak{c}x^{\lambda-3n}+\cdots
++\mathfrak{j}x^{\lambda-in}.
+\]
+这个开头在每种情形下应当怎样构成，须注意以下几点。
+
+I. 这个开头不能成立，除非有
+\[
+(\lambda-in)(\lambda-in-1)a+(\lambda-in)c+f=0,
+\]
+因此既然有 $\lambda(\lambda-1)a+\lambda c+f=0$，
+由此将有
+\[
+\lambda=in+\frac{a-c-\surd\bigl[(a-c)^{2}-4af\bigr]}{2a},
+\]
+而由此
+\[
+\lambda=\frac{a-c+\surd\bigl[(a-c)^{2}-4af\bigr]}{2a},
+\]
+因为这两个值不能相合，除非在那里根号取负号、这里
+取正号。而使这两个值相等，便有
+\[
+in=\frac12\surd\bigl[(a-c)^{2}-4af\bigr],\qquad\text{即}\qquad
+iinn\,aa=(a-c)^{2}-4af,
+\]
+由此
+\[
+f=\frac{(a-c)^{2}}{4a}-\frac14iinn\,a,
+\]
+由此有 $\lambda=\dfrac{a-c}{2a}+\dfrac12in$。因此如果
+所提出的方程这样配合，使
+\[
+ina=\surd\bigl[(a-c)^{2}-4af\bigr],
+\]
+那么取 $\lambda=\dfrac{a-c}{2a}+\dfrac12in$，并为 $v$
+取级数 $v=Ax^{\lambda}+Bx^{\lambda+n}+\text{etc.}$，
+另一条级数 $u$ 应当这样构成
+\[
+u=\mathfrak{j}x^{\lambda-in}+\cdots
++\mathfrak{a}x^{\lambda-n}
++\mathfrak{A}x^{\lambda}
++\mathfrak{B}x^{\lambda+n}
++\mathfrak{C}x^{\lambda+2n}+\text{etc.}
+\]
+这是 $\lambda$ 由方程 $\lambda(\lambda-1)a+\lambda c+f=0$
+得到的两个值的差能被 $n$ 整除的情形，这里应当注意，
+级数 $v$ 必须从 $\lambda$ 的较大值开始，级数 $u$ 则
+从较小值开始。
+
+II. 开头 $\Delta$ 不能略去，除非有
+$(2\lambda-1)a+c=0$；这种情形下
+$\lambda=\dfrac{a-c}{2a}$；而这是方程
+$\lambda(\lambda-1)a+\lambda c+f=0$ 的两个根彼此相等
+的情形，因此 $f=\dfrac{(a-c)^{2}}{4a}$。所以这种情形
+包含在前一种情形中，在那里取 $i=0$。因此以这种方式
+将求解 $\lambda$ 的两个值或者彼此相等、或者差能被
+指数 $n$ 整除的情形。这样便求得由两条升幂级数 $v$
+与 $u$ 表出的完全积分，其中 $v$ 乘以 $lx$。
+
+\section*{推论 1}
+\textbf{974.} 因此当所提出方程中系数 $a$、$c$ 与 $f$
+这样配合，使方程 $\lambda(\lambda-1)a+\lambda c+f=0$
+的根是 $\lambda=\mu$ 与 $\lambda=\mu-in$，其中 $i$
+表示正整数时，完全积分将有这种形式
+$y=u+\alpha v+v\,lx$。
+
+\section*{推论 2}
+\textbf{975.} 而这里两个量 $v$ 与 $u$ 将能由这些方程
+确定
+\[
+\begin{aligned}
+\text{I.}\quad&
+xx(a+bx^{n})\partial\partial v
++x(c+ex^{n})\partial x\partial v
++(f+gx^{n})v\partial x^{2}=0,\\
+\text{II.}\quad&
+\left.
+\begin{aligned}
+&xx(a+bx^{n})\partial\partial u
++x(c+ex^{n})\partial x\partial u
++(f+gx^{n})u\partial x^{2}\\
+&\qquad+2x(a+bx^{n})\partial x\partial v
+-(a+bx^{n})v\partial x^{2}\\
+&\qquad\qquad\qquad+(c+ex^{n})v\partial x^{2}
+\end{aligned}
+\right\}=0,
+\end{aligned}
+\]
+这样置
+\[
+\begin{aligned}
+v&=Ax^{\mu}+Bx^{\mu+n}+Cx^{\mu+2n}+Dx^{\mu+3n}+\text{etc.},\\
+u&=\mathfrak{A}x^{\mu-in}
++\mathfrak{B}x^{\mu-in+n}
++\mathfrak{C}x^{\mu-in+2n}
++\mathfrak{D}x^{\mu-in+3n}+\text{etc.}
+\end{aligned}
+\]
+也就是说，代入这些级数，将能由一个系数确定所有系数。
+
+\section*{附注}
+\textbf{976.} 因此借助于 $x$ 的对数，在我们提到的这些
+情形下，所提出方程的完全积分能借升幂级数展示，而
+不用这个技巧只能求得特积分。因为当方程
+$\lambda(\lambda-1)a+\lambda c+f=0$ 有两个根、其差能被
+指数 $n$ 整除，例如 $\lambda=\mu$ 与 $\lambda=\mu-in$
+时，用前一种方法只能确定从幂 $x^{\mu}$ 开始的那条
+级数；因为如果为 $y$ 取另一条从幂 $x^{\mu-in}$ 开始的
+级数，某一项的系数将被求得为无穷，由此其余各项也
+都将是无穷，这种不便借引入 $x$ 的对数被幸运地去掉。
+\emph{译注：原书此处幂次印作 $x^{\mu-in}$，字形与
+$x^{n-in}$ 相近；按上下文照录为前者。}
+因此用几个例子说明这种求解的用法将是有益的。
+
+\section*{例题 1}
+\textbf{977.} 借升幂级数展示二阶微分方程
+\[
+x\partial\partial y+\partial x\partial y
++gx^{n-1}y\partial x^{2}=0
+\]
+的完全积分。
+
+把这个方程化归为我们的形式，我们将有
+\[
+xx\partial\partial y+x\partial x\partial y
++gx^{n}y\partial x^{2}=0,
+\]
+这里因此 $a=1$、$b=0$、$c=1$、$e=0$ 且 $f=0$。由此
+$\lambda(\lambda-1)+\lambda=0$，即 $\lambda\lambda=0$，
+这样 $\lambda$ 的两个值相等且 $=0$。因此置
+$y=u+\alpha v+v\,lx$，必须求解这些方程
+\[
+\begin{aligned}
+\text{I.}\quad&
+xx\partial\partial v+x\partial x\partial v
++gx^{n}v\partial x^{2}=0\quad\text{且}\\
+\text{II.}\quad&
+xx\partial\partial u+x\partial x\partial u
++gx^{n}u\partial x^{2}+2x\partial x\partial v=0.
+\end{aligned}
+\]
+因此我们设
+\[
+\begin{aligned}
+v&=A+Bx^{n}+Cx^{2n}+Dx^{3n}+\text{etc.}\quad\text{且}\\
+u&=\mathfrak{A}+\mathfrak{B}x^{n}
++\mathfrak{C}x^{2n}+\mathfrak{D}x^{3n}+\text{etc.},
+\end{aligned}
+\]
+前一个方程给出
+\[
+\left.
+\begin{aligned}
+&n(n-1)Bx^{n}+2n(2n-1)Cx^{2n}+3n(3n-1)Dx^{3n}+\text{etc.}\\
+&\qquad+nB\qquad+2nC\qquad\qquad+3nD\\
+&\qquad+Ag\qquad+Bg\qquad\qquad+Cg
+\end{aligned}
+\right\}=0,
+\]
+由此有
+\[
+B=\frac{-Ag}{nn},\qquad C=\frac{-Bg}{4nn},\qquad
+D=\frac{-Cg}{9nn},\qquad E=\frac{-Dg}{16nn},
+\qquad\text{etc.}
+\]
+然后另一个方程给出
+\[
+\left.
+\begin{aligned}
+&nn\mathfrak{B}x^{n}+4nn\mathfrak{C}x^{2n}
++9nn\mathfrak{D}x^{3n}+\text{etc.}\\
+&\qquad+\mathfrak{A}g\qquad+\mathfrak{B}g
+\qquad\qquad+\mathfrak{C}g\\
+&\qquad+2nB\qquad+4nC\qquad\qquad+6nD
+\end{aligned}
+\right\}=0,
+\]
+由此收集得
+\[
+\mathfrak{B}=\frac{-\mathfrak{A}g}{nn}-\frac{2B}{n},\qquad
+\mathfrak{C}=\frac{-\mathfrak{B}g}{4nn}-\frac{C}{n},\qquad
+\mathfrak{D}=\frac{-\mathfrak{C}g}{9nn}-\frac{2D}{3n},
+\qquad\text{etc.}
+\]
+而这里可以安全地取 $\mathfrak{A}=0$，因为由
+$\mathfrak{A}$ 产生的项包含在项 $\alpha v$ 中。因此既然有
+\[
+B=\frac{-Ag}{nn},\qquad
+C=\frac{+Ag^{2}}{1\cdot4n^{4}},\qquad
+D=\frac{-Ag^{3}}{1\cdot4\cdot9n^{6}},\qquad
+E=\frac{+Ag^{4}}{1\cdot4\cdot9\cdot16n^{8}},
+\qquad\text{etc.},
+\]
+将如下
+\[
+\begin{aligned}
+\mathfrak{B}&=\frac{2Ag}{n^{3}},\\
+\mathfrak{C}&=\frac{-2Ag^{2}}{4n^{5}}
+-\frac{2Ag^{2}}{8n^{5}}
+=\frac{-6Ag^{2}}{1\cdot8n^{5}},\\
+\mathfrak{D}&=\frac{6Ag^{3}}{8\cdot9n^{7}}
++\frac{2Ag^{3}}{3\cdot36n^{7}}
+=\frac{22Ag^{3}}{1\cdot8\cdot27n^{7}},\\
+\mathfrak{E}&=\frac{-22Ag^{4}}{216\cdot16n^{9}}
+-\frac{2Ag^{4}}{4\cdot576n^{9}}
+=\frac{-300Ag^{4}}{1\cdot8\cdot27\cdot64n^{9}},\\
+\mathfrak{F}&=\frac{300Ag^{5}}{13824\cdot25n^{11}}
++\frac{2Ag^{5}}{5\cdot14400n^{11}}
+=\frac{548Ag^{5}}{1\cdot8\cdot27\cdot64\cdot125n^{11}},
+\end{aligned}
+\]
+这样得到下列值
+\[
+\begin{aligned}
+\mathfrak{B}&=\frac{2Ag}{n^{3}},\qquad
+\mathfrak{C}=\frac{-6Ag^{2}}{1\cdot8n^{5}},\qquad
+\mathfrak{D}=\frac{22Ag^{3}}{1\cdot8\cdot27n^{7}},\qquad
+\mathfrak{E}=\frac{-300Ag^{4}}{1\cdot8\cdot27\cdot64n^{9}},\\
+\mathfrak{F}&=\frac{548Ag^{5}}
+{1\cdot8\cdot27\cdot64\cdot125n^{11}},\qquad
+\mathfrak{G}=\frac{-3528Ag^{6}}
+{1\cdot8\cdot27\cdot64\cdot125\cdot216n^{13}},
+\qquad\text{etc.},
+\end{aligned}
+\]
+其中分子 $2,6,22,100,548,3528$ 等等，各自由前两个
+这样确定
+\[
+\begin{aligned}
+6&=3\cdot2-1\cdot0,\qquad
+22=5\cdot6-4\cdot2,\qquad
+100=7\cdot22-9\cdot6,\\
+548&=9\cdot100-16\cdot22,\qquad
+3528=11\cdot548-25\cdot100,\qquad\text{etc.}
+\end{aligned}
+\]
+\emph{译注：原书分子列作 $2,6,22,100,548,3528$，
+其中 $100$ 为 $\mathfrak{E}$ 分子 $300$ 之约去公因子
+$3$ 者；此处照录。}
+因此积分将这样表出
+\[
+\begin{aligned}
+y={}&\frac{2Ag}{n^{3}}x^{n}
+-\frac{6Ag^{2}}{1\cdot8n^{5}}x^{2n}
++\frac{22Ag^{3}}{1\cdot8\cdot27n^{7}}x^{3n}
+-\frac{300Ag^{4}}{1\cdot8\cdot27\cdot64n^{9}}x^{4n}
++\text{etc.}\\
+&+A\left(1-\frac{g}{nn}x^{n}
++\frac{g^{2}}{1\cdot4n^{4}}x^{2n}
+-\frac{g^{3}}{1\cdot4\cdot9n^{6}}x^{3n}
++\frac{g^{4}}{1\cdot4\cdot9\cdot16n^{8}}x^{4n}
+-\text{etc.}\right)lx\\
+&+\alpha-\frac{\alpha g}{nn}x^{n}
++\frac{\alpha g^{2}}{1\cdot4n^{4}}x^{2n}
+-\frac{\alpha g^{3}}{1\cdot4\cdot9n^{6}}x^{3n}
++\frac{\alpha g^{4}}{1\cdot4\cdot9\cdot16n^{8}}x^{4n}
+-\text{etc.},
+\end{aligned}
+\]
+其中 $A$ 与 $\alpha$ 是两个任意常数。
+
+\section*{例题 2}
+\textbf{978.} 指定二阶微分方程
+\[
+x(1-xx)\partial\partial y-(1+xx)\partial x\partial y
++xy\partial x^{2}=0
+\]
+借升幂级数的完全积分。
+
+化归为我们的形式，它是
+\[
+xx(1-xx)\partial\partial y-x(1+xx)\partial x\partial y
++xxy\partial x^{2}=0,
+\]
+这样 $n=2$、$a=1$、$b=-1$、$c=-1$、$e=-1$、$f=0$
+且 $g=1$，由此方程 $\lambda(\lambda-1)-\lambda=0$ 的
+根是 $\lambda=0$ 与 $\lambda=2$，其差被 $n=2$ 除得 $1$。
+因此置 $y=u+\alpha v+v\,lx$，必须设
+\[
+\begin{aligned}
+v&=Ax^{2}+Bx^{4}+Cx^{6}+Dx^{8}+\text{etc.}\quad\text{且}\\
+u&=\mathfrak{A}+\mathfrak{B}x^{2}
++\mathfrak{C}x^{4}+\mathfrak{D}x^{6}
++\mathfrak{E}x^{8}+\text{etc.},
+\end{aligned}
+\]
+这些级数必须由下列方程确定
+\[
+\begin{aligned}
+\text{I.}\quad&
+xx(1-xx)\partial\partial v-x(1+xx)\partial x\partial v
++xxv\partial x^{2}=0,\\
+\text{II.}\quad&
+\left.
+\begin{aligned}
+&xx(1-xx)\partial\partial u-x(1+xx)\partial x\partial u
++xxu\partial x^{2}\\
+&\qquad+2x(1-xx)\partial x\partial v-2v\partial x^{2}
+\end{aligned}
+\right\}=0.
+\end{aligned}
+\]
+由此为确定前者，有
+\[
+\left.
+\begin{aligned}
+&2Ax^{2}+12Bx^{4}+30Cx^{6}+56Dx^{8}+\text{etc.}\\
+&\qquad\qquad-2A\qquad-12B\qquad-30C\\
+&-2A\qquad-4B\qquad-6C\qquad-8D\\
+&\qquad\qquad-2A\qquad-4B\qquad-6C\\
+&\qquad\qquad+A\qquad+B\qquad+C
+\end{aligned}
+\right\}=0,
+\]
+因此
+\[
+2\cdot4B=1\cdot3A,\qquad
+4\cdot6C=3\cdot5B,\qquad
+6\cdot8D=5\cdot7C,\qquad\text{etc.},
+\]
+即
+\[
+B=\frac{1\cdot3}{2\cdot4}A,\qquad
+C=\frac{1\cdot3\cdot3\cdot5}{2\cdot4\cdot4\cdot6}A,\qquad
+D=\frac{1\cdot3\cdot3\cdot5\cdot5\cdot7}
+{2\cdot4\cdot4\cdot6\cdot6\cdot8}A,\qquad\text{etc.}
+\]
+而由另一个方程求得
+\[
+\left.
+\begin{aligned}
+&2\mathfrak{B}x^{2}+12\mathfrak{C}x^{4}
++30\mathfrak{D}x^{6}+56\mathfrak{E}x^{8}+\text{etc.}\\
+&\qquad\qquad-2\mathfrak{B}\qquad-12\mathfrak{C}
+\qquad-30\mathfrak{D}\\
+&-2\mathfrak{B}\qquad-4\mathfrak{C}\qquad-6\mathfrak{D}
+\qquad-8\mathfrak{E}\\
+&\qquad\qquad-2\mathfrak{B}\qquad-4\mathfrak{C}
+\qquad-6\mathfrak{D}\\
+&+\mathfrak{A}\qquad+\mathfrak{B}\qquad+\mathfrak{C}
+\qquad+\mathfrak{D}\\
+&+4A\qquad+8B\qquad+12C\qquad+16D\\
+&\qquad\qquad-4A\qquad-8B\qquad-12C\\
+&-2A\qquad-2B\qquad-2C\qquad-2D
+\end{aligned}
+\right\}=0,
+\]
+由此必须有
+\[
+\begin{aligned}
+\mathfrak{A}+2A&=0,\qquad
+2\cdot4\mathfrak{C}-1\cdot3\mathfrak{B}+6B-4A=0,\\
+4\cdot6\mathfrak{D}-3\cdot5\mathfrak{C}+10C-8B&=0,\\
+6\cdot8\mathfrak{E}-5\cdot7\mathfrak{D}+14D-12C&=0,
+\qquad\text{etc.},
+\end{aligned}
+\]
+即既然有
+$B=\dfrac{1\cdot3}{2\cdot4}A$、
+$C=\dfrac{3\cdot5}{4\cdot6}B$、
+$D=\dfrac{5\cdot7}{6\cdot8}C$ 等等，
+将有 $\mathfrak{A}=-2A$，然后
+\[
+\begin{aligned}
+2\cdot4\mathfrak{C}-1\cdot3\mathfrak{B}
+-\frac74A&=0,\qquad
+\mathfrak{C}=\frac{1\cdot3}{2\cdot4}\mathfrak{B}
++\frac{7}{32}A,\\
+4\cdot6\mathfrak{D}-3\cdot5\mathfrak{C}
+-\frac74B&=0,\qquad
+\mathfrak{D}=\frac{3\cdot5}{4\cdot6}\mathfrak{C}
++\frac{7}{96}B,\\
+6\cdot8\mathfrak{E}-5\cdot7\mathfrak{D}
+-\frac{43}{24}C&=0,\qquad
+\mathfrak{E}=\frac{5\cdot7}{6\cdot8}\mathfrak{D}
++\frac{43}{1152}C,\\
+8\cdot10\mathfrak{F}-7\cdot9\mathfrak{E}
+-\frac{73}{40}D&=0,\qquad
+\mathfrak{F}=\frac{7\cdot9}{8\cdot10}\mathfrak{E}
++\frac{73}{3200}D.
+\end{aligned}
+\]
+因此当取 $\mathfrak{A}=-2A$ 时，字母 $\mathfrak{B}$
+可以任意取；也没有什么妨碍把它设为等于零，因为
+常数 $\alpha$ 已在上面引入。
+
+\section*{例题 3}
+\textbf{979.} 借升幂级数展示二阶微分方程
+\[
+xx(1+bxx)\partial\partial y+x(-5+exx)\partial x\partial y
++(5+gxx)y\partial x^{2}=0
+\]
+的完全积分。
+
+因为这里 $a=1$、$c=-5$ 且 $f=5$，方程
+$\lambda(\lambda-1)-5\lambda+5=0$，即
+$\lambda\lambda-6\lambda+5=0$，有根 $\lambda=1$ 与
+$\lambda=5$，其差 $4$ 能被 $n=2$ 整除。因此置
+$y=u+\alpha v+v\,lx$，设
+\[
+\begin{aligned}
+v&=Ax^{5}+Bx^{7}+Cx^{9}+Dx^{11}+Ex^{13}+\text{etc.}\\
+u&=\mathfrak{A}x+\mathfrak{B}x^{3}
++\mathfrak{C}x^{5}+\mathfrak{D}x^{7}+\text{etc.},
+\end{aligned}
+\]
+要解的方程将是
+\[
+\begin{aligned}
+\text{I.}\quad&
+xx(1+bxx)\partial\partial v+x(-5+exx)\partial x\partial v
++(5+gxx)v\partial x^{2}=0\quad\text{且}\\
+\text{II.}\quad&
+\left.
+\begin{aligned}
+&xx(1+bxx)\partial\partial u+x(-5+exx)\partial x\partial u
++(5+gxx)u\partial x^{2}\\
+&\qquad+2x(1+bxx)\partial x\partial v
+-(1+bxx)v\partial x^{2}\\
+&\qquad\qquad\qquad+(-5+exx)v\partial x^{2}
+\end{aligned}
+\right\}=0,
+\end{aligned}
+\]
+其中前者引向
+\[
+\left.
+\begin{aligned}
+&5\cdot4Ax^{5}+7\cdot6Bx^{7}+9\cdot8Cx^{9}
++11\cdot10Dx^{11}+\text{etc.}\\
+&-5\cdot5A\qquad-5\cdot7B\qquad-5\cdot9C
+\qquad-5\cdot11D\\
+&+5A\qquad+5B\qquad+5C\qquad+5D\\
+&\qquad\qquad+5\cdot4Ab+7\cdot6Bb+9\cdot8Cb\\
+&\qquad\qquad+5Ae\qquad+7Be\qquad+9Ce\\
+&\qquad\qquad+Ag\qquad+Bg\qquad+Cg
+\end{aligned}
+\right\}=0,
+\]
+后者则引向
+\[
+\left.
+\begin{aligned}
+&\qquad+2\cdot3\mathfrak{B}x^{3}
++4\cdot5\mathfrak{C}x^{5}+6\cdot7\mathfrak{D}x^{7}
++8\cdot9\mathfrak{E}x^{9}+\text{etc.}\\
+&-5\mathfrak{A}x-5\cdot3\mathfrak{B}
+\qquad-5\cdot5\mathfrak{C}\qquad-5\cdot7\mathfrak{D}
+\qquad-5\cdot9\mathfrak{E}\\
+&+5\mathfrak{A}\qquad+5\mathfrak{B}\qquad+5\mathfrak{C}
+\qquad+5\mathfrak{D}\qquad+5\mathfrak{E}\\
+&\qquad\qquad\qquad+2\cdot3\mathfrak{B}b
++4\cdot5\mathfrak{C}b+6\cdot7\mathfrak{D}b\\
+&\qquad+\mathfrak{A}e\qquad+3\mathfrak{B}e
+\qquad+5\mathfrak{C}e\qquad+7\mathfrak{D}e\\
+&\qquad+\mathfrak{A}g\qquad+\mathfrak{B}g
+\qquad+\mathfrak{C}g\qquad+\mathfrak{D}g\\
+&\qquad\qquad\qquad+2\cdot5A\qquad+2\cdot7B
+\qquad+2\cdot9C\\
+&\qquad\qquad\qquad-6A\qquad-6B\qquad-6C\\
+&\qquad\qquad\qquad\qquad+2\cdot5Ab+2\cdot7Bb\\
+&\qquad\qquad\qquad\qquad-Ab\qquad-Bb\\
+&\qquad\qquad\qquad\qquad+Ae\qquad+Be
+\end{aligned}
+\right\}=0.
+\]
+由此有
+\[
+\begin{array}{l|l}
+12B+A(20b+5e+g)=0, &
+\text{即}\quad
+2\cdot6B+A(4\cdot5b+5e+g)=0,\\
+32C+B(42b+7e+g)=0, &
+4\cdot8C+B(6\cdot7b+7e+g)=0,\\
+60D+C(72b+9e+g)=0, &
+6\cdot10D+C(8\cdot9b+9e+g)=0,\\
+\qquad\text{etc.} & \qquad\text{etc.}
+\end{array}
+\]
+而由此
+\[
+\begin{aligned}
+-4\mathfrak{B}+\mathfrak{A}(e+g)&=0,\\
+0\mathfrak{C}+\mathfrak{B}(2\cdot3b+3e+g)+4A&=0,\\
+2\cdot6\mathfrak{D}+\mathfrak{C}(4\cdot5b+5e+g)
++8B+A(9b+e)&=0,\\
+4\cdot8\mathfrak{E}+\mathfrak{D}(6\cdot7b+7e+g)
++12C+B(13b+e)&=0,\\
+&\text{etc.}
+\end{aligned}
+\]
+由前面的公式，字母 $B$、$C$、$D$ 等等由 $A$ 确定，
+而由后面的公式的第二个有
+$\mathfrak{B}=\dfrac{-4A}{2\cdot3b+3e+g}$，由第一个
+则有 $\mathfrak{A}=\dfrac{4\mathfrak{B}}{e+g}$，然后
+$\mathfrak{C}$ 可以任意取，由此其余系数
+$\mathfrak{D}$、$\mathfrak{E}$、$\mathfrak{F}$ 等等
+被确定。
+
+\section*{附注}
+\textbf{980.} 这个例子给我们提供了观察某些奇特现象
+的机会。也就是说，虽然完全积分一般包含 $lx$，但在
+某些情形下它却摆脱对数而出现。首先，如果 $g=-e$，
+便有 $\mathfrak{B}=0$，而 $\mathfrak{A}$ 仍不确定，
+然后由于 $\mathfrak{B}=0$，必须取 $A=0$、$B=0$、
+$C=0$ 等等，因此 $v=0$。而进一步将有
+\[
+\begin{aligned}
+2\cdot6\mathfrak{D}+4\mathfrak{C}(5b+e)&=0,\\
+4\cdot8\mathfrak{E}+6\mathfrak{D}(7b+e)&=0,\\
+6\cdot10\mathfrak{F}+8\mathfrak{E}(9b+e)&=0,\\
+&\text{etc.},
+\end{aligned}
+\]
+其中 $\mathfrak{C}$ 是另一个任意常数，方程
+\[
+xx(1+bxx)\partial\partial y+x(-5+exx)\partial x\partial y
++(5-exx)y\partial x^{2}=0
+\]
+的完全积分将是
+\[
+y=\mathfrak{A}x+\mathfrak{C}x^{5}
++\mathfrak{D}x^{7}+\mathfrak{E}x^{9}
++\mathfrak{F}x^{11}+\text{etc.},
+\]
+它甚至在 $e=-(2i+5)b$ 时有限地表出，其中 $i$ 取
+数 $0,1,2,3,4$ 等等。
+
+其次，如果 $2\cdot3b+3e+g=0$，即 $g=-6b-3e$，
+便有 $\mathfrak{B}=-\dfrac12\mathfrak{A}(3b+e)$，
+然后 $A=0$、$B=0$、$C=0$ 等等，因此 $v=0$。而
+进一步求得
+\[
+\mathfrak{D}=-\frac16\mathfrak{C}(7b+e),\qquad
+\mathfrak{E}=-\frac18\mathfrak{D}(9b+e),\qquad
+\mathfrak{F}=-\frac1{10}\mathfrak{E}(11b+e),
+\qquad\text{etc.},
+\]
+由此
+\[
+y=\mathfrak{A}x-\frac12\mathfrak{A}(3b+e)x^{3}
++\mathfrak{C}x^{5}+\mathfrak{D}x^{7}
++\mathfrak{E}x^{9}+\text{etc.},
+\]
+其中 $\mathfrak{A}$ 与 $\mathfrak{C}$ 留给我们任意
+决定。
+
+第三，如果 $4\cdot5b+5e+g=0$，即 $g=-20b-5e$，
+首先有 $B=0$、$C=0$、$D=0$ 等等，因此 $v=Ax^{5}$，
+然后 $\mathfrak{B}=-\mathfrak{A}(5b+e)$、
+$-\mathfrak{B}(14b+2e)+4A=0$，即
+$\mathfrak{B}=\dfrac{2A}{7b+e}$，由此
+$A=-\dfrac12\mathfrak{A}(5b+e)(7b+e)$，进一步
+\[
+\begin{aligned}
+2\cdot6\mathfrak{D}+A(9b+e)&=0,\\
+4\cdot8\mathfrak{E}+2\mathfrak{D}(11b+e)&=0,\\
+6\cdot10\mathfrak{F}+2\mathfrak{E}(13b+e)&=0,\\
+&\text{etc.}
+\end{aligned}
+\]
+因此系数 $\mathfrak{B}$、$A$、$\mathfrak{D}$、
+$\mathfrak{E}$、$\mathfrak{F}$ 等等由 $\mathfrak{A}$
+确定，而 $\mathfrak{C}$ 也留给我们任意决定，由此
+这种情形下的完全积分将是
+\[
+y=Ax^{5}lx+\mathfrak{C}x^{5}
++\mathfrak{A}x+\mathfrak{B}x^{3}
++\mathfrak{D}x^{7}+\mathfrak{E}x^{9}+\text{etc.},
+\]
+这个式子每当 $(2i+5)b+e=0$ 时成为有限的。
+
+\section*{例题 4}
+\textbf{981.} 如果在前一个例子中 $e=-7b$ 且 $g=15b$，
+代数地展示方程
+\[
+xx(1+bxx)\partial\partial y-x(5+7bxx)\partial x\partial y
++5(1+3bxx)y\partial x^{2}=0
+\]
+的完全积分。
+
+因此将有 $\mathfrak{B}=+2\mathfrak{A}b$、$A=0$、
+$\mathfrak{D}=0$、$\mathfrak{E}=0$，因此 $v=0$ 且
+$u=\mathfrak{A}x+2\mathfrak{A}bx^{3}+\mathfrak{C}x^{5}$，
+由此为 $\mathfrak{A}$ 与 $\mathfrak{C}$ 取任意常数，
+完全积分将是
+\[
+y=\mathfrak{A}x(1+2bxx)+\mathfrak{C}x^{5}.
+\]
+因此特积分将是
+\[
+y=\alpha x(1+2bxx),\qquad y=\alpha x^{5},\qquad
+y=\alpha x(1+bxx)^{2}.
+\]
+\emph{译注：原书第三个特积分指数印作 $2$，字形甚小；
+按上式取 $\mathfrak{C}=\alpha bb$ 可得，此处照录。}
+
+\section*{推论 1}
+\textbf{982.} 置 $y=e^{\int z\partial x}$，使
+$z=\dfrac{\partial y}{y\partial x}$，这个一阶微分方程
+\[
+\begin{aligned}
+&xx(1+bxx)\partial z+xx(1+bxx)zz\partial x
+-x(5+7bxx)z\partial x\\
+&\qquad+5(1+3bxx)\partial x=0
+\end{aligned}
+\]
+的完全积分是
+\[
+z=\frac{\mathfrak{A}(1+6bxx)+5\mathfrak{C}x^{4}}
+{\mathfrak{A}x(1+2bxx)+\mathfrak{C}x^{5}}.
+\]
+
+\section*{推论 2}
+\textbf{983.} 而这个二阶微分方程如果除以
+$xx(1+bxx)^{2}$，便成为可积分的，其积分将是
+\[
+\frac{x\partial y-5y\partial x}{x(1+bxx)}=C\partial x,
+\qquad\text{即}\qquad
+\partial y-\frac{5y\partial x}{x}=C\partial x(1+bxx),
+\]
+它除以 $x^{5}$ 后给出积分
+\[
+\frac{y}{x^{5}}=\frac{-C}{4x^{4}}-\frac{bC}{2xx}+D,
+\qquad\text{即}\qquad
+y=-\frac14Cx(1+2bxx)+Dx^{5},
+\]
+如前。
+
+\section*{附注}
+\textbf{984.} 而我们的一般方程借升幂级数的完全积分
+还欠缺 $a=0$ 的情形，因此 $\lambda c+f=0$，由此为
+指数 $\lambda$ 只确定一个值 $\lambda=-\dfrac{f}{c}$，
+它只提供特积分，而且如果 $c=0$，这个也消失。而
+因为在这些情形下系数 $b$ 必然存在，由此完全积分将
+能借降幂级数展示，因为方程
+$\lambda(\lambda-1)b+\lambda e+g=0$ 总是包含两个根，
+由此得到双重级数。类似的不便在这里也可能发生，
+当 $\lambda$ 的两个根或者相等、或者差能被指数 $n$
+整除时。而借引入乘以 $lx$ 的级数，用我们在这个问题
+中所用的类似方法，可以补救这种不便，在这里重复那个
+展开将是多余的。而如果 $\lambda$ 的两个根无论对升幂
+级数还是对降幂级数都成为虚数，还剩下要展示完全
+积分应当怎样借无穷级数表出。
+
+\section*{问题 124}
+\textbf{985.} 所提出的二阶微分方程是
+\[
+xx(a+bx^{n})\partial\partial y+x(c+ex^{n})\partial x\partial y
++(f+gx^{n})y\partial x^{2}=0,
+\]
+如果发生方程 $\lambda(\lambda-1)a+\lambda c+f=0$ 有
+虚根的情形，借升幂级数展示它的完全积分。
+
+\emph{解。} 由上面所引（§971）收集得，在这种情形下
+必须设
+\[
+y=v\,\mathrm{sin.}\,\mu lx+u\,\mathrm{cos.}\,\mu lx,
+\]
+由此有
+\[
+\begin{aligned}
+\partial y={}&\left(\partial v-\frac{\mu u\partial x}{x}\right)
+\mathrm{sin.}\,\mu lx
++\left(\frac{\mu v\partial x}{x}+\partial u\right)
+\mathrm{cos.}\,\mu lx,\quad\text{且}\\
+\partial\partial y={}&\left(\partial\partial v
+-\frac{2\mu\partial x\partial u}{x}
++\frac{\mu u\partial x^{2}}{xx}
+-\frac{\mu\mu v\partial x^{2}}{xx}\right)
+\mathrm{sin.}\,\mu lx\\
+&+\left(\partial\partial u
++\frac{2\mu\partial x\partial v}{x}
+-\frac{\mu v\partial x^{2}}{xx}
+-\frac{\mu\mu u\partial x^{2}}{xx}\right)
+\mathrm{cos.}\,\mu lx,
+\end{aligned}
+\]
+作了这个代入之后，如果我们把被 $\mathrm{sin.}\,\mu lx$
+与被 $\mathrm{cos.}\,\mu lx$ 影响的项分别化为零，
+我们将得到下列两个方程
+\[
+\begin{aligned}
+\text{I.}\quad&
+\left.
+\begin{aligned}
+&xx(a+bx^{n})\partial\partial v
++x(c+ex^{n})\partial x\partial v
++(f+gx^{n})v\partial x^{2}\\
+&\qquad-2\mu x(a+bx^{n})\partial x\partial u
+-\mu\mu(a+bx^{n})v\partial x^{2}\\
+&\qquad\qquad\qquad+\mu(a+bx^{n})u\partial x^{2}\\
+&\qquad\qquad\qquad-\mu(c+ex^{n})u\partial x^{2}
+\end{aligned}
+\right\}=0,\\
+\text{II.}\quad&
+\left.
+\begin{aligned}
+&xx(a+bx^{n})\partial\partial u
++x(c+ex^{n})\partial x\partial u
++(f+gx^{n})u\partial x^{2}\\
+&\qquad+2\mu x(a+bx^{n})\partial x\partial v
+-\mu\mu(a+bx^{n})u\partial x^{2}\\
+&\qquad\qquad\qquad-\mu(a+bx^{n})v\partial x^{2}\\
+&\qquad\qquad\qquad+\mu(c+ex^{n})v\partial x^{2}
+\end{aligned}
+\right\}=0.
+\end{aligned}
+\]
+现在为 $v$ 与 $u$ 我们取这些升幂级数
+\[
+\begin{aligned}
+v&=Ax^{\lambda}+Bx^{\lambda+n}+Cx^{\lambda+2n}
++Dx^{\lambda+3n}+\text{etc.},\\
+u&=\mathfrak{A}x^{\lambda}+\mathfrak{B}x^{\lambda+n}
++\mathfrak{C}x^{\lambda+2n}
++\mathfrak{D}x^{\lambda+3n}+\text{etc.},
+\end{aligned}
+\]
+代入它们之后，前一个方程变为这种形式
+\[
+\begin{aligned}
+&\lambda(\lambda-1)Aax^{\lambda}
++(\lambda+n)(\lambda+n-1)Bax^{\lambda+n}
++(\lambda+2n)(\lambda+2n-1)Cax^{\lambda+2n}+\text{etc.}\\
+&\qquad\qquad+\lambda(\lambda-1)Ab
+\qquad\qquad+(\lambda+n)(\lambda+n-1)Bb\\
+&+\lambda Ac\qquad\qquad+(\lambda+n)Bc
+\qquad\qquad+(\lambda+2n)Cc\\
+&\qquad\qquad+\lambda Ae\qquad\qquad+(\lambda+n)Be\\
+&+Af\qquad\qquad+Bf\qquad\qquad+Cf\\
+&\qquad\qquad+Ag\qquad\qquad+Bg\\
+&-2\mu\lambda\mathfrak{A}a
+\qquad-2\mu(\lambda+n)\mathfrak{B}a
+\qquad-2\mu(\lambda+2n)\mathfrak{C}a\\
+&\qquad\qquad-2\mu\lambda\mathfrak{A}b
+\qquad\qquad-2\mu(\lambda+n)\mathfrak{B}b\\
+&-\mu\mu Aa\qquad-\mu\mu Ba\qquad-\mu\mu Ca\\
+&\qquad\qquad-\mu\mu Ab\qquad\qquad-\mu\mu Bb\\
+&+\mu\mathfrak{A}a\qquad+\mu\mathfrak{B}a
+\qquad+\mu\mathfrak{C}a\\
+&\qquad\qquad+\mu\mathfrak{A}b
+\qquad\qquad+\mu\mathfrak{B}b\\
+&-\mu\mathfrak{A}c\qquad-\mu\mathfrak{B}c
+\qquad-\mu\mathfrak{C}c\\
+&\qquad\qquad-\mu\mathfrak{A}e
+\qquad\qquad-\mu\mathfrak{B}e.
+\end{aligned}
+\]
+由此另一个方程容易构成，只须互换拉丁字母与哥特
+字母，并另外改变数 $\mu$ 的符号。
+
+因此两边第一个幂 $x^{\lambda}$ 要求这些方程
+\[
+\begin{aligned}
+A\bigl[\lambda(\lambda-1)a+\lambda c+f-\mu\mu a\bigr]
+-\mu\mathfrak{A}(2\lambda a-a+c)&=0,\\
+\mathfrak{A}\bigl[\lambda(\lambda-1)a+\lambda c+f-\mu\mu a\bigr]
++\mu A(2\lambda a-a+c)&=0,
+\end{aligned}
+\]
+由此必须既有 $2\lambda a-a+c=0$，又有
+$\lambda(\lambda-1)a+\lambda c+f-\mu\mu a=0$。由此有
+$\lambda=\dfrac12-\dfrac{c}{2a}$，这个值代入这里给出
+\[
+-a\left(\frac14-\frac{cc}{4aa}\right)
++\frac{c}{2}-\frac{cc}{2a}+f=\mu\mu a
+=-\frac{a}{4}+\frac{c}{2}-\frac{cc}{4a}+f,
+\]
+即 $\mu\mu a=\dfrac{4af-(a-c)^{2}}{4a}$，因此
+\[
+\mu=\frac{\surd\bigl[4af-(a-c)^{2}\bigr]}{2a}
+\qquad\text{且}\qquad
+\lambda=\frac{a-c}{2a}.
+\]
+由此可见，如果 $4af>(a-c)^{2}$，这种求解成立，
+正是在这种情形下前一种求解成为虚的。而这里量
+$A$ 与 $\mathfrak{A}$ 留给我们任意决定。
+
+而项 $x^{\lambda+n}$ 两边要求这些方程
+\[
+\begin{aligned}
+&B\bigl[(\lambda+n)(\lambda+n-1)a+(\lambda+n)c+f-\mu\mu a\bigr]
++A\bigl[\lambda(\lambda-1)b+\lambda e+g-\mu\mu b\bigr]\\
+&\qquad-\mu\mathfrak{B}\bigl[2(\lambda+n)a-a+c\bigr]
+-\mu\mathfrak{A}(2\lambda b-b+e)=0\quad\text{且}\\
+&\mathfrak{B}\bigl[(\lambda+n)(\lambda+n-1)a
++(\lambda+n)c+f-\mu\mu a\bigr]
++\mathfrak{A}\bigl[\lambda(\lambda-1)b+\lambda e+g-\mu\mu b\bigr]\\
+&\qquad+\mu B\bigl[2(\lambda+n)a-a+c\bigr]
++\mu A(2\lambda b-b+e)=0.
+\end{aligned}
+\]
+为简短起见设
+\[
+\begin{aligned}
+(\lambda+n)(\lambda+n-1)a+(\lambda+n)c+f-\mu\mu a
+&=nna=\alpha,\\
+\lambda(\lambda-1)b+\lambda e+g-\mu\mu b&=\beta,\\
+2(\lambda+n)a-a+c=2na&=\gamma,\\
+2\lambda b-b+e&=\delta,
+\end{aligned}
+\]
+使我们有
+\[
+\begin{aligned}
+B\alpha+A\beta-\mu\mathfrak{B}\gamma
+-\mu\mathfrak{A}\delta&=0\quad\text{且}\\
+\mathfrak{B}\alpha+\mathfrak{A}\beta
++\mu B\gamma+\mu A\delta&=0,
+\end{aligned}
+\]
+由此收集得
+\[
+\begin{aligned}
+B&=\frac{-A(\alpha\beta+\mu\mu\gamma\delta)
++\mu\mathfrak{A}(\alpha\delta-\beta\gamma)}
+{\alpha\alpha+\mu\mu\gamma\gamma}\quad\text{且}\\
+\mathfrak{B}&=\frac{-\mathfrak{A}(\alpha\beta+\mu\mu\gamma\delta)
+-\mu A(\alpha\delta-\beta\gamma)}
+{\alpha\alpha+\mu\mu\gamma\gamma}.
+\end{aligned}
+\]
+而由所取的值有
+\[
+\alpha=nna,\qquad
+\beta=\frac{(ae-bc)(a-c)}{2aa}-\frac{bf}{a}+g,\qquad
+\gamma=2na,\qquad
+\delta=\frac{ae-bc}{a},
+\]
+由此由所取的 $A$ 与 $\mathfrak{A}$ 确定 $B$ 与
+$\mathfrak{B}$，由此进一步确定 $C$、$\mathfrak{C}$、
+$D$、$\mathfrak{D}$ 等等。
+
+\section*{例题 1}
+\textbf{986.} 设 $c=a$ 且 $f=a$，使 $\mu=1$，并求
+这个方程的积分
+\[
+xx(a+bx^{n})\partial\partial y+x(a+ex^{n})\partial x\partial y
++(a+gx^{n})y\partial x^{2}=0.
+\]
+这里因此将有 $\lambda=0$ 且 $\mu=1$，由此置
+\[
+y=v\,\mathrm{sin.}\,lx+u\,\mathrm{cos.}\,lx,
+\]
+并为 $v$ 与 $u$ 取级数
+\[
+\begin{aligned}
+v&=A+Bx^{n}+Cx^{2n}+Dx^{3n}+\text{etc.},\\
+u&=\mathfrak{A}+\mathfrak{B}x^{n}
++\mathfrak{C}x^{2n}+\mathfrak{D}x^{3n}+\text{etc.},
+\end{aligned}
+\]
+系数 $A$ 与 $\mathfrak{A}$ 可以任意取。由它们首先，
+因为 $\alpha=nna$、$\beta=g-b$、$\gamma=2na$ 且
+$\delta=e-b$，将有
+\[
+B=\frac{-A\bigl[nna(g-b)+2na(e-b)\bigr]
++\mathfrak{A}\bigl[nna(e-b)-2na(g-b)\bigr]}
+{n^{4}aa+4nnaa},
+\]
+即
+\[
+\begin{aligned}
+B&=\frac{-A\bigl[n(g-b)+2(e-b)\bigr]
++\mathfrak{A}\bigl[n(e-b)-2(g-b)\bigr]}
+{na(nn+4)}\quad\text{且}\\
+\mathfrak{B}&=\frac{-\mathfrak{A}\bigl[n(g-b)+2(e-b)\bigr]
+-A\bigl[n(e-b)-2(g-b)\bigr]}
+{na(nn+4)}.
+\end{aligned}
+\]
+为下列系数我们将有
+\[
+\begin{aligned}
+&C\bigl[2n(2n-1)a+2na+a-a\bigr]
++B\bigl[n(n-1)b+ne+g-b\bigr]\\
+&\qquad-\mathfrak{C}(4na-a+a)
+-\mathfrak{B}(2nb-b+e)=0,\quad\text{即}\\
+&4nnCa+B\bigl[(nn-n-1)b+ne+g\bigr]-4n\mathfrak{C}a\\
+&\qquad-\mathfrak{B}\bigl[(2n-1)b+e\bigr]=0,\quad\text{且}\\
+&4nn\mathfrak{C}a
++\mathfrak{B}\bigl[(nn-n-1)b+ne+g\bigr]
++4nCa\\
+&\qquad+B\bigl[(2n-1)b+e\bigr]=0,
+\end{aligned}
+\]
+其中前者乘以 $n$ 加到后者上，使产生
+\[
+\begin{aligned}
+&4n(nn+1)Ca
++B\bigl[(n^{3}-nn+n-1)b+(nn+1)e+ng\bigr]\\
+&\qquad+\mathfrak{B}\bigl[-(nn+1)b+g\bigr]=0,
+\end{aligned}
+\]
+由此
+\[
+\begin{aligned}
+C&=\frac{-B\bigl[(n-1)(nn+1)b+(nn+1)e+ng\bigr]
++\mathfrak{B}\bigl[(nn+1)b-g\bigr]}
+{4na(nn+1)}\quad\text{且}\\
+\mathfrak{C}&=\frac{-\mathfrak{B}\bigl[(n-1)(nn+1)b
++(nn+1)e+ng\bigr]
+-B\bigl[(nn+1)b-g\bigr]}
+{4na(nn+1)}.
+\end{aligned}
+\]
+进一步将有
+\[
+\begin{aligned}
+&9nnDa+C\bigl[(4nn-2n-1)b+2ne+g\bigr]
+-6n\mathfrak{D}a\\
+&\qquad-\mathfrak{C}\bigl[(4n-1)b+e\bigr]=0,\\
+&9nn\mathfrak{D}a
++\mathfrak{C}\bigl[(4nn-2n-1)b+2ne+g\bigr]
++6nDa\\
+&\qquad+C\bigl[(4n-1)b+e\bigr]=0,
+\end{aligned}
+\]
+其中前者乘以 $3n$、后者乘以 $2$，合并给出
+\[
+\begin{aligned}
+&3n(9nn+4)Da
++C\bigl[(12n^{3}-6nn+5n-2)b
++2(3nn+1)e+3ng\bigr]\\
+&\qquad+\mathfrak{C}\bigl[(-4nn-n-2)b+ne+2g\bigr]=0;
+\end{aligned}
+\]
+由此推出
+\[
+\begin{aligned}
+D&=\frac{-C\bigl[(12n^{3}-6nn+5n-2)b
++2(3nn+1)e+3ng\bigr]
++\mathfrak{C}\bigl[(4nn+n+2)b-ne-2g\bigr]}
+{3n(9nn+4)a},\\
+\mathfrak{D}&=\frac{-\mathfrak{C}\bigl[(12n^{3}-6nn+5n-2)b
++2(3nn+1)e+3ng\bigr]
+-C\bigl[(4nn+n+2)b-ne-2g\bigr]}
+{3n(9nn+4)a}.
+\end{aligned}
+\]
+而一般地，由任意系数 $M$ 与 $\mathfrak{M}$，下列
+$N$ 与 $\mathfrak{N}$ 由这些公式确定
+\[
+\begin{aligned}
+&in(iinn+4)Na\\
+&\quad+M\Bigl\{\bigl[i(i-1)^{2}n^{3}
+-i(i-1)nn+(3i-4)n-2\bigr]b
++i(i-1)nne+2e+ing\Bigr\}\\
+&\quad-\mathfrak{M}\Bigl\{\bigl[2(i-1)nn+(i-2)n+2\bigr]b
+-(i-2)ne-2g\Bigr\}=0,\\
+&in(iinn+4)\mathfrak{N}a\\
+&\quad+\mathfrak{M}\Bigl\{\bigl[i(i-1)^{2}n^{3}
+-i(i-1)nn+(3i-4)n-2\bigr]b
++i(i-1)nne+2e+ing\Bigr\}\\
+&\quad+M\Bigl\{\bigl[2(i-1)nn+(i-2)n+2\bigr]b
+-(i-2)ne-2g\Bigr\}=0.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{987.} 如果量 $b$、$e$、$g$ 这样配合，使彼此
+对应的两个字母 $N$ 与 $\mathfrak{N}$ 消失，下列各项
+都将消失，完全积分将以有限形式表出。这样，为了使
+$B$ 与 $\mathfrak{B}$ 消失，必须有
+\[
+2(g-b)=n(e-b)\qquad\text{且}\qquad
+n(g-b)=-2(e-b);
+\]
+由此有 $g=e=b$，所提出的方程本身将有因子 $a+bx^{n}$。
+
+\section*{推论 2}
+\textbf{988.} 而一般地，积分将有限地表出，如果 $i$
+表示任意正整数时有
+\[
+g=\left[(i-1)nn+\frac12(i-2)n+1\right]b
+-\frac12(i-2)ne,
+\]
+然后
+\[
+e=-\bigl[2(i-1)n-1\bigr]b,
+\]
+由此有
+\[
+g=\bigl[(i-1)^{2}nn+1\bigr]b.
+\]
+
+\section*{例题 2}
+\textbf{989.} 取 $n=1$，如果 $e=-b$ 且 $g=2b$，指定
+这个方程的完全积分
+\[
+xx(a+bx)\partial\partial y+x(a-bx)\partial x\partial y
++(a+2bx)y\partial x^{2}=0.
+\]
+由刚才求得的公式我们收集得
+\[
+\begin{aligned}
+B&=\frac{-A(g+2e-3b)+\mathfrak{A}(e+b-2g)}{5a}
+=\frac{3Ab-4\mathfrak{A}b}{5a}\quad\text{且}\\
+\mathfrak{B}&=\frac{3\mathfrak{A}b+4Ab}{5a};
+\end{aligned}
+\]
+然后
+\[
+C=\frac{-B(2e+g)+\mathfrak{B}(2b-g)}{8a}=0
+\qquad\text{且}\qquad\mathfrak{C}=0.
+\]
+因此我们将有
+\[
+v=A+\frac{(3A-4\mathfrak{A})b}{5a}x,\qquad\text{且}\qquad
+u=\mathfrak{A}+\frac{(3\mathfrak{A}+4A)b}{5a}x;
+\]
+由此引出完全积分
+\[
+y=A\,\mathrm{sin.}\,lx+\mathfrak{A}\,\mathrm{cos.}\,lx
++\frac{bx}{5a}\Bigl[(3A-4\mathfrak{A})\,\mathrm{sin.}\,lx
++(3\mathfrak{A}+4A)\,\mathrm{cos.}\,lx\Bigr].
+\]
+
+\section*{推论 1}
+\textbf{990.} 取 $\mathfrak{A}=0$，将有特积分
+\[
+y=A\left(\mathrm{sin.}\,lx
++\frac{3bx}{5a}\mathrm{sin.}\,lx
++\frac{4bx}{5a}\mathrm{cos.}\,lx\right).
+\]
+而如果 $A=0$，将有另一个
+\[
+y=\mathfrak{A}\left(\mathrm{cos.}\,lx
+-\frac{4bx}{5a}\mathrm{sin.}\,lx
++\frac{3bx}{5a}\mathrm{cos.}\,lx\right).
+\]
+
+\section*{推论 2}
+\textbf{991.} 置 $y=e^{\int s\partial x}$，我们的方程
+化归为这个方程
+\[
+\begin{aligned}
+&xx(a+bx)\partial s+xx(a+bx)ss\partial x
++x(a-bx)s\partial x\\
+&\qquad+(a+2bx)\partial x=0,
+\end{aligned}
+\]
+它的积分须由 $s=\dfrac{\partial y}{y\partial x}$ 确定，
+这个方程能变换为许多其他形式。
+
+\section*{附注}
+\textbf{992.} 以类似的方式，如果各项的指数成为虚数，
+借降幂级数进行积分；把这一点单独展开甚至没有必要。
+而这些已经足够，使人们清楚在借无穷级数求解方程时
+应当使用什么样的谨慎。而这些展开的最大用处在于，
+能够展示那些至少可以指定代数特积分的二阶微分方程，
+这类情形我们在上面 §969 已经指出。进一步，借无穷
+级数的类似积分能以同样的方式推广到这类方程
+\[
+\begin{aligned}
+&xx(a+bx^{n}+\beta x^{2n})\partial\partial y
++x(c+ex^{n}+\varepsilon x^{2n})\partial x\partial y\\
+&\qquad+(f+gx^{n}+\gamma x^{2n})y\partial x^{2}=0,
+\end{aligned}
+\]
+而这时所求级数的每一项由前两项确定，这样如果相邻
+两项消失，下列各项都将化为零。而如果有一项不含
+$y$，级数求解变得更容易，因此我认为不必在此停留。
+例如如果提出这个方程
+\[
+xx\partial\partial y-x\partial x\partial y
++ax^{n}y\partial x^{2}=bx^{m}\partial x^{2},
+\]
+级数必须从幂 $x^{m}$ 开始，置
+\[
+y=Ax^{m}+Bx^{m+n}+Cx^{m+2n}+Dx^{m+3n}+\text{etc.},
+\]
+由此有
+\[
+\begin{aligned}
+&m(m-1)Ax^{m}+(m+n)(m+n-1)Bx^{m+n}
++(m+2n)(m+2n-1)Cx^{m+2n}+\text{etc.}\\
+&-mA\qquad-(m+n)B\qquad-(m+2n)C\\
+&-b\qquad+Aa\qquad+Ba,
+\end{aligned}
+\]
+由此
+\[
+A=\frac{b}{m(m-2)},\qquad
+B=\frac{-Aa}{(m+n)(m+n-2)},\qquad
+C=\frac{-Ba}{(m+2n)(m+2n-2)},\qquad\text{etc.},
+\]
+\emph{译注：原书 $B$、$C$ 分母第二因子印作
+$m+n-2$、$m+2n-2$，字形甚小；按上列系数
+$(m+n)(m+n-1)-(m+n)$ 复核，此处照录。}
+这里确实有许多须注意之处，可以借上面给出的规则
+处理。而在这个事情上尤其有帮助的是，借代换把所
+提出的方程变换为其他形式，使借级数的求解变得更
+简单；因为这能以许多方式做到，似乎应当在下一章
+更仔细地讨论这一点，而且是就这种形式的方程而言
+\[
+L\partial\partial y+M\partial x\partial y
++Ny\partial x^{2}=0,
+\]
+因为对其他形式，这种变换很少能找到位置。
+
+% 本文件止于 §992；全章 §967--§992（原书 p.183--210）
+% 已全译。底本重复叶 p.198--207（PDF 第 218--227 页）
+% 只取一次，无缺页。

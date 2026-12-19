@@ -1,0 +1,952 @@
+% 欧拉《积分学原理》卷二 第一部分（Sectio prima）第九章
+% De transformatione aequationum differentio-differentialium.
+% L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0
+% 《论二阶微分方程 L∂∂y+M∂x∂y+Ny∂x^2=0 的变换》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书 p.211--229，
+% §993--§1016，问题 125--128。本文件全译全章。
+% 页码定位：原书 p.211--229 = PDF 第 231--249 页；
+% 下一章（Caput X）始于原书 p.230 = PDF 第 250 页（§1017）。
+% 底本在原书 p.210 之后插入重复的 p.199--210 一叠
+% （PDF 第 219--230 页，与前面相应页重复），本章页序本身
+% 完整无缺、无重复。原书 p.213 页眉误印 CAPVT XI，
+% 应为 CAPVT IX，译注中注明。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx、yy；
+% \surd 为根号，f\colon x 表示 x 的函数；
+% \partial. 表示对紧随其后的整个式子取微分；
+% 原书以两点 .. 表示正负号的歧义（见 §998），译文照录。
+% 原书疑似误印处照录并加译注，未默改（见 §997、§1009 等）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论二阶微分方程
+$L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0$ 的变换}
+% De transformatione aequationum differentio-differentialium.
+% L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0
+
+\noindent\emph{译者按：本章原书 p.211--229，§993--§1016，
+共问题 125--128，本文件逐句全译。下图为译者示意图，
+概括本章四种变换，非原书插图。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法：四种代换把同形方程变为同形方程（§993、§1000、
+  % §1008、§1013），借级数终止或特积分求完全积分。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.8)
+    {所给方程（§993）\\
+     $L\partial\partial y+M\partial x\partial y
+     +Ny\partial x^{2}=0$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.1)
+    {问题 125：$y=e^{\int P\partial x}z$，
+     $P$ 为 $x$ 的任一函数};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.4)
+    {问题 126：$\dfrac{\partial y}{y}
+     =\dfrac{-Nz\,\partial x^{2}}{L\partial z}$，
+     变换后仍为同形};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.3)
+    {问题 127：$y=\dfrac{P\partial z}{\partial x}$，
+     升至三阶再积分降回二阶};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {问题 128：以 $t$ 代 $x$（$\partial t=P\partial x$），
+     改取 $\partial t$ 为常量元素};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.4)
+    {变换的用处在级数终止（§997--§999、§1005）\\
+     与由特积分 $y=X$ 推出完全积分（§1004）；\\
+     章末预告借曲线求积的构造法（§1016）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 125}
+\textbf{993.} 二阶微分方程（\emph{aequatio
+differentio-differentialis}）
+\[
+L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0,
+\]
+其中 $L$、$M$、$N$ 是 $x$ 的任一函数，取元素 $\partial x$
+为常量，借代换（\emph{substitutio}）$y=e^{\int P\partial x}z$
+把它变换（\emph{transmutare}）为另一种形式。
+
+\emph{解。} 因为由此有 $\dfrac{\partial y}{y}
+=P\partial x+\dfrac{\partial z}{z}$，微分得
+\[
+\frac{\partial\partial y}{y}-\frac{\partial y^{2}}{yy}
+=\partial x\partial P+\frac{\partial\partial z}{z}
+-\frac{\partial z^{2}}{zz},\qquad\text{因此}\qquad
+\frac{\partial\partial y}{y}=\frac{\partial\partial z}{z}
++\frac{2P\partial x\partial z}{z}+\partial x\partial P
++PP\partial x^{2}.
+\]
+于是既然我们的方程是
+$\dfrac{L\partial\partial y}{y}
++\dfrac{M\partial x\partial y}{y}+N\partial x^{2}=0$，
+作了代换便有
+\[
+\frac{L\partial\partial z}{z}
++\frac{2LP\partial x\partial z}{z}+L\partial x\partial P
++LPP\partial x^{2}
++\frac{M\partial x\partial z}{z}+MP\partial x^{2}
++N\partial x^{2}=0,
+\]
+即乘以 $z$，
+\[
+L\partial\partial z+(2LP+M)\partial x\partial z
++z\partial x\bigl(L\partial P+LPP\partial x+MP\partial x
++N\partial x\bigr)=0,
+\]
+其中为 $P$ 可以取 $x$ 的任一函数，由此得到 $x$ 与 $z$
+这两个变量之间的无穷多个方程。
+
+\section*{推论 1}
+\textbf{994.} 因此，若这个变换后的方程可以积分或借级数
+（\emph{series}）解出，由求得的 $z$ 的值便有
+$y=e^{\int P\partial x}z$。
+
+\section*{推论 2}
+\textbf{995.} 变换后的方程与所提出的方程相似，因为在其中
+变量 $z$ 连同它的微分 $\partial z$ 与 $\partial\partial z$
+处处只占一维，正如所提出方程中的 $y$ 一样。
+
+\section*{推论 3}
+\textbf{996.} 若所提出的方程与变换后的方程都能同样方便地
+借级数解出，用这种方式便可以给出同一方程的多个解法
+（\emph{resolutiones}）。
+
+\section*{附注 1}
+\textbf{997.} 既然能方便地借级数解出的方程包含在这种形式中
+\[
+xx(a+bz^{n})\partial\partial x+x(c+ex^{n})\partial x\partial y
++(f+gx^{n})y\partial x^{2}=0,
+\]
+\emph{译注：原书此式作 $a+bz^{n}$ 与 $\partial\partial x$，
+按上下文应作 $a+bx^{n}$ 与 $\partial\partial y$；此处照录。}
+其中
+\[
+L=xx(a+bx^{n}),\qquad M=x(c+ex^{n}),\qquad N=f+gx^{n},
+\]
+为了使变换后的方程得到相似的形式，必须有
+$LP=x(\mu+\nu x^{n})$，因此
+$P=\dfrac{\mu+\nu x^{n}}{x(a+bx^{n})}$。由此将有
+\[
+\partial P=\frac{-\mu a-\mu(n+1)bx^{n}
++\nu(n-1)ax^{n}-\nu bx^{2n}}{xx(a+bx^{n})^{2}}\partial x,
+\]
+\emph{译注：原书 p.213 页眉误印 CAPVT XI，应为 CAPVT IX。}
+因此
+\[
+L\partial P+LPP\partial x+MP\partial x=
+\left\{\begin{aligned}
+&-\mu a-(n+1)\mu bx^{n}+(n-1)\nu ax^{n}-\nu bx^{2n}\\
+&+\mu\mu+2\mu\nu x^{n}\phantom{-(n+1)\mu bx^{n}}
++\nu\nu x^{2n}\\
+&+\mu c+\mu ex^{n}+\nu cx^{n}
+\phantom{-(n+1)\mu bx^{n}}+\nu ex^{2n}
+\end{aligned}\right\}:(a+bx^{n}),
+\]
+其中除以 $a+bx^{n}$ 必须能够进行。设商为
+$\mu b+\nu kx^{n}$，便有
+\[
+\mu=a-c+ab,\qquad \nu=b-e+ak,
+\]
+\emph{译注：原书 $\nu$ 式作 $b-e+ak$；按上文 $x^{2n}$ 项
+的比较及下文代换的指数，应作 $\nu=b-e+bk$，此处照录。
+又本条中字母 $b$ 两义并用：一是原方程中给定的系数 $b$，
+一是 $\mu=a-c+ab$ 中新引入、可任取的参数 $b$（商的常数项
+即 $\mu$ 乘此参数）；下文「$b$ 与 $k$ 之一任我们取舍」
+及「取 $b=0$」指的都是后者。}
+并且此外
+\[
+2\mu\nu-(n+1)\mu b+(n-1)\nu a+\mu e+\nu c
+=\mu bb+\nu ak,
+\]
+其中代入前面的值给出
+\[
+(b-k+n)(bc-ae)=nab(b-k)+ab(b-k)^{2};
+\]
+由此或 $b-k=\dfrac{bc-ae}{ab}$，或 $b-k=-n$。因此字母
+$b$ 与 $k$ 之一任我们取舍，变换后的方程成为
+\[
+xx(a+bx^{n})\partial\partial z
++x\bigl[2\mu+c+(2\nu+e)x^{n}\bigr]\partial x\partial z
++\bigl[f+\mu b+(g+\nu k)x^{n}\bigr]z\partial x^{2}=0.
+\]
+而它的解法，无论借上升级数还是下降级数，都要求 $x$ 的
+相似幂次。代换本身是
+\[
+y=x^{\frac{a-c}{a}+b}(a+bx^{n})^{\frac{bc-ae}{nab}
+-\frac{b-k}{n}}z,
+\]
+其中为了不让 $x$ 的单独幂次进入，必须取 $b-k=-n$。
+此处 $b$ 如何取无关紧要，因此取 $b=0$，便有 $k=n$，
+代换
+\[
+y=x^{\frac{a-c}{a}}(a+bx^{n})^{\frac{bc-ae}{nab}+1}z,
+\]
+它引向这个方程
+\[
+\begin{aligned}
+&xx(a+bx^{n})\partial\partial z
++x\bigl[2a-c+(2(n+1)b-e)x^{n}\bigr]\partial x\partial z\\
+&\qquad+\bigl[f+(n(n+1)b-ne+g)x^{n}\bigr]z\partial x^{2}=0.
+\end{aligned}
+\]
+
+\section*{附注 2}
+\textbf{998.} 上面 §970 我们看到，所提出的 $x$ 与 $y$ 之间
+的方程容许代数积分（\emph{integrale algebraicum}），若
+\[
+\frac{c}{2a}-\frac{e}{2b}\mathrel{..}
+\frac{\surd[(a-c)^{2}-4af]}{2a}\mathrel{..}
+\frac{\surd[(b-e)^{2}-4bg]}{2b}=in,
+\]
+若变换后的方程以相似的方式处理，它也能被指派代数积分，
+若
+\[
+-\frac{c}{2a}+\frac{e}{2b}\mathrel{..}
+\frac{\surd[(a-c)^{2}-4af]}{2a}\mathrel{..}
+\frac{\surd[(b-e)^{2}-4bg]}{2b}-n=in,
+\]
+把这两个条件结合起来便可断定，只要这个公式
+\[
+\frac{bc-ae}{2ab}\mathrel{..}
+\frac{\surd[(a-c)^{2}-4af]}{2a}\mathrel{..}
+\frac{\surd[(b-e)^{2}-4bg]}{2b}
+\]
+能被指数 $n$ 整除，代数积分便满足方程；这里我用记号
+$..$ 来表示正与负的歧义。因此若我们置
+\[
+f=\frac{(a-c)^{2}-bb}{4a}\qquad\text{且}\qquad
+g=\frac{(b-e)^{2}-kk}{4b},
+\]
+则每当这个表达式
+$\dfrac{bc-ae\mathrel{..}bb\mathrel{..}ak}{2nab}$
+是整数，无论正负，可积性（\emph{integrabilitas}）便成立。
+
+\section*{例}
+\textbf{999.} 提出方程
+\[
+xx(1-xx)\partial\partial y+x(1+2mxx)\partial x\partial y
+-m(m+1)xxy\partial x^{2}=0,
+\]
+求那些能指派至少特代数积分（\emph{integrale algebraicum
+particulare}）的情形。
+
+这里 $a=1$、$b=-1$、$c=1$、$e=2m$、$f=0$、
+$g=-m(m+1)$ 且 $n=2$。由此我们推得
+\[
+b=\surd[(a-c)^{2}-4af]=0,\qquad\text{且}\qquad
+k=\surd[(b-e)^{2}-4bg]
+=\surd[(2m+1)^{2}-4m(m+1)],
+\]
+即 $k=\pm1$。因此等于整数的公式是
+$\dfrac{-1-2m\pm1}{-4}$，由此我们得到 $m$ 的两组情形
+\[
+\text{或}\quad 2m+2=\pm4i,\qquad\text{或}\quad 2m=\pm4i,
+\qquad\text{即}\qquad
+\text{或}\quad m=\pm2i-1,\qquad\text{或}\quad m=\pm2i,
+\]
+因此只要 $m$ 是整数，无论正负，便可以给出特代数积分。
+而给出变换后方程的代换是
+\[
+y=(1-xx)^{\frac{-1-2m}{-2}+1}z=(1-xx)^{\frac{2m+3}{2}}z,
+\]
+变换后的方程本身是
+\[
+xx(1-xx)\partial\partial z+x\bigl[1-2(m+3)xx\bigr]
+\partial x\partial z-(m+2)(m+3)xxz\partial x^{2}=0,
+\]
+显然它由前一方程以 $-m-3$ 代替 $m$ 而产生。这些积分
+本身因 $\lambda\lambda=0$、置
+$y=A+Bx^{2}+Cx^{4}+Dx^{6}+Ex^{8}+$ 等而求得，由此有
+\[
+\left.\begin{aligned}
+&2Bxx+12Cx^{4}+30Dx^{6}+56Ex^{8}+\text{等}\\
+&\qquad-2B\phantom{xx}-12C\phantom{x^{4}}-30D\\
+&+2B+4C\phantom{xx}+6D\phantom{x^{4}}+8E\\
+&\qquad+4mB\phantom{x}+8mC\phantom{xx}+12mD\\
+&-m(m+1)A-m(m+1)B-m(m+1)C-m(m+1)D
+\end{aligned}\right\}=0.
+\]
+因此系数的确定如下：
+\[
+B=\frac{m(m+1)}{4}A,\qquad
+C=\frac{(m-1)(m-2)}{16}B,\qquad
+D=\frac{(m-3)(m-4)}{36}C,\ \text{等}.
+\]
+而若置
+$z=\mathfrak{A}+\mathfrak{B}x^{2}+\mathfrak{C}x^{4}
++\mathfrak{D}x^{6}+\mathfrak{E}x^{8}+$ 等，将有
+\[
+\mathfrak{B}=\frac{(m+2)(m+3)}{4}\mathfrak{A},\qquad
+\mathfrak{C}=\frac{(m+4)(m+5)}{16}\mathfrak{B},\qquad
+\mathfrak{D}=\frac{(m+6)(m+7)}{36}\mathfrak{C},\ \text{等}.
+\]
+
+\section*{问题 126}
+\textbf{1000.} 借代换
+$\dfrac{\partial y}{y}=\dfrac{Pz\,\partial x^{2}}{\partial z}$，
+把二阶微分方程
+\[
+L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0
+\]
+变换为同形的另一种形式。
+
+\emph{解。} 这里所求的是：为 $P$ 应取 $x$ 的何种函数，
+使作了代换之后，变量 $z$ 连同它的微分 $\partial z$ 与
+$\partial\partial z$ 处处只占一维。因为既然
+$\dfrac{\partial y}{y}=\dfrac{Pz\,\partial x^{2}}{\partial z}$，
+微分得
+\[
+\frac{\partial\partial y}{y}-\frac{\partial y^{2}}{yy}
+=\frac{-Pz\,\partial x^{2}\partial\partial z}{\partial z^{2}}
++\frac{z\partial x^{2}\partial P}{\partial z}
++P\partial x^{2}\qquad\text{且}
+\]
+\[
+\frac{\partial\partial y}{y}
+=\frac{-Pz\,\partial x^{2}\partial\partial z}{\partial z^{2}}
++\frac{z\partial x^{2}\partial P}{\partial z}
++\frac{PPzz\,\partial x^{4}}{\partial z^{2}}+P\partial x^{2},
+\]
+代入这些值便有
+\[
+\frac{-LPz\,\partial x^{2}\partial\partial z}{\partial z^{2}}
++\frac{Lz\partial x^{2}\partial P}{\partial z}
++LP\partial x^{2}
++\frac{LPPzz\,\partial x^{4}}{\partial z^{2}}
++\frac{MPz\,\partial x^{3}}{\partial z}+N\partial x^{2}=0.
+\]
+因此我们取 $LP+N=0$，即 $P=\dfrac{-N}{L}$，乘以
+$\dfrac{-\partial z^{2}}{Pz\,\partial x^{2}}$，便得到
+\[
+L\partial\partial z-\frac{L\partial P\partial z}{P}
+-LPz\partial x^{2}-M\partial x\partial z=0,\qquad\text{即}
+\]
+\[
+L\partial\partial z-M\partial x\partial z
+-\frac{L\partial N\partial z}{N}+\partial L\partial z
++Nz\partial x^{2}=0.
+\]
+因此所提出的方程借代换
+$\dfrac{\partial y}{y}=\dfrac{-Nz\,\partial x^{2}}{L\partial z}$
+变换为这一个：
+\[
+L\partial\partial z+\left(\frac{\partial L}{\partial x}-M
+-\frac{L\partial N}{N\partial x}\right)\partial x\partial z
++Nz\partial x^{2}=0.
+\]
+因此若由此能求出 $z$ 的值，也将有以 $x$ 表示的 $y$ 的值。
+
+\section*{推论 1}
+\textbf{1001.} 若在这个变换后的方程中反过来置
+$\dfrac{\partial z}{z}=\dfrac{-Ny\,\partial x^{2}}{L\partial y}$，
+所提出的方程便产生，由此这两个方程如此彼此关联，
+以致一个借相似的代换由另一个产生。
+
+\section*{推论 2}
+\textbf{1002.} 若在变换后的方程中按前一个代换置
+$\dfrac{\partial z}{z}=Q\partial x+\dfrac{\partial v}{v}$，
+将得到这个新的变换方程
+\[
+\begin{aligned}
+&L\partial\partial v+\left(2LQ+\frac{\partial L}{\partial x}-M
+-\frac{L\partial N}{N\partial x}\right)\partial x\partial v\\
+&\qquad+v\partial x\left(L\partial Q+LQQ\partial x+Q\partial L
+-MQ\partial x-\frac{LQ\partial N}{N}+N\partial x\right)=0,
+\end{aligned}
+\]
+因此它由所提出的方程本身借置
+\[
+\frac{\partial y}{y}
+=\frac{-Nv\,\partial x^{2}}{L(\partial v+Qv\partial x)}
+\]
+而推得。
+
+\section*{附注 1}
+\textbf{1003.} 由此组合我们在前两个问题中所用的两个代换，
+我们得到这样一个一般代换
+\[
+\frac{\partial y}{y}
+=\frac{P\partial z+Qz\partial x}{R\partial z+Sz\partial x}
+\cdot\partial x,
+\]
+若它代入所提出的方程
+\[
+L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0,
+\]
+函数 $P$、$Q$、$R$、$S$ 必须这样确定，使在所得方程中
+变量 $z$ 连同它的微分处处占的维数不超过一维。而产生
+被 $\partial z^{2}$ 的平方所影响的项，为了消去它们，
+必须有
+\[
+L\partial x(PP+QR-PS)+L(R\partial P-P\partial R)
++MPR\partial x+NRR\partial x=0,
+\]
+即
+$Q=\dfrac{PS}{R}-\dfrac{PP}{R}-\dfrac{\partial P}{\partial x}
++\dfrac{P\partial R}{R\partial x}-\dfrac{MP}{L}
+-\dfrac{NR}{L}$，
+然后便来到这个方程
+\[
+\left.\begin{aligned}
+&L\partial\partial z(PS-QR)
++L\partial z(R\partial Q-Q\partial R+S\partial P-P\partial S)\\
+&\qquad+\partial x\partial z\bigl[2LPQ+M(QR+PS)+2NRS\bigr]\\
+&\qquad+Lz\partial x(S\partial Q-Q\partial S+QQ\partial x)
++Sz\partial x^{2}(MQ+NS)
+\end{aligned}\right\}=0.
+\]
+但若交替地调用两个代换，便更容易来到这个一般方程。
+
+\section*{附注 2}
+\textbf{1004.} 而这里所展示的变换尤其值得注意，因为即使
+变换后的方程容许解法，所提出的方程本身也只能困难地
+解出。因为当求得 $x$ 的一个函数、代入 $z$ 的位置满足
+变换后的方程时，为了求 $y$ 的值，还必须求这个方程
+$\dfrac{\partial y}{y}=\dfrac{-Nz\,\partial x}{L\partial z}$
+\emph{（译注：原书此处作 $\partial x$，按 §1000 应作
+$\partial x^{2}$；此处照录）}
+的积分，其中变量 $x$ 与 $y$ 虽然彼此分离，然而在积分
+本身中仍可出现显著的困难。因此借这个代换，有可能给出
+这样一些方程的积分，它们用直接方法几乎无法求得。
+也就是说，若变换后方程的积分或能借上面展示的某种方法
+求得，或能借终止的级数表示，那么所提出方程本身的积分
+也将得到。而即使在后一种情形中积分只作为特积分
+（\emph{integrale particulare}）为人所知，然而在这一类
+方程中，完全积分（\emph{integrale completum}）总能由它
+抽出。因为若方程
+\[
+L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0
+\]
+被值 $y=X$ 特地满足，置 $y=Xv$，便有
+\[
+\left.\begin{aligned}
+&LX\partial\partial v+2L\partial X\partial v
++Lv\partial\partial X\\
+&\qquad+MX\partial x\partial v+Mv\partial x\partial X\\
+&\qquad+NXv\partial x^{2}
+\end{aligned}\right\}=0.
+\]
+而因为按假设 $X=y$ 满足方程，将有
+$L\partial\partial X+M\partial x\partial X+NX\partial x^{2}=0$
+且 $LX\partial\partial v+(2L\partial X+MX\partial x)\partial v=0$，
+即
+$\dfrac{\partial\partial v}{\partial v}
++\dfrac{2\partial X}{X}+\dfrac{M\partial x}{L}=0$，
+由此积分产生
+\[
+XX\partial v=Ce^{-\int\frac{M\partial x}{L}}\partial x,
+\qquad\text{进而}\qquad
+v=\int\frac{C\partial x}{XX}e^{-\int\frac{M\partial x}{L}};
+\]
+这样完全积分是
+\[
+y=CX\int\frac{\partial x}{XX}e^{-\int\frac{M\partial x}{L}},
+\]
+因此它能由任一特积分 $y=X$ 抽出。
+
+\section*{例}
+\textbf{1005.} 变换二阶微分方程
+\[
+xx(a+bx^{n})\partial\partial y+x(c+ex^{n})\partial x\partial y
++fy\partial x^{2}=0
+\]
+并借级数积分它。
+
+因为这里 $L=xx(a+bx^{n})$、$M=x(c+ex^{n})$ 且 $N=f$，
+应使用这个代换
+\[
+\frac{\partial y}{y}
+=\frac{-fz\,\partial x^{2}}{xx(a+bx^{n})\partial z},
+\]
+借它我们的方程化归为这种形式
+\[
+xx(a+bx^{n})\partial\partial z
++x\bigl(2a-c+[(n+2)b-e]x^{n}\bigr)\partial x\partial z
++fz\partial x^{2}=0,
+\]
+为解它，若置
+$z=Ax^{\lambda}+Bx^{\lambda+n}+Cx^{\lambda+2n}+$ 等，
+必须有
+\[
+\lambda(\lambda-1)a+\lambda(2a-c)+f=0,\qquad\text{即}\qquad
+\lambda\lambda a+\lambda(a-c)+f=0,
+\]
+因此
+$\lambda=\dfrac{-a+c\pm\surd[(a-c)^{2}-4af]}{2a}$。
+而级数按 §970 将终止，若这个表达式
+\[
+-\frac{c}{2a}+\frac{e}{2b}-\frac{n}{2}
+\pm\left(\frac{e}{2b}-\frac{n}{2}-\frac12\right)
+\pm\frac{\surd[(a-c)^{2}-4af]}{2a}=in,
+\]
+其中 $i$ 表示正整数，即
+\[
+\begin{aligned}
+\text{或}\quad&-\frac{c}{2a}+\frac{e}{b}-\frac12-n
+\pm\frac{\surd[(a-c)^{2}-4af]}{2a}=in,\\
+\text{或}\quad&-\frac{c}{2a}+\frac12
+\pm\frac{\surd[(a-c)^{2}-4af]}{2a}=in.
+\end{aligned}
+\]
+而若所提出的方程本身以这种方式借级数解出，它将终止，
+若
+\[
+\frac{c}{2a}-\frac{e}{2b}\pm\frac{b-e}{2b}
+\pm\frac{\surd[(a-c)^{2}-4af]}{2a}=in,
+\]
+即
+\[
+\begin{aligned}
+\text{或}\quad&\frac{c}{2a}-\frac{e}{b}+\frac12
+\pm\frac{\surd[(a-c)^{2}-4af]}{2a}=in,\\
+\text{或}\quad&\frac{c}{2a}-\frac12
+\pm\frac{\surd[(a-c)^{2}-4af]}{2a}=in.
+\end{aligned}
+\]
+由此可知，无论整数是正还是负，都能给出有限积分。
+而前一个代换已经引向这一双重性（§998），这样这个新代换
+不提供任何新的可积情形。
+
+\section*{附注 1}
+\textbf{1006.} 但为了看清如何由 $z$ 的有限值抽出 $y$ 的
+有限值，我们考察情形
+\[
+xx(a+bxx)\partial\partial y+x(3a+exx)\partial x\partial y
+-24ay\partial x^{2}=0,
+\]
+其中 $n=2$、$c=3a$ 且 $f=-24a$，它作了代换
+$\dfrac{\partial y}{y}
+=\dfrac{24az\,\partial x^{2}}{xx(a+bxx)\partial z}$
+后变为这一个：
+\[
+xx(a+bxx)\partial\partial z
++x\bigl[-a+(4b-e)xx\bigr]\partial x\partial z
+-24az\partial x^{2}=0,
+\]
+其中为上升级数有
+$\lambda\lambda-2\lambda-24=0$ 或 $(\lambda-6)(\lambda+4)=0$。
+设
+\[
+z=Ax^{-4}+Bx^{-2}+C+Dx^{2}+\text{等},
+\]
+将有
+\[
+\left.\begin{aligned}
+&20Aax^{-4}+6Bax^{-2}\phantom{+6Bb}
+\ast\phantom{-2B(4b-e)}+2Dax^{2}+\text{等}\\
+&\qquad\phantom{20Aax^{-4}}+20Ab\phantom{x^{-2}}
++6Bb\phantom{-2B(4b-e)}\ast\\
+&+4Aa\phantom{x^{-4}}+2Ba\phantom{x^{-2}}
+\ast\phantom{-2B(4b-e)}-2Da\\
+&\qquad\phantom{20Aax^{-4}}-4A(4b-e)-2B(4b-e)\ast\\
+&-24Aa\phantom{x^{-4}}-24Ba\phantom{x^{-2}}
+-24Ca\phantom{-2B(4b-e)}-24Da
+\end{aligned}\right\}=0.
+\]
+因此既然 $D=0$，后面的项全部消失。而这时有
+\[
+16Ba=4A(b+e),\qquad 24Ca=-2Bb+2Be,
+\]
+因此
+\[
+B=\frac{b+e}{4a}A,\qquad
+C=\frac{e-b}{12a}B=\frac{ee-bb}{48aa}A,
+\]
+由此
+\[
+z=A\left(\frac{1}{x^{4}}+\frac{b+e}{4ax^{2}}
++\frac{ee-bb}{48aa}\right)
+=\frac{A\bigl[48aa+12a(b+e)xx+(ee-bb)x^{4}\bigr]}
+{48aax^{4}},
+\]
+由此有
+\[
+\partial z=A\partial x\left(\frac{-4}{x^{5}}
+-\frac{b+e}{2ax^{3}}\right)
+=\frac{-A\partial x}{2ax^{5}}\bigl[8a+(b+e)xx\bigr].
+\]
+因此
+\[
+\frac{\partial y}{y}
+=\frac{-\bigl[48aa+12a(b+e)xx+(ee-bb)x^{4}\bigr]\partial x}
+{x(a+bxx)\bigl[8a+(b+e)xx\bigr]},
+\]
+即分解得
+\[
+\frac{\partial y}{y}=\frac{-6\partial x}{x}
++\frac{(5b-e)x\partial x}{a+bxx}
++\frac{2(b+e)x\partial x}{8a+(b+e)xx},
+\]
+由此积分得
+\[
+y=\frac{A}{x^{6}}(a+bxx)^{\frac{5b-e}{2b}}
+\bigl[8a+(b+e)xx\bigr].
+\]
+
+\section*{附注 2}
+\textbf{1007.} 这里看似偶然发生的事——由求得的 $z$ 的值，
+量 $y$ 也能方便地确定——必须总是发生，这可以在一般
+情形下用下面的方式展示。因为既然所提出的方程
+\[
+L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0
+\]
+借代换
+$\dfrac{\partial y}{y}=\dfrac{-Nz\,\partial x^{2}}{L\partial z}$
+变换为这一个：
+\[
+L\partial\partial z-M\partial x\partial z
+-\frac{L\partial N\partial z}{N}+\partial L\partial z
++Nz\partial x^{2}=0,
+\]
+若它除以 $L\partial z$，便产生
+\[
+\frac{\partial\partial z}{\partial z}-\frac{M\partial x}{L}
+-\frac{\partial N}{N}+\frac{\partial L}{L}
+=\frac{-Nz\,\partial x^{2}}{L\partial z}
+=\frac{\partial y}{y},
+\]
+由此积分抽出
+\[
+y=\frac{\alpha L\partial z}{N\partial x}
+e^{-\int\frac{M\partial x}{L}},
+\]
+它在求得 $z$ 的值之后，立刻不用进一步积分便给出 $y$ 的值。
+
+而既然 $\partial y=\dfrac{-Nyz\,\partial x^{2}}{L\partial z}$，
+将有 $\partial y=-\alpha z\partial x\cdot
+e^{-\int\frac{M\partial x}{L}}$，由此
+\[
+y\partial y=\frac{-\alpha\alpha Lz\partial z}{N}
+e^{-2\int\frac{M\partial x}{L}},
+\]
+而这些关系尤其值得注意，因为由它们，所提出的方程只能
+经许多曲折化归为变换后的方程。因为代入 $y$ 的公式本身
+引向三阶微分方程，而它显然容许积分，并提供这里求得的
+方程本身。由此我们便得到机会去探究这样一些代换：
+它们固然上升到三阶微分，却容许借积分化归为二阶微分。
+
+\section*{问题 127}
+\textbf{1008.} 借这样一种代换 $y=\dfrac{P\partial z}{\partial x}$，
+把二阶微分方程
+\[
+L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0
+\]
+变换为另一个同样是二阶微分的方程。
+
+\emph{解。} 因 $y=\dfrac{P\partial z}{\partial x}$，有
+\[
+\partial y=\frac{P\partial\partial z+\partial P\partial z}{\partial x}
+\qquad\text{且}\qquad
+\partial\partial y
+=\frac{P\partial^{3}z+2\partial P\partial\partial z
++\partial z\partial\partial P}{\partial x},
+\]
+代入这些公式便产生这个三阶微分方程
+\[
+\begin{aligned}
+&LP\partial^{3}z+2L\partial P\partial\partial z
++L\partial z\partial\partial P+MP\partial x\partial\partial z\\
+&\qquad+M\partial x\partial P\partial z
++NP\partial x^{2}\partial z=0,
+\end{aligned}
+\]
+我们把它这样安排，使它乘以 $x$ 的一个函数——设它为
+$Q$——后变为可积分的。因此可积分的形式是
+\[
+\begin{aligned}
+&LPQ\partial^{3}z+2LQ\partial P\partial\partial z
++MPQ\partial x\partial\partial z+LQ\partial z\partial\partial P\\
+&\qquad+MQ\partial x\partial P\partial z
++NPQ\partial x^{2}\partial z=0,
+\end{aligned}
+\]
+设它的积分是
+\[
+LPQ\partial\partial z+S\partial x\partial z
++Tz\partial x^{2}=C\partial x^{2},
+\]
+由此收集得
+\[
+\begin{aligned}
+\partial\partial z\bigl(2LQ\partial P+MPQ\partial x\bigr)
+&=\partial\partial z\bigl(\partial.LPQ+S\partial x\bigr),\\
+\partial z\bigl(LQ\partial\partial P+MQ\partial x\partial P
++NPQ\partial x^{2}\bigr)
+&=\partial z\bigl(\partial x\partial S+T\partial x^{2}\bigr),
+\end{aligned}
+\]
+且 $z\partial x^{2}\partial T=0$，因此 $T$ 是常数量。
+由此便有
+\[
+S\partial x=LQ\partial P-LP\partial Q-PQ\partial L+MPQ\partial x;
+\]
+由此借另一个条件抽出
+\[
+\begin{aligned}
+T\partial x^{2}={}&LQ\partial\partial P+MQ\partial x\partial P
++NPQ\partial x^{2}-LQ\partial\partial P-L\partial P\partial Q
+-Q\partial P\partial L\\
+&+LP\partial\partial Q+L\partial P\partial Q
++P\partial Q\partial L+PQ\partial\partial L
++P\partial Q\partial L+Q\partial P\partial L\\
+&-MP\partial x\partial Q-MQ\partial x\partial P
+-PQ\partial x\partial M,\qquad\text{即}\\
+T\partial x^{2}={}&P\partial\partial.LQ
+-P\partial x\partial.MQ+PNQ\partial x^{2}.
+\end{aligned}
+\]
+于是既然 $T$ 是常数量，置 $T=\alpha$，由此便方便地确定
+函数 $P$，即
+\[
+P=\frac{\alpha\partial x^{2}}
+{\partial\partial.LQ-\partial x\partial.MQ+NQ\partial x^{2}},
+\]
+取 $P$ 为这个值，所提出的方程借代换
+$y=\dfrac{P\partial z}{\partial x}$ 变换为这一个：
+\[
+LPQ\partial\partial z
++\partial z\bigl(LQ\partial P-LP\partial Q-PQ\partial L
++MPQ\partial x\bigr)+\alpha z\partial x^{2}=C\partial x^{2},
+\]
+其中既然 $z$ 可以增大一个常数量，常数 $C$ 可以略去。
+因此把这个方程除以 $PQ$，便产生
+\[
+L\partial\partial z+\partial z\left(\frac{L\partial P}{P}
+-\frac{L\partial Q}{Q}-\partial L+M\partial x\right)
++\frac{\alpha z\partial x^{2}}{PQ}=0,
+\]
+即在最后一项中代入 $P$ 的值，
+\[
+\begin{aligned}
+&L\partial\partial z+\partial z\left(\frac{L\partial P}{P}
+-\frac{\partial.LQ}{Q}+M\partial x\right)\\
+&\qquad+\frac{z}{Q}\bigl(\partial\partial.LQ
+-\partial x\partial.MQ+NQ\partial x^{2}\bigr)=0,
+\end{aligned}
+\]
+而这里为 $Q$ 可以取 $x$ 的任一函数。
+
+\section*{推论 1}
+\textbf{1009.} 由此，前一个代换借置
+$\partial\partial.LQ-\partial x\partial.MQ=0$ 而推得，
+因此
+\[
+\partial.LQ-MQ\partial x=C\partial x,\qquad\text{即}\qquad
+e^{-\int\frac{M\partial x}{L}}\cdot LQ
+=C\int e^{-\int\frac{M\partial x}{L}}\partial x+D.
+\]
+因为若这里取 $C=0$，将有
+\[
+Q=\frac{D}{L}e^{+\int\frac{M\partial x}{L}},\qquad\text{且}\qquad
+P=\frac{\alpha\partial x^{2}}{NQ\partial x^{2}}
+=\frac{\alpha}{NQ},\qquad\text{即}\qquad
+P=\frac{\alpha L}{N}e^{-\int\frac{M\partial x}{L}},
+\]
+如前。
+\emph{译注：原书 $P$ 的末式作 $\dfrac{\alpha L}{N}
+e^{-\int M\partial x/L}$；按上文 $Q$ 的值应作
+$\dfrac{\alpha L}{ND}e^{-\int M\partial x/L}$，除非把常数
+$D$ 取作单位或并入 $\alpha$；此处照录。}
+
+\section*{推论 2}
+\textbf{1010.} 而若我们置
+$\partial\partial.LQ-\partial x\partial.MQ=\partial X\partial x$，
+使 $P=\dfrac{\alpha\partial x}{\partial X+NQ\partial x}$，
+将有
+\[
+\partial.LQ-MQ\partial x=X\partial x+A\partial x,
+\]
+进而积分得
+\[
+e^{-\int\frac{M\partial x}{L}}LQ
+=\int e^{-\int\frac{M\partial x}{L}}\partial x\,(X+A)+B
+\qquad\text{且}
+\]
+\[
+Q=\frac{1}{L}e^{+\int\frac{M\partial x}{L}}
+\int e^{-\int\frac{M\partial x}{L}}\partial x\,(X+A)
++\frac{B}{L}e^{+\int\frac{M\partial x}{L}}.
+\]
+
+\section*{推论 3}
+\textbf{1011.} 置
+$\int e^{-\int\frac{M\partial x}{L}}X\partial x
+=e^{-\int\frac{M\partial x}{L}}V$，且 $A=0$、$B=0$，
+将有 $X=\dfrac{\partial V}{\partial x}-\dfrac{MV}{L}$
+且 $Q=\dfrac{V}{L}$，因此
+\[
+P=\frac{\alpha\partial x}
+{\dfrac{\partial\partial V}{\partial x}
+-\dfrac{M}{L}\partial V-V\partial.\dfrac{M}{L}
++\dfrac{N}{L}V\partial x}.
+\]
+因此若 $V=\alpha$，将有 $Q=\dfrac{\alpha}{L}$，
+\[
+P=\frac{LL\partial x}{LN\partial x-L\partial M+M\partial L},
+\]
+所得方程是
+\[
+L\partial\partial z+\partial z\left(\frac{L\partial P}{P}
++M\partial x\right)
++\frac{z\partial x\bigl(LN\partial x-L\partial M+M\partial L\bigr)}
+{L}=0.
+\]
+
+\section*{附注}
+\textbf{1012.} 而这些太一般了，以致由此不能断定任何
+可供共同使用的东西。无论变换如何安排、变换后的方程
+如何借级数解出，它似乎都不在别的情形下终止，只在
+所提出的方程本身、以及由此借第一个代换变换后的方程，
+被化归为某处终止的级数的情形下终止。由此可见，借这种
+变换几乎永远不能抽出新的可积情形。而迄今我们借代换
+以另一个变量 $z$ 代替变量 $y$、保留了由其幂次构成
+级数的另一个变量 $x$；现在我们也简略探究：以另一个
+变量 $t$ 代替 $x$ 本身时，变换应当如何完成；这里首先
+必须注意：既然此前元素 $\partial x$ 被取为常量，现在
+在变换后的方程中元素 $\partial t$ 应取为常量。这里因此
+$t$ 将代替 $x$ 的某个函数而写，而它应当这样安排，
+使所得方程不致太复杂。
+
+\section*{问题 128}
+\textbf{1013.} 提出二阶微分方程
+\[
+L\partial\partial y+M\partial x\partial y+Ny\partial x^{2}=0,
+\]
+以另一个量 $t$ 代替量 $x$，它等于 $x$ 的某个函数。
+
+\emph{解。} 方程除以 $\partial x$ 后，这样表示：
+\[
+L\partial.\frac{\partial y}{\partial x}+M\partial y
++Ny\partial x=0,
+\]
+这样，对被取为常量的元素 $\partial x$ 的考虑便被排除。
+既然 $t$ 等于 $x$ 的某个函数，由此有 $\partial t=P\partial x$，
+即 $\partial x=\dfrac{\partial t}{P}$，由此产生
+\[
+L\partial.\frac{P\partial y}{\partial t}+M\partial y
++\frac{Ny\partial t}{P}=0,
+\]
+取元素 $\partial t$ 为常量，
+\[
+LP\partial\partial y+L\partial P\partial y+M\partial t\partial y
++\frac{Ny\partial t^{2}}{P}=0,
+\]
+其中只剩下：在仍包含变量 $x$ 的有限量中，以另一个量
+$t$ 代替它。
+
+\section*{例}
+\textbf{1014.} 设所提出的是这个方程
+\[
+xx(a+bx^{n})\partial\partial y+x(c+ex^{n})\partial x\partial y
++(f+gx^{n})y\partial x^{2}=0,
+\]
+其中以 $t$ 代替式子 $b+kx^{n}$。
+
+因为既然 $t=b+kx^{n}$，将有 $\partial t=nkx^{n-1}\partial x$，
+因此
+\[
+P=nkx^{n-1}\qquad\text{且}\qquad
+\partial P=n(n-1)kx^{n-2}\partial x=\frac{(n-1)\partial t}{x}.
+\]
+于是我们将有
+\[
+\begin{aligned}
+&nkx^{n+1}(a+bx^{n})\partial\partial y
++(n-1)x\partial t\partial y\,(a+bx^{n})
++x(c+ex^{n})\partial t\partial y\\
+&\qquad+\frac{(f+gx^{n})y\partial t^{2}}{nkx^{n-1}}=0,
+\end{aligned}
+\]
+即
+\[
+nk(a+bx^{n})\partial\partial y
++\frac{(n-1)\partial t\partial y\,(a+bx^{n})
++\partial t\partial y\,(c+ex^{n})}{x^{n}}
++\frac{(f+gx^{n})y\partial t^{2}}{nkx^{2n}}=0.
+\]
+而现在 $x^{n}=\dfrac{t-b}{k}$，代入这个值给出
+\[
+\begin{aligned}
+&n(ak-bb+bt)\partial\partial y
++\frac{(n-1)\partial t\partial y\,(ak-bb+bt)
++\partial t\partial y\,(ck-eb+et)}{t-b}\\
+&\qquad+\frac{(fk-gb+gt)y\partial t^{2}}{n(t-b)^{2}}=0.
+\end{aligned}
+\]
+但这里 $t-b$ 处处出现，以致方程借以 $u$ 代替 $t-b$ 写出
+而变得更简单，而这时无异于我们以量 $u$ 代替幂次
+$x^{n}$ 写出：因此由此不产生任何可供抽出新级数的收益。
+
+\section*{推论}
+\textbf{1015.} 若在一般方程中我们想以 $t$ 代替 $x^{m}$ 写出，
+将有
+\[
+\partial t=mx^{m-1}\partial x\qquad\text{且}\qquad
+P=mx^{m-1},
+\]
+所得方程因
+$\partial P=m(m-1)x^{m-2}\partial x
+=\dfrac{(m-1)\partial t}{x}$，
+将是这样：
+\[
+mLx^{m-1}\partial\partial y
++\frac{(m-1)L\partial t\partial y}{x}+M\partial t\partial y
++\frac{Ny\partial t^{2}}{mx^{m-1}}=0,
+\]
+即
+\[
+mL\partial\partial y+\frac{(m-1)L\partial t\partial y}{t}
++\frac{Mx\partial t\partial y}{t}
++\frac{Nxxy\partial t^{2}}{mtt}=0.
+\]
+
+\section*{附注}
+\textbf{1016.} 似乎不必再讲更多这类方程的变换，因为由
+这些源泉，所有适合使用的变换都不难推导。而另有一种
+完全特别的方法，用来表示这类二阶微分方程的积分，它借
+包含两个变量的积分公式来完成，其中一个变量在积分时
+作为常量处理。也就是说，若 $P$ 是两个变量 $x$ 与 $u$
+的任一函数，且置 $y=\int P\partial x$，在积分时把 $u$
+看作常量，这个积分 $\int P\partial x$ 将是 $x$ 与 $u$
+本身的函数，它这样确定，使置 $x=0$ 时它消失；若进而
+设 $x=a$，将得到 $u$ 本身的一个函数，它若满足所提出的
+$u$ 与 $y$ 之间的某个微分方程，这个方程便借公式
+$y=\int P\partial x$ 解出，它可以看作它的积分。而用这种
+方式，可以给出无穷多个二阶微分方程的积分，它们用其他
+方法似乎完全无法处理。尽管公式 $\int P\partial x$——
+把量 $u$ 看作常量——实际上不能积分，然而在这一事务中，
+它的积分可以当作已知的来取，因为它的值至少可以借
+近似（\emph{approximationes}）指派。也就是说，取 $x$
+为横坐标（\emph{abscissa}），若 $P$ 表示与它相应的正交
+纵坐标（\emph{applicata orthogonalis}），公式
+$\int P\partial x$ 将表示立于横坐标 $x$ 之上的同一曲线
+的面积（\emph{area}），置 $x=a$ 后，面积被确定地得到，
+等于我们刚才所定义的 $y=\int P\partial x$ 的值，它因此，
+如人们常说的，可以借曲线的求积（\emph{quadraturae
+curvarum}）指派，由此这种积分方式可以方便地称为
+借求积的构造（\emph{constructio per quadraturas}）。
+而这里首先应当注意我们区分特积分与完全积分的那个
+道理；由此必须谨慎提防，不要把用这种方式求得的积分
+当作完全积分，除非它们包含两个任意常数。因为既然
+无穷多个特积分适合同一个微分方程，我们用这种方式
+为所提出的同一方程求得多个不同的积分，便不足为奇。
+而这个论题几乎完全是新的，也还没有被任何人处理过，
+除却我早已给出的一些样本；由此无可怀疑，这种方法
+若更勤勉地培植，或许终将为分析（\emph{Analysis}）
+带来卓越的增益。
+
+% 本文件止于 §1016；全章 §993--§1016 已全译。

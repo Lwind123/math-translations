@@ -1,0 +1,102 @@
+% 封面页：欧拉《积分学原理》卷二中文译本（阶段译本）
+% 排版框架改编自李文威《代数学方法》卷二的 AJbook 模板 coverpage.tex
+% Copyright 2022  李文威 (Wen-Wei Li)（原模板）
+% Permission is granted to copy, distribute and/or modify this
+% document under the terms of the Creative Commons
+% Attribution 4.0 International (CC BY 4.0)
+% http://creativecommons.org/licenses/by/4.0/
+% 本文件已重写为本书封面与说明页；AJbook 文档类及配套设置档的
+% 署名与许可说明见本文件第二页及 ../README.md。
+
+\setCJKfamilyfont{coverfont}{Noto Serif CJK SC Bold}
+\setCJKfamilyfont{cover-author-font}{Noto Sans CJK SC}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.0cm}
+
+{\fontsize{20}{24}\selectfont\CJKfamily{cover-author-font} 莱昂哈德·欧拉\par}
+\vspace{0.5cm}
+{\large\itshape Leonhardi Euleri\par}
+
+\vspace{1.0cm}
+{\fontsize{42}{50}\selectfont\CJKfamily{coverfont} 积分学原理\par}
+\vspace{0.6cm}
+{\fontsize{26}{32}\selectfont\CJKfamily{coverfont} 卷二\par}
+
+\vspace{0.9cm}
+{\large\itshape Institutionum Calculi Integralis\par}
+\vspace{0.25cm}
+{\large\itshape Volumen Secundum\par}
+
+\vspace{0.9cm}
+% 彩色示意图：曲线下面积（配色定义见 main.tex，取自已验收的颜色样板）
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \fill[lightblue] plot[domain=0:2.6,samples=80] (\x,{0.35*\x*\x})
+        -- (2.6,0) -- (0,0) -- cycle;
+  \draw[->,thick] (-0.3,0) -- (3.4,0) node[right] {$x$};
+  \draw[->,thick] (0,-0.3) -- (0,3.0) node[above] {$y$};
+  \draw[deepblue,very thick] plot[domain=0:2.9,samples=80] (\x,{0.35*\x*\x});
+  \node[deepblue] at (2.35,2.75) {$y=f(x)$};
+  \draw[softorange,thick,dashed] (2.6,0) -- (2.6,{0.35*2.6*2.6});
+  \node[below] at (0,0) {$a$};
+  \node[below] at (2.6,0) {$b$};
+  \node[deepblue] at (1.30,0.55) {$\int_a^b f(x)\,dx$};
+\end{tikzpicture}
+
+\vspace{0.9cm}
+{\Large\CJKfamily{cover-author-font} 拉丁原文中译本\par}
+\vspace{0.4cm}
+{\large 全译本（卷二全卷）· 编译日期：\today\par}
+\end{center}
+\vfill
+\begin{center}
+\small
+底本：\textit{Institutionum Calculi Integralis}, Volumen Secundum,
+Editio altera et correctior, Petropoli, 1792
+\end{center}
+\clearpage
+
+% ---- 说明页（封面 verso）----
+\thispagestyle{empty}
+{\Large\bfseries\CJKfamily{cover-author-font} 说明\par}
+\vspace{0.8em}
+
+\noindent\textbf{底本。}
+本译本据莱昂哈德·欧拉（Leonhard Euler）《积分学原理》
+（\textit{Institutionum Calculi Integralis}）卷二的拉丁原文译出，
+所据版本为第二版（Editio altera et correctior）：圣彼得堡（Petropoli），
+帝国科学院（Academia Imperialis Scientiarum）印行，1792 年
+\cite{Euler1792}。卷二副题意为：论如何由二阶及更高阶微分的
+既定关系，求单变量函数。原文已进入公有领域；本译本直接译自拉丁原文，
+不转译任何现代英译本。
+
+\vspace{0.6em}
+\noindent\textbf{全译本。}
+本册为卷二全译本：第一节二阶微分方程（第一至十二章），
+第二节三阶及更高阶微分方程（第一至五章），条目 §706--§1275。引用时请以拉丁原文为准。
+原书的疑误不径改译文，另记入勘误表（\texttt{../errata/}）；
+全书术语译名见术语表（\texttt{../glossary.md}）。
+
+\vspace{0.6em}
+\noindent\textbf{排版与署名。}
+本译本使用李文威《代数学方法》卷二的 AJbook 文档类及配套设置档
+（\texttt{AJbook.cls}、\texttt{font-setup-open.tex}、
+\texttt{titles-setup.tex}、\texttt{mycommand.sty}、
+\texttt{myarrows.sty}）排版，源出
+\href{https://github.com/wenweili/AlJabr-1}{wenweili/AlJabr-1}，
+依知识共享署名 4.0 国际许可协议（CC BY 4.0，
+\url{http://creativecommons.org/licenses/by/4.0/}）使用并在此署名。
+本工程对模板的改动包括：封面重写为本书封面、版面改为 A4、
+正文字号放大至四号（14\,pt）、图改用彩色 TikZ 绘制。
+模板的其余权利与许可条款以原仓库 LICENSE 为准。
+
+\vspace{0.6em}
+\noindent\textbf{记号。}
+译文保留欧拉的记号习惯：微分号作 $\partial$（即今之 $d$），
+平方常作 $xx$、$aa$，以 $\int$ 记积分；
+与现代记号有别处在正文或注中说明，不擅自现代化改写公式。
+
+\cleardoublepage
+\end{titlepage}

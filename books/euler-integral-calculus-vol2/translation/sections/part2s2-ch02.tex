@@ -1,0 +1,1256 @@
+% 欧拉《积分学原理》卷二 第二部分（Sectio secunda）第二章
+% De resolutione aequationum huius formae
+% Ay+B(\partial y/\partial x)+C(\partial\partial y/\partial x^{2})
+% +D(\partial^{3}y/\partial x^{3})+E(\partial^{4}y/\partial x^{4})
+% +etc.=0, sumto elemento \partial x constante
+% 《论解形如 Ay+B(∂y/∂x)+C(∂∂y/∂x²)+D(∂³y/∂x³)
+% +E(∂⁴y/∂x⁴)+etc.=0 的方程，取元素 ∂x 为常量》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书 p.310--331，
+% §1117--§1137，问题 144--146（下一章始于原书 p.332）。
+% 底本 PDF 第 330--351 页与原书 p.310--331 逐页对应，
+% 本章范围内无缺页、无重复叶。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx、yy、zz、uu；
+% \surd 为根号，\mathrm{sin.}、\mathrm{cos.} 照录，
+% \mathfrak{A}、\mathfrak{B} 等为任意常数；
+% \partial. 表示对其后整个式子取微分。
+% 原书疑似误印处照录并加译注，未默改（见 §1124）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论解形如 $Ay+B\dfrac{\partial y}{\partial x}
++C\dfrac{\partial\partial y}{\partial x^{2}}
++D\dfrac{\partial^{3}y}{\partial x^{3}}
++E\dfrac{\partial^{4}y}{\partial x^{4}}+\text{etc.}=0$ 的方程，
+取元素 $\partial x$ 为常量}
+% De resolutione aequationum huius formae
+% Ay+B(\partial y/\partial x)+C(\partial\partial y/\partial x^{2})
+% +D(\partial^{3}y/\partial x^{3})+E(\partial^{4}y/\partial x^{4})
+% +etc.=0, sumto elemento \partial x constante
+
+\noindent\emph{译者按：本章原书 p.310--331，§1117--§1137，
+共问题 144--146，本文件逐句全译。底本此范围内无缺页、
+无重复叶。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§1117、§1125、§1130）：试设 y=e^{\lambda x}，
+  % 化为代数方程，按其因子的种类写出积分的各部分，
+  % 相加得完全积分；问题 146 推广到 a^n y\pm\partial^n y/\partial x^n=0。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.8)
+    {常系数方程（§1125）\\
+     $Ay+B\dfrac{\partial y}{\partial x}
+     +C\dfrac{\partial\partial y}{\partial x^{2}}+\cdots
+     +N\dfrac{\partial^{n}y}{\partial x^{n}}=0$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,3.1)
+    {试设 $y=e^{\lambda x}$，除以 $e^{\lambda x}$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.4)
+    {代数方程 $A+B\lambda+C\lambda^{2}+\cdots+N\lambda^{n}=0$\\
+     分解为实因子（§1130 表）};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.4)
+    {单实因子 $f+gz$ 给 $\mathfrak{A}e^{-fx/g}$；\\
+     重因子给多项式乘指数；虚因子对给\\
+     $e^{\mu x}(\mathfrak{A}\,\mathrm{cos.}\,\nu x
+     +\mathfrak{B}\,\mathrm{sin.}\,\nu x)$};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.3)
+    {各部分相加，常数个数等于阶数，得完全积分\\
+     例：$a^{n}y\pm\dfrac{\partial^{n}y}{\partial x^{n}}=0$
+     （§1135、§1136）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.6)
+    {译者示意图：本章以试设指数式把微分方程化为代数方程，\\
+     再按因子种类拼出完全积分（§1117、§1125、§1130）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 144}
+\textbf{1117.} 求三阶微分方程
+\[
+Ay+B\frac{\partial y}{\partial x}
++C\frac{\partial\partial y}{\partial x^{2}}
++D\frac{\partial^{3}y}{\partial x^{3}}=0
+\]
+的完全积分（\emph{integrale completum}），取元素
+（\emph{elementum}）$\partial x$ 为常量。
+
+\emph{解。} 既然 $A$、$B$、$C$、$D$ 是常量，稍加留意便
+清楚，这个方程有形如 $y=e^{\lambda x}$ 的式子满足它；
+因为由此有
+\[
+\frac{\partial y}{\partial x}=\lambda e^{\lambda x},\qquad
+\frac{\partial\partial y}{\partial x^{2}}=\lambda^{2}e^{\lambda x},
+\qquad
+\frac{\partial^{3}y}{\partial x^{3}}=\lambda^{3}e^{\lambda x},
+\]
+代入这些，并以 $e^{\lambda x}$ 除方程，便得
+\[
+A+\lambda B+\lambda^{2}C+\lambda^{3}D=0,
+\]
+由此定出指数 $\lambda$，它既然取得三个值，设为
+$\alpha$、$\beta$、$\gamma$，我们将有三个满足的式子
+$y=e^{\alpha x}$、$y=e^{\beta x}$、$y=e^{\gamma x}$。
+而由所提出方程的本性清楚可见，若值 $y=P$、$y=Q$、
+$y=R$ 满足它，则把它们任意结合起来的
+\[
+y=\mathfrak{A}P+\mathfrak{B}Q+\mathfrak{C}R
+\]
+也将满足它。因此由求得的三个式子，我们得到这个
+最广泛地成立的满足式
+\[
+y=\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\beta x}
++\mathfrak{C}e^{\gamma x},
+\]
+这个形式既然包含三个任意常数 $\mathfrak{A}$、
+$\mathfrak{B}$、$\mathfrak{C}$，就真正是我们所提出
+方程的完全积分。
+
+\section*{推论 1}
+\textbf{1118.} 因此完全积分由多少部分构成，方程
+\[
+A+B\lambda+C\lambda^{2}+D\lambda^{3}=0
+\]
+便有多少根（\emph{radices}）或因子（\emph{factores}）；
+若它的一个因子是 $a+\lambda$，积分的一部分将是
+$e^{-ax}$。
+
+\section*{推论 2}
+\textbf{1119.} 也就是说，这一部分将是方程
+$ay+\dfrac{\partial y}{\partial x}=0$ 的积分。因此若
+\[
+A+B\lambda+C\lambda^{2}+D\lambda^{3}
+=(a+\lambda)(b+\lambda)(c+\lambda),
+\]
+便从这些简单方程
+$ay+\dfrac{\partial y}{\partial x}=0$、
+$by+\dfrac{\partial y}{\partial x}=0$、
+$cy+\dfrac{\partial y}{\partial x}=0$
+求 $y$ 的值，它们若是 $y=P$、$y=Q$、$y=R$，所提出
+方程的积分将是
+$y=\mathfrak{A}P+\mathfrak{B}Q+\mathfrak{C}R$。
+
+\section*{推论 3}
+\textbf{1120.} 若两个根相等，设 $\beta=\alpha$，便把
+差看作消逝的，即 $\beta=\alpha+\omega$，而既然
+$e^{\beta x}=e^{\alpha x}e^{\omega x}
+=e^{\alpha x}(1+\omega x)$，便清楚可见，代替
+$\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\beta x}$ 应写
+$\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\alpha x}x
+=e^{\alpha x}(\mathfrak{A}+\mathfrak{B}x)$。
+而若三个根全相等，$\alpha=\beta=\gamma$，以致方程是
+\[
+y+\frac{3\partial y}{a\partial x}
++\frac{3\partial\partial y}{aa\,\partial x^{2}}
++\frac{\partial^{3}y}{a^{3}\partial x^{3}}=0,
+\]
+因 $\alpha=\beta=\gamma=-a$，完全积分将是
+$e^{-ax}(\mathfrak{A}+\mathfrak{B}x+\mathfrak{C}xx)$。
+
+\section*{推论 4}
+\textbf{1121.} 若两个根成为虚的（\emph{imaginariae}），
+以致 $\alpha=\mu+\nu\surd-1$ 且 $\beta=\mu-\nu\surd-1$，
+代替 $\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\beta x}$
+应写
+\[
+e^{\mu x}\bigl(\mathfrak{A}e^{\nu x\surd-1}
++\mathfrak{B}e^{-\nu x\surd-1}\bigr),
+\]
+它化归为这种形式
+$e^{\mu x}(\mathfrak{A}\,\mathrm{cos.}\,\nu x
++\mathfrak{B}\,\mathrm{sin.}\,\nu x)$。
+
+\section*{附注 1}
+\textbf{1122.} 尽管所提出的方程要求三重积分，然后才
+到达 $x$ 与 $y$ 之间的有限关系（\emph{relatio finita}），
+然而在这里我们用一次运算就达到了积分本身。我们是
+凭猜测（\emph{coniectura}）凑出了一个特别满足方程的
+形式，同时得到了三个这种形式。随后由方程本身的
+本性我们理解到，若单个的值 $y=P$、$y=Q$、$y=R$ 满足
+它，则由它们组成的形
+$y=\mathfrak{A}P+\mathfrak{B}Q+\mathfrak{C}R$ 也应当
+满足它，这若不是幸运地发生，从那三个值便再也不能
+推出什么。由同一原理，因此这类微分方程，无论是
+什么阶数，都能仿佛一举这样解出，以致甚至完全积分
+也被指明。
+
+\section*{附注 2}
+\textbf{1123.} 既然我们得以在一般情形下解出三阶微分
+方程
+\[
+Ay+B\frac{\partial y}{\partial x}
++C\frac{\partial\partial y}{\partial x^{2}}
++D\frac{\partial^{3}y}{\partial x^{3}}=0,
+\]
+以致完全积分是
+$y=\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\beta x}
++\mathfrak{C}e^{\gamma x}$，其中 $\alpha$、$\beta$、
+$\gamma$ 是这个三次方程
+$A+B\lambda+C\lambda^{2}+D\lambda^{3}=0$ 的根，
+由此我们将得到它对于其他方程的不可轻视的用处，
+那些方程可以变换到它里面。首先，借代换
+$y=e^{\int u\partial x}$，可以把那个方程化归为二阶
+微分方程；由此有
+\[
+\frac{\partial y}{\partial x}=e^{\int u\partial x}u,\qquad
+\frac{\partial\partial y}{\partial x^{2}}
+=e^{\int u\partial x}\left(\frac{\partial u}{\partial x}+uu\right),
+\quad\text{且}\quad
+\frac{\partial^{3}y}{\partial x^{3}}
+=e^{\int u\partial x}\left(\frac{\partial\partial u}{\partial x^{2}}
++\frac{3u\partial u}{\partial x}+u^{3}\right),
+\]
+以致变换后的方程，以 $e^{\int u\partial x}$ 除过之后，是
+\[
+A+Bu+Cuu+Du^{3}+C\frac{\partial u}{\partial x}
++\frac{3Du\partial u}{\partial x}
++D\frac{\partial\partial u}{\partial x^{2}}=0,
+\]
+它的积分因此，因 $u=\dfrac{\partial y}{y\partial x}$，是
+\[
+u=\frac{\alpha\mathfrak{A}e^{\alpha x}
++\beta\mathfrak{B}e^{\beta x}
++\gamma\mathfrak{C}e^{\gamma x}}
+{\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\beta x}
++\mathfrak{C}e^{\gamma x}}.
+\]
+而这个方程进而化归为一阶，置 $\partial x=\dfrac{\partial u}{t}$；
+因为既然元素 $\partial x$ 取为常量，将有
+$t\partial\partial u-\partial t\partial u=0$，即
+$\partial\partial u=\dfrac{t\partial t\partial u}{\partial u}$，
+由此得 $\dfrac{\partial u}{\partial x}=t$ 且
+$\dfrac{\partial\partial u}{\partial x^{2}}
+=\dfrac{t\partial t}{\partial u}$，以致产生这个一阶
+微分方程
+\[
+A+Bu+Cuu+Du^{3}+t(C+3Du)+D\frac{t\partial t}{\partial u}=0,
+\]
+它的解因此也在我们掌握之中：两个变量 $u$ 与 $t$ 的
+值都可以用同一个变量 $x$ 表出。因为既然 $y$ 由 $x$
+给出，首先将有 $u=\dfrac{\partial y}{y\partial x}$；
+其次 $t+uu=\dfrac{\partial\partial y}{y\partial x^{2}}$，
+因 $\dfrac{\partial u}{\partial x}=t$。因此代替 $y$
+代入上面求得的值，将有
+\[
+u=\frac{\alpha\mathfrak{A}e^{\alpha x}
++\beta\mathfrak{B}e^{\beta x}
++\gamma\mathfrak{C}e^{\gamma x}}
+{\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\beta x}
++\mathfrak{C}e^{\gamma x}},\qquad\text{且}
+\]
+\[
+t+uu=\frac{\alpha\alpha\mathfrak{A}e^{\alpha x}
++\beta\beta\mathfrak{B}e^{\beta x}
++\gamma\gamma\mathfrak{C}e^{\gamma x}}
+{\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\beta x}
++\mathfrak{C}e^{\gamma x}},
+\]
+只要 $\alpha$、$\beta$、$\gamma$ 是这个方程
+$A+B\lambda+C\lambda^{2}+D\lambda^{3}=0$ 的根。
+然而应当注意，那个方程，置 $t+uu=z$ 后，转入这种
+形式
+\[
+A+Bu+z(C+Du)+\frac{D\partial z}{\partial u}(z-uu)=0,
+\]
+它看来比我们上面处理过的同类方程更为广泛；它的
+积分道理既不由已知方法得知，它的解便极易这样安排：
+置
+\[
+u=\frac{\partial y}{y\partial x}\qquad\text{且}\qquad
+z=\frac{\partial\partial y}{y\partial x^{2}},
+\]
+由此有
+\[
+\partial u=\frac{\partial\partial y}{y\partial x}
+-\frac{\partial y^{2}}{yy\,\partial x}\qquad\text{且}\qquad
+\partial z=\frac{\partial^{3}y}{y\partial x^{2}}
+-\frac{\partial y\partial\partial y}{yy\,\partial x^{2}},
+\]
+因此
+\[
+\frac{\partial z}{\partial u}
+=\frac{y\partial^{3}y-\partial y\partial\partial y}
+{\partial x\,(y\partial\partial y-\partial y^{2})}
+\qquad\text{且}\qquad
+z-uu=\frac{y\partial\partial y-\partial y^{2}}{yy\,\partial x^{2}},
+\]
+这样便产生这个方程
+\[
+A+\frac{B\partial y}{y\partial x}
++\frac{C\partial\partial y}{y\partial x^{2}}
++\frac{D\partial y\partial\partial y}{yy\,\partial x^{3}}
++\frac{Dy\partial^{3}y-D\partial y\partial\partial y}
+{yy\,\partial x^{3}}=0,\qquad\text{即}
+\]
+\[
+Ay+B\frac{\partial y}{\partial x}
++C\frac{\partial\partial y}{\partial x^{2}}
++D\frac{\partial^{3}y}{\partial x^{3}}=0,
+\]
+它的解已经展示。
+
+\section*{附注 3}
+\textbf{1124.} 那个一阶微分方程
+\[
+Dt\partial t+t\partial u\,(C+3Du)
++\partial u\,(A+Bu+Cu^{2}+Du^{3})=0,
+\]
+我们求得了它的积分，值得更仔细地展开。首先我注意
+到，若以这种形式除它，它便成为可积分的
+\[
+\begin{aligned}
+&DDt^{3}+Dtt\,(B+2Cu+3Duu)\\
+&\qquad+t(C+3Du)(A+Bu+Cu^{2}+Du^{3})
++(A+Bu+Cu^{2}+Du^{3})^{2},
+\end{aligned}
+\]
+由此我们断定，这个方程
+\[
+Dz\partial z-Duu\partial z+z\partial u\,(C+Du)
++\partial u\,(A+Bu)=0
+\]
+若以这种形式除它，也成为可积分的
+\[
+\begin{aligned}
+&DDz^{3}+Dzz\,(B+2Cu)
++z\bigl[AC+(3AD+BC)u+(BD+CC)uu\bigr]\\
+&\qquad+AA+2ABu+(AC+BB)uu+(AD+BC)u^{3}.
+\end{aligned}
+\]
+\emph{译注：原书末项作 $(AD+BC)u^{3}$；由上一个除式
+以 $t=z-uu$ 代入展开，此项应作 $(BC-AD)u^{3}$；
+此处照录。}
+而在两种情形下，那个除式（\emph{divisor}）令为零都
+给出一个特积分（\emph{integrale particulare}），由此
+既然 $t$ 或 $z$ 取得三个值，每一个都将展现一个特
+积分。因此值得在一般情形下探究方程
+\[
+y\partial y+yP\partial x+Q\partial x=0,
+\]
+它以形式
+\[
+y^{3}+Lyy+My+N
+\]
+除过之后成为可积分的。由上面说明的运算求得
+\[
+\begin{aligned}
+\partial L&=2P\partial x,&\partial M&=PL\partial x+3Q\partial x,\\
+\partial N&=2QL\partial x,&\text{且}\quad PN-QM&=0;
+\end{aligned}
+\]
+由此收集得
+\[
+P\partial x=\tfrac12\partial L,\qquad
+Q\partial x=\frac{\partial N}{2L},
+\]
+\[
+\partial M=\tfrac12L\partial L+\frac{3\partial N}{2L},
+\qquad\text{且}\qquad
+N\partial L=\frac{M\partial N}{L},\qquad\text{即}\qquad
+M=\frac{NL\partial L}{\partial N},
+\]
+这个值代入那里，取 $\partial N$ 为常量，给出
+\[
+3\partial N^{2}=LL\partial L\partial N
++2NLL\partial\partial L+2NL\partial L^{2},
+\]
+它乘以 $\partial L$ 后转入
+\[
+3\partial L\partial N^{2}=\partial.NL^{2}\partial L^{2}.
+\]
+而那些方程以更方便、且确实以一种特殊的方式解出：
+置
+\[
+N=\alpha ZZ\qquad\text{且}\qquad L=\frac{\partial Z}{\partial z},
+\]
+由此取元素 $\partial z$ 为常量，推得
+$M=\dfrac{Z\partial\partial Z}{2\partial z^{2}}$，由此又有
+\[
+\partial M=\frac{Z\partial^{3}Z+\partial Z\partial\partial Z}
+{2\partial z^{2}}\qquad\text{且}
+\]
+\[
+\tfrac12L\partial L+\frac{3\partial N}{2L}
+=\frac{\partial Z\partial\partial Z}{2\partial z^{2}}
++3\alpha Z\partial z.
+\]
+因此 $\partial^{3}Z=6\alpha\partial z^{3}$，所以
+\[
+Z=\alpha z^{3}+\beta zz+\gamma z+\delta,\qquad
+P\partial x=\frac{\partial\partial Z}{2\partial z}
+\qquad\text{且}\qquad Q\partial x=\alpha Z\partial z.
+\]
+\emph{译注：原书此处左端仍作 $P\partial x$、$Q\partial x$，
+右端已改用新变量 $z$；照录。}
+因此取 $Z=\alpha z^{3}+\beta z^{2}+\gamma z+\delta$，
+这个方程
+\[
+y\partial y+y\cdot\frac{\partial\partial Z}{2\partial z}
++\alpha Z\partial z=0
+\]
+以这种形式除过之后成为可积分的
+\[
+y^{3}+y^{2}\cdot\frac{\partial Z}{\partial z}
++y\cdot\frac{Z\partial\partial Z}{2\partial z^{2}}+\alpha ZZ.
+\]
+此外，若 $Z$ 有因子，以致所提出的方程是这个
+\[
+y\partial y+y\partial z\,(\alpha+\beta+\gamma+3z)
++\partial z\,(\alpha+z)(\beta+z)(\gamma+z)=0,
+\]
+使它成为可积分的除式将是
+\[
+\bigl[y+(\alpha+z)(\beta+z)\bigr]
+\bigl[y+(\alpha+z)(\gamma+z)\bigr]
+\bigl[y+(\beta+z)(\gamma+z)\bigr],
+\]
+它的每一个因子令为零都给出一个特积分。而由任何
+一个因子，以更通常的方式，完全积分这样抽出：置
+\[
+y=v-(\alpha+z)(\beta+z),
+\]
+便求得
+\[
+v\partial v+v\partial z\,(\gamma+z)
+-\partial v\,(\alpha+z)(\beta+z)=0,
+\]
+再设 $\partial v=p\partial z$，将有
+$v=\dfrac{p(\alpha+z)(\beta+z)}{p+\gamma+z}$，微分并
+代替 $\partial v$ 置 $p\partial z$，便产生这个方程
+\[
+\partial p\,(\alpha+z)(\beta+z)
+=\partial z\,\bigl[p^{3}+(2\gamma-\alpha-\beta)p^{2}
++(\gamma-\alpha)(\gamma-\beta)p\bigr],
+\]
+它给出这个分离了的式子
+\[
+\frac{\partial z}{(\alpha+z)(\beta+z)(\gamma+z)}
+=\frac{\partial p}{p\bigl[p+\gamma-\alpha\bigr]
+\bigl[p+\gamma-\beta\bigr]}.
+\]
+
+\section*{问题 145}
+\textbf{1125.} 求任意阶微分方程
+\[
+Ay+B\frac{\partial y}{\partial x}
++C\frac{\partial\partial y}{\partial x^{2}}
++D\frac{\partial^{3}y}{\partial x^{3}}
++E\frac{\partial^{4}y}{\partial x^{4}}+\text{etc.}=0
+\]
+的完全积分，取元素 $\partial x$ 为常量。
+
+\emph{解。} 对这个方程，形如 $y=e^{\lambda x}$ 的式子
+显然也满足它；因为由此有
+\[
+\frac{\partial y}{\partial x}=\lambda e^{\lambda x},\qquad
+\frac{\partial\partial y}{\partial x^{2}}=\lambda^{2}e^{\lambda x},
+\qquad
+\frac{\partial^{3}y}{\partial x^{3}}=\lambda^{3}e^{\lambda x},
+\qquad\text{且一般地}\qquad
+\frac{\partial^{n}y}{\partial x^{n}}=\lambda^{n}e^{\lambda x},
+\]
+作了代换之后——即以 $e^{\lambda x}$ 除过之后——将到达
+这个方程
+\[
+A+B\lambda+C\lambda^{2}+D\lambda^{3}+E\lambda^{4}
++\text{etc.}=0,
+\]
+必须由此定出 $\lambda$ 本身的值。由此字母 $\lambda$
+将取得多少个值，所提出的微分方程便是多少阶，它们
+每一个都同样满足方程。这些值若是 $\alpha$、$\beta$、
+$\gamma$、$\delta$ 等，特积分固然将是
+\[
+y=\mathfrak{A}e^{\alpha x},\qquad
+y=\mathfrak{B}e^{\beta x},\qquad
+y=\mathfrak{C}e^{\gamma x},\qquad\text{etc.}
+\]
+而由方程本身的本性清楚可见，这些值的任意聚合，
+因而全部值的聚合，也同样满足它。既然全部值的聚合
+\[
+y=\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\beta x}
++\mathfrak{C}e^{\gamma x}+\mathfrak{D}e^{\delta x}
++\text{etc.}
+\]
+包含与所提出方程的微分阶数同样多的任意常数
+$\mathfrak{A}$、$\mathfrak{B}$、$\mathfrak{C}$、
+$\mathfrak{D}$ 等，便无可怀疑，这个形式是它的完全
+积分。设微分方程升到 $n$ 阶，以致它是
+\[
+Ay+B\frac{\partial y}{\partial x}
++C\frac{\partial\partial y}{\partial x^{2}}
++D\frac{\partial^{3}y}{\partial x^{3}}+\cdots\cdots
++N\frac{\partial^{n}y}{\partial x^{n}}=0,
+\]
+完全积分将由 $n$ 个部分构成，必须从这个 $n$ 阶代数
+方程的解定出它们，即
+\[
+A+B\lambda+C\lambda^{2}+D\lambda^{3}+\cdots\cdots
++N\lambda^{n}=0.
+\]
+也就是说，它的每一个简单因子都将揭示积分的那些
+部分，以致若因子是 $\alpha-\lambda$，由此产生积分的
+一部分 $\mathfrak{A}e^{\alpha x}$，它如显然可见，
+由简单微分方程 $\alpha y-\dfrac{\partial y}{\partial x}=0$
+的积分产生。同样，两个结合起来的因子
+\[
+(\alpha-\lambda)(\beta-\lambda)
+=\alpha\beta-(\alpha+\beta)\lambda+\lambda\lambda
+\]
+提供积分的部分
+$\mathfrak{A}e^{\alpha x}+\mathfrak{B}e^{\beta x}$，
+它同时是这个二阶微分方程的积分
+\[
+\alpha\beta y-(\alpha+\beta)\frac{\partial y}{\partial x}
++\frac{\partial\partial y}{\partial x^{2}}=0.
+\]
+而一般地，若那个代数方程的一个因子是
+$a+b\lambda+c\lambda^{2}+f\lambda^{3}+\text{etc.}=0$，
+由此反过来构成微分方程
+\[
+ay+b\frac{\partial y}{\partial x}
++c\frac{\partial\partial y}{\partial x^{2}}
++f\frac{\partial^{3}y}{\partial x^{3}}+\text{etc.}=0,
+\]
+它的完全积分若是 $y=P$，它同时将是所提出方程积分
+的一部分。而以这种方式，由代数方程
+$A+B\lambda+C\lambda^{2}+D\lambda^{3}+\cdots\cdots
++N\lambda^{n}=0$ 的每一个因子，将导出所求积分的
+每一部分，它们结合起来构成它的完全积分，以致主要
+事务系于这个方程的解。
+
+\section*{推论 1}
+\textbf{1126.} 因此，若那个代数方程的全部简单因子
+都是实的且互不相等，积分便没有任何困难。因为若
+简单因子是 $f+g\lambda$，由此产生的积分部分是
+$\mathfrak{A}e^{-fx/g}$。
+
+\section*{推论 2}
+\textbf{1127.} 若两个简单因子相等，或因子是
+$(f+g\lambda)^{2}$，由此产生的积分部分是
+$e^{-fx/g}(\mathfrak{A}+\mathfrak{B}x)$。若因子是立方
+$(f+g\lambda)^{3}$，由此产生积分部分
+\[
+e^{-fx/g}(\mathfrak{A}+\mathfrak{B}x+\mathfrak{C}x^{2}),
+\]
+而由四次因子 $(f+g\lambda)^{4}$ 产生这种部分
+\[
+e^{-fx/g}(\mathfrak{A}+\mathfrak{B}x+\mathfrak{C}x^{2}
++\mathfrak{D}x^{3});
+\]
+对于任意多个相等因子也如此往下，如由 §1120 可以
+收集到的。
+
+\section*{推论 3}
+\textbf{1128.} 若出现虚因子，两个结合起来的因子
+展现一个实三项式，它的形式这样表示
+\[
+ff+2fg\lambda\,\mathrm{cos.}\,\zeta+gg\lambda\lambda,
+\]
+由此推得
+$\lambda=-\dfrac{f}{g}\bigl(\mathrm{cos.}\,\zeta
+\pm\surd-1\,\mathrm{sin.}\,\zeta\bigr)$，
+把它与 §1121 对照，便有
+$\mu=-\dfrac{f\,\mathrm{cos.}\,\zeta}{g}$ 且
+$\nu=\dfrac{f\,\mathrm{sin.}\,\zeta}{g}$。由此，从
+这样一个因子产生的积分部分将是
+\[
+e^{-fx\,\mathrm{cos.}\,\zeta/g}
+\left(\mathfrak{A}\,\mathrm{cos.}\,
+\frac{fx\,\mathrm{sin.}\,\zeta}{g}
++\mathfrak{B}\,\mathrm{sin.}\,
+\frac{fx\,\mathrm{sin.}\,\zeta}{g}\right).
+\]
+
+\section*{推论 4}
+\textbf{1129.} 若这种形式的平方出现在因子之中
+\[
+\bigl(ff+2fg\lambda\,\mathrm{cos.}\,\zeta
++gg\lambda\lambda\bigr)^{2},
+\]
+或两个这种因子相等，便把它们看作无限小地不同，
+以致在另一个因子中 $\dfrac{f}{g}$ 成为
+$\dfrac{f}{g}(1+\omega)$，而因
+\[
+\begin{aligned}
+e^{-fx\,\mathrm{cos.}\,\zeta(1+\omega)/g}
+&=e^{-fx\,\mathrm{cos.}\,\zeta/g}
+\left(1-\frac{\omega fx\,\mathrm{cos.}\,\zeta}{g}\right),\\
+\mathrm{cos.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}(1+\omega)
+&=\mathrm{cos.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}
+-\frac{\omega fx\,\mathrm{sin.}\,\zeta}{g}\,
+\mathrm{sin.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g},
+\qquad\text{且}\\
+\mathrm{sin.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}(1+\omega)
+&=\mathrm{sin.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}
++\frac{\omega fx\,\mathrm{sin.}\,\zeta}{g}\,
+\mathrm{cos.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g},
+\end{aligned}
+\]
+由这个因子收集得积分部分
+\[
+e^{-fx\,\mathrm{cos.}\,\zeta/g}
+\left\{
+\begin{aligned}
+&\mathfrak{A}'\,\mathrm{cos.}\,
+\frac{fx\,\mathrm{sin.}\,\zeta}{g}
+-\mathfrak{A}'\frac{\omega fx\,\mathrm{cos.}\,\zeta}{g}\,
+\mathrm{cos.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}\\
+&-\mathfrak{A}'\frac{\omega fx\,\mathrm{sin.}\,\zeta}{g}\,
+\mathrm{sin.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}
++\mathfrak{B}'\,\mathrm{sin.}\,
+\frac{fx\,\mathrm{sin.}\,\zeta}{g}\\
+&-\mathfrak{B}'\frac{\omega fx\,\mathrm{cos.}\,\zeta}{g}\,
+\mathrm{sin.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}
++\mathfrak{B}'\frac{\omega fx\,\mathrm{sin.}\,\zeta}{g}\,
+\mathrm{cos.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}
+\end{aligned}
+\right\},
+\]
+前一个部分应当加到它上面。为此我们这样收缩常数：
+置
+\[
+\begin{aligned}
+\mathfrak{A}+\mathfrak{A}'&=\mathfrak{E},&
+\frac{-\mathfrak{A}'\omega f\,\mathrm{cos.}\,\zeta}{g}
++\frac{\mathfrak{B}'\omega f\,\mathrm{sin.}\,\zeta}{g}
+&=\mathfrak{G},\\
+\mathfrak{B}+\mathfrak{B}'&=\mathfrak{F},&
+\frac{-\mathfrak{A}'\omega f\,\mathrm{sin.}\,\zeta}{g}
+-\frac{\mathfrak{B}'\omega f\,\mathrm{cos.}\,\zeta}{g}
+&=\mathfrak{H},
+\end{aligned}
+\]
+由此那些常数终究被确定，与之相应的积分部分将是
+\[
+e^{-fx\,\mathrm{cos.}\,\zeta/g}
+\left[(\mathfrak{E}+\mathfrak{G}x)\,
+\mathrm{cos.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}
++(\mathfrak{F}+\mathfrak{H}x)\,
+\mathrm{sin.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}\right].
+\]
+
+\section*{附注}
+\textbf{1130.} 看，这就是求这类微分方程
+\[
+Ay+B\frac{\partial y}{\partial x}
++C\frac{\partial\partial y}{\partial x^{2}}
++D\frac{\partial^{3}y}{\partial x^{3}}+\cdots\cdots
++N\frac{\partial^{n}y}{\partial x^{n}}=0
+\]
+积分的普遍方法，如此收缩为简要。按这个小表
+（\emph{laterculus}）所指示的进行：
+\[
+\begin{array}{|l|c|c|c|c|c|c|c|}
+\hline
+\text{代替} & y & \dfrac{\partial y}{\partial x}
+& \dfrac{\partial\partial y}{\partial x^{2}}
+& \dfrac{\partial^{3}y}{\partial x^{3}}
+& \dfrac{\partial^{4}y}{\partial x^{4}}
+& \cdots\cdots & \dfrac{\partial^{n}y}{\partial x^{n}}\\
+\hline
+\text{写} & 1 & z & z^{2} & z^{3} & z^{4}
+& \cdots\cdots & z^{n}\\
+\hline
+\end{array}
+\]
+以致产生这个代数方程
+\[
+A+Bz+Cz^{2}+Dz^{3}+Ez^{4}+\cdots\cdots+Nz^{n}=0,
+\]
+仔细注意它的每一个实因子，无论简单还是重叠的，
+并且此外仔细观察其中两个或更多彼此相等的情形。
+然后，由每一个因子为所求积分产生什么样的部分，
+可以从下表理解：
+\[
+\begin{array}{l|l}
+\text{因子} & \text{积分的部分}\\
+f+gz & \mathfrak{A}e^{-fx/g}\\
+(f+gz)^{2} & (\mathfrak{A}+\mathfrak{B}x)e^{-fx/g}\\
+(f+gz)^{3} & (\mathfrak{A}+\mathfrak{B}x
++\mathfrak{C}x^{2})e^{-fx/g}\\
+(f+gz)^{4} & (\mathfrak{A}+\mathfrak{B}x
++\mathfrak{C}x^{2}+\mathfrak{D}x^{3})e^{-fx/g}\\
+ff+2fgz\,\mathrm{cos.}\,\zeta+ggzz
+& e^{-fx\,\mathrm{cos.}\,\zeta/g}
+\bigl(\mathfrak{A}\,\mathrm{cos.}\,
+\frac{fx\,\mathrm{sin.}\,\zeta}{g}
++\mathfrak{B}\,\mathrm{sin.}\,
+\frac{fx\,\mathrm{sin.}\,\zeta}{g}\bigr)\\
+\bigl(ff+2fgz\,\mathrm{cos.}\,\zeta+ggzz\bigr)^{2}
+& e^{-fx\,\mathrm{cos.}\,\zeta/g}
+\left\{
+\begin{aligned}
+&(\mathfrak{A}+\mathfrak{B}x)\,
+\mathrm{cos.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}\\
+&+(a+bx)\,\mathrm{sin.}\,
+\frac{fx\,\mathrm{sin.}\,\zeta}{g}
+\end{aligned}
+\right\}\\
+\bigl(ff+2fgz\,\mathrm{cos.}\,\zeta+ggzz\bigr)^{3}
+& e^{-fx\,\mathrm{cos.}\,\zeta/g}
+\left\{
+\begin{aligned}
+&(\mathfrak{A}+\mathfrak{B}x+\mathfrak{C}xx)\,
+\mathrm{cos.}\,\frac{fx\,\mathrm{sin.}\,\zeta}{g}\\
+&+(a+bx+cxx)\,\mathrm{sin.}\,
+\frac{fx\,\mathrm{sin.}\,\zeta}{g}
+\end{aligned}
+\right\}\\
+\text{etc.} &
+\end{array}
+\]
+而对于每一个因子，必须写不同的常数字母，以致
+得到在一切数目上都完全的积分。
+
+\section*{例 1}
+\textbf{1131.} 指定四阶微分方程
+\[
+y-\frac{2\partial y}{\partial x}
++\frac{2\partial\partial y}{\partial x^{2}}
+-\frac{2\partial^{3}y}{\partial x^{3}}
++\frac{\partial^{4}y}{\partial x^{4}}=0
+\]
+的完全积分。
+
+由此产生代数方程
+\[
+1-2z+2zz-2z^{3}+z^{4}=0,
+\]
+它分解为这些因子 $(1-z)^{2}(1+zz)$，其中前一个因
+$f=1$ 且 $g=-1$ 给出积分的这一部分
+$(\mathfrak{A}+\mathfrak{B}x)e^{x}$，而另一个因子因
+$f=1$、$\mathrm{cos.}\,\zeta=0$、$g=1$ 且
+$\mathrm{sin.}\,\zeta=1$，给出
+$\mathfrak{A}\,\mathrm{cos.}\,x
++\mathfrak{B}\,\mathrm{sin.}\,x$。因此所求的完全
+积分将是
+\[
+y=(\mathfrak{A}+\mathfrak{B}x)e^{x}
++\mathfrak{C}\,\mathrm{cos.}\,x
++\mathfrak{D}\,\mathrm{sin.}\,x,
+\]
+包含四个任意常数。而若我们愿意，置 $x=0$ 时使
+$y=0$，就必须有 $\mathfrak{A}+\mathfrak{C}=0$；若
+$\dfrac{\partial y}{\partial x}$ 在同一情形下也应当
+消逝，因
+\[
+\frac{\partial y}{\partial x}
+=(\mathfrak{A}+\mathfrak{B}+\mathfrak{B}x)e^{x}
+-\mathfrak{C}\,\mathrm{sin.}\,x
++\mathfrak{D}\,\mathrm{cos.}\,x,
+\]
+就必须使 $\mathfrak{A}+\mathfrak{B}+\mathfrak{D}=0$。
+若此外 $\dfrac{\partial\partial y}{\partial x^{2}}$ 应当
+消逝，因
+\[
+\frac{\partial\partial y}{\partial x^{2}}
+=(\mathfrak{A}+2\mathfrak{B}+\mathfrak{B}x)e^{x}
+-\mathfrak{C}\,\mathrm{cos.}\,x
+-\mathfrak{D}\,\mathrm{sin.}\,x,
+\]
+就必须使 $\mathfrak{A}+2\mathfrak{B}-\mathfrak{C}=0$。
+因此我们取 $\mathfrak{C}=-\mathfrak{A}$、
+$\mathfrak{B}=-\mathfrak{A}$ 且 $\mathfrak{D}=0$，
+便满足这三个条件，以致积分是
+\[
+y=\mathfrak{A}(1-x)e^{x}-\mathfrak{A}\,\mathrm{cos.}\,x.
+\]
+
+\section*{例 2}
+\textbf{1132.} 积分四阶微分方程
+\[
+Ay+C\frac{\partial\partial y}{\partial x^{2}}
++E\frac{\partial^{4}y}{\partial x^{4}}=0,
+\]
+取元素 $\partial x$ 为常量。
+
+引向积分的代数方程是
+\[
+A+Czz+Ez^{4}=0,
+\]
+它总有两个重叠的实因子，它们的形态可以有两种：
+或
+\[
+(aa+2maz+nzz)(aa-2maz+nzz),
+\]
+或
+\[
+(aa+mzz)(aa+nzz).
+\]
+由前一种有
+\[
+A=a^{4},\qquad C=2naa-4mmaa,\qquad E=nn,
+\]
+而由后一种有
+\[
+A=a^{4},\qquad C=(m+n)aa,\qquad E=mn;
+\]
+而第一项 $A$ 总可以用四次幂 $a^{4}$ 表示，并且
+前一种分解在 $E$ 是正数、且 $2naa-C$ 即
+$2\surd AE-C$ 也是正数、因而 $4AE>CC$ 时成立。
+而后一种则在 $CC>4AE$ 时成立。
+于是现在要看，每一个因子属于哪一类，由此将出现
+下列情形。
+
+I. 若全部四个简单因子都是实的，将有
+\[
+A+Czz+Ez^{4}=(a+z)(a-z)(b+z)(b-z),
+\]
+并将得到这个方程
+\[
+aabby-(aa+bb)\frac{\partial\partial y}{\partial x^{2}}
++\frac{\partial^{4}y}{\partial x^{4}}=0,
+\]
+它的完全积分是
+\[
+y=\mathfrak{A}e^{ax}+\mathfrak{B}e^{-ax}
++\mathfrak{C}e^{bx}+\mathfrak{D}e^{-bx}.
+\]
+而若 $b=a$，这个方程
+\[
+a^{4}y-\frac{2aa\,\partial\partial y}{\partial x^{2}}
++\frac{\partial^{4}y}{\partial x^{4}}=0
+\]
+的完全积分将是
+\[
+y=(\mathfrak{A}+\mathfrak{B}x)e^{ax}
++(\mathfrak{C}+\mathfrak{D}x)e^{-ax}.
+\]
+
+II. 若两个简单因子是实的，两个是虚的，将有
+\[
+A+Czz+Ez^{4}=(a+z)(a-z)(bb+zz),
+\]
+并将得到这个方程
+\[
+aabby+(aa-bb)\frac{\partial\partial y}{\partial x^{2}}
+-\frac{\partial^{4}y}{\partial x^{4}}=0,
+\]
+它的完全积分是
+\[
+y=\mathfrak{A}e^{ax}+\mathfrak{B}e^{-ax}
++\mathfrak{C}\,\mathrm{cos.}\,bx
++\mathfrak{D}\,\mathrm{sin.}\,bx.
+\]
+
+III. 若全部简单因子都是虚的，要展开两种情形：
+
+1) 若 $A+Czz+Ez^{4}=(aa+zz)(bb+zz)$，由此这个方程
+\[
+aabby+(aa+bb)\frac{\partial\partial y}{\partial x^{2}}
++\frac{\partial^{4}y}{\partial x^{4}}=0
+\]
+的完全积分是
+\[
+y=\mathfrak{A}\,\mathrm{cos.}\,ax
++\mathfrak{B}\,\mathrm{sin.}\,ax
++\mathfrak{C}\,\mathrm{cos.}\,bx
++\mathfrak{D}\,\mathrm{sin.}\,bx;
+\]
+
+2) 若
+$A+Czz+Ez^{4}
+=(aa+2az\,\mathrm{cos.}\,\zeta+zz)
+(aa-2az\,\mathrm{cos.}\,\zeta+zz)$，
+由此这个方程
+\[
+a^{4}y-\frac{2aa\,\mathrm{cos.}\,2\zeta\,
+\partial\partial y}{\partial x^{2}}
++\frac{\partial^{4}y}{\partial x^{4}}=0
+\]
+的完全积分是
+\[
+\begin{aligned}
+y={}&e^{+ax\,\mathrm{cos.}\,\zeta}
+\bigl(\mathfrak{A}\,\mathrm{cos.}\,ax\,\mathrm{sin.}\,\zeta
++\mathfrak{B}\,\mathrm{sin.}\,ax\,\mathrm{sin.}\,\zeta\bigr)\\
+&+e^{-ax\,\mathrm{cos.}\,\zeta}
+\bigl(\mathfrak{C}\,\mathrm{cos.}\,ax\,\mathrm{sin.}\,\zeta
++\mathfrak{D}\,\mathrm{sin.}\,ax\,\mathrm{sin.}\,\zeta\bigr).
+\end{aligned}
+\]
+而若在前一情形中 $b=a$，或在后一情形中
+$\mathrm{cos.}\,\zeta=0$，这个方程
+\[
+a^{4}y+\frac{2aa\,\partial\partial y}{\partial x^{2}}
++\frac{\partial^{4}y}{\partial x^{4}}=0
+\]
+的完全积分是
+\[
+y=(\mathfrak{A}+\mathfrak{B}x)\,\mathrm{cos.}\,ax
++(\mathfrak{C}+\mathfrak{D}x)\,\mathrm{sin.}\,ax.
+\]
+
+\section*{附注 1}
+\textbf{1133.} 既然因此可以指定方程
+\[
+Ay+C\frac{\partial\partial y}{\partial x^{2}}
++E\frac{\partial^{4}y}{\partial x^{4}}=0
+\]
+的积分，由它导出的一切方程也都将能积分。而这个
+方程乘以 $2\partial y$ 后，借积分化归为三阶微分
+方程
+\[
+Ayy+C\frac{\partial y^{2}}{\partial x^{2}}
++\frac{2E\partial y\partial^{3}y-E\partial\partial y^{2}}
+{\partial x^{4}}=\mathrm{Const.}
+\]
+而在先前求得的积分中，常数 $\mathfrak{A}$、
+$\mathfrak{B}$、$\mathfrak{C}$、$\mathfrak{D}$ 可以
+这样定出，以致这个 $\mathrm{Const.}$ 消逝，因此这个
+方程
+\[
+Ayy+C\frac{\partial y^{2}}{\partial x^{2}}
++\frac{2E\partial y\partial^{3}y-E\partial\partial y^{2}}
+{\partial x^{4}}=0
+\]
+的完全积分将在我们掌握之中。现在置
+$y=e^{\int v\partial x}$，以致
+$v=\dfrac{\partial y}{y\partial x}$，而因
+$\dfrac{\partial y}{\partial x}=e^{\int v\partial x}v$，
+\[
+\frac{\partial\partial y}{\partial x^{2}}
+=e^{\int v\partial x}
+\left(\frac{\partial v}{\partial x}+vv\right),\qquad\text{以及}\qquad
+\frac{\partial^{3}y}{\partial x^{3}}
+=e^{\int v\partial x}
+\left(\frac{\partial\partial v}{\partial x^{2}}
++\frac{3v\partial v}{\partial x}+v^{3}\right),
+\]
+我们的方程取这种形式
+\[
+A+Cvv+E\left(\frac{2v\partial\partial v}{\partial x^{2}}
++\frac{4vv\partial v}{\partial x}+v^{4}
+-\frac{\partial v^{2}}{\partial x^{2}}\right)=0.
+\]
+再设 $\partial x=\dfrac{\partial v}{s}$，以致
+\[
+s=\frac{\partial v}{\partial x}
+=\frac{\partial\partial y}{y\partial x^{2}}
+-\frac{\partial y^{2}}{yy\,\partial x^{2}},\qquad\text{将有}\qquad
+\frac{\partial\partial v}{\partial x}=\partial s
+\qquad\text{且}\qquad
+\frac{\partial\partial v}{\partial x^{2}}
+=\frac{s\partial s}{\partial v};
+\]
+由此产生这个一阶微分方程
+\[
+A+Cvv+E\left(\frac{2vs\partial s}{\partial v}
+-ss+4vvs+v^{4}\right)=0,
+\]
+其中 $v$ 与 $s$ 之间的关系这样由 $x$ 与 $y$ 之间
+求得的关系定出，以致有
+\[
+v=\frac{\partial y}{y\partial x}\qquad\text{且}\qquad
+s=\frac{y\partial\partial y-\partial y^{2}}{yy\,\partial x^{2}}.
+\]
+
+\section*{附注 2}
+\textbf{1134.} 而保留那个借积分进入的常数，以致有
+\[
+Ayy+C\frac{\partial y^{2}}{\partial x^{2}}
++\frac{2E\partial y\partial^{3}y-E\partial\partial y^{2}}
+{\partial x^{4}}=G,
+\]
+在 $y$ 由 $x$ 表出的完全积分中，常数 $\mathfrak{A}$、
+$\mathfrak{B}$、$\mathfrak{C}$、$\mathfrak{D}$ 可以
+与这个量 $G$ 相应地定出。现在因此置
+$\partial x=\dfrac{\partial y}{u}$，以致
+$\dfrac{\partial y}{\partial x}=u$，将有
+\[
+\frac{\partial\partial y}{\partial x^{2}}
+=\frac{u\partial u}{\partial y},\qquad\text{且}\qquad
+\frac{\partial^{3}y}{\partial x^{2}}
+=\partial.\frac{u\partial u}{\partial y},
+\]
+因此
+$\dfrac{\partial^{3}y}{\partial x^{3}}
+=\dfrac{u}{\partial y}\partial.\dfrac{u\partial u}{\partial y}$。
+由此得到这个二阶微分方程
+\[
+Ayy+Cuu+E\left(\frac{2uu}{\partial y}
+\partial.\frac{u\partial u}{\partial y}
+-\frac{uu\partial u^{2}}{\partial y^{2}}\right)=G,
+\]
+其中关于取为常量的元素的考虑已被剥去。因此没有
+什么妨碍我们取 $\partial y$ 为常量，于是将有
+\[
+Ayy+Cuu+E\left(\frac{2u^{3}\partial\partial u}{\partial y^{2}}
++\frac{uu\partial u^{2}}{\partial y^{2}}\right)=G,
+\]
+因此这个方程也能积分。
+
+或者，若我们置 $yy=p$ 且 $uu=q$，取元素 $\partial p$
+为常量，将产生这个方程
+\[
+Ap+Cq+E\left(
+\frac{4pq\partial\partial q+2q\partial p\partial q-p\partial q^{2}}
+{\partial p^{2}}\right)=G.
+\]
+或者，若在那个方程中置 $u=r^{2/3}$，将有
+\[
+Ayy+Cr^{4/3}+\frac43Er^{5/3}\,
+\frac{\partial\partial r}{\partial y^{2}}=G.
+\]
+这些形式的积分，若没有这一辅助，看来是极其艰难的。
+
+\section*{问题 146}
+\textbf{1135.} 提出任意阶微分方程
+$a^{n}y\pm\dfrac{\partial^{n}y}{\partial x^{n}}=0$，
+其中元素 $\partial x$ 取为常量，探究它的完全积分。
+
+\emph{解。} 有助于解的代数方程是 $a^{n}\pm z^{n}=0$，
+对于它的分解，应当考虑两种情形，视上面的符号
+还是下面的符号成立而定。
+
+I. 设上面的符号成立，以致所提出的方程是
+\[
+a^{n}y+\frac{\partial^{n}y}{\partial x^{n}}=0,
+\]
+而式子 $a^{n}+z^{n}$ 的实因子是
+\[
+\begin{aligned}
+&aa-2az\,\mathrm{cos.}\,\frac{\pi}{n}+zz,\qquad
+aa-2az\,\mathrm{cos.}\,\frac{3\pi}{n}+zz,\\
+&aa-2az\,\mathrm{cos.}\,\frac{5\pi}{n}+zz,\qquad\text{etc.,}
+\end{aligned}
+\]
+其中最后一个或是
+$aa-2az\,\mathrm{cos.}\,\dfrac{n\pi}{n}+zz$，
+或是 $aa-2az\,\mathrm{cos.}\,\dfrac{(n-1)\pi}{n}+zz$，
+视 $n$ 或 $n-1$ 是奇数而定，并且在前一情形下，
+代替二次因子 $aa+2az+zz$，应当取它的根 $a+z$。
+由此这个方程的完全积分是
+\[
+\begin{aligned}
+y={}&+e^{ax\,\mathrm{cos.}\,\pi/n}
+\left(\mathfrak{A}\,\mathrm{cos.}\,ax\,\mathrm{sin.}\,
+\frac{\pi}{n}
++\mathfrak{B}\,\mathrm{sin.}\,ax\,\mathrm{sin.}\,
+\frac{\pi}{n}\right)\\
+&+e^{ax\,\mathrm{cos.}\,3\pi/n}
+\left(\mathfrak{C}\,\mathrm{cos.}\,ax\,\mathrm{sin.}\,
+\frac{3\pi}{n}
++\mathfrak{D}\,\mathrm{sin.}\,ax\,\mathrm{sin.}\,
+\frac{3\pi}{n}\right)\\
+&+e^{ax\,\mathrm{cos.}\,5\pi/n}
+\left(\mathfrak{E}\,\mathrm{cos.}\,ax\,\mathrm{sin.}\,
+\frac{5\pi}{n}
++\mathfrak{F}\,\mathrm{sin.}\,ax\,\mathrm{sin.}\,
+\frac{5\pi}{n}\right),\qquad\text{etc.,}
+\end{aligned}
+\]
+这个表达式，若 $n$ 是奇数，最后一部分也是
+$\mathfrak{P}e^{-ax}$。这个积分也可以这样展现
+\[
+\begin{aligned}
+y={}&\mathfrak{A}e^{ax\,\mathrm{cos.}\,\pi/n}
+\mathrm{cos.}\left(ax\,\mathrm{sin.}\,\frac{\pi}{n}
++\alpha\right)
++\mathfrak{B}e^{ax\,\mathrm{cos.}\,3\pi/n}
+\mathrm{cos.}\left(ax\,\mathrm{sin.}\,\frac{3\pi}{n}
++\beta\right)\\
+&+\mathfrak{C}e^{ax\,\mathrm{cos.}\,5\pi/n}
+\mathrm{cos.}\left(ax\,\mathrm{sin.}\,\frac{5\pi}{n}
++\gamma\right)
++\mathfrak{D}e^{ax\,\mathrm{cos.}\,7\pi/n}
+\mathrm{cos.}\left(ax\,\mathrm{sin.}\,\frac{7\pi}{n}
++\delta\right)\\
+&+\text{etc.,}
+\end{aligned}
+\]
+这个形式应当继续下去，直到同类项重现为止。
+
+II. 若下面的符号成立，所提出的方程是
+\[
+a^{n}y-\frac{\partial^{n}y}{\partial x^{n}}=0,
+\]
+式子 $a^{n}-z^{n}$ 的实因子是
+\[
+\begin{aligned}
+&a-z,\qquad
+aa-2az\,\mathrm{cos.}\,\frac{2\pi}{n}+zz,\qquad
+aa-2az\,\mathrm{cos.}\,\frac{4\pi}{n}+zz,\\
+&aa-2az\,\mathrm{cos.}\,\frac{6\pi}{n}+zz,\qquad\text{etc.,}
+\end{aligned}
+\]
+其中若 $n$ 是偶数，最后一个是 $a+z$，而若 $n$ 是
+奇数，则是
+$aa-2az\,\mathrm{cos.}\,\dfrac{(n-1)\pi}{n}+zz$。
+因此这个方程的完全积分是
+\[
+\begin{aligned}
+y={}&\mathfrak{A}e^{ax}
++e^{ax\,\mathrm{cos.}\,2\pi/n}
+\left(\mathfrak{B}\,\mathrm{cos.}\,ax\,\mathrm{sin.}\,
+\frac{2\pi}{n}
++\mathfrak{C}\,\mathrm{sin.}\,ax\,\mathrm{sin.}\,
+\frac{2\pi}{n}\right)\\
+&+e^{ax\,\mathrm{cos.}\,4\pi/n}
+\left(\mathfrak{D}\,\mathrm{cos.}\,ax\,\mathrm{sin.}\,
+\frac{4\pi}{n}
++\mathfrak{E}\,\mathrm{sin.}\,ax\,\mathrm{sin.}\,
+\frac{4\pi}{n}\right)\\
+&+e^{ax\,\mathrm{cos.}\,6\pi/n}
+\left(\mathfrak{F}\,\mathrm{cos.}\,ax\,\mathrm{sin.}\,
+\frac{6\pi}{n}
++\mathfrak{G}\,\mathrm{sin.}\,ax\,\mathrm{sin.}\,
+\frac{6\pi}{n}\right),\qquad\text{etc.,}
+\end{aligned}
+\]
+这个积分也可以这样表出
+\[
+\begin{aligned}
+y={}&\mathfrak{A}e^{ax}
++\mathfrak{B}e^{ax\,\mathrm{cos.}\,2\pi/n}
+\mathrm{cos.}\left(ax\,\mathrm{sin.}\,\frac{2\pi}{n}
++\beta\right)\\
+&+\mathfrak{C}e^{ax\,\mathrm{cos.}\,4\pi/n}
+\mathrm{cos.}\left(ax\,\mathrm{sin.}\,\frac{4\pi}{n}
++\gamma\right)
++\mathfrak{D}e^{ax\,\mathrm{cos.}\,6\pi/n}
+\mathrm{cos.}\left(ax\,\mathrm{sin.}\,\frac{6\pi}{n}
++\delta\right),\\
+&\text{etc.,}
+\end{aligned}
+\]
+这个形式应当继续下去，只要与前面的不同的项产生。
+
+\section*{附注 1}
+\textbf{1136.} 因此对于指数 $n$ 的各种值，积分将
+如下所示，首先对于方程
+$a^{n}y+\dfrac{\partial^{n}y}{\partial x^{n}}=0$：
+
+I. 方程 $ay+\dfrac{\partial y}{\partial x}=0$ 的积分是
+$y=\mathfrak{A}e^{-ax}$。
+
+II. 方程 $a^{2}y+\dfrac{\partial\partial y}{\partial x^{2}}=0$
+的积分是 $y=\mathfrak{A}\,\mathrm{cos.}\,(ax+\alpha)$。
+
+III. 方程 $a^{3}y+\dfrac{\partial^{3}y}{\partial x^{3}}=0$
+的积分是
+$y=\mathfrak{A}e^{ax/2}\,
+\mathrm{cos.}\left(\dfrac{ax\surd 3}{2}+\alpha\right)
++\mathfrak{B}e^{-ax}$。
+
+IV. 方程 $a^{4}y+\dfrac{\partial^{4}y}{\partial x^{4}}=0$
+的积分是
+$y=\mathfrak{A}e^{ax/\surd 2}\,
+\mathrm{cos.}\left(\dfrac{ax}{\surd 2}+\alpha\right)
++\mathfrak{B}e^{-ax/\surd 2}\,
+\mathrm{cos.}\left(\dfrac{ax}{\surd 2}+\beta\right)$。
+
+V. 方程 $a^{5}y+\dfrac{\partial^{5}y}{\partial x^{5}}=0$
+的积分是
+\[
+\begin{aligned}
+y={}&\mathfrak{A}e^{ax\,\mathrm{cos.}\,36^{\circ}}\,
+\mathrm{cos.}\,(ax\,\mathrm{sin.}\,36^{\circ}+\alpha)\\
+&+\mathfrak{B}e^{-ax\,\mathrm{cos.}\,72^{\circ}}\,
+\mathrm{cos.}\,(ax\,\mathrm{sin.}\,72^{\circ}+\beta)
++\mathfrak{C}e^{-ax}.
+\end{aligned}
+\]
+
+VI. 方程 $a^{6}y+\dfrac{\partial^{6}y}{\partial x^{6}}=0$
+的积分是
+\[
+\begin{aligned}
+y={}&\mathfrak{A}e^{ax\surd 3/2}\,
+\mathrm{cos.}\left(\tfrac12ax+\alpha\right)
++\mathfrak{B}\,\mathrm{cos.}\,(ax+\beta)\\
+&+\mathfrak{C}e^{-ax\surd 3/2}\,
+\mathrm{cos.}\left(\tfrac12ax+\gamma\right),\qquad\text{etc.}
+\end{aligned}
+\]
+
+同样，对于另一种形式
+\[
+a^{n}y-\frac{\partial^{n}y}{\partial x^{n}}=0,
+\]
+积分适应于指数 $n$ 的较简单的值，将如下所示：
+
+I. 方程 $ay-\dfrac{\partial y}{\partial x}=0$ 的积分是
+$y=\mathfrak{A}e^{ax}$。
+
+II. 方程 $a^{2}y-\dfrac{\partial\partial y}{\partial x^{2}}=0$
+的积分是
+$y=\mathfrak{A}e^{ax}+\mathfrak{B}e^{-ax}$。
+
+III. 方程 $a^{3}y-\dfrac{\partial^{3}y}{\partial x^{3}}=0$
+的积分是
+$y=\mathfrak{A}e^{ax}
++\mathfrak{B}e^{-ax/2}\,
+\mathrm{cos.}\left(\dfrac{ax\surd 3}{2}+\beta\right)$。
+
+IV. 方程 $a^{4}y-\dfrac{\partial^{4}y}{\partial x^{4}}=0$
+的积分是
+$y=\mathfrak{A}e^{ax}
++\mathfrak{B}\,\mathrm{cos.}\,(ax+\beta)
++\mathfrak{C}e^{-ax}$。
+
+V. 方程 $a^{5}y-\dfrac{\partial^{5}y}{\partial x^{5}}=0$
+的积分是
+\[
+\begin{aligned}
+y={}&\mathfrak{A}e^{ax}
++\mathfrak{B}e^{ax\,\mathrm{cos.}\,72^{\circ}}\,
+\mathrm{cos.}\,(ax\,\mathrm{sin.}\,72^{\circ}+\beta)\\
+&+\mathfrak{C}e^{-ax\,\mathrm{cos.}\,36^{\circ}}\,
+\mathrm{cos.}\,(ax\,\mathrm{sin.}\,36^{\circ}+\gamma).
+\end{aligned}
+\]
+
+VI. 方程 $a^{6}y-\dfrac{\partial^{6}y}{\partial x^{6}}=0$
+的积分是
+\[
+\begin{aligned}
+y={}&\mathfrak{A}e^{ax}
++\mathfrak{B}e^{ax/2}\,
+\mathrm{cos.}\left(\dfrac{ax\surd 3}{2}+\beta\right)\\
+&+\mathfrak{C}e^{-ax/2}\,
+\mathrm{cos.}\left(\dfrac{ax\surd 3}{2}+\gamma\right)
++\mathfrak{D}e^{-ax},
+\end{aligned}
+\]
+这样可以任意往下推进。
+
+\section*{附注 2}
+\textbf{1137.} 尽管我在这里所用的方法，迅速地提供
+了包含在所提出形式中的方程的积分，然而它完全背离
+积分的原理。因为当微分方程是更高阶时，积分的法则
+要求它被分别积分同样多次，然后才到达两个变量之间
+的有限关系，并且当每一次积分都接受一个任意常数时，
+这才得到完全积分。而迄今我们仿佛用一次运算就挖出
+了最后的积分，连同使它成为完全的全部常数；真正说
+来，我们只是凭猜测得到了几个特积分，而方程的本性
+方便地容许由它们形成完全积分。而若我们愿意严格
+遵守积分的法则，提出例如四阶微分方程，便需要四重
+积分：它首先化归为三阶微分方程，然后那一个借新的
+积分化归为二阶微分方程，后者再次积分后被带到一阶，
+而这一个最后再次积分，便揭示所求的关系。而以这种
+方式，这里所处理方程的形式也可以解出，以致借连续
+积分化归为更简单的阶数，由此最后求得我们在这里
+抽出的同一批积分。而既然这个方法延伸得更广，以致
+借它的帮助可以积分这个更一般的方程
+\[
+X=Ay+B\frac{\partial y}{\partial x}
++C\frac{\partial\partial y}{\partial x^{2}}
++D\frac{\partial^{3}y}{\partial x^{3}}+\text{etc.},
+\]
+其中 $X$ 表示 $x$ 的任意函数，前面的方法最不足以
+解它，我将立刻把新方法适应于这个更一般的形式。
+
+% 本文件止于 §1137；全章 §1117--§1137 已全译，
+% 问题 144--146，原书 p.310--331。

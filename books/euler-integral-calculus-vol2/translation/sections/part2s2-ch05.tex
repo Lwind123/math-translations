@@ -1,0 +1,1778 @@
+% 欧拉《积分学原理》卷二 第二节（Sectio secunda）第五章
+% De integratione aequationum differentialium huius formae
+% X = Ay + Bx(∂y/∂x) + Cxx(∂∂y/∂x^2) + Dx^3(∂^3y/∂x^3) + etc.
+% 《论积分这种形式的微分方程》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书 p.399--434，
+% §1226--§1275（问题 164--173，末为《第一册结论》§1275），
+% 本文件逐句全译至卷末。底本在 p.399 后插入重复的
+% p.390--399（PDF 第 420--429 页），译时只取一次；
+% 卷末无勘误表或附表，p.434 后为空白叶与封底。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx，l 为双曲
+% 对数（今自然对数），\surd 为根号，sin./cos./tang. 照录，
+% \mathfrak{A} 等为原书的德文字母常数。
+% 原书疑似误印处照录并加译注，未默改（见各条译注）。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{论积分这种形式的微分方程
+$X=Ay+Bx\dfrac{\partial y}{\partial x}
++Cxx\dfrac{\partial\partial y}{\partial x^{2}}
++Dx^{3}\dfrac{\partial^{3}y}{\partial x^{3}}+\text{etc.}$}
+% De integratione aequationum differentialium huius formae
+% X = Ay + Bx ∂y/∂x + Cxx ∂∂y/∂x^2 + Dx^3 ∂^3y/∂x^3 + etc.
+
+\noindent\emph{译者按：本章原书 p.399--434，§1226--§1275，
+共问题 164--173，末条 §1275 为《第一册结论》，是卷二正文
+之终；本文件逐句全译。底本在 p.399 后插入重复的
+p.390--399 一叠，译时只取一次；卷末无勘误或附表。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 本章方法（§1226、§1238、§1264、§1267、§1271）：
+  % 由方程造代数式 P，分解为一次因子，每个因子给出一个
+  % 幂乘子与一次积分；重复 n 次得完全积分，虚因子化实，
+  % 重因子借 l x 补足。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {所给方程（§1226）\\
+     $X=Ay+Bx\dfrac{\partial y}{\partial x}
+     +Cxx\dfrac{\partial\partial y}{\partial x^{2}}+\cdots
+     +Nx^{n}\dfrac{\partial^{n}y}{\partial x^{n}}$};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {造代数式 $P=A+B(z-1)+C(z-1)(z-2)+\cdots$\\
+     分解为一次因子 $P=N(\alpha+z)(\beta+z)(\gamma+z)\cdots$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {每个因子给出幂乘子：乘以 $x^{\alpha}$ 后可积分，\\
+     积分后方程降一阶，$Q=P/(\alpha+z)$（§1228）};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {依次用 $\beta,\gamma,\dots$ 重复 $n$ 次（问题 166），\\
+     得简单积分公式之和（问题 167--171）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {虚因子成对化为实式（§1234、§1265）；\\
+     重因子借 $lx$、$(lx)^{2}$ 补足（§1233、§1267、§1271）};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {译者示意图：本章的积分路线——因子决定乘子，\\
+     一次积分降一阶，$n$ 次积分得完全积分};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 164}
+\textbf{1226.} 提出这种形式的微分方程
+\[
+X=Ay+\frac{Bx\,\partial y}{\partial x}
++\frac{Cxx\,\partial\partial y}{\partial x^{2}}
++\frac{Dx^{3}\partial^{3}y}{\partial x^{3}}+\cdots
++\frac{Nx^{n}\partial^{n}y}{\partial x^{n}},
+\]
+求 $x$ 的一个函数，方程乘以它后变为可积分的。
+
+\emph{解。} 留意者立刻就会看出，$x$ 的一个简单幂就能
+做到这一点。于是设这个方程可积分：
+\[
+Xx^{\lambda}\partial x
+=Ax^{\lambda}y\,\partial x+Bx^{\lambda+1}\partial y
++\frac{Cx^{\lambda+2}\partial\partial y}{\partial x}
++\cdots+\frac{Nx^{\lambda+n}\partial^{n}y}{\partial x^{n-1}},
+\]
+它的积分设为
+\[
+\int Xx^{\lambda}\partial x
+=A'x^{\lambda+1}y+\frac{B'x^{\lambda+2}\partial y}{\partial x}
++\frac{C'x^{\lambda+3}\partial\partial y}{\partial x^{2}}
++\cdots+\frac{M'x^{\lambda+n}\partial^{\,n-1}y}{\partial x^{n-1}}.
+\]
+于是既然这个积分的微分应当与那个方程相等，我们得到
+下列确定关系
+\[
+\begin{aligned}
+A&=(\lambda+1)A',\quad\text{由此}\quad(\lambda+1)A'=A,\\
+B&=(\lambda+2)B'+A',\quad
+(\lambda+1)(\lambda+2)B'=(\lambda+1)B-A,\\
+C&=(\lambda+3)C'+B',\quad
+(\lambda+1)(\lambda+2)(\lambda+3)C'
+=(\lambda+1)(\lambda+2)C-(\lambda+1)B+A,\\
+D&=(\lambda+4)D'+C',\quad
+(\lambda+1)(\lambda+2)(\lambda+3)(\lambda+4)D'\\
+&\qquad=(\lambda+1)(\lambda+2)(\lambda+3)D
+-(\lambda+1)(\lambda+2)C+(\lambda+1)B-A,\\
+&\ \vdots\\
+N&=M',
+\end{aligned}
+\]
+因为积分中接下去的项会牵涉 $\partial^{n}y$ 及更高阶的
+微分，它们必须消失，否则积分就不会成功。于是既然积分中
+字母 $N'$ 消失，我们到达这个方程
+\[
+\begin{aligned}
+0={}&A-(\lambda+1)B+(\lambda+1)(\lambda+2)C
+-(\lambda+1)(\lambda+2)(\lambda+3)D\cdots\\
+&\cdots\pm(\lambda+1)(\lambda+2)\cdots(\lambda+n)N,
+\end{aligned}
+\]
+所求幂 $x^{\lambda}$ 的指数 $\lambda$ 必须由这个方程确定。
+于是造这样一个代数表达式
+\[
+P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)+\cdots
++N(z-1)(z-2)(z-3)\cdots(z-n),
+\]
+并求它的全部一次因子（\emph{factores simplices}），使
+\[
+P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)\ \text{etc.},
+\]
+这些因子的数目是 $n$。现在由任一因子 $\alpha+z$ 化为零，
+值 $z=-\alpha$ 将给出幂 $x^{\alpha}$，所提出的方程乘以它后
+变为可积分的，以致它的积分将成为
+\[
+x^{-\alpha-1}\int x^{\alpha}X\partial x
+=A'y+\frac{B'x\,\partial y}{\partial x}
++\frac{C'xx\,\partial\partial y}{\partial x^{2}}
++\frac{D'x^{3}\partial^{3}y}{\partial x^{3}}+\cdots
++\frac{N'x^{n-1}\partial^{\,n-1}y}{\partial x^{n-1}},
+\]
+其中微分的阶数低了一级。而这个积分后的方程由所提出的
+方程这样确定，使有
+\[
+\begin{aligned}
+A&=(\alpha+1)A',\\
+B&=(\alpha+2)B'+A',\\
+C&=(\alpha+3)C'+B',\\
+D&=(\alpha+4)D'+C',\\
+&\ \text{etc.},
+\end{aligned}
+\]
+直到到达最后一个系数 $N$，它在两边是同一个。
+
+\section*{推论 1}
+\textbf{1227.} 因为积分后的方程与所提出的方程相似，
+它乘以 $x$ 的某个幂后又将变为可积分的。为找到这个幂，
+须考察这个代数形式
+\[
+Q=A'+B'(z-1)+C'(z-1)(z-2)+D'(z-1)(z-2)(z-3)+\cdots
++N(z-1)(z-2)\cdots(z-n+1),
+\]
+若它的任一一次因子是 $z+\mu$，则 $x^{\mu}$ 将是 $x$ 的那个
+使方程变为可积分的幂。
+
+\section*{推论 2}
+\textbf{1228.} 而若所提出的方程乘以幂 $x^{\alpha}$ 后已
+变为可积分的，这里值得注意，由积分后的方程形成的量 $Q$
+如此依赖于由所提出的方程形成的先前的量 $P$，以致
+$Q=\dfrac{P}{\alpha+z}$，因为按假设 $\alpha+z$ 是 $P$ 的
+一个因子。
+
+\section*{附注 1}
+\textbf{1229.} 为证明这一显著的性质，即 $P=(\alpha+z)Q$，
+只需把量 $Q$ 乘以 $\alpha+z$；但为使结论更清楚地呈现在
+眼前，对 $Q$ 的每一项，把乘子分成两部分表示：对第一项，
+用 $(\alpha+1)+(z-1)$ 代替 $\alpha+z$；对第二项，用
+$(\alpha+2)+(z-2)$；对第三项，用 $(\alpha+3)+(z-3)$；
+对第四项，用 $(\alpha+4)+(z-4)$；等等，以致每一项的
+乘积以两部分展示出来。这一运算的全部情形我附列如下：
+\[
+Q=A'+B'(z-1)+C'(z-1)(z-2)+D'(z-1)(z-2)(z-3)+\text{etc.}
+\]
+\[
+\begin{array}{l|c|c|c|c}
+\text{乘子} & \alpha+1 & \alpha+2 & \alpha+3 & \alpha+4\\
+& z-1 & z-2 & z-3 & z-4
+\end{array}
+\]
+\[
+\begin{aligned}
+\text{乘积}\quad
+&(\alpha+1)A'+A'(z-1)\\
+&+(\alpha+2)B'(z-1)+B'(z-1)(z-2)\\
+&\qquad+C'(z-1)(z-2)(z-3)+\text{etc.}\\
+&+(\alpha+3)C'(z-1)(z-2)\\
+&+(\alpha+4)D'(z-1)(z-2)(z-3)
+\end{aligned}
+\]
+而在解中我们看到
+$(\alpha+1)A'=A$、$(\alpha+2)B'+A'=B$、
+$(\alpha+3)C'+B'=C$，等等，因此这个乘积将以这种形式
+表出
+\[
+A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)+\text{etc.},
+\]
+$P$ 的值与它相等，于是所提到的显著性质
+$Q=\dfrac{P}{\alpha+z}$ 便得到证明。
+
+\section*{推论 3}
+\textbf{1230.} 因此若 $P$ 的值分解为一次因子后这样表示
+\[
+P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)\ \text{etc.},
+\]
+而所提出的方程借因子 $\alpha+z$ 乘以 $x^{\alpha}$ 后被
+积分，那么由积分后的方程以类似方式形成的 $Q$ 的值将是
+\[
+Q=N(\beta+z)(\gamma+z)(\delta+z)\ \text{etc.}
+\]
+
+\section*{推论 4}
+\textbf{1231.} 因此积分后的方程，在被化到所提出方程的
+形式之后，若置
+$x^{-\alpha-1}\int x^{\alpha}X\partial x=X'$，有
+\[
+X'=A'y+\frac{B'x\,\partial y}{\partial x}
++\frac{C'xx\,\partial\partial y}{\partial x^{2}}
++\frac{D'x^{3}\partial^{3}y}{\partial x^{3}}+\text{etc.},
+\]
+它乘以幂 $x^{\beta}$、$x^{\gamma}$、$x^{\delta}$ 等等中的任一个
+后又将变为可积分的，这些幂也曾使所提出的方程本身变为
+可积分的。
+
+\section*{附注 2}
+\textbf{1232.} 在继续这些积分之前，不妨把所提出方程的
+一般形式中 $X$ 化为零的情形单独展开，这样便可不经重复
+积分而立刻展示完全积分，而且方式与我在第二章所用的
+相似。这个情形既然现在已经容易处理得多，我不想为它
+指定专章，免得规则似乎过多。
+
+\section*{问题 165}
+\textbf{1233.} 提出任一阶的这个微分方程
+\[
+0=Ay+\frac{Bx\,\partial y}{\partial x}
++\frac{Cxx\,\partial\partial y}{\partial x^{2}}
++\frac{Dx^{3}\partial^{3}y}{\partial x^{3}}+\text{etc.},
+\]
+其中变量 $y$ 连同它的微分处处只占一维，另一个变量 $x$
+则全然不出现，求它的完全积分
+（\emph{integrale completum}）。
+
+\emph{解。} 显然，若 $y$ 等于 $x$ 的某个幂，这个方程便
+得到特解。于是我们置 $y=x^{\mu}$，作了代换并处处除以
+$x^{\mu}$ 后，我们到达这个方程
+\[
+0=A+\mu B+\mu(\mu-1)C+\mu(\mu-1)(\mu-2)D+\text{etc.},
+\]
+指数 $\mu$ 必须由此确定。或者，按前一个问题的规则，
+由所提出的方程造这个代数式
+\[
+P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)+\text{etc.},
+\]
+并把它分解为一次因子，使
+\[
+P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)\ \text{etc.},
+\]
+显然置 $\mu=z-1$ 后，取 $\mu=-\alpha-1$，或
+$\mu=-\beta-1$，或 $\mu=-\gamma-1$，等等，第一个方程便
+得到满足，以致每个因子提供一个特积分
+（\emph{integrale particulare}）。于是既然因子的数目等于
+最高阶微分的阶数，由此收集到所提出方程的完全积分
+\[
+y=\mathfrak{A}x^{-\alpha-1}+\mathfrak{B}x^{-\beta-1}
++\mathfrak{C}x^{-\gamma-1}+\mathfrak{D}x^{-\delta-1}
+\ \text{etc.},
+\]
+这里只需注意：若那些一次因子中有两个或多个彼此相等，
+积分的形式必须以类似的方式改变，这正是我在第十一章
+所用的方式。也就是说，当那里所处理的方程被化归为
+当前的形式时，若在那里用 $lx$ 代替 $x$，我们由此得到
+这些规则：
+
+1.）若形式 $P$ 有因子 $(\alpha+z)^{2}$，由此产生积分的
+部分
+\[
+x^{-\alpha-1}(\mathfrak{A}+\mathfrak{B}lx).
+\]
+
+2.）若形式 $P$ 有因子 $(\alpha+z)^{3}$，由此产生的积分
+部分是
+\[
+x^{-\alpha-1}\bigl[\mathfrak{A}+\mathfrak{B}lx
++\mathfrak{C}(lx)^{2}\bigr].
+\]
+
+3.）若形式 $P$ 有因子 $(\alpha+z)^{4}$，由此产生的积分
+部分是
+\[
+x^{-\alpha-1}\bigl[\mathfrak{A}+\mathfrak{B}lx
++\mathfrak{C}(lx)^{2}+\mathfrak{D}(lx)^{3}\bigr].
+\]
+
+若出现虚因子（\emph{factores imaginarii}），由此产生的
+部分借通常的虚量化简，很容易被召回到实的形式，正如我
+在推论中教导的那样。
+
+\section*{推论 1}
+\textbf{1234.} 若形式 $P$ 有两个包含在式子
+$ff+2fz\,\mathrm{cos.}\,\theta+zz$ 中的一次虚因子，把它与
+乘积 $(\alpha+z)(\beta+z)$ 比较，将有
+\[
+\alpha=f(\mathrm{cos.}\,\theta+\surd-1\,\mathrm{sin.}\,\theta)
+\quad\text{且}\quad
+\beta=f(\mathrm{cos.}\,\theta-\surd-1\,\mathrm{sin.}\,\theta),
+\]
+由此得
+\[
+x^{-\alpha}=x^{-f\,\mathrm{cos.}\,\theta
+-f\surd-1\,\mathrm{sin.}\,\theta}
+=x^{-f\,\mathrm{cos.}\,\theta}
+e^{-\surd-1\,f\,\mathrm{sin.}\,\theta\,lx}.
+\]
+而有 $e^{u\surd-1}=\mathrm{cos.}\,u
++\surd-1\,\mathrm{sin.}\,u$，因此有
+\[
+x^{-\alpha-1}=x^{-f\,\mathrm{cos.}\,\theta-1}
+\bigl(\mathrm{cos.}\,(f\,\mathrm{sin.}\,\theta\,lx)
+-\surd-1\,\mathrm{sin.}\,(f\,\mathrm{sin.}\,\theta\,lx)\bigr).
+\]
+因此，既然 $x^{-\beta-1}$ 以类似方式表出、只是
+$\surd-1$ 的符号改变，由二次因子
+$ff+2fz\,\mathrm{cos.}\,\theta+zz$ 将产生积分的这一部分
+\[
+x^{-f\,\mathrm{cos.}\,\theta-1}
+\bigl[\mathfrak{A}\,\mathrm{cos.}\,(f\,\mathrm{sin.}\,\theta\,lx)
++\mathfrak{B}\,\mathrm{sin.}\,(f\,\mathrm{sin.}\,\theta\,lx)\bigr],
+\]
+它也可以这样表示
+\[
+\mathfrak{A}x^{-f\,\mathrm{cos.}\,\theta-1}
+\mathrm{cos.}\,(a+f\,\mathrm{sin.}\,\theta\,lx),
+\]
+其中 $a$ 表示任一常角。
+
+\section*{推论 2}
+\textbf{1235.} 以类似方式，若它包含相等的因子，使
+\[
+(\alpha+z)^{2}(\beta+z)^{2}
+=(ff+2fz\,\mathrm{cos.}\,\theta+zz)^{2},
+\]
+字母 $\alpha$ 与 $\beta$ 将得到与前面相同的虚值，由它们的
+化简收集到由此产生的积分的这一部分
+\[
+x^{-f\,\mathrm{cos.}\,\theta-1}
+\bigl[\mathfrak{A}\,\mathrm{cos.}\,(a+f\,\mathrm{sin.}\,\theta\,lx)
++\mathfrak{B}lx\,\mathrm{cos.}\,(b+f\,\mathrm{sin.}\,\theta\,lx)\bigr],
+\]
+它包含四个任意常数 $\mathfrak{A}$、$\mathfrak{B}$、$a$ 与 $b$。
+
+\section*{推论 3}
+\textbf{1236.} 因此由此明显可见：由形式 $P$ 的因子，
+无论它们是一次的还是二次的、不相等的还是相等的，
+应当如何指派积分的各个部分，并由此形成整个完全积分。
+
+\section*{附注}
+\textbf{1237.} 因此全部事情归结为：由微分方程按此法
+形成的代数量
+\[
+P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)+\text{etc.}
+\]
+分解为它的实因子，无论是一次的还是二次的，最大的
+困难大多就在于此，因为这种形式不常被处理。而既然
+这一分解对于我着手在本章展开的一般方程也是共同的，
+凡是在这里能够做到的，都更适合在一般方程中展示；
+因此我回到那个分解。只有这一点必须注意：若对一般
+方程
+\[
+X=Ay+\frac{Bx\,\partial y}{\partial x}
++\frac{Cxx\,\partial\partial y}{\partial x^{2}}
++\frac{Dx^{3}\partial^{3}y}{\partial x^{3}}+\text{etc.}
+\]
+从无论何处得知一个特积分，例如 $y=V$，其中 $V$ 是 $x$ 的
+某个函数，那么置 $y=V+v$ 后便到达这个方程
+\[
+0=Av+\frac{Bx\,\partial v}{\partial x}
++\frac{Cxx\,\partial\partial v}{\partial x^{2}}
++\frac{Dx^{3}\partial^{3}v}{\partial x^{3}}+\text{etc.},
+\]
+它的完全积分按本问题的规则求得后，再用 $v$ 代回，便有
+那个方程的完全积分，这样确实得到显著的计算上的简便。
+
+\section*{问题 166}
+\textbf{1238.} 提出任一 $n$ 阶的这种形式的微分方程
+\[
+X=Ay+\frac{Bx\,\partial y}{\partial x}
++\frac{Cx^{2}\partial\partial y}{\partial x^{2}}+\cdots
++\frac{Nx^{n}\partial^{n}y}{\partial x^{n}},
+\]
+借重复 $n$ 次的积分求它的积分。
+
+\emph{解。} 由这个方程造代数量
+\[
+P=A+B(z-1)+C(z-1)(z-2)+\cdots+N(z-1)(z-2)\cdots(z-n),
+\]
+求它的全部一次因子，不论它们是实的还是虚的，使它以
+这种方式表出
+\[
+P=N(\alpha+z)(\beta+z)(\gamma+z)\cdots(\mu+z)(\nu+z),
+\]
+因子的数目是 $n$。做到这一点后，我们在本章开头已经
+看到，任一因子，例如 $\alpha+z$，提供幂 $x^{\alpha}$，
+我们的方程乘以它后变为可积分的；并且我们展示了，
+由此产生的积分，若为简便起见我们置
+\[
+x^{-\alpha-1}\int x^{\alpha}X\partial x=X',
+\]
+将是
+\[
+X'=A'y+\frac{B'x\,\partial y}{\partial x}
++\frac{C'x^{2}\partial\partial y}{\partial x^{2}}+\cdots
++\frac{Nx^{n-1}\partial^{\,n-1}y}{\partial x^{n-1}},
+\]
+以致 $A'=\dfrac{A}{\alpha+1}$，其余系数也如此，正如我们在
+那里所教导的；但这里主要只需留意第一个系数。第一次
+积分完成后，按同一规则，由积分一次的方程造量
+\[
+P'=A'+B'(z-1)+C'(z-1)(z-2)+\cdots+N(z-1)\cdots(z-n+1),
+\]
+它的因子分解已经由最初的形式 $P$ 构成，因为我在
+§1229 证明了
+\[
+P'=N(\beta+z)(\gamma+z)(\delta+z)\cdots(\mu+z)(\nu+z),
+\]
+以致 $P'=\dfrac{P}{\alpha+z}$。因此以类似方式，因子
+$\beta+z$ 将提供乘子 $x^{\beta}$，这个方程乘以它后变为
+可积分的；置
+\[
+x^{-\beta-1}\int x^{\beta}X'\partial x=X'',
+\]
+以致
+\[
+X''=x^{-\beta-1}\int x^{\beta-\alpha-1}\partial x
+\int x^{\alpha}X\partial x,
+\]
+积分将是
+\[
+X''=A''y+\frac{B''x\,\partial y}{\partial x}
++\frac{C''x^{2}\partial\partial y}{\partial x^{2}}+\cdots
++\frac{Nx^{n-2}\partial^{\,n-2}y}{\partial x^{n-2}},
+\]
+其中 $A''=\dfrac{A'}{\beta+1}
+=\dfrac{A}{(\alpha+1)(\beta+1)}$。而若以这种方式依次完成
+与指数 $n$ 中所含单位数同样多的积分，并如此把形式 $P$
+的全部一次因子都用上，最后将到达这个方程
+$X^{(n)}=A^{(n)}y$，这正是所求的积分。而既然这里将有
+\[
+A^{(n)}=\frac{A}{(\alpha+1)(\beta+1)(\gamma+1)\cdots(\nu+1)},
+\]
+显然分母由形式 $\dfrac{P}{N}$ 产生，若用 $1$ 代替 $z$；
+但取 $z=1$ 后，最初的形式显然给出 $P=A$，以致那个分母
+成为 $\dfrac{A}{N}$，因此 $A^{(n)}=N$；这也由此明显：
+所有方程的最后一项都有同一系数 $N$，因此在最后的
+积分中，$y$ 本身必须带有这个系数。再者有
+\[
+X^{(n)}=x^{-\nu-1}\int x^{\nu-\mu-1}\partial x
+\int x^{\mu-\lambda-1}\partial x\cdots
+\int x^{\beta-\alpha-1}\partial x\int x^{\alpha}X\partial x,
+\]
+其中数 $\alpha$、$\beta$、$\gamma$ 等等可以任意互换，
+所求的积分也可以这样表示
+\[
+Ny=x^{-\alpha-1}\int x^{\alpha-\beta-1}\partial x
+\int x^{\beta-\gamma-1}\partial x\cdots
+\int x^{\mu-\nu-1}\partial x\int x^{\nu}X\partial x.
+\]
+
+\section*{推论 1}
+\textbf{1239.} 因此全部事情归结为：把代数形式
+\[
+P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)+\text{etc.}
+\]
+分解为它的一次因子；找到它们、使
+\[
+P=N(\alpha+z)(\beta+z)(\gamma+z)\cdots(\nu+z)
+\]
+之后，这里所求的积分便容易展示，而且由于因子的各种
+排列，它确实有多种方式，但它们全都表出同一个值，
+正如从下文将更清楚地看到的那样。
+
+\section*{推论 2}
+\textbf{1240.} 既然这样找到的积分形式包含与所提出的
+微分方程的阶数同样多的积分，也将引入同样多的任意
+常数，正如完全积分的性质所要求的那样。
+
+\section*{附注}
+\textbf{1241.} 既然找到的积分被多个积分号所纠缠，
+为更方便地使用，不妨把这一形式分解为部分，每一部分
+只包含一个积分号。这一分解可以按我们上面所用的类似
+方式进行；这里全部事情归结为这种式子
+\[
+\int x^{m-n-1}\partial x\int x^{n}X\partial x,
+\]
+它显然化归为
+\[
+\frac{1}{m-n}x^{m-n}\int x^{n}X\partial x
+-\frac{1}{m-n}\int x^{m}X\partial x,
+\]
+但这里必须注意，若 $m=n$，就需要特殊的化简，这时将有
+\[
+\int\frac{\partial x}{x}\int x^{n}X\partial x
+=lx\int x^{n}X\partial x-\int x^{n}X\partial x\,lx.
+\]
+因此我们将在以下问题的解中使用这一规则，在这些问题中
+我们依次遍历微分的所有阶数；不过我们略去第一阶，
+因为对它所提出的方程
+\[
+X=Ay+\frac{Nx\,\partial y}{\partial x},
+\]
+由于 $P=A+N(z-1)=N(\alpha+z)$，积分是
+\[
+Ny=x^{-\alpha-1}\int x^{\alpha}X\partial x,
+\]
+它不需要任何化简。
+
+\section*{问题 167}
+\textbf{1242.} 提出这个二阶微分方程
+\[
+X=Ay+\frac{Bx\,\partial y}{\partial x}
++\frac{Nx^{2}\partial\partial y}{\partial x^{2}},
+\]
+借简单的积分式子展开它的积分。
+
+\emph{解。} 既然有
+$P=A+B(z-1)+N(z-1)(z-2)$，设
+\[
+P=N(\alpha+z)(\beta+z),
+\]
+按前面的方法找到的积分将是 $Ny=X''$，其中
+\[
+x^{\beta+1}X''=\int x^{\beta-\alpha-1}\partial x
+\int x^{\alpha}X\partial x,
+\]
+这一形式展开为
+\[
+\frac{1}{\beta-\alpha}x^{\beta-\alpha}\int x^{\alpha}X\partial x
+-\frac{1}{\beta-\alpha}\int x^{\beta}X\partial x,
+\]
+于是将有
+\[
+Ny=\frac{x^{-\alpha-1}}{\beta-\alpha}\int x^{\alpha}X\partial x
++\frac{x^{-\beta-1}}{\alpha-\beta}\int x^{\beta}X\partial x.
+\]
+
+但这里必须除去 $\beta=\alpha$ 的情形，因为这时
+\[
+x^{\alpha+1}X''=\int\frac{\partial x}{x}\int x^{\alpha}X\partial x
+=lx\int x^{\alpha}X\partial x-\int x^{\alpha}X\partial x\,lx,
+\]
+对这一情形我们将有
+\[
+Ny=x^{-\alpha-1}\int\frac{\partial x}{x}\int x^{\alpha}X\partial x,
+\quad\text{即}\quad
+Ny=x^{-\alpha-1}\bigl(lx\int x^{\alpha}X\partial x
+-\int x^{\alpha}X\partial x\,lx\bigr),
+\]
+其中前一种形式看来更可取。
+
+\section*{推论 1}
+\textbf{1243.} 若两个一次因子都是虚的，设
+\[
+(\alpha+z)(\beta+z)=ff+2fz\,\mathrm{cos.}\,\theta+zz,
+\]
+将有
+\[
+\alpha=f(\mathrm{cos.}\,\theta+\surd-1\,\mathrm{sin.}\,\theta)
+\quad\text{且}\quad
+\beta=f(\mathrm{cos.}\,\theta-\surd-1\,\mathrm{sin.}\,\theta),
+\]
+因此 $\beta-\alpha=-2f\surd-1\,\mathrm{sin.}\,\theta$。
+而这时
+\[
+\begin{aligned}
+x^{\alpha}&=x^{f\,\mathrm{cos.}\,\theta}
+\bigl[\mathrm{cos.}\,(f\,\mathrm{sin.}\,\theta\,lx)
++\surd-1\,\mathrm{sin.}\,(f\,\mathrm{sin.}\,\theta\,lx)\bigr],\\
+x^{-\alpha}&=x^{-f\,\mathrm{cos.}\,\theta}
+\bigl[\mathrm{cos.}\,(f\,\mathrm{sin.}\,\theta\,lx)
+-\surd-1\,\mathrm{sin.}\,(f\,\mathrm{sin.}\,\theta\,lx)\bigr],
+\end{aligned}
+\]
+这些式子改变 $\surd-1$ 的符号后便转到 $x^{\beta}$ 与
+$x^{-\beta}$。
+
+\section*{推论 2}
+\textbf{1244.} 为简短起见，设角
+$f\,\mathrm{sin.}\,\theta\,lx=\Phi$，作了代换后我们将有
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi-\surd-1\,\mathrm{sin.}\,\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x
+(\mathrm{cos.}\,\Phi+\surd-1\,\mathrm{sin.}\,\Phi)}
+{-2f\surd-1\,\mathrm{sin.}\,\theta}\\
+&+\frac{x^{-f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi+\surd-1\,\mathrm{sin.}\,\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x
+(\mathrm{cos.}\,\Phi-\surd-1\,\mathrm{sin.}\,\Phi)}
+{2f\surd-1\,\mathrm{sin.}\,\theta},
+\end{aligned}
+\]
+其中虚部自行消去，于是
+\[
+Nxy=\frac{x^{-f\,\mathrm{cos.}\,\theta}}
+{f\,\mathrm{sin.}\,\theta}
+\Bigl(\mathrm{sin.}\,\Phi\int x^{f\,\mathrm{cos.}\,\theta}
+X\partial x\,\mathrm{cos.}\,\Phi
+-\mathrm{cos.}\,\Phi\int x^{f\,\mathrm{cos.}\,\theta}
+X\partial x\,\mathrm{sin.}\,\Phi\Bigr).
+\]
+
+\section*{推论 3}
+\textbf{1245.} 因此以实的方式找到的这一形式等价于那个
+隐含虚量的形式
+\[
+Nxy=\frac{x^{-\alpha}}{\beta-\alpha}\int x^{\alpha}X\partial x
++\frac{x^{-\beta}}{\alpha-\beta}\int x^{\beta}X\partial x,
+\]
+若有 $(\alpha+z)(\beta+z)=ff+2fz\,\mathrm{cos.}\,\theta+zz$，
+并置 $\Phi=f\,\mathrm{sin.}\,\theta\,lx$；这一化简做过一次
+之后，在下文中也将有用。
+
+\section*{问题 168}
+\textbf{1246.} 提出这个三阶微分方程
+\[
+X=Ay+\frac{Bx\,\partial y}{\partial x}
++\frac{Cxx\,\partial\partial y}{\partial x^{2}}
++\frac{Nx^{3}\partial^{3}y}{\partial x^{3}},
+\]
+借简单的积分式子展开它的积分。
+
+\emph{解。} 既然这里有
+$P=A+B(z-1)+C(z-1)(z-2)+N(z-1)(z-2)(z-3)$，设
+\[
+P=N(\alpha+z)(\beta+z)(\gamma+z),
+\]
+而既然借一般积分得出 $Ny=X'''$，注意
+$X'''=x^{-\gamma-1}\int x^{\gamma}X''\partial x$，因为 $X''$
+的值我们已经由两个因子 $\alpha+z$ 与 $\beta+z$ 找到；
+由此按前一个问题有
+\[
+X''=\frac{x^{-\alpha-1}}{\beta-\alpha}\int x^{\alpha}X\partial x
++\frac{x^{-\beta-1}}{\alpha-\beta}\int x^{\beta}X\partial x,
+\]
+由此收集到
+\[
+\begin{aligned}
+\int x^{\gamma}X''\partial x
+={}&\frac{x^{\gamma-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)}
+-\frac{\int x^{\gamma}X\partial x}{(\beta-\alpha)(\gamma-\alpha)}\\
+&+\frac{x^{\gamma-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)}
+-\frac{\int x^{\gamma}X\partial x}{(\alpha-\beta)(\gamma-\beta)}.
+\end{aligned}
+\]
+而有
+\[
+\frac{1}{(\beta-\alpha)(\gamma-\alpha)}
++\frac{1}{(\alpha-\beta)(\gamma-\beta)}
+=\frac{-1}{(\alpha-\gamma)(\beta-\gamma)},
+\]
+这既由其本身清楚，也由 §1169 所证明的定理看得明白。
+因此所求的积分这样表出
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)}
++\frac{x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)}\\
+&+\frac{x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)}.
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{1247.} 若形式 $P$ 有两个相等的因子，使
+$\beta=\alpha$，因为这时
+$X''=x^{-\alpha-1}\int\dfrac{\partial x}{x}
+\int x^{\alpha}X\partial x$，将有
+\[
+\int x^{\gamma}X''\partial x
+=\frac{x^{\gamma-\alpha}}{\gamma-\alpha}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x
+-\frac{1}{\gamma-\alpha}\int x^{\gamma-\alpha-1}\partial x
+\int x^{\alpha}X\partial x,
+\]
+而
+\[
+\int x^{\gamma-\alpha-1}\partial x\int x^{\alpha}X\partial x
+=\frac{x^{\gamma-\alpha}}{\gamma-\alpha}\int x^{\alpha}X\partial x
+-\frac{1}{\gamma-\alpha}\int x^{\gamma}X\partial x,
+\]
+由此收集到
+\[
+Nxy=\frac{x^{-\alpha}}{\gamma-\alpha}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x
+-\frac{x^{-\alpha}}{(\gamma-\alpha)^{2}}\int x^{\alpha}X\partial x
++\frac{x^{-\gamma}}{(\gamma-\alpha)^{2}}\int x^{\gamma}X\partial x.
+\]
+
+\section*{推论 2}
+\textbf{1248.} 若取 $\gamma=\beta$，便产生类似的形式，
+因为这时
+\[
+\int x^{\gamma}X''\partial x
+=\frac{x^{\beta-\alpha}}{(\beta-\alpha)^{2}}
+\int x^{\alpha}X\partial x
+-\frac{\int x^{\beta}X\partial x}{(\beta-\alpha)^{2}}
++\frac{1}{\alpha-\beta}\int\frac{\partial x}{x}
+\int x^{\beta}X\partial x,
+\]
+因此
+\[
+Nxy=\frac{x^{-\beta}}{\alpha-\beta}
+\int\frac{\partial x}{x}\int x^{\beta}X\partial x
+-\frac{x^{-\beta}}{(\beta-\alpha)^{2}}\int x^{\beta}X\partial x
++\frac{x^{-\alpha}}{(\beta-\alpha)^{2}}\int x^{\alpha}X\partial x.
+\]
+
+\section*{推论 3}
+\textbf{1249.} 而若全部三个因子彼此相等，
+$\alpha=\beta=\gamma$，将有
+\[
+\int x^{\alpha}X''\partial x
+=\int\frac{\partial x}{x}\int\frac{\partial x}{x}
+\int x^{\alpha}X\partial x,
+\]
+因此这一情形下积分这样简洁地表出
+\[
+Nxy=x^{-\alpha}\int\frac{\partial x}{x}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x.
+\]
+
+\section*{推论 4}
+\textbf{1250.} 若两个因子是虚的，即
+$(\alpha+z)(\beta+z)=ff+2fz\,\mathrm{cos.}\,\theta+zz$，
+由于 $\alpha=f(\mathrm{cos.}\,\theta
++\surd-1\,\mathrm{sin.}\,\theta)$ 且
+$\beta=f(\mathrm{cos.}\,\theta
+-\surd-1\,\mathrm{sin.}\,\theta)$，我们积分的最后一项
+确实保持为实的，因为
+$(\alpha-\gamma)(\beta-\gamma)
+=\gamma\gamma-2\gamma f\,\mathrm{cos.}\,\theta+ff$；
+而前两项，置 $\Phi=f\,\mathrm{sin.}\,\theta\,lx$ 后，
+将成为
+\[
+\begin{aligned}
+&\frac{x^{-f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi-\surd-1\,\mathrm{sin.}\,\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x
+(\mathrm{cos.}\,\Phi+\surd-1\,\mathrm{sin.}\,\Phi)}
+{-2f\surd-1\,\mathrm{sin.}\,\theta\,
+[\gamma-f\,\mathrm{cos.}\,\theta
+-\surd-1\,f\,\mathrm{sin.}\,\theta]}\\
+&+\frac{x^{-f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi+\surd-1\,\mathrm{sin.}\,\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x
+(\mathrm{cos.}\,\Phi-\surd-1\,\mathrm{sin.}\,\Phi)}
+{2f\surd-1\,\mathrm{sin.}\,\theta\,
+[\gamma-f\,\mathrm{cos.}\,\theta
++\surd-1\,f\,\mathrm{sin.}\,\theta]},
+\end{aligned}
+\]
+它们化归为这一实形式
+\[
+\frac{\begin{aligned}
+&x^{-f\,\mathrm{cos.}\,\theta}
+[\gamma\,\mathrm{sin.}\,\Phi-f\,\mathrm{sin.}\,(\theta+\Phi)]
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x\,\mathrm{cos.}\,\Phi\\
+&-x^{-f\,\mathrm{cos.}\,\theta}
+[\gamma\,\mathrm{cos.}\,\Phi-f\,\mathrm{cos.}\,(\theta+\Phi)]
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x\,\mathrm{sin.}\,\Phi
+\end{aligned}}
+{f\,\mathrm{sin.}\,\theta\,
+(\gamma\gamma-2\gamma f\,\mathrm{cos.}\,\theta+ff)}.
+\]
+
+\section*{附注}
+\textbf{1251.} 至于虚因子，由此产生的积分的化简在一般
+情形下将更容易进行，因此在这些确定的微分阶数上，我
+不再多停留。而相等的因子，我有意在这里对每一阶更
+仔细地追踪，因为上面我过于急忙地奔向一般的展开，
+以致陷入一个显著的错误；若我在那里用了同样的方法，
+我立刻就会幸运地避开它。而关于虚因子，这种毛病在
+这里不必担心，因为在这件事中，没有什么以无穷小
+面目出现而须忽略的东西。而我上面犯的那些错误正是
+从这个源头产生的；为把这一微妙的毛病更清楚地摆在
+眼前，我在这里连同必要的改正一起把它展开。也就是说，
+对当前情形，问题归结为确定这两个式子的值
+\[
+\frac{x^{-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)}
++\frac{x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\gamma+\beta)},
+\]
+\emph{译注：原书第二项分母作 $(\alpha-\beta)(\gamma+\beta)$，
+按 §1246 应作 $(\alpha-\beta)(\gamma-\beta)$；此处照录。}
+在 $\beta=\alpha$、两项都增长到无穷的情形下；为此我置
+$\beta=\alpha+\omega$，其中 $\omega$ 是消失的小量
+（\emph{particula evanescens}），而既然有
+$x^{\beta}=x^{\alpha}x^{\omega}=x^{\alpha}e^{\omega lx}
+=x^{\alpha}(1+\omega lx)$，由此
+$x^{-\beta}=x^{-\alpha}(1-\omega lx)$，我们将有
+\[
+\frac{x^{-\alpha}\int x^{\alpha}X\partial x}{\omega(\gamma-\alpha)}
+-\frac{x^{-\alpha}(1-\omega lx)\int x^{\alpha}X\partial x
+(1+\omega lx)}{\omega(\gamma-\beta)}.
+\]
+因为现在有
+$\dfrac{1}{\gamma-\alpha}=\dfrac{1}{\gamma-\beta+\omega}
+=\dfrac{1}{\gamma-\beta}-\dfrac{\omega}{(\gamma-\beta)^{2}}$，
+前一项取这种形式
+\[
+\frac{x^{-\alpha}\int x^{\alpha}X\partial x}{\omega(\gamma-\beta)}
+-\frac{x^{-\alpha}\int x^{\alpha}X\partial x}{(\gamma-\beta)^{2}},
+\]
+后一项展开后则取这种形式
+\[
+-\frac{x^{-\alpha}\int x^{\alpha}X\partial x}{\omega(\gamma-\beta)}
++\frac{x^{-\alpha}lx\int x^{\alpha}X\partial x
+-x^{-\alpha}\int x^{\alpha}X\partial x\,lx}{\gamma-\beta},
+\]
+于是 $\beta=\alpha$ 情形下所求的值得出为
+\[
+\frac{x^{-\alpha}\bigl(lx\int x^{\alpha}X\partial x
+-\int x^{\alpha}X\partial x\,lx\bigr)}{\gamma-\alpha}
+-\frac{x^{-\alpha}\int x^{\alpha}X\partial x}{(\gamma-\alpha)^{2}},
+\]
+即
+\[
+\frac{x^{-\alpha}}{\gamma-\alpha}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x
+-\frac{x^{-\alpha}}{(\gamma-\alpha)^{2}}\int x^{\alpha}X\partial x,
+\]
+这个式子的后一项——它在那个有毛病的方法中被漏掉了——
+由此产生：我们在这里留意了表达式 $\gamma-\alpha$ 与
+$\gamma-\beta$ 之间的差别，而这一必要的谨慎我们上面
+忽略了。
+
+\section*{问题 169}
+\textbf{1252.} 提出这个四阶微分方程
+\[
+X=Ay+\frac{Bx\,\partial y}{\partial x}
++\frac{Cxx\,\partial\partial y}{\partial x^{2}}
++\frac{Dx^{3}\partial^{3}y}{\partial x^{3}}
++\frac{Nx^{4}\partial^{4}y}{\partial x^{4}},
+\]
+借简单的积分式子展开它的积分。
+
+\emph{解。} 由此造代数表达式
+\[
+P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)
++N(z-1)(z-2)(z-3)(z-4),
+\]
+设 $P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)$，
+按一般规则有 $Ny=X^{\mathrm{IV}}$，其中
+$X^{\mathrm{IV}}=x^{-\delta-1}\int X'''\partial x\,x^{\delta}$，
+因为 $X'''$ 由前三个因子确定，正如在前一个问题中
+所做的那样。也就是说，那里为 $Nxy$ 找到的值在这里
+必须乘以 $x^{\delta-1}\partial x$，由此产生
+\[
+\begin{aligned}
+\int x^{\delta}X'''\partial x
+={}&+\frac{x^{\delta-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)}
+-\frac{\int x^{\delta}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)}\\
+&+\frac{x^{\delta-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)}
+-\frac{\int x^{\delta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)}\\
+&+\frac{x^{\delta-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)}
+-\frac{\int x^{\delta}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)},
+\end{aligned}
+\]
+其中由于上面证明的理由，最后三项合并为
+$+\dfrac{\int x^{\delta}X\partial x}
+{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)}$，
+以致所求的积分是
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)}
++\frac{x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)}\\
+&+\frac{x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)}
++\frac{x^{-\delta}\int x^{\delta}X\partial x}
+{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)},
+\end{aligned}
+\]
+只要全部因子彼此不相等。而两个或多个因子相等的
+情形，我们将在推论中考察。
+
+\section*{推论 1}
+\textbf{1253.} 若有两个因子相等，即 $\delta=\gamma$，
+或 $P=N(\alpha+z)(\beta+z)(\gamma+z)^{2}$，
+由前面为 $X'''$ 找到的同一形式产生积分
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)^{2}}
+-\frac{x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)^{2}}\\
+&+\frac{x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)^{2}}
+-\frac{x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)^{2}}\\
+&+\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int x^{\gamma}X\partial x}{(\alpha-\gamma)(\beta-\gamma)},
+\end{aligned}
+\]
+其中负项可以这样表示
+\[
+-\frac{x^{-\gamma}\int x^{\gamma}X\partial x}{\beta-\alpha}
+\left(\frac{1}{(\gamma-\alpha)^{2}}
+-\frac{1}{(\gamma-\beta)^{2}}\right).
+\]
+
+\section*{推论 2}
+\textbf{1254.} 若有三个因子相等，使
+$P=N(\alpha+z)(\beta+z)^{3}$，因此
+$\delta=\gamma=\beta$，由 §1248 找到的式子收集到积分
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}{(\beta-\alpha)^{3}}
+-\frac{x^{-\beta}\int x^{\beta}X\partial x}{(\beta-\alpha)^{3}}\\
+&-\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int x^{\beta}X\partial x}{(\beta-\alpha)^{2}}
++\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int\dfrac{\partial x}{x}\int x^{\beta}X\partial x}{\alpha-\beta}.
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{1255.} 若全部四个因子都相等，使
+$P=N(\alpha+z)^{4}$，其中 $\delta=\gamma=\beta=\alpha$，
+由 §1249 为三个相等因子找到的形式，积分成为
+\[
+Nxy=x^{-\alpha}\int\frac{\partial x}{x}
+\int\frac{\partial x}{x}\int\frac{\partial x}{x}
+\int x^{\alpha}X\partial x.
+\]
+
+\section*{推论 4}
+\textbf{1256.} 若有 $\beta=\alpha$ 且 $\delta=\gamma$，
+使两个因子成对相等，即 $P=N(\alpha+z)^{2}(\gamma+z)^{2}$，
+由 §1247——那里因子是 $(\alpha+z)^{2}(\gamma+z)$——
+收集到积分
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}}{(\gamma-\alpha)^{2}}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x
+-\frac{x^{-\gamma}}{(\gamma-\alpha)^{2}}
+\int x^{\gamma-\alpha-1}\partial x\int x^{\alpha}X\partial x\\
+&-\frac{x^{-\alpha}}{(\gamma-\alpha)^{3}}\int x^{\alpha}X\partial x
++\frac{x^{-\gamma}}{(\gamma-\alpha)^{3}}\int x^{\gamma}X\partial x
++\frac{x^{-\gamma}}{(\gamma-\alpha)^{2}}
+\int\frac{\partial x}{x}\int x^{\gamma}X\partial x,
+\end{aligned}
+\]
+由于
+\[
+\int x^{\gamma-\alpha-1}\partial x\int x^{\alpha}X\partial x
+=\frac{x^{\gamma-\alpha}}{\gamma-\alpha}\int x^{\alpha}X\partial x
+-\frac{1}{\gamma-\alpha}\int x^{\gamma}X\partial x,
+\]
+它收缩为这种形式
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}}{(\gamma-\alpha)^{2}}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x
++\frac{x^{-\gamma}}{(\gamma-\alpha)^{2}}
+\int\frac{\partial x}{x}\int x^{\gamma}X\partial x\\
+&-\frac{2x^{-\alpha}}{(\gamma-\alpha)^{3}}\int x^{\alpha}X\partial x
+-\frac{2x^{-\gamma}}{(\alpha-\gamma)^{3}}\int x^{\gamma}X\partial x.
+\end{aligned}
+\]
+
+\section*{问题 170}
+\textbf{1257.} 提出这个五阶微分方程
+\[
+X=Ay+\frac{Bx\,\partial y}{\partial x}
++\frac{Cxx\,\partial\partial y}{\partial x^{2}}
++\frac{Dx^{3}\partial^{3}y}{\partial x^{3}}
++\frac{Ex^{4}\partial^{4}y}{\partial x^{4}}
++\frac{Nx^{5}\partial^{5}y}{\partial x^{5}},
+\]
+借简单的积分式子展开它的积分。
+
+\emph{解。} 既然这里要造的代数量是
+\[
+P=A+B(z-1)+C(z-1)(z-2)+\cdots
++N(z-1)(z-2)(z-3)(z-4)(z-5),
+\]
+设 $P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)(\varepsilon+z)$，
+若这些因子全都彼此不相等，由前面的积分作新的积分，
+便产生所求的积分
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)(\varepsilon-\alpha)}
++\frac{x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)(\varepsilon-\beta)}\\
+&+\frac{x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)(\varepsilon-\gamma)}
++\frac{x^{-\delta}\int x^{\delta}X\partial x}
+{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)(\varepsilon-\delta)}\\
+&+\frac{x^{-\varepsilon}\int x^{\varepsilon}X\partial x}
+{(\alpha-\varepsilon)(\beta-\varepsilon)
+(\gamma-\varepsilon)(\delta-\varepsilon)}.
+\end{aligned}
+\]
+两个或多个因子相等的情形，我们将在推论中展开。
+
+\section*{推论 1}
+\textbf{1258.} 若有两个因子相等，使
+$P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)^{2}$，
+因此 $\varepsilon=\delta$，由前一个问题收集到积分
+\[
+\begin{aligned}
+Nxy={}&+\frac{x^{-\alpha}\int x^{\alpha}X\partial x
+-x^{-\delta}\int x^{\delta}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)^{2}}\\
+&+\frac{x^{-\beta}\int x^{\beta}X\partial x
+-x^{-\delta}\int x^{\delta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)^{2}}\\
+&+\frac{x^{-\gamma}\int x^{\gamma}X\partial x
+-x^{-\delta}\int x^{\delta}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)^{2}}\\
+&+\frac{x^{-\delta}\int\dfrac{\partial x}{x}
+\int x^{\delta}X\partial x}
+{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{1259.} 若有三个因子相等，使
+$P=N(\alpha+z)(\beta+z)(\gamma+z)^{3}$，因此
+$\varepsilon=\delta=\gamma$，由前一个问题的推论 1 收集到
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x
+-x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)^{3}}
+-\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int x^{\gamma}X\partial x}{(\beta-\alpha)(\gamma-\alpha)^{2}}\\
+&+\frac{x^{-\beta}\int x^{\beta}X\partial x
+-x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)^{3}}
+-\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int x^{\gamma}X\partial x}{(\alpha-\beta)(\gamma-\beta)^{2}}\\
+&+\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int\dfrac{\partial x}{x}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)}.
+\end{aligned}
+\]
+
+\section*{推论 3}
+\textbf{1260.} 若四个因子相等，使
+$P=N(\alpha+z)(\beta+z)^{4}$，因此
+$\varepsilon=\delta=\gamma=\beta$，按 §1254 将有
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}{(\beta-\alpha)^{4}}
+-\frac{x^{-\beta}\int x^{\beta}X\partial x}{(\beta-\alpha)^{4}}
+-\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int x^{\beta}X\partial x}{(\beta-\alpha)^{3}}\\
+&-\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int\dfrac{\partial x}{x}\int x^{\beta}X\partial x}{(\beta-\alpha)^{2}}
++\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int\dfrac{\partial x}{x}\int\dfrac{\partial x}{x}
+\int x^{\beta}X\partial x}{\alpha-\beta}.
+\end{aligned}
+\]
+而若全部五个因子彼此相等，即 $P=N(\alpha+z)^{5}$，
+积分将是
+\[
+Nxy=x^{-\alpha}\int\frac{\partial x}{x}
+\int\frac{\partial x}{x}\int\frac{\partial x}{x}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x.
+\]
+
+\section*{推论 4}
+\textbf{1261.} 若 $P$ 有两个平方因子，使
+$P=N(\alpha+z)(\beta+z)^{2}(\gamma+z)^{2}$，因此
+$\delta=\gamma$ 且 $\varepsilon=\beta$，按 §1253，
+作了必要的化简后，积分将是
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x
+-x^{-\beta}\int x^{\beta}X\partial x}
+{(\beta-\alpha)^{2}(\gamma-\alpha)^{2}}
+-\frac{x^{-\gamma}\int x^{\gamma}X\partial x
+-x^{-\beta}\int x^{\beta}X\partial x}
+{(\beta-\alpha)(\alpha-\gamma)^{2}(\beta-\gamma)}\\
+&+\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int x^{\beta}X\partial x}{(\alpha-\beta)(\gamma-\beta)^{2}}
+-\frac{x^{-\gamma}\int x^{\gamma}X\partial x
+-x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\beta-\gamma)^{3}}\\
+&+\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int x^{\gamma}X\partial x}{(\alpha-\gamma)(\beta-\gamma)^{2}}
+-\frac{x^{-\gamma}\int x^{\gamma}X\partial x
+-x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)^{3}},
+\end{aligned}
+\]
+它进而化归为这种形式
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)^{2}(\gamma-\alpha)^{2}}
++\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int x^{\beta}X\partial x}{(\alpha-\beta)^{2}(\gamma-\beta)^{2}}\\
+&-\frac{x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)^{3}(\gamma-\beta)^{2}}
+-\frac{2x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)^{2}(\gamma-\beta)^{3}}\\
+&+\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int x^{\gamma}X\partial x}{(\alpha-\gamma)^{2}(\beta-\gamma)^{2}}
+-\frac{x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)^{3}(\beta-\gamma)^{2}}
+-\frac{2x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)^{2}(\beta-\gamma)^{3}}.
+\end{aligned}
+\]
+
+\section*{推论 5}
+\textbf{1262.} 若 $P$ 有一个平方因子和一个立方因子，
+使 $P=N(\alpha+z)^{2}(\gamma+z)^{3}$，因此 $\beta=\alpha$
+且 $\varepsilon=\delta=\gamma$，由 §1254 收集到积分
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int\dfrac{\partial x}{x}
+\int x^{\alpha}X\partial x}{(\gamma-\alpha)^{3}}
+-\frac{3x^{-\alpha}\int x^{\alpha}X\partial x}{(\gamma-\alpha)^{4}}\\
+&+\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int\dfrac{\partial x}{x}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)^{2}}
+-\frac{2x^{-\gamma}\int\dfrac{\partial x}{x}
+\int x^{\gamma}X\partial x}{(\alpha-\gamma)^{3}}
+-\frac{3x^{-\gamma}\int x^{\gamma}X\partial x}{(\alpha-\gamma)^{4}}.
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{1263.} 由这些式子还不大看得出，若因子中有几个
+彼此相等，应当如何把它们进一步推广到更多的因子；
+因为积分中对应于不相等因子的部分遵循明显的规律。
+而对应于相等部分的部分，施以某种化简后可以更方便地
+表出。例如对推论 1 的情形，若为简短起见置
+$\alpha-\delta=p$、$\beta-\delta=q$ 与 $\gamma-\delta=r$，
+形式 $x^{-\delta}\int x^{\delta}X\partial x$ 被乘以
+\[
+\frac{1}{(p-q)(r-p)pp}+\frac{1}{(p-q)(q-r)qq}
++\frac{1}{(r-p)(q-r)rr},
+\]
+即
+\[
+\frac{(q-r)qqrr+(r-p)pprr+(p-q)ppqq}
+{(p-q)(q-r)(r-p)ppqqrr},
+\]
+这个分式的分子是
+$-(p-q)(q-r)(r-p)(pq+pr+qr)$，以致这个分式化归为
+\[
+-\frac{pq+pr+qr}{ppqqrr}
+=-\frac{1}{pqr}\left(\frac1p+\frac1q+\frac1r\right).
+\]
+因此当 $P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)^{2}$ 时，
+积分是这样的
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)^{2}}
++\frac{x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)(\delta-\beta)^{2}}\\
+&+\frac{x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)(\delta-\gamma)^{2}}
++\frac{x^{-\delta}\int\dfrac{\partial x}{x}
+\int x^{\delta}X\partial x}
+{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)}\\
+&-\frac{x^{-\delta}\int x^{\delta}X\partial x}
+{(\alpha-\delta)(\beta-\delta)(\gamma-\delta)}
+\left(\frac{1}{\alpha-\delta}+\frac{1}{\beta-\delta}
++\frac{1}{\gamma-\delta}\right).
+\end{aligned}
+\]
+而对 $P=M(\alpha+z)(\beta+z)(\gamma+z)^{3}$ 的情形，
+\emph{译注：原书此处作 $M$，按上下文应作 $N$；此处照录。}
+将有
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)(\gamma-\alpha)^{3}}
++\frac{x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)(\gamma-\beta)^{3}}\\
+&+\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int\dfrac{\partial x}{x}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)}\\
+&-\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int x^{\gamma}X\partial x}{(\alpha-\gamma)(\beta-\gamma)}
+\left(\frac{1}{\alpha-\gamma}+\frac{1}{\beta-\gamma}\right)\\
+&+\frac{x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)(\beta-\gamma)}
+\left(\frac{1}{(\alpha-\gamma)^{2}}
++\frac{1}{(\alpha-\gamma)(\beta-\gamma)}
++\frac{1}{(\beta-\gamma)^{2}}\right).
+\end{aligned}
+\]
+而对 $P=N(\alpha+z)(\beta+z)^{4}$ 的情形，设
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}{(\beta-\alpha)^{4}}
++\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int\dfrac{\partial x}{x}\int\dfrac{\partial x}{x}
+\int x^{\beta}X\partial x}{\alpha-\beta}\\
+&-\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int\dfrac{\partial x}{x}\int x^{\beta}X\partial x}{\alpha-\beta}
+\cdot\frac{1}{\alpha-\beta}
++\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int x^{\beta}X\partial x}{\alpha-\beta}
+\cdot\frac{1}{(\alpha-\beta)^{2}}\\
+&-\frac{x^{-\beta}\int x^{\beta}X\partial x}{\alpha-\beta}
+\cdot\frac{1}{(\alpha-\beta)^{3}}.
+\end{aligned}
+\]
+而对 $P=(\alpha+z)(\beta+z)^{2}(\gamma+z)^{2}$ 的情形，
+积分是这样的
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int x^{\alpha}X\partial x}
+{(\beta-\alpha)^{2}(\gamma-\alpha)^{2}}
++\frac{x^{-\beta}\int\dfrac{\partial x}{x}
+\int x^{\beta}X\partial x}{(\alpha-\beta)^{2}(\gamma-\beta)^{2}}\\
+&-\frac{x^{-\beta}\int x^{\beta}X\partial x}
+{(\alpha-\beta)^{2}(\gamma-\beta)^{2}}
+\left(\frac{1}{\alpha-\beta}+\frac{2}{\gamma-\beta}\right)\\
+&+\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int x^{\gamma}X\partial x}{(\alpha-\gamma)^{2}(\beta-\gamma)^{2}}\\
+&-\frac{x^{-\gamma}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)^{2}(\beta-\gamma)^{2}}
+\left(\frac{1}{\alpha-\gamma}+\frac{2}{\beta-\gamma}\right).
+\end{aligned}
+\]
+最后，对 $P=N(\alpha+z)^{2}(\gamma+z)^{3}$ 的情形，有
+\[
+\begin{aligned}
+Nxy={}&\frac{x^{-\alpha}\int\dfrac{\partial x}{x}
+\int x^{\alpha}X\partial x}{(\gamma-\alpha)^{3}}
+-\frac{x^{-\alpha}\int x^{\alpha}X\partial x}{(\gamma-\alpha)^{3}}
+\cdot\frac{3}{\gamma-\alpha}\\
+&+\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int\dfrac{\partial x}{x}\int x^{\gamma}X\partial x}
+{(\alpha-\gamma)^{2}}
+-\frac{x^{-\gamma}\int\dfrac{\partial x}{x}
+\int x^{\gamma}X\partial x}{(\alpha-\gamma)^{2}}
+\cdot\frac{2}{\alpha-\gamma}\\
+&+\frac{x^{-\gamma}\int x^{\gamma}X\partial x}{(\alpha-\gamma)^{2}}
+\cdot\frac{3}{(\alpha-\gamma)^{2}}.
+\end{aligned}
+\]
+\emph{译注：原书末项作 $+$ 号，与 §1262 末项的 $-$ 号
+不一致；此处照录。}
+由此这些式子的性质现在变得更清楚，同时也明显可见：
+积分中由几个因子产生的部分不依赖于其余因子的相等
+与否。因此现在可以着手一般问题了。
+
+\section*{问题 171}
+\textbf{1264.} 提出任一阶的这种形式的微分方程
+\[
+X=Ay+\frac{Bx\,\partial y}{\partial x}
++\frac{Cx^{2}\partial\partial y}{\partial x^{2}}
++\frac{Dx^{3}\partial^{3}y}{\partial x^{3}}+\cdots
++\frac{Nx^{n}\partial^{n}y}{\partial x^{n}},
+\]
+由它按此法形成的代数形式
+\[
+P=A+B(z-1)+C(z-1)(z-2)+D(z-1)(z-2)(z-3)+\cdots
++N(z-1)(z-2)\cdots(z-n)
+\]
+的全部因子彼此不相等；借简单的积分式子展示 $y$ 的
+完全值。
+
+\emph{解。} 先设形式 $P$ 的全部一次因子都是实的，
+\[
+P=N(\alpha+z)(\beta+z)(\gamma+z)\cdots(\nu+z),
+\]
+因子的数目是 $n$；由前文明显可见，由任一因子产生
+积分的一部分。为找到这些部分，求下列值：
+\[
+\begin{aligned}
+\text{1.）}&\ \text{置 }z=-\alpha\text{，设 }
+\mathfrak{A}=\frac{P}{\alpha+z},
+\ \text{即 }\mathfrak{A}=\frac{\partial P}{\partial z},\\
+\text{2.）}&\ \text{置 }z=-\beta\text{，设 }
+\mathfrak{B}=\frac{P}{\beta+z},
+\ \text{即 }\mathfrak{B}=\frac{\partial P}{\partial z},\\
+\text{3.）}&\ \text{置 }z=-\gamma\text{，设 }
+\mathfrak{C}=\frac{P}{\gamma+z},
+\ \text{即 }\mathfrak{C}=\frac{\partial P}{\partial z},\\
+&\ \text{etc.}
+\end{aligned}
+\]
+于是既然有
+$(\beta-\alpha)(\gamma-\alpha)(\delta-\alpha)\cdots(\nu-\alpha)
+=\dfrac{\mathfrak{A}}{N}$，字母 $N$ 将借除法从上面的式子中
+消去，所求的积分将成为
+\[
+xy=\frac{1}{\mathfrak{A}}x^{-\alpha}\int x^{\alpha}X\partial x
++\frac{1}{\mathfrak{B}}x^{-\beta}\int x^{\beta}X\partial x
++\frac{1}{\mathfrak{C}}x^{-\gamma}\int x^{\gamma}X\partial x
++\text{etc.},
+\]
+直到各个因子都被用尽。
+
+而若形式 $P$ 现在有虚因子，由此产生的虚部分的实化
+将按以下方式进行。既然两个一次虚因子给出一个实
+二次因子，我们置
+$(\alpha+z)(\beta+z)=ff+2fz\,\mathrm{cos.}\,\theta+zz$，
+以致
+\[
+\alpha=f(\mathrm{cos.}\,\theta+\surd-1\,\mathrm{sin.}\,\theta)
+\quad\text{且}\quad
+\beta=f(\mathrm{cos.}\,\theta-\surd-1\,\mathrm{sin.}\,\theta),
+\]
+由此先确定字母 $\mathfrak{A}$ 与 $\mathfrak{B}$ 的值；
+它们两者都由形式 $\dfrac{\partial P}{\partial z}$ 导出，
+前者置 $z=-\alpha$，后者置 $z=-\beta$；在形式
+$\dfrac{\partial P}{\partial z}$ 本身中，处处用
+$-f(\mathrm{cos.}\,\theta\pm\surd-1\,\mathrm{sin.}\,\theta)$
+代替 $z$，便得出 $\mathfrak{P}\pm\mathfrak{Q}\surd-1$。
+而显然将有
+$\mathfrak{A}=\mathfrak{P}+\mathfrak{Q}\surd-1$ 且
+$\mathfrak{B}=\mathfrak{P}-\mathfrak{Q}\surd-1$，
+这里应注意，量 $\mathfrak{P}$ 与 $\mathfrak{Q}$ 是实的。
+再者，既然有
+$x^{m+n\surd-1}=x^{m}e^{n\surd-1\,lx}
+=x^{m}[\mathrm{cos.}\,(nlx)+\surd-1\,\mathrm{sin.}\,(nlx)]$，
+若为简短起见我们置角 $f\,\mathrm{sin.}\,\theta\,lx=\Phi$，
+将有
+\[
+\begin{aligned}
+x^{\alpha}&=x^{f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi+\surd-1\,\mathrm{sin.}\,\Phi),\\
+x^{-\alpha}&=x^{-f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi-\surd-1\,\mathrm{sin.}\,\Phi),\\
+x^{\beta}&=x^{f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi-\surd-1\,\mathrm{sin.}\,\Phi),\\
+x^{-\beta}&=x^{-f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi+\surd-1\,\mathrm{sin.}\,\Phi).
+\end{aligned}
+\]
+因此对两部分
+$\dfrac{1}{\mathfrak{A}}x^{-\alpha}\int x^{\alpha}X\partial x
++\dfrac{1}{\mathfrak{B}}x^{-\beta}\int x^{\beta}X\partial x$，
+由于 $\mathfrak{A}\mathfrak{B}
+=\mathfrak{P}\mathfrak{P}+\mathfrak{Q}\mathfrak{Q}$，
+我们将有
+\[
+\frac{x^{-f\,\mathrm{cos.}\,\theta}}
+{\mathfrak{P}\mathfrak{P}+\mathfrak{Q}\mathfrak{Q}}
+\left\{\begin{aligned}
+&(\mathfrak{P}-\mathfrak{Q}\surd-1)
+(\mathrm{cos.}\,\Phi-\surd-1\,\mathrm{sin.}\,\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi+\surd-1\,\mathrm{sin.}\,\Phi)X\partial x\\
+&+(\mathfrak{P}+\mathfrak{Q}\surd-1)
+(\mathrm{cos.}\,\Phi+\surd-1\,\mathrm{sin.}\,\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}
+(\mathrm{cos.}\,\Phi-\surd-1\,\mathrm{sin.}\,\Phi)X\partial x
+\end{aligned}\right\},
+\]
+这一形式由于虚部互相消去，化归为
+\[
+\frac{\left\{\begin{aligned}
+&2x^{-f\,\mathrm{cos.}\,\theta}
+(\mathfrak{P}\,\mathrm{cos.}\,\Phi
+-\mathfrak{Q}\,\mathrm{sin.}\,\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x\,\mathrm{cos.}\,\Phi\\
+&+2x^{-f\,\mathrm{cos.}\,\theta}
+(\mathfrak{Q}\,\mathrm{cos.}\,\Phi
++\mathfrak{P}\,\mathrm{sin.}\,\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x\,\mathrm{sin.}\,\Phi
+\end{aligned}\right\}}
+{\mathfrak{P}\mathfrak{P}+\mathfrak{Q}\mathfrak{Q}}.
+\]
+每当形式 $P$ 有这种二次因子
+$ff+2fz\,\mathrm{cos.}\,\theta+zz$ 时，这样一个形式便
+加入积分。
+
+\section*{推论 1}
+\textbf{1265.} 而即使 $P$ 的一次因子中有些是虚的，
+那些是实的因子的展开也不因此受到扰乱，而且要引入
+积分的各个部分全然不依赖于其余因子的性质。
+
+\section*{推论 2}
+\textbf{1266.} 由两个虚因子、即一个二次因子产生的
+积分部分可以稍简洁地表示，若置
+$\mathfrak{P}=\mathfrak{O}\,\mathrm{cos.}\,\zeta$ 且
+$\mathfrak{Q}=\mathfrak{O}\,\mathrm{sin.}\,\zeta$，
+因为这样它将成为
+\[
+\frac{2}{\mathfrak{O}}x^{-f\,\mathrm{cos.}\,\theta}
+\Bigl[\mathrm{cos.}\,(\zeta+\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x\,\mathrm{cos.}\,\Phi
++\mathrm{sin.}\,(\zeta+\Phi)
+\int x^{f\,\mathrm{cos.}\,\theta}X\partial x\,\mathrm{sin.}\,\Phi\Bigr],
+\]
+其中 $\zeta$ 与 $\theta$ 是常角，而 $\Phi$ 是可变的，
+因为 $\Phi=f\,\mathrm{sin.}\,\theta\,lx$。
+
+\section*{问题 172}
+\textbf{1267.} 若对前一个问题所提出的微分方程，由它
+形成的代数量 $P$ 有两个相等的一次因子，求由此产生
+的积分部分。
+
+\emph{解。} 因此在前面展示的形式
+$P=N(\alpha+z)(\beta+z)(\gamma+z)(\delta+z)$ etc. 中，
+我们置 $\beta=\alpha$；但既然这时积分的两部分都成为
+无穷，一部分带 $+$ 号，另一部分带 $-$ 号，以致合起来
+构成有限的部分，为抽出这一部分，我们设
+$\beta=\alpha-\omega$，其中 $\omega$ 表示消失的量，
+将有
+\[
+\begin{aligned}
+\mathfrak{A}&=-N\omega(\gamma-\alpha)(\delta-\alpha)
+(\varepsilon-\alpha)\ \text{etc.},\\
+\mathfrak{B}&=+N\omega(\gamma-\beta)(\delta-\beta)
+(\varepsilon-\beta)\ \text{etc.}
+\end{aligned}
+\]
+现在置 $\dfrac{P}{(\alpha+z)(\beta+z)}
+=\dfrac{P}{(\alpha+z)^{2}}=Q$，以致
+$Q=N(\gamma+z)(\delta+z)(\varepsilon+z)$ etc.，
+而显然，置 $z=-\alpha$ 时 $\mathfrak{A}=-\omega Q$，
+置 $z=-\beta=-\alpha+\omega$ 时 $\mathfrak{B}=\omega Q$；
+由此可知，$Q$ 的后一个值超过前一个值的量是它的
+微分 $\partial Q$，若取 $z=-\alpha$ 且 $\partial z=\omega$，
+以致置 $z=-\alpha$ 时
+$\mathfrak{B}=\omega\bigl(Q+\omega\dfrac{\partial Q}{\partial z}\bigr)$，
+由此
+\[
+\frac{1}{\mathfrak{B}}=\frac{1}{\omega Q}
+-\frac{\partial Q}{QQ\,\partial z}
+=\frac{1}{\omega Q}+\frac{1}{\partial z}\partial.\frac{1}{Q},
+\qquad\text{其中}\qquad
+\frac{1}{\mathfrak{A}}=-\frac{1}{\omega Q}.
+\]
+而既然有 $x^{\beta}=x^{\alpha}x^{-\omega}
+=x^{\alpha}(1-\omega lx)$ 且
+$x^{-\beta}=x^{-\alpha}(1+\omega lx)$，
+所求积分的两部分将是
+\[
+-\frac{1}{\omega Q}x^{-\alpha}\int x^{\alpha}X\partial x
++\left(\frac{1}{\omega Q}
++\frac{1}{\partial z}\partial.\frac{1}{Q}\right)
+x^{-\alpha}(1+\omega lx)\int x^{\alpha}X\partial x(1-\omega lx),
+\]
+其中带 $\omega$ 的项互相消去，结果是
+\[
+\frac{1}{Q}x^{-\alpha}
+\bigl(lx\int x^{\alpha}X\partial x
+-\int x^{\alpha}X\partial x\,lx\bigr)
++\frac{1}{\partial z}\partial.\frac{1}{Q}\,
+x^{-\alpha}\int x^{\alpha}X\partial x,
+\]
+即
+\[
+\frac{1}{Q}x^{-\alpha}\int\frac{\partial x}{x}
+\int x^{\alpha}X\partial x
++\frac{1}{\partial z}\partial.\frac{1}{Q}\,
+x^{-\alpha}\int x^{\alpha}X\partial x,
+\]
+只要在 $\dfrac1Q$ 的值中和在
+$\dfrac{1}{\partial z}\partial.\dfrac1Q$ 中，处处用
+$-\alpha$ 代替 $z$。而既然有 $Q=\dfrac{P}{(\alpha+z)^{2}}$，
+这些值由此容易找到。
+
+\section*{推论 1}
+\textbf{1268.} 因此若由微分方程形成的代数量 $P$ 有
+平方因子 $(\alpha+z)^{2}$，由此要转入积分的是这一
+部分
+\[
+\frac{(\alpha+z)^{2}}{P}x^{-\alpha}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x
++\frac{1}{\partial z}\partial.\frac{(\alpha+z)^{2}}{P}\,
+x^{-\alpha}\int x^{\alpha}X\partial x,
+\]
+置 $z=-\alpha$；而若这个因子 $\alpha+z$ 是单独的，
+由此产生的积分部分将是
+$\dfrac{\alpha+z}{P}x^{-\alpha}\int x^{\alpha}X\partial x$，
+置 $z=-\alpha$。
+
+\section*{推论 2}
+\textbf{1269.} 既然有 $Q=\dfrac{P}{(\alpha+z)^{2}}$，
+在 $z=-\alpha$ 的情形下将有
+$Q=\dfrac{\partial\partial P}{2\partial z^{2}}$；
+但因为这里已经给 $z$ 本身赋了确定的值，由此不能
+收集 $\dfrac{\partial Q}{\partial z}$，而必须用最初的
+式子，按它有
+$\dfrac{\partial Q}{\partial z}
+=\dfrac{(\alpha+z)\partial P-2P\partial z}
+{(\alpha+z)^{3}\partial z}$；
+这个分式的分子和分母在 $z=-\alpha$ 的情形下都消失，
+对同一情形将有
+\[
+\frac{\partial Q}{\partial z}
+=\frac{(\alpha+z)\partial\partial P-2\partial z\,\partial P}
+{3(\alpha+z)^{2}\partial z^{2}}
+=\frac{(\alpha+z)\partial^{3}P}{6(\alpha+z)\partial z^{3}}
+=\frac{\partial^{3}P}{6\partial z^{3}}.
+\]
+
+\section*{推论 3}
+\textbf{1270.} 找到这个值后，因为在同一情形
+$z=-\alpha$ 下量 $Q=\dfrac{\partial\partial P}{2\partial z^{2}}$，
+将有
+\[
+\frac{1}{\partial z}\partial.\frac{1}{Q}
+=-\frac{\partial Q}{QQ\,\partial z}
+=-\frac{2\partial z\,\partial^{3}P}{3\partial\partial P^{2}},
+\qquad\text{即}\qquad
+\frac{1}{\partial z}\partial.\frac{1}{Q}
+=\frac{2}{3\partial z}\partial.\frac{1}{\partial\partial P},
+\]
+由这些式子，若 $P$ 的因子没有展开，积分的各部分
+更容易找到。
+
+\section*{问题 173}
+\textbf{1271.} 若对前面的微分方程，由它形成的代数量
+$P$ 有立方因子 $(\alpha+z)^{3}$，求由此产生的积分部分。
+
+\emph{解。} 因此我们设
+$P=(\alpha+z)^{2}(\gamma+z)R$，其中 $\gamma=\alpha-\omega$，
+这里 $\omega$ 被取作消失的量。而前面是 $Q$ 的那个量，
+由此成为 $Q=(\gamma+z)R$，取 $z=-\alpha$ 后将有
+$Q=-\omega R$，若在 $R$ 中也置 $z=-\alpha$。再者，既然有
+$\dfrac{\partial Q}{\partial z}
+=R+\dfrac{(\gamma+z)\partial R}{\partial z}
+=R-\dfrac{\omega\partial R}{\partial z}$，
+在同一情形下将有
+\[
+\frac{1}{\partial z}\partial.\frac{1}{Q}
+=-\frac{1}{\omega\omega R}
++\frac{\partial R}{\omega RR\,\partial z}
+=-\frac{1}{\omega\omega}\cdot\frac{1}{R}
+-\frac{1}{\omega\,\partial z}\partial.\frac{1}{R}.
+\]
+因此由平方因子 $(\alpha+z)^{2}$，按前一个问题得到
+积分的这一部分
+\[
+-\frac{1}{\omega R}x^{-\alpha}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x
+-\left(\frac{1}{\omega\omega R}
++\frac{1}{\omega\,\partial z}\partial.\frac{1}{R}\right)
+x^{-\alpha}\int x^{\alpha}X\partial x,
+\]
+它的两项都因 $\omega=0$ 而增长到无穷。
+
+而我们加上由第三个因子 $\gamma+z=\alpha-\omega+z$ 产生的
+部分，它由于 $\dfrac{P}{\gamma+z}=(\alpha+z)^{2}R$ 而是
+\[
+\frac{1}{(\alpha+z)^{2}R}x^{-\gamma}\int x^{\gamma}X\partial x,
+\qquad\text{置 }z=-\gamma=-\alpha+\omega.
+\]
+而若 $R$ 现在仍是前面置 $z=-\alpha$ 时产生的值，
+把这个值增加小量 $\omega$ 后，应当用
+\[
+\frac{1}{R}+\frac{\omega}{\partial z}\partial.\frac{1}{R}
++\frac{\omega^{2}}{1\cdot2\,\partial z^{2}}
+\partial\partial.\frac{1}{R}\ \text{etc.}
+\]
+代替 $\dfrac1R$，只要我们在这里也保留值 $z=-\alpha$：
+由此，由于 $\alpha+z=\omega$，积分的这一部分将是
+\[
+\left(\frac{1}{\omega\omega R}
++\frac{1}{\omega\,\partial z}\partial.\frac{1}{R}
++\frac{1}{2\,\partial z^{2}}\partial\partial.\frac{1}{R}\right)
+x^{-\alpha+\omega}\int x^{\alpha-\omega}X\partial x;
+\]
+于是明显可见，$\dfrac1R$ 的那个值必须延续到 $\omega$ 的
+二次幂，而且按同一规律，这里包含 $x$ 的另一部分也
+应当表出。为此我观察到：若有这种式子
+$x^{\omega}\int x^{-\omega}V\partial x$ 要按 $\omega$ 的幂
+展开，用这种方式做最方便。置
+$v=x^{\omega}\int x^{-\omega}V\partial x$，以致
+$x^{-\omega}v=\int x^{-\omega}V\partial x$，
+微分后将有 $\partial v-\dfrac{\omega v\,\partial x}{x}=V\partial x$，
+因此置
+$v=T+\omega T'+\omega^{2}T''+\omega^{3}T'''+\text{etc.}$，
+按 $\omega$ 的幂排列各项后，将有
+\[
+\left.\begin{aligned}
+&\partial T+\omega\,\partial T'+\omega\omega\,\partial T''
++\omega^{3}\partial T'''+\text{etc.}\\
+&-V\partial x-\omega T\frac{\partial x}{x}
+-\omega\omega T'\frac{\partial x}{x}
+-\omega^{3}T''\frac{\partial x}{x}-\text{etc.}
+\end{aligned}\right\}=0,
+\]
+因此
+$T=\int V\partial x$、
+$T'=\int\dfrac{\partial x}{x}\int V\partial x$、
+$T''=\int\dfrac{\partial x}{x}\int\dfrac{\partial x}{x}
+\int V\partial x$，等等。
+
+因此，既然在应用中 $V=x^{\alpha}X$，由因子
+$\gamma+z=\alpha-\omega+z$ 产生的积分部分将是
+\[
+\begin{aligned}
+\left(\frac{1}{\omega\omega R}
++\frac{1}{\omega\,\partial z}\partial.\frac{1}{R}
++\frac{1}{2\,\partial z^{2}}\partial\partial.\frac{1}{R}\right)
+x^{-\alpha}\Bigl(&\int x^{\alpha}X\partial x
++\omega\int\frac{\partial x}{x}\int x^{\alpha}X\partial x\\
+&+\omega^{2}\int\frac{\partial x}{x}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x\Bigr),
+\end{aligned}
+\]
+它与由 $(\alpha+z)^{2}$ 产生的部分合起来后，全部无穷项
+互相消去，而对量 $P=(\alpha+z)^{3}R$ 的立方因子
+$(\alpha+z)^{3}$，进入积分的是这一部分
+\[
+\begin{aligned}
+&\frac{1}{R}x^{-\alpha}\int\frac{\partial x}{x}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x
++\frac{1}{\partial z}\partial.\frac{1}{R}\,
+x^{-\alpha}\int\frac{\partial x}{x}\int x^{\alpha}X\partial x\\
+&\qquad+\frac{1}{2\,\partial z^{2}}\partial\partial.\frac{1}{R}\,
+x^{-\alpha}\int x^{\alpha}X\partial x,
+\end{aligned}
+\]
+只要在量 $R=\dfrac{P}{(\alpha+z)^{3}}$ 中处处写 $z=-\alpha$。
+
+\section*{推论 1}
+\textbf{1272.} 在本问题的解中所用的方法很容易推广到
+任意多个相等因子。因为若 $(\alpha+z)^{m}$ 是量 $P$ 的
+因子，而且在分式 $\dfrac{(\alpha+z)^{m}}{P}$ 及其微分
+展开之后置 $z=-\alpha$，由此产生的积分部分将是这样的：
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|l|l|l}
+量 $P$ 的因子 & $\alpha+z$ & $(\alpha+z)^{2}$ & $(\alpha+z)^{3}$\\
+\hline
+积分部分 &
+$\dfrac{\alpha+z}{P}x^{-\alpha}\int x^{\alpha}X\partial x$ &
+$\begin{aligned}
+&\dfrac{(\alpha+z)^{2}}{P}x^{-\alpha}
+\int\frac{\partial x}{x}\int x^{\alpha}X\partial x\\
+&+\frac{1}{\partial z}\partial.\frac{(\alpha+z)^{2}}{P}\,
+x^{-\alpha}\int x^{\alpha}X\partial x
+\end{aligned}$ &
+$\begin{aligned}
+&\dfrac{(\alpha+z)^{3}}{P}x^{-\alpha}
+\int\frac{\partial x}{x}\int\frac{\partial x}{x}
+\int x^{\alpha}X\partial x\\
+&+\frac{1}{\partial z}\partial.\frac{(\alpha+z)^{3}}{P}\,
+x^{-\alpha}\int\frac{\partial x}{x}\int x^{\alpha}X\partial x\\
+&+\frac{1}{2\,\partial z^{2}}
+\partial\partial.\frac{(\alpha+z)^{3}}{P}\,
+x^{-\alpha}\int x^{\alpha}X\partial x
+\end{aligned}$
+\end{tabular}}
+\end{center}
+
+\section*{推论 2}
+\textbf{1273.} 若有两个或多个二次因子彼此相等，取
+$\alpha=f(\mathrm{cos.}\,\theta+\surd-1\,\mathrm{sin.}\,\theta)$
+且 $\beta=f(\mathrm{cos.}\,\theta-\surd-1\,\mathrm{sin.}\,\theta)$，
+对 $(\alpha+z)^{2}$ 与 $(\beta+z)^{2}$ 分别展开的部分，
+用上面所用的方法不难合并，并化归为实的形式。
+
+\section*{附注}
+\textbf{1274.} 在本节第三章的展开中，本应使用与处理
+本章相同的方法，那时就不必担心陷入错误的任何
+危险。而现在在这里改正那里犯的错误将是多余的，因为
+不但方法完全相同，而且这里所处理的方程也容易变换为
+那里所考虑的形式，反之亦然。因为若在第三章的方程
+\[
+X=Ay+\frac{B\,\partial y}{\partial x}
++\frac{C\,\partial\partial y}{\partial x^{2}}
++\frac{D\,\partial^{3}y}{\partial x^{3}}
++\frac{E\,\partial^{4}y}{\partial x^{4}}+\text{etc.}
+\]
+中置 $x=lv$，以致 $\partial x=\dfrac{\partial v}{v}$，
+而函数 $X$ 变为 $v$ 的函数、设为 $V$，便产生我们在这里
+所处理的那种形式的方程。而既然在那里元素 $\partial x$
+被取作常量，为摆脱这一条件，我们置
+$\partial y=p\,\partial x$、$\partial p=q\,\partial x$、
+$\partial q=r\,\partial x$、$\partial r=s\,\partial x$，
+等等，以致产生这个方程
+$X=V=Ay+Bp+Cq+Dr+Es+Ft+\text{etc.}$
+而现在由于 $\partial x=\dfrac{\partial v}{v}$，取元素
+$\partial v$ 为常量，我们得到
+\[
+\begin{aligned}
+p&=\frac{\partial y}{\partial x}
+=\frac{v\,\partial y}{\partial v},\\
+q&=\frac{\partial p}{\partial x}
+=\frac{vv\,\partial\partial y}{\partial v^{2}}
++\frac{v\,\partial y}{\partial v},\\
+r&=\frac{\partial q}{\partial x}
+=\frac{v^{3}\partial^{3}y}{\partial v^{3}}
++\frac{3vv\,\partial\partial y}{\partial v^{2}}
++\frac{v\,\partial y}{\partial v},\\
+s&=\frac{\partial r}{\partial x}
+=\frac{v^{4}\partial^{4}y}{\partial v^{4}}
++\frac{6v^{3}\partial^{3}y}{\partial v^{3}}
++\frac{7vv\,\partial\partial y}{\partial v^{2}}
++\frac{v\,\partial y}{\partial v},\\
+t&=\frac{\partial s}{\partial x}
+=\frac{v^{5}\partial^{5}y}{\partial v^{5}}
++\frac{10v^{4}\partial^{4}y}{\partial v^{4}}
++\frac{25v^{3}\partial^{3}y}{\partial v^{3}}
++\frac{15vv\,\partial\partial y}{\partial v^{2}}
++\frac{v\,\partial y}{\partial v},\ \text{etc.}
+\end{aligned}
+\]
+因此 $v$ 与 $y$ 之间的方程将是
+\[
+\begin{aligned}
+V={}&Ay
++(B+C+D+E+F)\frac{v\,\partial y}{\partial v}
++(C+3D+7E+15F)\frac{vv\,\partial\partial y}{\partial v^{2}}\\
+&+(D+6E+25F)\frac{v^{3}\partial^{3}y}{\partial v^{3}}
++(E+10F)\frac{v^{4}\partial^{4}y}{\partial v^{4}}
++F\frac{v^{5}\partial^{5}y}{\partial v^{5}}+\text{etc.},
+\end{aligned}
+\]
+它的积分我们在这里已经教导。而尤其应注意，由此要造的
+代数量 $P$
+\[
+\begin{aligned}
+P={}&A+(B+C+D+E+F)(z-1)
++(C+3D+7E+15F)(z-1)(z-2)\\
+&+(D+6E+25F)(z-1)(z-2)(z-3)+\text{etc.}
+\end{aligned}
+\]
+化归为这种形式
+\[
+P=A+B(z-1)+C(z-1)^{2}+D(z-1)^{3}+E(z-1)^{4}
++F(z-1)^{5}+\text{etc.},
+\]
+这个代数量与我们在第三章用于积分的那个量只差这一点：
+在那里字母 $z$ 表示我们在这里用式子 $z-1$ 所表示的
+东西；由此两者的积分也极容易互相化归。
+
+\section*{第一册结论}
+\textbf{1275.} 这些大体就是看来属于《积分学》第一册的
+内容，在这一册中我着手讲授一种方法，用来由任意阶
+微分的任一给定关系求一个变量的函数；这部著作我确实
+似乎已经这样处理了，以致关于这一课题迄今由他人发现
+并公之于世的东西，几乎没有什么被遗漏。
+
+\noindent\emph{译者注：至此卷二正文终。底本 p.434 后为
+空白叶与封底，无勘误表或附表；本章 §1226--§1275
+（问题 164--173 与《第一册结论》）已逐句全译。}
+
+% 本文件止于 §1275；卷二第二节第五章 §1226--§1275
+% （原书 p.399--434）已全译至卷末。

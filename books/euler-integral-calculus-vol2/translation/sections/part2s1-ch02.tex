@@ -1,0 +1,1080 @@
+% 欧拉《积分学原理》卷二 第一节（Sectio prima）第二章
+% De aequationibus differentio-differentialibus in quibus altera
+% variabilium ipsa deest
+% 底本：source/vol2.pdf（Editio altera et correctior，圣彼得堡），
+% 原书 p.22--46，§750--§789。
+% 本文件为全章译稿：§750--§768（原书 p.22--33 上半），即问题 95
+% （变量 y 本身缺失）及其推论、附注与例题 1--7；§769--§789
+% （原书 p.33 下半--46），即问题 96（变量 x 本身缺失）及其推论、
+% 附注 1--2 与例题 1--6（例题编号在问题 96 下重新起算），
+% 至例题 6 末「此关系只应看作特积分」止，本章译完。
+% 拉丁原文逐句译，不转译 Ian Bruce 英译。记号从原书：微分记作
+% \partial x，平方写作 xx、aa，l 为双曲（自然）对数，
+% Arc.\,tang.\ 为反正切；differentio-differentialis 译「二阶微分
+% 方程」，字面为「微分--微分方程」。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{一个变量本身缺失的二阶微分方程}
+% De aequationibus differentio-differentialibus in quibus altera
+% variabilium ipsa deest
+
+\noindent\emph{译者按：本章原书 p.22--46，§750--§789，分两个问题：
+问题 95（§750--§768）论变量 $y$ 本身缺失，问题 96（§769--§789）
+论变量 $x$ 本身缺失；两个问题下的例题各自从 1 编号。}
+
+\section*{问题 95}
+\textbf{750.} 置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，
+若给定三个量 $x$、$p$、$q$ 之间的任一方程，其中另一个变量 $y$
+不进入，求变量 $x$ 与 $y$ 本身之间的关系。
+
+\emph{解。} 既然所给方程只含这三个量 $x$、$p$、$q$，就把 $q$ 处
+写上它的值 $\dfrac{\partial p}{\partial x}$，便得到一个一阶微分方程，
+只含两个变量 $x$ 与 $p$，须按前一部分的法则来求其积分。求得积分后，
+它若是完全的，必含一个任意常数，由此或者 $p$ 可由 $x$ 定出，
+或者 $x$ 可由 $p$ 定出。前一情形中 $p$ 可由 $x$ 定义，使 $p$ 等于
+$x$ 的某个函数，比如 $=X$，则因 $p\partial x=\partial y=X\partial x$，
+求得 $y=\int X\partial x+\text{常数}$，这正是所求的 $x$ 与 $y$ 之间的
+关系。后一情形中 $x$ 由 $p$ 定出、且等于 $p$ 的某个函数 $P$，
+即置 $x=P$，则
+\[
+y=\int p\partial x=\int p\partial P,\qquad\text{即}\qquad
+y=Pp-\int P\partial p.
+\]
+若 $x$ 既不能由 $p$ 定义、$p$ 也不能由 $x$ 定义，就须看能否把两者
+都用一个新变量 $u$ 表示出来，从而 $x=V$、$p=U$；这时便有
+$y=\int U\partial V$。
+
+\section*{推论 1}
+\textbf{751.} 因此这类二阶微分方程的求解是这样进行的：把它化归为
+变量 $x$ 与 $p$ 之间的一阶微分方程；这个方程若能积分，再对所得的
+积分式积分一次，并添上一个新常数。
+
+\section*{推论 2}
+\textbf{752.} 若所给 $x$、$p$、$q$ 之间的方程安排得使 $q$ 不超过
+一个维数（即 $q$ 只以一次出现），或者能化归为这种简单形式，
+便产生只含一阶微分的一阶微分方程，此时须调用前面所授的法则。
+
+\section*{推论 3}
+\textbf{753.} 若量 $q$ 取得多个维数（即以高次出现），甚至以超越的
+方式进入，就须尝试上一部分末尾关于这类方程求解所授的那些技巧。
+
+\section*{附注}
+\textbf{754.} 当方程在 $x$、$p$、$q$ 之间、且字母 $q$ 只占一个维数时，
+置 $q=\dfrac{\partial p}{\partial x}$ 便产生一个简单的一阶微分方程，
+其积分在下列主要情形中成功：1）若这个一阶微分方程容许变量分离；
+2）若两个变量 $p$ 与 $x$ 之一、把微分之比也算在内，不超过一个维数；
+3）若两个变量 $x$ 与 $p$ 处处构成相同的维数个数，此时方程称为
+\emph{齐次的}（homogenea）。范围较窄的情形，如我们上面展开过的，
+此处不再提及。其次，若量 $q$ 或被多个维数纠缠、或甚至以超越方式
+进入，能容许求解的主要情形我们在上面已经教过，计有：1）若提出
+$x$ 与 $q$ 之间的任一方程而 $p$ 缺失；2）若方程只含 $p$ 与 $q$，
+这是我们在前一章处理过的；3）若在所给方程中两个变量 $p$ 与 $x$
+处处构成相同的维数个数；4）若在 $x$、$p$、$q$ 三个字母中某一个
+只占一个维数；最后 5）若方程安排得使置 $x=e^{z}$、$p=e^{z+t}$、
+$q=e^{t}$ 时，产生 $v$、$z$、$t$ 之间的齐次方程，其中当然 $v$ 与 $t$
+处处构成相同的维数个数。于是我们就按这些情形给出例题。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \fill[lightblue,opacity=0.55] (0,0) -- (4.6,0) -- (4.6,2.55)
+    .. controls (3.4,1.15) and (1.6,0.55) .. (0,0.35) -- cycle;
+  \draw[->,thick,deepblue] (-0.3,0) -- (5.3,0) node[right]{$x$（横坐标）};
+  \draw[->,thick,deepblue] (0,-0.3) -- (0,3.6) node[above]{$y$（纵坐标）};
+  \draw[very thick,deepblue] (0,0.35) .. controls (1.6,0.55) and (3.4,1.15)
+    .. (4.6,2.55);
+  \coordinate (M) at (3.05,1.22);
+  \coordinate (C) at (1.55,3.15);
+  \draw[thick,softpurple,dashed] (C) circle (2.42);
+  \draw[thick,softorange] (M) -- (C)
+    node[midway,left,softred]{$R=\dfrac{(1+pp)^{3/2}}{q}$};
+  \fill[softred] (M) circle (2.2pt) node[below right]{$M(x,y)$};
+  \fill[softpurple] (C) circle (2.2pt) node[above left]{曲率中心};
+  \draw[thick,softgreen] (1.75,0.82) -- (4.35,1.98)
+    node[right,softgreen]{切线，斜率 $p=\dfrac{\partial y}{\partial x}$};
+  \draw[dashed,gray] (M) -- (3.05,0) node[below]{$x$};
+  \node[deepblue] at (2.1,0.32){曲线 $y=y(x)$};
+\end{tikzpicture}
+\caption{例题 1（§755--§757）的几何意义：$p=\partial y/\partial x$ 为
+切线斜率，$q=\partial p/\partial x$，式 $(1+pp)^{3/2}/q$ 即曲线的
+曲率半径 $R$（紫色虚线为密切圆）。令 $R$ 等于横坐标 $x$ 的任一函数
+$X$，即得本例的二阶方程；$R$ 与 $x$ 成反比时给出弹性片形成的曲线
+（§757）。}
+\end{figure}
+
+\section*{例题 1}
+\textbf{755.} 求 $x$ 与 $y$ 之间的方程，使置 $\partial x$ 为常数时，
+式 $\dfrac{(\partial x^{2}+\partial y^{2})^{3/2}}{\partial x\,\partial\partial y}$
+等于 $x$ 的给定函数，记作 $X$。
+
+置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，则
+\[
+\frac{(1+pp)^{3/2}}{q}=X=\frac{(1+pp)^{3/2}\partial x}{\partial p},
+\qquad\text{故}\qquad
+\frac{\partial x}{X}=\frac{\partial p}{(1+pp)^{3/2}},
+\]
+其中变量 $x$ 与 $p$ 彼此分离，积分给出
+\[
+\frac{p}{\sqrt{(1+pp)}}=\int\frac{\partial x}{X}.
+\]
+置 $\int\dfrac{\partial x}{X}=V$，取完全积分，则 $V$ 是 $x$ 的函数，
+由此
+\[
+p=V\sqrt{(1+pp)},\qquad\text{且}\qquad p=\frac{V}{\sqrt{(1-VV)}}.
+\]
+于是
+\[
+\partial y=p\partial x=\frac{V\partial x}{\sqrt{(1-VV)}},
+\qquad\text{由此得}\qquad
+y=\int\frac{V\partial x}{\sqrt{(1-VV)}}.
+\]
+此外还可求出元素
+$\sqrt{(\partial x^{2}+\partial y^{2})}
+=\partial x\sqrt{(1+pp)}=\dfrac{\partial x}{\sqrt{(1-VV)}}$，
+其积分给出
+$\displaystyle\int\partial x\sqrt{(1+pp)}
+=\int\frac{\partial x}{\sqrt{(1-VV)}}$。
+
+\section*{推论 1}
+\textbf{756.} 若 $x$ 与 $y$ 是曲线的正交坐标，则式
+$\dfrac{(1+pp)^{3/2}}{q}$ 是它的曲率半径；由此这里定义的曲线，
+其曲率半径等于横坐标 $x$ 的任一函数。
+
+\section*{推论 2}
+\textbf{757.} 因此若曲率半径须与横坐标 $x$ 成反比，就取
+$X=\dfrac{aa}{2x}$，则
+\[
+V=\int\frac{2x\partial x}{aa}=\frac{xx+ab}{aa},\qquad\text{由此}\qquad
+y=\int\frac{(xx+ab)\partial x}{\sqrt{[\,a^{4}-(xx+ab)^{2}\,]}},
+\]
+这个条件给出由弹性片（lamina elastica）形成的曲线。
+
+\section*{推论 3}
+\textbf{758.} 若 $V=x^{n}$，即 $X=\dfrac{1}{nx^{\,n-1}}$，
+略去须添加的常数，便产生
+$y=\displaystyle\int\frac{x^{n}\partial x}{\sqrt{(1-x^{2n})}}$，
+这个积分在 $n=\dfrac{1}{2i+1}$ 或 $n=-\dfrac{1}{2i}$ 的情形中
+可代数地表示出来，其中 $i$ 表示正整数。
+
+\section*{例题 2}
+\textbf{759.} 若置 $\partial x$ 为常数，须有
+\[
+\partial x(\partial x^{2}+\partial y^{2})+x\partial y\,\partial\partial y
+=a\,\partial\partial y\sqrt{(\partial x^{2}+\partial y^{2})},
+\]
+求 $x$ 与 $y$ 之间的方程。
+
+置 $\partial y=p\partial x$，我们的方程因 $\partial\partial y=\partial p\partial x$
+而取此形式
+\[
+\partial x(1+pp)+xp\partial p=a\partial p\sqrt{(1+pp)},
+\]
+它除以 $\sqrt{(1+pp)}$ 后成为可积的，事实上产生
+\[
+x\sqrt{(1+pp)}=ap+b,\qquad\text{即}\qquad
+x=\frac{ap+b}{\sqrt{(1+pp)}}.
+\]
+今因
+$y=\int p\partial x=px-\int x\partial p$，则
+\[
+y=\frac{app+bp}{\sqrt{(1+pp)}}-\int\frac{\partial p(ap+b)}{\sqrt{(1+pp)}},
+\]
+积分展开后
+\[
+y=\frac{app+bp}{\sqrt{(1+pp)}}-a\sqrt{(1+pp)}
+-bl\,\frac{p+\sqrt{(1+pp)}}{n},\qquad\text{即}\qquad
+y=\frac{bp-a}{\sqrt{(1+pp)}}-bl\,\frac{p+\sqrt{(1+pp)}}{n};
+\]
+这样两个变量 $x$ 与 $y$ 都由 $p$ 定义。\footnote{译注：原书此处及下
+分母作 $n$，当为常数（积分中 $\int\partial p/\sqrt{1+pp}
+=l[p+\sqrt{1+pp}]$，常数可并入对数）；照录原式。}
+既然由前一式可求出
+\[
+p=\frac{ab+x\sqrt{(aa+bb-xx)}}{xx-aa},\qquad\text{且}\qquad
+\sqrt{(1+pp)}=\frac{bx+a\sqrt{(aa+bb-xx)}}{xx-aa},
+\]
+把这些值代入，则
+\[
+y=\frac{a(aa+bb-xx)+bx\sqrt{(aa+bb-xx)}}{bx+a\sqrt{(aa+bb-xx)}}
+-bl\,\frac{b+\sqrt{(aa+bb-xx)}}{n(x-a)},
+\]
+即
+\[
+y=\sqrt{(aa+bb-xx)}-bl\,\frac{b+\sqrt{(aa+bb-xx)}}{n(x-a)}.
+\]
+
+\section*{推论}
+\textbf{760.} 若第一次积分中进入的常数 $b$ 取为消失的，
+$x$ 与 $y$ 之间的方程成为代数的，事实上
+$y=\sqrt{(aa-xx)}$。而若 $b$ 不消失，积分方程是超越的，
+并牵涉对数。
+
+\section*{例题 3}
+\textbf{761.} 置 $\partial x$ 为常数，若须有
+\[
+aa\,\partial\partial y\sqrt{(aa+xx)}+aa\partial x\partial y=xx\partial x^{2},
+\]
+求 $x$ 与 $y$ 之间的方程。
+
+置 $\partial y=p\partial x$，我们将有此方程
+\[
+\begin{aligned}
+&aa\partial p\sqrt{(aa+xx)}+aap\partial x=xx\partial x,\qquad\text{即}\\
+&\partial p+\frac{p\partial x}{\sqrt{(aa+xx)}}
+=\frac{xx\partial x}{aa\sqrt{(aa+xx)}},
+\end{aligned}
+\]
+其中变量 $p$ 不超过一个维数。既然
+$\displaystyle\int\frac{\partial x}{\sqrt{(aa+xx)}}
+=l[x+\sqrt{(aa+xx)}]$，
+这个方程乘以 $x+\sqrt{(aa+xx)}$ 便成为可积的，这时产生
+\[
+\begin{aligned}
+p[x+\sqrt{(aa+xx)}]
+&=\int\frac{xx\partial x\,[x+\sqrt{(aa+xx)}]}{aa\sqrt{(aa+xx)}},
+\qquad\text{即}\\
+p[x+\sqrt{(aa+xx)}]
+&=\frac{1}{aa}\int\frac{x^{3}\partial x}{\sqrt{(aa+xx)}}+\frac{x^{3}}{3aa},
+\end{aligned}
+\]
+且
+$\displaystyle\int\frac{x^{3}\partial x}{\sqrt{(aa+xx)}}
+=\tfrac13(xx-2aa)\sqrt{(aa+xx)}+C$，
+由此
+\[
+p[x+\sqrt{(aa+xx)}]
+=\frac{(xx-2aa)\sqrt{(aa+xx)}+x^{3}}{3aa}+C.
+\]
+此式乘以 $\sqrt{(aa+xx)}-x$，便产生
+\[
+aap=\frac{-xx-2aa+2x\sqrt{(aa+xx)}}{3}
++C\sqrt{(aa+xx)}-Cx,
+\]
+且因 $\partial y=p\partial x$，积分得
+\[
+aay=-\tfrac19x^{3}-\tfrac23aax
++\tfrac29(aa+xx)\sqrt{(aa+xx)}
+-\tfrac12Cxx+C\int\partial x\sqrt{(aa+xx)}.
+\]
+因此若常数 $C$ 消失，$x$ 与 $y$ 之间的方程将是代数的；即
+\[
+9aay+6aax+x^{3}=2(aa+xx)\sqrt{(aa+xx)}.
+\]
+
+\section*{例题 4}
+\textbf{762.} 置 $\partial x$ 为常数，求此二阶微分方程的积分
+\[
+(aa\partial y^{2}+xx\partial x^{2})\partial\partial y
+=nx\partial x^{2}\partial y.
+\]
+令 $\partial y=p\partial x$，因 $\partial\partial y=\partial p\partial x$，
+我们将有
+\[
+(aapp+xx)\partial p=npx\partial x,
+\]
+这个方程是齐次的，置 $x=pu$，则
+\[
+pp(aa+uu)\partial p=nppu(p\partial u+u\partial p),\qquad\text{即}\qquad
+\frac{\partial p}{p}=\frac{nu\partial u}{aa+(1-n)uu},
+\]
+积分得
+\[
+lp=\frac{n}{2(1-n)}\,l[aa+(1-n)uu]+\text{常数}.
+\]
+由此得出
+\[
+p=C[aa+(1-n)uu]^{\frac{n}{2(1-n)}},\qquad\text{且}\qquad
+x=Cu[aa+(1-n)uu]^{\frac{n}{2(1-n)}}.
+\]
+今因 $y=px-\int x\partial p$ 且
+$\partial p=Cnu\partial u[aa+(1-n)uu]^{\frac{3n-2}{2(1-n)}}$，则
+\[
+y=CCu[aa+(1-n)uu]^{\frac{n}{1-n}}
+-nCC\int uu\partial u\,[aa+(1-n)uu]^{\frac{2n-1}{2(1-n)}}.
+\]
+而在 $n=1$ 的情形中将有
+$lp=\dfrac{uu}{2aa}+C$，且 $u=a\sqrt{2l\dfrac{p}{c}}$，由此
+$x=ap\sqrt{2l\dfrac{p}{c}}$，且
+$y=app\sqrt{2l\dfrac{p}{c}}-a\int p\partial p\sqrt{2l\dfrac{p}{c}}$。
+
+\section*{推论}
+\textbf{763.} 若 $n=\tfrac12$，则
+$x=Cu\sqrt{(aa+\tfrac12uu)}$ 且
+$y=CCu(aa+\tfrac12uu)-\dfrac{CCu^{3}}{6}+D
+=CCu(aa+\tfrac13uu)+D$；
+这样 $x$ 与 $y$ 之间的关系可代数地表示，当 $n=\tfrac13$、
+或 $n=\tfrac14$、或 $n=\tfrac15$ 等等时也是如此。
+
+\section*{例题 5}
+\textbf{764.} 置 $\partial x$ 为常数，积分此二阶微分方程
+\[
+a\partial x\partial y^{2}+xx\partial x\partial\partial y
+=nx\partial y\sqrt{(\partial x^{4}+aa\partial\partial y^{2})}.
+\]
+令 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，
+使 $\partial\partial y=q\partial x^{2}$，我们的方程取此形式
+\[
+app+qxx=npx\sqrt{(1+aaqq)},
+\]
+它在 $p$ 与 $x$ 之间是齐次的。因此置 $p=ux$，则
+\[
+auu+q=nu\sqrt{(1+aaqq)}.
+\]
+今又有 $\partial p=q\partial x=u\partial x+x\partial u$，
+由此 $\dfrac{\partial x}{x}=\dfrac{\partial u}{q-u}$。
+而由 $q$ 与 $u$ 之间的那个方程得出
+\[
+\begin{aligned}
+q&=\frac{auu+nu\sqrt{(1-nnaauu+a^{4}u^{4})}}{nnaauu-1},\qquad\text{且}\\
+q-u&=\frac{u(1+au-nnaauu)+nu\sqrt{(1-nnaauu+a^{4}u^{4})}}{nnaauu-1},
+\end{aligned}
+\]
+于是
+\[
+\frac{\partial x}{x}=\frac{\partial u}{u}\cdot
+\frac{nnaauu-1}
+{1+au-nnaauu+n\sqrt{(1-nnaauu+a^{4}u^{4})}}.
+\]
+因此 $x$ 由 $u$ 给出，由此 $p=ux$ 也由 $u$ 给出；
+由此推出 $y=\int p\partial x=\int ux\partial x$。
+
+\section*{推论 1}
+\textbf{765.} 那个一阶微分方程化为此式
+\[
+\frac{\partial x}{x}=\frac{\partial u}{u}\cdot
+\frac{1+au-nnaauu-n\sqrt{(1-nnaauu+a^{4}u^{4})}}
+{nn-1-2au+(nn-1)aauu},
+\]
+由此积分的方法便更容易看清。
+
+\section*{推论 2}
+\textbf{766.} 然而值得注意的是 $nn=2$ 的情形，此时
+\[
+\begin{aligned}
+\frac{\partial x}{x}&=\frac{\partial u}{u}\cdot
+\frac{1+au-2aauu-(1-aauu)\sqrt2}{(1-au)^{2}},\qquad\text{即}\\
+\frac{\partial x}{x}&=\frac{\partial u}{u}\cdot
+\frac{1+2au-(1+au)\sqrt2}{1-au}
+=\frac{\partial u(1-\sqrt2)}{u}
++\frac{a\partial u(3-2\sqrt2)}{1-au},
+\end{aligned}
+\]
+由此得出
+$lx=(1-\sqrt2)lu-(3-2\sqrt2)l(1-au)+\text{常数}$，即
+$xu^{\sqrt2-1}(1-au)^{3-2\sqrt2}=C$。
+
+\section*{例题 6}
+\textbf{767.} 取元素 $\partial s=\sqrt{(\partial x^{2}+\partial y^{2})}$
+为常数，求此方程的积分
+\[
+\partial x^{3}\partial y-x\partial s^{2}\partial\partial y
+=a\partial x\partial s\sqrt{(\partial\partial x^{2}+\partial\partial y^{2})}.
+\]
+置 $\partial y=p\partial x$，则 $\partial s=\partial x\sqrt{(1+pp)}$，
+且因 $\partial\partial s=0$，有
+\[
+\partial\partial x=-\frac{p\partial p\partial x}{1+pp}
+=\frac{-pq\partial x^{2}}{1+pp},
+\]
+其中 $\partial p=q\partial x$；这时又有
+\[
+\partial\partial y=p\partial\partial x+\partial p\partial x
+=\frac{-ppq\partial x^{2}}{1+pp}+q\partial x^{2}
+=\frac{q\partial x^{2}}{1+pp},
+\]
+故
+$\sqrt{(\partial\partial x^{2}+\partial\partial y^{2})}
+=\dfrac{q\partial x^{2}}{\sqrt{(1+pp)}}$，
+把这些代入，我们的方程取此形式
+\[
+p-qx=aq,
+\]
+它微分后给出 $-x\partial q=a\partial q$，故 $\partial q=0$ 且
+$q=\dfrac1c$。由此 $p=\int q\partial x=\dfrac{x+a}{c}$，
+同一个值由方程 $p=(x+a)q$ 不经积分也可得到。
+这时又有 $y=\int p\partial x=\dfrac{xx+2ax}{2c}+b$，
+这是含两个常数 $b$ 与 $c$ 的完全积分方程。
+
+\section*{例题 7}
+\textbf{768.} 取元素 $\partial s=\sqrt{(\partial x^{2}+\partial y^{2})}$
+为常数，求此二阶微分方程的积分
+\[
+\partial x^{3}\partial y-x\partial s^{2}\partial\partial y
+=\frac{b\partial x^{2}\partial s^{2}\partial\partial y}
+{\sqrt{(\partial x^{4}+aa\partial s^{2}\partial\partial y^{2})}}.
+\]
+置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，
+因 $\partial s=\partial x\sqrt{(1+pp)}$ 且 $\partial\partial s=0$，则
+\[
+\partial\partial x=\frac{-pq\partial x^{2}}{1+pp}\qquad\text{且}\qquad
+\partial\partial y=\frac{-\partial x\partial\partial x}{\partial y}
+=\frac{-\partial\partial x}{p}=\frac{q\partial x^{2}}{1+pp},
+\]
+故 $\partial s^{2}\partial\partial y=q\partial x^{4}$，
+由此我们的方程成为
+\[
+p-qx=\frac{bq}{\sqrt{(1+aaqq)}},
+\]
+它微分后给出
+\[
+-x\partial q=\frac{b\partial q}{(1+aaqq)^{3/2}};
+\]
+由此或者 $\partial q=0$，或者
+$x=\dfrac{-b}{(1+aaqq)^{3/2}}$。
+前一情形中 $q=\dfrac1c$，且 $p=\dfrac{x}{c}
++\dfrac{b}{\sqrt{(cc+aa)}}$，由此
+$y=\int p\partial x=\dfrac{xx}{2c}
++\dfrac{bx}{\sqrt{(cc+aa)}}+f$。
+后一情形中 $x=\dfrac{-b}{(1+aaqq)^{3/2}}$，则
+\[
+p=\frac{-bq}{(1+aaqq)^{3/2}}+\frac{bq}{\sqrt{(1+aaqq)}}
+=\frac{aabq^{3}}{(1+aaqq)^{3/2}}.
+\]
+而
+\[
+\partial x=\frac{+3aabq\partial q}{(1+aaqq)^{5/2}},\qquad\text{由此}\qquad
+\partial y=p\partial x=\frac{3a^{4}bbq^{4}\partial q}{(1+aaqq)^{4}},
+\]
+且借归约公式
+\[
+y=\frac{-\tfrac12bbq-aabbq^{3}}{(1+aaqq)^{3}}
++\tfrac12bb\int\frac{\partial q}{(1+aaqq)^{3}}.
+\]
+又有
+$\displaystyle\int\frac{\partial q}{(1+aaqq)^{n+1}}
+=\dfrac{q}{2n(1+aaqq)^{n}}
++\dfrac{2n-1}{2n}\int\frac{\partial q}{(1+aaqq)^{n}}$。
+因此
+$\displaystyle\int\frac{\partial q}{(1+aaqq)^{3}}
+=\dfrac{q}{4(1+aaqq)^{2}}+\tfrac34\int\frac{\partial q}{(1+aaqq)^{2}}$，
+且
+$\displaystyle\int\frac{\partial q}{(1+aaqq)^{2}}
+=\dfrac{q}{2(1+aaqq)}+\tfrac12\int\frac{\partial q}{1+aaqq}
+=\dfrac{q}{2(1+aaqq)}+\dfrac{1}{2a}\text{Ang.\,tang.\,}aq$。
+由此
+$\displaystyle\int\frac{\partial q}{(1+aaqq)^{3}}
+=\dfrac{q}{4(1+aaqq)^{2}}+\dfrac{3q}{8(1+aaqq)}
++\dfrac{3}{8a}\text{Ang.\,tang.\,}aq$，
+故
+\[
+y=\frac{-bbq(1+2aaqq)}{2(1+aaqq)^{3}}
++\frac{bbq}{8(1+aaqq)^{2}}+\frac{3bbq}{16(1+aaqq)}
++\frac{3bb}{16a}\text{Ang.\,tang.\,}aq,
+\]
+其中 $x=\dfrac{-b}{(1+aaqq)^{3/2}}$，由此
+$1+aaqq=\sqrt[3]{\dfrac{bb}{xx}}$，
+这样 $x$ 与 $y$ 之间的方程便可表示出来。
+然而这个积分，如我们上面所见，只是特积分。
+
+
+\section*{问题 96}
+\textbf{769.} 置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，
+若给定 $y$、$p$、$q$ 之间的任一方程，其中另一个变量 $x$ 本身
+不进入，求 $x$ 与 $y$ 之间的积分方程。
+
+\emph{解。} 既然 $q=\dfrac{\partial p}{\partial x}$ 且
+$\partial x=\dfrac{\partial y}{p}$，便有 $q=\dfrac{p\partial p}{\partial y}$；
+因此在 $y$、$p$、$q$ 之间的方程中，处处以这个值
+$\dfrac{p\partial p}{\partial y}$ 代替 $q$，便得到一个一阶微分方程，
+只含两个变量 $p$ 与 $y$，须尝试用上面所授的方法求解。求得 $p$ 与
+$y$ 之间的积分方程后，由此或者 $y$ 可由 $p$ 定出，或者 $p$ 可由
+$y$ 定出，以使第二次积分能更方便地进行。若 $y$ 能方便地由 $p$
+定出、且等于 $p$ 的某个函数，比如 $y=P$，则
+$\partial x=\dfrac{\partial P}{p}$，由此
+$x=\displaystyle\int\frac{\partial P}{p}
+=\frac{P}{p}+\int\frac{P\partial p}{pp}$。
+而若更方便的是由 $y$ 定出 $p$、使 $p=Y$，其中 $Y$ 表示 $y$ 的
+某个函数，则因 $\partial x=\dfrac{\partial y}{Y}$，便有
+$x=\displaystyle\int\frac{\partial y}{Y}$。
+但若两者都不成功，就引入一个新变量 $u$，借它定出两个量 $p$ 与
+$y$，使 $p=U$、$y=V$，其中 $U$ 与 $V$ 是 $u$ 的函数；由此便有
+$\partial x=\dfrac{\partial V}{U}$，且
+$x=\displaystyle\int\frac{\partial V}{U}$；
+这样经两次积分便得到完全积分。
+
+\section*{推论 1}
+\textbf{770.} 因此这类二阶微分方程的求解也化归为一阶微分方程；
+这个方程的求解若在能力之内，它的积分便可同时给出。
+
+\section*{推论 2}
+\textbf{771.} 若 $y$、$p$、$q$ 之间的方程安排得使 $q$ 的值能方便地
+求出，由此 $q$ 等于 $y$ 与 $p$ 的某个函数，记作 $T$，则
+$p\partial p=T\partial y$，这是一个简单的一阶微分方程。
+
+\section*{推论 3}
+\textbf{772.} 但若这种展开不成功，因为字母 $q$ 或升到更高的幂、
+或被根号纠缠、或甚至以超越方式进入，则微分方程固然仍是一阶的，
+却是复杂的，须用上面所授的方法处理。
+
+\section*{附注 1}
+\textbf{773.} 既然一阶微分方程只在少数情形中能积分，在这里把这些
+情形记下来、并用例题加以说明，也是有益的。不过，其余情形也应
+看作仿佛已经解决，因为对于高阶微分方程，最主要的要求是把它们的
+求解化归为较低的阶。事实上在分析学中，凡在论述顺序上在先的，
+惯常都看作已经完全办妥，哪怕还有许多东西尚待求得，以便这样减少
+尚待求得之物的数目。因此，尽管我们还远不能求解一切阶数的代数
+方程——我们的力量甚至不超过四次——，然而在高等分析中，我们把
+所有这些方程的求解都看作已知的。这也并非无用，因为在实际中，
+用逼近法求解便可满足需要，而逼近可以任意地推进。同样，既然我们
+已经传授了近似求得一阶微分方程积分的方法，那么只要能把高阶
+微分方程的求解化归到那里，整个事情理应看作已经完全办妥。因此
+在这一部分中，一旦我们把二阶微分方程化归为一阶，整个事情便
+应看作已经办妥。
+
+\section*{附注 2}
+\textbf{774.} 因此，以这种方式化归为一阶微分的二阶微分方程是这样
+构成的：置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$ 时，
+变量 $x$ 本身由此消去，产生只在三个变量 $y$、$p$、$q$ 之间的
+方程。因此这类方程容许求解的情形分为两类。第一类是 $q$ 只占
+一个维数的情形，由此 $q$ 可等于 $y$ 与 $p$ 的某个函数。既然
+$q=\dfrac{p\partial p}{\partial y}=f\colon(y\text{ 与 }p)$，
+我们把这个函数记作 $T$，求解将在下列情形中成功：
+1）若 $T$ 是 $y$ 与 $p$ 的一个维数的齐次函数。
+2）若 $T=\dfrac{P}{y+Q}$，其中 $P$ 与 $Q$ 表示只含 $p$ 的任一函数，
+因为由此得到 $P\partial y=yp\partial p+Qp\partial p$；情形
+\[
+T=\frac{P}{y+Qy^{n}}
+\]
+也归入这一类。
+3）若 $T=p(Yp+Z)$，其中 $Y$ 与 $Z$ 是只含 $y$ 的任一函数，因为
+这时方程 $\partial p=Yp\partial y+Z\partial y$ 因 $p$ 只占一个维数
+而可积分；情形 $T=p(Yp+Zp^{n})$ 也归入这一类。
+至于第二类，若量 $q$ 占多个维数、或被根号纠缠、或甚至以超越
+方式进入，$y$、$p$、$q$ 之间的方程将在下列情形中容许求解：
+1）若置 $q=pu$、使 $u=\dfrac{\partial p}{\partial y}$ 时，产生的
+方程在 $y$ 与 $p$ 之间是齐次的，即 $y$ 与 $p$ 处处构成相同的
+维数个数，不论 $u$ 其余以何种方式进入方程。
+2）若在代入 $q=pu$ 后产生的 $y$、$p$、$u$ 之间的方程中，两个量
+$y$ 或 $p$ 之一只占一个维数。
+3）若置 $y=v^{\mu}$、$p=z^{\mu+\nu}$、$u=t^{\nu}$ 时，产生三个量
+$v$、$z$、$t$ 之间的齐次方程；因为这类方程我们上面已经教过
+如何求解。
+
+\section*{例题 1}
+\textbf{775.} 置元素 $\partial x$ 为常数，若有此二阶微分方程
+\[
+\partial\partial y+A\partial x\partial y+By\partial x^{2}=0,
+\]
+求它的完全积分。
+
+置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，我们的方程
+将是
+\[
+q+Ap+By=0,\qquad\text{即}\qquad
+p\partial p+Ap\partial y+By\partial y=0,
+\]
+它既是齐次的，置 $p=vy$，便化为
+\[
+vvy\partial y+vyy\partial v+Avy\partial y+By\partial y=0,
+\]
+由此得到
+\[
+\frac{\partial y}{y}+\frac{v\partial v}{vv+Av+B}=0.
+\]
+设 $vv+Av+B=(v+\alpha)(v+\beta)$，使 $\alpha+\beta=A$、
+$\alpha\beta=B$，则
+\[
+\frac{\partial y}{y}
++\frac{\alpha\partial v}{(\alpha-\beta)(v+\alpha)}
+-\frac{\beta\partial v}{(\alpha-\beta)(v+\beta)}=0,
+\]
+由此积分得
+\[
+ly+\frac{\alpha}{\alpha-\beta}l(v+\alpha)
+-\frac{\beta}{\alpha-\beta}l(v+\beta)=C,
+\]
+即
+\[
+y=a(v+\beta)^{\frac{\beta}{\alpha-\beta}}
+(v+\alpha)^{\frac{-\alpha}{\alpha-\beta}},\qquad\text{由此}\qquad
+p=vy=av(v+\beta)^{\frac{\beta}{\alpha-\beta}}
+(v+\alpha)^{\frac{-\alpha}{\alpha-\beta}}.
+\]
+其次又有 $\partial x=\dfrac{\partial y}{p}=\dfrac{\partial y}{vy}$，
+由此因 $\dfrac{\partial y}{y}=\dfrac{-v\partial v}{vv+Av+B}$，则
+\[
+\partial x=\frac{-\partial v}{vv+Av+B}
+=\frac{\partial v}{(\alpha-\beta)(v+\alpha)}
+-\frac{\partial v}{(\alpha-\beta)(v+\beta)},\qquad\text{且}\qquad
+x=\frac{1}{\alpha-\beta}l\frac{v+\alpha}{v+\beta}+\text{常数}.
+\]
+然而这个求解用下述方式更为容易：既然
+\[
+\frac{\partial y}{y}=\frac{-v\partial v}{(v+\alpha)(v+\beta)}
+\qquad\text{且}\qquad
+\partial x=\frac{-\partial v}{(v+\alpha)(v+\beta)},
+\]
+则
+\[
+\frac{\partial y}{y}+\alpha\partial x=\frac{-\partial v}{v+\beta}
+\qquad\text{且}\qquad
+\frac{\partial y}{y}+\beta\partial x=\frac{-\partial v}{v+\alpha},
+\]
+由此
+\[
+ly+\alpha x=la-l(v+\beta)\qquad\text{且}\qquad
+ly+\beta x=lb-l(v+\alpha).
+\]
+因此
+\[
+v+\beta=\frac{a}{y}e^{-\alpha x}\qquad\text{且}\qquad
+v+\alpha=\frac{b}{y}e^{-\beta x},
+\]
+由此得到
+\[
+\alpha-\beta=\frac{1}{y}\bigl(be^{-\beta x}-ae^{-\alpha x}\bigr),
+\]
+由此更换常数，
+\[
+y=\mathfrak{A}e^{-\alpha x}+\mathfrak{B}e^{-\beta x},
+\]
+这个积分在 $\alpha$ 与 $\beta$ 是实数且不相等的情形中成立。
+既然我们置了 $vv+Av+B=(v+\alpha)(v+\beta)$，则
+\[
+\alpha=\tfrac12A+\sqrt{(\tfrac14AA-B)}\qquad\text{且}\qquad
+\beta=\tfrac12A-\sqrt{(\tfrac14AA-B)},
+\]
+由此，视表达式 $\tfrac14AA-B$ 为正、为负、还是消失，我们有
+三种情形须展开：
+
+1）设 $\tfrac12A=m$、$\sqrt{(\tfrac14AA-B)}=n$，则所给方程的
+完全积分将是
+\[
+y=\mathfrak{A}e^{-(m+n)x}+\mathfrak{B}e^{-(m-n)x}
+=e^{-mx}\bigl(\mathfrak{A}e^{-nx}+\mathfrak{B}e^{nx}\bigr).
+\]
+
+2）设 $\tfrac12A=m$、$\sqrt{(\tfrac14AA-B)}=n\sqrt{-1}$，因
+\[
+e^{nx\sqrt{-1}}=\text{cos.}\,nx+\sqrt{-1}\,\text{sin.}\,nx
+\qquad\text{且}\qquad
+e^{-nx\sqrt{-1}}=\text{cos.}\,nx-\sqrt{-1}\,\text{sin.}\,nx,
+\]
+更换常数后将有
+\[
+y=e^{-mx}\bigl(\mathfrak{C}\,\text{cos.}\,nx
++\mathfrak{D}\,\text{sin.}\,nx\bigr)
+=\mathfrak{C}e^{-mx}\text{cos.}\,(nx+\varepsilon).
+\]
+
+3）设 $\tfrac12A=m$、$\sqrt{(\tfrac14AA-B)}=0$，即在第一种情形中
+$n=0$，因 $e^{-nx}=1-nx$、$e^{nx}=1+nx$，便得到
+$y=e^{-mx}(\mathfrak{C}+\mathfrak{D}x)$。
+
+\section*{推论 1}
+\textbf{776.} 因此，要找到所给方程的积分，须求方程
+$vv+Av+B=0$ 的根；求得根后，便容易给出完全积分。
+
+\section*{推论 2}
+\textbf{777.} 而这个二次方程 $vv+Av+B=0$ 与所给方程本身
+\[
+\partial\partial y+A\partial y\partial x+By\partial x^{2}=0
+\]
+有显著的类比，因为它由后者以 $1$、$v$、$v^{2}$ 分别代替 $y$、
+$\dfrac{\partial y}{\partial x}$、$\dfrac{\partial\partial y}{\partial x^{2}}$
+而产生。
+
+\section*{推论 3}
+\textbf{778.} 构成这个代数方程 $vv+Av+B=0$ 后，若它的一个因子是
+$v+\alpha$，由此立即推出特积分 $y=\mathfrak{A}e^{-\alpha x}$；
+同样另一个因子 $v+\beta$ 将给出特积分
+$y=\mathfrak{B}e^{-\beta x}$；把两者合并，便得到完全积分
+$y=\mathfrak{A}e^{-\alpha x}+\mathfrak{B}e^{-\beta x}$。
+
+\section*{附注}
+\textbf{779.} 下面将传授一种更容易的方法，来处理这类二阶微分
+方程，它们甚至可推广到这种形式
+\[
+\partial\partial y+P\partial y\partial x+Qy\partial x^{2}=0,
+\]
+其中 $P$ 与 $Q$ 是 $x$ 的任一函数；还可以推广到形式
+\[
+\partial\partial y+P\partial y\partial x+Qy\partial x^{2}=X\partial x^{2},
+\]
+其中 $X$ 取为 $x$ 的任一函数。这个方法当然取自于：在这类方程中，
+变量 $y$ 与它的微分 $\partial y$、$\partial\partial y$ 处处构成
+一个维数、甚至零个维数；借此求解便化归为一阶微分方程，事情
+本身便应看作已经办妥。然而，当二阶微分方程以这种方式化归为
+一阶微分方程时，须仔细注意，不要把这种化归看作积分，因为它
+只是借适当的代换才达到的；实际上仍剩下两次积分要完成，若要求
+完全积分，就须引入同样数目的任意常数，正如我们在本例和前面的
+例题中清楚看到的。
+
+\section*{例题 2}
+\textbf{780.} 给定二阶微分方程
+\[
+ab\,\partial\partial y=\partial x\sqrt{(yy\,\partial x^{2}+aa\,\partial y^{2})},
+\]
+求它的积分。
+
+置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，这个方程
+化为
+\[
+abq=\sqrt{(yy+aapp)}=\frac{abp\partial p}{\partial y},
+\qquad\text{因}\qquad q=\frac{p\partial p}{\partial y},
+\]
+它既是齐次的，置 $p=\dfrac{y}{u}$，则
+\[
+y\partial y\sqrt{\Bigl(1+\frac{aa}{uu}\Bigr)}
+=\frac{aby}{u^{3}}(u\partial y-y\partial u),
+\qquad\text{即}\qquad
+uu\partial y\sqrt{(aa+uu)}=abu\partial y-aby\partial u,
+\]
+由此得到
+\[
+\frac{\partial y}{y}
+=\frac{ab\partial u}{abu-uu\sqrt{(aa+uu)}}.
+\]
+置 $\sqrt{(aa+uu)}=su$，则 $uu=\dfrac{aa}{ss-1}$，
+\[
+\frac{\partial u}{u}=\frac{-s\partial s}{ss-1},\qquad\text{且}\qquad
+\frac{\partial y}{y}=\frac{-bs\partial s}{bss-as-b}
+=\frac{-s\partial s}{ss-2ns-1},
+\]
+其中置 $\dfrac{a}{b}=2n$。因此
+\[
+\frac{2\partial y\sqrt{(nn+1)}}{y}
+=\frac{-\partial s\,[n+\sqrt{(nn+1)}]}{s-n-\sqrt{(nn+1)}}
++\frac{\partial s\,[n-\sqrt{(nn+1)}]}{s-n+\sqrt{(nn+1)}},
+\]
+由此
+\[
+y^{2\sqrt{(nn+1)}}
+=\frac{C\,[s-n+\sqrt{(nn+1)}]^{\,n-\sqrt{(nn+1)}}}
+{[s-n-\sqrt{(nn+1)}]^{\,n+\sqrt{(nn+1)}}}.
+\]
+因此 $y$ 由 $s$ 给出，设 $y=S$，由此
+\[
+u=\frac{a}{\sqrt{(ss-1)}}\qquad\text{且}\qquad
+p=\frac{S\sqrt{(ss-1)}}{a},
+\]
+并且
+\[
+\partial x=\frac{a\partial S}{S\sqrt{(ss-1)}},
+\qquad\text{即}\qquad
+\partial x=\frac{-as\partial s}
+{(ss-2ns-1)\sqrt{(ss-1)}},
+\]
+这个式子可化为有理式，并可借对数或圆弧积分。
+
+\section*{例题 3}
+\textbf{781.} 置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，
+求此方程的积分
+\[
+\frac{(pp+yy)\sqrt{(pp+yy)}}{2pp+yy-qy}=ny.
+\]
+
+既然 $q=\dfrac{p\partial p}{\partial y}$，则
+\[
+\partial y(pp+yy)\sqrt{(pp+yy)}
+=2nppy\partial y+ny^{3}\partial y-nyyp\partial p,
+\]
+因它齐次，置 $p=uy$，便得到
+\[
+y^{3}\partial y(uu+1)^{\frac32}
+=2nuuy^{3}\partial y+ny^{3}\partial y-nu^{2}y^{3}\partial y
+-nuy^{4}\partial u,
+\]
+由此得出
+\[
+\frac{\partial y}{y}
+=\frac{-nu\partial u}{(uu+1)\sqrt{(uu+1)}-nuu-n}
+=\frac{nu\partial u}{(uu+1)[n-\sqrt{(uu+1)}]},
+\]
+而 $y$ 由 $u$ 定出；由此 $p=uy$，且
+\[
+\partial x=\frac{\partial y}{uy}
+=\frac{n\partial u}{(uu+1)[n-\sqrt{(uu+1)}]}.
+\]
+在 $n=1$ 的情形中，
+\[
+\frac{\partial y}{y}
+=\frac{-u\partial u}{(uu+1)[\sqrt{(uu+1)}-1]}
+=\frac{-\partial u\,[1+\sqrt{(uu+1)}]}{u(uu+1)},
+\qquad\text{且}\qquad
+\partial x=\frac{-\partial u\,[1+\sqrt{(uu+1)}]}{uu(uu+1)}.
+\]
+而
+\[
+\begin{aligned}
+\int\frac{\partial u}{u(uu+1)}&=l\frac{u}{\sqrt{(uu+1)}},&
+\int\frac{\partial u}{uu(uu+1)}&=-\frac1u-\text{Ang.\,tang.}\,u,\\
+\int\frac{\partial u}{u\sqrt{(uu+1)}}
+&=l\frac{\sqrt{(uu+1)}-1}{u},&
+\int\frac{\partial u}{uu\sqrt{(uu+1)}}
+&=-\frac{\sqrt{(uu+1)}}{u};
+\end{aligned}
+\]
+由此得出
+\[
+y=\frac{C\sqrt{(uu+1)}}{\sqrt{(uu+1)}-1}
+=C\Bigl(1+\frac{1}{\sqrt{(uu+1)}-1}\Bigr)
+\qquad\text{且}\qquad
+x=D+\frac{1+\sqrt{(uu+1)}}{u}+\text{Ang.\,tang.}\,u.
+\]
+由此
+\[
+\sqrt{(uu+1)}=\frac{y}{y-a}\qquad\text{且}\qquad
+u=\frac{\sqrt{(2ay-aa)}}{y-a},
+\]
+\footnote{译注：原书上式常数作 $C$，此处起作 $a$，即把常数 $C$
+改记为 $a$；下文 §783--§784 亦然。}
+由此
+\[
+x=D+\sqrt{\frac{2y-a}{a}}+\text{Ang.\,cos.}\,\frac{y-a}{y},
+\]
+这些式子引入余弦为 $\dfrac{y-a}{y}$ 的角 $\Phi$，便可更方便地
+表示为
+\[
+y=\frac{a}{1-\text{cos.}\,\Phi}
+\qquad\text{且}\qquad
+x=\zeta+\Phi+\text{cot.}\,\tfrac12\Phi.
+\]
+
+\section*{推论 1}
+\textbf{782.} 由最初求得的分离方程可推出一个特解：给 $u$ 赋予
+这样一个常数值，使分母消失，即 $u=\sqrt{(nn-1)}$；由此
+$p=y\sqrt{(nn-1)}$，且 $\partial x\sqrt{(nn-1)}=\dfrac{\partial y}{y}$，
+由此得到
+\[
+ly=la+x\sqrt{(nn-1)}.
+\]
+
+\section*{推论 2}
+\textbf{783.} 在 $n=1$ 的情形中，这个特例给出 $y=a$，不论另一个
+变量取什么值；因为这时 $u=0$，由此 $p=0$，以致量 $x$ 不能由
+方程 $\partial y=p\partial x$ 定出。
+
+\section*{附注}
+\textbf{784.} 若 $y$ 表示从一个定点引到某条曲线的向径，$x$ 表示
+这条向径与某条给定位置的直线所成的角，则式
+\[
+\frac{(pp+yy)\sqrt{(pp+yy)}}{2pp+yy-qy}
+\]
+表示这条曲线的曲率半径。因此在本例中，所求的是这样一条曲线，
+其曲率半径等于 $ny$；在 $n=1$ 的情形中，值 $y=a$ 当然满足这个
+问题，它给出一个圆；这个圆也从积分方程
+$y=\dfrac{C\sqrt{(uu+1)}}{\sqrt{(uu+1)}-1}$ 得出，只要取常数 $C$
+等于零，因为这时必须有 $u=0$、$p=0$，这样角 $x$ 便不能定出。
+然而除圆之外，还有无穷多条其他曲线满足。若 $n>1$，特解
+$ly=la+x\sqrt{(nn-1)}$ 给出对数螺线，然而除它之外也还有无穷多条
+其他曲线满足；而在 $n<1$ 的情形中，这种特解不存在，必须把为
+$\dfrac{\partial y}{y}$ 与 $\partial x$ 求得的式子真正积分出来。
+
+\section*{例题 4}
+\textbf{785.} 置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，
+求 $x$ 与 $y$ 之间的关系，使
+\[
+\frac{(pp+yy)\sqrt{(pp+yy)}}{2pp+yy-qy}=a.
+\]
+
+既然 $q=\dfrac{p\partial p}{\partial y}$，置 $pp+yy=zz$，因
+$p\partial p=q\partial y$，则 $q\partial y+y\partial y=z\partial z$，
+即 $q+y=\dfrac{z\partial z}{\partial y}$。而所给方程取此形式：
+\[
+z^{3}=a(2zz-yy-qy)=a\Bigl(2zz-\frac{yz\partial z}{\partial y}\Bigr),
+\qquad\text{即}\qquad
+zz\partial y=2az\partial y-ay\partial z,
+\]
+由此得到
+\[
+\frac{\partial y}{y}=\frac{a\partial z}{2az-zz},
+\qquad\text{即}\qquad
+\frac{2\partial y}{y}=\frac{\partial z}{z}+\frac{\partial z}{2a-z},
+\]
+因此积分得出
+\[
+yy=\frac{Cz}{2a-z},\qquad\text{且}\qquad
+pp=zz-\frac{Cz}{2a-z}=\frac{-Cz+2azz-z^{3}}{2a-z}.
+\]
+而 $z=\dfrac{2ayy}{C+yy}$，因此
+\[
+pp=\frac{4aay^{4}}{(C+yy)^{2}}-yy
+=\frac{yy\,[4aayy-(C+yy)^{2}]}{(C+yy)^{2}}.
+\]
+由此产生
+\[
+\partial x=\frac{(C+yy)\partial y}
+{y\sqrt{[\,4aayy-(C+yy)^{2}\,]}},
+\]
+设 $yy=u$，则
+\[
+\partial x=\frac{(C+u)\partial u}
+{2u\sqrt{[\,4aau-(C+u)^{2}\,]}}.
+\]
+这个方程置
+\[
+u=2aa-C+2a\,\text{cos.}\,\Phi\sqrt{(aa-C)}
+\]
+便变得更易处理，因为这时
+\[
+\partial x
+=\frac{-a\partial\Phi\,[a+\text{cos.}\,\Phi\sqrt{(aa-C)}]}
+{2aa-C+2a\,\text{cos.}\,\Phi\sqrt{(aa-C)}},
+\qquad\text{即}\qquad
+2\partial x=-\partial\Phi
+-\frac{C\partial\Phi}
+{2aa-C+2a\,\text{cos.}\,\Phi\sqrt{(aa-C)}},
+\]
+它积分后给出
+\[
+2x=\zeta-\Phi-\text{Ang.\,cos.}\,
+\frac{m+\text{cos.}\,\Phi}{1+m\,\text{cos.}\,\Phi},
+\]
+其中置 $m=\dfrac{2a\sqrt{(aa-C)}}{2aa-C}$，使
+\[
+C=\frac{2aa\sqrt{(1-mm)}}{1+\sqrt{(1-mm)}}
+\qquad\text{且}\qquad
+\sqrt{(aa-C)}=\frac{ma}{1+\sqrt{(1-mm)}},
+\]
+由此
+\[
+yy=\frac{2aa(1+m\,\text{cos.}\,\Phi)}{1+\sqrt{(1-mm)}},
+\]
+由此得到
+\[
+\text{cos.}\,\Phi
+=\frac{yy\,[1+\sqrt{(1-mm)}]-2aa}{2maa}
+\qquad\text{且}\qquad
+\frac{m+\text{cos.}\,\Phi}{1+m\,\text{cos.}\,\Phi}
+=\frac{yy\,[1+\sqrt{(1-mm)}]-2aa(1-mm)}
+{myy\,[1+\sqrt{(1-mm)}]}.
+\]
+
+\section*{推论 1}
+\textbf{786.} 既然 $yy=\dfrac{2aa(1+m\,\text{cos.}\,\Phi)}
+{1+\sqrt{(1-mm)}}$，则
+\[
+yy=aa+bb+2ab\,\text{cos.}\,\Phi,
+\]
+若置 $b=\dfrac{a[1-\sqrt{(1-mm)}]}{m}$，由此得到
+\[
+m=\frac{2ab}{aa+bb}\qquad\text{且}\qquad
+\sqrt{(1-mm)}=\frac{aa-bb}{aa+bb},
+\]
+由此
+\[
+\begin{aligned}
+2x&=\zeta-\Phi-\text{Ang.\,cos.}\,
+\frac{2ab+(aa+bb)\,\text{cos.}\,\Phi}
+{aa+bb+2ab\,\text{cos.}\,\Phi},\qquad\text{即}\\
+2x&=\zeta-\Phi-\text{Ang.\,sin.}\,
+\frac{(aa-bb)\,\text{sin.}\,\Phi}{yy}.
+\end{aligned}
+\]
+
+\section*{推论 2}
+\textbf{787.} 若如上把向径 $y$ 连同角 $x$ 归于一条曲线，这条曲线
+必须是半径 $=a$ 的圆。而取 $yy=aa+bb-2ab\,\text{cos.}\,\Phi$ 时，
+\[
+\partial x=\frac{\partial\Phi\,(aa-ab\,\text{cos.}\,\Phi)}
+{aa+bb-2ab\,\text{cos.}\,\Phi},
+\]
+由此
+\[
+x=\zeta+\text{Ang.\,tang.}\,
+\frac{a\,\text{sin.}\,\Phi}{a\,\text{cos.}\,\Phi-b},
+\]
+它在几何上的应用使事情一目了然。
+
+\section*{例题 5}
+\textbf{788.} 取元素 $\partial x$ 为常数，若给出此方程
+\[
+\partial\partial y\,(y\partial y+a\partial x)
+=\partial y\,(\partial x^{2}+\partial y^{2}),
+\]
+求它的积分。
+
+置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，我们将有
+\[
+q(py+a)=p(1+pp),\qquad\text{且因}\qquad
+q=\frac{p\partial p}{\partial y},
+\]
+\[
+\partial p(py+a)=\partial y(1+pp),\qquad\text{即}\qquad
+\partial y-\frac{py\partial p}{1+pp}=\frac{a\partial p}{1+pp},
+\]
+它积分后给出
+\[
+\frac{y}{\sqrt{(1+pp)}}=\frac{ap}{\sqrt{(1+pp)}}+b,
+\qquad\text{由此}\qquad
+y=ap+b\sqrt{(1+pp)}
+\]
+且
+\[
+x=\int\frac{\partial y}{p}
+=alp+bl\,[p+\sqrt{(1+pp)}]+c,
+\]
+这样 $x$ 与 $y$ 都由同一个变量 $p$ 表示。若取常数 $b=0$，便得到
+特积分
+\[
+y=ap\qquad\text{且}\qquad
+x=alp+c=al\frac{y}{a}+c,
+\]
+即用指数式写，$y=ce^{x:a}$。而若取 $b=a$，因
+$p+\sqrt{(1+pp)}=\dfrac{y}{a}$、$p=\dfrac{yy-aa}{2ay}$，则
+\[
+x=al\frac{yy-aa}{2aa}+c,\qquad\text{即}\qquad
+yy=aa+ce^{x:a}.
+\]
+
+\section*{例题 6}
+\textbf{789.} 取 $\partial x$ 为常数，求此二阶微分方程的积分
+\[
+\partial y^{2}-y\partial\partial y
+=n\sqrt{(\partial x^{2}\partial y^{2}+aa\,\partial\partial y^{2})}.
+\]
+
+置 $\partial y=p\partial x$ 与 $\partial p=q\partial x$，则
+\[
+pp-qy=n\sqrt{(pp+aaqq)},
+\]
+它置 $q=pu$、使 $\dfrac{p\partial p}{\partial y}=pu$、由此
+$\partial p=u\partial y$ 时，化为
+\[
+pp-puy=np\sqrt{(1+aauu)},\qquad\text{即}\qquad
+p-uy=n\sqrt{(1+aauu)}.
+\]
+今因 $\partial p=u\partial y$，把这个方程微分，将产生
+\[
+-y\partial u=\frac{naau\partial u}{\sqrt{(1+aauu)}},
+\]
+由此或者 $\partial u=0$，或者
+$y=\dfrac{-naau}{\sqrt{(1+aauu)}}$。
+
+1）在 $\partial u=0$ 的情形中，$u=\alpha$，$p=\alpha y+\beta$，且
+$\partial x=\dfrac{\partial y}{\alpha y+\beta}$，由此
+$\alpha x=l(\alpha y+\beta)+C$。
+
+2）若 $y=\dfrac{-naau}{\sqrt{(1+aauu)}}$，则
+\[
+p=uy+n\sqrt{(1+aauu)}=\frac{n}{\sqrt{(1+aauu)}},
+\]
+由此
+\[
+\partial x=\frac{\partial y}{p}
+=\frac{-aa\partial u}{1+aauu}
+\qquad\text{且}\qquad
+x=-a\,\text{Ang.\,tang.}\,au+C,
+\]
+或者因 $u=\dfrac{y}{a\sqrt{(nnaa-yy)}}$，所求的 $x$ 与 $y$ 之间的
+方程将是
+\[
+\frac{b-x}{a}
+=\text{Ang.\,tang.}\,\frac{y}{\sqrt{(nnaa-yy)}}
+=\text{Ang.\,sin.}\,\frac{y}{na},
+\]
+由此得到 $y=na\,\text{sin.}\,\dfrac{b-x}{a}$。然而这个关系
+只应看作特积分。
+
+\noindent\emph{（第二章 §750--§789 译完；下接第三章 §790 起，
+论齐次二阶微分方程及可化归为此形式的方程。）}

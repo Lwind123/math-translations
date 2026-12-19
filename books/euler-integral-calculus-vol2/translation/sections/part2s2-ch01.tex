@@ -1,0 +1,646 @@
+% 欧拉《积分学原理》卷二 第二部分（Pars secunda）第二节
+% （底本节题页作 Sectio posterior，见下）第一章
+% De integratione formularum differentialium tertii altiorisve
+% gradus simplicium
+% 《论三阶或更高阶简单微分式的积分》
+% 底本：source/vol2.pdf（拉丁原文，公有领域）。
+% 节题页在原书 p.296（第一节第十二章之末）之后、p.299 之前，
+% 无页码（PDF 第 317 页），其背面为空白叶（PDF 第 318 页）；
+% 本章原书 p.299--309（p.299 无页码，PDF 第 319 页；
+% p.300--309 = PDF 第 320--329 页），下一章（Caput II）
+% 始于原书 p.310（PDF 第 330 页，§1117）。
+% 本文件全译全章：§1100--§1116，问题 140--143，
+% 含各推论与附注，不跳节。本章范围内无缺页、无重复叶。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，三阶以上微分记作
+% \partial^{3}y、\partial^{4}y 等，平方写作 xx、yy、pp、qq；
+% 积分号照录原书的 \int，\surd 为根号，f\colon x 表示
+% x 的函数；大写字母 X、Y、P、Q、R、S 依上下文表示
+% 同名小写字母 x、y、p、q、r、s 的函数。
+% 原书页眉误印：p.305 与 p.308 页眉作 CAPVT L，
+% 应作 CAPVT I；正文公式未见须照录加注的误印，
+% §1116 第二式 Cq/xx 与第一式 Cq/x^{2} 写法不一，照录。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter*{第二节　论只含两个变量的三阶及其他更高阶微分方程的求解}
+\addcontentsline{toc}{chapter}{第二节　论只含两个变量的三阶及其他更高阶微分方程的求解}
+% 底本节题页（原书 p.296 之后、p.299 之前，无页码）拉丁原文：
+% CALCVLI INTEGRALIS LIBER PRIOR.
+% PARS SECVNDA, SEV METHODVS INVENIENDI FVNCIONES VNIVS
+% VARIABILIS EX DATA RELATIONE DIFFERENTIALIVM SECVNDI
+% ALTIORISVE GRADVS.
+% SECTIO POSTERIOR, DE RESOLVTIONE AEQVATIONVM
+% DIFFERENTIALIVM TERTII ALTIORVMQVE GRADVVM QVAE DVAS
+% TANTVM VARIABILES INVOLVVNT.
+% 即：积分学第一书。第二部分，即由二阶或更高阶微分的
+% 已给关系求一个变量的函数的方法。后节（Sectio posterior，
+% 本译本称第二节），论只含两个变量的三阶及其他更高阶
+% 微分方程的求解。其背面为空白叶，次页即本章 p.299。
+
+\noindent 积分学第一书。第二部分，即由二阶或更高阶微分的
+已给关系求一个变量的函数的方法。后节，论只含两个变量的
+三阶及其他更高阶微分方程的求解。
+
+\chapter{论三阶或更高阶简单微分式的积分}
+% De integratione formularum differentialium tertii altiorisve
+% gradus simplicium
+
+\noindent\emph{译者按：本章原书 p.299--309，§1100--§1116，
+共问题 140--143，本文件逐句全译。底本节题页作
+\emph{Sectio posterior}（后节），本译本依编次称第二节；
+节题页在 p.296 之后、p.299 之前，无页码，背面为空白叶。
+本章无缺页、无重复叶；p.305、p.308 页眉误印作
+CAPVT L，应作 CAPVT I。}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95,
+  box/.style={rounded corners,draw,thick,align=center,
+    inner sep=5pt,font=\small}]
+  % 译者示意图：本章的推进次序（§1100--§1116）。
+  \node[box,draw=deepblue,fill=lightblue] (a) at (0,4.6)
+    {最简单式 $\partial^{n}y=0$（§1100）\\
+     逐次积分得 $n$ 次多项式，含 $n$ 个任意常数};
+  \node[box,draw=softorange,fill=lightorange] (b) at (0,2.9)
+    {置 $\partial y=p\partial x$、$\partial p=q\partial x$、
+     $\partial q=r\partial x$ 等（§1104）\\
+     高阶方程化归为有限量 $y,p,q,r,s,t$};
+  \node[box,draw=softgreen,fill=lightgreen] (c) at (0,1.2)
+    {简单式：最高字母等于一个变量的函数（§1105）\\
+     如三阶 $r=X$、$r=Y$、$r=P$、$r=Q$};
+  \node[box,draw=softpurple,fill=lightpurple] (d) at (0,-0.5)
+    {可处理者：末位 $r=X$ 型（问题 141）\\
+     与倒数第二位 $r=Q$ 型（问题 142、143）};
+  \node[box,draw=softred,fill=lightred] (e) at (0,-2.0)
+    {其余简单式一般不可积（§1109、§1116）；\\
+     转向线性形式 $Ay+Bp+Cq+Dr+Es+\text{etc.}=0$};
+  \draw[->,very thick,deepblue] (a) -- (b);
+  \draw[->,very thick,softorange] (b) -- (c);
+  \draw[->,very thick,softgreen] (c) -- (d);
+  \draw[->,very thick,softpurple] (d) -- (e);
+  \node[align=center,font=\small] at (0,-3.3)
+    {译者示意图：本章由 $\partial^{n}y=0$ 出发，
+     分类简单式并解出其中可积者，\\
+     最后指出此后要展开的线性方程形式（§1116）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 140}
+\textbf{1100.} 取元素 $\partial x$ 为常量，求这些式子
+$\partial^{3}y=0$、$\partial^{4}y=0$、$\partial^{5}y=0$ 等，
+以及一般地这个式子 $\partial^{n}y=0$ 的完全积分
+（\emph{integrale completum}）。
+
+\emph{解。} 既然 $\partial x$ 是常量，方程 $\partial^{3}y=0$
+经积分给出 $\partial\partial y=\alpha\partial x^{2}$，由此
+再积分得 $\partial y=\alpha x\partial x+\beta\partial x$，
+最后 $y=\frac12\alpha x^{2}+\beta x+\gamma$。
+
+用类似的方法，由方程 $\partial^{4}y=0$ 经四次积分求得
+\[
+\begin{aligned}
+&1.)\ \partial^{3}y=\alpha\partial x^{3},\\
+&2.)\ \partial\partial y=\alpha x\partial x^{2}+\beta\partial x^{2},\\
+&3.)\ \partial y=\tfrac12\alpha xx\partial x
++\beta x\partial x+\gamma\partial x,
+\end{aligned}
+\]
+最后
+\[
+4.)\ y=\tfrac16\alpha x^{3}+\tfrac12\beta x^{2}+\gamma x+\delta.
+\]
+而由方程 $\partial^{5}y=0$，五次重复积分给出
+\[
+y=\tfrac1{24}\alpha x^{4}+\tfrac16\beta x^{3}
++\tfrac12\gamma x^{2}+\delta x+\varepsilon.
+\]
+而这个方程 $\partial^{6}y=0$ 的积分收集为
+\[
+y=\tfrac1{120}\alpha x^{5}+\tfrac1{24}\beta x^{4}
++\tfrac16\gamma x^{3}+\tfrac12\delta x^{2}+\varepsilon x+\zeta,
+\]
+这样便可进到这种形式 $\partial^{n}y=0$，无论其阶
+（\emph{gradus}）多高，只要 $n$ 是正整数。
+
+\section*{推论 1}
+\textbf{1101.} 因此从最简单的形式开始，积分按下列次序推进：
+\[
+\begin{array}{l|l}
+\text{式子} & \text{完全积分是}\\
+\partial y=0 & y=\alpha\\
+\partial\partial y=0 & y=\alpha x+\beta\\
+\partial^{3}y=0 & y=\frac12\alpha x^{2}+\beta x+\gamma\\
+\partial^{4}y=0 & y=\frac16\alpha x^{3}+\frac12\beta x^{2}
++\gamma x+\delta\\
+\text{etc.} & \qquad\text{etc.}
+\end{array}
+\]
+
+\section*{推论 2}
+\textbf{1102.} 因为常数 $\alpha$、$\beta$、$\gamma$ 等
+取决于我们的任意取舍，分数可以安全地舍去，于是有
+\[
+\begin{array}{l|l}
+\text{式子} & \qquad\text{积分}\\
+\partial y=0 & y=\alpha\\
+\partial\partial y=0 & y=\alpha x+\beta\\
+\partial^{3}y=0 & y=\alpha x^{2}+\beta x+\gamma\\
+\partial^{4}y=0 & y=\alpha x^{3}+\beta x^{2}+\gamma x+\delta\\
+\partial^{5}y=0 & y=\alpha x^{4}+\beta x^{3}+\gamma x^{2}
++\delta x+\varepsilon\\
+\text{etc.} & \qquad\text{etc.}
+\end{array}
+\]
+
+\section*{推论 3}
+\textbf{1103.} 因此微分式是几阶的，它的完全积分就包含
+几个任意常数；这些常数须按每个出现的情形，依照所规定的
+条件来确定。
+
+\section*{附注 1}
+\textbf{1104.} 置 $\partial y=p\partial x$、
+$\partial p=q\partial x$、$\partial q=r\partial x$、
+$\partial r=s\partial x$ 等，一切更高阶的微分方程都化归为
+有限量，其中不再有那个被取为常量的元素的任何考虑。
+由此一切微分方程的形式可以按下列方式表示：
+\[
+\begin{array}{l|l}
+\text{微分方程} & \qquad\text{一般形式}\\
+\text{I. 阶} & p=f\colon(x\ \text{et}\ y)\\
+\text{II. 阶} & q=f\colon(x,\,y,\,\text{et}\ p)\\
+\text{III. 阶} & r=f\colon(x,\,y,\,p,\,\text{et}\ q)\\
+\text{IV. 阶} & s=f\colon(x,\,y,\,p,\,q,\,\text{et}\ r)\\
+& \qquad\text{etc.}
+\end{array}
+\]
+其中量 $y$、$p$、$q$、$r$、$s$ 等在排除 $\partial x$ 后
+彼此这样相依：既然
+\[
+\partial x=\frac{\partial y}{p}=\frac{\partial p}{q}
+=\frac{\partial q}{r}=\frac{\partial r}{s}
+=\frac{\partial s}{t}\ \text{etc.},
+\]
+下列关系便成立
+\[
+\begin{aligned}
+&q\partial y=p\partial p,\quad r\partial y=p\partial q,\quad
+s\partial y=p\partial r,\quad t\partial y=p\partial s\ \text{etc.}\\
+&r\partial p=q\partial q,\quad s\partial p=q\partial r,\quad
+t\partial p=q\partial s\ \text{etc.}\\
+&s\partial q=r\partial r,\quad t\partial q=r\partial s\ \text{etc.}\\
+&t\partial r=s\partial s\ \text{etc.}
+\end{aligned}
+\]
+这些式子中有些本身可积分，如
+\[
+\int q\partial y=\tfrac12pp,\quad
+\int r\partial p=\tfrac12qq,\quad
+\int s\partial q=\tfrac12rr,\quad
+\int t\partial r=\tfrac12ss\ \text{etc.},
+\]
+由此再因 $\int z\partial v=vz-\int v\partial z$，
+得出这些
+\[
+\int y\partial q=yq-\tfrac12pp,\quad
+\int p\partial r=pr-\tfrac12qq,\quad
+\int q\partial s=qs-\tfrac12rr,\quad
+\int r\partial t=rt-\tfrac12ss,\ \text{etc.},
+\]
+借它们由前面的式子推得
+\[
+\int s\partial y=pr-\tfrac12qq,\qquad
+\text{由此}\qquad \int y\partial s=ys-pr+\tfrac12qq,
+\]
+\[
+\int t\partial p=qs-\tfrac12rr,\qquad
+\text{由此}\qquad \int p\partial t=pt-qs+\tfrac12rr,
+\]
+\[
+\int u\partial q=rt-\tfrac12ss,\qquad
+\text{由此}\qquad \int q\partial u=qu-rt+\tfrac12ss.
+\]
+由此进而确定 $\int y\partial u=yu-\int u\partial y$，
+而 $\dfrac{\partial y}{p}=\dfrac{\partial t}{u}$，由此
+\[
+\int y\partial u=yu-\int p\partial t
+=yu-pt+qs-\tfrac12rr.
+\]
+因此若再引入微分，我们将得到下列积分式
+\[
+\begin{aligned}
+\int y\partial y&=\tfrac12yy,\\
+\int y\partial^{3}y&=y\partial\partial y-\tfrac12\partial y^{2},\\
+\int y\partial^{5}y&=y\partial^{4}y-\partial y\,\partial^{3}y
++\tfrac12\partial\partial y^{2},\\
+\int y\partial^{7}y&=y\partial^{6}y-\partial y\,\partial^{5}y
++\partial\partial y\,\partial^{4}y-\tfrac12\partial^{3}y^{2},\\
+&\text{etc.}
+\end{aligned}
+\]
+这样，式子 $\int y\,\partial^{n}y$ 在 $n$ 为奇数时
+便是可积分的。
+
+\section*{附注 2}
+\textbf{1105.} 在二阶微分方程中，我们这样构成较简单的
+形式（\emph{formae simpliciores}）：使 $q$ 等于只是 $x$ 的
+函数、或只是 $y$ 的函数、或只是 $p$ 的函数；把大写字母
+写来表示小写字母的函数，这些便可表示为
+\[
+\text{或}\ q=X,\quad\text{或}\ q=Y,\quad\text{或}\ q=P.
+\]
+由此用类似的方法，对于三阶微分方程，我们可以构成
+较简单的形式
+\[
+r=X,\quad r=Y,\quad r=P,\quad r=Q,
+\]
+使之只含两个变量。而对于四阶，较简单的形式将是
+\[
+s=X,\quad s=Y,\quad s=P,\quad s=Q,\quad s=R,
+\]
+对于五阶则是
+\[
+t=X,\quad t=Y,\quad t=P,\quad t=Q,\quad t=R,\quad t=S,
+\]
+对于更高阶也如此继续。
+
+但这些形式并非都同样容许积分：有些连一次也不能，
+有些只能积分一次，有些则可经全部积分一直推进到
+$x$ 与 $y$ 之间的关系；每一阶中的第一个便是这类。
+而所提出的始终是：求出两个主变量 $x$ 与 $y$ 之间的关系。
+
+\section*{问题 141}
+\textbf{1106.} 置 $\partial y=p\partial x$、
+$\partial p=q\partial x$、$\partial q=r\partial x$、
+$\partial r=s\partial x$、$\partial s=t\partial x$ 等，
+对于微分的任一阶，若字母 $p$、$q$、$r$、$s$、$t$ 等
+中某一个等于 $x$ 的函数（设为 $X$），求 $x$ 与 $y$
+之间的关系。
+
+\emph{解。} 若第一，$p=X$，乘以 $\partial x$ 将有
+$p\partial x=\partial y=X\partial x$，由此
+$y=\int X\partial x$，这是一阶简单微分式的情形。
+
+设第二，$q=X$，将有 $q\partial x=\partial p=X\partial x$，
+由此 $p=\int X\partial x$，且
+$p\partial x=\partial y=\partial x\int X\partial x$，因此
+$y=\int\partial x\int X\partial x$，或借简单积分
+$y=x\int X\partial x-\int Xx\partial x$。
+
+设第三，$r=X$，因 $\partial q=r\partial x$，
+将有 $q=\int X\partial x$，由此
+\[
+p=\int q\partial x=\int\partial x\int X\partial x
+=x\int X\partial x-\int Xx\partial x,
+\]
+最后
+\[
+\begin{aligned}
+y=\int p\partial x
+&=\int\partial x\int\partial x\int X\partial x
+=\tfrac12xx\int X\partial x\\
+&\qquad-x\int Xx\partial x+\tfrac12\int Xxx\partial x.
+\end{aligned}
+\]
+
+设第四，$s=X$，求得
+$y=\int\partial x\int\partial x\int\partial x\int X\partial x$，
+这个表达式展开为
+\[
+y=\tfrac16x^{3}\int X\partial x-\tfrac12xx\int Xx\partial x
++\tfrac12x\int Xxx\partial x-\tfrac16\int Xx^{3}\partial x.
+\]
+
+设第五，$t=X$，将有
+$y=\int\partial x\int\partial x\int\partial x
+\int\partial x\int X\partial x$，或
+\[
+\begin{aligned}
+y={}&\tfrac1{24}x^{4}\int X\partial x
+-\tfrac16x^{3}\int Xx\partial x
++\tfrac14xx\int Xxx\partial x\\
+&-\tfrac16x\int Xx^{3}\partial x
++\tfrac1{24}\int Xx^{4}\partial x;
+\end{aligned}
+\]
+由此继续推进的规律是明显的。
+
+\section*{推论 1}
+\textbf{1107.} 因此方程是几阶微分的，就有几个积分式；
+而因为每一个都取一个任意常数，就有几个常数进入积分，
+使之成为完全的；这一点从前一种形式、即其中包含同样
+多个积分号的形式，也可理解。
+
+\section*{推论 2}
+\textbf{1108.} 取元素 $\partial x$ 为常量，下列按通常
+方式表达的式子，其完全积分将如下：
+\[
+\begin{aligned}
+\text{I.}\quad&\text{若}\ \partial y=X\partial x,
+\ \text{则}\ y=\int X\partial x,\\
+\text{II.}\quad&\text{若}\ \partial\partial y=X\partial x^{2},
+\ \text{则}\ 1y=x\int X\partial x-\int Xx\partial x,\\
+\text{III.}\quad&\text{若}\ \partial^{3}y=X\partial x^{3},
+\ \text{则}\\
+&\qquad 2y=xx\int X\partial x-2x\int Xx\partial x
++\int Xx^{2}\partial x,\\
+\text{IV.}\quad&\text{若}\ \partial^{4}y=X\partial x^{4},
+\ \text{则}\\
+&\qquad 6y=x^{3}\int X\partial x-3xx\int Xx\partial x
++3x\int Xx^{2}\partial x-\int Xx^{3}\partial x,\\
+\text{V.}\quad&\text{若}\ \partial^{5}y=X\partial x^{5},
+\ \text{则}\\
+&\qquad 24y=x^{4}\int X\partial x-4x^{3}\int Xx\partial x
++6xx\int Xx^{2}\partial x-4x\int Xx^{3}\partial x\\
+&\qquad\qquad+\int Xx^{4}\partial x,\\
+&\text{etc.}
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{1109.} 而我们上面放在第二位、包含函数 $Y$ 的
+那些式子，在二阶以后便不能积分。因为从第三阶起，
+式子 $r=Y$ 虽然我们知道
+\[
+r=\frac{p\partial q}{\partial y}
+=\frac{q\partial q}{\partial p}
+=\frac{\partial q}{\partial x},
+\]
+却无论如何不能积分；也不能由此用 $y$ 确定 $q$。
+因为取形式 $p\partial q=Y\partial y$，而因
+$p\partial p=q\partial y$ 有 $p=\dfrac{Y\partial y}{\partial q}$，
+将有
+\[
+\partial p=\frac{\partial y\,\partial Y}{\partial q}
++Y\partial.\frac{\partial y}{\partial q},
+\]
+由此消去 $p$，
+\[
+\frac{Y\partial y^{2}\partial Y}{\partial q^{2}}
++\frac{YY\partial y}{\partial q}\,
+\partial.\frac{\partial y}{\partial q}=q\partial y,
+\]
+这个方程固然是二阶的，却绝不在一般情形下容许求解。
+从第四类起，式子 $s=Y$ 因
+$\int s\partial y=pr-\frac12qq=\int Y\partial y$，
+可以积分一次，但由此不能再往前推进。而我们上面为
+每一阶放在末位、以及倒数第二位的那些较简单的式子，
+被发现是可处理的；因此让我们来考察它们的积分。
+
+\section*{问题 142}
+\textbf{1110.} 仍如迄今那样置 $\partial y=p\partial x$、
+$\partial p=q\partial x$、$\partial q=r\partial x$ 等，
+字母 $Y$、$P$、$Q$、$R$ 等表示同名小写字母的函数，
+考察这些简单式子的积分
+\[
+p=Y,\quad q=P,\quad r=Q,\quad s=R,\quad t=S,\quad\text{etc.}
+\]
+
+\emph{解。} 第一个方程因 $p=\dfrac{\partial y}{\partial x}$，
+立刻给出 $\partial x=\dfrac{\partial y}{Y}$，因此
+$x=\int\dfrac{\partial y}{Y}$。
+
+第二个方程 $q=P$ 因 $q=\dfrac{\partial p}{\partial x}$，
+给出 $\partial x=\dfrac{\partial p}{P}$，且
+$\partial y=\dfrac{p\partial p}{P}$，由此既然 $P$ 是 $p$ 的
+函数，两个变量 $x$ 与 $y$ 都由 $p$ 这样确定：
+\[
+x=\int\frac{\partial p}{P}\qquad\text{且}\qquad
+y=\int\frac{p\partial p}{P}.
+\]
+
+第三个方程 $r=Q$ 因 $r=\dfrac{\partial q}{\partial x}$，
+给出 $\partial x=\dfrac{\partial q}{Q}$，由此
+$q\partial x=\partial p=\dfrac{q\partial q}{Q}$，这样
+$x=\int\dfrac{\partial q}{Q}$ 且
+$p=\int\dfrac{q\partial q}{Q}$；由此我们收集到
+$p\partial x=\partial y
+=\dfrac{\partial q}{Q}\int\dfrac{q\partial q}{Q}$，因此
+$y=\int\dfrac{\partial q}{Q}\int\dfrac{q\partial q}{Q}$。
+因此两个变量 $x$ 与 $y$ 都由同一个变量 $q$ 这样确定：
+\[
+x=\int\frac{\partial q}{Q}\qquad\text{且}\qquad
+y=\int\frac{\partial q}{Q}\int\frac{q\partial q}{Q}.
+\]
+
+第四个方程 $s=R=\dfrac{\partial r}{\partial x}$ 给出
+$\partial x=\dfrac{\partial r}{R}$，由此我们收集到
+$r\partial x=\partial q=\dfrac{r\partial r}{R}$，这样
+$q=\int\dfrac{r\partial r}{R}$。再者，$q\partial x=\partial p$
+给出 $\partial p=\dfrac{\partial r}{R}\int\dfrac{r\partial r}{R}$，
+由此 $p=\int\dfrac{\partial r}{R}\int\dfrac{r\partial r}{R}$；
+而因为 $p\partial x=\partial y$，我们将有
+$\partial y=\dfrac{\partial r}{R}
+\int\dfrac{\partial r}{R}\int\dfrac{r\partial r}{R}$，
+因此两个主变量 $x$ 与 $y$ 都由 $r$ 这样确定：
+\[
+x=\int\frac{\partial r}{R}\qquad\text{且}\qquad
+y=\int\frac{\partial r}{R}\int\frac{\partial r}{R}
+\int\frac{r\partial r}{R}.
+\]
+
+第五个方程 $t=S$ 以类似方式处理，给出
+\[
+x=\int\frac{\partial s}{S}\qquad\text{且}\qquad
+y=\int\frac{\partial s}{S}\int\frac{\partial s}{S}
+\int\frac{\partial s}{S}\int\frac{s\partial s}{S},
+\]
+这样便容易继续推进。
+
+\section*{推论 1}
+\textbf{1111.} 由第二个式子可知，若 $x$ 等于 $p$ 的函数，
+使 $x=P$，将有 $y=\int p\partial P=Pp-\int P\partial p$，
+这一点本身是明显的。
+
+\section*{推论 2}
+\textbf{1112.} 而若 $x=Q$，因 $\partial x=\partial Q$，
+将有 $q\partial x=\partial p=q\partial Q$，且
+$p=\int q\partial Q$，由此
+\[
+y=\int\partial Q\int q\partial Q,\qquad\text{或}\qquad
+y=Q\int q\partial Q-\int qQ\partial Q.
+\]
+或者还有，既然
+$y=\int\partial Q\,(qQ-\int Q\partial q)$，将有
+$y=\frac12qQQ+\frac12\int QQ\partial q-Q\int Q\partial q$，
+或以这种方式
+\[
+2y=QQq-2Q\int Q\partial q+\int QQ\partial q.
+\]
+
+\section*{推论 3}
+\textbf{1113.} 用类似的方法，若 $x=R$，将有
+$q=\int r\partial x=\int r\partial R$ 且
+$p=\int q\partial x=\int\partial R\int r\partial R$，
+以及
+\[
+\begin{aligned}
+y&=\int p\partial x=\int\partial R\int\partial R\int r\partial R,
+\qquad\text{或}\\
+2y&=\int\partial R\,
+\bigl(RRr-2R\int R\partial r+\int RR\partial r\bigr),
+\end{aligned}
+\]
+这是按前一个推论。因此经类似的化简，
+\[
+6y=R^{3}r-3RR\int R\partial r+3R\int RR\partial r
+-\int R^{3}\partial r.
+\]
+
+\section*{推论 4}
+\textbf{1114.} 而若 $x=S$，经类似的化简将求得
+\[
+24y=S^{4}s-4S^{3}\int S\partial s+6SS\int SS\partial s
+-4S\int S^{3}\partial s+\int S^{4}\partial s;
+\]
+由此因此，逆着微分往回走，
+\[
+\begin{aligned}
+24p\partial S={}&4S^{3}s\partial S
+-12SS\partial S\int S\partial s
++12S\partial S\int SS\partial s
+-4\partial S\int S^{3}\partial s,
+\end{aligned}
+\]
+或
+\[
+\begin{aligned}
+6p&=S^{3}s-3SS\int S\partial s+3S\int SS\partial s
+-\int S^{3}\partial s,\qquad\text{且}\\
+2q&=SSs-2S\int S\partial s+\int SS\partial s,
+\end{aligned}
+\]
+然后 $r=Ss-\int S\partial s$ 且 $s=s$。
+
+\section*{问题 143}
+\textbf{1115.} 记号仍与迄今所用的相同，考察这些
+较简单式子的积分
+\[
+q=Y,\quad r=P,\quad s=Q,\quad t=R,\quad\text{etc.}
+\]
+
+\emph{解。} 对于第一个式子 $q=Y$，既然
+$q=\dfrac{p\partial p}{\partial y}$，将有
+$p\partial p=Y\partial y$ 且 $pp=2\int Y\partial y$，
+由此 $p=\surd\bigl(2\int Y\partial y\bigr)
+=\dfrac{\partial y}{\partial x}$，由此收集到
+$x=\int\dfrac{\partial y}{\surd\bigl(2\int Y\partial y\bigr)}$，
+这样 $x$ 由 $y$ 确定。
+
+对于第二个式子 $r=P$，因 $r=\dfrac{q\partial q}{\partial p}$，
+我们将有 $q\partial q=P\partial p$ 且
+$q=\surd\bigl(2\int P\partial p\bigr)
+=\dfrac{\partial p}{\partial x}$，由此我们断定
+\[
+x=\int\frac{\partial p}{\surd\bigl(2\int P\partial p\bigr)},
+\qquad\text{且}\qquad
+y=\int\frac{p\partial p}{\surd\bigl(2\int P\partial p\bigr)}.
+\]
+
+对于第三个式子 $s=Q$，因 $s=\dfrac{r\partial r}{\partial q}$，
+将有
+\[
+r=\surd\bigl(2\int Q\partial q\bigr)
+=\frac{q\partial q}{\partial p},
+\]
+由此得出 $p=\int\dfrac{q\partial q}
+{\surd\bigl(2\int Q\partial q\bigr)}$。而既然
+$r=\dfrac{\partial q}{\partial x}$，将有
+$\partial x=\dfrac{\partial q}
+{\surd\bigl(2\int Q\partial q\bigr)}$，且因
+$p\partial x=\partial y$，我们将有
+\[
+x=\int\frac{\partial q}{\surd\bigl(2\int Q\partial q\bigr)},
+\qquad\text{且}\qquad
+y=\int\frac{\partial q}{\surd\bigl(2\int Q\partial q\bigr)}
+\int\frac{q\partial q}{\surd\bigl(2\int Q\partial q\bigr)}.
+\]
+
+对于第四个式子 $t=R$，因 $t=\dfrac{s\partial s}{\partial r}$，
+我们得到 $s=\surd\bigl(2\int R\partial r\bigr)$。而
+$s=\dfrac{\partial r}{\partial x}$，由此
+$\partial x=\dfrac{\partial r}
+{\surd\bigl(2\int R\partial r\bigr)}$。还有
+$s=\dfrac{r\partial r}{\partial q}$，因此
+$q=\int\dfrac{r\partial r}{\surd\bigl(2\int R\partial r\bigr)}$；
+但因为 $p=\int q\partial x$，便有
+$p=\int\dfrac{\partial r}{\surd\bigl(2\int R\partial r\bigr)}
+\int\dfrac{r\partial r}{\surd\bigl(2\int R\partial r\bigr)}$，
+由此产生 $y=\int p\partial x$。因此 $x$ 与 $y$ 都由 $r$
+这样确定：
+\[
+\begin{aligned}
+x&=\int\frac{\partial r}{\surd\bigl(2\int R\partial r\bigr)},
+\qquad\text{且}\\
+y&=\int\frac{\partial r}{\surd\bigl(2\int R\partial r\bigr)}
+\int\frac{\partial r}{\surd\bigl(2\int R\partial r\bigr)}
+\int\frac{r\partial r}{\surd\bigl(2\int R\partial r\bigr)}.
+\end{aligned}
+\]
+
+对于第五个式子 $u=S$，因 $u=\dfrac{t\partial t}{\partial s}$，
+我们得到 $t=\surd\bigl(2\int S\partial s\bigr)
+=\dfrac{\partial s}{\partial x}$，这样
+$\partial x=\dfrac{\partial s}
+{\surd\bigl(2\int S\partial s\bigr)}$。还有
+$t=\dfrac{s\partial s}{\partial r}$，因此
+$r=\int\dfrac{s\partial s}{\surd\bigl(2\int S\partial s\bigr)}$。
+然后 $q=\int r\partial x$、$p=\int q\partial x$ 且
+$y=\int p\partial x$，由此构成
+\[
+\begin{aligned}
+x&=\int\frac{\partial s}{\surd\bigl(2\int S\partial s\bigr)}
+\qquad\text{且}\\
+y&=\int\frac{\partial s}{\surd\bigl(2\int S\partial s\bigr)}
+\int\frac{\partial s}{\surd\bigl(2\int S\partial s\bigr)}
+\int\frac{\partial s}{\surd\bigl(2\int S\partial s\bigr)}
+\int\frac{s\partial s}{\surd\bigl(2\int S\partial s\bigr)}.
+\end{aligned}
+\]
+
+\section*{附注}
+\textbf{1116.} 这些就是可以解出上面列举的那些较简单
+式子的情形，也看不出其余式子可用什么方法处理。
+在更复合的形式中，可处理的情形要少得多，其中
+$\dfrac{\partial^{n}y}{\partial x^{n}}$ 等于两个或更多
+变量的函数；由于这种匮乏，在本节中我们几乎没有什么
+可以阐述的。而那些可用迄今所发现的方法处理的方程，
+其一般形式大致是
+\[
+Ay+B\cdot\frac{\partial y}{\partial x}
++C\cdot\frac{\partial^{2}y}{\partial x^{2}}
++D\cdot\frac{\partial^{3}y}{\partial x^{3}}
++\text{etc.}=0,
+\]
+取元素 $\partial x$ 为常量；置
+$\partial y=p\partial x$、$\partial p=q\partial x$、
+$\partial q=r\partial x$ 等，它也可以表示为
+\[
+Ay+Bp+Cq+Dr+Es+\text{etc.}=0.
+\]
+其次，以这种更宽广形式包含的方程也容许求解：
+\[
+Ay+Bp+Cq+Dr+Es+\text{etc.}=X,
+\]
+其中 $X$ 表示 $x$ 的任一函数。此外还有下列形式，
+它们固然可化归为前面的形式，
+\[
+Ay+\frac{Bp}{x}+\frac{Cq}{x^{2}}+\frac{Dr}{x^{3}}
++\frac{Es}{x^{4}}+\text{etc.}=0
+\qquad\text{与}\qquad
+Ay+\frac{Bp}{x}+\frac{Cq}{xx}+\frac{Dr}{x^{3}}
++\frac{Es}{x^{4}}+\text{etc.}=X,
+\]
+它们的求解也同样成功，无论微分的阶升得多高；
+因此我们的论述将围绕这些方程的展开进行。
+
+% 本文件止于 §1116（原书 p.309）；全章 §1100--§1116、
+% 问题 140--143 已全译。下一章 Caput II 始于原书 p.310
+% （§1117，问题 144）。

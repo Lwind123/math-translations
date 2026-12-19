@@ -1,0 +1,1585 @@
+% 欧拉《积分学原理》卷二 第一部分（Sectio prima）第五章
+% De integratione aequationum differentialium secundi gradus,
+% in quibus altera variabilis unam dimensionem non superat, per factores
+% 《借因子积分另一变量不超过一维的二阶微分方程》
+% 底本：source/vol2.pdf（拉丁原文，公有领域），原书 p.97--126，
+% 即 §865--§905（问题 107--111 及其推论、附注与例题）；
+% 第六章自原书 p.127、§906（问题 112）起。
+% 本文件为全章：§865--§905（原书 p.97--126），
+% 即问题 107、108、109、110、111 及其推论、附注与例题；
+% 其中 §888--§905（原书 p.111 下半--126）为续译部分，
+% 含例题 2 的十种情形、问题 110、111 等，至章末 §905 止。
+% 自拉丁原文逐句翻译，未转译 Ian Bruce 或任何现代英译。
+% 记号从原书：微分记作 \partial x，平方写作 xx、yy、pp、VV 等，
+% e 为指数函数的底，\int 为积分号，Const. 为常数；
+% A、B、P、Q、X、V、M、N、K、L 及希腊字母从原书。
+% 原书疑似漏印处照录并加译注，未默改（见 §875、§886--§887）。
+% l 为双曲对数（今自然对数），sin. 照录原书缩写。
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+
+\chapter{借因子积分另一变量不超过一维的二阶微分方程}
+% De integratione aequationum differentialium secundi gradus,
+% in quibus altera variabilis unam dimensionem non superat, per factores
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+  % 因子法图景（§865--§867）：特征方程 \lambda\lambda-A\lambda+B=0
+  % 的两根 f、g 给出两个因子 e^{fx}、e^{gx}，两次积分降阶。
+  \draw[->,gray] (-0.4,0) -- (4.4,0) node[right] {$\lambda$};
+  \draw[->,gray] (0,-0.9) -- (0,2.9)
+    node[above] {$\lambda\lambda-A\lambda+B$};
+  \draw[deepblue,very thick,domain=0.3:3.9,smooth]
+    plot (\x,{0.5*(\x-1.1)*(\x-3.1)});
+  \fill[softred] (1.1,0) circle (3pt);
+  \fill[softgreen] (3.1,0) circle (3pt);
+  \node[softred,below] at (1.1,-0.08) {$f$};
+  \node[softgreen,below] at (3.1,-0.08) {$g$};
+  \node[deepblue,align=center,font=\small] at (1.9,1.95)
+    {$\lambda\lambda-A\lambda+B=0$\\（§865）};
+  \node[draw=softorange,fill=lightorange,rounded corners,
+        align=center,font=\small] at (8.45,2.55)
+    {原方程\\ $\partial\partial y+A\partial x\partial y
+      +By\partial x^{2}=X\partial x^{2}$};
+  \node[draw=softred,fill=lightred,rounded corners,
+        align=center,font=\small] at (8.45,1.15)
+    {乘因子 $e^{fx}$：一阶方程\\
+     $\partial y+gy\partial x
+      =e^{-fx}\partial x\int e^{fx}X\partial x$（§867）};
+  \node[draw=softgreen,fill=lightgreen,rounded corners,
+        align=center,font=\small] at (8.45,-0.15)
+    {再乘 $e^{gx}$ 积分，得 $y$（§865）};
+  \draw[->,softorange,very thick] (8.45,2.0) -- (8.45,1.75);
+  \draw[->,softpurple,very thick] (8.45,0.55) -- (8.45,0.25);
+  \node[align=center,font=\small] at (6.2,-2.05)
+    {另一变量 $y$ 及其微分在方程中至多一维，\\
+     故可借只含 $x$ 的因子使方程可积（§865--§869），\\
+     乃至借含 $p=\dfrac{\partial y}{\partial x}$ 的因子
+     $Mp+Ny$（§879）};
+\end{tikzpicture}
+\end{center}
+
+\section*{问题 107}
+\textbf{865.} 取元素 $\partial x$ 为常量，若提出这个方程
+\[
+\partial\partial y+A\partial x\partial y+By\partial x^{2}=X\partial x^{2},
+\]
+其中 $X$ 表示 $x$ 的任意函数，求 $x$ 的一个函数，方程乘以它
+便成为可积的。
+
+\emph{解。} 置 $\partial y=p\partial x$，使之化为一阶微分形式
+\[
+\partial p+Ap\partial x+By\partial x=X\partial x,
+\]
+它乘以 $V$（$x$ 的某个函数）便成为可积的；即
+\[
+V\partial p+AVp\partial x+BVy\partial x=VX\partial x,
+\]
+其中后一端 $VX\partial x$ 既是可积的，前一端也必然如此。
+而首先显然，它积分的一部分将是 $Vp$，因此置它为
+$Vp+S=\int VX\partial x$，便有
+\[
+\partial S=-p\partial V+AVp\partial x+BVy\partial x,
+\]
+即
+\[
+\partial S=\partial y\left(AV-\frac{\partial V}{\partial x}\right)
++BVy\partial x,
+\]
+这一形式取 $V=e^{\lambda x}$ 便可使之可积；因为这时
+\[
+\partial S=e^{\lambda x}\bigl[(A-\lambda)\partial y+By\partial x\bigr]
+\quad\text{且}\quad S=(A-\lambda)e^{\lambda x}y,
+\]
+其中 $\lambda$ 必须这样取，使
+\[
+A\lambda-\lambda\lambda=B,\qquad\text{即}\qquad
+\lambda\lambda-A\lambda+B=0.
+\]
+于是便有
+\[
+e^{\lambda x}p+(A-\lambda)e^{\lambda x}y=\int e^{\lambda x}X\partial x,
+\]
+即
+\[
+\partial y+(A-\lambda)y\partial x
+=e^{-\lambda x}\partial x\int e^{\lambda x}X\partial x,
+\]
+它再乘以 $e^{(A-\lambda)x}$ 又成为可积的，并给出
+\[
+e^{(A-\lambda)x}y
+=\int e^{(A-2\lambda)x}\partial x\int e^{\lambda x}X\partial x.
+\]
+因为 $\lambda$ 是方程 $\lambda\lambda-A\lambda+B=0$ 的一个根，
+若把它的两根记作 $f$ 与 $g$，使 $\lambda=f$，便有 $A-\lambda=g$，
+而积分方程为
+\[
+e^{gx}y=\int e^{(g-f)x}\partial x\int e^{fx}X\partial x,
+\]
+即
+\[
+e^{gx}y=\frac{1}{g-f}e^{(g-f)x}\int e^{fx}X\partial x
+-\frac{1}{g-f}\int e^{gx}X\partial x,
+\]
+它化为上面求得的形式
+\[
+y=\frac{1}{g-f}e^{-fx}\int e^{fx}X\partial x
+-\frac{1}{g-f}e^{-gx}\int e^{gx}X\partial x.
+\]
+
+\section*{推论 1}
+\textbf{866.} 因此，所提出的方程，即由它产生的
+\[
+\partial p+Ap\partial x+By\partial x=X\partial x,
+\]
+若乘以 $e^{\lambda x}$ 便成为可积的，其中
+$\lambda\lambda-A\lambda+B=0$，这样便有两个因子，或 $e^{fx}$
+或 $e^{gx}$。
+
+\section*{推论 2}
+\textbf{867.} 而它乘以因子 $e^{fx}$ 后，它的积分将是
+\[
+\partial y+gy\partial x=e^{-fx}\partial x\int e^{fx}X\partial x,
+\]
+这样借积分便化归为一阶微分方程，它再乘以 $e^{gx}$ 便重新
+成为可积的。
+
+\section*{附注}
+\textbf{868.} 乘子 $V$ 必须这样确定，使式子
+$\partial y\bigl(AV-\dfrac{\partial V}{\partial x}\bigr)+BVy\partial x$
+本身成为可积的。这时因为 $V$ 是 $x$ 的函数，积分将是
+$y\bigl(AV-\dfrac{\partial V}{\partial x}\bigr)$，由此必然有
+\[
+A\partial V-\frac{\partial\partial V}{\partial x}=BV\partial x,
+\qquad\text{即}\qquad
+\partial\partial V-A\partial x\partial V+BV\partial x^{2}=0,
+\]
+所求因子 $V$ 的求得便取决于这个方程的积分。而取它的一个
+特积分便足够了；因为只要所提出的方程成为可积的，为使积分
+成为完全的所需的任意常数，便由积分本身引入。
+
+\section*{问题 108}
+\textbf{869.} 取元素 $\partial x$ 为常量，若提出这个方程
+\[
+\partial\partial y+P\partial y\partial x+Qy\partial x^{2}=X\partial x^{2},
+\]
+其中 $P$、$Q$ 与 $X$ 是 $x$ 的任意函数，求乘子 $V$，它是 $x$
+的函数，方程借它成为可积的。
+
+\emph{解。} 因为方程乘以 $V$ 后，
+\[
+V\partial\partial y+VP\partial y\partial x+VQy\partial x^{2}
+=VX\partial x^{2},
+\]
+是可积的，把前一部分的积分置为 $V\partial y+Sy\partial x$，
+因为它不能有别的形式，并且必须有
+\[
+VP\partial y\partial x+VQy\partial x^{2}
+=\partial y\partial V+S\partial y\partial x+y\partial S\partial x,
+\]
+其中 $S$ 必然是 $x$ 的函数，便有
+$VP\partial x=\partial V+S\partial x$ 与 $VQ\partial x^{2}=\partial S$。
+由此又有 $S=VP-\dfrac{\partial V}{\partial x}$，因此乘子 $V$
+必须由这个方程确定：
+\[
+VQ\partial x=V\partial P+P\partial V-\frac{\partial\partial V}{\partial x},
+\]
+即
+\[
+\partial\partial V-P\partial V\partial x
++V\partial x\bigl(Q\partial x-\partial P\bigr)=0,
+\]
+它若能解出，或至少它的某个特积分能为人所知，从而得到乘子
+$V$，所提出方程的积分便将是
+\[
+V\partial y+y\bigl(VP\partial x-\partial V\bigr)
+=\partial x\int VX\partial x,
+\]
+它若再乘以 $\dfrac{1}{VV}e^{\int P\partial x}$，便重新成为
+可积的；因为将得到积分
+\[
+\frac{y}{V}e^{\int P\partial x}
+=\int\frac{\partial x}{VV}e^{\int P\partial x}\int VX\partial x,
+\]
+即
+\[
+y=e^{-\int P\partial x}V\int
+\frac{e^{\int P\partial x}\partial x}{VV}\int VX\partial x,
+\]
+借这双重积分号引入两个任意常数，构成完全积分。
+
+\section*{推论 1}
+\textbf{870.} 因此乘子 $V$ 的求得也取决于一个二阶微分方程的
+求解，而这个方程应视为比所提出的更简单，因为它不牵涉函数
+$X$，并且量 $V$ 连同它的微分 $\partial V$ 与 $\partial\partial V$
+处处构成一维。
+
+\section*{推论 2}
+\textbf{871.} 因此若置 $V=e^{\int v\partial x}$，量 $v$ 将由这个
+一阶微分方程确定：
+\[
+\partial v+vv\partial x-Pv\partial x+Q\partial x-\partial P=0,
+\]
+若至少它的特积分已知，所提出方程的积分便能完成。
+
+\section*{推论 3}
+\textbf{872.} 而给定乘子 $V$，反过来所提出方程的性质也被确定，
+使它以这种方式成为可积的。因为将有，或
+\[
+Q=\frac{\partial P}{\partial x}+\frac{P\partial V}{V\partial x}
+-\frac{\partial\partial V}{V\partial x^{2}},
+\qquad\text{或}\qquad
+\partial P+\frac{P\partial V}{V}
+=Q\partial x-\frac{\partial\partial V}{V\partial x},
+\]
+或积分得
+\[
+PV=\frac{\partial V}{\partial x}+\int QV\partial x,
+\qquad\text{即}\qquad
+P=\frac{\partial V}{V\partial x}+\frac{\int QV\partial x}{V}.
+\]
+
+\section*{例题 1}
+\textbf{873.} 确定二阶微分方程
+\[
+\partial\partial y+P\partial y\partial x+Qy\partial x^{2}=X\partial x^{2}
+\]
+的形式，使它乘以 $e^{\lambda x}$ 成为可积的。
+
+置乘子 $V=e^{\int v\partial x}=e^{\lambda x}$，便有 $v=\lambda$，
+并且必须满足这个方程
+\[
+\lambda\lambda\partial x-\lambda P\partial x+Q\partial x-\partial P=0,
+\]
+由此 $Q=\lambda P-\lambda\lambda+\dfrac{\partial P}{\partial x}$。
+因此首先，若 $P$ 与 $Q$ 是常数，例如 $P=A$ 与 $Q=B$，便发生
+此事，而这时 $\lambda$ 必须由这个方程
+$\lambda\lambda-A\lambda+B=0$ 确定，这正是上面处理过的情形。
+此外，$P$ 无论是 $x$ 的什么函数，只要
+$Q=\lambda P-\lambda\lambda+\dfrac{\partial P}{\partial x}$，
+方程乘以 $e^{\lambda x}$ 便将是可积的，其积分为
+\[
+e^{\lambda x}\bigl[\partial y+y\partial x(P-\lambda)\bigr]
+=\partial x\int e^{\lambda x}X\partial x,
+\]
+即
+\[
+\partial y+(P-\lambda)y\partial x
+=e^{-\lambda x}\partial x\int e^{\lambda x}X\partial x,
+\]
+它再乘以 $e^{\int P\partial x-\lambda x}$ 并积分，给出
+\[
+y=e^{-\int P\partial x+\lambda x}
+\int e^{\int P\partial x-2\lambda x}\partial x
+\int e^{\lambda x}X\partial x.
+\]
+
+\section*{推论}
+\textbf{874.} 设 $P=A+\alpha x$ 与 $Q=B+\beta x$，便有
+\[
+B+\beta x=A\lambda+\alpha\lambda x-\lambda\lambda+\alpha,
+\]
+因此 $B=A\lambda-\lambda\lambda+\alpha$ 且 $\beta=\alpha\lambda$，
+由此因为 $\lambda=\dfrac{\beta}{\alpha}$，系数 $A$、$B$、
+$\alpha$、$\beta$ 必须这样相配，使
+\[
+B\alpha\alpha=A\alpha\beta-\beta\beta+\alpha^{3},
+\qquad\text{即}\qquad
+B\alpha\alpha+\beta\beta=\alpha(A\beta+\alpha\alpha).
+\]
+
+\section*{例题 2}
+\textbf{875.} 确定二阶微分方程
+\[
+\partial\partial y+P\partial y\partial x+Qy\partial x^{2}=X\partial x^{2}
+\]
+的形式，使它乘以 $e^{\int v\partial x}$ 成为可积的，其中
+$v=\dfrac{\lambda}{x}+\mu x^{n}$。
+
+因为必须有
+$\partial v+vv\partial x-Pv\partial x+Q\partial x-\partial P=0$，
+便有
+\[
+\left.
+\begin{aligned}
+&-\frac{\lambda}{xx}+\mu n x^{n-1}
+-\frac{\lambda P}{x}-\mu Px^{n}\\
+&+\frac{\lambda\lambda}{xx}+2\lambda\mu x^{n-1}
++\mu\mu x^{2n}+Q-\frac{\partial P}{\partial x}
+\end{aligned}
+\right\}=0,
+\]
+因此
+\[
+Q=\frac{\lambda(1-\lambda)}{xx}-(2\lambda+n)\mu x^{n-1}
+-\mu\mu x^{2n}+\frac{\lambda P}{x}+\mu Px^{n}
++\frac{\partial P}{\partial x}.
+\]
+我们置 $P=\dfrac{\alpha}{x}+\beta x^{n}$，便有
+\[
+\begin{aligned}
+Q={}&\frac{1}{xx}\bigl(\lambda-\lambda\lambda+\alpha\lambda-\alpha\bigr)
++x^{n-1}\bigl(\beta\lambda+\alpha\mu+\beta n-2\lambda\mu-n\mu\bigr)\\
+&+x^{2n}(\beta\mu-\mu\mu).
+\end{aligned}
+\]
+设 $Q=\dfrac{\gamma}{xx}+\delta x^{n-1}+\varepsilon x^{2n}$，
+便必须有
+\[
+\lambda\lambda-(\alpha+1)\lambda+\alpha+\gamma=0,
+\]
+\[
+\beta(\lambda+n)+\mu(\alpha-2\lambda-n)=\delta,
+\qquad\text{且}\qquad \mu(\beta-\mu)=\varepsilon,
+\]
+由此不仅乘子的字母 $\lambda$ 与 $\mu$，而且字母 $\alpha$、
+$\beta$、$\gamma$、$\delta$、$\varepsilon$ 之间的确定关系
+也被确定。
+
+例如若 $\gamma=0$ 且 $\delta=0$，便有
+$(\lambda-\alpha)(\lambda-1)=0$，由此 $\lambda=\alpha$；这时
+$(\beta-\mu)(\alpha+n)=0$，因此 $\alpha=\lambda=-n$ 且
+$\mu\mu-\beta\mu+\varepsilon=0$。即方程
+\[
+\partial\partial y+\partial x\partial y
+\left(\beta x^{n}-\frac{n}{x}\right)
++\varepsilon x^{2n}y\partial x^{2}=X\partial x^{2}
+\]
+接受乘子 $e^{\int v\partial x}$，其中
+$v=-\dfrac{n}{x}+\mu x^{n}$，$\mu$ 这样取，使
+$\mu\mu-\beta\mu+\varepsilon=0$（译注：原书此处印作
+$\mu\mu-\mu+\varepsilon=0$，疑漏 $\beta$，照上文关系补正并注明）。
+因此乘子将是
+\[
+V=\frac{1}{x^{n}}e^{\frac{\mu}{n+1}x^{n+1}}
+\qquad\text{且}\qquad
+e^{\int P\partial x}
+=\frac{1}{x^{n}}e^{\frac{\beta}{n+1}x^{n+1}}.
+\]
+因此若我们置 $\dfrac{1}{n+1}x^{n+1}=t$，便有
+\[
+y=x^{n}e^{-\beta t}\frac{1}{x^{n}}e^{\mu t}
+\int e^{\beta t-2\mu t}x^{n}\partial x
+\int\frac{e^{\mu t}X\partial x}{x^{n}},
+\]
+即
+\[
+y=e^{(\mu-\beta)t}\int e^{(\beta-2\mu)t}x^{n}\partial x
+\int\frac{e^{\mu t}X\partial x}{x^{n}}.
+\]
+
+\section*{推论 1}
+\textbf{876.} 若取 $\gamma=0$ 且 $\varepsilon=0$，便有
+$\mu=\beta$，$\beta(\alpha-\lambda)=\delta$ 且
+$(\lambda-\alpha)(\lambda-1)=0$，由此 $\lambda=1$，且
+$\delta=(\alpha-1)\beta$，因此
+\[
+P=\frac{\alpha}{x}+\beta x^{n},\qquad
+Q=(\alpha-1)\beta x^{n-1},
+\]
+而方程
+\[
+\partial\partial y+\left(\frac{\alpha}{x}+\beta x^{n}\right)
+\partial x\partial y+(\alpha-1)\beta x^{n-1}y\partial x^{2}
+=X\partial x^{2}
+\]
+的乘子 $V=e^{\int v\partial x}$，其中
+$v=\dfrac{1}{x}+\beta x^{n}$，使
+\[
+V=xe^{\frac{\beta}{n+1}x^{n+1}}
+\qquad\text{且}\qquad
+e^{\int P\partial x}=x^{\alpha}e^{\frac{\beta}{n+1}x^{n+1}}.
+\]
+
+\section*{推论 2}
+\textbf{877.} 因此在此情形，置 $\dfrac{1}{n+1}x^{n+1}=t$，
+积分将是
+\[
+y=x^{1-\alpha}\int x^{\alpha-2}e^{-\beta t}\partial x
+\int e^{\beta t}Xx\partial x,
+\]
+这一形式不能表示得更简单，因为一般说来式子
+$e^{-\beta t}x^{\alpha-2}\partial x$ 不容许积分。
+
+\section*{附注}
+\textbf{878.} 因此，因为使这类方程
+\[
+\partial\partial y+P\partial x\partial y+Qy\partial x^{2}=X\partial x^{2}
+\]
+成为可积的乘子的求得，要求解这个方程
+\[
+\partial\partial V-P\partial V\partial x
++V\partial x\bigl(Q\partial x-\partial P\bigr)=0,
+\]
+它包含在这一形式中：
+\[
+\partial\partial y+P\partial x\partial y+Qy\partial x^{2}=0,
+\]
+便须看这一形式也应如何借乘子来处理。若设它的乘子为 $V$，
+$x$ 的某个函数，便又回到前一形式
+\[
+\partial\partial V-P\partial V\partial x
++V\partial x\bigl(Q\partial x-\partial P\bigr)=0,
+\]
+而若设这个乘子为 $U$，$x$ 的函数，它将由这个方程确定：
+\[
+\partial\partial U+P\partial U\partial x+QU\partial x^{2}=0,
+\]
+因此解出这两个方程中的任一个便足够了。而在上面我们置
+$y=uv$ 时，确实达到了后一个方程；但这两个方程之一取决于
+另一个，并不奇怪，因为前者由后者置
+$U=e^{-\int P\partial x}V$ 而产生，后者则由前者置
+$V=e^{\int P\partial x}U$ 而产生，如试一试便容易明白。
+因此，因为用这种方式不能消除困难（若有困难发生），便须
+探究，某种乘子是否能完成此事，它牵涉两个变量 $x$ 与 $y$
+连同它们的微分 $\partial x$ 与 $\partial y$，即
+$p=\dfrac{\partial y}{\partial x}$。而容易看出，排除微分是
+做不到的；因为若乘子是 $x$ 与 $y$ 的函数 $V$，由第一项
+$\partial\partial y$ 将产生积分的一部分 $V\partial y$，而它
+微分时，置 $\partial V=M\partial x+N\partial y$，将在微分中
+牵涉一部分 $N\partial y^{2}$，它在方程中并不出现，也不能
+借积分的其余部分消去。因此我们用这类乘子来试此事，它们
+也包含微分之比 $p=\dfrac{\partial y}{\partial x}$；并且因为
+$y$ 本身连同它的微分处处是相同的维数，乘子中也必然有
+同一性质；因为若其中有不同的维数，每一部分都会单独完成
+此事。
+
+\section*{问题 109}
+\textbf{879.} 取元素 $\partial x$ 为常量，确定条件，使这一形式
+的乘子 $Mp+Ny$（其中 $p=\dfrac{\partial y}{\partial x}$，且
+$M$ 与 $N$ 是 $x$ 的函数）使这个方程成为可积的：
+\[
+\partial\partial y+P\partial x\partial y+Qy\partial x^{2}=0,
+\]
+其中 $P$ 与 $Q$ 是 $x$ 的函数。
+
+\emph{解。} 因为 $\partial y=p\partial x$，我们的方程是
+\[
+\partial p+Pp\partial x+Qy\partial x=0,
+\]
+它乘以 $Mp+Ny$ 成为
+\[
+Mp\partial p+Ny\partial p+MPp\partial y+NP y\partial y
++NQyy\partial x+MQy\partial y=0,
+\]
+它必须是可积的。因为受微分 $\partial p$ 影响的项，可积的
+部分将是 $\tfrac12Mpp+Nyp$，因此把积分本身置为
+$=\tfrac12Mpp+Nyp+S$。它的微分既必须给出那个方程本身，
+我们便有
+\[
+\begin{aligned}
+\partial S={}&MPp\partial y+NP y\partial y+NQyy\partial x
++MQy\partial y\\
+&-\tfrac12pp\partial M-yp\partial N-Np\partial y,
+\end{aligned}
+\]
+因此这一式子必须是可积的，它既只包含一阶微分 $\partial x$
+与 $\partial y$，量 $p$ 便必然从计算中退出。因此置
+$\partial M=M'\partial x$ 与 $\partial N=N'\partial x$，因为
+$p\partial x=\partial y$，含 $p$ 的第一项必须化为零，使
+\[
+MPp\partial y-\tfrac12M'p\partial y-Np\partial y=0,
+\]
+即 $MP-\tfrac12M'-N=0$，或
+$N=MP-\dfrac{\partial M}{2\partial x}$。
+
+这时便有
+\[
+\partial S=y\partial y\,(NP+MQ-N')+NQyy\partial x,
+\]
+这一式子的积分是
+\[
+S=\tfrac12yy\,(NP+MQ-N'),\qquad\text{或}\qquad
+S=yy\int NQ\partial x,
+\]
+这两种形式必须相合，由此
+\[
+NP+MQ-\frac{\partial N}{\partial x}=2\int NQ\partial x,
+\]
+即
+\[
+N\partial P+P\partial N+M\partial Q+Q\partial M
+-\frac{\partial\partial N}{\partial x}-2NQ\partial x=0,
+\]
+这个方程与那个 $N=MP-\dfrac{\partial M}{2\partial x}$ 相联，
+便确定所求的条件，于是积分方程为
+\[
+\tfrac12Mpp+Nyp+\tfrac12yy
+\left(NP+MQ-\frac{\partial N}{\partial x}\right)=C.
+\]
+
+\section*{推论 1}
+\textbf{880.} 若函数 $P$ 与 $Q$ 给定，并须由此确定 $M$ 与 $N$，
+因为 $N=MP-\dfrac{\partial M}{2\partial x}$，便有
+\[
+\partial N=M\partial P+P\partial M-\frac{\partial\partial M}{2\partial x},
+\]
+而函数 $M$ 将由这个方程确定：
+\[
+\begin{aligned}
+&\frac{\partial^{3}M}{2\partial x^{2}}
+-\frac{3P\partial\partial M}{2\partial x}\\
+&\quad+\left(PP-\frac{5\partial P}{2\partial x}+2Q\right)\partial M
++M\bigl(2P\partial P-\frac{\partial\partial P}{\partial x}
+-2PQ\partial x+\partial Q\bigr)=0,
+\end{aligned}
+\]
+它因为三阶微分而用处不大。
+
+\section*{推论 2}
+\textbf{881.} 而若乘子 $Mp+Ny$ 给定，方程本身便这样确定，
+使首先 $P=\dfrac{N}{M}+\dfrac{\partial M}{2M\partial x}$，由此
+由另一个方程，即
+\[
+\partial Q+\frac{Q\partial M}{M}-\frac{2NQ\partial x}{M}
+=\frac{\partial\partial N}{M\partial x}-\frac{\partial.PN}{M},
+\]
+它乘以 $Me^{-2\int\frac{N\partial x}{M}}$，积分给出
+\[
+MQe^{-2\int\frac{N\partial x}{M}}
+=\int e^{-2\int\frac{N\partial x}{M}}
+\left(\frac{\partial\partial N}{\partial x}-\partial.PN\right).
+\]
+
+\section*{推论 3}
+\textbf{882.} 设这个积分 $=Z$，便有
+\[
+Z=e^{-2\int\frac{N\partial x}{M}}
+\left(\frac{\partial N}{\partial x}-PN\right)
++\int e^{-2\int\frac{N\partial x}{M}}
+\left(\frac{2N\partial N}{M}-\frac{2PNN\partial x}{M}\right),
+\]
+后一部分，代入 $P$ 的值，化为
+\[
+\int e^{-2\int\frac{N\partial x}{M}}
+\left(\frac{2N\partial N}{M}-\frac{2N^{3}\partial x}{MM}
+-\frac{NN\partial M}{MM}\right),
+\]
+它的积分显然是 $e^{-2\int\frac{N\partial x}{M}}\dfrac{NN}{M}$，
+因此
+\[
+Z=e^{-2\int\frac{N\partial x}{M}}
+\left(\frac{\partial N}{\partial x}
+-\frac{N\partial M}{2M\partial x}\right)+C,
+\]
+因此
+\[
+Q=\frac{C}{M}e^{2\int\frac{N\partial x}{M}}
++\frac{\partial N}{M\partial x}-\frac{N\partial M}{2MM\partial x}.
+\]
+
+\section*{推论 4}
+\textbf{883.} 因此提出这个方程
+\[
+\frac{\partial\partial y}{\partial x}
++\left(\frac{N}{M}+\frac{\partial M}{2M\partial x}\right)\partial y
++y\left(\frac{C\partial x}{M}e^{2\int\frac{N\partial x}{M}}
++\frac{\partial N}{M}-\frac{N\partial M}{2MM}\right)=0,
+\]
+把它乘以 $\dfrac{M\partial y}{\partial x}+Ny$，积分成为
+\[
+\frac{M\partial y^{2}}{2\partial x^{2}}
++\frac{Ny\partial y}{\partial x}
++\tfrac12yy\left(Ce^{2\int\frac{N\partial x}{M}}
++\frac{NN}{M}\right)=\mathrm{Const.}
+\]
+
+\section*{附注}
+\textbf{884.} 因此，因为 $M$ 与 $N$ 可取为 $x$ 的任意函数，
+我们由此得到了无穷多种二阶微分方程的形式，我们能借乘子
+$\dfrac{M\partial y}{\partial x}+Ny$ 积分它们。即一般形式，
+它借这个乘子成为可积的，如我们所见，是
+\[
+\begin{aligned}
+&\frac{\partial\partial y}{\partial x}
++\frac{\partial y}{2M\partial x}\bigl(\partial M+2N\partial x\bigr)\\
+&\qquad+\frac{y}{2MM}\left(2M\partial N-N\partial M
++2CMe^{2\int\frac{N\partial x}{M}}\partial x\right),
+\end{aligned}
+\]
+其积分本身为
+\[
+\frac{M\partial y^{2}}{2\partial x^{2}}
++\frac{Ny\partial y}{\partial x}
++\tfrac12yy\left(\frac{NN}{M}
++Ce^{2\int\frac{N\partial x}{M}}\right),
+\]
+其中显然，受常数 $C$ 影响的指数部分在两边都可以略去，因为
+它只有这一性质。而若我们把指数部分化归为代数部分，置
+$e^{2\int\frac{N\partial x}{M}}=L$，便有
+$\dfrac{2N\partial x}{M}=\dfrac{\partial L}{L}$ 且
+$N=\dfrac{M\partial L}{2L\partial x}$，由此
+\[
+\partial N=\frac{M\partial\partial L}{2L\partial x}
++\frac{\partial L\partial M}{2L\partial x}
+-\frac{M\partial L^{2}}{2LL\partial x^{2}};
+\]
+由此这一形式为
+\[
+\begin{aligned}
+&\frac{\partial\partial y}{\partial x}
++\frac{\partial y}{2\partial x}
+\left(\frac{\partial M}{M}+\frac{\partial L}{L}\right)\\
+&\quad+\tfrac12y\left(\frac{\partial\partial L}{L\partial x}
++\frac{\partial L\partial M}{2LM\partial x}
+-\frac{\partial L^{2}}{LL\partial x}
++\frac{2CL\partial x}{M}\right),
+\end{aligned}
+\]
+它乘以 $\dfrac{M\partial y}{\partial x}
++\dfrac{My\partial L}{2L\partial x}$，给出积分
+\[
+\frac{M\partial y^{2}}{2\partial x^{2}}
++\frac{My\partial L\partial y}{2L\partial x^{2}}
++\tfrac12yy\left(\frac{M\partial L^{2}}{4LL\partial x^{2}}+CL\right).
+\]
+或若我们置 $\dfrac{\partial M}{M}+\dfrac{\partial L}{L}
+=\dfrac{2\partial K}{K}$，使 $M=\dfrac{KK}{L}$，我们的二阶
+微分方程将是
+\[
+\frac{\partial\partial y}{\partial x}
++\frac{\partial y}{\partial x}\cdot\frac{\partial K}{K}
++\tfrac12y\left(\partial.\frac{\partial L}{L\partial x}
+-\frac{\partial L^{2}}{2LL\partial x}
++\frac{\partial K\partial L}{KL\partial x}
++\frac{2CLL\partial x}{KK}\right)=0,
+\]
+它乘以 $\dfrac{KK}{L}\left(\dfrac{\partial y}{\partial x}
++\dfrac{y\partial L}{2L\partial x}\right)$，将给出积分
+\[
+\frac{KK}{2L}\left[\frac{\partial y^{2}}{\partial x^{2}}
++\frac{y\partial L\partial y}{L\partial x^{2}}
++yy\left(\frac{\partial L^{2}}{4LL\partial x^{2}}
++\frac{CLL}{KK}\right)\right]=\mathrm{Const.}
+\]
+
+\section*{例题 1}
+\textbf{885.} 设 $K=x^{m}(a+x)^{n}$ 且 $L=x^{\mu}(a+x)^{\nu}$，
+便有
+\[
+\frac{\partial K}{K\partial x}=\frac{m}{x}+\frac{n}{a+x}
+=\frac{ma+(m+n)x}{x(a+x)},\qquad\text{且}\qquad
+\frac{\partial L}{L\partial x}=\frac{\mu}{x}+\frac{\nu}{a+x};
+\]
+由此 $\tfrac12y\partial x$ 的系数将是
+\[
+\begin{aligned}
+&-\frac{\mu}{xx}-\frac{\nu}{(a+x)^{2}}-\frac{\mu\mu}{2xx}
+-\frac{\mu\nu}{x(a+x)}-\frac{\nu\nu}{2(a+x)^{2}}
++\frac{m\mu}{xx}+\frac{m\nu+n\mu}{x(a+x)}\\
+&\qquad+\frac{n\nu}{(a+x)^{2}}
++2Cx^{2\mu-2m}(a+x)^{2\nu-2n},
+\end{aligned}
+\]
+即
+\[
+\begin{aligned}
+&\frac{\mu(2m-\mu-2)}{2xx}+\frac{m\nu+n\mu-\mu\nu}{x(a+x)}
++\frac{\nu(2n-\nu-2)}{2(a+x)^{2}}\\
+&\qquad+2Cx^{2\mu-2m}(a+x)^{2\nu-2n},
+\end{aligned}
+\]
+其中记下以下情形将是有益的。
+
+I. 设 $m=\mu+1$ 且 $n=\nu$，$\tfrac12y\partial x$ 的系数将是
+\[
+\frac{\mu\mu+4C}{2xx}+\frac{\nu(\mu+1)}{x(a+x)}
++\frac{\nu(\nu-2)}{2(a+x)^{2}}.
+\]
+由此这个方程
+\[
+\begin{aligned}
+&\frac{\partial\partial y}{\partial x}
++\partial y\left(\frac{\mu+1}{x}+\frac{\nu}{a+x}\right)\\
+&\quad+\tfrac12y\partial x\left[\frac{\mu\mu+4C}{xx}
++\frac{2\nu(\mu+1)}{x(a+x)}
++\frac{\nu(\nu-2)}{(a+x)^{2}}\right]=0
+\end{aligned}
+\]
+乘以
+\[
+x^{\mu+2}(a+x)^{\nu}\left[\frac{\partial y}{\partial x}
++\tfrac12y\left(\frac{\mu}{x}+\frac{\nu}{a+x}\right)\right],
+\]
+给出积分
+\[
+\begin{aligned}
+&\tfrac12x^{\mu+2}(a+x)^{\nu}\left[\frac{\partial y^{2}}{\partial x^{2}}
++\frac{2y\partial y}{\partial x}
+\left(\frac{\mu}{x}+\frac{\nu}{a+x}\right)\right.\\
+&\qquad\left.+\tfrac14yy\left(\frac{\mu\mu+4C}{xx}
++\frac{2\mu\nu}{x(a+x)}+\frac{\nu\nu}{(a+x)^{2}}\right)\right]
+=\mathrm{Const.}
+\end{aligned}
+\]
+
+II. 设 $m=\mu+\tfrac12$ 且 $n=\nu+\tfrac12$，
+$\tfrac12y\partial x$ 的系数将是
+\[
+\frac{\mu(\mu-1)}{2xx}
++\frac{2\mu\nu+\mu+\nu+4C}{2x(a+x)}
++\frac{\nu(\nu-1)}{2(a+x)^{2}}.
+\]
+由此这个方程
+\[
+\begin{aligned}
+&\frac{\partial\partial y}{\partial x}
++\partial y\left(\frac{2\mu+1}{2x}+\frac{2\nu+1}{2(a+x)}\right)\\
+&\quad+\tfrac12y\partial x\left(\frac{\mu(\mu-1)}{xx}
++\frac{2\mu\nu+\mu+\nu+4C}{x(a+x)}
++\frac{\nu(\nu-1)}{(a+x)^{2}}\right)=0
+\end{aligned}
+\]
+乘以
+\[
+x^{\mu+1}(a+x)^{\nu+1}\left[\frac{\partial y}{\partial x}
++\tfrac12y\left(\frac{\mu}{x}+\frac{\nu}{a+x}\right)\right],
+\]
+将给出积分
+\[
+\begin{aligned}
+&\tfrac12x^{\mu+1}(a+x)^{\nu+1}\left[\frac{\partial y^{2}}{\partial x^{2}}
++\frac{2y\partial y}{\partial x}
+\left(\frac{\mu}{x}+\frac{\nu}{a+x}\right)\right.\\
+&\qquad\left.+\tfrac14yy\left(\frac{\mu\mu}{xx}
++\frac{2\mu\nu+4C}{x(a+x)}+\frac{\nu\nu}{(a+x)^{2}}\right)\right]
+=\mathrm{Const.}
+\end{aligned}
+\]
+
+III. 设 $m=\mu$ 且 $n=\nu+1$，$\tfrac12y\partial x$ 的系数将是
+\[
+\frac{\mu(\mu-2)}{2xx}+\frac{\mu(\nu+1)}{x(a+x)}
++\frac{\nu\nu+4C}{2(a+x)^{2}}.
+\]
+由此这个方程
+\[
+\begin{aligned}
+&\frac{\partial\partial y}{\partial x}
++\partial y\left(\frac{\mu}{x}+\frac{\nu+1}{a+x}\right)\\
+&\quad+\tfrac12y\partial x\left(\frac{\mu(\mu-2)}{xx}
++\frac{2\mu(\nu+1)}{x(a+x)}
++\frac{\nu\nu+4C}{(a+x)^{2}}\right)=0
+\end{aligned}
+\]
+乘以
+\[
+x^{\mu}(a+x)^{\nu+2}\left[\frac{\partial y}{\partial x}
++\tfrac12y\left(\frac{\mu}{x}+\frac{\nu}{a+x}\right)\right],
+\]
+将给出积分
+\[
+\begin{aligned}
+&\tfrac12x^{\mu}(a+x)^{\nu+2}\left[\frac{\partial y^{2}}{\partial x^{2}}
++\frac{2y\partial y}{\partial x}
+\left(\frac{\mu}{x}+\frac{\nu}{a+x}\right)\right.\\
+&\qquad\left.+\tfrac14yy\left(\frac{\mu\mu}{xx}
++\frac{2\mu\nu}{x(a+x)}+\frac{\nu\nu+4C}{(a+x)^{2}}\right)\right]
+=\mathrm{Const.}
+\end{aligned}
+\]
+
+\section*{推论 1}
+\textbf{886.} 设在第一情形 $\nu=2$，$C=-\tfrac14\mu\mu$，
+便将有这个方程
+\[
+\frac{\partial\partial y}{\partial x}
++\frac{(\mu+1)a+(\mu+3)x}{x(a+x)}\partial y
++\frac{2(\mu+1)y\partial x}{x(a+x)}=0,
+\]
+它乘以
+\[
+x^{\mu+2}(a+x)^{2}\left(\frac{\partial y}{\partial x}
++\frac{\mu a+(\mu+2)x}{2x(a+x)}y\right),
+\]
+给出积分
+\[
+\begin{aligned}
+&\tfrac12x^{\mu+2}(a+x)^{2}\left[\frac{\partial y^{2}}{\partial x^{2}}
++\frac{\mu a+(\mu+2)x}{x(a+x)}\cdot\frac{y\partial y}{\partial x}\right.\\
+&\qquad\left.+yy\left(\frac{\mu}{x(a+x)}
++\frac{1}{(a+x)^{2}}\right)\right]=\mathrm{Const.}
+\end{aligned}
+\]
+（译注：原书此处 $y\partial x$ 项与乘子中 $y$ 的系数印迹
+不清，今按 §885 第一情形代入 $\nu=2$、$C=-\tfrac14\mu\mu$
+所得系数写出。）
+
+\section*{推论 2}
+\textbf{887.} 设在第三情形 $\mu=2$ 且 $4C=-\nu\nu$，便将有
+这个方程
+\[
+\frac{\partial\partial y}{\partial x}
++\partial y\cdot\frac{2a+(\nu+3)x}{x(a+x)}
++\frac{2(\nu+1)y\partial x}{x(a+x)}=0,
+\]
+它乘以
+$xx(a+x)^{\nu+2}\left[\dfrac{\partial y}{\partial x}
++\tfrac12y\left(\dfrac{2}{x}+\dfrac{\nu}{a+x}\right)\right]$，
+将给出积分
+\[
+\begin{aligned}
+&\tfrac12xx(a+x)^{\nu+2}\left[\frac{\partial y^{2}}{\partial x^{2}}
++\frac{2y\partial y}{\partial x}
+\left(\frac{1}{x}+\frac{\nu}{2(a+x)}\right)\right.\\
+&\qquad\left.+yy\left(\frac{1}{xx}
++\frac{\nu}{x(a+x)}\right)\right]=\mathrm{Const.}
+\end{aligned}
+\]
+（译注：原书 $y\partial x$ 项系数印迹不清，今按 §885 第三
+情形代入 $\mu=2$、$4C=-\nu\nu$ 所得系数写出。）
+
+\section*{例题 2}
+\textbf{888.} 设 $K=x^{m}(aa+xx)^{n}$ 且
+$L=x^{\mu}(aa+xx)^{\nu}$，便有
+\[
+\frac{\partial K}{K\partial x}=\frac{m}{x}+\frac{2nx}{aa+xx}
+\qquad\text{且}\qquad
+\frac{\partial L}{L\partial x}=\frac{\mu}{x}+\frac{2\nu x}{aa+xx},
+\]
+而二阶微分方程将取这种形式
+\[
+\begin{aligned}
+&\frac{\partial\partial y}{\partial x}
++\partial y\left(\frac{m}{x}+\frac{2nx}{aa+xx}\right)\\
+&\quad+\tfrac12y\partial x\left\{
+\frac{\mu(2m-\mu-2)}{2xx}
++\frac{2n\mu+2\nu(m-\mu+1)}{aa+xx}\right.\\
+&\qquad\left.+\frac{2\nu(2n-\nu-2)xx}{(aa+xx)^{2}}
++\frac{2Cx^{2\mu-2m}}{(aa+xx)^{2n-2\nu}}
+\right\}=0,
+\end{aligned}
+\]
+它乘以
+$x^{2m-\mu}(aa+xx)^{2n-\nu}
+\left[\dfrac{\partial y}{\partial x}
++\tfrac12y\left(\dfrac{\mu}{x}+\dfrac{2\nu x}{aa+xx}\right)\right]$
+后，积分将是
+\[
+\begin{aligned}
+&\tfrac12x^{2m-\mu}(aa+xx)^{2n-\nu}
+\left\{\frac{\partial y^{2}}{\partial x^{2}}
++\frac{y\partial y}{\partial x}
+\left(\frac{\mu}{x}+\frac{2\nu x}{aa+xx}\right)\right.\\
+&\qquad\left.+\tfrac14yy\left[
+\left(\frac{\mu}{x}+\frac{2\nu x}{aa+xx}\right)^{2}
++\frac{4Cx^{2\mu-2m}}{(aa+xx)^{2n-2\nu}}
+\right]\right\}=\mathrm{Const.}
+\end{aligned}
+\]
+我们在此展开那些情形，在其中二阶微分方程取得这种形式
+\[
+\frac{\partial\partial y}{\partial x}
++\partial y\left(\frac{m}{x}+\frac{2nx}{aa+xx}\right)
++\tfrac12y\partial x\left(D+\frac{E}{xx}
++\frac{F}{aa+xx}+\frac{Gxx}{(aa+xx)^{2}}\right)=0.
+\]
+
+I. 取 $\mu=m$ 且 $\nu=n$，便有 $D=2C$，
+$E=\tfrac12m(m-2)$，$F=2n(m+1)$，且 $G=2n(n-2)$。
+
+II. 取 $\mu=m-1$ 且 $\nu=n$，便有 $D=0$，
+$E=2C+\tfrac12(m-1)^{2}$，$F=2n(m+1)$，且 $G=2n(n-2)$。
+
+III. 取 $\mu=m-1$ 且 $2n-2\nu=-1$，即 $\nu=n+\tfrac12$，
+最后一项将是 $\dfrac{2C(aa+xx)}{xx}=2C+\dfrac{2Caa}{xx}$。
+因此
+\[
+\begin{aligned}
+D=2C,\quad E=2Caa+\tfrac12(m-1)^{2},\\
+F=2(mn+n+1),\quad G=\tfrac12(2n+1)(2n-5).
+\end{aligned}
+\]
+
+IV. 取 $\mu=m$ 且 $2n-2\nu=1$，即 $\nu=n-\tfrac12$，
+最后一项将是 $\dfrac{2C}{aa+xx}$，因此
+\[
+\begin{aligned}
+D=0,\quad E=\tfrac12m(m-2),\\
+F=2C+2mn+2n-1,\quad G=\tfrac12(2n-1)(2n-3).
+\end{aligned}
+\]
+
+V. 取 $\mu=m+1$ 且 $\nu=n-\tfrac12$，最后一项将是
+$\dfrac{2Cxx}{aa+xx}=2C-\dfrac{2Caa}{aa+xx}$，因此
+\[
+\begin{aligned}
+D=2C,\quad E=\tfrac12(m+1)(m-2),\\
+F=-2Caa+2n(m+1),\quad G=\tfrac12(2n-1)(2n-3).
+\end{aligned}
+\]
+
+VI. 设 $\mu=m-1$ 且 $\nu=n-\tfrac12$，最后一项将是
+$\dfrac{2C}{xx(aa+xx)}
+=\dfrac{2C}{aaxx}-\dfrac{2C}{aa(aa+xx)}$，由此得
+\[
+\begin{aligned}
+&D=0,\quad E=\frac{2C}{aa}+\tfrac12(m-1)^{2},\\
+&F=-\frac{2C}{aa}+2mn+2n-2,\quad
+G=\tfrac12(2n-1)(2n-3).
+\end{aligned}
+\]
+
+VII. 设 $\mu=m+1$ 且 $2n-2\nu=2$，即 $\nu=n-1$，
+最后一项将是 $\dfrac{2Cxx}{(aa+xx)^{2}}$，因此
+\[
+D=0,\quad E=\tfrac12(m+1)(m-3),\quad
+F=2n(m+1),\quad G=2C+2(n-1)^{2}.
+\]
+
+VIII. 设 $\mu=m+2$ 且 $\nu=n-1$，最后一项将是
+$\dfrac{2Cx^{4}}{(aa+xx)^{2}}
+=2C-\dfrac{2Caa}{aa+xx}-\dfrac{2Caaxx}{(aa+xx)^{2}}$，
+由此
+\[
+\begin{aligned}
+&D=2C,\quad E=\tfrac12(m+2)(m-4),\\
+&F=-2Caa+2mn+2n+2,\quad\text{且}\quad
+G=-2Caa+2(n-1)^{2}.
+\end{aligned}
+\]
+
+IX. 设 $\mu=m$ 且 $\nu=n-1$，最后一项将是
+$\dfrac{2C}{(aa+xx)^{2}}
+=\dfrac{2C}{aa(aa+xx)}-\dfrac{2Cxx}{aa(aa+xx)^{2}}$，
+由此
+\[
+D=0,\quad E=\tfrac12m(m-2),\quad
+F=\frac{2C}{aa}+2mn+2n-2,\quad
+G=-\frac{2C}{aa}+2(n-1)^{2}.
+\]
+
+X. 设 $\mu=m-1$ 且 $\nu=n-1$，最后一项将是
+$\dfrac{2C}{xx(aa+xx)^{2}}
+=\dfrac{2C}{a^{4}xx}-\dfrac{4C}{a^{4}(aa+xx)}
++\dfrac{2Cxx}{a^{4}(aa+xx)^{2}}$，
+由此
+\[
+\begin{aligned}
+&D=0,\quad E=\frac{2C}{a^{4}}+\tfrac12(m-1)^{2},\\
+&F=-\frac{4C}{a^{4}}+2mn+2n-4,\quad
+G=\frac{2C}{a^{4}}+2(n-1)^{2}.
+\end{aligned}
+\]
+
+\section*{问题 110}
+\textbf{889.} 取元素 $\partial x$ 为常量，若 $K$ 与 $L$
+表示 $x$ 的任意函数，求这个二阶微分方程的完全积分
+\[
+\frac{\partial\partial y}{\partial x}
++\frac{\partial y}{\partial x}\cdot\frac{\partial K}{K}
++\tfrac12y\left(\partial.\frac{\partial L}{L\partial x}
+-\frac{\partial L^{2}}{2LL\partial x}
++\frac{\partial K\partial L}{KL\partial x}
++\frac{2CLL\partial x}{KK}\right)=0.
+\]
+
+\emph{解。} 因为这个方程乘以
+$\dfrac{KK}{L}\left(\dfrac{\partial y}{\partial x}
++\dfrac{y\partial L}{2L\partial x}\right)$
+便成为可积的，如我们上面所见，它的完全积分是
+\[
+\frac{KK}{2L}\left[\left(\frac{\partial y}{\partial x}
++\frac{y\partial L}{2L\partial x}\right)^{2}
++\frac{CLL}{KK}yy\right]=\mathrm{Const.},
+\]
+这个一阶微分方程还须积分；由于那个不定的常数，这件事
+极为困难，略去它，我们先至少求一个特积分。因此由方程
+\[
+\left(\frac{\partial y}{\partial x}
++\frac{y\partial L}{2L\partial x}\right)^{2}
++\frac{CLL}{KK}yy=0
+\]
+开方，便有
+\[
+\frac{\partial y}{\partial x}+\frac{y\partial L}{2L\partial x}
+=\frac{Ly}{K}\sqrt{-C},
+\qquad\text{即}\qquad
+\frac{\partial y}{y}+\frac{\partial L}{2L}
+=\frac{L\partial x}{K}\sqrt{-C},
+\]
+由此得
+\[
+y\sqrt{L}=\alpha e^{\int\frac{L\partial x}{K}\sqrt{-C}}.
+\]
+因此，既然这两个值
+\[
+y=\frac{\alpha}{\sqrt{L}}e^{\int\frac{L\partial x}{K}\sqrt{-C}}
+\qquad\text{且}\qquad
+y=\frac{\beta}{\sqrt{L}}e^{-\int\frac{L\partial x}{K}\sqrt{-C}}
+\]
+都满足所提出的二阶微分方程，二者合并也将满足；由于
+这样引入了两个任意常数，它的完全积分将是
+\[
+y=\frac{\alpha}{\sqrt{L}}e^{\int\frac{L\partial x}{K}\sqrt{-C}}
++\frac{\beta}{\sqrt{L}}e^{-\int\frac{L\partial x}{K}\sqrt{-C}},
+\]
+这一表达式在 $\sqrt{-C}$ 是实量时成立；但若它是虚量，
+便有
+\[
+y=\frac{\gamma}{\sqrt{L}}\,
+\mathrm{sin.}\left(\int\frac{L\partial x}{K}\sqrt{C}+\zeta\right),
+\]
+这样便得到了所提出二阶微分方程的完全积分。
+
+\section*{推论 1}
+\textbf{890.} 因此我们能给出这个一阶微分方程的积分，
+\[
+\left(\frac{\partial y}{\partial x}
++\frac{y\partial L}{2L\partial x}\right)^{2}
++\frac{CLLyy}{KK}=\frac{AL}{KK},
+\]
+它本身相当困难；这个积分是
+\[
+y=\frac{\alpha}{\sqrt{L}}e^{\int\frac{L\partial x}{K}\sqrt{-C}}
++\frac{\beta}{\sqrt{L}}e^{-\int\frac{L\partial x}{K}\sqrt{-C}},
+\]
+只要常数 $\alpha$ 与 $\beta$ 相对于常数 $A$ 的应有关系
+被确定下来。
+
+\section*{推论 2}
+\textbf{891.} 而乘以 $\sqrt{L}$ 并微分，便有
+\[
+\begin{aligned}
+\partial y\sqrt{L}+\frac{y\partial L}{2\sqrt{L}}
+={}&\frac{\alpha L\partial x}{K}\sqrt{-C}\,
+e^{\int\frac{L\partial x}{K}\sqrt{-C}}\\
+&-\frac{\beta L\partial x}{K}\sqrt{-C}\,
+e^{-\int\frac{L\partial x}{K}\sqrt{-C}}.
+\end{aligned}
+\]
+由此
+\[
+\frac{\partial y}{\partial x}+\frac{y\partial L}{2L\partial x}
+=\frac{\sqrt{-CL}}{K}
+\left(\alpha e^{\int\frac{L\partial x}{K}\sqrt{-C}}
+-\beta e^{-\int\frac{L\partial x}{K}\sqrt{-C}}\right),
+\]
+由此得
+\[
+\begin{aligned}
+\frac{AL}{KK}={}&-\frac{CL}{KK}
+\left(\alpha e^{\int\frac{L\partial x}{K}\sqrt{-C}}
+-\beta e^{-\int\frac{L\partial x}{K}\sqrt{-C}}\right)^{2}\\
+&+\frac{CL}{KK}
+\left(\alpha e^{\int\frac{L\partial x}{K}\sqrt{-C}}
++\beta e^{-\int\frac{L\partial x}{K}\sqrt{-C}}\right)^{2},
+\end{aligned}
+\]
+因此 $A=4C\alpha\beta$，即 $\beta=\dfrac{A}{4C\alpha}$。
+
+\section*{附注 1}
+\textbf{892.} 因此，尽管借合适的乘子得以积分所提出的
+方程，第二次积分却似乎被极大的困难所压。然而借代换，
+那个一阶微分方程的处理变得容易；因为置
+$y=\dfrac{z}{\sqrt{L}}$，使
+$\partial y\sqrt{L}+\dfrac{y\partial L}{2\sqrt{L}}=\partial z$，
+便产生
+$\left(\dfrac{\partial z}{\partial x\sqrt{L}}\right)^{2}
++\dfrac{CLzz}{KK}=\dfrac{AL}{KK}$，由此
+$\dfrac{\partial z}{\partial x}=\dfrac{L}{K}\sqrt{(A-Czz)}$，
+即 $\dfrac{\partial z}{\sqrt{(A-Czz)}}=\dfrac{L\partial x}{K}$，
+它积分给出
+\[
+l\bigl[z\sqrt{-C}+\sqrt{(A-Czz)}\bigr]
+=\int\frac{L\partial x}{K}\sqrt{-C}+lB,
+\]
+由此便得出前面的积分。此外，我们二阶微分方程的形式
+可以多少更方便地这样展示：若 $P$ 与 $R$ 是 $x$ 的任意
+函数，并取元素 $\partial x$ 为常量，这个方程
+\[
+\partial\partial y-\partial y
+\left(\frac{\partial P}{P}+\frac{\partial R}{R}\right)
+-y\left(\partial.\frac{\partial P}{P}
+-\frac{\partial P\partial R}{PR}
++\frac{aaRR\partial x^{2}}{PP}\right)=0
+\]
+两次积分后的完全积分是
+\[
+y=\alpha Pe^{a\int\frac{R\partial x}{P}}
++\beta Pe^{-a\int\frac{R\partial x}{P}},
+\]
+只要 $a$ 是实量。而若 $a=0$，便有
+$y=P\left(\alpha+\beta\int\dfrac{R\partial x}{P}\right)$。
+但若 $aa=-cc$，便有
+$y=\alpha P\,\mathrm{sin.}
+\left(\beta+c\int\dfrac{R\partial x}{P}\right)$。
+而那个方程乘以
+$\dfrac{1}{RR\partial x^{2}}
+\left(\partial y-\dfrac{y\partial P}{P}\right)$
+便成为可积的，它的第一积分将是
+\[
+\frac{1}{2RR\partial x^{2}}
+\left[\left(\partial y-\frac{y\partial P}{P}\right)^{2}
+-\frac{aaRR}{PP}yy\partial x^{2}\right]=\mathrm{Const.}
+\]
+由此可见，在那个二阶微分方程中，宜采用这个代换
+$y=Pz$，借它方程化为
+\[
+\partial\partial z+\partial z
+\left(\frac{\partial P}{P}-\frac{\partial R}{R}\right)
+-\frac{aaRR}{PP}z\partial x^{2}=0,
+\]
+它乘以 $\dfrac{PP\partial z}{RR\partial x^{2}}$，
+便自发地成为可积的。甚至置 $\dfrac{P}{R}=S$，使有
+\[
+\partial\partial z+\frac{\partial S\partial z}{S}
+-\frac{aaz\partial x^{2}}{SS}=0,
+\]
+乘子 $\dfrac{SS\partial z}{\partial x^{2}}$ 立刻给出积分
+\[
+\frac{SS\partial z^{2}}{2\partial x^{2}}
+-\tfrac12aazz=\mathrm{Const.}
+\]
+
+\section*{附注 2}
+\textbf{893.} 因此反过来，从这个最简单的形式
+\[
+SS\partial\partial z+S\partial S\partial z-aaz\partial x^{2}=0,
+\]
+它乘以 $\partial z$ 便成为可积的，我们本可导出更复杂
+的形式，只要置 $z=\dfrac{y}{P}$ 且 $S=\dfrac{P}{R}$。
+这些虽然在一般形式中相当明了，然而在确定的例子中，
+这种导出多半过于隐蔽，以致不能浮现在脑海中。例如在
+§888 展开的情形中，若在第 IX 号取 $m=2$，且
+$C=(n-1)^{2}aa$，便有 $D=0$，$E=0$，$F=2n(n+1)$，
+且 $G=0$，由此得到这个方程
+\[
+\frac{\partial\partial y}{\partial x}
++2\partial y\left(\frac{1}{x}+\frac{nx}{aa+xx}\right)
++\frac{n(n+1)y\partial x}{aa+xx}=0,
+\]
+即
+\[
+\partial\partial y
++\frac{2\partial x\partial y\,[aa+(n+1)xx]}{x(aa+xx)}
++\frac{n(n+1)y\partial x^{2}}{aa+xx}=0,
+\]
+它借乘子
+\[
+xx(aa+xx)^{n+1}
+\left(\frac{\partial y}{\partial x}
++\frac{y(aa+nxx)}{x(aa+xx)}\right)
+\]
+成为可积的，积分为
+\[
+\tfrac12xx(aa+xx)^{n+1}
+\left[\left(\frac{\partial y}{\partial x}
++\frac{y(aa+nxx)}{x(aa+xx)}\right)^{2}
++\frac{(n-1)^{2}aayy}{(aa+xx)^{2}}\right]
+=\mathrm{Const.}
+\]
+因此特积分将是
+\[
+\frac{\partial y}{y}+\frac{\partial x}{x}
++\frac{(n-1)x\partial x}{aa+xx}
+=\pm\frac{(n-1)a\partial x\sqrt{-1}}{aa+xx},
+\]
+由此推得
+\[
+xy(aa+xx)^{\frac{n-1}{2}}
+=\alpha\left(\frac{a+x\sqrt{-1}}{a-x\sqrt{-1}}\right)
+^{\pm\frac{n-1}{2}}.
+\]
+因此两个特积分合并给出完全积分
+\[
+y=\frac{\alpha}{x}(a-x\sqrt{-1})^{-n+1}
++\frac{\beta}{x}(a+x\sqrt{-1})^{-n+1}.
+\]
+而在此情形，我们的方程将借代换
+$y=\dfrac{z}{x}(aa+xx)^{\frac{1-n}{2}}$
+化归为最简单的形式，它的道理与求得都较难看清。
+
+\section*{问题 111}
+\textbf{894.} 取元素 $\partial x$ 为常量，探究条件，
+使二阶微分方程
+\[
+\partial\partial y+P\partial x\partial y+Qy\partial x^{2}=0
+\]
+借这种形式的乘子成为可积的：
+\[
+\frac{y\partial x^{2}}
+{L\partial y^{2}+My\partial y\partial x+Nyy\partial x^{2}},
+\]
+其中字母 $L$、$M$、$N$、$P$、$Q$ 表示 $x$ 的函数。
+
+\emph{解。} 赋予这个分数的分母这种形式
+$(\partial y+Ry\partial x)(\partial y+Sy\partial x)$，
+稍加注意便清楚，积分将有这种形式
+\[
+V+l\frac{\partial y+Ry\partial x}{\partial y+Sy\partial x}
+=\mathrm{Const.},
+\]
+因此它的微分必须产生所提出的方程。而微分给出
+\[
+\begin{aligned}
+&\partial V+\bigl[(S-R)y\partial x\partial\partial y
++(R-S)\partial x\partial y^{2}\\
+&\qquad+y\partial x\partial y(\partial R-\partial S)
++yy\partial x^{2}(S\partial R-R\partial S)\bigr]\\
+&\qquad\Big/\bigl[(\partial y+Ry\partial x)
+(\partial y+Sy\partial x)\bigr]=0,
+\end{aligned}
+\]
+它化为公分母后，成为
+\[
+\begin{aligned}
+&(S-R)y\partial x\partial\partial y
++(R-S)\partial x\partial y^{2}
++y\partial x\partial y(\partial R-\partial S)
++yy\partial x^{2}(S\partial R-R\partial S)\\
+&\qquad+\partial V\partial y^{2}
++(R+S)y\partial x\partial y\partial V
++RSyy\partial x^{2}\partial V=0.
+\end{aligned}
+\]
+置 $\partial V=(S-R)\partial x$，使方程可被 $y$ 整除，
+这样便产生这个方程
+\[
+\begin{aligned}
+&(S-R)\partial\partial y+\partial y(\partial R-\partial S)
++y\partial x(S\partial R-R\partial S)\\
+&\qquad+(SS-RR)\partial x\partial y
++RS(S-R)y\partial x^{2}=0,
+\end{aligned}
+\]
+它要与所提出的形式相合，必须有
+\[
+P=(R+S)+\frac{\partial R-\partial S}{(S-R)\partial x}
+\qquad\text{且}\qquad
+Q=RS+\frac{S\partial R-R\partial S}{(S-R)\partial x},
+\]
+函数 $P$ 与 $Q$ 若有这些值，方程
+$\partial\partial y+P\partial x\partial y+Qy\partial x^{2}=0$
+乘以
+\[
+\frac{(S-R)y\partial x}
+{(\partial y+Ry\partial x)(\partial y+Sy\partial x)}
+\]
+后，将给出积分
+\[
+\int(S-R)\partial x
++l\frac{\partial y+Ry\partial x}{\partial y+Sy\partial x}
+=\mathrm{Const.}
+\]
+若我们置 $S=M+N$ 且 $R=M-N$，便有
+\[
+P=2M-\frac{\partial N}{N\partial x}
+\qquad\text{且}\qquad
+Q=MM-NN+\frac{\partial M}{\partial x}
+-\frac{M\partial N}{N\partial x}.
+\]
+
+\section*{推论 1}
+\textbf{895.} 因此，无论取 $x$ 的什么函数代替 $M$ 与
+$N$，并由此确定
+\[
+P=2M-\frac{\partial N}{N\partial x}
+\qquad\text{且}\qquad
+Q=MM-NN+\frac{\partial M}{\partial x}
+-\frac{M\partial N}{N\partial x},
+\]
+这个方程
+$\partial\partial y+P\partial x\partial y+Qy\partial x^{2}=0$
+的积分将是
+\[
+2\int N\partial x
++l\frac{\partial y+(M-N)y\partial x}
+{\partial y+(M+N)y\partial x}=\mathrm{Const.}
+\]
+
+\section*{推论 2}
+\textbf{896.} 若置 $y=e^{\int z\partial x}$，我们的方程
+将成为一阶微分方程
+\[
+\partial z+zz\partial x+Pz\partial x+Q\partial x=0,
+\]
+因此它的积分将是
+\[
+2\int N\partial x
++l\frac{z+(M-N)}{z+(M+N)}=\mathrm{Const.}
+\]
+
+\section*{推论 3}
+\textbf{897.} 若我们要 $P=0$，且方程是这种
+$\partial\partial y+Qy\partial x^{2}=0$，必须取
+$2M=\dfrac{\partial N}{N\partial x}$，便有
+$Q=\dfrac{\partial M}{\partial x}-MM-NN$，它的积分方程为
+\[
+2\int N\partial x
++l\frac{\partial y+(M-N)y\partial x}
+{\partial y+(M+N)y\partial x}=\mathrm{Const.}
+\]
+
+\section*{推论 4}
+\textbf{898.} 而一般说来，常数取为 $+\infty$ 或
+$-\infty$，将得到特积分，或
+$\partial y+(M+N)y\partial x=0$，或
+$\partial y+(M-N)y\partial x=0$，
+由此或有
+$y=\alpha e^{-\int(M+N)\partial x}$，
+或有 $y=\beta e^{-\int(M-N)\partial x}$，
+由它们推得我们方程的完全积分
+\[
+y=e^{-\int M\partial x}
+\left(\alpha e^{-\int N\partial x}
++\beta e^{\int N\partial x}\right).
+\]
+
+\section*{例题 1}
+\textbf{899.} 设 $M=\alpha$ 且 $N=\beta$，便有
+$P=2\alpha$ 且 $Q=\alpha\alpha-\beta\beta$，由此这个方程
+\[
+\partial\partial y+2\alpha\partial x\partial y
++(\alpha\alpha-\beta\beta)y\partial x^{2}=0
+\]
+的积分是
+\[
+2\beta x
++l\frac{\partial y+(\alpha-\beta)y\partial x}
+{\partial y+(\alpha+\beta)y\partial x}=\mathrm{Const.}
+\]
+而以有限量表示，完全积分是
+$y=e^{-\alpha x}(Ae^{-\beta x}+Be^{\beta x})$。
+而在 $\beta\beta=-\gamma\gamma$ 的情形，方程
+\[
+\partial\partial y+2\alpha\partial x\partial y
++(\alpha\alpha+\gamma\gamma)y\partial x^{2}=0
+\]
+两次积分给出
+$y=Ae^{-\alpha x}\,\mathrm{sin.}(\gamma x+C)$。
+而若 $\gamma=0$，方程
+$\partial\partial y+2\alpha\partial x\partial y
++\alpha\alpha y\partial x^{2}=0$
+的积分是 $y=e^{-\alpha x}(A+Bx)$。
+
+\section*{例题 2}
+\textbf{900.} 若 $M=\dfrac{\alpha}{x}$ 且 $N=\beta x^{n}$，
+便有 $P=\dfrac{2\alpha-n}{x}$，且
+\[
+Q=\frac{\alpha\alpha}{xx}-\beta\beta x^{2n}
+-\frac{\alpha}{xx}-\frac{\alpha n}{xx}
+=\frac{\alpha(\alpha-n-1)}{xx}-\beta\beta x^{2n}.
+\]
+因此这个方程
+\[
+\partial\partial y+\frac{(2\alpha-n)\partial x\partial y}{x}
++\frac{\alpha(\alpha-n-1)y\partial x^{2}}{xx}
+-\beta\beta x^{2n}y\partial x^{2}=0
+\]
+的第一积分是
+\[
+\frac{2\beta}{n+1}x^{n+1}
++l\frac{x\partial y+(\alpha-\beta x^{n+1})y\partial x}
+{x\partial y+(\alpha+\beta x^{n+1})y\partial x}
+=\mathrm{Const.}
+\]
+而第二积分是
+\[
+y=x^{-\alpha}\left(Ae^{-\frac{\beta x^{n+1}}{n+1}}
++Be^{\frac{\beta x^{n+1}}{n+1}}\right);
+\]
+若 $\beta=0$，它便是 $y=x^{-\alpha}(A+Bx^{n+1})$，
+但若 $\beta\beta=-\gamma\gamma$，便有
+$y=Ax^{-\alpha}\,\mathrm{sin.}
+\left(\dfrac{\gamma}{n+1}x^{n+1}+C\right)$。
+
+\section*{推论 1}
+\textbf{901.} 取 $n=2\alpha$，使有这个方程
+\[
+\partial\partial y-\frac{\alpha(\alpha+1)y\partial x^{2}}{xx}
+-\beta\beta x^{4\alpha}y\partial x^{2}=0,
+\]
+它的完全积分将是
+\[
+y=x^{-\alpha}\left(Ae^{-\frac{\beta}{2\alpha+1}x^{2\alpha+1}}
++Be^{\frac{\beta}{2\alpha+1}x^{2\alpha+1}}\right),
+\]
+若 $\beta=0$，它便是 $y=x^{-\alpha}(A+Bx^{2\alpha+1})$，
+而若 $\beta\beta=-\gamma\gamma$，这个积分将是
+$y=Ax^{-\alpha}\,\mathrm{sin.}
+\left(\dfrac{\gamma}{2\alpha+1}x^{2\alpha+1}+C\right)$。
+
+\section*{推论 2}
+\textbf{902.} 我们置 $\alpha=-1$，使有这个方程
+$\partial\partial y-\dfrac{\beta\beta y\partial x^{2}}{x^{4}}=0$，
+因此它的积分将是
+$y=x\left(Ae^{\frac{\beta}{x}}+Be^{-\frac{\beta}{x}}\right)$，
+其中须注意，若 $\beta\beta=-\gamma\gamma$，将有
+$y=Ax\,\mathrm{sin.}\left(\dfrac{\gamma}{x}+C\right)$。
+
+\section*{例题 3}
+\textbf{903.} 置 $N=\dfrac{Ax^{m}}{\alpha+\beta x^{n}}$，
+使有
+\[
+\frac{\partial N}{N\partial x}
+=\frac{m}{x}-\frac{\beta nx^{n-1}}{\alpha+\beta x^{n}},
+\]
+并取
+\[
+M=\frac{m}{2x}-\frac{\beta nx^{n-1}}{2(\alpha+\beta x^{n})},
+\]
+使 $P=0$ 且
+\[
+\begin{aligned}
+Q={}&-\frac{m}{2xx}
+-\frac{\beta n(n-1)x^{n-2}}{2(\alpha+\beta x^{n})}
++\frac{\beta\beta nnx^{2n-2}}{2(\alpha+\beta x^{n})^{2}}\\
+&-\frac{mm}{4xx}
++\frac{\beta mnx^{n-2}}{2(\alpha+\beta x^{n})}
+-\frac{\beta\beta nnx^{2n-2}}{4(\alpha+\beta x^{n})^{2}}
+-\frac{AAx^{2m}}{(\alpha+\beta x^{n})^{2}},
+\end{aligned}
+\]
+即
+\[
+Q=-\frac{m(m+2)}{4xx}
++\frac{n(m-n+1)\beta x^{n-2}}{2(\alpha+\beta x^{n})}
++\frac{\beta\beta nnx^{2n-2}-4AAx^{2m}}
+{4(\alpha+\beta x^{n})^{2}},
+\]
+且由于 $\int M\partial x=\tfrac12lN$，这个方程
+$\partial\partial y+Qy\partial x^{2}=0$ 的积分将是
+\[
+y=\frac{1}{\sqrt{N}}
+\left(Ce^{-\int N\partial x}+De^{\int N\partial x}\right).
+\]
+为使 $Q$ 的表达式更简单，这可以有多种做法，只要使
+最后一部分的分子能被 $\alpha+\beta x^{n}$ 整除。
+
+I. 设 $m=n-1$ 且 $AA=\tfrac14\beta\beta nn$，便有
+$Q=-\dfrac{nn-1}{4xx}$；而这时
+\[
+N=\frac{\tfrac12\beta nx^{n-1}}{\alpha+\beta x^{n}}
+\qquad\text{且}\qquad
+\int N\partial x=\tfrac12l(\alpha+\beta x^{n});
+\]
+由此方程
+$\partial\partial y-\dfrac{(nn-1)y\partial x^{2}}{4xx}=0$
+的积分是
+\[
+y=\frac{1}{\sqrt{x^{\,n-1}}}(C+D\alpha+D\beta x^{n}).
+\]
+
+II. 设 $2m=-2$，即 $m=-1$，且 $4AA=\alpha\alpha nn$，
+便有
+\[
+\begin{aligned}
+Q&=\frac{1}{4xx}
+-\frac{nn\beta x^{n-2}}{2(\alpha+\beta x^{n})}
++\frac{\beta nnx^{n-2}-\alpha nnx^{-2}}
+{4(\alpha+\beta x^{n})},\\
+\text{即}\qquad Q&=\frac{1-nn}{4xx},
+\end{aligned}
+\]
+如前。
+
+III. 设 $2m=-n-2$，即 $m=-\dfrac{n+2}{2}$，且
+$4AA=-\dfrac{\alpha^{3}nn}{\beta}$，便有
+\[
+\begin{aligned}
+Q={}&-\frac{nn-4}{16xx}
+-\frac{3nn\beta x^{n-2}}{4(\alpha+\beta x^{n})}\\
+&+\frac{nn\bigl(\beta\beta x^{n-2}
+-\alpha\beta x^{-2}+\alpha\alpha x^{-n-2}\bigr)}
+{4\beta(\alpha+\beta x^{n})},
+\end{aligned}
+\]
+即
+\[
+Q=\frac{4-nn}{16xx}
++\frac{nn\bigl(\alpha\alpha x^{-n-2}
+-\alpha\beta x^{-2}-2\beta\beta x^{n-2}\bigr)}
+{4\beta(\alpha+\beta x^{n})},
+\]
+这一表达式化为
+\[
+Q=\frac{4-nn}{16xx}
++\frac{nn}{4\beta}\bigl(\alpha x^{-n-2}-2\beta x^{-2}\bigr)
+=\frac{4-9nn}{16xx}+\frac{nn\alpha}{4\beta x^{n+2}}.
+\]
+因此，既然
+\[
+N=+\frac{n\alpha\sqrt{-\alpha}}{2\sqrt{\beta}}
+\cdot\frac{x^{-\frac{n+2}{2}}}{\alpha+\beta x^{n}},
+\]
+便有
+\[
+\int N\partial x=\frac{n\alpha\sqrt{-\alpha}}{2\sqrt{\beta}}
+\int\frac{\partial x}{(\alpha+\beta x^{n})x^{\frac{n+2}{2}}};
+\]
+取 $n=\tfrac23$，使 $m=-\tfrac43$，
+$Q=\dfrac{\alpha}{9\beta x^{8/3}}$，且
+\[
+N=\frac{\alpha\sqrt{-\alpha}}{3\sqrt{\beta}}
+\cdot\frac{x^{-4/3}}{\alpha+\beta x^{2/3}},
+\]
+由此
+\[
+\int N\partial x=\frac{\alpha\sqrt{-\alpha}}{3\sqrt{\beta}}
+\int\frac{\partial x}{(\alpha+\beta x^{2/3})x^{4/3}};
+\]
+这样方程
+$\partial\partial y+\dfrac{\alpha y\partial x^{2}}
+{9\beta x^{8/3}}=0$
+的积分将是
+$y=\dfrac{1}{\sqrt{N}}
+\left(Ce^{-\int N\partial x}+De^{\int N\partial x}\right)$。
+但若取 $n=-\tfrac23$，使 $m=-\tfrac23$ 且
+$Q=\dfrac{\alpha}{9\beta x^{4/3}}$，便有
+\[
+\begin{aligned}
+N&=\frac{-\alpha\sqrt{-\alpha}}{3\sqrt{\beta}}
+\cdot\frac{x^{-2/3}}{\alpha+\beta x^{-2/3}},
+\qquad\text{且}\\
+\int N\partial x&=\frac{-\alpha\sqrt{-\alpha}}{3\sqrt{\beta}}
+\int\frac{x^{1/3}\partial x}{\alpha x+\beta x^{1/3}}
+=\frac{-\alpha\sqrt{-\alpha}}{3\sqrt{\beta}}
+\int\frac{\partial x}{\alpha x^{2/3}+\beta},
+\end{aligned}
+\]
+由此方程
+$\partial\partial y+\dfrac{\alpha y\partial x^{2}}
+{9\beta x^{4/3}}=0$
+以类似方式积分。
+
+\section*{附注 1}
+\textbf{904.} 因此方程
+$\partial\partial y+Ax^{m}y\partial x^{2}=0$
+在这些情形得以积分：$m=0$，$m=-4$，$m=-\tfrac43$，
+$m=-\tfrac83$ 且 $m=-2$，即 $m=-2\pm\tfrac21$，
+且 $m=-2\pm\tfrac23$。若进一步置
+$N=\dfrac{Ax^{\lambda}}{\alpha+\beta x^{n}+\gamma x^{2n}}$，
+以类似方式我们将得到该方程 $m=-2\pm\tfrac25$ 情形的
+积分，在这些情形，一阶微分方程
+$\partial z+zz\partial x+Ax^{m}\partial x=0$
+也容许积分。然而这种可积情形的探究过于费力，不宜
+更详尽地追索，尤其因为下文将出现把这一切更方便地
+展开的方法。
+
+\section*{附注 2}
+\textbf{905.} 由此可以推知，从求得乘子——借它们连
+二阶微分方程也成为可积的——可以期待多大的益处，
+尽管这里处理的例子只展示这一方法的轻微样本。我在
+这里只考察了乘子的某些形式，毫无疑问，许多其他形式
+也能同样成功地加以运用。此外，在本章中我们只处理了
+这类二阶微分方程，其中另一变量 $y$ 连同其微分
+$\partial y$ 与 $\partial\partial y$ 处处占一维。然而
+同一方法也推广到这类方程的其他种类；它们虽然至今
+尚少开拓，但下面的应用不会缺少用处：在那里，其他
+二阶微分方程——用别的方法处理似乎最困难——的积分，
+将借乘子来教导。
+
+% 本章全译至此（§865--§905，原书 p.97--126）；
+% 第六章自 §906（原书 p.127）起。
+
+
+
