@@ -1,0 +1,372 @@
+
+% 原图 110fc：文字说明
+\Art{131} 学生必已察觉，\emph{球面}三角中所得许多结果与他在\emph{平面}三角中熟悉的其他结果相似。我们现在注意这种相似。我们先表明如何由球面三角公式推出平面三角公式；然后研究球面三角中一些定理，它们主要因与平面几何与三角已知结果的联系而有趣。
+
+\Art{132} \emph{由涉及三角形元素（其中之一为边）的任一球面三角公式，要求推出平面三角相应公式。}
+记 $\alpha$、$\beta$、$\gamma$ 为三角形边长，$r$ 为球半径，使 $\dfrac\alpha r$、$\dfrac\beta r$、$\dfrac\gamma r$ 为三角形边的弧度制；把任一所提公式中出现的 $\dfrac\alpha r$、$\dfrac\beta r$、$\dfrac\gamma r$ 的函数分别展开为 $\dfrac\alpha r$、$\dfrac\beta r$、$\dfrac\gamma r$ 的幂；然后若设 $r$ 变为无穷大，所提公式的极限形式将是平面三角中的关系。
+例如，在第 106 条，由公式
+\[
+\cos A=\frac{\cos a-\cos b\cos c}{\sin b\sin c}
+\]
+我们推出
+\[
+\cos A=\frac{\beta^2+\gamma^2-\alpha^2}{2\beta\gamma}+\frac{\alpha^4+\beta^4+\gamma^4-2\alpha^2\beta^2-2\beta^2\gamma^2-2\gamma^2\alpha^2}{24\beta\gamma r^2}+\ldots;
+\]
+今设 $r$ 变为无穷；则最终
+\[
+\cos A=\frac{\beta^2+\gamma^2-\alpha^2}{2\beta\gamma};
+\]
+这就是平面三角形角余弦以边表示的表达式。
+又，在第 110 条，由公式 $\dfrac{\sin A}{\sin B}=\dfrac{\sin a}{\sin b}$ 我们推出
+\[
+\frac{\sin A}{\sin B}=\frac\alpha\beta+\frac{\alpha(\beta^2-\alpha^2)}{6\beta r^2}+\ldots;
+\]
+今设 $r$ 变为无穷；则最终 $\dfrac{\sin A}{\sin B}=\dfrac\alpha\beta$，即在平面三角形中边如对角正弦。
+
+\Art{133} \emph{求球小圆方程。}
+学生容易画所需图。
+记 $O$ 为小圆极，$S$ 为球上定点，$SX$ 为球固定大圆。记 $OS=\alpha$，$OSX=\beta$；则 $O$ 位置由这些角坐标 $\alpha$ 与 $\beta$ 确定。记 $P$ 为小圆圆周上任一点，$PS=\theta$，$PSX=\phi$，使 $\theta$ 与 $\phi$ 为 $P$ 的角坐标。记 $OP=r$。则由三角形 $OSP$
+\[
+\cos r=\cos\alpha\cos\theta+\sin\alpha\sin\theta\cos(\phi-\beta);\tag{1}
+\]
+这给出圆圆周上任一点角坐标之间的关系。
+若圆为大圆则 $r=\dfrac\pi2$；于是方程成为
+\[
+0=\cos\alpha\cos\theta+\sin\alpha\sin\theta\cos(\phi-\beta).\tag{2}
+\]
+将注意这里所用角坐标类似于用来确定地球表面地点位置的\emph{纬度}与\emph{经度}；$\theta$ 是\emph{纬度的余角}，$\phi$ 是\emph{经度}。
+
+\Art{134} 前条方程 (1) 可写为
+\[
+\cos r\left(\cos^2\frac\theta2+\sin^2\frac\theta2\right)=\cos\alpha\left(\cos^2\frac\theta2-\sin^2\frac\theta2\right)+2\sin\alpha\sin\frac\theta2\cos\frac\theta2\cos(\phi-\beta).
+\]
+除以 $\cos^2\dfrac\theta2$ 并整理；得
+\[
+\tan^2\frac\theta2(\cos r+\cos\alpha)-2\tan\frac\theta2\sin\alpha\cos(\phi-\beta)+\cos r-\cos\alpha=0.
+\]
+记 $\tan\dfrac{\theta_1}{2}$ 与 $\tan\dfrac{\theta_2}{2}$ 为由此二次方程求得的 $\tan\dfrac\theta2$ 值；则由《代数学》第 XXII 章
+\[
+\tan\frac{\theta_1}{2}\tan\frac{\theta_2}{2}=\frac{\cos r-\cos\alpha}{\cos r+\cos\alpha}=\tan\frac{\alpha+r}{2}\tan\frac{\alpha-r}{2}.
+\]
+于是乘积 $\tan\dfrac{\theta_1}{2}\tan\dfrac{\theta_2}{2}$ 值\emph{独立}于 $\phi$；此结果对应于平面几何圆的著名性质，在欧几里得 III.36 \emph{推论}中证明。
+
+\Art{135} 设三弧 $OA$、$OB$、$OC$ 交于一点。自 $OB$ 上任一点 $P$ 作 $PM$ 垂直于 $OA$，$PN$ 垂直于 $OC$。学生容易画所需图。
+则由第 65 条，
+\[
+\sin PM=\sin OP\sin AOB,\quad \sin PN=\sin OP\sin COB;
+\]
+故 $\dfrac{\sin PM}{\sin PN}=\dfrac{\sin AOB}{\sin COB}$。
+于是 $\sin PM$ 与 $\sin PN$ 之比独立于 $P$ 在弧 $OB$ 上的位置。
+
+\Art{136} 反之设自任一其他点 $p$ 作弧 $pm$ 与 $pn$ 分别垂直于 $OA$ 与 $OC$；则若
+\[
+\frac{\sin pm}{\sin pn}=\frac{\sin PM}{\sin PN},
+\]
+将推出 $p$ 在与 $O$ 与 $P$ 相同的大圆上。
+
+\Art{137} 自两点 $P_1$ 与 $P_2$ 向固定弧作垂线弧；自与 $P_1$ 与 $P_2$ 同一大圆上一点 $P$ 向同一固定弧作垂线。记 $PP_1=\theta_1$、$PP_2=\theta_2$；记自 $P$、$P_1$、$P_2$ 所作垂线为 $x$、$x_1$、$x_2$。则
+\[
+\sin x=\frac{\sin\theta_2}{\sin(\theta_1+\theta_2)}\sin x_1+\frac{\sin\theta_1}{\sin(\theta_1+\theta_2)}\sin x_2.
+\]
+设弧 $P_1P_2$（必要时延长）交固定弧于点 $O$；记 $\alpha$ 为弧之间角。设 $P_1$ 在 $O$ 与 $P_2$ 之间，$P$ 在 $P_1$ 与 $P_2$ 之间。
+则由第 65 条，
+\begin{align*}
+\sin x_1=\sin\alpha\sin OP_1&=\sin\alpha\sin(OP-\theta_1)\\
+&=\sin\alpha(\sin OP\cos\theta_1-\cos OP\sin\theta_1);\\
+\sin x_2=\sin\alpha\sin OP_2&=\sin\alpha\sin(OP+\theta_2)\\
+&=\sin\alpha(\sin OP\cos\theta_2+\cos OP\sin\theta_2).
+\end{align*}
+前式乘 $\sin\theta_2$，后式乘 $\sin\theta_1$，相加；得
+\begin{align*}
+\sin\theta_2\sin x_1+\sin\theta_1\sin x_2&=\sin(\theta_1+\theta_2)\sin\alpha\sin OP\\
+&=\sin(\theta_1+\theta_2)\sin x.
+\end{align*}
+学生应通过考察确信，当适当注意代数符号时，结果对 $P$、$P_1$、$P_2$ 全部相对位置成立。
+
+\Art{138} 第 137 条主要用途是确定三给定点是否在同一大圆上；第 146 条将给出说明。
+
+\Art{139} \emph{自球面三角形角向对边分别所作垂线弧交于一点。}\index{chuixin@垂心}
+记 $CF$ 垂直于 $AB$。自 $F$ 设弧分别垂直于 $CB$ 与 $CA$ 作出；前者记 $\xi$，后者记 $\eta$。则由第 135 条，
+\[
+\frac{\sin\xi}{\sin\eta}=\frac{\sin FCB}{\sin FCA}.
+\]
+但由第 65 条，
+\[
+\cos B=\cos CF\sin FCB,\quad \cos A=\cos CF\sin FCA;
+\]
+故 $\dfrac{\sin\xi}{\sin\eta}=\dfrac{\cos B}{\cos A}=\dfrac{\cos B\cos C}{\cos A\cos C}$。
+而若自 $CF$ 上\emph{任一}点弧分别垂直于 $CB$ 与 $CA$ 作出，前垂线正弦与后垂线正弦之比由第 135 条等于 $\dfrac{\sin\xi}{\sin\eta}$。
+同样设 $AD$ 垂直于 $BC$；则若自 $AD$ 上任一点弧分别垂直于 $AC$ 与 $AB$ 作出，前垂线正弦与后垂线正弦之比等于 $\dfrac{\cos A\cos C}{\cos A\cos B}$。
+记 $CF$ 与 $AD$ 交于 $P$，自 $P$ 向三角形边 $a$、$b$、$c$ 作垂线；这些垂线分别记 $x$、$y$、$z$：则我们已证
+\[
+\frac{\sin x}{\sin y}=\frac{\cos B\cos C}{\cos A\cos C},
+\]
+且 $\dfrac{\sin y}{\sin z}=\dfrac{\cos A\cos C}{\cos A\cos B}$；由此推出
+\[
+\frac{\sin x}{\sin z}=\frac{\cos B\cos C}{\cos B\cos A},
+\]
+这表明点 $P$ 在自 $B$ 向 $AC$ 所作垂线弧上。
+于是三垂线交于一点，此点由关系
+\[
+\frac{\sin x}{\cos B\cos C}=\frac{\sin y}{\cos C\cos A}=\frac{\sin z}{\cos A\cos B}
+\]
+确定。
+
+\Art{140} 同样可证自球面三角形角向对边中点所作弧交于一点；若自此点弧 $x$、$y$、$z$ 分别垂直于边 $a$、$b$、$c$ 作出，
+\[
+\frac{\sin x}{\sin B\sin C}=\frac{\sin y}{\sin C\sin A}=\frac{\sin z}{\sin A\sin B}.
+\]
+
+\Art{141} 平面几何已知某圆与任一三角形内切圆与旁切圆相切；此圆称为\emph{九点圆}\index{jiudian yuan@九点圆}：见《欧几里得附录》第 317、318 页与《平面三角》第 XXIV 章。
+我们现在证明球上总可确定一小圆与任一球面三角形内切圆与旁切圆相切。
+
+\Art{142} 记 $\alpha$ 为内切于球面三角形 $ABC$ 的小圆极距 $A$ 的距离。设角半径 $\rho$ 的小圆与此内切圆内切；记 $\beta$ 为此相切圆极距 $A$ 的距离；记 $\gamma$ 为自 $A$ 向内切圆极与相切圆极分别所作弧之间角。则我们须有
+\[
+\cos(\rho-r)=\cos\alpha\cos\beta+\sin\alpha\sin\beta\cos\gamma.\tag{1}
+\]
+设此相切圆也与角半径 $r_1$ 的旁切圆外切；则若 $\alpha_1$ 表示此旁切圆极距 $A$ 的距离，我们须有
+\[
+\cos(\rho+r_1)=\cos\alpha_1\cos\beta+\sin\alpha_1\sin\beta\cos\gamma.\tag{2}
+\]
+同样，若 $\alpha_2$ 与 $\alpha_3$ 表示其他旁切圆极距 $A$ 的距离，为使相切圆与这些旁切圆外切，我们也须有
+\begin{gather*}
+\cos(\rho+r_2)=\cos\alpha_2\cos\beta+\sin\alpha_2\sin\beta\cos\left(\frac\pi2-\gamma\right),\tag{3}\\
+\cos(\rho+r_3)=\cos\alpha_3\cos\beta+\sin\alpha_3\sin\beta\cos\left(\frac\pi2+\gamma\right).\tag{4}
+\end{gather*}
+我们将证明可求 $\rho$、$\beta$、$\gamma$ 实值满足这四方程。
+由 (1) 与 (2) 消去 $\cos\gamma$；得
+\begin{align*}\cos\rho(\cos r\sin\alpha_1-\cos r_1\sin\alpha)&+\sin\rho(\sin r\sin\alpha_1+\sin r_1\sin\alpha)\\&=\cos\beta(\cos\alpha\sin\alpha_1-\cos\alpha_1\sin\alpha).\tag{5}\end{align*}
+设内切圆与 $AB$ 相切距 $A$ 为 $m$，角半径 $r_1$ 的旁切圆与 $AB$ 相切距 $A$ 为 $m_1$。则由第 65 条，
+\[
+\cot\alpha=\cot m\cos\frac{A}{2},\quad \cos\alpha=\cos r\cos m,\quad \sin r=\sin\alpha\sin\frac{A}{2};
+\]
+故 $\dfrac{\cos r}{\sin\alpha}=\dfrac{\cot\alpha}{\cos m}=\dfrac1{\sin m}\cos\dfrac{A}{2}$。
+同样我们可联系 $\alpha_1$ 与 $r_1$ 和 $m_1$。于是由 (5) 得
+\[
+\cos\rho\cos\frac{A}{2}\left(\frac1{\sin m}-\frac1{\sin m_1}\right)+2\sin\rho\sin\frac{A}{2}=\cos\beta\cos\frac{A}{2}(\cot m-\cot m_1);
+\]
+故
+\[
+\cos\rho(\sin m_1-\sin m)+2\sin\rho\sin m\sin m_1\tan\frac{A}{2}=\cos\beta\sin(m_1-m).
+\]
+但由第 89 与 90 条我们有 $m=s-a$、$m_1=s$；故借助第 45 条得
+\[
+2\cos\rho\sin\frac{a}{2}\cos\frac{b+c}{2}+2n\sin\rho=\cos\beta\sin a,\tag{6}
+\]
+其中 $n$ 有第 46 条所赋意义。
+同样若我们在 (3) 与 (4) 之间消去 $\sin\gamma$，以 $m_2$ 代 $s-c$、$m_3$ 代 $s-b$，得
+\[
+\cos\rho(\sin m_2+\sin m_3)-2\sin\rho\sin m_2\sin m_3\cot\frac{A}{2}=\cos\beta\sin(m_2+m_3),
+\]
+故
+\[
+2\cos\rho\sin\frac{a}{2}\cos\frac{b-c}{2}-2n\sin\rho=\cos\beta\sin a.\tag{7}
+\]
+由 (6) 与 (7) 得
+\[
+\tan\rho=\frac{\sin\frac{a}{2}\sin\frac{b}{2}\sin\frac{c}{2}}{n}=\frac12\tan R,\quad\text{由第 92 条}\tag{8}
+\]
+而 $\cos\beta=\dfrac{\cos\frac{b}{2}\cos\frac{c}{2}\cos\rho}{\cos\frac{a}{2}}$。\hfill(9)
+我们可设 $\cos\dfrac{a}{2}$ 不小于 $\cos\dfrac{b}{2}$ 或 $\cos\dfrac{c}{2}$，使我们确信由 (9) 得 $\cos\beta$ 可能值。
+仍须证明当 $\rho$ 与 $\beta$ 如此确定时，全部四基本方程满足。
+将注意，$\rho$ 与 $\beta$  视为已知时，$\cos\gamma$ 可由 (1) 或 (2) 求得，$\sin\gamma$ 可由 (3) 或 (4) 求得：故我们须证明 (1) 与 (2) 给出 $\cos\gamma$ \emph{同一}值，(3) 与 (4) 给出 $\sin\gamma$ \emph{同一}值；也须证明这些值满足条件 $\cos^2\gamma+\sin^2\gamma=1$。
+由 (1) 我们有
+\[
+\frac{\cos\rho\sin r}{\sin\alpha}\left(\cot r+\tan\rho-\cos m\cot r\frac{\cos\beta}{\cos\rho}\right)=\sin\beta\cos\gamma,
+\]
+即
+\[
+\frac{\cos\rho\sin\frac{A}{2}}{n}\left\{\sin s+\sin\tfrac12a\sin\tfrac12b\sin\tfrac12c-\frac{\cos(s-a)\sin s\cos\frac{b}{2}\cos\frac{c}{2}}{\cos\frac{a}{2}}\right\}=\sin\beta\cos\gamma;
+\]
+这化为
+\[
+\frac{\cos\rho\sin\frac{A}{2}}{n}\left\{\cos\frac{a}{2}\sin\frac{b+c}{2}-\frac{\sin(b+c)\cos\frac{b}{2}\cos\frac{c}{2}}{2\cos\frac{a}{2}}\right\}=\sin\beta\cos\gamma:
+\]
+将发现 (2) 化为同一；故 (1) 与 (2) 给出 $\cos\gamma$ 同一值。
+同样将发现 (3) 与 (4) 一致化为
+\[
+\frac{\cos\rho\cos\frac{A}{2}}{n}\left\{\cos\frac{a}{2}\sin\frac{c-b}{2}-\frac{\sin(c-b)\cos\frac{b}{2}\cos\frac{c}{2}}{2\cos\frac{a}{2}}\right\}=\sin\beta\sin\gamma.
+\]
+（原书右端作 $\sin\beta\cos\gamma$，见勘误。）
+只仍须证明条件 $\cos^2\gamma+\sin^2\gamma=1$ 满足。
+记 $k$ 为 $\dfrac{\cos\beta}{\cos\rho}$，即 $\dfrac{\cos\frac b2\cos\frac c2}{\cos\frac a2}$；记 $X$ 为 $\cot r\{1-k\cos(s-a)\}$，$Y$ 为 $\cot r_1\{1-k\cos s\}$。
+则 (1) 与 (2) 可分别写为
+\begin{align*}
+(X\cos\rho+\sin\rho)\sin\frac A2&=\sin\beta\cos\gamma,\tag{10}\\
+(Y\cos\rho-\sin\rho)\sin\frac A2&=\sin\beta\cos\gamma.\tag{11}
+\end{align*}
+由 (10) 与 (11) 相加
+\[
+(X+Y)\sin\frac A2\cos\rho=2\sin\beta\cos\gamma;
+\]
+故 $4\sin^2\beta\cos^2\gamma=(X^2+Y^2+2XY)\sin^2\frac A2\cos^2\rho$。\hfill(12)
+但由 (10) 与 (11) 相减
+\[
+(X-Y)\cos\rho=-2\sin\rho;
+\]
+故 $(X^2+Y^2)\cos^2\rho=4\sin^2\rho+2XY\cos^2\rho$。
+代入 (12) 得
+\[
+\sin^2\beta\cos^2\gamma=(\sin^2\rho+XY\cos^2\rho)\sin^2\frac A2.\tag{13}
+\]
+又记 $X_1$ 为 $\cot r_2\{1-k\cos(s-c)\}$，$Y_1$ 为 $\cot r_3\{1-k\cos(s-b)\}$。
+则 (3) 与 (4) 可分别写为
+\begin{align*}
+(X_1\cos\rho-\sin\rho)\cos\frac A2&=\sin\beta\sin\gamma,\tag{14}\\
+(Y_1\cos\rho-\sin\rho)\cos\frac A2&=-\sin\beta\sin\gamma.\tag{15}
+\end{align*}
+由 (14) 与 (15) 相减
+\[
+(X_1-Y_1)\cos\frac A2\cos\rho=2\sin\beta\sin\gamma,
+\]
+由 (14) 与 (15) 相加，
+\[
+(X_1+Y_1)\cos\rho=2\sin\rho,
+\]
+由此
+\[
+\sin^2\beta\sin^2\gamma=(\sin^2\rho-X_1Y_1\cos^2\rho)\cos^2\frac{A}{2}.\tag{16}
+\]
+故由 (13) 与 (16) 推出我们须确立关系
+\[
+\sin^2\beta=\sin^2\rho+\left(XY\sin^2\frac{A}{2}-X_1Y_1\cos^2\frac{A}{2}\right)\cos^2\rho.
+\]
+但 $\sin^2\beta=1-\cos^2\beta=\sin^2\rho+\cos^2\rho-k^2\cos^2\rho$，故关系化为
+\[
+1-k^2=XY\sin^2\frac{A}{2}-X_1Y_1\cos^2\frac{A}{2}.
+\]
+今
+\begin{align*}
+XY\sin^2\frac{A}{2}&=\frac{\cot r\cot r_1\{1-k\cos s\}\{1-k\cos(s-a)\}\sin(s-b)\sin(s-c)}{\sin b\sin c}\\
+&=\frac{\{1-k\cos s\}\{1-k\cos(s-a)\}}{\sin b\sin c}.
+\end{align*}
+同样 $X_1Y_1\cos^2\dfrac{A}{2}=\dfrac{\{1-k\cos(s-b)\}\{1-k\cos(s-c)\}}{\sin b\sin c}$。
+后者自前者相减；得
+\begin{align*}&\frac{k}{\sin b\sin c}\{\cos(s-b)+\cos(s-c)-\cos s-\cos(s-a)\}\\&+\frac{k^2}{\sin b\sin c}\{\cos s\cos(s-a)-\cos(s-b)\cos(s-c)\},\end{align*}
+即
+\begin{align*}&\frac{2k\cos\frac{a}{2}}{\sin b\sin c}\left\{\cos\frac{b-c}{2}-\cos\frac{b+c}{2}\right\}\\&+\frac{k^2}{\sin b\sin c}\left\{\cos\frac{b+c+a}{2}\cos\frac{b+c-a}{2}-\cos\frac{a+c-b}{2}\cos\frac{a+b-c}{2}\right\}\end{align*}
+即
+\[\frac{4\sin\frac{b}{2}\sin\frac{c}{2}\cos\frac{b}{2}\cos\frac{c}{2}}{\sin b\sin c}+\frac{k^2}{\sin b\sin c}\left\{\sin^2\frac{c-b}{2}-\sin^2\frac{c+b}{2}\right\},\]
+即 $1-k^2$；这正是待证者。
+
+\Art{143} 于是与任一球面三角形内切圆与旁切圆相切的圆存在已确立。
+此相切圆极距三角形角 $B$ 与 $C$ 的距离当然将由对应于 (9) 的公式确定；于是推出
+\[
+\frac{\cos\frac{a}{2}\cos\frac{c}{2}\cos\rho}{\cos\frac{b}{2}}\quad\text{与}\quad\frac{\cos\frac{a}{2}\cos\frac{b}{2}\cos\rho}{\cos\frac{c}{2}}
+\]
+都须小于一。
+
+\Art{144} 因已确定圆与内切圆内切、与旁切圆外切，显然它必交球面三角形全部边。我们现在确定交点位置。
+设相切圆交边 $AB$ 于距 $A$ 分别 $\lambda$ 与 $\mu$ 的点。
+则由第 134 条我们有
+\[
+\tan\frac{\lambda}{2}\tan\frac{\mu}{2}=\frac{\cos\rho-\cos\beta}{\cos\rho+\cos\beta}=\frac{\cos\frac{a}{2}-\cos\frac{b}{2}\cos\frac{c}{2}}{\cos\frac{a}{2}+\cos\frac{b}{2}\cos\frac{c}{2}}.\tag{1}
+\]
+同样由对称我们须有
+\[
+\tan\frac{c-\lambda}{2}\tan\frac{c-\mu}{2}=\frac{\cos\frac{b}{2}-\cos\frac{a}{2}\cos\frac{c}{2}}{\cos\frac{b}{2}+\cos\frac{a}{2}\cos\frac{c}{2}}.\tag{2}
+\]
+由 (2)，当我们代入 (1) 给出的 $\tan\dfrac{\lambda}{2}\tan\dfrac{\mu}{2}$ 值，得
+\begin{align*}
+\tan\frac{\lambda}{2}+\tan\frac{\mu}{2}&=\frac{\cos^2\frac{a}{2}-\cos^2\frac{b}{2}\cos^2\frac{c}{2}+\cos^2\frac{b}{2}\sin^2\frac{c}{2}}{\cos\frac{b}{2}\sin\frac{c}{2}\left(\cos\frac{a}{2}+\cos\frac{b}{2}\cos\frac{c}{2}\right)}\\
+&=\frac{\cos\frac{a}{2}-\cos\frac{b}{2}\cos\frac{c}{2}}{\cos\frac{b}{2}\sin\frac{c}{2}}+\frac{\cos\frac{b}{2}\sin\frac{c}{2}}{\cos\frac{a}{2}+\cos\frac{b}{2}\cos\frac{c}{2}}.\tag{3}
+\end{align*}
+由 (1) 与 (3) 我们看到可记
+\begin{align*}
+\tan\frac{\lambda}{2}&=\frac{\cos\frac{a}{2}-\cos\frac{b}{2}\cos\frac{c}{2}}{\cos\frac{b}{2}\sin\frac{c}{2}},\tag{4}\\
+\tan\frac{\mu}{2}&=\frac{\cos\frac{b}{2}\sin\frac{c}{2}}{\cos\frac{a}{2}+\cos\frac{b}{2}\cos\frac{c}{2}}.\tag{5}
+\end{align*}
+类似公式当然对相切圆与其他边交点成立。
+
+\Art{145} 记 $z$ 为相切圆极向 $AB$ 所作垂线；则
+\begin{align*}
+\sin z&=\sin\beta\sin\left(\frac{A}{2}+\gamma\right)\\
+&=\sin\beta\left(\sin\frac{A}{2}\cos\gamma+\cos\frac{A}{2}\sin\gamma\right).
+\end{align*}
+但由第 142 条 (2) 与 (3) 我们有
+\[
+\sin\beta\cos\gamma=\frac{\cos\rho\sin\frac{A}{2}}{n}\left(Z-\sin\frac{a}{2}\sin\frac{b}{2}\sin\frac{c}{2}\right),
+\]
+其中 $Z=\sin(s-a)-\cos s\sin(s-a)\cos\dfrac{b}{2}\cos\dfrac{c}{2}\sec\dfrac{a}{2}$，而
+\[
+\sin\beta\sin\gamma=\frac{\cos\rho\cos\frac{A}{2}}{n}\left(Z_1-\sin\frac{a}{2}\sin\frac{b}{2}\sin\frac{c}{2}\right),
+\]
+其中 $Z_1=\sin(s-b)-\cos(s-c)\sin(s-b)\cos\dfrac{b}{2}\cos\dfrac{c}{2}\sec\dfrac{a}{2}$。
+故
+\[
+\sin z=\frac{\cos\rho}{n}\left\{Z\sin^2\frac{A}{2}+Z_1\cos^2\frac{A}{2}-\sin\frac{a}{2}\sin\frac{b}{2}\sin\frac{c}{2}\right\}.
+\]
+今
+\[
+Z\sin^2\frac{A}{2}=\frac{\sin(s-a)\sin(s-b)\sin(s-c)}{\sin b\sin c}\left\{1-\cos s\cos\frac{b}{2}\cos\frac{c}{2}\sec\frac{a}{2}\right\},
+\]
+而
+\[
+Z_1\cos^2\frac{A}{2}=\frac{\sin s\sin(s-a)\sin(s-b)}{\sin b\sin c}\left\{1-\cos(s-c)\cos\frac{b}{2}\cos\frac{c}{2}\sec\frac{a}{2}\right\}.
+\]
+故 $Z\sin^2\dfrac{A}{2}+Z_1\cos^2\dfrac{A}{2}$ 等于乘积 $\dfrac{\sin(s-a)\sin(s-b)}{\sin b\sin c}$ 乘
+\begin{align*}
+&\sin(s-c)+\sin s-\cos\frac{b}{2}\cos\frac{c}{2}\sec\frac{a}{2}\{\sin(s-c)\cos s+\cos(s-c)\sin s\}\\
+&=\frac{\sin(s-a)\sin(s-b)}{\sin b\sin c}\left\{2\sin\frac{a+b}{2}\cos\frac{c}{2}-\cos\frac{b}{2}\cos\frac{c}{2}\sec\frac{a}{2}\sin(2s-c)\right\}\\
+&=\frac{\sin(s-a)\sin(s-b)}{2\sin b\sin\frac{c}{2}}\left\{2\sin\frac{a+b}{2}-\sin(a+b)\cos\frac{b}{2}\sec\frac{a}{2}\right\}\\
+&=\frac{\sin(s-a)\sin(s-b)\sin\frac{a+b}{2}}{\sin b\sin\frac{c}{2}}\left\{1-\frac{\cos\frac{a+b}{2}\cos\frac{b}{2}}{\cos\frac{a}{2}}\right\}\\
+&=\frac{\sin(s-a)\sin(s-b)\sin^2\frac{a+b}{2}\sin\frac{b}{2}}{\sin b\sin\frac{c}{2}\cos\frac{a}{2}}=\frac{\sin(s-a)\sin(s-b)\sin^2\frac{a+b}{2}}{2\cos\frac{a}{2}\cos\frac{b}{2}\sin\frac{c}{2}}.
+\end{align*}
+故
+\begin{align*}
+\sin z&=\frac{\cos\rho}{n}\sin\frac{a}{2}\sin\frac{b}{2}\sin\frac{c}{2}\left\{\frac{2\sin^2\frac{a+b}{2}\sin(s-a)\sin(s-b)}{\sin^2\frac{c}{2}\sin a\sin b}-1\right\}\\
+&=\frac{\cos\rho}{n}\sin\frac{a}{2}\sin\frac{b}{2}\sin\frac{c}{2}\left\{2\cos^2\frac{A-B}{2}-1\right\},\quad\text{由第 54 条 (2)}.
+\end{align*}
+于是 $\sin z=\dfrac{\cos\rho}{n}\sin\dfrac{a}{2}\sin\dfrac{b}{2}\sin\dfrac{c}{2}\cos(A-B)=\sin\rho\cos(A-B)$。
+类似表达式对相切圆极向球面三角形其他边所作垂线成立。
+
+\Art{146} 记 $P$ 为第 139 条确定点；$G$ 为第 140 条确定点，$N$ 为相切圆极。我们现在证明 $P$、$G$、$N$ 在一大圆上。
+记 $x$、$y$、$z$ 分别为 $N$ 向球面三角形边 $a$、$b$、$c$ 所作垂线；记 $x_1$、$y_1$、$z_1$ 为 $P$ 所作垂线；$x_2$、$y_2$、$z_2$ 为 $G$ 所作垂线。则由第 145、139、140 条我们有
+\begin{align*}
+\frac{\sin x}{\cos(B-C)}&=\frac{\sin y}{\cos(C-A)}=\frac{\sin z}{\cos(A-B)},\\
+\frac{\sin x_1}{\cos B\cos C}&=\frac{\sin y_1}{\cos C\cos A}=\frac{\sin z_1}{\cos A\cos B},\\
+\frac{\sin x_2}{\sin B\sin C}&=\frac{\sin y_2}{\sin C\sin A}=\frac{\sin z_2}{\sin A\sin B}.
+\end{align*}
+由此推出
+\begin{align*}
+\sin x&=t_1\sin x_1+t_2\sin x_2,\\
+\sin y&=t_1\sin y_1+t_2\sin y_2,\\
+\sin z&=t_1\sin z_1+t_2\sin z_2,
+\end{align*}
+其中 $t_1$ 与 $t_2$ 为某量，其值对我们目的不需要。
+故由第 137 条，与 $P$ 与 $G$ \emph{同一大圆}上某点距球面三角形边 $a$、$b$、$c$ 的垂距分别为 $x$、$y$、$z$：故此点必是点 $N$。
+
+\Art{147} 所得结果与平面几何九点圆已知结果的相似将容易看到。
+结果 $\tan\rho=\dfrac12\tan R$ 对应于九点圆半径是三角形外接圆半径一半这一事实。
+由第 144 条方程 (4)，设球半径变为无穷，我们得 $\lambda=\dfrac{b^2+c^2-a^2}{2c}$：这对应于九点圆通过自三角形角向对边所作垂线垂足这一事实。
+由第 144 条方程 (5)，设球半径变为无穷，我们得 $\mu=\dfrac{c}{2}$：这对应于九点圆通过三角形边中点这一事实。
+由第 145 条，设球半径变为无穷，我们得 $z=\dfrac12R\cos(A-B)$：这是九点圆已知性质。
+在平面几何中，对应于第 146 条 $P$、$G$、$N$ 的点在一直线上。
+
+\Art{148} 已证明关于与球面三角形内切圆与旁切圆相切圆的结果主要归功于 Hart 博士与 Salmon 博士。见《数学季刊》第六卷第 67 页。
+
+\section*{习题}
+\begin{enumerate}
+\item 由公式 $\sin\dfrac{a}{2}=\sqrt{\dfrac{-\cos S\cos(S-A)}{\sin B\sin C}}$ 推出平面三角形面积表达式，即 $\dfrac{a^2\sin B\sin C}{2\sin A}$，当球半径无限增加时。
+\item 两三角形 $ABC$、$abc$（球面或平面）各方面相等，位置略异：证明
+\[
+\cos ABb\cos BCc\cos CAa+\cos ACc\cos CBb\cos BAa=0.
+\]
+\item 由纳皮尔公式推出平面三角公式。
+\item 由德朗布尔公式推出平面三角公式。
+\item 由公式 $\cos\dfrac{c}{2}\cos\dfrac{A+B}{2}=\sin\dfrac{C}{2}\cos\dfrac{a+b}{2}$ 推出平面三角形面积以边与一角表示。
+\item 设球半径无穷，由第六章习题 7 得什么结果？
+\item 自球面三角形角 $C$ 向连接边 $a$ 与 $b$ 中点的弧作垂线：证明此垂线与边 $a$ 成角 $S-B$，与边 $b$ 成角 $S-A$。
+\item 自球面三角形每角向连接邻边中点的弧作垂线。证明这些垂线交于一点；若 $x$、$y$、$z$ 为自此点向边 $a$、$b$、$c$ 所作垂线，
+\[
+\frac{\sin x}{\sin(S-B)\sin(S-C)}=\frac{\sin y}{\sin(S-C)\sin(S-A)}=\frac{\sin z}{\sin(S-A)\sin(S-B)}.
+\]
+\item 通过球面三角形每角作弧，使它与一边所成角等于底边垂线与另一边所成角。证明这些弧交于一点；若 $x$、$y$、$z$ 为自此点向边 $a$、$b$、$c$ 所作垂线，
+\[
+\frac{\sin x}{\cos A}=\frac{\sin y}{\cos B}=\frac{\sin z}{\cos C}.
+\]
+\item 证明习题 8 与 9 确定点与第 146 条点 $N$ 在一大圆上。陈述平面几何相应定理。
+\item 若球面三角形一角保持常数而邻边增加，证明面积与角之和增加。
+\item 若平分球面三角形两角并止于对边的弧相等，被平分角将相等，只要其和小于 $180^\circ$。
+[记 $BOD$ 与 $COE$ 为这两条给定相等弧。若角 $B$ 与 $C$ 不相等设 $B$ 较大。则由第 58 条 $CD$ 大于 $BE$。而因角 $OBC$ 大于角 $OCB$，故 $OC$ 大于 $OB$；故 $OD$ 大于 $OE$。于是由习题 11，角 $ODC$ 大于角 $OEB$。然后在 $BC$ 另一侧作球面三角形 $BCF$ 等于 $CBE$。因角 $ODC$ 大于角 $OEB$，角 $FDC$ 大于角 $DFC$；故 $CD$ 小于 $CF$，使 $CD$ 小于 $BE$。见平面几何相应问题，《欧几里得附录》第 317 页。]
+\end{enumerate}

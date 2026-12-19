@@ -1,0 +1,40 @@
+\chapter{逐次求导}
+\index{erjiedaosu@二阶导数}\index{daohanshu@导函数}
+
+让我们试试把对一个函数求导的运算（见原书第 13 页）重复好几次的
+效果。从一个具体情形开始。设 $y=x^{5}$。
+\[ \begin{aligned} \text{第一次求导，}&\quad 5x^{4}.\\ \text{第二次求导，}&\quad 5\times4x^{3}=20x^{3}.\\ \text{第三次求导，}&\quad 5\times4\times3x^{2}=60x^{2}.\\ \text{第四次求导，}&\quad 5\times4\times3\times2x=120x.\\ \text{第五次求导，}&\quad 5\times4\times3\times2\times1=120.\\ \text{第六次求导，}&\quad =0. \end{aligned} \]
+
+有一种记号我们已经熟悉（见原书第 14 页），一些作者使用，非常方便。
+这就是用普遍符号 $f(x)$ 表示 $x$ 的任意函数。这里符号 $f()$ 读作
+“……的函数”，而不说具体是哪个函数。所以说法 $y=f(x)$ 只是告诉我们
+$y$ 是 $x$ 的函数，它可以是 $x^{2}$、$ax^{n}$、$\cos x$，或 $x$ 的任何
+其他复杂函数。
+
+微分系数相应的符号是 $f'(x)$，写起来比 $\dfrac{dy}{dx}$ 简单。这叫作
+$x$ 的“导函数”。假设我们再求导一次，就得到“二阶导函数”或二阶微分
+系数，记作 $f''(x)$；依此类推。
+
+现在让我们推广。设 $y=f(x)=x^{n}$。
+\[ \begin{aligned} \text{第一次求导，}&\quad f'(x)=nx^{n-1}.\\ \text{第二次求导，}&\quad f''(x)=n(n-1)x^{n-2}.\\ \text{第三次求导，}&\quad f'''(x)=n(n-1)(n-2)x^{n-3}.\\ \text{第四次求导，}&\quad f''''(x)=n(n-1)(n-2)(n-3)x^{n-4}.\\ &\quad\text{等等，等等。} \end{aligned} \]
+
+但这不是表示逐次求导的唯一办法。因为，
+\[ \begin{aligned} \text{若原函数为}\quad y&=f(x);\\ \text{求导一次得}\quad \frac{dy}{dx}&=f'(x);\\ \text{求导两次得}\quad \frac{d\left(\frac{dy}{dx}\right)}{dx}&=f''(x); \end{aligned} \]
+这更方便地写成 $\dfrac{d^{2}y}{(dx)^{2}}$，或更通常地写成
+$\dfrac{d^{2}y}{dx^{2}}$。同样，求导三次的结果可以写成
+$\dfrac{d^{3}y}{dx^{3}}=f'''(x)$。
+
+例子。现在试 $y=f(x)=7x^{4}+3.5x^{3}-\dfrac12x^{2}+x-2$。
+\[ \begin{aligned} \frac{dy}{dx}&=f'(x)=28x^{3}+10.5x^{2}-x+1,\\ \frac{d^{2}y}{dx^{2}}&=f''(x)=84x^{2}+21x-1,\\ \frac{d^{3}y}{dx^{3}}&=f'''(x)=168x+21,\\ \frac{d^{4}y}{dx^{4}}&=f''''(x)=168,\\ \frac{d^{5}y}{dx^{5}}&=f'''''(x)=0. \end{aligned} \]
+
+同样地，若 $y=\phi(x)=3x(x^{2}-4)$，
+\[ \begin{aligned} \phi'(x)&=\frac{dy}{dx}=3\left[x\times2x+(x^{2}-4)\times1\right]=3(3x^{2}-4),\\ \phi''(x)&=\frac{d^{2}y}{dx^{2}}=3\times6x=18x,\\ \phi'''(x)&=\frac{d^{3}y}{dx^{3}}=18,\\ \phi''''(x)&=\frac{d^{4}y}{dx^{4}}=0. \end{aligned} \]
+
+\begin{exercises}{IV}
+\item[] 求下列各式的 $\dfrac{dy}{dx}$ 与 $\dfrac{d^{2}y}{dx^{2}}$：
+\item $y=17x+12x^{2}$。
+\item $y=\dfrac{x^{2}+a}{x+a}$。
+\item $y=1+\dfrac{x}{1}+\dfrac{x^{2}}{1\times2}+\dfrac{x^{3}}{1\times2\times3}+\dfrac{x^{4}}{1\times2\times3\times4}$。
+\item 求习题 III（原书第 45 页）第 1 至 7 题、以及例题（原书第 40 页）
+第 1 至 7 题的二阶与三阶导函数。
+\end{exercises}

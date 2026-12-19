@@ -1,0 +1,120 @@
+\chapter{偏微分}
+\index{pianweifen@偏微分（偏导数）}
+
+我们有时会遇到不止一个自变量的函数这样的量。于是，我们可能遇到
+$y$ 依赖于另外两个变量的情形，一个叫作 $u$，另一个叫作 $v$。
+用符号
+\[ y=f(u,v). \]
+取最简单的具体情形。设 $y=u\times v$。我们该怎么办？如果把 $v$
+当作常量，对 $u$ 求导，我们将得到
+\[ dy_{v}=v\,du; \]
+或者如果把 $u$ 当作常量，对 $v$ 求导，我们将有：
+\[ dy_{u}=u\,dv. \]
+这里作下标的小字母，是为了表明运算中哪个量被当作常量。
+
+表示求导只是部分地进行，即只对自变量之一进行的另一种办法，是把
+微分系数写成希腊字母 delta，像 $\partial$，而不是小 $d$。这样
+\[ \begin{aligned} &\frac{\partial y}{\partial u}=v,\\ &\frac{\partial y}{\partial v}=u. \end{aligned} \]
+如果把这些值分别代入 $v$ 与 $u$，我们将有
+\[ \begin{aligned} dy_{v}&=\frac{\partial y}{\partial u}du,\\ dy_{u}&=\frac{\partial y}{\partial v}dv, \end{aligned} \]
+它们是偏微分。但如果你想一想，你会观察到，$y$ 的总变化同时取决于
+这两件事。也就是说，如果两者都在变化，真正的 $dy$ 应当写成
+\[ dy=\frac{\partial y}{\partial u}du+\frac{\partial y}{\partial v}dv; \]
+这叫作全微分。在有些书中它写成
+$dy=\left(\dfrac{dy}{du}\right)du+\left(\dfrac{dy}{dv}\right)dv$。
+
+例（1）。求式子 $w=2ax^{2}+3bxy+4cy^{3}$ 的偏微分系数。答案是：
+\[ \begin{aligned} \frac{\partial w}{\partial x}&=4ax+3by.\\ \frac{\partial w}{\partial y}&=3bx+12cy^{2}. \end{aligned} \]
+第一个通过假定 $y$ 为常量得到，第二个通过假定 $x$ 为常量得到；然后
+\[ dw=(4ax+3by)dx+(3bx+12cy^{2})dy. \]
+
+例（2）。设 $z=x^{y}$。然后，先把 $y$、再把 $x$ 当作常量，用通常
+方式得
+\[ \begin{aligned} \frac{\partial z}{\partial x}&=yx^{y-1},\\ \frac{\partial z}{\partial y}&=x^{y}\times\log_{\epsilon}x, \end{aligned} \]
+所以 $dz=yx^{y-1}dx+x^{y}\log_{\epsilon}x\,dy$。
+
+例（3）。高为 $h$、底半径为 $r$ 的圆锥体积为 $V=\frac13\pi r^{2}h$。
+如果它的高保持不变，而 $r$ 变化，体积对半径的变化率，不同于高
+变化而半径保持不变时体积对高的变化率，因为
+\[ \begin{aligned} \frac{\partial V}{\partial r}&=\frac{2\pi}{3}rh,\\ \frac{\partial V}{\partial h}&=\frac{\pi}{3}r^{2}. \end{aligned} \]
+半径与高都变化时的变化由
+$dV=\dfrac{2\pi}{3}rh\,dr+\dfrac{\pi}{3}r^{2}dh$ 给出。\footnote{原书
+此处误作 $dV$ 代替 $dr$，见勘误表。}
+
+例（4）。在下面例子中，$F$ 与 $f$ 表示任意形式的两个任意函数。
+比如，它们可以是正弦函数、指数函数，或两个自变量 $t$ 与 $x$ 的
+纯代数函数。理解了这一点，取式子
+\[ y=F(x+at)+f(x-at), \]
+即
+\[ y=F(w)+f(v); \]
+其中
+\[ w=x+at,\quad\text{而}\quad v=x-at. \]
+则
+\[ \begin{aligned} \frac{\partial y}{\partial x}&=\frac{\partial F(w)}{\partial w}\cdot\frac{\partial w}{\partial x}+\frac{\partial f(v)}{\partial v}\cdot\frac{\partial v}{\partial x}\\ &=F'(w)\cdot1+f'(v)\cdot1 \end{aligned} \]
+（其中数字 1 只是 $w$ 与 $v$ 中 $x$ 的系数）；而
+\[ \frac{\partial^{2}y}{\partial x^{2}}=F''(w)+f''(v). \]
+另外 $\dfrac{\partial y}{\partial t}=\dfrac{\partial F(w)}{\partial w}\cdot\dfrac{\partial w}{\partial t}+\dfrac{\partial f(v)}{\partial v}\cdot\dfrac{\partial v}{\partial t}$
+\[ =F'(w)\cdot a-f'(v)a; \]
+而
+\[ \frac{\partial^{2}y}{\partial t^{2}}=F''(w)a^{2}+f''(v)a^{2}; \]
+于是
+\[ \frac{\partial^{2}y}{\partial t^{2}}=a^{2}\frac{\partial^{2}y}{\partial x^{2}}. \]
+这个微分方程在数学物理中极其重要。
+
+\section*{两个自变量函数的极大与极小}
+
+例（5）。让我们再拿起习题 IX（原书第 107 页）第 4 题。设 $x$ 与
+$y$ 是绳子两段的长度。第三段是 $30-(x+y)$，三角形面积是
+$A=\sqrt{s(s-x)(s-y)(s-30+x+y)}$，其中 $s$ 是半周长，15，所以
+$A=\sqrt{15P}$，其中
+\[ \begin{aligned} P&=(15-x)(15-y)(x+y-15)\\ &=xy^{2}+x^{2}y-15x^{2}-15y^{2}-45xy+450x+450y-3375. \end{aligned} \]
+显然 $A$ 在 $P$ 最大时最大。
+\[ dP=\frac{\partial P}{\partial x}dx+\frac{\partial P}{\partial y}dy. \]
+对于极大（显然在这种情形下它不会是极小），必须同时有
+\[ \frac{\partial P}{\partial x}=0\quad\text{与}\quad \frac{\partial P}{\partial y}=0; \]
+即
+\[ \begin{aligned} 2xy-30x+y^{2}-45y+450&=0,\\ 2xy-30y+x^{2}-45x+450&=0. \end{aligned} \]
+一个直接解是 $x=y$。如果现在把这个条件代入 $P$ 的值，求得
+\[ P=(15-x)^{2}(2x-15)=2x^{3}-75x^{2}+900x-3375. \]
+对于极大或极小，$\dfrac{dP}{dx}=6x^{2}-150x+900=0$，给出 $x=15$ 或
+$x=10$。显然 $x=15$ 给出最小面积；$x=10$ 给出最大，因为
+$\dfrac{d^{2}P}{dx^{2}}=12x-150$，它当 $x=15$ 时为 $+30$，当 $x=10$
+时为 $-30$。
+
+例（6）。求普通铁路运煤车（矩形端面）的尺寸，使得对于给定体积
+$V$，侧面与底面面积合计尽可能小。
+
+车厢是顶部开口的矩形箱。设 $x$ 是长，$y$ 是宽；那么深是
+$\dfrac{V}{xy}$。表面积是 $S=xy+\dfrac{2V}{x}+\dfrac{2V}{y}$。
+\[ dS=\frac{\partial S}{\partial x}dx+\frac{\partial S}{\partial y}dy=\left(y-\frac{2V}{x^{2}}\right)dx+\left(x-\frac{2V}{y^{2}}\right)dy. \]
+对于极小（显然这里它不会是极大），
+\[ y-\frac{2V}{x^{2}}=0,\quad x-\frac{2V}{y^{2}}=0. \]
+这里也有一个直接解 $x=y$，所以 $S=x^{2}+\dfrac{4V}{x}$，
+$\dfrac{dS}{dx}=2x-\dfrac{4V}{x^{2}}=0$（对于极小），而
+\[ x=\sqrt[3]{2V}. \]
+
+\begin{exercises}{XV}
+\item 把式子 $\dfrac{x^{3}}{3}-2x^{3}y-2y^{2}x+\dfrac{y}{3}$ 单独对
+$x$ 求导，并单独对 $y$ 求导。
+\item 求式子 $x^{2}yz+xy^{2}z+xyz^{2}+x^{2}y^{2}z^{2}$ 对 $x$、$y$、$z$
+的偏微分系数。
+\item 设 $r^{2}=(x-a)^{2}+(y-b)^{2}+(z-c)^{2}$。求
+$\dfrac{\partial r}{\partial x}+\dfrac{\partial r}{\partial y}+\dfrac{\partial r}{\partial z}$
+的值。再求
+$\dfrac{\partial^{2}r}{\partial x^{2}}+\dfrac{\partial^{2}r}{\partial y^{2}}+\dfrac{\partial^{2}r}{\partial z^{2}}$
+的值。
+\item 求 $y=u^{v}$ 的全微分。
+\item 求 $y=u^{3}\sin v$ 的全微分；$y=(\sin x)^{u}$ 的；以及
+$y=\dfrac{\log_{\epsilon}u}{v}$ 的。
+\item 验证：三个量 $x$、$y$、$z$ 之和——它们的乘积是常量 $k$——
+在这三个量相等时最大。
+\item 求函数 $u=x+2xy+y$ 的极大或极小。
+\item 邮局规定说，任何包裹的大小不得使它的长加围长超过 6 英尺。
+能通过邮寄的最大体积是多少：(a) 矩形截面包裹情形；(b) 圆形截面
+包裹情形。
+\item 把 $\pi$ 分成 3 部分，使得它们正弦的连乘积最大或最小。
+\item 求 $u=\dfrac{\epsilon^{x+y}}{xy}$ 的极大或极小。
+\item 求 $u=y+2x-2\log_{\epsilon}y-\log_{\epsilon}x$ 的极大与极小。
+\item 一个给定容量的架空索道吊桶，形状是水平等腰三棱柱，顶点在下，
+对面开口。求它的尺寸，使得构造中用的铁皮量最少。
+\end{exercises}

@@ -1,0 +1,240 @@
+\chapter{求导的几何意义}
+\index{qiexian@切线}\index{xielv@斜率}
+
+考虑可以给微分系数赋予什么几何意义，是有用的。
+
+首先，$x$ 的任何函数，比如 $x^{2}$、$\sqrt{x}$ 或 $ax+b$，都可以画成
+一条曲线；如今每个中学生都熟悉画曲线的过程。
+
+设图 7 中的 $PQR$ 是相对于坐标轴 $OX$ 与 $OY$ 画出的一条曲线的一
+部分。考虑这条曲线上的任意一点 $Q$，该点的横坐标是 $x$，纵坐标是
+$y$。现在观察 $x$ 变化时 $y$ 怎样变化。如果让 $x$ 向右增大一个小增量
+$dx$，就会观察到 $y$ 也（在这条特定的曲线上）增大一个小增量 $dy$
+（因为这条特定的曲线恰好是上升曲线）。那么 $dy$ 与 $dx$ 之比，
+是曲线在 $Q$ 与 $T$ 两点之间向上倾斜程度的量度。事实上，从图上
+可以看出，曲线在 $Q$ 与 $T$ 之间有许多不同的斜率，所以我们不太能
+谈曲线在 $Q$ 与 $T$ 之间的斜率。然而，如果 $Q$ 与 $T$ 彼此如此之近，
+以致曲线的小段 $QT$ 实际上是直的，那么说比值 $\dfrac{dy}{dx}$ 是
+曲线沿 $QT$ 的斜率，就是对的。直线 $QT$ 向两边延长，只沿 $QT$ 段
+与曲线相切；如果这一段无穷小，直线将实际上只与曲线相切于一点，
+因此是曲线的切线。
+
+这条曲线的切线显然与 $QT$ 有相同的斜率，所以 $\dfrac{dy}{dx}$ 是
+曲线在求得 $\dfrac{dy}{dx}$ 值的点 $Q$ 处的切线斜率。
+
+我们已经看到，简短的说法“一条曲线的斜率”没有确切意义，因为一条
+曲线有那么多斜率——事实上，曲线每一小段都有不同的斜率。然而，
+“曲线在一点的斜率”是完全确定的东西；它是恰好位于那一点的曲线
+一小段的斜率；我们已经看到，这与“曲线在那一点的切线斜率”相同。
+
+注意，$dx$ 是向右的一小步，$dy$ 是相应的向上一小步。这些步子必须
+看作尽可能短——事实上无穷短——尽管在图里我们不得不把它们画成
+不是无穷小的块，否则就看不见了。
+
+今后我们将大量利用这一点：$\dfrac{dy}{dx}$ 表示曲线在任意一点的斜率。
+
+\begin{center}\begin{tikzpicture}[scale=0.9,>=Stealth]
+\draw[->] (0,0)--(4.6,0) node[right]{$OX$}; \draw[->] (0,0)--(0,3.6) node[above]{$OY$};
+\draw[thick,domain=0.3:4.2,samples=60] plot (\x,{0.18*\x*\x+0.3});
+\fill (2,1.02) circle(2pt) node[below left]{$Q$}; \fill (3,1.92) circle(2pt) node[above right]{$T$};
+\draw[dashed] (2,1.02)--(3,1.02)--(3,1.92); \node at (2.5,0.75){\small $dx$}; \node at (3.3,1.45){\small $dy$};
+\node at (0.7,1.0){$P$}; \node at (4.15,3.2){$R$};
+\end{tikzpicture}\par\small 图 7\quad 曲线 $PQR$ 上 $Q$ 点附近的 $dx$、$dy$；$\frac{dy}{dx}$ 是切线斜率（示意）。\end{center}
+
+如果一条曲线在某一点以 $45^{\circ}$ 向上倾斜，如图 8，$dy$ 与 $dx$
+将相等，$\dfrac{dy}{dx}=1$。如果曲线向上倾斜得比 $45^{\circ}$ 更陡
+（图 9），$\dfrac{dy}{dx}$ 将大于 1。如果曲线向上倾斜得非常平缓，
+如图 10，$\dfrac{dy}{dx}$ 将是小于 1 的分数。对于水平线，或曲线上的
+水平处，$dy=0$，因此 $\dfrac{dy}{dx}=0$。如果一条曲线向下倾斜，
+如图 11，$dy$ 将是向下一步，因此必须算作负值；于是 $\dfrac{dy}{dx}$
+也带负号。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0)--(2,2); \draw[dashed](0.8,0.8)--(1.6,0.8)--(1.6,1.6); \node at (1,-0.4){\small 图 8: $45^{\circ}$};\end{tikzpicture}\hspace{0.6cm}
+\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0)--(1.2,2.4); \draw[dashed](0.5,1)--(1.1,1)--(1.1,2.2); \node at (0.6,-0.4){\small 图 9: 更陡};\end{tikzpicture}\hspace{0.6cm}
+\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0)--(2.6,0.7); \draw[dashed](1,0.27)--(2,0.27)--(2,0.54); \node at (1.3,-0.4){\small 图 10: 平缓};\end{tikzpicture}\hspace{0.6cm}
+\begin{tikzpicture}[scale=0.62]\draw[thick] (0,2)--(2.4,0.4); \draw[dashed](0.8,1.47)--(1.6,1.47)--(1.6,0.93); \node at (1.2,-0.1){\small 图 11: 向下};\end{tikzpicture}
+\par\small 图 8--11\quad 斜率小三角形：$dy/dx$ 等于 1、大于 1、小于 1、为负（示意）。\end{center}
+
+如果“曲线”恰好是直线，如图 12，$\dfrac{dy}{dx}$ 的值沿它处处相同。
+换句话说，它的斜率恒定。如果一条曲线向右走时越来越向上转，
+$\dfrac{dy}{dx}$ 的值将随陡度增大而越来越大，如图 13。如果一条曲线
+越走越平，$\dfrac{dy}{dx}$ 的值将随到达较平部分而越来越小，如图 14。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(3.4,0);\draw[->](0,0)--(0,2.6);\draw[thick](0.2,0.3)--(3.2,2.3);\node at (1.7,-0.45){\small 图 12: 直线斜率恒定};\end{tikzpicture}\hspace{0.8cm}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(3.4,0);\draw[->](0,0)--(0,2.6);\draw[thick,domain=0:3,samples=50] plot (\x,{0.25*\x*\x});\node at (1.7,-0.45){\small 图 13: 越来越陡};\end{tikzpicture}\hspace{0.8cm}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(3.4,0);\draw[->](0,0)--(0,2.6);\draw[thick,domain=0:3,samples=50] plot (\x,{1.6*sqrt(\x)});\node at (1.7,-0.45){\small 图 14: 越来越平};\end{tikzpicture}
+\end{center}
+
+如果一条曲线先下降、然后再上升，如图 15，呈现向上凹的形状，那么
+显然 $\dfrac{dy}{dx}$ 先为负，随曲线变平而数值减小，然后在到达
+曲线槽底的那一点为零；从这一点起，$\dfrac{dy}{dx}$ 将取不断增大的
+正值。在这种情形下，说 $y$ 经过一个极小值。\index{jixiaozhi@极小值}
+
+$y$ 的极小值不一定是 $y$ 的最小值，它是对应于槽底的那个 $y$ 值；
+比如在图 28（原书第 99 页）中，对应于槽底的 $y$ 值是 1，而 $y$ 在
+别处取比这更小的值。极小值的特征是：$y$ 必须在它两侧都增大。
+
+注意——对于使 $y$ 取极小值的那个特定 $x$ 值，$\dfrac{dy}{dx}=0$。
+
+如果一条曲线先上升、然后下降，$\dfrac{dy}{dx}$ 的值先为正；然后
+到达顶点时为零；然后曲线向下倾斜时为负，如图 16。在这种情形下，
+说 $y$ 经过一个极大值，但 $y$ 的极大值不一定是 $y$ 的最大值。在
+图 28 中，$y$ 的极大值是 $2\frac13$，但这绝不是 $y$ 在曲线另一点
+能取的最大值。\index{jidazhi@极大值}
+
+注意——对于使 $y$ 取极大值的那个特定 $x$ 值，$\dfrac{dy}{dx}=0$。
+
+如果一条曲线有图 17 的奇特形状，$\dfrac{dy}{dx}$ 的值将总是正的；
+但会有一个特定位置斜率最不陡，那里 $\dfrac{dy}{dx}$ 的值将取极小值；
+即小于它在曲线任何其他部分的值。
+
+如果一条曲线有图 18 的形状，$\dfrac{dy}{dx}$ 的值在上部为负，在
+下部为正；而在曲线鼻尖处——那里它实际上变得竖直——$\dfrac{dy}{dx}$
+的值将无穷大。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(3.6,0);\draw[->](0,0)--(0,2.8);\draw[thick,domain=0.2:3.2,samples=60] plot (\x,{0.55*(\x-1.7)^2+0.5});\node at (1.8,-0.45){\small 图 15: 极小值};\end{tikzpicture}\hspace{0.7cm}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(3.6,0);\draw[->](0,0)--(0,2.8);\draw[thick,domain=0.2:3.2,samples=60] plot (\x,{-0.55*(\x-1.7)^2+2.4});\node at (1.8,-0.45){\small 图 16: 极大值};\end{tikzpicture}\hspace{0.7cm}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(3.6,0);\draw[->](0,0)--(0,2.8);\draw[thick,domain=0.2:3.2,samples=60] plot (\x,{0.18*(\x-1.7)^3+1.4});\node at (1.8,-0.45){\small 图 17: 斜率最小处};\end{tikzpicture}\hspace{0.7cm}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(3.6,0);\draw[->](0,0)--(0,2.8);\draw[thick,domain=-1.2:1.2,samples=60] plot ({1.8+0.9*\x*\x},{1.4+\x});\node at (1.8,-0.45){\small 图 18: 鼻尖竖直};\end{tikzpicture}
+\end{center}
+
+既然我们理解了 $\dfrac{dy}{dx}$ 量度曲线在任意一点的陡度，让我们
+转向我们已经学会求导的一些方程。
+
+（1）作为最简单的情形，取：
+\[ y=x+b. \]
+它画在图 19 中，$x$ 与 $y$ 用相同比例。如果令 $x=0$，相应的纵坐标
+将是 $y=b$；也就是说，“曲线”在高度 $b$ 处穿过 $y$ 轴。从这里它以
+$45^{\circ}$ 上升；因为无论给 $x$ 向右什么值，我们都有相等的 $y$
+要上升。这条线的坡度是 1 比 1。
+
+现在按我们已经学过的规则（原书第 21 与 25 页）对 $y=x+b$ 求导，
+得 $\dfrac{dy}{dx}=1$。这条线的斜率是这样的：每向右走一小步 $dx$，
+我们向上走相等的一小步 $dy$。而这个斜率恒定——总是同一个斜率。
+
+（2）取另一个情形：
+\[ y=ax+b. \]
+我们知道这条曲线与前一条一样，将从 $y$ 轴上高度 $b$ 处出发。但在
+画曲线之前，先求导找出它的斜率；求导给出 $\dfrac{dy}{dx}=a$。
+斜率将恒定，角度的正切在这里叫作 $a$。给 $a$ 一个数值——比如
+$\frac13$。那么我们必须给它这样的斜率：3 中升 1；即 $dx$ 将是
+$dy$ 的 3 倍；如图 21 放大所示。于是按这个斜率画图 20 中的直线。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65,>=Stealth]\draw[->](0,0)--(3.6,0) node[right]{$x$};\draw[->](0,0)--(0,3.2) node[above]{$y$};\draw[thick](0,0.8)--(2.4,3.2);\node at (1.8,-0.45){\small 图 19: $y=x+b$};\end{tikzpicture}\hspace{0.8cm}
+\begin{tikzpicture}[scale=0.65,>=Stealth]\draw[->](0,0)--(3.6,0) node[right]{$x$};\draw[->](0,0)--(0,3.2) node[above]{$y$};\draw[thick](0,0.8)--(3.3,1.9);\draw[dashed](0,0.8)--(3.3,0.8);\node at (1.8,-0.45){\small 图 20--21: $y=ax+b$，$a=\frac13$};\end{tikzpicture}
+\end{center}
+
+（3）现在来一个稍难的情形。设
+\[ y=ax^{2}+b. \]
+曲线又将从 $y$ 轴上原点上方高度 $b$ 处出发。现在求导。[如果你
+忘了，翻回原书第 25 页；或者，不如不要翻回去，自己想出求导。]
+\[ \frac{dy}{dx}=2ax. \]
+这表明陡度不恒定：它随 $x$ 增大而增大。在出发点 $P$，$x=0$，曲线
+（图 22）没有陡度——即它是水平的。在原点左侧，$x$ 取负值，
+$\dfrac{dy}{dx}$ 也将取负值，即从左到右下降，如图所示。
+
+让我们用一个具体例子说明。取方程
+\[ y=\frac14x^{2}+3, \]
+求导得
+\[ \frac{dy}{dx}=\frac12x. \]
+现在给 $x$ 几个连续的值，比如从 0 到 5；用第一个方程算出 $y$ 的
+对应值，用第二个方程算出 $\dfrac{dy}{dx}$ 的对应值。列表得：
+\begin{center}
+\begin{tabular}{c|cccccc}\toprule
+$x$ & 0 & 1 & 2 & 3 & 4 & 5\\
+$y$ & 3 & $3\frac14$ & 4 & $5\frac14$ & 7 & $9\frac14$\\
+$\dfrac{dy}{dx}$ & 0 & $\frac12$ & 1 & $1\frac12$ & 2 & $2\frac12$\\\bottomrule
+\end{tabular}
+\end{center}
+然后把它们画成两条曲线，图 23 与图 24，图 23 中把 $y$ 值对 $x$ 值
+作图，图 24 中把 $\dfrac{dy}{dx}$ 值对 $x$ 值作图。对于任意给定的
+$x$ 值，第二条曲线纵坐标的高度正比于第一条曲线的斜率。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55,>=Stealth]\draw[->](-3.4,0)--(3.8,0) node[right]{$x$};\draw[->](0,0)--(0,5.2) node[above]{$y$};\draw[thick,domain=-3:3,samples=60] plot (\x,{0.25*\x*\x+1.2});\node at (0,-0.7){\small 图 22--23: $y=\frac14x^2+3$（示意）};\end{tikzpicture}\hspace{1cm}
+\begin{tikzpicture}[scale=0.55,>=Stealth]\draw[->](-3.4,0)--(3.8,0) node[right]{$x$};\draw[->](0,-2.4)--(0,3.4) node[above]{$\frac{dy}{dx}$};\draw[thick,domain=-3:3] plot (\x,{0.5*\x});\node at (0,-3.1){\small 图 24: $\frac{dy}{dx}=\frac12x$};\end{tikzpicture}
+\end{center}
+
+如果一条曲线来到一个突然的尖点，如图 25，那一点的斜率突然从向上
+倾斜变为向下倾斜。在那种情形下，$\dfrac{dy}{dx}$ 显然将从正值
+突变为负值。
+
+\begin{center}\begin{tikzpicture}[scale=0.8,>=Stealth]
+\draw[->](0,0)--(4,0);\draw[->](0,0)--(0,3);
+\draw[thick] (0.4,0.4)--(2,2.6)--(3.6,0.4); \draw[dashed](2,0)--(2,2.6);
+\end{tikzpicture}\par\small 图 25\quad 尖点处斜率由正突变为负（示意）。\end{center}
+
+下面几个例子进一步说明刚解释的原理的应用。
+
+（4）求曲线 $y=\dfrac{1}{2x}+3$ 在 $x=-1$ 的点处的切线斜率。求这条
+切线与曲线 $y=2x^{2}+2$ 所成的角。
+
+切线的斜率是曲线在它们相切点处的斜率（见原书第 76 页）；即它是
+曲线在那一点的 $\dfrac{dy}{dx}$。这里 $\dfrac{dy}{dx}=-\dfrac{1}{2x^{2}}$，
+当 $x=-1$ 时，$\dfrac{dy}{dx}=-\dfrac12$，这是切线与曲线在那一点的
+斜率。切线是直线，方程为 $y=ax+b$，它的斜率是 $\dfrac{dy}{dx}=a$，
+于是 $a=-\dfrac12$。另外，若 $x=-1$，$y=\dfrac{1}{2(-1)}+3=2\frac12$；
+切线经过这一点，该点坐标必须满足切线方程，即
+\[ y=-\frac12x+b, \]
+所以 $2\frac12=-\dfrac12\times(-1)+b$，$b=2$；切线方程因此是
+$y=-\dfrac12x+2$。
+
+现在，当两条曲线相遇时，交点是两条曲线共同的点，它的坐标必须满足
+两条曲线各自的方程；即它必须是把两条曲线方程联立而成的联立方程组
+的解。这里两条曲线在由下式解给出的点相遇：
+\[ \begin{cases} y=2x^{2}+2,\\ y=-\frac12x+2\quad\text{即}\quad 2x^{2}+2=-\frac12x+2; \end{cases} \]
+即 $x\left(2x+\frac12\right)=0$。这个方程的解是 $x=0$ 与 $x=-\frac14$。
+曲线 $y=2x^{2}+2$ 在任意一点的斜率是
+\[ \frac{dy}{dx}=4x. \]
+对于 $x=0$ 的点，这个斜率是零；曲线是水平的。对于
+\[ x=-\frac14,\quad \frac{dy}{dx}=-1; \]
+的点，于是曲线在那一点向右向下倾斜，与水平线成角 $\theta$，
+$\tan\theta=1$；即与水平线成 $45^{\circ}$。
+
+直线的斜率是 $-\frac12$；即它向右向下倾斜，与水平线成角 $\phi$，
+$\tan\phi=\frac12$；即 $26^{\circ}34'$ 角。于是，在第一点，曲线以
+$26^{\circ}34'$ 角切割直线，而在第二点，它以
+$45^{\circ}-26^{\circ}34'=18^{\circ}26'$ 角切割直线。
+
+（5）要画一条直线，经过坐标为 $x=2$、$y=-1$ 的点，与曲线
+$y=x^{2}-5x+6$ 相切。求切点的坐标。
+
+切线的斜率必须与曲线的 $\dfrac{dy}{dx}$ 相同；即 $2x-5$。直线方程
+是 $y=ax+b$，它对 $x=2$、$y=-1$ 的值成立，于是 $-1=a\times2+b$；
+另外，它的 $\dfrac{dy}{dx}=a=2x-5$。切点的 $x$ 与 $y$ 还必须同时满足
+切线方程与曲线方程。于是我们有
+\[ \begin{cases} y=x^{2}-5x+6, & \text{(i)}\\ y=ax+b, & \text{(ii)}\\ -1=2a+b, & \text{(iii)}\\ a=2x-5, & \text{(iv)} \end{cases} \]
+关于 $a,b,x,y$ 的四个方程。方程 (i) 与 (ii) 给出 $x^{2}-5x+6=ax+b$。
+把 $a$ 与 $b$ 的值代入，得
+\[ x^{2}-5x+6=(2x-5)x-1-2(2x-5), \]
+化简为 $x^{2}-4x+3=0$，其解是：$x=3$ 与 $x=1$。代回 (i)，分别得
+$y=0$ 与 $y=2$；两个切点于是是 $x=1$、$y=2$ 与 $x=3$、$y=0$。
+
+注——在一切处理曲线的习题中，学生会发现，实际画出曲线来验证
+所得推论，极有启发性。
+
+\begin{exercises}{VIII}
+\item 画曲线 $y=\dfrac34x^{2}-5$，用毫米比例。在对应于 $x$ 不同值的
+点处，量出它斜率的角度。通过对方程求导，求斜率的表达式；并从
+自然正切表看，这是否与量出的角度一致。
+\item 求曲线 $y=0.12x^{3}-2$ 在横坐标 $x=2$ 的那一点的斜率。
+\item 若 $y=(x-a)(x-b)$，证明在曲线上 $\dfrac{dy}{dx}=0$ 的那一点，
+$x$ 将取值 $\dfrac12(a+b)$。
+\item 求方程 $y=x^{3}+3x$ 的 $\dfrac{dy}{dx}$；并计算对应于 $x=0$、
+$x=\dfrac12$、$x=1$、$x=2$ 的点处 $\dfrac{dy}{dx}$ 的数值。
+\item 在方程为 $x^{2}+y^{2}=4$ 的曲线中，求斜率 $=1$ 的那些点处 $x$ 的值。
+\item 求方程为 $\dfrac{x^{2}}{3^{2}}+\dfrac{y^{2}}{2^{2}}=1$ 的曲线在
+任意一点的斜率；并给出 $x=0$ 处、以及 $x=1$ 处斜率的数值。
+\item 曲线 $y=5-2x+0.5x^{3}$ 的切线方程形如 $y=mx+n$，其中 $m$ 与 $n$
+是常量；如果切线与曲线相切的点横坐标为 $x=2$，求 $m$ 与 $n$ 的值。
+\item 两条曲线 $y=3.5x^{2}+2$ 与 $y=x^{2}-5x+9.5$ 以什么角相切
+（相交）？
+\item 在 $x=3$ 与 $x=4$ 的点处画曲线 $y=\pm\sqrt{25-x^{2}}$ 的切线。
+求切线交点的坐标与它们的相互倾角。
+\item 直线 $y=2x-b$ 与曲线 $y=3x^{2}+2$ 相切于一点。切点的坐标是什么，
+$b$ 的值是什么？
+\end{exercises}

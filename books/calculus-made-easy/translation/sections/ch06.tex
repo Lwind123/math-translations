@@ -1,0 +1,207 @@
+\chapter{和、差、积与商}
+\index{hefaze@和的求导法则}\index{jifaze@积的求导法则}\index{shangfaze@商的求导法则}
+
+我们已经学会对 $x^{2}+c$ 或 $ax^{4}$ 这类简单的代数函数求导，现在要
+考虑怎样对付两个或更多函数的和。比如设
+\[ y=(x^{2}+c)+(ax^{4}+b); \]
+它的 $\dfrac{dy}{dx}$ 是什么？这件新活该怎么干？
+
+答案很简单：就一个接一个地对它们求导，如下：
+\[ \frac{dy}{dx}=2x+4ax^{3}.\quad(\text{答}) \]
+如果你怀疑这对不对，试一个更一般的情形，从基本原理算。办法是这样。
+
+设 $y=u+v$，其中 $u$ 是 $x$ 的任意函数，$v$ 是 $x$ 的另一个任意函数。
+让 $x$ 增大到 $x+dx$，$y$ 将增大到 $y+dy$；$u$ 增大到 $u+du$；
+$v$ 增大到 $v+dv$。于是
+\[ y+dy=u+du+v+dv. \]
+减去原来的 $y=u+v$，得
+\[ dy=du+dv, \]
+两边除以 $dx$，得：
+\[ \frac{dy}{dx}=\frac{du}{dx}+\frac{dv}{dx}. \]
+这就证明了上述做法：把每个函数分别求导，再把结果相加。所以现在
+取上一段的例子，代入两个函数的值，用前面（原书第 16 页）所示的
+记号，就有
+\[ \begin{aligned} \frac{dy}{dx}&=\frac{d(x^{2}+c)}{dx}+\frac{d(ax^{4}+b)}{dx}\\ &=2x+4ax^{3}, \end{aligned} \]
+与前面完全一样。
+
+如果有 $x$ 的三个函数，叫它们 $u$、$v$、$w$，使得
+\[ \begin{aligned} y&=u+v+w;\\ \text{则}\quad\frac{dy}{dx}&=\frac{du}{dx}+\frac{dv}{dx}+\frac{dw}{dx}. \end{aligned} \]
+至于减法，立刻就能推出；因为如果函数 $v$ 本身带负号，它的微分系数
+也会是负的；所以对
+\[ \begin{aligned} y&=u-v,\\ \text{求导得}\quad\frac{dy}{dx}&=\frac{du}{dx}-\frac{dv}{dx}. \end{aligned} \]
+
+但到了积，事情就不那么简单了。假设要我们对式子
+\[ y=(x^{2}+c)\times(ax^{4}+b) \]
+求导，该怎么办？结果肯定不是 $2x\times4ax^{3}$；因为很容易看出，
+$c\times ax^{4}$ 和 $x^{2}\times b$ 都没有被算进那个乘积里。
+
+现在有两种干法。
+
+第一种。先做乘法，算出来之后再求导。于是把 $x^{2}+c$ 与 $ax^{4}+b$
+相乘，得 $ax^{6}+acx^{4}+bx^{2}+bc$。现在求导，得：
+\[ \frac{dy}{dx}=6ax^{5}+4acx^{3}+2bx. \]
+
+第二种。回到基本原理，考虑方程
+\[ y=u\times v; \]
+其中 $u$ 是 $x$ 的一个函数，$v$ 是 $x$ 的另一个任意函数。于是，
+$x$ 长到 $x+dx$，$y$ 长到 $y+dy$，$u$ 变成 $u+du$，$v$ 变成 $v+dv$，
+我们有：
+\[ \begin{aligned} y+dy&=(u+du)\times(v+dv)\\ &=u\cdot v+u\cdot dv+v\cdot du+du\cdot dv. \end{aligned} \]
+现在 $du\cdot dv$ 是第二级小程度的小量，因此在极限中可以舍弃，剩下
+\[ y+dy=u\cdot v+u\cdot dv+v\cdot du. \]
+减去原来的 $y=u\cdot v$，剩下
+\[ dy=u\cdot dv+v\cdot du; \]
+两边除以 $dx$，得到结果：
+\[ \frac{dy}{dx}=u\frac{dv}{dx}+v\frac{du}{dx}. \]
+这告诉我们，做法如下：对两个函数的积求导，把每个函数乘以另一个
+函数的微分系数，再把这样得到的两个乘积相加。
+
+你应当注意，这个过程相当于：对 $v$ 求导时把 $u$ 当作常量；再对 $u$
+求导时把 $v$ 当作常量；整个微分系数 $\dfrac{dy}{dx}$ 就是这两种
+处理之和。
+
+现在，找到了这条规则，把它用到上面考虑的具体例子上。我们要对乘积
+\[ (x^{2}+c)\times(ax^{4}+b) \]
+求导。令 $(x^{2}+c)=u$，$(ax^{4}+b)=v$。则按刚建立的普遍规则，可以写：
+\[ \begin{aligned} \frac{dy}{dx}&=(x^{2}+c)\frac{d(ax^{4}+b)}{dx}+(ax^{4}+b)\frac{d(x^{2}+c)}{dx}\\ &=(x^{2}+c)4ax^{3}+(ax^{4}+b)2x\\ &=4ax^{5}+4acx^{3}+2ax^{5}+2bx,\\ \frac{dy}{dx}&=6ax^{5}+4acx^{3}+2bx, \end{aligned} \]
+与前面完全一样。
+
+最后，我们要对商求导。想想这个例子：$y=\dfrac{bx^{5}+c}{x^{2}+a}$。
+在这种情形下，先做除法没有用，因为 $x^{2}+a$ 除不尽 $bx^{5}+c$，
+它们也没有公因子。所以只好回到基本原理，找出一条规则。
+
+于是令 $y=\dfrac{u}{v}$，其中 $u$ 与 $v$ 是自变量 $x$ 的两个不同函数。
+当 $x$ 变成 $x+dx$ 时，$y$ 变成 $y+dy$，$u$ 变成 $u+du$，$v$ 变成
+$v+dv$。于是
+\[ y+dy=\frac{u+du}{v+dv}. \]
+现在做代数除法（长除法）：商依次得 $\dfrac{u}{v}$、$\dfrac{du}{v}$、
+$-\dfrac{u\cdot dv}{v^{2}}$，余下的两项都是第二级小量，可以忽略，
+除法可以停在这里，因为再往下的余项量级还会更小。
+
+于是我们得到：
+\[ y+dy=\frac{u}{v}+\frac{du}{v}-\frac{u\cdot dv}{v^{2}}, \]
+可以写成
+\[ =\frac{u}{v}+\frac{v\cdot du-u\cdot dv}{v^{2}}. \]
+减去原来的 $y=\dfrac{u}{v}$，剩下：
+\[ \begin{aligned} dy&=\frac{v\cdot du-u\cdot dv}{v^{2}};\\ \text{于是}\quad \frac{dy}{dx}&=\frac{v\dfrac{du}{dx}-u\dfrac{dv}{dx}}{v^{2}}. \end{aligned} \]
+这给出了对两个函数的商求导的做法：把除数函数乘以被除数函数的
+微分系数；再把被除数函数乘以除数函数的微分系数；相减。最后除以
+除数函数的平方。
+
+回到我们的例子 $y=\dfrac{bx^{5}+c}{x^{2}+a}$，令 $bx^{5}+c=u$，
+$x^{2}+a=v$。则
+\[ \begin{aligned} \frac{dy}{dx}&=\frac{(x^{2}+a)\dfrac{d(bx^{5}+c)}{dx}-(bx^{5}+c)\dfrac{d(x^{2}+a)}{dx}}{(x^{2}+a)^{2}}\\ &=\frac{(x^{2}+a)(5bx^{4})-(bx^{5}+c)(2x)}{(x^{2}+a)^{2}},\\ \frac{dy}{dx}&=\frac{3bx^{6}+5abx^{4}-2cx}{(x^{2}+a)^{2}}.\quad(\text{答}) \end{aligned} \]
+商的运算常常繁琐，但没有什么难的。
+
+下面给出几个完全算出的进一步例子。
+
+（1）对 $y=\dfrac{a}{b^{2}}x^{3}-\dfrac{a^{2}}{b}x+\dfrac{a^{2}}{b^{2}}$ 求导。
+$\dfrac{a^{2}}{b^{2}}$ 是常量，消失，我们有
+\[ \frac{dy}{dx}=\frac{a}{b^{2}}\times3\times x^{3-1}-\frac{a^{2}}{b}\times1\times x^{1-1}. \]
+但 $x^{1-1}=x^{0}=1$；所以得：
+\[ \frac{dy}{dx}=\frac{3a}{b^{2}}x^{2}-\frac{a^{2}}{b}. \]
+
+（2）对 $y=2a\sqrt{bx^{3}}-\dfrac{3b\sqrt[3]{a}}{x}-2\sqrt{ab}$ 求导。
+把 $x$ 写成指数形式，得
+\[ y=2a\sqrt{b}\,x^{\frac32}-3b\sqrt[3]{a}\,x^{-1}-2\sqrt{ab}. \]
+于是
+\[ \begin{aligned} \frac{dy}{dx}&=2a\sqrt{b}\times\frac32\times x^{\frac32-1}-3b\sqrt[3]{a}\times(-1)\times x^{-1-1};\\ \text{即}\qquad \frac{dy}{dx}&=3a\sqrt{bx}+\frac{3b\sqrt[3]{a}}{x^{2}}. \end{aligned} \]
+
+（3）对 $z=1.8\sqrt[3]{\dfrac{1}{\theta^{2}}}-\dfrac{4.4}{\sqrt[5]{\theta}}-27^{\circ}$ 求导。
+这可以写成：$z=1.8\theta^{-\frac23}-4.4\theta^{-\frac15}-27^{\circ}$。
+$27^{\circ}$ 消失，我们有
+\[ \frac{dz}{d\theta}=1.8\times-\frac23\times\theta^{-\frac23-1}-4.4\times\left(-\frac15\right)\theta^{-\frac15-1}; \]
+即
+\[ \frac{dz}{d\theta}=-1.2\theta^{-\frac53}+0.88\theta^{-\frac65}; \]
+即
+\[ \frac{dz}{d\theta}=\frac{0.88}{\sqrt[5]{\theta^{6}}}-\frac{1.2}{\sqrt[3]{\theta^{5}}}. \]
+
+（4）对 $v=(3t^{2}-1.2t+1)^{3}$ 求导。做这件事的直接方法后面会讲
+（见原书第 66 页）；但我们现在也能毫不困难地对付它。展开立方，得
+\[ v=27t^{6}-32.4t^{5}+39.96t^{4}-23.328t^{3}+13.32t^{2}-3.6t+1; \]
+于是
+\[ \frac{dv}{dt}=162t^{5}-162t^{4}+159.84t^{3}-69.984t^{2}+26.64t-3.6. \]
+
+（5）对 $y=(2x-3)(x+1)^{2}$ 求导。
+\[ \begin{aligned} \frac{dy}{dx}&=(2x-3)\frac{d[(x+1)(x+1)]}{dx}+(x+1)^{2}\frac{d(2x-3)}{dx}\\ &=(2x-3)\left[(x+1)\frac{d(x+1)}{dx}+(x+1)\frac{d(x+1)}{dx}\right]+(x+1)^{2}\frac{d(2x-3)}{dx}\\ &=2(x+1)[(2x-3)+(x+1)]=2(x+1)(3x-2); \end{aligned} \]
+或者，更简单地，先乘开再求导。
+
+（6）对 $y=0.5x^{3}(x-3)$ 求导。
+\[ \begin{aligned} \frac{dy}{dx}&=0.5\left[x^{3}\frac{d(x-3)}{dx}+(x-3)\frac{d(x^{3})}{dx}\right]\\ &=0.5\left[x^{3}+(x-3)\times3x^{2}\right]=2x^{3}-4.5x^{2}. \end{aligned} \]
+与前一个例子同样的说明。
+
+（7）对 $w=\left(\theta+\dfrac{1}{\theta}\right)\left(\sqrt{\theta}+\dfrac{1}{\sqrt{\theta}}\right)$ 求导。
+这可以写成
+\[ \begin{aligned} w&=(\theta+\theta^{-1})(\theta^{\frac12}+\theta^{-\frac12}),\\ \frac{dw}{d\theta}&=(\theta+\theta^{-1})\frac{d(\theta^{\frac12}+\theta^{-\frac12})}{d\theta}+(\theta^{\frac12}+\theta^{-\frac12})\frac{d(\theta+\theta^{-1})}{d\theta}\\ &=(\theta+\theta^{-1})\left(\frac12\theta^{-\frac12}-\frac12\theta^{-\frac32}\right)+(\theta^{\frac12}+\theta^{-\frac12})(1-\theta^{-2})\\ &=\frac12\left(\theta^{\frac12}+\theta^{-\frac32}-\theta^{-\frac12}-\theta^{-\frac52}\right)+\left(\theta^{\frac12}+\theta^{-\frac12}-\theta^{-\frac32}-\theta^{-\frac52}\right)\\ &=\frac32\left(\sqrt{\theta}-\frac{1}{\sqrt{\theta^{5}}}\right)+\frac12\left(\frac{1}{\sqrt{\theta}}-\frac{1}{\sqrt{\theta^{3}}}\right). \end{aligned} \]
+这同样可以先把两个因子乘开、再求导而更简单地得到。但这并不总是
+可能；比如见原书第 170 页例 8，那里必须用积的求导规则。
+
+（8）对 $y=\dfrac{a}{1+a\sqrt{x}+a^{2}x}$ 求导。
+\[ \begin{aligned} \frac{dy}{dx}&=\frac{(1+ax^{\frac12}+a^{2}x)\times0-a\dfrac{d(1+ax^{\frac12}+a^{2}x)}{dx}}{(1+a\sqrt{x}+a^{2}x)^{2}}\\ &=-\frac{a\left(\frac12 ax^{-\frac12}+a^{2}\right)}{(1+ax^{\frac12}+a^{2}x)^{2}}. \end{aligned} \]
+
+（9）对 $y=\dfrac{x^{2}}{x^{2}+1}$ 求导。
+\[ \frac{dy}{dx}=\frac{(x^{2}+1)2x-x^{2}\times2x}{(x^{2}+1)^{2}}=\frac{2x}{(x^{2}+1)^{2}}. \]
+
+（10）对 $y=\dfrac{a+\sqrt{x}}{a-\sqrt{x}}$ 求导。用指数形式，
+$y=\dfrac{a+x^{\frac12}}{a-x^{\frac12}}$。
+\[ \frac{dy}{dx}=\frac{(a-x^{\frac12})\left(\frac12x^{-\frac12}\right)-(a+x^{\frac12})\left(-\frac12x^{-\frac12}\right)}{(a-x^{\frac12})^{2}}=\frac{a-x^{\frac12}+a+x^{\frac12}}{2(a-x^{\frac12})^{2}x^{\frac12}}; \]
+于是
+\[ \frac{dy}{dx}=\frac{a}{(a-\sqrt{x})^{2}\sqrt{x}}. \]
+
+（11）对 $\theta=\dfrac{1-a\sqrt[3]{t^{2}}}{1+a\sqrt{t^{3}}}$ 求导。现在
+$\theta=\dfrac{1-at^{\frac23}}{1+at^{\frac32}}$。
+\[ \begin{aligned} \frac{d\theta}{dt}&=\frac{(1+at^{\frac32})\left(-\frac23at^{-\frac13}\right)-(1-at^{\frac23})\times\frac32at^{\frac12}}{(1+at^{\frac32})^{2}}\\ &=\frac{5a^{2}\sqrt[6]{t^{7}}-\frac{4a}{\sqrt[3]{t}}-9a\sqrt{t}}{6(1+a\sqrt{t^{3}})^{2}}. \end{aligned} \]
+
+（12）一个正方形截面的蓄水池，池壁与竖直方向成 $45^{\circ}$ 倾斜。
+池底边长 200 英尺。求水深变化 1 英尺时流入或流出的水量的表达式；
+由此求水深在 24 小时内从 14 英尺降到 10 英尺时，每小时抽走的水量
+（加仑）。
+
+高为 $H$、两底为 $A$ 与 $a$ 的棱台体积是 $V=\frac{H}{3}(A+a+\sqrt{Aa})$。
+很容易看出，倾斜为 $45^{\circ}$ 时，若水深为 $h$，水面正方形的边长是
+$200+2h$ 英尺，所以水体积是
+\[ \frac{h}{3}\left[200^{2}+(200+2h)^{2}+200(200+2h)\right]=40,000h+400h^{2}+\frac{4h^{3}}{3}. \]
+$\dfrac{dV}{dh}=40,000+800h+4h^{2}=$ 每英尺水深变化对应的立方英尺数。
+14 到 10 英尺的平均水位是 12 英尺，当 $h=12$ 时，
+$\dfrac{dV}{dh}=50,176$ 立方英尺。24 小时内水深变化 4 英尺对应的
+每小时加仑数 $=\dfrac{4\times50,176\times6.25}{24}=52,267$ 加仑。
+
+（13）杜隆给出：温度 $t^{\circ}\mathrm{C}$ 时饱和蒸汽的绝对压力
+（大气压）$P=\left(\dfrac{40+t}{140}\right)^{5}$，只要 $t$ 在
+$80^{\circ}$ 以上。求 $100^{\circ}\mathrm{C}$ 时压力随温度的变化率。
+
+用二项式定理展开分子（见原书第 137 页）。
+\[ P=\frac{1}{140^{5}}\left(40^{5}+5\times40^{4}t+10\times40^{3}t^{2}+10\times40^{2}t^{3}+5\times40t^{4}+t^{5}\right); \]
+于是 $\dfrac{dP}{dt}=\dfrac{1}{537,824\times10^{5}}$
+\[ \left(5\times40^{4}+20\times40^{3}t+30\times40^{2}t^{2}+20\times40t^{3}+5t^{4}\right), \]
+当 $t=100$ 时，这等于每摄氏度温度变化 0.036 个大气压。
+
+\begin{exercises}{III}
+\item 对下列各式求导：
+(a) $u=1+x+\dfrac{x^{2}}{1\times2}+\dfrac{x^{3}}{1\times2\times3}+\cdots$。
+(b) $y=ax^{2}+bx+c$。(c) $y=(x+a)^{2}$。(d) $y=(x+a)^{3}$。
+\item 若 $w=at-\dfrac12bt^{2}$，求 $\dfrac{dw}{dt}$。
+\item 求 $y=(x+\sqrt{-1})\times(x-\sqrt{-1})$ 的微分系数。
+\item 对 $y=(197x-34x^{2})\times(7+22x-83x^{3})$ 求导。
+\item 若 $x=(y+3)\times(y+5)$，求 $\dfrac{dx}{dy}$。
+\item 对 $y=1.3709x\times(112.6+45.202x^{2})$ 求导。
+\item 求 $y=\dfrac{2x+3}{3x+2}$ 的微分系数。
+\item 求 $y=\dfrac{1+x+2x^{2}+3x^{3}}{1+x+2x^{2}}$ 的微分系数。
+\item 求 $y=\dfrac{ax+b}{cx+d}$ 的微分系数。
+\item 求 $y=\dfrac{x^{n}+a}{x^{-n}+b}$ 的微分系数。
+\item 白炽电灯灯丝的温度 $t$ 与通过灯的电流由关系 $C=a+bt+ct^{2}$
+联系。求给出温度变化所对应的电流变化的表达式。
+\item 下列公式被提出来表示导线在温度 $t^{\circ}\mathrm{C}$ 时的电阻
+$R$ 与同一导线在 $0^{\circ}$ 摄氏度时的电阻 $R_{0}$ 之间的关系，
+$a,b,c$ 为常量。
+\[ \begin{aligned} R&=R_{0}(1+at+bt^{2}),\\ R&=R_{0}(1+at+b\sqrt{t}),\\ R&=R_{0}(1+at+bt^{2})^{-1}. \end{aligned} \]
+求每个公式给出的电阻随温度的变化率。
+\item 某种标准电池的电动势 $E$ 已测得随温度 $t$ 按关系
+\[ E=1.4340\left[1-0.000814(t-15)+0.000007(t-15)^{2}\right]\ \text{伏特} \]
+变化。求在 $15^{\circ}$、$20^{\circ}$、$25^{\circ}$ 时每度的电动势变化。
+\item 维持长度为 $l$、电流强度为 $i$ 的电弧所需的电动势，已由
+艾尔顿夫人测得为
+\[ E=a+bl+\frac{c+kl}{i}, \]
+其中 $a,b,c,k$ 为常量。求电动势变化的表达式：(a) 随电弧长度；
+(b) 随电流强度。
+\end{exercises}

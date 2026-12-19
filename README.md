@@ -23,6 +23,14 @@ books/<书名>/
 5. 三重校验：编译无错误、术语一致性、对照原书抽查公式与编号
 6. 发现原书错误记入勘误表，不在译文里默默改动
 
+## 已完成译本
+
+- `books/discrete-mathematics-open-introduction/` Oscar Levin《离散数学：开放导论》第4版（CC BY-NC-SA 4.0）
+- `books/spherical-trigonometry/` Isaac Todhunter《球面三角》（Project Gutenberg #19770，公版）
+- `books/calculus-made-easy/` Silvanus P. Thompson《微积分原来这么简单》（Project Gutenberg #33283，公版）
+
+译本 PDF 为二进制文件，无法经连接器 snapshot 推送；源码在此仓库，PDF 需手动上传到各书 `translation/` 目录（离散数学译本 PDF 已手动上传）。
+
 ## 说明
 
 译作仅供个人学习交流。原书版权归原作者与出版社所有；如涉及侵权，请联系删除。

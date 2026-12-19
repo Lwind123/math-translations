@@ -1,0 +1,111 @@
+\documentclass[UTF8,fontset=none,openany,zihao=-4]{ctexbook}
+% 用户要求正文四号（约14pt）；本机 ctex 的 zihao 不接受 4，故等效设置正文字号
+\renewcommand{\normalsize}{\fontsize{14pt}{17pt}\selectfont}
+\renewcommand{\small}{\fontsize{12pt}{15pt}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{10.5pt}{13pt}\selectfont}
+\renewcommand{\large}{\fontsize{16pt}{20pt}\selectfont}
+\renewcommand{\Large}{\fontsize{18pt}{22pt}\selectfont}
+\linespread{1.2}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{geometry}
+\geometry{a4paper,margin=2.1cm}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{graphicx,xcolor,booktabs,enumitem,longtable,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{imakeidx}
+\makeindex[title=索引]
+\setlist{nosep}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+% 习题环境：原书习题以罗马数字编号
+\newenvironment{exercises}[1]{\par\medskip\noindent\textbf{习题 #1}（答案见书末）\par\smallskip\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=0.4em]}{\end{enumerate}\medskip}
+% 通用示意图：曲线与斜率小三角形
+\newcommand{\slopefig}[3]{% #1 曲线表达式(以x为变量的tikz函数), #2 x范围, #3 说明
+\begin{center}\begin{tikzpicture}[scale=0.9,>=Stealth]
+\draw[->] (-0.3,0)--(4.4,0) node[right]{$x$};
+\draw[->] (0,-0.3)--(0,3.4) node[above]{$y$};
+\draw[thick,domain=#2,samples=80] plot (\x,{#1});
+\end{tikzpicture}\par\small #3\end{center}}
+\newcommand{\figcap}[1]{\par\begin{center}\small #1\end{center}\par}
+
+\title{微积分原来这么简单\\[0.5em]\large ——对那些通常被冠以“微分学”与“积分学”\\这两个吓人名字的美妙算法的最最简单的介绍}
+\author{Silvanus P. Thompson（西尔瓦努斯·P·汤普森）著\\中文全译本}
+\date{原书第二版（1914）}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3cm}
+{\large 一个傻瓜能做的事，另一个傻瓜也能做。}\\[1em]
+（古老的猿猴谚语）
+\end{center}
+\clearpage
+
+\chapter*{译本说明}
+\addcontentsline{toc}{chapter}{译本说明}
+本书译自 Silvanus P. Thompson《Calculus Made Easy》1914 年第二版（增订版；
+1910 年初版），底本为 Project Gutenberg 电子书第 33283 号
+（\url{https://www.gutenberg.org/ebooks/33283}）的 HTML+SVG 版。
+原书在美国已进入公版领域，作者卒于 1916 年；在此向 Project Gutenberg
+及该电子书的制作、校对者致谢。本译本不使用 Project Gutenberg 的商标。
+
+原书的妙处在于不用 $\varepsilon$--$\delta$ 的极限定义，而用莱布尼茨式的
+无穷小直观讲微积分，语气通俗幽默，序幕里还不客气地数落教材作者。
+译文尽量保留这种语气，不改写成严肃教材腔。原书以 $\epsilon$ 记自然对数的底
+（今多写作 $e$），$\log_\epsilon$ 即自然对数，译本保留原记号。
+
+本译本包含第二版序言、序幕、全部二十一章、尾声与寓言、标准形式表、
+各章习题与书末答案，以及书末出版商的数学书目选录。原书没有索引，
+译本另编索引（按拼音排序）附于书末。原书插图以 TikZ 重绘为示意图；
+个别复杂图形以文字说明其几何含义。原书及电子底本中的明显错误不默默
+改动：正文给出正确形式，并在项目勘误表（\texttt{errata/}）中登记，
+重要者加脚注说明。古登堡转录者说明中提到的数值核订、图 38/39 与
+图 44/45 对调等事项，译本从其订正。
+
+中文翻译与 \LaTeX{} 重排由 Muse（奶龙）完成，2026 年 12 月。
+
+\input{sections/frontmatter}
+
+\tableofcontents
+
+\mainmatter
+\input{sections/ch01}
+\input{sections/ch02}
+\input{sections/ch03}
+\input{sections/ch04}
+\input{sections/ch05}
+\input{sections/ch06}
+\input{sections/ch07}
+\input{sections/ch08}
+\input{sections/ch09}
+\input{sections/ch10}
+\input{sections/ch11}
+\input{sections/ch12}
+\input{sections/ch13}
+\input{sections/ch14}
+\input{sections/ch15}
+\input{sections/ch16}
+\input{sections/ch17}
+\input{sections/ch18}
+\input{sections/ch19}
+\input{sections/ch20}
+\input{sections/ch21}
+\input{sections/epilogue}
+\appendix
+\input{sections/standard-forms}
+\input{sections/answers}
+\input{sections/catalogue}
+
+\backmatter
+\printindex
+\end{document}

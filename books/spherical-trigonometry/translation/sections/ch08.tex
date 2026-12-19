@@ -1,0 +1,183 @@
+
+% 原图 077fc,078fc：文字说明
+\Art{96} \emph{求球面二角形（月形）的面积。}
+\emph{球面二角形}\index{qiumian erjiaoxing@球面二角形}是球面包含在两大半圆之间的部分。
+设 $ACBDA$、$ADBEA$ 为在 $A$ 处角相等的两球面二角形；则一者可设放在另一者上与之完全重合；于是\emph{角相等的球面二角形相等}。然后用类似欧几里得《几何原本》第六卷第一命题所用过程，可证\emph{球面二角形与其角成比例}。故因整个球面可看作角等于四直角的球面二角形，对角弧度制为 $A$ 的球面二角形，我们有
+\[
+\frac{\text{球面二角形面积}}{\text{球面面积}}=\frac{A}{2\pi}.
+\]
+设 $r$ 为球半径，则表面为 $4\pi r^2$（《积分学》第 VII 章）；于是
+\[
+\text{球面二角形面积}=\frac{A}{2\pi}4\pi r^2=2Ar^2.
+\]
+
+\Art{97} \emph{求球面三角形面积。}\index{mianji@面积}
+设 $ABC$ 为球面三角形；延长形成其边的弧直到它们两两再交，这将发生在每弧等于半圆周时。三角形 $ABC$ 现在形成三球面二角形的一部分，即 $ABDCA$、$BCEAB$ 与 $CAFBC$。今三角形 $CDE$ 与 $AFB$ 由 $O$ 处对顶立体角所张，\emph{我们将设}它们面积相等；故球面二角形 $CAFBC$ 等于两三角形 $ABC$ 与 $CDE$ 之和。于是若 $A$、$B$、$C$ 表示三角形角的弧度制，我们有
+\begin{align*}
+\text{三角形 }ABC+BGDC&=\text{球面二角形 }ABDCA=2Ar^2,\\
+\text{三角形 }ABC+AHEC&=\text{球面二角形 }BCEAB=2Br^2,\\
+\text{三角形 }ABC+\text{三角形 }CDE&=\text{球面二角形 }CAFBC=2Cr^2;
+\end{align*}
+相加得
+\[
+\text{两倍三角形 }ABC+\text{半球面}=2(A+B+C)r^2;
+\]
+故 $\text{三角形 }ABC=(A+B+C-\pi)r^2$。
+表达式 $A+B+C-\pi$ 称为三角形的\emph{球面角盈}\index{qiumian jiaoying@球面角盈}；因
+\[
+(A+B+C-\pi)r^2=\frac{A+B+C-\pi}{2\pi}2\pi r^2,
+\]
+所得结果可如此陈述：\emph{球面三角形面积占球面一半的分数，等于球面角盈占四直角的分数。}
+
+\Art{98} 我们如通常所做，设前条三角形 $CDE$ 与 $AFB$ 面积相等。但两三角形不绝对相等，而是\emph{对称}相等（第 57 条），故一者不能通过叠合与另一者重合。但容易把两这样的三角形分解为容许叠合的块，从而证明它们面积相等。因在每个周围作小圆，则由第 92 条，这些圆的角半径将相等。若外接圆的极落在每个三角形内，则每个三角形是三等腰三角形之和；若极落在每个三角形外，则每个三角形是两等腰三角形超过第三个的差；在每情形，一组等腰三角形分别与另一组相应等腰三角形\emph{绝对相等}。
+
+\Art{99} \emph{求球面多边形面积。}
+设 $n$ 为多边形边数，$\Sigma$ 为其全部角之和。在多边形内任取一点并与所有顶点连接；于是图形被分成 $n$ 个三角形。故由第 97 条，
+\[
+\text{多边形面积}=(\text{三角形角之和}-n\pi)r^2,
+\]
+而三角形角之和等于 $\Sigma$ 加上公共顶点周围形成的四直角；故
+\[
+\text{多边形面积}=\{\Sigma-(n-2)\pi\}r^2.
+\]
+即使多边形有些角大于两直角，此表达式也成立，只要它可分解为每角小于两直角的三角形。
+
+\Art{100} 我们现在给出三角形\emph{球面角盈}某些三角函数的表达式。我们以 $E$ 表示球面角盈，使 $E=A+B+C-\pi$。
+
+\Art{101} \emph{卡尼奥利定理（Cagnoli's Theorem）。}证明
+\[
+\sin\tfrac12E=\frac{\sqrt{\sin s\sin(s-a)\sin(s-b)\sin(s-c)}}{2\cos\frac12a\cos\frac12b\cos\frac12c}.
+\]
+（原书分子末尾多一 $x$，见勘误。）
+\begin{align*}
+\sin\tfrac12E&=\sin\tfrac12(A+B+C-\pi)=\sin\{\tfrac12(A+B)-\tfrac12(\pi-C)\}\\
+&=\sin\tfrac12(A+B)\sin\tfrac12C-\cos\tfrac12(A+B)\cos\tfrac12C\\
+&=\frac{\sin\frac12C\cos\frac12C}{\cos\frac12c}\{\cos\tfrac12(a-b)-\cos\tfrac12(a+b)\}\quad\text{（第 54 条）}\\
+&=\frac{\sin C\sin\frac12a\sin\frac12b}{\cos\frac12c}\\
+&=\frac{\sin\frac12a\sin\frac12b}{\cos\frac12c}\cdot\frac{2}{\sin a\sin b}\cdot\sqrt{\sin s\sin(s-a)\sin(s-b)\sin(s-c)}\\
+&=\frac{\sqrt{\sin s\sin(s-a)\sin(s-b)\sin(s-c)}}{2\cos\frac12a\cos\frac12b\cos\frac12c}.
+\end{align*}
+（原书第三行大括号内第二项误作 $\cos\frac12(a-b)$，见勘误。）
+
+\Art{102} \emph{吕利耶定理（Lhuilier's Theorem）。}证明
+\[
+\tan\tfrac14E=\sqrt{\tan\tfrac12s\tan\tfrac12(s-a)\tan\tfrac12(s-b)\tan\tfrac12(s-c)}.
+\]
+\begin{align*}
+\tan\tfrac14E&=\frac{\sin\frac12(A+B+C-\pi)}{\cos\frac14(A+B+C-\pi)}\\
+&=\frac{\sin\frac12(A+B)-\sin\frac12(\pi-C)}{\cos\frac12(A+B)+\cos\frac12(\pi-C)}\quad\text{（《平面三角》第 84 条）}\\
+&=\frac{\sin\frac12(A+B)-\cos\frac12C}{\cos\frac12(A+B)+\sin\frac12C}\\
+&=\frac{\cos\frac12(a-b)-\cos\frac12c}{\cos\frac12(a+b)+\cos\frac12c}\cdot\frac{\cos\frac12C}{\sin\frac12C}\quad\text{（第 54 条）}.
+\end{align*}
+（原书第一行分母 $\cos\frac14(\cdots)$ 应为 $\cos\frac12(\cdots)$ 之意，见勘误。）
+故由第 45 条得
+\begin{align*}
+\tan\tfrac14E&=\frac{\sin\frac14(c+a-b)\sin\frac14(c+b-a)}{\cos\frac14(a+b+c)\cos\frac14(a+b-c)}\sqrt{\frac{\sin s\sin(s-c)}{\sin(s-a)\sin(s-b)}}\\
+&=\sqrt{\tan\tfrac12s\tan\tfrac12(s-a)\tan\tfrac12(s-b)\tan\tfrac12(s-c)}.
+\end{align*}
+
+\Art{103} 我们可得许多其他涉及球面角盈三角函数的公式。例如
+\begin{align*}
+\cos\tfrac12E&=\cos\{\tfrac12(A+B)-\tfrac12(\pi-C)\}\\
+&=\cos\tfrac12(A+B)\sin\tfrac12C+\sin\tfrac12(A+B)\cos\tfrac12C\\
+&=\{\cos\tfrac12(a+b)\sin^2\tfrac12C+\cos\tfrac12(a-b)\cos^2\tfrac12C\}\sec\tfrac12c\quad\text{（第 54 条）}\\
+&=\{\cos\tfrac12a\cos\tfrac12b(\cos^2\tfrac12C+\sin^2\tfrac12C)\\
+&\qquad+\sin\tfrac12a\sin\tfrac12b(\cos^2\tfrac12C-\sin^2\tfrac12C)\}\sec\tfrac12c\\
+&=\{\cos\tfrac12a\cos\tfrac12b+\sin\tfrac12a\sin\tfrac12b\cos C\}\sec\tfrac12c.\tag{1}
+\end{align*}
+（原书第四行 $\cos^2C$ 应为 $\cos^2\frac12C$，见勘误。）
+又，第 101 条曾证 $\sin\frac12E=\sin C\sin\frac12a\sin\frac12b\sec\frac12c$；故
+\[
+\tan\tfrac12E=\frac{\sin\frac12a\sin\frac12b\sin C}{\cos\frac12a\cos\frac12b+\sin\frac12a\sin\frac12b\cos C}.\tag{2}
+\]
+又由上
+\[
+\cos\tfrac12E=\{\cos\tfrac12a\cos\tfrac12b+\sin\tfrac12a\sin\tfrac12b\cos C\}\sec\tfrac12c
+\]
+\begin{align*}
+&=\frac{(1+\cos a)(1+\cos b)+\sin a\sin b\cos C}{4\cos\frac12a\cos\frac12b\cos\frac12c}\\
+&=\frac{1+\cos a+\cos b+\cos c}{4\cos\frac12a\cos\frac12b\cos\frac12c}
+=\frac{\cos^2\frac12a+\cos^2\frac12b+\cos^2\frac12c-1}{2\cos\frac12a\cos\frac12b\cos\frac12c}.\tag{3}
+\end{align*}
+在 (3) 中以 $1-2\sin^2\frac14E$ 代 $\cos\frac12E$；得
+\[
+\sin^2\tfrac14E=\frac{1+2\cos\frac12a\cos\frac12b\cos\frac12c-\cos^2\frac12a-\cos^2\frac12b-\cos^2\frac12c}{4\cos\frac12a\cos\frac12b\cos\frac12c}.
+\]
+由普通展开可证上分数分子等于
+\[
+4\sin\tfrac12s\sin\tfrac12(s-a)\sin\tfrac12(s-b)\sin\tfrac12(s-c);
+\]
+故
+\[
+\sin^2\tfrac14E=\frac{\sin\frac12s\sin\frac12(s-a)\sin\frac12(s-b)\sin\frac12(s-c)}{\cos\frac12a\cos\frac12b\cos\frac12c}.\tag{4}
+\]
+同样
+\[
+\cos^2\tfrac14E=\frac{\cos\frac12s\cos\frac12(s-a)\cos\frac12(s-b)\cos\frac12(s-c)}{\cos\frac12a\cos\frac12b\cos\frac12c}.\tag{5}
+\]
+故相除得吕利耶定理。
+又
+\begin{align*}
+\frac{\sin(C-\frac12E)}{\sin\frac12E}&=\sin C\cot\tfrac12E-\cos C\\
+&=\sin C\frac{\cos\frac12a\cos\frac12b+\sin\frac12a\sin\frac12b\cos C}{\sin\frac12a\sin\frac12b\sin C}-\cos C\quad\text{由 (2)}\\
+&=\cot\tfrac12a\cot\tfrac12b;
+\end{align*}
+（原书末式作 $\cos\frac12a\cot\frac12b$，见勘误。）
+故由第 101 条，
+\[
+\sin(C-\tfrac12E)=\frac{\sqrt{\sin s\sin(s-a)\sin(s-b)\sin(s-c)}}{2\sin\frac12a\sin\frac12b\cos\frac12c}.
+\]
+又 $\cos(C-\frac12E)=\cos C\cos\frac12E+\sin C\sin\frac12E$
+\begin{align*}
+&=\frac{(1+\cos a)(1+\cos b)\cos C+\sin a\sin b\cos^2C}{4\cos\frac12a\cos\frac12b\cos\frac12c}+\sin^2C\sin\tfrac12a\sin\tfrac12b\sec\tfrac12c\\
+&=\frac{(1+\cos a)(1+\cos b)\cos C+\sin a\sin b}{4\cos\frac12a\cos\frac12b\cos\frac12c}\\
+&=\{\cos\tfrac12a\cos\tfrac12b\cos C+\sin\tfrac12a\sin\tfrac12b\}\sec\tfrac12c\\
+&=\frac{\sin a\sin b\cos C+4\sin^2\frac12a\sin^2\frac12b}{4\sin\frac12a\sin\frac12b\cos\frac12c}\\
+&=\frac{\cos c-\cos a\cos b+(1-\cos a)(1-\cos b)}{4\sin\frac12a\sin\frac12b\cos\frac12c}\\
+&=\frac{1+\cos c-\cos a-\cos b}{4\sin\frac12a\sin\frac12b\cos\frac12c}
+=\frac{\cos^2\frac12c-\cos^2\frac12a-\cos^2\frac12b+1}{2\sin\frac12a\sin\frac12b\cos\frac12c}.\tag{6}
+\end{align*}
+由此结果我们可按 (4) 与 (5) 由 (3) 推出的同样方式推出另两结果；或我们可注意 (6) 右边可由 (3) 右边以 $\pi-a$ 与 $\pi-b$ 分别代 $a$ 与 $b$ 得到，于是可更容易推出结果。我们将得
+\begin{align*}
+\sin^2(\tfrac12C-\tfrac14E)&=\frac{\cos\frac12s\sin\frac12(s-a)\sin\frac12(s-b)\cos\frac12(s-c)}{\sin\frac12a\sin\frac12b\cos\frac12c},\\
+\cos^2(\tfrac12C-\tfrac14E)&=\frac{\sin\frac12s\cos\frac12(s-a)\cos\frac12(s-b)\sin\frac12(s-c)}{\sin\frac12a\sin\frac12b\cos\frac12c}.
+\end{align*}
+
+\section*{习题}
+\begin{enumerate}
+\item 求面积为其所在球面面积四分之一的等边三角形的角与边。
+\item 求 $n$ 边等边等角球面多边形的表面，并确定当表面等于球面一半时每角的值。
+\item 若 $a=b=\dfrac\pi3$、$c=\dfrac\pi2$，证明 $E=\cos^{-1}\dfrac79$。
+\item 若球面三角形角 $C$ 为直角，证明
+\[
+\sin\tfrac12E=\sin\tfrac12a\sin\tfrac12b\sec\tfrac12c,\quad
+\cos\tfrac12E=\cos\tfrac12a\cos\tfrac12b\sec\tfrac12c.
+\]
+\item 若角 $C$ 为直角，证明
+\[
+\frac{\sin^2c}{\cos c}\cos E=\frac{\sin^2a}{\cos a}+\frac{\sin^2b}{\cos b}.
+\]
+\item 若 $a=b$ 且 $C=\dfrac\pi2$，证明 $\tan E=\dfrac{\sin^2a}{2\cos a}$。
+\item 直角三角形角之和小于四直角。
+\item 通过球面三角形边上给定点作大圆弧，截取三角形给定部分。
+\item 在球面三角形中若 $\cos C=-\tan\dfrac{a}{2}\tan\dfrac{b}{2}$，则 $C=A+B$。
+\item 若球面三角形角之和等于四直角，
+\[
+\cos^2\tfrac12a+\cos^2\tfrac12b+\cos^2\tfrac12c=1.
+\]
+\item 若 $r_1$、$r_2$、$r_3$ 为半径 $r$ 的球上在 $P$、$Q$、$R$ 处彼此相切的三个小圆半径，$A$、$B$、$C$ 为连接其圆心所成球面三角形的角，
+\[
+\text{面积 }PQR=(A\cos r_1+B\cos r_2+C\cos r_3-\pi)r^2.
+\]
+\item 证明
+\[
+\sin s=\frac{\{\sin\frac12E\sin(A-\frac12E)\sin(B-\frac12E)\sin(C-\frac12E)\}^{1/2}}{2\sin\frac12A\sin\frac12B\sin\frac12C}.
+\]
+\item 给定球面三角形两边，确定面积何时最大。
+\item 求球面上由大圆弧形成的给定边数正多边形面积；由此推出，若 $\alpha$ 为小圆角半径，其面积与整个球面面积之比等于 $\operatorname{versin}\alpha$ 与 2 之比。
+\item $A$、$B$、$C$ 是球面三角形顶点；$A'$、$B'$、$C'$ 是分别对边的中点。若 $E$ 为三角形球面角盈，证明
+\[
+\cos\tfrac12E=\frac{\cos A'B'}{\cos\frac12c}=\frac{\cos B'C'}{\cos\frac12a}=\frac{\cos C'A'}{\cos\frac12b}.
+\]
+\item 若连接球面三角形边中点的大圆弧之一为象限弧，证明另两条也是象限弧。
+\end{enumerate}

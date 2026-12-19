@@ -1,0 +1,256 @@
+
+% 原图 058fc,061fc,067fc：文字说明
+\Art{78} 斜三角形解法在某些情形可直接依赖于直角三角形解法；我们在一般考虑此课题前指出这些情形。\index{xie sanjiaoxing@斜三角形}
+(1) 设三角形一给定边等于\emph{象限弧}。此时极三角形的相应角为直角；故极三角形可按前章法则解出，于是原三角形元素成为已知。
+(2) 设三角形给定元素中有两\emph{等边}或两\emph{等角}。自顶点向底边中点作弧，三角形被分成两个相等的\emph{直角}三角形；由解其中一个直角三角形可求所需元素。
+(3) 设三角形给定元素中有两边，一边是另一边的补角，或两角，一角是另一角的补角。例如设 $b+c=\pi$，或 $B+C=\pi$；延长 $BA$ 与 $BC$ 交于 $B'$（见第 38 条第一图）；则三角形 $B'AC$ 有两等边给定，或两等角给定；由前情形，其解法可依赖于直角三角形解法。
+
+\Art{79} 我们现在进到斜三角形的一般解法。将有六种情形考虑。
+
+\Art{80} \emph{给定三边。}
+这里 $\cos A=\dfrac{\cos a-\cos b\cos c}{\sin b\sin c}$，$\cos B$ 与 $\cos C$ 有类似公式。或若我们想用适合对数的公式，可取第 45 条所给半角正弦、余弦或正切公式。选取公式时，应注意《平面三角》第 XII 章末尾的说明。
+
+\Art{81} \emph{给定三角。}
+这里 $\cos a=\dfrac{\cos A+\cos B\cos C}{\sin B\sin C}$，$\cos b$ 与 $\cos c$ 有类似公式。或若想用适合对数的公式，可取第 49 条所给半边正弦、余弦或正切公式。
+前两情形无歧义；但三角形以给定元素可能不可能。
+
+\Art{82} \emph{给定两边与夹角}（$a$、$C$、$b$）。
+由纳皮尔公式
+\begin{align*}
+\tan\tfrac12(A+B)&=\frac{\cos\frac12(a-b)}{\cos\frac12(a+b)}\cot\tfrac12C,\\
+\tan\tfrac12(A-B)&=\frac{\sin\frac12(a-b)}{\sin\frac12(a+b)}\cot\tfrac12C;
+\end{align*}
+这些确定 $\frac12(A+B)$ 与 $\frac12(A-B)$，由此确定 $A$ 与 $B$。
+然后 $c$ 可由公式 $\sin c=\dfrac{\sin a\sin C}{\sin A}$ 求得；此情形因 $c$ 由其正弦求得，可能不确定应给它两值中哪一个；有时可通过观察三角形大边对大角来定。或我们可由第 54 条方程 (1) 确定 $c$，它无歧义。
+或我们可不预先确定 $A$ 与 $B$，由公式 $\cos c=\cos a\cos b+\sin a\sin b\cos C$ 确定 $c$；这无歧义。此公式可如下适合对数：
+\[
+\cos c=\cos b(\cos a+\sin a\tan b\cos C);
+\]
+设 $\tan\theta=\tan b\cos C$；则
+\[
+\cos c=\cos b(\cos a+\sin a\tan\theta)=\frac{\cos b\cos(a-\theta)}{\cos\theta};
+\]
+这适合对数。
+或我们可把三角形分解为两直角三角形之和或差来方便处理此情形。自 $A$ 作弧 $AD$ 垂直于 $CB$ 或 $CB$ 延长线；则由第 62 条，$\tan CD=\tan b\cos C$，这确定 $CD$，然后 $DB$ 已知。又由第 62 条，
+\[
+\cos c=\cos AD\cos DB=\cos DB\frac{\cos b}{\cos CD};
+\]
+这求得 $c$。显然 $CD$ 是本条前部记为 $\theta$ 者。
+由第 62 条，
+\[
+\tan AD=\tan C\sin CD,\quad\text{且}\quad \tan AD=\tan ABD\sin DB;
+\]
+于是 $\tan ABD\sin DB=\tan C\sin\theta$，其中 $DB=a-\theta$ 或 $\theta-a$，视 $D$ 在 $CB$ 上还是 $CB$ 延长线上而定，$ABD$ 或是 $B$ 或是 $B$ 的补角；此公式使我们能独立于 $A$ 求 $B$。
+于是此情形无真正歧义，三角形总是可能的。
+
+\Art{83} \emph{给定两角与夹边 $(A,c,B)$。}
+由纳皮尔公式，
+\begin{align*}
+\tan\tfrac12(a+b)&=\frac{\cos\frac12(A-B)}{\cos\frac12(A+B)}\tan\tfrac12c,\\
+\tan\tfrac12(a-b)&=\frac{\sin\frac12(A-B)}{\sin\frac12(A+B)}\tan\tfrac12c;
+\end{align*}
+这些确定 $\frac12(a+b)$ 与 $\frac12(a-b)$，由此确定 $a$ 与 $b$。
+然后 $C$ 可由公式 $\sin C=\dfrac{\sin A\sin c}{\sin a}$ 求得；此情形因 $C$ 由其正弦求得，可能不确定应给它两值中哪一个；有时可通过观察三角形大角对大边来定。或我们可由第 54 条方程 (3) 确定 $C$，它无歧义。
+或我们可不预先确定 $a$ 与 $b$，由公式 $\cos C=-\cos A\cos B+\sin A\sin B\cos c$ 确定 $C$。此公式可如下适合对数：
+\[
+\cos C=\cos B(-\cos A+\sin A\tan B\cos c);
+\]
+设 $\cot\phi=\tan B\cos c$；则
+\[
+\cos C=\cos B(-\cos A+\cot\phi\sin A)=\frac{\cos B\sin(A-\phi)}{\sin\phi};
+\]
+这适合对数。
+或我们可把三角形分解为两直角三角形之和或差来方便处理。自 $A$ 作弧 $AD$ 垂直于 $CB$（见第 82 条右图）；则由第 62 条，$\cos c=\cot B\cot DAB$，这确定 $DAB$，然后 $CAD$ 已知。又由第 62 条，
+\[
+\cos AD\sin CAD=\cos C,\quad\text{且}\quad\cos AD\sin BAD=\cos B;
+\]
+故 $\dfrac{\cos C}{\sin CAD}=\dfrac{\cos B}{\sin BAD}$；这求得 $C$。
+显然 $DAB$ 是本条前部记为 $\phi$ 者。
+由第 62 条，
+\[
+\tan AD=\tan AC\cos CAD,\quad\text{且}\quad\tan AD=\tan AB\cos BAD;
+\]
+于是 $\tan b\cos CAD=\tan c\cos\phi$，其中 $CAD=A-\phi$；此公式使我们能独立于 $a$ 求 $b$。
+当垂线 $AD$ 落在 $CB$ \emph{延长线}上时，我们可同样进行（见第 82 条左图）。
+于是此情形无真正歧义；而且三角形总是可能的。
+
+\Art{84} \emph{给定两边与其中一边的对角 $(a,b,A)$。}
+角 $B$ 可由公式
+\[
+\sin B=\frac{\sin b}{\sin a}\sin A
+\]
+求得，然后 $C$ 与 $c$ 可由纳皮尔公式求得，
+\begin{align*}
+\tan\tfrac12C&=\frac{\cos\frac12(a-b)}{\cos\frac12(a+b)}\cot\tfrac12(A+B),\\
+\tan\tfrac12c&=\frac{\cos\frac12(A+B)}{\cos\frac12(A-B)}\tan\tfrac12(a+b).
+\end{align*}
+此情形因 $B$ 由其正弦求得，有时将有两解；有时根本无解，即当求得的 $\sin B$ 值大于一时。我们将马上回到此点。（见第 86 条。）
+我们也可由适合对数的公式独立于 $B$ 确定 $C$ 与 $c$。因由第 44 条，
+\[
+\cot a\sin b=\cos b\cos C+\sin C\cot A=\cos b\left(\cos C+\frac{\cot A}{\cos b}\sin C\right);
+\]
+设 $\tan\phi=\dfrac{\cot A}{\cos b}$；于是
+\[
+\cot a\sin b=\cos b(\cos C+\tan\phi\sin C)=\frac{\cos b\cos(C-\phi)}{\cos\phi};
+\]
+故 $\cos(C-\phi)=\cos\phi\cot a\tan b$；由此方程求 $C-\phi$，然后求 $C$。歧义仍存在；因若最后方程导致 $C-\phi=\alpha$，它也将被 $\phi-C=\alpha$ 满足；故若 $\phi+\alpha$ 小于 $\pi$ 且 $\phi-\alpha$ 为正，我们对 $C$ 有两个容许值。
+而
+\[
+\cos a=\cos b\cos c+\sin b\sin c\cos A=\cos b(\cos c+\sin c\tan b\cos A);
+\]
+设 $\tan\theta=\tan b\cos A$；于是
+\[
+\cos a=\cos b(\cos c+\sin c\tan\theta)=\frac{\cos b\cos(c-\theta)}{\cos\theta};
+\]
+故 $\cos(c-\theta)=\dfrac{\cos a\cos\theta}{\cos b}$；由此方程求 $c-\theta$，然后求 $c$；如前可能有歧义。
+或我们可把三角形分解为两直角三角形之和或差来方便处理此情形。
+设 $CA=b$，设 $CAE=$ 给定角 $A$；自 $C$ 作 $CD$ 垂直于 $AE$，设 $CB$ 与 $CB'=a$；于是图表明可能有两个有给定元素的三角形。则由第 62 条，$\cos b=\cot A\cot ACD$；这求得 $ACD$。又由第 62 条，
+\begin{align*}
+\tan CD&=\tan AC\cos ACD,\\
+\text{且}\quad \tan CD&=\tan CB\cos BCD,\ \text{或}\ \tan CB'\cos B'CD,
+\end{align*}
+故 $\tan AC\cos ACD=\tan CB\cos BCD$，或 $\tan CB'\cos B'CD$；这求得 $BCD$ 或 $B'CD$。
+显然 $ACD$ 是本条前部记为 $\phi$ 者。
+又由第 62 条，$\tan AD=\tan AC\cos A$；这求得 $AD$。然后
+{\small\[
+\cos AC=\cos CD\cos AD,\quad \cos CB=\cos CD\cos BD,\quad\text{或}\ \cos CB'=\cos CD\cos B'D;
+\]}
+故 $\dfrac{\cos AC}{\cos AD}=\dfrac{\cos CB}{\cos BD}$ 或 $\dfrac{\cos CB'}{\cos B'D}$；这求得 $BD$ 或 $B'D$。
+显然 $AD$ 是本条前部记为 $\theta$ 者。
+
+\Art{85} \emph{给定两角与其中一角的对边 $(A,B,a)$。}
+此情形与紧接前者类似，产生相同歧义。边 $b$ 可由公式
+\[
+\sin b=\frac{\sin B\sin a}{\sin A}
+\]
+求得，然后 $C$ 与 $c$ 可由纳皮尔公式求得，
+\begin{align*}
+\tan\tfrac12C&=\frac{\cos\frac12(a-b)}{\cos\frac12(a+b)}\cot\tfrac12(A+B),\\
+\tan\tfrac12c&=\frac{\cos\frac12(A+B)}{\cos\frac12(A-B)}\tan\tfrac12(a+b).
+\end{align*}
+我们也可由适合对数的公式独立于 $b$ 确定 $C$ 与 $c$。因
+\[
+\cos A=-\cos B\cos C+\sin B\sin C\cos a=\cos B(-\cos C+\tan B\sin C\cos a),
+\]
+设 $\cot\phi=\tan B\cos a$；于是
+\[
+\cos A=\cos B(-\cos C+\sin C\cot\phi)=\frac{\cos B\sin(C-\phi)}{\sin\phi};
+\]
+故 $\sin(C-\phi)=\dfrac{\cos A\sin\phi}{\cos B}$；由此方程求 $C-\phi$，然后求 $C$。因 $C-\phi$ 由其正弦求得，可能有歧义。又由第 44 条，
+\[
+\cot A\sin B=\cot a\sin c-\cos c\cos B=\cos B\left(-\cos c+\frac{\cot a\sin c}{\cos B}\right),
+\]
+设 $\cot\theta=\dfrac{\cot a}{\cos B}$；则
+\[
+\cot A\sin B=\cos B(-\cos c+\sin c\cot\theta)=\frac{\cos B\sin(c-\theta)}{\sin\theta};
+\]
+故 $\sin(c-\theta)=\cot A\tan B\sin\theta$；由此方程求 $c-\theta$，然后求 $c$。因 $c-\theta$ 由其正弦求得，可能有歧义。如前，可证这些结果与把三角形分解为两直角三角形所得者一致；因若在三角形 $ACB'$ 中作弧 $CD$ 垂直于 $AB'$，则 $B'CD=\phi$，$B'D=\theta$。
+
+\Art{86} 我们现在回到第 84 条情形中可能出现的歧义的考虑，即给定两边与其中一边的对角。讨论因其长而稍繁，但无困难。
+在一般考虑问题前，我们取 $a=b$ 的特殊情形；则 $A$ 须 $=B$。纳皮尔第一与第三公式给出
+\[
+\cot\tfrac12C=\tan A\cos a,\qquad \tan\tfrac12c=\tan a\cos A;
+\]
+今 $\cot\frac12C$ 与 $\tan\frac12c$ 都须为\emph{正}，故 $A$ 与 $a$ 须同属一类。于是当 $a=b$ 时，除非 $A$ 与 $a$ 同属一类，否则根本无解，此时只有一解；除非 $A$ 与 $a$ 都是直角，此时 $\cot\frac12C$ 与 $\tan\frac12c$ 不定，有无穷多解。
+我们现在进到一般讨论。
+若 $\sin b\sin A$ 大于 $\sin a$，无三角形满足给定条件；若 $\sin b\sin A$ \emph{不}大于 $\sin a$，方程 $\sin B=\dfrac{\sin b\sin A}{\sin a}$ 给出 $B$ 的两值，记为 $\beta$ 与 $\beta'$，使 $\beta'=\pi-\beta$；设 $\beta$ 是不大于另一者的那个。
+今为使 $B$ 的这些值容许，必要且充分的是 $\cot\frac12C$ 与 $\tan\frac12c$ 的值都为正，即由纳皮尔第二与第四公式，$A-B$ 与 $a-b$ 须同号。故我们须把 $A-\beta$ 与 $A-\beta'$ 的符号与 $a-b$ 的符号比较。
+设 $A$ 小于直角，把相应讨论分成三种情形。
+
+I. 设 $b$ 小于 $\dfrac\pi2$。
+(1) 设 $a$ 小于 $b$；公式 $\sin B=\dfrac{\sin b}{\sin a}\sin A$ 使 $\beta$ 大于 $A$，更使 $\beta'$ 大于 $A$。故有两解。
+(2) 设 $a$ 等于 $b$；则如前证有一解。
+(3) 设 $a$ 大于 $b$；则 $a+b$ 可小于 $\pi$、等于 $\pi$ 或大于 $\pi$。若 $a+b$ 小于 $\pi$，则 $\sin a$ 大于 $\sin b$；于是 $\beta$ 小于 $A$ 因而容许，$\beta'$ 大于 $A$ 因而不容许。故有一解。若 $a+b$ 等于 $\pi$，则 $\beta$ 等于 $A$，$\beta'$ 大于 $A$，两者都不容许。故无解。若 $a+b$ 大于 $\pi$，则 $\sin a$ 小于 $\sin b$，$\beta$ 与 $\beta'$ 都大于 $A$，都不容许。故无解。
+
+II. 设 $b$ 等于 $\dfrac\pi2$。
+(1) 设 $a$ 小于 $b$；则 $\beta$ 与 $\beta'$ 都大于 $A$，都容许。故有两解。
+(2) 设 $a$ 等于 $b$；则如前证无解。
+(3) 设 $a$ 大于 $b$；则 $\sin a$ 小于 $\sin b$，$\beta$ 与 $\beta'$ 都大于 $A$，不容许。故无解。
+
+III. 设 $b$ 大于 $\dfrac\pi2$。
+(1) 设 $a$ 小于 $b$；则 $a+b$ 可小于 $\pi$、等于 $\pi$ 或大于 $\pi$。若 $a+b$ 小于 $\pi$，则 $\sin a$ 小于 $\sin b$，$\beta$ 与 $\beta'$ 都大于 $A$ 且都容许。故有两解。若 $a+b$ 等于 $\pi$，则 $\beta$ 等于 $A$ 不容许，$\beta'$ 大于 $A$ 容许。故有一解。若 $a+b$ 大于 $\pi$，则 $\sin a$ 大于 $\sin b$；$\beta$ 小于 $A$ 容许，$\beta'$ 大于 $A$ 容许。故有一解。
+(2) 设 $a$ 等于 $b$；则如前证无解。
+(3) 设 $a$ 大于 $b$；则 $\sin a$ 小于 $\sin b$，$\beta$ 与 $\beta'$ 都大于 $A$ 且都不容许。故无解。
+
+于是当 $A$ \emph{小于直角}时，我们有下列结果：
+\begin{center}
+\begin{tabular}{lll}
+$b<\frac\pi2$ & $a<b$ & 两解\\
+& $a=b$ & 一解\\
+& $a>b$ 且 $a+b<\pi$ & 一解\\
+& $a>b$ 且 $a+b=\pi$ 或 $>\pi$ & 无解\\[1ex]
+$b=\frac\pi2$ & $a<b$ & 两解\\
+& $a=b$ 或 $a>b$ & 无解\\[1ex]
+$b>\frac\pi2$ & $a<b$ 且 $a+b<\pi$ & 两解\\
+& $a<b$ 且 $a+b=\pi$ 或 $>\pi$ & 一解\\
+& $a=b$ 或 $>b$ & 无解
+\end{tabular}
+\end{center}
+但须记住，在指示两解的情形中，若 $\sin a$ 小于 $\sin b\sin A$，将根本无解。
+同样可讨论 $A$ 等于直角或大于直角的情形，并得到下列结果。
+
+\emph{当 $A$ 等于直角时，}
+\begin{center}
+\begin{tabular}{lll}
+$b<\frac\pi2$ & $a<b$ 或 $a=b$ & 无解\\
+& $a>b$ 且 $a+b<\pi$ & 一解\\
+& $a>b$ 且 $a+b=\pi$ 或 $>\pi$ & 无解\\[1ex]
+$b=\frac\pi2$ & $a<b$ 或 $a>b$ & 无解\\
+& $a=b$ & 无穷多解\\[1ex]
+$b>\frac\pi2$ & $a<b$ 且 $a+b>\pi$ & 一解\\
+& $a<b$ 且 $a+b=\pi$ 或 $<\pi$ & 无解\\
+& $a=b$ 或 $a>b$ & 无解
+\end{tabular}
+\end{center}
+
+\emph{当 $A$ 大于直角时，}
+\begin{center}
+\begin{tabular}{lll}
+$b<\frac\pi2$ & $a<b$ 或 $a=b$ & 无解\\
+& $a>b$ 且 $a+b=\pi$ 或 $<\pi$ & 一解\\
+& $a>b$ 且 $a+b>\pi$ & 两解\\[1ex]
+$b=\frac\pi2$ & $a<b$ 或 $a=b$ & 无解\\
+& $a>b$ & 两解\\[1ex]
+$b>\frac\pi2$ & $a<b$ 且 $a+b>\pi$ & 一解\\
+& $a<b$ 且 $a+b=\pi$ 或 $<\pi$ & 无解\\
+& $a=b$ & 一解\\
+& $a>b$ & 两解
+\end{tabular}
+\end{center}
+如前，在指示两解的情形中，若 $\sin a$ 小于 $\sin b\sin A$，将根本无解。
+由上述研究将看到，若 $a$ 在 $b$ 与 $\pi-b$ 之间，将有一解；若 $a$ 不在 $b$ 与 $\pi-b$ 之间，或有两解或无解；此陈述不拟包括 $a=b$ 或 $=\pi-b$ 的情形。
+
+\Art{87} 前条结果可用一图说明。（原图示大圆 $ADA'E$ 及投影。）
+设 $ADA'E$ 为大圆；设 $PA$ 与 $PA'$ 为各等于 $b$ 且与 $ADA'$ 成角 $A$ 的弧在该圆平面上的投影；设 $PD$ 与 $PE$ 为 $P$ 到大圆的最小与最大距离的投影（见第 59 条）。于是图设 $A$ 与 $b$ 各小于 $\dfrac\pi2$。
+若 $a$ 小于以 $PD$ 表示的弧，无三角形；若 $a$ 大小在 $PD$ 与 $PA$ 之间，有两三角形，因为 $B$ 将落在 $ADA'$ 上，我们有两三角形 $BPA$ 与 $BPA'$；若 $a$ 在 $PA$ 与 $PH$ 之间，将只有一个三角形，因为 $B$ 将落在 $A'H$ 或 $AH'$ 上，三角形或是 $B$ 在 $A'$ 与 $H$ 之间的 $APB$，或是 $B$ 在 $A$ 与 $H'$ 之间的 $A'PB$；但这两三角形对称相等（第 57 条）；若 $a$ 大于 $PH$，将无三角形。此图容易适用于全部情形；于是若 $A$ 大于 $\dfrac\pi2$，我们可设 $PAE$ 与 $PA'E$ 等于 $A$；若 $b$ 大于 $\dfrac\pi2$，我们可取 $PH$ 与 $PH'$ 表示 $b$。
+
+\Art{88} 解斜三角形最后情形（第 85 条）中出现的歧义，可按第 86 条同样方式讨论；或借助极三角形，最后情形可由第 86 条情形推出。
+
+\section*{习题}
+\begin{enumerate}
+\item 三角形的边分别为 $105^\circ$、$90^\circ$ 与 $75^\circ$：求所有角的正弦。
+\item 证明 $\tan\frac12A\tan\frac12B=\dfrac{\sin(s-c)}{\sin s}$。当给定一边、邻角与另两边之和时解三角形。
+\item 当给定一边、邻角与另两角之和时解三角形。
+\item 一三角形两边之和等于半圆周：求连接顶点与底边中点的弧。
+\item 若 $a$、$b$、$c$ 已知，$c$ 为\emph{象限弧}，确定角；并证明若 $\delta$ 为自对角向 $c$ 所作垂线，$\cos^2\delta=\cos^2 a+\cos^2 b$。
+\item 若球面三角形一边分成四等分，$\theta_1$、$\theta_2$、$\theta_3$、$\theta_4$ 为各部分依次在对角所张的角，证明
+\[
+\sin(\theta_1+\theta_2)\sin\theta_2\sin\theta_4=\sin(\theta_3+\theta_4)\sin\theta_1\sin\theta_3.
+\]
+\item 在球面三角形中若 $A=B=2C$，证明
+\[
+8\sin\left(a+\frac{c}{2}\right)\sin^2\frac{c}{2}\cos\frac{c}{2}=\sin^3 a.
+\]
+\item 在球面三角形中若 $A=B=2C$，证明
+\[
+8\sin^2\frac{C}{2}\left(\cos s+\sin\frac{C}{2}\right)\frac{\cos\frac{c}{2}}{\cos a}=1.
+\]
+\item 若等腰三角形 $ABC$ 的等边被弧 $DE$ 平分，$BC$ 为底边，证明
+\[
+\sin\frac{DE}{2}=\frac12\sin\frac{BC}{2}\sec\frac{AC}{2}.
+\]
+\item 若 $c_1$、$c_2$ 为给定 $A$、$a$、$b$ 且三角形有歧义时第三边的两值，证明
+\[
+\tan\frac{c_1}{2}\tan\frac{c_2}{2}=\tan\frac12(b-a)\tan\frac12(b+a).
+\]
+\end{enumerate}

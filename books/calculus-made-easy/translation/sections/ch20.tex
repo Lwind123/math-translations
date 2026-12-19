@@ -1,0 +1,147 @@
+\chapter{小窍门、陷阱与胜利}
+\index{fenbujifen@分部积分}\index{huanyuanfa@换元法（代换）}
+
+\textbf{小窍门。} 积分东西的很大一部分劳动，在于把它们整治成某种可以
+积分的形状。书——这里指关于积分学的严肃书——满是这类工作的计划、
+方法、小窍门与技巧。下面是其中几个。
+
+\textbf{分部积分。} 这个名称给了一个小窍门，它的公式是
+\[ \int u\,dx=ux-\int x\,du+C. \]
+它在有些你不能直接对付的情形下有用，因为它表明，如果在任何情形下
+$\int x\,du$ 能求得，那么 $\int u\,dx$ 也能求得。公式可以如下推导。
+从原书第 37 页，我们有
+\[ d(ux)=u\,dx+x\,du, \]
+这可以写成
+\[ u(dx)=d(ux)-x\,du, \]
+直接积分给出上面式子。
+
+例子。
+
+（1）求 $\int w\cdot\sin w\,dw$。写 $u=w$，把 $\sin w\cdot dw$ 写成
+$dx$。那么我们将有 $du=dw$，而 $\int\sin w\cdot dw=-\cos w=x$。
+把这些代入公式，得
+\[ \begin{aligned} \int w\cdot\sin w\,dw&=w(-\cos w)-\int-\cos w\,dw\\ &=-w\cos w+\sin w+C. \end{aligned} \]
+
+（2）求 $\int x\epsilon^{x}dx$。写
+\[ u=x,\quad \epsilon^{x}dx=dv; \]
+则
+\[ du=dx,\quad v=\epsilon^{x}, \]
+而
+\[ \begin{aligned} \int x\epsilon^{x}dx&=x\epsilon^{x}-\int\epsilon^{x}dx\quad\text{（按公式）}\\ &=x\epsilon^{x}-\epsilon^{x}=\epsilon^{x}(x-1)+C. \end{aligned} \]
+
+（3）试 $\int\cos^{2}\theta\,d\theta$。
+\[ u=\cos\theta,\quad \cos\theta\,d\theta=dv. \]
+\[ \begin{aligned} \text{于是}\quad du&=-\sin\theta\,d\theta,\quad v=\sin\theta,\\ \int\cos^{2}\theta\,d\theta&=\cos\theta\sin\theta+\int\sin^{2}\theta\,d\theta\\ &=\frac{2\cos\theta\sin\theta}{2}+\int(1-\cos^{2}\theta)d\theta\\ &=\frac{\sin2\theta}{2}+\int d\theta-\int\cos^{2}\theta\,d\theta. \end{aligned} \]
+于是
+\[ 2\int\cos^{2}\theta\,d\theta=\frac{\sin2\theta}{2}+\theta \]
+而
+\[ \int\cos^{2}\theta\,d\theta=\frac{\sin2\theta}{4}+\frac{\theta}{2}+C. \]
+
+（4）求 $\int x^{2}\sin x\,dx$。写
+\[ x^{2}=u,\quad \sin x\,dx=dv; \]
+则
+\[ du=2x\,dx,\quad v=-\cos x, \]
+\[ \int x^{2}\sin x\,dx=-x^{2}\cos x+2\int x\cos x\,dx. \]
+现在分部积分求 $\int x\cos x\,dx$（如上面例 1）：
+\[ \int x\cos x\,dx=x\sin x+\cos x+C. \]
+于是
+\[ \begin{aligned} \int x^{2}\sin x\,dx&=-x^{2}\cos x+2x\sin x+2\cos x+C'\\ &=2\left[x\sin x+\cos x\left(1-\frac{x^{2}}{2}\right)\right]+C'. \end{aligned} \]
+
+（5）求 $\int\sqrt{1-x^{2}}dx$。写
+\[ u=\sqrt{1-x^{2}},\quad dx=dv; \]
+则
+\[ du=-\frac{x\,dx}{\sqrt{1-x^{2}}} \]
+（见第九章，原书第 66 页），而 $x=v$；所以
+\[ \int\sqrt{1-x^{2}}dx=x\sqrt{1-x^{2}}+\int\frac{x^{2}dx}{\sqrt{1-x^{2}}}. \]
+这里我们可以用一个小窍门，因为我们可以写
+\[ \int\sqrt{1-x^{2}}dx=\int\frac{(1-x^{2})dx}{\sqrt{1-x^{2}}}=\int\frac{dx}{\sqrt{1-x^{2}}}-\int\frac{x^{2}dx}{\sqrt{1-x^{2}}}. \]
+把最后两个方程相加，我们消去 $\int\dfrac{x^{2}dx}{\sqrt{1-x^{2}}}$，
+我们有
+\[ 2\int\sqrt{1-x^{2}}dx=x\sqrt{1-x^{2}}+\int\frac{dx}{\sqrt{1-x^{2}}}. \]
+你记得遇到过 $\dfrac{dx}{\sqrt{1-x^{2}}}$ 吗？它通过对 $y=\arcsin x$
+求导得到（见原书第 168 页）；于是它的积分是 $\arcsin x$，所以
+\[ \int\sqrt{1-x^{2}}dx=\frac{x\sqrt{1-x^{2}}}{2}+\frac12\arcsin x+C. \]
+
+你现在可以自己试一些习题；你会在本章末尾找到一些。
+
+\textbf{代换。} 这是与第九章（原书第 66 页）所解释相同的小窍门。
+让我们用几个例子说明它在积分中的应用。
+
+（1）$\int\sqrt{3+x}\,dx$。令
+\[ 3+x=u,\quad dx=du; \]
+代入
+\[ \int u^{\frac12}du=\frac23u^{\frac32}=\frac23(3+x)^{\frac32}. \]
+
+（2）$\int\dfrac{dx}{\epsilon^{x}+\epsilon^{-x}}$。令
+\[ \epsilon^{x}=u,\quad \frac{du}{dx}=\epsilon^{x},\quad\text{而}\quad dx=\frac{du}{\epsilon^{x}}; \]
+所以
+\[ \int\frac{dx}{\epsilon^{x}+\epsilon^{-x}}=\int\frac{du}{\epsilon^{x}(\epsilon^{x}+\epsilon^{-x})}=\int\frac{du}{u\left(u+\frac1u\right)}=\int\frac{du}{u^{2}+1}. \]
+$\dfrac{du}{1+u^{2}}$ 是对 $\arctan u$ 求导的结果。于是积分是
+$\arctan\epsilon^{x}$。
+
+（3）$\int\dfrac{dx}{x^{2}+2x+3}=\int\dfrac{dx}{x^{2}+2x+1+2}=\int\dfrac{dx}{(x+1)^{2}+(\sqrt{2})^{2}}$。
+令
+\[ x+1=u,\quad dx=du; \]
+则积分变成 $\int\dfrac{du}{u^{2}+(\sqrt{2})^{2}}$；但
+$\dfrac{du}{u^{2}+a^{2}}$ 是对 $y=\dfrac1a\arctan\dfrac{u}{a}$ 求导的
+结果。于是最后有 $\dfrac{1}{\sqrt{2}}\arctan\dfrac{x+1}{\sqrt{2}}$
+作为给定积分的值。
+
+\textbf{约化公式}是主要适用于必须积分、必须约化成积分已知的某种形式的
+二项式与三角式子的特殊形式。\textbf{有理化与分母因式分解}是适用于
+特殊情形的小窍门，但它们不容许任何简短或普遍的解释。需要大量练习
+才能熟悉这些预备过程。
+
+下面例子表明，我们在第十三章（原书第 118 页）学到的拆成部分分式
+的过程，怎样可以在积分中利用。再取 $\int\dfrac{dx}{x^{2}+2x+3}$；
+如果把 $\dfrac{1}{x^{2}+2x+3}$ 拆成部分分式，这变成（见原书第 230 页）：
+\[ \begin{aligned} &\frac{1}{2\sqrt{-2}}\left[\int\frac{dx}{x+1-\sqrt{-2}}-\int\frac{dx}{x+1+\sqrt{-2}}\right]\\ &=\frac{1}{2\sqrt{-2}}\log_{\epsilon}\frac{x+1-\sqrt{-2}}{x+1+\sqrt{-2}}. \end{aligned} \]
+注意，同一积分有时可以用不止一种方式表示（它们彼此等价）。
+
+\textbf{陷阱。} 初学者容易忽略熟练者会避开的某些点；比如使用等价于
+零或无穷大的因子，以及像 $\frac00$ 这样的不定量出现。没有能应付
+一切可能情形的金科玉律。只有练习与明智的细心才有用。一个必须绕开的
+陷阱例子出现在第十八章（原书第 189 页），当我们来到积分 $x^{-1}dx$
+的问题时。
+
+\textbf{胜利。} 胜利必须理解为微积分应用于解决否则棘手问题的成功。
+常常在考虑物理关系时，人们能建立起支配各部分相互作用、或支配它们
+的力的规律的式子，这类式子自然是微分方程的形式，即含微分系数、
+带或不带其他代数量的方程。当这样一个微分方程被找到时，在它被积分
+之前，人们无法再前进。一般说来，陈述适当的微分方程比解它容易得多：
+真正的麻烦只在人们想积分时才开始，除非方程被看出拥有某种积分已知
+的标准形式，那时胜利容易。通过积分微分方程得到的方程叫作它的
+“解”；\footnote{这意味着解它的实际结果叫作它的“解”。但许多数学家
+会与福赛思教授一起说，“每个微分方程都被认为已解，当因变量的值
+通过已知函数、或通过积分表示为自变量的函数时，无论后者中的积分
+能否用已经知道的函数表示。”}相当令人惊讶的是，在许多情形下，
+解看起来好像与它所由积分的微分方程毫无关系。解常常看起来与原式
+如此不同，如蝴蝶与它曾是的毛毛虫不同。谁会想到像
+\[ \frac{dy}{dx}=\frac{1}{a^{2}-x^{2}} \]
+这样无辜的东西，能开花成
+\[ y=\frac{1}{2a}\log_{\epsilon}\frac{a+x}{a-x}+C? \]
+然而后者是前者的解。
+
+作为最后一个例子，让我们一起算上面这个。通过部分分式，
+\[ \begin{aligned} \frac{1}{a^{2}-x^{2}}&=\frac{1}{2a(a+x)}+\frac{1}{2a(a-x)},\\ dy&=\frac{dx}{2a(a+x)}+\frac{dx}{2a(a-x)},\\ y&=\frac{1}{2a}\left(\int\frac{dx}{a+x}+\int\frac{dx}{a-x}\right)\\ &=\frac{1}{2a}\left(\log_{\epsilon}(a+x)-\log_{\epsilon}(a-x)\right)\\ &=\frac{1}{2a}\log_{\epsilon}\frac{a+x}{a-x}+C. \end{aligned} \]
+不是很困难的变形！
+
+有整部专著，如布尔的《微分方程》，致力于这样为不同原形式寻找“解”
+的主题。
+
+\begin{exercises}{XIX}
+\item 求 $\int\sqrt{a^{2}-x^{2}}dx$。
+\item 求 $\int x\log_{\epsilon}x\,dx$。
+\item 求 $\int x^{a}\log_{\epsilon}x\,dx$。
+\item 求 $\int\epsilon^{x}\cos\epsilon^{x}dx$。
+\item 求 $\int\dfrac1x\cos\left(\log_{\epsilon}x\right)dx$。
+\item 求 $\int x^{2}\epsilon^{x}dx$。
+\item 求 $\int\dfrac{\left(\log_{\epsilon}x\right)^{a}}{x}dx$。
+\item 求 $\int\dfrac{dx}{x\log_{\epsilon}x}$。
+\item 求 $\int\dfrac{5x+1}{x^{2}+x-2}dx$。
+\item 求 $\int\dfrac{(x^{2}-3)dx}{x^{3}-7x+6}$。
+\item 求 $\int\dfrac{b\,dx}{x^{2}-a^{2}}$。
+\item 求 $\int\dfrac{4x\,dx}{x^{4}-1}$。
+\item 求 $\int\dfrac{dx}{1-x^{4}}$。
+\item 求 $\int\dfrac{dx}{x\sqrt{a-bx^{2}}}$。
+\end{exercises}

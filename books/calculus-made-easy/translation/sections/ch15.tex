@@ -1,0 +1,162 @@
+\chapter{怎样对付正弦与余弦}
+\index{zhengxian@正弦}\index{yuxian@余弦}
+
+希腊字母通常用来表示角，我们取通常表示任意变角的字母 $\theta$
+（“theta”）。考虑函数
+\[ y=\sin\theta. \]
+我们要研究的是 $\dfrac{d(\sin\theta)}{d\theta}$ 的值；换句话说，
+如果角 $\theta$ 变化，我们要找出正弦增量与角增量之间的关系，
+两个增量本身都无穷小。看图 43，其中如果圆半径为 1，$y$ 的高度
+是正弦，$\theta$ 是角。现在，如果假设 $\theta$ 通过加上小角
+$d\theta$——一个角元素——而增大，$y$ 的高度，即正弦，将增大一个
+小元素 $dy$。新高度 $y+dy$ 将是新角 $\theta+d\theta$ 的正弦，
+或者写成方程，
+\[ y+dy=\sin(\theta+d\theta); \]
+从这减去第一个方程，得
+\[ dy=\sin(\theta+d\theta)-\sin\theta. \]
+右边量是两个正弦之差，三角学书告诉我们怎样算它。因为它们告诉我们，
+如果 $M$ 与 $N$ 是两个不同的角，
+\[ \sin M-\sin N=2\cos\frac{M+N}{2}\cdot\sin\frac{M-N}{2}. \]
+于是，如果令一个角 $M=\theta+d\theta$，另一个 $N=\theta$，可以写
+\[ \begin{aligned} &dy=2\cos\frac{\theta+d\theta+\theta}{2}\cdot\sin\frac{\theta+d\theta-\theta}{2},\\ \text{即}\quad &dy=2\cos\left(\theta+\frac12d\theta\right)\cdot\sin\frac12d\theta. \end{aligned} \]
+但如果把 $d\theta$ 看作无穷小，那么在极限中，与 $\theta$ 相比我们可以
+忽略 $\frac12d\theta$，也可以把 $\sin\frac12d\theta$ 看作与
+$\frac12d\theta$ 相同。方程于是变成：
+\[ \begin{aligned} &dy=2\cos\theta\times\frac12d\theta;\\ &dy=\cos\theta\cdot d\theta,\\ \text{最后},\quad &\frac{dy}{d\theta}=\cos\theta. \end{aligned} \]
+
+\begin{center}\begin{tikzpicture}[scale=1.0,>=Stealth]
+\draw[->](-1.5,0)--(1.7,0);\draw[->](0,-1.5)--(0,1.7);
+\draw[thick] (0,0) circle(1.3);
+\draw[thick] (0,0)--(50:1.3); \draw[dashed](50:1.3)--(0,{1.3*sin(50)});
+\node at (0.45,0.25){$\theta$}; \node at (-0.35,1.0){$y=\sin\theta$};
+\draw[thick] (0,0)--(62:1.3);
+\end{tikzpicture}\par\small 图 43\quad 单位圆上 $y=\sin\theta$，角增大 $d\theta$（示意）。\end{center}
+
+所附曲线图 44 与图 45 按比例画出 $y=\sin\theta$ 与
+$\dfrac{dy}{d\theta}=\cos\theta$ 对应于 $\theta$ 相应值的值。
+（译注：古登堡转录者已把图 44、45 对调以与正文一致，译本从之。）
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55,>=Stealth]\draw[->](0,0)--(6.6,0) node[right]{$\theta$};\draw[->](0,-1.6)--(0,1.8) node[above]{$y$};\draw[thick,domain=0:6.28,samples=90] plot (\x,{sin(\x r)});\node at (3.1,-2.2){\small 图 44: $y=\sin\theta$};\end{tikzpicture}\hspace{0.8cm}
+\begin{tikzpicture}[scale=0.55,>=Stealth]\draw[->](0,0)--(6.6,0) node[right]{$\theta$};\draw[->](0,-1.6)--(0,1.8) node[above]{$y$};\draw[thick,domain=0:6.28,samples=90] plot (\x,{cos(\x r)});\node at (3.1,-2.2){\small 图 45: $y=\cos\theta$};\end{tikzpicture}
+\end{center}
+
+接下来取余弦。设 $y=\cos\theta$。现在
+$\cos\theta=\sin\left(\dfrac{\pi}{2}-\theta\right)$。因此
+\[ \begin{aligned} dy=d\left(\sin\left(\frac{\pi}{2}-\theta\right)\right)&=\cos\left(\frac{\pi}{2}-\theta\right)\times d(-\theta),\\ &=\cos\left(\frac{\pi}{2}-\theta\right)\times(-d\theta),\\ \frac{dy}{d\theta}&=-\cos\left(\frac{\pi}{2}-\theta\right). \end{aligned} \]
+由此
+\[ \frac{dy}{d\theta}=-\sin\theta. \]
+
+最后，取正切。设
+\[ \begin{aligned} y&=\tan\theta,\\ dy&=\tan(\theta+d\theta)-\tan\theta. \end{aligned} \]
+如三角学书所示展开，
+\[ \begin{aligned} \tan(\theta+d\theta)&=\frac{\tan\theta+\tan d\theta}{1-\tan\theta\cdot\tan d\theta};\\ \text{于是}\quad dy&=\frac{\tan\theta+\tan d\theta}{1-\tan\theta\cdot\tan d\theta}-\tan\theta\\ &=\frac{(1+\tan^{2}\theta)\tan d\theta}{1-\tan\theta\cdot\tan d\theta}. \end{aligned} \]
+现在记住，如果 $d\theta$ 无穷减小，$\tan d\theta$ 的值变得与 $d\theta$
+相同，而 $\tan\theta\cdot d\theta$ 与 1 相比小得可以忽略，所以式子
+化为
+\[ \begin{aligned} &dy=\frac{(1+\tan^{2}\theta)d\theta}{1},\\ \text{所以}\quad &\frac{dy}{d\theta}=1+\tan^{2}\theta,\\ \text{即}\quad &\frac{dy}{d\theta}=\sec^{2}\theta. \end{aligned} \]
+
+收集这些结果，我们有：
+\begin{center}
+\begin{tabular}{cc}\toprule $y$ & $\dfrac{dy}{d\theta}$\\\midrule
+$\sin\theta$ & $\cos\theta$\\
+$\cos\theta$ & $-\sin\theta$\\
+$\tan\theta$ & $\sec^{2}\theta$\\\bottomrule\end{tabular}
+\end{center}
+
+有时，在力学与物理问题中，比如在简谐运动与波动中，我们要对付正比于
+时间增大的角。于是，如果 $T$ 是一整周期、或绕圆运动的时间，那么
+由于绕圆一周的角是 $2\pi$ 弧度，或 $360^{\circ}$，在时间 $t$ 内
+走过的角量将是
+\[ \begin{aligned} &\theta=2\pi\frac{t}{T},\quad\text{以弧度计},\\ \text{或}\quad &\theta=360\frac{t}{T},\quad\text{以度计}. \end{aligned} \]
+如果频率，即每秒周期数，用 $n$ 表示，那么 $n=\dfrac1T$，我们可以写：
+\[ \theta=2\pi nt. \]
+于是我们将有
+\[ y=\sin 2\pi nt. \]
+如果现在想知道正弦怎样随时间变化，我们必须对 $t$ 而不是对 $\theta$
+求导。为此必须诉诸第九章（原书第 66 页）解释的技巧，令
+\[ \frac{dy}{dt}=\frac{dy}{d\theta}\cdot\frac{d\theta}{dt}. \]
+现在 $\dfrac{d\theta}{dt}$ 显然是 $2\pi n$；所以
+\[ \begin{aligned} \frac{dy}{dt}&=\cos\theta\times2\pi n\\ &=2\pi n\cdot\cos 2\pi nt. \end{aligned} \]
+同样，推出
+\[ \frac{d(\cos 2\pi nt)}{dt}=-2\pi n\cdot\sin 2\pi nt. \]
+
+\section*{正弦或余弦的二阶微分系数}
+
+我们已经看到，当 $\sin\theta$ 对 $\theta$ 求导时它变成 $\cos\theta$；
+当 $\cos\theta$ 对 $\theta$ 求导时它变成 $-\sin\theta$；即用符号，
+\[ \frac{d^{2}(\sin\theta)}{d\theta^{2}}=-\sin\theta. \]
+所以我们有这个古怪结果：我们找到一个函数，如果对它求导两次，
+我们得到与出发时相同的东西，但符号从 $+$ 变为 $-$。
+
+余弦也同样成立；因为对 $\cos\theta$ 求导给我们 $-\sin\theta$，对
+$-\sin\theta$ 求导给我们 $-\cos\theta$；即如下：
+\[ \frac{d^{2}(\cos\theta)}{d\theta^{2}}=-\cos\theta. \]
+正弦与余弦是仅有的二阶微分系数等于（且符号与之相反）原函数的函数。
+
+例子。用我们至今所学的，我们现在能对更复杂性质的式子求导。
+
+（1）$y=\arcsin x$。如果 $y$ 是正弦为 $x$ 的弧，那么 $x=\sin y$。
+\[ \frac{dx}{dy}=\cos y. \]
+现在从反函数转到原函数，得
+\[ \frac{dy}{dx}=\frac{1}{\frac{dx}{dy}}=\frac{1}{\cos y}. \]
+现在
+\[ \cos y=\sqrt{1-\sin^{2}y}=\sqrt{1-x^{2}}; \]
+于是
+\[ \frac{dy}{dx}=\frac{1}{\sqrt{1-x^{2}}}, \]
+一个相当出乎意料的结果。
+
+（2）$y=\cos^{3}\theta$。这与 $y=(\cos\theta)^{3}$ 相同。令
+$\cos\theta=v$；则 $y=v^{3}$；$\dfrac{dy}{dv}=3v^{2}$。
+\[ \begin{aligned} &\frac{dv}{d\theta}=-\sin\theta.\\ &\frac{dy}{d\theta}=\frac{dy}{dv}\times\frac{dv}{d\theta}=-3\cos^{2}\theta\sin\theta. \end{aligned} \]
+
+（3）$y=\sin(x+a)$。令 $x+a=v$；则 $y=\sin v$。
+\[ \frac{dy}{dv}=\cos v;\quad \frac{dv}{dx}=1,\quad\text{而}\quad \frac{dy}{dx}=\cos(x+a). \]
+
+（4）$y=\log_{\epsilon}\sin\theta$。令 $\sin\theta=v$；$y=\log_{\epsilon}v$。
+\[ \begin{aligned} &\frac{dy}{dv}=\frac1v;\quad \frac{dv}{d\theta}=\cos\theta;\\ &\frac{dy}{d\theta}=\frac{1}{\sin\theta}\times\cos\theta=\cot\theta. \end{aligned} \]
+
+（5）$y=\cot\theta=\dfrac{\cos\theta}{\sin\theta}$。
+\[ \begin{aligned} \frac{dy}{d\theta}&=\frac{-\sin^{2}\theta-\cos^{2}\theta}{\sin^{2}\theta}\\ &=-(1+\cot^{2}\theta)=-\operatorname{cosec}^{2}\theta. \end{aligned} \]
+
+（6）$y=\tan 3\theta$。令 $3\theta=v$；$y=\tan v$；
+$\dfrac{dy}{dv}=\sec^{2}v$。
+\[ \frac{dv}{d\theta}=3;\quad \frac{dy}{d\theta}=3\sec^{2}3\theta. \]
+
+（7）$y=\sqrt{1+3\tan^{2}\theta}$；$y=(1+3\tan^{2}\theta)^{\frac12}$。
+令 $3\tan^{2}\theta=v$（见原书第 67 页）。
+\[ \begin{aligned} y&=(1+v)^{\frac12};\quad \frac{dy}{dv}=\frac{1}{2\sqrt{1+v}};\\ \frac{dv}{d\theta}&=6\tan\theta\sec^{2}\theta \end{aligned} \]
+（因为若 $\tan\theta=u$，
+\[ v=3u^{2};\quad \frac{dv}{du}=6u;\quad \frac{du}{d\theta}=\sec^{2}\theta; \]
+于是 $\dfrac{dv}{d\theta}=6(\tan\theta\sec^{2}\theta)$），
+于是 $\dfrac{dy}{d\theta}=\dfrac{6\tan\theta\sec^{2}\theta}{2\sqrt{1+3\tan^{2}\theta}}$。
+
+（8）$y=\sin x\cos x$。
+\[ \begin{aligned} \frac{dy}{dx}&=\sin x(-\sin x)+\cos x\times\cos x\\ &=\cos^{2}x-\sin^{2}x. \end{aligned} \]
+
+\begin{exercises}{XIV}
+\item 对下列各式求导：
+(i) $y=A\sin\left(\theta-\dfrac{\pi}{2}\right)$。
+(ii) $y=\sin^{2}\theta$；以及 $y=\sin 2\theta$。
+(iii) $y=\sin^{3}\theta$；以及 $y=\sin 3\theta$。
+\item 求使 $\sin\theta\times\cos\theta$ 最大的 $\theta$ 值。
+\item 对 $y=\dfrac{1}{2\pi}\cos 2\pi nt$ 求导。
+\item 若 $y=\sin a^{x}$，求 $\dfrac{dy}{dx}$。
+\item 对 $y=\log_{\epsilon}\cos x$ 求导。
+\item 对 $y=18.2\sin\left(x+26^{\circ}\right)$ 求导。
+\item 画曲线 $y=100\sin\left(\theta-15^{\circ}\right)$；并表明曲线在
+$\theta=75^{\circ}$ 处的斜率是最大斜率的一半。
+\item 若 $y=\sin\theta\cdot\sin 2\theta$，求 $\dfrac{dy}{d\theta}$。
+\item 若 $y=a\cdot\tan^{m}\left(\theta^{n}\right)$，求 $y$ 对 $\theta$
+的微分系数。
+\item 对 $y=\epsilon^{x}\sin^{2}x$ 求导。
+\item 对习题 XIII（原书第 160 页）第 4 题的三个方程求导，并比较
+它们的微分系数：对于非常小的 $x$ 值、非常大的 $x$ 值、或 $x=30$
+附近的 $x$ 值，它们是相等、还是近乎相等。
+\item 对下列各式求导：
+(i) $y=\sec x$。(ii) $y=\arccos x$。(iii) $y=\arctan x$。
+(iv) $y=\operatorname{arcsec}x$。(v) $y=\tan x\times\sqrt{3\sec x}$。
+\item 对 $y=\sin(2\theta+3)^{2.3}$ 求导。
+\item 对 $y=\theta^{3}+3\sin(\theta+3)-3^{\sin\theta}-3^{\theta}$ 求导。
+\item 求 $y=\theta\cos\theta$ 的极大或极小。
+\end{exercises}

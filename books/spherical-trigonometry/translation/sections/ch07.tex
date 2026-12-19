@@ -1,0 +1,152 @@
+
+% 原图 069fc,071fc,072fc：文字说明
+\Art{89} \emph{求内切于给定三角形的小圆的角半径。}\index{neiqie yuan@内切圆}
+设 $ABC$ 为三角形；以弧平分角 $A$ 与 $B$ 交于 $P$；自 $P$ 作 $PD$、$PE$、$PF$ 垂直于边。则可证 $PD$、$PE$、$PF$ 都相等；且 $AE=AF$，$BF=BD$，$CD=CE$。故 $BC+AF=$ 边和之半 $=s$；故 $AF=s-a$。记 $PF=r$。
+今 $\tan PF=\tan PAF\sin AF$（第 62 条）；于是
+\[
+\tan r=\tan\frac{A}{2}\sin(s-a).\tag{1}
+\]
+$\tan r$ 的值可表为各种形式；于是由第 45 条得
+\[
+\tan\frac{A}{2}=\sqrt{\frac{\sin(s-b)\sin(s-c)}{\sin s\sin(s-a)}};
+\]
+把此值代入 (1)，得
+\[
+\tan r=\sqrt{\frac{\sin(s-a)\sin(s-b)\sin(s-c)}{\sin s}}=\frac{n}{\sin s}\text{（第 46 条）}.\tag{2}
+\]
+又
+\begin{align*}
+\sin(s-a)&=\sin\{\tfrac12(b+c)-\tfrac12a\}\\
+&=\sin\tfrac12(b+c)\cos\tfrac12a-\cos\tfrac12(b+c)\sin\tfrac12a\\
+&=\frac{\sin\frac12a\cos\frac12a}{\sin\frac12A}\{\cos\tfrac12(B-C)-\cos\tfrac12(B+C)\}\text{（第 54 条）}\\
+&=\frac{\sin a\sin\frac12B\sin\frac12C}{\sin\frac12A};
+\end{align*}
+故由 (1)
+\[
+\tan r=\frac{\sin\frac12B\sin\frac12C}{\cos\frac12A}\sin a;\tag{3}
+\]
+于是由第 51 条，
+\[
+\tan r=\frac{\sqrt{-\cos S\cos(S-A)\cos(S-B)\cos(S-C)}}{2\cos\frac12A\cos\frac12B\cos\frac12C}=\frac{N}{2\cos\frac12A\cos\frac12B\cos\frac12C}.\tag{4}
+\]
+可由普通三角公式证
+\[
+4\cos\tfrac12A\cos\tfrac12B\cos\tfrac12C=\cos S+\cos(S-A)+\cos(S-B)+\cos(S-C);
+\]
+故由 (4) 得
+\[
+\cot r=\frac{1}{2N}\{\cos S+\cos(S-A)+\cos(S-B)+\cos(S-C)\}.\tag{5}
+\]
+
+\Art{90} \emph{求与给定三角形一边相切、且与另两边延长线相切的小圆的角半径。}
+设 $ABC$ 为三角形；设我们要求与 $BC$ 相切、且与 $AB$ 与 $AC$ 延长线相切的小圆半径。延长 $AB$ 与 $AC$ 交于 $A'$；则我们要求\emph{内切于 $A'BC$} 的小圆半径，而 $A'BC$ 的边分别为 $a$、$\pi-b$、$\pi-c$。故若 $r_1$ 为所求半径，$s$ 如常表示 $\frac12(a+b+c)$，由第 89 条得
+\[
+\tan r_1=\tan\frac{A}{2}\sin s.\tag{1}
+\]
+由此结果可如前条导出其他等价形式；或我们可立即使用那些形式，注意三角形 $A'BC$ 的角分别为 $A$、$\pi-B$、$\pi-C$。故 $s$ 为 $\frac12(a+b+c)$、$S$ 为 $\frac12(A+B+C)$ 时，我们将得到
+\begin{align*}
+\tan r_1&=\sqrt{\frac{\sin s\sin(s-b)\sin(s-c)}{\sin(s-a)}}=\frac{n}{\sin(s-a)},\tag{2}\\
+\tan r_1&=\frac{\cos\frac12B\cos\frac12C}{\cos\frac12A}\sin a,\tag{3}\\
+\tan r_1&=\frac{\sqrt{-\cos S\cos(S-A)\cos(S-B)\cos(S-C)}}{2\cos\frac12A\sin\frac12B\sin\frac12C}
+=\frac{N}{2\cos\frac12A\sin\frac12B\sin\frac12C},\tag{4}\\
+\cot r_1&=\frac{1}{2N}\{-\cos S-\cos(S-A)+\cos(S-B)+\cos(S-C)\}.\tag{5}
+\end{align*}
+（原书 (5) 中 $-\cos S$ 误作 $-c\cos S$，见勘误。）
+这些结果也可独立求得：平分三角形 $A'BC$ 的两角以确定小圆的极，并如第 89 条进行。
+
+\Art{91} 与三角形一边相切、且与另两边延长线相切的圆称为\emph{旁切圆}\index{pangqie yuan@旁切圆}；于是给定三角形有三个旁切圆。我们可把分别与 $CA$ 与 $AB$ 相切的旁切圆半径记为 $r_2$ 与 $r_3$，$\tan r_2$ 与 $\tan r_3$ 的值可由已给 $\tan r_1$ 者适当改变表示边与角的字母求得。
+在前条中，延长 $AB$ 与 $AC$ 再交于 $A'$ 形成三角形 $A'BC$；同样延长 $BC$ 与 $BA$ 再交可形成另一三角形，延长 $CA$ 与 $CB$ 再交可形成又一三角形。原三角形 $ABC$ 与由它形成的三个称为\emph{相关三角形}，$ABC$ 为基本三角形。于是给定三角形的内切圆与旁切圆，与以给定三角形为基本三角形的相关三角形系中内切的圆相同。
+
+\Art{92} \emph{求外接于给定三角形的小圆的角半径。}\index{waijie yuan@外接圆}
+设 $ABC$ 为给定三角形；分别在 $D$ 与 $E$ 处平分边 $CB$、$CA$，自 $D$ 与 $E$ 分别作与 $CB$ 与 $CA$ 成直角的弧，设 $P$ 为这些弧的交点。则 $P$ 将是外接于 $ABC$ 的小圆的极。因作 $PA$、$PB$、$PC$；则由直角三角形 $PCD$ 与 $PBD$ 推出 $PB=PC$；由直角三角形 $PCE$ 与 $PAE$ 推出 $PA=PC$；故 $PA=PB=PC$。又角 $PAB=$ 角 $PBA$，角 $PBC=$ 角 $PCB$，角 $PCA=$ 角 $PAC$；故 $PCB+A=\frac12(A+B+C)$，$PCB=S-A$。
+记 $PC=R$。今 $\tan CD=\tan CP\cos PCD$（第 62 条），于是 $\tan\frac12a=\tan R\cos(S-A)$，故
+\[
+\tan R=\frac{\tan\frac12a}{\cos(S-A)}.\tag{1}
+\]
+$\tan R$ 的值可表为各种形式；于是若由第 49 条代入 $\tan\dfrac{a}{2}$，得
+\[
+\tan R=\sqrt{\frac{-\cos S}{\cos(S-A)\cos(S-B)\cos(S-C)}}=\frac{-\cos S}{N}.\tag{2}
+\]
+（原书末式作 $\cos S/N$，符号有误，见勘误。）
+又
+\begin{align*}
+\cos(S-A)&=\cos\{\tfrac12(B+C)-\tfrac12A\}\\
+&=\cos\tfrac12(B+C)\cos\tfrac12A+\sin\tfrac12(B+C)\sin\tfrac12A\\
+&=\frac{\sin\frac12A\cos\frac12A}{\cos\frac12a}\left\{\cos\tfrac12(b+c)+\cos\tfrac12(b-c)\right\}\text{（第 54 条）}\\
+&=\frac{\sin A}{\cos\frac12a}\cos\tfrac12b\cos\tfrac12c;
+\end{align*}
+故由 (1)
+\[
+\tan R=\frac{\sin\frac12a}{\sin A\cos\frac12b\cos\frac12c}.\tag{3}
+\]
+在此最后表达式中代入第 46 条 $\sin A$ 的值；得
+\[
+\tan R=\frac{2\sin\frac12a\sin\frac12b\sin\frac12c}{\sqrt{\sin s\sin(s-a)\sin(s-b)\sin(s-c)}}=\frac{2\sin\frac12a\sin\frac12b\sin\frac12c}{n}.\tag{4}
+\]
+可由普通三角公式证
+\[
+4\sin\tfrac12a\sin\tfrac12b\sin\tfrac12c=\sin(s-a)+\sin(s-b)+\sin(s-c)-\sin s;
+\]
+故由 (4) 得
+\[
+\tan R=\frac{1}{2n}\{\sin(s-a)+\sin(s-b)+\sin(s-c)-\sin s\}.\tag{5}
+\]
+
+\Art{93} \emph{求外接于与给定基本三角形相关的三角形的小圆的角半径。}
+记 $R_1$ 为外接于延长 $AB$ 与 $AC$ 再交于 $A'$ 所形成三角形的圆半径；同样记 $R_2$ 与 $R_3$ 为外接于同样形成的另两三角形的圆半径。则我们可由第 92 条求得的 $\tan R$ 表达式推出 $\tan R_1$、$\tan R_2$ 与 $\tan R_3$ 的表达式。三角形 $A'BC$ 的边为 $a$、$\pi-b$、$\pi-c$，角为 $A$、$\pi-B$、$\pi-C$；故若 $s=\frac12(a+b+c)$、$S=\frac12(A+B+C)$，由第 92 条得
+\begin{align*}
+\tan R_1&=\frac{\tan\frac12a}{-\cos S},\tag{1}\\
+\tan R_1&=\sqrt{\frac{\cos(S-A)}{-\cos S\cos(S-B)\cos(S-C)}}=\frac{\cos(S-A)}{N},\tag{2}\\
+\tan R_1&=\frac{\sin\frac12a}{\sin A\sin\frac12b\sin\frac12c},\tag{3}\\
+\tan R_1&=\frac{2\sin\frac12a\cos\frac12b\cos\frac12c}{\sqrt{\sin s\sin(s-a)\sin(s-b)\sin(s-c)}},\tag{4}\\
+\tan R_1&=\frac{1}{2n}\{\sin s-\sin(s-a)+\sin(s-b)+\sin(s-c)\}.\tag{5}
+\end{align*}
+同样可求 $\tan R_2$ 与 $\tan R_3$ 的表达式。
+
+\Art{94} 可提出许多涉及相关三角形内切圆与外接圆性质的习题。我们给出一个以后有用的。
+证明
+\[
+(\cot r+\tan R)^2=\frac{1}{4n^2}(\sin a+\sin b+\sin c)^2-1.
+\]
+我们有
+\[
+4n^2=1-\cos^2 a-\cos^2 b-\cos^2 c+2\cos a\cos b\cos c;
+\]
+故
+\[
+(\sin a+\sin b+\sin c)^2-4n^2=2(1+\sin a\sin b+\sin b\sin c+\sin c\sin a-\cos a\cos b\cos c).
+\]
+又 $\cot r+\tan R=\dfrac{1}{2n}\{\sin s+\sin(s-a)+\sin(s-b)+\sin(s-c)\}$；把此方程两边平方将得所求结果。因可由化简证
+\[
+\sin^2 s+\sin^2(s-a)+\sin^2(s-b)+\sin^2(s-c)=2-2\cos a\cos b\cos c,
+\]
+且
+\begin{gather*}
+\sin s\sin(s-a)+\sin s\sin(s-b)+\sin s\sin(s-c)\\
++\sin(s-a)\sin(s-b)+\sin(s-b)\sin(s-c)+\sin(s-c)\sin(s-a)\\
+=\sin a\sin b+\sin b\sin c+\sin c\sin a.
+\end{gather*}
+同样可证
+\[
+(\cot r_1-\tan R)^2=\frac{1}{4n^2}(\sin b+\sin c-\sin a)^2-1.
+\]
+
+\Art{95} 在第 89 条图中，设延长 $DP$ 通过 $P$ 到一点 $A'$，使 $DA'$ 为象限弧，则 $A'$ 是 $BC$ 的极，$PA'=\dfrac\pi2-r$；同样，设延长 $EP$ 通过 $P$ 到一点 $B'$，使 $EB'$ 为象限弧，延长 $FP$ 通过 $P$ 到一点 $C'$，使 $FC'$ 为象限弧。则 $A'B'C'$ 是 $ABC$ 的极三角形，$PA'=PB'=PC'=\dfrac\pi2-r$。于是 $P$ 是\emph{外接于}极三角形的小圆的极，外接于极三角形的小圆的角半径是内切于原三角形的小圆角半径的余角。同样，内切于极三角形的小圆的极点，也是外接于原三角形的小圆的极，两圆角半径互余。
+
+\section*{习题}
+下列习题保留本章记号。证明在任一三角形中习题 1 至 7 所含下列关系成立：
+\begin{enumerate}
+\item $\tan r_1\tan r_2\tan r_3=\tan r\sin^2 s$。
+\item $\tan R+\cot r=\tan R_1+\cot r_1=\tan R_2+\cot r_2=\tan R_3+\cot r_3=\frac12(\cot r+\cot r_1+\cot r_2+\cot r_3)$。
+\item $\tan^2 R+\tan^2 R_1+\tan^2 R_2+\tan^2 R_3=\cot^2 r+\cot^2 r_1+\cot^2 r_2+\cot^2 r_3$。
+\item $\dfrac{\tan r_1+\tan r_2+\tan r_3-\tan r}{\cot r_1+\cot r_2+\cot r_3-\cot r}=\frac12(1+\cos a+\cos b+\cos c)$。
+\item $\operatorname{cosec}^2 r=\cot(s-a)\cot(s-b)+\cot(s-b)\cot(s-c)+\cot(s-c)\cot(s-a)$。（原书末项漏 $\cot$，见勘误。）
+\item $\operatorname{cosec}^2 r_1=\cot(s-b)\cot(s-c)-\cot s\cot(s-b)-\cot s\cot(s-c)$。
+\item $\tan R_1\tan R_2\tan R_3=\tan R\sec^2 S$。
+\item 证明在等边三角形中 $\tan R=2\tan r$。
+\item 若 $ABC$ 为等边球面三角形，$P$ 为外接圆的极，$Q$ 为球上任一点，证明
+\[
+\cos QA+\cos QB+\cos QC=3\cos PA\cos PQ.
+\]
+\item 若在每角 $120^\circ$ 的球面三角形中内切三个小圆，使每个与另两个相切、也与三角形两边相切，证明每个小圆半径 $=30^\circ$，且三小圆圆心与极三角形的顶点重合。
+\end{enumerate}

@@ -1,0 +1,76 @@
+
+\Art{128} 有时重要知道给定部分中可能存在的任何小误差将给三角形计算部分之一引入多少误差。我们这里考虑一例。\index{weixiao bianhua@微小变化}
+
+\Art{129} \emph{球面三角形一边与对角保持常数：确定任一其他对元素的微小变化之间的联系。}
+设 $C$ 与 $c$ 保持常数。
+(1) 求其他边微小变化之间的联系。设 $a$ 与 $b$ 表示能以 $C$ 与 $c$ 为固定元素形成的一三角形边，$a+\delta a$ 与 $b+\delta b$ 表示另一这样三角形边；则我们要求两者都极小时 $\delta a$ 与 $\delta b$ 之比。我们有
+\begin{align*}
+\cos c&=\cos a\cos b+\sin a\sin b\cos C,\\
+\text{且}\quad\cos c&=\cos(a+\delta a)\cos(b+\delta b)+\sin(a+\delta a)\sin(b+\delta b)\cos C;\\
+\text{又}\quad\cos(a+\delta a)&=\cos a-\sin a\,\delta a,\quad\text{近似地},\\
+\text{且}\quad\sin(a+\delta a)&=\sin a+\cos a\,\delta a,\quad\text{近似地},
+\end{align*}
+$\cos(b+\delta b)$ 与 $\sin(b+\delta b)$ 有类似公式。（见《平面三角》第 XII 章。）于是
+\[
+\cos c=(\cos a-\sin a\,\delta a)(\cos b-\sin b\,\delta b)+(\sin a+\cos a\,\delta a)(\sin b+\cos b\,\delta b)\cos C.
+\]
+故相减，若忽略乘积 $\delta a\,\delta b$，
+\[
+0=\delta a(\sin a\cos b-\cos a\sin b\cos C)+\delta b(\sin b\cos a-\cos b\sin a\cos C)
+\]
+（符号按原书；化简时注意整体符号，见下）；
+这给出 $\delta a$ 与 $\delta b$ 之比以 $a$、$b$、$C$ 表示。我们可更简单以 $A$ 与 $B$ 表示此比；因除以 $\sin a\sin b$，由第 44 条得
+\[
+\frac{\delta a}{\sin a}\cot B\sin C+\frac{\delta b}{\sin b}\cot A\sin C=0;
+\]
+故 $\delta a\cos B+\delta b\cos A=0$。
+(2) 求其他角微小变化之间的联系。此情形我们可借助极三角形由刚求结果推出
+\[
+\delta A\cos b+\delta B\cos a=0;
+\]
+这也可如前独立求得。
+(3) 求一边与对角 $(A,a)$ 微小变化之间的联系。
+这里 $\sin A\sin c=\sin C\sin a$，且 $\sin(A+\delta A)\sin c=\sin C\sin(a+\delta a)$；故相减
+\[
+\cos A\sin c\,\delta A=\sin C\cos a\,\delta a,
+\]
+故 $\delta A\cot A=\delta a\cot a$。
+(4) 求一边与邻角 $(a,B)$ 微小变化之间的联系。
+我们有 $\cot C\sin B=\cot c\sin a-\cos B\cos a$；如前进行得
+\[
+\cot C\cos B\,\delta B=\cot c\cos a\,\delta a+\cos B\sin a\,\delta a+\cos a\sin B\,\delta B;
+\]
+故
+\[
+(\cot C\cos B-\cos a\sin B)\delta B=(\cot c\cos a+\cos B\sin a)\delta a;
+\]
+故 $-\dfrac{\cos A}{\sin C}\delta B=\dfrac{\cos b}{\sin c}\delta a$；故 $\delta B\cos A=-\delta a\cot b\sin B$。
+
+\Art{130} 本章末提出更多例子求解；因它们无困难，留作学生练习。
+
+\section*{习题}
+\begin{enumerate}
+\item 在球面三角形中，若 $C$ 与 $c$ 保持常数而 $a$ 与 $b$ 分别得到小增量 $\delta a$ 与 $\delta b$，证明
+\[
+\frac{\delta a}{\sqrt{1-n^2\sin^2a}}+\frac{\delta b}{\sqrt{1-n^2\sin^2b}}=0,\quad\text{其中 }n=\frac{\sin C}{\sin c}.
+\]
+\item 若 $C$ 与 $c$ 保持常数，$a$ 作小改变，求三角形其他部分随之改变。并求面积改变。
+\item 设 $A$ 与 $c$ 保持常数，证明下列联系其他元素对微小变化的方程：
+\[
+\sin C\,\delta b=\sin a\,\delta B,\quad \delta b\sin C=-\delta C\tan a,\quad \delta a\tan C=\delta B\sin a,
+\]
+\[
+\delta a\tan C=-\delta C\tan a,\quad \delta b\cos C=\delta a,\quad \delta B\cos a=-\delta C.
+\]
+\item 设 $b$ 与 $c$ 保持常数，证明下列联系其他元素对微小变化的方程：
+\begin{align*}
+\delta B\tan C&=\delta C\tan B,&\delta a\cot C&=-\delta B\sin a,\\
+\delta a&=\delta A\sin c\sin B,&\delta A\sin B\cos C&=-\delta B\sin A.
+\end{align*}
+\item 设 $B$ 与 $C$ 保持常数，证明下列联系其他元素对微小变化的方程：
+\begin{align*}
+\delta b\tan c&=\delta c\tan b,&\delta A\cot c&=\delta b\sin A,\\
+\delta A&=\delta a\sin b\sin C,&\delta a\sin B\cos c&=\delta b\sin A.
+\end{align*}
+\item 若 $A$ 与 $C$ 为常数，$b$ 增加一小量，证明 $a$ 将增加或减小，视 $c$ 小于还是大于象限弧而定。
+\end{enumerate}

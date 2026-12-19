@@ -1,0 +1,189 @@
+
+% 原图 043fc,046fc,048fc,053fc：文字说明
+\Art{61} 在每个球面三角形中有六个元素，即三边与三角，此外还有设为常数的球半径。解球面三角形，是当六个元素中足够多个的值给定时，计算其余元素的值的过程。随着进行将看到，当三个元素的值给定时，其余三个一般可求得。我们从直角三角形开始：这里除直角外，设已知两个元素。\index{zhijiao sanjiaoxing@直角三角形}
+
+\Art{62} 解直角三角形所需公式，可由前章设一角为直角（例如 $C$）得到。它们也可很容易地独立得到，如下所示。
+设 $ABC$ 为在 $C$ 处有直角的球面三角形；$O$ 为球心。自 $OA$ 上任一点 $P$ 作 $PM$ 垂直于 $OC$，自 $M$ 作 $MN$ 垂直于 $OB$，连接 $PN$。则 $PM$ 垂直于 $MN$，因为平面 $AOC$ 垂直于平面 $BOC$；故
+\[
+PN^2=PM^2+MN^2=OP^2-OM^2+OM^2-ON^2=OP^2-ON^2;
+\]
+故 $PNO$ 为直角。而
+\begin{align*}
+\frac{ON}{OP}&=\frac{ON}{OM}\cdot\frac{OM}{OP},&\text{即 }\cos c&=\cos a\cos b,\tag{1}\\
+\frac{PM}{OP}&=\frac{PM}{PN}\cdot\frac{PN}{OP},&\text{即 }\sin b&=\sin B\sin c,\\
+&&\text{同样，}\sin a&=\sin A\sin c,\tag{2}\\
+\frac{MN}{ON}&=\frac{MN}{PN}\cdot\frac{PN}{ON},&\text{即 }\tan a&=\cos B\tan c,\\
+&&\text{同样，}\tan b&=\cos A\tan c,\tag{3}\\
+\frac{PM}{OM}&=\frac{PM}{MN}\cdot\frac{MN}{OM},&\text{即 }\tan b&=\tan B\sin a,\\
+&&\text{同样，}\tan a&=\tan A\sin b.\tag{4}
+\end{align*}
+把 (4) 两公式相乘；得
+\[
+\tan A\tan B=\frac{\tan a\tan b}{\sin a\sin b}=\frac{1}{\cos a\cos b}=\frac{1}{\cos c}\text{ 由 (1)};
+\]
+故 $\cos c=\cot A\cot B$。\hfill(5)
+把 (2) 第二公式与 (3) 第一公式交叉相乘；得 $\sin a\cos B\tan c=\tan a\sin A\sin c$；故
+\[
+\cos B=\frac{\sin A\cos c}{\cos a}=\sin A\cos b\text{ 由 (1)}.
+\]
+于是
+\[
+\left.\begin{aligned}\cos B&=\sin A\cos b\\ \cos A&=\sin B\cos a\end{aligned}\right\}.\tag{6}
+\]
+这六组公式包含十个方程；于是我们能解直角三角形的每种情形。因为这十个方程每一个都是涉及五量 $a$、$b$、$c$、$A$、$B$ 中三个的不同组合；而五量中只能形成十个三元组合。于是五量中任意两个给定、第三个待求时，前述十方程中某一个将足以确定那第三量。
+
+\Art{63} 如已述，上述六组公式可由前章所给者设 $C$ 为直角得到。于是 (1) 由第 39 条推出，(2) 由第 41 条推出，(3) 由第 44 条第四、五方程推出，(4) 由第 44 条第一、二方程推出，(5) 由第 47 条第三方程推出，(6) 由第 47 条第一、二方程推出。
+因六组公式可由前章已证普遍成立者得到，我们不停下来证明第 62 条证明可用于可能出现的每种情形；学生可练习研究当设 $a$、$b$、$c$、$A$、$B$ 中一量或多量等于直角或大于直角时所需的修改。
+
+\Art{64} 直角三角形的某些性质可由第 62 条公式推出。
+由 (1) 推出 $\cos c$ 与乘积 $\cos a\cos b$ 同号；故或所有余弦为正，或只有一个为正。因此\emph{在直角三角形中，或三边都小于象限弧，或一边小于象限弧而其他两边大于象限弧。}
+由 (4) 推出 $\tan a$ 与 $\tan A$ 同号。因此 $A$ 与 $a$ 或都大于 $\dfrac{\pi}{2}$，或都小于 $\dfrac{\pi}{2}$；这表述为 $A$ 与 $a$ \emph{同属一类}。同样 $B$ 与 $b$ 同属一类。
+
+\Art{65} 第 62 条公式包含在下列陈述中，学生将发现记住它们有用；结果以已在第 62 条所用相同号码区分；直角所对的边称为\emph{斜边}：
+\begin{center}
+\begin{tabular}{rl}
+斜边余弦 &= 边余弦之积 \dotfill (1),\\
+斜边余弦 &= 角余切之积 \dotfill (5),\\
+边正弦 &= 对角正弦 $\times$ 斜边正弦 \dotfill (2),\\
+边正切 &= 斜边正切 $\times$ 夹角余弦 \dotfill (3),\\
+边正切 &= 对角正切 $\times$ 另一边正弦 \dotfill (4),\\
+角余弦 &= 对边余弦 $\times$ 另一角正弦 \dotfill (6).
+\end{tabular}
+\end{center}
+
+\Art{66} \emph{纳皮尔法则}。第 62 条公式包含在两条法则中，以发明者命名为\emph{纳皮尔圆部法则}\index{napi er yuanbu faze@纳皮尔圆部法则}。纳皮尔也是对数的发明者，圆部法则最早由他发表于题为《奇妙对数表述》（Mirifici Logarithmorum Canonis Descriptio）的著作……爱丁堡，1614 年。我们现在说明这些法则。
+直角不予考虑；包含直角的两边、斜边的余角、其他两角的余角称为三角形的\emph{圆部}。于是有\emph{五个}圆部，即 $a$、$b$、$\dfrac{\pi}{2}-A$、$\dfrac{\pi}{2}-c$、$\dfrac{\pi}{2}-B$；设它们按相对于三角形自然出现的顺序绕一圆排列。
+五部中任一可选取并称为\emph{中部}，则与之相邻的两部称为\emph{邻部}，其余两部称为\emph{对部}。例如，若选取 $\dfrac{\pi}{2}-B$ 为中部，则邻部是 $a$ 与 $\dfrac{\pi}{2}-c$，对部是 $b$ 与 $\dfrac{\pi}{2}-A$。
+则纳皮尔法则如下：\\
+中部正弦 $=$ 邻部正切之积，\\
+中部正弦 $=$ 对部余弦之积。
+
+\Art{67} 纳皮尔法则可通过证明它们与已确立结果一致来证明。下表表明所需一致：第一列给出\emph{中部}，第二列给出纳皮尔法则的结果，第三列给出以第 62 条形式表示的同一结果，附该条所用参考号码。
+\[
+\begin{array}{rll}
+\frac{\pi}{2}-c & \sin(\frac{\pi}{2}-c)=\tan(\frac{\pi}{2}-A)\tan(\frac{\pi}{2}-B) & \cos c=\cot A\cot B\ \text{(5)},\\
+& \sin(\frac{\pi}{2}-c)=\cos a\cos b & \cos c=\cos a\cos b\ \text{(1)},\\
+\frac{\pi}{2}-B & \sin(\frac{\pi}{2}-B)=\tan a\tan(\frac{\pi}{2}-c) & \cos B=\tan a\cot c\ \text{(3)},\\
+& \sin(\frac{\pi}{2}-B)=\cos b\cos(\frac{\pi}{2}-A) & \cos B=\cos b\sin A\ \text{(6)},\\
+a & \sin a=\tan b\tan(\frac{\pi}{2}-B) & \sin a=\tan b\cot B\ \text{(4)},\\
+& \sin a=\cos(\frac{\pi}{2}-A)\cos(\frac{\pi}{2}-c) & \sin a=\sin A\sin c\ \text{(2)},\\
+b & \sin b=\tan(\frac{\pi}{2}-A)\tan a & \sin b=\cot A\tan a\ \text{(4)},\\
+& \sin b=\cos(\frac{\pi}{2}-B)\cos(\frac{\pi}{2}-c) & \sin b=\sin B\sin c\ \text{(2)},\\
+\frac{\pi}{2}-A & \sin(\frac{\pi}{2}-A)=\tan b\tan(\frac{\pi}{2}-c) & \cos A=\tan b\cot c\ \text{(3)},\\
+& \sin(\frac{\pi}{2}-A)=\cos a\cos(\frac{\pi}{2}-B) & \cos A=\cos a\sin B\ \text{(6)}.
+\end{array}
+\]
+最后四情形本不必给出，因为显然它们只是前面所给者的重复；第七、八是第五、六的重复，第九、十是第三、四的重复。
+
+\Art{68} 有时有人说前条方法是证明纳皮尔法则的唯一方法；但此说不准确，因为除此法外，纳皮尔本人在其《奇妙对数表述》第 32、35 页指示了另一证明方法。我们现在简要说明。
+设 $ABC$ 为在 $C$ 处直角的球面三角形；以 $B$ 为极作大圆 $DEFG$，以 $A$ 为极作大圆 $HFKL$，延长原三角形 $ABC$ 的边交这些大圆。则因 $B$ 是 $DEFG$ 的极，$D$ 与 $G$ 处角为直角；因 $A$ 是 $HFKL$ 的极，$H$ 与 $L$ 处角为直角。故五三角形 $BAC$、$AED$、$EFH$、$FKG$、$KBL$ 都是\emph{直角}的；而且考察将发现，虽然这些三角形的元素不同，但\emph{它们的圆部相同}。例如考虑三角形 $AED$；角 $EAD$ 等于角 $BAC$，边 $AD$ 是 $AB$ 的余角；因 $C$ 与 $G$ 处角为直角，$E$ 是 $GC$ 的极（第 13 条），故 $EA$ 是 $AC$ 的余角；因 $B$ 是 $DE$ 的极，角 $BED$ 为直角，故角 $AED$ 是角 $BEC$ 的余角，即角 $AED$ 是边 $BC$ 的余角（第 12 条）；同样边 $DE$ 等于角 $DBE$，故是角 $ABC$ 的余角。于是，若如常以 $a$、$b$、$c$、$A$、$B$ 表示三角形 $ABC$ 的元素，我们在三角形 $AED$ 中有斜边等于 $\dfrac{\pi}{2}-b$，角等于 $A$ 与 $\dfrac{\pi}{2}-a$，分别对这些角的边等于 $\dfrac{\pi}{2}-B$ 与 $\dfrac{\pi}{2}-c$。故 $AED$ 的\emph{圆部}与 $ABC$ 的相同。同样可证五直角三角形中其余三个与三角形 $ABC$ 有相同圆部。
+今取第 65 条中\emph{两个}定理，例如 (1) 与 (3)；则纳皮尔法则所含\emph{十}情形的真理性，将由把两定理相继用于前图所成五三角形而推出。于是这种考虑纳皮尔法则的方法，把每条法则看作不是一三角形不同性质的陈述，而是五相关三角形相似性质的陈述。
+
+\Art{69} 在纳皮尔著作中给出一图，前条图是其复制，只是字母不同；纳皮尔简要表示法则真理性可借助此图容易看出，也可由考虑可能出现的全部情形归纳看出。已故 T.~S. Davies 在其所编 Hutton 博士《数学教程》中，提请注意纳皮尔本人的观点，并通过系统考察前条图扩充了证明。
+但容易避开考察全图的必要；所需只是观察三角形 $AED$ 与三角形 $BAC$ 之间的联系。因设 $a_1$、$a_2$、$a_3$、$a_4$、$a_5$ 表示三角形 $BAC$ 的元素按顺序取，从斜边开始并略去直角；则三角形 $AED$ 的元素按顺序取，从斜边开始并略去直角，是 $\dfrac{\pi}{2}-a_3$、$\dfrac{\pi}{2}-a_4$、$\dfrac{\pi}{2}-a_5$、$\dfrac{\pi}{2}-a_1$ 与 $a_2$。故若为刻画前者引入一组新量 $p_1$、$p_2$、$p_3$、$p_4$、$p_5$，使 $a_1+p_1=a_2+p_2=a_5+p_5=\dfrac{\pi}{2}$，且 $p_3=a_3$、$p_4=a_4$，则原三角形由 $p_1$、$p_2$、$p_3$、$p_4$、$p_5$ 刻画，第二三角形将同样由 $p_3$、$p_4$、$p_5$、$p_1$、$p_2$ 刻画。因第二三角形可同样产生第三个，如此类推，我们看到每个直角三角形都是五这样的三角形系统之一，它们都由量 $p_1$、$p_2$、$p_3$、$p_4$、$p_5$ 刻画，总是按顺序取，每量依次居首。
+已故 R.~L. Ellis 指出了五三角形之间的这一联系，从而给出了纳皮尔法则的真正意义。包含 Ellis 先生研究的回忆录，在本书第一版出现时未刊，将见于《Robert Leslie Ellis 的数学及其他著作》第 328 至 335 页……剑桥，1863 年。
+纳皮尔本人考虑其法则的方法被该课题作者忽略，直到已故 T.~S. Davies 提请注意。因此，如我们在第 68 条已述，关于法则作出了错误陈述。例如，Woodhouse 在其《三角学》中说：“这些法则没有单独独立的证明；……”Airy 在《大都会百科全书》三角学论著中说：“这些法则只通过表明它们包含我们刚求得的全部方程而被证明为真。”
+
+\Art{70} 关于纳皮尔法则在实践中的\emph{效用}，意见曾有分歧。于是 Woodhouse 说：“在数学科学全范围内，或许找不到更完全达到法则正当目的——即计算的便利与简洁——的法则。”（《三角学》第 X 章。）另一方面可举 Airy《三角学》（《大都会百科全书》）下句：“据德朗布尔意见（没有人比他更有经验资格发表意见），这些定理最好由实际计算者以其不相连的形式记住。”见德朗布尔《天文学》第一卷第 205 页。De Morgan 教授强烈反对纳皮尔法则，并说（《球面三角》第 17 条）：“有一些助记公式称为\emph{纳皮尔圆部法则}，通常有所说明。我们不给出它们，因为我们确信它们只造成混乱而不助记忆。”
+
+\Art{71} 我们现在将把第 62 条公式用于解直角三角形。我们设给定量受第 22 与 23 条所述限制，即给定边须小于大圆半圆周，给定角小于两直角。将有六种情形考虑。
+
+\Art{72} \emph{给定斜边 $\mathrm{c}$ 与一角 $\mathrm{A}$。}
+这里由第 62 条 (3)、(5) 与 (2) 得
+\[
+\tan b=\tan c\cos A,\quad \cot B=\cos c\tan A,\quad \sin a=\sin c\sin A.
+\]
+于是 $b$ 与 $B$ 立即无歧义确定；又因 $a$ 须与 $A$ 同属一类（第 64 条），$a$ 也无歧义确定。
+由解法公式显然，此情形三角形总是可能的。
+若 $c$ 与 $A$ 都是直角，$a$ 为直角，$b$ 与 $B$ 不定。
+
+\Art{73} \emph{给定一边 $\mathrm{b}$ 与邻角 $\mathrm{A}$。}
+这里由第 62 条 (3)、(4) 与 (6) 得
+\[
+\tan c=\frac{\tan b}{\cos A},\quad \tan a=\tan A\sin b,\quad \cos B=\cos b\sin A.
+\]
+这里 $c$、$a$、$B$ 无歧义确定，三角形总是可能的。
+
+\Art{74} \emph{给定两边 $\mathrm{a}$ 与 $\mathrm{b}$。}
+这里由第 62 条 (1) 与 (4) 得
+\[
+\cos c=\cos a\cos b,\quad \cot A=\cot a\sin b,\quad \cot B=\cot b\sin a.
+\]
+这里 $c$、$A$、$B$ 无歧义确定，三角形总是可能的。
+
+\Art{75} \emph{给定斜边 $\mathrm{c}$ 与一边 $\mathrm{a}$。}
+这里由第 62 条 (1)、(3) 与 (2) 得
+\[
+\cos b=\frac{\cos c}{\cos a},\quad \cos B=\frac{\tan a}{\tan c},\quad \sin A=\frac{\sin a}{\sin c}.
+\]
+这里 $b$、$B$、$A$ 无歧义确定，因为 $A$ 须与 $a$ 同属一类。由这些公式将看到，数据有限制以保证三角形可能；事实上，$c$ 须在 $a$ 与 $\pi-a$ 之间，以使求得的 $\cos b$、$\cos B$ 与 $\sin A$ 值数值上不大于一。
+若 $c$ 与 $a$ 为直角，$A$ 为直角，$b$ 与 $B$ 不定。
+
+\Art{76} \emph{给定两角 $\mathrm{A}$ 与 $\mathrm{B}$。}
+这里由第 62 条 (5) 与 (6) 得
+\[
+\cos c=\cot A\cot B,\qquad \cos a=\frac{\cos A}{\sin B},\qquad \cos b=\frac{\cos B}{\sin A}.
+\]
+这里 $c$、$a$、$b$ 无歧义确定。数据有限制以保证三角形可能。首先设 $A$ 小于 $\dfrac{\pi}{2}$，则 $B$ 须在 $\dfrac{\pi}{2}-A$ 与 $\dfrac{\pi}{2}+A$ 之间；其次设 $A$ 大于 $\dfrac{\pi}{2}$，则 $B$ 须在 $\dfrac{\pi}{2}-(\pi-A)$ 与 $\dfrac{\pi}{2}+(\pi-A)$ 之间，即在 $A-\dfrac{\pi}{2}$ 与 $\dfrac{3\pi}{2}-A$ 之间。
+
+\Art{77} \emph{给定一边 $\mathrm{a}$ 与对角 $\mathrm{A}$。}
+这里由第 62 条 (2)、(4) 与 (6) 得
+\[
+\sin c=\frac{\sin a}{\sin A},\qquad \sin b=\tan a\cot A,\qquad \sin B=\frac{\cos A}{\cos a}.
+\]
+这里有歧义，因为各部分由其正弦确定。若 $\sin a$ 小于 $\sin A$，$c$ 有两个容许值；对应于每一个，\emph{一般} $b$ 只有一个容许值，因为须有 $\cos c=\cos a\cos b$，$B$ 也只有一个容许值，因为须有 $\cos c=\cot A\cot B$。于是若有给定部分的一三角形存在，\emph{一般}将有两个、且只有两个有给定部分的三角形。我们在前句说\emph{一般}，因为若 $a=A$ 将只有\emph{一个}三角形，除非 $a$ 与 $A$ 各为直角，此时 $b$ 与 $B$ 不定。
+由图容易看出歧义一般必出现。（原图示延长 $AB$、$AC$ 再交于 $A'$。）
+因设 $BAC$ 为满足给定条件的三角形；延长 $AB$ 与 $AC$ 再交于 $A'$；则三角形 $A'BC$ 也满足给定条件，因为它在 $C$ 处有直角，$BC$ 为给定边，$A'=A$ 为给定角。
+若 $a=A$，则解法公式表明 $c$、$b$ 与 $B$ 为直角；此时 $A$ 是 $BC$ 的极，三角形 $A'BC$ 与三角形 $ABC$ 对称相等（第 57 条）。
+若 $a$ 与 $A$ 都是直角，$B$ 是 $AC$ 的极；$B$ 与 $b$ 此时相等，但可取任意值。
+数据有限制以保证三角形可能。由第 64 条，$A$ 与 $a$ 须同属一类；故解法公式表明，若两者皆锐，$a$ 须小于 $A$；若两者皆钝，$a$ 须大于 $A$。
+
+\section*{习题}
+若 $ABC$ 为角 $C$ 为直角的三角形，证明习题 1 至 5 所含下列关系。
+\begin{enumerate}
+\item $\sin^2\dfrac{c}{2}=\sin^2\dfrac{a}{2}\cos^2\dfrac{b}{2}+\cos^2\dfrac{a}{2}\sin^2\dfrac{b}{2}$。
+\item $\tan\frac12(c+a)\tan\frac12(c-a)=\tan^2\dfrac{b}{2}$。
+\item $\sin(c-b)=\tan^2\dfrac{A}{2}\sin(c+b)$。
+\item $\sin a\tan\frac12A-\sin b\tan\frac12B=\sin(a-b)$。
+\item $\sin(c-a)=\sin b\cos a\tan\frac12B$，$\sin(c-a)=\tan b\cos c\tan\frac12B$。
+\item 若 $ABC$ 为在 $C$ 处直角的球面三角形，且 $\cos A=\cos^2 a$，证明若 $A$ 不是直角，则 $b+c=\frac12\pi$ 或 $\dfrac32\pi$，视 $b$ 与 $c$ 都小于还是都大于 $\dfrac\pi2$ 而定。
+\item 若 $\alpha$、$\beta$ 为自直角分别垂直于斜边 $c$ 与平分斜边 $c$ 所作的弧，证明
+\[
+\sin^2\frac{c}{2}(1+\sin^2\alpha)=\sin^2\beta.
+\]
+\item 在三角形中，若 $C$ 为直角、$D$ 为 $AB$ 中点，证明
+\[
+4\cos^2\frac{c}{2}\sin^2 CD=\sin^2 a+\sin^2 b.
+\]
+\item 在直角三角形中，若 $\delta$ 为自 $C$ 垂直于斜边 $AB$ 所作弧的长度，证明
+\[
+\cot\delta=\sqrt{\cot^2 a+\cot^2 b}.
+\]
+\item $OAA_1$ 是在 $A_1$ 处直角、在 $A$ 处锐角的球面三角形；大圆弧 $A_1A_2$ 垂直于 $OA$ 作出，然后 $A_2A_3$ 垂直于 $OA_1$ 作出，如此类推：证明当 $n$ 变为无穷时 $A_nA_{n+1}$ 消失；并求 $\cos AA_1\cos A_1A_2\cos A_2A_3\ldots$ 至无穷的值。
+\item $ABC$ 是直角球面三角形，$A$ 不是直角：证明若 $A=a$，则 $c$ 与 $b$ 为象限弧。
+\item 若 $\delta$ 为在\emph{任一}三角形中自 $C$ 垂直于 $AB$ 所作弧的长度，证明
+\[
+\cos\delta=\operatorname{cosec}c\,(\cos^2 a+\cos^2 b-2\cos a\cos b\cos c)^{1/2}.
+\]
+\item $ABC$ 是球的大圆；$AA'$、$BB'$、$CC'$ 是垂直于 $ABC$ 所作的大圆弧，当位于其同侧时计为正：证明 $A'$、$B'$、$C'$ 位于一大圆上的条件是
+\[
+\tan AA'\sin BC+\tan BB'\sin CA+\tan CC'\sin AB=0.
+\]
+\item 自任一三角形角 $A$、$B$、$C$ 作垂线，分别交对边于 $D$、$E$、$F$：证明
+\[
+\tan BD\tan CE\tan AF=\tan DC\tan EA\tan FB.
+\]
+\item $Ox$、$Oy$ 是球上彼此成直角的两大圆，$P$ 是另一大圆 $AB$ 上任一点。$OC=p$ 是自 $O$ 垂直于 $AB$ 的弧，与 $Ox$ 成角 $COx=a$。$PM$、$PN$ 分别是垂直于 $Ox$、$Oy$ 的弧：证明若 $OM=x$、$ON=y$，
+\[
+\cos a\tan x+\sin a\tan y=\tan p.
+\]
+\item 球面上一点相对于彼此成直角的两大圆作为轴的位置，由这两圆被通过该点及轴上两点（各距交点 $\dfrac\pi2$）的大圆所截的部分 $\theta$、$\phi$ 确定：证明若三点 $(\theta,\phi)$、$(\theta',\phi')$、$(\theta'',\phi'')$ 位于同一大圆上，
+\[
+\tan\phi(\tan\theta'-\tan\theta'')+\tan\phi'(\tan\theta''-\tan\theta)+\tan\phi''(\tan\theta-\tan\theta')=0.
+\]
+\item 若球面上一点以彼此成直角的两大圆为轴，借助通过该点及轴上两点（各距交点 $90^\circ$）所作大圆截轴的部分来参照，证明大圆方程为
+\[
+\tan\theta\cot\alpha+\tan\phi\cot\beta=1.
+\]
+\item 在球面三角形中，若 $A=\dfrac\pi5$、$B=\dfrac\pi3$、$C=\dfrac\pi2$，证明 $a+b+c=\dfrac\pi2$。
+\end{enumerate}

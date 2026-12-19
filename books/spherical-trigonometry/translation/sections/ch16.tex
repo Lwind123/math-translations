@@ -1,0 +1,326 @@
+
+\Art{204} 本章我们将给出球面三角形数值解法例子。\index{shuzhi jiefa@数值解法}
+我们先取直角三角形，然后斜三角形。
+
+\section*{直角三角形}
+\Art{205} 给定 $a=37^\circ\,48'\,12''$，$b=59^\circ\,44'\,16''$，$C=90^\circ$。
+求 $c$ 我们有 $\cos c=\cos a\cos b$，
+\begin{center}
+\begin{tabular}{rr}
+$L\cos37^\circ\,48'\,12''=$ & $9.8976927$\\
+$L\cos59^\circ\,44'\,16''=$ & $9.7023945$\\ \hline
+$L\cos c+10=$ & $19.6000872$\\
+$c=$ & $66^\circ\,32'\,6''$.
+\end{tabular}
+\end{center}
+求 $A$ 我们有 $\cot A=\cot a\sin b$，
+\begin{center}
+\begin{tabular}{rr}
+$L\cot37^\circ\,48'\,12''=$ & $10.1102655$\\
+$L\sin59^\circ\,44'\,16''=$ & $9.9363770$\\ \hline
+$L\cot A+10=$ & $20.0466425$\\
+$A=$ & $41^\circ\,55'\,45''$.
+\end{tabular}
+\end{center}
+求 $B$ 我们有 $\cot B=\cot b\sin a$，
+\begin{center}
+\begin{tabular}{rr}
+$L\cot59^\circ\,44'\,16''=$ & $9.7660175$\\
+$L\sin37^\circ\,48'\,12''=$ & $9.7874272$\\ \hline
+$L\cot B+10=$ & $19.5534447$\\
+$B=$ & $70^\circ\,19'\,15''$.
+\end{tabular}
+\end{center}
+
+\Art{206} 给定 $A=55^\circ\,32'\,45''$，$C=90^\circ$，$c=98^\circ\,14'\,24''$。
+求 $a$ 我们有 $\sin a=\sin c\sin A$，
+\begin{center}
+\begin{tabular}{rr}
+$L\sin98^\circ\,14'\,24''=$ & $9.9954932$\\
+$L\sin55^\circ\,32'\,45''=$ & $9.9162323$\\ \hline
+$L\sin a+10=$ & $19.9117255$\\
+$a=$ & $54^\circ\,41'\,35''$.
+\end{tabular}
+\end{center}
+求 $B$ 我们有
+\[
+\cot B=\cos c\tan A.
+\]
+这里 $\cos c$ \emph{为负}；故 $\cot B$ 将为负，$B$ 大于直角。$\cos c$ 数值与 $\cos81^\circ\,45'\,36''$ 相同。
+\begin{center}
+\begin{tabular}{rr}
+$L\cos81^\circ\,45'\,36''=$ & $9.1563065$\\
+$L\tan55^\circ\,32'\,45''=$ & $10.1636102$\\ \hline
+$L\cot(180^\circ-B)+10=$ & $19.3199167$\\
+$180^\circ-B=$ & $78^\circ\,12'\,4''$\\
+$B=$ & $101^\circ\,47'\,56''$.
+\end{tabular}
+\end{center}
+求 $b$ 我们有
+\[
+\tan b=\tan c\cos A.
+\]
+这里 $\tan c$ \emph{为负}；故 $\tan b$ 将为负，$b$ 大于象限弧。
+\begin{center}
+\begin{tabular}{rr}
+$L\tan81^\circ\,45'\,36''=$ & $10.8391867$\\
+$L\cos55^\circ\,32'\,45''=$ & $9.7526221$\\ \hline
+$L\tan(180^\circ-b)+10=$ & $20.5918088$\\
+$180^\circ-b=$ & $75^\circ38'\,32''$\\
+$b=$ & $104^\circ\,21'\,28''$.
+\end{tabular}
+\end{center}
+
+\Art{207} 给定 $A=46^\circ\,15'\,25''$，$C=90^\circ$，$a=42^\circ\,18'\,45''$。
+求 $c$ 我们有 $\sin c=\dfrac{\sin a}{\sin A}$，$L\sin c=10+L\sin a-L\sin A$，
+\begin{center}
+\begin{tabular}{rr}
+$10+L\sin42^\circ\,18'\,45''=$ & $19.8281272$\\
+$L\sin46^\circ\,15'\,25''=$ & $9.8588065$\\ \hline
+$L\sin c=$ & $9.9693207$\\
+$c=68^\circ\,42'\,59''$ 或 & $111^\circ\,17'\,1''$.
+\end{tabular}
+\end{center}
+求 $b$ 我们有 $\sin b=\tan a\cot A$，
+\begin{center}
+\begin{tabular}{rr}
+$L\tan42^\circ\,18'\,45''=$ & $9.9591983$\\
+$L\cot46^\circ\,15'\,25''=$ & $9.9809389$\\ \hline
+$L\sin b+10=$ & $19.9401372$\\
+$b=60^\circ\,36'\,10''$ 或 & $119^\circ\,23'\,50''$.
+\end{tabular}
+\end{center}
+求 $B$ 我们有 $\sin B=\dfrac{\cos A}{\cos a}$，$L\sin B=10+L\cos A-L\cos a$，
+\begin{center}
+\begin{tabular}{rr}
+$10+L\cos46^\circ\,15'\,25''=$ & $19.8397454$\\
+$L\cos42^\circ\,18'\,45''=$ & $9.8689289$\\ \hline
+$L\sin B=$ & $9.9708165$\\
+$B=69^\circ\,13'\,47''$ 或 & $110^\circ\,46'\,13''$.
+\end{tabular}
+\end{center}
+
+\section*{斜三角形}
+\Art{208} 给定 $a=70^\circ\,14'\,20''$，$b=49^\circ\,24'\,10''$，$c=38^\circ\,46'\,10''$。我们将使用第 45 条所给公式，
+\[
+\tan\tfrac12A=\sqrt{\frac{\sin(s-b)\sin(s-c)}{\sin s\sin(s-a)}}.
+\]
+这里 $s=79^\circ\,12'\,20''$，$s-a=8^\circ\,58'$，$s-b=29^\circ\,48'\,10''$，$s-c=40^\circ\,26'\,10''$。
+\[
+\begin{array}{rr}
+L\sin29^\circ\,48'\,10''=&9.6963704\\
+L\sin40^\circ\,26'\,10''=&9.8119768\\ \hline
+&19.5083472\\
+L\sin79^\circ\,12'\,20''=&9.9922465\\
+L\sin8^\circ\,58'=&9.1927342\\ \hline
+&19.1849807\\
+&19.5083472\\
+&19.1849807\\ \hline
+\multicolumn{2}{r}{2\,)\ .3233665}\\
+\multicolumn{2}{r}{L\tan\frac12A-10=.1616832}
+\end{array}
+\]
+\begin{align*}
+\tfrac12A&=55^\circ\,25'\,38''\\
+A&=110^\circ\,51'\,16''.
+\end{align*}
+同样求 $B$，
+\[
+\begin{array}{rr}
+L\sin8^\circ\,58'=&9.1927342\\
+L\sin40^\circ\,26'\,10''=&9.8119768\\ \hline
+&19.0047110\\
+L\sin79^\circ\,12'\,20''=&9.9922465\\
+L\sin29^\circ\,48'\,10''=&9.6963704\\ \hline
+&19.6886169\\
+&19.0047110\\
+&19.6886169\\ \hline
+\multicolumn{2}{r}{2\,)\ \overline{1}.3160941}\\
+L\tan\frac12B-10=&\overline{1}.6580470\\
+L\tan\frac12B=&9.6580470\\
+\frac12B=&24^\circ\,28'\,2''\\
+B=&48^\circ\,56'\,4''.
+\end{array}
+\]
+同样求 $C$，
+\[
+\begin{array}{rr}
+L\sin8^\circ\,58'=&9.1927342\\
+L\sin29^\circ\,48'\,10''=&9.6963704\\ \hline
+&18.8891046\\
+L\sin79^\circ\,12'\,20''=&9.9922465\\
+L\sin40^\circ\,26'\,10''=&9.8119768\\ \hline
+&19.8042233\\
+&18.8891046\\
+&19.8042233\\ \hline
+\multicolumn{2}{r}{2\,)\ \overline{1}.0848813}\\
+L\tan\frac12C-10=&\overline{1}.5424406\\
+L\tan\frac12C=&9.5424406\\
+\frac12C=&19^\circ\,13'\,24''\\
+C=&38^\circ\,26'\,48''.
+\end{array}
+\]
+
+\Art{209} 给定 $a=68^\circ\,20'\,25''$，$b=52^\circ\,18'\,15''$，$C=117^\circ\,12'\,20''$。
+由第 82 条，
+\begin{align*}
+\tan\tfrac12(A+B)&=\frac{\cos\frac12(a-b)}{\cos\frac12(a+b)}\cot\tfrac12C,\\
+\tan\tfrac12(A-B)&=\frac{\sin\frac12(a-b)}{\sin\frac12(a+b)}\cot\tfrac12C.
+\end{align*}
+$\frac12(a-b)=8^\circ\,1'\,5''$，$\frac12(a+b)=60^\circ\,19'\,20''$，$\frac12C=58^\circ\,36'\,10''$。
+\[
+\begin{array}{rr}
+L\cos8^\circ\,1'\,5''=&9.9957335\\
+L\cot58^\circ\,36'\,10''=&9.7855690\\ \hline
+&19.7813025\\
+L\cos60^\circ\,19'\,20''=&9.6947120\\ \hline
+L\tan\frac12(A+B)=&10.0865905\\
+\frac12(A+B)=&50^\circ\,40'\,28''\\
+L\sin8^\circ\,1'\,5''=&9.1445280\\
+L\cot58^\circ\,36'\,10''=&9.7855690\\ \hline
+&18.9300970\\
+L\sin60^\circ\,19'\,20''=&9.9389316\\ \hline
+L\tan\frac12(A-B)=&8.9911654\\
+\frac12(A-B)=&5^\circ\,35'\,47''.
+\end{array}
+\]
+故 $A=56^\circ\,16'\,15''$，$B=45^\circ\,4'\,41''$。
+若我们进而由公式
+\[
+\sin c=\frac{\sin a\sin C}{\sin A}
+\]
+求 $c$，因 $\sin C$ 大于 $\sin A$ 我们将得 $c$ 两值都大于 $a$，我们将不知取哪值。
+故我们将由第 54 条公式 (1) 确定 $c$，它无歧义，
+\[
+\cos\tfrac12c=\frac{\cos\frac12(a+b)\sin\frac12C}{\cos\frac12(A+B)},
+\]
+\[
+\begin{array}{rr}
+L\cos60^\circ\,19'\,20''=&9.6947120\\
+L\sin58^\circ\,36'\,10''=&9.9312422\\ \hline
+&19.6259542\\
+L\cos50^\circ\,40'\,28''=&9.8019015\\ \hline
+L\cos\frac12c=&9.8240527\\
+\frac12c=&48^\circ\,10'\,22''\\
+c=&96^\circ\,20'\,44''.
+\end{array}
+\]
+或我们可采用第 82 条第二方法。首先，我们由公式 $\tan\theta=\tan b\cos C$ 确定 $\theta$。
+这里 $\cos C$ \emph{为负}，故 $\tan\theta$ 将为负，$\theta$ 大于直角。$\cos C$ 数值与 $\cos62^\circ\,47'\,40''$ 相同。
+\[
+\begin{array}{rr}
+L\tan52^\circ\,18'\,15''=&10.1119488\\
+L\cos62^\circ\,47'\,40''=&9.6600912\\ \hline
+L\tan(180^\circ-\theta)+10=&19.7720400\\
+180^\circ-\theta=&30^\circ\,36'\,33'',\\
+\text{故 }\theta=&149^\circ\,23'\,27''.
+\end{array}
+\]
+其次，我们由公式
+\[
+\cos c=\frac{\cos b\cos(a-\theta)}{\cos\theta}
+\]
+确定 $c$。
+这里 $\cos\theta$ \emph{为负}，故 $\cos c$ 将为负，$c$ 将大于直角。$\cos\theta$ 数值与 $\cos(180^\circ-\theta)$ 相同，即 $\cos30^\circ\,36'\,33''$；$\cos(a-\theta)$ 值与 $\cos(\theta-a)$ 相同，即 $\cos81^\circ\,3'\,2''$。
+\[
+\begin{array}{rr}
+L\cos52^\circ\,18'\,15''=&9.7863748\\
+L\cos81^\circ\,3'\,2''=&9.1919060\\ \hline
+&18.9782808\\
+L\cos30^\circ\,36'\,33''=&9.9348319\\ \hline
+L\cos(180^\circ-c)=&9.0434489\\
+180^\circ-c=&83^\circ\,39'\,17''\\
+c=&96^\circ\,20'\,43''.
+\end{array}
+\]
+于是只取表中最近秒数两方法给出 $c$ 值差 $1''$；但若我们估计秒分数两方法将一致给出约 $43\frac12$ 为秒数。
+
+\Art{210} 给定 $a=50^\circ\,45'\,20''$，$b=69^\circ\,12'\,40''$，$A=44^\circ\,22'\,10''$。
+由第 84 条，$\sin B=\dfrac{\sin b}{\sin a}\sin A$，
+\[
+\begin{array}{rr}
+L\sin69^\circ\,12'\,40''=&9.9707626\\
+L\sin44^\circ\,22'\,10''=&9.8446525\\ \hline
+&19.8154151\\
+L\sin50^\circ\,45'\,20''=&9.8889956\\ \hline
+L\sin B=&9.9264195\\
+B=&57^\circ\,34'\,51''.4,\ \text{或 }122^\circ\,25'\,8''.6.
+\end{array}
+\]
+此情形将有两解；见第 86 条。我们将由纳皮尔公式计算 $C$ 与 $c$，
+\begin{align*}
+\tan\tfrac12C&=\frac{\cos\frac12(b-a)}{\cos\frac12(b+a)}\cot\tfrac12(B+A),\\
+\tan\tfrac12c&=\frac{\cos\frac12(B+A)}{\cos\frac12(B-A)}\tan\tfrac12(b+a).
+\end{align*}
+先取 $B$ 较小值；于是
+\[
+\tfrac12(B+A)=50^\circ\,58'\,30''.7,\quad\tfrac12(B-A)=6^\circ\,35'\,20''.7,
+\]
+\[
+\begin{array}{rr}
+L\cos9^\circ\,13'\,40''=&9.9943430\\
+L\cot50^\circ\,58'\,30''.7=&9.9087536\\ \hline
+&19.9030966\\
+L\cos59^\circ\,59'=&9.6991887\\ \hline
+L\tan\frac12C=&10.2039079\\
+\frac12C=&57^\circ\,58'\,55''.3\\
+C=&115^\circ\,57'\,50''.6.\\
+L\cos50^\circ\,58'\,30''.7=&9.7991039\\
+L\tan59^\circ\,59'=&10.2382689\\ \hline
+&20.0373728\\
+L\cos6^\circ\,36'\,20''.7=&9.9971072\\ \hline
+L\tan\frac12c=&10.0402656\\
+\frac12c=&47^\circ\,39'\,8''.2\\
+c=&95^\circ\,18'\,16''.4.
+\end{array}
+\]
+（原书此处 $\frac12(B-A)$ 先作 $6^\circ35'20''.7$，后表作 $6^\circ36'20''.7$，见勘误。）
+次取 $B$ 较大值；于是
+\[
+\tfrac12(B+A)=83^\circ\,23'\,39''.3,\quad\tfrac12(B-A)=39^\circ\,1'\,29''.3.
+\]
+\[
+\begin{array}{rr}
+L\cos9^\circ\,13'\,40''=&9.9943430\\
+L\cot83^\circ\,23'\,39''.3=&9.0637297\\ \hline
+&19.0580727\\
+L\cos59^\circ\,59'=&9.6991887\\ \hline
+L\tan\frac12C=&9.3588840\\
+\frac12C=&12^\circ\,52'\,15''.8\\
+C=&25^\circ\,44'\,31''.6.\\
+L\cos83^\circ\,23'\,39''.3=&9.0608369\\
+L\tan59^\circ\,59'=&10.2382689\\ \hline
+&19.2991058\\
+L\cos39^\circ\,1'\,29''.3=&9.8903494\\ \hline
+L\tan\frac12c=&9.4087564\\
+\frac12c=&14^\circ\,22'\,32''.6\\
+c=&28^\circ\,45'\,5''.2
+\end{array}
+\]
+学生可通过交换给定与所求量，或使用极三角形，自这里算出者得更多容易验证例子。
+
+\section*{习题}
+\begin{enumerate}
+\item 给定 $b=137^\circ\,3'\,48''$，$A=147^\circ\,2'\,54''$，$C=90^\circ$。\\
+\emph{结果。} $c=47^\circ\,57'\,15''$，$a=156^\circ\,10'\,34''$，$B=113^\circ\,28'$。
+\item 给定 $c=61^\circ\,4'\,56''$，$a=40^\circ\,31'\,20''$，$C=90^\circ$。\\
+\emph{结果。} $b=50^\circ\,30'\,29''$，$B=61^\circ\,50'\,28''$，$A=47^\circ\,54'\,21''$。
+\item 给定 $A=36^\circ$，$B=60^\circ$，$C=90^\circ$。\\
+\emph{结果。} $a=20^\circ\,54'\,18''.5$，$b=31^\circ\,43'\,3''$，$c=37^\circ\,21'\,38''.5$。
+\item 给定 $a=59^\circ\,28'\,27''$，$A=66^\circ\,7'\,20''$，$C=90^\circ$。\\
+\emph{结果。} $c=70^\circ\,23'\,42''$，$b=48^\circ\,39'\,16''$，$B=52^\circ\,50'\,20''$，\\
+或 $c=109^\circ\,36'\,18''$，$b=131^\circ\,20'\,44''$，$B=127^\circ\,9'\,40''$。
+\item 给定 $c=90^\circ$，$a=138^\circ\,4'$，$b=109^\circ\,41'$。\\
+\emph{结果。} $C=113^\circ\,28'\,2''$，$A=142^\circ\,11'\,38''$，$B=120^\circ\,15'\,57''$。
+\item 给定 $c=90^\circ$，$A=131^\circ\,30'$，$B=120^\circ\,32'$。\\
+\emph{结果。} $C=109^\circ\,40'\,20''$，$a=127^\circ\,17'\,51''$，$b=113^\circ\,49'\,31''$。
+\item 给定 $a=76^\circ\,35'\,36''$，$b=50^\circ\,10'\,30''$，$c=40^\circ\,0'\,10''$。\\
+\emph{结果。} $A=121^\circ\,36'\,20''$，$B=42^\circ\,15'\,13''$，$C=34^\circ\,15'\,3''$。
+\item 给定 $A=129^\circ\,5'\,28''$，$B=142^\circ\,12'\,42''$，$C=105^\circ\,8'\,10''$。\\
+\emph{结果。} $a=135^\circ\,49'\,20''$，$b=144^\circ\,37'\,15''$，$c=60^\circ\,4'\,54''$。
+\end{enumerate}
+
+\begin{center}
+\hrulefill\\
+\scriptsize 剑桥：C.~J. CLAY 父子于大学出版社印。
+\end{center}

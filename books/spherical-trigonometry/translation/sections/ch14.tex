@@ -1,0 +1,210 @@
+
+% 原图 135fc,136fc：文字说明
+\Art{164} 本章我们将证明关于自球面上任一点向球面上某些定点所作弧的各种命题。\index{dingdian@定点}
+
+\Art{165} $ABC$ 是全部边为象限弧、故全部角为直角的球面三角形；$T$ 是球面上任一点：证明
+\[
+\cos^2TA+\cos^2TB+\cos^2TC=1.
+\]
+由第 37 条我们有
+\begin{align*}
+\cos TA&=\cos AB\cos TB+\sin AB\sin TB\cos TBA\\
+&=\sin TB\cos TBA.
+\end{align*}
+同样 $\cos TC=\sin TB\cos TBC=\sin TB\sin TBA$。平方相加；得
+\[
+\cos^2TA+\cos^2TC=\sin^2TB=1-\cos^2TB;
+\]
+故 $\cos^2TA+\cos^2TB+\cos^2TC=1$。
+
+\Art{166} $ABC$ 是全部边为象限弧、故全部角为直角的球面三角形；$T$ 与 $U$ 是球面上任两点：证明
+\[
+\cos TU=\cos TA\cos UA+\cos TB\cos UB+\cos TC\cos UC.
+\]
+由第 37 条我们有
+\[
+\cos TU=\cos TA\cos UA+\sin TA\sin UA\cos TAU,
+\]
+而
+\begin{align*}
+\cos TAU&=\cos(BAU-BAT)\\
+&=\cos BAU\cos BAT+\sin BAU\sin BAT\\
+&=\cos BAU\cos BAT+\cos CAU\cos CAT;
+\end{align*}
+故
+\[
+\cos TU=\cos TA\cos UA+\sin TA\sin UA(\cos BAU\cos BAT+\cos CAU\cos CAT);
+\]
+而
+\begin{align*}
+\cos TB&=\sin TA\cos BAT,\\
+\cos UB&=\sin UA\cos BAU,\\
+\cos TC&=\sin TA\cos CAT,\\
+\cos UC&=\sin UA\cos CAU;
+\end{align*}
+故
+\[
+\cos TU=\cos TA\cos UA+\cos TB\cos UB+\cos TC\cos UC.
+\]
+
+\Art{167} 我们留给学生练习证明前两条公式对 $T$ 与 $U$ 全部位置（在三角形 $ABC$ 外或内）完全普遍；证明对图全部修改本质相同。这些公式在三维解析几何中不断应用，并在该课题著作中证明；我们在这里给出它们，因为它们可能对球面三角有用，事实上现在将用于得到一些重要结果。
+
+\Art{168} 设球面上有任意数目定点；记为 $H_1$、$H_2$、$H_3$、$\ldots$。记 $T$ 为球面上任一点。我们现在研究连接 $T$ 与定点的弧余弦之和的表达式。
+记和为 $\Sigma$；使
+\[
+\Sigma=\cos TH_1+\cos TH_2+\cos TH_3+\ldots.
+\]
+在球面上取固定球面三角形 $ABC$，全部边为象限弧，故全部角为直角。
+记 $\lambda$、$\mu$、$\nu$ 分别为连接 $T$ 与 $A$、$B$、$C$ 的弧余弦；记 $l_1$、$m_1$、$n_1$ 分别为连接 $H_1$ 与 $A$、$B$、$C$ 的弧余弦；对 $H_2$、$H_3$、$\ldots$ 使用类似记号。
+则由第 166 条，
+\begin{align*}
+\Sigma&=l_1\lambda+m_1\mu+n_1\nu+l_2\lambda+m_2\mu+n_2\nu+\ldots\\
+&=P\lambda+Q\mu+R\nu;
+\end{align*}
+其中 $P$ 表示 $l_1+l_2+l_3+\ldots$，$Q$ 与 $R$ 有相应意义。
+
+\Art{169} 将看到 $P$ 是 $T$ 与 $A$ 重合时 $\Sigma$ 取的值，$Q$ 是 $T$ 与 $B$ 重合时 $\Sigma$ 取的值，$R$ 是 $T$ 与 $C$ 重合时 $\Sigma$ 取的值。于是结果以连接 $T$ 与定点 $A$、$B$、$C$ 的弧余弦，及对应于这三点的 $\Sigma$ 特殊值，表示 $\Sigma$ 的普遍值。
+
+\Art{170} 我们现在变换第 168 条结果。
+记 $G=\sqrt{P^2+Q^2+R^2}$；记 $\alpha$、$\beta$、$\gamma$ 为由方程
+\[
+\cos\alpha=\frac{P}{G},\quad \cos\beta=\frac{Q}{G},\quad \cos\gamma=\frac{R}{G}
+\]
+确定的三弧（原书后两式漏等号，见勘误）；则 $\Sigma=G(\lambda\cos\alpha+\mu\cos\beta+\nu\cos\gamma)$。
+因 $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$，显然球面上将有某点，使 $\alpha$、$\beta$、$\gamma$ 分别为连接它与 $A$、$B$、$C$ 的弧；记此点为 $U$：则由第 166 条，
+\[
+\cos TU=\lambda\cos\alpha+\mu\cos\beta+\nu\cos\gamma;
+\]
+最终
+\[
+\Sigma=G\cos TU.
+\]
+于是无论 $T$ 位置如何，连接 $T$ 与定点的弧余弦之和如连接 $T$ 与某定点 $U$ 的单一弧余弦变化。
+我们可取 $G$ 正或负；设它为正方便。
+
+\Art{171} 在正多面体周围作球；自球面上任一点向多面体立体角作弧：证明这些弧余弦之和为零。
+由前条我们看到若 $G$ 不为零，$T$ 有\emph{一个}位置给出 $\Sigma$ 最大正值，即 $T$ 与 $U$ 重合时。但由正多面体对称性，总必有\emph{多于一个} $T$ 位置给出 $\Sigma$ 同一值。例如若我们取正四面体，因有四面，将至少有\emph{其他三个} $T$ 位置与任一指定位置对称。
+故 $G$ 须为零；于是\emph{连接 $\mathrm{T}$ 与正多面体立体角的弧余弦之和对 $\mathrm{T}$ 全部位置为零。}
+
+\Art{172} 因 $G=0$，推出 $P$、$Q$、$R$ 各须为零；这些事实上是第 171 条普遍结果的特殊情形。见第 169 条。
+
+\Art{173} 第 171 条所得结果可证在其他一些情形也成立。例如设直角平行六面体内接于球；则自球面上任一点向平行六面体立体角所作弧余弦之和为零。因这里显然总必至少有\emph{另一} $T$ 位置与任一指定位置对称。故由第 171 条论证我们须有 $G=0$。
+
+\Art{174} 设球面上有任意数目定点；记为 $H_1$、$H_2$、$H_3$、$\dots$。记 $T$ 为球面上任一点。我们现在研究连接 $T$ 与定点的弧余弦平方之和的显著表达式。
+记和为 $\Sigma$；使
+\[
+\Sigma=\cos^2TH_1+\cos^2TH_2+\cos^2TH_3+\dots.
+\]
+在球面上取固定球面三角形 $ABC$，全部边为象限弧，故全部角为直角。
+记 $\lambda$、$\mu$、$\nu$ 分别为连接 $T$ 与 $A$、$B$、$C$ 的弧余弦；记 $l_1$、$m_1$、$n_1$ 分别为连接 $H_1$ 与 $A$、$B$、$C$ 的弧余弦（原书作 angles，见勘误）；对 $H_2$、$H_3$、$\dots$ 使用类似记号。
+则由第 166 条，
+\[
+\Sigma=(l_1\lambda+m_1\mu+n_1\nu)^2+(l_2\lambda+m_2\mu+n_2\nu)^2+\dots.
+\]
+展开每平方并整理项；得
+\[
+\Sigma=P\lambda^2+Q\mu^2+R\nu^2+2p\mu\nu+2q\nu\lambda+2r\lambda\mu,
+\]
+其中 $P$ 表示 $l_1^2+l_2^2+l_3^2+\dots$，$p$ 表示 $m_1n_1+m_2n_2+m_3n_3+\dots$，$Q$ 与 $q$、$R$ 与 $r$ 有相应意义。
+我们现在证明三角形 $ABC$ 有某位置使 $p$、$q$、$r$ 消失；使我们 则 有
+\[
+\Sigma=P\lambda^2+Q\mu^2+R\nu^2.
+\]
+因 $\Sigma$ 总是有限正量，必有 $T$ 某位置或某些位置使 $\Sigma$ 有它能得到的最大值。设 $A$ 有此位置，或若多于一个有其中之一。当 $T$ 在 $A$ 时我们有 $\mu$ 与 $\nu$ 各为零，$\lambda$ 等于一，使 $\Sigma$ 则 等于 $P$。
+故无论 $T$ 位置如何，$P$ 永不小于 $P\lambda^2+Q\mu^2+R\nu^2+2p\mu\nu+2q\nu\lambda+2r\lambda\mu$，即由第 165 条，
+\[
+P(\lambda^2+\mu^2+\nu^2)\text{ 永不小于 }P\lambda^2+Q\mu^2+R\nu^2+2p\mu\nu+2q\nu\lambda+2r\lambda\mu;
+\]
+故
+\[
+(P-Q)\mu^2+(P-R)\nu^2\text{ 永不小于 }2p\mu\nu+2q\nu\lambda+2r\lambda\mu.
+\]
+今设 $\nu=0$；则 $T$ 位于 $AB$ 为象限弧的大圆上，无论 $T$ 位置如何我们有
+\[
+(P-Q)\mu^2\text{ 不小于 }2r\lambda\mu,
+\]
+故 $P-Q$ 不小于 $\dfrac{2r\lambda}{\mu}$。
+但今 $\dfrac\lambda\mu$ 等于 $\dfrac{\cos TA}{\cos TB}$；这数值上等于 $\tan TB$，故通过给 $T$ 合适位置可使数值任意大，正或负。于是若 $r$ 有异于零的任何值，$P-Q$ 在某些情形须小于 $\dfrac{2r\lambda}{\mu}$。
+故 $r$ 须 $=0$。
+同样我们可证 $q$ 须 $=0$。
+故以指定 $A$ 位置我们得结果：无论 $T$ 位置如何
+\[
+\Sigma=P\lambda^2+Q\mu^2+R\nu^2+2p\mu\nu.
+\]
+今设 $B$ 位置如此取：当 $T$ 与 $B$ 重合时 $\Sigma$ 值如它对 $A$ 为极的大圆上任一点所能最大。当 $T$ 在 $B$ 时我们有 $\lambda$ 与 $\nu$ 各为零，$\mu$ 等于一，使 $\Sigma$ 则 等于 $Q$。对 $A$ 为极的大圆上任一点 $\lambda$ 为零；故对任一这样点
+\[
+Q\text{ 不小于 }Q\mu^2+R\nu^2+2p\mu\nu,
+\]
+即由第 165 条，$Q(\mu^2+\nu^2)$ 不小于 $Q\mu^2+R\nu^2+2p\mu\nu$；故 $Q-R$ 不小于 $\dfrac{2p\mu}{\nu}$。
+故由与前相同推理我们须有 $p=0$。
+故我们看到三角形 $ABC$ 必有某位置，使对 $T$ 每位置
+\[
+\Sigma=P\lambda^2+Q\mu^2+R\nu^2.
+\]
+
+\Art{175} 第 169 条 说明 适用于刚得结果。
+
+\Art{176} 在第 174 条最终结果中我们可证 $R$ 是 $\Sigma$ 能得到的最小值。因由第 165 条，
+\begin{align*}
+\Sigma&=P\lambda^2+Q\mu^2+R(1-\lambda^2-\mu^2)\\
+&=R+(P-R)\lambda^2+(Q-R)\mu^2;
+\end{align*}
+由设 $P-R$ 与 $Q-R$ 都不负，使 $\Sigma$ 不能小于 $R$。
+
+\Art{177} 在正多面体周围作球；自球面上任一点向多面体立体角作弧：要求求这些弧余弦平方之和。
+以第 174 条记号我们有
+\[
+\Sigma=P\lambda^2+Q\mu^2+R\nu^2.
+\]
+我们将证明此情形 $P$、$Q$、$R$ 须\emph{全相等}。因若不然，其中之一须大于其他每一个，或其中之一须小于其他每一个。
+若可能记前者为情形；设 $P$ 大于 $Q$ 且大于 $R$。
+今 $\Sigma=P(1-\mu^2-\nu^2)+Q\mu^2+R\nu^2=P-(P-Q)\mu^2-(P-R)\nu^2$；这表明 $\Sigma$ \emph{总是小于} $P$，除非 $\mu=0$ 且 $\nu=0$：即 $\Sigma$ \emph{总是小于} $P$，除非 $T$ 在 $A$，或在球面上与 $A$ 直径相对的点。但由正多面体对称性，总必有\emph{多于两个} $T$ 位置给出 $\Sigma$ 同一值。例如若我们取正四面体，因有\emph{四}面，将至少有\emph{其他三个} $T$ 位置与任一指定位置对称。故 $P$ 不能大于 $Q$ 且大于 $R$。
+同样我们可证 $P$、$Q$、$R$ 三者之一不能小于其他每一个。
+故 $P=Q=R$；故由第 165 条对 $T$ \emph{每位置}我们有 $\Sigma=P$。
+因 $P=Q=R$ 每一个 $=\frac13(P+Q+R)=\frac13\{l_1^2+m_1^2+n_1^2+l_2^2+m_2^2+n_2^2+\dots\}=\dfrac{S}{3}$，由第 165 条，其中 $S$ 是正多面体立体角数。
+\emph{于是连接球面上任一点与正多面体立体角的弧余弦平方之和是立体角数的三分之一。}
+
+\Art{178} 因前条 $P=Q=R$，将推出当第 174 条定点是正多面体立体角时，对球面三角形 $ABC$ \emph{任一}位置我们将有 $p=0$、$q=0$、$r=0$。
+因为取球面三角形 $ABC$ 任一位置我们有
+\[
+\Sigma=P\lambda^2+Q\mu^2+R\nu^2+2p\mu\nu+2q\nu\lambda+2r\lambda\mu;
+\]
+在 $A$ 我们有 $\mu=0$、$\nu=0$，使 $P$ 是 $\Sigma$ 值；同样 $Q$ 与 $R$ 分别是 $B$ 与 $C$ 处 $\Sigma$ 值。但由第 177 条无论 $T$ 位置如何我们有 $\Sigma$ 同一值；于是
+\[
+P=P(\lambda^2+\mu^2+\nu^2)+2p\mu\nu+2q\nu\lambda+2r\lambda\mu;
+\]
+故 $0=2p\mu\nu+2q\nu\lambda+2r\lambda\mu$。
+这对 $T$ 每位置成立。设 $T$ 在 $A$ 为极的大圆\emph{任一点}；则 $\lambda=0$：于是得 $p\mu\nu=0$，故 $p=0$。同样 $q=0$、$r=0$。
+
+\Art{179} 设球面上有任意数目定点；记为 $H_1$、$H_2$、$H_3$、$\dots$；自球面上任两点 $T$ 与 $U$ 向定点作弧：要求求相应余弦乘积之和，即
+\[
+\cos TH_1\cos UH_1+\cos TH_2\cos UH_2+\cos TH_3\cos UH_3+\dots.
+\]
+记号与第 174 条相同；记 $\lambda'$、$\mu'$、$\nu'$ 分别为连接 $U$ 与 $A$、$B$、$C$ 的弧余弦。则由第 166 条，
+\begin{align*}
+\cos TH_1\cos UH_1&=(\lambda l_1+\mu m_1+\nu n_1)(\lambda'l_1+\mu'm_1+\nu'n_1)\\
+&=\lambda\lambda'l_1^2+\mu\mu'm_1^2+\nu\nu'n_1^2+(\lambda\mu'+\mu\lambda')l_1m_1\\&\quad+(\mu\nu'+\nu\mu')m_1n_1+(\nu\lambda'+\lambda\nu')n_1l_1.
+\end{align*}
+类似结果对 $\cos TH_2\cos UH_2$、$\cos TH_3\cos UH_3$、$\ldots$ 成立。故以第 174 条记号，所求和是
+\[
+\lambda\lambda'P+\mu\mu'Q+\nu\nu'R+(\mu\nu'+\nu\mu')p+(\nu\lambda'+\lambda\nu')q+(\lambda\mu'+\mu\lambda')r.
+\]
+今通过适当选取三角形 $ABC$ 位置我们有 $p$、$q$、$r$ 各为零如第 174 条；于是所求和成为
+\[
+\lambda\lambda'P+\mu\mu'Q+\nu\nu'R.
+\]
+
+\Art{180} 第 174 条所得结果可看作刚给者的特殊情形；即点 $T$ 与 $U$ 重合的情形。
+
+\Art{181} 在正多面体周围作球；自球面上任两点向多面体立体角作弧：要求求相应余弦乘积之和。
+以第 179 条记号我们看到和是
+\[
+\lambda\lambda'P+\mu\mu'Q+\nu\nu'R.
+\]
+这里由第 177 条 $P=Q=R=\dfrac{S}{3}$。
+于是和 $=\dfrac{S}{3}(\lambda\lambda'+\mu\mu'+\nu\nu')=\dfrac{S}{3}\cos TU$。
+\emph{于是余弦乘积之和等于余弦 $\mathrm{TU}$ 乘正多面体立体角数的三分之一。}
+
+\Art{182} 第 177 条所得结果可看作刚给者的特殊情形；即点 $T$ 与 $U$ 重合的情形。
+
+\Art{183} 若 $TU$ 为象限弧则 $\cos TU$ 为零，第 181 条余弦乘积之和为零。结果 $p=0$、$q=0$、$r=0$ 容易看出都是此特殊情形的特殊例子。

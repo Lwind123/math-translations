@@ -1,0 +1,393 @@
+
+% 原图 026fc,027f1c,027f2c,028fc,030fc,038fc：TikZ 示意+文字
+\Art{37} \emph{用边的正弦与余弦表示三角形一角的余弦。}\index{yuxian dingli@余弦定理}
+\figSphereTriangle{球面三角形边角关系（示意图）}
+设 $ABC$ 为球面三角形，$O$ 为球心。设弧 $AC$ 在 $A$ 处的切线交 $OC$ 延长线于 $E$，弧 $AB$ 在 $A$ 处的切线交 $OB$ 延长线于 $D$；连接 $ED$。于是角 $EAD$ 是球面三角形的角 $A$，角 $EOD$ 量度边 $a$。
+由三角形 $ADE$ 与 $ODE$ 得
+\begin{align*}
+DE^2 &= AD^2 + AE^2 - 2AD\cdot AE\cos A,\\
+DE^2 &= OD^2 + OE^2 - 2OD\cdot OE\cos a;
+\end{align*}
+又角 $OAD$ 与 $OAE$ 为直角，故 $OD^2=OA^2+AD^2$，$OE^2=OA^2+AE^2$。相减得
+\[
+0=2OA^2+2AD\cdot AE\cos A-2OD\cdot OE\cos a;
+\]
+故
+\[
+\cos a=\frac{OA}{OE}\cdot\frac{OA}{OD}+\frac{AE}{OE}\cdot\frac{AD}{OD}\cos A,
+\]
+即
+\begin{equation}
+\cos a=\cos b\cos c+\sin b\sin c\cos A,
+\end{equation}
+因此
+\[
+\cos A=\frac{\cos a-\cos b\cos c}{\sin b\sin c}.
+\]
+
+\Art{38} 在前条作图中，我们设包含角 $A$ 的边小于象限弧，因为设 $A$ 处切线分别交 $OB$ 与 $OC$ 的延长线。现在须证所得公式在这些边不小于象限弧时也成立。我们将分别考察一边或每边大于象限弧或等于象限弧的情形。
+(1) 设包含角 $A$ 的边中只有一边大于象限弧，例如 $AB$。延长 $BA$ 与 $BC$ 交于 $B'$；记 $AB'=c'$，$CB'=a'$。
+则由三角形 $AB'C$，按已证者，
+\[
+\cos a'=\cos b\cos c'+\sin b\sin c'\cos B'AC;
+\]
+但 $a'=\pi-a$，$c'=\pi-c$，$B'AC=\pi-A$；于是
+\[
+\cos a=\cos b\cos c+\sin b\sin c\cos A.
+\]
+(2) 设包含角 $A$ 的两边都大于象限弧。延长 $AB$ 与 $AC$ 交于 $A'$；记 $A'B=c'$，$A'C=b'$；则由三角形 $A'BC$，如前，
+\[
+\cos a=\cos b'\cos c'+\sin b'\sin c'\cos A';
+\]
+但 $b'=\pi-b$，$c'=\pi-c$，$A'=A$；于是
+\[
+\cos a=\cos b\cos c+\sin b\sin c\cos A.
+\]
+(3) 设包含角 $A$ 的一边为象限弧，例如 $AB$；在 $AC$（必要时延长）上取 $AD$ 等于象限弧，作 $BD$。若 $BD$ 为象限弧，则 $B$ 是 $AC$ 的极（第 11 条）；此时 $a=\dfrac{\pi}{2}$，$A=\dfrac{\pi}{2}$，且 $c=\dfrac{\pi}{2}$。于是待验公式化为恒等式 $0=0$。若 $BD$ 不是象限弧，三角形 $BDC$ 给出
+\[
+\cos a=\cos CD\cos BD+\sin CD\sin BD\cos CDB,
+\]
+而 $\cos CDB=0$，$\cos CD=\cos\left(\dfrac{\pi}{2}-b\right)=\sin b$，$\cos BD=\cos A$；于是 $\cos a=\sin b\cos A$；这正是第 37 条公式在 $c=\dfrac{\pi}{2}$ 时成为的样子。
+(4) 设包含角 $A$ 的两边都是象限弧。公式此时成为 $\cos a=\cos A$；这显然成立，因为此时 $A$ 是 $BC$ 的极，于是 $A=a$。
+故第 37 条公式普遍成立。
+
+\Art{39} 第 37 条公式可用来以边的正弦与余弦表示三角形任一角的余弦；于是得三公式
+\begin{align}
+\cos a&=\cos b\cos c+\sin b\sin c\cos A,\\
+\cos b&=\cos c\cos a+\sin c\sin a\cos B,\\
+\cos c&=\cos a\cos b+\sin a\sin b\cos C.
+\end{align}
+这些可看作球面三角的基本方程；我们将由此推出各种公式。
+
+\Art{40} \emph{用边的三角函数表示球面三角形一角的正弦。}
+我们有
+\[\cos A=\frac{\cos a-\cos b\cos c}{\sin b\sin c}\text{；故}\]
+\begin{align*}
+\sin^2 A&=1-\left(\frac{\cos a-\cos b\cos c}{\sin b\sin c}\right)^2\\
+&=\frac{(1-\cos^2 b)(1-\cos^2 c)-(\cos a-\cos b\cos c)^2}{\sin^2 b\sin^2 c}\\
+&=\frac{1-\cos^2 a-\cos^2 b-\cos^2 c+2\cos a\cos b\cos c}{\sin^2 b\sin^2 c};
+\end{align*}
+故
+\[
+\sin A=\frac{\sqrt{1-\cos^2 a-\cos^2 b-\cos^2 c+2\cos a\cos b\cos c}}{\sin b\sin c}.
+\]
+右边的根式须取正号，因为 $\sin b$、$\sin c$ 与 $\sin A$ 都为正。
+
+\Art{41} 由前条 $\sin A$ 的值推出
+\[
+\frac{\sin A}{\sin a}=\frac{\sin B}{\sin b}=\frac{\sin C}{\sin c},
+\]
+因为它们每一个都等于同一表达式，即
+\[
+\frac{\sqrt{1-\cos^2 a-\cos^2 b-\cos^2 c+2\cos a\cos b\cos c}}{\sin a\sin b\sin c}.
+\]
+于是\emph{球面三角形角的正弦与对边的正弦成比例}。\index{zhengxian dingli@正弦定理}我们将在下条给出这一命题的独立证明。
+
+\Art{42} \emph{球面三角形角的正弦与对边的正弦成比例。}
+设 $ABC$ 为球面三角形，$O$ 为球心。在 $OA$ 上任取一点 $P$，作 $PD$ 垂直于平面 $BOC$，自 $D$ 作 $DE$、$DF$ 分别垂直于 $OB$、$OC$；连接 $PE$、$PF$、$OD$。
+因 $PD$ 垂直于平面 $BOC$，它与该平面内与之相交的每条直线成直角；故
+\[
+PE^2=PD^2+DE^2=PO^2-OD^2+DE^2=PO^2-OE^2;
+\]
+于是 $PEO$ 为直角。故 $PE=OP\sin POE=OP\sin c$；而 $PD=PE\sin PED=PE\sin B=OP\sin c\sin B$。
+同样，$PD=OP\sin b\sin C$；故 $OP\sin c\sin B=OP\sin b\sin C$，即
+\[
+\frac{\sin B}{\sin C}=\frac{\sin b}{\sin c}.
+\]
+图中设 $b$、$c$、$B$、$C$ 各小于直角；考察可知，当图按可能出现的任一情形修改时，证明仍成立。例如，若只有 $B$ 大于直角，点 $D$ 将落在 $OB$ 之外而不是 $OB$ 与 $OC$ 之间；则 $PED$ 将是 $B$ 的\emph{补角}，于是 $\sin PED$ 仍等于 $\sin B$。
+
+\Art{43} \emph{证明} $\cot a\sin b=\cot A\sin C+\cos b\cos C$。
+我们有
+\begin{align*}
+\cos a&=\cos b\cos c+\sin b\sin c\cos A,\\
+\cos c&=\cos a\cos b+\sin a\sin b\cos C,\\
+\sin c&=\sin a\,\frac{\sin C}{\sin A}.
+\end{align*}
+把 $\cos c$ 与 $\sin c$ 的值代入第一方程；得
+\[
+\cos a=(\cos a\cos b+\sin a\sin b\cos C)\cos b+\frac{\sin a\sin b\cos A\sin C}{\sin A};
+\]
+移项得
+\[
+\cos a\sin^2 b=\sin a\sin b\cos b\cos C+\sin a\sin b\cot A\sin C;
+\]
+除以 $\sin a\sin b$；得
+\[
+\cot a\sin b=\cos b\cos C+\cot A\sin C.
+\]
+
+\Art{44} 交换字母可得与前条类似的其他五公式；全部六公式如下：
+\begin{align*}
+&\cot a\sin b=\cot A\sin C+\cos b\cos C,\\
+&\cot b\sin a=\cot B\sin C+\cos a\cos C,\\
+&\cot b\sin c=\cot B\sin A+\cos c\cos A,\\
+&\cot c\sin b=\cot C\sin A+\cos b\cos A,\\
+&\cot c\sin a=\cot C\sin B+\cos a\cos B,\\
+&\cot a\sin c=\cot A\sin B+\cos c\cos B.
+\end{align*}
+
+\Art{45} \emph{把三角形半角的正弦、余弦与正切表示为边的函数。}
+由第 37 条，$\cos A=\dfrac{\cos a-\cos b\cos c}{\sin b\sin c}$；故
+\[
+1-\cos A=1-\frac{\cos a-\cos b\cos c}{\sin b\sin c}=\frac{\cos(b-c)-\cos a}{\sin b\sin c};
+\]
+故
+\[
+\sin^2\frac{A}{2}=\frac{\sin\frac12(a+b-c)\sin\frac12(a-b+c)}{\sin b\sin c}.
+\]
+记 $2s=a+b+c$，使 $s$ 为三角形边和之半；则
+\[
+a+b-c=2s-2c=2(s-c),\quad a-b+c=2s-2b=2(s-b);
+\]
+于是
+\[
+\sin^2\frac{A}{2}=\frac{\sin(s-b)\sin(s-c)}{\sin b\sin c},\qquad
+\sin\frac{A}{2}=\sqrt{\frac{\sin(s-b)\sin(s-c)}{\sin b\sin c}}.
+\]
+又
+\[
+1+\cos A=1+\frac{\cos a-\cos b\cos c}{\sin b\sin c}=\frac{\cos a-\cos(b+c)}{\sin b\sin c};
+\]
+故
+\[
+\cos^2\frac{A}{2}=\frac{\sin\frac12(a+b+c)\sin\frac12(b+c-a)}{\sin b\sin c}=\frac{\sin s\sin(s-a)}{\sin b\sin c},
+\]
+\[
+\cos\frac{A}{2}=\sqrt{\frac{\sin s\sin(s-a)}{\sin b\sin c}}.
+\]
+由 $\sin\dfrac{A}{2}$ 与 $\cos\dfrac{A}{2}$ 的表达式推出
+\[
+\tan\frac{A}{2}=\sqrt{\frac{\sin(s-b)\sin(s-c)}{\sin s\sin(s-a)}}.
+\]
+本条中出现的根式须取正号，因为 $\dfrac{A}{2}$ 小于直角，故其正弦、余弦与正切都为正。
+
+\Art{46} 因 $\sin A=2\sin\dfrac{A}{2}\cos\dfrac{A}{2}$，得
+\[
+\sin A=\frac{2}{\sin b\sin c}\{\sin s\sin(s-a)\sin(s-b)\sin(s-c)\}^{1/2}.
+\]
+可证第 40 条中 $\sin A$ 的表达式与现表达式一致，只须把那表达式的分子分解为因子，如《平面三角》第 115 条。我们将用一符号表示 $\sin A$ 值中的根式方便；记为 $n$，使
+\begin{align*}
+n^2&=\sin s\sin(s-a)\sin(s-b)\sin(s-c),\\
+4n^2&=1-\cos^2 a-\cos^2 b-\cos^2 c+2\cos a\cos b\cos c.
+\end{align*}
+
+\Art{47} \emph{用角的正弦与余弦表示三角形一边的余弦。}
+在第 37 条公式中，由第 28 条，可把边换成相应角的补角、角换成相应边的补角；于是
+\[
+\cos(\pi-A)=\cos(\pi-B)\cos(\pi-C)+\sin(\pi-B)\sin(\pi-C)\cos(\pi-a),
+\]
+即
+\begin{align}
+\cos A&=-\cos B\cos C+\sin B\sin C\cos a,\\
+\cos B&=-\cos C\cos A+\sin C\sin A\cos b,\\
+\cos C&=-\cos A\cos B+\sin A\sin B\cos c.
+\end{align}
+
+\Art{48} 第 44 条公式当角与边分别换成相应边与角的补角时当然仍成立；但将发现这样得不到\emph{新}公式，只是\emph{同一}公式重现。这一考虑将有助于准确记住那些公式。
+
+\Art{49} \emph{把三角形半边的正弦、余弦与正切表示为角的函数。}
+由第 47 条，$\cos a=\dfrac{\cos A+\cos B\cos C}{\sin B\sin C}$；故
+\[
+1-\cos a=1-\frac{\cos A+\cos B\cos C}{\sin B\sin C}=-\frac{\cos A+\cos(B+C)}{\sin B\sin C};
+\]
+故
+\[
+\sin^2\frac{a}{2}=-\frac{\cos\frac12(A+B+C)\cos\frac12(B+C-A)}{\sin B\sin C}.
+\]
+记 $2S=A+B+C$；则 $B+C-A=2(S-A)$，故
+\[
+\sin^2\frac{a}{2}=-\frac{\cos S\cos(S-A)}{\sin B\sin C},\qquad
+\sin\frac{a}{2}=\sqrt{-\frac{\cos S\cos(S-A)}{\sin B\sin C}}.
+\]
+又 $1+\cos a=1+\dfrac{\cos A+\cos B\cos C}{\sin B\sin C}=\dfrac{\cos A+\cos(B-C)}{\sin B\sin C}$；故
+\[
+\cos^2\frac{a}{2}=\frac{\cos\frac12(A-B+C)\cos\frac12(A+B-C)}{\sin B\sin C}=\frac{\cos(S-B)\cos(S-C)}{\sin B\sin C},
+\]
+\[
+\cos\frac{a}{2}=\sqrt{\frac{\cos(S-B)\cos(S-C)}{\sin B\sin C}},\qquad
+\tan\frac{a}{2}=\sqrt{-\frac{\cos S\cos(S-A)}{\cos(S-B)\cos(S-C)}}.
+\]
+本条根式须取正号，因为 $\dfrac{a}{2}$ 小于直角。
+
+\Art{50} 前条表达式也可由第 45 条所给者借助第 28 条立即得到。
+可注意 $\sin\dfrac{a}{2}$、$\cos\dfrac{a}{2}$ 与 $\tan\dfrac{a}{2}$ 的值是\emph{实数}。因由第 32 条，$S$ 大于一直角而小于三直角；故 $\cos S$ 为\emph{负}。而在极三角形中任一边小于其他两边之和；于是 $\pi-A$ 小于 $\pi-B+\pi-C$；故 $B+C-A$ 小于 $\pi$；故 $S-A$ 小于 $\dfrac{\pi}{2}$，且 $B+C-A$ 代数上大于 $-\pi$，使 $S-A$ 代数上大于 $-\dfrac{\pi}{2}$；故 $\cos(S-A)$ 为\emph{正}。同样 $\cos(S-B)$ 与 $\cos(S-C)$ 为正。于是 $\sin\dfrac{a}{2}$、$\cos\dfrac{a}{2}$ 与 $\tan\dfrac{a}{2}$ 的值为实数。
+
+\Art{51} 因 $\sin a=2\sin\dfrac{a}{2}\cos\dfrac{a}{2}$，得
+\[
+\sin a=\frac{2}{\sin B\sin C}\{-\cos S\cos(S-A)\cos(S-B)\cos(S-C)\}^{1/2}.
+\]
+我们将用 $N$ 表示 $\{-\cos S\cos(S-A)\cos(S-B)\cos(S-C)\}^{1/2}$。
+
+\Art{52} \emph{证明纳皮尔公式（Napier's Analogies）。}\index{napi er gongshi@纳皮尔公式}
+设 $\dfrac{\sin A}{\sin a}=\dfrac{\sin B}{\sin b}=m$；则由代数定理，
+\[
+m=\frac{\sin A+\sin B}{\sin a+\sin b},\tag{1}
+\]
+且
+\[
+m=\frac{\sin A-\sin B}{\sin a-\sin b}.\tag{2}
+\]
+今
+\begin{align*}
+\cos A+\cos B\cos C&=\sin B\sin C\cos a=m\sin C\sin b\cos a,\\
+\cos B+\cos A\cos C&=\sin A\sin C\cos b=m\sin C\sin a\cos b,
+\end{align*}
+相加得
+\[
+(\cos A+\cos B)(1+\cos C)=m\sin C\sin(a+b);\tag{3}
+\]
+故由 (1) 得
+\[
+\frac{\sin A+\sin B}{\cos A+\cos B}=\frac{\sin a+\sin b}{\sin(a+b)}\frac{1+\cos C}{\sin C},
+\]
+即
+\[
+\tan\tfrac12(A+B)=\frac{\cos\frac12(a-b)}{\cos\frac12(a+b)}\cot\frac{C}{2}.\tag{4}
+\]
+同样由 (3) 与 (2) 得
+\[
+\frac{\sin A-\sin B}{\cos A+\cos B}=\frac{\sin a-\sin b}{\sin(a+b)}\frac{1+\cos C}{\sin C},
+\]
+即
+\[
+\tan\frac12(A-B)=\frac{\sin\frac12(a-b)}{\sin\frac12(a+b)}\cot\frac{C}{2}.\tag{5}
+\]
+在 (4) 与 (5) 中以 $\pi-A$ 代 $a$ 等，得
+\begin{align*}
+\tan\tfrac12(a+b)&=\frac{\cos\frac12(A-B)}{\cos\frac12(A+B)}\tan\frac{c}{2},\tag{6}\\
+\tan\tfrac12(a-b)&=\frac{\sin\frac12(A-B)}{\sin\frac12(A+B)}\tan\frac{c}{2}.\tag{7}
+\end{align*}
+公式 (4)、(5)、(6)、(7) 可写成比例或类比的形式，并以发现者命名为\emph{纳皮尔公式}；后两式可不借助极三角形、从第 39 条公式出发证明。
+
+\Art{53} 在前条方程 (4) 中，$\cos\frac12(a-b)$ 与 $\cot\dfrac{C}{2}$ 必然为正量；故方程表明 $\tan\frac12(A+B)$ 与 $\cos\frac12(a+b)$ 同号；于是 $\frac12(A+B)$ 与 $\frac12(a+b)$ 或都小于直角，或都大于直角。这表述为 $\frac12(A+B)$ 与 $\frac12(a+b)$ \emph{同属一类}（are of the same affection）。
+
+\Art{54} \emph{证明德朗布尔公式（Delambre's Analogies）。}\index{delangbuer gongshi@德朗布尔公式}
+我们有 $\cos c=\cos a\cos b+\sin a\sin b\cos C$；故
+\begin{align*}
+1+\cos c&=1+\cos a\cos b+\sin a\sin b(\cos^2\tfrac12C-\sin^2\tfrac12C)\\
+&=\{1+\cos(a-b)\}\cos^2\tfrac12C+\{1+\cos(a+b)\}\sin^2\tfrac12C;
+\end{align*}
+故 $\cos^2\frac12c=\cos^2\frac12(a-b)\cos^2\frac12C+\cos^2\frac12(a+b)\sin^2\frac12C$。
+同样，$\sin^2\frac12c=\sin^2\frac12(a-b)\cos^2\frac12C+\sin^2\frac12(a+b)\sin^2\frac12C$。
+今在纳皮尔前两公式两边平方上加一；由刚证公式得
+\begin{align*}
+\sec^2\tfrac12(A+B)&=\frac{\cos^2\frac12c}{\cos^2\frac12(a+b)\sin^2\frac12C},\\
+\sec^2\tfrac12(A-B)&=\frac{\sin^2\frac12c}{\sin^2\frac12(a+b)\sin^2\frac12C}.
+\end{align*}
+开平方；因 $\frac12(A+B)$ 与 $\frac12(a+b)$ 同属一类，得
+\begin{align*}
+\cos\tfrac12(A+B)\cos\tfrac12c&=\cos\tfrac12(a+b)\sin\tfrac12C,\tag{1}\\
+\cos\tfrac12(A-B)\sin\tfrac12c&=\sin\tfrac12(a+b)\sin\tfrac12C.\tag{2}
+\end{align*}
+把纳皮尔前两公式分别乘以这些结果；得
+\begin{align*}
+\sin\tfrac12(A+B)\cos\tfrac12c&=\cos\tfrac12(a-b)\cos\tfrac12C,\tag{3}\\
+\sin\tfrac12(A-B)\sin\tfrac12c&=\sin\tfrac12(a-b)\cos\tfrac12C.\tag{4}
+\end{align*}
+最后四公式通常但不恰当地称为\emph{高斯定理}；它们最早由德朗布尔在 1809 年《天文年历》（Connaissance des Tems）第 445 页给出。见 1873 年 2 月《哲学杂志》（Philosophical Magazine）。
+
+\Art{55} 补三角形的性质已在第 27 条几何地证明，借助这些性质得到了第 47 条公式；但这些公式也可由第 39 条公式解析地推出，于是整个课题可使之依赖于第 39 条公式。
+因由第 39 条得 $\cos A$、$\cos B$、$\cos C$ 的表达式；由此得
+\begin{align*}\cos A+\cos B\cos C&=\frac{(\cos a-\cos b\cos c)\sin^2 a}{\sin^2 a\sin b\sin c}\\&\quad+\frac{(\cos b-\cos a\cos c)(\cos c-\cos a\cos b)}{\sin^2 a\sin b\sin c}.\end{align*}
+在此分数分子中以 $1-\cos^2 a$ 代 $\sin^2 a$；则分子将化为
+\[
+\cos a(1-\cos^2 a-\cos^2 b-\cos^2 c+2\cos a\cos b\cos c),
+\]
+这等于 $\cos a\sin B\sin C\sin^2 a\sin b\sin c$（第 41 条）；故 $\cos A+\cos B\cos C=\cos a\sin B\sin C$（原书此处漏等号，见勘误）。同样可证其他两相应公式。
+于是第 47 条公式成立；故不假设极三角形的存在与性质，我们推出下定理：\emph{若球面三角形的边与角分别换成相应角与边的补角，第 39 条基本公式成立，因而由它们可推出的全部结果也成立。}
+
+\Art{56} 本章公式可用来解析地确立关于球面三角形的各种命题，这些命题或已在前章几何地证明，或可如此证明。例如，纳皮尔第二公式是
+\[
+\tan\tfrac12(A-B)=\frac{\sin\frac12(a-b)}{\sin\frac12(a+b)}\cot\frac{C}{2};
+\]
+这表明 $\frac12(A-B)$ 为正、负或零，视 $\frac12(a-b)$ 为正、负或零而定；于是得第 33 至 36 条所含全部结果。
+
+\Art{57} \emph{若两三角形中一者的两边分别等于另一者的两边，且夹角也相等，则它们的其他角将分别相等，底边也相等。}
+我们可把第 39 条第一公式用于每个三角形来证底边相等，设 $b$、$c$ 与 $A$ 在两三角形中相同；则第 39 条其余两公式将表明 $B$ 与 $C$ 在两三角形中相同。
+应注意，此情形下两三角形\emph{不}必然能使一者通过叠合与另一者\emph{重合}。一者的边可分别等于另一者的边，但顺序相反，如下图（原图示两三角形边序相反）。
+以这种方式相等的两三角形称为\emph{对称相等}；当它们相等到容许叠合时，称为\emph{绝对相等}。
+
+\Art{58} \emph{若两球面三角形中一者的两边分别等于另一者的两边，但一者两边所夹的角大于另一者与之相等的两边所夹的角，则有大角者的底边将大于另一者的底边；反之亦然。}
+设 $b$ 与 $c$ 表示两三角形中相等的边；设 $a$ 为一三角形的底边、$A$ 为对角，$a'$ 与 $A'$ 为另一三角形的类似量。则
+\begin{align*}
+\cos a&=\cos b\cos c+\sin b\sin c\cos A,\\
+\cos a'&=\cos b\cos c+\sin b\sin c\cos A';
+\end{align*}
+故 $\cos a-\cos a'=\sin b\sin c(\cos A-\cos A')$（原书此处误作加号，见勘误）；即
+\[
+\sin\tfrac12(a+a')\sin\tfrac12(a-a')=\sin b\sin c\sin\tfrac12(A+A')\sin\tfrac12(A-A');
+\]
+这表明 $\frac12(a-a')$ 与 $\frac12(A-A')$ 同号。
+
+\Art{59} \emph{若在球面上在一圆内取任一点，该点不是圆的极，则自该点向圆周所能作的全部弧中，最大者是极所在的那条，其延长线的另一部分最小；其他弧中，较近于最大者总大于较远者；且自同一点向圆周只能作两条彼此相等的弧，它们在最短弧两侧与最短弧成等角。}
+这由前三条容易推出。
+
+\Art{60} 我们将给出第 39 条基本公式的另一证明，它很简单，只需坐标几何初步知识。
+设 $ABC$ 为任一球面三角形，$O$ 为球心，取 $O$ 为坐标原点，使 $z$ 轴通过 $C$。设 $x_1$、$y_1$、$z_1$ 为 $A$ 的坐标，$x_2$、$y_2$、$z_2$ 为 $B$ 的坐标；设 $r$ 为球半径。则直线 $AB$ 上的正方形等于
+\[
+(x_1-x_2)^2+(y_1-y_2)^2+(z_1-z_2)^2,
+\]
+也等于 $r^2+r^2-2r^2\cos AOB$；而 $x_1^2+y_1^2+z_1^2=r^2$，$x_2^2+y_2^2+z_2^2=r^2$，于是
+\[
+x_1x_2+y_1y_2+z_1z_2=r^2\cos AOB.
+\]
+今作由直角坐标到极坐标的通常代换，即
+\begin{align*}
+z_1&=r\cos\theta_1,&x_1&=r\sin\theta_1\cos\phi_1,&y_1&=r\sin\theta_1\sin\phi_1,\\
+z_2&=r\cos\theta_2,&x_2&=r\sin\theta_2\cos\phi_2,&y_2&=r\sin\theta_2\sin\phi_2;
+\end{align*}
+得
+\[
+\cos\theta_2\cos\theta_1+\sin\theta_2\sin\theta_1\cos(\phi_1-\phi_2)=\cos AOB,
+\]
+即以球面三角通常记号，
+\[
+\cos a\cos b+\sin a\sin b\cos C=\cos c.
+\]
+此法优点是给出\emph{完全普遍的证明}，因为所用方程普遍成立。
+
+\section*{习题}
+\begin{enumerate}
+\item 若 $A=a$，证明 $B$ 与 $b$ 相等或互补，$C$ 与 $c$ 亦然。
+\item 若三角形一角等于其他两角之和，则最大边是其对角到其（最大边）中点距离的两倍。
+\item 极三角形何时与原三角形重合？
+\item 若 $D$ 为 $AB$ 的中点，证明
+\[
+\cos AC+\cos BC=2\cos\tfrac12AB\cos CD.
+\]
+\item 若球面三角形两角分别等于其对边，证明余边是余角的补角；或者三角形有两象限弧与两直角，此时余边等于余角。
+\item 在等边三角形中，证明 $2\cos\dfrac a2\sin\dfrac A2=1$。
+\item 在等边三角形中，证明 $\tan^2\dfrac a2=1-2\cos A$；由此推出等边三角形边与角所受限制的界限。
+\item 在等边三角形中，证明 $\sec A=1+\sec a$。
+\item 若球面三角形三边减半并形成新三角形，新边 $\dfrac b2$ 与 $\dfrac c2$ 之间的角 $\theta$ 由 $\cos\theta=\cos A+\frac12\tan\dfrac b2\tan\dfrac c2\sin^2\theta$ 给出。
+\item $AB$、$CD$ 是球面上相交于 $E$ 的象限弧，端点以大圆连接：证明
+\[
+\cos AEC=\cos AC\cos BD-\cos BC\cos AD.
+\]
+\item 若 $b+c=\pi$，证明 $\sin 2B+\sin 2C=0$。
+\item 若 $DE$ 为大圆弧，在 $D$ 与 $E$ 处平分球面三角形边 $AB$、$AC$，$P$ 为 $DE$ 的一极，$PB$、$PD$、$PE$、$PC$ 以大圆弧连接，证明角 $BPC=$ 角 $DPE$ 的两倍。
+\item 在球面三角形中证明
+\[
+\sin b\sin c+\cos b\cos c\cos A=\sin B\sin C-\cos B\cos C\cos a.
+\]
+\item 若 $D$ 为三角形边 $BC$ 上任一点，证明
+\[
+\cos AD\sin BC=\cos AB\sin DC+\cos AC\sin BD.
+\]
+\item 在球面三角形中证明：若 $\theta$、$\phi$、$\psi$ 为自 $A$、$B$、$C$ 向对边所作垂线大圆弧的长度，
+\begin{align*}\sin a\sin\theta&=\sin b\sin\phi=\sin c\sin\psi\\&=\sqrt{1-\cos^2 a-\cos^2 b-\cos^2 c+2\cos a\cos b\cos c}.\end{align*}
+\item 在球面三角形中，若 $\theta$、$\phi$、$\psi$ 为分别平分角 $A$、$B$、$C$ 并止于对边的弧，证明
+\[
+\cot\theta\cos\frac A2+\cot\phi\cos\frac B2+\cot\psi\cos\frac C2=\cot a+\cot b+\cot c.
+\]
+\item 两港口在同一纬线圈上，共同纬度为 $l$，经度差为 $2\lambda$：证明自一港沿大圆航行到另一港、而不是正东或正西航行所节省的距离为
+\[
+2r\{\lambda\cos l-\sin^{-1}(\sin\lambda\cos l)\},
+\]
+$\lambda$ 以弧度制表示，$r$ 为地球半径。
+\item 若一船沿大圆匀速行进，观测纬度在相等时间间隔为 $l_1$、$l_2$、$l_3$，每间隔所行距离为 $s$，证明
+\[
+s=r\cos^{-1}\frac{\sin\frac12(l_1+l_3)\cos\frac12(l_1-l_3)}{\sin l_2},
+\]
+$r$ 表示地球半径；并证明经度变化也可由三纬度求得。
+\end{enumerate}

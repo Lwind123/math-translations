@@ -1,0 +1,237 @@
+
+% 原图 085fc：文字说明
+\Art{104} 我们现在研究某些近似公式，当球半径与三角形边长相比很大时，它们在计算球面三角形中常有用。\index{jinshi gongshi@近似公式}
+
+\Art{105} \emph{给定球面三角形两边与夹角，求这两边弦之间的角。}
+设 $AB$、$AC$ 为三角形 $ABC$ 的两边；$O$ 为球心。以 $A$ 为球心作一球，设它交 $AO$、$AB$、$AC$ 于 $D$、$E$、$F$。则角 $EDF$ 是平面 $OAB$、$OAC$ 的倾角，故等于 $A$。由球面三角形 $DEF$
+\[
+\cos EF=\cos DE\cos DF+\sin DE\sin DF\cos A;
+\]
+而 $DE=\frac12(\pi-c)$，$DF=\frac12(\pi-b)$；故
+\[
+\cos EF=\sin\tfrac12b\sin\tfrac12c+\cos\tfrac12b\cos\tfrac12c\cos A.
+\]
+若三角形边与球半径相比很小，$EF$ 将与 $A$ 相差不大；设 $EF=A-\theta$，则近似地
+\[
+\cos EF=\cos A+\theta\sin A;
+\]
+而
+\begin{align*}
+\sin\tfrac12b\sin\tfrac12c&=\sin^2\tfrac14(b+c)-\sin^2\tfrac14(b-c),\\
+\cos\tfrac12b\cos\tfrac12c&=\cos^2\tfrac14(b+c)-\sin^2\tfrac14(b-c);
+\end{align*}
+故
+\[
+\cos A+\theta\sin A=\sin^2\tfrac14(b+c)-\sin^2\tfrac14(b-c)+\{1-\sin^2\tfrac14(b+c)-\sin^2\tfrac14(b-c)\}\cos A;
+\]
+故
+\[
+\theta\sin A=(1-\cos A)\sin^2\tfrac14(b+c)-(1+\cos A)\sin^2\tfrac14(b-c),
+\]
+故 $\theta=\tan\frac12A\sin^2\frac14(b+c)-\cot\frac12A\sin^2\frac14(b-c)$。
+这给出 $\theta$ 的\emph{弧度制}；角的秒数由弧度制除以一秒的弧度制求得，或近似地除以一秒的正弦（《平面三角》第 123 条）。若相应于 $b$ 与 $c$ 的弧长分别为 $\beta$ 与 $\gamma$（原书作 $a$、$b$ 与 $\alpha$、$\beta$，见勘误），$r$ 为球半径，我们有 $\dfrac{\beta}{r}$ 与 $\dfrac{\gamma}{r}$ 分别为 $b$ 与 $c$ 的弧度制；弦三角形的边长分别为 $2r\sin\dfrac{\beta}{2r}$ 与 $2r\sin\dfrac{\gamma}{2r}$。于是当球面三角形边与球半径已知时，我们可计算弦三角形的角与边。
+
+\Art{106} 勒让德定理。\emph{若球面三角形边与球半径相比很小，则球面三角形每角比边长与球面三角形弧同长的平面三角形相应角大球面角盈的三分之一。}\index{lerangde dingli@勒让德定理}
+设 $A$、$B$、$C$ 为球面三角形角；$a$、$b$、$c$ 为边；$r$ 为球半径；$\alpha$、$\beta$、$\gamma$ 为形成边的弧长，使 $\dfrac\alpha r$、$\dfrac\beta r$、$\dfrac\gamma r$ 分别为 $a$、$b$、$c$ 的弧度制。则
+\[
+\cos A=\frac{\cos a-\cos b\cos c}{\sin b\sin c};
+\]
+今
+\[
+\cos a=1-\frac{\alpha^2}{2r^2}+\frac{\alpha^4}{24r^4}-\ldots,\qquad
+\sin a=\frac\alpha r-\frac{\alpha^3}{6r^3}+\ldots.
+\]
+$\cos b$ 与 $\sin b$、$\cos c$ 与 $\sin c$ 分别有类似表达式。于是若忽略弧度制高于\emph{四次}的幂，我们有
+\begin{align*}
+\cos A&=\frac{1-\frac{\alpha^2}{2r^2}+\frac{\alpha^4}{24r^4}-\left(1-\frac{\beta^2}{2r^2}+\frac{\beta^4}{24r^4}\right)\left(1-\frac{\gamma^2}{2r^2}+\frac{\gamma^4}{24r^4}\right)}{\frac{\beta\gamma}{r^2}\left(1-\frac{\beta^2}{6r^2}\right)\left(1-\frac{\gamma^2}{6r^2}\right)}\\
+&=\frac{\frac1{2r^2}(\beta^2+\gamma^2-\alpha^2)+\frac1{24r^4}(\alpha^4-\beta^4-\gamma^4-6\beta^2\gamma^2)}{\frac{\beta\gamma}{r^2}\left(1-\frac{\beta^2+\gamma^2}{6r^2}\right)}\\
+&=\frac1{2\beta\gamma}\left\{\beta^2+\gamma^2-\alpha^2+\frac1{12r^2}(\alpha^4-\beta^4-\gamma^4-6\beta^2\gamma^2)\right\}\left\{1+\frac{\beta^2+\gamma^2}{6r^2}\right\}\\
+&=\frac{\beta^2+\gamma^2-\alpha^2}{2\beta\gamma}+\frac{\alpha^4+\beta^4+\gamma^4-2\alpha^2\beta^2-2\beta^2\gamma^2-2\gamma^2\alpha^2}{24\beta\gamma r^2}.
+\end{align*}
+（原书第三行括号内 $\alpha^2-\beta^2-\gamma^2-6\beta^2\gamma^2$ 量纲不一致，应为四次项，见勘误。）
+今设 $A'$、$B'$、$C'$ 为边分别为 $\alpha$、$\beta$、$\gamma$ 的平面三角形角；则
+\[
+\cos A'=\frac{\beta^2+\gamma^2-\alpha^2}{2\beta\gamma},
+\]
+于是 $\cos A=\cos A'-\dfrac{\beta\gamma\sin^2A'}{6r^2}$。
+设 $A=A'+\theta$；则 $\cos A=\cos A'-\theta\sin A'$ 近似地；故
+\[
+\theta=\frac{\beta\gamma\sin A'}{6r^2}=\frac{S}{3r^2},
+\]
+其中 $S$ 表示边为 $\alpha$、$\beta$、$\gamma$ 的平面三角形面积。同样
+\[
+B=B'+\frac{S}{3r^2}\quad\text{且}\quad C=C'+\frac{S}{3r^2};
+\]
+故近似地
+\[
+A+B+C=A'+B'+C'+\frac{S}{r^2}=\pi+\frac{S}{r^2};
+\]
+故 $\dfrac{S}{r^2}$ 近似等于球面三角形的球面角盈，于是定理成立。
+将看到在上述近似中，球面三角形面积被认为等于能以同长边形成的平面三角形面积。
+
+\Art{107} 勒让德定理可如下用于球面三角形的近似解法。
+(1) 设球面三角形三边已知；则 $\alpha$、$\beta$、$\gamma$ 值已知，由平面三角公式我们可计算 $S$ 与 $A'$、$B'$、$C'$；然后 $A$、$B$、$C$ 由公式
+\[
+A=A'+\frac{S}{3r^2},\quad B=B'+\frac{S}{3r^2},\quad C=C'+\frac{S}{3r^2}
+\]
+已知。
+(2) 设球面三角形两边与夹角已知，例如 $A$、$b$、$c$。则
+\[
+S=\frac12\beta\gamma\sin A'=\frac12\beta\gamma\sin A\quad\text{近似地}.
+\]
+然后 $A'$ 由公式 $A'=A-\dfrac{S}{3r^2}$ 已知。于是在平面三角形中两边与夹角已知；故其其余部分可计算，然后球面三角形其余部分成为已知。
+(3) 设球面三角形两边与其中一边的对角已知，例如 $A$、$a$、$b$。则
+\[
+\sin B'=\frac\beta\alpha\sin A'=\frac\beta\alpha\sin A\quad\text{近似地};
+\]
+而 $C'=\pi-A'-B'=\pi-A-B'$ 近似地；然后 $S=\frac12\alpha\beta\sin C'$。于是 $A'$ 已知，平面三角形可解，因为两边与其中一边的对角已知。
+(4) 设球面三角形两角与夹边已知，例如 $A$、$B$、$c$。
+\[
+\text{则 }S=\frac{\gamma^2\sin A'\sin B'}{2\sin(A'+B')}=\frac{\gamma^2\sin A\sin B}{2\sin(A+B)}\quad\text{近似地}.
+\]
+于是平面三角形中两角与夹边已知。
+(5) 设球面三角形两角与其中一角的对边已知，例如 $A$、$B$、$a$。则
+\[
+C'=\pi-A'-B'=\pi-A-B,\quad\text{近似地，且}\quad S=\frac{\alpha^2\sin B'\sin C'}{2\sin(B'+C')},
+\]
+这可计算，因为 $B'$ 与 $C'$ 近似已知。
+
+\Art{108} 勒让德定理在球面三角应用于地球表面测量中的重要性，已引起它的各种发展，使我们能检验近似的精确程度。我们将以其中一些发展结束本章，它们将作为学生练习。我们已看到近似地球面角盈等于 $\dfrac{S}{r^2}$，我们将从研究球面角盈更接近的近似公式开始。
+
+\Art{109} \emph{求球面角盈的近似值。}
+记 $E$ 为球面角盈；则
+\[
+\sin\frac12E=\frac{\sin\frac12a\sin\frac12b\sin C}{\cos\frac12c};
+\]
+故近似地
+\begin{align*}
+\sin\tfrac12E&=\sin C\frac{\alpha\beta}{4r^2}\left(1-\frac{\alpha^2}{24r^2}\right)\left(1-\frac{\beta^2}{24r^2}\right)\left(1-\frac{\gamma^2}{8r^2}\right)^{-1}\\
+&=\sin C\frac{\alpha\beta}{4r^2}\left(1+\frac{3\gamma^2-\alpha^2-\beta^2}{24r^2}\right);
+\end{align*}
+故
+\[
+E=\sin C\frac{\alpha\beta}{2r^2}\left(1+\frac{3\gamma^2-\alpha^2-\beta^2}{24r^2}\right),\tag{1}
+\]
+而
+\begin{align*}
+\sin C&=\sin\left(C'+\tfrac13E\right)=\sin C'+\tfrac13E\cos C'\\
+&=\sin C'+\frac{\sin C'\cos C'}{3}\frac{\alpha\beta}{2r^2}
+=\sin C'\left(1+\frac{\alpha^2+\beta^2-\gamma^2}{12r^2}\right).\tag{2}
+\end{align*}
+由 (1) 与 (2)
+\[
+E=\sin C'\frac{\alpha\beta}{2r^2}\left(1+\frac{\alpha^2+\beta^2+\gamma^2}{24r^2}\right).
+\]
+于是到此近似阶，球面三角形面积超过平面三角形面积后者的分数 $\dfrac{\alpha^2+\beta^2+\gamma^2}{24r^2}$。
+
+\Art{110} \emph{求 $\dfrac{\sin A}{\sin B}$ 的近似值。}
+\[
+\frac{\sin A}{\sin B}=\frac{\sin a}{\sin b};
+\]
+故近似地
+\[
+\frac{\sin A}{\sin B}=\frac{\alpha\left(1-\frac{\alpha^2}{6r^2}+\frac{\alpha^4}{120r^4}\right)}{\beta\left(1-\frac{\beta^2}{6r^2}+\frac{\beta^4}{120r^4}\right)}
+\]
+\begin{align*}
+&=\frac\alpha\beta\left(1-\frac{\alpha^2}{6r^2}+\frac{\alpha^4}{120r^4}+\frac{\beta^2}{6r^2}-\frac{\alpha^2\beta^2}{36r^4}-\frac{\beta^4}{120r^4}+\frac{\beta^4}{36r^4}\right)\\
+&=\frac\alpha\beta\left\{1+\frac{\beta^2-\alpha^2}{6r^2}+\frac{\alpha^4-\beta^4}{120r^4}+\frac{\beta^2(\beta^2-\alpha^2)}{36r^4}\right\}\\
+&=\frac\alpha\beta\left\{1+\frac{\beta^2-\alpha^2}{6r^2}\left(1+\frac{\beta^2}{6r^2}-\frac{\alpha^2+\beta^2}{20r^2}\right)\right\}\\
+&=\frac\alpha\beta\left\{1+\frac{\beta^2-\alpha^2}{6r^2}\left(1+\frac{7\beta^2-3\alpha^2}{60r^2}\right)\right\}.
+\end{align*}
+
+\Art{111} \emph{近似表示 $\cot B-\cot A$。}
+\[
+\cot B-\cot A=\frac1{\sin B}\left(\cos B-\frac{\sin B}{\sin A}\cos A\right);
+\]
+故由第 110 条近似地，
+\[
+\cot B-\cot A=\frac1{\sin B}\left(\cos B-\frac\beta\alpha\cos A-\frac\beta\alpha\frac{\alpha^2-\beta^2}{6r^2}\cos A\right).
+\]
+今我们在第 106 条已证近似地
+\[
+\cos A=\frac{\beta^2+\gamma^2-\alpha^2}{2\beta\gamma}+\frac{\alpha^4+\beta^4+\gamma^4-2\alpha^2\beta^2-2\beta^2\gamma^2-2\gamma^2\alpha^2}{24\beta\gamma r^2},
+\]
+故 $\cos B-\dfrac\beta\alpha\cos A=\dfrac{\alpha^2-\beta^2}{\alpha\gamma}$ 近似地，而
+\begin{align*}
+\cot B-\cot A&=\frac{\alpha^2-\beta^2}{\alpha\gamma\sin B}-\frac{\alpha^2-\beta^2}{\alpha\gamma\sin B}\frac{\beta^2+\gamma^2-\alpha^2}{12r^2}\\
+&=\frac{\alpha^2-\beta^2}{\alpha\gamma\sin B}\left(1-\frac{\beta^2+\gamma^2-\alpha^2}{12r^2}\right).
+\end{align*}
+
+\Art{112} 第 109 与 110 条近似到涉及 $1/r^4$ 的项为止成立；第 111 条者到涉及 $1/r^2$ 的项为止成立，将看到我们能把下条近似进行到涉及 $1/r^4$ 的项为止。（原书作 $r^4$、$r^2$，见勘误。）
+
+\Art{113} \emph{求用勒让德定理计算球面三角形一边长度时误差的近似值。}
+设边 $\beta$ 已知、边 $\alpha$ 待求；记 $3\mu$ 为所采用的球面角盈。则近似值 $\dfrac{\beta\sin(A-\mu)}{\sin(B-\mu)}$ 被取作真实值为 $\alpha$ 的边。记 $x=\alpha-\dfrac{\beta\sin(A-\mu)}{\sin(B-\mu)}$（原书漏 $\sin$，见勘误）；我们须近似求 $x$。今近似地
+\begin{align*}
+\frac{\sin(A-\mu)}{\sin(B-\mu)}&=\frac{\sin A-\mu\cos A-\frac{\mu^2}{2}\sin A}{\sin B-\mu\cos B-\frac{\mu^2}{2}\sin B}\\
+&=\frac{\sin A}{\sin B}\left(1-\mu\cot A-\frac{\mu^2}{2}\right)\left(1-\mu\cot B-\frac{\mu^2}{2}\right)^{-1}\\
+&=\frac{\sin A}{\sin B}\{1+\mu(\cot B-\cot A)+\mu^2\cot B(\cot B-\cot A)\}\\
+&=\frac{\sin A}{\sin B}+\frac{\mu\sin A}{\sin B}(\cot B-\cot A)(1+\mu\cot B).
+\end{align*}
+又下列公式到涉及 $1/r^2$ 的项为止成立：
+\begin{gather*}
+\frac{\sin A}{\sin B}=\frac\alpha\beta\left(1+\frac{\beta^2-\alpha^2}{6r^2}\right),\\
+\cot B-\cot A=\frac{\alpha^2-\beta^2}{\alpha\gamma\sin B}\left(1-\frac{\beta^2+\gamma^2-\alpha^2}{12r^2}\right),\\
+1+\mu\cot B=1+\frac{\alpha^2+\gamma^2-\beta^2}{12r^2}.
+\end{gather*}
+故近似地，
+\[
+\frac{\sin A}{\sin B}(\cot B-\cot A)(1+\mu\cot B)=\frac{\alpha^2-\beta^2}{\beta\gamma\sin B}.
+\]
+故
+\[
+x=\alpha-\frac{\beta\sin A}{\sin B}-\frac{\mu(\alpha^2-\beta^2)}{\gamma\sin B}
+=\frac{\alpha(\beta^2-\alpha^2)}{6}\left\{\frac{6\mu}{\alpha\gamma\sin B}-\frac1{r^2}+\frac{3\alpha^2-7\beta^2}{60r^4}\right\},
+\]
+由第 110 条。
+若我们由公式 $\mu=\dfrac{\alpha\gamma\sin B}{6r^2}$ 计算 $\mu$，得
+\[
+x=\frac{\alpha(\beta^2-\alpha^2)(3\alpha^2-7\beta^2)}{360r^4}.
+\]
+若我们由对应于第 109 条 (1) 的方程计算 $\mu$，我们有
+\[
+\mu=\frac{\alpha\gamma\sin B}{6r^2}\left(1+\frac{3\beta^2-\alpha^2-\gamma^2}{24r^2}\right);
+\]
+故 $x=\dfrac{\alpha(\beta^2-\alpha^2)(\alpha^2+\beta^2-5\gamma^2)}{720r^4}$。
+
+\section*{杂题习题}
+\begin{enumerate}
+\item 若球面三角形边 $AB$、$AC$ 延长到 $B'$、$C'$，使 $BB'$、$CC'$ 分别为 $AB$、$AC$ 的半补角，证明弧 $B'C'$ 在球心所张角等于 $AB$ 与 $AC$ 弦之间的角。
+\item 由公式
+\[
+\tan^2\frac{A}{2}=\frac{\sin\frac12(a+b-c)\sin\frac12(c+a-b)}{\sin\frac12(b+c-a)\sin\frac12(a+b+c)}
+\]
+推出勒让德定理。
+\item 球面上四点 $A$、$B$、$C$、$D$ 以大圆弧连接，$E$、$F$ 为弧 $AC$、$BD$ 的中点：证明
+\[
+\cos AB+\cos BC+\cos CD+\cos DA=4\cos AE\cos BF\cos FE.
+\]
+\item 若四边形 $ABCD$ 内接于球上小圆，使两对角 $A$ 与 $C$ 在直径相对两端，边余弦之和为常数。
+\item 在球面三角形中若 $A=B=2C$，证明
+\[
+\cos a\cos\frac{a}{2}=\cos\left(c+\frac{a}{2}\right).
+\]
+\item $ABC$ 是每边为象限弧的球面三角形；$P$ 是三角形内任一点：证明
+\[
+\cos PA\cos PB\cos PC+\cot BPC\cot CPA\cot APB=0,
+\]
+且 $\tan ABP\tan BCP\tan CAP=1$。
+\item 若 $O$ 为等边三角形 $ABC$ 的中点，$P$ 为球面上任一点，则
+\begin{align*}&\frac14(\tan PO\tan OA)^2(\cos PA+\cos PB+\cos PC)^2\\&=\cos^2PA+\cos^2PB+\cos^2PC\\&\quad-\cos PA\cos PB-\cos PB\cos PC-\cos PC\cos PA.\end{align*}
+\item 若 $ABC$ 为每边为象限弧的三角形，$O$ 为内切圆极，$P$ 为球上任一点，则
+\[
+(\cos PA+\cos PB+\cos PC)^2=3\cos^2PO.
+\]
+\item 自球面上三点向位于球大圆上的另三点作球面弧，其余弦为 $a$、$b$、$c$；$a'$、$b'$、$c'$；$a''$、$b''$、$c''$。证明 $ab''c'+a'bc''+a''b'c=ab'c''+a'b''c+a''bc'$。
+\item 由第 110 与 111 条证明近似地
+\[
+\log\beta=\log\alpha+\log\sin B-\log\sin A+\frac{S}{3r^2}(\cot A-\cot B).
+\]
+\item 继续第 106 条近似以包括涉及 $1/r^4$ 的项，证明近似地
+\[
+\cos A=\cos A'-\frac{\beta\gamma\sin^2A'}{6r^2}+\frac{\beta\gamma(\alpha^2-3\beta^2-3\gamma^2)\sin^2A'}{180r^4}.
+\]
+\item 由前结果证明若 $A=A'+\theta$，则近似地
+\[
+\theta=\frac{\beta\gamma\sin A'}{6r^2}\left(1+\frac{7\beta^2+7\gamma^2+\alpha^2}{120r^2}\right).
+\]
+\end{enumerate}

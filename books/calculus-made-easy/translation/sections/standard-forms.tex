@@ -1,0 +1,74 @@
+\chapter{标准形式表}
+\index{biaozhunxingshi@标准形式表}
+
+中间一栏是函数 $y$；左边是它的微分系数 $\dfrac{dy}{dx}$；右边是它的
+积分 $\int y\,dx$。（译注：原表若干条目有误，译文已改正并在勘误表中
+登记；改正处包括 $x\pm a$ 与 $ax$ 的积分、$\arccos x$ 的积分、
+$\dfrac{1}{\sqrt{a^{2}+x^{2}}}$ 与 $\dfrac{1}{\sin x\cos x}$ 的导数、
+$\sin mx\sin nx$ 的导数与积分、$\sin^{2}ax$ 与 $\cos^{2}ax$ 的导数。）
+
+{\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{@{}>{\centering\arraybackslash}p{0.36\textwidth}>{\centering\arraybackslash}p{0.22\textwidth}>{\centering\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+$\dfrac{dy}{dx}$ & $\longleftarrow\quad y\quad\longrightarrow$ & $\int y\,dx$\\
+\midrule
+\endfirsthead
+\toprule
+$\dfrac{dy}{dx}$ & $\longleftarrow\quad y\quad\longrightarrow$ & $\int y\,dx$\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\textbf{代数}}\\
+$1$ & $x$ & $\frac12x^{2}+C$\\
+$0$ & $a$ & $ax+C$\\
+$1$ & $x\pm a$ & $\frac12x^{2}\pm ax+C$\\
+$a$ & $ax$ & $\frac12ax^{2}+C$\\
+$2x$ & $x^{2}$ & $\frac13x^{3}+C$\\
+$nx^{n-1}$ & $x^{n}$ & $\dfrac{1}{n+1}x^{n+1}+C$\\
+$-x^{-2}$ & $x^{-1}$ & $\log_{\epsilon}x+C$\\
+$\dfrac{du}{dx}\pm\dfrac{dv}{dx}\pm\dfrac{dw}{dx}$ & $u\pm v\pm w$ & $\int u\,dx\pm\int v\,dx\pm\int w\,dx$\\
+$u\dfrac{dv}{dx}+v\dfrac{du}{dx}$ & $uv$ & 无已知普遍形式\\
+$\dfrac{v\dfrac{du}{dx}-u\dfrac{dv}{dx}}{v^{2}}$ & $\dfrac{u}{v}$ & 无已知普遍形式\\
+$\dfrac{du}{dx}$ & $u$ & $ux-\int x\,du+C$\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{指数与对数}}\\
+$\epsilon^{x}$ & $\epsilon^{x}$ & $\epsilon^{x}+C$\\
+$x^{-1}$ & $\log_{\epsilon}x$ & $x(\log_{\epsilon}x-1)+C$\\
+$0.4343\times x^{-1}$ & $\log_{10}x$ & $0.4343x(\log_{\epsilon}x-1)+C$\\
+$a^{x}\log_{\epsilon}a$ & $a^{x}$ & $\dfrac{a^{x}}{\log_{\epsilon}a}+C$\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{三角}}\\
+$\cos x$ & $\sin x$ & $-\cos x+C$\\
+$-\sin x$ & $\cos x$ & $\sin x+C$\\
+$\sec^{2}x$ & $\tan x$ & $-\log_{\epsilon}\cos x+C$\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{圆（反三角）}}\\
+$\dfrac{1}{\sqrt{1-x^{2}}}$ & $\arcsin x$ & $x\arcsin x+\sqrt{1-x^{2}}+C$\\
+$-\dfrac{1}{\sqrt{1-x^{2}}}$ & $\arccos x$ & $x\arccos x-\sqrt{1-x^{2}}+C$\\
+$\dfrac{1}{1+x^{2}}$ & $\arctan x$ & $x\arctan x-\frac12\log_{\epsilon}(1+x^{2})+C$\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{双曲}}\\
+$\cosh x$ & $\sinh x$ & $\cosh x+C$\\
+$\sinh x$ & $\cosh x$ & $\sinh x+C$\\
+$\operatorname{sech}^{2}x$ & $\tanh x$ & $\log_{\epsilon}\cosh x+C$\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{杂项}}\\
+$-\dfrac{1}{(x+a)^{2}}$ & $\dfrac{1}{x+a}$ & $\log_{\epsilon}(x+a)+C$\\
+$-\dfrac{x}{(a^{2}+x^{2})^{3/2}}$ & $\dfrac{1}{\sqrt{a^{2}+x^{2}}}$ & $\log_{\epsilon}\left(x+\sqrt{a^{2}+x^{2}}\right)+C$\\
+$\mp\dfrac{b}{(a\pm bx)^{2}}$ & $\dfrac{1}{a\pm bx}$ & $\pm\dfrac1b\log_{\epsilon}(a\pm bx)+C$\\
+$-\dfrac{3a^{2}x}{(a^{2}+x^{2})^{5/2}}$ & $\dfrac{a^{2}}{(a^{2}+x^{2})^{3/2}}$ & $\dfrac{x}{\sqrt{a^{2}+x^{2}}}+C$\\
+$a\cos ax$ & $\sin ax$ & $-\dfrac1a\cos ax+C$\\
+$-a\sin ax$ & $\cos ax$ & $\dfrac1a\sin ax+C$\\
+$a\sec^{2}ax$ & $\tan ax$ & $-\dfrac1a\log_{\epsilon}\cos ax+C$\\
+$\sin2x$ & $\sin^{2}x$ & $\dfrac{x}{2}-\dfrac{\sin2x}{4}+C$\\
+$-\sin2x$ & $\cos^{2}x$ & $\dfrac{x}{2}+\dfrac{\sin2x}{4}+C$\\
+$n\sin^{n-1}x\cos x$ & $\sin^{n}x$ & $-\dfrac{\cos x}{n}\sin^{n-1}x+\dfrac{n-1}{n}\int\sin^{n-2}x\,dx+C$\\
+$-\dfrac{\cos x}{\sin^{2}x}$ & $\dfrac{1}{\sin x}$ & $\log_{\epsilon}\tan\dfrac{x}{2}+C$\\
+$-\dfrac{\sin2x}{\sin^{4}x}$ & $\dfrac{1}{\sin^{2}x}$ & $-\cot x+C$\\
+$-\dfrac{\cos^{2}x-\sin^{2}x}{\sin^{2}x\cos^{2}x}$ & $\dfrac{1}{\sin x\cos x}$ & $\log_{\epsilon}\tan x+C$\\
+$m\cos mx\sin nx+n\sin mx\cos nx$ & $\sin mx\sin nx$ & $\dfrac{\sin(m-n)x}{2(m-n)}-\dfrac{\sin(m+n)x}{2(m+n)}+C$\\
+$a\sin2ax$ & $\sin^{2}ax$ & $\dfrac{x}{2}-\dfrac{\sin2ax}{4a}+C$\\
+$-a\sin2ax$ & $\cos^{2}ax$ & $\dfrac{x}{2}+\dfrac{\sin2ax}{4a}+C$\\
+\end{longtable}}

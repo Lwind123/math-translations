@@ -1,0 +1,271 @@
+
+% 原图 148fc,149fc：文字说明
+\Art{184} \emph{求给定底边与面积的球面三角形顶点轨迹。}\index{guiji@轨迹}
+记 $AB$ 为给定底边，设 $=c$，$AC=\theta$，$BAC=\phi$。因面积给定，球面角盈已知；记为 $E$；则由第 103 条，
+\[
+\cot\tfrac12E=\cot\tfrac12\theta\cot\tfrac12c\operatorname{cosec}\phi+\cot\phi;
+\]
+故 $\sin(\phi-\frac12E)=\cot\frac12\theta\cot\frac12c\sin\frac12E$；故 $2\cot\frac12c\sin\frac12E\cos^2\dfrac\theta2=\sin\theta\sin(\phi-\frac12E)$；故
+\[
+\cos\theta\cot\tfrac12c\sin\tfrac12E+\sin\theta\cos\left(\phi-\tfrac12E+\frac\pi2\right)=-\cot\tfrac12c\sin\tfrac12E.
+\]
+与第 133 条方程 (1) 比较，我们看到所求轨迹是圆。若称其极角坐标为 $\alpha,\beta$，我们有
+\begin{align*}
+\tan\alpha&=\frac1{\cot\frac12c\sin\frac12E}=\frac{\tan\frac12c}{\sin\frac12E},\\
+\beta&=\tfrac12E-\frac\pi2.
+\end{align*}
+由对称可设此圆极在垂直平分 $AB$ 的大圆上；此设容易验证。因该大圆方程是
+\[
+0=\cos\theta\cos\left(\frac\pi2-\frac{c}{2}\right)+\sin\theta\sin\left(\frac\pi2-\frac{c}{2}\right)\cos(\phi-\pi)
+\]
+而值 $\theta=\alpha$、$\phi=\beta$ 满足此方程。
+
+\Art{185} \emph{求三角形内切圆与外接圆极之间角距离。}
+记 $P$ 为内切圆极，$Q$ 为三角形 $ABC$ 外接圆极；则由第 89 条 $PAB=\frac12A$，由第 92 条 $QAB=S-C$；故
+\[
+\cos PAQ=\cos\tfrac12(B-C);
+\]
+而 $\cos PQ=\cos PA\cos QA+\sin PA\sin QA\cos\frac12(B-C)$。
+今由第 62 条（见第 89 条图），
+\begin{align*}
+\cos PA&=\cos PE\cos AE=\cos r\cos(s-a),\\
+\sin PA&=\frac{\sin PE}{\sin PAE}=\frac{\sin r}{\sin\frac12A};
+\end{align*}
+于是
+\[
+\cos PQ=\cos R\cos r\cos(s-a)+\sin R\sin r\cos\frac12(B-C)\operatorname{cosec}\tfrac12A.
+\]
+故由第 54 条
+\[
+\cos PQ=\cos R\cos r\cos(s-a)+\sin R\sin r\sin\tfrac12(b+c)\operatorname{cosec}\tfrac12a,
+\]
+故
+\[
+\frac{\cos PQ}{\cos R\sin r}=\cot r\cos(s-a)+\tan R\sin\frac12(b+c)\operatorname{cosec}\frac12a.
+\]
+今 $\cot r=\dfrac{\sin s}{n}$，$\tan R=\dfrac{2\sin\frac12a\sin\frac12b\sin\frac12c}{n}$，故
+\begin{align*}
+\frac{\cos PQ}{\cos R\sin r}&=\frac1n\{\sin s\cos(s-a)+2\sin\tfrac12(b+c)\sin\tfrac12b\sin\tfrac12c\}\\
+&=\frac1{2n}(\sin a+\sin b+\sin c).
+\end{align*}
+于是
+\begin{align*}
+\left(\frac{\cos PQ}{\cos R\sin r}\right)^2-1&=\frac1{4n^2}(\sin a+\sin b+\sin c)^2-1\\
+&=(\cot r+\tan R)^2\quad\text{（由第 94 条）};
+\end{align*}
+故 $\cos^2PQ=\cos^2R\sin^2r+\cos^2(R-r)$，而 $\sin^2PQ=\sin^2(R-r)-\cos^2R\sin^2r$。
+
+\Art{186} \emph{求外接圆极与三角形一旁切圆极之间角距离。}
+记 $Q$ 为外接圆极，$Q_1$ 为角 $A$ 对旁切圆极。则可证 $QBQ_1=\frac12\pi+\frac12(C-A)$，而
+\begin{align*}
+\cos QQ_1&=\cos R\cos r_1\cos(s-c)-\sin R\sin r_1\sin\tfrac12(C-A)\sec\tfrac12B\\
+&=\cos R\cos r_1\cos(s-c)-\sin R\sin r_1\sin\tfrac12(c-a)\operatorname{cosec}\tfrac12b.
+\end{align*}
+故
+\[
+\frac{\cos QQ_1}{\sin r_1\cos R}=\cot r_1\cos(s-c)-\tan R\sin\tfrac12(c-a)\operatorname{cosec}\tfrac12b;
+\]
+如前条化简，最后方程右端成为
+\[
+\frac1{2n}(\sin b+\sin c-\sin a);
+\]
+于是 $\left(\dfrac{\cos QQ_1}{\cos R\sin r_1}\right)^2-1=(\tan R-\cot r_1)^2$（第 94 条）；故 $\cos^2QQ_1=\cos^2R\sin^2r_1+\cos^2(R+r_1)$，而 $\sin^2QQ_1=\sin^2(R+r_1)-\cos^2R\sin^2r_1$。
+
+\Art{187} \emph{通过给定底边上任一三角形边中点的弧将交底边延长线于定点，该点距底边中点为象限弧。}
+记 $ABC$ 为任一三角形，$E$ 为 $AC$ 中点，$F$ 为 $AB$ 中点；记连接 $E$ 与 $F$ 的弧延长交 $BC$ 延长线于 $Q$。则
+\[
+\frac{\sin BQ}{\sin BF}=\frac{\sin BFQ}{\sin BQF},\qquad\frac{\sin AQ}{\sin AF}=\frac{\sin AFQ}{\sin AQF};
+\]
+故 $\dfrac{\sin BQ}{\sin AQ}=\dfrac{\sin AQF}{\sin BQF}$，同样 $\dfrac{\sin CQ}{\sin AQ}=\dfrac{\sin AQF}{\sin CQF}$；故 $\sin BQ=\sin CQ$；故 $BQ+CQ=\pi$。
+于是若 $D$ 为 $BC$ 中点
+\[
+DQ=\tfrac12(BQ+CQ)=\tfrac12\pi.
+\]
+
+\Art{188} \emph{若自球面三角形角通过任一点作三弧交对边，边交替段正弦乘积相等。}
+记 $P$ 为任一点，弧自角 $A$、$B$、$C$ 通过 $P$ 作出交对边于 $D$、$E$、$F$。则
+\[
+\frac{\sin BD}{\sin BP}=\frac{\sin BPD}{\sin BDP},\qquad\frac{\sin CD}{\sin CP}=\frac{\sin CPD}{\sin CDP},
+\]
+故 $\dfrac{\sin BD}{\sin CD}=\dfrac{\sin BPD}{\sin CPD}\dfrac{\sin BP}{\sin CP}$。
+$\dfrac{\sin CE}{\sin AE}$ 与 $\dfrac{\sin AF}{\sin BF}$ 可求类似表达式；由此显然推出
+\[
+\frac{\sin BD}{\sin CD}\frac{\sin CE}{\sin AE}\frac{\sin AF}{\sin BF}=1;
+\]
+故 $\sin BD\sin CE\sin AF=\sin CD\sin AE\sin BF$。
+
+\Art{189} 反之，当球面三角形边上点 $D$、$E$、$F$ 使前条所给关系成立时，分别连接这些点与对角的弧\emph{通过公共点}。故下列命题可确立：自球面三角形角向对边所作垂线交于一点；平分球面三角形角的弧交于一点；连接球面三角形角与对边中点的弧交于一点；连接球面三角形角与内切圆分别切对边点的弧交于一点。
+确立这类命题的另一方法已在第 139 与 140 条示例。
+
+\Art{190} \emph{若 $\mathrm{AB}$ 与 $\mathrm{A'B'}$ 为任意两等弧，$\mathrm{AA'}$ 与 $\mathrm{BB'}$ 被交于 $\mathrm{P}$ 的弧垂直平分，则 $\mathrm{AB}$ 与 $\mathrm{A'B'}$ 在 $\mathrm{P}$ 处张等角。}（原书重复 $\mathrm{AA'}$，见勘误。）
+因 $PA=PA'$、$PB=PB'$；故三角形 $PAB$ 边分别等于 $PA'B'$ 边；故角 $APB=$ 角 $A'PB'$。
+此简单命题对一点固定刚体运动有重要应用。因设想球能绕其固定球心运动；则由此命题出现，球上任意两定点如 $A$ 与 $B$，可通过绕通过球心与某点 $P$ 的轴旋转带到任意其他位置如 $A'$ 与 $B'$。于是可推断，一点固定刚体位置任何改变可通过绕通过定点某轴旋转实现。
+（De Morgan《微积分学》第 489 页。）
+
+\Art{191} 记 $P$ 为任一\emph{平面}角 $AOB$ 内任一点，自 $P$ 向直线 $OA$ 与 $OB$ 作垂线；则显然这些垂线包含角是角 $AOB$ 的\emph{补角}。关于\emph{立体}角相应事实值得注意。设立体角由交于点 $O$ 的三平面角形成。自立体角内任一点 $P$，向形成立体角的三平面作垂线 $PL$、$PM$、$PN$；则对应于三平面 $LPM$、$MPN$、$NPL$ 的球面三角形是对应于 $O$ 处立体角的球面三角形的\emph{极三角形}。此说明归功于 De Morgan 教授。
+
+\Art{192} 设三直线交于一点形成立体角；记 $\alpha$、$\beta$、$\gamma$ 为这三直线成对包含角：则有人提议称表达式
+\[
+\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}
+\]
+为\emph{立体角正弦}。见 Baltzer《行列式理论……》第二版第 177 页。采用此定义容易证明立体角正弦在零与一之间。
+我们知道平面三角形面积是两边乘夹角正弦之半：由第 156 条我们有下列类似命题；四面体体积是三棱乘它们形成立体角正弦的六分之一。
+又，我们在力学知道若作用于一点三力平衡，每力如另两力方向之间角正弦：下列命题类似；若作用于一点四力平衡，每力如另三力方向形成立体角正弦。见《静力学》第二章。
+
+\Art{193} 在正多面体周围作球；自球心向多面体面作垂线，延长交球面：则由对称显然交点必是另一正多面体顶点。
+这可验证。考察将发现若 $S$ 为一正多面体立体角数、$F$ 为面数，则存在另一正多面体有 $S$ 面与 $F$ 立体角。见第 151 条。
+
+\Art{194} \emph{多面体。}第 150 条结果最早由 Euler 得到；那里所给证明归功于 Legendre。证明表明结果在多面体有\emph{凹}立体角许多情形真；因为证明所必需只是可能取多面体内一点为球心，使如第 150 条形成多边形无重合部分。但结果一般真，即使第 150 条证明所需条件不满足情形。我们将给出另一证明，然后由此结果推出一些重要推论。我们从归功于 Cauchy 的定理开始。
+
+\Art{195} \emph{设任意直线图形网络，不必在一平面，但不形成闭曲面；记 $\mathrm{E}$ 为棱数，$\mathrm{F}$ 为图形数，$\mathrm{S}$ 为角点数：则 $\mathrm{F+S=E+1}$。}
+此定理在单一平面图形情形显然真；因 则 $F=1$、$S=E$。它可由归纳证一般真。因设想定理对 $F$ 图形网络真；设 $n$ 边直线图形加到此网络，使网络与附加图形有 $m$ 边重合，故 $m+1$ 角点重合。而关于如此形成新网络，记 $E'$、$F'$、$S'$ 为与旧网络 $E$、$F$、$S$ 相同者。则
+\[
+E'=E+n-m,\quad F'=F+1,\quad S'=S+n-(m+1);
+\]
+故 $F'+S'-E'=F+S-E$。
+但由假设 $F+S=E+1$；故 $F'+S'=E'+1$。
+
+\Art{196} 为证明 Euler 定理我们设多面体一面 移去，于是得直线图形网络，Cauchy 定理适用。于是
+\[
+F-1+S=E+1;
+\]
+故 $F+S=E+2$。
+
+\Art{197} \emph{在任一多面体中，奇数边面数是偶数，由奇数平面角形成立体角数是偶数。}
+记 $a$、$b$、$c$、$d$、$\ldots$ 分别为三角形、四边形、五边形、六边形、$\ldots$ 面数。记 $\alpha$、$\beta$、$\gamma$、$\delta$、$\ldots$ 分别为由三、四、五、六、$\ldots$ 平面角形成立体角数。
+则每棱属于\emph{两}面，止于\emph{两}立体角；故
+\begin{align*}
+2E&=3a+4b+5c+6d+\ldots,\\
+2E&=3\alpha+4\beta+5\gamma+6\delta+\ldots.
+\end{align*}
+由此关系推出 $a+c+e+\ldots$ 与 $\alpha+\gamma+\epsilon+\ldots$ 是\emph{偶}数。
+
+\Art{198} 以前条记号我们有
+\begin{align*}
+F&=a+b+c+d+\ldots,\\
+S&=\alpha+\beta+\gamma+\delta+\ldots.
+\end{align*}
+由此与前关系结合得
+\begin{align*}
+2E-3F&=b+2c+3d+\ldots,\\
+2E-3S&=\beta+2\gamma+3\delta+\ldots.
+\end{align*}
+于是 $2E$ 不能小于 $3F$，或小于 $3S$。
+
+\Art{199} 由前两条所给 $E$、$F$、$S$ 表达式与结果 $2F+2S=4+2E$ 结合，得
+\begin{gather*}
+2(a+b+c+d+\ldots)+2(\alpha+\beta+\gamma+\delta+\ldots)=4+3a+4b+5c+6d+\ldots,\\
+2(a+b+c+d+\ldots)+2(\alpha+\beta+\gamma+\delta+\ldots)=4+3\alpha+4\beta+5\gamma+6\delta+\ldots,
+\end{gather*}
+故
+\[
+2(\alpha+\beta+\gamma+\delta+\ldots)-(a+2b+3c+4d+\ldots)=4,\tag{1}
+\]
+\[
+2(a+b+c+d+\ldots)-(\alpha+2\beta+3\gamma+4\delta+\ldots)=4.\tag{2}
+\]
+故相加
+\[
+a+\alpha-(c+\gamma)-2(d+\delta)-3(e+\epsilon)-\ldots=8.
+\]
+\emph{于是三角形面数加由三平面角形成立体角数不能小于八。}
+又由 (1) 与 (2) 消去 $\alpha$，得
+\[
+3a+2b+c-e-2f-\ldots-2\beta-4\gamma-\ldots=12,
+\]
+使 $3a+2b+c$ 不能小于 12。由此结果可作各种推断；例如\emph{不能形成无三角形、四边形或五边形面的立体。}
+同样我们可证 $3\alpha+2\beta+\gamma$ 不能小于 12。
+
+\Art{200} Poinsot 已证除五著名\emph{正多面体}外，存在四其他形状完全对称立体，故也可称\emph{正}。我们可通过参考多边形情形给出 Poinsot 结果性质概念。设五点 $A$、$B$、$C$、$D$、$E$ 依次等距绕圆周放置。若我们自每点向下一点作直线，形成普通正五边形。但设我们按下列顺序以直线连接点，$A$ 到 $C$、$C$ 到 $E$、$E$ 到 $B$、$B$ 到 $D$、$D$ 到 $A$；我们于是形成星形对称图形，可看作正五边形。
+看来同样可形成四、且只有四新正立体。对面相交交叉的这类立体，Euler 定理不适用。
+
+\Art{201} 让我们回到第 195 条，设 $e$ 为界轮廓\emph{中}棱数，$e'$ 为其\emph{内}棱数；又设 $s$ 为界轮廓\emph{中}角数，$s'$ 为其\emph{内}角数。则
+\[
+E=e+e';\quad S=s+s';
+\]
+故 $1+e+e'=s+s'+F$。但 $e=s$；故 $1+e'=s'+F$。
+我们现在可证明 Cauchy 给出的 Euler 定理推广。
+
+\Art{202} \emph{设多面体任意分解为任意数目多面体；记 $\mathrm{P}$ 为如此形成数，$\mathrm{S}$ 为立体角数，$\mathrm{F}$ 为面数，$\mathrm{E}$ 为棱数：则 $\mathrm{S+F=E+P+1}$。}
+因为设想全部多面体联合，自一个开始逐一添加。记 $e$、$f$、$s$ 分别为第一者棱、面、立体角数；记 $e'$、$f'$、$s'$ 分别为第二者不与它和第一者公共的棱、面、立体角数；记 $e''$、$f''$、$s''$ 分别为第三者不与它和第一或第二者公共的棱、面、立体角数；如此类推。则我们有下列结果，即第一由第 196 条，其他由第 201 条；
+\begin{align*}
+s+f&=e+2,\\
+s'+f'&=e'+1,\\
+s''+f''&=e''+1,\\
+&\ \vdots
+\end{align*}
+相加，因 $s+s'+s''+\ldots=S$、$f+f'+f''+\ldots=F$、$e+e'+e''+\ldots=E$，得
+\[
+S+F=E+P+1.
+\]
+
+\Art{203} 下列参考对研究多面体理论者有用。Euler，《圣彼得堡科学院新汇编》第四卷，1758 年；Legendre，《几何学》；Poinsot，《综合理工学校杂志》第十册；Cauchy，《综合理工学校杂志》第十六册；Poinsot 与 Bertrand，《科学院院报……》第四十六卷；Catalan，《初等几何定理与问题》；Kirkman，1856 年及以后《哲学汇刊》；Listing，《哥廷根皇家学会论文……》第十卷。
+
+\section*{杂题习题}
+\begin{enumerate}
+\item 求同斜边全部直角球面三角形顶点轨迹；由所得方程证明当球半径无穷时轨迹是圆。
+\item $AB$ 是球面上大圆弧，$C$ 是其中点：证明点 $P$（使角 $APC=$ 角 $BPC$）轨迹由彼此成直角两大圆组成。解释三角形变平面时此事。
+\item 在球给定弧上作等面积球面三角形：证明对给定弧顶点轨迹由方程
+\begin{align*}&\tan^{-1}\left\{\frac{\tan(\alpha+\phi)}{\sin\theta}\right\}+\tan^{-1}\left\{\frac{\tan(\alpha-\phi)}{\sin\theta}\right\}\\&+\tan^{-1}\left\{\frac{\tan\theta}{\sin(\alpha+\phi)}\right\}+\tan^{-1}\left\{\frac{\tan\theta}{\sin(\alpha-\phi)}\right\}=\beta\end{align*}
+定义，其中 $2\alpha$ 是给定弧长，$\theta$ 是自轨迹任一点 $P$ 向给定弧所作垂线大圆弧，$\phi$ 是 $\theta$ 所在大圆对垂直平分给定弧大圆的倾角，$\beta$ 为常数。
+\item 在任一球面三角形中
+\[
+\tan c=\frac{\cot A\cot a+\cot B\cot b}{\cot a\cot b-\cos A\cos B}.
+\]
+\item 若 $\theta$、$\phi$、$\psi$ 分别表示平分球面三角形 $ABC$ 角弧交点距角 $A$、$B$、$C$ 距离，证明
+\[
+\cos\theta\sin(b-c)+\cos\phi\sin(c-a)+\cos\psi\sin(a-b)=0.
+\]
+\item 若 $A'$、$B'$、$C'$ 为球面三角形 $ABC$ 边 $BC$、$CA$、$AB$ 极，证明大圆 $AA'$、$BB'$、$CC'$ 交于一点 $P$，使
+\[
+\cos PA\cos BC=\cos PB\cos CA=\cos PC\cos AB.
+\]
+\item 若 $O$ 为自三角形角向对边所作垂线弧 $AD$、$BE$、$CF$ 交点，分别交对边于 $D$、$E$、$F$，证明
+\[
+\frac{\tan AD}{\tan OD},\qquad\frac{\tan BE}{\tan OE},\qquad\frac{\tan CF}{\tan OF}
+\]
+分别等于
+\[
+1+\frac{\cos A}{\cos B\cos C},\quad1+\frac{\cos B}{\cos A\cos C},\quad1+\frac{\cos C}{\cos A\cos B}.
+\]
+\item 若 $p$、$q$、$r$ 为自三角形角向对边所作垂线大圆弧，$(\alpha,\alpha')$、$(\beta,\beta')$、$(\gamma,\gamma')$ 为这些弧被分段，证明
+\[
+\tan\alpha\tan\alpha'=\tan\beta\tan\beta'=\tan\gamma\tan\gamma';
+\]
+而 $\dfrac{\cos p}{\cos\alpha\cos\alpha'}=\dfrac{\cos q}{\cos\beta\cos\beta'}=\dfrac{\cos r}{\cos\gamma\cos\gamma'}$。
+\item 在球面三角形中若弧自角向对边中点作出，若 $\alpha$、$\alpha'$ 为平分边 $a$ 者两部分，证明
+\[
+\frac{\sin\alpha}{\sin\alpha'}=2\cos\frac{a}{2}.
+\]
+\item 平分球面三角形边 $AB$、$AC$ 的大圆弧交 $BC$ 延长线于 $Q$：证明
+\[
+\cos AQ\sin\frac{a}{2}=\sin\frac{c-b}{2}\sin\frac{c+b}{2}.
+\]
+\item 若 $ABCD$ 为球面四边形，对边 $AB$、$CD$ 延长交于 $E$，$AD$、$BC$ 交于 $F$，自 $E$ 向四边形对角线所作直角弧正弦之比与自 $F$ 者之比相同。
+\item 若 $ABCD$ 为球面四边形，边 $AB$、$DC$ 延长交于 $P$，$AD$、$BC$ 交于 $Q$，对角线 $AC$、$BD$ 交于 $R$，则
+\[
+\sin AB\sin CD\cos P=\sin AD\sin BC\cos Q=\sin AC\sin BD\cos R.
+\]
+\item 若 $A'$ 为对应于球面三角形角 $A$ 的弦三角形角，证明
+\[
+\cos A'=\sin(S-A)\cos\frac{a}{2}.
+\]
+\item 若外接于球面三角形圆半径正切等于内切于三角形圆半径正切两倍，三角形等边。
+\item 与球同半径圆弧 $AP$ 等于球面三角形两边较大者，同方向取弧 $AQ$ 等于较小者；$AP$ 正弦 $PM$ 在 $E$ 处分，使 $\dfrac{EM}{PM}=$ 两边夹角自然余弦，$EZ$ 平行于圆在 $Q$ 处切线作出。证明球面三角形余边等于弧 $QPZ$。
+\item 若通过球面三角形 $ABC$ 内任一点 $P$ 大圆自顶点 $A$、$B$、$C$ 作出分别交对边于 $a$、$b$、$c$，证明
+\[
+\frac{\sin Pa\cos PA}{\sin Aa}+\frac{\sin Pb\cos PB}{\sin Bb}+\frac{\sin Pc\cos PC}{\sin Cc}=1.
+\]
+\item $A$ 与 $B$ 是地球表面赤道同侧两地，$A$ 比 $B$ 距赤道远。若自 $B$ 看 $A$ 方位比自与 $B$ 同纬度任何其他地看更近正东，求自 $A$ 看 $B$ 方位。
+\item 由第五章习题 18 结果推断正十二面体可能。
+\item $A$ 与 $B$ 是球面上定点，$P$ 是球面上任一点。若 $a$ 与 $b$ 为给定常数，证明总可求定点 $S$（在 $AB$ 或 $AB$ 延长线上），使
+\[
+a\cos AP+b\cos BP=s\cos SP,
+\]
+其中 $s$ 为常数。
+\item $A$、$B$、$C$、$\ldots$ 是球面上定点；$a$、$b$、$c$、$\ldots$ 为给定常数。若 $P$ 为球面上点，使
+\[
+a\cos AP+b\cos BP+c\cos CP+\ldots=\text{常数},
+\]
+证明 $P$ 轨迹是圆。
+\end{enumerate}

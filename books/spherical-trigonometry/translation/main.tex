@@ -1,0 +1,120 @@
+\documentclass[UTF8,fontset=none,openany,zihao=-4]{ctexbook}
+\linespread{1.2}
+% 正文四号字（约14pt）：ctexbook 文档类 zihao 选项仅支持 5/-4，故以 \zihao{4} 重定义 \normalsize
+\renewcommand{\normalsize}{\zihao{4}\selectfont}
+\AtBeginDocument{\normalsize}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{geometry}
+\geometry{a4paper,margin=2.1cm}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{graphicx,xcolor,booktabs,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{imakeidx}
+\makeindex
+\numberwithin{equation}{chapter}
+\renewcommand{\thechapter}{\Roman{chapter}}
+\newcommand{\Art}[1]{\paragraph{#1.}}
+\newcommand{\arc}{\operatorname{arc}}
+\providecommand{\Surd}[1]{\sqrt{#1}}
+\setlist{nosep}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[chapter]
+\renewcommand{\proofname}{证明}
+% TikZ 示意图：球面三角形（重绘原书图意，非原图复制）
+\newcommand{\figSphereTriangle}[1]{%
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.15]
+\draw (0,0) circle (2.2);
+\draw[dashed] (-2.2,0) arc (180:360:2.2 and 0.65);
+\draw (-2.2,0) arc (180:0:2.2 and 0.65);
+\coordinate (O) at (0,0); \coordinate (A) at (-1.15,1.85); \coordinate (B) at (1.75,0.55); \coordinate (C) at (0.25,-1.15);
+\draw[thick] (A) .. controls (-0.2,2.15) and (1.15,1.45) .. (B);
+\draw[thick] (B) .. controls (1.25,-0.55) and (0.75,-1.05) .. (C);
+\draw[thick] (C) .. controls (-0.75,-0.45) and (-1.35,0.75) .. (A);
+\draw[dashed] (O)--(A) (O)--(B) (O)--(C);
+\fill (O) circle (1.2pt) node[below left]{$O$};
+\fill (A) circle (1.2pt) node[above]{$A$};
+\fill (B) circle (1.2pt) node[right]{$B$};
+\fill (C) circle (1.2pt) node[below]{$C$};
+\end{tikzpicture}
+\caption{#1}
+\end{figure}}
+\newcommand{\figGreatCircle}[1]{%
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.15]
+\draw (0,0) circle (2.2);
+\draw[dashed] (-2.2,0) arc (180:360:2.2 and 0.65);
+\draw[thick] (-2.2,0) arc (180:0:2.2 and 0.65);
+\draw[thick] (0,2.2) .. controls (1.45,1.1) and (1.45,-1.1) .. (0,-2.2);
+\draw[dashed] (0,2.2) .. controls (-1.45,1.1) and (-1.45,-1.1) .. (0,-2.2);
+\coordinate (O) at (0,0); \fill (O) circle (1.2pt) node[below left]{$O$};
+\node[above] at (0,2.2){$P$}; \node[below] at (0,-2.2){$P'$};
+\end{tikzpicture}
+\caption{#1}
+\end{figure}}
+
+\title{球面三角}
+\author{Isaac Todhunter 著\\中文全译本}
+\date{原书第五版（1886）\\供学院与学校使用}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{译本说明}
+\addcontentsline{toc}{chapter}{译本说明}
+本书译自 Isaac Todhunter《Spherical Trigonometry: For the Use of Colleges and Schools. With Numerous Examples》第五版（London: Macmillan and Co., 1886）。底本为 Project Gutenberg 第 19770 号电子书的 TeX 源码文本（\url{https://www.gutenberg.org/files/19770/19770-t/19770-t.tex}），该电子版由 Cornell University Digital Collections 提供的扫描图经 Online Distributed Proofreading Team 校对制作。原作者逝于 1884 年，原作已进入公有领域；Project Gutenberg 名称与电子版来源在此保留署名说明，译文为新作中文译本。
+
+本译本包含原书前言（1859 年 8 月 15 日圣约翰学院前言及 1871 年 7 月第三版增补说明）、全部十六章、各章习题（原书题为 EXAMPLES 或 MISCELLANEOUS EXAMPLES）以及第十六章数值例题与结果。原书无单独索引，也无单独答案册；习题中原书给出的答案、提示与结果随题译出。译本另以 imakeidx 与 texindy 生成自动索引，中文条目带拼音排序键。
+
+原书条目以阿拉伯数字连续编号（第 1 条至第 210 条），译本保留原条号以便对照，文中“第 $n$ 条”即原书 Art.~$n$。原书公式多无编号，译本显示公式按章编号。原书 39 幅插图，译本以 TikZ 重绘球面三角形、大圆等主要示意图；未能逐一重绘者，在源码注释中标明原图位置，并以文字说明图意，不留空白占位。原书错误登记于项目 \texttt{errata/} 勘误表，不在译文中 默默改动；明显排印讹误在译文中按文意译出并记入勘误。
+
+术语全程按项目 \texttt{glossary.md} 统一。边、角通常以弧度制（circular measure）计，$A,B,C$ 记角，$a,b,c$ 记对边，与原书一致。
+
+\tableofcontents
+
+\input{sections/preface}
+
+\mainmatter
+\chapter{大圆与小圆}\label{ch:great-small}
+\input{sections/ch01}
+\chapter{球面三角形}\label{ch:spherical-triangles}
+\input{sections/ch02}
+\chapter{球面几何}\label{ch:spherical-geometry}
+\input{sections/ch03}
+\chapter{球面三角形边与角的三角函数关系}\label{ch:relations}
+\input{sections/ch04}
+\chapter{直角三角形解法}\label{ch:right}
+\input{sections/ch05}
+\chapter{斜三角形解法}\label{ch:oblique}
+\input{sections/ch06}
+\chapter{外接圆与内切圆}\label{ch:circles}
+\input{sections/ch07}
+\chapter{球面三角形面积与球面角盈}\label{ch:area}
+\input{sections/ch08}
+\chapter{近似公式}\label{ch:approx}
+\input{sections/ch09}
+\chapter{大地测量}\label{ch:geodesy}
+\input{sections/ch10}
+\chapter{球面三角形各部分的微小变化}\label{ch:variations}
+\input{sections/ch11}
+\chapter{平面三角与球面三角公式的联系}\label{ch:connexion}
+\input{sections/ch12}
+\chapter{多面体}\label{ch:polyhedra}
+\input{sections/ch13}
+\chapter{向球面定点所作的弧}\label{ch:fixed}
+\input{sections/ch14}
+\chapter{杂题}\label{ch:misc}
+\input{sections/ch15}
+\chapter{球面三角形的数值解法}\label{ch:numerical}
+\input{sections/ch16}
+
+\backmatter
+\printindex
+\end{document}

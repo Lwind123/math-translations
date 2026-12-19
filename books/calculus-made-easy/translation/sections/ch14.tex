@@ -1,0 +1,556 @@
+\chapter{论真正的复利与有机生长定律}
+\index{fuli@复利}\index{epsilon@$\epsilon$（自然对数的底）}\index{ziran duishu@自然对数}
+
+设有一个量这样生长：在给定时间内，它生长的增量总是正比于它自身的
+大小。这类似于按某种固定利率计算钱的利息的过程；因为资本越大，
+给定时间内它上面的利息金额越大。现在，在我们的计算中，必须清楚
+区分两种情形，取决于计算是按算术书所说的“单利”，还是按它们所说的
+“复利”进行。因为在前一种情形下资本保持固定，而在后一种情形下
+利息加到资本上，资本因此通过逐次添加而增大。
+
+（1）按单利。考虑一个具体情形。设开始时资本为 $£100$，利率为
+每年 10\%。那么资本所有者每年的增量将是 $£10$。让他每年取出利息，
+把它藏起来，塞进袜子或锁进保险箱。那么，如果他持续 10 年，到那时
+他将收到 10 次各 $£10$ 的增量，即 $£100$，加上原 $£100$，总共
+$£200$。他的财产将在 10 年内翻一倍。如果利率是 5\%，他必须藏
+20 年才能使财产翻倍。如果只有 2\%，他必须藏 50 年。很容易看出，
+如果年利息的值是资本的 $\dfrac1n$，他必须持续藏 $n$ 年才能使财产
+翻倍。或者，如果 $y$ 是原资本，年利息是 $\dfrac{y}{n}$，那么在
+$n$ 年末，他的财产将是
+\[ y+n\frac{y}{n}=2y. \]
+
+（2）按复利。如前，设所有者以 $£100$ 资本开始，按每年 10\% 的利率
+赚利息；但不把利息藏起来，而是每年把它加到资本上，使资本逐年
+生长。那么，一年末资本将长到 $£110$；第二年（仍按 10\%）这将赚
+$£11$ 利息。他将以 $£121$ 开始第三年，它上面的利息将是 $£12$ 2 先令；
+所以他以 $£133$ 2 先令开始第四年，依此类推。很容易算出，十年末
+总资本将长到 $£259$ 7 先令 6 便士。事实上，我们看到，每年末每镑
+将赚 $\dfrac{1}{10}$ 镑，因此如果这总是加上去，每年使资本乘以
+$\dfrac{11}{10}$；持续十年（这将乘以这个因子十次）将使原资本乘以
+2.59374。让我们把这写成符号。用 $y_{0}$ 表示原资本；$\dfrac1n$
+表示 $n$ 次操作中每次加上去的分数；$y_{n}$ 表示第 $n$ 次操作末资本
+的值。则
+\[ y_{n}=y_{0}\left(1+\frac1n\right)^{n}. \]
+
+但这种一年算一次复利的方式，实际上不很公平；因为即使在第一年内，
+$£100$ 也应当一直在生长。半年末它至少应当是 $£105$，如果下半年
+利息按 $£105$ 计算，肯定会更公平。这相当于称它为每半年 5\%；
+因此有 20 次操作，每次资本乘以 $\dfrac{21}{20}$。如果这样计算，
+十年末资本将长到 $£265$ 6 先令 7 便士；因为
+\[ \left(1+\frac{1}{20}\right)^{20}=2.653. \]
+
+但即便如此，这个过程仍不很公平；因为到第一个月末，就会赚到一些
+利息；半年算一次假定资本一次六个月保持静止。假设我们把一年分成
+10 份，每十分之一年算百分之一利息。我们现在在十年内有 100 次操作；即
+\[ y_{n}=£100\left(1+\frac{1}{100}\right)^{100}; \]
+算出为 $£270$ 9 先令 $7\frac12$ 便士。
+
+甚至这也不是最终的。把十年分成 1000 个时期，每个 $\dfrac{1}{100}$ 年；
+每个这样的时期利息为 $\dfrac{1}{10}$\%;则
+\[ y_{n}=£100\left(1+\frac{1}{1000}\right)^{1000}; \]
+算出为 $£271$ 13 先令 10 便士。
+
+分得更细，把十年分成 10,000 份，每份 $\dfrac{1}{1000}$ 年，利息为
+1\% 的 $\dfrac{1}{100}$。则
+\[ y_{n}=£100\left(1+\frac{1}{10,000}\right)^{10,000}; \]
+金额为 $£271$ 16 先令 $3\frac12$ 便士。
+
+最后，可以看到，我们试图求的实际上是式子 $\left(1+\dfrac1n\right)^{n}$
+的最终值，它如我们所见大于 2；当我们取 $n$ 越来越大时，它越来越
+接近一个特定的极限值。无论你把 $n$ 取得多大，这个式子的值都越来越
+接近数字
+\[ 2.71828\ldots \]
+一个永不可忘的数。
+
+让我们用几何说明这些事。在图 36 中，$OP$ 代表原值。$OT$ 是值生长
+的整个时间。它被分成 10 个时期，每个时期有相等的一级台阶。这里
+$\dfrac{dy}{dx}$ 是常量；如果每级台阶是原 $OP$ 的 $\dfrac{1}{10}$，
+那么 10 级这样的台阶，高度就翻倍。如果我们取 20 级，每级是所示
+高度的一半，最后高度仍恰好翻倍。或者 $n$ 级这样的台阶，每级是原
+高度 $OP$ 的 $\dfrac1n$，就足以使高度翻倍。这是单利的情形。这里
+是 1 长到变成 2。
+
+在图 37 中，我们有等比级数的相应说明。每个连续纵坐标是前一个的
+$1+\dfrac1n$，即 $\dfrac{n+1}{n}$ 倍。台阶不相等，因为每级台阶现在
+是曲线那一部分纵坐标的 $\dfrac1n$。如果我们真的有 10 级，以
+$\left(1+\dfrac{1}{10}\right)$ 为乘因子，最终总量将是
+$\left(1+\dfrac{1}{10}\right)^{10}$ 或原 1 的 2.594 倍。但只要我们取
+$n$ 足够大（相应的 $\dfrac1n$ 足够小），1 将长到的最终值
+$\left(1+\dfrac1n\right)^{n}$ 将是 2.71828。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65,>=Stealth]\draw[->](0,0)--(4.4,0) node[right]{$T$};\draw[->](0,0)--(0,3.4);\draw[thick](0,1)--(4,3);\foreach \i in {0,...,9}{\draw[dashed](\i*0.4,0)--(\i*0.4,{1+\i*0.2});}\node at (0.2,1.2){$P$};\node at (2,-0.55){\small 图 36: 单利（等步）};\end{tikzpicture}\hspace{0.8cm}
+\begin{tikzpicture}[scale=0.65,>=Stealth]\draw[->](0,0)--(4.4,0) node[right]{$T$};\draw[->](0,0)--(0,3.4);\draw[thick,domain=0:4,samples=60] plot (\x,{exp(0.25*\x)});\node at (0.2,1.2){$P$};\node at (2,-0.55){\small 图 37: 复利（等比）};\end{tikzpicture}
+\end{center}
+
+\textbf{$\epsilon$。} 数学家给这个神秘的数 2.7182818 等指定了希腊字母
+$\epsilon$（读作 epsilon）作为符号。所有中学生都知道希腊字母 $\pi$
+（叫作 pi）代表 3.141592 等；但他们中有多少人知道 epsilon 表示
+2.71828？然而它甚至是比 $\pi$ 更重要的数！
+
+那么，epsilon 是什么？假设我们让 1 按单利生长直到变成 2；那么，
+如果在相同名义利率下、相同时间内，我们让 1 按真正的复利而不是
+单利生长，它将长到 epsilon 的值。
+
+这种在每一瞬间正比于那一瞬间大小而生长的过程，有些人叫作对数
+生长速率。单位对数生长速率是那种在单位时间内使 1 长到 2.718281
+的速率。它也可以叫作有机生长速率：因为有机生长（在某些情形下）
+的特征是，有机体在给定时间内的增量正比于有机体自身的大小。
+
+如果我们取 100\% 为速率单位，任何固定时期为时间单位，那么让 1
+以单位速率算术地生长单位时间的结果将是 2，而让 1 以单位速率
+对数地生长相同时间的结果将是 $2.71828\ldots$。
+
+\textbf{再谈 $\epsilon$。} 我们已经看到，我们需要知道当 $n$ 变得无穷大时，
+式子 $\left(1+\dfrac1n\right)^{n}$ 达到什么值。算术上，这里列表给出
+许多值（任何人都能借助普通对数表算出），是通过假定 $n=2$；$n=5$；
+$n=10$；等等，直到 $n=10,000$ 得到的。
+\[ \begin{aligned} \left(1+\frac12\right)^{2}&=2.25.\\ \left(1+\frac15\right)^{5}&=2.489.\\ \left(1+\frac{1}{10}\right)^{10}&=2.594.\\ \left(1+\frac{1}{20}\right)^{20}&=2.653.\\ \left(1+\frac{1}{100}\right)^{100}&=2.704.\\ \left(1+\frac{1}{1000}\right)^{1000}&=2.7171.\\ \left(1+\frac{1}{10,000}\right)^{10,000}&=2.7182. \end{aligned} \]
+
+然而，找出计算这个极其重要数字的另一种办法，是值得的。因此，
+我们将利用二项式定理，以那种著名的方式展开式子
+$\left(1+\dfrac1n\right)^{n}$。二项式定理给出规则
+\[ \begin{aligned} (a+b)^{n}=a^{n}&+n\frac{a^{n-1}b}{1!}+n(n-1)\frac{a^{n-2}b^{2}}{2!}\\ &+n(n-1)(n-2)\frac{a^{n-3}b^{3}}{3!}+\text{等等}. \end{aligned} \]
+令 $a=1$，$b=\dfrac1n$，得
+\[ \begin{aligned} \left(1+\frac1n\right)^{n}=1+1&+\frac{1}{2!}\left(\frac{n-1}{n}\right)+\frac{1}{3!}\frac{(n-1)(n-2)}{n^{2}}\\ &+\frac{1}{4!}\frac{(n-1)(n-2)(n-3)}{n^{3}}+\text{等等}. \end{aligned} \]
+现在，如果假设 $n$ 变得无穷大，比如十亿，或十亿个十亿，那么
+$n-1$、$n-2$、$n-3$ 等都将实际上等于 $n$；级数于是变成
+\[ \epsilon=1+1+\frac{1}{2!}+\frac{1}{3!}+\frac{1}{4!}+\text{等等}\ldots \]
+把这个迅速收敛的级数取任意多项，我们能把和算到任何想要的精度。
+这里是十项的计算：
+\[ \begin{aligned} &1.000000\\ \text{除以 }1\quad &1.000000\\ \text{除以 }2\quad &0.500000\\ \text{除以 }3\quad &0.166667\\ \text{除以 }4\quad &0.041667\\ \text{除以 }5\quad &0.008333\\ \text{除以 }6\quad &0.001389\\ \text{除以 }7\quad &0.000198\\ \text{除以 }8\quad &0.000025\\ \text{除以 }9\quad &\underline{0.000002}\\ \text{总计}\quad &\underline{2.718281} \end{aligned} \]
+$\epsilon$ 与 1 不可公度，类似于 $\pi$，是无穷不循环小数。
+
+\textbf{指数级数。} 我们还需要另一个级数。再次利用二项式定理，展开
+式子 $\left(1+\dfrac1n\right)^{nx}$，当我们使 $n$ 无穷大时，它与
+$\epsilon^{x}$ 相同。
+\[ \begin{aligned} \epsilon^{x}=&\ 1^{nx}+nx\frac{1^{nx-1}\left(\frac1n\right)}{1!}+nx(nx-1)\frac{1^{nx-2}\left(\frac1n\right)^{2}}{2!}\\ &+nx(nx-1)(nx-2)\frac{1^{nx-3}\left(\frac1n\right)^{3}}{3!}+\text{等等}\\ =&\ 1+x+\frac{1}{2!}\cdot\frac{n^{2}x^{2}-nx}{n^{2}}+\frac{1}{3!}\cdot\frac{n^{3}x^{3}-3n^{2}x^{2}+2nx}{n^{3}}+\text{等等}\\ =&\ 1+x+\frac{x^{2}-\frac{x}{n}}{2!}+\frac{x^{3}-\frac{3x^{2}}{n}+\frac{2x}{n^{2}}}{3!}+\text{等等}. \end{aligned} \]
+但当 $n$ 变得无穷大时，这简化为如下：
+\[ \epsilon^{x}=1+x+\frac{x^{2}}{2!}+\frac{x^{3}}{3!}+\frac{x^{4}}{4!}+\text{等等}\ldots \]
+这个级数叫作指数级数。\index{zhishujishu@指数级数}
+
+$\epsilon$ 被认为重要的重大理由是，$\epsilon^{x}$ 拥有任何其他 $x$
+函数都不拥有的性质：当你对它求导时，它的值保持不变；换句话说，
+它的微分系数与它自身相同。这通过把它对 $x$ 求导立刻可以看出，如下：
+\[ \begin{aligned} \frac{d(\epsilon^{x})}{dx}=0+1+\frac{2x}{1\cdot2}+\frac{3x^{2}}{1\cdot2\cdot3}&+\frac{4x^{3}}{1\cdot2\cdot3\cdot4}\\ &+\frac{5x^{4}}{1\cdot2\cdot3\cdot4\cdot5}+\text{等等}\\ \text{即}\quad =1+x+\frac{x^{2}}{1\cdot2}+\frac{x^{3}}{1\cdot2\cdot3}&+\frac{x^{4}}{1\cdot2\cdot3\cdot4}+\text{等等}, \end{aligned} \]
+这与原级数完全相同。
+
+现在我们本可以反过来干，说：来吧；让我们找出 $x$ 的一个函数，
+使得它的微分系数与它自身相同。或者，有没有任何只含 $x$ 幂的式子，
+求导后不变？因此，假设普遍式子为
+\[ y=A+Bx+Cx^{2}+Dx^{3}+Ex^{4}+\text{等等}, \]
+（其中系数 $A,B,C$ 等必须确定），并对它求导。
+\[ \frac{dy}{dx}=B+2Cx+3Dx^{2}+4Ex^{3}+\text{等等}. \]
+现在，如果这个新式子真的与它所由导出的式子相同，显然 $A$ 必须
+$=B$；$C=\dfrac{B}{2}=\dfrac{A}{1\cdot2}$；
+$D=\dfrac{C}{3}=\dfrac{A}{1\cdot2\cdot3}$；
+$E=\dfrac{D}{4}=\dfrac{A}{1\cdot2\cdot3\cdot4}$，等等。变化规律因此是
+\[ y=A\left(1+\frac{x}{1}+\frac{x^{2}}{1\cdot2}+\frac{x^{3}}{1\cdot2\cdot3}+\frac{x^{4}}{1\cdot2\cdot3\cdot4}+\text{等等}\right). \]
+如果现在为了进一步简单取 $A=1$，我们有
+\[ y=1+\frac{x}{1}+\frac{x^{2}}{1\cdot2}+\frac{x^{3}}{1\cdot2\cdot3}+\frac{x^{4}}{1\cdot2\cdot3\cdot4}+\text{等等}. \]
+对它求导任意多次，总是给出同一个级数。
+
+如果现在取 $A=1$ 的特定情形，计算级数，我们将简单地得到
+\[ \begin{aligned} \text{当 }x=1\text{ 时},&\quad y=2.718281\ \text{等};\quad\text{即 }y=\epsilon;\\ \text{当 }x=2\text{ 时},&\quad y=(2.718281\ \text{等})^{2};\quad\text{即 }y=\epsilon^{2};\\ \text{当 }x=3\text{ 时},&\quad y=(2.718281\ \text{等})^{3};\quad\text{即 }y=\epsilon^{3}; \end{aligned} \]
+因此
+\[ \text{当 }x=x\text{ 时},\quad y=(2.718281\ \text{等})^{x};\quad\text{即 }y=\epsilon^{x}, \]
+这样最终证明了
+\[ \epsilon^{x}=1+\frac{x}{1}+\frac{x^{2}}{1\cdot2}+\frac{x^{3}}{1\cdot2\cdot3}+\frac{x^{4}}{1\cdot2\cdot3\cdot4}+\text{等等}. \]
+
+[注——指数怎么读。为身边没有老师的人着想，说一句可能有用：
+$\epsilon^{x}$ 读作“epsilon 的 $x$ 次幂”；有些人读作“指数 $x$”。
+所以 $\epsilon^{pt}$ 读作“epsilon 的 $pt$ 次幂”或“指数 $pt$”。
+取几个类似式子：$\epsilon^{-2}$ 读作“epsilon 的负二次幂”或“指数负二”。
+$\epsilon^{-ax}$ 读作“epsilon 的负 $ax$ 次幂”或“指数负 $ax$”。]
+
+当然由此，$\epsilon^{y}$ 对 $y$ 求导保持不变。另外，$\epsilon^{ax}$，
+它等于 $(\epsilon^{a})^{x}$，对 $x$ 求导时将是 $a\epsilon^{ax}$，
+因为 $a$ 是常量。
+
+\section*{自然对数或纳皮尔对数}
+
+$\epsilon$ 重要的另一个理由是，它被对数发明者纳皮尔用作他的体系的
+底。如果 $y$ 是 $\epsilon^{x}$ 的值，那么 $x$ 是以 $\epsilon$ 为底的
+$y$ 的对数。或者，如果
+\[ \begin{aligned} &y=\epsilon^{x},\\ &x=\log_{\epsilon}y. \end{aligned} \]
+图 38 与图 39 中画出的两条曲线代表这些方程。算出的点是：
+\begin{center}
+图 38：\begin{tabular}{c|ccccc}\toprule $x$ & 0 & 0.5 & 1 & 1.5 & 2\\
+$y$ & 1 & 1.65 & 2.71 & 4.50 & 7.39\\\bottomrule\end{tabular}\quad
+图 39：\begin{tabular}{c|ccccc}\toprule $x$ & 1 & 2 & 3 & 4 & 8\\
+$y$ & 0 & 0.69 & 1.10 & 1.39 & 2.08\\\bottomrule\end{tabular}
+\end{center}
+（译注：原书图 38 表中 $x=2$ 时 $y$ 误作 7.69，应为 7.39；古登堡
+转录者已把图 38、39 对调以与正文一致，译本从之。见勘误表。）
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](-0.6,0)--(3.2,0) node[right]{$x$};\draw[->](0,0)--(0,4.4) node[above]{$y$};\draw[thick,domain=-0.5:2.1,samples=60] plot (\x,{0.55*exp(\x)});\node at (1.2,-0.65){\small 图 38: $y=\epsilon^x$};\end{tikzpicture}\hspace{1cm}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(4.6,0) node[right]{$x$};\draw[->](0,-1.4)--(0,3) node[above]{$y$};\draw[thick,domain=0.15:4.2,samples=60] plot (\x,{1.2*ln(\x)});\node at (2.2,-2.1){\small 图 39: $y=\log_\epsilon x$};\end{tikzpicture}
+\end{center}
+
+可以看到，尽管计算给出不同的作图点，结果却相同。两个方程实际上
+表示同一件事。
+
+由于许多使用普通对数（以 10 为底而不是以 $\epsilon$ 为底计算）的人
+不熟悉“自然”对数，说几句关于它们的话可能是值得的。加对数给出乘积
+对数的普通规则仍然成立；即
+\[ \log_{\epsilon}a+\log_{\epsilon}b=\log_{\epsilon}ab. \]
+幂的规则也成立；
+\[ n\times\log_{\epsilon}a=\log_{\epsilon}a^{n}. \]
+但由于 10 不再是底，不能仅通过给指数加 2 或 3 来乘以 100 或 1000。
+把自然对数换成普通对数，只需乘以 0.4343；即
+\[ \begin{aligned} \log_{10}x&=0.4343\times\log_{\epsilon}x,\\ \text{反过来},\quad \log_{\epsilon}x&=2.3026\times\log_{10}x. \end{aligned} \]
+
+\section*{指数与对数方程}
+
+现在让我们试着对含对数或指数的某些式子求导。取方程：
+\[ y=\log_{\epsilon}x. \]
+先把它化为
+\[ \epsilon^{y}=x, \]
+于是，由于 $\epsilon^{y}$ 对 $y$ 的微分是原函数不变（见原书第 139 页），
+\[ \frac{dx}{dy}=\epsilon^{y}, \]
+
+\begin{center}
+\textbf{有用的“纳皮尔对数”表}\\
+（也叫自然对数或双曲对数）\\[0.5em]
+\begin{tabular}{cc|cc}\toprule 数 & $\log_{\epsilon}$ & 数 & $\log_{\epsilon}$\\\midrule
+1 & 0.0000 & 6 & 1.7918\\
+1.1 & 0.0953 & 7 & 1.9459\\
+1.2 & 0.1823 & 8 & 2.0794\\
+1.5 & 0.4055 & 9 & 2.1972\\
+1.7 & 0.5306 & 10 & 2.3026\\
+2.0 & 0.6931 & 20 & 2.9957\\
+2.2 & 0.7885 & 50 & 3.9120\\
+2.5 & 0.9163 & 100 & 4.6052\\
+2.7 & 0.9933 & 200 & 5.2983\\
+2.8 & 1.0296 & 500 & 6.2146\\
+3.0 & 1.0986 & 1,000 & 6.9078\\
+3.5 & 1.2528 & 2,000 & 7.6009\\
+4.0 & 1.3863 & 5,000 & 8.5172\\
+4.5 & 1.5041 & 10,000 & 9.2103\\
+5.0 & 1.6094 & 20,000 & 9.9035\\\bottomrule
+\end{tabular}
+\end{center}
+
+从反函数回到原函数，
+\[ \frac{dy}{dx}=\frac{1}{\frac{dx}{dy}}=\frac{1}{\epsilon^{y}}=\frac{1}{x}. \]
+现在这是一个非常古怪的结果。它可以写成
+\[ \frac{d(\log_{\epsilon}x)}{dx}=x^{-1}. \]
+注意，$x^{-1}$ 是我们用幂求导规则永远得不到的结果。那条规则
+（原书第 24 页）是乘以幂次，并把幂次降低 1。于是，对 $x^{3}$ 求导
+给我们 $3x^{2}$；对 $x^{2}$ 求导给我们 $2x^{1}$。但对 $x^{0}$ 求导
+不给我们 $x^{-1}$ 或 $0\times x^{-1}$，因为 $x^{0}$ 本身 $=1$，
+是常量。当我们到达积分那一章时，我们必须回到这个古怪事实：
+对 $\log_{\epsilon}x$ 求导给我们 $\dfrac1x$。
+
+现在，试对
+\[ y=\log_{\epsilon}(x+a), \]
+求导，即
+\[ \epsilon^{y}=x+a; \]
+我们有 $\dfrac{d(x+a)}{dy}=\epsilon^{y}$，因为 $\epsilon^{y}$ 的微分
+保持 $\epsilon^{y}$。这给出
+\[ \frac{dx}{dy}=\epsilon^{y}=x+a; \]
+于是，回到原函数（见原书第 128 页），得
+\[ \frac{dy}{dx}=\frac{1}{\frac{dx}{dy}}=\frac{1}{x+a}. \]
+
+接下来试
+\[ y=\log_{10}x. \]
+先乘以模数 0.4343 换成自然对数。这给出
+\[ \begin{aligned} y&=0.4343\log_{\epsilon}x;\\ \text{于是}\quad \frac{dy}{dx}&=\frac{0.4343}{x}. \end{aligned} \]
+
+下一件事不那么简单。试这个：
+\[ y=a^{x}. \]
+取两边对数，得
+\[ \begin{aligned} \log_{\epsilon}y&=x\log_{\epsilon}a,\\ \text{即}\quad x=\frac{\log_{\epsilon}y}{\log_{\epsilon}a}&=\frac{1}{\log_{\epsilon}a}\times\log_{\epsilon}y. \end{aligned} \]
+由于 $\dfrac{1}{\log_{\epsilon}a}$ 是常量，得
+\[ \frac{dx}{dy}=\frac{1}{\log_{\epsilon}a}\times\frac1y=\frac{1}{a^{x}\times\log_{\epsilon}a}; \]
+于是，回到原函数，
+\[ \frac{dy}{dx}=\frac{1}{\frac{dx}{dy}}=a^{x}\times\log_{\epsilon}a. \]
+我们看到，既然
+\[ \frac{dx}{dy}\times\frac{dy}{dx}=1\quad\text{而}\quad \frac{dx}{dy}=\frac1y\times\frac{1}{\log_{\epsilon}a},\quad \frac1y\times\frac{dy}{dx}=\log_{\epsilon}a. \]
+我们会发现，每当有 $\log_{\epsilon}y=$ $x$ 的函数这样的式子，我们总有
+$\dfrac1y\dfrac{dy}{dx}=$ 那个 $x$ 函数的微分系数，所以我们本可以从
+$\log_{\epsilon}y=x\log_{\epsilon}a$ 立刻写出
+\[ \frac1y\frac{dy}{dx}=\log_{\epsilon}a\quad\text{而}\quad \frac{dy}{dx}=a^{x}\log_{\epsilon}a. \]
+
+现在让我们尝试进一步的例子。
+
+例子。
+
+（1）$y=\epsilon^{-ax}$。令 $-ax=z$；则 $y=\epsilon^{z}$。
+\[ \frac{dy}{dz}=\epsilon^{z};\quad \frac{dz}{dx}=-a;\quad\text{于是}\quad \frac{dy}{dx}=-a\epsilon^{-ax}. \]
+或这样：
+\[ \log_{\epsilon}y=-ax;\quad \frac1y\frac{dy}{dx}=-a;\quad \frac{dy}{dx}=-ay=-a\epsilon^{-ax}. \]
+
+（2）$y=\epsilon^{\frac{x^{2}}{3}}$。令 $\dfrac{x^{2}}{3}=z$；则 $y=\epsilon^{z}$。
+\[ \frac{dy}{dz}=\epsilon^{z};\quad \frac{dz}{dx}=\frac{2x}{3};\quad \frac{dy}{dx}=\frac{2x}{3}\epsilon^{\frac{x^{2}}{3}}. \]
+或这样：
+\[ \log_{\epsilon}y=\frac{x^{2}}{3};\quad \frac1y\frac{dy}{dx}=\frac{2x}{3};\quad \frac{dy}{dx}=\frac{2x}{3}\epsilon^{\frac{x^{2}}{3}}. \]
+
+（3）$y=\epsilon^{\frac{2x}{x+1}}$。
+\[ \begin{aligned} \log_{\epsilon}y&=\frac{2x}{x+1},\quad \frac1y\frac{dy}{dx}=\frac{2(x+1)-2x}{(x+1)^{2}};\\ \text{于是}\quad \frac{dy}{dx}&=\frac{2}{(x+1)^{2}}\epsilon^{\frac{2x}{x+1}}. \end{aligned} \]
+用写 $\dfrac{2x}{x+1}=z$ 检验。
+
+（4）$y=\epsilon^{\sqrt{x^{2}+a}}$。$\log_{\epsilon}y=(x^{2}+a)^{\frac12}$。
+\[ \frac1y\frac{dy}{dx}=\frac{x}{(x^{2}+a)^{\frac12}}\quad\text{而}\quad \frac{dy}{dx}=\frac{x\times\epsilon^{\sqrt{x^{2}+a}}}{(x^{2}+a)^{\frac12}}. \]
+因为若 $(x^{2}+a)^{\frac12}=u$，$x^{2}+a=v$，$u=v^{\frac12}$，
+\[ \frac{du}{dv}=\frac{1}{2v^{\frac12}};\quad \frac{dv}{dx}=2x;\quad \frac{du}{dx}=\frac{x}{(x^{2}+a)^{\frac12}}. \]
+用写 $\sqrt{x^{2}+a}=z$ 检验。
+
+（5）$y=\log(a+x^{3})$。令 $(a+x^{3})=z$；则 $y=\log_{\epsilon}z$。
+\[ \frac{dy}{dz}=\frac1z;\quad \frac{dz}{dx}=3x^{2};\quad\text{于是}\quad \frac{dy}{dx}=\frac{3x^{2}}{a+x^{3}}. \]
+
+（6）$y=\log_{\epsilon}\left\{3x^{2}+\sqrt{a+x^{2}}\right\}$。
+令 $3x^{2}+\sqrt{a+x^{2}}=z$；则 $y=\log_{\epsilon}z$。
+\[ \begin{aligned} &\frac{dy}{dz}=\frac1z;\quad \frac{dz}{dx}=6x+\frac{x}{\sqrt{x^{2}+a}};\\ &\frac{dy}{dx}=\frac{6x+\frac{x}{\sqrt{x^{2}+a}}}{3x^{2}+\sqrt{a+x^{2}}}=\frac{x\left(1+6\sqrt{x^{2}+a}\right)}{\left(3x^{2}+\sqrt{x^{2}+a}\right)\sqrt{x^{2}+a}}. \end{aligned} \]
+
+（7）$y=(x+3)^{2}\sqrt{x-2}$。
+\[ \begin{aligned} \log_{\epsilon}y&=2\log_{\epsilon}(x+3)+\frac12\log_{\epsilon}(x-2).\\ \frac1y\frac{dy}{dx}&=\frac{2}{(x+3)}+\frac{1}{2(x-2)};\\ \frac{dy}{dx}&=(x+3)^{2}\sqrt{x-2}\left\{\frac{2}{x+3}+\frac{1}{2(x-2)}\right\}. \end{aligned} \]
+
+（8）$y=(x^{2}+3)^{3}(x^{3}-2)^{\frac23}$。
+\[ \begin{aligned} \log_{\epsilon}y&=3\log_{\epsilon}(x^{2}+3)+\frac23\log_{\epsilon}(x^{3}-2);\\ \frac1y\frac{dy}{dx}&=3\frac{2x}{(x^{2}+3)}+\frac23\frac{3x^{2}}{x^{3}-2}=\frac{6x}{x^{2}+3}+\frac{2x^{2}}{x^{3}-2}. \end{aligned} \]
+因为若 $y=\log_{\epsilon}(x^{2}+3)$，令 $x^{2}+3=z$，$u=\log_{\epsilon}z$。
+\[ \frac{du}{dz}=\frac1z;\quad \frac{dz}{dx}=2x;\quad \frac{du}{dx}=\frac{2x}{x^{2}+3}. \]
+同样，若 $v=\log_{\epsilon}(x^{3}-2)$，$\dfrac{dv}{dx}=\dfrac{3x^{2}}{x^{3}-2}$，而
+\[ \frac{dy}{dx}=(x^{2}+3)^{3}(x^{3}-2)^{\frac23}\left\{\frac{6x}{x^{2}+3}+\frac{2x^{2}}{x^{3}-2}\right\}. \]
+
+（9）$y=\dfrac{\sqrt{x^{2}+a}}{\sqrt[3]{x^{3}-a}}$。
+\[ \begin{aligned} \log_{\epsilon}y&=\frac12\log_{\epsilon}(x^{2}+a)-\frac13\log_{\epsilon}(x^{3}-a).\\ \frac1y\frac{dy}{dx}&=\frac12\frac{2x}{x^{2}+a}-\frac13\frac{3x^{2}}{x^{3}-a}=\frac{x}{x^{2}+a}-\frac{x^{2}}{x^{3}-a} \end{aligned} \]
+而
+\[ \frac{dy}{dx}=\frac{\sqrt{x^{2}+a}}{\sqrt[3]{x^{3}-a}}\left\{\frac{x}{x^{2}+a}-\frac{x^{2}}{x^{3}-a}\right\}. \]
+
+（10）$y=\dfrac{1}{\log_{\epsilon}x}$。
+\[ \frac{dy}{dx}=\frac{\log_{\epsilon}x\times0-1\times\frac1x}{\log_{\epsilon}^{2}x}=-\frac{1}{x\log_{\epsilon}^{2}x}. \]
+
+（11）$y=\sqrt[3]{\log_{\epsilon}x}=(\log_{\epsilon}x)^{\frac13}$。
+令 $z=\log_{\epsilon}x$；$y=z^{\frac13}$。
+\[ \frac{dy}{dz}=\frac13z^{-\frac23};\quad \frac{dz}{dx}=\frac1x;\quad \frac{dy}{dx}=\frac{1}{3x\sqrt[3]{\log_{\epsilon}^{2}x}}. \]
+
+（12）$y=\left(\dfrac{1}{a^{x}}\right)^{ax}$。
+\[ \begin{aligned} \log_{\epsilon}y&=ax\left(\log_{\epsilon}1-\log_{\epsilon}a^{x}\right)=-ax\log_{\epsilon}a^{x}.\\ \frac1y\frac{dy}{dx}&=-ax\times a^{x}\log_{\epsilon}a-a\log_{\epsilon}a^{x}.\\ \text{而}\quad \frac{dy}{dx}&=-\left(\frac{1}{a^{x}}\right)^{ax}\left(x\times a^{x+1}\log_{\epsilon}a+a\log_{\epsilon}a^{x}\right). \end{aligned} \]
+
+现在试下列习题。
+
+\begin{exercises}{XII}
+\item 对 $y=b\left(\epsilon^{ax}-\epsilon^{-ax}\right)$ 求导。
+\item 求式子 $u=at^{2}+2\log_{\epsilon}t$ 对 $t$ 的微分系数。
+\item 若 $y=n^{t}$，求 $\dfrac{d(\log_{\epsilon}y)}{dt}$。
+\item 证明：如果 $y=\dfrac1b\cdot\dfrac{a^{bx}}{\log_{\epsilon}a}$，
+$\dfrac{dy}{dx}=a^{bx}$。
+\item 若 $w=pv^{n}$，求 $\dfrac{dw}{dv}$。
+\item 对 $y=\log_{\epsilon}x^{n}$ 求导。
+\item 对 $y=3\epsilon^{-\frac{x}{x-1}}$ 求导。
+\item 对 $y=(3x^{2}+1)\epsilon^{-5x}$ 求导。
+\item 对 $y=\log_{\epsilon}(x^{a}+a)$ 求导。
+\item 对 $y=(3x^{2}-1)(\sqrt{x}+1)$ 求导。
+\item 对 $y=\dfrac{\log_{\epsilon}(x+3)}{x+3}$ 求导。
+\item 对 $y=a^{x}\times x^{a}$ 求导。
+\item 开尔文勋爵证明，通过海底电缆发信号的速度取决于缆芯外径与所包
+铜线直径之比的值。如果这个比叫作 $y$，那么每分钟能发的信号数 $s$
+可以用公式 $s=ay^{2}\log_{\epsilon}\dfrac1y$ 表示；其中 $a$ 是取决于
+长度与材料质量的常量。证明：如果这些给定，$s$ 将在 $y=1\div\sqrt{\epsilon}$
+时最大。
+\item 求 $y=x^{3}-\log_{\epsilon}x$ 的极大或极小。
+\item 对 $y=\log_{\epsilon}\left(ax\epsilon^{x}\right)$ 求导。
+\item 对 $y=\left(\log_{\epsilon}ax\right)^{3}$ 求导。
+\end{exercises}
+
+\section*{对数曲线}
+
+让我们回到连续纵坐标成等比级数的曲线，如方程 $y=bp^{x}$ 所代表的。
+令 $x=0$，我们看到 $b$ 是 $y$ 的初始高度。然后当
+\[ x=1,\quad y=bp;\quad x=2,\quad y=bp^{2};\quad x=3,\quad y=bp^{3},\quad\text{等等}. \]
+我们也看到，$p$ 是任何纵坐标高度与紧前一个纵坐标
+高度之比的数值。在图 40 中，我们取 $p$ 为 $\dfrac65$；每个纵坐标
+是前一个的 $\dfrac65$ 高。
+
+如果两个连续纵坐标这样以恒定比相关，它们的对数将有恒定差；所以，
+如果我们画一条新曲线，图 41，以 $\log_{\epsilon}y$ 值作纵坐标，
+它将是一条以相等台阶向上倾斜的直线。事实上，从方程推出，
+\[ \begin{aligned} &\log_{\epsilon}y=\log_{\epsilon}b+x\cdot\log_{\epsilon}p,\\ \text{于是}\quad &\log_{\epsilon}y-\log_{\epsilon}b=x\cdot\log_{\epsilon}p. \end{aligned} \]
+现在，由于 $\log_{\epsilon}p$ 只是一个数，可以写成 $\log_{\epsilon}p=a$，
+推出
+\[ \log_{\epsilon}\frac{y}{b}=ax, \]
+方程取新形式
+\[ y=b\epsilon^{ax}. \]
+
+\section*{衰减曲线}
+\index{shuaijianquxian@衰减曲线}
+
+如果我们取 $p$ 为真分数（小于 1），曲线显然将趋于向下沉，如图 42，
+其中每个连续纵坐标是前一个高度的 $\frac34$。方程仍是
+\[ y=bp^{x}; \]
+但由于 $p$ 小于 1，$\log_{\epsilon}p$ 将是负量，可以写成 $-a$；
+所以 $p=\epsilon^{-a}$，现在我们曲线的方程取形式
+\[ y=b\epsilon^{-ax}. \]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(4.6,0) node[right]{$x$};\draw[->](0,0)--(0,3.6) node[above]{$y$};\draw[thick,domain=0:4.2,samples=60] plot (\x,{0.7*exp(0.32*\x)});\node at (2.2,-0.55){\small 图 40: $y=bp^x$，$p=\frac65$};\end{tikzpicture}\hspace{0.7cm}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(4.6,0) node[right]{$x$};\draw[->](0,0)--(0,3.6) node[above]{$\log_\epsilon y$};\draw[thick](0,0.6)--(4.2,3.2);\node at (2.2,-0.55){\small 图 41: $\log_\epsilon y$ 对 $x$ 成直线};\end{tikzpicture}\hspace{0.7cm}
+\begin{tikzpicture}[scale=0.6,>=Stealth]\draw[->](0,0)--(4.6,0) node[right]{$x$};\draw[->](0,0)--(0,3.6) node[above]{$y$};\draw[thick,domain=0:4.2,samples=60] plot (\x,{3*exp(-0.55*\x)});\node at (2.2,-0.55){\small 图 42: 衰减曲线};\end{tikzpicture}
+\end{center}
+
+这个式子的重要性在于，当自变量是时间时，方程代表许多物理过程的
+进程，其中某物逐渐衰亡。于是，热物体的冷却（在牛顿著名的“冷却
+定律”中）由方程
+\[ \theta_{t}=\theta_{0}\epsilon^{-at} \]
+代表；其中 $\theta_{0}$ 是热物体高出周围环境的原温度过剩，
+$\theta_{t}$ 是时间 $t$ 末的温度过剩，$a$ 是常量——即衰减常量，
+取决于物体暴露的表面量、它的传导与辐射系数等。
+
+类似公式
+\[ Q_{t}=Q_{0}\epsilon^{-at} \]
+用来表示一个带电体的电荷，它原有电荷 $Q_{0}$，正以衰减常量 $a$
+漏掉；这个常量在这种情形下取决于物体的电容与漏电路径的电阻。
+
+给柔性弹簧的振荡过一段时间衰亡；运动振幅的衰亡可以用类似方式表示。
+
+事实上，$\epsilon^{-at}$ 作为衰减因子，适用于一切减小速率正比于
+正在减小之物大小的现象；或者用我们通常的符号，$\dfrac{dy}{dt}$ 在
+每一瞬间正比于 $y$ 在那一瞬间的值。因为我们只需看上面的图 42 曲线，
+就会看到，在它的每一部分，斜率 $\dfrac{dy}{dx}$ 正比于高度 $y$；
+$y$ 变小时曲线变平。用符号表示，如下
+\[ y=b\epsilon^{-ax} \]
+或
+\[ \log_{\epsilon}y=\log_{\epsilon}b-ax\log_{\epsilon}\epsilon=\log_{\epsilon}b-ax, \]
+求导，
+\[ \frac1y\frac{dy}{dx}=-a; \]
+于是
+\[ \frac{dy}{dx}=b\epsilon^{-ax}\times(-a)=-ay; \]
+或者，用文字说，曲线斜率向下，正比于 $y$ 与常量 $a$。
+
+如果我们取方程形式 $y=bp^{x}$，我们本会得到相同结果；因为那时
+\[ \begin{aligned} y&=bp^{x};\\ \frac{dy}{dx}&=bp^{x}\times\log_{\epsilon}p. \end{aligned} \]
+但
+\[ \log_{\epsilon}p=-a; \]
+给我们
+\[ \frac{dy}{dx}=y\times(-a)=-ay, \]
+如前。
+
+\textbf{时间常量。} 在“衰减因子”$\epsilon^{-at}$ 的式子中，量 $a$ 是
+另一个叫作“时间常量”的量的倒数，我们可以用符号 $T$ 表示它。那么
+衰减因子将写成 $\epsilon^{-\frac{t}{T}}$；令 $t=T$ 可以看到，$T$
+（或 $\dfrac1a$）的意义是：这是原量（在前面例子中叫作 $\theta_{0}$
+或 $Q_{0}$）衰减到它的 $\dfrac1\epsilon$ 部分——即 0.3678——
+所需的时间长度。
+
+$\epsilon^{x}$ 与 $\epsilon^{-x}$ 的值在物理学不同分支中不断需要，
+由于它们在很少几套数学表中给出，一些值为了方便列表在原书第 157 页。
+
+作为使用这张表的例子，假设有一个热物体在冷却，实验开始时
+（即 $t=0$ 时）它比周围物体热 $72^{\circ}$，如果它冷却的时间常量
+是 20 分钟（即它需要 20 分钟使温度过剩降到 $72^{\circ}$ 的
+$\dfrac1\epsilon$ 部分），那么我们可以算出在任何给定时间 $t$ 它将
+降到多少。比如，令 $t$ 为 60 分钟。那么 $\dfrac{t}{T}=60\div20=3$，
+我们必须求 $\epsilon^{-3}$ 的值，然后把原 $72^{\circ}$ 乘以它。
+表显示 $\epsilon^{-3}$ 是 0.0498。所以 60 分钟末温度过剩将降到
+$72^{\circ}\times0.0498=3.586^{\circ}$。
+
+\begin{center}
+\textbf{有机生长定律表}\\[0.5em]
+\begin{tabular}{cccc}\toprule $x$ & $\epsilon^{x}$ & $\epsilon^{-x}$ & $1-\epsilon^{-x}$\\\midrule
+0.00 & 1.0000 & 1.0000 & 0.0000\\
+0.10 & 1.1052 & 0.9048 & 0.0952\\
+0.50 & 1.6487 & 0.6065 & 0.3935\\
+0.75 & 2.1170 & 0.4724 & 0.5276\\
+0.90 & 2.4596 & 0.4066 & 0.5934\\
+1.00 & 2.7183 & 0.3679 & 0.6321\\
+1.10 & 3.0042 & 0.3329 & 0.6671\\
+1.20 & 3.3201 & 0.3012 & 0.6988\\
+1.25 & 3.4903 & 0.2865 & 0.7135\\
+1.50 & 4.4817 & 0.2231 & 0.7769\\
+1.75 & 5.755 & 0.1738 & 0.8262\\
+2.00 & 7.389 & 0.1353 & 0.8647\\
+2.50 & 12.182 & 0.0821 & 0.9179\\
+3.00 & 20.086 & 0.0498 & 0.9502\\
+3.50 & 33.115 & 0.0302 & 0.9698\\
+4.00 & 54.598 & 0.0183 & 0.9817\\
+4.50 & 90.017 & 0.0111 & 0.9889\\
+5.00 & 148.41 & 0.0067 & 0.9933\\
+5.50 & 244.69 & 0.0041 & 0.9959\\
+6.00 & 403.43 & 0.00248 & 0.99752\\
+7.50 & 1808.04 & 0.00055 & 0.99947\\
+10.00 & 22026.5 & 0.000045 & 0.999955\\\bottomrule
+\end{tabular}
+\end{center}
+（译注：原表 $x=0.10$ 行 $\epsilon^{-x}$ 误作 0.8187、$1-\epsilon^{-x}$
+误作 0.1813，应为 0.9048 与 0.0952；下文例（1）用的正是 0.9048。
+见勘误表。）
+
+进一步的例子。
+
+（1）导体中电流强度在施加产生它的电动势后时间 $t$ 秒时，由式子
+$C=\dfrac{E}{R}\left\{1-\epsilon^{-\frac{Rt}{L}}\right\}$ 给出。
+时间常量是 $\dfrac{L}{R}$。如果 $E=10$，$R=1$，$L=0.01$；那么当
+$t$ 非常大时，$\epsilon^{-\frac{Rt}{L}}$ 项变为 0\footnote{原书误作
+变为 1，见勘误表。}，$C=\dfrac{E}{R}=10$；另外
+\[ \frac{L}{R}=T=0.01. \]
+它在任意时间的值可以写成：
+\[ C=10-10\epsilon^{-\frac{t}{0.01}}, \]
+时间常量为 0.01。这意味着，可变项需要 0.01 秒降到它初始值
+$10\epsilon^{-\frac{0}{0.01}}=10$ 的 $\dfrac1\epsilon=0.3678$。
+
+要找比如 $t=0.001$ 秒时电流的值，$\dfrac{t}{T}=0.1$，
+$\epsilon^{-0.1}=0.9048$（从表）。由此，0.001 秒后，可变项是
+$0.9048\times10=9.048$，实际电流是 $10-9.048=0.952$。同样，
+0.1 秒末，
+\[ \frac{t}{T}=10;\quad \epsilon^{-10}=0.000045; \]
+可变项是 $10\times0.000045=0.00045$，电流为 9.9995。
+
+（2）一束光通过厚度 $l$ 厘米的某种透明介质后的强度 $I$ 是
+$I=I_{0}\epsilon^{-Kl}$，其中 $I_{0}$ 是光束的初始强度，$K$ 是
+“吸收常量”。这个常量通常由实验求得。如果测得，比如，一束光通过
+10 厘米某种透明介质时强度减小 18\%，这意味着
+$82=100\times\epsilon^{-K\times10}$ 即 $\epsilon^{-10K}=0.82$，
+从表看出 $10K=0.20$ 非常近；于是 $K=0.02$。
+
+要找使强度降到一半值的厚度，必须求满足等式
+$50=100\times\epsilon^{-0.02l}$ 即 $0.5=\epsilon^{-0.02l}$ 的 $l$ 值。
+它通过把这个方程写成对数形式求得，即
+\[ \log 0.5=-0.02\times l\times\log\epsilon, \]
+给出
+\[ l=\frac{-0.3010}{-0.02\times0.4343}=34.7\ \text{厘米左右}. \]
+
+（3）尚未发生转变的放射性物质的量 $Q$，已知与物质的初始量 $Q_{0}$
+由关系 $Q=Q_{0}\epsilon^{-\lambda t}$ 联系，其中 $\lambda$ 是常量，
+$t$ 是自转变开始以来流逝的时间（秒）。对于“镭 A”，如果时间以秒
+表示，实验表明 $\lambda=3.85\times10^{-3}$。求转变一半物质所需
+时间。（这个时间叫作物质的“平均寿命”——今称半衰期。）我们有
+$0.5=\epsilon^{-0.00385t}$。
+\[ \log 0.5=-0.00385t\times\log\epsilon; \]
+而
+\[ t=3\ \text{分钟左右}. \]
+
+\begin{exercises}{XIII}
+\item 画曲线 $y=b\epsilon^{-\frac{t}{T}}$；其中 $b=12$，$T=8$，
+$t$ 取从 0 到 20 的各种值。
+\item 如果一个热物体冷却，使得 24 分钟内它的温度过剩降到初始量
+的一半，推导时间常量，并求它冷却到原过剩的 1\% 需要多久。
+\item 画曲线 $y=100\left(1-\epsilon^{-2t}\right)$。
+\item 下列方程给出非常相似的曲线：
+\[ \begin{aligned} \text{(i)}\quad y&=\frac{ax}{x+b};\\ \text{(ii)}\quad y&=a\left(1-\epsilon^{-\frac{x}{b}}\right);\\ \text{(iii)}\quad y&=\frac{a}{90^{\circ}}\arctan\left(\frac{x}{b}\right). \end{aligned} \]
+画全部三条曲线，取 $a=100$ 毫米；$b=30$ 毫米。
+\item 如果 (a) $y=x^{x}$；(b) $y=\left(\epsilon^{x}\right)^{x}$；
+(c) $y=\epsilon^{x^{x}}$，求 $y$ 对 $x$ 的微分系数。
+\item 对于“钍 A”，$\lambda$ 的值是 5；求“平均寿命”，即在式子
+$Q=Q_{0}\epsilon^{-\lambda t}$ 中，量 $Q$ 的“钍 A”转变等于初始量
+$Q_{0}$ 一半所需的时间，$t$ 以秒计。
+\item 一个电容 $K=4\times10^{-6}$、充电到电势 $V_{0}=20$ 的电容器，
+正通过 10,000 欧姆电阻放电。求 (a) 0.1 秒后；(b) 0.01 秒后的电势
+$V$；假定电势下降遵循规则 $V=V_{0}\epsilon^{-\frac{t}{KR}}$。
+\item 一个带电绝缘金属球的电荷 $Q$ 在 10 分钟内从 20 降到 16 单位。
+如果 $Q=Q_{0}\times\epsilon^{-\mu t}$，$Q_{0}$ 是初始电荷，$t$ 以秒计，
+求漏电系数 $\mu$。由此求一半电荷漏掉所需时间。
+\item 电话线上的衰减可以从关系 $i=i_{0}\epsilon^{-\beta l}$ 确定，
+其中 $i$ 是初始强度 $i_{0}$ 的电话电流在 $t$ 秒后的强度；$l$ 是线路
+长度（公里），$\beta$ 是常量。对于 1910 年敷设的法英海底电缆，
+$\beta=0.0114$。求电缆末端（40 公里）的衰减，以及 $i$ 仍为原电流
+8\% 的长度（非常好听音的极限值）。
+\item 高度 $h$ 公里处大气压力 $p$ 由 $p=p_{0}\epsilon^{-kh}$ 给出；
+$p_{0}$ 是海平面压力（760 毫米）。10、20、50 公里处压力分别为
+199.2、42.2、0.32，求每种情形下的 $k$。用 $k$ 的平均值，求每种
+情形下的百分比误差。
+\item 求 $y=x^{x}$ 的极小或极大。
+\item 求 $y=x^{\frac1x}$ 的极小或极大。
+\item 求 $y=xa^{\frac1x}$ 的极小或极大。
+\end{exercises}

@@ -1,0 +1,206 @@
+
+% 原图 126fc,128fc,129fc：文字说明
+\Art{149} 多面体是由任意数目平面直线图形所界定的立体，这些图形称为它的面。当多面体的面是相似且相等的正多边形、立体角彼此相等时，多面体称为\emph{正}的。\index{duomianti@多面体}
+
+\Art{150} \emph{若 $\mathrm{S}$ 为任一多面体立体角数，$\mathrm{F}$ 为面数，$\mathrm{E}$ 为棱数，则 $\mathrm{S+F=E+2}$。}
+取多面体内任一点为球心，作半径 $r$ 的球，自球心向多面体每顶点作直线；设这些直线交球面的点以大圆弧连接，使球面被分成与多面体面数相同数目的多边形。
+记 $s$ 为这些多边形任一的角之和，$m$ 为其边数；则由第 99 条，多边形面积为 $r^2\{s-(m-2)\pi\}$。全部多边形面积之和是球面，即 $4\pi r^2$。故因多边形数目为 $F$，得
+\[
+4\pi=\sum s-\pi\sum m+2F\pi.
+\]
+今 $\sum s$ 表示多边形全部角之和，故等于 $2\pi\times$ 立体角数，即 $2\pi S$；$\sum m$ 等于全部多边形全部边数，即 $2E$，因为每棱产生一弧为两多边形公共。故
+\[
+4\pi=2\pi S-2\pi E+2F\pi;
+\]
+故 $S+F=E+2$。
+
+\Art{151} \emph{只能有五种正多面体。}
+记 $m$ 为正多面体每面边数，$n$ 为每立体角平面角数；则平面角总数以 $mF$、或 $nS$、或 $2E$ 表示；于是
+\[
+mF=nS=2E,\quad\text{且}\quad S+F=E+2;
+\]
+由此方程得
+\[
+S=\frac{4m}{2(m+n)-mn},\quad E=\frac{2mn}{2(m+n)-mn},\quad F=\frac{4n}{2(m+n)-mn}.
+\]
+这些表达式须为正整数，故我们须有 $2(m+n)$ 大于 $mn$；故
+\[
+\frac1m+\frac1n\text{ 须大于 }\frac12;
+\]
+但 $n$ 不能小于 3，使 $\dfrac1n$ 不能大于 $\dfrac13$，故 $\dfrac1m$ 须大于 $\dfrac16$；因 $m$ 须为整数且不能小于 3，$m$ 唯一容许值是 3、4、5。试验将发现满足全部必要条件的 $m$ 与 $n$ 唯一值如下；每正多面体以其平面面数得名。
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|l|}
+\hline
+$m$&$n$&$S$&$E$&$F$&正多面体名称\\
+\hline
+3&3&4&6&4&四面体或正棱锥\\
+4&3&8&12&6&六面体或立方体\\
+3&4&6&12&8&八面体\\
+5&3&20&30&12&十二面体\\
+3&5&12&30&20&二十面体\\
+\hline
+\end{tabular}
+\end{center}
+将看到证明确立了比陈述所说更多者；因为不设面等边等角且全相等。事实上证明了\emph{不能有多于五种立体，每种全部面边数相同，全部立体角由相同数目平面角形成。}
+
+\Art{152} \emph{形成任一多面体立体角的全部平面角之和是 $2(S-2)\pi$。}
+因若 $m$ 表示多面体任一面边数，该面内角之和由欧几里得 I.32 推论 1 为 $(m-2)\pi$。故全部面全部内角之和为 $\sum(m-2)\pi$，即 $\sum m\pi-2F\pi$，即 $2(E-F)\pi$，即 $2(S-2)\pi$。
+
+\Art{153} \emph{求正多面体两邻面倾角。}
+记 $AB$ 为两邻面公共棱，$C$ 与 $D$ 为面中心；在 $E$ 处平分 $AB$，连接 $CE$ 与 $DE$；$CE$ 与 $DE$ 将垂直于 $AB$，角 $CED$ 是两邻面倾角；我们记为 $I$。在包含 $CE$ 与 $DE$ 的平面中分别作 $CO$ 与 $DO$ 与 $CE$ 与 $DE$ 成直角，交于 $O$；以 $O$ 为球心作球交 $OA$、$OC$、$OE$ 于 $a$、$c$、$e$，使 $cae$ 形成球面三角形。因 $AB$ 垂直于 $CE$ 与 $DE$，它垂直于平面 $CED$，故包含 $AB$ 的平面 $AOB$ 垂直于平面 $CED$；故球面三角形角 $cea$ 为直角。记 $m$ 为多面体每面边数，$n$ 为形成每立体角的平面角数。则角 $ace=ACE=\dfrac{2\pi}{2m}=\dfrac\pi m$；角 $cae$ 是球上 $a$ 周围形成的 $n$ 个等角之一半，即 $cae=\dfrac{2\pi}{2n}=\dfrac\pi n$。由直角三角形 $cae$
+\[
+\cos cae=\cos cOe\sin ace,
+\]
+即 $\cos\dfrac\pi n=\cos\left(\dfrac\pi2-\dfrac{I}{2}\right)\sin\dfrac\pi m$；故
+\[
+\sin\frac{I}{2}=\frac{\cos\frac\pi n}{\sin\frac\pi m}.
+\]
+
+\Art{154} \emph{求正多面体内切球与外接球半径。}
+记棱 $AB=a$，记 $OC=r$、$OA=R$，使 $r$ 为内切球半径，$R$ 为外接球半径。则
+\begin{align*}
+CE&=AE\cot ACE=\frac{a}{2}\cot\frac\pi m,\\
+r&=CE\tan CEO=CE\tan\frac{I}{2}=\frac{a}{2}\cot\frac\pi m\tan\frac{I}{2};\\
+\text{又}\quad r&=R\cos aOc=R\cot eca\cot eac=R\cot\frac\pi m\cot\frac\pi n;\\
+\text{故}\quad R&=r\tan\frac\pi m\tan\frac\pi n=\frac{a}{2}\tan\frac{I}{2}\tan\frac\pi n.
+\end{align*}
+
+\Art{155} \emph{求正多面体表面与体积。}
+多面体一面面积为 $\dfrac{ma^2}{4}\cot\dfrac\pi m$，故多面体表面为 $\dfrac{mFa^2}{4}\cot\dfrac\pi m$。
+又以多面体一面为底、$O$ 为顶点的棱锥体积为 $\dfrac{r}{3}\cdot\dfrac{ma^2}{4}\cot\dfrac\pi m$，故多面体体积为 $\dfrac{mFra^2}{12}\cot\dfrac\pi m$。
+
+\Art{156} \emph{以平行六面体棱及其彼此倾角求其体积。}
+记棱为 $OA=a$、$OB=b$、$OC=c$；记倾角为 $BOC=\alpha$（原书作 $a$，见勘误）、$COA=\beta$、$AOB=\gamma$。作 $CE$ 垂直于平面 $AOB$ 交于 $E$。以 $O$ 为球心作球，分别交 $OA$、$OB$、$OC$、$OE$ 于 $a$、$b$、$c$、$e$。
+平行六面体体积等于其底与高之积 $=ab\sin\gamma\cdot CE=abc\sin\gamma\sin cOe$。球面三角形 $cae$ 在 $e$ 处直角；于是
+\[
+\sin cOe=\sin cOa\sin cae=\sin\beta\sin cab,
+\]
+由球面三角形 $cab$
+\[
+\sin cab=\frac{\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}}{\sin\beta\sin\gamma};
+\]
+故平行六面体体积
+\[
+=abc\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}.
+\]
+
+\Art{157} \emph{以平行六面体对角线所交三棱及其彼此倾角求对角线。}
+记棱为 $OA=a$、$OB=b$、$OC=c$；记倾角为 $BOC=\alpha$、$COA=\beta$、$AOB=\gamma$。记 $OD$ 为所求对角线，$OE$ 为面 $OAB$ 对角线。则
+\begin{align*}
+OD^2&=OE^2+ED^2+2OE\cdot ED\cos COE\\
+&=a^2+b^2+2ab\cos\gamma+c^2+2cOE\cos COE.
+\end{align*}
+以 $O$ 为球心作球交 $OA$、$OB$、$OC$、$OE$ 于 $a$、$b$、$c$、$e$；则（见第四章习题 14）
+\begin{align*}
+\cos cOe&=\frac{\cos cOb\sin aOe+\cos cOa\sin bOe}{\sin aOb}\\
+&=\frac{\cos\alpha\sin aOe+\cos\beta\sin bOe}{\sin\gamma};
+\end{align*}
+故
+\[
+OD^2=a^2+b^2+c^2+2ab\cos\gamma+\frac{2cOE}{\sin\gamma}(\cos\alpha\sin aOe+\cos\beta\sin bOe),
+\]
+而 $OE\sin aOe=b\sin\gamma$，$OE\sin bOe=a\sin\gamma$；故
+\[
+OD^2=a^2+b^2+c^2+2ab\cos\gamma+2bc\cos\alpha+2ca\cos\beta.
+\]
+
+\Art{158} \emph{求四面体体积。}
+四面体是同高、底为四面体底两倍的平行六面体的六分之一；于是若棱及其倾角给定，我们可取第 156 条体积表达式的六分之一。四面体体积也可由其六棱表示；因在第 156 条图中记 $BC=a'$、$CA=b'$、$AB=c'$；则
+\[
+\cos\alpha=\frac{b^2+c^2-a'^2}{2bc},\quad\cos\beta=\frac{c^2+a^2-b'^2}{2ca},\quad\cos\gamma=\frac{a^2+b^2-c'^2}{2ab},
+\]
+若把这些值代入第 156 条所得表达式中 $\cos\alpha$、$\cos\beta$、$\cos\gamma$，四面体体积将由其六棱表示。
+将得下结果，其中 $V$ 表示四面体体积，
+\begin{align*}
+144V^2&=-a'^2b'^2c'^2\\
+&+a^2a'^2(b'^2+c'^2-a'^2)+b^2b'^2(c'^2+a'^2-b'^2)+c^2c'^2(a'^2+b'^2-c'^2)\\
+&-a'^2(a^2-b^2)(a^2-c^2)-b'^2(b^2-c^2)(b^2-a^2)-c'^2(c^2-a^2)(c^2-b^2).
+\end{align*}
+于是对\emph{正}四面体我们有 $144V^2=2a^6$。
+
+\Art{159} 若设四面体顶点位于其底平面任一点，体积消失；故若令刚给方程右端表达式为零，我们得一关系，它必在平面中任意取四点所连六直线之间成立。
+或我们可采用 Carnot 方法，其中此关系独立确立，四面体体积表达式由此推出；我们现在表明，并将加上 Carnot 也给出的其他研究。
+改变迄今所用记号、交换带撇与不带撇字母将方便。
+
+\Art{160} \emph{求平面中任意取四点所连六直线之间成立的关系。}
+记 $A$、$B$、$C$、$D$ 为四点。记 $AB=c$、$BC=a$、$CA=b$；又记 $DA=a'$、$DB=b'$、$DC=c'$。
+若 $D$ 落在三角形 $ABC$ \emph{内}，角 $ADB$、$BDC$、$CDA$ 之和等于四直角；使
+\[
+\cos ADB=\cos(BDC+CDA).
+\]
+故由普通变换推出
+\[
+1=\cos^2ADB+\cos^2BDC+\cos^2CDA-2\cos ADB\cos BDC\cos CDA.
+\]
+若 $D$ 落在三角形 $ABC$ \emph{外}，$D$ 处三角之一等于另两角之和，刚给结果仍成立。
+今 $\cos ADB=\dfrac{a'^2+b'^2-c^2}{2a'b'}$，其他余弦可类似表示；把这些值代入上结果，得所求关系，化简后可展示为
+\begin{align*}
+0&=-a^2b^2c^2\\
+&+a'^2a^2(b^2+c^2-a^2)+b'^2b^2(c^2+a^2-b^2)+c'^2c^2(a^2+b^2-c^2)\\
+&-a^2(a'^2-b'^2)(a'^2-c'^2)-b^2(b'^2-c'^2)(b'^2-a'^2)-c^2(c'^2-a'^2)(c'^2-b'^2).
+\end{align*}
+
+\Art{161} \emph{以四面体六棱表示其体积。}
+记 $a$、$b$、$c$ 为形成四面体一面（我们可称其底）的三角形 $ABC$ 边长；记 $a'$、$b'$、$c'$ 为分别连接 $A$、$B$、$C$ 与四面体顶点的直线长。记 $p$ 为自顶点向底所作垂线长；则自垂足向 $A$、$B$、$C$ 所作直线长分别为 $\sqrt{a'^2-p^2}$、$\sqrt{b'^2-p^2}$、$\sqrt{c'^2-p^2}$。故第 160 条所给关系若以 $\sqrt{a'^2-p^2}$ 代 $a'$、$\sqrt{b'^2-p^2}$ 代 $b'$、$\sqrt{c'^2-p^2}$ 代 $c'$ 将成立。我们将得
+\begin{align*}
+&p^2(2a^2b^2+2b^2c^2+2c^2a^2-a^4-b^4-c^4)=-a^2b^2c^2\\
+&+a'^2a^2(b^2+c^2-a^2)+b'^2b^2(c^2+a^2-b^2)+c'^2c^2(a^2+b^2-c^2)\\
+&-a^2(a'^2-b'^2)(a'^2-c'^2)-b^2(b'^2-c'^2)(b'^2-a'^2)-c^2(c'^2-a'^2)(c'^2-b'^2).
+\end{align*}
+此方程中 $p^2$ 系数是三角形 $ABC$ 面积平方的十六倍；使左端为 $144V^2$，其中 $V$ 表示四面体体积。故得所求表达式。
+
+\Art{162} \emph{求球面上任意取四点所连六大圆弧之间成立的关系。}
+记 $A$、$B$、$C$、$D$ 为四点。记 $AB=\gamma$、$BC=\alpha$、$CA=\beta$；记 $DA=\alpha'$、$DB=\beta'$、$DC=\gamma'$。
+如第 160 条我们有
+\[
+1=\cos^2ADB+\cos^2BDC+\cos^2CDA-2\cos ADB\cos BDC\cos CDA.
+\]
+今 $\cos ADB=\dfrac{\cos\gamma-\cos\alpha'\cos\beta'}{\sin\alpha'\sin\beta'}$，其他余弦可类似表示；把这些值代入上结果，得所求关系，化简后可展示为
+\begin{align*}
+1&=\cos^2\alpha+\cos^2\beta+\cos^2\gamma+\cos^2\alpha'+\cos^2\beta'+\cos^2\gamma'\\
+&-\cos^2\alpha\cos^2\alpha'-\cos^2\beta\cos^2\beta'-\cos^2\gamma\cos^2\gamma'\\
+&-2(\cos\alpha\cos\beta\cos\gamma+\cos\alpha\cos\beta'\cos\gamma'\\
+&+\cos\beta\cos\alpha'\cos\gamma'+\cos\gamma\cos\alpha'\cos\beta')\\
+&+2(\cos\alpha\cos\beta\cos\alpha'\cos\beta'+\cos\beta\cos\gamma\cos\beta'\cos\gamma'\\
+&+\cos\gamma\cos\alpha\cos\gamma'\cos\alpha').
+\end{align*}
+
+\Art{163} \emph{求外接于四面体的球半径。}
+如第 161 条表示四面体棱。设球外接于四面体，在球上作连接四面体顶点的六大圆弧。则第 162 条所给关系在这六弧余弦之间成立。
+记 $r$ 为球半径。则
+\[
+\cos\alpha=1-2\sin^2\frac\alpha2=1-2\left(\frac{a}{2r}\right)^2=1-\frac{a^2}{2r^2};
+\]
+其他余弦可类似表示。把这些值代入第 162 条结果，化简后借助第 161 条得
+\[
+4\times144V^2r^2=2a^2b^2a'^2b'^2+2b^2c^2b'^2c'^2+2c^2a^2c'^2a'^2-a^4a'^4-b^4b'^4-c^4c'^4.
+\]
+右端也可分解为因子，如我们回忆三角形面积表达式分解为因子方式所见。记 $aa'+bb'+cc'=2\sigma$；则
+\[
+36V^2r^2=\sigma(\sigma-aa')(\sigma-bb')(\sigma-cc').
+\]
+
+\section*{习题}
+\begin{enumerate}
+\item 若 $I$ 表示正多面体两邻面倾角，证明 $\cos I=\frac13$（四面体），$=0$（立方体），$=-\frac13$（八面体），$=-\frac15\sqrt5$（十二面体），$=-\frac13\sqrt5$（二十面体）。
+\item 以第 153 条记号，证明与正多面体一面及全部邻面延长线相切的球半径为 $\frac12a\cot\dfrac\pi m\cot\frac12I$。
+\item 一球与正四面体一面及其他三面延长线相切：求其半径。
+\item 若 $a$ 与 $b$ 为内切于正四面体与外接于正四面体的球半径，证明 $b=3a$。
+\item 若 $a$ 为内切于正四面体的球半径，$R$ 为与棱相切的球半径，证明 $R^2=3a^2$。
+\item 若 $a$ 为内切于正四面体的球半径，$R'$ 为与一面及其他面延长线相切的球半径，证明 $R'=2a$。
+\item 若立方体与八面体外接于给定球，外接于这些多面体的球将相同；反之亦然。
+\item 若十二面体与二十面体外接于给定球，外接于这些多面体的球将相同；反之亦然。
+\item 正四面体与正八面体内接于同一球：比较能内切于两立体的球半径。
+\item 平行六面体四对角线平方之和等于棱平方之和的四倍。
+\item 若以任一平行六面体全部顶点为球心作等球，平行六面体被截部分之和体积将等于一球。
+\item 正八面体内接于立方体，使八面体角在立方体面中心：证明立方体体积是八面体体积六倍。
+\item 不可能以数目同种正多面体填满给定空间，立方体除外；但这可借助面相等的四面体与八面体做到，使用前者数目为后者两倍。
+\item 在半径 $\rho$ 的球面上形成球面三角形；连接其顶点，与连接它们与球心的直线形成棱锥：证明棱锥体积为
+\[
+\frac13\rho^3\sqrt{\tan r\tan r_1\tan r_2\tan r_3},
+\]
+其中 $r$、$r_1$、$r_2$、$r_3$ 为三角形内切圆与旁切圆半径。
+\item 以内接于半径 $r$ 球的正四面体顶点为极，作四个相等小圆，使每圆与另三圆相切。证明每圆所界表面面积为 $2\pi r^2\left(1-\dfrac1{\sqrt3}\right)$。
+\item 若 $O$ 为球面三角形 $ABC$ 内任一点，任意两边正弦与夹角正弦之积
+\begin{align*}=\sin AO\sin BO\sin CO\{&\cot AO\sin BOC+\cot BO\sin COA\\&+\cot CO\sin AOB\}.\end{align*}
+\end{enumerate}
