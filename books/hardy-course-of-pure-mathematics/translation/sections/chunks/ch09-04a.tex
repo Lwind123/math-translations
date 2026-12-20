@@ -1,0 +1,354 @@
+\hpar{213}{对数级数}
+另一个非常重要的 $x$ 的幂展开式是 $\log(1+x)$ 的展开式。由于
+\[
+\log(1+x)=\int_{0}^{x}\frac{dt}{1+t},
+\]
+而当 $t$ 的绝对值小于 $1$ 时 $1/(1+t)=1-t+t^{2}-\dots$，人们自然会预期\footnote{关于这一问题的进一步说明，见附录 II。}：当 $-1<x<1$ 时，$\log(1+x)$ 等于把级数 $1-t+t^{2}-\dots$ 的每一项从 $t=0$ 积分到 $t=x$ 所得的级数，即级数 $x-\frac12x^{2}+\frac13x^{3}-\dots$。事实确实如此。因为
+\[
+\frac{1}{1+t}
+=1-t+t^{2}-\dots+(-1)^{m-1}t^{m-1}+\frac{(-1)^{m}t^{m}}{1+t},
+\]
+所以当 $x>-1$ 时，
+\[
+\log(1+x)=\int_{0}^{x}\frac{dt}{1+t}
+=x-\frac{x^{2}}{2}+\dots+(-1)^{m-1}\frac{x^{m}}{m}+(-1)^{m}R_{m},
+\]
+其中
+\[
+R_{m}=\int_{0}^{x}\frac{t^{m}\,dt}{1+t}.
+\]
+
+我们需要证明：当 $m$ 趋于 $\infty$ 时，$R_{m}$ 的极限为零。当 $0<x\leq 1$ 时，这几乎是显然的；因为这时 $R_{m}$ 为正且小于
+\[
+\int_{0}^{x}t^{m}\,dt=\frac{x^{m+1}}{m+1},
+\]
+因而小于 $1/(m+1)$。另一方面，若 $-1<x<0$，令 $t=-u$、$x=-\xi$，则
+\[
+R_{m}=(-1)^{m}\int_{0}^{\xi}\frac{u^{m}\,du}{1-u},
+\]
+由此可见 $R_{m}$ 的符号与 $(-1)^{m}$ 相同。又因为 $1/(1-u)$ 在积分区间上的最大值是 $1/(1-\xi)$，所以
+\[
+0<|R_{m}|<\frac{1}{1-\xi}\int_{0}^{\xi}u^{m}\,du
+=\frac{\xi^{m}}{(m+1)(1-\xi)}
+<\frac{1}{(m+1)(1-\xi)};
+\]
+于是 $R_{m}\to 0$。
+
+因此
+\[
+\log(1+x)=x-\frac12x^{2}+\frac13x^{3}-\dots,
+\]
+只要 $-1<x\leq 1$。若 $x$ 在这些界限之外，级数不收敛。若 $x=1$，便得到
+\[
+\log 2=1-\frac12+\frac13-\dots,
+\]
+这一结果此前已用别的方法证明过（习题 LXXXIX 第 7 题）。
+\index{duishujishu@对数级数}
+
+\hpar{214}{反正切函数的级数}
+用类似的方法很容易证明
+\begin{align*}
+\arctan x=\int_{0}^{x}\frac{dt}{1+t^{2}}
+&=\int_{0}^{x}(1-t^{2}+t^{4}-\dots)\,dt\\
+&=x-\frac13x^{3}+\frac15x^{5}-\dots,
+\end{align*}
+只要 $-1\leq x\leq 1$。唯一的区别是证明稍简单一些；因为 $\arctan x$ 是 $x$ 的奇函数，我们只需考虑 $x$ 的正值。而且级数在 $x=-1$ 时与在 $x=1$ 时一样收敛。我们把讨论留给读者。级数所表示的 $\arctan x$ 的值，当然是当 $-1\leq x\leq 1$ 时位于 $-\frac14\pi$ 与 $\frac14\pi$ 之间的那个值，也就是我们在第 VII 章（习题 LXIII 第 3 题）中看到的由积分所表示的值。若 $x=1$，便得到公式
+\[
+\frac14\pi=1-\frac13+\frac15-\dots.
+\]
+
+\exgroup{XCI}
+
+\textbf{1.} 若 $-1\leq x<1$，则
+$\displaystyle \log\left(\frac{1}{1-x}\right)=x+\frac12x^{2}+\frac13x^{3}+\dots$。
+
+\textbf{2.} 若 $-1<x<1$，则
+$\displaystyle \operatorname{argtanh}x=\frac12\log\left(\frac{1+x}{1-x}\right)
+=x+\frac13x^{3}+\frac15x^{5}+\dots$。
+
+\textbf{3.} 证明：若 $x$ 为正，则
+\[
+\log(1+x)=\frac{x}{1+x}
++\frac12\left(\frac{x}{1+x}\right)^{2}
++\frac13\left(\frac{x}{1+x}\right)^{3}+\dots.
+\]
+（1911 年数学荣誉学位考试。）
+
+\textbf{4.} 用泰勒定理求 $\log(1+x)$ 与 $\arctan x$ 的级数。
+
+[讨论第一个级数的余项时，若 $x$ 为负且使用拉格朗日（Lagrange）形式的余项 $R_{n}=(-1)^{n-1}x^{n}/\{n(1+\theta x)^{n}\}$，就会出现困难；应当使用柯西（Cauchy）形式，即
+\[
+R_{n}=(-1)^{n-1}(1-\theta)^{n-1}x^{n}/(1+\theta x)^{n}
+\]
+（参看二项级数的相应讨论，习题 LVI 第 2 题与 §163）。
+
+对于第二个级数，我们有
+\begin{align*}
+D_{x}^{n}\arctan x
+&=D_{x}^{n-1}\{1/(1+x^{2})\}\\
+&=(-1)^{n-1}(n-1)!(x^{2}+1)^{-n/2}\sin\{n\arctan(1/x)\}
+\end{align*}
+（习题 XLV 第 11 题），余项方面没有任何困难，它的绝对值显然不大于 $1/n$。\footnote{$D_{x}^{n}\arctan x$ 的公式在 $x=0$ 时失效，因为这时 $\arctan(1/x)$ 无定义。容易看出（参看习题 XLV 第 11 题），这时 $\arctan(1/x)$ 必须理解为 $\frac12\pi$。}]
+
+\textbf{5.} 若 $y>0$，则
+\[
+\log y=2\left\{\frac{y-1}{y+1}
++\frac13\left(\frac{y-1}{y+1}\right)^{3}
++\frac15\left(\frac{y-1}{y+1}\right)^{5}+\dots\right\}.
+\]
+
+[利用恒等式 $y=\biggl(1+\dfrac{y-1}{y+1}\biggr)\bigg/\biggl(1-\dfrac{y-1}{y+1}\biggr)$。这个级数可用来计算 $\log 2$；而级数 $1-\frac12+\frac13-\dots$ 由于收敛太慢，实际上无法用于这一目的。取 $y=2$，求 $\log 2$ 到小数点后 $3$ 位。]
+
+\textbf{6.} 由公式
+\[
+\log 10=3\log 2+\log\left(1+\frac14\right)
+\]
+求 $\log 10$ 到小数点后 $3$ 位。
+
+\textbf{7.} 证明：若 $x>0$，则
+\[
+\log\left(\frac{x+1}{x}\right)
+=2\left\{\frac{1}{2x+1}+\frac{1}{3(2x+1)^{3}}+\frac{1}{5(2x+1)^{5}}+\dots\right\};
+\]
+若 $x>2$，则
+\[
+\log\frac{(x-1)^{2}(x+2)}{(x+1)^{2}(x-2)}
+=2\left\{\frac{2}{x^{3}-3x}
++\frac13\left(\frac{2}{x^{3}-3x}\right)^{3}
++\frac15\left(\frac{2}{x^{3}-3x}\right)^{5}+\dots\right\}.
+\]
+已知 $\log 2=0.693\,147\,1\dots$、$\log 3=1.098\,612\,3\dots$，在第二个公式中取 $x=10$，证明 $\log 11=2.397\,895\dots$。
+（1912 年数学荣誉学位考试。）
+
+\textbf{8.} 证明：若 $\log 2$、$\log 5$ 与 $\log 11$ 已知，则公式
+\[
+\log 13=3\log 11+\log 5-9\log 2
+\]
+给出的 $\log 13$ 的误差实际上等于 $0.000\,15$。（1910 年数学荣誉学位考试。）
+
+\textbf{9.} 证明
+\[
+\frac12\log 2=7a+5b+3c,\quad
+\frac12\log 3=11a+8b+5c,\quad
+\frac12\log 5=16a+12b+7c,
+\]
+其中 $a=\operatorname{argtanh}(1/31)$，$b=\operatorname{argtanh}(1/49)$，$c=\operatorname{argtanh}(1/161)$。
+
+[这些公式使我们能够迅速而任意精确地求出 $\log 2$、$\log 3$ 与 $\log 5$。]
+
+\textbf{10.} 证明
+\[
+\frac14\pi=\arctan(1/2)+\arctan(1/3)=4\arctan(1/5)-\arctan(1/239),
+\]
+并计算 $\pi$ 到小数点后 $6$ 位。
+
+\textbf{11.} 证明 $(1+x)^{1+x}$ 按 $x$ 的幂展开时，开头几项是 $1+x+x^{2}+\frac12x^{3}$。（1910 年数学荣誉学位考试。）
+
+\textbf{12.} 证明：当 $x$ 很大时，近似地有
+\[
+\log_{10}e-\sqrt{x(x+1)}\log_{10}\left(\frac{1+x}{x}\right)
+=\frac{\log_{10}e}{24x^{2}}.
+\]
+当 $x=10$ 时应用这一公式，求 $\log_{10}e$ 的近似值，并估计结果的精度。
+（1910 年数学荣誉学位考试。）
+
+\textbf{13.} 证明：若 $-1<x<1$，则
+\[
+\frac{1}{1-x}\log\left(\frac{1}{1-x}\right)
+=x+\left(1+\frac12\right)x^{2}
++\left(1+\frac12+\frac13\right)x^{3}+\dots.
+\]
+[利用习题 LXXXI 第 2 题。]
+
+\textbf{14.} 利用对数级数以及已知事实 $\log_{10}2.3758=0.375\,809\,9\dots$ 与 $\log_{10}e=0.4343\dots$，证明方程 $x=100\log_{10}x$ 的一个近似解是 $237.581\,21$。（1910 年数学荣誉学位考试。）
+
+\textbf{15.} 把 $\log\cos x$ 与 $\log(\sin x/x)$ 按 $x$ 的幂展开到 $x^{4}$ 项，并验证到这一阶为止有
+\[
+\log\sin x
+=\log x-\frac1{45}\log\cos x+\frac{64}{45}\log\cos\frac12x.
+\]
+（1908 年数学荣誉学位考试。）
+
+\textbf{16.} 证明：若 $-1\leq x\leq 1$，则
+\[
+\int_{0}^{x}\frac{dt}{1+t^{4}}=x-\frac15x^{5}+\frac19x^{9}-\dots.
+\]
+由此推出
+\[
+1-\frac15+\frac19-\dots
+=\{\pi+2\log(\sqrt2+1)\}/4\sqrt2.
+\]
+（1896 年数学荣誉学位考试。）
+
+[按 §214 的方法进行，并利用习题 XLVIII 第 7 题的结果。]
+
+\textbf{17.} 类似地证明
+\[
+\frac13-\frac17+\frac1{11}-\dots
+=\int_{0}^{1}\frac{t^{2}\,dt}{1+t^{4}}
+=\{\pi-2\log(\sqrt2+1)\}/4\sqrt2.
+\]
+
+\textbf{18.} 一般地证明：若 $a$ 与 $b$ 是正整数，则
+\[
+\frac1a-\frac1{a+b}+\frac1{a+2b}-\dots
+=\int_{0}^{1}\frac{t^{a-1}\,dt}{1+t^{b}},
+\]
+从而级数的和可以求出。用这种方法计算 $1-\frac14+\frac17-\dots$ 与 $\frac12-\frac15+\frac18-\dots$ 的和。
+
+\hpar{215}{二项级数}
+我们已经（§163）研究过二项定理
+\[
+(1+x)^{m}=1+\binom{m}{1}x+\binom{m}{2}x^{2}+\dots,
+\]
+当时假定 $-1<x<1$ 且 $m$ 为有理数。当 $m$ 为无理数时，我们有
+\begin{gather*}
+(1+x)^{m}=e^{m\log(1+x)},\\
+D_{x}(1+x)^{m}=\{m/(1+x)\}e^{m\log(1+x)}=m(1+x)^{m-1},
+\end{gather*}
+所以 $(1+x)^{m}$ 的求导法则保持不变，§163 中给出的定理证明仍然有效。我们不讨论 $x=1$ 或 $x=-1$ 时级数的收敛问题。\footnote{见布罗姆维奇（Bromwich），\textit{Infinite Series}（《无穷级数》），第 150 页以下；霍布森（Hobson），\textit{Plane Trigonometry}（《平面三角学》）（第 3 版），第 271 页。}
+\index{erxiangjishu@二项级数}
+
+\exgroup{XCII}
+
+\textbf{1.} 证明：若 $-1<x<1$，则
+\[
+\frac{1}{\sqrt{1+x^{2}}}=1-\frac12x^{2}+\frac{1\cdot3}{2\cdot4}x^{4}-\dots,\quad
+\frac{1}{\sqrt{1-x^{2}}}=1+\frac12x^{2}+\frac{1\cdot3}{2\cdot4}x^{4}+\dots.
+\]
+
+\textbf{2.} \emph{二次根式及其他根式的近似计算。}设 $\sqrt M$ 是需要求其数值的二次根式。设 $N^{2}$ 是与 $M$ 最接近的平方数，并设 $M=N^{2}+x$ 或 $M=N^{2}-x$，其中 $x$ 为正。由于 $x$ 不可能大于 $N$，$x/N^{2}$ 比较小，根式 $\sqrt M=N\sqrt{1\pm(x/N^{2})}$ 可以展开成级数
+\[
+=N\left\{
+1\pm\frac12\left(\frac{x}{N^{2}}\right)
+-\frac{1\cdot1}{2\cdot4}\left(\frac{x}{N^{2}}\right)^{2}\pm\dots
+\right\},
+\]
+这个级数无论如何收敛得相当快，而且可能收敛得非常快。例如
+\[
+\sqrt{67}=\sqrt{64+3}
+=8\left\{
+1+\frac12\left(\frac{3}{64}\right)
+-\frac{1\cdot1}{2\cdot4}\left(\frac{3}{64}\right)^{2}+\dots
+\right\}.
+\]
+
+让我们考虑取 $8\frac3{16}$（前两项给出的值）作为近似值时所犯的误差。第二项之后各项符号交替且递减。因此误差是偏大的误差，并且小于 $3^{2}/64^{2}$，而这又小于 $0.003$。
+
+\textbf{3.} 若 $x$ 与 $N^{2}$ 相比很小，则
+\[
+\sqrt{N^{2}+x}=N+\frac{x}{4N}+\frac{Nx}{2(2N^{2}+x)},
+\]
+误差的数量级为 $x^{4}/N^{7}$。把这一方法应用于 $\sqrt{907}$。
+
+[用二项定理展开，有
+\[
+\sqrt{N^{2}+x}
+=N+\frac{x}{2N}-\frac{x^{2}}{8N^{3}}+\frac{x^{3}}{16N^{5}},
+\]
+误差小于下一项的绝对值，即 $5x^{4}/128N^{7}$。又有
+\[
+\frac{Nx}{2(2N^{2}+x)}
+=\frac{x}{4N}\left(1+\frac{x}{2N^{2}}\right)^{-1}
+=\frac{x}{4N}-\frac{x^{2}}{8N^{3}}+\frac{x^{3}}{16N^{5}},
+\]
+误差小于 $x^{4}/32N^{7}$。结果由此得出。同样的方法也可应用于二次根式以外的根式，例如 $\sqrt[3]{1031}$。]
+
+\textbf{4.} 若 $M$ 与 $N^{3}$ 之差小于二者中任一个的 $1\%$，则 $\sqrt[3]{M}$ 与 $\frac23N+\frac13(M/N^{2})$ 之差小于 $N/90\,000$。（1882 年数学荣誉学位考试。）
+
+\textbf{5.} 若 $M=N^{4}+x$，且 $x$ 与 $N$ 相比很小，则 $\sqrt[4]{M}$ 的一个很好的近似值是
+\[
+\frac{51}{56}N+\frac5{56}\,\frac{M}{N^{3}}+\frac{27Nx}{14(7M+5N^{4})}.
+\]
+证明：当 $N=10$、$x=1$ 时，这个近似值精确到小数点后 $16$ 位。（1886 年数学荣誉学位考试。）
+
+\textbf{6.} 说明如何求级数
+\[
+\sum_{0}^{\infty}P_{r}(n)\binom{m}{n}x^{n}
+\]
+的和，其中 $P_{r}(n)$ 是 $n$ 的 $r$ 次多项式。
+
+[如习题 XC 第 7 题那样，把 $P_{r}(n)$ 写成 $A_{0}+A_{1}n+A_{2}n(n-1)+\dots$ 的形式。]
+
+\textbf{7.} 求级数 $\sum\limits_{0}^{\infty}n\binom{m}{n}x^{n}$、$\sum\limits_{0}^{\infty}n^{2}\binom{m}{n}x^{n}$ 的和，并证明
+\[
+\sum_{0}^{\infty}n^{3}\binom{m}{n}x^{n}
+=\{m^{3}x^{3}+m(3m-1)x^{2}+mx\}(1+x)^{m-3}.
+\]
+
+\hpar{216}{指数函数与对数函数理论的另一种展开方法（原书注）}
+现在我们概述一种研究 $e^{x}$ 与 $\log x$ 的性质的方法，它在逻辑顺序上与前面几页所采用的方法完全不同。这种方法从指数级数 $1+x+\dfrac{x^{2}}{2!}+\dots$ 出发。我们知道这个级数对 $x$ 的一切值都收敛，因此可以由方程
+\begin{equation*}
+\exp x=1+x+\frac{x^{2}}{2!}+\dots\tag{1}
+\end{equation*}
+定义函数 $\exp x$。
+
+然后如习题 LXXXI 第 7 题那样证明
+\begin{equation*}
+\exp x\times\exp y=\exp(x+y).\tag{2}
+\end{equation*}
+
+又有
+\[
+\frac{\exp h-1}{h}
+=1+\frac{h}{2!}+\frac{h^{2}}{3!}+\dots
+=1+\rho(h),
+\]
+其中 $\rho(h)$ 的绝对值小于
+\[
+\left|\frac12h\right|+\left|\frac12h\right|^{2}+\left|\frac12h\right|^{3}+\dots
+=\left|\frac12h\right|/\bigl(1-\left|\frac12h\right|\bigr),
+\]
+所以当 $h\to0$ 时 $\rho(h)\to0$。于是当 $h\to0$ 时
+\[
+\frac{\exp(x+h)-\exp x}{h}
+=\exp x\left(\frac{\exp h-1}{h}\right)\to\exp x,
+\]
+即
+\begin{equation*}
+D_{x}\exp x=\exp x.\tag{3}
+\end{equation*}
+顺带地，我们已经证明 $\exp x$ 是连续函数。
+
+现在我们有两种做法可供选择。写 $y=\exp x$ 并注意到 $\exp0=1$，有
+\[
+\frac{dy}{dx}=y,\quad
+x=\int_{1}^{y}\frac{dt}{t},
+\]
+若把对数函数定义为指数函数的反函数，我们便回到了本章前面所采用的观点。
+
+但我们也可以换一种方式进行。由 (2) 可知，若 $n$ 是正整数，则
+\[
+(\exp x)^{n}=\exp nx,\quad
+(\exp1)^{n}=\exp n.
+\]
+若 $x$ 是正有理分数 $m/n$，则
+\[
+\{\exp(m/n)\}^{n}=\exp m=(\exp1)^{m},
+\]
+所以 $\exp(m/n)$ 等于 $(\exp1)^{m/n}$ 的正值。利用方程
+\[
+\exp x\exp(-x)=1
+\]
+可以把这一结果推广到 $x$ 的负有理值；于是对 $x$ 的一切有理值都有
+\[
+\exp x=(\exp1)^{x}=e^{x},
+\]
+比如说，其中
+\[
+e=\exp1=1+1+\frac1{2!}+\frac1{3!}+\dots.
+\]
+最后，当 $x$ 为无理数时，我们定义 $e^{x}$ 等于 $\exp x$。然后把对数定义为 $\exp x$ 或 $e^{x}$ 的反函数。
+
+\textbf{例.} 用类似的方法，从方程
+\[
+f(m,x)f(m',x)=f(m+m',x)
+\]
+（习题 LXXXI 第 6 题）出发，展开二项级数
+\[
+1+\binom{m}{1}x+\binom{m}{2}x^{2}+\dots=f(m,x)
+\]
+的理论，其中 $-1<x<1$。
+
+% ERRATA: §213 中 -1<x<0 的估计原书作 \xi^m/((m+1)(1-\xi))，积分 \int_0^\xi u^m du=\xi^{m+1}/(m+1)，故等号处指数应为 m+1；因 0<\xi<1，原不等式仍成立。译文照原文保留。
+% ERRATA: 习题 XCII.3 方括号提示中两处展开式原书用等号，实为截断展开（余项见提示）；译文照原文保留，解答中按近似式理解。

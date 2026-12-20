@@ -1,0 +1,345 @@
+\chapter{对数、指数与圆函数的一般理论}
+\index{duishu@对数}\index{zhishu@指数}\index{yuanhanshu@圆函数}
+
+\hpar{217}{复变量的函数}
+在第 III 章中，我们定义了复变量\index{fubianliang@复变量}
+\[
+z = x + iy,\footnote{在本章中，我们通常觉得写 $x + iy$ 比写 $x + yi$ 更方便。}
+\]
+并考察了涉及 $z$ 的几类表达式的一些简单性质，例如多项式 $P(z)$。把这类表达式称为 $z$ 的\emph{函数}是很自然的，事实上我们已经把商 $P(z)/Q(z)$（其中 $P(z)$ 与 $Q(z)$ 是多项式）称为一个``有理函数''。然而，我们还没有给出 $z$ 的函数究竟是什么意思的一般定义。
+
+似乎很自然地可以仿照定义实变量 $x$ 的函数的方式来定义 $z$ 的函数，也就是说，若 $z$ 与 $Z$ 之间存在某种关系，凭借这种关系，$Z$ 的一个值或一些值对应于 $z$ 的某些值或全部值，则称 $Z$ 是 $z$ 的函数。但仔细考察便会发现，这个定义并不能带来任何收益。因为若 $z$ 给定，则 $x$ 与 $y$ 也给定，反之亦然：指定 $z$ 的一个值，恰好等同于指定 $x$ 与 $y$ 的一对值。因此，按照所提出的定义，一个``$z$ 的函数''恰好就是\emph{两个实变量 $x$ 与 $y$ 的一个复函数
+\[
+f(x, y) + ig(x, y)
+\]
+}。例如
+\[
+x - iy,\quad
+xy,\quad
+|z| = \sqrt{x^{2} + y^{2}},\quad
+\operatorname{am} z = \arctan(y/x)
+\]
+都是``$z$ 的函数''。这个定义虽然完全合法，却是徒劳的，因为它实际上根本没有定义任何新概念。因此，更方便的做法是在一种更受限制的意义下使用``复变量 $z$ 的函数''这一说法，换句话说，从两个实变量 $x$ 与 $y$ 的复函数的一般类中，挑出一个特殊的类，把这一说法限制于该类。但若我们试图解释这种挑选是如何进行的，以及所挑选的特殊类函数有什么特征性质，我们就会被引到远远超出本书范围的地方。因此，我们不打算给出任何一般定义，而将完全局限于直接定义的特殊函数。
+
+\hpar{218}{}
+我们已经定义了 $z$ 的\emph{多项式}（§39）、$z$ 的\emph{有理函数}（§46）以及 $z$ 的\emph{根}（§47）。把我们在实变量 $x$ 的情形下给出的\emph{代数函数}（显式与隐式）的定义（§§26--27）推广到复变量，也没有任何困难。在所有这些情形中，我们将把复数 $z$（即点 $z$ 的辐角，见 §44）称为所考察的函数 $f(z)$ 的\emph{自变量}（原文 argument）。本章要讨论的问题，是定义 $z$ 的对数函数、指数函数以及三角函数或圆函数，并确定它们的主要性质。当然，这些函数目前只对 $z$ 的实值有定义，对数甚至只对正值有定义。
+
+我们先从对数函数开始。很自然地可以尝试用下面这个定义的某种推广来定义它：
+\[
+\log x = \int_{1}^{x} \frac{dt}{t}\quad (x > 0);
+\]
+而为了做到这一点，我们将发现有必要简要地考察积分概念的某些推广。
+
+\hpar{219}{实的与复的曲线积分}
+设 $AB$ 是由方程
+\[
+x = \phi(t),\quad
+y = \psi(t)
+\]
+定义的一条曲线的弧 $C$，其中 $\phi$ 与 $\psi$ 是 $t$ 的函数，具有连续的导数 $\phi'$ 与 $\psi'$；并设当 $t$ 从 $t_{0}$ 变到 $t_{1}$ 时，点 $(x, y)$ 沿曲线朝同一方向从 $A$ 移动到 $B$。
+
+于是我们把\emph{曲线积分}\index{quxianjifen@曲线积分}
+\[
+\int_{C} \{g(x, y)\, dx + h(x, y)\, dy\}
+\qquad (1)
+\]
+（其中 $g$ 与 $h$ 是 $x$ 与 $y$ 的连续函数）定义为：作形式代换 $x = \phi(t)$、$y = \psi(t)$ 后得到的普通积分，即
+\[
+\int_{t_{0}}^{t_{1}} \{g(\phi, \psi) \phi' + h(\phi, \psi) \psi'\}\, dt.
+\]
+我们称 $C$ 为\emph{积分路径}\index{jifenlujing@积分路径}。
+
+现在设
+\[
+z = x + iy = \phi(t) + i\psi(t),
+\]
+于是当 $t$ 变化时，$z$ 在阿尔冈图（Argand 图）中描出曲线 $C$。再设
+\[
+f(z) = u + iv
+\]
+是 $z$ 的多项式或 $z$ 的有理函数。
+
+于是我们把
+\[
+\int_{C} f(z)\, dz
+\qquad (2)
+\]
+定义为
+\[
+\int_{C} (u + iv) (dx + i\, dy),
+\]
+而后者本身又定义为
+\[
+\int_{C} (u\,dx-v\,dy)+i\int_{C} (v\,dx+u\,dy).
+\]
+
+\hpar{220}{$\operatorname{Log} \zeta$ 的定义}
+现在设 $\zeta = \xi + i\eta$ 是任意复数。我们用方程
+\[
+\operatorname{Log} \zeta = \int_{C} \frac{dz}{z}
+\]
+来定义 $\operatorname{Log} \zeta$，即 $\zeta$ 的一般对数\index{yibanduishu@一般对数}，其中 $C$ 是从 $1$ 出发、到 $\zeta$ 结束、且不通过原点的曲线。于是（图 54）路径 (a)、(b)、(c) 都是定义中所设想的那种路径。这样，一旦选定了特定的积分路径，$\operatorname{Log} z$ 的值便被定义了。但目前还不清楚，由这个定义得出的 $\operatorname{Log} z$ 的值在多大程度上取决于所选的路径。例如，设 $\zeta$ 是正实数，比如说等于 $\xi$。那么一条可能的积分路径是从 $1$ 到 $\xi$ 的直线，我们可以设想它由方程 $x = t$、$y = 0$ 定义。在这种情形下、并作了这一特定的积分路径选择时，我们有
+\[
+\operatorname{Log} \xi = \int_{1}^{\xi} \frac{dt}{t},
+\]
+于是 $\operatorname{Log} \xi$ 等于 $\log \xi$，即按照上一章所给定义 $\xi$ 的对数。因此，当 $\xi$ 为正实数时，$\operatorname{Log} \xi$ 至少有一个值是 $\log \xi$。但在这种情形下，正如在一般情形下一样，积分路径可以有无穷多种不同的选法。没有任何理由表明 $\operatorname{Log} \xi$ 的\emph{每一个}值都等于 $\log \xi$；事实上我们将看到，情况并非如此。这就是为什么我们采用记号 $\operatorname{Log} \zeta$、$\operatorname{Log} \xi$，而不是 $\log \zeta$、$\log \xi$。$\operatorname{Log} \xi$（至少可能）是一个多值函数，而 $\log \xi$ 只是它的值之一。而在一般情形下，就目前所能看到的而言，以下三种可能同样都是可能的，即：
+
+\textbf{(1)} 无论我们沿什么路径从 $1$ 到 $\zeta$，总是得到 $\operatorname{Log} \zeta$ 的同一个值；
+
+\textbf{(2)} 每一条不同的路径都给出一个不同的值；
+
+\textbf{(3)} 我们得到若干个不同的值，其中每一个对应于一整类路径；
+
+\noindent 而这三种可能中任何一种的真假，都丝毫不蕴含在我们的定义之中。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.92]
+  \draw[deepblue,thick,->] (-2.6,0) -- (3.6,0) node[right] {$x$};
+  \draw[deepblue,thick,->] (0,-2.0) -- (0,2.6) node[above] {$y$};
+  \fill[softred] (0,0) circle (2.4pt) node[below left] {$O$（原点）};
+  \fill[softred] (1,0) circle (2.4pt) node[below] {$1$};
+  \fill[softred] (2.7,1.7) circle (2.4pt) node[above right] {$\zeta$};
+  \draw[softgreen,very thick,->] (1,0) .. controls (1.7,0.25) and (2.2,0.9) .. (2.7,1.7)
+    node[midway,below right] {(a)};
+  \draw[softorange,very thick,->] (1,0) .. controls (0.2,1.5) and (1.2,2.5) .. (2.7,1.7)
+    node[midway,above left] {(b)};
+  \draw[softpurple,very thick,->] (1,0) .. controls (0.6,-1.5) and (2.4,-1.3) .. (2.9,0.5)
+    .. controls (3.0,1.1) and (2.85,1.45) .. (2.7,1.7)
+    node[pos=0.25,below] {(c)};
+\end{tikzpicture}
+\caption{图 54：从 $1$ 到 $\zeta$ 的三条积分路径 (a)、(b)、(c)，均不通过原点（示意图）}
+\end{figure}
+
+\hpar{221}{$\operatorname{Log} \zeta$ 的值}
+设点 $z = \zeta$ 的极坐标为 $\rho$ 与 $\phi$，于是
+\[
+\zeta = \rho(\cos\phi + i\sin\phi).
+\]
+我们暂时设 $-\pi < \phi < \pi$，而 $\rho$ 可取任意正值。于是 $\zeta$ 可以取除零与负实数以外的任意值。
+
+路径 $C$ 上任一点的坐标 $(x, y)$ 是 $t$ 的函数，其极坐标 $(r, \theta)$ 也是如此。并且由 §219 的定义，
+\begin{align*}
+\operatorname{Log} \zeta
+  &= \int_{C} \frac{dz}{z}
+   = \int_{C} \frac{dx + i\, dy}{x + iy} \\
+  &= \int_{t_{0}}^{t_{1}} \frac{1}{x + iy} \left(\frac{dx}{dt} + i\frac{dy}{dt}\right) dt.
+\end{align*}
+但 $x = r\cos\theta$、$y = r\sin\theta$，且
+\begin{align*}
+\frac{dx}{dt} + i\frac{dy}{dt}
+  &= \left(\cos\theta\, \frac{dr}{dt} - r\sin\theta\, \frac{d\theta}{dt}\right)
+  + i\left(\sin\theta\, \frac{dr}{dt} + r\cos\theta\, \frac{d\theta}{dt}\right)
+\\
+  &= (\cos\theta + i\sin\theta) \left(\frac{dr}{dt} + ir\frac{d\theta}{dt}\right);
+\end{align*}
+于是
+\[
+\operatorname{Log} \zeta
+  = \int_{t_{0}}^{t_{1}} \frac{1}{r}\, \frac{dr}{dt}\, dt
+ + i\int_{t_{0}}^{t_{1}} \frac{d\theta}{dt}\, dt
+  = [\log r] + i[\theta],
+\]
+其中 $[\log r]$ 表示 $\log r$ 在对应于 $t = t_{1}$ 与 $t = t_{0}$ 的两点处的值之差，$[\theta]$ 含义类似。
+
+显然
+\[
+[\log r] = \log \rho - \log 1 = \log \rho;
+\]
+但 $[\theta]$ 的值需要稍加考虑。首先设积分路径是从 $1$ 到 $\zeta$ 的直线。$\theta$ 的初始值是 $1$ 的辐角，或者更确切地说，是 $1$ 的辐角之一，即 $2k\pi$，其中 $k$ 是任意整数。设初始时 $\theta = 2k\pi$。从图上显然可见，当 $t$ 沿直线移动时，$\theta$ 从 $2k\pi$ 增大到 $2k\pi + \phi$。于是
+\[
+[\theta] = (2k\pi + \phi) - 2k\pi = \phi,
+\]
+而当积分路径是直线时，$\operatorname{Log} \zeta = \log \rho + i\phi$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  \draw[deepblue,thick,->] (-0.6,0) -- (3.8,0) node[right] {$x$};
+  \draw[deepblue,thick,->] (0,-0.6) -- (0,2.8) node[above] {$y$};
+  \fill[softred] (0,0) circle (2.4pt) node[below left] {$O$};
+  \fill[softred] (1,0) circle (2.4pt) node[below] {$1$};
+  \coordinate (Z) at (2.8,1.9);
+  \fill[softred] (Z) circle (2.4pt) node[above right] {$\zeta=\rho(\cos\phi+i\sin\phi)$};
+  \draw[softgreen,very thick,->] (1,0) -- (Z) node[midway,below right] {直线路径};
+  \draw[softpurple,thick] (0,0) -- (Z) node[midway,above left] {$\rho$};
+  \draw[softorange,thick,->] (0.85,0) arc (0:34:0.85) node[midway,right] {$\phi$};
+\end{tikzpicture}
+\caption{图 55：沿直线从 $1$ 到 $\zeta$ 积分，$\theta$ 由 $2k\pi$ 增至 $2k\pi+\phi$（示意图）}
+\end{figure}
+
+我们把 $\operatorname{Log} \zeta$ 的这一个特定值称为\emph{主值}\index{zhuzhi@主值}。当 $\zeta$ 为正实数时，$\zeta = \rho$ 且 $\phi = 0$，于是 $\operatorname{Log} \zeta$ 的主值就是通常的对数 $\log \zeta$。因此，一般地用 $\log \zeta$ 来记 $\operatorname{Log} \zeta$ 的主值是方便的。于是
+\[
+\log \zeta = \log \rho + i\phi,
+\]
+而主值的特征是：它的虚部介于 $-\pi$ 与 $\pi$ 之间。
+
+其次，考虑任意一条路径（如图 56 所示），使得该路径与从 $1$ 到 $\zeta$ 的直线之间所夹的区域（一个或多个）不包含原点。容易看出，$[\theta]$ 仍然等于 $\phi$。例如，沿图中实线所示的曲线，$\theta$ 初始等于 $2k\pi$，先减小到值
+\[
+2k\pi - \angle XOP,
+\]
+然后再增大，在 $Q$ 处等于 $2k\pi$，最后增至 $2k\pi + \phi$。虚线所示的曲线是类似但稍复杂一点的情形，其中直线与曲线围出两个区域，二者都不包含原点。于是我们得到结论：\emph{若积分路径使得由它与从 $1$ 到 $\zeta$ 的直线所组成的闭曲线不包含原点，则
+\[
+\operatorname{Log} \zeta = \log \zeta = \log \rho + i\phi.
+\]}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[deepblue,thick,->] (-2.4,0) -- (3.9,0) node[right] {$x$（$OX$）};
+  \draw[deepblue,thick,->] (0,-2.1) -- (0,2.7) node[above] {$y$};
+  \fill[softred] (0,0) circle (2.4pt) node[below left] {$O$};
+  \fill[softred] (1,0) circle (2.4pt) node[below] {$1$};
+  \coordinate (Z) at (2.9,1.8);
+  \fill[softred] (Z) circle (2.4pt) node[above right] {$\zeta$};
+  \draw[deepblue,thick,dashed] (1,0) -- (Z) node[midway,above left] {直线};
+  \coordinate (P) at (1.15,-1.25);
+  \coordinate (Q) at (2.25,0.55);
+  \draw[softgreen,very thick,->] (1,0) .. controls (0.7,-0.9) and (0.85,-1.35) .. (P)
+    .. controls (1.7,-1.15) and (2.05,-0.1) .. (Q)
+    .. controls (2.45,1.15) and (2.7,1.55) .. (Z);
+  \fill[softorange] (P) circle (2.4pt) node[below] {$P$};
+  \fill[softorange] (Q) circle (2.4pt) node[right] {$Q$};
+  \draw[softpurple,thin] (0,0) -- (P);
+  \draw[softorange,thick,->] (0.8,0) arc (0:-47:0.8) node[midway,below right] {$\angle XOP$};
+  \draw[softpurple,very thick,densely dotted,->] (1,0)
+    .. controls (0.1,1.3) and (1.0,2.45) .. (2.0,2.1)
+    .. controls (2.75,1.85) and (2.6,1.15) .. (2.45,0.95)
+    .. controls (2.7,1.25) and (2.85,1.55) .. (Z)
+    node[pos=0.12,above left] {虚线路径};
+\end{tikzpicture}
+\caption{图 56：路径与直线 $1\zeta$ 所夹区域不含原点时，$[\theta]=\phi$（示意图）}
+\end{figure}
+
+另一方面，容易构造出使 $[\theta]$ 不等于 $\phi$ 的积分路径。例如，考虑图 57 中实线所示的曲线。若 $\theta$ 初始等于 $2k\pi$，则当我们到达 $P$ 时它已增大了 $2\pi$，到达 $Q$ 时已增大了 $4\pi$；其最终值将是 $2k\pi + 4\pi + \phi$，于是 $[\theta] = 4\pi + \phi$，且
+\[
+\operatorname{Log} \zeta = \log \rho + i(4\pi + \phi).
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.88]
+  \draw[deepblue,thick,->] (-2.5,0) -- (3.9,0) node[right] {$x$};
+  \draw[deepblue,thick,->] (0,-2.4) -- (0,2.9) node[above] {$y$};
+  \fill[softred] (0,0) circle (2.6pt) node[below left] {$O$};
+  \fill[softred] (1,0) circle (2.4pt) node[below] {$1$};
+  \coordinate (Z) at (2.85,1.75);
+  \fill[softred] (Z) circle (2.4pt) node[above right] {$\zeta$};
+  \draw[softgreen,very thick,->] plot[domain=0:720,samples=220,smooth]
+    ({(1.75-0.00055*\x)*cos(\x+8)},{(1.75-0.00055*\x)*sin(\x+8)});
+  \draw[softgreen,very thick,->] ({1.354*cos(8)},{1.354*sin(8)}) .. controls (1.9,0.7) and (2.4,1.25) .. (Z)
+    node[midway,above right] {绕原点两周};
+  \coordinate (P) at ({1.552*cos(368)},{1.552*sin(368)});
+  \coordinate (Q) at ({1.354*cos(728)},{1.354*sin(728)});
+  \fill[softorange] (P) circle (2.4pt) node[below right] {$P$（增 $2\pi$）};
+  \fill[softorange] (Q) circle (2.4pt) node[above right] {$Q$（增 $4\pi$）};
+  \draw[softpurple,very thick,densely dotted,->] plot[domain=0:360,samples=140,smooth]
+    ({(2.15-0.0009*\x)*cos(-\x)},{(2.15-0.0009*\x)*sin(-\x)});
+  \node[softpurple] at (-1.55,-1.95) {虚线：反向绕行};
+\end{tikzpicture}
+\caption{图 57：路径沿正向绕原点两周时 $[\theta]=4\pi+\phi$；虚线为反向绕行的路径（示意图）}
+\end{figure}
+
+在这种情形下，积分路径沿正向绕原点绕了两周。若我们取一条绕原点绕 $k$ 周的路径，用完全类似的方式将得到 $[\theta] = 2k\pi+ \phi$，且
+\[
+\operatorname{Log} \zeta = \log \rho + i(2k\pi + \phi).
+\]
+这里 $k$ 是正数。让路径沿相反方向绕原点绕行（如图 57 中虚线路径所示），我们得到类似的一系列值，其中 $k$ 为负数。由于 $|\zeta| = \rho$，而不同的角 $2k\pi + \phi$ 是 $\operatorname{am} \zeta$ 的不同值，我们断定：$\log |\zeta| + i\operatorname{am} \zeta$ 的每一个值都是 $\operatorname{Log} \zeta$ 的一个值；而从前面的讨论清楚可见，$\operatorname{Log} \zeta$ 的每一个值必为这种形式。
+
+我们可以把结论总结如下：\emph{$\operatorname{Log} \zeta$ 的一般值是
+\[
+\log |\zeta| + i\operatorname{am} \zeta = \log \rho + i(2k\pi + \phi),
+\]
+其中 $k$ 是任意正整数或负整数。$k$ 的值由所选的积分路径决定。若该路径是直线，则 $k = 0$，且
+\[
+\operatorname{Log} \zeta = \log \zeta = \log \rho + i\phi.
+\]}
+
+在前面，我们用 $\zeta$ 表示函数 $\operatorname{Log} \zeta$ 的自变量，用 $(\xi, \eta)$ 或 $(\rho, \phi)$ 表示 $\zeta$ 的坐标；并用 $z$、$(x, y)$、$(r, \theta)$ 表示积分路径上的任意一点及其坐标。然而现在没有理由不回到自然的记号，即用 $z$ 作为函数 $\operatorname{Log} z$ 的自变量，我们在下面的习题中将这样做。
+
+\exgroup{XCIII}
+
+\textbf{1.} 我们在上面设了 $-\pi < \theta < \pi$，从而排除了 $z$ 为\emph{负实数}的情形。在这种情形下，从 $1$ 到 $z$ 的直线通过 $0$，因此不能用作积分路径。$\pi$ 与 $-\pi$ 都是 $\operatorname{am} z$ 的值，而 $\theta$ 等于其中之一；并且 $r = -z$。$\operatorname{Log} z$ 的值仍然是 $\log |z| + i\operatorname{am} z$ 的值，即
+\[
+\log (-z) + (2k + 1)\pi i,
+\]
+其中 $k$ 是整数。值 $\log (-z) + \pi i$ 与 $\log (-z) - \pi i$ 分别对应于从 $1$ 到 $z$、完全位于实轴上方与完全位于实轴下方的路径。两者中任一个都可以按方便取作 $\operatorname{Log} z$ 的主值。我们将选取对应于第一条路径的值 $\log (-z) + \pi i$。
+
+\textbf{2.} $\operatorname{Log} z$ 的任一值的实部与虚部都是 $x$ 与 $y$ 的连续函数，只有 $x = 0$、$y = 0$ 处除外。
+
+\textbf{3.} \emph{$\operatorname{Log} z$ 所满足的函数方程。}函数 $\operatorname{Log} z$ 满足方程
+\[
+\operatorname{Log} z_{1} z_{2} = \operatorname{Log} z_{1} + \operatorname{Log} z_{2},
+\qquad (1)
+\]
+其意义是：这个方程任一边的\emph{每一个}值都是另一边的\emph{一个}值。这只要令
+\[
+z_{1} = r_{1}(\cos\theta_{1} + i\sin\theta_{1}),\quad
+z_{2} = r_{2}(\cos\theta_{2} + i\sin\theta_{2}),
+\]
+并应用第 401 页的公式便可立即得到。然而
+\[
+\log z_{1}z_{2} = \log z_{1} + \log z_{2}
+\qquad (2)
+\]
+并非在一切情形下都成立。例如，若
+\[
+z_{1} = z_{2} = \frac{1}{2}(-1 + i\sqrt{3})
+  = \cos \frac{2}{3}\pi + i \sin \frac{2}{3}\pi,
+\]
+则 $\log z_{1} = \log z_{2} = \frac{2}{3}\pi i$，且 $\log z_{1} + \log z_{2} = \frac{4}{3}\pi i$，这是 $\operatorname{Log} z_{1}z_{2}$ 的一个值，但不是主值。事实上 $\log z_{1}z_{2} = -\frac{2}{3}\pi i$。
+
+像 (1) 这样、任一边的值都是另一边的值的方程，我们称为\emph{完全的}方程，或称它\emph{完全成立}\index{wanquanchengli@完全成立}。
+
+\textbf{4.} 方程 $\operatorname{Log} z^{m} = m\operatorname{Log} z$（其中 $m$ 是整数）并不完全成立：右边的值都是左边的值，但逆命题不成立。
+
+\textbf{5.} 方程 $\operatorname{Log} (1/z) = -\operatorname{Log} z$ 完全成立。$\log (1/z) = -\log z$ 也成立，只有 $z$ 为负实数时除外。
+
+\textbf{6.} 方程
+\[
+\log \left(\frac{z - a}{z - b}\right) = \log (z - a) - \log (z - b)
+\]
+当 $z$ 位于由连接点 $z = a$、$z = b$ 的线段以及通过这两点、平行于 $OX$ 并向负方向伸向无穷远的直线所围成的区域之外时成立。
+
+\textbf{7.} 方程
+\[
+\log \left(\frac{a - z}{b - z}\right)
+  = \log \left(1 - \frac{a}{z}\right) - \log \left(1 - \frac{b}{z}\right)
+\]
+当 $z$ 位于由三点 $O$、$a$、$b$ 构成的三角形之外时成立。
+
+\textbf{8.} 画出实变量 $x$ 的函数 $\operatorname{Im}(\operatorname{Log} x)$ 的图形。[图形由直线 $y = 2k\pi$ 的正半部分与直线 $y = (2k + 1)\pi$ 的负半部分组成。]
+
+\textbf{9.} 实变量 $x$ 的函数 $f(x)$ 由
+\[
+\pi f(x) = p\pi + (q - p)\operatorname{Im}(\log x)
+\]
+定义，它在 $x$ 为正时等于 $p$，在 $x$ 为负时等于 $q$。
+
+\textbf{10.} 函数 $f(x)$ 由
+\[
+\pi f(x) = p\pi + (q - p)\operatorname{Im}\{\log(x - 1)\} + (r - q)\operatorname{Im}(\log x)
+\]
+定义，它在 $x > 1$ 时等于 $p$，在 $0 < x < 1$ 时等于 $q$，在 $x < 0$ 时等于 $r$。
+
+\textbf{11.} 对 $z$ 的哪些值，(i) $\log z$、(ii) $\operatorname{Log} z$ 的任一值是 (a) 实数或 (b) 纯虚数？
+
+\textbf{12.} 若 $z = x + iy$，则 $\operatorname{Log}\operatorname{Log} z = \log R + i(\Theta + 2k'\pi)$，其中
+\[
+R^{2} = (\log r)^{2} + (\theta + 2k\pi)^{2},
+\]
+而 $\Theta$ 是由方程
+\[
+\cos\Theta : \sin\Theta : 1 ::
+\log r : \theta + 2k\pi : \sqrt{(\log r)^{2} + (\theta + 2k\pi)^{2}}
+\]
+确定的最小正角。粗略画出 $\operatorname{Log}\operatorname{Log}(1 + i\sqrt{3})$ 的二重无穷多个值，并指出其中哪些是 $\log\operatorname{Log}(1 + i \sqrt{3})$ 的值，哪些是 $\operatorname{Log}\log(1 + i\sqrt{3})$ 的值。
+
+% ERRATA: §220 原文在以 ζ 为终点叙述时两处误写 Log z（"The value of Log z is thus
+%   defined..." 及 "...value of Log z resulting..."），应为 Log ζ；译文照译为 Log z 并在此注明。
+% ERRATA: 习题 XCIII.1 原文 "We supposed above that -π<θ<π" 中 θ 应为 φ
+%   （§221 设 -π<φ<π）；译文照译并在此注明。
+% ERRATA: 习题 XCIII.1 原文末句 "log(-z)+π i" 在源码中排作 $\log (-z) + \pi$ i，
+%   i 误排在公式外；译文改正为 $\log (-z) + \pi i$。
+% ERRATA: 习题 XCIII.2 原文称 Log z 任一值的虚部除原点外处处连续；严格说主值虚部
+%   在负实轴上不连续，整个去心平面上不存在单值连续的辐角分支，详见解答册该题说明。

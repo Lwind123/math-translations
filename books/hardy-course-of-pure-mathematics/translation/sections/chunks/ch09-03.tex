@@ -1,0 +1,483 @@
+% Hardy《纯数学教程》第九章续（§211--§212，习题 LXXXVIII--XC）
+% 本块不写 \chapter（第九章章首在 ch09-01）。
+
+\hpar{211}{级数与积分的对数判别法}
+\index{duishupanjiefa@对数判别法}
+
+我们在第 VIII 章（§175 以下）已经证明，
+\[
+\sum_{1}^{\infty} \frac{1}{n^{s}},\qquad
+\int_{a}^{\infty} \frac{dx}{x^{s}}\qquad (a > 0)
+\]
+当 $s>1$ 时收敛，当 $s\leq 1$ 时发散。因此 $\sum (1/n)$ 发散，但对
+$\alpha$ 的一切正值，$\sum n^{-1-\alpha}$ 都收敛。
+
+然而我们在 §200 中看到，借助对数可以构造这样的函数：当
+$n\to\infty$ 时它趋于零的速度比 $1/n$ 快，却比 $n^{-1-\alpha}$ 慢，
+其中正数 $\alpha$ 可以任意小。例如 $1/(n\log n)$ 就是这样的函数，
+而级数
+\[
+\sum \frac{1}{n\log n}
+\]
+究竟收敛还是发散，不能靠与任何形如 $\sum n^{-s}$ 的级数比较来判定。
+
+对
+\[
+\sum \frac{1}{n(\log n)^{2}},\qquad
+\sum \frac{\log\log n}{n\sqrt{\log n}}
+\]
+这类级数，情形也是如此。找一些判别法来判定这类级数收敛还是发散，
+是颇有意思的问题；而这样的判别法很容易从 §174 的积分判别法推出。
+
+事实上，由于
+\[
+D_{x}(\log x)^{1-s} = \frac{1-s}{x(\log x)^{s}},\qquad
+D_{x}\log\log x = \frac{1}{x\log x},
+\]
+当 $a>1$ 时我们有
+\begin{align*}
+\int_{a}^{\xi} \frac{dx}{x(\log x)^{s}}
+  &= \frac{(\log\xi)^{1-s}-(\log a)^{1-s}}{1-s},\\
+\int_{a}^{\xi} \frac{dx}{x\log x} &= \log\log\xi-\log\log a.
+\end{align*}
+当 $\xi\to\infty$ 时，第一个积分在 $s>1$ 时趋于极限
+$-(\log a)^{1-s}/(1-s)$，在 $s<1$ 时趋于 $\infty$；第二个积分趋于
+$\infty$。于是得到下述结论。
+
+\begin{theorem}
+级数与积分
+\[
+\sum_{n_{0}}^{\infty} \frac{1}{n(\log n)^{s}},\qquad
+\int_{a}^{\infty} \frac{dx}{x(\log x)^{s}},
+\]
+其中 $n_{0}$ 与 $a$ 都大于 $1$，当 $s>1$ 时收敛，当 $s\leq 1$ 时发散。
+\end{theorem}
+
+由此当然可知：若 $\phi(n)$ 为正，并且对一切大于某个确定值的 $n$，
+都有 $\phi(n)$ 小于 $K/\{n(\log n)^{s}\}$，其中 $s>1$，则
+$\sum\phi(n)$ 收敛；若 $\phi(n)$ 为正，并且对一切大于某个确定值的
+$n$，都有 $\phi(n)$ 大于 $K/(n\log n)$，则 $\sum\phi(n)$ 发散。
+对积分也有相应的定理，留给读者。
+
+\exgroup{LXXXVIII}
+
+\textbf{1.} 级数
+\[
+\sum \frac{1}{n(\log n)^{2}},\qquad
+\sum \frac{(\log n)^{100}}{n^{101/100}},\qquad
+\sum \frac{n^{2}-1}{n^{2}+1}\,\frac{1}{n(\log n)^{7/6}}
+\]
+都是收敛的。［第一个级数的收敛性是上一节定理的直接推论。第二个
+级数的收敛性来自下述事实：只要正数 $\beta$ 固定（无论多么小），
+当 $n$ 充分大时 $(\log n)^{100}$ 就小于 $n^{\beta}$。于是取
+$\beta=1/200$，当 $n$ 充分大时
+$(\log n)^{100}n^{-101/100}$ 小于 $n^{-201/200}$。第三个级数的
+收敛性由上一节末尾的比较判别法得出。］
+
+\textbf{2.} 级数
+\[
+\sum \frac{1}{n(\log n)^{6/7}},\qquad
+\sum \frac{1}{n^{100/101}(\log n)^{100}},\qquad
+\sum \frac{n\log n}{(n\log n)^{2}+1}
+\]
+都是发散的。
+
+\textbf{3.} 当 $s>0$ 时，级数
+\begin{gather*}
+\sum \frac{(\log n)^{p}}{n^{1+s}},\qquad
+\sum \frac{(\log n)^{p}(\log\log n)^{q}}{n^{1+s}},\\
+\sum \frac{(\log\log n)^{p}}{n(\log n)^{1+s}}
+\end{gather*}
+对 $p$ 与 $q$ 的一切值都收敛；同样地，级数
+\begin{gather*}
+\sum \frac{1}{n^{1-s}(\log n)^{p}},\qquad
+\sum \frac{1}{n^{1-s}(\log n)^{p}(\log\log n)^{q}},\\
+\sum \frac{1}{n(\log n)^{1-s}(\log\log n)^{p}}
+\end{gather*}
+都是发散的。
+
+\textbf{4.} 像
+\[
+\sum \frac{1}{n\log n\log\log n},\qquad
+\sum \frac{\log\log\log n}{n\log n\sqrt{\log\log n}}
+\]
+这类级数的收敛或发散问题，不能用第 375 页的定理（即 §211 的定理）
+来判定，因为在每种情形下，求和号下的函数趋于零的速度都比
+$1/(n\log n)$ 快，却比 $n^{-1}(\log n)^{-1-\alpha}$ 慢，其中
+$\alpha$ 是任意小的正数。对这类级数，我们需要更精细的判别法。
+读者应当能够从等式
+\begin{align*}
+D_{x}(\log_{k}x)^{1-s}
+  &= \frac{1-s}{x\log x\log_{2}x\dots\log_{k-1}x\,(\log_{k}x)^{s}},\\
+D_{x}\log_{k+1}x
+  &= \frac{1}{x\log x\log_{2}x\dots\log_{k-1}x\log_{k}x}
+\end{align*}
+出发证明下述定理，其中 $\log_{2}x=\log\log x$，
+$\log_{3}x=\log\log\log x$，等等：\emph{级数与积分
+\begin{gather*}
+\sum_{n_{0}}^{\infty}
+  \frac{1}{n\log n\log_{2}n\dots\log_{k-1}n\,(\log_{k}n)^{s}},\\
+\int_{a}^{\infty}
+  \frac{dx}{x\log x\log_{2}x\dots\log_{k-1}x\,(\log_{k}x)^{s}}
+\end{gather*}
+当 $s>1$ 时收敛，当 $s\leq 1$ 时发散}，其中 $n_{0}$ 与 $a$ 是任意
+足够大的数，以保证当 $n\geq n_{0}$ 或 $x\geq a$ 时 $\log_{k}n$ 与
+$\log_{k}x$ 为正。这些 $n_{0}$ 与 $a$ 的值随 $k$ 增大而增加得非常
+迅速：$\log x>0$ 要求 $x>1$，$\log_{2}x>0$ 要求 $x>e$，
+$\log_{3}x>0$ 要求 $x>e^{e}$，如此等等；并且容易看出
+$e^{e}>10$，$e^{e^{e}}>e^{10}>20\,000$，
+$e^{e^{e^{e}}}>e^{20\,000}>10^{8000}$。
+
+读者应当注意，像 $e^{e^{x}}$ 与 $e^{e^{e^{x}}}$ 这样的高阶指数函数
+随 $x$ 增大而增加得极其迅速。对 $a^{a^{x}}$ 与 $a^{a^{a^{x}}}$ 这类
+函数当然也有同样的说法，其中 $a$ 是大于 $1$ 的任意数。有人计算过，
+$9^{9^{9}}$ 有 $369\,693\,100$ 位数字，而 $10^{10^{10}}$ 当然有
+$10\,000\,000\,000$ 位。反过来，高阶对数函数的增加速度极其缓慢。
+例如要使 $\log\log\log\log x>1$，就必须取 $x$ 为一个有 $8000$ 位
+以上数字的数。\footnote{见第 362 页的脚注。}
+
+\textbf{5.} 证明：当 $0<a<1$ 时，积分
+$\displaystyle\int_{0}^{a}\frac{1}{x}
+\left\{\log\left(\frac{1}{x}\right)\right\}^{s}dx$
+在 $s<-1$ 时收敛，在 $s\geq-1$ 时发散。［考察当
+$\epsilon\to+0$ 时
+\[
+\int_{\epsilon}^{a}\frac{1}{x}
+\left\{\log\left(\frac{1}{x}\right)\right\}^{s}dx
+\]
+的性态。引入更高阶的对数因子，还可以把这个结果进一步精细化。］
+
+\textbf{6.} 证明：
+$\displaystyle\int_{0}^{1}\frac{1}{x}
+\left\{\log\left(\frac{1}{x}\right)\right\}^{s}dx$
+对 $s$ 的任何值都没有意义。［上一题表明，$s<-1$ 是在下限处收敛的
+必要条件；但当 $s$ 为负时，$\{\log(1/x)\}^{s}$ 在 $x\to1-0$ 时像
+$(1-x)^{s}$ 一样趋于 $\infty$，所以当 $s<-1$ 时积分在上限处发散。］
+
+\textbf{7.} 积分
+$\displaystyle\int_{0}^{1}x^{a-1}
+\left\{\log\left(\frac{1}{x}\right)\right\}^{s}dx$
+收敛的必要充分条件是 $a>0$，$s>-1$。
+
+\exgroup{LXXXIX}
+
+\textbf{1.} \emph{欧拉（Euler）极限。}\index{oulachangshu@欧拉常数}
+证明
+\[
+\phi(n) = 1+\frac{1}{2}+\frac{1}{3}+\dots+\frac{1}{n-1}-\log n
+\]
+当 $n\to\infty$ 时趋于一个极限 $\gamma$，并且 $0<\gamma\leq1$。
+［这由 §174 立即得出。$\gamma$ 的值实际上是 $0.577\dots$，
+$\gamma$ 通常称为\emph{欧拉常数}。］
+
+\textbf{2.} 若 $a$ 与 $b$ 为正数，则
+\[
+\frac{1}{a}+\frac{1}{a+b}+\frac{1}{a+2b}+\dots
+  +\frac{1}{a+(n-1)b}-\frac{1}{b}\log(a+nb)
+\]
+当 $n\to\infty$ 时趋于一个极限。
+
+\textbf{3.} 若 $0<s<1$，则
+\[
+\phi(n) = 1+2^{-s}+3^{-s}+\dots+(n-1)^{-s}-\frac{n^{1-s}}{1-s}
+\]
+当 $n\to\infty$ 时趋于一个极限。
+
+\textbf{4.} 证明级数
+\[
+\frac{1}{1}
+  +\frac{1}{2\left(1+\frac{1}{2}\right)}
+  +\frac{1}{3\left(1+\frac{1}{2}+\frac{1}{3}\right)}+\dots
+\]
+是发散的。［把级数的一般项与 $1/(n\log n)$ 比较。］再证明：用同样
+方式从 $\sum n^{-s}$ 得到的级数（正如上述级数是从 $\sum(1/n)$
+得到的那样），当 $s>1$ 时收敛，否则发散。
+
+\textbf{5.} 一般地证明：若 $\sum u_{n}$ 是正项级数，并且
+\[
+s_{n} = u_{1}+u_{2}+\dots+u_{n},
+\]
+则 $\sum(u_{n}/s_{n-1})$ 随 $\sum u_{n}$ 收敛或发散而相应地收敛或
+发散（译注：此级数应自 $n\geq2$ 起求和，以免 $s_{0}=0$ 作分母）。
+［若 $\sum u_{n}$ 收敛，则 $s_{n-1}$ 趋于一个正的极限 $l$，于是
+$\sum(u_{n}/s_{n-1})$ 收敛。若 $\sum u_{n}$ 发散，则
+$s_{n-1}\to\infty$，并且
+\[
+u_{n}/s_{n-1} > \log\{1+(u_{n}/s_{n-1})\} = \log(s_{n}/s_{n-1})
+\]
+（习题 LXXXII 第 1 题）；而显然
+\[
+\log(s_{2}/s_{1})+\log(s_{3}/s_{2})+\dots+\log(s_{n}/s_{n-1})
+  = \log(s_{n}/s_{1})
+\]
+当 $n\to\infty$ 时趋于 $\infty$。］
+
+\textbf{6.} 证明：同样的结果对级数 $\sum(u_{n}/s_{n})$ 也成立。
+［收敛情形的证明相同。若 $\sum u_{n}$ 发散，并且从某个 $n$ 值起
+恒有 $u_{n}<s_{n-1}$，则 $s_{n}<2s_{n-1}$，于是
+$\sum(u_{n}/s_{n})$ 的发散性由 $\sum(u_{n}/s_{n-1})$ 的发散性
+推出。反之，若对无穷多个 $n$ 值有 $u_{n}\geq s_{n-1}$——对发散得
+很快的级数这可能发生——则对所有这些 $n$ 值都有
+$u_{n}/s_{n}\geq\frac{1}{2}$。］
+
+\textbf{7.} 求级数 $1-\frac{1}{2}+\frac{1}{3}-\dots$ 的和。［由
+第 1 题，
+\begin{gather*}
+1+\frac{1}{2}+\dots+\frac{1}{2n} = \log(2n+1)+\gamma+\epsilon_{n},\\
+2\left(\frac{1}{2}+\frac{1}{4}+\dots+\frac{1}{2n}\right)
+  = \log(n+1)+\gamma+\epsilon_{n}',
+\end{gather*}
+其中 $\gamma$ 表示欧拉常数，$\epsilon_{n}$ 与 $\epsilon_{n}'$ 是
+当 $n\to\infty$ 时趋于零的数。两式相减并令 $n\to\infty$，即知所给
+级数的和为 $\log2$。另见 §213。］
+
+\textbf{8.} 证明：级数
+\[
+\sum_{1}^{\infty}(-1)^{n}
+\left(1+\frac{1}{2}+\dots+\frac{1}{n+1}-\log n-C\right)
+\]
+除 $C=\gamma$ 时收敛外，都是有限振荡的（译注：原书作
+$\sum_{0}^{\infty}$，但 $n=0$ 时 $\log n$ 无意义，应理解为自
+$n=1$ 起求和）。
+
+\hpar{212}{与指数函数和对数函数有关的级数。用泰勒定理展开 $e^{x}$}
+
+由于指数函数的一切导数都等于函数本身，我们有
+\[
+e^{x} = 1+x+\frac{x^{2}}{2!}+\dots+\frac{x^{n-1}}{(n-1)!}
+  +\frac{x^{n}}{n!}e^{\theta x},
+\]
+其中 $0<\theta<1$。但无论 $x$ 取何值，当 $n\to\infty$ 时都有
+$x^{n}/n!\to0$（习题 XXVII 第 12 题）；并且 $e^{\theta x}<e^{x}$
+（译注：此不等式在 $x>0$ 时成立；一般地
+$e^{\theta x}\leq\max(1,e^{x})$，已足够推出下式）。于是令
+$n\to\infty$，得到
+\begin{equation*}
+e^{x} = 1+x+\frac{x^{2}}{2!}+\dots+\frac{x^{n}}{n!}+\dots.\tag{1}
+\end{equation*}
+
+这个等式右边的级数称为\emph{指数级数}。\index{zhishujishu@指数级数}
+特别地，
+\begin{equation*}
+e = 1+1+\frac{1}{2!}+\dots+\frac{1}{n!}+\dots;\tag{2}
+\end{equation*}
+于是
+\begin{equation*}
+\left(1+1+\frac{1}{2!}+\dots+\frac{1}{n!}+\dots\right)^{x}
+  = 1+x+\frac{x^{2}}{2!}+\dots+\frac{x^{n}}{n!}+\dots,\tag{3}
+\end{equation*}
+这个结果称为\emph{指数定理}。此外，对 $a$ 的一切正值都有
+\begin{equation*}
+a^{x} = e^{x\log a} = 1+(x\log a)+\frac{(x\log a)^{2}}{2!}+\dots.\tag{4}
+\end{equation*}
+
+\begin{remark}
+读者会注意到，指数级数具有这样的性质：把每一项求导后，它又再生
+为自身；而 $x$ 的其他任何幂级数都不具有这个性质；关于这方面的
+进一步说明，见附录 II。
+
+$e^{x}$ 的幂级数如此重要，值得用一种不依赖泰勒定理的方法再来
+考察它。令
+\[
+E_{n}(x) = 1+x+\frac{x^{2}}{2!}+\dots+\frac{x^{n}}{n!},
+\]
+并设 $x>0$。则
+\begin{align*}
+\left(1+\frac{x}{n}\right)^{n}
+  &= 1+n\left(\frac{x}{n}\right)
+      +\frac{n(n-1)}{1\cdot2}\left(\frac{x}{n}\right)^{2}+\dots\\
+  &\quad+\frac{n(n-1)\dots1}{1\cdot2\dots n}
+      \left(\frac{x}{n}\right)^{n},
+\end{align*}
+它小于 $E_{n}(x)$。并且只要 $n>x$，由负整数指数的二项式定理还
+有
+\[
+\left(1-\frac{x}{n}\right)^{-n}
+  = 1+n\left(\frac{x}{n}\right)
+      +\frac{n(n+1)}{1\cdot2}\left(\frac{x}{n}\right)^{2}+\dots
+  > E_{n}(x).
+\]
+于是
+\[
+\left(1+\frac{x}{n}\right)^{n} < E_{n}(x)
+  < \left(1-\frac{x}{n}\right)^{-n}.
+\]
+但由 §208，首尾两个函数当 $n\to\infty$ 时都趋于极限 $e^{x}$，
+因此 $E_{n}(x)$ 也必须如此。由此，当 $x$ 为正时等式 (1) 成立；
+它在 $x$ 为负时的正确性则来自下述事实：正如习题 LXXXI 第 7 题
+所证明的，指数级数满足函数方程 $f(x)f(y)=f(x+y)$，从而
+$f(x)f(-x)=f(0)=1$。
+\end{remark}
+
+\exgroup{XC}
+
+\textbf{1.} 证明
+\[
+\cosh x = 1+\frac{x^{2}}{2!}+\frac{x^{4}}{4!}+\dots,\qquad
+\sinh x = x+\frac{x^{3}}{3!}+\frac{x^{5}}{5!}+\dots.
+\]
+
+\textbf{2.} 若 $x$ 为正数，则指数级数中最大的一项是第
+$([x]+1)$ 项，除非 $x$ 是整数，此时前一项与它相等。
+
+\textbf{3.} 证明 $n!>(n/e)^{n}$。［因为 $n^{n}/n!$ 是 $e^{n}$ 的
+级数中的一项。］
+
+\textbf{4.} 证明 $e^{n}=(n^{n}/n!)(2+S_{1}+S_{2})$，其中
+\begin{gather*}
+S_{1} = \frac{1}{1+\nu}+\frac{1}{(1+\nu)(1+2\nu)}+\dots,\\
+S_{2} = (1-\nu)+(1-\nu)(1-2\nu)+\dots,
+\end{gather*}
+而 $\nu=1/n$；并由此推出 $n!$ 介于 $2(n/e)^{n}$ 与
+$2(n+1)(n/e)^{n}$ 之间。
+
+\textbf{5.} 用指数级数证明：$e^{x}$ 趋于无穷的速度比 $x$ 的任何
+幂都快。［用不等式 $e^{x}>x^{n}/n!$。］
+
+\textbf{6.} 证明 $e$ 不是有理数。［若 $e=p/q$，其中 $p$ 与 $q$ 是
+整数，则必有
+\[
+\frac{p}{q} = 1+1+\frac{1}{2!}+\frac{1}{3!}+\dots+\frac{1}{q!}+\dots,
+\]
+即两边乘以 $q!$ 得
+\[
+q!\left(\frac{p}{q}-1-1-\frac{1}{2!}-\dots-\frac{1}{q!}\right)
+  = \frac{1}{q+1}+\frac{1}{(q+1)(q+2)}+\dots,
+\]
+而这是荒谬的，因为左边是整数，右边却小于
+$\{1/(q+1)\}+\{1/(q+1)\}^{2}+\dots=1/q$。］
+
+\textbf{7.} 求级数 $\displaystyle\sum_{0}^{\infty}P_{r}(n)
+\frac{x^{n}}{n!}$ 的和，其中 $P_{r}(n)$ 是 $n$ 的 $r$ 次多项式。
+［我们可以把 $P_{r}(n)$ 写成
+\[
+A_{0}+A_{1}n+A_{2}n(n-1)+\dots+A_{r}n(n-1)\dots(n-r+1)
+\]
+的形式，于是
+\begin{align*}
+\sum_{0}^{\infty}P_{r}(n)\frac{x^{n}}{n!}
+  &= A_{0}\sum_{0}^{\infty}\frac{x^{n}}{n!}
+   +A_{1}\sum_{1}^{\infty}\frac{x^{n}}{(n-1)!}+\dots
+   +A_{r}\sum_{r}^{\infty}\frac{x^{n}}{(n-r)!}\\
+  &= (A_{0}+A_{1}x+A_{2}x^{2}+\dots+A_{r}x^{r})e^{x}.\text{］}
+\end{align*}
+
+\textbf{8.} 证明
+\[
+\sum_{1}^{\infty}\frac{n^{3}}{n!}x^{n} = (x+3x^{2}+x^{3})e^{x},\qquad
+\sum_{1}^{\infty}\frac{n^{4}}{n!}x^{n} = (x+7x^{2}+6x^{3}+x^{4})e^{x};
+\]
+并且若 $S_{n}=1^{3}+2^{3}+\dots+n^{3}$，则
+\[
+\sum_{1}^{\infty}S_{n}\frac{x^{n}}{n!}
+  = \frac{1}{4}(4x+14x^{2}+8x^{3}+x^{4})e^{x}.
+\]
+特别地，当 $x=-2$ 时最后一个级数等于零。（1904 年数学荣誉学位
+考试题。）
+
+\textbf{9.} 证明 $\sum(n/n!)=e$，$\sum(n^{2}/n!)=2e$，
+$\sum(n^{3}/n!)=5e$，并且当 $k$ 是任意正整数时，
+$\sum(n^{k}/n!)$ 是 $e$ 的一个正整数倍。
+
+\textbf{10.} 证明
+$\displaystyle\sum_{1}^{\infty}\frac{(n-1)x^{n}}{(n+2)n!}
+=\left\{(x^{2}-3x+3)e^{x}+\frac{1}{2}x^{2}-3\right\}/x^{2}$。
+［分子分母同乘 $n+1$，再按第 7 题的方法进行。］
+
+\textbf{11.} 确定 $a$、$b$、$c$，使得
+$\{(x+a)e^{x}+(bx+c)\}/x^{3}$ 当 $x\to0$ 时趋于一个极限，求出
+这个极限，并画出函数 $e^{x}+\dfrac{bx+c}{x+a}$ 的图形。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=1.05,yscale=0.16]
+  \draw[->,thick,deepblue] (-4.2,0) -- (3.6,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-9) -- (0,26) node[above] {$y$};
+  \draw[dashed,softred,thick] (2,-9) -- (2,26)
+    node[above left,softred] {竖直渐近线 $x=2$};
+  \draw[dashed,softgreen,thick] (-4.2,1) -- (1.9,1)
+    node[above left,softgreen] {$y=1$};
+  \draw[very thick,deepblue,domain=-4:1.72,samples=160]
+    plot (\x,{exp(\x)+(\x+2)/(\x-2)});
+  \draw[very thick,softorange,domain=2.34:3.3,samples=120]
+    plot (\x,{exp(\x)+(\x+2)/(\x-2)});
+  \fill[deepblue] (0,0) circle (2.4pt) node[below left] {$(0,0)$};
+  \fill[softorange] (2.557,21.08) circle (2.4pt)
+    node[right] {极小值点 $(2.56,\,21.08)$};
+  \node[deepblue] at (-2.6,-4.5) {$y=e^{x}+\dfrac{x+2}{x-2}$（左支）};
+  \node[softorange] at (3.05,12) {右支};
+\end{tikzpicture}
+\caption{习题 XC 第 11 题：函数 $y=e^{x}+(x+2)/(x-2)$ 的图形（示意图，
+纵轴比例已压缩；左支自下方趋于 $y=1$，在 $x=0$ 处有水平切线，
+右支在 $x\approx2.56$ 处取得极小值）}
+\end{figure}
+
+\textbf{12.} 画出 $1+x$、$1+x+\frac{1}{2}x^{2}$、
+$1+x+\frac{1}{2}x^{2}+\frac{1}{6}x^{3}$ 的图形，并与 $e^{x}$ 的
+图形比较。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=1.35,yscale=0.52]
+  \draw[->,thick,deepblue] (-2.8,0) -- (2.3,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-1.6) -- (0,8.2) node[above] {$y$};
+  \draw[very thick,softred,domain=-2.5:2,samples=80]
+    plot (\x,{1+\x});
+  \draw[very thick,softorange,domain=-2.5:2,samples=120]
+    plot (\x,{1+\x+\x*\x/2});
+  \draw[very thick,softgreen,domain=-2.5:2,samples=120]
+    plot (\x,{1+\x+\x*\x/2+\x*\x*\x/6});
+  \draw[very thick,deepblue,domain=-2.5:2,samples=160]
+    plot (\x,{exp(\x)});
+  \node[softred] at (-2.15,-1.15) {$1+x$};
+  \node[softorange] at (-2.35,2.6) {$1+x+\frac{x^{2}}{2}$};
+  \node[softgreen] at (1.15,2.2) {$1+x+\frac{x^{2}}{2}+\frac{x^{3}}{6}$};
+  \node[deepblue] at (1.55,6.9) {$e^{x}$};
+  \fill[deepblue] (0,1) circle (2.2pt) node[left] {$(0,1)$};
+\end{tikzpicture}
+\caption{习题 XC 第 12 题：$e^{x}$ 与它的前三个部分和多项式的图形
+（示意图；四条曲线在 $x=0$ 附近相切贴合，$x>0$ 时部分和在 $e^{x}$
+下方，$x<0$ 时交替位于其两侧）}
+\end{figure}
+
+\textbf{13.} 证明（设 $x>0$）：$e^{-x}-1+x-\dfrac{x^{2}}{2!}
++\dots-(-1)^{n}\dfrac{x^{n}}{n!}$ 随 $n$ 为奇数或偶数而为正或为
+负。由此推出指数定理。（译注：原书此处作 $-x^{n}/2!$，应为
+$-x^{2}/2!$；且须设 $x>0$，原书未明言。）
+
+\textbf{14.} 若
+\begin{gather*}
+X_{0} = e^{x},\quad X_{1} = e^{x}-1,\quad X_{2} = e^{x}-1-x,\\
+X_{3} = e^{x}-1-x-(x^{2}/2!),\ \dots,
+\end{gather*}
+则 $dX_{\nu}/dx=X_{\nu-1}$。由此证明：若 $t>0$，则
+\begin{gather*}
+X_{1}(t) = \int_{0}^{t}X_{0}\,dx < te^{t},\\
+X_{2}(t) = \int_{0}^{t}X_{1}\,dx < \int_{0}^{t}xe^{x}\,dx
+  < e^{t}\int_{0}^{t}x\,dx = \frac{t^{2}}{2!}e^{t},
+\end{gather*}
+一般地 $X_{\nu}(t)<\dfrac{t^{\nu}}{\nu!}e^{t}$。由此推出指数定理。
+
+\textbf{15.} 证明：$x^{2+p}=a^{2}$ 的正根按 $p$ 的幂展开时，
+开头几项是
+\[
+a\left\{1-\frac{1}{2}p\log a+\frac{1}{8}p^{2}\log a\,(2+\log a)\right\}.
+\]
+（1909 年数学荣誉学位考试题。）
+
+% ERRATA: §211 second integral lower limit printed with a stray correction
+%   mark in the source (\DPtypo{}{a}); read as a. 译文作 a。
+% ERRATA: Ex. LXXXVIII.4 "\log\log x>0 requires x>e^e" should read
+%   "\log_3 x>0 requires x>e^e" (source \DPtypo correction). 译文已改正。
+% ERRATA: Ex. LXXXIX.2 "\log(a+nb" lacks closing parenthesis
+%   (source \DPtypo correction). 译文已补全。
+% ERRATA: Ex. LXXXIX.5 sum \sum(u_n/s_{n-1}) must start at n>=2 since
+%   s_0=0. 译文加译注。
+% ERRATA: Ex. LXXXIX.8 sum printed from n=0 with term -\log n, undefined
+%   at n=0; read as sum from n=1. 译文加译注。
+% ERRATA: §212 "e^{\theta x}<e^x" holds only for x>0; in general
+%   e^{\theta x}<=max(1,e^x). 译文加译注。
+% ERRATA: Ex. XC.6 duplicated "1+" in source (\DPtypo correction);
+%   read p/q=1+1+1/2!+... 译文已改正。
+% ERRATA: Ex. XC.13 "-x^n/2!" should be "-x^2/2!", and x>0 must be
+%   assumed. 译文已改正并加译注。

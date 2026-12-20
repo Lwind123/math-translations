@@ -1,0 +1,429 @@
+% Hardy《纯数学教程》第九章（末）：第九章杂题第 1--54 题
+\subsection*{第九章杂题\footnote{这些习题中有相当一部分取自布罗姆维奇（Bromwich）的《无穷级数》（\textit{Infinite Series}）。}}
+\index{jiuzhang zati@第九章杂题}
+
+\textbf{1.} 已知 $\log_{10}e=0.4343$，且 $2^{10}$ 与 $3^{21}$ 都接近 $10$ 的幂，计算 $\log_{10}2$ 与 $\log_{10}3$，精确到小数点后四位。（数学荣誉考试，1905 年。）
+
+\textbf{2.} 判断 $\left(\frac12e\right)^{\sqrt3}$ 与 $(\sqrt2)^{\frac12\pi}$ 哪一个较大。[取对数，并注意 $\sqrt3/(\sqrt3+\frac14\pi)<\frac25\sqrt3<0.6929<\log2$。]
+
+\textbf{3.} 证明：若 $n$ 是任一不是 $10$ 的幂的正整数，则 $\log_{10}n$ 不可能是有理数。[若 $n$ 不能被 $10$ 整除，且 $\log_{10}n=p/q$，则 $10^{p}=n^{q}$，这是不可能的，因为 $10^{p}$ 以 $0$ 结尾而 $n^{q}$ 不以 $0$ 结尾。若 $n=10^{a}N$，其中 $N$ 不能被 $10$ 整除，则 $\log_{10}N$，因而
+\[
+\log_{10}n=a+\log_{10}N
+\]
+也不可能是有理数。]
+
+\textbf{4.} 对 $x$ 的哪些值，函数 $\log x$、$\log\log x$、$\log\log\log x$、$\dots$ (i) 等于 $0$，(ii) 等于 $1$，(iii) 无定义？对函数 $lx$、$llx$、$lllx$、$\dots$ 也考虑同一问题，其中 $lx=\log|x|$。
+
+\textbf{5.} 证明
+\[
+\log x-\binom{n}{1}\log(x+1)+\binom{n}{2}\log(x+2)-\dots+(-1)^{n}\log(x+n)
+\]
+为负，并且当 $x$ 从 $0$ 增向 $\infty$ 时稳步增大趋于 $0$。
+
+[该函数的导数是
+\[
+\sum_{0}^{n}(-1)^{r}\binom{n}{r}\frac1{x+r}
+=\frac{n!}{x(x+1)\dots(x+n)},
+\]
+把右端拆成部分分式即可容易地看出。此式为正，而函数本身当 $x\to\infty$ 时趋于零，因为
+\[
+\log(x+r)=\log x+\epsilon_{x},
+\]
+其中 $\epsilon_{x}\to0$，且 $1-\binom{n}{1}+\binom{n}{2}-\dots=0$。]
+
+\textbf{6.} 证明
+\[
+\left(\frac{d}{dx}\right)^{n}\frac{\log x}{x}
+=\frac{(-1)^{n}n!}{x^{n+1}}
+\left(\log x-1-\frac12-\dots-\frac1n\right).
+\]
+（数学荣誉考试，1909 年。）
+
+\textbf{7.} 若 $x>-1$，则 $x^{2}>(1+x)\{\log(1+x)\}^{2}$。（数学荣誉考试，1906 年。）
+
+[令 $1+x=e^{\xi}$，并利用 $\xi>0$ 时 $\sinh\xi>\xi$ 这一事实。]
+
+\textbf{8.} 证明：当 $x$ 从 $0$ 增向 $\infty$ 时，$\{\log(1+x)\}/x$ 与 $x/\{(1+x)\log(1+x)\}$ 都稳步减小。
+
+\textbf{9.} 证明：当 $x$ 从 $-1$ 增向 $\infty$ 时，函数 $(1+x)^{-1/x}$ 恰好一次地取到 $0$ 与 $1$ 之间的每一个值。（数学荣誉考试，1910 年。）
+
+\textbf{10.} 证明：当 $x\to0$ 时，$\dfrac1{\log(1+x)}-\dfrac1x\to\dfrac12$。
+
+\textbf{11.} 证明：当 $x$ 从 $-1$ 增向 $\infty$ 时，$\dfrac1{\log(1+x)}-\dfrac1x$ 从 $1$ 稳步减小到 $0$。[该函数在 $x=0$ 时无定义，但若赋予它在 $x=0$ 时的值 $\frac12$，它在 $x=0$ 处便成为连续的。利用第 7 题证明其导数为负。]
+
+\textbf{12.} 证明：函数 $(\log\xi-\log x)/(\xi-x)$（其中 $\xi$ 为正）当 $x$ 从 $0$ 增至 $\xi$ 时稳步减小，并求它当 $x\to\xi$ 时的极限。
+
+\textbf{13.} 证明：$e^{x}>Mx^{N}$，其中 $M$ 与 $N$ 是很大的正数，只要 $x$ 大于 $2\log M$ 与 $16N^{2}$ 中的较大者。
+
+[容易证明 $\log x<2\sqrt{x}$；于是只要
+\[
+x>\log M+2N\sqrt{x},
+\]
+所给不等式便必定成立，因而只要 $\frac12x>\log M$、$\frac12x>2N\sqrt{x}$，它便必定成立。]
+
+\textbf{14.} 若 $f(x)$ 与 $\phi(x)$ 当 $x\to\infty$ 时趋于无穷，且 $f'(x)/\phi'(x)\to\infty$，则 $f(x)/\phi(x)\to\infty$。[利用第六章杂题第 33 题的结果。]取 $f(x)=x^{\alpha}$、$\phi(x)=\log x$，证明对一切正的 $\alpha$ 值都有 $(\log x)/x^{\alpha}\to0$。
+
+\textbf{15.} 若 $p$ 与 $q$ 是正整数，则当 $n\to\infty$ 时
+\[
+\frac1{pn+1}+\frac1{pn+2}+\dots+\frac1{qn}
+\to\log\left(\frac{q}{p}\right).
+\]
+[参看习题 LXXVIII 第 6 题。]
+
+\textbf{16.} 证明：若 $x$ 为正，则当 $n\to\infty$ 时 $n\log\{\frac12(1+x^{1/n})\}\to-\frac12\log x$。[我们有
+\[
+n\log\{\frac12(1+x^{1/n})\}
+=n\log\{1-\frac12(1-x^{1/n})\}
+=\frac12n(1-x^{1/n})\frac{\log(1-u)}{u},
+\]
+其中 $u=\frac12(1-x^{1/n})$。现在利用 §209 与习题 LXXXII 第 4 题。]
+
+\textbf{17.} 证明：若 $a$ 与 $b$ 为正，则
+\[
+\{\frac12(a^{1/n}+b^{1/n})\}^{n}\to\sqrt{ab}.
+\]
+[取对数，并利用第 16 题。]
+
+\textbf{18.} 证明
+\[
+1+\frac13+\frac15+\dots+\frac1{2n-1}
+=\frac12\log n+\log2+\frac12\gamma+\epsilon_{n},
+\]
+其中 $\gamma$ 是欧拉常数（习题 LXXXIX 第 1 题），且当 $n\to\infty$ 时 $\epsilon_{n}\to0$。
+
+\textbf{19.} 证明
+\[
+1+\frac13-\frac12+\frac15+\frac17-\frac14+\frac19+\dots
+=\frac32\log2,
+\]
+该级数由级数 $1-\frac12+\frac13-\dots$ 交替地取两个正项、再取一个负项而构成。[前 $3n$ 项之和是
+\begin{multline*}
+1+\frac13+\frac15+\dots+\frac1{4n-1}
+-\frac12\left(1+\frac12+\dots+\frac1n\right)\\
+=\frac12\log2n+\log2+\frac12\gamma+\epsilon_{n}
+-\frac12(\log n+\gamma+\epsilon_{n}'),
+\end{multline*}
+其中 $\epsilon_{n}$ 与 $\epsilon_{n}'$ 当 $n\to\infty$ 时趋于 $0$。（参看习题 LXXVIII 第 6 题。）]
+
+\textbf{20.} 证明 $1-\frac12-\frac14+\frac13-\frac16-\frac18+\frac15-\frac1{10}-\dots=\frac12\log2$。
+
+\textbf{21.} 证明
+\[
+\sum_{1}^{n}\frac1{\nu(36\nu^{2}-1)}
+=-3+3\Sigma_{3n+1}-\Sigma_{n}-S_{n},
+\]
+其中 $S_{n}=1+\dfrac12+\dots+\dfrac1n$，$\Sigma_{n}=1+\dfrac13+\dots+\dfrac1{2n-1}$。由此证明该级数延至无穷时的和是
+\[
+-3+\frac32\log3+2\log2.
+\]
+（数学荣誉考试，1905 年。）
+
+\textbf{22.} 证明
+\[
+\sum_{1}^{\infty}\frac1{n(4n^{2}-1)}=2\log2-1,\qquad
+\sum_{1}^{\infty}\frac1{n(9n^{2}-1)}=\frac32(\log3-1).
+\]
+
+\textbf{23.} 证明四个级数
+\[
+\sum_{1}^{\infty}\frac1{4n^{2}-1},\quad
+\sum_{1}^{\infty}\frac{(-1)^{n-1}}{4n^{2}-1},\quad
+\sum_{1}^{\infty}\frac1{(2n+1)^{2}-1},\quad
+\sum_{1}^{\infty}\frac{(-1)^{n-1}}{(2n+1)^{2}-1}
+\]
+的和分别是 $\frac12$、$\frac14\pi-\frac12$、$\frac14$、$\frac12\log2-\frac14$。
+
+\textbf{24.} 证明：$n!\,(a/n)^{n}$ 依 $a<e$ 或 $a>e$ 而趋于 $0$ 或趋于 $\infty$。
+
+[若 $u_{n}=n!\,(a/n)^{n}$，则 $u_{n+1}/u_{n}=a\{1+(1/n)\}^{-n}\to a/e$。可以证明该函数当 $a=e$ 时趋于 $\infty$：其证明多少超出了本章定理的范围，见布罗姆维奇的《无穷级数》第 461 页及以下。]
+
+\textbf{25.} 求当 $x\to\infty$ 时
+\[
+\left(\frac{a_{0}+a_{1}x+\dots+a_{r}x^{r}}
+{b_{0}+b_{1}x+\dots+b_{r}x^{r}}\right)^{\lambda_{0}+\lambda_{1}x}
+\]
+的极限，区分可能出现的不同情形。（数学荣誉考试，1886 年。）
+
+\textbf{26.} 证明
+\[
+\sum\log\left(1+\frac{x}{n}\right)\qquad(x>0)
+\]
+发散到 $\infty$。[与 $\sum(x/n)$ 比较。]由此推出：若 $x$ 为正，则当 $n\to\infty$ 时
+\[
+(1+x)(2+x)\dots(n+x)/n!\to\infty.
+\]
+[该函数的对数是 $\sum\limits_{1}^{n}\log\left(1+\dfrac{x}{\nu}\right)$。]
+
+\textbf{27.} 证明：若 $x>-1$，则
+\begin{multline*}
+\frac1{(x+1)^{2}}
+=\frac1{(x+1)(x+2)}
++\frac{1!}{(x+1)(x+2)(x+3)}\\
++\frac{2!}{(x+1)(x+2)(x+3)(x+4)}+\dots.
+\end{multline*}
+（数学荣誉考试，1908 年。）
+
+[$1/(x+1)^{2}$ 与该级数前 $n$ 项之和的差是
+\[
+\frac1{(x+1)^{2}}\,\frac{n!}{(x+2)(x+3)\dots(x+n+1)}.
+\]
+]
+
+\textbf{28.} 型如
+\[
+Ae^{\alpha x}+Be^{\beta x}+\dots=0
+\]
+的方程不可能对 $x$ 的一切值成立，其中 $A$、$B$、$\dots$ 是多项式，$\alpha$、$\beta$、$\dots$ 是不同的实数。[若 $\alpha$ 是 $\alpha$、$\beta$、$\dots$ 中代数上最大的，则当 $x\to\infty$ 时，项 $Ae^{\alpha x}$ 压倒其余一切项。]
+
+\textbf{29.} 证明序列
+\[
+a_{1}=e,\qquad a_{2}=e^{e^{2}},\qquad a_{3}=e^{e^{e^{3}}},\ \dots
+\]
+趋于无穷比指数尺度的任一成员都快。
+
+[令 $e_{1}(x)=e^{x}$，$e_{2}(x)=e^{e_{1}(x)}$，依此类推。则若 $e_{k}(x)$ 是指数尺度的任一成员，当 $n>k$ 时 $a_{n}>e_{k}(n)$。]
+
+\textbf{30.} 证明
+\[
+\frac{d}{dx}\{\phi(x)\}^{\psi(x)}
+=\frac{d}{dx}\{\phi(x)\}^{\alpha}+\frac{d}{dx}\{\beta^{\psi(x)}\},
+\]
+其中 $\alpha$ 要在求导之后令其等于 $\psi(x)$，$\beta$ 要令其等于 $\phi(x)$。为 $\phi(x)^{[\{\psi(x)\}^{\chi(x)}]}$ 的求导建立类似的规则。
+
+\textbf{31.} 证明：若 $D_{x}^{n}e^{-x^{2}}=e^{-x^{2}}\phi_{n}(x)$，则 (i) $\phi_{n}(x)$ 是 $n$ 次多项式，(ii) $\phi_{n+1}=-2x\phi_{n}+\phi_{n}'$，(iii) $\phi_{n}=0$ 的一切根都是实的、互不相同的，并且被 $\phi_{n-1}=0$ 的根所分隔。[为证明 (iii)，假设结果对 $\kappa=1,2,\dots,n$ 成立，并考虑 $\phi_{n+1}$ 在使 $\phi_{n}=0$ 的 $n$ 个 $x$ 值处以及在大的（正的或负的）$x$ 值处的符号。]
+
+\textbf{32.} $f(xy)=f(x)f(y)$（其中 $f$ 是可微函数）的通解是 $x^{a}$，其中 $a$ 是常数；而
+\[
+f(x+y)+f(x-y)=2f(x)f(y)
+\]
+的通解依 $f''(0)$ 为正或为负而是 $\cosh ax$ 或 $\cos ax$。[在证明第二个结果时，假设 $f$ 有一至三阶导数。则
+\[
+2f(x)+y^{2}\{f''(x)+\epsilon_{y}\}
+=2f(x)[f(0)+yf'(0)+\frac12y^{2}\{f''(0)+\epsilon_{y}'\}],
+\]
+其中 $\epsilon_{y}$ 与 $\epsilon_{y}'$ 随 $y$ 一同趋于零。由此得 $f(0)=1$，$f'(0)=0$，$f''(x)=f''(0)f(x)$，于是 $a=\sqrt{f''(0)}$ 或 $a=\sqrt{-f''(0)}$。]
+
+\textbf{33.} 当 $x\to+0$ 时，函数 $x^{\sin(1/x)}$、$x^{\sin^{2}(1/x)}$、$x^{\operatorname{cosec}(1/x)}$ 的性态如何？
+
+\textbf{34.} 描绘曲线 $y=\tan x\,e^{\tan x}$、$y=\sin x\log\tan\frac12x$。
+
+\textbf{35.} 方程 $e^{x}=ax+b$ 若 $a<0$，或 $a=0$、$b>0$，则有一个实根。若 $a>0$，则它依 $a\log a>b-a$ 或 $a\log a<b-a$ 而有两个实根或没有实根。
+
+\textbf{36.} 用图形的考虑证明：方程 $e^{x}=ax^{2}+2bx+c$ 若 $a>0$，则有一个、两个或三个实根；若 $a<0$，则没有、一个或两个实根；并说明如何区分不同的情形。
+
+\textbf{37.} 描绘曲线 $y=\dfrac1x\log\left(\dfrac{e^{x}-1}{x}\right)$，证明点 $(0,\frac12)$ 是对称中心，并且当 $x$ 取遍一切实值而增大时，$y$ 从 $0$ 稳步增大到 $1$。由此推出：方程
+\[
+\frac1x\log\left(\frac{e^{x}-1}{x}\right)=\alpha
+\]
+除非 $0<\alpha<1$，否则没有实根；而在 $0<\alpha<1$ 时有一个实根，其符号与 $\alpha-\frac12$ 的符号相同。[首先
+\[
+y-\frac12
+=\frac1x\left\{\log\left(\frac{e^{x}-1}{x}\right)-\log e^{\frac12x}\right\}
+=\frac1x\log\left(\frac{\sinh\frac12x}{\frac12x}\right)
+\]
+显然是 $x$ 的奇函数。又
+\[
+\frac{dy}{dx}
+=\frac1{x^{2}}\left\{\frac12x\coth\frac12x-1
+-\log\left(\frac{\sinh\frac12x}{\frac12x}\right)\right\}.
+\]
+大括号内的函数当 $x\to0$ 时趋于零；并且它的导数是
+\[
+\frac1x\left\{1-\left(\frac{\frac12x}{\sinh\frac12x}\right)^{2}\right\},
+\]
+它与 $x$ 同号。因此对 $x$ 的一切值都有 $dy/dx>0$。]
+
+\textbf{38.} 描绘曲线 $y=e^{1/x}\sqrt{x^{2}+2x}$，并证明：方程
+\[
+e^{1/x}\sqrt{x^{2}+2x}=\alpha
+\]
+若 $\alpha$ 为负则没有实根；若
+\[
+0<\alpha<a=e^{1/\sqrt2}\sqrt{2+2\sqrt2},
+\]
+则有一个负根；若 $\alpha>a$，则有两个正根和一个负根。
+
+\textbf{39.} 证明：方程 $f_{n}(x)=1+x+\dfrac{x^{2}}{2!}+\dots+\dfrac{x^{n}}{n!}=0$ 若 $n$ 为奇数则有一个实根，若 $n$ 为偶数则没有实根。
+
+[假设这对 $n=1,2,\dots,2k$ 已证。则 $f_{2k+1}(x)=0$ 至少有一个实根，因为它的次数是奇数；它不可能有更多，因为若有，则 $f_{2k+1}'(x)$ 即 $f_{2k}(x)$ 至少须消失一次。因此 $f_{2k+1}(x)=0$ 恰有一个根，于是 $f_{2k+2}(x)=0$ 不可能有两个以上的根。若它有两个根，设为 $\alpha$ 与 $\beta$，则 $f_{2k+2}'(x)$ 即 $f_{2k+1}(x)$ 必须在 $\alpha$ 与 $\beta$ 之间至少消失一次，设在 $\gamma$ 处。而
+\[
+f_{2k+2}(\gamma)=f_{2k+1}(\gamma)+\frac{\gamma^{2k+2}}{(2k+2)!}>0.
+\]
+但 $f_{2k+2}(x)$ 当 $x$ 很大（正的或负的）时也是正的，看一眼图形便可知这些结果互相矛盾。因此 $f_{2k+2}(x)=0$ 没有实根。]
+
+\textbf{40.} 证明：若 $a$ 与 $b$ 为正且近乎相等，则近似地有
+\[
+\log\frac{a}{b}=\frac12(a-b)\left(\frac1a+\frac1b\right),
+\]
+误差约为 $\frac16\{(a-b)/a\}^{3}$。[利用对数级数。此公式在历史上颇有意思，因为纳皮尔（Napier）曾用它来数值计算对数。]
+
+\textbf{41.} 用级数乘法证明：若 $-1<x<1$，则
+\begin{align*}
+\frac12\{\log(1+x)\}^{2}
+&=\frac12x^{2}
+-\frac13(1+\frac12)x^{3}
++\frac14(1+\frac12+\frac13)x^{4}-\dots,\\
+\frac12(\arctan x)^{2}
+&=\frac12x^{2}
+-\frac14(1+\frac13)x^{4}
++\frac16(1+\frac13+\frac15)x^{6}-\dots.
+\end{align*}
+
+\textbf{42.} 证明
+\[
+(1+\alpha x)^{1/x}
+=e^{\alpha}\{1-\frac12a^{2}x
++\frac1{24}(8+3a)a^{3}x^{2}(1+\epsilon_{x})\},
+\]
+其中 $\epsilon_{x}$ 随 $x$ 一同趋于 $0$。
+
+\textbf{43.} $\log\left(1+x+\dfrac{x^{2}}{2!}+\dots+\dfrac{x^{n}}{n!}\right)$ 按 $x$ 的幂展开时，前 $n+2$ 项是
+\[
+x-\frac{x^{n+1}}{n!}
+\left\{\frac1{n+1}
+-\frac{x}{1!\,(n+2)}
++\frac{x^{2}}{2!\,(n+3)}-\dots
++(-1)^{n}\frac{x^{n}}{n!\,(2n+1)}
+\right\}.
+\]
+（数学荣誉考试，1899 年。）
+
+\textbf{44.} 证明
+\[
+\exp\left(-x-\frac{x^{2}}2-\dots-\frac{x^{n}}n\right)
+\]
+按 $x$ 的幂展开时，开头几项是
+\[
+1-x+\frac{x^{n+1}}{n+1}
+-\sum_{s=1}^{n}\frac{x^{n+s+1}}{(n+s)(n+s+1)}.
+\]
+（数学荣誉考试，1909 年。）
+
+\textbf{45.} 证明：若 $-1<x<1$，则
+\begin{align*}
+\frac13x+\frac{1\cdot4}{3\cdot6}2^{2}x^{2}
++\frac{1\cdot4\cdot7}{3\cdot6\cdot9}3^{2}x^{3}+\dots
+&=\frac{x(x+3)}{9(1-x)^{7/3}},\\
+\frac13x+\frac{1\cdot4}{3\cdot6}2^{3}x^{2}
++\frac{1\cdot4\cdot7}{3\cdot6\cdot9}3^{3}x^{3}+\dots
+&=\frac{x(x^{2}+18x+9)}{27(1-x)^{10/3}}.
+\end{align*}
+
+[利用习题 XCII 第 6 题的方法。这些结果用求导更容易得到；但无穷级数求导的问题超出了我们的范围。]
+
+\textbf{46.} 证明
+\begin{align*}
+\int_{0}^{\infty}\frac{dx}{(x+a)(x+b)}
+&=\frac1{a-b}\log\left(\frac{a}{b}\right),\\
+\int_{0}^{\infty}\frac{dx}{(x+a)(x+b)^{2}}
+&=\frac1{(a-b)^{2}b}
+\left\{a-b-b\log\left(\frac{a}{b}\right)\right\},\\
+\int_{0}^{\infty}\frac{x\,dx}{(x+a)(x+b)^{2}}
+&=\frac1{(a-b)^{2}}
+\left\{a\log\left(\frac{a}{b}\right)-a+b\right\},\\
+\int_{0}^{\infty}\frac{dx}{(x+a)(x^{2}+b^{2})}
+&=\frac1{(a^{2}+b^{2})b}
+\left\{\frac12\pi a-b\log\left(\frac{a}{b}\right)\right\},\\
+\int_{0}^{\infty}\frac{x\,dx}{(x+a)(x^{2}+b^{2})}
+&=\frac1{a^{2}+b^{2}}
+\left\{\frac12\pi b+a\log\left(\frac{a}{b}\right)\right\},
+\end{align*}
+只要 $a$ 与 $b$ 为正。由此推出，并独立地验证：函数
+\[
+a-1-\log a,\qquad
+a\log a-a+1,\qquad
+\frac12\pi a-\log a,\qquad
+\frac12\pi+a\log a
+\]
+中的每一个对 $a$ 的一切正值都是正的。
+
+\textbf{47.} 证明：若 $\alpha$、$\beta$、$\gamma$ 全为正，且 $\beta^{2}>\alpha\gamma$，则
+\[
+\int_{0}^{\infty}\frac{dx}{\alpha x^{2}+2\beta x+\gamma}
+=\frac1{\sqrt{\beta^{2}-\alpha\gamma}}
+\log\left\{\frac{\beta+\sqrt{\beta^{2}-\alpha\gamma}}
+{\sqrt{\alpha\gamma}}\right\};
+\]
+而若 $\alpha$ 为正且 $\alpha\gamma>\beta^{2}$，则该积分的值是
+\[
+\frac1{\sqrt{\alpha\gamma-\beta^{2}}}
+\arctan\left\{\frac{\sqrt{\alpha\gamma-\beta^{2}}}{\beta}\right\},
+\]
+其中反正切取介于 $0$ 与 $\pi$ 之间的那个值。积分收敛的情形还有没有其他真正不同的？
+
+\textbf{48.} 证明：若 $a>-1$，则
+\[
+\int_{1}^{\infty}\frac{dx}{(x+a)\sqrt{x^{2}-1}}
+=\int_{0}^{\infty}\frac{dt}{\cosh t+a}
+=2\int_{1}^{\infty}\frac{du}{u^{2}+2au+1};
+\]
+并由此推出：该积分的值在 $-1<a<1$ 时是
+\[
+\frac2{\sqrt{1-a^{2}}}\arctan\sqrt{\frac{1-a}{1+a}},
+\]
+在 $a>1$ 时是
+\[
+\frac1{\sqrt{a^{2}-1}}
+\log\frac{\sqrt{a+1}+\sqrt{a-1}}{\sqrt{a+1}-\sqrt{a-1}}
+=\frac2{\sqrt{a^{2}-1}}\operatorname{argtanh}\sqrt{\frac{a-1}{a+1}}.
+\]
+讨论 $a=1$ 的情形。
+
+\textbf{49.} 用同样的方式变换积分 $\displaystyle\int_{0}^{\infty}\frac{dx}{(x+a)\sqrt{x^{2}+1}}$，其中 $a>0$，证明它的值是
+\[
+\frac1{\sqrt{a^{2}+1}}
+\log\frac{a+1+\sqrt{a^{2}+1}}{a+1-\sqrt{a^{2}+1}}
+=\frac2{\sqrt{a^{2}+1}}\operatorname{argtanh}\frac{\sqrt{a^{2}+1}}{a+1}.
+\]
+
+\textbf{50.} 证明
+\[
+\int_{0}^{1}\arctan x\,dx=\frac14\pi-\frac12\log2.
+\]
+
+\textbf{51.} 若 $0<\alpha<1$、$0<\beta<1$，则
+\[
+\int_{-1}^{1}\frac{dx}{\sqrt{(1-2\alpha x+\alpha^{2})(1-2\beta x+\beta^{2})}}
+=\frac1{\sqrt{\alpha\beta}}
+\log\frac{1+\sqrt{\alpha\beta}}{1-\sqrt{\alpha\beta}}.
+\]
+
+\textbf{52.} 证明：若 $a>b>0$，则
+\[
+\int_{-\infty}^{\infty}\frac{d\theta}{a\cosh\theta+b\sinh\theta}
+=\frac{\pi}{\sqrt{a^{2}-b^{2}}}.
+\]
+
+\textbf{53.} 证明
+\[
+\int_{0}^{1}\frac{\log x}{1+x^{2}}\,dx
+=-\int_{1}^{\infty}\frac{\log x}{1+x^{2}}\,dx,\qquad
+\int_{0}^{\infty}\frac{\log x}{1+x^{2}}\,dx=0,
+\]
+并由此推出：若 $a>0$，则
+\[
+\int_{0}^{\infty}\frac{\log x}{a^{2}+x^{2}}\,dx=\frac{\pi}{2a}\log a.
+\]
+
+[利用代换 $x=1/t$ 与 $x=au$。]
+
+\textbf{54.} 证明：若 $a>0$，则
+\[
+\int_{0}^{\infty}\log\left(1+\frac{a^{2}}{x^{2}}\right)dx=\pi a.
+\]
+[分部积分。]
+
+% ERRATA: 第7题 x=0 时两端同为0，严格不等式不成立，应加 x\ne0（或改为 \ge）。
+% ERRATA: 第9、11、37题原函数在 x=0 无定义；题面结论须按在 x=0 处连续延拓
+%        （分别赋值为 e^{-1}、1/2、1/2）理解，否则第9题 e^{-1}、第37题 alpha=1/2 时无根。
+% ERRATA: 第16题极限符号有误：应为 +\frac12\log x 而非 -\frac12\log x
+%        （由题面提示的计算亦得正号；第17题亦依赖正号）。译文照原书，解答册更正。
+% ERRATA: 第35题遗漏 a>0 且 a\log a=b-a 时恰有一（二重）根的情形；
+%        a=0、b\le0 时无根亦未述。
+% ERRATA: 第38题遗漏 alpha=0（根 x=-2）与 alpha=a（一负根加 x=\sqrt2 处二重正根）两情形。
+% ERRATA: 第42题右端 a 应为 alpha（原书 alpha 与 a 混用）；译文照原书，解答册更正。
+% ERRATA: 第46题 a-1-\log a 与 a\log a-a+1 在 a=1 时为0，并非对一切 a>0 为正，
+%        应为非负；且公式默认 a\ne b。
+% ERRATA: 第47题第一式右端少因子2：应为
+%        \frac{2}{\sqrt{\beta^2-\alpha\gamma}}\log\{(\beta+\sqrt{\beta^2-\alpha\gamma})/\sqrt{\alpha\gamma}\}。
+%        译文照原书，解答册更正。

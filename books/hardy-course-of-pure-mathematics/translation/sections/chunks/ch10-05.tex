@@ -1,0 +1,529 @@
+% Hardy《纯数学教程》第十章末分块 ch10-05（§237、习题 XCVIII、第十章杂题）
+\hpar{237}{二项式定理的一般形式}
+我们已经证明（§215），级数
+\[
+1 + \binom{m}{1} z + \binom{m}{2} z^{2} + \dots
+\]
+的和是 $(1 + z)^{m} = \exp\{m\log(1 + z)\}$，其中 $m$ 取一切实数值，$z$ 取 $-1$ 与 $1$ 之间的一切实数值。若 $a_{n}$ 是 $z^{n}$ 的系数，则
+\[
+\left|\frac{a_{n+1}}{a_{n}}\right| = \left|\frac{m - n}{n + 1}\right| \to 1,
+\]
+无论 $m$ 是实数还是复数。因此（习题 LXXX 第 3 题），只要 $z$ 的模小于 $1$，级数总是收敛的；我们现在要证明，它的和仍是 $\exp\{m\log(1 + z)\}$，即 $(1 + z)^{m}$ 的主值\index{erxiangshi jishu@二项式级数}。
+
+由 §236 可知，若 $t$ 是实数，则
+\[
+\frac{d}{dt}(1 + tz)^{m} = mz(1 + tz)^{m-1},
+\]
+其中 $z$ 与 $m$ 取任意实数值或复数值，两边都取主值。因此，若 $\phi(t) = (1 + tz)^{m}$，则
+\[
+\phi^{(n)}(t) = m(m - 1) \dots (m - n + 1)z^{n} (1 + tz)^{m-n}.
+\]
+此公式在 $t = 0$ 时仍成立，于是
+\[
+\frac{\phi^{(n)}(0)}{n!} = \binom{m}{n} z^{n}.
+\]
+
+现在，由 §164 末尾的注记，我们有
+\[
+\phi(1) = \phi(0) + \phi'(0) + \frac{\phi''(0)}{2!} + \dots
+  + \frac{\phi^{(n-1)}(0)}{(n - 1)!} + R_{n},
+\]
+其中
+\[
+R_{n} = \frac{1}{(n - 1)!}\int_{0}^{1} (1 - t)^{n-1} \phi^{(n)}(t)\, dt.
+\]
+但若 $z = r(\cos\theta + i\sin\theta)$，则
+\[
+|1 + tz| = \sqrt{1 + 2tr\cos\theta + t^{2}r^{2}} \geq 1 - tr,
+\]
+因此
+\begin{align*}
+|R_{n}|
+  &< \frac{|m(m - 1) \dots (m - n + 1)|}{(n - 1)!}\,
+       r^{n} \int_{0}^{1} \frac{(1 - t)^{n-1}}{(1 - tr)^{n-m}}\, dt\\
+  &< \frac{|m(m - 1) \dots (m - n + 1)|}{(n - 1)!}\,
+       \frac{(1 - \theta)^{n-1} r^{n}}{(1 - \theta r)^{n-m}},
+\end{align*}
+其中 $0 < \theta < 1$；于是（参看 §163）
+\[
+|R_{n}| < K\frac{|m(m - 1) \dots (m - n + 1)|}{(n - 1)!}\, r^{n} = \rho_{n},
+\]
+比如说。但
+\[
+\frac{\rho_{n+1}}{\rho_{n}} = \frac{|m - n|}{n}r \to r,
+\]
+故（习题 XXVII 第 6 题）当 $n \to \infty$ 时 $\rho_{n} \to 0$，从而 $R_{n} \to 0$。于是我们得到下述定理。
+
+\begin{theorem}
+二项式级数
+\[
+1 + \binom{m}{1} z + \binom{m}{2} z^{2} + \dots
+\]
+的和是 $\exp\{m\log(1 + z)\}$，其中对数取主值；此结论对 $m$ 的一切值（实数或复数）以及满足 $|z| < 1$ 的一切 $z$ 成立。
+\end{theorem}
+
+关于二项式级数更完整的讨论，包括 $|z| = 1$ 这一较困难的情形，可见布罗姆维奇（Bromwich）《无穷级数》（\textit{Infinite Series}）第 225 页起。
+
+\exgroup{XCVIII}
+\textbf{1.} 设 $m$ 为实数。由于
+\[
+\log(1 + z) = \frac{1}{2} \log(1 + 2r\cos\theta + r^{2})
+  + i\arctan\left(\frac{r\sin\theta}{1 + r\cos\theta}\right),
+\]
+我们得到
+\begin{align*}
+\sum_{0}^{\infty} \binom{m}{n} z^{n}
+  &= \exp\left\{\frac{1}{2}m \log(1 + 2r\cos\theta + r^{2})\right\} \\
+     &\qquad\cdot \operatorname{cis} \left\{m\arctan\frac{r\sin\theta}{1 + r\cos\theta}\right\} \\
+  &= (1 + 2r\cos\theta + r^{2})^{\frac{1}{2}m} \\
+     &\qquad\cdot \operatorname{cis} \left\{m\arctan\frac{r\sin\theta}{1 + r\cos\theta}\right\},
+\end{align*}
+其中一切反正切都介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间。特别地，取 $\theta = \frac{1}{2}\pi$、$z = ir$，并令实部与虚部分别相等，得到
+\begin{align*}
+1 - \binom{m}{2} r^{2} + \binom{m}{4} r^{4} - \dots
+  &= (1 + r^{2})^{\frac{1}{2}m} \cos(m\arctan r), \\
+\binom{m}{1} r - \binom{m}{3} r^{3} + \binom{m}{5} r^{5} - \dots
+  &= (1 + r^{2})^{\frac{1}{2}m} \sin(m\arctan r).
+\end{align*}
+
+\textbf{2.} 当 $m = 1$、$2$、$3$ 时验证习题 1 的公式。[当然，当 $m$ 是正整数时级数是有限的。]
+
+\textbf{3.} 证明：若 $0 \leq r < 1$，则
+\begin{align*}
+1 - \frac{1\cdot 3}{2\cdot 4} r^{2} + \frac{1\cdot 3\cdot 5\cdot 7}{2\cdot 4\cdot 6\cdot 8} r^{4} - \dots
+  &= \sqrt{\frac{\sqrt{1 + r^{2}} + 1}{2(1 + r^{2})}}, \\
+\frac{1}{2} r - \frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6} r^{3} + \frac{1\cdot 3\cdot 5\cdot 7\cdot 9}{2\cdot 4\cdot 6\cdot 8\cdot 10} r^{5} - \dots
+  &= \sqrt{\frac{\sqrt{1 + r^{2}} - 1}{2(1 + r^{2})}}.
+\end{align*}
+[在习题 1 的最后两个公式中取 $m = -\frac{1}{2}$。]
+
+\textbf{4.} 证明：若 $-\frac{1}{4}\pi < \theta < \frac{1}{4}\pi$，则对 $m$ 的一切实数值，
+\begin{align*}
+\cos m\theta &= \cos^{m} \theta \left\{1 - \binom{m}{2} \tan^{2} \theta
+      + \binom{m}{4} \tan^{4} \theta - \dots\right\}, \\
+\sin m\theta &= \cos^{m} \theta \left\{\binom{m}{1} \tan\theta
+      - \binom{m}{3} \tan^{3} \theta + \dots\right\}.
+\end{align*}
+[这些结果可由方程
+\[
+\cos m\theta + i\sin m\theta
+  = (\cos\theta + i\sin\theta )^{m}
+  = \cos^{m} \theta(1 + i\tan\theta)^{m}
+\]
+立即得出。]
+
+\textbf{5.} 我们曾用级数的直接相乘证明（习题 LXXXI 第 6 题）：$f(m, z) = \sum\binom{m}{n} z^{n}$（其中 $|z| < 1$）满足函数方程
+\[
+f(m, z) f(m', z) = f(m + m', z).
+\]
+用与 §216 类似的论证，并不假定第 423 页的一般结果，推出：若 $m$ 是实有理数，则
+\[
+f(m, z) = \exp\{m\log(1 + z)\}.
+\]
+
+\textbf{6.} 若 $z$ 与 $\mu$ 是实数，且 $-1 < z < 1$，则
+\[
+\sum \binom{i\mu}{n} z^{n} = \cos\{\mu\log(1 + z)\} + i\sin\{\mu\log(1 + z)\}.
+\]
+
+\subsection*{第十章杂题}
+\addcontentsline{toc}{section}{第十章杂题}
+
+\textbf{1.} 证明 $i^{\log(1+i)}$ 的实部是
+\[
+e^{(4k+1)\pi^{2}/8 } \cos \left\{\frac{1}{4}(4k + 1)\pi\log 2\right\},
+\]
+其中 $k$ 是任意整数。
+
+\textbf{2.} 若 $a\cos\theta + b\sin\theta + c = 0$，其中 $a$、$b$、$c$ 是实数且 $c^{2} > a^{2} + b^{2}$，则
+\[
+\theta = m\pi + \alpha
+  \pm i\log \frac{|c| + \sqrt{c^{2} - a^{2} - b^{2}}}{\sqrt{a^{2} + b^{2}}},
+\]
+其中当 $c$ 为正时 $m$ 是任意奇整数，当 $c$ 为负时 $m$ 是任意偶整数，而 $\alpha$ 是余弦与正弦分别为 $a/\sqrt{a^{2} + b^{2}}$ 与 $b/\sqrt{a^{2} + b^{2}}$ 的角。
+
+\textbf{3.} 证明：若 $\theta$ 是实数且 $\sin\theta \sin\phi = 1$，则
+\[
+\phi = \left(k + \frac{1}{2}\right)\pi \pm i\log \cot \frac{1}{2}(k\pi + \theta),
+\]
+其中当 $\sin\theta$ 为正时 $k$ 是任意偶整数，当 $\sin\theta$ 为负时 $k$ 是任意奇整数。
+
+\textbf{4.} 证明：若 $x$ 是实数，则
+\begin{gather*}
+\frac{d}{dx} \exp\{(a + ib)x\} = (a + ib) \exp\{(a + ib) x\}, \\
+\int \exp \{(a + ib)x\}\, dx = \frac{\exp\{(a + ib)x\}}{a + ib}.
+\end{gather*}
+由此推出习题 LXXXVII 第 3 题的结果。
+
+\textbf{5.} 证明：若 $a > 0$，则 $\displaystyle\int_{0}^{\infty} \exp\{-(a + ib)x\}\, dx = \frac{1}{a + ib}$，并由此推出习题 LXXXVII 第 5 题的结果。
+
+\textbf{6.} 证明：若 $(x/a)^{2} + (y/b)^{2} = 1$ 是椭圆的方程，$f(x, y)$ 表示另一条任意代数曲线方程中最高次的那些项，则椭圆与该曲线交点的离心角之和与
+\[
+-i\{\log f(a, ib) - \log f(a, -ib)\}
+\]
+相差 $2\pi$ 的倍数。
+
+[离心角由 $f(a\cos\alpha, b\sin\alpha) + \dots = 0$ 给出，即由
+\[
+f\left\{\frac{1}{2} a  \left(u + \frac{1}{u}\right),\
+       -\frac{1}{2} ib \left(u - \frac{1}{u}\right) \right\} + \dots = 0
+\]
+给出，其中 $u = \exp i\alpha$；而 $\sum\alpha$ 等于 $-i\operatorname{Log} P$ 的诸值之一，其中 $P$ 是此方程诸根的乘积。]
+
+\textbf{7.} 确定方程 $\tan z = az$ 的根的个数与近似位置，其中 $a$ 是实数。
+
+[我们已经知道（习题 XVII 第 4 题），此方程有无穷多个实根。现设 $z = x + iy$，令实部与虚部分别相等，得到
+\[
+\sin 2x/(\cos 2x + \cosh 2y) = ax,\quad
+\sinh 2y/(\cos 2x + \cosh 2y) = ay,
+\]
+于是除非 $x$ 或 $y$ 为零，我们有
+\[
+(\sin 2x)/2x = (\sinh 2y)/2y.
+\]
+这是不可能的，因为左边数值上小于 $1$，右边数值上大于 $1$。故 $x = 0$ 或 $y = 0$。若 $y = 0$，便回到方程的实根。若 $x = 0$，则 $\tanh y = ay$。容易看出：当 $a \leq 0$ 或 $a \geq 1$ 时，此方程除零外没有实根；当 $0 < a < 1$ 时，有两个这样的根。因此，当 $0 < a < 1$ 时有两个纯虚根；否则一切根都是实根。]
+
+\textbf{8.} 方程 $\tan z = az + b$（其中 $a$ 与 $b$ 是实数，$b$ 不等于零）当 $a \leq 0$ 时没有复根。若 $a > 0$，则一切复根的实部在数值上都大于 $|b/2a|$。
+
+\textbf{9.} 方程 $\tan z = a/z$（其中 $a$ 是实数）没有复根，但当 $a < 0$ 时有两个纯虚根。
+
+\textbf{10.} 方程 $\tan z = a\tanh cz$（其中 $a$ 与 $c$ 是实数）有无穷多个实根与纯虚根，但没有复根。
+
+\textbf{11.} 证明：若 $x$ 是实数，则
+\[
+e^{ax} \cos bx = \sum_{0}^{\infty} \frac{x^{n}}{n!} \left\{
+  a^{n} - \binom{n}{2} a^{n-2} b^{2} + \binom{n}{4} a^{n-4} b^{4} - \dots
+\right\},
+\]
+其中大括号内有 $\frac{1}{2}(n + 1)$ 或 $\frac{1}{2}(n + 2)$ 项。求 $e^{ax} \sin bx$ 的类似级数。
+
+\textbf{12.} 若当 $n \to \infty$ 时 $n\phi(z, n) \to z$，则 $\{1 + \phi(z, n)\}^{n} \to \exp z$。
+
+\textbf{13.} 若 $\phi(t)$ 是实变量 $t$ 的复函数，则
+\[
+\frac{d}{dt} \log \phi(t) = \frac{\phi'(t)}{\phi(t)}.
+\]
+[用公式
+\[
+\phi = \psi + i\chi,\quad
+\log \phi = \frac{1}{2}\log(\psi^{2} + \chi^{2}) + i\arctan(\chi/\psi).
+\]
+]
+
+\textbf{14.} \textbf{变换。}在第 III 章（习题 XXI 第 21 题起，以及第三章杂题第 22 题起）中，我们讨论过由关系 $z = f(Z)$ 联系的两个变量 $z$、$Z$ 的平面中图形之间的几何关系的几个简单例子。现在我们来讨论关系中涉及对数函数、指数函数或圆函数的一些情形。
+
+首先设
+\[
+z = \exp(\pi Z/a),\quad
+Z = (a/\pi) \operatorname{Log} z,
+\]
+其中 $a$ 为正。$Z$ 的一个值对应 $z$ 的一个值，但 $z$ 的一个值对应 $Z$ 的无穷多个值。若 $x$、$y$、$r$、$\theta$ 是 $z$ 的坐标，$X$、$Y$、$R$、$\Theta$ 是 $Z$ 的坐标，则有关系
+\begin{alignat*}{2}
+x &= e^{\pi X/a} \cos(\pi Y/a),\qquad & y &= e^{\pi X/a} \sin(\pi Y/a),\\
+X &= (a/\pi) \log r, &                 Y &= (a\theta/\pi) + 2ka,
+\end{alignat*}
+其中 $k$ 是任意整数。若设 $-\pi < \theta \leq \pi$，且 $\operatorname{Log} z$ 取主值 $\log z$，则 $k = 0$，$Z$ 被限制在其平面中一条平行于 $OX$ 轴、且在轴两侧各伸展到距离 $a$ 处的带形区域内；此带形的一点对应整个 $z$ 平面的一点，反之亦然。取 $\operatorname{Log} z$ 的非主值，便得到 $z$ 平面与 $Z$ 平面中另一条宽度为 $2a$ 的带形之间的类似关系。
+
+$Z$ 平面中 $X$ 与 $Y$ 为常数的直线，分别对应 $z$ 平面中 $r$ 与 $\theta$ 为常数的圆与半径向量（射线）。后一类线中的一条对应整条平行于 $OX$ 的直线，但 $r$ 为常数的圆只对应平行于 $OY$ 的直线中长度为 $2a$ 的一段。要使 $Z$ 描出后一条直线的全部，必须使 $z$ 沿圆一圈又一圈地不断运动。
+
+\textbf{15.} 证明：$Z$ 平面中的直线对应 $z$ 平面中的等角螺线\index{dengjiao luoxian@等角螺线}。
+
+\textbf{16.} 类似地讨论变换 $z = c\cosh(\pi Z/a)$，特别要证明：整个 $z$ 平面对应 $Z$ 平面中无穷多条带形中的任意一条，每条带形都平行于 $OX$ 轴且宽度为 $2a$。还要证明：直线 $X = X_{0}$ 对应椭圆
+\[
+\left\{\frac{x}{c\cosh(\pi X_{0}/a)}\right\}^{2} +
+\left\{\frac{y}{c\sinh(\pi X_{0}/a)}\right\}^{2} = 1,
+\]
+且对 $X_{0}$ 的不同值，这些椭圆构成一个共焦系；直线 $Y = Y_{0}$ 对应相伴的共焦双曲线系。追踪当 $Z$ 描出整条直线 $X = X_{0}$ 或 $Y = Y_{0}$ 时 $z$ 的变化。当 $z$ 描出由共焦系两焦点之间的线段与 $x$ 轴的其余线段构成的退化椭圆与退化双曲线时，$Z$ 如何变化？
+
+\textbf{17.} 验证习题 16 的结果与习题 14 的结果以及第 III 章杂题第 25 题的结果相一致。[变换 $z = c\cosh(\pi Z/a)$ 可看作由变换
+\[
+z = cz_{1},\quad
+z_{1} = \frac{1}{2}\{z_{2} + (1/z_{2})\},\quad
+z_{2} = \exp(\pi Z/a)
+\]
+复合而成。]
+
+\textbf{18.} 类似地讨论变换 $z = c\tanh(\pi Z/a)$，证明直线 $X = X_{0}$ 对应共轴圆系
+\[
+\{x - c\coth(2\pi X_{0}/a)\}^{2} + y^{2} = c^{2}\operatorname{cosech}^{2}(2\pi X_{0}/a),
+\]
+而直线 $Y = Y_{0}$ 对应与之正交的共轴圆系。
+
+\textbf{19.} \textbf{球极投影与墨卡托投影。}球心在原点的单位球面上的点，从南极（坐标为 $0$、$0$、$-1$）投影到北极处的切平面上。球面上一点的坐标为 $\xi$、$\eta$、$\zeta$，切平面上取笛卡尔轴 $OX$、$OY$，分别平行于 $\xi$ 轴与 $\eta$ 轴。证明该点投影的坐标是
+\[
+x = 2\xi/(1 + \zeta),\quad
+y = 2\eta/(1 + \zeta),
+\]
+且 $x + iy = 2\tan \frac{1}{2}\theta \operatorname{cis}\phi$，其中 $\phi$ 是经度（从平面 $\eta = 0$ 量起），$\theta$ 是球面上该点的北极距（余纬）。
+
+此投影给出球面在切平面上的一幅地图，通常称为\emph{球极投影}\index{qiu ji touying@球极投影}。若现在引入新的复变量
+\[
+Z = X + iY = -i\log \frac{1}{2}z = -i\log \frac{1}{2}(x + iy),
+\]
+使得 $X = \phi$、$Y = \log \cot \frac{1}{2}\theta$，便得到 $Z$ 平面中的另一幅地图，通常称为\emph{墨卡托投影}\index{mokatuo touying@墨卡托投影}。在此地图中，纬线与经线分别表示为平行于 $X$ 轴与 $Y$ 轴的直线。
+
+\textbf{20.} 讨论由方程
+\[
+z = \operatorname{Log} \left(\frac{Z - a}{Z - b}\right)
+\]
+给出的变换，证明 $x$ 与 $y$ 为常数的直线对应 $Z$ 平面中两个正交的共轴圆系。
+
+\textbf{21.} 讨论变换
+\[
+z = \operatorname{Log} \left\{\frac{\sqrt{Z - a} + \sqrt{Z - b}}{\sqrt{b - a}}\right\},
+\]
+证明 $x$ 与 $y$ 为常数的直线对应焦点为 $Z = a$ 与 $Z = b$ 两点的共焦椭圆与双曲线。
+
+[我们有
+\begin{alignat*}{2}
+\sqrt{Z - a} + \sqrt{Z - b} &= \sqrt{b - a}\, \exp(& &x + iy), \\
+\sqrt{Z - a} - \sqrt{Z - b} &= \sqrt{b - a}\, \exp(&-&x - iy);
+\end{alignat*}
+并且可以发现
+\[
+|Z - a| + |Z - b| = |b - a|\cosh 2x,\quad
+|Z - a| - |Z - b| = |b - a|\cos 2y.
+\]
+]
+
+\textbf{22.} \textbf{变换 $z = Z^{i}$。}若 $z = Z^{i}$，其中虚数幂取主值，则
+\[
+\exp(\log r + i\theta) = z = \exp(i\log Z) = \exp(i\log R - \Theta),
+\]
+故 $\log r = -\Theta$，$\theta = \log R + 2k\pi$，其中 $k$ 是整数。由于 $k$ 的一切值给出同一点 $z$，我们设 $k = 0$，于是
+\[
+\log r = -\Theta,\quad
+\theta = \log R. \qquad (1)
+\]
+
+当 $R$ 取遍一切正值、$\Theta$ 从 $-\pi$ 变到 $\pi$ 时，$Z$ 的整个平面被覆盖：此时 $r$ 的范围是 $\exp(-\pi)$ 到 $\exp\pi$，而 $\theta$ 取遍一切实值。因此 $Z$ 平面对应由圆 $r = \exp(-\pi)$、$r = \exp\pi$ 界定的圆环；但此圆环被覆盖无穷多次。不过，若只许 $\theta$ 在 $-\pi$ 与 $\pi$ 之间变化，使圆环只被覆盖一次，则 $R$ 只能从 $\exp(-\pi)$ 变到 $\exp \pi$，于是 $Z$ 的变化被限制在一个与 $z$ 变化的圆环各方面都相似的圆环内。此外，每个圆环都必须看作沿负实轴有一道屏障，$z$（或 $Z$）不得跨越，因为它的辐角不得超出 $-\pi$ 与 $\pi$ 这两个界限。
+
+这样我们得到两个圆环之间的对应，由方程组
+\[
+z = Z^{i},\quad
+Z = z^{-i}
+\]
+给出，其中每个幂都取主值。一个平面中以原点为圆心的圆，对应另一个平面中过原点的直线。
+
+\textbf{23.} 追踪当 $Z$ 从点 $\exp \pi$ 出发，沿较大的圆按正方向运动到点 $-\exp \pi$，沿屏障、沿较小的圆按负方向、再沿屏障返回，并沿较大圆的其余部分回到原位置时，$z$ 的变化。
+
+\textbf{24.} 设每个平面都被半径为
+\[
+\dots,\quad e^{-(2n+1)\pi},\ \dots,\quad
+e^{-\pi},\quad e^{\pi},\quad e^{3\pi},\ \dots,\quad
+e^{(2n+1)\pi},\ \dots
+\]
+的圆划分成无穷多个圆环。证明如何通过在方程 $z = Z^{i}$、$Z = z^{-i}$ 中取幂的适当值，使一个平面中的任意圆环对应另一个平面中的任意圆环。
+
+\textbf{25.} 若 $z = Z^{i}$（幂取任意值），且 $Z$ 沿其平面中以原点为极点的等角螺线运动，则 $z$ 沿其平面中以原点为极点的等角螺线运动。
+
+\textbf{26.} 当 $z$ 沿实轴趋于原点时，$Z = z^{ai}$（其中 $a$ 是实数）表现如何？[$Z$ 沿一个以原点为圆心的圆一圈又一圈地运动（若 $z^{ai}$ 取主值，则是单位圆），$Z$ 的实部与虚部都作有限振荡。]
+
+\textbf{27.} 对 $Z = z^{a+bi}$（其中 $a$ 与 $b$ 是任意实数）讨论同一问题。
+
+\textbf{28.} 证明形如 $\sum\limits_{-\infty}^{\infty} a_{n}z^{nai}$（其中 $a$ 是实数）的级数的收敛区域是一个角域，即由形如 $\theta_{0} < \arg z < \theta_{1}$ 的不等式界定的区域。[此角域可以退化为一条线，也可以覆盖整个平面。]
+
+\textbf{29.} \textbf{等高线。}若 $f(z)$ 是复变量 $z$ 的函数，我们把 $|f(z)|$ 为常数的曲线称为 $f(z)$ 的\emph{等高线}\index{denggaoxian@等高线}。画出下列函数的等高线的形状：
+\begin{align*}
+&z - a && \text{（同心圆）},\\
+&(z - a)(z - b) && \text{（笛卡尔卵形线）},\\
+&(z - a)/(z - b) && \text{（共轴圆）},\\
+&\exp z && \text{（直线）}.
+\end{align*}
+
+\textbf{30.} 画出 $(z - a)(z - b)(z - c)$、$(1 + z\sqrt{3} + z^{2})/z$ 的等高线的形状。[后一函数的一些等高线画在图 59 中，标有 I--VII 的曲线分别对应 $|f(z)|$ 的值
+\[
+.10,\quad 2 - \sqrt{3} = .27,\quad
+.40,\quad 1.00,\quad 2.00,\quad
+2 + \sqrt{3} = 3.73,\quad 4.53.
+\]
+读者大概不难对任意给定有理函数的等高线形状形成一个总的认识；但深入细节会把我们带入复变函数的一般理论。]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=stealth]
+  \fill[lightblue!35] (-3.4,-2.5) rectangle (3.4,2.5);
+  \draw[->,deepblue,thick] (-3.4,0)--(3.4,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.5)--(0,2.5) node[above]{虚轴};
+  \draw[softpurple,very thick] (0,0) ellipse (3.05 and 2.15);
+  \draw[softred,thick] (0,0) ellipse (2.55 and 1.75);
+  \draw[softorange,thick] (0,0) ellipse (2.0 and 1.35);
+  \draw[softgreen,thick] plot[smooth cycle] coordinates {(-1.9,0) (-1.45,0.95) (-0.55,0.75) (0,0) (-0.55,-0.75) (-1.45,-0.95)};
+  \draw[softgreen,thick] plot[smooth cycle] coordinates {(1.9,0) (1.45,0.95) (0.55,0.75) (0,0) (0.55,-0.75) (1.45,-0.95)};
+  \foreach \p in {(-1.15,0.65),(-1.15,-0.65)}{
+    \draw[deepblue,thick] \p ellipse (0.42 and 0.30);
+    \draw[softred,thick] \p ellipse (0.24 and 0.17);
+    \fill[deepblue] \p circle (1.6pt);
+  }
+  \draw[softpurple,thick] (0,0) circle (0.30);
+  \draw[softred,thick] (0,0) circle (0.17);
+  \fill[softred] (0,0) circle (2pt) node[below right]{极点 $0$};
+  \node[deepblue] at (-1.15,1.25){零点};
+  \node[softpurple] at (2.35,1.75){VII};
+  \node[softred] at (1.95,1.35){V};
+  \node[softorange] at (1.45,1.05){IV};
+  \node[softgreen] at (-2.05,0.55){III};
+  \node[deepblue] at (-0.62,0.78){II};
+  \node[softred] at (-0.82,0.42){I};
+\end{tikzpicture}
+\caption{图 59：$|(1+\sqrt{3}z+z^{2})/z|$ 的等高线（示意图，曲线 I--VII 对应原书所列 $|f(z)|$ 的值）}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=stealth]
+  \fill[lightgreen!30] (-3.6,-2.6) rectangle (3.6,2.6);
+  \draw[->,deepblue,thick] (-3.6,0)--(3.6,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.6)--(0,2.6) node[above]{虚轴};
+  \foreach \cx in {-2.4,0,2.4}{
+    \fill[deepblue] (\cx,0) circle (1.8pt);
+    \draw[softred,thick] (\cx,0) ellipse (0.45 and 0.38);
+    \draw[softorange,thick] (\cx,0) ellipse (0.85 and 0.72);
+    \draw[softgreen,thick] (\cx,0) ellipse (1.18 and 1.05);
+  }
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{1.55+0.22*cos(150*\x)});
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{-1.55-0.22*cos(150*\x)});
+  \draw[deepblue,thick] plot[domain=-3.5:3.5,samples=80] (\x,{2.15+0.10*cos(150*\x)});
+  \draw[deepblue,thick] plot[domain=-3.5:3.5,samples=80] (\x,{-2.15-0.10*cos(150*\x)});
+  \node[softred] at (0.55,0.25){I};
+  \node[softorange] at (0.95,0.55){III};
+  \node[softpurple] at (2.9,1.95){VI};
+  \node[deepblue] at (0,-0.45){零点 $k\pi$};
+\end{tikzpicture}
+\caption{图 60：$|\sin z|$ 的等高线（示意图，曲线 I--VIII 对应 $k=.35,.50,.71,1.00,1.41,2.00,2.83,4.00$）}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=stealth]
+  \fill[lightorange!35] (-3.2,-2.6) rectangle (3.6,2.6);
+  \draw[->,deepblue,thick] (-3.2,0)--(3.6,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.6)--(0,2.6) node[above]{虚轴};
+  \foreach \cy in {-1.7,0,1.7}{
+    \fill[deepblue] (0,\cy) circle (1.8pt);
+    \draw[softred,thick] (0,\cy) ellipse (0.42 and 0.36);
+    \draw[softorange,thick] (0,\cy) ellipse (0.78 and 0.68);
+  }
+  \draw[softgreen,thick] (0.25,0) ellipse (1.25 and 2.25);
+  \draw[softpurple,very thick] (0.75,0) ellipse (1.95 and 2.45);
+  \draw[deepblue,thick] plot[domain=-1.7:1.7,samples=60] ({2.55+0.35*cos(120*\x)},\x);
+  \node[deepblue] at (0.75,-0.35){零点 $2k\pi i$};
+  \node[softred] at (0.55,0.3){I};
+  \node[softgreen] at (1.35,1.55){IV};
+  \node[softpurple] at (2.45,1.95){VII};
+\end{tikzpicture}
+\caption{图 61：$|\exp z-1|$ 的等高线（示意图，曲线 I--VII 对应 $\log k=-1.00,-.20,-.05,0.00,.05,.20,1.00$）}
+\end{minipage}
+\end{figure}
+
+\textbf{31.} 画出 (i) $z\exp z$、(ii) $\sin z$ 的等高线的形状。[见图 60，它表示 $\sin z$ 的等高线。标有 I--VIII 的曲线对应 $k = .35$、$.50$、$.71$、$1.00$、$1.41$、$2.00$、$2.83$、$4.00$。]
+
+\textbf{32.} 画出 $\exp z - c$（其中 $c$ 是实常数）的等高线的形状。[图 61 表示 $|\exp z - 1|$ 的等高线，曲线 I--VII 对应由 $\log k = -1.00$、$-.20$、$-.05$、$0.00$、$.05$、$.20$、$1.00$ 给出的 $k$ 值。]
+
+\textbf{33.} $\sin z - c$（其中 $c$ 是正常数）的等高线画在图 62、63 中。[曲线的性质随 $c < 1$ 还是 $c > 1$ 而不同。在图 62 中我们取 $c = .5$，曲线 I--VIII 对应 $k = .29$、$.37$、$.50$、$.87$、$1.50$、$2.60$、$4.50$、$7.79$。在图 63 中我们取 $c = 2$，曲线 I--VII 对应 $k = .58$、$1.00$、$1.73$、$3.00$、$5.20$、$9.00$、$15.59$。若 $c = 1$，则曲线与图 60 的相同，只是原点与尺度不同。]
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=stealth]
+  \fill[lightpurple!30] (-3.6,-2.6) rectangle (3.6,2.6);
+  \draw[->,deepblue,thick] (-3.6,0)--(3.6,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.6)--(0,2.6) node[above]{虚轴};
+  \foreach \cx in {-2.7,-0.9,0.9,2.7}{
+    \fill[deepblue] (\cx,0) circle (1.8pt);
+    \draw[softred,thick] (\cx,0) ellipse (0.38 and 0.34);
+    \draw[softorange,thick] (\cx,0) ellipse (0.72 and 0.65);
+  }
+  \draw[softgreen,thick] (-1.8,0) ellipse (1.75 and 1.25);
+  \draw[softgreen,thick] (1.8,0) ellipse (1.75 and 1.25);
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{1.85+0.18*cos(100*\x)});
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{-1.85-0.18*cos(100*\x)});
+  \node[deepblue] at (0,-0.5){零点（实轴上）};
+  \node[softred] at (1.35,0.3){I};
+  \node[softpurple] at (2.9,2.2){VIII};
+\end{tikzpicture}
+\caption{图 62：$|\sin z-.5|$ 的等高线（示意图，曲线 I--VIII 对应原书所列 $k$ 值）}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=stealth]
+  \fill[lightred!30] (-3.6,-2.6) rectangle (3.6,2.6);
+  \draw[->,deepblue,thick] (-3.6,0)--(3.6,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.6)--(0,2.6) node[above]{虚轴};
+  \foreach \cx in {-1.8,1.8}{
+    \foreach \cy in {-1.15,1.15}{
+      \fill[deepblue] (\cx,\cy) circle (1.8pt);
+      \draw[softred,thick] (\cx,\cy) ellipse (0.42 and 0.36);
+      \draw[softorange,thick] (\cx,\cy) ellipse (0.82 and 0.70);
+    }
+    \draw[softgreen,thick] (\cx,0) ellipse (1.25 and 2.05);
+  }
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{2.35+0.10*cos(100*\x)});
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{-2.35-0.10*cos(100*\x)});
+  \node[deepblue] at (0,0.35){零点（不在实轴上）};
+  \node[softred] at (2.3,1.45){I};
+  \node[softpurple] at (2.9,2.55){VII};
+\end{tikzpicture}
+\caption{图 63：$|\sin z-2|$ 的等高线（示意图，曲线 I--VII 对应原书所列 $k$ 值）}
+\end{minipage}
+\end{figure}
+
+\textbf{34.} 证明：若 $0 < \theta < \pi$，则
+\begin{alignat*}{3}
+\cos\theta &+ \frac{1}{3} \cos 3\theta &&+ \frac{1}{5} \cos 5\theta &&+ \dots
+  = \frac{1}{4} \log \cot^{2}\frac{1}{2}\theta,\\
+\sin\theta &+ \frac{1}{3} \sin 3\theta &&+ \frac{1}{5} \sin 5\theta &&+ \dots
+  = \frac{1}{4}\pi,
+\end{alignat*}
+并确定级数对使它们收敛的一切其他 $\theta$ 值的和。[用方程
+\[
+z + \frac{1}{3}z^{3} + \frac{1}{5}z^{5} + \dots
+  = \frac{1}{2} \log \left(\frac{1 + z}{1 - z}\right),
+\]
+其中 $z = \cos\theta + i\sin\theta$。当 $\theta$ 增加 $\pi$ 时，每个级数的和只是改变符号。由此可知，第一个公式对 $\theta$ 的一切值成立，但 $\pi$ 的倍数除外（对这些值级数发散）；而第二个级数的和：当 $2k\pi < \theta < (2k + 1)\pi$ 时为 $\frac{1}{4}\pi$，当 $(2k + 1)\pi < \theta < (2k + 2)\pi$ 时为 $-\frac{1}{4}\pi$，当 $\theta$ 是 $\pi$ 的倍数时为 $0$。]
+
+\textbf{35.} 证明：若 $0 < \theta < \frac{1}{2}\pi$，则
+\begin{alignat*}{3}
+\cos\theta &- \frac{1}{3} \cos 3\theta &&+ \frac{1}{5} \cos 5\theta &&- \dots
+  = \frac{1}{4}\pi,\\
+\sin\theta &- \frac{1}{3} \sin 3\theta &&+ \frac{1}{5} \sin 5\theta &&- \dots
+  = \frac{1}{4} \log (\sec\theta + \tan\theta)^{2};
+\end{alignat*}
+并确定级数对使它们收敛的一切其他 $\theta$ 值的和。
+
+\textbf{36.} 证明
+\begin{align*}
+&\cos\theta \cos\alpha
+  + \frac{1}{2} \cos 2\theta \cos 2\alpha
+  + \frac{1}{3} \cos 3\theta \cos 3\alpha + \dots\\
+&\qquad = -\frac{1}{4} \log \{4(\cos\theta - \cos\alpha)^{2}\},
+\end{align*}
+除非 $\theta - \alpha$ 或 $\theta + \alpha$ 是 $2\pi$ 的倍数。
+
+\textbf{37.} 证明：若 $a$ 与 $b$ 都不是实数，则
+\[
+\int_{0}^{\infty} \frac{dx}{(x - a)(x - b)}
+  = -\frac{\log(-a) - \log(-b)}{a - b},
+\]
+其中每个对数都取主值。当 $a = ci$、$b = -ci$（其中 $c$ 为正）时验证此结果。还要讨论 $a$ 或 $b$ 或两者都是负实数的情形。
+
+\textbf{38.} 证明：若 $\alpha$ 与 $\beta$ 是实数，且 $\beta > 0$，则
+\[
+\int_{0}^{\infty} \frac{dx}{x^{2} - (\alpha + i\beta)^{2}}
+  = \frac{\pi i}{2(\alpha + i\beta)}.
+\]
+当 $\beta < 0$ 时积分的值是什么？
+
+\textbf{39.} 证明：若 $Ax^{2} + 2Bx + C = 0$ 的两根的虚部符号相反，则
+\[
+\int_{-\infty}^{\infty} \frac{dx}{Ax^{2} + 2Bx + C}
+  = \frac{\pi i}{\sqrt{B^{2} - AC}},
+\]
+其中 $\sqrt{B^{2} - AC}$ 的符号选得使 $\{\sqrt{B^{2} - AC}\}/Ai$ 的实部为正。
+
+% ERRATA: §237 原书 $\phi^{n}(0)/n!$ 应为 $\phi^{(n)}(0)/n!$（"phi^n(0)" for "phi^{(n)}(0)"），译文已改正。
+% ERRATA: §237 余项估计中分母 $(1-tr)^{n-m}$ 与 $(1-\theta r)^{n-m}$ 在 $m$ 为复数时字面上无意义（不等式两边须为实数），且第二个 $\theta$ 与 $z=r(\cos\theta+i\sin\theta)$ 中的 $\theta$ 重名；严格写法应取 $n-\Re m$ 并吸收因子 $e^{\pi|\Im m|}$，中值点另记为 $\theta_1$。译文照原书公式译出，解答册中给出修正估计。
+% ERRATA: 杂题 1 原书指数 $e^{(4k+1)\pi^{2}/8}$ 符号有误，应为 $e^{-(4k+1)\pi^{2}/8}$（"e^{(4k+1)\pi^2/8}" for "e^{-(4k+1)\pi^2/8}"）；译文照原书译出，解答册中注明并证明修正公式。
+% ERRATA: 杂题 38 原书积分分子印作 $d$（"\int_0^\infty \frac{d}{x^2-(\alpha+i\beta)^2}"），应为 $dx$；译文已改正。

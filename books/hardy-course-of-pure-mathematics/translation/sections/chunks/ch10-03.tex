@@ -1,0 +1,380 @@
+\hpar{229}{推广的双曲函数}
+\index{shuangqu hanshu@双曲函数}
+在习题 LXXXVII 第 19 题中，我们对 $\zeta$ 的实数值用方程
+\begin{equation*}
+\cosh\zeta = \frac{1}{2} \{\exp \zeta + \exp (-\zeta)\},\quad
+\sinh\zeta = \frac{1}{2} \{\exp \zeta - \exp (-\zeta)\}
+\tag{1}
+\end{equation*}
+定义了 $\cosh \zeta$ 与 $\sinh \zeta$。
+
+现在我们可以把这个定义推广到变量的复数值；也就是说，我们可以约定方程 (1) 对 $\zeta$ 的一切值（无论实数还是复数）都定义 $\cosh \zeta$ 与 $\sinh \zeta$。读者不难验证下列关系：
+\[
+\cos i\zeta =  \cosh \zeta,\quad
+\sin i\zeta = i\sinh \zeta,\quad
+\cosh i\zeta =  \cos \zeta,\quad
+\sinh i\zeta = i\sin \zeta.
+\]
+
+我们已经看到，任何初等三角公式，例如公式 $\cos 2\zeta = \cos^{2} \zeta - \sin^{2} \zeta$，当 $\zeta$ 允许取复数值时仍然成立。因此，若以 $\cos i\zeta$ 代替 $\cos \zeta$、以 $\sin i\zeta$ 代替 $\sin \zeta$、以 $\cos 2i\zeta$ 代替 $\cos 2\zeta$，它仍然成立；换句话说，若以 $\cosh \zeta$ 代替 $\cos \zeta$、以 $i\sinh \zeta$ 代替 $\sin \zeta$、以 $\cosh 2\zeta$ 代替 $\cos 2\zeta$，它仍然成立。于是
+\[
+\cosh 2\zeta = \cosh^{2} \zeta + \sinh^{2} \zeta.
+\]
+同样的变换过程可以应用于任何三角恒等式。当然，正是这一事实解释了习题 LXXXVII 第 21 题中指出的双曲函数公式与普通三角函数公式之间的对应关系。
+
+\hpar{230}{$\cos(\xi + i\eta)$、$\sin(\xi + i\eta)$ 等的公式}
+由加法公式可得
+\begin{align*}
+\cos (\xi + i\eta)
+  &=  \cos\xi \cos i\eta -  \sin\xi \sin i\eta
+  = \cos\xi \cosh \eta - i\sin\xi \sinh \eta,\\
+\sin (\xi + i\eta)
+  &=  \sin\xi \cos i\eta +  \cos\xi \sin i\eta
+  = \sin\xi \cosh \eta + i\cos\xi \sinh \eta.
+\end{align*}
+这些公式对 $\xi$ 与 $\eta$ 的一切值都成立。有趣的情形是 $\xi$ 与 $\eta$ 为实数的情形。这时它们给出一个复数的余弦与正弦的实部和虚部的表达式。
+
+\exgroup{XCV}
+\textbf{1.} 求使 $\cos\zeta$ 与 $\sin\zeta$ 为 (i) 实数、(ii) 纯虚数的 $\zeta$ 的值。［例如，当 $\eta = 0$ 或当 $\xi$ 是 $\pi$ 的任意倍数时，$\cos\zeta$ 是实数。］
+
+\textbf{2.}
+\begin{align*}
+|\cos (\xi + i\eta)|
+  &=  \sqrt{\cos^{2} \xi + \sinh^{2} \eta}
+  = \sqrt{\frac{1}{2} (\cosh 2\eta + \cos 2\xi)}, \\
+|\sin (\xi + i\eta)|
+  &=  \sqrt{\sin^{2} \xi + \sinh^{2} \eta}
+  = \sqrt{\frac{1}{2} (\cosh 2\eta - \cos 2\xi)}.
+\end{align*}
+［例如用方程 $|\cos(\xi + i\eta)| = \sqrt{\cos(\xi + i\eta) \cos(\xi - i\eta)}$。］
+
+\textbf{3.}
+$\tan (\xi + i \eta)
+  = \dfrac{\sin 2\xi + i\sinh 2\eta}{\cosh 2\eta + \cos 2\xi}$，\quad
+$\cot (\xi + i \eta)
+  = \dfrac{\sin 2\xi - i\sinh 2\eta}{\cosh 2\eta - \cos 2\xi}$。
+
+［例如
+\[
+\tan (\xi + i\eta)
+  = \frac{\sin (\xi + i\eta) \cos (\xi - i\eta)}
+         {\cos (\xi + i\eta) \cos (\xi - i\eta)}
+  = \frac{\sin 2\xi + \sin 2i\eta}{\cos 2\xi + \cos 2i\eta},
+\]
+由此立即得出所给的结果。］
+
+\textbf{4.}
+\begin{align*}
+\sec (\xi + i \eta)
+  &= \frac{\cos\xi \cosh\eta + i\sin\xi \sinh\eta}
+          {\frac{1}{2} (\cosh 2\eta + \cos 2\xi)}, \\
+\operatorname{cosec} (\xi + i \eta)
+  &= \frac{\sin\xi \cosh\eta - i\cos\xi \sinh\eta}
+          {\frac{1}{2} (\cosh 2\eta - \cos 2\xi)}.
+\end{align*}
+
+\textbf{5.} 若 $|\cos (\xi + i\eta)| = 1$，则 $\sin^{2} \xi = \sinh^{2} \eta$；若 $|\sin (\xi + i\eta)| = 1$，则
+$\cos^{2} \xi = \sinh^{2} \eta$。
+
+\textbf{6.} 若 $|\cos (\xi + i\eta)| = 1$，则
+\[
+\sin \{\operatorname{am} \cos (\xi + i\eta)\} = \pm\sin^{2} \xi =  \pm\sinh^{2} \eta.
+\]
+
+\textbf{7.} 证明 $\operatorname{Log} \cos (\xi + i\eta) = A + iB$，其中
+\[
+A = \frac{1}{2} \log \left\{\frac{1}{2} (\cosh 2\eta + \cos 2\xi)\right\}
+\]
+而 $B$ 是满足
+\[
+\frac{\cos B}{\cos\xi \cosh\eta}
+  = -\frac{\sin B}{\sin\xi \sinh\eta}
+  = \frac{1}{\sqrt{\frac{1}{2} (\cosh 2\eta + \cos 2\xi)}}
+\]
+的任意角。求 $\operatorname{Log} \sin (\xi + i\eta)$ 的类似公式。
+
+\textbf{8.} \textbf{方程 $\cos\zeta = a$ 的解，其中 $a$ 是实数。}令
+$\zeta = \xi + i\eta$，并令实部与虚部分别相等，我们得到
+\[
+\cos\xi \cosh\eta = a,\quad
+\sin\xi \sinh\eta = 0.
+\]
+于是或者 $\eta = 0$，或者 $\xi$ 是 $\pi$ 的倍数。若 (i) $\eta = 0$，则 $\cos\xi = a$，这除非 $-1 \leq a \leq 1$ 是不可能的。这一假设导致解
+\[
+\zeta = 2k\pi \pm \arccos a,
+\]
+其中 $\arccos a$ 介于 $0$ 与 $\frac{1}{2}\pi$ 之间。若 (ii) $\xi = m\pi$，则 $\cosh\eta = (-1)^{m}a$，因而或者 $a \geq 1$ 且 $m$ 是偶数，或者 $a \leq -1$ 且 $m$ 是奇数。若 $a = \pm 1$，则 $\eta = 0$，我们又回到第一种情形。若 $|a| > 1$，则 $\cosh\eta = |a|$，我们得到解
+\begin{align*}
+\zeta &= 2k\pi \pm i\log \{a + \sqrt{a^{2} - 1}\}\quad &&(a > 1), \\
+\zeta &= (2k + 1)\pi \pm i\log \{-a + \sqrt{a^{2} - 1}\}\quad &&(a < -1).
+\end{align*}
+例如，$\cos\zeta = -\frac{5}{3}$ 的通解是 $\zeta = (2k + 1)\pi \pm i\log 3$。
+
+\textbf{9.} 解 $\sin\zeta = \alpha$，其中 $\alpha$ 是实数。
+
+\textbf{10.} \textbf{$\cos\zeta = \alpha + i\beta$ 的解，其中 $\beta \neq 0$。}我们可以假定 $\beta > 0$，
+因为 $\beta < 0$ 时的结果只要改变 $i$ 的符号即可推出。在这种情形下
+\begin{equation*}
+\cos\xi \cosh\eta = \alpha,\quad
+\sin\xi \sinh\eta = -\beta,
+\tag{1}
+\end{equation*}
+并且
+\[
+(\alpha/\cosh\eta)^{2} + (\beta/\sinh\eta)^{2} = 1.
+\]
+
+若令 $\cosh^{2} \eta = x$，我们求得
+\[
+x^{2} - (1 + \alpha^{2} + \beta^{2})x + \alpha^{2} = 0,
+\]
+即 $x = (A_{1} \pm A_{2})^{2}$，其中
+\[
+A_{1} = \frac{1}{2}\sqrt{(\alpha + 1)^{2} + \beta^{2}},\quad
+A_{2} = \frac{1}{2}\sqrt{(\alpha - 1)^{2} + \beta^{2}}.
+\]
+假定 $\alpha > 0$。则 $A_{1} > A_{2} > 0$，且 $\cosh\eta = A_{1} \pm A_{2}$。又有
+\[
+\cos\xi = \alpha/(\cosh\eta) = A_{1} \mp A_{2},
+\]
+而由于 $\cosh\eta > \cos\xi$，我们必须取
+\[
+\cosh\eta = A_{1} + A_{2},\quad
+\cos\xi = A_{1} - A_{2}.
+\]
+这些方程的通解是
+\begin{equation*}
+\xi  = 2k\pi \pm \arccos M,\quad
+\eta = \pm\log \{L + \sqrt{L^{2} - 1}\},
+\tag{2}
+\end{equation*}
+其中 $L = A_{1} + A_{2}$，$M = A_{1} - A_{2}$，而 $\arccos M$ 介于 $0$ 与 $\frac{1}{2}\pi$ 之间。
+
+然而，上面这样求得的 $\eta$ 与 $\xi$ 的值，除了方程 (1) 的解之外，还包含方程
+\begin{equation*}
+\cos\xi \cosh\eta = \alpha,\quad
+\sin\xi \sinh\eta = \beta
+\tag{3}
+\end{equation*}
+的解，因为我们只在把 (1) 的第二个方程平方之后才用了它。为了区分这两组解，我们注意：$\sin\xi$ 的符号与方程 (2) 第一个式子中不定符号的符号相同，而 $\sinh\eta$ 的符号与第二个式子中不定符号的符号相同。由于 $\beta > 0$，这两个符号必须不同。因此所求的通解是
+\[
+\zeta = 2k\pi \pm [\arccos M - i\log \{L + \sqrt{L^{2} - 1}\}].
+\]
+
+\textbf{11.} 用同样的方法处理 $\alpha < 0$ 与 $\alpha = 0$ 的情形。
+
+\textbf{12.} 若 $\beta = 0$，则 $L = \frac{1}{2}|\alpha + 1| + \frac{1}{2}|\alpha - 1|$，$M = \frac{1}{2}|\alpha + 1| - \frac{1}{2}|\alpha - 1|$。
+验证这样得到的结果与第 8 题的结果一致。
+
+\textbf{13.} 证明：若 $\alpha$ 与 $\beta$ 都是正数，则 $\sin\zeta = \alpha + i\beta$ 的通解是
+\[
+\zeta = k\pi +(-1)^{k} [\arcsin M + i\log \{L + \sqrt{L^{2} - 1}\}],
+\]
+其中 $\arcsin M$ 介于 $0$ 与 $\frac{1}{2}\pi$ 之间。求其他各种可能情形下的解。
+
+\textbf{14.} 解 $\tan\zeta = \alpha$，其中 $\alpha$ 是实数。［一切根都是实数。］
+
+\textbf{15.} 证明：$\tan \zeta = \alpha + i\beta$（其中 $\beta \neq 0$）的通解是
+\[
+\zeta = k\pi + \frac{1}{2}\theta + \frac{1}{4} i\log\left\{
+  \frac{\alpha^{2} + (1 + \beta)^{2}}
+       {\alpha^{2} + (1 - \beta)^{2}}
+  \right\},
+\]
+其中 $\theta$ 是满足
+\[
+\cos \theta : \sin \theta : 1 ::
+1 - \alpha^{2} - \beta^{2} : 2\alpha :
+  \sqrt{(1 - \alpha^{2} - \beta^{2})^{2} + 4\alpha^{2}}
+\]
+的绝对值最小的角。
+
+\textbf{16.} 若 $z = \xi\exp(\frac{1}{4}\pi i)$，其中 $\xi$ 是实数，而 $c$ 也是实数，则
+$\cos 2\pi z - \cos 2\pi c$ 的模是
+\[
+\sqrt{\frac{1}{2}\{1 + \cos 4\pi c + \cos(2\pi\xi\sqrt{2}) + \cosh(2\pi\xi\sqrt{2})
+  - 4\cos 2\pi c \cos(\pi\xi\sqrt{2}) \cosh(\pi\xi\sqrt{2})\}}.
+\]
+
+\textbf{17.} 证明
+\begin{gather*}
+|\exp \exp(\xi + i\eta)| = \exp(\exp\xi \cos\eta), \\
+\begin{aligned}
+\operatorname{Re} \{\cos\cos(\xi + i\eta)\}
+  &= \cos(\cos\xi \cosh\eta) \cosh(\sin\xi \sinh\eta),\\
+\operatorname{Im} \{\sin\sin(\xi + i\eta)\}
+  &= \cos(\sin\xi \cosh\eta) \sinh(\cos\xi \sinh\eta).
+\end{aligned}
+\end{gather*}
+
+\textbf{18.} 证明：若 $\zeta$ 沿着一条通过原点、与 $OX$ 的夹角小于 $\frac{1}{2}\pi$ 的直线远离而趋于无穷，则 $|\exp\zeta|$ 趋于 $\infty$；若 $\zeta$ 沿着一条类似的、与 $OX$ 的夹角大于 $\frac{1}{2}\pi$ 的直线远离，则 $|\exp\zeta|$ 趋于 $0$。
+
+\textbf{19.} 证明：若 $\zeta$ 沿着任何一条通过原点、但不是实轴的任一半的直线远离而趋于无穷，则 $|\cos\zeta|$ 与 $|\sin\zeta|$ 都趋于 $\infty$。
+
+\textbf{20.} 证明：若 $\zeta$ 沿着第 19 题的直线远离而趋于无穷，则 $\tan\zeta$ 趋于 $-i$ 或趋于 $i$：若该直线位于实轴上方，则趋于 $-i$；若位于实轴下方，则趋于 $i$。
+
+\hpar{231}{对数函数与反三角函数之间的联系}
+\index{fan sanjiao hanshu@反三角函数}
+\index{duishu hanshu@对数函数}
+我们在第六章中看到，有理函数或代数函数 $\phi(x, \alpha, \beta, \dots)$（其中 $\alpha$、$\beta$、$\dots$ 是常数）的积分，常常随 $\alpha$、$\beta$、$\dots$ 的值不同而取不同的形式；有时它可以用对数表示，有时可以用反三角函数表示。例如，
+\begin{equation*}
+\int \frac{dx}{x^{2} + \alpha}
+  = \frac{1}{\sqrt{\alpha}} \arctan \frac{x}{\sqrt{\alpha}}
+\tag{1}
+\end{equation*}
+若 $\alpha > 0$；但
+\begin{equation*}
+\int \frac{dx}{x^{2} + \alpha}
+  = \frac{1}{2\sqrt{-\alpha}}
+      \log \left|\frac{x - \sqrt{-\alpha}}{x + \sqrt{-\alpha}}\right|
+\tag{2}
+\end{equation*}
+若 $\alpha < 0$。这些事实提示，对数函数与反圆函数之间存在某种函数联系。由我们已经用 $\exp i\zeta$ 表示了 $\zeta$ 的圆函数、而对数是指数函数的反函数这些事实，也可以推断存在这样的联系。
+
+让我们更具体地考察方程
+\[
+\int \frac{dx}{x^{2} - \alpha^{2}}
+  = \frac{1}{2\alpha} \log \left(\frac{x - \alpha}{x + \alpha}\right),
+\]
+它在 $\alpha$ 是实数且 $(x - \alpha)/(x + \alpha)$ 为正时成立。若我们能在这个方程中以 $i\alpha$ 代替 $\alpha$，我们就会得到公式
+\begin{equation*}
+\arctan \left(\frac{x}{\alpha}\right)
+  = \frac{1}{2i} \log\left(\frac{x - i\alpha}{x + i\alpha}\right) + C,
+\tag{3}
+\end{equation*}
+其中 $C$ 是常数；于是问题就提出来了：现在我们已经定义了复数的对数，这个方程是否实际上是真的。
+
+现在（§221）
+\[
+\operatorname{Log}(x \pm i\alpha) = \frac{1}{2} \log(x^{2} + \alpha^{2}) \pm i(\phi + 2k\pi),
+\]
+其中 $k$ 是整数，$\phi$ 是满足 $\cos\phi = x/\sqrt{x^{2} + \alpha^{2}}$ 与 $\sin\phi = \alpha/\sqrt{x^{2} + \alpha^{2}}$ 的绝对值最小的角。于是
+\[
+\frac{1}{2i} \operatorname{Log}\left(\frac{x - i\alpha}{x + i\alpha}\right) = -\phi - l\pi,
+\]
+其中 $l$ 是整数，而这确实与 $\arctan(x/\alpha)$ 的任一值只差一个常数。
+
+联系对数函数与反圆函数的标准公式是
+\begin{equation*}
+\arctan x = \frac{1}{2i} \operatorname{Log}\left(\frac{1 + ix}{1 - ix}\right),
+\tag{4}
+\end{equation*}
+其中 $x$ 是实数。验证它最容易的方法是令 $x = \tan y$，这时右端化为
+\[
+\frac{1}{2i} \operatorname{Log}\left(\frac{\cos y + i\sin y}{\cos y - i\sin y}\right)
+  = \frac{1}{2i} \operatorname{Log}(\exp 2iy) = y + k\pi,
+\]
+其中 $k$ 是任意整数，所以方程 (4) 是「完全」成立的（习题 XCIII 第 3 题）。
+读者还应当验证公式
+\begin{equation*}
+\arccos x = -i \operatorname{Log}\{x \pm i\sqrt{1 - x^{2}}\},\quad
+\arcsin x = -i \operatorname{Log}\{ix \pm \sqrt{1 - x^{2}}\},
+\tag{5}
+\end{equation*}
+其中 $-1 \leq x \leq 1$：这些公式中的每一个也都是「完全」成立的。
+
+\textbf{例。}就 $y$ 解方程
+\[
+\cos u = x = \frac{1}{2}\{y + (1/y)\},
+\]
+其中 $y = \exp(iu)$，我们得到 $y = x \pm i\sqrt{1 - x^{2}}$。于是
+\[
+u = -i \operatorname{Log} y = -i \operatorname{Log}\{x \pm i\sqrt{1 - x^{2}}\},
+\]
+这等价于方程 (5) 的第一个式子。用类似的推理得到其余的方程 (4) 与 (5)。
+
+\hpar{232}{$\exp z$ 的幂级数}
+\index{mijishu@幂级数}
+我们在 §212 中看到\footnote{现在用 $z$ 代替 $\zeta$ 作为指数函数的自变量，将会比较方便。}，当 $z$ 是实数时
+\begin{equation*}
+\exp z = 1 + z +\frac{z^{2}}{2!} + \dots.
+\tag{1}
+\end{equation*}
+而且我们在 §191 中看到，右端的级数当 $z$ 是复数时仍然收敛（实际上是绝对收敛）。自然会想到，方程 (1) 也仍然成立；现在我们来证明确实如此。
+
+记级数 (1) 的和为 $F(z)$。由于级数绝对收敛，由直接相乘（如习题 LXXXI 第 7 题中那样）可知 $F(z)$ 满足函数方程
+\begin{equation*}
+F(z) F(h) = F(z + h).
+\tag{2}
+\end{equation*}
+现在令 $z = iy$，其中 $y$ 是实数，并令 $F(z) = f(y)$。则
+\[
+f(y) f(k) = f(y + k);
+\]
+因而
+\[
+\frac{f(y + k) - f(y)}{k} = f(y) \left\{\frac{f(k) - 1}{k}\right\}.
+\]
+
+但
+\[
+\frac{f(k) - 1}{k}
+  = i\left\{1 + \frac{ik}{2!} + \frac{(ik)^{2}}{3!} + \dots\right\};
+\]
+因而，若 $|k| < 1$，
+\[
+\left|\frac{f(k) - 1}{k} - i\right|
+  < \left(\frac{1}{2!} + \frac{1}{3!} + \dots\right)|k|
+  < (e - 2)|k|.
+\]
+于是当 $k \to 0$ 时 $\{f(k) - 1\}/k\to i$，从而
+\begin{equation*}
+f'(y) = \lim_{k \to 0} \frac{f(y + k) - f(y)}{k} = if(y).
+\tag{3}
+\end{equation*}
+
+现在
+\[
+f(y) = F(iy) = 1 + (iy) + \frac{(iy)^{2}}{2!} + \dots
+     = \phi(y) + i\psi(y),
+\]
+其中 $\phi(y)$ 是 $y$ 的偶函数，$\psi(y)$ 是 $y$ 的奇函数，因而
+\begin{align*}
+|f(y)| &= \sqrt{\{\phi(y)\}^{2} + \{\psi(y)\}^{2}}\\
+       &= \sqrt{\{\phi(y) + i\psi(y)\}\{\phi(y) - i\psi(y)\}}\\
+       &= \sqrt{F(iy) F(-iy)} = \sqrt{F(0)} = 1;
+\end{align*}
+因此
+\[
+f(y) = \cos Y + i \sin Y,
+\]
+其中 $Y$ 是 $y$ 的一个函数，满足 $-\pi < Y \leq \pi$。由于 $f(y)$ 有导数，它的实部与虚部 $\cos Y$ 与 $\sin Y$ 都有导数，因而更是 $y$ 的连续函数。于是 $Y$ 是 $y$ 的连续函数。设当 $y$ 变为 $y + k$ 时 $Y$ 变为 $Y + K$。则 $K$ 随 $k$ 一起趋于零，并且
+\[
+\frac{K}{k}
+  = \biggl\{\frac{\cos(Y + K) - \cos Y}{k}\biggr\} \bigg/
+    \biggl\{\frac{\cos(Y + K) - \cos Y}{K}\biggr\}.
+\]
+右端的两个商中，第一个当 $k \to 0$ 时趋于一个极限，因为 $\cos Y$ 对 $y$ 有导数；第二个趋于极限 $-\sin Y$。于是 $K/k$ 趋于一个极限，从而 $Y$ 对 $y$ 有导数。
+
+进一步，
+\[
+f'(y) = (-\sin Y + i\cos Y) \frac{dY}{dy}.
+\]
+但我们已经看到
+\[
+f'(y) = if(y) = -\sin Y + i\cos Y.
+\]
+于是
+\[
+\frac{dY}{dy} = 1,\quad
+Y = y + C,
+\]
+其中 $C$ 是常数，并且
+\[
+f(y) = \cos(y + C) + i\sin(y + C).
+\]
+
+但当 $y = 0$ 时 $f(0) = 1$，所以 $C$ 是 $2\pi$ 的倍数，并且
+$f(y) = \cos y + i\sin y$。于是对 $y$ 的一切实数值都有 $F(iy) = \cos y + i\sin y$。而若 $x$ 也是实数，我们有
+\[
+F(x + iy) = F(x) F(iy) = \exp x(\cos y + i\sin y) = \exp(x + iy),
+\]
+即
+\[
+\exp z = 1 + z + \frac{z^{2}}{2!} + \dots,
+\]
+对 $z$ 的一切值成立。
+
+% ERRATA: 习题 XCV 第 8 题原文称 arccos a 介于 0 与 pi/2 之间（"where arccos a lies between 0 and 1/2 pi"），当 a<0 时不成立，应为介于 0 与 pi 之间；译文照译，解答中已更正。
+% ERRATA: 习题 XCV 第 20 题原文称直线在实轴上方时 tan zeta 趋于 -i、下方时趋于 i（"to -i if the line lies above the real axis and to i if it lies below"），符号恰好相反：上方应趋于 +i，下方应趋于 -i（见第 3 题公式或 tan(i eta)=i tanh eta）；译文照译，解答中已更正。
+% ERRATA: §232 中 K/k 的论证在 sin Y=0 时分母商趋于 0 而失效，须改用 sin Y 的差商（此时 cos Y=+-1）；原文未作此区分。

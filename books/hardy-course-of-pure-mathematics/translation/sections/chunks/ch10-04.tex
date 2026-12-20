@@ -1,0 +1,384 @@
+% Hardy《纯数学教程》第十章分块 ch10-04（§233--§236）
+\hpar{233}{$\cos z$ 与 $\sin z$ 的幂级数}
+由上一节的结果以及 §228 的方程 (1)，立即得到
+\[
+\cos z = 1 - \frac{z^{2}}{2!} + \frac{z^{4}}{4!} - \dots,\quad
+\sin z = z - \frac{z^{3}}{3!} + \frac{z^{5}}{5!} - \dots
+\]
+对 $z$ 的一切值成立。这些结果对实数 $z$ 已在习题 LVI 第 1 题中证明。
+
+\exgroup{XCVI}
+\textbf{1.} 用 $\cos z$ 与 $\sin z$ 的幂级数计算 $\cos i$ 与 $\sin i$，精确到小数点后两位。
+
+\textbf{2.} 证明 $|\cos z| \leq \cosh|z|$ 且 $|\sin z| \leq \sinh|z|$。
+
+\textbf{3.} 证明：若 $|z| < 1$，则 $|\cos z| < 2$ 且 $|\sin z| < \frac{6}{5}|z|$。
+
+\textbf{4.} 由于 $\sin 2z = 2\sin z \cos z$，我们有
+\[
+(2z) - \frac{(2z)^{3}}{3!} + \frac{(2z)^{5}}{5!} - \dots
+  = 2\left(z - \frac{z^{3}}{3!} + \dots\right)
+     \left(1 - \frac{z^{2}}{2!} + \dots\right).
+\]
+将右边的两个级数相乘（§195），再比较系数（§194），证明
+\[
+\binom{2n + 1}{1} + \binom{2n + 1}{3} + \dots + \binom{2n + 1}{2n + 1} = 2^{2n}.
+\]
+用二项式定理验证这一结果。再从方程
+\[
+\cos^{2}z + \sin^{2}z = 1,\quad
+\cos2z = 2\cos^{2}z - 1 = 1 - 2\sin^{2}z
+\]
+推出类似的恒等式。
+
+\textbf{5.} 证明
+\[
+\exp\{(1 + i)z\}
+  = \sum_{0}^{\infty} 2^{\frac{1}{2}n} \exp(\frac{1}{4}n\pi i) \frac{z^{n}}{n!}.
+\]
+
+\textbf{6.} 将 $\cos z \cosh z$ 展开为 $z$ 的幂。[我们有
+\begin{align*}
+\cos z \cosh z + i\sin z \sinh z
+  &= \cos\{(1 - i)z\}
+   = \frac{1}{2} [\exp\{(1 + i)z\} + \exp\{-(1 + i)z\}]\\
+  &= \frac{1}{2} \sum_{0}^{\infty} 2^{\frac{1}{2}n}
+       \{1 + (-1)^{n}\} \exp(\frac{1}{4}n\pi i) \frac{z^{n}}{n!},
+\end{align*}
+同理
+\[
+\cos z \cosh z - i\sin z \sinh z = \cos (1 + i)z
+  = \frac{1}{2} \sum_{0}^{\infty} 2^{\frac{1}{2}n}
+      \{1 + (-1)^{n}\} \exp(-\frac{1}{4}n\pi i) \frac{z^{n}}{n!}.
+\]
+于是
+\[
+\cos z \cosh z
+  = \frac{1}{2} \sum_{0}^{\infty} 2^{\frac{1}{2}n}\{1 + (-1)^{n}\} \cos \frac{1}{4}n\pi \frac{z^{n}}{n!}
+  = 1 - \frac{2^{2}z^{4}}{4!} + \frac{2^{4}z^{8}}{8!} - \dots.\text{]}
+\]
+
+\textbf{7.} 将 $\sin z \sinh z$、$\cos z \sinh z$ 与 $\sin z \cosh z$ 展开为 $z$ 的幂。
+
+\textbf{8.} 将 $\sin^{2} z$ 与 $\sin^{3} z$ 展开为 $z$ 的幂。[用公式
+\[
+\sin^{2} z = \frac{1}{2} (1 - \cos 2z),\quad
+\sin^{3} z = \frac{1}{4} (3\sin z - \sin 3z),\ \dots.
+\]
+显然，同样的方法可用来展开 $\cos^{n} z$ 与 $\sin^{n} z$，其中 $n$ 为任意整数。]
+
+\textbf{9.} 求级数
+\[
+C = 1 + \frac{\cos z}{1!} + \frac{\cos 2z}{2!} + \frac{\cos 3z}{3!} +\dots,\quad
+S = \frac{\sin z}{1!} + \frac{\sin 2z}{2!} + \frac{\sin 3z}{3!} + \dots
+\]
+的和。
+
+[这里
+\begin{align*}
+C + iS &= 1 + \frac{\exp(iz)}{1!} + \frac{\exp(2iz)}{2!} + \dots
+   = \exp\{\exp(iz)\} \\
+  &= \exp(\cos z) \{\cos(\sin z) + i\sin(\sin z)\},
+\end{align*}
+同理
+\[
+C - iS = \exp\{\exp(-iz)\} = \exp(\cos z)\{\cos(\sin z) - i\sin(\sin z)\}.
+\]
+于是
+\[
+C = \exp(\cos z)\cos(\sin z),\quad
+S = \exp(\cos z)\sin(\sin z).\text{]}
+\]
+
+\textbf{10.} 求
+\[
+1 + \frac{a\cos z}{1!} + \frac{a^{2}\cos 2z}{2!} + \dots,\quad
+\frac{a\sin z}{1!} + \frac{a^{2}\sin 2z}{2!} + \dots
+\]
+的和。
+
+\textbf{11.} 求
+\[
+1 - \frac{\cos 2z}{2!} + \frac{\cos 4z}{4!} - \dots,\quad
+\frac{\cos z}{1!} - \frac{\cos 3z}{3!} + \dots
+\]
+的和，以及相应的含正弦的级数的和。
+
+\textbf{12.} 证明
+\begin{align*}
+&1 + \frac{\cos 4z}{4!} + \frac{\cos 8z}{8!} + \dots\\
+&\qquad= \frac{1}{2}\{\cos(\cos z) \cosh(\sin z) + \cos(\sin z) \cosh(\cos z)\}.
+\end{align*}
+
+\textbf{13.} 证明 $\cos(x + h)$ 与 $\sin(x + h)$ 按 $h$ 的幂的展开式（习题 LVI 第 1 题）对 $x$ 与 $h$ 的一切值都成立，不论它们是实数还是复数。
+
+\hpar{234}{对数级数}
+我们曾在 §213 中得到
+\[
+\log(1 + z) = z - \frac{1}{2} z^{2} + \frac{1}{3} z^{3} - \dots
+\qquad (1)
+\]
+其中 $z$ 为实数且绝对值小于 $1$。当 $z$ 取模小于 $1$ 的任意复数值时，右边的级数收敛，事实上是绝对收敛的。自然会想到，方程 (1) 对这样的复数 $z$ 仍然成立。这一点可以把 §213 的论证稍加修改来证明。事实上我们要证明的还要多一些，即 (1) 对一切满足 $|z| \leq 1$ 的 $z$ 都成立，惟一例外的是 $z=-1$。\index{duishujishu@对数级数}
+
+还记得，$\log(1 + z)$ 是 $\operatorname{Log}(1 + z)$ 的主值，并且
+\[
+\log(1 + z) = \int_{C} \frac{du}{u},
+\]
+其中 $C$ 是复变量 $u$ 的平面上连接点 $1$ 与 $1 + z$ 的直线段。我们可以假定 $z$ 不是实数，因为公式 (1) 对实数 $z$ 已经证明过了。
+
+若令
+\[
+z = r(\cos\theta + i\sin\theta) = \zeta r,
+\]
+于是 $|r| \leq 1$，再令
+\[
+u = 1 + \zeta t,
+\]
+则当 $t$ 从 $0$ 增大到 $r$ 时，$u$ 描出 $C$。并且
+\begin{align*}
+\int_{C} \frac{du}{u}
+  &= \int_{0}^{r} \frac{\zeta\, dt}{1 + \zeta t} \\
+  &= \int_{0}^{r} \left\{\zeta - \zeta^{2} t + \zeta^{3} t^{2} - \dots
+     + (-1)^{m-1} \zeta^{m} t^{m-1}
+     + \frac{(-1)^{m} \zeta^{m+1} t^{m}}{1 + \zeta t}\right\} dt \\
+  &= \zeta r - \frac{(\zeta r)^{2}}{2} + \frac{(\zeta r)^{3}}{3} - \dots
+     + (-1)^{m-1} \frac{(\zeta r)^{m}}{m} + R_{m} \\
+  &= z - \frac{z^{2}}{2} + \frac{z^{3}}{3} - \dots
+     + (-1)^{m-1} \frac{z^{m}}{m} + R_{m},
+\qquad (2)
+\end{align*}
+其中
+\[
+R_{m} = (-1)^{m} \zeta^{m+1} \int_{0}^{r} \frac{t^{m}\, dt}{1 + \zeta t}.
+\qquad (3)
+\]
+
+由 §164 的方程 (1) 可得
+\[
+|R_{m}| \leq \int_{0}^{r} \frac{t^{m}\, dt}{|1 + \zeta t|}.
+\qquad (4)
+\]
+而 $|1 + \zeta t|$ 即 $|u|$，永远不小于 $\varpi$，即从 $O$ 向直线 $C$ 所作垂线的长度。\footnote{由于 $z$ 不是实数，$C$ 延长后不可能通过 $O$。建议读者画一幅图来说明这一论证。}
+于是
+\[
+|R_{m}| \leq \frac{1}{\varpi} \int_{0}^{r} t^{m}\, dt
+  = \frac{r^{m+1}}{(m + 1) \varpi}
+  \leq \frac{1}{(m + 1) \varpi},
+\]
+所以当 $m \to \infty$ 时 $R_{m} \to 0$。由 (2) 可得
+\[
+\log(1 + z) = z - \frac{1}{2} z^{2} + \frac{1}{3} z^{3} - \dots.
+\qquad (5)
+\]
+
+当然，我们在证明过程中已经表明该级数收敛；不过这一点此前已经证明过（习题 LXXX 第 4 题）。事实上，当 $|z| < 1$ 时级数绝对收敛，当 $|z| = 1$ 时条件收敛。
+
+把 $z$ 换成 $-z$，得到
+\[
+\log \left(\frac{1}{1 - z}\right)
+  = -\log(1 - z)
+  = z + \frac{1}{2} z^{2} + \frac{1}{3} z^{3} + \dots.
+\qquad (6)
+\]
+
+\hpar{235}{}
+现在
+\begin{align*}
+\log(1 + z)
+  &= \log\{(1 + r \cos\theta) + ir\sin\theta\} \\
+  &= \frac{1}{2} \log(1 + 2r\cos\theta + r^{2})
+     + i\arctan \left(\frac{r\sin\theta}{1 + r\cos\theta}\right).
+\end{align*}
+这里反正切必须取介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间的那个值。因为 $1 + z$ 是由从 $-1$ 到 $z$ 的线段所表示的向量，当 $z$ 位于圆 $|z| = 1$ 之内时，$\arg(1 + z)$ 的主值总介于这两个界限之间。\footnote{见前一脚注。}
+
+由于 $z^{m} = r^{m}(\cos m\theta + i\sin m\theta)$，在 §234 的方程 (5) 中令实部与虚部分别相等，得到
+\begin{align*}
+\frac{1}{2} \log(1 + 2r\cos\theta + r^{2})
+  &= r\cos\theta - \frac{1}{2}r^{2} \cos 2\theta
+                 + \frac{1}{3}r^{3} \cos 3\theta - \dots, \\
+\arctan \left(\frac{r\sin\theta}{1 + r\cos\theta}\right)
+  &= r\sin\theta - \frac{1}{2}r^{2} \sin 2\theta
+                 + \frac{1}{3}r^{3} \sin 3\theta - \dots.
+\end{align*}
+这些方程在 $0 \leq r \leq 1$ 且 $\theta$ 取一切值时成立，只是当 $r = 1$ 时，$\theta$ 不得等于 $\pi$ 的奇数倍。不难看出，它们在 $-1 \leq r \leq 0$ 时也成立，只是当 $r = -1$ 时，$\theta$ 不得等于 $\pi$ 的偶数倍。
+
+特别有趣的是 $r = 1$ 的情形。此时我们有
+\begin{align*}
+\log(1 + z) = \log(1 + \cos\theta + i\sin\theta)
+  &= \frac{1}{2} \log(2 + 2\cos\theta)
+       + i\arctan\left(\frac{\sin\theta}{1 + \cos\theta}\right) \\
+  &= \frac{1}{2} \log(4\cos^{2} \frac{1}{2}\theta) + \frac{1}{2}i\theta,
+\end{align*}
+只要 $-\pi < \theta < \pi$。于是
+\begin{align*}
+\cos\theta - \frac{1}{2} \cos 2\theta + \frac{1}{3} \cos 3\theta - \dots
+  &= \frac{1}{2} \log(4\cos^{2} \frac{1}{2}\theta), \\
+\sin\theta - \frac{1}{2} \sin 2\theta + \frac{1}{3} \sin 3\theta - \dots
+  &= \frac{1}{2} \theta.
+\end{align*}
+对 $\theta$ 的其他值，级数的和很容易求得，因为它们是 $\theta$ 的以 $2\pi$ 为周期的周期函数。这样，余弦级数的和对一切 $\theta$ 都是 $\frac{1}{2} \log(4\cos^{2} \frac{1}{2}\theta)$，惟 $\pi$ 的奇数倍除外（对这些值级数发散）；而正弦级数的和在 $(2k - 1)\pi < \theta < (2k + 1)\pi$ 时为 $\frac{1}{2} (\theta - 2k\pi)$，在 $\theta$ 为 $\pi$ 的奇数倍时为零。正弦级数所表示的函数的图像见图 58。该函数在 $\theta = (2k + 1)\pi$ 处不连续。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.52cm,y=1.55cm,>=Stealth]
+  % 坐标轴
+  \draw[->,thick,deepblue] (-10.6,0) -- (10.6,0) node[right] {$\theta$};
+  \draw[->,thick,deepblue] (0,-2.15) -- (0,2.15) node[above] {$y$};
+  % 锯齿波三段：y=(theta-2k pi)/2
+  \foreach \k in {-1,0,1} {
+    \draw[very thick,softred]
+      ({(2*\k-1)*3.14159},-1.5708) -- ({(2*\k+1)*3.14159},1.5708);
+    \draw[softred,fill=white,thick] ({(2*\k-1)*3.14159},-1.5708) circle (2.2pt);
+    \draw[softred,fill=white,thick] ({(2*\k+1)*3.14159},1.5708) circle (2.2pt);
+  }
+  % 奇数倍 pi 处的函数值 0
+  \foreach \x in {-9.42478,-3.14159,3.14159,9.42478} {
+    \fill[softgreen] (\x,0) circle (2.6pt);
+  }
+  % 刻度与标注
+  \foreach \x/\lab in {-6.28319/{$-2\pi$},-3.14159/{$-\pi$},3.14159/{$\pi$},6.28319/{$2\pi$}} {
+    \draw[deepblue] (\x,0.07) -- (\x,-0.07);
+    \node[below,deepblue] at (\x,-0.12) {\lab};
+  }
+  \node[below left,deepblue] at (0,-0.05) {$0$};
+  \draw[deepblue] (0.12,1.5708) -- (-0.12,1.5708);
+  \node[left,deepblue] at (-0.15,1.5708) {$\frac{\pi}{2}$};
+  \draw[deepblue] (0.12,-1.5708) -- (-0.12,-1.5708);
+  \node[left,deepblue] at (-0.15,-1.5708) {$-\frac{\pi}{2}$};
+  \node[softpurple] at (1.55,1.15) {$y=\frac{1}{2}\theta$};
+  \node[softgreen] at (4.9,-0.55) {$\theta=\pi$ 处函数值为 $0$};
+\end{tikzpicture}
+\caption{图 58：正弦级数 $\sin\theta-\frac12\sin2\theta+\frac13\sin3\theta-\dots$ 的和的图像（示意图）：在 $(2k-1)\pi<\theta<(2k+1)\pi$ 上等于 $\frac12(\theta-2k\pi)$，在 $\theta=(2k+1)\pi$ 处为 $0$，函数在这些点不连续；空心点表示线段端点不取该值，实心点表示实际函数值。}
+\end{figure}
+
+\begin{remark}
+若在 (5) 中以 $iz$ 与 $-iz$ 代替 $z$ 再相减，得到
+\[
+\frac{1}{2i} \log\left(\frac{1 + iz}{1 - iz}\right)
+  = z - \frac{1}{3}z^{3} + \frac{1}{5}z^{5} - \dots.
+\]
+若 $z$ 为实数且绝对值小于 $1$，由 §231 的结果便得到公式
+\[
+\arctan z = z - \frac{1}{3}z^{3} + \frac{1}{5}z^{5} - \dots,
+\]
+这已在 §214 中用不同的方法证明过。
+\end{remark}
+
+\exgroup{XCVII}
+\textbf{1.} 证明：在任意满足 $a > b$ 的三角形中，
+\[
+\log c = \log a - \frac{b}{a} \cos C - \frac{b^{2}}{2a^{2}} \cos 2C - \dots.
+\]
+[用公式 $\log c = \frac{1}{2} \log(a^{2} + b^{2} - 2ab\cos C )$。]
+
+\textbf{2.} 证明：若 $-1 < r < 1$ 且 $-\frac{1}{2}\pi < \theta < \frac{1}{2}\pi$，则
+\[
+r\sin 2\theta
+  - \frac{1}{2}r^{2} \sin 4\theta
+  + \frac{1}{3}r^{3} \sin 6\theta - \dots
+  = \theta - \arctan \left\{\left(\frac{1 - r}{1 + r}\right) \tan\theta\right\},
+\]
+其中反正切介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间。求该级数对 $\theta$ 的一切其他值的和。
+
+\textbf{3.} 考虑 $\log(1 + iz)$ 与 $\log(1 - iz)$ 按 $z$ 的幂的展开式，证明：若 $-1 < r < 1$，则
+\begin{align*}
+&r\sin\theta + \frac{1}{2}r^{2} \cos 2\theta
+  - \frac{1}{3}r^{3} \sin 3\theta
+  - \frac{1}{4}r^{4} \cos 4\theta + \dots
+  = \frac{1}{2} \log(1 + 2r \sin\theta + r^{2}),\\
+&r\cos\theta + \frac{1}{2}r^{2} \sin 2\theta
+  - \frac{1}{3}r^{3} \cos 3\theta
+  - \frac{1}{4}r^{4} \sin 4\theta + \dots
+  = \arctan \left(\frac{r\cos\theta}{1 - r\sin\theta}\right),\\
+&r\sin\theta - \frac{1}{3}r^{3} \sin 3\theta + \dots
+  = \frac{1}{4} \log\left(\frac{1 + 2r \sin\theta + r^{2}}
+                                  {1 - 2r \sin\theta + r^{2}}\right),\\
+&r\cos\theta - \frac{1}{3}r^{3} \cos 3\theta + \dots
+  = \frac{1}{2} \arctan \left(\frac{2r\cos\theta}{1 - r^{2}}\right),
+\end{align*}
+其中各反正切都介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间。
+
+\textbf{4.} 证明
+\begin{align*}
+&\cos\theta \cos\theta - \frac{1}{2} \cos 2\theta \cos^{2}\theta
+  + \frac{1}{3} \cos 3\theta \cos^{3} \theta - \dots
+  = \frac{1}{2} \log(1 + 3\cos^{2} \theta),\\
+&\sin\theta \sin\theta - \frac{1}{2} \sin 2\theta \sin^{2}\theta
+  + \frac{1}{3} \sin 3\theta \sin^{3} \theta - \dots
+  = \operatorname{arccot} (1 + \cot\theta + \cot^{2}\theta),
+\end{align*}
+其中反余切介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间；并求级数
+\[
+\cos\theta \sin\theta - \frac{1}{2} \cos 2\theta \sin^{2}\theta + \dots,\quad
+\sin\theta \cos\theta - \frac{1}{2} \sin 2\theta \cos^{2}\theta + \dots
+\]
+的和的类似表达式。
+
+\hpar{236}{对数级数的一些应用。指数极限}
+设 $z$ 为任意复数，$h$ 为实数且充分小，使得 $|hz| < 1$。则
+\[
+\log(1 + hz) = hz - \frac{1}{2}(hz)^{2} + \frac{1}{3}(hz)^{3} - \dots,
+\]
+于是
+\[
+\frac{\log(1 + hz)}{h} = z + \phi(h, z),
+\]
+其中
+\begin{gather*}
+\phi(h, z) = -\frac{1}{2}hz^{2}
+  + \frac{1}{3}h^{2}z^{3}
+  - \frac{1}{4}h^{3}z^{4} + \dots,\\
+|\phi(h, z)| < |hz^{2}| (1 + |hz| + |h^{2}z^{2}| + \dots)
+  = \frac{|hz^{2}|}{1 - |hz|},
+\end{gather*}
+所以当 $h \to 0$ 时 $\phi(h, z) \to 0$。由此得到
+\[
+\lim_{h\to 0} \frac{\log(1 + hz)}{h} = z.
+\qquad (1)
+\]
+\index{zhishujixian@指数极限}
+
+特别地，若取 $h = 1/n$，其中 $n$ 为正整数，则得到
+\[
+\lim_{n\to \infty} n\log \left(1 + \frac{z}{n}\right) = z,
+\]
+于是
+\[
+\lim_{n\to \infty} \left(1 + \frac{z}{n}\right)^{n}
+  = \lim_{n\to \infty} \exp\left\{n\log\left(1 + \frac{z}{n}\right)\right\}
+  = \exp z.
+\qquad (2)
+\]
+这是 §208 中对实数 $z$ 所证结果的推广。
+
+由 (1) 还可以推出下一节将要用到的一些其他结果。若 $t$ 与 $h$ 为实数且 $h$ 充分小，则
+\[
+\frac{\log(1 + tz + hz) - \log(1 + tz)}{h}
+  = \frac{1}{h}\log\left(1 + \frac{hz}{1 + tz}\right)
+\]
+当 $h \to 0$ 时趋于极限 $z/(1 + tz)$。于是
+\[
+\frac{d}{dt} \{\log(1 + tz)\} = \frac{z}{1 + tz}.
+\qquad (3)
+\]
+
+我们还需要 $(1 + tz)^{m}$ 对 $t$ 求导的公式，其中 $m$ 为任意实数或复数。首先注意，若 $\phi(t) = \psi(t) + i\chi(t)$ 是 $t$ 的复值函数，其实部与虚部 $\psi(t)$ 与 $\chi(t)$ 都可导，则
+\begin{align*}
+\frac{d}{dt}(\exp\phi)
+  &= \frac{d}{dt}\{(\cos\chi + i\sin\chi) \exp\psi\}\\
+  &= \{(\cos\chi + i\sin\chi) \psi' + (-\sin\chi + i\cos\chi)\chi'\} \exp\psi\\
+  &= (\psi' + i\chi')(\cos\chi + i\sin\chi) \exp\psi\\
+  &= (\psi' + i\chi') \exp(\psi + i\chi) = \phi' \exp\phi,
+\end{align*}
+所以 $\exp\phi$ 的求导法则与 $\phi$ 为实数时相同。由此我们有
+\begin{align*}
+\frac{d}{dt}(1 + tz)^{m}
+  &= \frac{d}{dt} \exp\{m\log(1 + tz)\}\\
+  &= \frac{mz}{1 + tz} \exp\{m\log(1 + tz)\}\\
+  &= mz(1 + tz)^{m-1}.
+\qquad (4)
+\end{align*}
+这里 $(1 + tz)^{m}$ 与 $(1 + tz)^{m-1}$ 都取主值。
+
+% ERRATA: §234 原文 "when $\DPtypo{z|}{|z|} < 1$" 为底本排印标记，实指 |z|<1，译文已作 |z|<1。
+% ERRATA: §236 原文 "whose real and imaginary parts $\phi(t)$ and $\chi(t)$" 中 $\phi(t)$ 应为 $\psi(t)$（real part is psi, not phi），译文已按 $\psi(t)$ 译出。
