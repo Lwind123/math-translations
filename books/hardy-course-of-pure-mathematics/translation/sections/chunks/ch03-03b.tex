@@ -1,0 +1,366 @@
+% 第三章习题 XXI（续）：第 15--31 题（源块自习题组中间开始，题号照原样）
+\textbf{15.} \textbf{三次方程。}\index{sancifangcheng@三次方程}考虑三次方程
+\[
+z^{3}+3Hz+G=0,
+\]
+其中 $G$ 与 $H$ 是复数，并已知方程有 (a) 一个实根，(b) 一个纯虚根，
+(c) 一对共轭根。若 $H=\lambda+\mu i$，$G=\rho+\sigma i$，我们得到以下结论。
+
+\textbf{(a) 有实根的条件。}若 $\mu$ 不为零，则实根是 $-\sigma/3\mu$，且
+$\sigma^{3}+27\lambda\mu^{2}\sigma-27\mu^{3}\rho=0$。另一方面，若 $\mu=0$，则还必须有
+$\sigma=0$，于是方程的系数都是实数。在这种情形下可能有三个实根。
+
+\textbf{(b) 有纯虚根的条件。}若 $\mu$ 不为零，则纯虚根是 $(\rho/3\mu)i$，且
+$\rho^{3}-27\lambda\mu^{2}\rho-27\mu^{3}\sigma=0$。若 $\mu=0$，则也有 $\rho=0$，
+而根是 $yi$，其中 $y$ 由实系数方程 $y^{3}-3\lambda y-\sigma=0$ 给出。
+在这种情形下可能有三个纯虚根。
+
+\textbf{(c) 有一对共轭复根的条件。}设这对根为 $x+yi$ 与 $x-yi$。由于三根之和为零，
+第三根必为 $-2x$。由方程系数与根之间的关系可推出
+\[
+y^{2}-3x^{2}=3H,\qquad 2x(x^{2}+y^{2})=G.
+\]
+因此 $G$ 与 $H$ 都必须是实数。
+
+在每种情形下，我们或者能求出一个根（这时用已知因子去除，方程便化为二次方程），
+或者能把方程的求解化为一个实系数三次方程的求解。
+
+\textbf{16.} 三次方程 $x^{3}+a_{1}x^{2}+a_{2}x+a_{3}=0$，其中
+$a_{1}=A_{1}+A_{1}'i$，$\dots$，有一对共轭复根。证明：除非 $A_{3}'=0$，
+其余一根是 $-A_{1}'a_{3}/A_{3}'$。讨论 $A_{3}'=0$ 的情形。
+
+\textbf{17.} 证明：若 $z^{3}+3Hz+G=0$ 有两个复根，则方程
+\[
+8\alpha^{3}+6\alpha H-G=0
+\]
+有一个实根，它就是原方程复根的实部 $\alpha$；并证明 $\alpha$ 与 $G$ 同号。
+
+\textbf{18.} 系数为复数的任意次方程，一般既没有实根，也没有成对的共轭复根。
+系数必须满足多少个条件，才能使方程有 (a) 一个实根，(b) 一对共轭根？
+
+\textbf{19.} \textbf{共轴圆系。}\index{gongzhouyuanxi@共轴圆系}在图 26 中，设 $a$、$b$、$z$ 分别是表示点
+$A$、$B$、$P$ 的复数。则
+\[
+\operatorname{am}\frac{z-b}{z-a}=\angle APB,
+\]
+这里取辐角的主值。若图中所示的两个圆相等，而 $z'$、$z_{1}$、$z_{1}'$ 分别是表示
+$P'$、$P_{1}$、$P_{1}'$ 的复数，且 $\angle APB=\theta$，则容易看出
+\[
+\operatorname{am}\frac{z'-b}{z'-a}=\pi-\theta,\qquad
+\operatorname{am}\frac{z_{1}-b}{z_{1}-a}=-\theta,
+\]
+以及
+\[
+\operatorname{am}\frac{z_{1}'-b}{z_{1}'-a}=-\pi+\theta.
+\]
+
+方程
+\[
+\operatorname{am}\frac{z-b}{z-a}=\theta
+\]
+（其中 $\theta$ 为常数）所定义的轨迹是弧 $APB$。把 $\theta$ 分别换成
+$\pi-\theta$、$-\theta$、$-\pi+\theta$，便得到图中所示的其余三条弧。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \coordinate (A) at (-1.5,0);
+  \coordinate (B) at (1.5,0);
+  % 两等圆：圆心 (0,+-0.9)，半径 sqrt(1.5^2+0.9^2)=1.749
+  \draw[deepblue,thick] (0,0.9) circle (1.749);
+  \draw[softorange,thick] (0,-0.9) circle (1.749);
+  \draw[softgreen,thick,dashed] (A) -- (B);
+  \coordinate (P) at (0,2.649);
+  \coordinate (Pp) at (0,0.849);
+  \coordinate (P1) at (0,-2.649);
+  \coordinate (P1p) at (0,-0.849);
+  \foreach \pt/\lab/\pos in {A/$A$/left,B/$B$/right,P/$P$/above,Pp/$P'$/right,P1/$P_{1}$/below,P1p/$P_{1}'$/right}{
+    \fill[softred] (\pt) circle (2pt);
+    \node[\pos] at (\pt) {\lab};
+  }
+  \draw[softpurple,thick] (P) -- (A);
+  \draw[softpurple,thick] (P) -- (B);
+  \node[softpurple] at (0,1.85) {$\theta=\angle APB$};
+\end{tikzpicture}
+\caption{图 26：过 $A$、$B$ 的两个等圆被 $A$、$B$ 分成四条弧，
+$\operatorname{am}\dfrac{z-b}{z-a}$ 在四条弧上分别取
+$\theta$、$\pi-\theta$、$-\theta$、$-\pi+\theta$（示意图）}
+\end{figure}
+
+把 $\theta$ 看作从 $-\pi$ 变到 $+\pi$ 的参数，由此得到的方程组表示
+\emph{可以过点 $A$、$B$ 作出的全部圆组成的圆系}。不过应当注意，
+每个圆都要分成两部分，与之对应的是 $\theta$ 的不同值。
+
+\textbf{20.} 现在考虑方程
+\[
+\left|\frac{z-b}{z-a}\right|=\lambda,\qquad (1)
+\]
+其中 $\lambda$ 是常数。
+
+设 $K$ 是圆 $ABP$ 在 $P$ 处的切线与 $AB$ 的交点。则三角形 $KPA$、$KBP$ 相似，
+于是
+\[
+AP/PB=PK/BK=KA/KP=\lambda.
+\]
+因此 $KA/KB=\lambda^{2}$，从而对满足方程 (1) 的 $P$ 的一切位置，$K$ 都是定点。
+又有 $KP^{2}=KA\cdot KB$，故为常数。因此\emph{$P$ 的轨迹是以 $K$ 为圆心的圆}。
+
+让 $\lambda$ 变化所得到的方程组表示一个圆系，这个圆系中的每个圆都与第 19 题
+圆系中的每个圆正交。
+
+第 19 题的圆系称为\emph{公共点型的共轴圆系}。第 20 题的圆系称为
+\emph{极限点型的共轴圆系}，$A$ 与 $B$ 是这个圆系的\emph{极限点}\index{jixiandian@极限点}。
+若 $\lambda$ 很大或很小，则圆是很小的圆，内部含有 $A$ 或 $B$。
+
+\textbf{21.} \textbf{双线性变换。}\index{shuangxianxingbianhuan@双线性变换}考虑方程
+\[
+z=Z+a,\qquad (1)
+\]
+其中 $z=x+yi$ 与 $Z=X+Yi$ 是两个复变量，可以设想它们分别表示在两个平面
+$xoy$、$XOY$ 中。$z$ 的每个值对应 $Z$ 的一个值，反之亦然。若 $a=\alpha+\beta i$，则
+\[
+x=X+\alpha,\qquad y=Y+\beta,
+\]
+点 $(x,y)$ 与点 $(X,Y)$ 相对应。若 $(x,y)$ 在它的平面中描出任意一种曲线，
+$(X,Y)$ 便在它的平面中描出一条曲线。这样，两个平面中的图形一一对应。
+像这样借 $z$ 与 $Z$ 之间的关系（如 (1)）从平面 $xoy$ 中的图形过渡到平面 $XOY$
+中的图形，称为一个\emph{变换}。在本例中，对应图形之间的关系很容易说清：
+$(X,Y)$ 图形与 $(x,y)$ 图形大小、形状和定向都相同，只是向左平移了距离 $\alpha$，
+向下平移了距离 $\beta$。这样的变换称为\emph{平移}\index{pingyi@平移}。
+
+现在考虑方程
+\[
+z=\rho Z,\qquad (2)
+\]
+其中 $\rho$ 是实数。由此得 $x=\rho X$，$y=\rho Y$。两个图形相似，且相对于各自的
+原点位置相似，只是 $(x,y)$ 图形的尺度是 $(X,Y)$ 图形的 $\rho$ 倍。
+这样的变换称为\emph{放大}\index{fangda@放大}（相似变换）。
+
+最后考虑方程
+\[
+z=(\cos\phi+i\sin\phi)Z.\qquad (3)
+\]
+显然 $|z|=|Z|$，而 $\operatorname{am}z$ 的一个值是 $\operatorname{am}Z+\phi$，
+两个图形的差别只在于：$(x,y)$ 图形是 $(X,Y)$ 图形绕原点沿正方向转过角 $\phi$
+得到的。这样的变换称为\emph{旋转}\index{xuanzhuan@旋转}。
+
+一般线性变换
+\[
+z=aZ+b\qquad (4)
+\]
+是变换 (1)、(2)、(3) 的复合。事实上，若 $|a|=\rho$，$\operatorname{am}a=\phi$，
+便可把 (4) 换成三个方程
+\[
+z=z'+b,\qquad z'=\rho Z',\qquad Z'=(\cos\phi+i\sin\phi)Z.
+\]
+因此\emph{一般线性变换等价于一个平移、一个放大和一个旋转的复合}。
+
+其次考虑变换
+\[
+z=1/Z.\qquad (5)
+\]
+若 $|Z|=R$，$\operatorname{am}Z=\Theta$，则 $|z|=1/R$，$\operatorname{am}z=-\Theta$；
+要从 $(x,y)$ 图形过渡到 $(X,Y)$ 图形，先把前者关于 $o$ 作反演\index{fanyan@反演}，
+反演半径为 $1$，再作出新图形关于轴 $ox$ 的镜像（即 $ox$ 另一侧的对称图形）。
+
+最后考虑变换
+\[
+z=\frac{aZ+b}{cZ+d}.\qquad (6)
+\]
+它等价于下列变换的复合：
+\[
+z=(a/c)+(bc-ad)(z'/c),\qquad z'=1/Z',\qquad Z'=cZ+d,
+\]
+即等价于已考虑过的那几类变换的某种复合。
+
+变换 (6) 称为\emph{一般双线性变换}。解出 $Z$，得
+\[
+Z=\frac{dz-b}{cz-a}.
+\]
+
+一般双线性变换是这样一类变换中最一般的：$Z$ 的每个值恰好对应 $z$ 的一个值，
+反之亦然。
+
+\textbf{22.} \textbf{一般双线性变换把圆变成圆。}这可以用多种方法证明。
+我们可以假定纯几何中熟知的定理：反演把圆变成圆（在特殊情形下当然也可以是直线）。
+或者我们可以使用第 19、20 题的结果。例如，若 $(x,y)$ 平面中的圆是
+\[
+|(z-\sigma)/(z-\rho)|=\lambda,
+\]
+把 $z$ 用 $Z$ 表示代入，便得到
+\[
+|(Z-\sigma')/(Z-\rho')|=\lambda',
+\]
+其中
+\[
+\sigma'=-\frac{b-\sigma d}{a-\sigma c},\qquad
+\rho'=-\frac{b-\rho d}{a-\rho c},\qquad
+\lambda'=\left|\frac{a-\rho c}{a-\sigma c}\right|\lambda.
+\]
+
+\textbf{23.} 考虑变换 $z=1/Z$、$z=(1+Z)/(1-Z)$，画出与下列图形对应的
+$(X,Y)$ 曲线：(1) 圆心在原点的圆；(2) 过原点的直线。
+
+\textbf{24.} 变换 $z=(aZ+b)/(cZ+d)$ 使圆 $x^{2}+y^{2}=1$ 与 $(X,Y)$ 平面中的
+一条直线相对应的条件是 $|a|=|c|$。
+
+\textbf{25.} \textbf{交比。}\index{jiaobi@交比}交比 $(z_{1},z_{2};z_{3},z_{4})$ 定义为
+\[
+\frac{(z_{1}-z_{3})(z_{2}-z_{4})}{(z_{1}-z_{4})(z_{2}-z_{3})}.
+\]
+
+若四点 $z_{1}$、$z_{2}$、$z_{3}$、$z_{4}$ 在同一直线上，这个定义与初等几何中
+采用的定义一致。置换下标，由 $z_{1}$、$z_{2}$、$z_{3}$、$z_{4}$
+可以构成 $24$ 个交比。它们由六组相等的交比组成，每组四个。若其中一个交比是
+$\lambda$，则六个不同的交比是 $\lambda$、$1-\lambda$、$1/\lambda$、
+$1/(1-\lambda)$、$(\lambda-1)/\lambda$、$\lambda/(\lambda-1)$。若其中任何一个
+等于 $-1$，四点就称为\emph{调和的}\index{tiaohe@调和}或\emph{成调和关系}。在这种情形下，
+六个交比是 $-1$、$2$、$-1$、$\frac12$、$2$、$\frac12$。
+
+\emph{若任何一个交比是实数，则它们全是实数，且四点共圆}。因为在这种情形下，
+\[
+\operatorname{am}\frac{(z_{1}-z_{3})(z_{2}-z_{4})}{(z_{1}-z_{4})(z_{2}-z_{3})}
+\]
+必须取 $-\pi$、$0$、$\pi$ 三个值之一，于是
+$\operatorname{am}\{(z_{1}-z_{3})/(z_{1}-z_{4})\}$ 与
+$\operatorname{am}\{(z_{2}-z_{3})/(z_{2}-z_{4})\}$ 或者相等，或者相差 $\pi$
+（参看第 19 题）。
+
+若 $(z_{1},z_{2};z_{3},z_{4})=-1$，我们有两条方程
+\[
+\operatorname{am}\frac{z_{1}-z_{3}}{z_{1}-z_{4}}
+=\pm\pi+\operatorname{am}\frac{z_{2}-z_{3}}{z_{2}-z_{4}},\qquad
+\left|\frac{z_{1}-z_{3}}{z_{1}-z_{4}}\right|
+=\left|\frac{z_{2}-z_{3}}{z_{2}-z_{4}}\right|.
+\]
+四点 $A_{1}$、$A_{2}$、$A_{3}$、$A_{4}$ 共圆，$A_{1}$ 与 $A_{2}$ 被 $A_{3}$ 与
+$A_{4}$ 隔开。又有 $A_{1}A_{3}/A_{1}A_{4}=A_{2}A_{3}/A_{2}A_{4}$。设 $O$ 是
+$A_{3}A_{4}$ 的中点。方程
+\[
+\frac{(z_{1}-z_{3})(z_{2}-z_{4})}{(z_{1}-z_{4})(z_{2}-z_{3})}=-1
+\]
+可以写成
+\[
+(z_{1}+z_{2})(z_{3}+z_{4})=2(z_{1}z_{2}+z_{3}z_{4}),
+\]
+或者等价地写成
+\[
+\left\{z_{1}-\frac12(z_{3}+z_{4})\right\}
+\left\{z_{2}-\frac12(z_{3}+z_{4})\right\}
+=\left\{\frac12(z_{3}-z_{4})\right\}^{2}.
+\]
+但这等价于 $\overrightarrow{OA_{1}}\cdot\overrightarrow{OA_{2}}
+=\overrightarrow{OA_{3}}^{2}=\overrightarrow{OA_{4}}^{2}$（有向线段的乘积）。
+因此 $OA_{1}$ 与 $OA_{2}$ 和 $A_{3}A_{4}$ 所成的角相等，且
+$OA_{1}\cdot OA_{2}=OA_{3}^{2}=OA_{4}^{2}$。注意点对 $A_{1}$、$A_{2}$ 与点对
+$A_{3}$、$A_{4}$ 之间的关系是对称的。因此，若 $O'$ 是 $A_{1}A_{2}$ 的中点，
+则 $O'A_{3}$ 与 $O'A_{4}$ 对 $A_{1}A_{2}$ 的倾斜程度相同，且
+$O'A_{3}\cdot O'A_{4}=O'A_{1}^{2}=O'A_{2}^{2}$。
+
+\textbf{26.} 若点 $A_{1}$、$A_{2}$ 由 $az^{2}+2bz+c=0$ 给出，点 $A_{3}$、$A_{4}$
+由 $a'z^{2}+2b'z+c'=0$ 给出，$O$ 是 $A_{3}A_{4}$ 的中点，且
+$ac'+a'c-2bb'=0$，则 $OA_{1}$、$OA_{2}$ 对 $A_{3}A_{4}$ 的倾斜程度相同，且
+$OA_{1}\cdot OA_{2}=OA_{3}^{2}=OA_{4}^{2}$。（剑桥大学数学荣誉学位考试，1901 年。）
+
+\textbf{27.} $AB$、$CD$ 是阿尔冈图\index{aergangtu@阿尔冈图}中的两条相交直线，$P$、$Q$ 是它们的中点。
+证明：若 $AB$ 平分角 $CPD$，且 $PA^{2}=PB^{2}=PC\cdot PD$，则 $CD$ 平分角 $AQB$，
+且 $QC^{2}=QD^{2}=QA\cdot QB$。（剑桥大学数学荣誉学位考试，1909 年。）
+
+\textbf{28.} \textbf{四点共圆的条件。}一个充分条件是：交比中有一个（因而全部）
+是实数（第 25 题）；这个条件也是必要的。条件的另一种形式是：可以选取实数
+$\alpha$、$\beta$、$\gamma$，使得
+\[
+\begin{vmatrix}
+1 & 1 & 1\\
+\alpha & \beta & \gamma\\
+z_{1}z_{4}+z_{2}z_{3} & z_{2}z_{4}+z_{3}z_{1} & z_{3}z_{4}+z_{1}z_{2}
+\end{vmatrix}=0.
+\]
+
+[为证明这一点，我们注意变换 $Z=1/(z-z_{4})$ 等价于关于点 $z_{4}$ 的反演再复合
+某种反射（第 21 题）。若 $z_{1}$、$z_{2}$、$z_{3}$ 在一个过 $z_{4}$ 的圆上，
+则对应点 $Z_{1}=1/(z_{1}-z_{4})$、$Z_{2}=1/(z_{2}-z_{4})$、$Z_{3}=1/(z_{3}-z_{4})$
+在一条直线上。因此（第 12 题）可以求得实数 $\alpha'$、$\beta'$、$\gamma'$，使得
+$\alpha'+\beta'+\gamma'=0$ 且
+$\alpha'/(z_{1}-z_{4})+\beta'/(z_{2}-z_{4})+\gamma'/(z_{3}-z_{4})=0$，
+并且容易证明这等价于所给条件。]
+
+\textbf{29.} 证明下列实数情形的棣莫弗定理\index{dimofudingli@棣莫弗定理}的类似命题：
+若 $\phi_{1}$、$\phi_{2}$、$\phi_{3}$、$\dots$ 是一列正锐角，满足
+\begin{align*}
+\tan\phi_{m+1}&=\tan\phi_{m}\sec\phi_{1}+\sec\phi_{m}\tan\phi_{1},
+\intertext{则}
+\tan\phi_{m+n}&=\tan\phi_{m}\sec\phi_{n}+\sec\phi_{m}\tan\phi_{n},\\
+\sec\phi_{m+n}&=\sec\phi_{m}\sec\phi_{n}+\tan\phi_{m}\tan\phi_{n},
+\end{align*}
+且
+\[
+\tan\phi_{m}+\sec\phi_{m}=(\tan\phi_{1}+\sec\phi_{1})^{m}.
+\]
+
+[用数学归纳法。]
+
+\textbf{30.} \textbf{变换 $z=Z^{m}$。}在这种情形下 $r=R^{m}$，而 $\theta$ 与
+$m\Theta$ 相差 $2\pi$ 的倍数。若 $Z$ 绕原点描出一个圆，则 $z$ 绕原点描出
+一个圆 $m$ 次。
+
+整个 $(x,y)$ 平面与 $(X,Y)$ 平面中 $m$ 个扇形中的任何一个相对应，每个扇形的角
+都是 $2\pi/m$。$(x,y)$ 平面中的每一点对应 $(X,Y)$ 平面中的 $m$ 个点。
+
+\textbf{31.} \textbf{实变量的复函数。}若 $f(t)$、$\phi(t)$ 是实变量 $t$ 的两个
+实函数，定义在 $t$ 的某个取值范围内，我们称
+\[
+z=f(t)+i\phi(t)\qquad (1)
+\]
+为 $t$ 的一个复函数。我们可以画出曲线
+\[
+x=f(t),\qquad y=\phi(t)
+\]
+来把它图示出来；曲线的方程可以由这两条方程消去 $t$ 得到。若 $z$ 是 $t$ 的多项式，
+或 $t$ 的有理函数，系数为复数，我们便可把它表成 (1) 的形式，从而确定该函数
+所表示的曲线。
+
+\textbf{(i)} 设
+\[
+z=a+(b-a)t,
+\]
+其中 $a$、$b$ 是复数。若 $a=\alpha+\alpha'i$，$b=\beta+\beta'i$，则
+\[
+x=\alpha+(\beta-\alpha)t,\qquad y=\alpha'+(\beta'-\alpha')t.
+\]
+曲线是连接点 $z=a$ 与 $z=b$ 的直线。两点之间的线段对应 $t$ 从 $0$ 到 $1$ 的
+取值范围。求与该直线的两条延长线段对应的 $t$ 值。
+
+\textbf{(ii)} 若
+\[
+z=c+\rho\left(\frac{1+ti}{1-ti}\right),
+\]
+其中 $\rho$ 为正数，则曲线是以 $c$ 为圆心、$\rho$ 为半径的圆。当 $t$ 取遍一切
+实数值时，$z$ 把圆描出一次。
+
+\textbf{(iii)} 一般说来，方程 $z=(a+bt)/(c+dt)$ 表示一个圆。这可以通过计算
+$x$ 与 $y$ 并消去 $t$ 来证明，但这个过程相当繁琐。用第 22 题的结果可以得到
+更简单的方法。设 $z=(a+bZ)/(c+dZ)$，$Z=t$。当 $t$ 变化时，$Z$ 描出一条直线，
+即 $X$ 轴。因此 $z$ 描出一个圆。
+
+\textbf{(iv)} 方程
+\[
+z=a+2bt+ct^{2}
+\]
+一般表示一条抛物线\index{paowuxian@抛物线}；若 $b/c$ 是实数，则表示一条直线。
+
+\textbf{(v)} 方程 $z=(a+2bt+ct^{2})/(\alpha+2\beta t+\gamma t^{2})$，其中
+$\alpha$、$\beta$、$\gamma$ 是实数，表示一条圆锥曲线\index{yuanzhuquxian@圆锥曲线}。
+
+[由
+\[
+x=(A+2Bt+Ct^{2})/(\alpha+2\beta t+\gamma t^{2}),\qquad
+y=(A'+2B't+C't^{2})/(\alpha+2\beta t+\gamma t^{2})
+\]
+消去 $t$，其中 $A+A'i=a$，$B+B'i=b$，$C+C'i=c$。]
+
+% ERRATA: 第21题逆变换原书作 Z=(dz-b)/(cz-a)，应为 Z=(b-dz)/(cz-a)=(dz-b)/(a-cz)（符号有误）。
+% ERRATA: 第28题行列式条件须补充 alpha,beta,gamma 两两不同（或至少不全相等且能定出仿射关系）；
+%         否则取三者相等行列式恒为零，条件平凡。译文照原样，解答中按修正版证明。
+% ERRATA: 第31(ii)题 t 取遍实数时漏掉圆上一点 c-rho（对应 t=无穷远）；第31(iv)题 b/c 为实数时
+%         轨迹只是直线上一条射线（c=0 时才是整条直线）。译文照原样，解答中注明。

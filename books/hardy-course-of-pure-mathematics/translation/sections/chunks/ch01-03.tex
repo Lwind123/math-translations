@@ -1,0 +1,289 @@
+\hpar{10}{实数的代数运算}
+我们现在来定义加法等初等代数运算应用于一般实数时的意义。
+
+\paragraph{（i）加法}
+为了定义两个数 $\alpha$ 与 $\beta$ 的和，我们考虑下面两个类：（i）由一切和 $c=a+b$ 组成的类 $(c)$；（ii）由一切和 $C=A+B$ 组成的类 $(C)$。显然，在一切情形下都有 $c<C$。
+
+再者，不属于 $(c)$ 也不属于 $(C)$ 的有理数至多只能有一个。因为假如有两个，譬如 $r$ 与 $s$，并设 $s$ 较大。那么 $r$ 与 $s$ 都必须大于每一个 $c$ 而小于每一个 $C$；于是 $C-c$ 不可能小于 $s-r$。但是
+\[
+C-c=(A-a)+(B-b),
+\]
+而我们可以选取 $a$、$b$、$A$、$B$，使 $A-a$ 与 $B-b$ 都任意小；这显然与我们的假设矛盾。
+
+如果每个有理数都属于 $(c)$ 或 $(C)$，那么类 $(c)$、$(C)$ 就构成有理数的一个分割，也就是说，构成一个数 $\gamma$。如果有一个有理数不属于这两类，我们就把它添入 $(C)$。这样我们便得到一个分割，或者说一个实数 $\gamma$；它显然必为有理数，因为它对应于 $(C)$ 的最小元素。\emph{在任何情形下，我们都称 $\gamma$ 为 $\alpha$ 与 $\beta$ 的和，并写}
+\[
+\gamma=\alpha+\beta.
+\]
+
+\begin{remark}
+如果 $\alpha$ 与 $\beta$ 都是有理数，它们分别是上类 $(A)$ 与 $(B)$ 的最小元素。在这种情形下，显然 $\alpha+\beta$ 是 $(C)$ 的最小元素，所以我们的定义与我们先前关于加法的观念一致。
+\end{remark}
+
+\paragraph{（ii）减法}
+我们用方程
+\[
+\alpha-\beta=\alpha+(-\beta)
+\]
+来定义 $\alpha-\beta$。因此，减法的概念并不带来新的困难。
+
+\exgroup{V}
+
+\textbf{1.} 证明 $\alpha+(-\alpha)=0$。
+
+\textbf{2.} 证明 $\alpha+0=0+\alpha=\alpha$。
+
+\textbf{3.} 证明 $\alpha+\beta=\beta+\alpha$。［这可由下述事实立即推出：类 $(a+b)$ 与 $(b+a)$，或者 $(A+B)$ 与 $(B+A)$，是相同的，因为，例如当 $a$ 与 $b$ 为有理数时 $a+b=b+a$。］
+
+\textbf{4.} 证明 $\alpha+(\beta+\gamma)=(\alpha+\beta)+\gamma$。
+
+\textbf{5.} 证明 $\alpha-\alpha=0$。
+
+\textbf{6.} 证明 $\alpha-\beta=-(\beta-\alpha)$。
+
+\textbf{7.} 由减法的定义以及上面的习题 4、1、2 可知
+\[
+(\alpha-\beta)+\beta
+  =\{\alpha+(-\beta)\}+\beta
+  =\alpha+\{(-\beta)+\beta\}
+  =\alpha+0=\alpha.
+\]
+因此，我们也可以用方程 $\gamma+\beta=\alpha$ 来定义差 $\alpha-\beta=\gamma$。
+
+\textbf{8.} 证明 $\alpha-(\beta-\gamma)=\alpha-\beta+\gamma$。
+
+\textbf{9.} 给出一个不依赖于先前加法定义的减法定义。［为了定义 $\gamma=\alpha-\beta$，作类 $(c)$、$(C)$，其中 $c=a-B$，$C=A-b$。不难证明，这个定义与我们在正文中采用的定义等价。］
+
+\textbf{10.} 证明
+\[
+\big||\alpha|-|\beta|\big|\leq |\alpha\pm\beta|\leq |\alpha|+|\beta|.
+\]
+
+\hpar{11}{实数的代数运算（续）}
+\textbf{（iii）}\emph{乘法}。\index{chengfa@乘法}谈到乘法时，最方便的是先限于\emph{正}数（其中可以包括 $0$），并暂时回到我们在 §4--§7 中所考虑的仅由正有理数构成的分割。然后我们可以基本上沿着与加法情形相同的道路前进，取 $(c)$ 为 $(ab)$，$(C)$ 为 $(AB)$。论证是相同的，只是在证明一切有理数至多除一个外都必属于 $(c)$ 或 $(C)$ 时有所不同。这一步与加法情形一样，取决于证明我们可以选取 $a$、$A$、$b$、$B$，使 $C-c$ 任意小。这里我们使用恒等式
+\[
+C-c=AB-ab=(A-a)B+a(B-b).
+\]
+
+最后，我们约定：如果 $\alpha$ 与 $\beta$ 为正数，那么
+\[
+(-\alpha)\beta=-\alpha\beta,\qquad
+\alpha(-\beta)=-\alpha\beta,\qquad
+(-\alpha)(-\beta)=\alpha\beta,
+\]
+由此把负数也纳入我们的定义范围。
+
+\paragraph{（iv）除法}
+为了定义除法，我们先定义一个数 $\alpha$（不为零）的倒数 $1/\alpha$。先限于正数以及正有理数的分割，我们用下类 $(1/A)$ 与上类 $(1/a)$ 来定义正数 $\alpha$ 的倒数。然后用方程 $1/(-\alpha)=-(1/\alpha)$ 定义负数 $-\alpha$ 的倒数。最后用方程
+\[
+\alpha/\beta=\alpha\times(1/\beta)
+\]
+定义 $\alpha/\beta$。
+
+这样，我们便能够把初等代数的全部观念与方法应用于一切实数，无论是有理数还是无理数。当然，我们并不打算详细完成这一任务。把注意力转向某些特殊的、但特别重要的无理数类，会更有益、也更有趣。
+
+\exgroup{VI}
+
+证明下列公式所表达的定理：
+
+\textbf{1.} $\alpha\times 0=0\times\alpha=0$。
+
+\textbf{2.} $\alpha\times 1=1\times\alpha=\alpha$。
+
+\textbf{3.} $\alpha\times(1/\alpha)=1$。
+
+\textbf{4.} $\alpha\beta=\beta\alpha$。
+
+\textbf{5.} $\alpha(\beta\gamma)=(\alpha\beta)\gamma$。
+
+\textbf{6.} $\alpha(\beta+\gamma)=\alpha\beta+\alpha\gamma$。
+
+\textbf{7.} $(\alpha+\beta)\gamma=\alpha\gamma+\beta\gamma$。
+
+\textbf{8.} $|\alpha\beta|=|\alpha|\,|\beta|$。
+
+\hpar{12}{数 $\sqrt{2}$}
+现在让我们暂时回到我们在 §4--§5 中讨论过的那个特殊的无理数。我们在那里用不等式 $x^{2}<2$、$x^{2}>2$ 构造了一个分割。那只是正有理数的一个分割；但我们把它（如 §8 所说明的那样）换成全体有理数的一个分割。我们用符号 $\sqrt{2}$ 表示这样定义的分割，或者说这样定义的数。
+
+定义 $\sqrt{2}$ 与自身之积的类是：（i）$(aa')$，其中 $a$ 与 $a'$ 是平方小于 $2$ 的正有理数；（ii）$(AA')$，其中 $A$ 与 $A'$ 是平方大于 $2$ 的正有理数。这些类穷尽了一切正有理数，只除去一个，而这一个只能是 $2$ 本身。因此
+\[
+(\sqrt{2})^{2}=\sqrt{2}\sqrt{2}=2.
+\]
+
+又有
+\[
+(-\sqrt{2})^{2}
+  =(-\sqrt{2})(-\sqrt{2})
+  =\sqrt{2}\sqrt{2}
+  =(\sqrt{2})^{2}=2.
+\]
+因此，\emph{方程 $x^{2}=2$ 有两个根 $\sqrt{2}$ 与 $-\sqrt{2}$}。类似地，我们可以讨论方程 $x^{2}=3$、$x^{3}=7$，$\dots$，以及相应的无理数 $\sqrt{3}$、$-\sqrt{3}$、$\sqrt[3]{7}$，$\dots$。
+
+\hpar{13}{二次无理数}
+形如 $\pm\sqrt{a}$ 的数称为\emph{纯二次无理数}\index{erciwulishu@二次无理数}，其中 $a$ 是正有理数，且不是另一个有理数的平方。形如 $a\pm\sqrt{b}$ 的数有时称为混合二次无理数，其中 $a$ 为有理数，而 $\sqrt{b}$ 为纯二次无理数。
+
+\begin{remark}
+两个数 $a\pm\sqrt{b}$ 是二次方程
+\[
+x^{2}-2ax+a^{2}-b=0
+\]
+的根。反过来，方程 $x^{2}+2px+q=0$（其中 $p$ 与 $q$ 为有理数，且 $p^{2}-q>0$）的根是两个二次无理数 $-p\pm\sqrt{p^{2}-q}$。
+\end{remark}
+
+§3 的几何考虑所提示的无理数，唯一的一类就是这些纯的与混合的二次无理数，以及那些可以表示为涉及反复开平方的形式的更复杂的无理数，例如
+\[
+\sqrt{2}+\sqrt{2+\sqrt{2}}+\sqrt{2+\sqrt{2+\sqrt{2}}}.
+\]
+
+作出一条长度等于任何这种形式的数的线段是容易的，读者自己很容易看出。至于\emph{只有}这类无理数才能用欧几里得方法（即用直尺与圆规作几何作图）作出，这一点的证明目前必须推迟。\footnote{见第 II 章杂题 II 第 22 题。}二次无理数的这一性质使它们特别有趣。
+
+\exgroup{VII}
+
+\textbf{1.} 给出下列各数的几何作图：
+\[
+\sqrt{2},\qquad
+\sqrt{2+\sqrt{2}},\qquad
+\sqrt{2+\sqrt{2+\sqrt{2}}}.
+\]
+
+\textbf{2.} 二次方程 $ax^{2}+2bx+c=0$ 在 $b^{2}-ac>0$ 时有两个实根。\footnote{即有两个 $x$ 值使 $ax^{2}+2bx+c=0$。如果 $b^{2}-ac<0$，则没有这样的 $x$ 值。读者会记得，在初等代数书中，这时说方程有两个“复”根。这一说法应取的意义将在第 III 章中说明。
+
+当 $b^{2}=ac$ 时，方程只有一个根。为了整齐划一，这时一般说它有“两个相等的”根，但这只是一种约定。}设 $a$、$b$、$c$ 为有理数。把三者都取为整数并无损失，因为我们可以把方程乘以它们分母的最小公倍数。
+
+读者会记得，两根是 $\{-b\pm\sqrt{b^{2}-ac}\}/a$。先作出 $\sqrt{b^{2}-ac}$，便不难几何地作出这些长度。一个优美得多、尽管不那么直接的作图如下。
+
+\paragraph{作图}
+作一个半径为 $1$ 的圆、一条直径 $PQ$，以及在直径两端处的切线。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.25,line cap=round,line join=round]
+  \fill[lightblue] (0,0) circle (1);
+  \draw[deepblue,very thick] (0,0) circle (1);
+  \draw[softorange,thick] (-3.45,1) -- (3.45,1);
+  \draw[softorange,thick] (-3.45,-1) -- (3.45,-1);
+  \draw[deepblue,thick] (0,1) -- (0,-1);
+  \draw[softred,very thick] (-2.5,-1) -- (3,1);
+  \draw[softgreen,very thick] (0,1) -- (2.6103,-1);
+  \draw[softpurple,very thick] (0,1) -- (-1.2770,-1);
+  \draw[softorange,thick] (0,-1) -- (-0.9072,-0.4208);
+  \foreach \pt/\lab/\pos in {(0,1)/$P$/above,(0,-1)/$Q$/below,(3,1)/$P'$/below right,(-2.5,-1)/$Q'$/below,(0.9656,0.2602)/$M$/below right,(-0.9072,-0.4208)/$N$/below right,(2.6103,-1)/$X$/below,(-1.2770,-1)/$Y$/below}{
+    \fill[deepblue] \pt circle (1.6pt);
+    \node[\pos] at \pt {\lab};
+  }
+  \node[softorange] at (-3.05,1.22) {切线};
+  \node[softorange] at (-3.05,-1.28) {切线};
+  \node[deepblue] at (0.22,0) {直径};
+\end{tikzpicture}
+\caption{图 5：用单位圆与两条切线作二次方程的根（示意图）}
+\end{figure}
+
+取 $PP'=-2a/b$、$QQ'=-c/2b$，注意符号。\footnote{图中画的是 $b$ 与 $c$ 同号而 $a$ 与之异号的情形。读者应画出其他情形的图。}连接 $P'Q'$，它与圆交于 $M$ 与 $N$。作 $PM$ 与 $PN$，分别与 $QQ'$ 所在的直线交于 $X$ 与 $Y$。那么 $QX$ 与 $QY$ 连同其正确的符号就是方程的根。\footnote{这一作图我取自克莱因（Klein）的《初等几何的若干问题讲义》（\textit{Leçons sur certaines questions de géométrie élémentaire}，J.~Griess 法译本，巴黎，1896）。}
+
+证明很简单，我们留给读者作为练习。另一个也许甚至更简单的作图如下。\paragraph{作图}取一条单位长度的线段 $AB$。作 $BC=-2b/a$，使之垂直于 $AB$；再作 $CD=c/a$，使之垂直于 $BC$ 且方向与 $BA$ 相同。以 $AD$ 为直径作圆，与 $BC$ 交于 $X$ 与 $Y$。那么 $BX$ 与 $BY$ 就是两根。
+
+\textbf{3.} 如果 $ac$ 为正，那么 $PP'$ 与 $QQ'$ 将沿同一方向画出。验证：如果 $b^{2}<ac$，则 $P'Q'$ 不与圆相交；而如果 $b^{2}=ac$，则它与圆相切。还要验证：如果 $b^{2}=ac$，则第二个作图中的圆与 $BC$ 相切。
+
+\textbf{4.} 证明
+\[
+\sqrt{pq}=\sqrt{p}\times\sqrt{q},\qquad
+\sqrt{p^{2}q}=p\sqrt{q}.
+\]
+
+\hpar{14}{关于二次无理数的几个定理}
+两个纯二次无理数，如果可以表示为同一个无理数的有理倍数，就称为\emph{同类的}\index{tongleierciwulishu@同类二次无理数}，否则称为\emph{不同类的}。例如
+\[
+\sqrt{8}=2\sqrt{2},\qquad
+\sqrt{\frac{25}{2}}=\frac{5}{2}\sqrt{2},
+\]
+所以 $\sqrt{8}$、$\sqrt{\frac{25}{2}}$ 是同类无理数。另一方面，如果 $M$ 与 $N$ 是没有公因数的整数，且两者都不是完全平方数，那么 $\sqrt{M}$ 与 $\sqrt{N}$ 是不同类无理数。因为假如可能，设
+\[
+\sqrt{M}=\frac{p}{q}\sqrt{\frac{t}{u}},\qquad
+\sqrt{N}=\frac{r}{s}\sqrt{\frac{t}{u}},
+\]
+其中所有字母都表示整数。
+
+那么 $\sqrt{MN}$ 显然是有理数，因而（习题 II 第 3 题）是整数。于是 $MN=P^{2}$，其中 $P$ 是整数。设 $a$、$b$、$c$，$\dots$ 为 $P$ 的素因数，于是
+\[
+MN=a^{2\alpha}b^{2\beta}c^{2\gamma}\ \dots,
+\]
+其中 $\alpha$、$\beta$、$\gamma$，$\dots$ 为正整数。那么 $MN$ 能被 $a^{2\alpha}$ 整除，因此或者（1）$M$ 能被 $a^{2\alpha}$ 整除，或者（2）$N$ 能被 $a^{2\alpha}$ 整除，或者（3）$M$ 与 $N$ 都能被 $a$ 整除。最后一种情形可以排除，因为 $M$ 与 $N$ 没有公因数。这一论证可以应用于每一个因数 $a^{2\alpha}$、$b^{2\beta}$、$c^{2\gamma}$，$\dots$，于是 $M$ 必能被其中某些因数整除，而 $N$ 必能被其余因数整除。因此
+\[
+M=P_{1}^{2},\qquad
+N=P_{2}^{2},
+\]
+其中 $P_{1}^{2}$ 表示因数 $a^{2\alpha}$、$b^{2\beta}$、$c^{2\gamma}$，$\dots$ 中某些因数的乘积，$P_{2}^{2}$ 表示其余因数的乘积。于是 $M$ 与 $N$ 都是完全平方数，与我们的假设矛盾。
+
+\begin{theorem}
+如果 $A$、$B$、$C$、$D$ 为有理数，且
+\[
+A+\sqrt{B}=C+\sqrt{D},
+\]
+那么或者（i）$A=C$、$B=D$，或者（ii）$B$ 与 $D$ 都是有理数的平方。
+\end{theorem}
+
+因为 $B-D$ 是有理数，
+\[
+\sqrt{B}-\sqrt{D}=C-A
+\]
+也是有理数。如果 $B$ 不等于 $D$（在 $B=D$ 的情形下，显然也有 $A=C$），便可推出
+\[
+\sqrt{B}+\sqrt{D}=(B-D)/(\sqrt{B}-\sqrt{D})
+\]
+也是有理数。因此 $\sqrt{B}$ 与 $\sqrt{D}$ 都是有理数。
+
+\begin{corollary}
+如果 $A+\sqrt{B}=C+\sqrt{D}$，那么 $A-\sqrt{B}=C-\sqrt{D}$（除非 $\sqrt{B}$ 与 $\sqrt{D}$ 都是有理数）。
+\end{corollary}
+
+\exgroup{VIII}
+
+\textbf{1.} 从头证明 $\sqrt{2}$ 与 $\sqrt{3}$ 不是同类无理数。
+
+\textbf{2.} 证明 $\sqrt{a}$ 与 $\sqrt{1/a}$（其中 $a$ 为有理数）是同类无理数（除非两者都是有理数）。
+
+\textbf{3.} 如果 $a$ 与 $b$ 为有理数，那么 $\sqrt{a}+\sqrt{b}$ 不可能是有理数，除非 $\sqrt{a}$ 与 $\sqrt{b}$ 都是有理数。对于 $\sqrt{a}-\sqrt{b}$ 也有同样的结论，除非 $a=b$。
+
+\textbf{4.} 如果
+\[
+\sqrt{A}+\sqrt{B}=\sqrt{C}+\sqrt{D},
+\]
+那么或者（i）$A=C$ 且 $B=D$，或者（ii）$A=D$ 且 $B=C$，或者（iii）$\sqrt{A}$、$\sqrt{B}$、$\sqrt{C}$、$\sqrt{D}$ 全是有理数，或者全是同类无理数。［将所给方程平方，并应用上面的定理。］
+
+\textbf{5.} $(a+\sqrt{b})^{3}$ 与 $(a-\sqrt{b})^{3}$ 都不可能是有理数，除非 $\sqrt{b}$ 是有理数。
+
+\textbf{6.} 证明：如果 $x=p+\sqrt{q}$，其中 $p$ 与 $q$ 为有理数，那么 $x^{m}$（其中 $m$ 为任意整数）可以表示为 $P+Q\sqrt{q}$ 的形式，其中 $P$ 与 $Q$ 为有理数。例如，
+\[
+(p+\sqrt{q})^{2}=p^{2}+q+2p\sqrt{q},\qquad
+(p+\sqrt{q})^{3}=p^{3}+3pq+(3p^{2}+q)\sqrt{q}.
+\]
+由此推出：$x$ 的任一有理系数多项式（即任一形如
+\[
+a_{0}x^{n}+a_{1}x^{n-1}+\dots+a_{n}
+\]
+的表达式，其中 $a_{0}$，$\dots$，$a_{n}$ 为有理数）都可以表示为 $P+Q\sqrt{q}$ 的形式。
+
+\textbf{7.} 如果 $a+\sqrt{b}$（其中 $b$ 不是完全平方数）是一个有理系数代数方程的根，那么 $a-\sqrt{b}$ 也是同一方程的另一个根。
+
+\textbf{8.} 把 $1/(p+\sqrt{q})$ 表示为习题 6 所规定的形式。［分子分母同乘 $p-\sqrt{q}$。］
+
+\textbf{9.} 由习题 6 与 8 推出：任一形如 $G(x)/H(x)$ 的表达式（其中 $G(x)$ 与 $H(x)$ 是 $x$ 的有理系数多项式）都可以表示为 $P+Q\sqrt{q}$ 的形式，其中 $P$ 与 $Q$ 为有理数。
+
+\textbf{10.} 如果 $p$、$q$ 与 $p^{2}-q$ 都是正数，我们可以把 $\sqrt{p+\sqrt{q}}$ 表示为 $\sqrt{x}+\sqrt{y}$ 的形式，其中
+\[
+x=\frac{1}{2}\{p+\sqrt{p^{2}-q}\},\qquad
+y=\frac{1}{2}\{p-\sqrt{p^{2}-q}\}.
+\]
+
+\textbf{11.} 确定使 $\sqrt{p+\sqrt{q}}$（其中 $p$ 与 $q$ 为有理数）能够表示为 $\sqrt{x}+\sqrt{y}$（其中 $x$ 与 $y$ 为有理数）的形式所需的条件。
+
+\textbf{12.} 如果 $a^{2}-b$ 为正数，那么
+\[
+\sqrt{a+\sqrt{b}}+\sqrt{a-\sqrt{b}}
+\]
+为有理数的必要且充分条件是：$a^{2}-b$ 与 $\frac{1}{2}\{a+\sqrt{a^{2}-b}\}$ 都是有理数的平方。
+
+% ERRATA: 习题 VI 第 3 题原文未注明 $\alpha\ne 0$；倒数 $1/\alpha$ 仅在 $\alpha\ne 0$ 时有定义。
+% ERRATA: 习题 VII 第 2 题原文作 "tangents at the ends of the diameters"，直径 $PQ$ 只有一条，译文按单数理解。
+% ERRATA: 习题 VII 第 4 题第二式原文未注明符号条件；实数范围内须 $p\ge 0$、$q\ge 0$，一般情形为 $\sqrt{p^{2}q}=|p|\sqrt{q}$。
+% ERRATA: §14 原文 $\sqrt{MN}$ 处有排版变体标记，译文取 $\sqrt{MN}$。
+% ERRATA: 习题 VIII 第 2、3 题原文未明说被开方数为正（第 2 题须 $a>0$，第 3 题须 $a,b\ge 0$），实数范围内应作此理解。

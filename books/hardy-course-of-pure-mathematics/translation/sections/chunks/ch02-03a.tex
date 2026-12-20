@@ -1,0 +1,422 @@
+% ch02-03a：第二章续，§29--§33，习题 XVI--XIX
+\hpar{29}{其他类型的超越函数}
+\textbf{F. 其他类型的超越函数。}重要性仅次于三角函数的，是指数函数与对数函数\index{zhishuhanshu@指数函数}\index{duishuhanshu@对数函数}，它们将在第 IX 章和第 X 章中讨论。但这些函数目前还不在我们的范围之内。其他已被研究过的超越函数类大多也完全超出本书的范围，例如椭圆函数、贝塞尔（Bessel）函数与勒让德函数、伽马函数等等。不过，有一些初等类型的函数，虽然在理论上的重要性远不如有理函数、代数函数或三角函数，却特别能说明函数关系可能呈现的种种形态，很有启发性。
+
+\exgroup{XVI}
+\textbf{1.} 设 $y=[x]$，其中 $[x]$ 表示不大于 $x$ 的最大整数。图象如图 15a 所示。粗线段的左端点属于图象，右端点不属于图象。
+
+\textbf{2.} $y=x-[x]$。（图 15b。）
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.46\textwidth}\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+\draw[->] (-2.6,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-2.4)--(0,3.2) node[above]{$y$};
+\foreach \n in {-2,-1,0,1,2}{
+  \draw[deepblue,very thick] (\n,\n)--(\n+1,\n);
+  \fill[deepblue] (\n,\n) circle (2.6pt);
+  \draw[deepblue,fill=white,thick] (\n+1,\n) circle (2.6pt);
+  \node[below,font=\small] at (\n,-0.08) {$\n$};
+}
+\node[deepblue] at (1.7,2.7) {$y=[x]$};
+\end{tikzpicture}
+
+\small 图 15a：$y=[x]$（实心点属于图象，空心点不属于）
+\end{minipage}\hfill
+\begin{minipage}{0.46\textwidth}\centering
+\begin{tikzpicture}[scale=0.72,>=Stealth]
+\draw[->] (-2.6,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-0.4)--(0,1.7) node[above]{$y$};
+\foreach \n in {-2,-1,0,1,2}{
+  \draw[softorange,very thick] (\n,0)--(\n+1,1);
+  \fill[softorange] (\n,0) circle (2.6pt);
+  \draw[softorange,fill=white,thick] (\n+1,1) circle (2.6pt);
+  \node[below,font=\small] at (\n,-0.08) {$\n$};
+}
+\draw[dashed,gray] (-2.4,1)--(3.2,1);
+\node[left,font=\small] at (-2.4,1) {$1$};
+\node[softorange] at (1.6,1.45) {$y=x-[x]$};
+\end{tikzpicture}
+
+\small 图 15b：$y=x-[x]$（锯齿形图象）
+\end{minipage}
+\caption{图 15a、15b：取整函数及其余部}
+\end{figure}
+
+\textbf{3.} $y=\sqrt{x-[x]}$。（图 15c。）
+
+\textbf{4.} $y=[x]+\sqrt{x-[x]}$。（图 15d。）
+
+\textbf{5.} $y=(x-[x])^{2}$，$[x]+(x-[x])^{2}$。
+
+\textbf{6.} $y=[\sqrt{x}]$，$[x^{2}]$，$\sqrt{x}-[\sqrt{x}]$，$x^{2}-[x^{2}]$，$[1-x^{2}]$。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.46\textwidth}\centering
+\begin{tikzpicture}[scale=0.72,>=Stealth]
+\draw[->] (-2.6,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-0.4)--(0,1.7) node[above]{$y$};
+\foreach \n in {-2,-1,0,1,2}{
+  \draw[softgreen,very thick,domain=0:0.98,samples=40] plot ({\n+\x},{sqrt(\x)});
+  \fill[softgreen] (\n,0) circle (2.6pt);
+  \draw[softgreen,fill=white,thick] (\n+1,1) circle (2.6pt);
+  \node[below,font=\small] at (\n,-0.08) {$\n$};
+}
+\draw[dashed,gray] (-2.4,1)--(3.2,1);
+\node[softgreen] at (1.5,1.45) {$y=\sqrt{x-[x]}$};
+\end{tikzpicture}
+
+\small 图 15c：$y=\sqrt{x-[x]}$
+\end{minipage}\hfill
+\begin{minipage}{0.46\textwidth}\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+\draw[->] (-2.6,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-2.4)--(0,3.4) node[above]{$y$};
+\foreach \n in {-2,-1,0,1,2}{
+  \draw[softpurple,very thick,domain=0:0.98,samples=40] plot ({\n+\x},{\n+sqrt(\x)});
+  \fill[softpurple] (\n,\n) circle (2.6pt);
+  \draw[softpurple,fill=white,thick] (\n+1,\n+1) circle (2.6pt);
+  \node[below,font=\small] at (\n,-0.08) {$\n$};
+}
+\node[softpurple] at (1.4,3.1) {$y=[x]+\sqrt{x-[x]}$};
+\end{tikzpicture}
+
+\small 图 15d：$y=[x]+\sqrt{x-[x]}$
+\end{minipage}
+\caption{图 15c、15d：带根号的取整型函数}
+\end{figure}
+
+\textbf{7.} 设 $y$ 定义为\emph{$x$ 的最大素因数}（参看习题 X 第 6 题）。那么 $y$ 只对 $x$ 的整数值有定义。若
+\[
+\begin{aligned}
+x&=1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 8,\ 9,\ 10,\ 11,\ 12,\ 13,\ \dots,\\
+\text{则}\quad
+y&=1,\ 2,\ 3,\ 2,\ 5,\ 3,\ 7,\ 2,\ 3,\ 5,\ 11,\ 3,\ 13,\ \dots .
+\end{aligned}
+\]
+图象由许多孤立点组成。
+
+\textbf{8.} 设 $y$ 为\emph{$x$ 的分母}（习题 X 第 7 题）。在这种情形下，$y$ 只对 $x$ 的有理数值有定义。我们可以在图象上标出任意多个点，但所得结果在通常意义下并不是一条曲线，而且没有与 $x$ 的无理数值相对应的点。
+
+作连接 $(N-1,N)$、$(N,N)$ 两点的直线，其中 $N$ 是正整数。证明：轨迹上落在这条直线上的点的个数，等于小于 $N$ 且与 $N$ 互素的正整数的个数。
+
+\textbf{9.} 设 $x$ 为整数时 $y=0$，$x$ 不是整数时 $y=x$。图象可由直线 $y=x$ 去掉点
+\[
+\dots\ (-1,-1),\quad (0,0),\quad (1,1),\quad (2,2),\ \dots
+\]
+再加上 $x$ 轴上的点 $(-1,0)$、$(0,0)$、$(1,0)$、$\dots$ 而得到。
+
+读者也许会认为这是一个不合情理的函数。他可能会问：\emph{为什么} $y$ 对除整数值以外的 $x$ 的一切值都等于 $x$，对整数值却不等于 $x$？回答很简单：\emph{为什么应该相等呢}？函数 $y$ 事实上确实符合函数的定义：$x$ 与 $y$ 之间有一种关系，使得 $x$ 已知时 $y$ 也已知。我们完全可以自由地把这种关系取成我们所喜欢的样子，无论它多么任意、多么看似无用。当然，这个函数 $y$ 与那个\emph{总是}等于 $x$ 的函数是完全不同的函数，无论 $x$ 取整数值还是其他值，后者都等于 $x$。
+
+\textbf{10.} 设 $x$ 为有理数时 $y=1$，$x$ 为无理数时 $y=0$。图象由排列在直线 $y=1$ 与 $y=0$ 上的两列点组成。凭肉眼看，它与两条连续的直线无法区分，但实际上每条直线上都缺了无穷多个点。
+
+\textbf{11.} 设 $x$ 为无理数时 $y=x$，$x$ 为有理分数 $p/q$ 时 $y=\sqrt{(1+p^{2})/(1+q^{2})}$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\draw[->] (-2.6,0)--(2.8,0) node[right]{$x$};
+\draw[->] (0,-2.2)--(0,2.6) node[above]{$y$};
+\draw[deepblue,thick] (-2.3,-2.3)--(2.4,2.4);
+\node[deepblue] at (2.15,1.75) {$y=x$};
+\draw[softred,dashed] (-2.3,2.3)--(0,0);
+\node[softred] at (-2.05,1.55) {$y=-x$};
+\foreach \p/\q in {0/1,1/3,1/2,2/3,1/1,3/2,2/1,1/4,3/4,4/3,5/4,4/5,2/5,5/2,3/5,5/3,1/5,5/1,2/7,7/2,3/7,7/3,5/7,7/5}{
+  \pgfmathsetmacro{\xx}{\p/\q}
+  \pgfmathsetmacro{\yy}{sqrt((1+\p*\p)/(1+\q*\q))}
+  \fill[softorange] (\xx,\yy) circle (1.8pt);
+  \fill[softorange] (-\xx,\yy) circle (1.8pt);
+}
+\fill[softred] (1,1) circle (2.6pt);
+\node[below right,font=\small] at (1,1) {$(1,1)$};
+\end{tikzpicture}
+\caption{图 16：习题 XVI 第 11 题的图象（示意图：蓝线为 $y=x$，橙点为有理点对应的孤立点；左侧点群围绕虚线 $y=-x$）}
+\end{figure}
+
+$x$ 的无理数值给图象贡献了一条实际上不连续的曲线，但表面上看与直线 $y=x$ 无法区分。
+
+现在考虑 $x$ 的有理数值。先设 $x$ 为正数。那么除非 $p=q$，即 $x=1$，$\sqrt{(1+p^{2})/(1+q^{2})}$ 不可能等于 $p/q$。因此，与 $x$ 的有理数值相对应的点全都落在线外，只有点 $(1,1)$ 除外。再者，若 $p<q$，则 $\sqrt{(1+p^{2})/(1+q^{2})}>p/q$；若 $p>q$，则 $\sqrt{(1+p^{2})/(1+q^{2})}<p/q$。因此，当 $0<x<1$ 时这些点在直线 $y=x$ 的上方，当 $x>1$ 时在它的下方。若 $p$ 与 $q$ 很大，$\sqrt{(1+p^{2})/(1+q^{2})}$ 就近似等于 $p/q$。在 $x$ 的任何值附近，我们都能找到任意多个分子、分母都很大的有理分数。因此图象含有大量挤在直线 $y=x$ 周围的点。它的总体面貌（对 $x$ 的正值而言）是一条直线，周围环绕着一群孤立点，越靠近直线，点群越密。
+
+图象中与 $x$ 的负值相对应的部分，由那条不连续直线的其余部分，再加上所有这些孤立点关于 $y$ 轴的反射组成。因此，在 $y$ 轴左侧，点群不是围绕 $y=x$，而是围绕 $y=-x$，而 $y=-x$ 本身并不是图象的一部分。见图 16。
+
+\hpar{30}{含一个未知数的方程的图解法}
+许多方程都可以写成
+\[
+f(x)=\phi(x),\qquad (1)
+\]
+的形式，其中 $f(x)$ 与 $\phi(x)$ 是图象容易画出的函数。若曲线
+\[
+y=f(x),\quad y=\phi(x)
+\]
+交于一点 $P$，其横坐标为 $\xi$，那么 $\xi$ 就是方程 (1) 的一个根。
+
+\exgroup{XVII}
+\textbf{1.} \textbf{二次方程 $ax^{2}+2bx+c=0$。}这可以用图解法以多种方式求解。例如，我们可以画出
+\[
+y=ax+2b,\quad y=-c/x
+\]
+的图象，它们的交点（如果有的话）就给出根。或者我们可以取
+\[
+y=x^{2},\quad y=-(2bx+c)/a.
+\]
+但最初等的方法大概是画圆
+\[
+a(x^{2}+y^{2})+2bx+c=0,
+\]
+它的圆心是 $(-b/a,0)$，半径是 $\{\sqrt{b^{2}-ac}\}/a$。它与 $x$ 轴交点的横坐标就是方程的根。
+
+\textbf{2.} 用这些方法中的任何一种求解
+\[
+x^{2}+2x-3=0,\quad x^{2}-7x+4=0,\quad 3x^{2}+2x-2=0.
+\]
+
+\textbf{3.} \textbf{方程 $x^{m}+ax+b=0$。}这可以通过作曲线 $y=x^{m}$、$y=-ax-b$ 来求解。验证下表关于
+\[
+x^{m}+ax+b=0
+\]
+的根的个数的结论：
+\[
+\begin{aligned}
+&\text{(i) } m\ \text{为偶数}\quad
+\begin{cases}
+b\ \text{为正，\emph{两个或没有}}\text{，}\\
+b\ \text{为负，\emph{两个}}\text{；}
+\end{cases}\\
+&\text{(ii) } m\ \text{为奇数}\quad
+\begin{cases}
+a\ \text{为正，\emph{一个}}\text{，}\\
+a\ \text{为负，\emph{三个或一个}}\text{。}
+\end{cases}
+\end{aligned}
+\]
+构造数值例子，说明一切可能出现的情形。
+
+\textbf{4.} 证明方程 $\tan x=ax+b$ 总有无穷多个根。
+
+\textbf{5.} 确定下列方程根的个数：
+\[
+\sin x=x,\quad \sin x=\frac13x,\quad \sin x=\frac18x,\quad \sin x=\frac1{120}x.
+\]
+
+\textbf{6.} 证明：若 $a$ 是小的正数（例如 $a=0.01$），则方程
+\[
+x-a=\frac12\pi\sin^{2}x
+\]
+有三个根。再考虑 $a$ 是小的负数的情形。说明根的个数如何随 $a$ 的变化而变化。
+
+\hpar{31}{二元函数及其图形表示}
+在 §20 中我们考虑了由一种关系联系起来的两个变量。我们同样可以考虑由一种关系联系起来的\emph{三个}变量（$x$、$y$ 和 $z$），这种关系使得当 $x$ 与 $y$ 的值都给定时，$z$ 的值（一个或多个）是已知的。在这种情形下，我们称 $z$ 为 $x$ 与 $y$ 这两个变量的\emph{函数}\index{eryuanhanshu@二元函数}；$x$ 与 $y$ 是\emph{自}变量，$z$ 是\emph{因}变量；我们把 $z$ 对 $x$ 与 $y$ 的这种依赖关系写成
+\[
+z=f(x,y).
+\]
+§20 中的论述经过适当的修改（\textit{mutatis mutandis}），都可以应用于这个更复杂的情形。
+
+用图形表示这种二元函数的方法，原则上与一元函数的情形完全相同。我们必须在三维空间中取三条轴 $OX$、$OY$、$OZ$，每条轴都与另外两条垂直。点 $(a,b,c)$ 是这样一个点：它到平面 $YOZ$、$ZOX$、$XOY$ 的距离，沿平行于 $OX$、$OY$、$OZ$ 的方向量得，分别是 $a$、$b$ 和 $c$。当然必须注意符号，沿 $OX$、$OY$、$OZ$ 方向量得的长度取为正。\emph{坐标}、\emph{轴}、\emph{原点}的定义与前面相同。
+
+现在设
+\[
+z=f(x,y).
+\]
+当 $x$ 与 $y$ 变化时，点 $(x,y,z)$ 将在空间中移动。它所取的一切位置的集合称为点 $(x,y,z)$ 的\emph{轨迹}，或函数 $z=f(x,y)$ 的\emph{图象}。当定义 $z$ 的 $x$、$y$、$z$ 之间的关系可以用一个解析公式表示时，这个公式就称为该轨迹的\emph{方程}。例如，容易证明方程
+\[
+Ax+By+Cz+D=0
+\]
+（\emph{一次方程的一般形式}）表示一个\emph{平面}，而且任何平面的方程都是这种形式。方程
+\[
+(x-\alpha)^{2}+(y-\beta)^{2}+(z-\gamma)^{2}=\rho^{2},
+\]
+或
+\[
+x^{2}+y^{2}+z^{2}+2Fx+2Gy+2Hz+C=0,
+\]
+其中 $F^{2}+G^{2}+H^{2}-C>0$，表示一个\emph{球面}；等等。这些命题的证明，我们仍须参看解析几何的教科书。
+
+\hpar{32}{平面曲线}
+我们至今一直用记号
+\[
+y=f(x)\qquad (1)
+\]
+来表示 $y$ 对 $x$ 的函数依赖关系。显然，这个记号最适用于 $y$ 由一个公式显式地用 $x$ 表示的情形，例如
+\[
+y=x^{2},\quad \sin x,\quad a\cos^{2}x+b\sin^{2}x.
+\]
+
+然而，我们常常要处理无法或不便写成这种形式的函数关系。例如，若 $y^{5}-y-x=0$ 或 $x^{5}+y^{5}-ay=0$，已知不可能把 $y$ 显式地表示为 $x$ 的代数函数。若
+\[
+x^{2}+y^{2}+2Gx+2Fy+C=0,
+\]
+$y$ 的确可以这样表示，即由公式
+\[
+y=-F+\sqrt{F^{2}-x^{2}-2Gx-C}
+\]
+给出；但 $y$ 对 $x$ 的函数依赖关系，用原来的方程来表示更好、也更简单。
+
+我们注意到，在这两种情形下，函数关系都完全由\emph{令 $x$ 与 $y$ 这两个变量的一个函数等于零}来表示，即由方程
+\[
+f(x,y)=0\qquad (2)
+\]
+来表示。
+
+我们将采用这个方程作为表示函数关系的标准方法。它把方程 (1) 作为特殊情形包括在内，因为 $y-f(x)$ 是 $x$ 与 $y$ 的函数的一种特殊形式。于是我们可以谈论受 $f(x,y)=0$ 约束的点 $(x,y)$ 的轨迹、由 $f(x,y)=0$ 定义的函数 $y$ 的图象、曲线或轨迹 $f(x,y)=0$，以及这条曲线或轨迹的方程。
+
+还有另一种表示曲线的方法，常常很有用。设 $x$ 与 $y$ 都是第三个变量 $t$ 的函数，$t$ 应看作本质上是辅助性的，没有什么特别的几何意义。我们可以写
+\[
+x=f(t),\quad y=F(t).\qquad (3)
+\]
+若给 $t$ 指定一个特定的值，$x$ 与 $y$ 的相应值就已知了。每一对这样的值确定一个点 $(x,y)$。若我们作出以这种方式与 $t$ 的不同值相对应的全部点，就得到\emph{由方程 (3) 定义的轨迹的图象}。例如设
+\[
+x=a\cos t,\quad y=a\sin t.
+\]
+让 $t$ 从 $0$ 变到 $2\pi$。那么容易看出，点 $(x,y)$ 描绘出圆心在原点、半径为 $a$ 的圆。若 $t$ 超出这些界限变化，$(x,y)$ 就一遍又一遍地描绘这个圆。在这种情形下，我们可以立刻通过平方相加得到 $x$ 与 $y$ 之间的直接关系：我们发现 $x^{2}+y^{2}=a^{2}$，此时 $t$ 已被消去。
+
+\exgroup{XVIII}
+\textbf{1.} 两条曲线（其方程为 $f(x,y)=0$、$\phi(x,y)=0$，其中 $f$ 与 $\phi$ 是多项式）的交点，若这两个方程可以作为关于 $x$ 与 $y$ 的联立方程组求解，就可以确定。解一般由有限多对 $x$ 与 $y$ 的值组成。因此，这两个方程一般表示有限多个孤立点。
+
+\textbf{2.} 描绘曲线 $(x+y)^{2}=1$、$xy=1$、$x^{2}-y^{2}=1$。
+
+\textbf{3.} 曲线 $f(x,y)+\lambda\phi(x,y)=0$ 表示一条通过 $f=0$ 与 $\phi=0$ 的交点的曲线。
+
+\textbf{4.} 当 $t$ 取遍一切实数值时，
+\[
+\text{($\alpha$)}\ x=at+b,\quad y=ct+d,\qquad
+\text{($\beta$)}\ x/a=2t/(1+t^{2}),\quad y/a=(1-t^{2})/(1+t^{2})
+\]
+表示什么轨迹？
+
+\hpar{33}{空间轨迹}
+在三维空间中，轨迹有两种根本不同的类型，最简单的例子是平面和直线。
+
+沿直线运动的质点只有\emph{一个自由度}\index{ziyoudu@自由度}。它的运动方向是固定的；它的位置可以由一次位置测量完全确定，例如由它到直线上一个固定点的距离确定。若我们取这条直线作为第一章中的基本直线 $\Lambda$，则它的任何一点的位置都由单个坐标 $x$ 确定。另一方面，在平面内运动的质点有\emph{两个}自由度；它的位置只能由两个坐标的确定来固定。
+
+由单个方程
+\[
+z=f(x,y)
+\]
+表示的轨迹，显然属于这两类轨迹中的第二类，称为\emph{曲面}\index{qumian@曲面}。它可能满足、也可能不满足（在显然的简单情形下它会满足）我们常识中关于曲面应当是什么样子的观念。
+
+§31 的考虑显然可以推广，从而给出三个变量的函数 $f(x,y,z)$（或任意多个变量的函数）的定义。而且，正如我们在 §32 中同意采用 $f(x,y)=0$ 作为平面曲线方程的标准形式一样，现在我们同意采用
+\[
+f(x,y,z)=0
+\]
+作为曲面方程的标准形式。
+
+由形如 $z=f(x,y)$ 或 $f(x,y,z)=0$ 的\emph{两个}方程表示的轨迹，属于第一类轨迹，称为\emph{曲线}。因此，\emph{直线}可以用两个形如 $Ax+By+Cz+D=0$ 的方程表示。空间中的\emph{圆}可以看作一个球面与一个平面的交线；因此它可以用两个形如
+\[
+(x-\alpha)^{2}+(y-\beta)^{2}+(z-\gamma)^{2}=\rho^{2},\quad
+Ax+By+Cz+D=0
+\]
+的方程表示。
+
+\exgroup{XIX}
+\textbf{1.} 三个形如 $f(x,y,z)=0$ 的方程表示什么？
+
+\textbf{2.} 三个线性方程一般表示单个点。例外情形有哪些？
+
+\textbf{3.} 平面 $XOY$ 内的平面曲线 $f(x,y)=0$，当看作空间中的曲线时，它的方程是什么？[$f(x,y)=0$，$z=0$。]
+
+\textbf{4.} \textbf{柱面。}单个方程 $f(x,y)=0$，当看作三维空间中的轨迹时，意味着什么？
+
+[曲面上的所有点都满足 $f(x,y)=0$，无论 $z$ 取什么值。曲线 $f(x,y)=0$、$z=0$ 是该轨迹与平面 $XOY$ 相交的曲线。该轨迹是通过这条曲线的全部点作平行于 $OZ$ 的直线所形成的曲面。这样的曲面称为\emph{柱面}\index{zhumian@柱面}。]
+
+\textbf{5.} \textbf{曲面在平面上的图形表示。等高线图。}要在一张平面图上充分表示一个曲面，看起来似乎是不可能的；事实上也确实如此：但用下面的方法，常常可以对曲面的形状得到相当不错的认识。设曲面的方程为 $z=f(x,y)$。
+
+若我们给 $z$ 一个特定的值 $a$，就得到方程 $f(x,y)=a$，我们可以把它看作在纸上确定一条平面曲线。我们描绘这条曲线，并把它标记为 $(a)$。实际上，曲线 $(a)$ 是曲面被平面 $z=a$ 所截的截线在平面 $XOY$ 上的投影。我们对 $a$ 的一切值都这样做（实际上，当然只对选取的一些 $a$ 值这样做）。我们得到如图 17 所示的那种图形。它立刻会使人想到一张带等高线的地形测量图：事实上，这正是这类地图的绘制原理。等高线 $1000$ 是地面被平行于海平面、且在其上方 $1000$ 英尺处的平面所截的截线，在海平面上的投影。\footnote{我们假定地球曲率的影响可以忽略。}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\draw[->] (-3.2,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-2.4)--(0,2.6) node[above]{$y$};
+\foreach \r/\lab/\col in {0.45/1000/softred,0.95/800/softorange,1.45/600/softgreen,1.95/400/deepblue,2.45/200/softpurple}{
+  \draw[\col,thick] (0.25,0.15) ellipse ({\r} and {0.72*\r});
+  \node[\col,font=\small,fill=white,inner sep=1pt] at ({0.25+\r*0.72},{0.15+0.72*\r*0.72}) {\lab};
+}
+\fill[softred] (0.25,0.15) circle (2pt);
+\node[above right,font=\small] at (0.25,0.15) {山顶};
+\node[font=\small] at (0,-2.15) {等高线（单位：英尺）};
+\end{tikzpicture}
+\caption{图 17：等高线图（示意图：$f(x,y)=a$ 对若干 $a$ 值的投影）}
+\end{figure}
+
+\textbf{6.} 画出一系列等高线，说明曲面 $2z=3xy$ 的形状。
+
+\textbf{7.} \textbf{直圆锥面。}取坐标原点在锥面的顶点，$z$ 轴沿锥面的轴；并设 $\alpha$ 为锥面的半顶角。锥面的方程（必须看作从顶点向两个方向延伸）是 $x^{2}+y^{2}-z^{2}\tan^{2}\alpha=0$。
+
+\textbf{8.} \textbf{一般的旋转曲面。}习题 7 中的锥面与 $ZOX$ 交于两条直线，它们的方程可以合并为方程 $x^{2}=z^{2}\tan^{2}\alpha$。也就是说，由曲线 $y=0$、$x^{2}=z^{2}\tan^{2}\alpha$ 绕 $z$ 轴旋转所生成的曲面的方程，是从这两个方程中的第二个把 $x^{2}$ 换成 $x^{2}+y^{2}$ 而得到的。一般地，证明：由曲线 $y=0$、$x=f(z)$ 绕 $z$ 轴旋转所生成的曲面的方程是
+\[
+\sqrt{x^{2}+y^{2}}=f(z).
+\]
+
+\textbf{9.} \textbf{一般的锥面。}由通过一个固定点的直线所形成的曲面称为\emph{锥面}\index{zhuimian@锥面}：该点称为\emph{顶点}。习题 7 中的直圆锥面是一个特殊情形。证明：顶点为 $O$ 的锥面的方程具有形式 $f(z/x,z/y)=0$，而且任何这种形式的方程都表示一个锥面。[若 $(x,y,z)$ 在锥面上，那么对 $\lambda$ 的任何值，$(\lambda x,\lambda y,\lambda z)$ 也必须在锥面上。]
+
+\textbf{10.} \textbf{直纹面。}柱面和锥面是由\emph{直线构成的曲面}的特殊情形。这样的曲面称为\emph{直纹面}\index{zhiwenmian@直纹面}。
+
+两个方程
+\[
+x=az+b,\quad y=cz+d\qquad (1)
+\]
+表示两个平面的交线，即一条直线。现在设 $a$、$b$、$c$、$d$ 不是固定的，而是\emph{辅助变量 $t$ 的函数}。对于 $t$ 的任何特定值，方程 (1) 给出一条直线。当 $t$ 变化时，这条直线移动并生成一个曲面，它的方程可以通过在两个方程 (1) 之间消去 $t$ 而得到。例如，在习题 7 中，生成锥面的直线的方程是
+\[
+x=z\tan\alpha\cos t,\quad y=z\tan\alpha\sin t,
+\]
+其中 $t$ 是平面 $XOZ$ 与一个通过该直线和 $z$ 轴的平面之间的夹角。
+
+另一个直纹面的简单例子可以如下构造。取一个直圆柱面的两个垂直于轴的截面，相距为 $l$（图 18a）。我们可以想象圆柱的表面由许多长度为 $l$ 的细的平行刚性杆组成，如 $PQ$，杆的端点固定在两个半径为 $a$ 的圆杆上。
+
+现在取第三个同样半径的圆杆，把它套在圆柱表面上，距前两个圆杆之一为 $h$（见图 18a，其中 $Pq=h$）。松开杆 $PQ$ 的端点 $Q$，让 $PQ$ 绕 $P$ 转动，直到 $Q$ 能在位置 $Q'$ 固定到第三个圆杆上。图中角 $qOQ'=\alpha$ 显然由
+\[
+l^{2}-h^{2}=qQ'^{2}=\left(2a\sin\frac12\alpha\right)^{2}
+\]
+给出。让构成圆柱的其他所有杆都作同样的处理。我们得到一个直纹面，其形状如图 18b 所示。它完全由直线构成；但曲面处处弯曲，总体形状与某些餐巾环的样子颇为相似（图 18c）。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.31\textwidth}\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+\draw[deepblue,thick] (0,2.2) ellipse (1.5 and 0.45);
+\draw[deepblue,thick] (0,0) ellipse (1.5 and 0.45);
+\draw[softorange,thick] (0,0.9) ellipse (1.5 and 0.45);
+\draw[deepblue] (-1.5,0)--(-1.5,2.2); \draw[deepblue] (1.5,0)--(1.5,2.2);
+\draw[softred,very thick] (0.9,0.32)--(0.9,1.82);
+\fill (0.9,0.32) circle (2pt) node[right,font=\small]{$P$};
+\fill (0.9,1.82) circle (2pt) node[right,font=\small]{$Q$};
+\fill (0.9,0.9) circle (2pt) node[right,font=\small]{$q$};
+\draw[<->] (1.85,0)--(1.85,2.2) node[midway,right,font=\small]{$l$};
+\node[font=\small] at (0,-0.85) {图 18a：圆柱与杆 $PQ$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+\draw[deepblue,thick] (0,2.2) ellipse (1.5 and 0.45);
+\draw[softorange,thick] (0,0) ellipse (1.5 and 0.45);
+\foreach \ang in {0,30,...,330}{
+  \pgfmathsetmacro{\xone}{1.5*cos(\ang)}
+  \pgfmathsetmacro{\yone}{0.45*sin(\ang)}
+  \pgfmathsetmacro{\xtwo}{1.5*cos(\ang+55)}
+  \pgfmathsetmacro{\ytwo}{2.2+0.45*sin(\ang+55)}
+  \draw[softgreen] (\xone,\yone)--(\xtwo,\ytwo);
+}
+\node[font=\small] at (0,-0.85) {图 18b：扭转后的直纹面};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+\draw[softpurple,thick] (0,2.0) ellipse (1.5 and 0.45);
+\draw[softpurple,thick] (0,0.2) ellipse (1.05 and 0.32);
+\foreach \ang in {0,30,...,330}{
+  \pgfmathsetmacro{\xone}{1.05*cos(\ang+40)}
+  \pgfmathsetmacro{\yone}{0.2+0.32*sin(\ang+40)}
+  \pgfmathsetmacro{\xtwo}{1.5*cos(\ang)}
+  \pgfmathsetmacro{\ytwo}{2.0+0.45*sin(\ang)}
+  \draw[softorange] (\xone,\yone)--(\xtwo,\ytwo);
+}
+\node[font=\small] at (0,-0.65) {图 18c：形似餐巾环};
+\end{tikzpicture}
+\end{minipage}
+\caption{图 18a、18b、18c：由扭转圆柱的直母线得到的直纹面（示意图）}
+\end{figure}
+
+% ERRATA: 习题 XVI 第 11 题公式，底本源码作 sqrt{(1+p^2)/(1+q^2)}，转录者注指出原书图版作 sqrt{(10+p^2)/(10+q^2)}；译文照源码公式，论证对任一正常数代替 1 均成立。
+% ERRATA: 习题 XVII 第 1 题半径原书作 {sqrt{b^2-ac}}/a；当 a<0 时半径应为 sqrt{b^2-ac}/|a|，译文照原书。

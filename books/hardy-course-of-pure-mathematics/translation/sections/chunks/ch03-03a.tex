@@ -1,0 +1,325 @@
+% Hardy《纯数学教程》第三章分块 ch03-03a（§45--§46，习题 XXI）
+\hpar{45}{棣莫弗定理}
+下列命题由加法与乘法的定义直接得出。
+
+\textbf{(1)} 两个复数之和的实部（或虚部）等于它们实部（或虚部）之和。
+
+\textbf{(2)} 两个复数之积的模\index{mo@模}等于它们模的乘积。
+
+\textbf{(3)} 两个复数之积的辐角\index{fujiao@辐角}或者等于它们辐角之和，或者与此和相差 $2\pi$。
+
+\begin{quote}
+\textbf{注.} 应当注意，$\operatorname{am}(zz')$ 的主值并不总是 $\operatorname{am}z$ 与 $\operatorname{am}z'$ 的主值之和。例如，若 $z=z'=-1+i$，则 $z$ 与 $z'$ 的辐角主值各为 $\frac34\pi$。但 $zz'=-2i$，$\operatorname{am}(zz')$ 的主值是 $-\frac12\pi$，而不是 $\frac32\pi$。
+\end{quote}
+
+后两个定理可以表述为等式
+\[
+r(\cos\theta+i\sin\theta)\times\rho(\cos\phi+i\sin\phi)
+=r\rho\{\cos(\theta+\phi)+i\sin(\theta+\phi)\},
+\]
+把左边乘开，并用 $\cos(\theta+\phi)$ 与 $\sin(\theta+\phi)$ 的普通三角公式，即可立即证明。更一般地，
+\begin{gather*}
+r_1(\cos\theta_1+i\sin\theta_1)
+\times r_2(\cos\theta_2+i\sin\theta_2)\times\cdots
+\times r_n(\cos\theta_n+i\sin\theta_n)\\
+=r_1r_2\cdots r_n\{\cos(\theta_1+\theta_2+\cdots+\theta_n)
++i\sin(\theta_1+\theta_2+\cdots+\theta_n)\}.
+\end{gather*}
+
+一个特别有趣的情形是
+\[
+r_1=r_2=\cdots=r_n=1,\quad
+\theta_1=\theta_2=\cdots=\theta_n=\theta.
+\]
+这时得到等式
+\[
+(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta,
+\]
+其中 $n$ 是任意正整数：这一结果称为\emph{棣莫弗定理}\index{dimofo dingli@棣莫弗定理}。\footnote{为简便起见，有时把 $\cos\theta+i\sin\theta$ 记作 $\operatorname{cis}\theta$：在哈克尼斯（Harkness）与莫利（Morley）两位教授建议的这一记号下，棣莫弗定理表述为等式 $(\operatorname{cis}\theta)^n=\operatorname{cis}n\theta$。}
+
+再者，若
+\[
+z=r(\cos\theta+i\sin\theta),
+\]
+则
+\[
+1/z=(\cos\theta-i\sin\theta)/r.
+\]
+因此，$z$ 的倒数的模是 $z$ 的模的倒数，倒数的辐角是 $z$ 的辐角的负数。现在我们可以陈述与 (2)、(3) 相对应的商的定理。
+
+\textbf{(4)} 两个复数之商的模等于它们模的商。
+
+\textbf{(5)} 两个复数之商的辐角或者等于它们辐角之差，或者与此差相差 $2\pi$。
+
+又有
+\begin{align*}
+(\cos\theta+i\sin\theta)^{-n}
+&=(\cos\theta-i\sin\theta)^n\\
+&=\{\cos(-\theta)+i\sin(-\theta)\}^n\\
+&=\cos(-n\theta)+i\sin(-n\theta).
+\end{align*}
+故\emph{棣莫弗定理对 $n$ 的一切整数值都成立，无论正负}。
+
+在定理 (1)--(5) 之外，还可加上下面这个同样极为重要的定理。
+
+\textbf{(6)} 任意多个复数之和的模不大于它们模之和。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (1.7,0.55);
+  \coordinate (Q) at (3.0,1.75);
+  \coordinate (R) at (4.55,1.45);
+  \coordinate (U) at (5.75,2.45);
+  \fill[lightblue,opacity=0.55] (O)--(P)--(Q)--(R)--(U)--cycle;
+  \draw[deepblue,very thick,->] (O)--(P) node[midway,below] {$\overrightarrow{OP}$};
+  \draw[softorange,very thick,->] (P)--(Q) node[midway,right] {$PQ$};
+  \draw[softgreen,very thick,->] (Q)--(R) node[midway,above] {$QR$};
+  \draw[softpurple,very thick,->] (R)--(U) node[midway,right] {$\cdots U$};
+  \draw[softred,very thick,->] (O)--(U) node[midway,above left] {$\overrightarrow{OU}$（和的模）};
+  \foreach \pt/\lab/\pos in {O/O/below left,P/P/below,Q/Q/above,R/R/below,U/U/above right}
+    {\fill[deepblue] (\pt) circle (2pt); \node[\pos] at (\pt) {$\lab$};}
+  \node[softorange] at (2.9,0.35) {折线 $OPQR\cdots U$ 的总长 $\geq OU$};
+\end{tikzpicture}
+\caption{图 25：任意多个复数之和的模不大于它们模之和（示意图）}
+\end{figure}
+
+设 $\overrightarrow{OP}$、$\overrightarrow{OP'}$、$\dots$ 是与各复数相对应的位移。作 $PQ$ 等于且平行于 $OP'$，$QR$ 等于且平行于 $OP''$，如此下去。最后到达一点 $U$，使得
+\[
+\overrightarrow{OU}=\overrightarrow{OP}+\overrightarrow{OP'}+\overrightarrow{OP''}+\cdots.
+\]
+长度 $OU$ 是这些复数之和的模，而它们模之和是折线 $OPQR\cdots U$ 的总长，它不小于 $OU$。
+
+这一定理的一个纯算术证明纲要在习题 XXI 第 1 题中给出。
+
+\hpar{46}{}
+我们再补充一些关于复数的有理函数的定理。复变量 $z$ 的\emph{有理函数}\index{youli hanshu@有理函数}的定义与实变量 $x$ 的有理函数完全一样，即定义为 $z$ 的两个多项式之商。
+
+\begin{theorem}[1]
+任一有理函数 $R(z)$ 都可化为 $X+Yi$ 的形式，其中 $X$ 与 $Y$ 是 $x$ 与 $y$ 的、系数为实数的有理函数。
+\end{theorem}
+
+首先，显然任一多项式 $P(x+yi)$ 凭借加法与乘法的定义都可化为 $A+Bi$ 的形式，其中 $A$ 与 $B$ 是 $x$ 与 $y$ 的、系数为实数的多项式。同样，$Q(x+yi)$ 可化为 $C+Di$ 的形式。因此
+\[
+R(x+yi)=P(x+yi)/Q(x+yi)
+\]
+可以表成
+\begin{align*}
+(A+Bi)/(C+Di)
+&=(A+Bi)(C-Di)/(C+Di)(C-Di)\\
+&=\frac{AC+BD}{C^2+D^2}+\frac{BC-AD}{C^2+D^2}i
+\end{align*}
+的形式，这就证明了定理。
+
+\begin{theorem}[2]
+若 $R(x+yi)=X+Yi$，其中 $R$ 仍表示有理函数，但系数为\emph{实数}，则 $R(x-yi)=X-Yi$。
+\end{theorem}
+
+首先，对幂 $(x+yi)^n$ 实际展开即可容易验证这一点。由加法可知，定理对任一实系数多项式成立。因此，用上面的记号，
+\[
+R(x-yi)=\frac{A-Bi}{C-Di}
+=\frac{AC+BD}{C^2+D^2}-\frac{BC-AD}{C^2+D^2}i,
+\]
+化简过程与前面相同，只是处处把 $i$ 的符号改变。显然，与定理 1、2 类似的结果对任意多个复变量的函数也成立。
+
+\begin{theorem}[3]
+方程
+\[
+a_0z^n+a_1z^{n-1}+\cdots+a_n=0
+\]
+若系数都是实数，则它的根中凡本身不是实数的，都可以排成共轭对\index{gong'e dui@共轭对}。
+\end{theorem}
+
+这是因为，由定理 2 可知，若 $x+yi$ 是根，则 $x-yi$ 也是根。这一定理的一个特例是 §43 的结果：实系数二次方程的根或者都是实数，或者互为共轭。
+
+这一定理有时表述如下：\emph{在实系数方程中，复根成共轭对出现}。应把它与习题 VIII 第 7 题的结果相对照，后者可表述为：\emph{在有理系数方程中，无理根成共轭对出现}。\footnote{数 $a+\sqrt b$ 与 $a-\sqrt b$（其中 $a$、$b$ 为有理数）有时也称为「共轭」的。}
+
+\exgroup{XXI}
+
+\textbf{1.} 直接从定义出发、不用几何考虑，证明 §45 的定理 (6)。
+
+[先要证明 $|z+z'|\leq|z|+|z'|$，即证明
+\[
+(x+x')^2+(y+y')^2
+\leq\{\sqrt{x^2+y^2}+\sqrt{x'^2+y'^2}\}^2.
+\]
+然后定理便容易推广到一般情形。]
+
+\textbf{2.} 等式
+\[
+|z|+|z'|+\cdots=|z+z'+\cdots|
+\]
+成立的唯一情形，是数 $z$、$z'$、$\dots$ 都有相同辐角的情形。用几何方法与解析方法分别证明这一点。
+
+\textbf{3.} 任意多个复数之和的模不小于它们实部（或虚部）之和。
+
+\textbf{4.} 若两个复数的和与积都是实数，则这两个数或者都是实数，或者互为共轭。
+
+\textbf{5.} 若
+\[
+a+b\sqrt2+(c+d\sqrt2)i=A+B\sqrt2+(C+D\sqrt2)i,
+\]
+其中 $a$、$b$、$c$、$d$、$A$、$B$、$C$、$D$ 是实有理数，则
+\[
+a=A,\quad b=B,\quad c=C,\quad d=D.
+\]
+
+\textbf{6.} 把下列各数表成 $A+Bi$ 的形式，其中 $A$ 与 $B$ 是实数：
+\[
+(1+i)^2,\quad
+\left(\frac{1+i}{1-i}\right)^2,\quad
+\left(\frac{1-i}{1+i}\right)^2,\quad
+\frac{\lambda+\mu i}{\lambda-\mu i},\quad
+\left(\frac{\lambda+\mu i}{\lambda-\mu i}\right)^2
+-\left(\frac{\lambda-\mu i}{\lambda+\mu i}\right)^2,
+\]
+其中 $\lambda$ 与 $\mu$ 是实数。
+
+\textbf{7.} 把下列 $z=x+yi$ 的函数表成 $X+Yi$ 的形式，其中 $X$ 与 $Y$ 是 $x$ 与 $y$ 的实函数：$z^2$、$z^3$、$z^n$、$1/z$、$z+(1/z)$、$(\alpha+\beta z)/(\gamma+\delta z)$，其中 $\alpha$、$\beta$、$\gamma$、$\delta$ 是实数。
+
+\textbf{8.} 求前两题中各数与各函数的模。
+
+\textbf{9.} 连接点 $z=a$ 与 $z=b$ 的直线、连接点 $z=c$ 与 $z=d$ 的直线互相垂直，当且仅当
+\[
+\operatorname{am}\left(\frac{a-b}{c-d}\right)=\pm\frac12\pi,
+\]
+即当且仅当 $(a-b)/(c-d)$ 是纯虚数。两直线平行的条件是什么？
+
+\textbf{10.} 一个三角形的三个顶点由 $z=\alpha$、$z=\beta$、$z=\gamma$ 给出，其中 $\alpha$、$\beta$、$\gamma$ 是复数。证明下列命题：
+
+\textbf{(i)} \emph{重心由 $z=\frac13(\alpha+\beta+\gamma)$ 给出}；
+
+\textbf{(ii)} \emph{外心由 $|z-\alpha|=|z-\beta|=|z-\gamma|$ 给出}；
+
+\textbf{(iii)} \emph{从各顶点向对边所作的三条垂线交于一点，该点由}
+\[
+\Re\left(\frac{z-\alpha}{\beta-\gamma}\right)
+=\Re\left(\frac{z-\beta}{\gamma-\alpha}\right)
+=\Re\left(\frac{z-\gamma}{\alpha-\beta}\right)=0
+\]
+\emph{给出}；
+
+\textbf{(iv)} \emph{三角形内部有一点 $P$，使得}
+\[
+\angle CBP=\angle ACP=\angle BAP=\omega,
+\]
+\emph{并且}
+\[
+\cot\omega=\cot A+\cot B+\cot C.
+\]
+
+[为证明 (iii)，注意：若 $A$、$B$、$C$ 是顶点，$P$ 是任一点 $z$，则 $AP$ 垂直于 $BC$ 的条件（第 9 题）是 $(z-\alpha)/(\beta-\gamma)$ 为纯虚数，即
+\[
+\Re(z-\alpha)\Re(\beta-\gamma)+\Im(z-\alpha)\Im(\beta-\gamma)=0.
+\]
+这个方程，以及把 $\alpha$、$\beta$、$\gamma$ 循环置换得到的两个类似方程，被同一个 $z$ 值满足；这是因为三个左端之和为零。
+
+为证明 (iv)，取 $BC$ 平行于 $x$ 轴的正方向。则\footnote{我们假定沿方向 $ABC$ 绕三角形一周时，三角形留在我们的左侧。}
+\[
+\gamma-\beta=a,\quad
+\alpha-\gamma=-b\operatorname{cis}(-C),\quad
+\beta-\alpha=-c\operatorname{cis}B.
+\]
+我们要由方程
+\[
+\frac{(z-\alpha)(\beta_0-\alpha_0)}{(z_0-\alpha_0)(\beta-\alpha)}
+=\frac{(z-\beta)(\gamma_0-\beta_0)}{(z_0-\beta_0)(\gamma-\beta)}
+=\frac{(z-\gamma)(\alpha_0-\gamma_0)}{(z_0-\gamma_0)(\alpha-\gamma)}
+=\operatorname{cis}2\omega
+\]
+确定 $z$ 与 $\omega$，其中 $z_0$、$\alpha_0$、$\beta_0$、$\gamma_0$ 表示 $z$、$\alpha$、$\beta$、$\gamma$ 的共轭数。
+
+把三个相等分数的分子与分母分别相加，并用等式
+\[
+i\cot\omega=(1+\operatorname{cis}2\omega)/(1-\operatorname{cis}2\omega),
+\]
+我们得到
+\[
+i\cot\omega
+=\frac{(\beta-\gamma)(\beta_0-\gamma_0)
++(\gamma-\alpha)(\gamma_0-\alpha_0)
++(\alpha-\beta)(\alpha_0-\beta_0)}
+{\beta\gamma_0-\beta_0\gamma
++\gamma\alpha_0-\gamma_0\alpha
++\alpha\beta_0-\alpha_0\beta}.
+\]
+由此容易推出 $\cot\omega$ 的值是 $(a^2+b^2+c^2)/4\Delta$，其中 $\Delta$ 是三角形的面积；而这与所给结果等价。
+
+为确定 $z$，我们把这些相等分数的分子与分母分别乘以
+$(\gamma_0-\beta_0)/(\beta-\alpha)$、
+$(\alpha_0-\gamma_0)/(\gamma-\beta)$、
+$(\beta_0-\alpha_0)/(\alpha-\gamma)$，
+再相加组成一个新分数。将会发现
+\[
+z=\frac{a\alpha\operatorname{cis}A+b\beta\operatorname{cis}B+c\gamma\operatorname{cis}C}
+{a\operatorname{cis}A+b\operatorname{cis}B+c\operatorname{cis}C}.
+\]
+]
+
+\textbf{11.} 顶点分别为点 $a$、$b$、$c$ 与 $x$、$y$、$z$ 的两个三角形相似，当且仅当
+\[
+\begin{vmatrix}
+1&1&1\\
+a&b&c\\
+x&y&z
+\end{vmatrix}=0.
+\]
+
+[所求条件是 $\overrightarrow{AB}/\overrightarrow{AC}=\overrightarrow{XY}/\overrightarrow{XZ}$（大写字母表示复数坐标为相应小写字母的点），即 $(b-a)/(c-a)=(y-x)/(z-x)$，这与所给条件相同。]
+
+\textbf{12.} 从上一题推出：若点 $x$、$y$、$z$ 共线，则可以找到\emph{实数} $\alpha$、$\beta$、$\gamma$，使得 $\alpha+\beta+\gamma=0$ 且 $\alpha x+\beta y+\gamma z=0$，反之亦然（参看习题 XX 第 4 题）。[利用这一事实：在此情形下，由 $x$、$y$、$z$ 构成的三角形与 $OX$ 轴上的某个直线三角形相似，再应用上一题的结果。]
+
+\textbf{13.} \emph{复系数的一般一次方程。} 方程 $\alpha z+\beta=0$ 有唯一解 $z=-(\beta/\alpha)$，除非 $\alpha=0$。若令
+\[
+\alpha=a+Ai,\quad \beta=b+Bi,\quad z=x+yi,
+\]
+并令实部与虚部分别相等，便得到确定两个实数 $x$ 与 $y$ 的两个方程。方程有实根当且仅当 $y=0$，这给出 $ax+b=0$、$Ax+B=0$，而这两个方程相容的条件是 $aB-bA=0$。
+
+\textbf{14.} \emph{复系数的一般二次方程。} 这方程是
+\[
+(a+Ai)z^2+2(b+Bi)z+(c+Ci)=0.
+\]
+除非 $a$ 与 $A$ 都为零，我们可以除以 $a+iA$。因此可以把
+\[
+z^2+2(b+Bi)z+(c+Ci)=0\qquad (1)
+\]
+看作方程的标准形式。令 $z=x+yi$ 并令实部与虚部分别相等，得到关于 $x$ 与 $y$ 的一对方程，即
+\[
+x^2-y^2+2(bx-By)+c=0,\quad
+2xy+2(by+Bx)+C=0.
+\]
+若令
+\[
+x+b=\xi,\quad y+B=\eta,\quad b^2-B^2-c=h,\quad 2bB-C=k,
+\]
+这些方程变为
+\[
+\xi^2-\eta^2=h,\quad 2\xi\eta=k.
+\]
+平方后相加，得到
+\[
+\xi^2+\eta^2=\sqrt{h^2+k^2},\quad
+\xi=\pm\sqrt{\frac12\{\sqrt{h^2+k^2}+h\}},\quad
+\eta=\pm\sqrt{\frac12\{\sqrt{h^2+k^2}-h\}}.
+\]
+符号必须选得使 $\xi\eta$ 与 $k$ 同号：即 $k$ 为正时取同号，$k$ 为负时取异号。
+
+\emph{重根的条件。} 两根相等只能在上面两个根号都为零时发生，即 $h=0$、$k=0$ 时，或 $c=b^2-B^2$、$C=2bB$ 时。这些条件等价于单一条件 $c+Ci=(b+Bi)^2$，它显然表示 (1) 式的左端是一个完全平方。
+
+\emph{有实根的条件。} 若 $x^2+2(b+Bi)x+(c+Ci)=0$，其中 $x$ 为实数，则 $x^2+2bx+c=0$、$2Bx+C=0$。消去 $x$，便发现所求条件是
+\[
+C^2-4bBC+4cB^2=0.
+\]
+
+\emph{有纯虚根的条件。} 容易发现它是
+\[
+C^2-4bBC-4b^2c=0.
+\]
+
+\emph{有一对共轭复根的条件。} 由于一对共轭复数的和与积都是实数，$b+Bi$ 与 $c+Ci$ 必须都是实数，即 $B=0$、$C=0$。因此，方程 (1) 只有在系数都是实数时才可能有一对共轭复根。读者应当用根的显式表达式验证这一结论。此外，即使在这种情形下，若 $b^2\geq c$，根也将是实数。因此，要有一对共轭根，必须有 $B=0$、$C=0$、$b^2<c$。
+
+% ERRATA: Ex. XXI.2 原文未排除零复数（其辐角无定义）；译文照译，解答中注明非零情形。
+% ERRATA: Ex. XXI.11 "similar" 实指同向（直接）相似且顶点按所给次序对应；镜像相似需取共轭条件。译文照译，解答中说明。
+% ERRATA: Ex. XXI.12 原文未明说 alpha,beta,gamma 不全为零（否则平凡）；解答中补明。
+% ERRATA: Ex. XXI.14 有实根/纯虚根的消元条件在 B=0（resp. b=0）时只是必要条件，还需判别式条件；译文照译，解答中修正说明。

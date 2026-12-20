@@ -1,0 +1,407 @@
+\chapter{复数}
+
+\hpar{34}{直线上的位移与平面上的位移}
+前两章所讨论的“实数”$x$ 可以从许多不同的角度来看。它可以看作一个纯粹的数，不带任何几何意义；也可以赋予它至少三种不同的几何意义。它可以看作\emph{一段长度的度量}，即第 I 章直线 $\Lambda$ 上线段 $A_0P$ 的长度。它可以看作\emph{一个点的标记}，即与 $A_0$ 相距 $x$ 的点 $P$。它也可以看作直线 $\Lambda$ 上一次\emph{位移}或\emph{位置改变}的度量\index{weiyi@位移}。我们现在要集中注意最后这一种观点。
+
+设想一个小质点放在直线 $\Lambda$ 上的 $P$ 处，然后移到 $Q$。我们把将质点从 $P$ 转移到 $Q$ 所需的位移或位置改变称为\emph{位移 $\overrightarrow{PQ}$}。要完全确定一次位移，需要三样东西：它的\emph{大小}、它沿直线向前或向后的\emph{指向}，以及可以称为它的\emph{作用点}的东西，即质点的初始位置 $P$。但是，如果我们只考虑位移所产生的位置改变，自然就可以不计作用点，而把长度与指向都相同的位移一概看作等价的。这样，位移便由长度 $PQ=x$ 完全确定，位移的指向则由 $x$ 的符号确定。因此我们可以毫无歧义地谈论\emph{位移 $[x]$}，\footnote{几乎无须提醒读者，不要把符号 $[x]$ 的这一用法与第 II 章（习题 XVI 及杂题 II）中的用法混淆。}并可写 $\overrightarrow{PQ}=[x]$。
+
+我们用方括号来区别位移 $[x]$ 与长度或数 $x$。\footnote{严格说来，我们也应当用某种类似的记号差别，把实际的长度 $x$ 与度量它的数 $x$ 区别开来。读者也许会觉得这类区别徒劳而迂腐。但随着数学经验的增长，他会发现，清楚地区分那些虽关系密切却并不相同的事物，是何等重要。如果板球是一门数学科学，那么区分击球手在三柱门之间的\emph{运动}、他所得的\emph{分}、以及记分簿上所记的\emph{记号}，就会非常重要。}如果 $P$ 的坐标是 $a$，那么 $Q$ 的坐标便是 $a+x$；因此位移 $[x]$ 把质点从点 $a$ 转移到点 $a+x$。
+
+现在我们来考虑\emph{平面上的位移}。位移 $\overrightarrow{PQ}$ 仍可如前定义。但现在要完全确定它，需要更多的数据。我们需要知道：(i) 位移的\emph{大小}，即直线段 $PQ$ 的长度；(ii) 位移的\emph{方向}，它由 $PQ$ 与平面内某条固定直线所成的角确定；(iii) 位移的\emph{指向}；(iv) 它的\emph{作用点}。在这四项要求中，如果我们把大小、方向、指向都相同的两个位移看作等价的，就可以不计第四项。换言之，如果 $PQ$ 与 $RS$ 等长且平行，并且从 $P$ 到 $Q$ 的运动指向与从 $R$ 到 $S$ 的运动指向相同，我们便把位移 $\overrightarrow{PQ}$ 与 $\overrightarrow{RS}$ 看作等价的，并写
+\[
+\overrightarrow{PQ}=\overrightarrow{RS}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+\draw[->,gray] (-3.4,0) -- (3.8,0) node[right] {$X$};
+\draw[->,gray] (0,-2.5) -- (0,2.6) node[above] {$Y$};
+\coordinate (O) at (0,0);
+\coordinate (A) at (2.2,1.4);
+\coordinate (B) at (-1.1,-0.7);
+\coordinate (P) at (-2.8,0.3);
+\coordinate (Q) at (-0.6,1.7);
+\coordinate (R) at (0.8,-1.8);
+\coordinate (S) at (3.0,-0.4);
+\draw[->,deepblue,very thick] (O) -- (A);
+\draw[->,softred,very thick] (O) -- (B);
+\draw[->,softorange,very thick] (P) -- (Q);
+\draw[->,softgreen,very thick] (R) -- (S);
+\foreach \pt/\lab/\pos in {O/O/below left,A/A/above right,B/B/below left,P/P/left,Q/Q/above,R/R/below,S/S/right}
+  {\fill[deepblue] (\pt) circle (1.6pt); \node[\pos] at (\pt) {$\lab$};}
+\node[deepblue] at (1.25,0.95) {$[x,y]$};
+\node[softred] at (-0.85,-0.25) {$-\frac12[x,y]$};
+\end{tikzpicture}
+\caption{图 19：等价位移 $\overrightarrow{PQ}=\overrightarrow{RS}=\overrightarrow{OA}=[x,y]$，以及 $\overrightarrow{OB}=-\frac12\overrightarrow{OA}$（示意图）}
+\end{figure}
+
+现在在平面内取任意一对坐标轴（例如图 19 中的 $OX$、$OY$）。作直线段 $OA$ 与 $PQ$ 等长且平行，并使从 $O$ 到 $A$ 的运动指向与从 $P$ 到 $Q$ 的相同。于是 $\overrightarrow{PQ}$ 与 $\overrightarrow{OA}$ 是等价的位移。设 $A$ 的坐标为 $x$ 与 $y$。那么显然，只要给定 $x$ 与 $y$，$\overrightarrow{OA}$ 便完全确定。我们称 $\overrightarrow{OA}$ 为\emph{位移 $[x,y]$}，并写
+\[
+\overrightarrow{OA}=\overrightarrow{PQ}=\overrightarrow{RS}=[x,y].
+\]
+
+\hpar{35}{位移的等价。用数乘位移}
+如果 $P$ 的坐标是 $\xi$ 与 $\eta$，$Q$ 的坐标是 $\xi'$ 与 $\eta'$，显然
+\[
+x=\xi'-\xi,\qquad y=\eta'-\eta.
+\]
+因此从 $(\xi,\eta)$ 到 $(\xi',\eta')$ 的位移是
+\[
+[\xi'-\xi,\ \eta'-\eta].
+\]
+
+很清楚，两个位移 $[x,y]$、$[x',y']$ 等价，当且仅当 $x=x'$、$y=y'$。因此 $[x,y]=[x',y']$，当且仅当
+\[
+x=x',\qquad y=y'.\qquad (1)
+\]
+
+反向位移 $\overrightarrow{QP}$ 应是 $[\xi-\xi',\eta-\eta']$，于是自然约定
+\begin{align*}
+[\xi-\xi',\eta-\eta']&=-[\xi'-\xi,\eta'-\eta],\\
+\overrightarrow{QP}&=-\overrightarrow{PQ},
+\end{align*}
+这两个等式其实是符号 $-[\xi'-\xi,\eta'-\eta]$、$-\overrightarrow{PQ}$ 的意义的定义。既已约定
+\[
+-[x,y]=[-x,-y],
+\]
+便自然进一步约定
+\[
+\alpha[x,y]=[\alpha x,\alpha y],\qquad (2)
+\]
+其中 $\alpha$ 是任意实数，正的或负的都可以。例如（图 19），如果 $OB=-\frac12 OA$，那么
+\[
+\overrightarrow{OB}=-\frac12\overrightarrow{OA}=-\frac12[x,y]
+=\left[-\frac12x,-\frac12y\right].
+\]
+
+等式 (1) 与 (2) 定义了与位移有关的头两个重要概念，即位移的\emph{等价}，以及\emph{用数乘位移}。
+
+\hpar{36}{位移的加法}
+我们还没有给出任何定义，使我们能够赋予表达式
+\[
+\overrightarrow{PQ}+\overrightarrow{P'Q'},\qquad [x,y]+[x',y']
+\]
+以任何意义。常识立刻提示我们：应当把两个位移的和定义为相继施行这两个位移所得到的结果。换言之，常识提示：如果作 $QQ_1$ 与 $P'Q'$ 等长且平行，使得相继的位移 $\overrightarrow{PQ}$、$\overrightarrow{P'Q'}$ 作用于 $P$ 处的质点时，先把它转移到 $Q$，再转移到 $Q_1$，那么我们就应当把 $\overrightarrow{PQ}$ 与 $\overrightarrow{P'Q'}$ 的和定义为 $\overrightarrow{PQ_1}$。如果再作 $OA$ 与 $PQ$ 等长且平行，$OB$ 与 $P'Q'$ 等长且平行，并补全平行四边形 $OACB$，我们便有
+\[
+\overrightarrow{PQ}+\overrightarrow{P'Q'}=\overrightarrow{PQ_1}
+=\overrightarrow{OA}+\overrightarrow{OB}=\overrightarrow{OC}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+\coordinate (O) at (0,0);
+\coordinate (A) at (2.6,0.7);
+\coordinate (B) at (0.9,2.0);
+\coordinate (C) at (3.5,2.7);
+\coordinate (P) at (-2.8,-0.2);
+\coordinate (Q) at (-0.2,0.5);
+\coordinate (Q1) at (0.7,2.5);
+\fill[lightblue,opacity=0.55] (O)--(A)--(C)--(B)--cycle;
+\draw[->,deepblue,very thick] (O) -- (A);
+\draw[->,softorange,very thick] (O) -- (B);
+\draw[->,softgreen,very thick] (A) -- (C);
+\draw[->,softpurple,very thick] (B) -- (C);
+\draw[->,deepblue,very thick] (O) -- (C);
+\draw[->,softred,thick] (P) -- (Q);
+\draw[->,softred,thick] (Q) -- (Q1);
+\draw[->,softred,thick,dashed] (P) -- (Q1);
+\foreach \pt/\lab/\pos in {O/O/below left,A/A/below right,B/B/left,C/C/above right,P/P/left,Q/Q/below,Q1/Q_1/above}
+  {\fill[deepblue] (\pt) circle (1.6pt); \node[\pos] at (\pt) {$\lab$};}
+\node[deepblue] at (1.15,0.05) {$[x,y]$};
+\node[softorange] at (0.05,1.25) {$[x',y']$};
+\node[deepblue] at (2.05,1.75) {$[x+x',\,y+y']$};
+\end{tikzpicture}
+\caption{图 20：位移的加法与平行四边形法则（示意图）}
+\end{figure}
+
+让我们考察采用这一定义的后果。如果 $B$ 的坐标是 $x'$、$y'$，那么 $AB$ 中点的坐标是 $\frac12(x+x')$、$\frac12(y+y')$，而 $C$ 的坐标是 $x+x'$、$y+y'$。于是
+\[
+[x,y]+[x',y']=[x+x',y+y'],\qquad (3)
+\]
+这可以看作位移加法的符号定义。我们注意到
+\begin{align*}
+[x',y']+[x,y]&=[x'+x,y'+y]\\
+&=[x+x',y+y']=[x,y]+[x',y'].
+\end{align*}
+换言之，\emph{位移的加法服从交换律}，在普通代数中即等式 $a+b=b+a$ 所表达的规律。这一规律表达了一个明显的几何事实：如果我们从 $P$ 出发，先走一段与 $P'Q'$ 等长且平行的距离 $PQ_2$，再走一段与 $PQ$ 等长且平行的距离，我们将到达与先前相同的点 $Q_1$。
+
+特别地，
+\[
+[x,y]=[x,0]+[0,y].\qquad (4)
+\]
+这里 $[x,0]$ 表示沿平行于 $OX$ 的方向走距离 $x$ 的位移。它其实就是我们先前只考虑直线上的位移时所记的 $[x]$。我们称 $[x,0]$ 与 $[0,y]$ 为 $[x,y]$ 的\emph{分量}\index{fenliang@分量}，称 $[x,y]$ 为它们的\emph{合位移}\index{heweiyi@合位移}。
+
+一旦定义了两个位移的加法，定义任意多个位移的加法便不再有困难。因此按定义，
+\begin{gather*}
+[x,y]+[x',y']+[x'',y'']
+=([x,y]+[x',y'])+[x'',y'']\\
+=[x+x',y+y']+[x'',y'']
+=[x+x'+x'',y+y'+y''].
+\end{gather*}
+
+我们用等式
+\[
+[x,y]-[x',y']=[x,y]+(-[x',y'])\qquad (5)
+\]
+定义位移的\emph{减法}；这与 $[x,y]+[-x',-y']$ 或 $[x-x',y-y']$ 是一回事。特别地，
+\[
+[x,y]-[x,y]=[0,0].
+\]
+
+位移 $[0,0]$ 使质点停留在原处；它是\emph{零位移}\index{lingweiyi@零位移}，我们约定写 $[0,0]=0$。
+
+\exgroup{XX}
+
+\textbf{1.} 证明：
+
+(i) $\alpha[\beta x,\beta y]=\beta[\alpha x,\alpha y]=[\alpha\beta x,\alpha\beta y]$；
+
+(ii) $([x,y]+[x',y'])+[x'',y'']=[x,y]+([x',y']+[x'',y''])$；
+
+(iii) $[x,y]+[x',y']=[x',y']+[x,y]$；
+
+(iv) $(\alpha+\beta)[x,y]=\alpha[x,y]+\beta[x,y]$；
+
+(v) $\alpha\{[x,y]+[x',y']\}=\alpha[x,y]+\alpha[x',y']$。
+
+［我们已经证明了 (iii)。其余等式同样容易由定义推出。读者在每种情形下都应像我们上面处理 (iii) 那样，考虑等式的几何意义。］
+
+\textbf{2.} 如果 $M$ 是 $PQ$ 的中点，那么 $\overrightarrow{OM}=\frac12(\overrightarrow{OP}+\overrightarrow{OQ})$。更一般地，如果 $M$ 分 $PQ$ 的比为 $\mu:\lambda$，那么
+\[
+\overrightarrow{OM}
+=\frac{\lambda}{\lambda+\mu}\,\overrightarrow{OP}
++\frac{\mu}{\lambda+\mu}\,\overrightarrow{OQ}.
+\]
+
+\textbf{3.} 如果 $G$ 是位于 $P_1,P_2,\dots,P_n$ 处的相等质点的质心，那么
+\[
+\overrightarrow{OG}=(\overrightarrow{OP_1}+\overrightarrow{OP_2}+\dots+\overrightarrow{OP_n})/n.
+\]
+
+\textbf{4.} 如果 $P$、$Q$、$R$ 是平面内的共线点，那么可以找到不全为零的实数 $\alpha$、$\beta$、$\gamma$，使得
+\[
+\alpha\cdot\overrightarrow{OP}+\beta\cdot\overrightarrow{OQ}
++\gamma\cdot\overrightarrow{OR}=0;
+\]
+反之亦然。［这其实不过是习题 2 的另一种说法。］
+
+\textbf{5.} 如果 $\overrightarrow{AB}$ 与 $\overrightarrow{AC}$ 是不在同一直线上的两个位移，并且
+\[
+\alpha\cdot\overrightarrow{AB}+\beta\cdot\overrightarrow{AC}
+=\gamma\cdot\overrightarrow{AB}+\delta\cdot\overrightarrow{AC},
+\]
+那么 $\alpha=\gamma$ 且 $\beta=\delta$。
+
+［取 $AB_1=\alpha\cdot AB$、$AC_1=\beta\cdot AC$。补全平行四边形 $AB_1P_1C_1$。于是 $\overrightarrow{AP_1}=\alpha\cdot\overrightarrow{AB}+\beta\cdot\overrightarrow{AC}$。显然 $\overrightarrow{AP_1}$ 只能以一种方式表成这种形式，由此即得所要的定理。］
+
+\textbf{6.} $ABCD$ 是平行四边形。过平行四边形内部一点 $Q$ 作 $RQS$ 与 $TQU$，分别平行于各边。证明 $RU$、$TS$ 相交于 $AC$ 上。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0.6);
+\coordinate (C) at (5,3.2);
+\coordinate (D) at (1,2.6);
+\coordinate (T) at (1.8,0.27);
+\coordinate (U) at (2.8,2.87);
+\coordinate (R) at (0.55,1.43);
+\coordinate (S) at (4.55,2.03);
+\coordinate (Q) at (2.35,1.7);
+\fill[lightblue,opacity=0.45] (A)--(B)--(C)--(D)--cycle;
+\draw[deepblue,very thick] (A)--(B)--(C)--(D)--cycle;
+\draw[deepblue,thick,dashed] (A)--(C);
+\draw[softorange,very thick] (R)--(S);
+\draw[softgreen,very thick] (T)--(U);
+\draw[softred,very thick] (R)--(U);
+\draw[softpurple,very thick] (T)--(S);
+\foreach \pt/\lab/\pos in {A/A/below left,B/B/below right,C/C/above right,D/D/above left,T/T/below,U/U/above,R/R/left,S/S/right,Q/Q/above right}
+  {\fill[deepblue] (\pt) circle (1.6pt); \node[\pos] at (\pt) {$\lab$};}
+\end{tikzpicture}
+\caption{图 21：平行四边形内过 $Q$ 的两条平行线，以及 $RU$、$TS$ 与对角线 $AC$（示意图）}
+\end{figure}
+
+［把比 $AT:AB$、$AR:AD$ 分别记作 $\alpha$、$\beta$。于是
+\begin{gather*}
+\overrightarrow{AT}=\alpha\cdot\overrightarrow{AB},\qquad
+\overrightarrow{AR}=\beta\cdot\overrightarrow{AD},\\
+\overrightarrow{AU}=\alpha\cdot\overrightarrow{AB}+\overrightarrow{AD},\qquad
+\overrightarrow{AS}=\overrightarrow{AB}+\beta\cdot\overrightarrow{AD}.
+\end{gather*}
+
+设 $RU$ 与 $AC$ 交于 $P$。那么，由于 $R$、$U$、$P$ 共线，
+\[
+\overrightarrow{AP}
+=\frac{\lambda}{\lambda+\mu}\,\overrightarrow{AR}
++\frac{\mu}{\lambda+\mu}\,\overrightarrow{AU},
+\]
+其中 $\mu/\lambda$ 是 $P$ 分 $RU$ 的比。也就是说，
+\[
+\overrightarrow{AP}
+=\frac{\alpha\mu}{\lambda+\mu}\,\overrightarrow{AB}
++\frac{\beta\lambda+\mu}{\lambda+\mu}\,\overrightarrow{AD}.
+\]
+
+但由于 $P$ 在 $AC$ 上，$\overrightarrow{AP}$ 是 $\overrightarrow{AC}$ 的一个数值倍数；设
+\[
+\overrightarrow{AP}=k\cdot\overrightarrow{AC}
+=k\cdot\overrightarrow{AB}+k\cdot\overrightarrow{AD}.
+\]
+于是（习题 5）$\alpha\mu=\beta\lambda+\mu=(\lambda+\mu)k$，由此我们推出
+\[
+k=\frac{\alpha\beta}{\alpha+\beta-1}.
+\]
+这一结果的对称性表明，类似的论证也会给出
+\[
+\overrightarrow{AP'}=\frac{\alpha\beta}{\alpha+\beta-1}\,\overrightarrow{AC},
+\]
+其中 $P'$ 是 $TS$ 与 $AC$ 的交点。因此 $P$ 与 $P'$ 是同一点。］
+
+\textbf{7.} $ABCD$ 是平行四边形，$M$ 是 $AB$ 的中点。证明 $DM$ 三等分 $AC$，且被 $AC$ 三等分。\footnote{前两道习题取自威拉德·吉布斯（Willard Gibbs）的《向量分析》（\textit{Vector Analysis}）。}
+
+\hpar{37}{位移的乘法}
+迄今为止，我们还没有试图赋予两个位移的\emph{乘积}这一概念以任何意义。我们所考虑的唯一一种乘法，是位移乘以一个数。表达式
+\[
+[x,y]\times[x',y']
+\]
+至今毫无意义，我们可以自由地把它定义为我们喜欢的任何东西。不过很清楚，如果这种乘积的定义要有任何用处，两个位移的乘积本身必须是一个位移。
+
+例如，我们可以把它定义为等于
+\[
+[x+x',y+y'];
+\]
+换言之，我们可以约定两个位移的乘积永远等于它们的和。但对这样的定义会有两条严重的反对理由。第一，我们的定义将是徒劳的。我们不过是引入一种新的方法，去表达某种不用它也能完美表达的东西。第二，我们的定义将是不方便而且容易误导的，理由如下。如果 $\alpha$ 是实数，我们已经把 $\alpha[x,y]$ 定义为 $[\alpha x,\alpha y]$。而正如我们在 §34 中所见，实数 $\alpha$ 本身从一种观点看也可以看作一个位移，即沿轴 $OX$ 的位移 $[\alpha]$，或用我们后来的记号，位移 $[\alpha,0]$。因此，即使不是绝对必要，至少也是极为可取的：我们的定义应当使得
+\[
+[\alpha,0][x,y]=[\alpha x,\alpha y],
+\]
+而所提议的定义并不能给出这一结果。
+
+一个看似更合理的定义也许是
+\[
+[x,y][x',y']=[xx',yy'].
+\]
+但这将给出
+\[
+[\alpha,0][x,y]=[\alpha x,0];
+\]
+因此这一定义同样会遭到第二条反对。
+
+事实上，究竟应当赋予乘积 $[x,y][x',y']$ 什么意义才最好，远非显而易见。清楚的只有：(1) 如果我们的定义要有任何用处，这一乘积本身必须是一个位移，其坐标依赖于 $x$ 与 $y$，换言之，我们必须有
+\[
+[x,y][x',y']=[X,Y],
+\]
+其中 $X$ 与 $Y$ 是 $x$、$y$、$x'$、$y'$ 的函数；(2) 定义必须与等式
+\[
+[x,0][x',y']=[xx',xy']
+\]
+相符；(3) 定义必须服从乘法的普通交换律、分配律与结合律，使得
+\begin{align*}
+[x,y][x',y']&=[x',y'][x,y],\\
+([x,y]+[x',y'])[x'',y'']&=[x,y][x'',y'']+[x',y'][x'',y''],\\
+[x,y]([x',y']+[x'',y''])&=[x,y][x',y']+[x,y][x'',y''],\\
+\intertext{以及}
+[x,y]([x',y'][x'',y''])&=([x,y][x',y'])[x'',y''].
+\end{align*}
+
+\hpar{38}{}
+正确的定义可由下述考虑引出。我们知道，如果 $OAB$、$OCD$ 是两个相似三角形，对应角按书写顺序对应，那么
+\[
+OB/OA=OD/OC,
+\]
+或 $OB\cdot OC=OA\cdot OD$。这提示我们，不妨试着这样定义位移的乘法与除法，使得
+\[
+\overrightarrow{OB}/\overrightarrow{OA}
+=\overrightarrow{OD}/\overrightarrow{OC},\qquad
+\overrightarrow{OB}\cdot\overrightarrow{OC}
+=\overrightarrow{OA}\cdot\overrightarrow{OD}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\coordinate (O) at (0,0);
+\coordinate (A) at (0.7,0);
+\coordinate (B) at (1.4,0.7);
+\coordinate (C) at (0.7,1.4);
+\coordinate (D) at (0,3.5);
+\coordinate (Dp) at (2.8,2.1);
+\fill[lightblue,opacity=0.55] (O)--(A)--(B)--cycle;
+\fill[lightorange,opacity=0.75] (O)--(C)--(D)--cycle;
+\draw[deepblue,very thick] (O)--(A)--(B)--cycle;
+\draw[softorange,very thick] (O)--(C)--(D)--cycle;
+\draw[softpurple,thick,dashed] (O)--(Dp)--(C);
+\draw[->,deepblue,very thick] (O) -- (B);
+\draw[->,softorange,very thick] (O) -- (C);
+\draw[->,softred,very thick] (O) -- (D);
+\foreach \pt/\lab/\pos in {O/O/below left,A/A/below,B/B/right,C/C/left,D/D/above,Dp/D'/right}
+  {\fill[deepblue] (\pt) circle (1.6pt); \node[\pos] at (\pt) {$\lab$};}
+\node[deepblue] at (0.95,0.18) {$\theta$};
+\node[softorange] at (0.28,1.55) {$\theta$};
+\node[softpurple] at (2.15,1.15) {另一三角形};
+\end{tikzpicture}
+\caption{图 22：由同向相似三角形定义位移乘法，$\triangle OAB$ 与 $\triangle OCD$ 同向相似（示意图）}
+\end{figure}
+
+现在设
+\[
+\overrightarrow{OB}=[x,y],\qquad
+\overrightarrow{OC}=[x',y'],\qquad
+\overrightarrow{OD}=[X,Y],
+\]
+并设 $A$ 是点 $(1,0)$，于是 $\overrightarrow{OA}=[1,0]$。那么
+\[
+\overrightarrow{OA}\cdot\overrightarrow{OD}=[1,0][X,Y]=[X,Y],
+\]
+从而
+\[
+[x,y][x',y']=[X,Y].
+\]
+因此，乘积 $\overrightarrow{OB}\cdot\overrightarrow{OC}$ 要定义为 $\overrightarrow{OD}$，其中 $D$ 是通过在 $OC$ 上作一个与 $OAB$ 相似的三角形而得到的。为了使这一定义不含歧义，应当注意：在 $OC$ 上我们可以作\emph{两个}这样的三角形，$OCD$ 与 $OCD'$。我们选取使角 $COD$ 与 $AOB$ 不仅大小相等、而且符号也相同的那一个。我们说，这时两个三角形\emph{同向相似}\index{tongxiangxiangsi@同向相似}。
+
+如果 $B$ 与 $C$ 的极坐标\index{jizuobiao@极坐标}分别是 $(\rho,\theta)$ 与 $(\sigma,\phi)$，使得
+\[
+x=\rho\cos\theta,\qquad y=\rho\sin\theta,\qquad
+x'=\sigma\cos\phi,\qquad y'=\sigma\sin\phi,
+\]
+那么 $D$ 的极坐标显然是 $\rho\sigma$ 与 $\theta+\phi$。于是
+\begin{alignat*}{2}
+X&=\rho\sigma\cos(\theta+\phi)&&=xx'-yy',\\
+Y&=\rho\sigma\sin(\theta+\phi)&&=xy'+yx'.
+\end{alignat*}
+因此所求的定义是
+\[
+[x,y][x',y']=[xx'-yy',\ xy'+yx'].\qquad (6)
+\]
+
+我们注意到：(1) 如果 $y=0$，那么 $X=xx'$、$Y=xy'$，正如我们所希望的；(2) 如果交换 $x$ 与 $x'$、$y$ 与 $y'$，右端不变，因此
+\[
+[x,y][x',y']=[x',y'][x,y];
+\]
+(3)
+\begin{multline*}
+\{[x,y]+[x',y']\}[x'',y'']=[x+x',y+y'][x'',y'']\\
+\begin{aligned}[t]
+&=[(x+x')x''-(y+y')y'',\ (x+x')y''+(y+y')x'']\\
+&=[xx''-yy'',\ xy''+yx'']+[x'x''-y'y'',\ x'y''+y'x'']\\
+&=[x,y][x'',y'']+[x',y'][x'',y''].
+\end{aligned}
+\end{multline*}
+
+同样，我们可以验证 §37 末尾的全部等式都成立。因此定义 (6) 满足了我们在 §37 中对它提出的全部要求。
+
+\begin{remark}
+\textbf{例。} 直接由上面给出的几何定义证明：位移的乘法服从交换律与分配律。［以交换律为例。乘积 $\overrightarrow{OB}\cdot\overrightarrow{OC}$ 是 $\overrightarrow{OD}$（图 22），其中 $COD$ 与 $AOB$ 相似。要作乘积 $\overrightarrow{OC}\cdot\overrightarrow{OB}$，我们需要在 $OB$ 上作一个与 $AOC$ 相似的三角形 $BOD_1$；因此我们要证明的是 $D$ 与 $D_1$ 重合，或者说 $BOD$ 与 $AOC$ 相似。这是一个容易的初等几何问题。］
+\end{remark}
+
+% ERRATA: Ex. XX.4 as printed omits the condition alpha+beta+gamma=0;
+% without it the converse is false (any three vectors in a plane are
+% linearly dependent). 习题 XX 第 4 题原题漏了条件 α+β+γ=0；无此条件时
+% 逆命题不成立（平面内任意三个向量都线性相关）。译文照原题译出，解答册中
+% 给出反例并证明修正后的命题。
+% ERRATA: Ex. XX.6 / its hint divide by alpha+beta-1 without comment;
+% if alpha+beta=1 the lines RU and TS are parallel to AC and have no
+% finite intersection with it. 习题 XX 第 6 题及其提示未加说明地除以
+% α+β-1；当 α+β=1 时 RU 与 TS 都平行于 AC，与 AC 无有限交点。
+% 译文照原题译出，解答册中补上这一情形。

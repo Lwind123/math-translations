@@ -1,0 +1,348 @@
+% 第一章杂题（接续上一分块，题号自第 3 题起）
+\textbf{3.} 任何正有理数都可以以一种且仅一种方式表示为简单连分数\index{lianfenshu@连分数}
+\[
+a_{1} + \cfrac{1}{a_{2} + \cfrac{1}{a_{3} + \cfrac{1}{\dots + \cfrac{1}{a_{n}}}}}\;,
+\]
+其中 $a_{1}$，$a_{2}, \dots$ 是正整数，只有第一个可以为零。
+
+[这类连分数的理论可在代数学教科书中找到。关于有理数与无理数的其他表示方式，可参看霍布森（Hobson）《实变量函数论》（\textit{Theory of Functions of a Real Variable}），第 45--49 页。]
+
+\textbf{4.} 求 $9x^{3} - 6x^{2} + 15x - 10 = 0$ 的有理根（如果有的话）。
+
+\textbf{5.} 线段 $AB$ 在 $C$ 处按黄金分割（\textit{in aurea sectione}，欧几里得《几何原本》第二卷命题 11）分开，即使得
+$AB\cdot AC = BC^{2}$。证明比值 $AC/AB$ 是无理数。
+
+[一个直接的几何证明见布罗姆维奇（Bromwich）《无穷级数》（\textit{Infinite Series}）§143，第 363 页。]
+
+\textbf{6.} $A$ 是无理数。在什么情形下，$\dfrac{aA + b}{cA + d}$ 可以是有理数？其中 $a$，$b$，$c$，$d$ 是有理数。
+
+\textbf{7.} \textbf{一些初等不等式。}在下文中，$a_{1}$，$a_{2}, \dots$ 表示正数（包括零），$p$，$q, \dots$ 表示正整数。由于
+$a_{1}^{p} - a_{2}^{p}$ 与 $a_{1}^{q} - a_{2}^{q}$ 同号，我们有 $(a_{1}^{p} - a_{2}^{p}) (a_{1}^{q} - a_{2}^{q}) \geq 0$，即
+\[
+a_{1}^{p+q} + a_{2}^{p+q} \geq a_{1}^{p} a_{2}^{q} + a_{1}^{q} a_{2}^{p},
+\qquad (1)
+\]
+这个不等式也可以写成
+\[
+\frac{a_{1}^{p+q} + a_{2}^{p+q}}{2}
+  \geq \left(\frac{a_{1}^{p} + a_{2}^{p}}{2}\right)
+       \left(\frac{a_{1}^{q} + a_{2}^{q}}{2}\right).
+\qquad (2)
+\]
+反复应用这个公式，得到
+\[
+\frac{a_{1}^{p+q+r+\dots} + a_{2}^{p+q+r+\dots}}{2}
+  \geq \left(\frac{a_{1}^{p} + a_{2}^{p}}{2}\right)
+       \left(\frac{a_{1}^{q} + a_{2}^{q}}{2}\right)
+       \left(\frac{a_{1}^{r} + a_{2}^{r}}{2}\right) \dots,
+\qquad (3)
+\]
+特别地，
+\[
+\frac{a_{1}^{p} + a_{2}^{p}}{2} \geq \left(\frac{a_{1} + a_{2}}{2}\right)^{p}.
+\qquad (4)
+\]
+当 (1) 中 $p = q = 1$，或 (4) 中 $p = 2$ 时，这些不等式不过是不等式 $a_{1}^{2} + a_{2}^{2} \geq 2a_{1} a_{2}$ 的不同形式；后者表达的是：两个正数的算术平均数\index{suanshupingjunshu@算术平均数}不小于它们的几何平均数\index{jihepingjunshu@几何平均数}。
+
+\textbf{8.} \textbf{对 $n$ 个数的推广。}如果我们把用 $n$ 个数 $a_{1}$，$a_{2}$，\dots，$a_{n}$ 能构成的 $\frac{1}{2} n(n - 1)$ 个 (1) 型不等式都写出来并相加，就得到不等式
+\[
+n \sum a^{p+q} \geq \sum a^{p} \sum a^{q},
+\qquad (5)
+\]
+即
+\[
+\left(\sum a^{p+q}\right)/n
+  \geq \left\{\left(\sum a^{p}\right)/n\right\}
+       \left\{\left(\sum a^{q}\right)/n\right\}.
+\qquad (6)
+\]
+由此可以推出 (3) 的一个明显推广，读者可自行表述；特别地，有不等式
+\[
+\left(\sum a^{p}\right)/n \geq \left\{\left(\sum a\right)/n\right\}^{p}.
+\qquad (7)
+\]
+
+\textbf{9.} \textbf{关于算术平均数与几何平均数的定理的一般形式。}一个性质稍有不同的不等式断言：$a_{1}$，$a_{2}$，\dots，$a_{n}$ 的算术平均数不小于它们的几何平均数。设 $a_{r}$ 与 $a_{s}$ 分别是这些 $a$ 中最大与最小者（如果最大或最小的 $a$ 有好几个，任选其一），并设 $G$ 是它们的几何平均数。我们可以设 $G > 0$，因为 $G = 0$ 时命题显然成立。如果现在把
+$a_{r}$ 与 $a_{s}$ 分别换成
+\[
+a_{r}' = G,\quad
+a_{s}' = a_{r}a_{s}/G,
+\]
+几何平均数的值不变；而由于
+\[
+a_{r}' + a_{s}' - a_{r} - a_{s} = (a_{r} - G)(a_{s} - G)/G \leq 0,
+\]
+算术平均数肯定不会增大。
+
+显然，我们可以重复这一论证，直到把 $a_{1}$，$a_{2}$，\dots，$a_{n}$ 中的每一个都换成 $G$ 为止；至多需要重复 $n$ 次。算术平均数的最终值是 $G$，所以它的初始值不可能更小。
+
+\textbf{10.} \textbf{施瓦茨不等式\index{shiwaci-budengshi@施瓦茨不等式}。}设 $a_{1}$，$a_{2}$，\dots，$a_{n}$ 与 $b_{1}$，$b_{2}$，\dots，$b_{n}$
+是任意两组数，正的或负的。容易验证恒等式
+\[
+\left(\sum a_{r} b_{r}\right)^{2}
+  = \sum a_{r}^{2} \sum a_{s}^{2}
+  - \sum (a_{r} b_{s} - a_{s} b_{r})^{2},
+\]
+其中 $r$ 与 $s$ 取值 $1$，$2$，\dots，$n$。由此得到
+\[
+\left(\sum a_{r} b_{r}\right)^{2} \leq \sum a_{r}^{2} \sum b_{r}^{2},
+\]
+这个不等式通常称为施瓦茨（Schwarz）不等式（虽然它最初出自柯西（Cauchy））。
+
+\textbf{11.} 如果 $a_{1}$，$a_{2}$，\dots，$a_{n}$ 全为正数，且 $s_{n} = a_{1} + a_{2} + \dots + a_{n}$，则
+\[
+(1 + a_{1})(1 + a_{2}) \dots (1 + a_{n})
+  \leq 1 + s_{n} + \frac{s_{n}^{2}}{2!} + \dots + \frac{s_{n}^{n}}{n!}.
+\]
+（剑桥大学数学荣誉学位考试，1909 年。）
+
+\textbf{12.} 如果 $a_{1}$，$a_{2}$，\dots，$a_{n}$ 与 $b_{1}$，$b_{2}$，\dots，$b_{n}$ 是两组正数，都按大小递减的顺序排列，则
+\[
+(a_{1} + a_{2} + \dots + a_{n})
+(b_{1} + b_{2} + \dots + b_{n})
+  \leq n(a_{1}b_{1} + a_{2}b_{2} + \dots + a_{n}b_{n}).
+\]
+
+\textbf{13.} 如果 $a$，$b$，$c$，\dots，$k$ 与 $A$，$B$，$C$，\dots，$K$ 是两组数，且第一组数全为正数，则
+\[
+\frac{aA + bB + \dots + kK}{a + b + \dots + k}
+\]
+介于 $A$，$B$，\dots，$K$ 中代数上最小者与最大者之间。
+
+\textbf{14.} 如果 $\sqrt{p}$，$\sqrt{q}$ 是不同类根式，且 $a + b\sqrt{p} + c\sqrt{q} + d\sqrt{pq} = 0$，
+其中 $a$，$b$，$c$，$d$ 是有理数，则 $a = 0$，$b = 0$，$c = 0$，$d = 0$。
+
+[把 $\sqrt{p}$ 表示成 $M + N \sqrt{q}$ 的形式，其中 $M$ 与 $N$ 是有理数，并应用 §14 的定理。]
+
+\textbf{15.} 证明：如果 $a\sqrt{2} + b\sqrt{3} + c\sqrt{5} = 0$，其中 $a$，$b$，$c$ 是有理数，
+则 $a = 0$，$b = 0$，$c = 0$。
+
+\textbf{16.} $\sqrt{p}$ 与 $\sqrt{q}$ 的任何有理系数多项式（即有限多项之和，每项形如 $A(\sqrt{p})^{m}(\sqrt{q})^{n}$，其中 $m$ 与 $n$
+是整数，$A$ 是有理数），都可以表示成
+\[
+a + b\sqrt{p} + c\sqrt{q} + d\sqrt{pq}
+\]
+的形式，其中 $a$，$b$，$c$，$d$ 是有理数。
+
+\textbf{17.} 把 $\dfrac{a + b\sqrt{p} + c\sqrt{q}}{d + e\sqrt{p} + f\sqrt{q}}$（其中 $a$，$b$，等等是有理数）表示成
+\[
+A + B\sqrt{p} + C\sqrt{q} + D\sqrt{pq}
+\]
+的形式，其中 $A$，$B$，$C$，$D$ 是有理数。
+
+[显然
+\begin{align*}
+\frac{a + b\sqrt{p} + c\sqrt{q}}{d + e\sqrt{p} + f\sqrt{q}}
+  &= \frac{(a + b\sqrt{p} + c\sqrt{q})(d + e\sqrt{p} - f\sqrt{q})}
+          {(d + e\sqrt{p})^{2} - f^{2}q} \\
+  &= \frac{\alpha + \beta\sqrt{p} + \gamma\sqrt{q} + \delta\sqrt{pq}}
+         {\epsilon + \zeta\sqrt{p}},
+\end{align*}
+其中 $\alpha$，$\beta$，等等是容易求出的有理数。现在把分子分母同乘以 $\epsilon - \zeta\sqrt{p}$，即可容易地完成所要求的化简。例如，证明
+\[
+\frac{1}{1 + \sqrt{2} + \sqrt{3}}
+  = \frac{1}{2} + \frac{1}{4}\sqrt{2} - \frac{1}{4}\sqrt{6}\text{。}]
+\]
+
+\textbf{18.} 如果 $a$，$b$，$x$，$y$ 是有理数，且满足
+\[
+(ay - bx)^{2} + 4(a - x)(b - y) = 0,
+\]
+则或者 (i) $x = a$，$y = b$，或者 (ii) $1 - ab$ 与 $1 - xy$ 都是有理数的平方。（剑桥大学数学荣誉学位考试，1903 年。）
+
+\textbf{19.} 如果由
+\[
+ax^{2} + 2hxy + by^{2} = 1,\quad
+a'x^{2} + 2h'xy + b'y^{2} = 1
+\]
+给出的 $x$ 与 $y$ 的所有值都是有理数（其中 $a$，$h$，$b$，$a'$，$h'$，$b'$ 是有理数），则
+\[
+(h - h')^{2} - (a - a')(b - b'),\quad
+(ab' - a'b)^{2} + 4(ah' - a'h)(bh' - b'h)
+\]
+都是有理数的平方。（剑桥大学数学荣誉学位考试，1899 年。）
+
+\textbf{20.} 证明：$\sqrt{2}$ 与 $\sqrt{3}$ 是 $\sqrt{2} + \sqrt{3}$ 的有理系数三次多项式，并且 $\sqrt{2} - \sqrt{6} + 3$ 是 $\sqrt{2} + \sqrt{3}$ 的两个一次函数之比。（剑桥大学数学荣誉学位考试，1905 年。）
+
+\textbf{21.} 表达式
+\[
+\sqrt{a + 2m\sqrt{a - m^{2}}} + \sqrt{a - 2m\sqrt{a - m^{2}}}
+\]
+当 $2m^{2} > a > m^{2}$ 时等于 $2m$，当 $a > 2m^{2}$ 时等于 $2\sqrt{a - m^{2}}$。
+
+\textbf{22.} 证明：$\sqrt[3]{2}$ 的任何有理系数多项式都可以表示成
+\[
+a + b\sqrt[3]{2} + c\sqrt[3]{4}
+\]
+的形式，其中 $a$，$b$，$c$ 是有理数。
+
+更一般地，如果 $p$ 是任意有理数，则 $\sqrt[m]{p}$ 的任何有理系数多项式都可以表示成
+\[
+a_{0} + a_{1}\alpha + a_{2}\alpha^{2} + \dots + a_{m-1}\alpha^{m-1}
+\]
+的形式，其中 $a_{0}$，$a_{1}, \dots$ 是有理数，$\alpha = \sqrt[m]{p}$。事实上，任何这样的多项式都形如
+\[
+b_{0} + b_{1}\alpha + b_{2}\alpha^{2} + \dots + b_{k}\alpha^{k},
+\]
+其中诸 $b$ 是有理数。如果 $k \leq m - 1$，它已经是所要求的形式。如果
+$k > m - 1$，设 $\alpha^{r}$ 是 $\alpha$ 的任一高于 $m - 1$ 次的幂。则 $r = \lambda m + s$，
+其中 $\lambda$ 是整数，$0 \leq s \leq m - 1$；并且 $\alpha^{r} = \alpha^{\lambda m + s} = p^{\lambda}\alpha^{s}$。因此可以消去 $\alpha$ 的一切高于 $m - 1$ 次的幂。
+
+\textbf{23.} 把 $(\sqrt[3]{2} - 1)^{5}$ 与 $(\sqrt[3]{2} - 1)/(\sqrt[3]{2} + 1)$ 表示成 $a + b\sqrt[3]{2} + c\sqrt[3]{4}$ 的形式，
+其中 $a$，$b$，$c$ 是有理数。[把第二个表达式的分子分母同乘以 $\sqrt[3]{4} - \sqrt[3]{2} + 1$。]
+
+\textbf{24.} 如果
+\[
+a + b\sqrt[3]{2} + c\sqrt[3]{4} = 0,
+\]
+其中 $a$，$b$，$c$ 是有理数，则 $a = 0$，$b = 0$，$c = 0$。
+
+[设 $y = \sqrt[3]{2}$。则 $y^{3} = 2$，且
+\[
+cy^{2} + by + a = 0.
+\]
+因此 $2cy^{2} + 2by + ay^{3} = 0$，即
+\[
+ay^{2} + 2cy + 2b = 0.
+\]
+
+把这两个二次方程分别乘以 $a$ 与 $c$ 再相减，
+得到 $(ab - 2c^{2})y + a^{2} - 2bc = 0$，即 $y = -(a^{2} - 2bc)/(ab - 2c^{2})$，是一个有理数，这是不可能的。唯一的另一可能是 $ab - 2c^{2} = 0$，
+$a^{2} - 2bc = 0$。
+
+于是 $ab = 2c^{2}$，$a^{4} = 4b^{2}c^{2}$。如果 $a$ 与 $b$ 都不为零，可以用第二个方程除以第一个方程，得到 $a^{3} = 2b^{3}$：这是不可能的，
+因为 $\sqrt[3]{2}$ 不能等于有理数 $a/b$。因此 $ab = 0$，$c = 0$，
+由原方程可知 $a$，$b$，$c$ 全为零。
+
+作为推论，如果 $a + b\sqrt[3]{2} + c\sqrt[3]{4} = d + e\sqrt[3]{2} + f\sqrt[3]{4}$，则 $a = d$，$b = e$，$c = f$。
+
+更一般地可以证明：如果
+\[
+a_{0} + a_{1}p^{1/m} + \dots + a_{m-1}p^{(m-1)/m} = 0,
+\]
+且 $p$ 不是完全 $m$ 次幂，则 $a_{0} = a_{1} = \dots = a_{m-1} = 0$；但证明不那么简单。]
+
+\textbf{25.} 如果 $A + \sqrt[3]{B} = C + \sqrt[3]{D}$，则或者 $A = C$，$B = D$，或者 $B$ 与 $D$ 都是有理数的立方。
+
+\textbf{26.} 如果 $\sqrt[3]{A} + \sqrt[3]{B} + \sqrt[3]{C} = 0$，则或者 $A$，$B$，$C$ 中有一个为零、另外两个相等且符号相反，或者 $\sqrt[3]{A}$，$\sqrt[3]{B}$，$\sqrt[3]{C}$ 是同一个根式 $\sqrt[3]{X}$ 的有理倍数。
+
+\textbf{27.} 求有理数 $\alpha$，$\beta$，使得
+\[
+\sqrt[3]{7 + 5\sqrt{2}} = \alpha + \beta\sqrt{2}.
+\]
+
+\textbf{28.} 如果 $(a - b^{3})b > 0$，则
+\[
+\sqrt[3]{a + \frac{9b^{3} + a}{3b}\sqrt{\frac{a - b^{3}}{3b}}} +
+\sqrt[3]{a - \frac{9b^{3} + a}{3b}\sqrt{\frac{a - b^{3}}{3b}}}
+\]
+是有理数。[每个立方根号下的数都形如
+\[
+\left\{\alpha + \beta\sqrt{\frac{a - b^{3}}{3b}}\right\}^{3},
+\]
+其中 $\alpha$ 与 $\beta$ 是有理数。]
+
+\textbf{29.} 如果 $\alpha = \sqrt[n]{p}$，则 $\alpha$ 的任何多项式都是一个有理系数 $n$ 次方程的根。
+
+[我们可以像习题 22 那样，把这个多项式（记作 $x$）表示成
+\[
+x = l_{1} + m_{1}\alpha + \dots + r_{1}\alpha^{(n-1)}
+\]
+的形式，其中 $l_{1}$，$m_{1}, \dots$ 是有理数。
+
+同样地，
+\begin{alignat*}{4}
+x^{2} &= l_{2} &&+ m_{2}a &&+ \dots &&+ r_{2}a^{(n-1)}, \\
+\multispan{9}{\dotfill} \\
+x^{n} &= l_{n} &&+ m_{n}a &&+ \dots &&+ r_{n}a^{(n-1)}.
+\end{alignat*}
+
+因此
+\[
+L_{1}x + L_{2}x^{2} + \dots +  L_{n}x^{n} = \Delta,
+\]
+其中 $\Delta$ 是行列式
+\[
+\left| \begin{array}{cccc}
+l_{1} & m_{1} & \dots & r_{1} \\
+l_{2} & m_{2} & \dots & r_{2} \\
+\hdotsfor{4} \\
+l_{n} & m_{n} & \dots & r_{n} \\
+\end{array} \right|,
+\]
+而 $L_{1}$，$L_{2}, \dots$ 是 $l_{1}$，$l_{2}, \dots$ 的余子式。]
+
+\textbf{30.} 把这一方法应用于 $x = p + \sqrt{q}$，并推出 §14 的定理。
+
+\textbf{31.} 证明：$y = a + bp^{1/3} + cp^{2/3}$ 满足方程
+\[
+y^{3} - 3ay^{2} + 3y(a^{2} - bcp) - a^{3} - b^{3}p - c^{3}p^{2} + 3abcp = 0.
+\]
+
+\textbf{32.} \textbf{代数数\index{daishushu@代数数}。}我们已经看到，有些无理数
+（如 $\sqrt{2}$）是形如
+\[
+a_{0}x^{n} + a_{1}x^{n-1} + \dots + a_{n} = 0
+\]
+的方程的根，其中 $a_{0}$，$a_{1}$，\dots，$a_{n}$ 是整数。这样的无理数称为\emph{代数数}；其他一切无理数，如 $\pi$（§15），称为
+\emph{超越数\index{chaoyueshu@超越数}}。证明：如果 $x$ 是代数数，则 $kx$ 也是代数数，
+其中 $k$ 是任意有理数；$x^{m/n}$ 也是代数数，其中 $m$ 与 $n$ 是任意整数。
+
+\textbf{33.} 如果 $x$ 与 $y$ 是代数数，则 $x + y$，$x - y$，$xy$ 与 $x/y$ 也是代数数。
+
+[我们有方程
+\begin{alignat*}{4}
+a_{0}x^{m} &+ a_{1}x^{m-1} &&+ \dots &&+ a_{m} &&= 0, \\
+b_{0}y^{n} &+ b_{1}y^{n-1} &&+ \dots &&+ b_{n} &&= 0,
+\end{alignat*}
+其中诸 $a$ 与诸 $b$ 是整数。令 $x + y = z$，在第二个方程中令 $y = z - x$，
+并消去 $x$。这样就得到一个形如
+\[
+c_{0}z^{p} + c_{1}z^{p-1} + \dots + c_{p} = 0
+\]
+的方程，$z$ 满足它。其他情形类似。]
+
+\textbf{34.} 如果
+\[
+a_{0}x^{n} + a_{1}x^{n-1} + \dots + a_{n} = 0,
+\]
+其中 $a_{0}$，$a_{1}$，\dots，$a_{n}$ 是任意代数数，则 $x$ 是代数数。[我们有 $n + 1$ 个形如
+\[
+a_{0, r}a_{r}^{m_{r}} + a_{1, r}a_{r}^{m_{r}-1} + \dots + a_{m_{r}, r} = 0\quad
+(r = 0,\ 1,\ \dots,\ n)
+\]
+的方程，其中系数 $a_{0, r}$，$a_{1, r}, \dots$ 是整数。在这些方程与 $x$ 的原方程之间消去 $a_{0}$，$a_{1}$，\dots，$a_{n}$。]
+
+\textbf{35.} 把这一方法应用于方程 $x^{2} - 2x\sqrt{2} + \sqrt{3} = 0$。
+
+[结果是 $x^{8} - 16x^{6} + 58x^{4} - 48x^{2} + 9 = 0$。]
+
+\textbf{36.} 求下列各数所满足的有理系数方程：
+\[
+1 + \sqrt{2} + \sqrt{3},\quad
+\frac{\sqrt{3} + \sqrt{2}}
+     {\sqrt{3} - \sqrt{2}},\quad
+\sqrt{\sqrt{3}+ \sqrt{2}} + \sqrt{\sqrt{3} - \sqrt{2}},\quad
+\sqrt[3]{2} + \sqrt[3]{3}.
+\]
+
+\textbf{37.} 如果 $x^{3} = x + 1$，则 $x^{3n} = a_{n}x + b_{n} + c_{n}/x$，其中
+\[
+a_{n+1} = a_{n} + b_{n},\quad
+b_{n+1} = a_{n} + b_{n} + c_{n},\quad
+c_{n+1} = a_{n} + c_{n}.
+\]
+
+\textbf{38.} 如果 $x^{6} + x^{5} - 2x^{4} - x^{3} + x^{2} + 1 = 0$ 且 $y = x^{4} - x^{2} + x - 1$，则 $y$ 满足一个有理系数二次方程。（剑桥大学数学荣誉学位考试，1903 年。）
+
+[可以求得 $y^{2} + y + 1 = 0$。]
+% ERRATA: Ex.3 uniqueness as printed fails (e.g. 3/2=[1;2]=[1;1,1]); need last partial quotient >1 when n>1. 第3题唯一性须加末项>1（n>1）的约定。
+% ERRATA: Ex.10 identity as printed has sum a_s^2 for sum b_s^2, and the last sum must be over r<s (or carry factor 1/2 over all r,s). 第10题恒等式右端第二个因子应为 sum b_s^2，末项求和应限于 r<s。
+% ERRATA: Ex.14 hint as printed ("express sqrt(p) as M+N sqrt(q)") cannot hold for dissimilar surds; proof proceeds by grouping terms instead. 第14题提示按字面与不同类根式矛盾，解答改用分组法。
+% ERRATA: Ex.19 needs existence of solutions and "all values" read as all (complex) algebraic solutions; with real solutions only, or no solutions, the claim can fail. 第19题须假定解存在且“所有值”指全部代数（复）解。
+% ERRATA: Ex.21 first value 2m assumes m>0; in general it is 2|m|. 第21题第一个值 2m 假定 m>0，一般应为 2|m|。
+% ERRATA: Ex.24 bracketed generalisation is false as stated (m=4, p=4: -2+(p^{1/4})^2=0); "p not a perfect m-th power" is insufficient. 第24题方括号中的一般断言不成立，条件不足。
+% ERRATA: Ex.25, 26 implicitly assume A,B,C,D rational. 第25、26题隐含 A,B,C,D 为有理数。
+% ERRATA: Ex.28 coefficient 9b^3+a should be 8b^3+a (and a,b rational); as printed it is false, e.g. a=4,b=1. 第28题系数应为 8b^3+a，且 a,b 应为有理数。
+% ERRATA: Ex.29 hint prints a for alpha in the expansions of x^2,...,x^n; the determinant argument also needs a degenerate-case supplement. 第29题提示中 a 应为 alpha，行列式论证还须补退化情形。
+% ERRATA: Ex.34 needs the polynomial not identically zero (e.g. a_0 nonzero); otherwise x is unrestricted. 第34题须假定多项式不恒为零。

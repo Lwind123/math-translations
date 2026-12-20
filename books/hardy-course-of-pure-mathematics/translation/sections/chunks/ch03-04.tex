@@ -1,0 +1,485 @@
+% Hardy《纯数学教程》第三章末：§47--§49、习题 XXII 与第三章杂题
+\hpar{47}{复数的根}
+到目前为止，我们还没有给 $\sqrt[n]{a}$、$a^{m/n}$ 这类符号赋予任何意义，
+其中 $a$ 是复数，$m$ 与 $n$ 是整数。不过，采用初等代数中对 $a$ 的实数值
+所给的定义，是很自然的。于是我们把 $\sqrt[n]{a}$ 或 $a^{1/n}$（其中 $n$ 是
+正整数）定义为满足方程 $z^{n}=a$ 的一个数 $z$；把 $a^{m/n}$（其中 $m$ 是
+整数）定义为 $(a^{1/n})^{m}$。这些定义并不预先判定：这个方程究竟有没有
+多于一个的根，或者有没有根。
+
+\hpar{48}{方程 $z^{n}=a$ 的解}
+设
+\[
+a=\rho(\cos\phi+i\sin\phi),
+\]
+其中 $\rho$ 为正数，$\phi$ 是满足 $-\pi<\phi\leq\pi$ 的角。若置
+$z=r(\cos\theta+i\sin\theta)$，方程便成为
+\[
+r^{n}(\cos n\theta+i\sin n\theta)=\rho(\cos\phi+i\sin\phi);
+\]
+于是
+\[
+r^{n}=\rho,\quad
+\cos n\theta=\cos\phi,\quad
+\sin n\theta=\sin\phi.
+\qquad (1)
+\]
+
+$r$ 唯一可能的值是 $\sqrt[n]{\rho}$，即 $\rho$ 的通常的算术 $n$ 次根；
+而为了使后两个方程成立，必要且充分的条件是 $n\theta=\phi+2k\pi$，
+其中 $k$ 是整数，即
+\[
+\theta=(\phi+2k\pi)/n.
+\]
+若 $k=pn+q$，其中 $p$ 与 $q$ 是整数且 $0\leq q<n$，则 $\theta$ 的值是
+$2p\pi+(\phi+2q\pi)/n$，其中 $p$ 的值无关紧要。因此，
+\emph{方程
+\[
+z^{n}=a=\rho(\cos\phi+i\sin\phi)
+\]
+恰有 $n$ 个根，由 $z=r(\cos\theta+i\sin\theta)$ 给出，其中}
+\[
+r=\sqrt[n]{\rho},\quad
+\theta=(\phi+2q\pi)/n,\quad
+(q=0,\ 1,\ 2,\ \dots,\ n-1).
+\]
+
+把这 $n$ 个根画在阿尔冈图上，便容易看出它们确实互不相同。那个特殊的根
+\[
+\sqrt[n]{\rho}\{\cos(\phi/n)+i\sin(\phi/n)\}
+\]
+称为 $\sqrt[n]{a}$ 的\emph{主值}。
+
+$a=1$、$\rho=1$、$\phi=0$ 的情形特别重要。方程 $x^{n}=1$ 的 $n$ 个根是
+\[
+\cos(2q\pi/n)+i\sin(2q\pi/n),\quad
+(q=0,\ 1,\ \dots,\ n-1).
+\]
+这些数称为 $n$ 次单位根\index{danweigen@单位根}；其主值就是 $1$ 本身。
+若用 $\omega_{n}$ 表示 $\cos(2\pi/n)+i\sin(2\pi/n)$，便看出 $n$ 次单位根是
+\[
+1,\quad
+\omega_{n},\quad
+\omega_{n}^{2},\ \dots,\quad
+\omega_{n}^{n-1}.
+\]
+
+\exgroup{XXII}
+
+\textbf{1.} $1$ 的两个平方根是 $1$、$-1$；三个立方根是 $1$、
+$\frac{1}{2}(-1+i\sqrt{3})$、$\frac{1}{2}(-1-i\sqrt{3})$；四个四次根是
+$1$、$i$、$-1$、$-i$；五个五次根是
+\begin{align*}
+&1,\quad
+\frac{1}{4}\Bigl[\sqrt{5}-1+i\sqrt{10+2\sqrt{5}}\Bigr],\quad
+\frac{1}{4}\Bigl[-\sqrt{5}-1+i\sqrt{10-2\sqrt{5}}\Bigr],\\
+&\frac{1}{4}\Bigl[-\sqrt{5}-1-i\sqrt{10-2\sqrt{5}}\Bigr],\quad
+\frac{1}{4}\Bigl[\sqrt{5}-1-i\sqrt{10+2\sqrt{5}}\Bigr].
+\end{align*}
+
+\textbf{2.} 证明
+\[
+1+\omega_{n}+\omega_{n}^{2}+\dots+\omega_{n}^{n-1}=0.
+\]
+
+\textbf{3.} 证明
+\[
+(x+y\omega_{3}+z\omega_{3}^{2})
+(x+y\omega_{3}^{2}+z\omega_{3})
+=x^{2}+y^{2}+z^{2}-yz-zx-xy.
+\]
+
+\textbf{4.} $a$ 的 $n$ 次根，就是 $n$ 次单位根与 $\sqrt[n]{a}$ 的主值的乘积。
+
+\textbf{5.} 由习题 XXI 第 14 题可知，方程
+\[
+z^{2}=\alpha+\beta i
+\]
+的根是
+\[
+\pm\sqrt{\frac{1}{2}\bigl\{\sqrt{\alpha^{2}+\beta^{2}}+\alpha\bigr\}}
+\pm i\sqrt{\frac{1}{2}\bigl\{\sqrt{\alpha^{2}+\beta^{2}}-\alpha\bigr\}},
+\]
+其中两个符号同号还是异号，视 $\beta$ 为正还是为负而定。证明这一结果与
+§48 的结果一致。
+
+\textbf{6.} 证明 $(x^{2m}-a^{2m})/(x^{2}-a^{2})$ 等于
+\[
+\Bigl(x^{2}-2ax\cos\frac{\pi}{m}+a^{2}\Bigr)
+\Bigl(x^{2}-2ax\cos\frac{2\pi}{m}+a^{2}\Bigr)\dots
+\Bigl(x^{2}-2ax\cos\frac{(m-1)\pi}{m}+a^{2}\Bigr).
+\]
+
+[$x^{2m}-a^{2m}$ 的因子是
+\[
+(x-a),\quad
+(x-a\omega_{2m}),\quad
+(x-a\omega_{2m}^{2}),\ \dots\quad
+(x-a\omega_{2m}^{2m-1}).
+\]
+因子 $x-a\omega_{2m}^{m}$ 是 $x+a$。把因子 $(x-a\omega_{2m}^{s})$ 与
+$(x-a\omega_{2m}^{2m-s})$ 配在一起，便得到因子
+$x^{2}-2ax\cos(s\pi/m)+a^{2}$。]
+
+\textbf{7.} 用类似的方法把 $x^{2m+1}-a^{2m+1}$、$x^{2m}+a^{2m}$ 与
+$x^{2m+1}+a^{2m+1}$ 分解成因子。
+
+\textbf{8.} 证明 $x^{2n}-2x^{n}a^{n}\cos\theta+a^{2n}$ 等于
+\begin{multline*}
+\left(x^{2}-2xa\cos\frac{\theta}{n}+a^{2}\right)
+\left(x^{2}-2xa\cos\frac{\theta+2\pi}{n}+a^{2}\right)\dots\\
+\dots\left(x^{2}-2xa\cos\frac{\theta+2(n-1)\pi}{n}+a^{2}\right).
+\end{multline*}
+
+[利用公式
+\[
+x^{2n}-2x^{n}a^{n}\cos\theta+a^{2n}
+=\{x^{n}-a^{n}(\cos\theta+i\sin\theta)\}
+\{x^{n}-a^{n}(\cos\theta-i\sin\theta)\},
+\]
+并把最后两个表达式各自分解为 $n$ 个因子。]
+
+\textbf{9.} 求方程 $x^{6}-2x^{3}+2=0$ 的全部根。
+（剑桥大学数学荣誉学位考试，1910 年。）
+
+\textbf{10.} 求 $\omega_{n}$ 的精确值、并把它表示成只含平方根的数值形式
+（如公式 $\omega_{3}=\frac{1}{2}(-1+i\sqrt{3})$ 那样）的问题，在代数上
+等价于这样一个几何问题：用欧几里得方法，即用直尺与圆规，在单位半径的
+圆内作内接正 $n$ 边形。因为这一作图能够实现，当且仅当我们能作出以
+$\cos(2\pi/n)$ 与 $\sin(2\pi/n)$ 为长度的线段；而这能够实现
+（第 II 章，杂题 II 第 22 题），当且仅当这些数能表示成只含平方根的形式。
+
+欧几里得（Euclid）给出了 $n=3$、$4$、$5$、$6$、$8$、$10$、$12$ 与 $15$
+时的作法。显然，对由这些数乘以 $2$ 的任意次幂所得到的任何 $n$ 值，
+作图都是可能的。还有其他一些特殊的 $n$ 值也能作图，其中最有趣的是
+$n=17$。
+
+\hpar{49}{棣莫弗定理的一般形式}
+由上一节的结果可知，若 $q$ 是正整数，则
+$(\cos\theta+i\sin\theta)^{1/q}$ 的值之一是
+\[
+\cos(\theta/q)+i\sin(\theta/q).
+\]
+把这两个表达式各升到 $p$ 次幂（其中 $p$ 是任意正的或负的整数），便得到
+这样一个定理：$(\cos\theta+i\sin\theta)^{p/q}$ 的值之一是
+$\cos(p\theta/q)+i\sin(p\theta/q)$；也就是说，
+\emph{若 $\alpha$ 是任意有理数，则
+$(\cos\theta+i\sin\theta)^{\alpha}$ 的值之一是}
+\[
+\cos\alpha\theta+i\sin\alpha\theta.
+\]
+这是棣莫弗定理（§45）的一个推广形式。
+
+\subsection*{第三章杂题}
+\addcontentsline{toc}{section}{第三章杂题}
+
+\textbf{1.} 三角形 $(xyz)$ 为等边三角形的条件是
+\[
+x^{2}+y^{2}+z^{2}-yz-zx-xy=0.
+\]
+
+[设 $XYZ$ 为该三角形。位移 $\overrightarrow{ZX}$ 是
+$\overrightarrow{YZ}$ 沿正方向或负方向转过角 $\frac{2}{3}\pi$ 所得。
+由于 $\operatorname{cis}\frac{2}{3}\pi=\omega_{3}$，
+$\operatorname{cis}(-\frac{2}{3}\pi)=1/\omega_{3}=\omega_{3}^{2}$，
+我们有 $x-z=(z-y)\omega_{3}$ 或 $x-z=(z-y)\omega_{3}^{2}$。于是
+$x+y\omega_{3}+z\omega_{3}^{2}=0$ 或
+$x+y\omega_{3}^{2}+z\omega_{3}=0$。结果由习题 XXII 第 3 题得出。]
+
+\textbf{2.} 若 $XYZ$、$X'Y'Z'$ 是两个三角形，且
+\[
+\overrightarrow{YZ}\cdot\overrightarrow{Y'Z'}
+=\overrightarrow{ZX}\cdot\overrightarrow{Z'X'}
+=\overrightarrow{XY}\cdot\overrightarrow{X'Y'},
+\]
+则两个三角形都是等边三角形。[由方程
+\[
+(y-z)(y'-z')=(z-x)(z'-x')=(x-y)(x'-y')=\kappa^{2},
+\]
+比如说，我们推出 $\sum 1/(y'-z')=0$，即
+$\sum x'^{2}-\sum y'z'=0$。现在应用上一题的结果。]
+
+\textbf{3.} 在三角形 $ABC$ 的各边上作相似三角形 $BCX$、$CAY$、$ABZ$。
+证明 $ABC$ 与 $XYZ$ 的重心重合。
+
+[我们有 $(x-c)/(b-c)=(y-a)/(c-a)=(z-b)/(a-b)=\lambda$，比如说。
+把 $\frac{1}{3}(x+y+z)$ 用 $a$、$b$、$c$ 表示出来。]
+
+\textbf{4.} 若 $X$、$Y$、$Z$ 是三角形 $ABC$ 各边上的点，使得
+\[
+BX/XC=CY/YA=AZ/ZB=r,
+\]
+且 $ABC$ 与 $XYZ$ 相似，则或者 $r=1$，或者两个三角形都是等边三角形。
+
+\textbf{5.} 若 $A$、$B$、$C$、$D$ 是平面上四点，则
+\[
+AD\cdot BC\leq BD\cdot CA+CD\cdot AB.
+\]
+
+[设 $z_{1}$、$z_{2}$、$z_{3}$、$z_{4}$ 是与 $A$、$B$、$C$、$D$ 相对应的
+复数。则我们恒有
+\[
+(x_{1}-x_{4})(x_{2}-x_{3})+
+(x_{2}-x_{4})(x_{3}-x_{1})+
+(x_{3}-x_{4})(x_{1}-x_{2})=0.
+\]
+于是
+\begin{align*}
+|(x_{1}-x_{4})(x_{2}-x_{3})|
+&=|(x_{2}-x_{4})(x_{3}-x_{1})+(x_{3}-x_{4})(x_{1}-x_{2})|\\
+&\leq |(x_{2}-x_{4})(x_{3}-x_{1})|+|(x_{3}-x_{4})(x_{1}-x_{2})|.]
+\end{align*}
+
+\textbf{6.} 从四共圆点的交比为实数这一事实，推出关于圆内接四边形的
+托勒密（Ptolemy）定理\index{tuolemi@托勒密定理}。
+[使用与上一题相同的恒等式。]
+
+\textbf{7.} 若 $z^{2}+z'^{2}=1$，则点 $z$、$z'$ 是某个椭圆的共轭直径
+\index{gongezhijing@共轭直径}的端点，该椭圆的焦点是点 $1$、$-1$。
+[若 $CP$、$CD$ 是椭圆的共轭半直径，$S$、$H$ 是它的焦点，则 $CD$ 平行于
+角 $SPH$ 的外角平分线，且 $SP\cdot HP=CD^{2}$。]
+
+\textbf{8.} 证明 $|a+b|^{2}+|a-b|^{2}=2\{|a|^{2}+|b|^{2}\}$。
+[这是下述几何定理的解析等价形式：若 $M$ 是 $PQ$ 的中点，则
+$OP^{2}+OQ^{2}=2OM^{2}+2MP^{2}$。]
+
+\textbf{9.} 由第 8 题推出
+\[
+|a+\sqrt{a^{2}-b^{2}}|+|a-\sqrt{a^{2}-b^{2}}|=|a+b|+|a-b|.
+\]
+
+[若 $a+\sqrt{a^{2}-b^{2}}=z_{1}$，$a-\sqrt{a^{2}-b^{2}}=z_{2}$，我们有
+\[
+|z_{1}|^{2}+|z_{2}|^{2}
+=\frac{1}{2}|z_{1}+z_{2}|^{2}
++\frac{1}{2}|z_{1}-z_{2}|^{2}
+=2|a|^{2}+2|a^{2}-b^{2}|,
+\]
+从而
+\[
+(|z_{1}|+|z_{2}|)^{2}
+=2\{|a|^{2}+|a^{2}-b^{2}|+|b|^{2}\}
+=|a+b|^{2}+|a-b|^{2}+2|a^{2}-b^{2}|.
+\]
+
+另一种表述结果的方式是：若 $z_{1}$ 与 $z_{2}$ 是
+$\alpha z^{2}+2\beta z+\gamma=0$ 的根，则
+\[
+|z_{1}|+|z_{2}|=(1/|\alpha|)
+\{(|-\beta+\sqrt{\alpha\gamma}|)
++(|-\beta-\sqrt{\alpha\gamma}|)\}.]
+\]
+
+\textbf{10.} 证明：方程 $z^{2}+az+b=0$ 的两个根的模都是 $1$ 的必要且
+充分条件是
+\[
+|a|\leq 2,\quad
+|b|=1,\quad
+\operatorname{am}b=2\operatorname{am}a.
+\]
+
+[辐角不一定取主值。]
+
+\textbf{11.} 若 $x^{4}+4a_{1}x^{3}+6a_{2}x^{2}+4a_{3}x+a_{4}=0$ 是实系数
+方程，有两个实根与两个复根，且四根在阿尔冈图中共圆，则
+\[
+a_{3}^{2}+a_{1}^{2}a_{4}+a_{2}^{3}-a_{2}a_{4}-2a_{1}a_{2}a_{3}=0.
+\]
+
+\textbf{12.} $a_{0}x^{4}+4a_{1}x^{3}+6a_{2}x^{2}+4a_{3}x+a_{4}=0$ 的四根
+成调和关系，若
+\[
+a_{0}a_{3}^{2}+a_{1}^{2}a_{4}+a_{2}^{3}
+-a_{0}a_{2}a_{4}-2a_{1}a_{2}a_{3}=0.
+\]
+
+[把 $Z_{23,14}Z_{31,24}Z_{12,34}$ 用系数表示出来，其中
+$Z_{23,14}=(z_{1}-z_{2})(z_{3}-z_{4})+(z_{1}-z_{3})(z_{2}-z_{4})$，
+而 $z_{1}$、$z_{2}$、$z_{3}$、$z_{4}$ 是方程的根。]
+
+\textbf{13.} \textbf{虚点与虚直线。}设 $ax+by+c=0$ 是系数为复数
+（当然在特殊情形下也可以是实数）的方程。
+
+若给 $x$ 任意一个特定的实数值或复数值，我们便能求出 $y$ 的相应值。
+满足该方程的 $x$ 与 $y$ 的实数值或复数值的对的集合，称为一条
+\emph{虚直线}\index{xuzhixian@虚直线}；这些数值对称为\emph{虚点}
+\index{xudian@虚点}，并说它们\emph{位于该直线上}。$x$ 与 $y$ 的值称为
+点 $(x,y)$ 的\emph{坐标}。当 $x$ 与 $y$ 是实数时，该点称为\emph{实点}；
+当 $a$、$b$、$c$ 全是实数（或除以一个公因子后能化为全是实数）时，
+该直线称为\emph{实直线}。点 $x=\alpha+\beta i$、$y=\gamma+\delta i$ 与
+$x=\alpha-\beta i$、$y=\gamma-\delta i$ 称为\emph{共轭}的；直线
+\[
+(A+A'i)x+(B+B'i)y+C+C'i=0,\quad
+(A-A'i)x+(B-B'i)y+C-C'i=0
+\]
+也称为共轭的。
+
+验证下列断言：——每条实直线都含有无穷多对共轭虚点；一条虚直线一般
+恰含一个实点；一条虚直线不能含有一对共轭虚点：——并求出下列条件：
+(a) 连接两个给定虚点的直线为实直线的条件，(b) 两条虚直线的交点为
+实点的条件。
+
+\textbf{14.} 证明恒等式
+\begin{gather*}
+(x+y+z)(x+y\omega_{3}+z\omega_{3}^{2})
+(x+y\omega_{3}^{2}+z\omega_{3})
+=x^{3}+y^{3}+z^{3}-3xyz,\\
+(x+y+z)(x+y\omega_{5}+z\omega_{5}^{4})
+(x+y\omega_{5}^{2}+z\omega_{5}^{3})
+(x+y\omega_{5}^{3}+z\omega_{5}^{2})
+(x+y\omega_{5}^{4}+z\omega_{5})\\
+=x^{5}+y^{5}+z^{5}-5x^{3}yz+5xy^{2}z^{2}.
+\end{gather*}
+
+\textbf{15.} 解方程
+\[
+x^{3}-3ax+(a^{3}+1)=0,\quad
+x^{5}-5ax^{3}+5a^{2}x+(a^{5}+1)=0.
+\]
+
+\textbf{16.} 若 $f(x)=a_{0}+a_{1}x+\dots+a_{k}x^{k}$，则
+\[
+\{f(x)+f(\omega x)+\dots+f(\omega^{n-1}x)\}/n
+=a_{0}+a_{n}x^{n}+a_{2n}x^{2n}+\dots+a_{\lambda n}x^{\lambda n},
+\]
+其中 $\omega$ 是 $x^{n}=1$ 的任意一个根（$x=1$ 除外），$\lambda n$ 是
+$k$ 中所含的 $n$ 的最大倍数。求 $a_{\mu}+a_{\mu+n}x^{n}
++a_{\mu+2n}x^{2n}+\dots$ 的类似公式。
+
+\textbf{17.} 若
+\[
+(1+x)^{n}=p_{0}+p_{1}x+p_{2}x^{2}+\dots,
+\]
+其中 $n$ 是正整数，则
+\[
+p_{0}-p_{2}+p_{4}-\dots=2^{\frac{1}{2}n}\cos\frac{1}{4}n\pi,\quad
+p_{1}-p_{3}+p_{5}-\dots=2^{\frac{1}{2}n}\sin\frac{1}{4}n\pi.
+\]
+
+\textbf{18.} 求级数
+\[
+\frac{x}{2!(n-2)!}
++\frac{x^{2}}{5!(n-5)!}
++\frac{x^{3}}{8!(n-8)!}+\dots
++\frac{x^{n/3}}{(n-1)!}
+\]
+的和，其中 $n$ 是 $3$ 的倍数。（剑桥大学数学荣誉学位考试，1899 年。）
+
+\textbf{19.} 若 $t$ 是满足 $|t|=1$ 的复数，则当 $t$ 变化时，点
+$x=(at+b)/(t-c)$ 描出一个圆，除非 $|c|=1$，此时它描出一条直线。
+
+\textbf{20.} 若 $t$ 如上一题那样变化，则点 $x=\frac{1}{2}\{at+(b/t)\}$
+一般描出一个椭圆，其焦点由 $x^{2}=ab$ 给出，其轴长为 $|a|+|b|$ 与
+$|a|-|b|$。但若 $|a|=|b|$，则 $x$ 描出连接点 $-\sqrt{ab}$、$\sqrt{ab}$
+的有限直线段。
+
+\textbf{21.} 证明：若 $t$ 是实数且 $z=t^{2}-1+\sqrt{t^{4}-t^{2}}$，则当
+$t^{2}<1$ 时，$z$ 由位于圆 $x^{2}+y^{2}+x=0$ 上的一点表示。假定当
+$t^{2}>1$ 时，$\sqrt{t^{4}-t^{2}}$ 表示 $t^{4}-t^{2}$ 的正平方根，
+讨论当 $t$ 从一个大的正值减小到一个大的负值时，表示 $z$ 的点的运动。
+（剑桥大学数学荣誉学位考试，1912 年。）
+
+\textbf{22.} 变换 $z=(aZ+b)/(cZ+d)$ 的系数满足条件 $ad-bc=1$。证明：
+若 $c\neq 0$，则有两个\emph{不动点}\index{budongdian@不动点}
+$\alpha$、$\beta$，即在变换下不变的点，除非 $(a+d)^{2}=4$，此时只有
+一个不动点 $\alpha$；并证明在这两种情形下，变换可分别表成形式
+\[
+\frac{z-\alpha}{z-\beta}=K\frac{Z-\alpha}{Z-\beta},\quad
+\frac{1}{z-\alpha}=\frac{1}{Z-\alpha}+K.
+\]
+
+进一步证明：若 $c=0$，则将有一个不动点 $\alpha$，除非 $a=d$；并证明
+在这两种情形下，变换可分别表成形式
+\[
+z-\alpha=K(Z-\alpha),\quad
+z=Z+K.
+\]
+
+最后，若 $a$、$b$、$c$、$d$ 还被限制为正整数值（包括零），证明：
+不动点少于两个的变换只有 $(1/z)=(1/Z)+K$、$z=Z+K$ 这两种形式。
+（剑桥大学数学荣誉学位考试，1911 年。）
+
+\textbf{23.} 证明关系 $z=(1+Zi)/(Z+i)$ 把 $x$ 轴上 $z=1$ 与 $z=-1$
+两点之间的部分，变换成通过点 $Z=1$ 与 $Z=-1$ 的一个半圆。求出对
+最初选定的那部分 $x$ 轴逐次施行这一变换所能得到的一切图形。
+（剑桥大学数学荣誉学位考试，1912 年。）
+
+\textbf{24.} 若 $z=2Z+Z^{2}$，则圆 $|Z|=1$ 对应于 $z$ 平面内的一条
+心脏线\index{xinzangxian@心脏线}。
+
+\textbf{25.} 讨论变换 $z=\frac{1}{2}\{Z+(1/Z)\}$，特别要证明：圆
+$X^{2}+Y^{2}=\alpha^{2}$ 对应于共焦椭圆
+\[
+\frac{x^{2}}{\left\{\dfrac{1}{2}\left(\alpha+\dfrac{1}{\alpha}\right)\right\}^{2}}
++\frac{y^{2}}{\left\{\dfrac{1}{2}\left(\alpha-\dfrac{1}{\alpha}\right)\right\}^{2}}
+=1.
+\]
+
+\textbf{26.} 若 $(z+1)^{2}=4/Z$，则 $z$ 平面内的单位圆对应于 $Z$ 平面内
+的抛物线 $R\cos^{2}\frac{1}{2}\Theta=1$，圆的内部对应于抛物线的外部。
+
+\textbf{27.} 证明：借助于变换 $z=\{(Z-ci)/(Z+ci)\}^{2}$，$z$ 平面的
+上半平面可以与 $Z$ 平面内某个半圆的内部相对应。
+
+\textbf{28.} 若 $z=Z^{2}-1$，则当 $z$ 描出圆 $|z|=\kappa$ 时，$Z$ 的两个
+对应位置各自描出卡西尼卵形线\index{kaxiniluanxingxian@卡西尼卵形线}
+$\rho_{1}\rho_{2}=\kappa$，其中 $\rho_{1}$、$\rho_{2}$ 是 $Z$ 到点
+$-1$、$1$ 的距离。对 $\kappa$ 的不同值画出这些卵形线。
+
+\textbf{29.} 考虑关系 $az^{2}+2hzZ+bZ^{2}+2gz+2fZ+c=0$。证明：
+$Z$ 有两个值，使 $z$ 的对应值相等，反之亦然。我们把它们分别称为
+$Z$ 平面与 $z$ 平面内的\emph{支点}\index{zhidian@支点}。证明：若 $z$
+描出一个以支点为焦点的椭圆，则 $Z$ 也是如此。
+
+[不失一般性，我们可以把给定的关系取成形式
+\[
+z^{2}+2zZ\cos\omega+Z^{2}=1.
+\]
+读者应使自己确信情形确是如此。任一平面内的支点都是
+$\operatorname{cosec}\omega$ 与 $-\operatorname{cosec}\omega$。
+所说形式的一个椭圆由
+\[
+|z+\operatorname{cosec}\omega|+|z-\operatorname{cosec}\omega|=C
+\]
+给出，其中 $C$ 是常数。这等价于（第 9 题）
+\[
+|z+\sqrt{z^{2}-\operatorname{cosec}^{2}\omega}|+
+|z-\sqrt{z^{2}-\operatorname{cosec}^{2}\omega}|=C.
+\]
+把这用 $Z$ 表示出来。]
+
+\textbf{30.} 若 $z=aZ^{m}+bZ^{n}$，其中 $m$、$n$ 是正整数，$a$、$b$ 是
+实数，则当 $Z$ 描出单位圆时，$z$ 描出一条内摆线或外摆线。
+
+\textbf{31.} 证明变换
+\[
+z=\frac{(a+di)Z_{0}+b}{cZ_{0}-(a-di)},
+\]
+其中 $a$、$b$、$c$、$d$ 是实数且 $a^{2}+d^{2}+bc>0$，$Z_{0}$ 表示 $Z$ 的
+共轭数，它等价于关于圆
+\[
+c(x^{2}+y^{2})-2ax-2dy-b=0
+\]
+的反演。当
+\[
+a^{2}+d^{2}+bc<0
+\]
+时，这一变换的几何解释是什么？
+
+\textbf{32.} 变换
+\[
+\frac{1-z}{1+z}=\left(\frac{1-Z}{1+Z}\right)^{c},
+\]
+其中 $c$ 是有理数且 $0<c<1$，把圆 $|z|=1$ 变换成一个角为 $\pi/c$ 的
+圆月形\index{yuanyuexing@圆月形}的边界。
+
+% ERRATA: §48 设 rho>0 即默认 a 非零；a=0 时方程 z^n=a 只有根 0（重根），“恰有 n 个根”须在此理解下成立。原文 "rho is positive" 未明说 a=0 的例外。
+% ERRATA: 杂题 5 提示中先设对应复数为 z_1..z_4，恒等式中却写作 x_1..x_4，记号前后不一致，译文照原样保留。原文 "Let z_1,...,z_4... (x_1-x_4)(x_2-x_3)+..."。
+% ERRATA: 杂题 10 当 a=0 时 am a 无定义，而两根互为相反数的单位模根（如 1 与 -1）满足 |a|<=2、|b|=1 却无法满足第三个条件；原文 "am b = 2 am a" 未排除 a=0。
+% ERRATA: 杂题 13 断言须补充 (a,b) 非零，且“不能含共轭虚点对”只对非实虚直线成立，实直线即为反例；原文 "an imaginary line cannot contain a pair of conjugate imaginary points" 未作此区分。
+% ERRATA: 杂题 16 原文 "except x = 1" 应为 except omega = 1，且 omega 须为本原 n 次单位根：如 n=4、omega=-1 时左端保留 a_2 x^2 项，公式不成立。译文照原样。
+% ERRATA: 杂题 22 c=0、a=d 且 b=0 时变换为恒等变换，处处是不动点，与“除非 a=d 否则一个不动点”的说法须作此例外理解。原文未提此情形。
+% ERRATA: 杂题 27 未注明 c 为实数（且非零）；c 为一般复数时结论不成立。原文 "z = {(Z-ci)/(Z+ci)}^2" 未给 c 的条件。
+% ERRATA: 杂题 29 提示中方程 z^2+2zZ cos omega+Z^2=1 原文以冒号结尾（底本注 [sic]），译文改为句号。
+% ERRATA: 杂题 30 严格说 z=aZ^m+bZ^n（Z 在单位圆上）一般描出的是次摆线型轨迹，只有系数与指数满足特殊比值时才是内摆线或外摆线；原文 "a hypo- or epi-cycloid" 说法过宽。
+% ERRATA: 杂题 32 当 c<1/2 时 pi/c>2pi，所得不是通常意义下的圆月形（像会重叠缠绕），通常圆月形须 c>=1/2 并选定幂的分支；原文只给 0<c<1。

@@ -1,0 +1,3055 @@
+% Assembled by assemble.py from sections/chunks/ch06-*.tex
+% Edit the chunk files, then re-run assemble.py.
+
+% ===== ch06-01.tex =====
+\chapter{导数与积分}
+
+\hpar{110}{导数或微分系数}
+让我们回到与曲线概念自然联系在一起的那些性质上来。我们在上一章已经看到，其中第一个、也是最明显的性质，就是赋予曲线以连通感的那个性质，我们已把它体现在连续函数的定义之中。
+
+初等几何中出现的普通曲线，如直线、圆和圆锥曲线，当然还有许多其他带有普遍性的性质。其中最简单、也最值得注意的，或许是它们在每一点都有确定的\emph{方向}\index{fangxiang@方向}，换句话说，在曲线上的每一点我们都能作一条\emph{切线}\index{qiexian@切线}。读者大概还记得，在初等几何中，曲线在 $P$ 处的切线定义为``当 $Q$ 沿曲线移动而趋于与 $P$ 重合时，弦 $PQ$ 的极限位置''。让我们来考察一下，假定这样一个极限位置存在，究竟意味着什么。
+
+在图 36 中，$P$ 是曲线上的一个固定点，$Q$ 是一个变动点；$PM$、$QN$ 平行于 $OY$，$PR$ 平行于 $OX$。我们用 $x$、$y$ 表示 $P$ 的坐标，用 $x+h$、$y+k$ 表示 $Q$ 的坐标：$h$ 为正还是为负，取决于 $N$ 在 $M$ 的右侧还是左侧。
+
+我们已经假定曲线在 $P$ 处有一条切线，也就是说弦 $PQ$ 有一个确定的``极限位置''。设 $P$ 处的切线 $PT$ 与 $OX$ 的夹角为 $\psi$。那么，说 $PT$ 是 $PQ$ 的极限位置，就等价于说：当 $Q$ 从任一侧沿曲线趋近 $P$ 时，角 $QPR$ 的极限是 $\psi$。现在我们要区分两种情形：一种是一般情形，另一种是例外情形。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % 坐标轴
+  \draw[->,thick] (-0.4,0) -- (5.6,0) node[right] {$OX$};
+  \draw[->,thick] (0,-0.4) -- (0,4.6) node[above] {$OY$};
+  % 曲线 y = phi(x)
+  \draw[deepblue,very thick] plot[domain=0.3:5.0,samples=80]
+    (\x,{0.55+0.16*\x*\x});
+  \node[deepblue] at (4.75,4.35) {曲线 $y=\phi(x)$};
+  % P=(1.6,0.96), Q=(3.8,2.86)
+  \coordinate (P) at (1.6,0.96);
+  \coordinate (Q) at (3.8,2.86);
+  \coordinate (M) at (1.6,0);
+  \coordinate (N) at (3.8,0);
+  \coordinate (R) at (3.8,0.96);
+  % 切线 PT，斜率约 0.51
+  \draw[softred,very thick] (0.2,0.25) -- (5.2,2.80)
+    node[right] {$T$};
+  \node[softred] at (4.55,2.35) {切线 $PT$};
+  % 弦 PQ
+  \draw[softorange,very thick] (P) -- (Q);
+  \node[softorange] at (2.85,2.25) {弦 $PQ$};
+  % 辅助线 PM, QN, PR
+  \draw[softgreen,thick,dashed] (P) -- (M);
+  \draw[softgreen,thick,dashed] (Q) -- (N);
+  \draw[softpurple,thick,dashed] (P) -- (R);
+  % 角 psi 示意
+  \draw[softred,thick] (P) ++(0.85,0) arc (0:27:0.85);
+  \node[softred] at (2.62,1.18) {$\psi$};
+  % 点与标注
+  \fill[deepblue] (P) circle (2.2pt) node[above left] {$P(x,y)$};
+  \fill[softorange] (Q) circle (2.2pt) node[above right] {$Q(x+h,y+k)$};
+  \node[below] at (M) {$M$};
+  \node[below] at (N) {$N$};
+  \node[right] at (R) {$R$};
+  \node[softpurple] at (2.7,0.72) {$PR=h$};
+  \node[softgreen] at (4.15,1.45) {$QN$};
+\end{tikzpicture}
+\caption{图 36：弦 $PQ$ 的极限位置即 $P$ 处的切线 $PT$（示意图）}
+\end{figure}
+
+一般情形是 $\psi$ 不等于 $\frac{1}{2}\pi$，即 $PT$ 不平行于 $OY$ 的情形。在这种情形下，$RPQ$ 趋于极限 $\psi$，而
+\[
+RQ/PR=\tan RPQ
+\]
+趋于极限 $\tan\psi$。现在
+\[
+RQ/PR=(NQ-MP)/MN=\{\phi(x+h)-\phi(x)\}/h;
+\]
+于是
+\[
+\lim_{h\to 0}\frac{\phi(x+h)-\phi(x)}{h}=\tan\psi. \qquad (1)
+\]
+
+读者应当特别注意，在所有这些等式中，一切长度都看作带有适当的符号，因此例如在图中，当 $Q$ 位于 $P$ 的左侧时，$RQ$ 是负的；而且收敛到极限这一事实不受 $h$ 的符号影响。
+
+这样，假定作为 $\phi(x)$ 的图像的曲线在 $P$ 处有一条不垂直于 $x$ 轴的切线，就意味着：对于与 $P$ 对应的那个特定的 $x$ 值，$\phi(x)$ 具有这样的性质：\emph{当 $h$ 趋于零时，$\{\phi(x+h)-\phi(x)\}/h$ 趋于一个极限}。
+
+\begin{remark}
+这当然意味着，当 $h\to 0$ 且只取正值时，
+\[
+\{\phi(x+h)-\phi(x)\}/h,\quad
+\{\phi(x-h)-\phi(x)\}/(-h)
+\]
+两者都趋于极限，而且这两个极限相等。如果这两个极限存在但不相等，那么曲线 $y=\phi(x)$ 在所考察的那一点就形成一个角，如图 37 所示。
+\end{remark}
+
+现在设曲线（像圆或椭圆那样）在其全长上的每一点都有切线，或者至少在对应于 $x$ 的某个变化范围的那一部分上的每一点都有切线。再设这条切线永不垂直于 $x$ 轴：在圆的情形下，这当然会把我们限制在考虑一段小于半圆的弧上。那么，形如式 (1) 的等式对落在这个范围内的每一个 $x$ 值都成立。每一个这样的 $x$ 值都对应着一个 $\tan\psi$ 的值：$\tan\psi$ 是 $x$ 的一个函数，它对所考虑的取值范围内的每一个 $x$ 值都有定义，并且可以由原来的函数 $\phi(x)$ 计算出来，或者说\emph{导出}出来。我们把这个函数称为 $\phi(x)$ 的\emph{导数}\index{daoshu@导数}或\emph{导出函数}，并把它记作
+\[
+\phi'(x).
+\]
+
+$\phi(x)$ 的导出函数的另一个名称是 $\phi(x)$ 的\emph{微分系数}；而由 $\phi(x)$ 计算 $\phi'(x)$ 的运算通常称为\emph{求导}\index{qiudao@求导}。由于历史的原因，这套术语已经牢固地确立下来了：见 §115。
+
+在转而考察上面提到的 $\psi=\frac{1}{2}\pi$ 这一特殊情形之前，我们先用一些一般性的说明和具体的例子来阐明我们的定义。
+
+\hpar{111}{几点一般说明}
+\textbf{(1)} 导函数 $\phi'(x)$ 对区间 $a\le x\le b$ 内的每一个 $x$ 值都存在，这意味着 $\phi(x)$ 在这个区间的每一点都连续。因为很明显，除非 $\lim\phi(x+h)=\phi(x)$，否则 $\{\phi(x+h)-\phi(x)\}/h$ 不可能趋于一个极限，而这正是连续性所表示的性质。
+
+\textbf{(2)} 人们自然会问，其逆命题是否成立，也就是说，是否每条连续曲线在每一点都有确定的切线，\footnote{我们不考虑那个尚待考察的例外情形，即曲线被设想为有一条垂直于 $OX$ 的切线；除去这种可能性，上面提出的两种问法是等价的。}是否每个函数对它连续的每一个 $x$ 值都有微分系数。答案显然是\emph{否}：只要考虑由两条相交成角的直线所组成的曲线（图 37）就够了。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,thick] (-2.6,0) -- (2.8,0) node[right] {$OX$};
+  \draw[->,thick] (0,-0.4) -- (0,3.2) node[above] {$OY$};
+  % 两条直线在原点相交成角：左支斜率对应 alpha，右支对应 beta
+  \draw[deepblue,very thick] (-2.2,2.4) -- (0,0.6);
+  \draw[softorange,very thick] (0,0.6) -- (2.3,2.75);
+  \fill[softred] (0,0.6) circle (2.2pt) node[below left] {角点};
+  \draw[softpurple,thick,dashed] (-1.5,0.6) -- (1.5,0.6);
+  \node[deepblue] at (-1.85,1.15) {$\alpha$};
+  \node[softorange] at (1.15,1.35) {$\beta$};
+  \node at (0,-0.75) {左右两侧斜率不同};
+\end{tikzpicture}
+\caption{图 37：两条直线相交成角，曲线在角点没有唯一确定的切线（示意图）}
+\end{figure}
+
+读者立刻就会看出，在这种情形下，当 $h\to 0$ 且取正值时，$\{\phi(x+h)-\phi(x)\}/h$ 的极限是 $\tan\beta$；当 $h\to 0$ 且取负值时，它的极限是 $\tan\alpha$。
+
+\begin{remark}
+这当然是一种可以合理地说曲线在一点有\emph{两个}方向的情形。但是下面的例子虽然稍难一些，却确凿地表明：有些情形下，一条连续曲线在它的一点上既不能说有一个方向，也不能说有几个方向。画出函数 $x\sin(1/x)$ 的图像（图 14，第 53 页）。这个函数在 $x=0$ 处没有定义，因此在 $x=0$ 处不连续。另一方面，由等式
+\[
+\phi(x)=x\sin(1/x)\quad (x\ne 0),\qquad
+\phi(x)=0\quad (x=0)
+\]
+定义的函数在 $x=0$ 处是连续的（习题 XXXVII 第 14、15 题），而这个函数的图像是一条连续曲线。
+
+但是 $\phi(x)$ 在 $x=0$ 处没有导数。因为按定义，$\phi'(0)$ 将是 $\lim\{\phi(h)-\phi(0)\}/h$，也就是 $\lim\sin(1/h)$；而这样的极限并不存在。
+
+人们甚至已经证明：一个 $x$ 的函数可以处处连续，却对\emph{任何} $x$ 值都没有导数；不过这一点的证明要困难得多。对这个问题感兴趣的读者可以参看布罗姆维奇（Bromwich）的《无穷级数》（\textit{Infinite Series}）第 490--491 页，或霍布森（Hobson）的《实变量函数论》（\textit{Theory of Functions of a Real Variable}）第 620--625 页。
+\end{remark}
+
+\textbf{(3)} 导数或微分系数的概念是我们由几何考虑引出的。但是这个概念本身并无任何几何内容。函数 $\phi(x)$ 的导数 $\phi'(x)$ 可以完全不涉及 $\phi(x)$ 的任何几何表示，而由等式
+\[
+\phi'(x)=\lim_{h\to 0}\frac{\phi(x+h)-\phi(x)}{h}
+\]
+来定义；并且 $\phi(x)$ 对某个特定的 $x$ 值有没有导数，取决于这个极限是否存在。曲线几何只是导数概念得到应用的数学的许多部门之一。
+
+\begin{remark}
+另一个重要的应用是在动力学中。设一个质点沿直线运动，在时刻 $t$ 它与直线上一个固定点的距离是 $s=\phi(t)$。那么``质点在时刻 $t$ 的速度''按定义就是当 $h\to 0$ 时
+\[
+\frac{\phi(t+h)-\phi(t)}{h}
+\]
+的极限。事实上，``速度''的概念不过是函数导数概念的一个特殊情形。
+\end{remark}
+
+\exgroup{XXXIX}
+
+\textbf{1.} 若 $\phi(x)$ 是常数，则 $\phi'(x)=0$。请对这一结果作几何解释。
+
+\textbf{2.} 若 $\phi(x)=ax+b$，则 $\phi'(x)=a$。请证明这一点：(i) 由形式定义出发；(ii) 用几何考虑。
+
+\textbf{3.} 若 $\phi(x)=x^{m}$，其中 $m$ 是正整数，则 $\phi'(x)=mx^{m-1}$。
+
+[因为
+\begin{align*}
+\phi'(x)&=\lim\frac{(x+h)^{m}-x^{m}}{h}\\
+&=\lim\left\{mx^{m-1}+\frac{m(m-1)}{1\cdot 2}x^{m-2}h+\dots+h^{m-1}\right\}.
+\end{align*}
+
+读者应当注意，这一方法不能用于 $x^{p/q}$，其中 $p/q$ 是有理分数，因为我们没有办法把 $(x+h)^{p/q}$ 表示成 $h$ 的幂的有限级数。我们以后将证明（§118），本例的结果对 $m$ 的一切有理数值都成立。与此同时，读者不妨用某种特殊技巧求出 $m$ 取某个特殊分数值（例如 $\frac{1}{2}$）时的 $\phi'(x)$，这会很有启发。]
+
+\textbf{4.} 若 $\phi(x)=\sin x$，则 $\phi'(x)=\cos x$；若 $\phi(x)=\cos x$，则 $\phi'(x)=-\sin x$。
+
+[例如，若 $\phi(x)=\sin x$，则我们有
+\[
+\{\phi(x+h)-\phi(x)\}/h
+=\{2\sin\frac{1}{2}h\cos(x+\frac{1}{2}h)\}/h,
+\]
+当 $h\to 0$ 时，它的极限是 $\cos x$，因为 $\lim\cos(x+\frac{1}{2}h)=\cos x$（余弦是连续函数），而且 $\lim\{(\sin\frac{1}{2}h)/\frac{1}{2}h\}=1$（习题 XXXVI 第 13 题）。]
+
+\textbf{5.} \emph{曲线 $y=\phi(x)$ 的切线与法线方程。} 曲线在点 $(x_{0},y_{0})$ 处的切线，是通过 $(x_{0},y_{0})$ 且与 $OX$ 的夹角为 $\psi$ 的直线，其中 $\tan\psi=\phi'(x_{0})$。因此它的方程是
+\[
+y-y_{0}=(x-x_{0})\phi'(x_{0});
+\]
+而法线（在切点处与切线垂直的直线）\index{faxian@法线}的方程是
+\[
+(y-y_{0})\phi'(x_{0})+x-x_{0}=0.
+\]
+我们已经假定切线不平行于 $y$ 轴。在这一特殊情形下，显然切线与法线分别是 $x=x_{0}$ 与 $y=y_{0}$。
+
+\textbf{6.} 写出抛物线 $x^{2}=4ay$ 在任一点处的切线与法线方程。证明：若 $x_{0}=2a/m$，$y_{0}=a/m^{2}$，则 $(x_{0},y_{0})$ 处的切线是 $x=my+(a/m)$。
+
+\hpar{112}{}
+我们已经看到，如果 $\phi(x)$ 对某个 $x$ 值不连续，那么它就不可能对那个 $x$ 值有导数。因此，像 $1/x$ 或 $\sin(1/x)$ 这样的函数，在 $x=0$ 处没有定义，从而必然在 $x=0$ 处不连续，就不可能在 $x=0$ 处有导数。又如函数 $[x]$，它对每一个整数 $x$ 值都不连续，因而对任何这样的 $x$ 值都没有导数。
+
+\begin{remark}
+\emph{例。} 由于 $[x]$ 在每两个整数 $x$ 值之间是常数，它的导数只要存在，其值就是零。这样，$[x]$ 的导数——我们可以把它记作 $[x]'$——就是一个对一切非整数 $x$ 值等于零、而对整数值没有定义的函数。有趣的是，函数 $1-\dfrac{\sin\pi x}{\sin\pi x}$ 恰好具有完全相同的性质。
+\end{remark}
+
+我们在习题 XXXVII 第 7 题中还看到，当我们处理最简单、最显然的那类函数，如多项式、有理函数或三角函数时，最常出现的不连续类型与形如
+\[
+\phi(x)\to +\infty
+\]
+或 $\phi(x)\to -\infty$ 的关系相联系。在所有这些情形下，正如上面所考虑的那些情形一样，对 $x$ 的某些特殊值没有导数。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.76,>=Stealth]
+  % (a) y^3 = x
+  \begin{scope}[shift={(-4.8,0)}]
+    \draw[->,thick] (-1.5,0) -- (1.6,0);
+    \draw[->,thick] (0,-1.6) -- (0,1.7);
+    \draw[deepblue,very thick] plot[domain=-1.25:1.25,samples=60]
+      ({\x*\x*\x},{\x});
+    \draw[softred,thick,dashed] (0,-1.45) -- (0,1.55);
+    \fill[softred] (0,0) circle (2pt) node[right] {$P$};
+    \node at (0,-2.05) {(a) $y^{3}=x$};
+    \node[softred] at (0.62,1.35) {竖直切线};
+  \end{scope}
+  % (b) y^3 = -x
+  \begin{scope}[shift={(-1.6,0)}]
+    \draw[->,thick] (-1.5,0) -- (1.6,0);
+    \draw[->,thick] (0,-1.6) -- (0,1.7);
+    \draw[softorange,very thick] plot[domain=-1.25:1.25,samples=60]
+      ({-\x*\x*\x},{\x});
+    \draw[softred,thick,dashed] (0,-1.45) -- (0,1.55);
+    \fill[softred] (0,0) circle (2pt) node[right] {$P$};
+    \node at (0,-2.05) {(b) $y^{3}=-x$};
+    \node[softred] at (0.62,1.35) {竖直切线};
+  \end{scope}
+  % (c) y^2 = x
+  \begin{scope}[shift={(1.6,0)}]
+    \draw[->,thick] (-1.5,0) -- (1.6,0);
+    \draw[->,thick] (0,-1.6) -- (0,1.7);
+    \draw[softgreen,very thick] plot[domain=-1.25:1.25,samples=60]
+      ({\x*\x},{\x});
+    \draw[softred,thick,dashed] (0,-1.45) -- (0,1.55);
+    \fill[softred] (0,0) circle (2pt) node[left] {$P$};
+    \node at (0,-2.05) {(c) $y^{2}=x$};
+    \node[softred] at (-0.72,1.35) {竖直切线};
+  \end{scope}
+  % (d) y^2 = -x
+  \begin{scope}[shift={(4.8,0)}]
+    \draw[->,thick] (-1.6,0) -- (1.5,0);
+    \draw[->,thick] (0,-1.6) -- (0,1.7);
+    \draw[softpurple,very thick] plot[domain=-1.25:1.25,samples=60]
+      ({-\x*\x},{\x});
+    \draw[softred,thick,dashed] (0,-1.45) -- (0,1.55);
+    \fill[softred] (0,0) circle (2pt) node[right] {$P$};
+    \node at (0,-2.05) {(d) $y^{2}=-x$};
+    \node[softred] at (0.72,1.35) {竖直切线};
+  \end{scope}
+\end{tikzpicture}
+\caption{图 38：切线平行于 $OY$ 的四种典型情形（示意图）}
+\end{figure}
+
+事实上，正如 §111 (1) 所指出的，\emph{$\phi(x)$ 的一切不连续点也都是 $\phi'(x)$ 的不连续点}。但其逆命题不成立：如果我们回到 §110 的几何观点，考虑迄今搁置一旁的那种特殊情形，即 $\phi(x)$ 的图像有一条平行于 $OY$ 的切线，就可以很容易地看清这一点。这种情形可以细分为若干种，其中最典型的如图 38 所示。在情形 (c) 与 (d) 中，函数在 $P$ 的一侧是双值的，而在另一侧没有定义。在这类情形下，我们可以把在 $P$ 的这一侧或那一侧出现的两组 $\phi(x)$ 值看作定义了两个不同的函数 $\phi_{1}(x)$ 与 $\phi_{2}(x)$，曲线的上半部分对应于 $\phi_{1}(x)$。
+
+读者不难确信，在 (a) 中，当 $h\to 0$ 时
+\[
+\{\phi(x+h)-\phi(x)\}/h\to +\infty,
+\]
+而在 (b) 中
+\[
+\{\phi(x+h)-\phi(x)\}/h\to -\infty;
+\]
+同时在 (c) 中
+\[
+\{\phi_{1}(x+h)-\phi_{1}(x)\}/h\to +\infty,\quad
+\{\phi_{2}(x+h)-\phi_{2}(x)\}/h\to -\infty,
+\]
+而在 (d) 中
+\[
+\{\phi_{1}(x+h)-\phi_{1}(x)\}/h\to -\infty,\quad
+\{\phi_{2}(x+h)-\phi_{2}(x)\}/h\to +\infty,
+\]
+不过当然，在 (c) 中只能考虑 $h$ 的正值，在 (d) 中只能考虑 $h$ 的负值，而这一事实本身就排除了导数存在的可能。
+
+我们可以通过考虑由等式
+\[
+\textbf{(a)}\ y^{3}=x,\quad
+\textbf{(b)}\ y^{3}=-x,\quad
+\textbf{(c)}\ y^{2}=x,\quad
+\textbf{(d)}\ y^{2}=-x
+\]
+定义的函数，得到这四种情形的例子，其中所考察的 $x$ 的特殊值是 $x=0$。
+
+\hpar{113}{求导的几条一般法则}
+在下述各定理中，我们始终假定函数 $f(x)$ 与 $F(x)$ 对所考虑的 $x$ 值有导数 $f'(x)$ 与 $F'(x)$。
+
+\begin{theorem}
+\textbf{(1)} 若 $\phi(x)=f(x)+F(x)$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=f'(x)+F'(x).
+\]
+\end{theorem}
+
+\begin{theorem}
+\textbf{(2)} 若 $\phi(x)=kf(x)$，其中 $k$ 是常数，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=kf'(x).
+\]
+\end{theorem}
+
+我们把由习题 XXXV 第 1 题所陈述的一般定理推出这些结果，留作读者的练习。
+
+\begin{theorem}
+\textbf{(3)} 若 $\phi(x)=f(x)F(x)$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=f(x)F'(x)+f'(x)F(x).
+\]
+\end{theorem}
+
+因为
+\begin{align*}
+\phi'(x)
+&=\lim\frac{f(x+h)F(x+h)-f(x)F(x)}{h}\\
+&=\lim\left\{f(x+h)\frac{F(x+h)-F(x)}{h}\right.\\
+&\qquad\left.+F(x)\frac{f(x+h)-f(x)}{h}\right\}\\
+&=f(x)F'(x)+F(x)f'(x).
+\end{align*}
+
+\begin{theorem}
+\textbf{(4)} 若 $\phi(x)=\dfrac{1}{f(x)}$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=-\frac{f'(x)}{\{f(x)\}^{2}}.
+\]
+\end{theorem}
+
+在这个定理中，我们当然假定 $f(x)$ 对所考虑的那个特定的 $x$ 值不等于零。于是
+\[
+\phi'(x)
+=\lim\frac{1}{h}\left\{\frac{f(x)-f(x+h)}{f(x+h)f(x)}\right\}
+=-\frac{f'(x)}{\{f(x)\}^{2}}.
+\]
+
+\begin{theorem}
+\textbf{(5)} 若 $\phi(x)=\dfrac{f(x)}{F(x)}$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=\frac{f'(x)F(x)-f(x)F'(x)}{\{F(x)\}^{2}}.
+\]
+\end{theorem}
+
+这由 (3) 与 (4) 立刻得出。
+
+\begin{theorem}
+\textbf{(6)} 若 $\phi(x)=F\{f(x)\}$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=F'\{f(x)\}f'(x).
+\]
+\end{theorem}
+
+因为令
+\[
+f(x)=y,\quad f(x+h)=y+k.
+\]
+那么当 $h\to 0$ 时 $k\to 0$，并且 $k/h\to f'(x)$。于是
+\begin{align*}
+\phi'(x)
+&=\lim\frac{F\{f(x+h)\}-F\{f(x)\}}{h}\\
+&=\lim\left\{\frac{F(y+k)-F(y)}{k}\right\}
+\times\lim\left(\frac{k}{h}\right)\\
+&=F'(y)f'(x).
+\end{align*}
+
+这个定理把 (2) 与 (4) 作为特殊情形包含在内：取 $F(x)=kx$ 或 $F(x)=1/x$ 即可看出。另一个有趣的特殊情形是 $f(x)=ax+b$：这时定理表明，$F(ax+b)$ 的导数是 $aF'(ax+b)$。
+
+我们的最后一个定理需要几句预先的说明。设 $x=\psi(y)$，其中 $\psi(y)$ 在 $y$ 的某个取值区间内连续，并且按 §95 中更严格的意义稳步递增（或递减）。那么我们可以写 $y=\phi(x)$，其中 $\phi$ 是 $\psi$ 的``反''函数（§109）\index{fanhanshu@反函数}。
+
+\begin{theorem}
+\textbf{(7)} 若 $y=\phi(x)$，其中 $\phi$ 是 $\psi$ 的反函数，因而 $x=\psi(y)$，并且 $\psi(y)$ 有一个不等于零的导数 $\psi'(y)$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=\frac{1}{\psi'(y)}.
+\]
+\end{theorem}
+
+因为若 $\phi(x+h)=y+k$，则当 $h\to 0$ 时 $k\to 0$，并且
+\[
+\phi'(x)
+=\lim_{h\to 0}\frac{\phi(x+h)-\phi(x)}{(x+h)-x}
+=\lim_{k\to 0}\frac{(y+k)-y}{\psi(y+k)-\psi(y)}
+=\frac{1}{\psi'(y)}.
+\]
+最后这个函数现在可以借助于关系 $y=\phi(x)$ 用 $x$ 表示出来，因此 $\phi'(x)$ 是 $\psi'\{\phi(x)\}$ 的倒数。这个定理使我们能够在知道反函数的导数时，求出任一函数的导数。
+
+% ERRATA: §113 (6) 链式法则的证明把差商写成 {F(y+k)-F(y)}/k 与 k/h 之积，默认 k\ne 0；但当 h\to 0 时 k 可能无穷多次取零，此时该分解无意义，证明需另行处理 k=0 的情形（定理本身成立）。源文件转录者注亦指出这一点。 / The proof of the chain rule in §113 (6) writes the difference quotient as a product involving {F(y+k)-F(y)}/k, tacitly assuming k\ne 0; but k may vanish infinitely often as h\to 0, so the case k=0 needs separate treatment (the theorem itself is true).
+
+
+% ===== ch06-02.tex =====
+% Hardy《纯数学教程》第六章分块 ch06-02（§114--§118，习题 XL--XLIII）
+\hpar{114}{复函数的导数}
+迄今我们一直假定 $y=\phi(x)$ 是 $x$ 的纯\emph{实}函数。若 $y$ 是复函数 $\phi(x)+i\psi(x)$，则我们把 $y$ 的导数定义为 $\phi'(x)+i\psi'(x)$。读者不难看出，上面定理 (1)--(5) 在 $\phi(x)$ 为复函数时仍然成立。定理 (6) 与 (7) 对复函数也有相应的形式，但这要用到「复变量的函数」这一一般概念，而我们目前只在少数特殊情形中遇到过这个概念。
+
+\hpar{115}{微分学的记号\index{weifenxuejihao@微分学记号}}
+我们已经说明，我们所说的\emph{导数}常常称为\emph{微分系数}。人们常用的不只是另一个名称，还有另一套记号；函数 $y=\phi(x)$ 的导数常记作下列两个表达式之一：
+\[
+D_{x}y,\quad \frac{dy}{dx}.
+\]
+其中后者最为常用，也最为方便；但读者务必记住，$dy/dx$ 并不表示「某个数 $dy$ 除以另一个数 $dx$」：它表示「把某个运算 $D_{x}$ 或 $d/dx$ 作用于 $y=\phi(x)$ 所得的结果」，而这个运算就是先作商 $\{\phi(x+h)-\phi(x)\}/h$，再令 $h\to 0$。
+
+\begin{remark}
+当然，一种乍看如此奇特的记号若无某种理由，是不会被采用的，理由如下。分数 $\{\phi(x+h)-\phi(x)\}/h$ 的分母 $h$ 是自变量 $x$ 的两个值 $x+h$ 与 $x$ 之差；同样，分子是因变量 $y$ 的相应值 $\phi(x+h)$ 与 $\phi(x)$ 之差。这些差可分别称为 $x$ 与 $y$ 的\emph{增量}\index{zengliang@增量}，记作 $\delta x$ 与 $\delta y$。于是该分数就是 $\delta y/\delta x$，而在许多场合，把这个分数的极限——它与 $\phi'(x)$ 是同一回事——记作 $dy/dx$ 是方便的。但就目前而言，这一记号必须看作纯粹的符号。出现在其中的 $dy$ 与 $dx$ 不能分开，单独拿出来它们什么也不表示：特别地，$dy$ 与 $dx$ 并不表示 $\lim\delta y$ 与 $\lim\delta x$，因为这两个极限都恰好等于零。读者将不得不熟悉这一记号；但只要它还使他感到困惑，明智的做法是避开它，把微分系数写成 $D_{x}y$ 的形式，或者像我们在本章前面几节中所做的那样，使用 $\phi(x)$、$\phi'(x)$ 这样的记号。
+
+不过，在第 VII 章中我们将说明，怎样定义符号 $dx$ 与 $dy$，使它们具有独立的意义，并且使导数 $dy/dx$ 真正成为它们的商。
+\end{remark}
+
+§113 的定理当然可以立刻翻译成这一记号。它们可陈述如下：
+
+\textbf{(1)} 若 $y=y_{1}+y_{2}$，则
+\[
+\frac{dy}{dx}=\frac{dy_{1}}{dx}+\frac{dy_{2}}{dx};
+\]
+
+\textbf{(2)} 若 $y=ky_{1}$，则
+\[
+\frac{dy}{dx}=k\frac{dy_{1}}{dx};
+\]
+
+\textbf{(3)} 若 $y=y_{1}y_{2}$，则
+\[
+\frac{dy}{dx}=y_{1}\frac{dy_{2}}{dx}+y_{2}\frac{dy_{1}}{dx};
+\]
+
+\textbf{(4)} 若 $y=\dfrac{1}{y_{1}}$，则
+\[
+\frac{dy}{dx}=-\frac{1}{y_{1}^{2}}\,\frac{dy_{1}}{dx};
+\]
+
+\textbf{(5)} 若 $y=\dfrac{y_{1}}{y_{2}}$，则
+\[
+\frac{dy}{dx}=\biggl(y_{2}\frac{dy_{1}}{dx}-y_{1}\frac{dy_{2}}{dx}\biggr)\bigg/y_{2}^{2};
+\]
+
+\textbf{(6)} 若 $y$ 是 $x$ 的函数，而 $z$ 是 $y$ 的函数，则
+\[
+\frac{dz}{dx}=\frac{dz}{dy}\,\frac{dy}{dx};
+\]
+
+\textbf{(7)} $\dfrac{dy}{dx}=1\bigg/\biggl(\dfrac{dx}{dy}\biggr)$。
+
+\exgroup{XL}
+
+\textbf{1.} 若 $y=y_{1}y_{2}y_{3}$，则
+\[
+\frac{dy}{dx}=y_{2}y_{3}\,\frac{dy_{1}}{dx}+y_{3}y_{1}\,\frac{dy_{2}}{dx}+y_{1}y_{2}\,\frac{dy_{3}}{dx},
+\]
+而若 $y=y_{1}y_{2}\dots y_{n}$，则
+\[
+\frac{dy}{dx}=\sum_{r=1}^{n}y_{1}y_{2}\dots y_{r-1}y_{r+1}\dots y_{n}\,\frac{dy_{r}}{dx}.
+\]
+特别地，若 $y=z^{n}$，则 $dy/dx=nz^{n-1}(dz/dx)$；而若 $y=x^{n}$，则 $dy/dx=nx^{n-1}$，这已在习题 XXXIX 第 3 题中用别的方法证明过。
+
+\textbf{2.} 若 $y=y_{1}y_{2}\dots y_{n}$，则
+\[
+\frac{1}{y}\,\frac{dy}{dx}=\frac{1}{y_{1}}\,\frac{dy_{1}}{dx}+\frac{1}{y_{2}}\,\frac{dy_{2}}{dx}+\dots+\frac{1}{y_{n}}\,\frac{dy_{n}}{dx}.
+\]
+特别地，若 $y=z^{n}$，则 $\dfrac{1}{y}\,\dfrac{dy}{dx}=\dfrac{n}{z}\,\dfrac{dz}{dx}$。
+
+\hpar{116}{标准形式}
+我们现在来更系统地考察几类最简单的函数的导数形式。
+
+\textbf{A. 多项式\index{duoxiangshi@多项式}。}若 $\phi(x)=a_{0}x^{n}+a_{1}x^{n-1}+\dots+a_{n}$，则
+\[
+\phi'(x)=na_{0}x^{n-1}+(n-1)a_{1}x^{n-2}+\dots+a_{n-1}.
+\]
+有时，把 $x$ 的 $n$ 次多项式的标准形式取为所谓的\emph{二项式形式}更为方便，即
+\[
+a_{0}x^{n}+\binom{n}{1}a_{1}x^{n-1}+\binom{n}{2}a_{2}x^{n-2}+\dots+a_{n}.
+\]
+在这种情形下
+\[
+\phi'(x)=n\left\{a_{0}x^{n-1}+\binom{n-1}{1}a_{1}x^{n-2}+\binom{n-1}{2}a_{2}x^{n-3}+\dots+a_{n-1}\right\}.
+\]
+
+$\phi(x)$ 的二项式形式常象征性地写成
+\[
+(a_{0},a_{1},\dots,a_{n}\mathbin{)\kern-5pt(}x,1)^{n};
+\]
+于是
+\[
+\phi'(x)=n(a_{0},a_{1},\dots,a_{n-1}\mathbin{)\kern-5pt(}x,1)^{n-1}.
+\]
+
+我们以后将看到，$\phi(x)$ 总可以表示为 $n$ 个因子的乘积，形式为
+\[
+\phi(x)=a_{0}(x-\alpha_{1})(x-\alpha_{2})\dots(x-\alpha_{n}),
+\]
+其中各 $\alpha$ 是实数或复数。于是
+\[
+\phi'(x)=a_{0}{\textstyle\sum}(x-\alpha_{2})(x-\alpha_{3})\dots(x-\alpha_{n}),
+\]
+这一记号的意思是：作出一切可能的 $n-1$ 个因子的乘积，并把它们全部加起来。这一结果形式即使在若干个 $\alpha$ 相等时也成立；但这时右边自然有一些项是重复的。读者不难验证，若
+\[
+\phi(x)=a_{0}(x-\alpha_{1})^{m_{1}}(x-\alpha_{2})^{m_{2}}\dots(x-\alpha_{\nu})^{m_{\nu}},
+\]
+则
+\[
+\phi'(x)=a_{0}{\textstyle\sum}m_{1}(x-\alpha_{1})^{m_{1}-1}(x-\alpha_{2})^{m_{2}}\dots(x-\alpha_{\nu})^{m_{\nu}}.
+\]
+
+\exgroup{XLI}
+
+\textbf{1.} 证明：若 $\phi(x)$ 是多项式，则 $\phi'(x)$ 是把 $\phi(x+h)$ 按 $h$ 的幂展开时 $h$ 的系数。
+
+\textbf{2.} 若 $\phi(x)$ 能被 $(x-\alpha)^{2}$ 整除，则 $\phi'(x)$ 能被 $x-\alpha$ 整除；一般地，若 $\phi(x)$ 能被 $(x-\alpha)^{m}$ 整除，则 $\phi'(x)$ 能被 $(x-\alpha)^{m-1}$ 整除。
+
+\textbf{3.} 反之，若 $\phi(x)$ 与 $\phi'(x)$ \emph{都}能被 $x-\alpha$ 整除，则 $\phi(x)$ 能被 $(x-\alpha)^{2}$ 整除；若 $\phi(x)$ 能被 $x-\alpha$ 整除，而 $\phi'(x)$ 能被 $(x-\alpha)^{m-1}$ 整除，则 $\phi(x)$ 能被 $(x-\alpha)^{m}$ 整除。
+
+\textbf{4.} 说明怎样用初等代数运算尽可能完全地确定 $P(x)=0$ 的重根及其重数，其中 $P(x)$ 是多项式。
+
+[若 $H_{1}$ 是 $P$ 与 $P'$ 的最大公因式，$H_{2}$ 是 $H_{1}$ 与 $P''$ 的最大公因式，$H_{3}$ 是 $H_{2}$ 与 $P'''$ 的最大公因式，依此类推，则 $H_{1}H_{3}/H_{2}^{2}=0$ 的根是 $P=0$ 的\emph{二重}根，$H_{2}H_{4}/H_{3}^{2}=0$ 的根是\emph{三重}根，依此类推。但 $H_{1}H_{3}/H_{2}^{2}=0$、$H_{2}H_{4}/H_{3}^{2}=0$、$\dots$ 的解未必能够求出。例如若 $P(x)=(x-1)^{3}(x^{5}-x-7)^{2}$，则 $H_{1}H_{3}/H_{2}^{2}=x^{5}-x-7$，而 $H_{2}H_{4}/H_{3}^{2}=x-1$；第一个方程我们解不出来。]
+
+\textbf{5.} 求下列方程的全部根及其重数：
+\[
+x^{4}+3x^{3}-3x^{2}-11x-6=0,\quad
+x^{6}+2x^{5}-8x^{4}-14x^{3}+11x^{2}+28x+12=0.
+\]
+
+\textbf{6.} 若 $ax^{2}+2bx+c$ 有一个二重根，即具有 $a(x-\alpha)^{2}$ 的形式，则 $2(ax+b)$ 必须能被 $x-\alpha$ 整除，从而 $\alpha=-b/a$。$x$ 的这个值必须满足 $ax^{2}+2bx+c=0$。验证由此得到的条件是 $ac-b^{2}=0$。
+
+\textbf{7.} 方程 $1/(x-a)+1/(x-b)+1/(x-c)=0$ 只有在 $a=b=c$ 时才可能有一对相等的根。（数学 Tripos 考试，1905 年。）
+
+\textbf{8.} 证明：当 $G^{2}+4H^{3}=0$ 时，
+\[
+ax^{3}+3bx^{2}+3cx+d=0
+\]
+有一个二重根，其中 $H=ac-b^{2}$，$G=a^{2}d-3abc+2b^{3}$。
+
+[令 $ax+b=y$，方程化为 $y^{3}+3Hy+G=0$。它必须与 $y^{2}+H=0$ 有一个公共根。]
+
+\textbf{9.} 读者可以验证：若 $\alpha$、$\beta$、$\gamma$、$\delta$ 是
+\[
+ax^{4}+4bx^{3}+6cx^{2}+4dx+e=0
+\]
+的根，则以
+\[
+\frac{1}{12}a\{(\alpha-\beta)(\gamma-\delta)-(\gamma-\alpha)(\beta-\delta)\}
+\]
+以及把 $\alpha$、$\beta$、$\gamma$ 循环置换而得到的另外两个类似表达式为根的方程是
+\[
+4\theta^{3}-g_{2}\theta-g_{3}=0,
+\]
+其中
+\[
+g_{2}=ae-4bd+3c^{2},\quad
+g_{3}=ace+2bcd-ad^{2}-eb^{2}-c^{3}.
+\]
+显然，若 $\alpha$、$\beta$、$\gamma$、$\delta$ 中有两个相等，则这个三次方程的根中有两个相等。利用第 8 题的结果，我们推出 $g_{2}^{3}-27g_{3}^{2}=0$。
+
+\textbf{10. 多项式的罗尔定理\index{luoerdingli@罗尔定理}。}若 $\phi(x)$ 是任一多项式，则在 $\phi(x)=0$ 的任意一对根之间，必有 $\phi'(x)=0$ 的一个根。
+
+这个定理的一般证明——它不仅适用于多项式，也适用于其他类型的函数——将在后面给出。下面的证明是代数证明，只对多项式有效。我们假定 $\alpha$、$\beta$ 是两个相继的根，分别重复 $m$ 次与 $n$ 次，从而
+\[
+\phi(x)=(x-\alpha)^{m}(x-\beta)^{n}\theta(x),
+\]
+其中 $\theta(x)$ 是多项式，它对 $\alpha\le x\le\beta$ 保持同一符号，比如说正号。于是
+\begin{align*}
+\phi'(x)
+&=(x-\alpha)^{m}(x-\beta)^{n}\theta'(x)
++\{m(x-\alpha)^{m-1}(x-\beta)^{n}
++n(x-\alpha)^{m}(x-\beta)^{n-1}\}\theta(x)\\
+&=(x-\alpha)^{m-1}(x-\beta)^{n-1}
+\big[(x-\alpha)(x-\beta)\theta'(x)
++\{m(x-\beta)+n(x-\alpha)\}\theta(x)\big]\\
+&=(x-\alpha)^{m-1}(x-\beta)^{n-1}F(x),
+\end{align*}
+比如说。现在 $F(\alpha)=m(\alpha-\beta)\theta(\alpha)$，$F(\beta)=n(\beta-\alpha)\theta(\beta)$，二者符号相反。因此 $F(x)$，从而 $\phi'(x)$，在 $\alpha$ 与 $\beta$ 之间的某个 $x$ 值处为零。
+
+\hpar{117}{B. 有理函数\index{youlihanshu@有理函数}}
+若
+\[
+R(x)=\frac{P(x)}{Q(x)},
+\]
+其中 $P$ 与 $Q$ 是多项式，则由 §113 的 (5) 立刻得到
+\[
+R'(x)=\frac{P'(x)Q(x)-P(x)Q'(x)}{\{Q(x)\}^{2}},
+\]
+这个公式使我们能够写出任一有理函数的导数。不过，我们得到的这一形式未必是最简单的。若 $Q(x)$ 与 $Q'(x)$ 没有公因子，即若 $Q(x)$ 没有重因子，则它是最简单的。但若 $Q(x)$ 有重因子，则我们得到的 $R'(x)$ 的表达式还能进一步约简。
+
+对有理函数求导时，使用部分分式\index{bufenfenshi@部分分式}的方法常常非常方便。我们假定 $Q(x)$ 如 §116 中那样表示为
+\[
+a_{0}(x-\alpha_{1})^{m_{1}}(x-\alpha_{2})^{m_{2}}\dots(x-\alpha_{\nu})^{m_{\nu}}
+\]
+的形式。代数学专著中证明了\footnote{例如见克里斯特尔（Chrystal）《代数》（\textit{Algebra}）第 i 卷第 151 页起。}，$R(x)$ 可以表示为
+\begin{align*}
+\Pi(x)&+\frac{A_{1,1}}{x-\alpha_{1}}
++\frac{A_{1,2}}{(x-\alpha_{1})^{2}}+\dots
++\frac{A_{1,m_{1}}}{(x-\alpha_{1})^{m_{1}}}\\
+&+\frac{A_{2,1}}{x-\alpha_{2}}
++\frac{A_{2,2}}{(x-\alpha_{2})^{2}}+\dots
++\frac{A_{2,m_{2}}}{(x-\alpha_{2})^{m_{2}}}+\dots
+\end{align*}
+的形式，其中 $\Pi(x)$ 是多项式；也就是说，表示为一个多项式与若干个形如
+\[
+\frac{A}{(x-\alpha)^{p}}
+\]
+的项之和，其中 $\alpha$ 是 $Q(x)=0$ 的根。我们已经知道怎样求多项式的导数；而由 §113 的定理 (4)，或者当 $\alpha$ 为复数时由 §114 中所指出的它的推广，立刻得到：上面最后写出的那个有理函数的导数是
+\[
+-\frac{pA(x-\alpha)^{p-1}}{(x-\alpha)^{2p}}=-\frac{pA}{(x-\alpha)^{p+1}}.
+\]
+
+我们现在能够把一般有理函数 $R(x)$ 的导数写成
+\[
+\Pi'(x)-\frac{A_{1,1}}{(x-\alpha_{1})^{2}}
+-\frac{2A_{1,2}}{(x-\alpha_{1})^{3}}-\dots
+-\frac{A_{2,1}}{(x-\alpha_{2})^{2}}
+-\frac{2A_{2,2}}{(x-\alpha_{2})^{3}}-\dots
+\]
+的形式。顺便我们证明了：\emph{$x^{m}$ 的导数是 $mx^{m-1}$，对一切正的或负的整数 $m$ 都成立}。
+
+本节所讲的方法，在我们需要对一个有理函数求多次导数时特别有用（见习题 XLV）。
+
+\exgroup{XLII}
+
+\textbf{1.} 证明
+\[
+\frac{d}{dx}\left(\frac{x}{1+x^{2}}\right)=\frac{1-x^{2}}{(1+x^{2})^{2}},\quad
+\frac{d}{dx}\left(\frac{1-x^{2}}{1+x^{2}}\right)=-\frac{4x}{(1+x^{2})^{2}}.
+\]
+
+\textbf{2.} 证明
+\[
+\frac{d}{dx}\left(\frac{ax^{2}+2bx+c}{Ax^{2}+2Bx+C}\right)
+=\frac{(ax+b)(Bx+C)-(bx+c)(Ax+B)}{(Ax^{2}+2Bx+C)^{2}}.
+\]
+
+\textbf{3.} 若 $Q$ 有因子 $(x-\alpha)^{m}$，则 $R'$ 的分母（当 $R'$ 约成最简形式时）能被 $(x-\alpha)^{m+1}$ 整除，但不能被 $x-\alpha$ 的更高次幂整除。
+
+\textbf{4.} 在任何情形下，$R'$ 的分母都不可能有\emph{单}因子 $x-\alpha$。因此，任何分母含有单因子的有理函数（例如 $1/x$）都不可能是另一个有理函数的导数。
+
+\hpar{118}{C. 代数函数\index{daishuhanshu@代数函数}}
+前面几节的结果，连同 §113 的定理 (6)，使我们能够求出任一显式代数函数的导数。
+
+这类函数中最重要的是 $x^{m}$，其中 $m$ 是有理数。我们已经看到（§117），当 $m$ 是正的或负的整数时，这个函数的导数是 $mx^{m-1}$；我们现在来证明，这一结果对 $m$ 的一切有理数值都成立。假定 $y=x^{m}=x^{p/q}$，其中 $p$ 与 $q$ 是整数且 $q$ 为正；令 $z=x^{1/q}$，于是 $x=z^{q}$，$y=z^{p}$。则
+\[
+\frac{dy}{dx}=\biggl(\frac{dy}{dz}\biggr)\bigg/\biggl(\frac{dx}{dz}\biggr)
+=\frac{p}{q}z^{p-q}=mx^{m-1}.
+\]
+
+这一结果也可以作为习题 XXXVI 第 3 题的推论得出。因为若 $\phi(x)=x^{m}$，则我们有
+\begin{align*}
+\phi'(x)&=\lim_{h\to 0}\frac{(x+h)^{m}-x^{m}}{h}\\
+&=\lim_{\xi\to x}\frac{\xi^{m}-x^{m}}{\xi-x}=mx^{m-1}.
+\end{align*}
+显然，更一般的公式
+\[
+\frac{d}{dx}(ax+b)^{m}=ma(ax+b)^{m-1}
+\]
+对 $m$ 的一切有理数值也成立。
+
+\emph{隐}代数函数\index{yinhanshu@隐函数}的求导涉及某些理论上的困难，我们将在第 VII 章再回到这个问题。但在实际计算这种函数的导数时，并没有什么实际困难：所用的方法用一个例子便足以说明。假定 $y$ 由方程
+\[
+x^{3}+y^{3}-3axy=0
+\]
+给出。对 $x$ 求导，我们得到
+\[
+x^{2}+y^{2}\frac{dy}{dx}-a\left(y+x\frac{dy}{dx}\right)=0,
+\]
+于是
+\[
+\frac{dy}{dx}=-\frac{x^{2}-ay}{y^{2}-ax}.
+\]
+
+\exgroup{XLIII}
+
+\textbf{1.} 求下列函数的导数：
+\[
+\sqrt{\frac{1+x}{1-x}},\quad
+\sqrt{\frac{ax+b}{cx+d}},\quad
+\sqrt{\frac{ax^{2}+2bx+c}{Ax^{2}+2Bx+C}},\quad
+(ax+b)^{m}(cx+d)^{n}.
+\]
+
+\textbf{2.} 证明
+\[
+\frac{d}{dx}\left\{\frac{x}{\sqrt{a^{2}+x^{2}}}\right\}
+=\frac{a^{2}}{(a^{2}+x^{2})^{3/2}},\quad
+\frac{d}{dx}\left\{\frac{x}{\sqrt{a^{2}-x^{2}}}\right\}
+=\frac{a^{2}}{(a^{2}-x^{2})^{3/2}}.
+\]
+
+\textbf{3.} 当
+\[
+\text{(i)}\ ax^{2}+2hxy+by^{2}+2gx+2fy+c=0,\quad
+\text{(ii)}\ x^{5}+y^{5}-5ax^{2}y^{2}=0
+\]
+时，求 $y$ 的微分系数。
+
+% ERRATA: 习题 XLII 第 2 题原书公式右端漏因子 2，正确结果应为 2[(ax+b)(Bx+C)-(bx+c)(Ax+B)]/(Ax^2+2Bx+C)^2（译文照原书译出，解答册中已订正）。 / In Ex. XLII.2 the printed formula lacks a factor 2 on the right-hand side; the correct result is 2[(ax+b)(Bx+C)-(bx+c)(Ax+B)]/(Ax^2+2Bx+C)^2 (translated as printed; corrected in the solutions).
+% ERRATA: 习题 XLI 第 7 题须假定 a,b,c 为实数；且当 a=b=c 时原方程化为 3/(x-a)=0，根本无根，相等的根只是去分母后二次方程的（增）根。 / Ex. XLI.7 requires a,b,c real; and when a=b=c the equation becomes 3/(x-a)=0, which has no root at all -- the equal root belongs only to the cleared quadratic and is extraneous.
+% ERRATA: 习题 XLII 第 3 题须假定 R=P/Q 已约成最简形式（P 与 Q 互素）；否则结论不成立，如 P=Q=(x-\alpha)^m 时 R'=0。 / Ex. XLII.3 requires R=P/Q in lowest terms (P,Q coprime); otherwise it fails, e.g. P=Q=(x-\alpha)^m gives R'=0.
+% ERRATA: 习题 XLI 第 10 题（多项式罗尔定理）的证明须假定 \phi 为实系数多项式、\alpha,\beta 为相异实根；原文未明言。 / The proof of Ex. XLI.10 (Rolle's theorem for polynomials) tacitly assumes \phi has real coefficients and \alpha,\beta are distinct real roots.
+
+
+% ===== ch06-03.tex =====
+% Hardy《纯数学教程》第六章分块 ch06-03（§119--§120，习题 XLIV、XLV）
+\hpar{119}{D. 超越函数\index{chaoyuehanshu@超越函数}}
+我们已经证明过（习题 XXXIX 第 4 题）
+\[
+D_{x} \sin x =  \cos x, \quad
+D_{x} \cos x = -\sin x.
+\]
+
+利用 §113 的定理 (4) 与 (5)，读者不难验证
+\begin{alignat*}{2}
+D_{x} \tan x &= \sec^{2} x,          & D_{x} \cot x &= -\csc^{2} x,\\
+D_{x} \sec x &= \tan x \sec x, \quad & D_{x} \csc x &= -\cot x\csc x.
+\end{alignat*}
+再利用定理 (7)，便可求出通常的反三角函数\index{fansanjiaohanshu@反三角函数}的导数。读者应验证下列公式：
+\begin{alignat*}{2}
+D_{x} \arcsin x &= \pm 1/\sqrt{1 - x^{2}}, &
+D_{x} \arccos x &= \mp 1/\sqrt{1 - x^{2}},\\
+D_{x} \arctan x &= 1/(1 + x^{2}), &
+D_{x} \operatorname{arccot} x &= -1/(1 + x^{2}),\\
+D_{x} \operatorname{arcsec} x &= \pm 1/\{x\sqrt{x^{2} - 1}\}, \quad &
+D_{x} \operatorname{arccosec} x &= \mp 1/\{x\sqrt{x^{2} - 1}\}.
+\end{alignat*}
+在反正弦与反余割的情形，不定的符号与 $\cos(\arcsin x)$ 的符号相同；在反余弦与反正割的情形，不定的符号与 $\sin(\arccos x)$ 的符号相同。
+
+更一般的公式
+\[
+D_{x} \arcsin(x/a) = \pm 1/\sqrt{a^{2} - x^{2}},\quad
+D_{x} \arctan(x/a) = a/(x^{2} + a^{2}),
+\]
+同样容易由 §113 的定理 (7) 推出，也相当重要。其中第一个公式里不定的符号与 $a\cos\{\arcsin(x/a)\}$ 的符号相同，因为
+\[
+a\sqrt{1 - (x^{2}/a^{2})} = \pm\sqrt{a^{2} - x^{2}},
+\]
+正负号依 $a$ 为正还是为负而定。
+
+最后，利用 §113 的定理 (6)，我们便能对同时含有代数函数符号与三角函数符号的复合函数求导，从而写出下述习题中出现的任何这类函数的导数。
+
+\exgroup{XLIV}\footnote{在这些习题中，$m$ 是有理数，而 $a$、$b$、$\dots$、$\alpha$、$\beta$、$\dots$ 取这样的值，使得涉及它们的函数都是实值的。}
+
+\textbf{1.} 求下列函数的导数：
+\begin{gather*}
+\cos^{m} x, \quad \sin^{m} x, \quad
+\cos x^{m}, \quad \sin x^{m}, \quad
+\cos (\sin x), \quad \sin (\cos x),\\
+\sqrt{a^{2}\cos^{2} x + b^{2}\sin^{2} x}, \quad
+\frac{\cos x\sin x}{\sqrt{a^{2}\cos^{2} x + b^{2}\sin^{2} x}},\\
+x\arcsin x + \sqrt{1 - x^{2}}, \quad
+(1 + x)\arctan\sqrt{x} - \sqrt{x}.
+\end{gather*}
+
+\textbf{2.} 用求导法验证：当 $x$ 在 $0$ 与 $1$ 之间取一切值时，$\arcsin x + \arccos x$ 是常数；当 $x$ 取一切正值时，$\arctan x + \operatorname{arccot} x$ 是常数。
+
+\textbf{3.} 求下列函数的导数：
+\[
+\arcsin\sqrt{1 - x^{2}},\quad
+\arcsin\{2x\sqrt{1 - x^{2}}\},\quad
+\arctan \left(\frac{a + x}{1 - ax}\right).
+\]
+你如何解释结果为何如此简单？
+
+\textbf{4.} 对下列函数求导：
+\[
+ \frac{1}{\sqrt{ac - b^{2}}} \arctan \frac{ax + b}{\sqrt{ac - b^{2}}},\quad
+-\frac{1}{\sqrt{-a}} \arcsin\frac{ax + b}{\sqrt{b^{2} - ac}}.
+\]
+
+\textbf{5.} 证明下列每个函数的导数都是
+\[
+\frac{1}{\sqrt{(\alpha - x)(x - \beta)}}:
+\]
+\[
+2\arcsin \sqrt{\frac{x - \beta}{\alpha - \beta}},\quad
+2\arctan \sqrt{\frac{x - \beta}{\alpha - x}},\quad
+\arcsin \frac{2\sqrt{(\alpha - x)(x - \beta)}}{\alpha - \beta}.
+\]
+
+\textbf{6.} 证明
+\[
+\frac{d}{d\theta}\left\{
+  \arccos \sqrt{\frac{\cos 3\theta}{\cos^{3}\theta}}
+\right\}
+  = \sqrt{\frac{3}{\cos\theta \cos 3\theta}}.
+\]
+（1904 年数学荣誉学位考试题。）
+
+\textbf{7.} 证明
+\[
+\frac{1}{\sqrt{C(Ac - aC)}}\, \frac{d}{dx} \left[
+  \arccos \sqrt{\frac{C(ax^{2} + c)}{c(Ax^{2} + C)}}
+\right]
+  = \frac{1}{(Ax^{2} + C) \sqrt{ax^{2} + c}}.
+\]
+
+\textbf{8.} 下列每个函数的导数都是 $1/(a + b\cos x)$：
+\[
+\frac{1}{\sqrt{a^{2} - b^{2}}}
+  \arccos \left(\frac{a\cos x + b}{a + b\cos x}\right),\quad
+\frac{2}{\sqrt{a^{2} - b^{2}}}
+  \arctan \left\{\sqrt{\frac{a - b}{a + b }} \tan \frac{1}{2}x\right\}.
+\]
+
+\textbf{9.} 若 $X = a + b\cos x + c\sin x$，且
+\[
+y = \frac{1}{\sqrt{a^{2} - b^{2} -c^{2}}}
+  \arccos \frac{aX - a^{2} + b^{2} + c^{2}}{X \sqrt{b^{2} + c^{2}}},
+\]
+则 $dy/dx = 1/X$。
+
+\textbf{10.} 证明 $F[f\{\phi(x)\}]$ 的导数是 $F'[f\{\phi(x)\}]\, f'\{\phi(x)\}\phi'(x)$，并把结果推广到更复杂的情形。
+
+\textbf{11.} 若 $u$ 与 $v$ 是 $x$ 的函数，则
+\[
+D_{x} \arctan(u/v) = (vD_{x}u - uD_{x}v)/(u^{2} + v^{2}).
+\]
+
+\textbf{12.} $y = (\tan x + \sec x)^{m}$ 的导数是 $my\sec x$。
+
+\textbf{13.} $y = \cos x + i\sin x$ 的导数是 $iy$。
+
+\textbf{14.} 对 $x\cos x$、$(\sin x)/x$ 求导。证明：使曲线 $y = x\cos x$、$y = (\sin x)/x$ 的切线平行于 $x$ 轴的 $x$ 值，分别是 $\cot x = x$、$\tan x = x$ 的根。
+
+\textbf{15.} 容易看出（参看习题 XVII 第 5 题），方程 $\sin x = ax$（其中 $a$ 为正数）在 $a \geq 1$ 时除 $x = 0$ 外没有实根；在 $a < 1$ 时有有限个根，且根的个数随 $a$ 减小而增加。证明：使根的个数发生变化的 $a$ 值，正是 $\cos\xi$ 的值，其中 $\xi$ 是方程 $\tan\xi = \xi$ 的正根。［所求的 $a$ 值，就是使 $y = ax$ 与 $y = \sin x$ 相切的那些值。］
+
+\textbf{16.} 若 $x \neq 0$ 时 $\phi(x) = x^{2}\sin(1/x)$，而 $\phi(0) = 0$，则当 $x\neq 0$ 时
+\[
+\phi'(x) = 2x\sin(1/x) - \cos(1/x),
+\]
+且 $\phi'(0) = 0$。并且 $\phi'(x)$ 在 $x = 0$ 处不连续（参看 §111 的 (2)）。
+
+\textbf{17.} 求圆 $x^{2} + y^{2} = a^{2}$ 在点 $(x_{0}, y_{0})$ 处的切线与法线方程。
+
+［这里 $y = \sqrt{a^{2} - x^{2}}$，$dy/dx = -x/\sqrt{a^{2} - x^{2}}$，切线是
+\[
+y - y_{0} = (x - x_{0}) \left\{-x_{0}/\sqrt{a^{2} - x_{0}^{2}}\right\},
+\]
+可化简为 $xx_{0} + yy_{0} = a^{2}$ 的形式。法线是 $xy_{0} - yx_{0} = 0$，它当然通过原点。］
+
+\textbf{18.} 求椭圆 $(x/a)^{2} + (y/b)^{2} = 1$ 与双曲线 $(x/a)^{2} - (y/b)^{2} = 1$ 在任一点处的切线与法线方程。
+
+\textbf{19.} 曲线 $x = \phi(t)$、$y = \psi(t)$ 在参数为 $t$ 的点处的切线与法线方程分别是
+\[
+\frac{x - \phi(t)}{\phi'(t)} = \frac{y - \psi(t)}{\psi'(t)},\quad
+\{x - \phi(t)\} \phi'(t) + \{y - \psi(t)\} \psi'(t) = 0.
+\]
+
+\hpar{120}{反复求导}
+我们可以由 $\phi'(x)$ 形成一个新函数 $\phi''(x)$，正如由 $\phi(x)$ 形成 $\phi'(x)$ 一样。这个函数称为 $\phi(x)$ 的\emph{二阶导数}\index{erjie daoshu@二阶导数}或\emph{二阶微分系数}。$y = \phi(x)$ 的二阶导数也可以写成下列任一形式：
+\[
+D_{x}^{2}y,\quad
+\left(\frac{d}{dx}\right)^{2}y,\quad
+\frac{d^{2}y}{dx^{2}}.
+\]
+
+完全同样地，我们可以定义 $y = \phi(x)$ 的\emph{$n$ 阶导数或 $n$ 阶微分系数}\index{n jie daoshu@$n$ 阶导数}，它可以写成下列任一形式：
+\[
+\phi^{(n)}(x),\quad
+D_{x}^{n}y,\quad
+\left(\frac{d}{dx}\right)^{n}y,\quad
+\frac{d^{n}y}{dx^{n}}.
+\]
+但只有在少数情形下，才容易写出给定函数的 $n$ 阶微分系数的一般公式。其中一些情形见于下面的习题。
+
+\exgroup{XLV}
+
+\textbf{1.} 若 $\phi(x) = x^{m}$，则
+\[
+\phi^{(n)}(x) = m(m - 1) \dots (m - n + 1)x^{m-n}.
+\]
+由此结果便可写出任一多项式的 $n$ 阶导数。
+
+\textbf{2.} 若 $\phi(x) = (ax + b)^{m}$，则
+\[
+\phi^{(n)}(x) = m(m - 1) \dots (m - n + 1)a^{n}(ax + b)^{m-n}.
+\]
+在这两道题中，$m$ 可取任一有理数值。若 $m$ 是正整数且 $n > m$，则 $\phi^{(n)}(x) = 0$。
+
+\textbf{3.} 公式
+\[
+\left(\frac{d}{dx}\right)^{n} \frac{A}{(x - \alpha)^{p}}
+  = (-1)^{n} \frac{p(p + 1) \dots (p + n - 1)A}{(x - \alpha)^{p+n}}
+\]
+使我们能够写出任一有理函数的 $n$ 阶导数，只要它已表成部分分式之和的标准形式。
+
+\textbf{4.} 证明 $1/(1 - x^{2})$ 的 $n$ 阶导数是
+\[
+\frac{1}{2}(n!) \{(1 - x)^{-n-1} + (-1)^{n}(1 + x)^{-n-1}\}.
+\]
+
+\textbf{5.} \textbf{莱布尼茨（Leibniz）定理。}\index{laibunici dingli@莱布尼茨定理}若 $y$ 是乘积 $uv$，且我们能形成 $u$ 与 $v$ 的前 $n$ 阶导数，则可用\emph{莱布尼茨定理}形成 $y$ 的 $n$ 阶导数，其法则是
+\[
+(uv)_{n} = u_{n}v
+  + \binom{n}{1}u_{n-1}v_{1}
+  + \binom{n}{2}u_{n-2}v_{2} + \dots
+  + \binom{n}{r}u_{n-r}v_{r} + \dots + uv_{n},
+\]
+其中下标表示求导的次数，例如 $u_{n}$ 表示 $u$ 的 $n$ 阶导数。为证明这一定理，我们注意
+\begin{align*}
+(uv)_{1} &= u_{1}v + uv_{1},\\
+(uv)_{2} &= u_{2}v + 2u_{1}v_{1} + uv_{2},
+\end{align*}
+等等。显然，重复这一过程便得到形如
+\[
+(uv)_{n} = u_{n}v
+  + a_{n, 1} u_{n-1} v_{1}
+  + a_{n, 2} u_{n-2} v_{2} + \dots
+  + a_{n, r} u_{n-r} v_{r} + \dots + uv_{n}
+\]
+的公式。
+
+设当 $r = 1$、$2$、$\dots$、$n - 1$ 时 $a_{n, r} = \binom{n}{r}$，并证明：若此式成立，则当 $r = 1$、$2$、$\dots$、$n$ 时 $a_{n+1, r} = \binom{n + 1}{r}$。于是由数学归纳法原理可知，对所论的一切 $n$ 与 $r$ 的值，都有 $a_{n, r} = \binom{n}{r}$。
+
+当我们对 $(uv)_{n}$ 求导而形成 $(uv)_{n+1}$ 时，显然 $u_{n+1-r}v_{r}$ 的系数是
+\[
+a_{n, r} + a_{n, r-1} = \binom{n}{r} + \binom{n}{r - 1} = \binom{n + 1}{r}.
+\]
+这就证明了定理。
+
+\textbf{6.} $x^{m}f(x)$ 的 $n$ 阶导数是
+\begin{multline*}
+\frac{m!}{(m - n)!} x^{m-n} f(x) + n \frac{m!}{(m - n + 1)!} x^{m-n+1} f'(x)\\
+  + \frac{n(n - 1)}{1\cdot 2}\, \frac{m!}{(m - n + 2)!} x^{m-n+2} f''(x) + \dots,
+\end{multline*}
+级数继续 $n + 1$ 项，或直至终止为止。
+
+\textbf{7.} 证明 $D_{x}^{n}\cos x = \cos(x + \frac{1}{2}n\pi)$，$D_{x}^{n}\sin x = \sin(x + \frac{1}{2}n\pi)$。
+
+\textbf{8.} 若 $y = A\cos mx + B\sin mx$，则 $D_{x}^{2} y + m^{2} y = 0$。若
+\[
+y = A\cos mx + B\sin mx + P_{n}(x),
+\]
+其中 $P_{n}(x)$ 是 $n$ 次多项式，则 $D_{x}^{n+3} y + m^{2} D_{x}^{n+1} y = 0$。
+
+\textbf{9.} 若 $x^{2} D_{x}^{2}y + x D_{x} y + y = 0$，则
+\[
+x^{2} D_{x}^{n+2} y + (2n + 1)x D_{x}^{n+1} y + (n^{2} + 1) D_{x}^{n} y = 0.
+\]
+
+［用莱布尼茨定理求导 $n$ 次。］
+
+\textbf{10.} 若 $U_{n}$ 表示 $(Lx + M)/(x^{2} - 2Bx + C)$ 的 $n$ 阶导数，则
+\[
+\frac{x^{2} - 2Bx + C}{(n + 1)(n + 2)} U_{n+2}
+  + \frac{2(x - B)}{n + 1} U_{n+1} + U_{n} = 0.
+\]
+（1900 年数学荣誉学位考试题。）
+
+［先求出 $n = 0$ 时的方程；再用莱布尼茨定理求导 $n$ 次。］
+
+\textbf{11.} \textbf{$a/(a^{2} + x^{2})$ 与 $x/(a^{2} + x^{2})$ 的 $n$ 阶导数。}由于
+\[
+\frac{a}{a^{2} + x^{2}}
+  = \frac{1}{2i} \left(\frac{1}{x - ai} - \frac{1}{x + ai}\right), \quad
+\frac{x}{a^{2} + x^{2}}
+  = \frac{1}{2} \left(\frac{1}{x - ai} + \frac{1}{x + ai}\right),
+\]
+我们有
+\[
+D_{x}^{n} \left(\frac{a}{a^{2} + x^{2}}\right)
+  = \frac{(-1)^{n} n!}{2i} \left\{
+      \frac{1}{(x - ai)^{n+1}} - \frac{1}{(x + ai)^{n+1}}
+\right\},
+\]
+对 $D_{x}^{n}\{x/(a^{2} + x^{2})\}$ 也有类似的公式。若 $\rho = \sqrt{x^{2} + a^{2}}$，而 $\theta$ 是余弦与正弦分别为 $x/\rho$ 与 $a/\rho$ 的绝对值最小的角，则 $x + ai = \rho\operatorname{cis}\theta$，$x - ai = \rho\operatorname{cis}(-\theta)$，于是
+\begin{align*}
+D_{x}^{n} \{a/(a^{2} + x^{2})\}
+  &= \{(-1)^{n} n!/2i\} \rho^{-n-1}
+       [\operatorname{cis} \{(n + 1)\theta\} - \operatorname{cis} \{-(n + 1)\theta\}]\\
+  &= (-1)^{n} n!\, (x^{2} + a^{2})^{-(n+1)/2} \sin \{(n + 1) \arctan(a/x)\}.
+\end{align*}
+类似地，
+\[
+D_{x}^{n} \{x/(a^{2} + x^{2})\}
+  = (-1)^{n} n!\, (x^{2} + a^{2})^{-(n+1)/2} \cos \{(n + 1) \arctan (a/x)\}.
+\]
+
+\textbf{12.} 证明
+\begin{align*}
+D_{x}^{n} \{(\cos x)/x\}
+  &= \{P_{n} \cos(x + \frac{1}{2}n\pi)
+     + Q_{n} \sin(x + \frac{1}{2}n\pi)\}/x^{n+1},\\
+D_{x}^{n} \{(\sin x)/x\}
+  &= \{P_{n} \sin(x + \frac{1}{2}n\pi)
+     - Q_{n} \cos(x + \frac{1}{2}n\pi)\}/x^{n+1},
+\end{align*}
+其中 $P_{n}$ 与 $Q_{n}$ 分别是 $x$ 的 $n$ 次与 $n-1$ 次多项式。
+
+\textbf{13.} 建立下列公式：
+\begin{gather*}
+\frac{dx}{dy} = 1 \bigg/\biggl(\frac{dy}{dx}\biggr),\quad
+\frac{d^{2} x}{dy^{2}}
+  = -\frac{d^{2} y}{dx^{2}} \bigg/ \biggl(\frac{dy}{dx}\biggr)^{3},\\
+\frac{d^{3} x}{dy^{3}}
+  = -\biggl\{\frac{d^{3} y}{dx^{3}}\, \frac{dy}{dx}
+    - 3\biggl(\frac{d^{2} y}{dx^{2}}\biggr)\biggr\} \bigg/
+     \biggl(\frac{dy}{dx}\biggr)^{5}.
+\end{gather*}
+
+\textbf{14.} 若 $yz = 1$，且 $y_{r} = (1/r!) D_{x}^{r}y$，$z_{s} = (1/s!) D_{x}^{s}z$，则
+\[
+\frac{1}{z^{3}}
+\begin{vmatrix}
+z    & z_{1}& z_{2}\\
+z_{1}& z_{2}& z_{3}\\
+z_{2}& z_{3}& z_{4}
+\end{vmatrix}
+= \frac{1}{y^{2}}
+\begin{vmatrix}
+y_{2}& y_{3}\\
+y_{3}& y_{4}
+\end{vmatrix}.
+\]
+（1905 年数学荣誉学位考试题。）
+
+\textbf{15.} 若
+\[
+W(y, z, u) =
+\begin{vmatrix}
+y  & z  & u\\
+y' & z' & u'\\
+y''& z''& u''
+\end{vmatrix},
+\]
+其中撇号表示对 $x$ 求导，则
+\[
+W(y, z, u) = y^{3}\, W\left(1, \frac{z}{y}, \frac{u}{y}\right).
+\]
+
+\textbf{16.} 若
+\[
+ax^{2} + 2hxy + by^{2} + 2gx + 2fy + c = 0,
+\]
+则
+\[
+dy/dx = -(ax + hy + g)/(hx + by + f)
+\]
+且
+\[
+d^{2}y/dx^{2} = (abc + 2fgh - af^{2} - bg^{2} - ch^{2})/(hx + by + f)^{3}.
+\]
+
+% ERRATA: XLV.13 third formula as printed lacks the square on d2y/dx2; correct form is
+%   d3x/dy3 = -{ (d3y/dx3)(dy/dx) - 3 (d2y/dx2)^2 } / (dy/dx)^5. Translated as printed; see solutions.
+% ERRATA: XLIV.7 and XLIV.9 as printed hold only on intervals where the sign works out
+%   (e.g. x>0 in XLIV.7; X>0, X'<0 in XLIV.9) for principal branches; see solutions.
+% ERRATA: XLV.11 final formulae with arctan(a/x) need x>0 (principal value); in general
+%   theta must be the angle with cos=x/rho, sin=a/rho, not principal arctan(a/x) when x<0.
+
+
+% ===== ch06-04.tex =====
+% Hardy《纯数学教程》第六章分块 ch06-04：§121--§124，习题 XLVI
+\hpar{121}{关于导函数的几个一般定理}
+在以下全部讨论中，我们假定 $\phi(x)$ 是 $x$ 的一个函数，它对所考虑的每一个 $x$ 值都有导数 $\phi'(x)$。这一假定当然蕴含 $\phi(x)$ 的连续性。
+
+\begin{theorem}[定理 A：$\phi'(x)$ 的符号的意义]
+若 $\phi'(x_{0})>0$，则对一切小于 $x_{0}$ 而又充分接近 $x_{0}$ 的 $x$ 值，有 $\phi(x)<\phi(x_{0})$；对一切大于 $x_{0}$ 而又充分接近 $x_{0}$ 的 $x$ 值，有 $\phi(x)>\phi(x_{0})$。
+\end{theorem}
+
+这是因为当 $h\to 0$ 时，$\{\phi(x_{0}+h)-\phi(x_{0})\}/h$ 收敛于正的极限 $\phi'(x_{0})$。这只有在 $h$ 充分小时 $\phi(x_{0}+h)-\phi(x_{0})$ 与 $h$ 同号才可能，而这正是定理所断言的。当然，从几何观点看，这一结果是直观的：不等式 $\phi'(x)>0$ 表示曲线 $y=\phi(x)$ 的切线与 $x$ 轴构成正的锐角。读者应当自己叙述 $\phi'(x)<0$ 时的相应定理。
+
+由定理 A 立即推出下面这个重要定理，它通常称为罗尔定理\index{luoerdingli@罗尔定理}（Rolle's Theorem）。鉴于这一定理极为重要，不妨再强调一遍：它的真实性依赖于 $\phi'(x)$ 对所考虑的每一个 $x$ 值都存在的假定。
+
+\begin{theorem}[定理 B]
+若 $\phi(a)=0$ 且 $\phi(b)=0$，则必至少有一个介于 $a$ 与 $b$ 之间的 $x$ 值，使 $\phi'(x)=0$。
+\end{theorem}
+
+有两种可能：第一种是 $\phi(x)$ 在整个区间 $[a,b]$ 上恒等于零。此时 $\phi'(x)$ 在整个区间上也等于零。反之，若 $\phi(x)$ 并不恒等于零，则必有使 $\phi(x)$ 为正或为负的 $x$ 值。例如，设 $\phi(x)$ 有时为正。于是由 §102 的定理 2，存在一个 $x$ 值 $\xi$，它不等于 $a$ 也不等于 $b$，并且 $\phi(\xi)$ 至少不小于 $\phi(x)$ 在该区间中任何其他点的值。而 $\phi'(\xi)$ 必须等于零。因为若它为正，则由定理 A，当 $x$ 大于 $\xi$ 而又充分接近 $\xi$ 时，$\phi(x)$ 将大于 $\phi(\xi)$，于是肯定会有大于 $\phi(\xi)$ 的 $\phi(x)$ 值。类似地可以证明 $\phi'(\xi)$ 不能为负。
+
+\begin{corollary}[推论 1]
+若 $\phi(a)=\phi(b)=k$，则必有介于 $a$ 与 $b$ 之间的 $x$ 值，使 $\phi'(x)=0$。
+\end{corollary}
+
+只需令 $\phi(x)-k=\psi(x)$，再对 $\psi(x)$ 应用定理 B。
+
+\begin{corollary}[推论 2]
+若在某个区间内对一切 $x$ 值都有 $\phi'(x)>0$，则在该整个区间上，$\phi(x)$ 是 $x$ 的递增函数\index{dizenghanshu@递增函数}，这里的递增是 §95 中较严格的意义。
+\end{corollary}
+
+设 $x_{1}$ 与 $x_{2}$ 是所考虑区间中的两个 $x$ 值，且 $x_{1}<x_{2}$。我们要证明 $\phi(x_{1})<\phi(x_{2})$。首先，$\phi(x_{1})$ 不能等于 $\phi(x_{2})$；因为若如此，由定理 B，$x_{1}$ 与 $x_{2}$ 之间必有使 $\phi'(x)=0$ 的 $x$ 值。$\phi(x_{1})$ 也不能大于 $\phi(x_{2})$。因为 $\phi'(x_{1})$ 为正，由定理 A，当 $x$ 大于 $x_{1}$ 而又充分接近 $x_{1}$ 时，$\phi(x)$ 大于 $\phi(x_{1})$。由此可知，$x_{1}$ 与 $x_{2}$ 之间有一个 $x$ 值 $x_{3}$，使 $\phi(x_{3})=\phi(x_{1})$；于是由定理 B，$x_{1}$ 与 $x_{3}$ 之间有使 $\phi'(x)=0$ 的 $x$ 值。
+
+\begin{corollary}[推论 3]
+若所考虑的区间 $[a,b]$ 包含有限个例外 $x$ 值，在这些点上 $\phi'(x)$ 不存在或不为正，但 $\phi(x)$ 即使在这些例外 $x$ 值处也连续，则推论 2 的结论仍然成立。
+\end{corollary}
+
+显然，只需考虑只有一个例外 $x$ 值、且它对应于区间一端（比如 $a$）的情形。若 $a<x_{1}<x_{2}<b$，我们可以选取 $a+\epsilon$ 使 $a+\epsilon<x_{1}$，并且在 $[a+\epsilon,b]$ 上处处有 $\phi'(x)>0$，于是由推论 2 得 $\phi(x_{1})<\phi(x_{2})$。剩下的只需证明 $\phi(a)<\phi(x_{1})$。现在，当 $x_{1}$ 向 $a$ 减小时，$\phi(x_{1})$ 稳定地、且在较严格的意义下减小，所以
+\[
+\phi(a)=\phi(a+0)=\lim_{x_{1}\to a+0}\phi(x_{1})<\phi(x_{1}).
+\]
+
+\begin{corollary}[推论 4]
+若在整个区间 $[a,b]$ 上 $\phi'(x)>0$，且 $\phi(a)\geq 0$，则 $\phi(x)$ 在整个区间 $[a,b]$ 上为正。
+\end{corollary}
+
+\begin{remark}
+读者应当把这些推论中的第二个与定理 A 非常仔细地加以比较。若像在定理 A 中那样，只假定 $\phi'(x)$ 在\emph{单独一点 $x=x_{0}$} 处为正，则当 $x_{1}$ 与 $x_{2}$ 充分接近 $x_{0}$ 且 $x_{1}<x_{0}<x_{2}$ 时，我们可以证明 $\phi(x_{1})<\phi(x_{2})$。因为由定理 A，$\phi(x_{1})<\phi(x_{0})$ 而 $\phi(x_{2})>\phi(x_{0})$。但这并不能证明存在一个包含 $x_{0}$ 的区间，在其上 $\phi(x)$ 处处是稳定递增的函数，因为 $x_{1}$ 与 $x_{2}$ 位于 $x_{0}$ 两侧这一假定对我们的结论是必不可少的。我们马上还要回到这一点，并用一个具体例子加以说明（§124）。
+\end{remark}
+
+\hpar{122}{极大值与极小值}
+当 $x=\xi$ 时 $\phi(x)$ 所取的值 $\phi(\xi)$，若它大于 $\phi(x)$ 在 $x=\xi$ 的紧邻附近所取的任何其他值，即若能找到一个 $x$ 值的区间 $[\xi-\epsilon,\xi+\epsilon]$，使得当 $\xi-\epsilon<x<\xi$ 以及当 $\xi<x<\xi+\epsilon$ 时都有 $\phi(\xi)>\phi(x)$，我们就称 $\phi(\xi)$ 是一个\emph{极大值}\index{jidazhi@极大值}；\emph{极小值}\index{jixiaozhi@极小值}以类似方式定义。于是，在图 39 中，点 $A$ 对应于极大值，点 $B$ 对应于图中所示函数的极小值。应当注意，$A_{3}$ 对应于极大值、$B_{1}$ 对应于极小值这一事实，与函数在 $B_{1}$ 处的值大于在 $A_{3}$ 处的值这一事实毫无矛盾。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,gray] (-0.4,0) -- (10.6,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.4) -- (0,4.6) node[above] {$y$};
+  \draw[deepblue,very thick,smooth] plot coordinates
+    {(0.2,0.7) (1.0,3.4) (1.8,1.6) (2.7,0.9) (3.8,2.6) (4.7,3.9)
+     (5.6,2.2) (6.3,2.05) (7.0,2.2) (7.9,1.0) (8.8,0.6) (9.6,1.5) (10.2,1.15)};
+  \foreach \p/\lab/\col in {(1.0,3.4)/$A_1$/softred,(2.7,0.9)/$B_1$/softgreen,
+      (4.7,3.9)/$A_2$/softred,(6.3,2.05)/$C$/softpurple,
+      (8.8,0.6)/$B_2$/softgreen,(9.6,1.5)/$A_3$/softred}{
+    \fill[\col] \p circle (2.6pt);
+    \node[\col,above=3pt] at \p {\lab};}
+  \node[softred] at (8.8,3.9) {极大值点 $A$};
+  \node[softgreen] at (8.8,3.35) {极小值点 $B$};
+  \node[softpurple] at (8.8,2.8) {$C$：导数为零而非极值};
+\end{tikzpicture}
+\caption{图 39：极大值点 $A$ 与极小值点 $B$；$B_{1}$ 处的函数值可以大于 $A_{3}$ 处的函数值（示意图）。}
+\end{figure}
+
+\begin{theorem}[定理 C]
+$\phi(x)$ 在 $x=\xi$ 处取极大值或极小值的\emph{必要}条件是 $\phi'(\xi)=0$。\footnote{一个连续但没有导数的函数可以有极大值和极小值。我们当然假定导数存在。}
+\end{theorem}
+
+这由定理 A 立即得出。这一条件不是\emph{充分}的，看一眼图中的点 $C$ 便很清楚。例如，若 $y=x^{3}$，则 $\phi'(x)=3x^{2}$，它在 $x=0$ 时为零。但 $x=0$ 既不给出 $x^{3}$ 的极大值，也不给出极小值，这从 $x^{3}$ 的图象形状（图 10，第 45 页）是显然的。
+
+但\emph{若 $\phi'(\xi)=0$，且对一切小于 $\xi$ 而又接近 $\xi$ 的 $x$ 值有 $\phi'(x)>0$，对一切大于 $\xi$ 而又接近 $\xi$ 的 $x$ 值有 $\phi'(x)<0$，则在 $x=\xi$ 处肯定有极大值}；若这两个不等式的符号反过来，则肯定有极小值。因为这时（由 §121 的推论 3）可以确定一个区间 $[\xi-\epsilon,\xi]$，在其上 $\phi(x)$ 随 $x$ 递增；又可以确定一个区间 $[\xi,\xi+\epsilon]$，在其上 $\phi(x)$ 随 $x$ 递增而递减：而这显然保证 $\phi(\xi)$ 是极大值。
+
+这一结果也可以这样叙述。若 $\phi'(x)$ 的符号在 $x=\xi$ 处由正变负，则 $x=\xi$ 给出 $\phi(x)$ 的极大值；若 $\phi'(x)$ 的符号以相反的方式改变，则 $x=\xi$ 给出极小值。
+
+\hpar{123}{}
+还有另一种叙述极大值或极小值条件的方式，它常常很有用。设 $\phi(x)$ 有二阶导数 $\phi''(x)$：这当然并不由 $\phi'(x)$ 的存在推出，正如 $\phi'(x)$ 的存在并不由 $\phi(x)$ 的存在推出一样。但在我们目前可能遇到的情形中，这一条件一般是满足的。
+
+\begin{theorem}[定理 D]
+若 $\phi'(\xi)=0$ 且 $\phi''(\xi)\neq 0$，则 $\phi(x)$ 在 $x=\xi$ 处有极大值或极小值：当 $\phi''(\xi)<0$ 时为极大值，当 $\phi''(\xi)>0$ 时为极小值。
+\end{theorem}
+
+例如，设 $\phi''(\xi)<0$。于是由定理 A，当 $x$ 小于 $\xi$ 而又充分接近 $\xi$ 时，$\phi'(x)$ 为负；当 $x$ 大于 $\xi$ 而又充分接近 $\xi$ 时，$\phi'(x)$ 为正。于是 $x=\xi$ 给出极大值。
+
+\hpar{124}{}
+\begin{remark}
+在前面的讨论中（最后一节除外），我们只是假定了 $\phi(x)$ 对所考虑区间中的每一个 $x$ 值都有导数。若这一条件不满足，上述定理便不再成立。例如，定理 B 对函数
+\[
+y=1-\sqrt{x^{2}}
+\]
+便不成立，其中平方根取正值。该函数的图象如图 40 所示。这里 $\phi(-1)=\phi(1)=0$；但从图中显然可见，$\phi'(x)$ 在 $x$ 为负时等于 $1$，在 $x$ 为正时等于 $-1$，永不为零。当 $x=0$ 时没有导数，图象在 $P$ 处也没有切线。而在这种情形下，$x=0$ 显然给出 $\phi(x)$ 的极大值，但 $\phi'(0)$ 由于不存在，不能等于零，所以极大值的判别法失效。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \draw[->,gray] (-2.2,0) -- (2.2,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.5) -- (0,1.9) node[above] {$y$};
+  \draw[deepblue,very thick] (-1.7,-0.7) -- (0,1) -- (1.7,-0.7);
+  \fill[softred] (0,1) circle (2.6pt) node[above right,softred] {$P$（无切线）};
+  \fill[softorange] (-1,0) circle (2.4pt) node[below left] {$-1$};
+  \fill[softorange] (1,0) circle (2.4pt) node[below right] {$1$};
+  \node[deepblue] at (-1.25,0.85) {$\phi'(x)=1$};
+  \node[deepblue] at (1.25,0.85) {$\phi'(x)=-1$};
+  \node at (0,-0.95) {$y=1-\sqrt{x^{2}}=1-|x|$};
+\end{tikzpicture}
+\caption{图 40：$y=1-\sqrt{x^{2}}$ 在 $x=0$ 处取得极大值，但那里导数不存在。}
+\end{figure}
+
+然而，我们所假定的只是导数 $\phi'(x)$ 的存在。特别是，有一个假定我们并没有作出，那就是\emph{$\phi'(x)$ 本身是连续函数}。这引出一个相当微妙、但仍非常有趣的问题。一个函数 $\phi(x)$ 能否对一切 $x$ 值都有导数，而这导数本身却不连续？换言之，一条曲线能否在每一点都有切线，而切线的方向却不连续变化？读者若思考这问题的意思，并试图凭常识回答，多半会倾向于回答\emph{不能}。然而，不难看出这一回答是错的。
+
+考虑函数 $\phi(x)$，当 $x\neq 0$ 时由方程
+\[
+\phi(x)=x^{2}\sin(1/x)
+\]
+定义，并设 $\phi(0)=0$。于是 $\phi(x)$ 对一切 $x$ 值都连续。若 $x\neq 0$，则
+\[
+\phi'(x)=2x\sin(1/x)-\cos(1/x);
+\]
+而
+\[
+\phi'(0)=\lim_{h\to 0}\frac{h^{2}\sin(1/h)}{h}=0.
+\]
+于是 $\phi'(x)$ 对一切 $x$ 值都存在。但 $\phi'(x)$ 在 $x=0$ 处不连续；因为当 $x\to 0$ 时 $2x\sin(1/x)$ 趋于 $0$，而 $\cos(1/x)$ 在不定极限 $-1$ 与 $1$ 之间振荡\index{zhendang@振荡}，所以 $\phi'(x)$ 也在同样的极限之间振荡。
+
+实质上是同一个例子，也能使我们说明 §121 末尾提到的那一点。设当 $x\neq 0$ 时
+\[
+\phi(x)=x^{2}\sin(1/x)+ax,
+\]
+其中 $0<a<1$，并设 $\phi(0)=0$。于是 $\phi'(0)=a>0$。这样，§121 定理 A 的条件得到满足。但若 $x\neq 0$，则
+\[
+\phi'(x)=2x\sin(1/x)-\cos(1/x)+a,
+\]
+当 $x\to 0$ 时它在不定极限 $a-1$ 与 $a+1$ 之间振荡。由于 $a-1<0$，我们可以找到任意接近 $0$ 的 $x$ 值，使 $\phi'(x)<0$；因此不可能找到任何包含 $x=0$ 的区间，使 $\phi(x)$ 在其上处处是 $x$ 的稳定递增函数。
+
+然而，$\phi'(x)$ 不可能具有第 V 章（习题 xxxvii 第 18 题）所称的``简单''间断；例如，不可能有 $\phi'(x)\to a$（当 $x\to +0$）、$\phi'(x)\to b$（当 $x\to -0$）且 $\phi'(0)=c$，除非 $a=b=c$，而在这种情形下 $\phi'(x)$ 在 $x=0$ 处连续。证明见 §125，习题 xlvii 第 3 题。
+\end{remark}
+
+\exgroup{XLVI}
+
+\textbf{1.} 当 $\phi(x)=(x-a)^{m}(x-b)^{n}$ 或 $\phi(x)=(x-a)^{m}(x-b)^{n}(x-c)^{p}$ 时验证定理 B，其中 $m$、$n$、$p$ 为正整数，且 $a<b<c$。
+
+[第一个函数在 $x=a$ 与 $x=b$ 时为零。而
+\[
+\phi'(x)=(x-a)^{m-1}(x-b)^{n-1}\{(m+n)x-mb-na\}
+\]
+在 $x=(mb+na)/(m+n)$ 时为零，该值介于 $a$ 与 $b$ 之间。在第二种情形下，我们需要验证二次方程
+\[
+(m+n+p)x^{2}-\{m(b+c)+n(c+a)+p(a+b)\}x+mbc+nca+pab=0
+\]
+在 $a$ 与 $b$ 之间以及在 $b$ 与 $c$ 之间各有根。]
+
+\textbf{2.} 证明多项式
+\[
+2x^{3}+3x^{2}-12x+7,\qquad 3x^{4}+8x^{3}-6x^{2}-24x+19
+\]
+当 $x>1$ 时为正。
+
+\textbf{3.} 证明 $x-\sin x$ 在任意 $x$ 值区间上都是递增函数，而 $\tan x-x$ 当 $x$ 从 $-\frac{1}{2}\pi$ 递增到 $\frac{1}{2}\pi$ 时递增。对哪些 $a$ 值，$ax-\sin x$ 是 $x$ 的稳定递增或稳定递减函数？
+
+\textbf{4.} 证明 $\tan x-x$ 也从 $x=\frac{1}{2}\pi$ 到 $x=\frac{3}{2}\pi$、从 $x=\frac{3}{2}\pi$ 到 $x=\frac{5}{2}\pi$ 等等递增，并由此推出方程 $\tan x=x$ 在每一个这样的区间中恰有一个根（参看习题 xvii 第 4 题）。
+
+\textbf{5.} 由第 3 题推出：若 $x>0$，则 $\sin x-x<0$；由此推出 $\cos x-1+\frac{1}{2}x^{2}>0$；再由此推出 $\sin x-x+\frac{1}{6}x^{3}>0$。并且，一般地，证明若
+\begin{align*}
+C_{2m}&=\cos x-1+\frac{x^{2}}{2!}-\dots-(-1)^{m}\frac{x^{2m}}{(2m)!},\\
+S_{2m+1}&=\sin x-x+\frac{x^{3}}{3!}-\dots-(-1)^{m}\frac{x^{2m+1}}{(2m+1)!},
+\end{align*}
+且 $x>0$，则 $C_{2m}$ 与 $S_{2m+1}$ 依 $m$ 为奇数或偶数而分别为正或为负。
+
+\textbf{6.} 若 $f(x)$ 与 $f''(x)$ 连续，并且在区间 $[a,b]$ 的每一点同号，则该区间至多包含方程 $f(x)=0$、$f'(x)=0$ 中任一个方程的一个根。
+
+\textbf{7.} 函数 $u$、$v$ 及其导数 $u'$、$v'$ 在某个 $x$ 值区间上处处连续，并且 $uv'-u'v$ 在该区间的任何一点都不为零。证明：在 $u=0$ 的任意两个根之间必有 $v=0$ 的一个根，反之亦然。当 $u=\cos x$、$v=\sin x$ 时验证这一定理。
+
+[若 $v$ 在 $u=0$ 的两个根（比如 $\alpha$ 与 $\beta$）之间不为零，则函数 $u/v$ 在整个区间 $[\alpha,\beta]$ 上连续，并在其端点为零。于是 $(u/v)'=(u'v-uv')/v^{2}$ 必在 $\alpha$ 与 $\beta$ 之间为零，这与我们的假设矛盾。]
+
+\textbf{8.} 确定 $(x-1)^{2}(x+2)$、$x^{3}-3x$、$2x^{3}-3x^{2}-36x+10$、$4x^{3}-18x^{2}+27x-7$、$3x^{4}-4x^{3}+1$、$x^{5}-15x^{3}+3$ 的极大值与极小值（如有）。在每种情形下画出该函数图象的形状草图。
+
+[例如，考虑最后一个函数。这里 $\phi'(x)=5x^{2}(x^{2}-9)$，它在 $x=-3$、$x=0$ 与 $x=3$ 时为零。不难看出 $x=-3$ 给出极大值、$x=3$ 给出极小值，而 $x=0$ 两者都不给出，因为 $\phi'(x)$ 在 $x=0$ 的两侧都为负。]
+
+\textbf{9.} 讨论函数 $(x-a)^{m}(x-b)^{n}$ 的极大值与极小值，其中 $m$ 与 $n$ 为任意正整数，考虑依 $m$ 与 $n$ 为奇数或偶数而出现的各种情形。画出该函数的图象草图。
+
+\textbf{10.} 类似地讨论函数 $(x-a)(x-b)^{2}(x-c)^{3}$，区分对应于 $a$、$b$、$c$ 相对大小的不同假设的图象的各种形式。
+
+\textbf{11.} 证明 $(ax+b)/(cx+d)$ 没有极大值也没有极小值，无论 $a$、$b$、$c$、$d$ 取什么值。画出该函数的图象。
+
+\textbf{12.} 讨论函数
+\[
+y=(ax^{2}+2bx+c)/(Ax^{2}+2Bx+C)
+\]
+的极大值与极小值，其中分母有复根。
+
+[我们可以假定 $a$ 与 $A$ 为正。导数在
+\[
+(ax+b)(Bx+C)-(Ax+B)(bx+c)=0\qquad (1)
+\]
+时为零。此方程必须有实根。因为若不然，导数将始终同号，而这是不可能的，因为 $y$ 对一切 $x$ 值都连续，并且当 $x\to+\infty$ 或 $x\to-\infty$ 时 $y\to a/A$。不难验证：曲线与直线 $y=a/A$ 恰交于一点；并且依 $b/a>B/A$ 或 $b/a<B/A$，它对充分大的正 $x$ 值位于该直线上方、对充分大的负 $x$ 值位于该直线下方，或者反之。于是，方程 (1) 代数上较大的根在 $b/a>B/A$ 时给出极大值，在相反情形下给出极小值。]
+
+\textbf{13.} 极大值与极小值本身，就是使 $ax^{2}+2bx+c-\lambda(Ax^{2}+2Bx+C)$ 成为完全平方的那些 $\lambda$ 值。[这就是 $y=\lambda$ 与曲线相切的条件。]
+
+\textbf{14.} 一般地，$R(x)=P(x)/Q(x)$ 的极大值与极大值，都在由条件``$P(x)-\lambda Q(x)=0$ 有一对等根''所得到的那些 $\lambda$ 值之中。
+
+\textbf{15.} 若 $Ax^{2}+2Bx+C=0$ 有实根，则采用如下做法是方便的。我们有
+\[
+y-(a/A)=(\lambda x+\mu)/\{A(Ax^{2}+2Bx+C)\},
+\]
+其中 $\lambda=bA-aB$，$\mu=cA-aC$。再以 $\xi$ 记 $\lambda x+\mu$，以 $\eta$ 记 $(A/\lambda^{2})(Ay-a)$，便得到形如
+\[
+\eta=\xi/\{(\xi-p)(\xi-q)\}
+\]
+的方程。
+
+这种从 $(x,y)$ 到 $(\xi,\eta)$ 的变换，无非是保持坐标轴彼此平行的原点平移、沿每条坐标轴的尺度改变，以及（若 $\lambda<0$）横坐标轴方向的反转；所以，作为 $x$ 的函数来考虑的 $y$ 的极小值，对应于作为 $\xi$ 的函数来考虑的 $\eta$ 的极小值，反之亦然；极大值也类似。
+
+$\eta$ 对 $\xi$ 的导数在
+\[
+(\xi-p)(\xi-q)-\xi(\xi-p)-\xi(\xi-q)=0
+\]
+时为零，即在 $\xi^{2}=pq$ 时为零。于是，若 $p$ 与 $q$ 同号，导数有两个根；若它们异号，则没有根。在后一种情形下，$\eta$ 的图象形状如图 41a 所示。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+  \draw[->,gray] (-2.6,0) -- (2.6,0) node[right] {$\xi$};
+  \draw[->,gray] (0,-2.4) -- (0,2.4) node[above] {$\eta$};
+  \draw[softorange,dashed] (-1,-2.3) -- (-1,2.3) node[above] {$p$};
+  \draw[softorange,dashed] (1,-2.3) -- (1,2.3) node[above] {$q$};
+  \draw[deepblue,very thick,domain=-2.5:-1.18,samples=60] plot (\x,{\x/(\x*\x-1)});
+  \draw[deepblue,very thick,domain=-0.82:0.82,samples=60] plot (\x,{\x/(\x*\x-1)});
+  \draw[deepblue,very thick,domain=1.18:2.5,samples=60] plot (\x,{\x/(\x*\x-1)});
+  \node at (0,-2.85) {图 41a：$p,q$ 异号};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+  \draw[->,gray] (-2.6,0) -- (3.4,0) node[right] {$\xi$};
+  \draw[->,gray] (0,-2.4) -- (0,2.4) node[above] {$\eta$};
+  \draw[softorange,dashed] (0.8,-2.3) -- (0.8,2.3) node[above] {$p$};
+  \draw[softorange,dashed] (2.2,-2.3) -- (2.2,2.3) node[above] {$q$};
+  \draw[deepblue,very thick,smooth] plot coordinates {(-2.5,0.25) (-1.33,-0.55) (0,0) (0.62,1.9)};
+  \draw[deepblue,very thick,smooth] plot coordinates {(0.98,-2.1) (1.33,-1.15) (2.02,-2.1)};
+  \draw[deepblue,very thick,smooth] plot coordinates {(2.38,2.1) (3.3,0.45)};
+  \fill[softgreen] (-1.33,-0.55) circle (3pt) node[below left] {$-\sqrt{pq}$};
+  \fill[softred] (1.33,-1.15) circle (3pt) node[below] {$\sqrt{pq}$};
+  \node at (0.4,-2.85) {图 41b：$p,q$ 为正};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+  \draw[->,gray] (-2.8,0) -- (2.8,0) node[right] {$\xi$};
+  \draw[->,gray] (0,-1.6) -- (0,2.6) node[above] {$\eta$};
+  \draw[softorange,dashed] (1,-1.5) -- (1,2.5) node[above] {$p=q$};
+  \draw[deepblue,very thick,domain=-2.7:0.62,samples=80] plot (\x,{0.55*\x/(\x-1)^2});
+  \draw[deepblue,very thick,domain=1.42:2.7,samples=60] plot (\x,{0.55*\x/(\x-1)^2});
+  \fill[softgreen] (-1,-0.1375) circle (3pt) node[below left] {$-p$};
+  \node at (0,-2.05) {图 41c：$p=q$};
+\end{tikzpicture}
+\caption{图 41：$\eta=\xi/\{(\xi-p)(\xi-q)\}$ 的图象（示意图）。}
+\end{figure}
+
+当 $p$ 与 $q$ 为正时，图象的一般形状如图 41b 所示，并且不难看出 $\xi=\sqrt{pq}$ 给出极大值、$\xi=-\sqrt{pq}$ 给出极小值。\footnote{极大值是 $-1/(\sqrt{p}-\sqrt{q})^{2}$，极小值是 $-1/(\sqrt{p}+\sqrt{q})^{2}$，后者较大。}
+
+在 $p=q$ 的特殊情形下，函数为
+\[
+\eta=\xi/(\xi-p)^{2},
+\]
+其图象形状如图 41c 所示。
+
+前面的讨论在 $\lambda=0$（即 $a/A=b/B$）时失效。但在这种情形下，我们有
+\begin{align*}
+y-(a/A)&=\mu/\{A(Ax^{2}+2Bx+C)\}\\
+&=\mu/\{A^{2}(x-x_{1})(x-x_{2})\},
+\end{align*}
+比如说，而 $dy/dx=0$ 给出唯一的值 $x=\frac{1}{2}(x_{1}+x_{2})$。画出图象便可清楚地看到，依 $\mu$ 为正或为负，这一值给出极大值或极小值。图 42 所示的图象对应于前一种情形。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+  \draw[->,gray] (-3.2,0) -- (3.2,0) node[right] {$x$};
+  \draw[->,gray] (0,-2.2) -- (0,2.6) node[above] {$y-a/A$};
+  \draw[softorange,dashed] (-1.4,-2.1) -- (-1.4,2.5) node[above] {$x_1$};
+  \draw[softorange,dashed] (1.4,-2.1) -- (1.4,2.5) node[above] {$x_2$};
+  \draw[deepblue,very thick,smooth] plot coordinates {(-3.1,0.18) (-1.75,1.1) (-1.52,2.4)};
+  \draw[deepblue,very thick,smooth] plot coordinates {(-1.28,-2.0) (0,-0.85) (1.28,-2.0)};
+  \draw[deepblue,very thick,smooth] plot coordinates {(1.52,2.4) (1.75,1.1) (3.1,0.18)};
+  \fill[softred] (0,-0.85) circle (2.6pt) node[below] {$\frac{x_1+x_2}{2}$（极大值）};
+\end{tikzpicture}
+\caption{图 42：$\lambda=0$、$\mu>0$ 时 $y-a/A$ 的图象（示意图）。}
+\end{figure}
+
+[用纯代数方法对一般函数 $y=(ax^{2}+2bx+c)/(Ax^{2}+2Bx+C)$ 的完整讨论，见克里斯托尔（Chrystal）的《代数学》（\textit{Algebra}）第 i 卷第 464--467 页。]
+
+\textbf{16.} 证明：若 $\gamma$ 介于 $\alpha$ 与 $\beta$ 之间，则 $(x-\alpha)(x-\beta)/(x-\gamma)$ 当 $x$ 变化时取一切实数值；否则，它取除一个长度为 $4\sqrt{|\alpha-\gamma||\beta-\gamma|}$ 的区间中所包含的值以外的全部值。
+
+\textbf{17.} 证明
+\[
+y=\frac{x^{2}+2x+c}{x^{2}+4x+3c}
+\]
+当 $0<c<1$ 时可以取任意实数值，并画出这种情形下该函数的图象。（数学荣誉学位考试，1910 年。）
+
+\textbf{18.} 确定形如 $(ax^{2}+2bx+c)/(Ax^{2}+2Bx+C)$ 的函数，它在 $x=1$ 与 $x=-1$ 时的转折值（即极大值或极小值）分别为 $2$ 与 $3$，并且在 $x=0$ 时的值为 $2.5$。（数学荣誉学位考试，1908 年。）
+
+\textbf{19.} $(x+a)(x+b)/\{(x-a)(x-b)\}$ 的极大值与极小值，其中 $a$ 与 $b$ 为正，分别是
+\[
+-\left(\frac{\sqrt{a}+\sqrt{b}}{\sqrt{a}-\sqrt{b}}\right)^{2},\qquad
+-\left(\frac{\sqrt{a}-\sqrt{b}}{\sqrt{a}+\sqrt{b}}\right)^{2}.
+\]
+
+\textbf{20.} $(x-1)^{2}/(x+1)^{3}$ 的最大值是 $\frac{2}{27}$。
+
+\textbf{21.} 讨论
+\begin{gather*}
+x(x-1)/(x^{2}+3x+3),\qquad x^{4}/\{(x-1)(x-3)^{3}\},\\
+(x-1)^{2}(3x^{2}-2x-37)/\{(x+5)^{2}(3x^{2}-14x-1)\}
+\end{gather*}
+的极大值与极小值。（数学荣誉学位考试，1898 年。）
+
+[若把最后一个函数记作 $P(x)/Q(x)$，将会发现
+\[
+P'Q-PQ'=72(x-7)(x-3)(x-1)(x+1)(x+2)(x+5).]
+\]
+
+\textbf{22.} 求 $a\cos x+b\sin x$ 的极大值与极小值。把该函数表示成 $A\cos(x-a)$ 的形式来验证结果。
+
+\textbf{23.} 求
+\[
+a^{2}\cos^{2}x+b^{2}\sin^{2}x,\qquad
+A\cos^{2}x+2H\cos x\sin x+B\sin^{2}x
+\]
+的极大值与极小值。
+
+\textbf{24.} 证明 $\sin(x+a)/\sin(x+b)$ 没有极大值也没有极小值。画出该函数的图象。
+
+\textbf{25.} 证明函数
+\[
+\frac{\sin^{2}x}{\sin(x+a)\sin(x+b)}\qquad(0<a<b<\pi)
+\]
+有无穷多个等于 $0$ 的极小值和无穷多个等于
+\[
+-4\sin a\sin b/\sin^{2}(a-b)
+\]
+的极大值。（数学荣誉学位考试，1909 年。）
+
+\textbf{26.} $a^{2}\sec^{2}x+b^{2}\csc^{2}x$ 的最小值是 $(a+b)^{2}$。
+
+\textbf{27.} 证明 $\tan 3x\cot 2x$ 不能介于 $\frac{1}{9}$ 与 $\frac{3}{2}$ 之间。
+
+\textbf{28.} 证明：若一个直角三角形的斜边与另一边长度之和给定，则当这两边之间的夹角为 $60^{\circ}$ 时，该三角形的面积最大。（数学荣誉学位考试，1909 年。）
+
+\textbf{29.} 过定点 $(a,b)$ 作一条直线，交坐标轴 $OX$、$OY$ 于 $P$ 与 $Q$。证明 $PQ$、$OP+OQ$ 与 $OP\cdot OQ$ 的最小值分别是 $(a^{2/3}+b^{2/3})^{3/2}$、$(\sqrt{a}+\sqrt{b})^{2}$ 与 $4ab$。
+
+\textbf{30.} 椭圆的一条切线交坐标轴于 $P$ 与 $Q$。证明 $PQ$ 的最小值等于该椭圆的半轴之和。
+
+\textbf{31.} 求圆锥曲线
+\[
+ax^{2}+2hxy+by^{2}=1
+\]
+的轴的长度与方向。
+
+[与 $x$ 轴成 $\theta$ 角的半直径长度 $r$ 由
+\[
+1/r^{2}=a\cos^{2}\theta+2h\cos\theta\sin\theta+b\sin^{2}\theta
+\]
+给出。$r$ 取极大值或极小值的条件是 $\tan 2\theta=2h/(a-b)$。从这两个方程中消去 $\theta$，我们得到
+\[
+\{a-(1/r^{2})\}\{b-(1/r^{2})\}=h^{2}.]
+\]
+
+\textbf{32.} $x^{m}y^{n}$ 的最大值，其中 $x$ 与 $y$ 为正且 $x+y=k$，是
+\[
+m^{m}n^{n}k^{m+n}/(m+n)^{m+n}.
+\]
+
+\textbf{33.} $ax+by$ 的最大值，其中 $x$ 与 $y$ 为正且 $x^{2}+xy+y^{2}=3\kappa^{2}$，是
+\[
+2\kappa\sqrt{a^{2}-ab+b^{2}}.
+\]
+
+[若 $ax+by$ 为极大值，则 $a+b(dy/dx)=0$。$x$ 与 $y$ 之间的关系给出 $(2x+y)+(x+2y)(dy/dx)=0$。令 $dy/dx$ 的两个值相等。]
+
+\textbf{34.} 若 $\theta$ 与 $\phi$ 是由关系 $a\sec\theta+b\sec\phi=c$ 相联系的锐角，其中 $a$、$b$、$c$ 为正，则当 $\theta=\phi$ 时 $a\cos\theta+b\cos\phi$ 最小。
+
+% ERRATA: §123 定理 D 的证明中，原书在 phi''(xi)<0 时写 phi'(x) 在 xi 左侧为负、右侧为正，
+% 与定理 A 应用于 phi' 所得符号恰好相反（应为左侧为正、右侧为负）；译文照译。
+% ERRATA: 习题 XLVI 第 14 题原书作 "the maxima and maxima"，第二个 maxima 疑为 minima 之误；译文照译。
+% ERRATA: 习题 XLVI 第 19、21 题原书分式排版省略分母括号，译文按通常读法补明分母为乘积。
+% ERRATA: 习题 XLVI 第 15 题原书公式 y-(a/A)=(lambda x+mu)/{A(Ax^2+2Bx+C)} 中
+% lambda x 应为 2 lambda x（因 A(ax^2+2bx+c)-a(Ax^2+2Bx+C)=2(bA-aB)x+(cA-aC)）；
+% 译文照译，解答册中用改正后的仿射变换。
+
+
+% ===== ch06-05.tex =====
+\hpar{125}{中值定理}
+现在我们可以来证明另一个极其重要的一般定理了，这个定理通常称为\emph{中值定理}\index{zhongzhidingli@中值定理}，或\emph{均值定理}。
+
+\begin{theorem}
+若 $\phi(x)$ 对区间 $[a,b]$ 中的一切 $x$ 值都有导数，则在 $a$ 与 $b$ 之间存在一个 $x$ 值 $\xi$，使得
+\[
+\phi(b)-\phi(a)=(b-a)\phi'(\xi).
+\]
+\end{theorem}
+
+在给出这个定理的严格证明之前——它也许是微分学中最重要的定理——先指出它明显的几何意义是很有好处的。这意义简单说来就是（见图 43）：若曲线 $APB$ 在其全长上的每一点都有切线，则必有一点，如 $P$，在该点的切线平行于 $AB$。因为 $\phi'(\xi)$ 是 $P$ 点切线与 $OX$ 所成角的正切，而 $\{\phi(b)-\phi(a)\}/(b-a)$ 是 $AB$ 与 $OX$ 所成角的正切。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,thick,deepblue] (-0.4,0) -- (7.2,0) node[right] {$X$};
+  \draw[->,thick,deepblue] (0,-0.4) -- (0,4.6) node[above] {$Y$};
+  \node[below left] at (0,0) {$O$};
+  % curve y = phi(x), chord AB, tangent at P parallel to AB
+  \draw[very thick,deepblue] (1.0,0.9) .. controls (2.2,2.9) and (3.6,3.5) .. (4.6,3.15)
+        .. controls (5.4,2.85) and (6.0,3.0) .. (6.5,3.7);
+  \coordinate (A) at (1.0,0.9);
+  \coordinate (B) at (6.5,3.7);
+  \coordinate (P) at (3.55,3.38);
+  \draw[thick,softorange] (A) -- (B);
+  % tangent at P, parallel to AB (slope 2.8/5.5)
+  \draw[thick,softgreen] (1.85,2.51) -- (5.25,4.25);
+  \draw[dashed,softpurple] (1.0,0) -- (A);
+  \draw[dashed,softpurple] (6.5,0) -- (B);
+  \draw[dashed,softred] (3.55,0) -- (P);
+  \fill[softred] (A) circle (2.5pt) node[below left] {$A$};
+  \fill[softred] (B) circle (2.5pt) node[above right] {$B$};
+  \fill[softgreen] (P) circle (2.5pt) node[above] {$P$};
+  \node[below] at (1.0,0) {$a$};
+  \node[below] at (3.55,0) {$\xi$};
+  \node[below] at (6.5,0) {$b$};
+  \node[softorange] at (4.9,1.75) {弦 $AB$};
+  \node[softgreen] at (5.35,4.35) {$P$ 点切线};
+  \node[deepblue] at (2.15,3.55) {曲线 $APB$};
+\end{tikzpicture}
+\caption{图 43：中值定理的几何意义——曲线 $APB$ 上有一点 $P$，其切线平行于弦 $AB$（示意图）}
+\end{figure}
+
+给出严格的解析证明并不困难。考虑函数
+\[
+\phi(b)-\phi(x)-\frac{b-x}{b-a}\{\phi(b)-\phi(a)\},
+\]
+它在 $x=a$ 与 $x=b$ 时都等于零。由 §121 的定理 B 可知，存在一个值 $\xi$，使它的导数在该处等于零。而这个导数是
+\[
+\frac{\phi(b)-\phi(a)}{b-a}-\phi'(x),
+\]
+这就证明了定理。应当注意，在这个证明中并未假设 $\phi'(x)$ 连续。
+
+把中值定理写成
+\[
+\phi(b)=\phi(a)+(b-a)\phi'\{a+\theta(b-a)\}
+\]
+的形式往往是方便的，其中 $\theta$ 是介于 $0$ 与 $1$ 之间的一个数。当然，$a+\theta(b-a)$ 只不过是“$a$ 与 $b$ 之间的某一个数 $\xi$”的另一种写法。若令 $b=a+h$，便得
+\[
+\phi(a+h)=\phi(a)+h\phi'(a+\theta h),
+\]
+这正是引用该定理时最常用的形式。
+
+\exgroup{XLVII}
+
+\textbf{1.} 证明
+\[
+\phi(b)-\phi(x)-\frac{b-x}{b-a}\{\phi(b)-\phi(a)\}
+\]
+是曲线上一点的纵坐标与弦上对应点的纵坐标之差。
+
+\textbf{2.} 当 $\phi(x)=x^{2}$ 以及当 $\phi(x)=x^{3}$ 时，验证该定理。
+
+[在后一情形，我们须证明 $(b^{3}-a^{3})/(b-a)=3\xi^{2}$，其中 $a<\xi<b$；即若 $\frac13(b^{2}+ab+a^{2})=\xi^{2}$，则 $\xi$ 介于 $a$ 与 $b$ 之间。]
+
+\textbf{3.} 用中值定理建立 §124 末尾所述的定理。
+
+[由于 $\phi'(0)=c$，我们可以找到一个小的正值 $x$，使 $\{\phi(x)-\phi(0)\}/x$ 几乎等于 $c$；于是由该定理，又可找到一个小的正值 $\xi$，使 $\phi'(\xi)$ 几乎等于 $c$，这与 $\lim\limits_{x\to+0}\phi'(x)=a$ 不相容，除非 $a=c$。同样地，$b=c$。]
+
+\textbf{4.} 假设所出现的导数都是连续的，用中值定理证明 §113 的定理 (6)。
+
+[$F\{f(x)\}$ 的导数按定义是
+\[
+\lim\frac{F\{f(x+h)\}-F\{f(x)\}}{h}.
+\]
+但由中值定理，$f(x+h)=f(x)+hf'(\xi)$，其中 $\xi$ 是介于 $x$ 与 $x+h$ 之间的一个数。而
+\[
+F\{f(x)+hf'(\xi)\}=F\{f(x)\}+hf'(\xi)\,F'(\xi_{1}),
+\]
+其中 $\xi_{1}$ 是介于 $f(x)$ 与 $f(x)+hf'(\xi)$ 之间的一个数。因此 $F\{f(x)\}$ 的导数是
+\[
+\lim f'(\xi)\,F'(\xi_{1})=f'(x)\,F'\{f(x)\},
+\]
+因为当 $h\to0$ 时 $\xi\to x$ 且 $\xi_{1}\to f(x)$。]
+
+\hpar{126}{}
+中值定理为我们提供了一个结果的证明，这个结果在下文十分重要：\emph{若 $\phi'(x)=0$ 在 $x$ 的某一区间上处处成立，则 $\phi(x)$ 在该区间上是常数}。
+
+事实上，若 $a$ 与 $b$ 是该区间中任意两个 $x$ 值，则
+\[
+\phi(b)-\phi(a)=(b-a)\phi'\{a+\theta(b-a)\}=0.
+\]
+一个直接的推论是：若 $\phi'(x)=\psi'(x)$ 在某一区间上处处成立，则函数 $\phi(x)$ 与 $\psi(x)$ 在该区间上相差一个常数。
+
+\hpar{127}{积分}
+在本章中，我们已经看到，在种种情形下——包括一切最常见的情形——如何求出给定函数 $\phi(x)$ 的导数。很自然地要考虑逆问题，即\emph{确定一个函数，使它的导数是给定的函数}。
+
+设 $\psi(x)$ 是给定的函数。我们希望确定一个函数，使 $\phi'(x)=\psi(x)$。稍加思考便可看出，这个问题实际上可以分解为三个部分。
+
+\textbf{(1)} 首先，我们想知道这样的函数 $\phi(x)$ 是否\emph{真的存在}。这个问题必须与下述问题仔细区分开来：假定这样的函数存在，我们能否找到表示它的简单公式。
+
+\textbf{(2)} 我们想知道是否可能存在不止一个这样的函数，即我们想知道我们的问题是否有\emph{唯一}解；若不唯一，我们还想知道不同解之间是否存在某种简单的关系，使我们能用任何一个特定的解把它们全部表示出来。
+
+\textbf{(3)} 若解存在，我们想知道\emph{如何求出它的具体表达式}。
+
+把这三个不同的问题与求导时出现的三个相应问题加以比较，将有助于看清它们的性质。
+
+\textbf{(1)} 函数 $\phi(x)$ 可能对一切 $x$ 值都有导数，如 $x^{m}$（其中 $m$ 是正整数）或 $\sin x$。它也可能一般有导数、但并非总有导数，如 $\sqrt[3]{x}$、$\tan x$ 或 $\sec x$。它还可能从来没有导数：例如习题 XXXVII 第 20 题所考虑的函数处处不连续，显然对任何 $x$ 值都没有导数。当然，在本章中我们只限于讨论除某些特殊 $x$ 值外都连续的函数。然而 $\sqrt[3]{x}$ 的例子表明，一个连续函数可能对某个特殊的 $x$ 值没有导数，在这个例子中就是 $x=0$。是否存在\emph{从来}没有导数的连续函数，或者从来没有切线的连续曲线，是一个目前超出我们范围的进一步问题。常识说\emph{不存在}；但正如我们在 §111 已经指出的，这是高等数学证明了常识有误的情形之一。
+
+但无论如何，有一点是足够清楚的：“$\phi(x)$ 有导数 $\phi'(x)$ 吗？”这个问题在不同情形下要作不同的回答。我们可以预期，逆问题“是否存在函数 $\phi(x)$，使 $\psi(x)$ 是它的导数？”也会有不同的答案。我们已经看到，在某些情形下答案是\emph{否}：例如，若 $\psi(x)$ 是当 $x$ 小于、等于或大于 $0$ 时分别等于 $a$、$b$ 或 $c$ 的函数，则除非 $a=b=c$，答案是\emph{否}（习题 XLVII 第 3 题）。
+
+这是给定函数不连续的一种情形。然而在下文中，我们总假设 $\psi(x)$ 连续。这时答案是\emph{是}：\emph{若 $\psi(x)$ 连续，则总存在函数 $\phi(x)$，使 $\phi'(x)=\psi(x)$}。这一点的证明将在第 VII 章给出。
+
+\textbf{(2)} 第二个问题没有什么困难。在求导的情形，我们有导数的直接定义，从一开始就清楚地表明导数不可能多于一个。在逆问题的情形，答案几乎同样简单：若 $\phi(x)$ 是问题的一个解，则对常数 $C$ 的任何值，$\phi(x)+C$ 是另一个解，并且一切可能的解都包含在 $\phi(x)+C$ 的形式之中。这由 §126 立刻得出。
+
+\textbf{(3)} 实际求出 $\phi(x)$ 的实用问题，在函数由通常的函数符号经有限次组合定义时，是相当简单的。逆问题则困难得多。困难的性质将在后面看得更清楚。
+
+\begin{definition}
+若 $\psi(x)$ 是 $\phi(x)$ 的导数，则我们称 $\phi(x)$ 为 $\psi(x)$ 的一个\emph{积分}\index{jifen@积分}或\emph{积分函数}。由 $\phi(x)$ 形成 $\psi(x)$ 的运算，我们称为\emph{积分}（运算）。
+\end{definition}
+
+我们将使用记号
+\[
+\phi(x)=\int\psi(x)\,dx.
+\]
+几乎无须指出，$\int\cdots dx$ 与 $d/dx$ 一样，至少目前必须纯粹看作运算符号：$\int$ 与 $dx$ 单独拿出来时并不表示什么，正如另一个运算符号 $d/dx$ 中的 $d$ 与 $dx$ 单独拿出来时不表示什么一样。
+
+\hpar{128}{积分的实用问题}
+本章前一部分的结果使我们能立刻写出某些最常见函数的积分。例如
+\[
+\int x^{m}\,dx=\frac{x^{m+1}}{m+1},\qquad
+\int\cos x\,dx=\sin x,\qquad
+\int\sin x\,dx=-\cos x.
+\qquad (1)
+\]
+
+这些公式必须理解为：右边的函数是积分号下那个函数的\emph{一个}积分。\emph{最一般的}积分当然是给前者加上一个常数 $C$ 而得到的，这个常数称为积分的\emph{任意常数}\index{renyichangshu@任意常数}。
+
+然而第一个公式有一个例外情形，即 $m=-1$ 的情形。在这种情形下公式变得毫无意义，这正是意料之中的，因为我们已经看到（习题 XLII 第 4 题），$1/x$ 不可能是任何多项式或有理分式的导数。
+
+确实存在函数 $F(x)$ 使 $D_{x}F(x)=1/x$，这一点将在下一章证明。目前我们满足于假设它的存在。这个函数 $F(x)$ 肯定不是多项式，也不是有理函数；而且可以证明它不是代数函数。事实上可以证明，$F(x)$ 是一个本质上新的函数，独立于我们迄今考虑过的任何一类函数，也就是说，它不能用与那些函数类相对应的函数符号经有限次组合来表示。这一点的证明不幸太繁琐冗长，不便收入本书；但在第 IX 章中可以找到对这个问题的进一步讨论，那里系统地研究了 $F(x)$ 的性质。
+
+先设 $x$ 为正。于是我们写
+\[
+\int\frac{dx}{x}=\log x,
+\qquad (2)
+\]
+并称等式右边的函数为\emph{对数函数}\index{duishuhanshu@对数函数}：迄今它只对正的 $x$ 值有定义。
+
+其次设 $x$ 为负。于是 $-x$ 为正，从而由前文 $\log(-x)$ 有定义。并且
+\[
+\frac{d}{dx}\log(-x)=\frac{-1}{-x}=\frac1x,
+\]
+所以当 $x$ 为负时，
+\[
+\int\frac{dx}{x}=\log(-x).
+\qquad (3)
+\]
+
+公式 (2) 与 (3) 可以合并为公式
+\[
+\int\frac{dx}{x}=\log(\pm x)=\log|x|,
+\qquad (4)
+\]
+其中双义符号应选得使 $\pm x$ 为正：这些公式对除 $x=0$ 以外的一切实数 $x$ 都成立。
+
+\begin{remark}
+$\log x$ 的最基本性质——将在第 IX 章证明——由方程
+\[
+\log 1=0,\qquad
+\log(1/x)=-\log x,\qquad
+\log xy=\log x+\log y
+\]
+表示，其中第二个方程是第一个与第三个方程的明显推论。就本章的目的而言，实际上无须假设这些公式中任何一个成立；但它们有时能使我们把公式写得比本来可能的更紧凑。
+
+由最后一个公式可知，若 $x>0$，则 $\log x^{2}$ 等于 $2\log x$；若 $x<0$，则等于 $2\log(-x)$；在两种情形下都等于 $2\log|x|$。因此公式 (4) 中任何一个都等价于公式
+\[
+\int\frac{dx}{x}=\frac12\log x^{2}.
+\qquad (5)
+\]
+\end{remark}
+
+五个公式 (1)--(3) 是积分学中最基本的五个\emph{标准形式}。还应再加上两个，即
+\[
+\int\frac{dx}{1+x^{2}}=\arctan x,\qquad
+\int\frac{dx}{\sqrt{1-x^{2}}}=\pm\arcsin x.\footnote{确定双义符号的规则见 §119。}
+\qquad (6)
+\]
+
+\hpar{129}{多项式}
+§113 的一切一般定理当然也可以表述为积分的定理。于是首先我们有公式
+\begin{gather*}
+\int\{f(x)+F(x)\}\,dx=\int f(x)\,dx+\int F(x)\,dx,\tag{1}\\
+\int kf(x)\,dx=k\int f(x)\,dx.\tag{2}
+\end{gather*}
+
+这里当然假设任意常数已作了适当的调整。例如公式 (1) 断言：$f(x)$ 的\emph{任一}积分与 $F(x)$ 的\emph{任一}积分之和，是 $f(x)+F(x)$ 的\emph{一个}积分。
+
+这些定理使我们能立刻写出形如 $\sum A_{\nu}f_{\nu}(x)$ 的任一函数的积分，即有限个已知积分的函数的常数倍之和。特别地，我们能写出任一\emph{多项式}的积分：例如
+\[
+\int(a_{0}x^{n}+a_{1}x^{n-1}+\dots+a_{n})\,dx
+=\frac{a_{0}x^{n+1}}{n+1}+\frac{a_{1}x^{n}}{n}+\dots+a_{n}x.
+\]
+
+\hpar{130}{有理函数}
+在积分了多项式之后，很自然地接下来把注意力转向\emph{有理函数}\index{youlihanshu@有理函数}。设 $R(x)$ 是任一有理函数，按 §117 的标准形式表示，即表示为一个多项式 $\Pi(x)$ 与若干个形如 $A/(x-\alpha)^{p}$ 的项之和。
+
+我们能立刻写出多项式以及除 $p=1$ 的那些项以外的一切其他项的积分，因为
+\[
+\int\frac{A}{(x-\alpha)^{p}}\,dx
+=-\frac{A}{p-1}\,\frac{1}{(x-\alpha)^{p-1}},
+\]
+无论 $\alpha$ 是实数还是复数（§117）。
+
+$p=1$ 的那些项带来稍多一些的困难。由 §113 的定理 (6) 立刻得出
+\[
+\int F'\{f(x)\}\,f'(x)\,dx=F\{f(x)\}.
+\qquad (3)
+\]
+特别地，若取 $f(x)=ax+b$，其中 $a$ 与 $b$ 是实数，并用 $\phi(x)$ 表示 $F(x)$、用 $\psi(x)$ 表示 $F'(x)$，从而 $\phi(x)$ 是 $\psi(x)$ 的一个积分，我们便得到
+\[
+\int\psi(ax+b)\,dx=\frac1a\phi(ax+b).
+\qquad (4)
+\]
+
+于是例如
+\[
+\int\frac{dx}{ax+b}=\frac1a\log|ax+b|,
+\]
+特别地，若 $\alpha$ 是实数，
+\[
+\int\frac{dx}{x-\alpha}=\log|x-\alpha|.
+\]
+因此我们能写出 $R(x)$ 中一切 $p=1$ 且 $\alpha$ 为实数的项的积分。剩下的是 $p=1$ 且 $\alpha$ 为复数的项。
+
+为了处理这些项，我们将引入一个限制性假设，即 $R(x)$ 的一切系数都是实数。于是若 $\alpha=\gamma+\delta i$ 是 $Q(x)=0$ 的一个重数为 $m$ 的根，则它的共轭 $\bar\alpha=\gamma-\delta i$ 也是根；并且若部分分式 $A_{p}/(x-\alpha)^{p}$ 出现在 $R(x)$ 的表达式中，则 $\bar A_{p}/(x-\bar\alpha)^{p}$ 也出现，其中 $\bar A_{p}$ 是 $A_{p}$ 的共轭。这源于求部分分式所用的代数过程的性质，这些过程在代数论著中有详细的解释。\footnote{例如见克里斯特尔（Chrystal）的《代数学》（\textit{Algebra}）第 i 卷第 151--159 页。}
+
+于是，若项 $(\lambda+\mu i)/(x-\gamma-\delta i)$ 出现在 $R(x)$ 的部分分式表达式中，则项 $(\lambda-\mu i)/(x-\gamma+\delta i)$ 也会出现；这两项之和是
+\[
+\frac{2\{\lambda(x-\gamma)-\mu\delta\}}{(x-\gamma)^{2}+\delta^{2}}.
+\]
+这个分式实际上是形如
+\[
+\frac{Ax+B}{ax^{2}+2bx+c}
+\]
+的最一般的分式，其中 $b^{2}<ac$。读者很容易验证这两种形式的等价性；把 $\lambda$、$\mu$、$\gamma$、$\delta$ 用 $A$、$B$、$a$、$b$、$c$ 表示的公式是
+\[
+\lambda=A/2a,\qquad
+\mu=-D/(2a\sqrt{\Delta}),\qquad
+\gamma=-b/a,\qquad
+\delta=\sqrt{\Delta}/a,
+\]
+其中 $\Delta=ac-b^{2}$，而 $D=aB-bA$。
+
+若在 (3) 中设 $F\{f(x)\}$ 为 $\log|f(x)|$，我们便得到
+\[
+\int\frac{f'(x)}{f(x)}\,dx=\log|f(x)|;
+\qquad (5)
+\]
+若进一步设 $f(x)=(x-\lambda)^{2}+\mu^{2}$，我们便得到
+\[
+\int\frac{2(x-\lambda)}{(x-\lambda)^{2}+\mu^{2}}\,dx
+=\log\{(x-\lambda)^{2}+\mu^{2}\}.
+\]
+而凭借 §128 的方程 (6) 与上面的方程 (4)，我们有
+\[
+\int\frac{-2\delta\mu}{(x-\lambda)^{2}+\mu^{2}}\,dx
+=-2\delta\arctan\left(\frac{x-\lambda}{\mu}\right).
+\]
+
+这两个公式使我们能积分我们一直在考虑的 $R(x)$ 表达式中的那两项之和；于是我们便能写出任一实有理函数的积分，只要它的分母的一切因子都能确定。任一这样的函数的积分由以下各部分组成：\emph{一个多项式、若干个形如
+\[
+-\frac{A}{p-1}\,\frac{1}{(x-\alpha)^{p-1}}
+\]
+的有理函数、若干个对数函数，以及若干个反正切函数之和}。
+
+最后只需补充一句：若 $\alpha$ 是复数，则刚刚写出的有理函数总与另一个函数相伴出现，在后者中 $A$ 与 $\alpha$ 换成了与它们共轭的复数，并且这两个函数之和是一个实有理函数。
+
+\exgroup{XLVIII}
+
+\textbf{1.} 证明：若 $\Delta<0$，则
+\[
+\int\frac{Ax+B}{ax^{2}+2bx+c}\,dx
+=\frac{A}{2a}\log|X|+\frac{D}{2a\sqrt{-\Delta}}
+\log\left|\frac{ax+b-\sqrt{-\Delta}}{ax+b+\sqrt{-\Delta}}\right|
+\]
+（其中 $X=ax^{2}+bx+c$）；而若 $\Delta>0$，则
+\[
+\int\frac{Ax+B}{ax^{2}+2bx+c}\,dx
+=\frac{A}{2a}\log|X|+\frac{D}{2a\sqrt{\Delta}}
+\arctan\left(\frac{ax+b}{\sqrt{\Delta}}\right),
+\]
+其中 $\Delta$ 与 $D$ 的意义与第 234 页相同。
+
+\textbf{2.} 在 $ac=b^{2}$ 的特殊情形，积分是
+\[
+-\frac{D}{a(ax+b)}+\frac{A}{a}\log|ax+b|.
+\]
+
+\textbf{3.} 证明：若 $Q(x)=0$ 的根都是实数且互不相同，并且 $P(x)$ 的次数低于 $Q(x)$，则
+\[
+\int R(x)\,dx=\sum\frac{P(\alpha)}{Q'(\alpha)}\log|x-\alpha|,
+\]
+求和遍及 $Q(x)=0$ 的一切根 $\alpha$。
+
+[对应于 $\alpha$ 的那个分式的形式可以从下述事实推出：当 $x\to\alpha$ 时，
+\[
+\frac{Q(x)}{x-\alpha}\to Q'(\alpha),\qquad
+(x-\alpha)R(x)\to\frac{P(\alpha)}{Q'(\alpha)}.
+\]]
+
+\textbf{4.} 若 $Q(x)$ 的一切根都是实数，$\alpha$ 是二重根、其他根都是单根，并且 $P(x)$ 的次数低于 $Q(x)$，则积分是 $A/(x-\alpha)+A'\log|x-\alpha|+\sum B\log|x-\beta|$，其中
+\[
+A=-\frac{2P(\alpha)}{Q''(\alpha)},\qquad
+A'=\frac{2\{3P'(\alpha)Q''(\alpha)-P(a)Q'''(\alpha)\}}
+{3\{Q''(\alpha)\}^{2}},\qquad
+B=\frac{P(\beta)}{Q'(\beta)},
+\]
+求和遍及 $Q(x)=0$ 的除 $\alpha$ 以外的一切根 $\beta$。
+
+\textbf{5.} 计算
+\[
+\int\frac{dx}{\{(x-1)(x^{2}+1)\}^{2}}.
+\]
+
+[部分分式表达式是
+\[
+\frac{1}{4(x-1)^{2}}
+-\frac{1}{2(x-1)}
+-\frac{i}{8(x-i)^{2}}
++\frac{2-i}{8(x-i)}
++\frac{i}{8(x+i)^{2}}
++\frac{2+i}{8(x+i)},
+\]
+而积分是
+\[
+-\frac{1}{4(x-1)}-\frac{1}{4(x^{2}+1)}
+-\frac12\log|x-1|
++\frac14\log(x^{2}+1)
++\frac14\arctan x.
+\]]
+
+\textbf{6.} 积分下列各式：
+\begin{gather*}
+\frac{x}{(x-a)(x-b)(x-c)},\qquad
+\frac{x}{(x-a)^{2}(x-b)},\qquad
+\frac{x}{(x-a)^{2}(x-b)^{2}},\qquad
+\frac{x}{(x-a)^{3}},\\
+\frac{x}{(x^{2}+a^{2})(x^{2}+b^{2})},\qquad
+\frac{x^{2}}{(x^{2}+a^{2})(x^{2}+b)^{2}},\qquad
+\frac{x^{2}-a^{2}}{x^{2}(x^{2}+a^{2})},\qquad
+\frac{x^{2}-a^{2}}{x(x^{2}+a^{2})^{2}}.
+\end{gather*}
+
+\textbf{7.} 证明下列公式：
+\begin{alignat*}{3}
+\int\frac{dx}{1+x^{4}}
+&=\frac{1}{4\sqrt2}\biggl\{
+&&\log\biggl(\frac{1+x\sqrt2+x^{2}}{1-x\sqrt2+x^{2}}\biggr)
+&&+2\arctan\biggl(\frac{x\sqrt2}{1-x^{2}}\biggr)\biggr\},\\
+\int\frac{x^{2}\,dx}{1+x^{4}}
+&=\frac{1}{4\sqrt2}\biggl\{
+&-&\log\biggl(\frac{1+x\sqrt2+x^{2}}{1-x\sqrt2+x^{2}}\biggr)
+&&+2\arctan\biggl(\frac{x\sqrt2}{1-x^{2}}\biggr)\biggr\},\\
+\int\frac{dx}{1+x^{2}+x^{4}}
+&=\frac{1}{4\sqrt3}\biggl\{
+&\sqrt3&\log\biggl(\frac{1+x+x^{2}}{1-x+x^{2}}\biggr)
+&&+2\arctan\biggl(\frac{x\sqrt3}{1-x^{2}}\biggr)\biggr\}.
+\end{alignat*}
+
+% ERRATA: §127(3) 原文 "actually finding phi'(x)" 应为 phi(x)，译文已按 phi(x) 译。
+% ERRATA: §128 公式(6) 原文第二式被积式作 x/sqrt(1-x^2) 且缺 dx，应为 dx/sqrt(1-x^2)（其积分才是 ±arcsin x），译文已改正。
+% ERRATA: §130 后段变量由 gamma,delta 换成 lambda,mu，与前文两项之和的记号不一致（两式本身成立）；译文照原文保留。
+% ERRATA: 习题 XLVIII.1 中 X=ax^2+bx+c 应为 ax^2+2bx+c；Delta>0 时 arctan 项系数 D/(2a sqrt(Delta)) 应为 D/(a sqrt(Delta))。译文照原文保留，解答中改正。
+% ERRATA: 习题 XLVIII.4 中 A' 公式里的 P(a) 应为 P(alpha)。译文照原文保留，解答中改正。
+% ERRATA: 习题 XLVIII.6 第六式 (x^2+b)^2 疑为 (x^2+b^2)^2 之误（与前后各式记号不一致）；译文照原文保留，解答按原文求解并附改读结果。
+% NOTE: 源块末尾的 \begin{Remark} 为下一块的开头，本块未译。
+
+
+% ===== ch06-06.tex =====
+\hpar{131}{有理函数实际积分的注记}
+§130 的分析给出了求任一实有理函数 $R(x)$ 积分的一般方法，\emph{前提是我们能解方程 $Q(x)=0$}。在简单情形（如上面的习题 5），这一方法的应用相当简便。在更复杂的情形，所需的劳动有时大得难以承受，必须使用其他技巧。详细讨论积分的实际问题不在本书的目的之内。希望得到更充分资料的读者，可参阅古尔萨（Goursat）的 \textit{Cours d'Analyse}（《分析教程》）第 2 版第 1 卷第 246 页及以后，贝特朗（Bertrand）的 \textit{Calcul Intégral}（《积分学》），以及布罗姆维奇（Bromwich）博士的小册子 \textit{Elementary Integrals}（《初等积分》，Bowes and Bowes，1911）。
+
+如果方程 $Q(x)=0$ 不能用代数方法求解，那么部分分式方法自然失效，必须诉诸其他方法。\footnote{见作者的小册子《单变量函数的积分》（\textit{The integration of functions of a single variable}，\textit{Cambridge Tracts in Mathematics} 第 2 号，第 2 版，1915）。这种情况在实际中并不常发生。}
+
+\hpar{132}{代数函数}
+接下来我们自然要讨论\emph{代数}函数\index{dai shu han shu@代数函数}的积分。我们要考虑积分 $y$ 的问题，其中 $y$ 是 $x$ 的代数函数。不过，考虑一个表面上更一般的积分更为方便，即
+\[
+\int R(x,y)\,dx,
+\]
+其中 $R(x,y)$ 是 $x$ 与 $y$ 的任一有理函数。这种形式的更大普遍性只是表面上的，因为（习题 XIV 第 6 题）函数 $R(x,y)$ 本身就是 $x$ 的代数函数。事实上，选择这种形式纯粹是出于方便：像
+\[
+\frac{px+q+\sqrt{ax^{2}+2bx+c}}{px+q-\sqrt{ax^{2}+2bx+c}}
+\]
+这样的函数，把它看作 $x$ 与简单代数函数 $\sqrt{ax^{2}+2bx+c}$ 的有理函数，要比直接把它看作 $x$ 本身的代数函数方便得多。
+
+\hpar{133}{换元积分法与有理化}
+由 §130 的方程 (3) 可知，若 $\int \psi(x)\,dx=\phi(x)$，则
+\begin{equation*}
+\int \psi\{f(t)\}\,f'(t)\,dt=\phi\{f(t)\}. \tag{1}
+\end{equation*}
+
+这一方程为我们在许多情形下求 $\psi(x)$ 的积分提供了一种方法，在这些情形中积分的形式并不直接明显。它可以表述为如下规则：\emph{令 $x=f(t)$，其中 $f(t)$ 是新变量 $t$ 的任一函数，可按方便选取；乘以 $f'(t)$，并（若可能）求出 $\psi\{f(t)\}\,f'(t)$ 的积分；再把结果用 $x$ 表示}。常常会发现，应用这一规则所得到的 $t$ 的函数，其积分很容易计算。例如，当它是有理函数时总是如此，而且往往可以选取 $x$ 与 $t$ 之间的关系，使之成为有理函数。于是，$R(\sqrt{x})$ 的积分（其中 $R$ 表示有理函数）经代换 $x=t^{2}$ 化为 $2tR(t^{2})$ 的积分，即化为 $t$ 的有理函数的积分。这种积分方法称为\emph{有理化积分法}\index{you li hua ji fen fa@有理化积分法}，应用极其广泛。
+
+它对当前所考虑问题的应用是显而易见的。若能找到一个变量 $t$，使 $x$ 与 $y$ 都是 $t$ 的有理函数，设 $x=R_{1}(t)$，$y=R_{2}(t)$，则
+\[
+\int R(x,y)\,dx=\int R\{R_{1}(t),R_{2}(t)\}\,R_{1}'(t)\,dt,
+\]
+而后一个积分是 $t$ 的有理函数的积分，可用 §130 的方法计算。
+
+一般地讨论何时可能、何时不可能找到与 $x$、$y$ 按上述方式相联系的辅助变量 $t$，将超出我们目前的范围。我们只考虑几个简单而有趣的特殊情形。
+
+\hpar{134}{与圆锥曲线有关的积分}
+设 $x$ 与 $y$ 由形如
+\[
+ax^{2}+2hxy+by^{2}+2gx+2fy+c=0
+\]
+的方程相联系；换言之，$y$ 作为 $x$ 的函数的图像是一条圆锥曲线\index{yuan zhui qu xian@圆锥曲线}。设 $(\xi,\eta)$ 是圆锥曲线上的任一点，并令 $x-\xi=X$，$y-\eta=Y$。若把 $x$ 与 $y$ 的关系用 $X$ 与 $Y$ 表示，它取形式
+\[
+aX^{2}+2hXY+bY^{2}+2GX+2FY=0,
+\]
+其中 $F=h\xi+b\eta+f$，$G=a\xi+h\eta+g$。在此方程中令 $Y=tX$。便会发现 $X$ 与 $Y$ 都可表示为 $t$ 的有理函数，因而 $x$ 与 $y$ 也可如此表示，实际公式为
+\[
+x-\xi=-\frac{2(G+Ft)}{a+2ht+bt^{2}},\qquad
+y-\eta=-\frac{2t(G+Ft)}{a+2ht+bt^{2}}.
+\]
+因此，上一节所述的有理化过程可以实行。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[->,deepblue,thick] (-3.2,0)--(3.4,0) node[right]{$x$};
+\draw[->,deepblue,thick] (0,-2.4)--(0,2.6) node[above]{$y$};
+\draw[deepblue,very thick,domain=-2.7:2.7,samples=100] plot (\x,{sqrt(max(0,4-\x*\x))*0.62});
+\draw[deepblue,very thick,domain=-2.7:2.7,samples=100] plot (\x,{-sqrt(max(0,4-\x*\x))*0.62});
+\coordinate (P) at (-1.8,0.83);
+\coordinate (Q) at (1.55,-0.79);
+\draw[softorange,very thick] (-2.7,1.62)--(2.5,-1.62);
+\fill[softred] (P) circle (2.6pt) node[above left]{$(\xi,\eta)$};
+\fill[softgreen] (Q) circle (2.6pt) node[below right]{另一交点};
+\node[softorange] at (1.15,0.45) {斜率为 $t$ 的直线};
+\node[deepblue] at (0,-1.75) {圆锥曲线};
+\end{tikzpicture}
+\caption{示意图：过圆锥曲线上定点作斜率为 $t$ 的直线，另一交点的坐标是有理参数 $t$ 的有理函数。}
+\end{figure}
+
+读者应验证
+\[
+hx+by+f=-\frac12(a+2ht+bt^{2})\frac{dx}{dt},
+\]
+从而
+\[
+\int\frac{dx}{hx+by+f}=-2\int\frac{dt}{a+2ht+bt^{2}}.
+\]
+
+当 $h^{2}>ab$ 时，采用下述做法在某些方面更有利。圆锥曲线是双曲线，其渐近线平行于直线
+\[
+ax^{2}+2hxy+by^{2}=0,
+\]
+即
+\[
+b(y-\mu x)(y-\mu'x)=0.
+\]
+若令 $y-\mu x=t$，便得到
+\[
+y-\mu x=t,\qquad
+y-\mu'x=-\frac{2gx+2fy+c}{bt},
+\]
+显然可由这些方程把 $x$ 与 $y$ 算作 $t$ 的有理函数。我们将用一个重要的特殊情形来说明这一过程。
+
+\hpar{135}{积分 $\int \dfrac{dx}{\sqrt{ax^{2}+2bx+c}}$}
+特别设 $y^{2}=ax^{2}+2bx+c$，其中 $a>0$。若令 $y+x\sqrt{a}=t$，便会得到
+\[
+2\frac{dx}{dt}=\frac{(t^{2}+c)\sqrt{a}+2bt}{(t\sqrt{a}+b)^{2}},\qquad
+2y=\frac{(t^{2}+c)\sqrt{a}+2bt}{t\sqrt{a}+b},
+\]
+从而
+\begin{equation*}
+\int\frac{dx}{y}
+=\int\frac{dt}{t\sqrt{a}+b}
+=\frac{1}{\sqrt{a}}\log\left|x\sqrt{a}+y+\frac{b}{\sqrt{a}}\right|.
+\tag{1}
+\end{equation*}
+特别地，若 $a=1$，$b=0$，$c=a^{2}$，或 $a=1$，$b=0$，$c=-a^{2}$，便得到
+\begin{equation*}
+\int\frac{dx}{\sqrt{x^{2}+a^{2}}}=\log\{x+\sqrt{x^{2}+a^{2}}\},\qquad
+\int\frac{dx}{\sqrt{x^{2}-a^{2}}}=\log|x+\sqrt{x^{2}-a^{2}}|,
+\tag{2}
+\end{equation*}
+这些等式的正确性可立即用求导验证。与这些公式相联系的还有第三个公式
+\begin{equation*}
+\int\frac{dx}{\sqrt{a^{2}-x^{2}}}=\arcsin(x/a),
+\tag{3}
+\end{equation*}
+它对应于本节一般积分中 $a<0$ 的情形。在 (3) 中假定 $a>0$；若 $a<0$，则积分是 $\arcsin(x/|a|)$（参看 §119）。在实际计算中，我们应把一般积分化为（如下一节那样）这些标准形式之一或另一来求值。
+
+公式 (3) 看起来与公式 (2) 很不相同：在读过第 X 章之前，读者还难以理解它们之间的联系。
+
+\hpar{136}{积分 $\int \dfrac{\lambda x+\mu}{\sqrt{ax^{2}+2bx+c}}\,dx$}
+这一积分在一切情形下都可借助前几节的结果求出。最方便的做法如下。由于
+\begin{gather*}
+\lambda x+\mu=(\lambda/a)(ax+b)+\mu-(\lambda b/a),\\
+\int\frac{ax+b}{\sqrt{ax^{2}+2bx+c}}\,dx=\sqrt{ax^{2}+2bx+c},
+\end{gather*}
+我们有
+\[
+\int\frac{(\lambda x+\mu)\,dx}{\sqrt{ax^{2}+2bx+c}}
+=\frac{\lambda}{a}\sqrt{ax^{2}+2bx+c}
++\left(\mu-\frac{\lambda b}{a}\right)
+\int\frac{dx}{\sqrt{ax^{2}+2bx+c}}.
+\]
+
+在最后一个积分中，$a$ 可正可负。若 $a$ 为正，令 $x\sqrt{a}+(b/\sqrt{a})=t$，便得到
+\[
+\frac{1}{\sqrt{a}}\int\frac{dt}{\sqrt{t^{2}+\kappa}},
+\]
+其中 $\kappa=(ac-b^{2})/a$。若 $a$ 为负，记 $A=-a$，并令 $x\sqrt{A}-(b/\sqrt{A})=t$，便得到
+\[
+\frac{1}{\sqrt{-a}}\int\frac{dt}{\sqrt{-\kappa-t^{2}}}.
+\]
+
+由此可见，在任何情形下，这一积分的计算都可归结为 §135 所考虑的积分的计算，而后一积分又可化为下列三种形式之一：
+\[
+\int\frac{dt}{\sqrt{t^{2}+a^{2}}},\qquad
+\int\frac{dt}{\sqrt{t^{2}-a^{2}}},\qquad
+\int\frac{dt}{\sqrt{a^{2}-t^{2}}}.
+\]
+
+\hpar{137}{积分 $\int(\lambda x+\mu)\sqrt{ax^{2}+2bx+c}\,dx$}
+用完全相同的方法，我们得到
+\[
+\begin{aligned}
+&\int(\lambda x+\mu)\sqrt{ax^{2}+2bx+c}\,dx\\
+&\qquad=\left(\frac{\lambda}{3a}\right)(ax^{2}+2bx+c)^{3/2}
++\left(\mu-\frac{\lambda b}{a}\right)\int\sqrt{ax^{2}+2bx+c}\,dx;
+\end{aligned}
+\]
+而最后一个积分可化为下列三种形式之一：
+\[
+\int\sqrt{t^{2}+a^{2}}\,dt,\qquad
+\int\sqrt{t^{2}-a^{2}}\,dt,\qquad
+\int\sqrt{a^{2}-t^{2}}\,dt.
+\]
+为了求出这些积分，此时引入积分学中的另一个一般定理是方便的。
+
+\hpar{138}{分部积分法}
+\emph{分部积分法}\index{fen bu ji fen fa@分部积分法}定理不过是 §113 所证明的乘积求导法则的另一种表述。由 §113 的定理 (3) 立即得到
+\[
+\int f'(x)F(x)\,dx=f(x)F(x)-\int f(x)F'(x)\,dx.
+\]
+我们想积分的函数可能可以表示为 $f'(x)F(x)$ 的形式，而 $f(x)F'(x)$ 又可以积分。例如，设 $\phi(x)=x\psi(x)$，其中 $\psi(x)$ 是已知函数 $\chi(x)$ 的二阶导数。则
+\[
+\int\phi(x)\,dx
+=\int x\chi''(x)\,dx
+=x\chi'(x)-\int\chi'(x)\,dx
+=x\chi'(x)-\chi(x).
+\]
+
+我们可用这一方法来计算上一节的积分，以说明它的用法。取
+\[
+f(x)=ax+b,\qquad
+F(x)=\sqrt{ax^{2}+2bx+c}=y,
+\]
+便得到
+\begin{align*}
+a\int y\,dx
+&=(ax+b)y-\int\frac{(ax+b)^{2}}{y}\,dx\\
+&=(ax+b)y-a\int y\,dx+(ac-b^{2})\int\frac{dx}{y},
+\end{align*}
+从而
+\[
+\int y\,dx=\frac{(ax+b)y}{2a}+\frac{ac-b^{2}}{2a}\int\frac{dx}{y};
+\]
+而我们已经知道（§135）如何求最后一个积分。
+
+\exgroup{XLIX}
+\textbf{1.} 证明：若 $a>0$，则
+\begin{align*}
+\int\sqrt{x^{2}+a^{2}}\,dx
+&=\frac12x\sqrt{x^{2}+a^{2}}
++\frac12a^{2}\log\{x+\sqrt{x^{2}+a^{2}}\},\\
+\int\sqrt{x^{2}-a^{2}}\,dx
+&=\frac12x\sqrt{x^{2}-a^{2}}
+-\frac12a^{2}\log|x+\sqrt{x^{2}-a^{2}}|,\\
+\int\sqrt{a^{2}-x^{2}}\,dx
+&=\frac12x\sqrt{a^{2}-x^{2}}
++\frac12a^{2}\arcsin(x/a).
+\end{align*}
+
+\textbf{2.} 用代换 $x=a\sin\theta$ 计算积分 $\int\dfrac{dx}{\sqrt{a^{2}-x^{2}}}$、$\int\sqrt{a^{2}-x^{2}}\,dx$，并验证结果与 §135 和习题 1 所得结果一致。
+
+\textbf{3.} 用三种方法计算 $\int x(x+a)^{m}\,dx$，其中 $m$ 是任一有理数，即 (i) 用分部积分法，(ii) 用代换 $(x+a)^{m}=t$，(iii) 把 $x$ 写成 $(x+a)-a$；并验证结果一致。
+
+\textbf{4.} 用代换 $ax+b=1/t$ 与 $x=1/u$ 证明（采用 §130 与 §138 的记号）
+\[
+\int\frac{dx}{y^{3}}=\frac{ax+b}{\Delta y},\qquad
+\int\frac{x\,dx}{y^{3}}=-\frac{bx+c}{\Delta y}.
+\]
+
+\textbf{5.} 用三种方法计算 $\int\dfrac{dx}{\sqrt{(x-a)(b-x)}}$，其中 $b>a$，即 (i) 用前几节的方法，(ii) 用代换 $(b-x)/(x-a)=t^{2}$，(iii) 用代换 $x=a\cos^{2}\theta+b\sin^{2}\theta$；并验证结果一致。
+
+\textbf{6.} 求 $\sqrt{(x-a)(b-x)}$ 与 $\sqrt{(b-x)/(x-a)}$ 的积分。
+
+\textbf{7.} 用代换 $2x+a+b=\frac12(a-b)\{t^{2}+(1/t)^{2}\}$，或把分子分母同乘 $\sqrt{x+a}-\sqrt{x+b}$，证明：若 $a>b$，则
+\[
+\int\frac{dx}{\sqrt{x+a}+\sqrt{x+b}}
+=\frac12\sqrt{a-b}\left(t+\frac{1}{3t^{3}}\right).
+\]
+
+\textbf{8.} 找一个代换，把 $\int\dfrac{dx}{(x+a)^{3/2}+(x-a)^{3/2}}$ 化为有理函数的积分。（数学荣誉考试，1899。）
+
+\textbf{9.} 证明 $\int R\{x,\sqrt[n]{ax+b}\}\,dx$ 经代换 $ax+b=y^{n}$ 化为有理函数的积分。
+
+\textbf{10.} 证明
+\[
+\int f''(x)F(x)\,dx=f'(x)F(x)-f(x)F'(x)+\int f(x)F''(x)\,dx,
+\]
+一般地，
+\[
+\begin{aligned}
+&\int f^{(n)}(x)F(x)\,dx\\
+&\qquad=f^{(n-1)}(x)F(x)-f^{(n-2)}(x)F'(x)+\dots
++(-1)^{n}\int f(x)F^{(n)}(x)\,dx.
+\end{aligned}
+\]
+
+\textbf{11.} 积分 $\int(1+x)^{p}x^{q}\,dx$（其中 $p$ 与 $q$ 是有理数）可在三种情形下求出，即 (i) 若 $p$ 是整数，(ii) 若 $q$ 是整数，(iii) 若 $p+q$ 是整数。[在情形 (i) 令 $x=u^{s}$，其中 $s$ 是 $q$ 的分母；在情形 (ii) 令 $1+x=t^{s}$，其中 $s$ 是 $p$ 的分母；在情形 (iii) 令 $1+x=xt^{s}$，其中 $s$ 是 $p$ 的分母。]
+
+\textbf{12.} 积分 $\int x^{m}(ax^{n}+b)^{q}\,dx$ 可经代换 $ax^{n}=bt$ 化为前一积分。[在实际计算中，这类具体积分往往最方便用“递推公式”计算（参看杂题 VI 第 39 题）。]
+
+\textbf{13.} 积分 $\int R\{x,\sqrt{ax+b},\sqrt{cx+d}\}\,dx$ 可经代换
+\[
+4x=-(b/a)\{t+(1/t)\}^{2}-(d/c)\{t-(1/t)\}^{2}
+\]
+化为有理函数的积分。
+
+\textbf{14.} 把 $\int R(x,y)\,dx$（其中 $y^{2}(x-y)=x^{2}$）化为有理函数的积分。[令 $y=tx$，得到 $x=1/\{t^{2}(1-t)\}$，$y=1/\{t(1-t)\}$。]
+
+\textbf{15.} 用同样的方法化简积分，其中 (a) $y(x-y)^{2}=x$，(b) $(x^{2}+y^{2})^{2}=a^{2}(x^{2}-y^{2})$。[在情形 (a) 令 $x-y=t$；在情形 (b) 令 $x^{2}+y^{2}=t(x-y)$，便得到
+\[
+x=a^{2}t(t^{2}+a^{2})/(t^{4}+a^{4}),\qquad
+y=a^{2}t(t^{2}-a^{2})/(t^{4}+a^{4}).]
+\]
+
+\textbf{16.} 若 $y(x-y)^{2}=x$，则
+\[
+\int\frac{dx}{x-3y}=\frac12\log\{(x-y)^{2}-1\}.
+\]
+
+\textbf{17.} 若 $(x^{2}+y^{2})^{2}=2c^{2}(x^{2}-y^{2})$，则
+\[
+\int\frac{dx}{y(x^{2}+y^{2}+c^{2})}
+=-\frac{1}{c^{2}}\log\left(\frac{x^{2}+y^{2}}{x-y}\right).
+\]
+
+\hpar{139}{一般积分 $\int R(x,y)\,dx$，其中 $y^{2}=ax^{2}+2bx+c$}
+与 §134 所考虑的类型相同、并与特殊圆锥曲线 $y^{2}=ax^{2}+2bx+c$ 相联系的最一般积分是
+\begin{equation*}
+\int R(x,\sqrt{X})\,dx, \tag{1}
+\end{equation*}
+其中 $X=y^{2}=ax^{2}+2bx+c$。我们假定 $R$ 是\emph{实}函数。
+
+被积函数是 $P/Q$ 的形式，其中 $P$ 与 $Q$ 是 $x$ 与 $\sqrt{X}$ 的多项式。因此它可化为
+\[
+\frac{A+B\sqrt{X}}{C+D\sqrt{X}}
+=\frac{(A+B\sqrt{X})(C-D\sqrt{X})}{C^{2}-D^{2}X}
+=E+F\sqrt{X}
+\]
+的形式，其中 $A$、$B$、$\dots$ 是 $x$ 的有理函数。出现的新问题只是求形如 $F\sqrt{X}$ 的函数的积分，或者等价地，求 $G/\sqrt{X}$ 的积分，其中 $G$ 是 $x$ 的有理函数。而积分
+\begin{equation*}
+\int\frac{G}{\sqrt{X}}\,dx \tag{2}
+\end{equation*}
+总可通过把 $G$ 分解为部分分式来求值。这样做时，可能出现三种不同类型的积分。
+
+(i) 首先，可能有形如
+\begin{equation*}
+\int\frac{x^{m}}{\sqrt{X}}\,dx \tag{3}
+\end{equation*}
+的积分，其中 $m$ 是正整数。$m=0$ 或 $m=1$ 的情形已在 §136 中处理。为了计算对应于更大 $m$ 值的积分，我们注意到
+\[
+\frac{d}{dx}(x^{m-1}\sqrt{X})
+=(m-1)x^{m-2}\sqrt{X}+\frac{(ax+b)x^{m-1}}{\sqrt{X}}
+=\frac{\alpha x^{m}+\beta x^{m-1}+\gamma x^{m-2}}{\sqrt{X}},
+\]
+其中 $\alpha$、$\beta$、$\gamma$ 是常数，其值很容易算出。显然，对这一等式积分，便得到 (3) 型三个相继积分之间的关系。由于我们知道 $m=0$ 与 $m=1$ 时积分的值，便可依次算出它对一切其他 $m$ 值的值。
+
+(ii) 其次，可能有形如
+\begin{equation*}
+\int\frac{dx}{(x-p)^{m}\sqrt{X}} \tag{4}
+\end{equation*}
+的积分，其中 $p$ 是实数。若作代换 $x-p=1/t$，则这一积分化为关于 $t$ 的 (3) 型积分。
+
+(iii) 最后，可能有对应于 $G$ 的分母的复根的积分。我们只限于最简单的情形，即所有这样的根都是单根。在这种情形（参看 §130），$G$ 的一对共轭复根给出形如
+\begin{equation*}
+\int\frac{Lx+M}{(Ax^{2}+2Bx+C)\sqrt{ax^{2}+2bx+c}}\,dx \tag{5}
+\end{equation*}
+的积分。
+
+为了求这一积分的值，令
+\[
+x=\frac{\mu t+\nu}{t+1},
+\]
+其中 $\mu$ 与 $\nu$ 的选取使
+\[
+a\mu\nu+b(\mu+\nu)+c=0,\qquad
+A\mu\nu+B(\mu+\nu)+C=0;
+\]
+于是 $\mu$ 与 $\nu$ 是方程
+\[
+(aB-bA)\xi^{2}-(cA-aC)\xi+(bC-cB)=0
+\]
+的根。这一方程必有实根，因为它与习题 XLVI 第 12 题的方程 (1) 相同；因此必能找到满足我们要求的 $\mu$ 与 $\nu$ 的实数值。
+
+实行这一代换后便会发现，积分 (5) 取形式
+\begin{equation*}
+H\int\frac{t\,dt}{(\alpha t^{2}+\beta)\sqrt{\gamma t^{2}+\delta}}
++K\int\frac{dt}{(\alpha t^{2}+\beta)\sqrt{\gamma t^{2}+\delta}}.
+\tag{6}
+\end{equation*}
+其中第二个积分可经代换
+\[
+\frac{t}{\sqrt{\gamma t^{2}+\delta}}=u
+\]
+有理化，它给出
+\[
+\int\frac{dt}{(\alpha t^{2}+\beta)\sqrt{\gamma t^{2}+\delta}}
+=\int\frac{du}{\beta+(\alpha\delta-\beta\gamma)u^{2}}.
+\]
+最后，若在 (6) 的第一个积分中令 $t=1/u$，它便化为第二种类型的积分，因而可用刚刚说明的方法计算，即令 $u/\sqrt{\gamma+\delta u^{2}}=v$，也就是 $1/\sqrt{\gamma t^{2}+\delta}=v$。\footnote{这里说明的积分方法在 $a/A=b/B$ 时失效；但那时积分可经代换 $ax+b=t$ 化简。关于代数函数积分的进一步资料，见施托尔茨（Stolz）《微分与积分学纲要》（\textit{Grundzüge der Differential-und-integralrechnung}）第 1 卷第 331 页及以后；布罗姆维奇《初等积分》（Bowes and Bowes，1911）。格林希尔（G. Greenhill）爵士给出了另一种化简方法：见其《积分学一章》（\textit{A Chapter in the Integral Calculus}）第 12 页及以后，以及第 236 页所引作者的小册子。}
+
+\exgroup{L}
+\textbf{1.} 求下列积分的值：
+\[
+\int\frac{dx}{x\sqrt{x^{2}+2x+3}},\qquad
+\int\frac{dx}{(x-1)\sqrt{x^{2}+1}},\qquad
+\int\frac{dx}{(x+1)\sqrt{1+2x-x^{2}}}.
+\]
+
+\textbf{2.} 证明
+\[
+\int\frac{dx}{(x-p)\sqrt{(x-p)(x-q)}}
+=\frac{2}{q-p}\sqrt{\frac{x-q}{x-p}}.
+\]
+
+\textbf{3.} 若 $ag^{2}+ch^{2}=-\nu<0$，则
+\[
+\int\frac{dx}{(hx+g)\sqrt{ax^{2}+c}}
+=-\frac{1}{\sqrt{\nu}}\arctan\left[
+\frac{\sqrt{\nu(ax^{2}+c)}}{ch-agx}
+\right].
+\]
+
+\textbf{4.} 证明 $\int\dfrac{dx}{(x-x_{0})y}$（其中 $y^{2}=ax^{2}+2bx+c$）可表示为下列两种形式之一：
+\[
+-\frac{1}{y_{0}}\log\left|
+\frac{axx_{0}+b(x+x_{0})+c+yy_{0}}{x-x_{0}}
+\right|,\qquad
+\frac{1}{z_{0}}\arctan\left\{
+\frac{axx_{0}+b(x+x_{0})+c}{yz_{0}}
+\right\},
+\]
+视 $ax_{0}^{2}+2bx_{0}+c$ 为正且等于 $y_{0}^{2}$，或为负且等于 $-z_{0}^{2}$ 而定。
+
+\textbf{5.} 用代换 $y=\sqrt{ax^{2}+2bx+c}/(x-p)$ 证明
+\[
+\int\frac{dx}{(x-p)\sqrt{ax^{2}+2bx+c}}
+=\int\frac{dy}{\sqrt{\lambda y^{2}-\mu}},
+\]
+其中 $\lambda=ap^{2}+2bp+c$，$\mu=ac-b^{2}$。[这种化简方法很巧妙，但不如 §139 所说明的方法直接。]
+
+\textbf{6.} 证明积分
+\[
+\int\frac{dx}{x\sqrt{3x^{2}+2x+1}}
+\]
+可经代换 $x=(1+y^{2})/(3-y^{2})$ 有理化。（数学荣誉考试，1911。）
+
+\textbf{7.} 计算
+\[
+\int\frac{(x+1)\,dx}{(x^{2}+4)\sqrt{x^{2}+9}}.
+\]
+
+\textbf{8.} 计算
+\[
+\int\frac{dx}{(5x^{2}+12x+8)\sqrt{5x^{2}+2x-7}}.
+\]
+[应用 §139 的方法。$\mu$ 与 $\nu$ 满足的方程是 $\xi^{2}+3\xi+2=0$，于是 $\mu=-2$，$\nu=-1$，适当的代换是 $x=-(2t+1)/(t+1)$。这把积分化为
+\[
+-\int\frac{dt}{(4t^{2}+1)\sqrt{9t^{2}-4}}
+-\int\frac{t\,dt}{(4t^{2}+1)\sqrt{9t^{2}-4}}.
+\]
+其中第一个积分可令 $t/\sqrt{9t^{2}-4}=u$ 有理化，第二个可令 $1/\sqrt{9t^{2}-4}=v$ 有理化。]
+
+\textbf{9.} 计算
+\[
+\int\frac{(x+1)\,dx}{(2x^{2}-2x+1)\sqrt{3x^{2}-2x+1}},\qquad
+\int\frac{(x-1)\,dx}{(2x^{2}-6x+5)\sqrt{7x^{2}-22x+19}}.
+\]
+（数学荣誉考试，1911。）
+
+\textbf{10.} 证明积分 $\int R(x,y)\,dx$（其中 $y^{2}=ax^{2}+2bx+c$）可经代换 $t=(x-p)/(y+q)$ 有理化，其中 $(p,q)$ 是圆锥曲线 $y^{2}=ax^{2}+2bx+c$ 上的任一点。[当然，这一积分也可经代换 $t=(x-p)/(y-q)$ 有理化：参看 §134。]
+
+% ERRATA: §139 footnote text in source reads "putting $u/\sqrt{\gamma+\delta u^2}=u$, i.e. $1/\sqrt{\gamma t^2+\delta}=v$"; the first $=u$ should be $=v$. Translated with the correction.
+% ERRATA: §135 (2) reuses $a$ both as the coefficient in $y^2=ax^2+2bx+c$ and as the positive constant in $x^2\pm a^2$; translated as in the original.
+% ERRATA: Examples XLIX.13 as printed, $4x=-(b/a)\{t+(1/t)\}^2-(d/c)\{t-(1/t)\}^2$, does not rationalise both roots (e.g. $a=c=d=1$, $b=0$ gives $cx+d=1-\{t-(1/t)\}^2/4$, not a square of a rational function); the second sign should be $+$. Translated as printed; see exercises.
+% ERRATA: Examples L.6 as printed, $x=(1+y^2)/(3-y^2)$ does not rationalise $\int dx/(x\sqrt{3x^2+2x+1})$ (it gives $3x^2+2x+1=2(y^4+2y^2+9)/(3-y^2)^2$); a correct Euler substitution is $x=2(y-1)/(3-y^2)$. Translated as printed; see exercises.
+
+
+% ===== ch06-07a.tex =====
+\hpar{140}{超越函数}
+由于超越函数\index{chaoyuehanshu@超越函数}的种类繁多、千差万别，它们的积分理论远不如有理函数或代数函数的积分理论那样系统。下面我们依次考察几类其积分总能求出的超越函数。
+
+\hpar{141}{$x$ 的倍角的余弦与正弦的多项式}
+我们总能积分任何由有限多个形如
+\[
+A\cos^{m} ax \sin^{m'} ax \cos^{n} bx \sin^{n'} bx\dots
+\]
+的项相加而成的函数，其中 $m$、$m'$、$n$、$n'$、$\dots$ 是正整数，$a$、$b$、$\dots$ 是任意实数。因为这样的一项可以表为有限多个形如
+\[
+\alpha\cos\{(pa + qb + \dots)x\},\quad
+\beta \sin\{(pa + qb + \dots)x\}
+\]
+的项之和，而这些项的积分可以立即写出。
+
+\exgroup{LI}
+
+\textbf{1.} 积分 $\sin^{3} x \cos^{2} 2x$。在这种情形我们用公式
+\[
+\sin^{3}  x = \frac{1}{4}(3\sin x - \sin 3x),\quad
+\cos^{2} 2x = \frac{1}{2}(1 + \cos 4x).
+\]
+把这两个表达式相乘，并例如把 $\sin x\cos 4x$ 换成 $\frac{1}{2}(\sin 5x - \sin 3x)$，便得
+\begin{multline*}
+\frac{1}{16}\int (7\sin x - 5\sin 3x + 3\sin 5x - \sin 7x)\, dx\\
+  = - \frac{7}{16}\cos  x + \frac{5}{48}\cos 3x
+    - \frac{3}{80}\cos 5x + \frac{1}{112}\cos 7x.
+\end{multline*}
+
+当然，用不同的方法可以得到不同形式的积分。例如
+\[
+\int \sin^{3}x \cos^{2}2x\, dx
+  = \int(4\cos^{4}x - 4\cos^{2}x + 1) (1 - \cos^{2} x)\sin x\, dx,
+\]
+作代换 $\cos x = t$，它化为
+\[
+\int(4t^{6} - 8t^{4} + 5t^{2} - 1)\, dt
+  = \frac{4}{7}\cos^{7} x - \frac{8}{5}\cos^{5}x
+  + \frac{5}{3}\cos^{3}x - \cos x.
+\]
+可以验证，这个表达式与上面得到的表达式只差一个常数。
+
+\textbf{2.} 用任何方法积分 $\cos ax \cos bx$、$\sin ax \sin bx$、$\cos ax \sin bx$、
+$\cos^{2}x$、$\sin^{3}x$、$\cos^{4}x$、$\cos x \cos 2x \cos 3x$、$\cos^{3}2x \sin^{2}3x$、$\cos^{5}x \sin^{7}x$。[在这一类情形中，有时用一个递推公式（杂题 VI 第 39 题）是方便的。]
+
+\hpar{142}{积分 $\int x^{n}\cos x\, dx$、$\int x^{n}\sin x\, dx$ 及有关的积分}
+分部积分法使我们能推广前面的结果。因为
+\begin{align*}
+\int x^{n}\cos x\, dx &= x^{n}\sin x - n\int x^{n-1}\sin x\, dx,\\
+\int x^{n}\sin x\, dx &= -x^{n}\cos x + n\int x^{n-1}\cos x\, dx,
+\end{align*}
+显然，只要 $n$ 是正整数，重复这一过程便能把积分完全算出。由此可知，若 $n$ 是正整数，我们总能算出 $\int x^{n}\cos ax\, dx$ 与 $\int x^{n}\sin ax\, dx$；于是，用与上一节类似的过程，我们能算出
+\[
+\int P(x, \cos ax, \sin ax, \cos bx, \sin bx, \dots)\, dx,
+\]
+其中 $P$ 是任意多项式。
+
+\exgroup{LII}
+
+\textbf{1.} 积分 $x\sin x$、$x^{2}\cos x$、$x^{2}\cos^{2}x$、$x^{2}\sin^{2}x \sin^{2} 2x$、
+$x\sin^{2}x \cos^{4}x$、$x^{3}\sin^{3}\frac{1}{3}x$。
+
+\textbf{2.} 求多项式 $P$ 与 $Q$，使得
+\[
+\int\{(3x - 1)\cos x + (1 - 2x)\sin x\}\, dx = P\cos x + Q\sin x.
+\]
+
+\textbf{3.} 证明 $\int x^{n}\cos x\, dx = P_{n}\cos x + Q_{n}\sin x$，其中
+\[
+P_{n} = nx^{n-1} - n(n - 1)(n - 2) x^{n-3} + \dots,\quad
+Q_{n} = x^{n} - n(n - 1) x^{n-2} + \dots.
+\]
+
+\hpar{143}{$\cos x$ 与 $\sin x$ 的有理函数}
+$\cos x$ 与 $\sin x$ 的任何有理函数的积分，都可以用代换 $\tan \frac{1}{2}x = t$ 算出。因为
+\[
+\cos x = \frac{1 - t^{2}}{1 + t^{2}},\quad
+\sin x = \frac{2t}{1 + t^{2}},\quad
+\frac{dx}{dt} = \frac{2}{1 + t^{2}},
+\]
+所以这个代换把积分化为 $t$ 的有理函数的积分。
+
+\exgroup{LIII}
+
+\textbf{1.} 证明
+\[
+\int \sec x\, dx = \log |\sec x + \tan x|,\quad
+\int \csc x\, dx = \log \left|\tan \frac{1}{2}x\right|.
+\]
+[第一个积分的另一种形式是 $\log |\tan(\frac{1}{4}\pi + \frac{1}{2}x)|$；第三种形式是
+$\frac{1}{2}\log |(1 + \sin x)/(1 - \sin x)|$。]
+
+\textbf{2.} $\int \tan x\, dx = -\log |\cos x|$，$\int \cot x\, dx = \log |\sin x|$，$\int\sec^{2} x\, dx = \tan x$，
+$\int \csc^{2} x\, dx = -\cot x$，$\int \tan x\sec x\, dx = \sec x$，$\int \cot x \csc x\, dx = -\csc x$。
+
+[这些积分都包含在一般形式之中，但无须用代换，因为结果由 §119 与 §130 的方程 (5) 立即得出。]
+
+\textbf{3.} 证明：当 $a + b$ 为正时，$1/(a + b\cos x)$ 的积分可以表为下列两种形式之一：
+\[
+\frac{2}{\sqrt{a^{2} - b^{2}}}
+  \arctan \left\{t\sqrt{\frac{a - b}{a + b}}\right\},\quad
+\frac{1}{\sqrt{b^{2} - a^{2}}}
+  \log \left|\frac{\sqrt{b + a} + t\sqrt{b - a}}
+                  {\sqrt{b + a} - t\sqrt{b - a}}\right|,
+\]
+其中 $t = \tan\frac{1}{2}x$，视 $a^{2} > b^{2}$ 还是 $a^{2} < b^{2}$ 而定。若 $a^{2} = b^{2}$，则积分化为 $\sec^{2}\frac{1}{2}x$ 或 $\csc^{2}\frac{1}{2}x$ 的常数倍，其值可以立即写出。推出当 $a + b$ 为负时积分的形式。
+
+\textbf{4.} 证明：若 $y$ 由方程
+\[
+(a + b\cos x)(a - b\cos y) = a^{2} - b^{2}
+\]
+用 $x$ 定义，其中 $a$ 为正且 $a^{2} > b^{2}$，则当 $x$ 从 $0$ 变到 $\pi$ 时，$y$ 的一个值也从 $0$ 变到 $\pi$。并证明
+\[
+\sin x = \frac{\sqrt{a^{2} - b^{2}} \sin y}{a - b\cos y},\quad
+\frac{\sin x}{a + b\cos x}\, \frac{dx}{dy} = \frac{\sin y}{a - b\cos y};
+\]
+并由此推出：若 $0 < x < \pi$，则
+\[
+\int \frac{dx}{a + b\cos x}
+  = \frac{1}{\sqrt{a^{2} - b^{2}}}
+    \arccos \left(\frac{a\cos x + b}{a + b\cos x}\right).
+\]
+证明这个结果与第 3 题的结果一致。
+
+\textbf{5.} 说明如何积分 $1/(a + b\cos x + c\sin x)$。[把 $b\cos x + c\sin x$
+表为 $\sqrt{b^{2} + c^{2}} \cos(x - \alpha)$ 的形式。]
+
+\textbf{6.} 积分 $(a + b\cos x + c\sin x)/(\alpha + \beta\cos x + \gamma\sin x)$。
+
+[确定 $\lambda$、$\mu$、$\nu$，使得
+\[
+a + b\cos x + c\sin x
+  = \lambda + \mu(\alpha + \beta\cos x + \gamma\sin x)
+            + \nu(-\beta\sin x + \gamma\cos x).
+\]
+那么积分是
+\[
+\mu x + \nu \log |\alpha + \beta\cos x + \gamma\sin x|
+  + \lambda \int \frac{dx}{\alpha + \beta\cos x + \gamma\sin x}.]
+\]
+
+\textbf{7.} 积分 $1/(a\cos^{2} x + 2b\cos x\sin x + c\sin^{2} x)$。[被积函数
+可以表为 $1/(A + B\cos 2x + C\sin 2x)$ 的形式，其中
+$A = \frac{1}{2}(a + c)$，$B = \frac{1}{2}(a - c)$，$C = b$；但令 $\tan x = t$ 计算更简单，这时我们得到
+\[
+\int \frac{\sec^{2} x\, dx}{a + 2b\tan x + c\tan^{2} x}
+  = \int \frac{dt}{a + 2bt + ct^{2}}.]
+\]
+
+\hpar{144}{涉及 $\arcsin x$、$\arctan x$ 与 $\log x$ 的积分}
+反正弦、反正切与对数的积分可以很容易地用分部积分算出。于是
+\begin{align*}
+\int \arcsin x\, dx
+  &= x\arcsin x - \int \frac{x\, dx}{\sqrt{1 - x^{2}}}
+   = x\arcsin x + \sqrt{1 - x^{2}},\\
+\int \arctan x\, dx
+  &= x\arctan x - \int \frac{x\, dx}{1 + x^{2}}
+   = x\arctan x - \frac{1}{2} \log(1 + x^{2}),\\
+\int \log x\, dx
+  &= x\log x - \int dx = x(\log x - 1).
+\end{align*}
+
+不难看出，若我们能求出 $y = f(x)$ 的积分，则总能求出 $x = \phi(y)$ 的积分，其中 $\phi$ 是 $f$ 的反函数\index{fanhanshu@反函数}。因为作代换 $y = f(x)$，我们得到
+\[
+\int \phi(y)\, dy = \int xf'(x)\, dx = xf(x) - \int f(x)\, dx.
+\]
+读者应当用这种方法求 $\arcsin y$ 与 $\arctan y$ 的积分。
+
+形如
+\[
+\int P(x, \arcsin x)\, dx,\quad
+\int P(x, \log x)\, dx
+\]
+的积分，其中 $P$ 是多项式，总能算出。例如取第一种形式。我们要计算若干个形如 $\int x^{m} (\arcsin x)^{n}\, dx$ 的积分。作代换 $x = \sin y$，得到 $\int y^{n}\sin^{m}y \cos y\, dy$，它可以用 §142 的方法求出。在第二种形式的情形，我们要计算若干个形如 $\int x^{m} (\log x)^{n}\, dx$ 的积分。分部积分给出
+\[
+\int x^{m}(\log x)^{n}\, dx
+  = \frac{x^{m+1} (\log x)^{n}}{m + 1}
+  - \frac{n}{m + 1} \int x^{m}(\log x)^{n-1}\, dx,
+\]
+显然，把这一过程重复足够多次，我们最终总能得到积分的完全值。
+
+\hpar{145}{平面曲线的面积}
+前面几节所说明的积分过程的一个最重要的应用，是计算平面曲线的\emph{面积}\index{mianji@面积}。设 $P_{0}PP'$（图 44）是连续曲线 $y = \phi(x)$ 的图像，它完全位于 $x$ 轴上方，$P$ 是点 $(x, y)$，$P'$ 是点 $(x + h, y + k)$，$h$ 或正或负（在图中为正）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \fill[lightblue] (0,0) -- plot[domain=0:4.6,samples=60] (\x,{0.55+0.11*\x*\x}) -- (4.6,0) -- cycle;
+  \fill[lightorange] (4.6,0) -- (5.5,0) -- (5.5,{0.55+0.11*5.5*5.5}) -- (4.6,{0.55+0.11*4.6*4.6}) -- cycle;
+  \draw[->,thick,deepblue] (0,0) -- (6.4,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,0) -- (0,4.8) node[above] {$y$};
+  \draw[very thick,deepblue] plot[domain=0:5.9,samples=80] (\x,{0.55+0.11*\x*\x});
+  \coordinate (P0) at (0,0.55);
+  \coordinate (P1) at (1.6,{0.55+0.11*1.6*1.6});
+  \coordinate (P) at (4.6,{0.55+0.11*4.6*4.6});
+  \coordinate (Pp) at (5.5,{0.55+0.11*5.5*5.5});
+  \coordinate (R) at (5.5,{0.55+0.11*4.6*4.6});
+  \draw[softorange,thick,dashed] (1.6,0) -- (P1);
+  \draw[softorange,thick,dashed] (4.6,0) -- (P);
+  \draw[softorange,thick,dashed] (5.5,0) -- (Pp);
+  \draw[softgreen,thick,dashed] (P) -- (R) -- (Pp);
+  \fill[softred] (P0) circle (2.2pt) node[left] {$P_0$};
+  \fill[softred] (P1) circle (2.2pt) node[above left] {$P_1$};
+  \fill[softred] (P) circle (2.2pt) node[above left] {$P(x,y)$};
+  \fill[softred] (Pp) circle (2.2pt) node[above right] {$P'$};
+  \node[below left] at (0,0) {$O$};
+  \node[below] at (1.6,0) {$N_1$};
+  \node[below] at (4.6,0) {$N$};
+  \node[below] at (5.5,0) {$N'$};
+  \node[right] at (R) {$R$};
+  \node[deepblue] at (2.7,1.0) {面积 $\Phi(x)$};
+\end{tikzpicture}
+\caption{图 44：曲线 $y=\phi(x)$ 下方到纵坐标 $NP$ 为止的面积 $ONPP_0$（示意图）}
+\end{figure}
+
+读者当然熟悉“面积”的概念，特别是像 $ONPP_{0}$ 这样的面积。我们目前先把这个概念当作理所当然。它确实是一个需要、并且已经得到最仔细的数学分析的概念：以后我们将回到它，确切说明把一个“面积”赋予像 $ONPP_{0}$ 这样的空间区域是什么意思。目前我们只假定：每一个这样的区域都联系着一个确定的正数 $(ONPP_{0})$，我们称之为它的面积；并且这些面积具有常识所指示的显然性质，例如
+\[
+(PRP') + (NN'RP) = (NN'P'P),\quad
+(N_{1}NPP_{1}) < (ONPP_{0}),
+\]
+等等。
+
+把这一切当作理所当然，显然面积 $ONPP_{0}$ 是 $x$ 的函数；我们用 $\Phi(x)$ 表示它。而且 $\Phi(x)$ 是\emph{连续}函数。因为
+\begin{align*}
+\Phi(x + h) - \Phi(x)
+  &= (NN'P'P)\\
+  &= (NN'RP) + (PRP') = h\phi(x) + (PRP').
+\end{align*}
+
+按图中所画，面积 $PRP'$ 小于 $hk$。但这在一般情形下并不必然成立，因为弧 $PP'$ 并不必然从 $P$ 到 $P'$ 稳定地上升或下降（例如见图 44a）。但面积 $PRP'$ 总是小于 $|h|\lambda(h)$，其中 $\lambda(h)$ 是弧 $PP'$ 上任一点到 $PR$ 的最大距离。而且，由于 $\phi(x)$ 是连续函数，当 $h \to 0$ 时 $\lambda(h) \to 0$。于是我们有
+\[
+\Phi(x + h) - \Phi(x) = h\{\phi(x) + \mu(h)\},
+\]
+其中 $|\mu(h)| < \lambda(h)$，且当 $h \to 0$ 时 $\lambda(h) \to 0$。由此立即推出 $\Phi(x)$ 连续。而且
+\[
+\Phi'(x)
+  = \lim_{h \to 0} \frac{\Phi(x + h) - \Phi(x)}{h}
+  = \lim_{h \to 0} \{\phi(x) + \mu(h)\}
+  = \phi(x).
+\]
+于是\emph{曲线的纵坐标是面积的导数，而面积是纵坐标的积分}。
+
+这样我们就能给出确定面积 $ONPP_{0}$ 的规则。\emph{计算 $\Phi(x)$，即 $\phi(x)$ 的积分。这涉及一个任意常数，我们设它这样选取，使得 $\Phi(0) = 0$。那么所求的面积就是 $\Phi(x)$。}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,thick,deepblue] (0,0) -- (6.0,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,0) -- (0,3.6) node[above] {$y$};
+  \draw[very thick,softpurple] plot[domain=0.8:5.4,samples=120] (\x,{1.9+0.55*sin(140*\x)+0.18*\x});
+  \coordinate (P) at (2.2,{1.9+0.55*sin(308)+0.396});
+  \coordinate (Pp) at (4.4,{1.9+0.55*sin(616)+0.792});
+  \coordinate (R) at (4.4,{1.9+0.55*sin(308)+0.396});
+  \draw[softorange,thick,dashed] (2.2,0) -- (P);
+  \draw[softorange,thick,dashed] (4.4,0) -- (Pp);
+  \draw[softgreen,thick,dashed] (P) -- (R) -- (Pp);
+  \fill[softred] (P) circle (2.2pt) node[above left] {$P$};
+  \fill[softred] (Pp) circle (2.2pt) node[above right] {$P'$};
+  \node[below] at (2.2,0) {$N$};
+  \node[below] at (4.4,0) {$N'$};
+  \node[right] at (R) {$R$};
+  \node[softpurple] at (3.1,3.15) {弧 $PP'$ 起伏不定};
+\end{tikzpicture}
+\caption{图 44a：弧 $PP'$ 不稳定上升或下降的情形（示意图）}
+\end{figure}
+
+\textbf{注.} 若所求的是面积 $N_{1}NPP_{1}$，我们当然应这样确定常数，使得 $\Phi(x_{1}) = 0$，其中 $x_{1}$ 是 $P_{1}$ 的横坐标。若曲线位于 $x$ 轴下方，$\Phi(x)$ 将为负，面积将是 $\Phi(x)$ 的绝对值。
+
+\hpar{146}{平面曲线的长度}
+一条曲线（直线除外）的长度\index{quxianchangdu@曲线长度}的概念，实际上甚至比面积的概念更困难。事实上，假定 $P_{0}P$（图 44）有确定的长度，我们可以用 $S(x)$ 表示它，这对我们的目的并不够，不像关于面积的相应假定那样。我们甚至不能证明 $S(x)$ 是连续的，即 $\lim\{S(P') - S(P)\} = 0$。这在较大的图中看起来足够显然，但在较小的图所示的那种情形中就不那么显然了。事实上，不仔细分析一条曲线的长度究竟是什么意思，就不可能以任何程度的严格性再往前走。
+
+然而，不难看出\emph{公式}必须是什么。设曲线有一条方向连续变化的切线，使得 $\phi'(x)$ 连续。那么，假定曲线有长度，便导致方程
+\[
+\{S(x + h) - S(x)\}/h = \{PP'\}/h = (PP'/h) \times (\{PP'\}/PP'),
+\]
+其中 $\{PP'\}$ 是以 $PP'$ 为弦的弧。现在
+\[
+PP' = \sqrt{PR^{2} + RP'^{2}} = |h|\sqrt{1 + \frac{k^{2}}{h^{2}}},
+\]
+而
+\[
+k = \phi(x + h) - \phi(x) = h\phi'(\xi),
+\]
+其中 $\xi$ 位于 $x$ 与 $x + h$ 之间。因此（取 $h>0$）
+\[
+\lim (PP'/h) = \lim \sqrt{1 + [\phi'(\xi)]^{2}} = \sqrt{1 + [\phi'(x)]^{2}}.
+\]
+若再假定
+\[
+\lim \{PP'\}/PP' = 1,
+\]
+我们便得到结果
+\[
+S'(x) = \lim \{S(x + h) - S(x)\}/h = \sqrt{1 + [\phi'(x)]^{2}},
+\]
+于是
+\[
+S(x) = \int \sqrt{1 + [\phi'(x)]^{2}}\, dx.
+\]
+
+\exgroup{LIV}
+
+\textbf{1.} 计算由纵坐标 $x = \xi$ 从抛物线 $y = x^{2}/4a$ 上截下的弓形的面积，以及围成它的弧的长度。
+
+\textbf{2.} 对曲线 $ay^{2} = x^{3}$ 回答同样的问题，并证明弧长是
+\[
+\frac{8a}{27} \left\{\left(1 + \frac{9\xi}{4a}\right)^{3/2} - 1\right\}.
+\]
+
+\textbf{3.} 用 §145--146 的公式计算圆 $x^{2} + y^{2} = a^{2}$、$x^{2} + y^{2} = 2ax$ 的面积与长度。
+
+\textbf{4.} 证明椭圆 $(x^{2}/a^{2}) + (y^{2}/b^{2}) = 1$ 的面积是 $\pi ab$。
+
+\textbf{5.} 求由曲线 $y = \sin x$ 与 $x$ 轴上从 $x = 0$ 到 $x = 2\pi$ 的线段所围成的面积。[这里 $\Phi(x) = -\cos x$，而 $-\cos x$ 在 $x = 0$ 与 $x = 2\pi$ 处的值之差为零。其解释当然是：在 $x = \pi$ 与 $x = 2\pi$ 之间曲线位于 $x$ 轴下方，所以在应用此法时，面积的相应部分按负数计算。从 $x = 0$ 到 $x = \pi$ 的面积是 $-\cos \pi + \cos 0 = 2$；而当每一部分都按正数计算时，所求的全部面积是它的两倍，即 $4$。]
+
+\textbf{6.} 设曲线上任一点的坐标用参数 $t$ 的函数表为 $x = \phi(t)$、$y = \psi(t)$ 型的方程，$\phi$ 与 $\psi$ 是 $t$ 的具有连续导数的函数。证明：若当 $t$ 从 $t_{0}$ 变到 $t_{1}$ 时 $x$ 稳定地增加，则由曲线的相应部分、$x$ 轴以及对应于 $t_{0}$ 与 $t_{1}$ 的两条纵坐标所围成的区域的面积，除符号外，是 $A(t_{1}) - A(t_{0})$，其中
+\[
+A(t) = \int \psi(t)\phi'(t)\, dt = \int y \frac{dx}{dt}\, dt.
+\]
+
+\textbf{7.} 设 $C$ 是一条由单一环路构成的闭曲线，任一平行于坐标轴的直线与它相交都不多于两点。又设曲线上任一点 $P$ 的坐标可以像第 6 题那样用 $t$ 表示，并且当 $t$ 从 $t_{0}$ 变到 $t_{1}$ 时，$P$ 沿曲线以同一方向移动，绕行一周后回到原来的位置。证明环路的面积等于下列积分中任一个的初值与终值之差：
+\[
+-\int y \frac{dx}{dt}\, dt,\quad
+ \int x \frac{dy}{dt}\, dt,\quad
+\frac{1}{2} \int \left(x \frac{dy}{dt} - y \frac{dx}{dt}\right) dt,
+\]
+当然，这个差取正值。
+
+\textbf{8.} 应用第 7 题的结果确定由下列方程给出的曲线的面积：
+\[
+\text{(i)}\quad
+\frac{x}{a} = \frac{1 - t^{2}}{1 + t^{2}},\quad
+\frac{y}{a} = \frac{2t}{1 + t^{2}},\qquad
+\text{(ii)}\quad
+x = a\cos^{3} t,\quad
+y = b\sin^{3} t.
+\]
+
+\textbf{9.} 求曲线 $x^{3} + y^{3} = 3axy$ 的环路的面积。[令
+$y = tx$，我们得到 $x = 3at/(1 + t^{3})$，$y = 3at^{2}/(1 + t^{3})$。当 $t$ 从 $0$ 向 $\infty$ 变化时，环路被描绘一次。而且
+\[
+\frac{1}{2} \int \left(y \frac{dx}{dt} - x \frac{dy}{dt}\right)\, dt
+  = -\frac{1}{2} \int x^{2} \frac{d}{dt}\left(\frac{y}{x}\right)\, dt
+  = -\frac{1}{2} \int \frac{9a^{2}t^{2}}{(1 + t^{3})^{2}}\, dt
+  = \frac{3a^{2}}{2(1 + t^{3})},
+\]
+当 $t \to \infty$ 时它趋于 $0$。于是环路的面积是 $\frac{3}{2}a^{2}$。]
+
+\textbf{10.} 求曲线 $x^{5} + y^{5} = 5ax^{2}y^{2}$ 的环路的面积。
+
+\textbf{11.} 证明曲线 $x = a\sin 2t$、$y = a\sin t$ 的一个环路的面积是 $\frac{4}{3}a^{2}$。（1908 年数学荣誉学位考试。）
+
+\textbf{12.} 由 $x = a\cos t$、$y = b\sin t$ 给出的椭圆弧，在点 $t = t_{1}$ 与 $t = t_{2}$ 之间，是 $F(t_{2}) - F(t_{1})$，其中
+\[
+F(t) = a\int \sqrt{1 - e^{2}\sin^{2} t}\, dt,
+\]
+$e$ 是离心率。[然而，这个积分不能用我们目前所掌握的函数表出。]
+
+\textbf{13.} \emph{极坐标。}证明：由曲线 $r = f(\theta)$（其中 $f(\theta)$ 是 $\theta$ 的单值函数）与半径 $\theta = \theta_{1}$、$\theta = \theta_{2}$ 所围成的面积是
+$F(\theta_{2}) - F(\theta_{1})$，其中 $F(\theta) = \frac{1}{2} \int r^{2}\, d\theta$。而曲线相应弧的长度是 $\Phi(\theta_{2}) - \Phi(\theta_{1})$，其中
+\[
+\Phi(\theta)
+  = \int \sqrt{r^{2} + \left(\frac{dr}{d\theta}\right)^{2}}\, d\theta.
+\]
+由此确定：(i) 圆 $r = 2a\sin\theta$ 的面积与周长；
+(ii) 抛物线 $r = \frac{1}{2}l\sec^{2} \frac{1}{2}\theta$ 与它的通径之间的面积，以及抛物线相应弧的长度；(iii) 蚶线
+$r = a + b\cos\theta$ 的面积，区分 $a > b$、$a = b$ 与 $a < b$ 三种情形；
+以及 (iv) 椭圆 $1/r^{2} = a\cos^{2} \theta + 2h\cos\theta\sin\theta + b\sin^{2} \theta$ 与
+$l/r = 1 + e\cos\theta$ 的面积。[在最后一种情形，我们被引向积分 $\int \frac{d\theta}{(1 + e\cos\theta)^{2}}$，
+它可以（参看习题 LIII 第 4 题）借代换
+\[
+(1 + e\cos\theta) (1 - e\cos\phi) = 1 - e^{2}
+\]
+算出。]
+
+\textbf{14.} 描绘曲线 $2\theta = (a/r) + (r/a)$，并证明：由矢径 $\theta = \beta$ 与在点
+$r = a$、$\theta = 1$ 处相切的两支所围成的面积是 $\frac{2}{3} a^{2}(\beta^{2} - 1)^{3/2}$。（1900 年数学荣誉学位考试。）
+
+\textbf{15.} 一条曲线由方程 $p = f(r)$ 给出，$r$ 是矢径，$p$ 是从原点到切线的垂线。证明：计算由曲线的一段弧与两条矢径所围成的区域的面积，归结为计算积分 $\frac{1}{2} \int \frac{pr\, dr}{\sqrt{r^{2} - p^{2}}}$。
+
+% ERRATA: §146 原文作 "PP' + sqrt(PR^2+RP'^2) = h sqrt(1+k^2/h^2)"，其中 "+" 应为 "="，
+% 且 h<0 时右端应为 |h| sqrt(1+k^2/h^2)；译文已按改正后的式子译出并注明取 h>0。
+% ERRATA: 习题 LIII 第 3 题在 a+b>0 的假设下 a^2=b^2 只能是 b=a>0，
+% 原文所说化为 cosec^2(x/2) 的情形（b=-a）与 a+b>0 不相容；照译，解答中已说明。
+% ERRATA: 习题 LIV 第 12 题原题 F(t)=a\int\sqrt{1-e^2\sin^2 t}\,dt
+% 与 x=a\cos t、y=b\sin t 不对应（t=0 处弧长元应为 b\,dt 而非 a\,dt）；
+% 照译，解答中已给出改正形式 a\int\sqrt{1-e^2\cos^2 t}\,dt。
+
+
+% ===== ch06-07b.tex =====
+% ch06-07b：第六章杂题（Miscellaneous Examples on Chapter VI），第 1--50 题
+\subsection*{第六章杂题}
+\exgroup{杂题 VI}
+
+\textbf{1.} 函数 $f(x)$ 定义为：当 $x\le 0$ 时等于 $1+x$，当 $0<x<1$ 时等于 $x$，当 $1\le x\le 2$ 时等于 $2-x$，当 $x>2$ 时等于 $3x-x^{2}$。讨论 $f(x)$ 在 $x=0$、$x=1$、$x=2$ 处的连续性，以及 $f'(x)$ 在这些点处的存在性与连续性。（剑桥数学荣誉学位考试，1908 年。）
+
+\textbf{2.} 把 $a$、$ax+b$、$ax^{2}+2bx+c$、$\dots$ 分别记作 $u_{0}$、$u_{1}$、$u_{2}$、$\dots$，证明 $u_{0}^{2}u_{3}-3u_{0}u_{1}u_{2}+2u_{1}^{3}$ 与 $u_{0}u_{4}-4u_{1}u_{3}+3u_{2}^{2}$ 都与 $x$ 无关。
+
+\textbf{3.} 若 $a_{0},a_{1},\dots,a_{2n}$ 是常数，且 $U_{r}=(a_{0},a_{1},\dots,a_{r};x,1)^{r}$（即二项式型多项式 $\sum_{k=0}^{r}\binom{r}{k}a_{k}x^{\,r-k}$），则
+\[
+U_{0}U_{2n}-2nU_{1}U_{2n-1}+\frac{2n(2n-1)}{1\cdot2}U_{2}U_{2n-2}-\dots+U_{2n}U_{0}
+\]
+与 $x$ 无关。（剑桥数学荣誉学位考试，1896 年。）
+
+[求导并利用关系 $U_{r}'=rU_{r-1}$。]
+
+\textbf{4.} 当 $\mu>1$ 时，函数 $\arcsin(\mu\sin x)-x$ 的前三阶导数在 $0\le x\le\frac12\pi$ 上都是正的。
+
+\textbf{5.} 一个行列式的元素都是 $x$ 的函数。证明：它的导数等于这样一些行列式之和，其中每个行列式只把某一行的元素求导、其余元素保持不变。
+
+\textbf{6.} 若 $f_{1},f_{2},f_{3},f_{4}$ 都是次数不超过 $4$ 的多项式，则
+\[
+\begin{vmatrix}
+f_{1}&f_{2}&f_{3}&f_{4}\\
+f_{1}'&f_{2}'&f_{3}'&f_{4}'\\
+f_{1}''&f_{2}''&f_{3}''&f_{4}''\\
+f_{1}'''&f_{2}'''&f_{3}'''&f_{4}'''
+\end{vmatrix}
+\]
+也是次数不超过 $4$ 的多项式。[利用第 5 题的结果求导五次，并舍去为零的行列式。]
+
+\textbf{7.} 若 $y^{3}+3yx+2x^{3}=0$，则 $x^{2}(1+x^{3})y''-\frac32xy'+y=0$。（剑桥数学荣誉学位考试，1903 年。）
+
+\textbf{8.} 验证：微分方程 $y=\phi\{\psi(y_{1})\}+\phi\{x-\psi(y_{1})\}$（其中 $y_{1}$ 是 $y$ 的导数，$\psi$ 是 $\phi'$ 的反函数）以 $y=\phi(c)+\phi(x-c)$ 或 $y=2\phi(\frac12x)$ 为解。
+
+\textbf{9.} 验证：微分方程 $y=\{x/\psi(y_{1})\}\phi\{\psi(y_{1})\}$（记号与第 8 题相同）以 $y=c\phi(x/c)$ 或 $y=\beta x$ 为解，其中 $\beta=\phi(\alpha)/\alpha$，而 $\alpha$ 是方程 $\phi(\alpha)-\alpha\phi'(\alpha)=0$ 的任一根。
+
+\textbf{10.} 若 $ax+by+c=0$，则 $y_{2}=0$（下标表示对 $x$ 求导的次数）。我们可以把这句话表述为：\emph{所有直线的一般微分方程是 $y_{2}=0$}。求下列各族曲线的一般微分方程：(i) 圆心在 $x$ 轴上的所有圆；(ii) 轴沿 $x$ 轴的所有抛物线；(iii) 轴平行于 $y$ 轴的所有抛物线；(iv) 所有圆；(v) 所有抛物线；(vi) 所有圆锥曲线。
+
+[这些方程是：(i) $1+y_{1}^{2}+yy_{2}=0$；(ii) $y_{1}^{2}+yy_{2}=0$；(iii) $y_{3}=0$；(iv) $(1+y_{1}^{2})y_{3}=3y_{1}y_{2}^{2}$；(v) $5y_{3}^{2}=3y_{2}y_{4}$；(vi) $9y_{2}^{2}y_{5}-45y_{2}y_{3}y_{4}+40y_{3}^{3}=0$。每种情形都只需写出所论曲线的一般方程，再求导到方程个数足够消去全部任意常数为止。]
+
+\textbf{11.} 证明所有抛物线与所有圆锥曲线的一般微分方程分别是
+\[
+D_{x}^{2}(y_{2}^{-2/3})=0,\qquad D_{x}^{3}(y_{2}^{-2/3})=0.
+\]
+
+[圆锥曲线的方程可写成
+\[
+y=ax+b\pm\sqrt{px^{2}+2qx+r}.
+\]
+由此推出
+\[
+y_{2}=\pm(pr-q^{2})/(px^{2}+2qx+r)^{3/2}.
+\]
+若圆锥曲线是抛物线，则 $p=0$。]
+
+\textbf{12.} 把 $\dfrac{dy}{dx}$、$\dfrac1{2!}\dfrac{d^{2}y}{dx^{2}}$、$\dfrac1{3!}\dfrac{d^{3}y}{dx^{3}}$、$\dfrac1{4!}\dfrac{d^{4}y}{dx^{4}}$、$\dots$ 分别记作 $t$、$a$、$b$、$c$、$\dots$，把 $\dfrac{dx}{dy}$、$\dfrac1{2!}\dfrac{d^{2}x}{dy^{2}}$、$\dfrac1{3!}\dfrac{d^{3}x}{dy^{3}}$、$\dfrac1{4!}\dfrac{d^{4}x}{dy^{4}}$、$\dots$ 分别记作 $\tau$、$\alpha$、$\beta$、$\gamma$、$\dots$，证明
+\[
+4ac-5b^{2}=(4\alpha\gamma-5\beta^{2})/\tau^{8},\qquad
+bt-a^{2}=-(\beta\tau-\alpha^{2})/\tau^{6}.
+\]
+对函数 $a^{2}d-3abc-2b^{3}$、$(1+t^{2})b-2a^{2}t$、$2ct-5ab$ 建立类似的公式。
+
+\textbf{13.} 证明：若 $y_{k}$ 是 $y=\sin(n\arcsin x)$ 的 $k$ 阶导数，则
+\[
+(1-x^{2})y_{k+2}-(2k+1)xy_{k+1}+(n^{2}-k^{2})y_{k}=0.
+\]
+
+[先对 $k=0$ 证明，再用莱布尼茨（Leibniz）定理求导 $k$ 次。]
+
+\textbf{14.} 证明公式
+\[
+vD_{x}^{n}u=D_{x}^{n}(uv)-nD_{x}^{n-1}(uD_{x}v)
++\frac{n(n-1)}{1\cdot2}D_{x}^{n-2}(uD_{x}^{2}v)-\dots,
+\]
+其中 $n$ 是任一正整数。[用归纳法。]
+
+\textbf{15.} 一条曲线由
+\[
+x=a(2\cos t+\cos2t),\qquad y=a(2\sin t-\sin2t)
+\]
+给出。证明：(i) 在参数为 $t$ 的点 $P$ 处，切线与法线的方程分别是
+\[
+x\sin\tfrac12t+y\cos\tfrac12t=a\sin\tfrac32t,\qquad
+x\cos\tfrac12t-y\sin\tfrac12t=3a\cos\tfrac32t;
+\]
+(ii) $P$ 处的切线与曲线交于参数为 $-\frac12t$ 与 $\pi-\frac12t$ 的点 $Q$、$R$；(iii) $QR=4a$；(iv) $Q$、$R$ 处的切线互相垂直，且交于圆 $x^{2}+y^{2}=a^{2}$ 上；(v) $P$、$Q$、$R$ 处的法线共点，且交点在圆 $x^{2}+y^{2}=9a^{2}$ 上；(vi) 曲线的方程是
+\[
+(x^{2}+y^{2}+12ax+9a^{2})^{2}=4a(2x+3a)^{3}.
+\]
+画出曲线的形状。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+\draw[->] (-3.6,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-3.2)--(0,3.2) node[above]{$y$};
+\draw[deepblue,very thick,domain=0:360,samples=220] plot ({2*cos(\x)+cos(2*\x)},{2*sin(\x)-sin(2*\x)});
+\draw[softorange,dashed] (0,0) circle (1);
+\draw[softgreen,dashed] (0,0) circle (3);
+\fill[softred] (3,0) circle (2.5pt) node[below right,font=\small]{尖点 $(3a,0)$};
+\node[deepblue] at (-2.2,2.55) {三尖瓣曲线（$a=1$）};
+\node[softorange,font=\small] at (0.75,-1.25) {$x^{2}+y^{2}=a^{2}$};
+\node[softgreen,font=\small] at (2.15,2.35) {$x^{2}+y^{2}=9a^{2}$};
+\end{tikzpicture}
+\caption{图（第 15 题）：曲线 $x=a(2\cos t+\cos2t)$、$y=a(2\sin t-\sin2t)$ 的示意图}
+\end{figure}
+
+\textbf{16.} 证明第 15 题定义曲线的方程可以换成 $\xi/a=2u+(1/u^{2})$、$\eta/a=(2/u)+u^{2}$，其中 $\xi=x+iy$、$\eta=x-iy$、$u=\cos t+i\sin t$。证明在由 $u$ 定义的点处，切线与法线分别是
+\[
+u^{2}\xi-u\eta=a(u^{3}-1),\qquad u^{2}\xi+u\eta=3a(u^{3}+1),
+\]
+并由此推出第 15 题的性质 (ii)--(v)。
+
+\textbf{17.} 证明：$x^{4}+4px^{3}-4qx-1=0$ 有等根的条件可以表述为 $(p+q)^{2/3}-(p-q)^{2/3}=1$。（剑桥数学荣誉学位考试，1898 年。）
+
+\textbf{18.} 三次方程 $f(x)=0$ 的根按大小递增顺序是 $\alpha$、$\beta$、$\gamma$。证明：若把区间 $(\alpha,\beta)$ 与 $(\beta,\gamma)$ 各分成六个相等的小区间，则 $f'(x)=0$ 的一个根将落在 $\beta$ 两侧的第四个区间内。当 $f'(x)=0$ 的根落在分点上时，两种情形下三次函数的性质如何？（剑桥数学荣誉学位考试，1907 年。）
+
+\textbf{19.} 考察 $f(x)$ 的极大值与极小值，以及 $f(x)=0$ 的实根，其中 $f(x)$ 是下列两函数之一：
+\[
+x-\sin x-\tan\alpha(1-\cos x),\qquad
+x-\sin x-(\alpha-\sin\alpha)-\tan\tfrac12\alpha(\cos\alpha-\cos x),
+\]
+而 $\alpha$ 是 $0$ 与 $\pi$ 之间的角。证明在第一种情形，二重根的条件是 $\tan\alpha-\alpha$ 为 $\pi$ 的倍数。
+
+\textbf{20.} 证明：通过选择比值 $\lambda:\mu$，可以使 $\lambda(ax^{2}+bx+c)+\mu(a'x^{2}+b'x+c')=0$ 的根为实根且其差的绝对值任意大，除非两个二次方程的根都是实根且互相交错；而在这一例外情形，根总是实根，但其差的绝对值有一个下限。（剑桥数学荣誉学位考试，1895 年。）
+
+[考虑函数 $(ax^{2}+bx+c)/(a'x^{2}+b'x+c')$ 的图象形状：参看习题 XLVI 第 12 题及以后各题。]
+
+\textbf{21.} 证明当 $0<x<1$ 时
+\[
+\pi<\frac{\sin\pi x}{x(1-x)}\le4,
+\]
+并画出该函数的图象。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\draw[->] (-0.15,0)--(1.25,0) node[right]{$x$};
+\draw[->] (0,0)--(0,4.6) node[above]{$y$};
+\draw[dashed,gray] (0,3.1416)--(1,3.1416);
+\draw[dashed,gray] (0,4)--(1,4);
+\node[left,font=\small] at (0,3.1416) {$\pi$};
+\node[left,font=\small] at (0,4) {$4$};
+\draw[deepblue,very thick,domain=0.02:0.98,samples=120] plot ({\x},{sin(180*\x)/(\x*(1-\x))});
+\fill[softred] (0.5,4) circle (2.5pt) node[above right,font=\small]{$(1/2,4)$};
+\draw[softorange,fill=white,thick] (0,3.1416) circle (2.5pt);
+\draw[softorange,fill=white,thick] (1,3.1416) circle (2.5pt);
+\node[below,font=\small] at (0,0) {$0$};
+\node[below,font=\small] at (1,0) {$1$};
+\end{tikzpicture}
+\caption{图（第 21 题）：$y=\sin\pi x/[x(1-x)]$（$0<x<1$）的示意图}
+\end{figure}
+
+\textbf{22.} 画出函数
+\[
+\pi\cot\pi x-\frac1x-\frac1{x-1}
+\]
+的图象。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\draw[->] (-2.4,0)--(2.6,0) node[right]{$x$};
+\draw[->] (0,-3.4)--(0,3.4) node[above]{$y$};
+\foreach \n in {-2,-1,1,2}{\draw[dashed,gray] (\n,-3.2)--(\n,3.2); \node[below,font=\small] at (\n,0) {$\n$};}
+\foreach \a/\b in {-1.95/-1.05,-0.95/-0.05,0.05/0.95,1.05/1.95}{
+\draw[deepblue,very thick,domain=\a:\b,samples=90] plot ({\x},{3.1416*cos(180*\x)/sin(180*\x)-1/\x-1/(\x-1)});
+}
+\node[deepblue,font=\small] at (1.55,2.7) {$\pi\cot\pi x-\frac1x-\frac1{x-1}$};
+\end{tikzpicture}
+\caption{图（第 22 题）：$\pi\cot\pi x-1/x-1/(x-1)$ 的示意图（虚线为渐近线位置）}
+\end{figure}
+
+\textbf{23.} 画出 $y$ 的图象的大致形状，已知
+\[
+\frac{dy}{dx}=\frac{(6x^{2}+x-1)(x-1)^{2}(x+1)^{3}}{x^{2}}.
+\]
+（剑桥数学荣誉学位考试，1908 年。）
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.75,>=Stealth]
+\draw[->] (-2.6,0)--(2.6,0) node[right]{$x$};
+\draw[->] (0,-3)--(0,3.4) node[above]{$y$};
+\draw[dashed,softred] (0,-2.8)--(0,3.2);
+\node[softred,font=\small] at (0.35,2.9) {$x=0$ 渐近线};
+\foreach \p/\l in {-1/-1,-0.5/{-1/2},0.333/{1/3},1/1}{
+\fill[deepblue] (\p,0) circle (2pt); \node[below,font=\small] at (\p,-0.05) {$\l$};}
+\node[softgreen,font=\small] at (-1.9,1.2) {$y'$ 变号点};
+\node[softorange,font=\small] at (1.55,-1.6) {$x=1$ 处 $y'$ 不变号};
+\end{tikzpicture}
+\caption{图（第 23 题）：$y'$ 的零点与符号结构示意图}
+\end{figure}
+
+\textbf{24.} 把一张纸折起，使一个角恰好落到对边上。证明应如何折纸才能使折痕长度最大。
+
+\textbf{25.} 椭圆 $(x^{2}/a^{2})+(y^{2}/b^{2})=1$ 被同心圆所截的最大锐角是 $\arctan\{(a^{2}-b^{2})/2ab\}$。（剑桥数学荣誉学位考试，1900 年。）
+
+\textbf{26.} 在一个三角形中，面积 $\Delta$ 与半周长 $s$ 固定。证明任一边的一个极大值或极小值都是方程 $s(x-s)x^{2}+4\Delta^{2}=0$ 的根。讨论该方程根的实性，以及它们对应极大还是极小。
+
+[方程 $a+b+c=2s$、$s(s-a)(s-b)(s-c)=\Delta^{2}$ 把 $a$ 与 $b$ 确定为 $c$ 的函数。对 $c$ 求导，并设 $da/dc=0$。将得到 $b=c$、$s-b=s-c=\frac12a$，由此推出 $s(a-s)a^{2}+4\Delta^{2}=0$。
+
+若 $s^{4}>27\Delta^{2}$，该方程有三个实根；否则只有一个实根。在等边三角形（给定面积时周长最小的三角形）中 $s^{4}=27\Delta^{2}$；因此 $s^{4}<27\Delta^{2}$ 不可能。故关于 $a$ 的方程有三个实根，且因其和为正、积为负，两个根为正、第三个为负。两个正根中一个对应极大值、一个对应极小值。]
+
+\textbf{27.} 三边分别通过三个给定点 $A$、$B$、$C$ 的最大等边三角形的面积是
+\[
+2\Delta+\frac{a^{2}+b^{2}+c^{2}}{2\sqrt3},
+\]
+其中 $a$、$b$、$c$ 是 $ABC$ 的边长，$\Delta$ 是 $ABC$ 的面积。（剑桥数学荣誉学位考试，1899 年。）
+
+\textbf{28.} 若 $\Delta$、$\Delta'$ 是两个最大等腰三角形的面积，这两个三角形的顶点在原点、底角顶点在心脏线 $r=a(1+\cos\theta)$ 上，则 $256\Delta\Delta'=25a^{4}\sqrt5$。（剑桥数学荣誉学位考试，1907 年。）
+
+\textbf{29.} 求当曲线 $x^{2}y-4x^{2}-4xy+y^{2}+16x-2y-7=0$ 上的点 $(x,y)$ 趋于 $(2,3)$ 时，$(x^{2}-4y+8)/(y^{2}-6x+3)$ 所趋于的极限值。（剑桥数学荣誉学位考试，1903 年。）
+
+[若以 $(2,3)$ 为新原点，曲线方程化为 $\xi^{2}\eta-\xi^{2}+\eta^{2}=0$，所给函数化为 $(\xi^{2}+4\xi-4\eta)/(\eta^{2}+6\eta-6\xi)$。若令 $\eta=t\xi$，得 $\xi=(1-t^{2})/t$、$\eta=1-t^{2}$。曲线在原点处有一个圈的分支点，对应 $t=-1$ 与 $t=1$ 两个值。把所给函数用 $t$ 表示，并令 $t$ 趋于 $-1$ 或 $1$，得极限值 $-\frac32$、$-\frac23$。]
+
+\textbf{30.} 若 $f(x)=\dfrac1{\sin x-\sin a}-\dfrac1{(x-a)\cos a}$，则
+\[
+\frac{d}{da}\Bigl\{\lim_{x\to a}f(x)\Bigr\}-\lim_{x\to a}f'(x)
+=\tfrac34\sec^{3}a-\tfrac5{12}\sec a.
+\]
+（剑桥数学荣誉学位考试，1896 年。）
+
+\textbf{31.} 证明：若 $\phi(x)=1/(1+x^{2})$，则 $\phi^{(n)}(x)=Q_{n}(x)/(1+x^{2})^{n+1}$，其中 $Q_{n}(x)$ 是 $n$ 次多项式。并证明：
+
+(i) $Q_{n+1}=(1+x^{2})Q_{n}'-2(n+1)xQ_{n}$；
+
+(ii) $Q_{n+2}+2(n+2)xQ_{n+1}+(n+2)(n+1)(1+x^{2})Q_{n}=0$；
+
+(iii) $(1+x^{2})Q_{n}''-2nxQ_{n}'+n(n+1)Q_{n}=0$；
+
+(iv) $Q_{n}=(-1)^{n}n!\left\{(n+1)x^{n}-\dfrac{(n+1)n(n-1)}{3!}x^{n-2}+\dots\right\}$；
+
+(v) $Q_{n}=0$ 的所有根都是实根，且被 $Q_{n-1}=0$ 的根所分隔。
+
+\textbf{32.} 若 $f(x)$、$\phi(x)$、$\psi(x)$ 在 $a\le x\le b$ 上有导数，则存在介于 $a$ 与 $b$ 之间的 $\xi$，使
+\[
+\begin{vmatrix}
+f(a)&\phi(a)&\psi(a)\\
+f(b)&\phi(b)&\psi(b)\\
+f'(\xi)&\phi'(\xi)&\psi'(\xi)
+\end{vmatrix}=0.
+\]
+
+[考虑把第三行的元素换成 $f(x)$、$\phi(x)$、$\psi(x)$ 所得的函数。当 $\phi(x)=x$、$\psi(x)=1$ 时，本定理化为中值定理（§125）。]
+
+\textbf{33.} 由第 32 题推出公式
+\[
+\frac{f(b)-f(a)}{\phi(b)-\phi(a)}=\frac{f'(\xi)}{\phi'(\xi)}.
+\]
+
+\textbf{34.} 若当 $x\to\infty$ 时 $\phi'(x)\to a$，则 $\phi(x)/x\to a$。若 $\phi'(x)\to\infty$，则 $\phi(x)\to\infty$。[利用公式 $\phi(x)-\phi(x_{0})=(x-x_{0})\phi'(\xi)$，其中 $x_{0}<\xi<x$。]
+
+\textbf{35.} 若当 $x\to\infty$ 时 $\phi(x)\to a$，则 $\phi'(x)$ 不可能趋于零以外的任何极限。
+
+\textbf{36.} 若当 $x\to\infty$ 时 $\phi(x)+\phi'(x)\to a$，则 $\phi(x)\to a$ 且 $\phi'(x)\to0$。
+
+[令 $\phi(x)=a+\psi(x)$，则 $\psi(x)+\psi'(x)\to0$。若对一切充分大的 $x$，$\psi'(x)$ 符号恒定，例如为正，则 $\psi(x)$ 稳定递增，必趋于一个极限 $l$ 或 $\infty$。若 $\psi(x)\to\infty$，则 $\psi'(x)\to-\infty$，与假设矛盾。若 $\psi(x)\to l$，则 $\psi'(x)\to-l$，由第 35 题这不可能，除非 $l=0$。$\psi'(x)$ 最终为负的情形同样处理。若 $\psi(x)$ 在超过一切界限的 $x$ 值处变号，则这些是 $\psi(x)$ 的极大值与极小值。若 $x$ 取对应 $\psi(x)$ 极大或极小的大值，则 $\psi(x)+\psi'(x)$ 很小且 $\psi'(x)=0$，故 $\psi(x)$ 很小。\emph{更不用说}（a fortiori），当 $x$ 很大时 $\psi(x)$ 的其他值也很小。
+
+关于本定理的推广及别种证明途径，见作者题为《默塞尔（Mercer）先生一个极限定理的推广》的论文，载《数学季刊》（Quarterly Journal of Mathematics）第 43 卷。上面概述的简单证明是霍布森（E.~W. Hobson）教授建议的。]
+
+\textbf{37.} 证明如何把 $\displaystyle\int R\left\{x,\sqrt{\frac{ax+b}{mx+n}},\sqrt{\frac{cx+d}{mx+n}}\right\}dx$ 化为有理函数的积分。[令 $mx+n=1/t$，并利用习题 XLIX 第 13 题。]
+
+\textbf{38.} 计算下列积分：
+\begin{gather*}
+\int\frac{dx}{(1+x^{2})^{3}},\quad
+\int\sqrt{\frac{x-1}{x+1}}\,\frac{dx}{x},\quad
+\int\frac{x\,dx}{\sqrt{1+x}-\sqrt[3]{1+x}},\\
+\int\sqrt{a^{2}+\sqrt{b^{2}+\frac{c}{x}}}\,dx,\quad
+\int\csc^{3}x\,dx,\quad
+\int\frac{5\cos x+6}{2\cos x+\sin x+3}\,dx,\\
+\int\frac{dx}{(2-\sin^{2}x)(2+\sin x-\sin^{2}x)},\quad
+\int\frac{\cos x\sin x\,dx}{\cos^{4}x+\sin^{4}x},\quad
+\int\csc x\sqrt{\sec2x}\,dx,\\
+\int\frac{dx}{\sqrt{(1+\sin x)(2+\sin x)}},\quad
+\int\frac{x+\sin x}{1+\cos x}\,dx,\quad
+\int\operatorname{arcsec}x\,dx,\quad
+\int(\arcsin x)^{2}\,dx,\\
+\int x\arcsin x\,dx,\quad
+\int\frac{x\arcsin x}{\sqrt{1-x^{2}}}\,dx,\quad
+\int\frac{\arcsin x}{x^{3}}\,dx,\quad
+\int\frac{\arcsin x}{(1+x)^{2}}\,dx,\\
+\int\frac{\arctan x}{x^{2}}\,dx,\quad
+\int\frac{\arctan x}{(1+x^{2})^{3/2}}\,dx,\quad
+\int\frac{\log(\alpha^{2}+\beta^{2}x^{2})}{x^{2}}\,dx,\quad
+\int\frac{\log(\alpha+\beta x)}{(a+bx)^{2}}\,dx.
+\end{gather*}
+
+\textbf{39.} \textbf{递推公式。} (i) 证明
+\begin{multline*}
+2(n-1)\bigl(q-\tfrac14p^{2}\bigr)\int\frac{dx}{(x^{2}+px+q)^{n}}\\
+=\frac{x+\frac12p}{(x^{2}+px+q)^{n-1}}
++(2n-3)\int\frac{dx}{(x^{2}+px+q)^{n-1}}.
+\end{multline*}
+
+[令 $x+\frac12p=t$、$q-\frac14p^{2}=\lambda$，则
+\begin{align*}
+\int\frac{dt}{(t^{2}+\lambda)^{n}}
+&=\frac1\lambda\int\frac{dt}{(t^{2}+\lambda)^{n-1}}
+-\frac1\lambda\int\frac{t^{2}\,dt}{(t^{2}+\lambda)^{n}}\\
+&=\frac1\lambda\int\frac{dt}{(t^{2}+\lambda)^{n-1}}
++\frac1{2\lambda(n-1)}\int t\frac{d}{dt}\left\{\frac1{(t^{2}+\lambda)^{n-1}}\right\}dt,
+\end{align*}
+分部积分即得结果。
+
+这样的公式称为\emph{递推公式}\index{dituigongshi@递推公式}。当 $n$ 为正整数时它最有用：这时可把 $\displaystyle\int\frac{dx}{(x^{2}+px+q)^{n}}$ 用 $\displaystyle\int\frac{dx}{(x^{2}+px+q)^{n-1}}$ 表示，从而依次求出每个 $n$ 的积分。]
+
+(ii) 证明：若 $I_{p,q}=\displaystyle\int x^{p}(1+x)^{q}\,dx$，则
+\[
+(p+1)I_{p,q}=x^{p+1}(1+x)^{q}-qI_{p+1,q-1},
+\]
+并求出连接 $I_{p,q}$ 与 $I_{p-1,q+1}$ 的类似公式。再用代换 $x=-y/(1+y)$ 证明
+\[
+I_{p,q}=(-1)^{p+1}\int y^{p}(1+y)^{-p-q-2}\,dy.
+\]
+
+(iii) 证明：若 $X=a+bx$，则
+\begin{align*}
+\int xX^{-1/3}\,dx&=-3(3a-2bx)X^{2/3}/10b^{2},\\
+\int x^{2}X^{-1/3}\,dx&=3(9a^{2}-6abx+5b^{2}x^{2})X^{2/3}/40b^{3},\\
+\int xX^{-1/4}\,dx&=-4(4a-3bx)X^{3/4}/21b^{2},\\
+\int x^{2}X^{-1/4}\,dx&=4(32a^{2}-24abx+21b^{2}x^{2})X^{3/4}/231b^{3}.
+\end{align*}
+
+(iv) 若 $I_{m,n}=\displaystyle\int\frac{x^{m}\,dx}{(1+x^{2})^{n}}$，则
+\[
+2(n-1)I_{m,n}=-x^{m-1}(1+x^{2})^{-(n-1)}+(m-1)I_{m-2,n-1}.
+\]
+
+(v) 若 $I_{n}=\displaystyle\int x^{n}\cos\beta x\,dx$、$J_{n}=\displaystyle\int x^{n}\sin\beta x\,dx$，则
+\[
+\beta I_{n}=x^{n}\sin\beta x-nJ_{n-1},\qquad
+\beta J_{n}=-x^{n}\cos\beta x+nI_{n-1}.
+\]
+
+(vi) 若 $I_{n}=\displaystyle\int\cos^{n}x\,dx$、$J_{n}=\displaystyle\int\sin^{n}x\,dx$，则
+\[
+nI_{n}=\sin x\cos^{n-1}x+(n-1)I_{n-2},\qquad
+nJ_{n}=-\cos x\sin^{n-1}x+(n-1)J_{n-2}.
+\]
+
+(vii) 若 $I_{n}=\displaystyle\int\tan^{n}x\,dx$，则 $(n-1)(I_{n}+I_{n-2})=\tan^{n-1}x$。
+
+(viii) 若 $I_{m,n}=\displaystyle\int\cos^{m}x\sin^{n}x\,dx$，则
+\begin{align*}
+(m+n)I_{m,n}&=-\cos^{m+1}x\sin^{n-1}x+(n-1)I_{m,n-2}\\
+&=\cos^{m-1}x\sin^{n+1}x+(m-1)I_{m-2,n}.
+\end{align*}
+
+[我们有
+\begin{align*}
+(m+1)I_{m,n}&=-\int\sin^{n-1}x\frac{d}{dx}(\cos^{m+1}x)\,dx\\
+&=-\cos^{m+1}x\sin^{n-1}x+(n-1)\int\cos^{m+2}x\sin^{n-2}x\,dx\\
+&=-\cos^{m+1}x\sin^{n-1}x+(n-1)(I_{m,n-2}-I_{m,n}),
+\end{align*}
+由此得第一个递推公式。]
+
+(ix) 把 $I_{m,n}=\displaystyle\int\sin^{m}x\sin nx\,dx$ 与 $I_{m-2,n}$ 联系起来。（剑桥数学荣誉学位考试，1897 年。）
+
+(x) 若 $I_{m,n}=\displaystyle\int x^{m}\csc^{n}x\,dx$，则
+\begin{multline*}
+(n-1)(n-2)I_{m,n}=(n-2)^{2}I_{m,n-2}+m(m-1)I_{m-2,n-2}\\
+-x^{m-1}\csc^{n-1}x\,\{m\sin x+(n-2)x\cos x\}.
+\end{multline*}
+（剑桥数学荣誉学位考试，1896 年。）
+
+(xi) 若 $I_{n}=\displaystyle\int(a+b\cos x)^{-n}\,dx$，则
+\[
+(n-1)(a^{2}-b^{2})I_{n}
+=-b\sin x(a+b\cos x)^{-(n-1)}+(2n-3)aI_{n-1}-(n-2)I_{n-2}.
+\]
+
+(xii) 若 $I_{n}=\displaystyle\int(a\cos^{2}x+2h\cos x\sin x+b\sin^{2}x)^{-n}\,dx$，则
+\[
+4n(n+1)(ab-h^{2})I_{n+2}-2n(2n+1)(a+b)I_{n+1}+4n^{2}I_{n}
+=-\frac{d^{2}I_{n}}{dx^{2}}.
+\]
+（剑桥数学荣誉学位考试，1898 年。）
+
+(xiii) 若 $I_{m,n}=\displaystyle\int x^{m}(\log x)^{n}\,dx$，则
+\[
+(m+1)I_{m,n}=x^{m+1}(\log x)^{n}-nI_{m,n-1}.
+\]
+
+\textbf{40.} 若 $n$ 是正整数，则 $\displaystyle\int x^{m}(\log x)^{n}\,dx$ 的值是
+\[
+x^{m+1}\left\{\frac{(\log x)^{n}}{m+1}
+-\frac{n(\log x)^{n-1}}{(m+1)^{2}}
++\frac{n(n-1)(\log x)^{n-2}}{(m+1)^{3}}-\dots
++\frac{(-1)^{n}n!}{(m+1)^{n+1}}\right\}.
+\]
+
+\textbf{41.} 证明：对一切 $x$ 满足 $\phi''+a^{2}\phi=0$ 的最一般的函数 $\phi(x)$，可以表为 $A\cos ax+B\sin ax$ 或 $\rho\cos(ax+\epsilon)$ 两种形式，其中 $A$、$B$、$\rho$、$\epsilon$ 是常数。[乘以 $2\phi'$ 并积分得 $\phi'^{2}+a^{2}\phi^{2}=a^{2}b^{2}$，其中 $b$ 是常数，由此推出 $ax=\displaystyle\int\frac{d\phi}{\sqrt{b^{2}-\phi^{2}}}$。]
+
+\textbf{42.} 求满足 $y'+\omega z=0$ 与 $z'-\omega y=0$ 的最一般的函数 $y$ 与 $z$，其中 $\omega$ 是常数，撇号表示对 $x$ 求导。
+
+\textbf{43.} 曲线
+\[
+x=\cos\phi+\frac{\sin\alpha\sin\phi}{1-\cos^{2}\alpha\sin^{2}\phi},\qquad
+y=\sin\phi-\frac{\sin\alpha\cos\phi}{1-\cos^{2}\alpha\sin^{2}\phi}
+\]
+（其中 $\alpha$ 是正锐角）的面积是 $\frac12\pi(1+\sin\alpha)^{2}/\sin\alpha$。（剑桥数学荣誉学位考试，1904 年。）
+
+\textbf{44.} 半径为 $a$ 的圆的一条弦在一条直径上的投影长恒为 $2a\cos\beta$；证明弦中点的轨迹由两个圈组成，且任一圈的面积是 $a^{2}(\beta-\cos\beta\sin\beta)$。（剑桥数学荣誉学位考试，1903 年。）
+
+\textbf{45.} 证明曲线 $(x/a)^{2/3}+(y/b)^{2/3}=1$ 的一个象限部分的长度是 $(a^{2}+ab+b^{2})/(a+b)$。（剑桥数学荣誉学位考试，1911 年。）
+
+\textbf{46.} 点 $A$ 在半径为 $a$ 的圆内，距圆心 $b$。证明：从 $A$ 向圆的切线作垂线，垂足的轨迹所围面积是 $\pi(a^{2}+\frac12b^{2})$。（剑桥数学荣誉学位考试，1909 年。）
+
+\textbf{47.} 证明：若 $(a,b,c,f,g,h;x,y,1)^{2}=0$ 是圆锥曲线的方程（即 $ax^{2}+2hxy+by^{2}+2gx+2fy+c=0$），则
+\[
+\int\frac{dx}{(lx+my+n)(hx+by+f)}=\alpha\log\frac{PT}{PT'}+\beta,
+\]
+其中 $PT$、$PT'$ 是圆锥曲线上一点 $P$ 到弦 $lx+my+n=0$ 两端点处切线的垂线长，$\alpha$、$\beta$ 是常数。（剑桥数学荣誉学位考试，1902 年。）
+
+\textbf{48.} 证明：$\displaystyle\int\frac{ax^{2}+2bx+c}{(Ax^{2}+2Bx+C)^{2}}\,dx$ 是 $x$ 的有理函数，当且仅当 $AC-B^{2}$ 与 $aC+cA-2bB$ 之一为零。\footnote{见作者在第 236 页引用的专著。}
+
+\textbf{49.} 证明：$\displaystyle\int\frac{f(x)}{\{F(x)\}^{2}}\,dx$（其中 $f$ 与 $F$ 是多项式，后者无重因子）是 $x$ 的有理函数的充要条件是 $f'F'-fF''$ 能被 $F$ 整除。（剑桥数学荣誉学位考试，1910 年。）
+
+\textbf{50.} 证明：$\displaystyle\int\frac{\alpha\cos x+\beta\sin x+\gamma}{(1-e\cos x)^{2}}\,dx$ 是 $\cos x$ 与 $\sin x$ 的有理函数，当且仅当 $\alpha e+\gamma=0$；并在条件满足时求出该积分。（剑桥数学荣誉学位考试，1910 年。）
+% ERRATA: 第12题原书作 a^2d-3abc-2b^3；经反函数求导验算，能与反函数对应量成简单比例的是 a^2d-3abc+2b^3（见解答册该题注）。译文照原书。
+
+

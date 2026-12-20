@@ -1,0 +1,2135 @@
+% Assembled by assemble.py from sections/chunks/ch09-*.tex
+% Edit the chunk files, then re-run assemble.py.
+
+% ===== ch09-01.tex =====
+\chapter{对数函数与指数函数}
+
+\hpar{196}{}
+我们在前面各章里所涉及的、本质上彼此不同的函数类型，数目并不很多。其中对通常用途而言最重要的，是多项式、有理函数、代数函数（显的或隐的），以及三角函数（直接的或反的）。
+
+然而，我们远没有穷尽数学中重要的函数。数学知识范围的逐步扩大，伴随着一个又一个新的函数类被引入分析。这些新函数一般之所以被引入，是因为看来某个正占据数学家注意力的题目，用已经知道的函数无法解决。这个过程完全可以同无理数与复数最初被引入的过程相比：当时人们发现，某些代数方程用已经承认的数无法求解。新函数最富成果的来源之一，是\emph{积分}问题。人们曾试图用已经知道的函数来积分某个函数 $f(x)$。这些尝试失败了；在失败了若干次之后，人们便开始觉得这个题目大概是无解的。有时这一点已经得到\emph{证明}；但通常说来，这样严格的证明要到后来才出现。一般情形是：数学家一旦对无解一事有了相当的把握，便把这种不可能性当作理所当然，并引入一个新函数 $F(x)$，用它具有所要求的性质来\emph{定义}它，即 $F'(x)=f(x)$。从这个定义出发，他们研究 $F(x)$ 的性质；于是便看出，$F(x)$ 具有此前所知函数的任何有限组合都不可能具有的性质；这样，原题目不可能解决这一假设的正确性便得到了确立。前面就出现过这样一个例子：在第 VI 章中，我们用方程
+\[
+\log x=\int\frac{dx}{x}
+\]
+定义了函数 $\log x$。
+
+\begin{remark}
+让我们来考虑：我们有什么根据认为 $\log x$ 是一个真正的新函数。我们已经看到（习题 XLII 第 4 题），它不可能是有理函数，因为有理函数的导数仍是有理函数，而其分母只含有重因子。至于它能不能是代数函数或三角函数，这个问题比较困难。不过，只需做几次试验，就很容易相信：求导永远消不掉代数无理式。例如，把 $\sqrt{1+x}$ 求导任意多次，结果总是 $\sqrt{1+x}$ 与一个有理函数的乘积，一般情形也是如此。读者应当用许多例子来检验这一断言是否正确。同样，如果我们对一个含有 $\sin x$ 或 $\cos x$ 的函数求导，这两个函数中的一个总会在结果中留下来。
+
+因此，我们并没有严格证明 $\log x$ 是一个新函数——我们并不打算给出这样的证明\footnote{关于这样的证明，见第 236 页所引作者的小册子。}——但我们有理由推测它是新函数。所以我们就把它当作新函数来处理；并且考察之后将会发现，它的性质与我们迄今遇到的任何函数的性质都很不相同。
+\end{remark}
+
+\hpar{197}{$\log x$ 的定义}
+\begin{definition}
+我们用方程
+\[
+\log x=\int_{1}^{x}\frac{dt}{t}
+\]
+定义 $\log x$，即 $x$ 的对数\index{duishu@对数}。
+\end{definition}
+我们必须假定 $x$ 是正的，因为（习题 LXXVI 第 2 题）如果积分区间包含点 $x=0$，这个积分就没有意义。我们本可以选取 $1$ 以外的下限；但事实证明 $1$ 最为方便。按照这个定义，$\log 1=0$。
+
+现在我们来考察，当 $x$ 从 $0$ 向 $\infty$ 变化时，$\log x$ 如何表现。由定义立刻可知，$\log x$ 是 $x$ 的连续函数\index{duishuhanshu@对数函数}，随 $x$ 稳步递增，并且有导数
+\[
+D_{x}\log x=1/x;
+\]
+又由 §175 可知，当 $x\to\infty$ 时，$\log x$ 趋于 $\infty$。
+
+如果 $x$ 为正但小于 $1$，那么 $\log x$ 是负的。因为
+\[
+\log x=\int_{1}^{x}\frac{dt}{t}=-\int_{x}^{1}\frac{dt}{t}<0.
+\]
+此外，在积分中作代换 $t=1/u$，我们得到
+\[
+\log x=\int_{1}^{x}\frac{dt}{t}
+      =-\int_{1}^{1/x}\frac{du}{u}
+      =-\log(1/x).
+\]
+因此，当 $x$ 从 $1$ 减小到 $0$ 时，$\log x$ 稳步趋于 $-\infty$。
+
+对数函数图像的一般形状如图 52 所示。由于 $\log x$ 的导数是 $1/x$，当 $x$ 很大时曲线斜率非常平缓，当 $x$ 很小时曲线斜率非常陡峭。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=1.05cm,>=Stealth]
+  % 坐标轴
+  \draw[->,thick] (-0.45,0) -- (5.7,0) node[right] {$x$};
+  \draw[->,thick] (0,-3.15) -- (0,2.25) node[above] {$y$};
+  % 竖直渐近线 x=0
+  \draw[softred,thick,dashed] (0,-3.0) -- (0,2.05);
+  \node[softred,rotate=90] at (-0.28,-1.55) {渐近线 $x=0$};
+  % 曲线 y=log x
+  \draw[deepblue,very thick] plot[domain=0.07:5.2,samples=120]
+    (\x,{ln(\x)});
+  \node[deepblue] at (4.35,1.95) {对数曲线 $y=\log x$};
+  % 特殊点 (1,0) 与 (e,1)
+  \draw[softgreen,thick,dashed] (1,0) -- (1,-0.55);
+  \draw[softorange,thick,dashed] (2.718,0) -- (2.718,1) -- (0,1);
+  \fill[softgreen] (1,0) circle (2.4pt) node[above right] {$(1,0)$};
+  \fill[softorange] (2.718,1) circle (2.4pt) node[above right] {$(e,1)$};
+  \node[below] at (1,-0.55) {$1$};
+  \node[below] at (2.718,-0.08) {$e$};
+  \node[left] at (-0.08,1) {$1$};
+  % 斜率说明
+  \node[softpurple] at (1.15,-2.35) {$x$ 很小时斜率陡峭};
+  \node[softpurple] at (4.15,0.55) {$x$ 很大时斜率平缓};
+  \node[softred] at (1.55,-2.85) {$x\to 0^{+}$ 时 $y\to-\infty$};
+\end{tikzpicture}
+\caption{图 52：对数函数 $y=\log x$ 的图像（示意图）}
+\end{figure}
+
+\exgroup{LXXXII}
+\textbf{1.} 由定义证明：如果 $u>0$，那么
+\[
+u/(1+u)<\log(1+u)<u.
+\]
+[因为 $\displaystyle\log(1+u)=\int_{0}^{u}\frac{dt}{1+t}$，而被积函数介于 $1$ 与 $1/(1+u)$ 之间。]
+
+\textbf{2.} 证明：当 $u$ 为正时，$\log(1+u)$ 介于 $u-\frac{u^{2}}{2}$ 与 $u-\frac{u^{2}}{2(1+u)}$ 之间。[利用 $\displaystyle\log(1+u)=u-\int_{0}^{u}\frac{t\,dt}{1+t}$ 这一事实。]
+
+\textbf{3.} 如果 $0<u<1$，那么 $u<-\log(1-u)<u/(1-u)$。
+
+\textbf{4.} 证明
+\[
+\lim_{x\to 1}\frac{\log x}{x-1}=\lim_{t\to 0}\frac{\log(1+t)}{t}=1.
+\]
+[利用习题 1。]
+
+\hpar{198}{$\log x$ 所满足的泛函方程}
+\begin{theorem}
+函数 $\log x$ 满足泛函方程\index{fanhanfangcheng@泛函方程}
+\[
+f(xy)=f(x)+f(y). \qquad (1)
+\]
+\end{theorem}
+事实上，作代换 $t=yu$，我们看到
+\begin{align*}
+\log xy
+  &=\int_{1}^{xy}\frac{dt}{t}
+   =\int_{1/y}^{x}\frac{du}{u}
+   =\int_{1}^{x}\frac{du}{u}-\int_{1}^{1/y}\frac{du}{u}\\
+  &=\log x-\log(1/y)=\log x+\log y,
+\end{align*}
+这就证明了该定理。
+
+\exgroup{LXXXIII}
+\textbf{1.} 可以证明：方程 (1) 没有这样的解——它具有微分系数，并且与 $\log x$ 有本质区别。事实上，把泛函方程先对 $x$ 求导，再对 $y$ 求导，我们得到两个方程
+\[
+yf'(xy)=f'(x),\quad xf'(xy)=f'(y);
+\]
+于是消去 $f'(xy)$，便得 $xf'(x)=yf'(y)$。但如果这对每一对 $x$、$y$ 值都成立，那么我们必有 $xf'(x)=C$，即 $f'(x)=C/x$，其中 $C$ 是常数。因此
+\[
+f(x)=\int\frac{C}{x}\,dx+C'=C\log x+C',
+\]
+并且容易看出 $C'=0$。因此，除了取 $C=0$ 得到的平凡解 $f(x)=0$ 之外，没有与 $\log x$ 有本质区别的解。
+
+\textbf{2.} 用同样的方法证明：方程
+\[
+f(x)+f(y)=f\left(\frac{x+y}{1-xy}\right)
+\]
+没有这样的解——它具有微分系数，并且与 $\arctan x$ 有本质区别。
+
+\hpar{199}{当 $x$ 增大时 $\log x$ 趋于无穷的方式}
+读者会记得，在习题 XXXVI 第 6 题中，我们定义了函数 $f(x)$ 随 $x$ 趋于无穷的几种不同方式，区分了当 $x$ 很大时具有第一、第二、第三、$\dots$ 阶大小的函数。如果当 $x$ 趋于无穷时 $f(x)/x^{k}$ 趋于一个不为零的极限，就说 $f(x)$ 具有第 $k$ 阶大小。
+
+很容易定义一整列随 $x$ 趋于无穷、但大小的阶小于第一阶的函数。例如 $\sqrt{x}$、$\sqrt[3]{x}$、$\sqrt[4]{x}$、$\dots$ 就是这样的函数。一般地说，我们可以说 $x^{\alpha}$（其中 $\alpha$ 是任意正有理数）当 $x$ 很大时具有第 $\alpha$ 阶大小。我们可以把 $\alpha$ 取得任意小，例如小于 $0.0000001$。人们也许会以为，把 $\alpha$ 的一切可能值都取遍，就会穷尽 $f(x)$ 可能的``无穷的阶''。无论如何，人们也许会设想：如果 $f(x)$ 随 $x$ 趋于无穷，无论多么缓慢，我们总能找到一个 $\alpha$ 值小到使 $x^{\alpha}$ 趋于无穷还要更缓慢；反过来，如果 $f(x)$ 随 $x$ 趋于无穷，无论多么迅速，我们总能找到一个 $\alpha$ 值大到使 $x^{\alpha}$ 趋于无穷还要更迅速。
+
+函数 $\log x$ 最有意思的特点，或许就是它在 $x$ 趋于无穷时的表现。它表明，上面那个看似如此自然的预设是没有根据的。
+\begin{theorem}
+$x$ 的对数随 $x$ 趋于无穷，但比 $x$ 的\emph{任何}正幂（整幂或分数幂）都更缓慢。换句话说，$\log x\to\infty$，但对\emph{一切}正的 $\alpha$ 值，都有
+\[
+\frac{\log x}{x^{\alpha}}\to 0.
+\]
+\end{theorem}
+这一事实有时被粗略地说成``$\log x$ 的无穷的阶是无穷小的''；但到了现在这个阶段，读者大概无须再被提醒提防这类说法了。
+
+\hpar{200}{证明当 $x\to\infty$ 时 $(\log x)/x^{\alpha}\to 0$}
+设 $\beta$ 是任意正数。那么当 $t>1$ 时 $1/t<1/t^{1-\beta}$，于是
+\[
+\log x=\int_{1}^{x}\frac{dt}{t}<\int_{1}^{x}\frac{dt}{t^{1-\beta}},
+\]
+即当 $x>1$ 时
+\[
+\log x<(x^{\beta}-1)/\beta<x^{\beta}/\beta.
+\]
+现在，如果 $\alpha$ 是任意正数，我们可以选取一个更小的正的 $\beta$ 值。于是
+\[
+0<(\log x)/x^{\alpha}<x^{\beta-\alpha}/\beta\quad(x>1).
+\]
+但由于 $\alpha>\beta$，当 $x\to\infty$ 时 $x^{\beta-\alpha}/\beta\to 0$，因此
+\[
+(\log x)/x^{\alpha}\to 0.
+\]
+
+\hpar{201}{当 $x\to +0$ 时 $\log x$ 的表现}
+由于当 $x=1/y$ 时
+\[
+(\log x)/x^{\alpha}=-y^{\alpha}\log y,
+\]
+由上面证明的定理可得
+\[
+\lim_{y\to +0}y^{\alpha}\log y=-\lim_{x\to +\infty}(\log x)/x^{\alpha}=0.
+\]
+因此，当 $x$ 取正值趋于零时，$\log x$ 趋于 $-\infty$，而 $\log(1/x)=-\log x$ 趋于 $\infty$，但 $\log(1/x)$ 趋于 $\infty$ 比 $1/x$ 的任何正幂（整幂或分数幂）都更缓慢。
+
+\hpar{202}{无穷的尺度。对数尺度}
+\begin{remark}
+让我们再来考虑函数列
+\[
+x,\quad \sqrt{x},\quad \sqrt[3]{x},\ \dots,\quad \sqrt[n]{x},\ \dots,
+\]
+它具有这样的性质：如果 $f(x)$ 与 $\phi(x)$ 是其中任意两个函数，那么当 $x\to\infty$ 时 $f(x)$ 与 $\phi(x)$ 都趋于 $\infty$，而 $f(x)/\phi(x)$ 趋于 $0$ 还是趋于 $\infty$，取决于 $f(x)$ 在该序列中位于 $\phi(x)$ 的右侧还是左侧。现在我们可以在已经写下的所有项的右侧插入新项，从而继续这个序列。我们可以从 $\log x$ 开始，它趋于无穷比一切旧项都更缓慢。然后 $\sqrt{\log x}$ 趋于 $\infty$ 比 $\log x$ 更缓慢，$\sqrt[3]{\log x}$ 比 $\sqrt{\log x}$ 更缓慢，依此类推。这样我们得到序列
+\[
+x,\quad \sqrt{x},\quad \sqrt[3]{x},\ \dots,\quad \sqrt[n]{x},\ \dots\quad
+\log x,\quad \sqrt{\log x},\quad
+\sqrt[3]{\log x},\ \dots\quad
+\sqrt[n]{\log x},\ \dots
+\]
+它由两个一前一后排列的单无穷序列构成。但这还不是全部。考虑函数 $\log\log x$，即 $\log x$ 的对数。由于对一切正的 $\alpha$ 值都有 $(\log x)/x^{\alpha}\to 0$，令 $x=\log y$ 便得
+\[
+(\log\log y)/(\log y)^{\alpha}=(\log x)/x^{\alpha}\to 0.
+\]
+因此 $\log\log y$ 随 $y$ 趋于 $\infty$，但比 $\log y$ 的任何幂都更缓慢。于是我们可以把序列继续写成
+\begin{gather*}
+x,\quad \sqrt{x},\quad \sqrt[3]{x},\ \dots\qquad
+\log x,\quad \sqrt{\log x},\quad \sqrt[3]{\log x},\ \dots\\
+\log\log x,\quad \sqrt{\log\log x},\ \dots\quad \sqrt[n]{\log\log x},\ \dots;
+\end{gather*}
+而现在已经很明显，引入函数 $\log\log\log x$、$\log\log\log\log x$、$\dots$，我们可以把这个序列任意延长。令 $x=1/y$，我们便得到一个类似的无穷的尺度\index{wuqiongdechidu@无穷的尺度}，适用于当 $y$ 取正值趋于 $0$ 时趋于 $\infty$ 的 $y$ 的函数。\footnote{关于``无穷的尺度''的更详细介绍，见作者的小册子《无穷的阶》（\textit{Orders of Infinity}，《剑桥数学丛书》第 12 号）。}
+\end{remark}
+
+\exgroup{LXXXIV}
+\textbf{1.} 在该序列的任意两项 $f(x)$、$F(x)$ 之间，我们都可以插入一个新项 $\phi(x)$，使 $\phi(x)$ 趋于 $\infty$ 比 $f(x)$ 更缓慢、比 $F(x)$ 更迅速。[例如，在 $\sqrt{x}$ 与 $\sqrt[3]{x}$ 之间可以插入 $x^{5/12}$；在 $\sqrt{\log x}$ 与 $\sqrt[3]{\log x}$ 之间可以插入 $(\log x)^{5/12}$。一般地，$\phi(x)=\sqrt{f(x)F(x)}$ 满足所述条件。]
+
+\textbf{2.} 求一个函数，它趋于 $\infty$ 比 $\sqrt{x}$ 更缓慢，但比 $x^{\alpha}$ 更迅速，其中 $\alpha$ 是任意小于 $1/2$ 的有理数。[$\sqrt{x}/(\log x)$ 就是这样一个函数；或者 $\sqrt{x}/(\log x)^{\beta}$，其中 $\beta$ 是任意正有理数。]
+
+\textbf{3.} 求一个函数，它趋于 $\infty$ 比 $\sqrt{x}$ 更缓慢，但比 $\sqrt{x}/(\log x)^{\alpha}$ 更迅速，其中 $\alpha$ 是任意有理数。[函数 $\sqrt{x}/(\log\log x)$ 就是这样一个函数。从这些例子可以看出，\emph{不完备性}是对数无穷尺度固有的特征。]
+
+\textbf{4.} 当 $x$ 趋于 $\infty$ 时，函数
+\[
+f(x)=\{x^{\alpha}(\log x)^{\alpha'}(\log\log x)^{\alpha''}\}/
+      \{x^{\beta}(\log x)^{\beta'}(\log\log x)^{\beta''}\}
+\]
+表现如何？[如果 $\alpha\ne\beta$，那么
+\[
+f(x)=x^{\alpha-\beta}(\log x)^{\alpha'-\beta'}(\log\log x)^{\alpha''-\beta''}
+\]
+的表现由 $x^{\alpha-\beta}$ 的表现所支配。如果 $\alpha=\beta$，那么 $x$ 的幂消失，$f(x)$ 的表现由 $(\log x)^{\alpha'-\beta'}$ 的表现所支配，除非 $\alpha'=\beta'$，此时它由 $(\log\log x)^{\alpha''-\beta''}$ 的表现所支配。因此，当 $\alpha>\beta$，或 $\alpha=\beta$、$\alpha'>\beta'$，或 $\alpha=\beta$、$\alpha'=\beta'$、$\alpha''>\beta''$ 时，$f(x)\to\infty$；当 $\alpha<\beta$，或 $\alpha=\beta$、$\alpha'<\beta'$，或 $\alpha=\beta$、$\alpha'=\beta'$、$\alpha''<\beta''$ 时，$f(x)\to 0$。]
+
+\textbf{5.} 按照当 $x\to\infty$ 时趋于无穷的快慢，把函数 $x/\sqrt{\log x}$、$x\sqrt{\log x}/\log\log x$、$x\log\log x/\sqrt{\log x}$、$(x\log\log\log x)/\sqrt{\log\log x}$ 排列起来。
+
+\textbf{6.} 按照当 $x\to\infty$ 时趋于零的快慢，把
+\[
+\log\log x/(x\log x),\quad
+(\log x)/x,\quad
+x\log\log x/\sqrt{x^{2}+1},\quad
+\{\sqrt{x+1}\}/x(\log x)^{2}
+\]
+排列起来。
+
+\textbf{7.} 按照当 $x\to +0$ 时趋于零的快慢，把
+\[
+x\log\log(1/x),\quad
+\sqrt{x}/\{\log(1/x)\},\quad
+\sqrt{x\sin x\log(1/x)},\quad
+(1-\cos x)\log(1/x)
+\]
+排列起来。
+
+\textbf{8.} 证明
+\[
+D_{x}\log\log x=1/(x\log x),\quad
+D_{x}\log\log\log x=1/(x\log x\log\log x),
+\]
+依此类推。
+
+\textbf{9.} 证明
+\[
+D_{x}(\log x)^{\alpha}=\alpha/\{x(\log x)^{1-\alpha}\},\quad
+D_{x}(\log\log x)^{\alpha}=\alpha/\{x\log x(\log\log x)^{1-\alpha}\},
+\]
+依此类推。
+
+\hpar{203}{数 $e$}
+现在我们要引入一个数，通常记作 $e$\index{shue@数 $e$}，它在高等数学中极其重要。它和 $\pi$ 一样，是分析学的基本常数之一。
+
+我们把 $e$ 定义为\emph{对数等于 $1$ 的那个数}。换句话说，$e$ 由方程
+\[
+1=\int_{1}^{e}\frac{dt}{t}
+\]
+定义。由于 $\log x$ 是 $x$ 的递增函数（在 §95 的较严格意义下），它只能一次取到值 $1$。因此，我们的定义确实定义了一个确定的数。
+
+现在 $\log xy=\log x+\log y$，于是
+\[
+\log x^{2}=2\log x,\quad
+\log x^{3}=3\log x,\ \dots,\quad
+\log x^{n}=n\log x,
+\]
+其中 $n$ 是任意正整数。因此
+\[
+\log e^{n}=n\log e=n.
+\]
+再者，如果 $p$ 与 $q$ 是任意正整数，而 $e^{p/q}$ 表示 $e^{p}$ 的正的 $q$ 次根，我们有
+\[
+p=\log e^{p}=\log(e^{p/q})^{q}=q\log e^{p/q},
+\]
+所以 $\log e^{p/q}=p/q$。因此，如果 $y$ 取任意正有理数值，而 $e^{y}$ 表示 $e$ 的正的 $y$ 次幂，我们有
+\[
+\log e^{y}=y, \qquad (1)
+\]
+并且 $\log e^{-y}=-\log e^{y}=-y$。因此方程 (1) 对 $y$ 的一切有理数值（正的或负的）都成立。换句话说，只要 $y$ 是有理数且 $e^{y}$ 取正值，方程
+\[
+y=\log x,\quad x=e^{y} \qquad (2)
+\]
+便互为推论。目前我们还没有给指数为无理数的幂 $e^{y}$ 下定义，函数 $e^{y}$ 只对 $y$ 的有理数值有定义。
+
+\textbf{例.} 证明 $2<e<3$。[首先显然有
+\[
+\int_{1}^{2}\frac{dt}{t}<1,
+\]
+所以 $2<e$。另外
+\[
+\int_{1}^{3}\frac{dt}{t}=\int_{1}^{2}\frac{dt}{t}+\int_{2}^{3}\frac{dt}{t}
+  =\int_{0}^{1}\frac{du}{2-u}+\int_{0}^{1}\frac{du}{2+u}
+  =4\int_{0}^{1}\frac{du}{4-u^{2}}>1,
+\]
+所以 $e<3$。]
+% ERRATA: 习题 LXXXIV 第 3 题原文称 alpha 为任意有理数，但所给函数 sqrt{x}/(log log x) 仅当 alpha>0 时才比 sqrt{x}/(log x)^alpha 增长更快；alpha<=0 时结论不成立。译文照译，解答中注明。
+% ERRATA: 习题 LXXXIV 第 6 题第三个函数 x log log x/sqrt{x^2+1} 当 x->infty 时趋于 infinity 而非 0，与题面“趋于零的快慢”不合；译文照译，解答中指出。
+
+
+% ===== ch09-02a.tex =====
+% Hardy《纯数学教程》第九章 §204--§209 译文（分块 ch09-02a）
+\hpar{204}{指数函数}
+现在我们把\emph{指数函数}\index{zhishuhanshu@指数函数} $e^{y}$ 对一切实数值 $y$
+定义为对数函数的反函数。换句话说，当 $y=\log x$ 时，我们写
+\[
+x=e^{y}.
+\]
+
+我们已经看到，当 $x$ 从 $0$ 变向 $\infty$ 时，$y$ 以严格的意义稳步递增，
+从 $-\infty$ 趋向 $\infty$。因此，一个 $x$ 值对应一个 $y$ 值，反之亦然。
+而且 $y$ 是 $x$ 的连续函数，由 §109 可知，$x$ 同样是 $y$ 的连续函数。
+
+\textbf{注记。}指数函数的连续性很容易直接证明。因为若 $x=e^{y}$ 且
+$x+\xi=e^{y+\eta}$，则
+\[
+\eta=\int_{x}^{x+\xi}\frac{dt}{t}.
+\]
+于是当 $\xi>0$ 时，$|\eta|$ 大于 $\xi/(x+\xi)$；当 $\xi<0$ 时，$|\eta|$
+大于 $|\xi|/x$；而如果 $\eta$ 非常小，$\xi$ 也必定非常小。
+
+因此，$e^{y}$ 是 $y$ 的一个正的连续函数；当 $y$ 从 $-\infty$ 递增趋向
+$\infty$ 时，它从 $0$ 稳步递增趋向 $\infty$。此外，只要 $y$ 是有理数，
+$e^{y}$ 就是按照初等定义所理解的数 $e$ 的正的 $y$ 次幂。特别地，当
+$y=0$ 时 $e^{y}=1$。$e^{y}$ 的图像的大致形状如图 53 所示。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  % 坐标轴
+  \draw[->,thick] (-3.6,0) -- (2.6,0) node[below right] {$X$};
+  \draw[->,thick] (0,-0.35) -- (0,3.4) node[above left] {$Y$};
+  % 水平渐近线（X 轴左半部以虚线强调）
+  \draw[softorange,thick,dashed] (-3.6,0.02) -- (-0.15,0.02);
+  \node[softorange] at (-2.55,0.42) {渐近线};
+  % 指数曲线 y=e^x（原图坐标记号）
+  \draw[deepblue,very thick,smooth,domain=-3.5:1.18,samples=100]
+    plot (\x,{exp(\x)});
+  \node[deepblue] at (1.55,2.55) {$y=e^{x}$};
+  % 点 (0,1)
+  \fill[softred] (0,1) circle (2.2pt);
+  \draw[softred,dashed] (-0.55,1) -- (0,1);
+  \node[left] at (-0.08,1) {$1$};
+  \node[below] at (0,-0.08) {$0$};
+\end{tikzpicture}
+\caption{图 53：指数函数的图像（示意图，彩色重绘；曲线过点 $(0,1)$，
+当自变量趋于 $-\infty$ 时以横轴为渐近线）}
+\end{figure}
+
+\hpar{205}{指数函数的主要性质}
+\textbf{(1)} 若 $x=e^{y}$，从而 $y=\log x$，则 $dy/dx=1/x$，并且
+\[
+\frac{dx}{dy}=x=e^{y}.
+\]
+因此，\emph{指数函数的导数等于函数本身}。更一般地，若 $x=e^{ay}$，
+则 $dx/dy=ae^{ay}$。
+
+\textbf{(2)} \emph{指数函数满足函数方程}\index{hanshufangcheng@函数方程}
+\[
+f(y+z)=f(y)f(z).
+\]
+
+当 $y$ 与 $z$ 都是有理数时，这由通常的指数律推出。若 $y$ 或 $z$ 是
+无理数，或者两者都是无理数，我们可以选取两个有理数序列
+$y_{1},y_{2},\dots,y_{n},\dots$ 与 $z_{1},z_{2},\dots,z_{n},\dots$，
+使得 $\lim y_{n}=y$、$\lim z_{n}=z$。于是，由于指数函数连续，我们有
+\[
+e^{y}\times e^{z}=\lim e^{y_{n}}\times\lim e^{z_{n}}
+=\lim e^{y_{n}+z_{n}}=e^{y+z}.
+\]
+特别地，$e^{y}\times e^{-y}=e^{0}=1$，即 $e^{-y}=1/e^{y}$。
+
+我们也可以从 $\log x$ 所满足的函数方程推出 $e^{y}$ 所满足的函数方程。
+因为若 $y_{1}=\log x_{1}$、$y_{2}=\log x_{2}$，从而 $x_{1}=e^{y_{1}}$、
+$x_{2}=e^{y_{2}}$，则
+$y_{1}+y_{2}=\log x_{1}+\log x_{2}=\log x_{1}x_{2}$，并且
+\[
+e^{y_{1}+y_{2}}=e^{\log x_{1}x_{2}}=x_{1}x_{2}
+=e^{y_{1}}\times e^{y_{2}}.
+\]
+
+\exgroup{LXXXV}
+\textbf{1.} 若 $dx/dy=ax$，则 $x=Ke^{ay}$，其中 $K$ 是常数。
+
+\textbf{2.} 方程 $f(y+z)=f(y)f(z)$ 没有与指数函数本质上不同的解。
+[我们假定 $f(y)$ 有导数。把方程依次对 $y$ 与 $z$ 求导，得到
+\[
+f'(y+z)=f'(y)f(z),\qquad f'(y+z)=f(y)f'(z),
+\]
+于是 $f'(y)/f(y)=f'(z)/f(z)$，因此两者都是常数。这样，若 $x=f(y)$，
+则 $dx/dy=ax$，其中 $a$ 是常数，从而 $x=Ke^{ay}$（习题 1）。]
+
+\textbf{3.} 证明当 $y\to0$ 时 $(e^{ay}-1)/y\to a$。[应用中值定理，
+我们得到 $e^{ay}-1=aye^{a\eta}$，其中 $0<|\eta|<|y|$。]
+
+\hpar{206}{}
+\textbf{(3)} \textit{函数 $e^{y}$ 随 $y$ 趋于无穷的速度比 $y$ 的任何幂
+都快，即当 $y\to\infty$ 时}
+\[
+\lim y^{\alpha}/e^{y}=\lim e^{-y}y^{\alpha}=0,
+\]
+\textit{对一切 $\alpha$ 值都成立，无论 $\alpha$ 多大。}
+
+我们已经看到，对 $\beta$ 的任何正值，无论 $\beta$ 多小，当
+$x\to\infty$ 时都有 $(\log x)/x^{\beta}\to0$。把 $1/\beta$ 记作
+$\alpha$，便看出对任何 $\alpha$ 值，无论 $\alpha$ 多大，都有
+$(\log x)^{\alpha}/x\to0$。令 $x=e^{y}$ 即得所要的结果。同样清楚的是，
+若 $\gamma>0$，则 $e^{\gamma y}$ 趋于 $\infty$；若 $\gamma<0$，则
+$e^{\gamma y}$ 趋于 $0$；而且在两种情形下，速度都比 $y$ 的任何幂快。
+
+\textbf{注记。}由这个结果可知，我们可以构造一个与 §202 中所构造的
+类似、但向相反方向延伸的``无穷大尺度''，即一列当 $x\to\infty$ 时
+趋于 $\infty$ 的速度越来越快的函数。\footnote{指数函数是通过把方程
+$y=\log x$ 反转为 $x=e^{y}$ 而引入的；因此到目前为止，在讨论它的
+性质时，我们一直用 $y$ 作自变量、$x$ 作因变量。现在我们恢复较为
+自然的作法，取 $x$ 为自变量；除非需要同时考虑形如 $y=\log x$、
+$x=e^{y}$ 的一对方程，或者有其他特殊理由作相反的选择。}
+这个尺度是
+\[
+x,\quad x^{2},\quad x^{3},\ \dots\quad
+e^{x},\quad e^{2x},\ \dots\quad
+e^{x^{2}},\ \dots,\quad e^{x^{3}},\ \dots,\quad e^{e^{x}},\ \dots,
+\]
+其中当然 $e^{x^{2}},\dots,e^{e^{x}},\dots$ 表示
+$e^{(x^{2})},\dots,e^{(e^{x})},\dots$。
+
+读者应当试着把 §202 与习题 LXXXIV 中关于对数尺度的说明，也应用到
+这个``指数尺度''\index{zhishuchidu@指数尺度}上来。这两个尺度当然
+可以（把其中一个的次序倒过来）合并成一个尺度
+\[
+\dots\ \log\log x,\ \dots\quad \log x,\ \dots\quad
+x,\ \dots\quad e^{x},\ \dots\quad e^{e^{x}},\ \dots.
+\]
+
+\hpar{207}{一般幂 $a^{x}$}
+函数 $a^{x}$ 此前只对 $x$ 的有理数值作了定义，只有 $a=e$ 这一特殊
+情形除外。现在我们考虑 $a$ 为任意正数的情形。设 $x$ 是正有理数
+$p/q$。则幂 $a^{p/q}$ 的正值 $y$ 由 $y^{q}=a^{p}$ 给出；由此推出
+\[
+q\log y=p\log a,\qquad \log y=(p/q)\log a=x\log a,
+\]
+从而
+\[
+y=e^{x\log a}.
+\]
+当 $x$ 是无理数时，我们就把这取作 $a^{x}$ 的\emph{定义}。这样，
+$10^{\sqrt{2}}=e^{\sqrt{2}\log 10}$。应当注意，当 $x$ 是无理数时，
+$a^{x}$ 只对 $a$ 的正值有定义，并且它本身本质上是正的；而且
+$\log a^{x}=x\log a$。函数 $a^{x}$ 最重要的性质如下。
+
+\textbf{(1)} 无论 $a$ 取什么值，都有 $a^{x}\times a^{y}=a^{x+y}$ 与
+$(a^{x})^{y}=a^{xy}$。换句话说，指数律\index{zhishulv@指数律}对无理
+指数与对有理指数同样成立。因为首先，
+\[
+a^{x}\times a^{y}=e^{x\log a}\times e^{y\log a}
+=e^{(x+y)\log a}=a^{x+y};
+\]
+其次，
+\[
+(a^{x})^{y}=e^{y\log a^{x}}=e^{xy\log a}=a^{xy}.
+\]
+
+\textbf{(2)} 若 $a>1$，则 $a^{x}=e^{x\log a}=e^{\alpha x}$，其中
+$\alpha$ 为正。此时 $a^{x}$ 的图像与 $e^{x}$ 的图像相似，并且当
+$x\to\infty$ 时 $a^{x}\to\infty$，速度比 $x$ 的任何幂都快。
+
+若 $a<1$，则 $a^{x}=e^{x\log a}=e^{-\beta x}$，其中 $\beta$ 为正。
+此时 $a^{x}$ 的图像形状与 $e^{x}$ 的图像相似，但左右互换，并且当
+$x\to\infty$ 时 $a^{x}\to0$，速度比 $1/x$ 的任何幂都快。
+
+\textbf{(3)} $a^{x}$ 是 $x$ 的连续函数，并且
+\[
+D_{x}a^{x}=D_{x}e^{x\log a}=e^{x\log a}\log a=a^{x}\log a.
+\]
+
+\textbf{(4)} $a^{x}$ 也是 $a$ 的连续函数，并且
+\[
+D_{a}a^{x}=D_{a}e^{x\log a}=e^{x\log a}(x/a)=xa^{x-1}.
+\]
+
+\textbf{(5)} 当 $x\to0$ 时 $(a^{x}-1)/x\to\log a$。这当然只是
+$D_{x}a^{x}=a^{x}\log a$ 这一事实的一个推论，但这个结果的这一特殊
+形式常常有用；它当然等价于习题 LXXXV 第 3 题的结果：当 $x\to0$ 时
+$(e^{\alpha x}-1)/x\to\alpha$。
+
+\textbf{注记。}在前面各章中，许多涉及函数 $a^{x}$ 的结果都是在 $x$
+为有理数这一限制下陈述的。本节给出的定义与定理使我们能够去掉
+这一限制。
+
+\hpar{208}{$e^{x}$ 表示为极限}
+在第 IV 章 §73 中，我们证明了 $\{1+(1/n)\}^{n}$ 当 $n\to\infty$ 时
+趋于一个极限，我们曾暂时把这个极限记作 $e$。现在我们要把这个极限
+等同于前面几节中的数 $e$。不过我们还能建立一个更一般的结果，即
+下列等式所表达的结果：
+\[
+\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^{n}
+=\lim_{n\to\infty}\left(1-\frac{x}{n}\right)^{-n}
+=e^{x}. \qquad (1)
+\]
+由于这个结果极为重要，我们将给出几种不同的证明思路。
+
+\textbf{(1)} 由于
+\[
+\frac{d}{dt}\log(1+xt)=\frac{x}{1+xt},
+\]
+由此推出
+\[
+\lim_{h\to0}\frac{\log(1+xh)}{h}=x.
+\]
+若令 $h=1/\xi$，便看出当 $\xi\to\infty$ 或 $\xi\to-\infty$ 时
+\[
+\lim \xi\log\left(1+\frac{x}{\xi}\right)=x.
+\]
+由于指数函数连续，由此推出当 $\xi\to\infty$ 或 $\xi\to-\infty$ 时
+\[
+\left(1+\frac{x}{\xi}\right)^{\xi}
+=e^{\xi\log\{1+(x/\xi)\}}\to e^{x},
+\]
+即
+\[
+\lim_{\xi\to\infty}\left(1+\frac{x}{\xi}\right)^{\xi}
+=\lim_{\xi\to-\infty}\left(1+\frac{x}{\xi}\right)^{\xi}
+=e^{x}. \qquad (2)
+\]
+
+若我们假定 $\xi$ 只取整数值而趋于 $\infty$ 或 $-\infty$，便得到
+等式 (1) 所表达的结果。
+
+\textbf{注记。}
+\textbf{(2)} 若 $n$ 是任意正整数，无论多大，并且 $x>1$，我们有
+\[
+\int_{1}^{x}\frac{dt}{t^{1+(1/n)}}
+<\int_{1}^{x}\frac{dt}{t}
+<\int_{1}^{x}\frac{dt}{t^{1-(1/n)}},
+\]
+即
+\[
+n(1-x^{-1/n})<\log x<n(x^{1/n}-1). \qquad (3)
+\]
+把 $\log x$ 记作 $y$，于是 $y$ 为正且 $x=e^{y}$；经过一些简单的变形，
+我们得到
+\[
+\left(1+\frac{y}{n}\right)^{n}<x<\left(1-\frac{y}{n}\right)^{-n}.
+\qquad (4)
+\]
+现在令
+\[
+1+\frac{y}{n}=\eta_{1},\qquad 1-\frac{y}{n}=\frac{1}{\eta_{2}}.
+\]
+则 $0<\eta_{1}<\eta_{2}$，至少当 $n$ 充分大时如此；并且由 §74 的
+式 (9)，
+\[
+\eta_{2}^{n}-\eta_{1}^{n}
+<n\eta_{2}^{n-1}(\eta_{2}-\eta_{1})
+=y^{2}\eta_{2}^{n}/n,
+\]
+它显然当 $n\to\infty$ 时趋于 $0$。于是结果由不等式 (4) 推出。
+更一般的结果 (2) 也可以用同样的方法证明，只要把 $1/n$ 换成连续
+变量 $h$。
+
+\hpar{209}{$\log x$ 表示为极限}
+我们还可以证明（参看 §75）
+\[
+\lim n(1-x^{-1/n})=\lim n(x^{1/n}-1)=\log x.
+\]
+
+因为
+\[
+n(x^{1/n}-1)-n(1-x^{-1/n})=n(x^{1/n}-1)(1-x^{-1/n}),
+\]
+它当 $n\to\infty$ 时趋于零，因为 $n(x^{1/n}-1)$ 趋于一个极限
+（§75），而 $x^{-1/n}$ 趋于 $1$（习题 XXVII 第 10 题）。于是结果由
+§208 的不等式 (3) 推出。
+
+\exgroup{LXXXVI}
+\textbf{1.} 在 §208 的不等式 (4) 中取 $y=1$、$n=6$，证明
+$2.5<e<2.9$。
+
+\textbf{2.} 证明：若 $t>1$，则
+$(t^{1/n}-t^{-1/n})/(t-t^{-1})<1/n$；从而若 $x>1$，则
+\[
+\begin{aligned}
+\int_{1}^{x}\frac{dt}{t^{1-(1/n)}}
+-\int_{1}^{x}\frac{dt}{t^{1+(1/n)}}
+&<\frac{1}{n}\int_{1}^{x}\left(t-\frac{1}{t}\right)\frac{dt}{t}\\
+&=\frac{1}{n}\left(x+\frac{1}{x}-2\right).
+\end{aligned}
+\]
+由此推出 §209 的结果。
+
+\textbf{3.} 若 $\xi_{n}$ 是 $n$ 的函数，使得当 $n\to\infty$ 时
+$n\xi_{n}\to l$，则 $(1+\xi_{n})^{n}\to e^{l}$。[把 $n\log(1+\xi_{n})$
+写成
+\[
+l\left(\frac{n\xi_{n}}{l}\right)\frac{\log(1+\xi_{n})}{\xi_{n}}
+\]
+的形式，并利用习题 LXXXII 第 4 题，便看出 $n\log(1+\xi_{n})\to l$。]
+
+\textbf{4.} 若 $n\xi_{n}\to\infty$，则 $(1+\xi_{n})^{n}\to\infty$；
+而若 $1+\xi_{n}>0$ 且 $n\xi_{n}\to-\infty$，则
+\[
+(1+\xi_{n})^{n}\to0.
+\]
+
+% ERRATA: 习题 LXXXVI 第 1 题原书作 "by taking y=1 and n=6 ... 2.5<e<2.9"，
+% 但 (1-1/6)^{-6}=(6/5)^6=46656/15625=2.985984>2.9，仅凭 n=6 的不等式 (4)
+% 只能得到 2.5<e<2.986，不能得到上界 2.9；译文照译，解答册中已注明并补正。
+% ERRATA: §208 注记 (2) 中 "y^2\eta_2^n/n evidently tends to 0" 需先知
+% \eta_2^n 有界（例如由 -\log(1-y/n) 的估计），原书未明说，译文照译。
+% ERRATA: §209 陈述未写 x>0（不等式 (3) 在 §208 中只对 x>1 导出），译文照译。
+
+
+% ===== ch09-02b.tex =====
+% 第九章续：习题 LXXXVI 第 5 题（续）、§210、习题 LXXXVII
+% 本块源文件从习题组 LXXXVI 中间开始，题号照原样；不写 \chapter。
+
+\exgroup{LXXXVI（续）}
+
+\textbf{5.} 由 §208 的 (1) 式推出下述定理：$e^{y}$ 趋于无穷的速度比 $y$ 的任何幂都快。
+
+\hpar{210}{常用对数}
+读者大概熟悉对数的概念以及它在数值计算中的用途。他会记得，在初等代数中，$\log_{a}x$，即以 $a$ 为底的 $x$ 的对数，是由方程
+\[
+x=a^{y},\qquad y=\log_{a}x
+\]
+定义的。当然，这个定义只在 $y$ 为有理数时才适用，尽管这一点常常被默默略过。
+
+因此，我们的对数是以 $e$ 为底的对数。数值计算中用的是以 $10$ 为底的对数\index{changyongduishu@常用对数}。若
+\[
+y=\log x=\log_{e}x,\qquad z=\log_{10}x,
+\]
+则 $x=e^{y}$，同时 $x=10^{z}=e^{z\log 10}$，于是
+\[
+\log_{10}x=(\log_{e}x)/(\log_{e}10).
+\]
+因此，一旦算出了 $\log_{e}10$，就很容易从一种对数换算到另一种。
+
+详细讨论对数的实际用途，并不在本书的目的之内。如果读者不熟悉这些用途，应当查阅某本初等代数或三角学的教科书。\footnote{例如见克里斯特尔（Chrystal）的《代数学》第一卷第二十一章。$\log_{e}10$ 的值是 $2.302\dots$，其倒数的值是 $.434\dots$。}
+
+\exgroup{LXXXVII}
+
+\textbf{1.} 证明
+\[
+D_{x}e^{ax}\cos bx=re^{ax}\cos(bx+\theta),\qquad
+D_{x}e^{ax}\sin bx=re^{ax}\sin(bx+\theta),
+\]
+其中 $r=\sqrt{a^{2}+b^{2}}$，$\cos\theta=a/r$，$\sin\theta=b/r$。由此求函数 $e^{ax}\cos bx$、$e^{ax}\sin bx$ 的 $n$ 阶导数，并特别证明 $D_{x}^{n}e^{ax}=a^{n}e^{ax}$。
+
+\textbf{2.} 描绘曲线 $y=e^{-ax}\sin bx$，其中 $a$、$b$ 为正数。证明 $y$ 有无穷多个极大值，这些极大值构成一个等比数列，并且都位于曲线
+\[
+y=\frac{b}{\sqrt{a^{2}+b^{2}}}\,e^{-ax}
+\]
+上。（剑桥大学数学荣誉学位考试，1912 年。）
+
+\textbf{3.} \emph{含指数函数的积分。}证明
+\begin{align*}
+\int e^{ax}\cos bx\,dx&=\frac{a\cos bx+b\sin bx}{a^{2}+b^{2}}\,e^{ax},\\
+\int e^{ax}\sin bx\,dx&=\frac{a\sin bx-b\cos bx}{a^{2}+b^{2}}\,e^{ax}.
+\end{align*}
+[把这两个积分记作 $I$、$J$，分部积分可得
+\[
+aI=e^{ax}\cos bx+bJ,\qquad aJ=e^{ax}\sin bx-bI.
+\]
+解此方程组求 $I$ 与 $J$。]
+
+\textbf{4.} 证明：第 2 题的曲线与 $x$ 轴正半轴所围的相继各块面积构成一个等比数列，并且它们的和是
+\[
+\frac{b}{a^{2}+b^{2}}\,\frac{1+e^{-a\pi/b}}{1-e^{-a\pi/b}}.
+\]
+
+\textbf{5.} 证明：若 $a>0$，则
+\[
+\int_{0}^{\infty}e^{-ax}\cos bx\,dx=\frac{a}{a^{2}+b^{2}},\qquad
+\int_{0}^{\infty}e^{-ax}\sin bx\,dx=\frac{b}{a^{2}+b^{2}}.
+\]
+
+\textbf{6.} 若 $I_{n}=\displaystyle\int e^{ax}x^{n}\,dx$，则 $aI_{n}=e^{ax}x^{n}-nI_{n-1}$。[分部积分。由此可知，对一切正整数 $n$，$I_{n}$ 都可以算出。]
+
+\textbf{7.} 证明：若 $n$ 为正整数，则
+\[
+\int_{0}^{\xi}e^{-x}x^{n}\,dx
+=n!\,e^{-\xi}\left(e^{\xi}-1-\xi-\frac{\xi^{2}}{2!}-\dots-\frac{\xi^{n}}{n!}\right),
+\]
+并且
+\[
+\int_{0}^{\infty}e^{-x}x^{n}\,dx=n!.
+\]
+
+\textbf{8.} 说明如何求 $e^{x}$ 的任意有理函数的积分。[令 $x=\log u$，此时 $e^{x}=u$，$dx/du=1/u$，积分便化为 $u$ 的有理函数的积分。]
+
+\textbf{9.} 求积分
+\[
+\int\frac{e^{2x}}{(c^{2}e^{x}+a^{2}e^{-x})(c^{2}e^{x}+b^{2}e^{-x})}\,dx,
+\]
+区分 $a$ 等于 $b$ 与 $a$ 不等于 $b$ 两种情形。
+
+\textbf{10.} 证明：形如 $P(x,e^{ax},e^{bx},\dots)$ 的任何函数都可以积分，其中 $P$ 表示一个多项式。[这是因为 $P$ 可以表为若干个形如 $Ax^{m}e^{kx}$ 的项之和，其中 $m$ 为正整数。]
+
+\textbf{11.} 说明如何积分形如
+\[
+P(x,\ e^{ax},\ e^{bx},\ \dots,\ \cos lx,\ \cos mx,\ \dots,\ \sin lx,\ \sin mx,\ \dots)
+\]
+的任何函数。
+
+\textbf{12.} 证明：$\displaystyle\int_{a}^{\infty}e^{-\lambda x}R(x)\,dx$ 收敛，其中 $\lambda>0$，且 $a$ 大于 $R(x)$ 的分母的最大根。[这是因为 $e^{\lambda x}$ 趋于无穷的速度比 $x$ 的任何幂都快。]
+
+\textbf{13.} 证明：$\displaystyle\int_{-\infty}^{\infty}e^{-\lambda x^{2}+\mu x}\,dx$（其中 $\lambda>0$）对 $\mu$ 的一切值都收敛；$\displaystyle\int_{-\infty}^{\infty}e^{-\lambda x^{2}+\mu x}x^{n}\,dx$（其中 $n$ 为任意正整数）也是如此。
+
+\textbf{14.} 画出 $e^{x^{2}}$、$e^{-x^{2}}$、$xe^{x}$、$xe^{-x}$、$xe^{x^{2}}$、$xe^{-x^{2}}$ 与 $x\log x$ 的图像，求出这些函数的任何极大值与极小值，以及它们图像上的任何拐点。
+
+\textbf{15.} 证明：方程 $e^{ax}=bx$（其中 $a$、$b$ 为正数）有两个实根、一个实根或没有实根，视 $b>ae$、$b=ae$ 或 $b<ae$ 而定。[曲线 $y=e^{ax}$ 在点 $(\xi,e^{a\xi})$ 处的切线是
+\[
+y-e^{a\xi}=ae^{a\xi}(x-\xi),
+\]
+当 $a\xi=1$ 时它通过原点，所以直线 $y=aex$ 在点 $(1/a,e)$ 处与曲线相切。再画出直线 $y=bx$，结论便一目了然。读者还应当讨论 $a$ 或 $b$ 或两者为负数的情形。]
+
+\textbf{16.} 证明：方程 $e^{x}=1+x$ 除 $x=0$ 外没有实根，而 $e^{x}=1+x+\frac{1}{2}x^{2}$ 有三个实根。
+
+\textbf{17.} 画出下列函数的图像：
+\begin{gather*}
+\log(x+\sqrt{x^{2}+1}),\qquad
+\log\left(\frac{1+x}{1-x}\right),\qquad
+e^{-ax}\cos^{2}bx,\\
+e^{-(1/x)^{2}},\qquad
+e^{-(1/x)^{2}}\sqrt{1/x},\qquad
+e^{-\cot x},\qquad
+e^{-\cot^{2}x}.
+\end{gather*}
+
+\textbf{18.} 粗略确定下列方程的实根的位置：
+\begin{gather*}
+\log(x+\sqrt{x^{2}+1})=\frac{x}{100},\qquad
+e^{x}-\frac{2+x}{2-x}=\frac{1}{10\,000},\\
+e^{x}\sin x=7,\qquad
+e^{x^{2}}\sin x=10\,000.
+\end{gather*}
+
+\textbf{19.} \emph{双曲函数。}双曲函数\index{shuangquhanshu@双曲函数} $\cosh x$、\footnote{“双曲余弦”：关于这一名称的解释，见霍布森（Hobson）的《三角学》第十六章。}$\sinh x$、$\dots$ 由方程
+\begin{gather*}
+\cosh x=\frac{1}{2}(e^{x}+e^{-x}),\qquad
+\sinh x=\frac{1}{2}(e^{x}-e^{-x}),\\
+\tanh x=(\sinh x)/(\cosh x),\qquad
+\coth x=(\cosh x)/(\sinh x),\\
+\operatorname{sech}x=1/(\cosh x),\qquad
+\operatorname{cosech}x=1/(\sinh x)
+\end{gather*}
+定义。画出这些函数的图像。
+
+\textbf{20.} 建立下列公式：
+\begin{gather*}
+\cosh(-x)=\cosh x,\qquad
+\sinh(-x)=-\sinh x,\qquad
+\tanh(-x)=-\tanh x,\\
+\cosh^{2}x-\sinh^{2}x=1,\qquad
+\operatorname{sech}^{2}x+\tanh^{2}x=1,\qquad
+\coth^{2}x-\operatorname{cosech}^{2}x=1,\\
+\cosh 2x=\cosh^{2}x+\sinh^{2}x,\qquad
+\sinh 2x=2\sinh x\cosh x,\\
+\begin{aligned}
+\cosh(x+y)&=\cosh x\cosh y+\sinh x\sinh y,\\
+\sinh(x+y)&=\sinh x\cosh y+\cosh x\sinh y.
+\end{aligned}
+\end{gather*}
+
+\textbf{21.} 验证：这些公式都可以由 $\cos x$ 与 $\sin x$ 的相应公式推出，办法是把 $\cos x$ 换成 $\cosh x$、把 $\sin x$ 换成 $i\sinh x$。
+
+[由此可知，凡是由 $\cos x$ 与 $\sin x$ 的相应初等性质推出的一切涉及 $\cos nx$ 与 $\sin nx$ 的公式，也都如此。这种类比的缘由将在第十章中显现。]
+
+\textbf{22.} 把 $\cosh x$ 与 $\sinh x$ 分别用 (i) $\cosh 2x$、(ii) $\sinh 2x$ 表示出来。讨论可能出现的符号不确定性。（剑桥大学数学荣誉学位考试，1908 年。）
+
+\textbf{23.} 证明：
+\begin{gather*}
+D_{x}\cosh x=\sinh x,\qquad
+D_{x}\sinh x=\cosh x,\\
+D_{x}\tanh x=\operatorname{sech}^{2}x,\qquad
+D_{x}\coth x=-\operatorname{cosech}^{2}x,\\
+D_{x}\operatorname{sech}x=-\operatorname{sech}x\tanh x,\qquad
+D_{x}\operatorname{cosech}x=-\operatorname{cosech}x\coth x,\\
+D_{x}\log\cosh x=\tanh x,\qquad
+D_{x}\log|\sinh x|=\coth x,\\
+D_{x}\arctan e^{x}=\frac{1}{2}\operatorname{sech}x,\qquad
+D_{x}\log\left|\tanh\frac{1}{2}x\right|=\operatorname{cosech}x.
+\end{gather*}
+[当然，这些公式都可以改写成积分公式。]
+
+\textbf{24.} 证明 $\cosh x>1$ 且 $-1<\tanh x<1$。
+
+\textbf{25.} 证明：若 $y=\cosh x$，则 $x=\log\{y\pm\sqrt{y^{2}-1}\}$；若 $y=\sinh x$，则 $x=\log\{y+\sqrt{y^{2}+1}\}$；若 $y=\tanh x$，则 $x=\frac{1}{2}\log\{(1+y)/(1-y)\}$。说明第一种情形中符号不确定的原因。
+
+\textbf{26.} 我们用 $\operatorname{argcosh}x$、$\operatorname{argsinh}x$、$\operatorname{argtanh}x$ 分别表示 $\cosh x$、$\sinh x$、$\tanh x$ 的反函数。证明：$\operatorname{argcosh}x$ 只在 $x\ge1$ 时有定义，并且一般是双值的；而 $\operatorname{argsinh}x$ 对 $x$ 的一切实数值都有定义，$\operatorname{argtanh}x$ 在 $-1<x<1$ 时有定义，并且后两个函数都是单值的。画出这些函数的图像草图。
+
+\textbf{27.} 证明：若 $-\frac{1}{2}\pi<x<\frac{1}{2}\pi$，$y$ 为正数，且 $\cos x\cosh y=1$，则
+\[
+y=\log(\sec x+\tan x),\qquad D_{x}y=\sec x,\qquad D_{y}x=\operatorname{sech}y.
+\]
+
+\textbf{28.} 证明：若 $a>0$，则 $\displaystyle\int\frac{dx}{\sqrt{x^{2}+a^{2}}}=\operatorname{argsinh}(x/a)$；而 $\displaystyle\int\frac{dx}{\sqrt{x^{2}-a^{2}}}$ 等于 $\operatorname{argcosh}(x/a)$ 或 $-\operatorname{argcosh}(-x/a)$，视 $x>0$ 或 $x<0$ 而定。
+
+\textbf{29.} 证明：若 $a>0$，则 $\displaystyle\int\frac{dx}{x^{2}-a^{2}}$ 等于 $-(1/a)\operatorname{argtanh}(x/a)$ 或 $-(1/a)\operatorname{argcoth}(x/a)$，视 $|x|$ 小于 $a$ 还是大于 $a$ 而定。[第 28、29 题的结果，为改写第六章的许多公式提供了另一种方法。]
+
+\textbf{30.} 证明：
+\begin{alignat*}{3}
+\int\frac{dx}{\sqrt{(x-a)(x-b)}}
+&=&&2\log\{\sqrt{x-a}+\sqrt{x-b}\}&&(a<b<x),\\
+\int\frac{dx}{\sqrt{(a-x)(b-x)}}
+&=-&&2\log\{\sqrt{a-x}+\sqrt{b-x}\}\quad&&(x<a<b),\\
+\int\frac{dx}{\sqrt{(x-a)(b-x)}}
+&=&&2\arctan\sqrt{\frac{x-a}{\,b-x\,}}&&(a<x<b).
+\end{alignat*}
+
+\textbf{31.} 证明：
+\[
+\int_{0}^{1}x\log\left(1+\frac{1}{2}x\right)dx
+=\frac{3}{4}-\frac{3}{2}\log\frac{3}{2}
+<\frac{1}{2}\int_{0}^{1}x^{2}\,dx
+=\frac{1}{6}.
+\]
+（剑桥大学数学荣誉学位考试，1913 年。）
+
+\textbf{32.} 解方程 $a\cosh x+b\sinh x=c$，其中 $c>0$；证明：若 $b^{2}+c^{2}-a^{2}<0$，它没有实根；而若 $b^{2}+c^{2}-a^{2}>0$，则它有两个、一个或没有实根，视 $a+b$ 与 $a-b$ 同为正数、符号相反或同为负数而定。讨论 $b^{2}+c^{2}-a^{2}=0$ 的情形。
+
+\textbf{33.} 解联立方程 $\cosh x\cosh y=a$，$\sinh x\sinh y=b$。
+
+\textbf{34.} 当 $x\to\infty$ 时，$x^{1/x}\to1$。[因为 $x^{1/x}=e^{(\log x)/x}$，而 $(\log x)/x\to0$。参看习题 XXVII 第 11 题。]再证明函数 $x^{1/x}$ 在 $x=e$ 时取得极大值，并画出该函数在 $x$ 取正值时的图像。
+
+\textbf{35.} 当 $x\to+0$ 时，$x^{x}\to1$。
+
+\textbf{36.} 若当 $n\to\infty$ 时 $\{f(n+1)\}/\{f(n)\}\to l$，其中 $l>0$，则 $\sqrt[n]{f(n)}\to l$。[因为 $\log f(n+1)-\log f(n)\to\log l$，于是 $(1/n)\log f(n)\to\log l$（第四章，杂题 IV 第 27 题）。]
+
+\textbf{37.} 当 $n\to\infty$ 时，$\sqrt[n]{n!}/n\to1/e$。
+
+[若 $f(n)=n^{-n}n!$，则 $\{f(n+1)\}/\{f(n)\}=\{1+(1/n)\}^{-n}\to1/e$。再用第 36 题。]
+
+\textbf{38.} 当 $n\to\infty$ 时，$\sqrt[n]{(2n)!/(n!)^{2}}\to4$。
+
+\textbf{39.} 讨论方程 $e^{x}=x^{1\,000\,000}$ 的近似解法。
+
+[由一般的图像考虑容易看出：这个方程有两个正根，一个比 $1$ 稍大，一个非常大，\footnote{“非常大”一语在这里当然不是在第四章所解释的技术意义上使用的。它指的是“比初等数学中通常出现的那些方程的根大得多”。“比……稍大”一语也必须作类似的理解。}还有一个比 $-1$ 稍大的负根。为了粗略确定那个大正根的大小，可以这样做。若 $e^{x}=x^{1\,000\,000}$，则粗略地有
+\[
+x=10^{6}\log x,\qquad
+\log x=13.82+\log\log x,\qquad
+\log\log x=2.63+\log\left(1+\frac{\log\log x}{13.82}\right),
+\]
+因为 $13.82$ 与 $2.63$ 分别是 $\log10^{6}$ 与 $\log\log10^{6}$ 的近似值。由这些方程容易看出，比值 $\log x:13.82$ 与 $\log\log x:2.63$ 都与 $1$ 相差不大，并且
+\[
+x=10^{6}(13.82+\log\log x)=10^{6}(13.82+2.63)=16\,450\,000
+\]
+给出这个根的一个尚可的近似值，所含误差粗略地可用 $10^{6}(\log\log x-2.63)$、或 $(10^{6}\log\log x)/13.82$、或 $(10^{6}\times2.63)/13.82$ 来衡量，它小于 $200\,000$。这些近似当然很粗糙，但足以使我们对这个根的数量级有一个很好的认识。]
+
+\textbf{40.} 用同样的方法讨论方程
+\[
+e^{x}=1\,000\,000\,x^{1\,000\,000},\qquad
+e^{x^{2}}=x^{1\,000\,000}.
+\]
+
+% ERRATA: Ex.16 原文称 e^x=1+x+x^2/2 有三个实根，实则只有 x=0 一个（三重接触）；译文照译，解答中纠正。
+% ERRATA: Ex.24 原文 cosh x>1 在 x=0 处不成立，应为 cosh x>=1，x!=0 时 >1；译文照译，解答中纠正。
+% ERRATA: Ex.27 公式在 x<0 时与 y>0 矛盾，应含 |tan x| 且导数带符号；译文照译，解答中纠正。
+
+
+% ===== ch09-03.tex =====
+% Hardy《纯数学教程》第九章续（§211--§212，习题 LXXXVIII--XC）
+% 本块不写 \chapter（第九章章首在 ch09-01）。
+
+\hpar{211}{级数与积分的对数判别法}
+\index{duishupanjiefa@对数判别法}
+
+我们在第 VIII 章（§175 以下）已经证明，
+\[
+\sum_{1}^{\infty} \frac{1}{n^{s}},\qquad
+\int_{a}^{\infty} \frac{dx}{x^{s}}\qquad (a > 0)
+\]
+当 $s>1$ 时收敛，当 $s\leq 1$ 时发散。因此 $\sum (1/n)$ 发散，但对
+$\alpha$ 的一切正值，$\sum n^{-1-\alpha}$ 都收敛。
+
+然而我们在 §200 中看到，借助对数可以构造这样的函数：当
+$n\to\infty$ 时它趋于零的速度比 $1/n$ 快，却比 $n^{-1-\alpha}$ 慢，
+其中正数 $\alpha$ 可以任意小。例如 $1/(n\log n)$ 就是这样的函数，
+而级数
+\[
+\sum \frac{1}{n\log n}
+\]
+究竟收敛还是发散，不能靠与任何形如 $\sum n^{-s}$ 的级数比较来判定。
+
+对
+\[
+\sum \frac{1}{n(\log n)^{2}},\qquad
+\sum \frac{\log\log n}{n\sqrt{\log n}}
+\]
+这类级数，情形也是如此。找一些判别法来判定这类级数收敛还是发散，
+是颇有意思的问题；而这样的判别法很容易从 §174 的积分判别法推出。
+
+事实上，由于
+\[
+D_{x}(\log x)^{1-s} = \frac{1-s}{x(\log x)^{s}},\qquad
+D_{x}\log\log x = \frac{1}{x\log x},
+\]
+当 $a>1$ 时我们有
+\begin{align*}
+\int_{a}^{\xi} \frac{dx}{x(\log x)^{s}}
+  &= \frac{(\log\xi)^{1-s}-(\log a)^{1-s}}{1-s},\\
+\int_{a}^{\xi} \frac{dx}{x\log x} &= \log\log\xi-\log\log a.
+\end{align*}
+当 $\xi\to\infty$ 时，第一个积分在 $s>1$ 时趋于极限
+$-(\log a)^{1-s}/(1-s)$，在 $s<1$ 时趋于 $\infty$；第二个积分趋于
+$\infty$。于是得到下述结论。
+
+\begin{theorem}
+级数与积分
+\[
+\sum_{n_{0}}^{\infty} \frac{1}{n(\log n)^{s}},\qquad
+\int_{a}^{\infty} \frac{dx}{x(\log x)^{s}},
+\]
+其中 $n_{0}$ 与 $a$ 都大于 $1$，当 $s>1$ 时收敛，当 $s\leq 1$ 时发散。
+\end{theorem}
+
+由此当然可知：若 $\phi(n)$ 为正，并且对一切大于某个确定值的 $n$，
+都有 $\phi(n)$ 小于 $K/\{n(\log n)^{s}\}$，其中 $s>1$，则
+$\sum\phi(n)$ 收敛；若 $\phi(n)$ 为正，并且对一切大于某个确定值的
+$n$，都有 $\phi(n)$ 大于 $K/(n\log n)$，则 $\sum\phi(n)$ 发散。
+对积分也有相应的定理，留给读者。
+
+\exgroup{LXXXVIII}
+
+\textbf{1.} 级数
+\[
+\sum \frac{1}{n(\log n)^{2}},\qquad
+\sum \frac{(\log n)^{100}}{n^{101/100}},\qquad
+\sum \frac{n^{2}-1}{n^{2}+1}\,\frac{1}{n(\log n)^{7/6}}
+\]
+都是收敛的。［第一个级数的收敛性是上一节定理的直接推论。第二个
+级数的收敛性来自下述事实：只要正数 $\beta$ 固定（无论多么小），
+当 $n$ 充分大时 $(\log n)^{100}$ 就小于 $n^{\beta}$。于是取
+$\beta=1/200$，当 $n$ 充分大时
+$(\log n)^{100}n^{-101/100}$ 小于 $n^{-201/200}$。第三个级数的
+收敛性由上一节末尾的比较判别法得出。］
+
+\textbf{2.} 级数
+\[
+\sum \frac{1}{n(\log n)^{6/7}},\qquad
+\sum \frac{1}{n^{100/101}(\log n)^{100}},\qquad
+\sum \frac{n\log n}{(n\log n)^{2}+1}
+\]
+都是发散的。
+
+\textbf{3.} 当 $s>0$ 时，级数
+\begin{gather*}
+\sum \frac{(\log n)^{p}}{n^{1+s}},\qquad
+\sum \frac{(\log n)^{p}(\log\log n)^{q}}{n^{1+s}},\\
+\sum \frac{(\log\log n)^{p}}{n(\log n)^{1+s}}
+\end{gather*}
+对 $p$ 与 $q$ 的一切值都收敛；同样地，级数
+\begin{gather*}
+\sum \frac{1}{n^{1-s}(\log n)^{p}},\qquad
+\sum \frac{1}{n^{1-s}(\log n)^{p}(\log\log n)^{q}},\\
+\sum \frac{1}{n(\log n)^{1-s}(\log\log n)^{p}}
+\end{gather*}
+都是发散的。
+
+\textbf{4.} 像
+\[
+\sum \frac{1}{n\log n\log\log n},\qquad
+\sum \frac{\log\log\log n}{n\log n\sqrt{\log\log n}}
+\]
+这类级数的收敛或发散问题，不能用第 375 页的定理（即 §211 的定理）
+来判定，因为在每种情形下，求和号下的函数趋于零的速度都比
+$1/(n\log n)$ 快，却比 $n^{-1}(\log n)^{-1-\alpha}$ 慢，其中
+$\alpha$ 是任意小的正数。对这类级数，我们需要更精细的判别法。
+读者应当能够从等式
+\begin{align*}
+D_{x}(\log_{k}x)^{1-s}
+  &= \frac{1-s}{x\log x\log_{2}x\dots\log_{k-1}x\,(\log_{k}x)^{s}},\\
+D_{x}\log_{k+1}x
+  &= \frac{1}{x\log x\log_{2}x\dots\log_{k-1}x\log_{k}x}
+\end{align*}
+出发证明下述定理，其中 $\log_{2}x=\log\log x$，
+$\log_{3}x=\log\log\log x$，等等：\emph{级数与积分
+\begin{gather*}
+\sum_{n_{0}}^{\infty}
+  \frac{1}{n\log n\log_{2}n\dots\log_{k-1}n\,(\log_{k}n)^{s}},\\
+\int_{a}^{\infty}
+  \frac{dx}{x\log x\log_{2}x\dots\log_{k-1}x\,(\log_{k}x)^{s}}
+\end{gather*}
+当 $s>1$ 时收敛，当 $s\leq 1$ 时发散}，其中 $n_{0}$ 与 $a$ 是任意
+足够大的数，以保证当 $n\geq n_{0}$ 或 $x\geq a$ 时 $\log_{k}n$ 与
+$\log_{k}x$ 为正。这些 $n_{0}$ 与 $a$ 的值随 $k$ 增大而增加得非常
+迅速：$\log x>0$ 要求 $x>1$，$\log_{2}x>0$ 要求 $x>e$，
+$\log_{3}x>0$ 要求 $x>e^{e}$，如此等等；并且容易看出
+$e^{e}>10$，$e^{e^{e}}>e^{10}>20\,000$，
+$e^{e^{e^{e}}}>e^{20\,000}>10^{8000}$。
+
+读者应当注意，像 $e^{e^{x}}$ 与 $e^{e^{e^{x}}}$ 这样的高阶指数函数
+随 $x$ 增大而增加得极其迅速。对 $a^{a^{x}}$ 与 $a^{a^{a^{x}}}$ 这类
+函数当然也有同样的说法，其中 $a$ 是大于 $1$ 的任意数。有人计算过，
+$9^{9^{9}}$ 有 $369\,693\,100$ 位数字，而 $10^{10^{10}}$ 当然有
+$10\,000\,000\,000$ 位。反过来，高阶对数函数的增加速度极其缓慢。
+例如要使 $\log\log\log\log x>1$，就必须取 $x$ 为一个有 $8000$ 位
+以上数字的数。\footnote{见第 362 页的脚注。}
+
+\textbf{5.} 证明：当 $0<a<1$ 时，积分
+$\displaystyle\int_{0}^{a}\frac{1}{x}
+\left\{\log\left(\frac{1}{x}\right)\right\}^{s}dx$
+在 $s<-1$ 时收敛，在 $s\geq-1$ 时发散。［考察当
+$\epsilon\to+0$ 时
+\[
+\int_{\epsilon}^{a}\frac{1}{x}
+\left\{\log\left(\frac{1}{x}\right)\right\}^{s}dx
+\]
+的性态。引入更高阶的对数因子，还可以把这个结果进一步精细化。］
+
+\textbf{6.} 证明：
+$\displaystyle\int_{0}^{1}\frac{1}{x}
+\left\{\log\left(\frac{1}{x}\right)\right\}^{s}dx$
+对 $s$ 的任何值都没有意义。［上一题表明，$s<-1$ 是在下限处收敛的
+必要条件；但当 $s$ 为负时，$\{\log(1/x)\}^{s}$ 在 $x\to1-0$ 时像
+$(1-x)^{s}$ 一样趋于 $\infty$，所以当 $s<-1$ 时积分在上限处发散。］
+
+\textbf{7.} 积分
+$\displaystyle\int_{0}^{1}x^{a-1}
+\left\{\log\left(\frac{1}{x}\right)\right\}^{s}dx$
+收敛的必要充分条件是 $a>0$，$s>-1$。
+
+\exgroup{LXXXIX}
+
+\textbf{1.} \emph{欧拉（Euler）极限。}\index{oulachangshu@欧拉常数}
+证明
+\[
+\phi(n) = 1+\frac{1}{2}+\frac{1}{3}+\dots+\frac{1}{n-1}-\log n
+\]
+当 $n\to\infty$ 时趋于一个极限 $\gamma$，并且 $0<\gamma\leq1$。
+［这由 §174 立即得出。$\gamma$ 的值实际上是 $0.577\dots$，
+$\gamma$ 通常称为\emph{欧拉常数}。］
+
+\textbf{2.} 若 $a$ 与 $b$ 为正数，则
+\[
+\frac{1}{a}+\frac{1}{a+b}+\frac{1}{a+2b}+\dots
+  +\frac{1}{a+(n-1)b}-\frac{1}{b}\log(a+nb)
+\]
+当 $n\to\infty$ 时趋于一个极限。
+
+\textbf{3.} 若 $0<s<1$，则
+\[
+\phi(n) = 1+2^{-s}+3^{-s}+\dots+(n-1)^{-s}-\frac{n^{1-s}}{1-s}
+\]
+当 $n\to\infty$ 时趋于一个极限。
+
+\textbf{4.} 证明级数
+\[
+\frac{1}{1}
+  +\frac{1}{2\left(1+\frac{1}{2}\right)}
+  +\frac{1}{3\left(1+\frac{1}{2}+\frac{1}{3}\right)}+\dots
+\]
+是发散的。［把级数的一般项与 $1/(n\log n)$ 比较。］再证明：用同样
+方式从 $\sum n^{-s}$ 得到的级数（正如上述级数是从 $\sum(1/n)$
+得到的那样），当 $s>1$ 时收敛，否则发散。
+
+\textbf{5.} 一般地证明：若 $\sum u_{n}$ 是正项级数，并且
+\[
+s_{n} = u_{1}+u_{2}+\dots+u_{n},
+\]
+则 $\sum(u_{n}/s_{n-1})$ 随 $\sum u_{n}$ 收敛或发散而相应地收敛或
+发散（译注：此级数应自 $n\geq2$ 起求和，以免 $s_{0}=0$ 作分母）。
+［若 $\sum u_{n}$ 收敛，则 $s_{n-1}$ 趋于一个正的极限 $l$，于是
+$\sum(u_{n}/s_{n-1})$ 收敛。若 $\sum u_{n}$ 发散，则
+$s_{n-1}\to\infty$，并且
+\[
+u_{n}/s_{n-1} > \log\{1+(u_{n}/s_{n-1})\} = \log(s_{n}/s_{n-1})
+\]
+（习题 LXXXII 第 1 题）；而显然
+\[
+\log(s_{2}/s_{1})+\log(s_{3}/s_{2})+\dots+\log(s_{n}/s_{n-1})
+  = \log(s_{n}/s_{1})
+\]
+当 $n\to\infty$ 时趋于 $\infty$。］
+
+\textbf{6.} 证明：同样的结果对级数 $\sum(u_{n}/s_{n})$ 也成立。
+［收敛情形的证明相同。若 $\sum u_{n}$ 发散，并且从某个 $n$ 值起
+恒有 $u_{n}<s_{n-1}$，则 $s_{n}<2s_{n-1}$，于是
+$\sum(u_{n}/s_{n})$ 的发散性由 $\sum(u_{n}/s_{n-1})$ 的发散性
+推出。反之，若对无穷多个 $n$ 值有 $u_{n}\geq s_{n-1}$——对发散得
+很快的级数这可能发生——则对所有这些 $n$ 值都有
+$u_{n}/s_{n}\geq\frac{1}{2}$。］
+
+\textbf{7.} 求级数 $1-\frac{1}{2}+\frac{1}{3}-\dots$ 的和。［由
+第 1 题，
+\begin{gather*}
+1+\frac{1}{2}+\dots+\frac{1}{2n} = \log(2n+1)+\gamma+\epsilon_{n},\\
+2\left(\frac{1}{2}+\frac{1}{4}+\dots+\frac{1}{2n}\right)
+  = \log(n+1)+\gamma+\epsilon_{n}',
+\end{gather*}
+其中 $\gamma$ 表示欧拉常数，$\epsilon_{n}$ 与 $\epsilon_{n}'$ 是
+当 $n\to\infty$ 时趋于零的数。两式相减并令 $n\to\infty$，即知所给
+级数的和为 $\log2$。另见 §213。］
+
+\textbf{8.} 证明：级数
+\[
+\sum_{1}^{\infty}(-1)^{n}
+\left(1+\frac{1}{2}+\dots+\frac{1}{n+1}-\log n-C\right)
+\]
+除 $C=\gamma$ 时收敛外，都是有限振荡的（译注：原书作
+$\sum_{0}^{\infty}$，但 $n=0$ 时 $\log n$ 无意义，应理解为自
+$n=1$ 起求和）。
+
+\hpar{212}{与指数函数和对数函数有关的级数。用泰勒定理展开 $e^{x}$}
+
+由于指数函数的一切导数都等于函数本身，我们有
+\[
+e^{x} = 1+x+\frac{x^{2}}{2!}+\dots+\frac{x^{n-1}}{(n-1)!}
+  +\frac{x^{n}}{n!}e^{\theta x},
+\]
+其中 $0<\theta<1$。但无论 $x$ 取何值，当 $n\to\infty$ 时都有
+$x^{n}/n!\to0$（习题 XXVII 第 12 题）；并且 $e^{\theta x}<e^{x}$
+（译注：此不等式在 $x>0$ 时成立；一般地
+$e^{\theta x}\leq\max(1,e^{x})$，已足够推出下式）。于是令
+$n\to\infty$，得到
+\begin{equation*}
+e^{x} = 1+x+\frac{x^{2}}{2!}+\dots+\frac{x^{n}}{n!}+\dots.\tag{1}
+\end{equation*}
+
+这个等式右边的级数称为\emph{指数级数}。\index{zhishujishu@指数级数}
+特别地，
+\begin{equation*}
+e = 1+1+\frac{1}{2!}+\dots+\frac{1}{n!}+\dots;\tag{2}
+\end{equation*}
+于是
+\begin{equation*}
+\left(1+1+\frac{1}{2!}+\dots+\frac{1}{n!}+\dots\right)^{x}
+  = 1+x+\frac{x^{2}}{2!}+\dots+\frac{x^{n}}{n!}+\dots,\tag{3}
+\end{equation*}
+这个结果称为\emph{指数定理}。此外，对 $a$ 的一切正值都有
+\begin{equation*}
+a^{x} = e^{x\log a} = 1+(x\log a)+\frac{(x\log a)^{2}}{2!}+\dots.\tag{4}
+\end{equation*}
+
+\begin{remark}
+读者会注意到，指数级数具有这样的性质：把每一项求导后，它又再生
+为自身；而 $x$ 的其他任何幂级数都不具有这个性质；关于这方面的
+进一步说明，见附录 II。
+
+$e^{x}$ 的幂级数如此重要，值得用一种不依赖泰勒定理的方法再来
+考察它。令
+\[
+E_{n}(x) = 1+x+\frac{x^{2}}{2!}+\dots+\frac{x^{n}}{n!},
+\]
+并设 $x>0$。则
+\begin{align*}
+\left(1+\frac{x}{n}\right)^{n}
+  &= 1+n\left(\frac{x}{n}\right)
+      +\frac{n(n-1)}{1\cdot2}\left(\frac{x}{n}\right)^{2}+\dots\\
+  &\quad+\frac{n(n-1)\dots1}{1\cdot2\dots n}
+      \left(\frac{x}{n}\right)^{n},
+\end{align*}
+它小于 $E_{n}(x)$。并且只要 $n>x$，由负整数指数的二项式定理还
+有
+\[
+\left(1-\frac{x}{n}\right)^{-n}
+  = 1+n\left(\frac{x}{n}\right)
+      +\frac{n(n+1)}{1\cdot2}\left(\frac{x}{n}\right)^{2}+\dots
+  > E_{n}(x).
+\]
+于是
+\[
+\left(1+\frac{x}{n}\right)^{n} < E_{n}(x)
+  < \left(1-\frac{x}{n}\right)^{-n}.
+\]
+但由 §208，首尾两个函数当 $n\to\infty$ 时都趋于极限 $e^{x}$，
+因此 $E_{n}(x)$ 也必须如此。由此，当 $x$ 为正时等式 (1) 成立；
+它在 $x$ 为负时的正确性则来自下述事实：正如习题 LXXXI 第 7 题
+所证明的，指数级数满足函数方程 $f(x)f(y)=f(x+y)$，从而
+$f(x)f(-x)=f(0)=1$。
+\end{remark}
+
+\exgroup{XC}
+
+\textbf{1.} 证明
+\[
+\cosh x = 1+\frac{x^{2}}{2!}+\frac{x^{4}}{4!}+\dots,\qquad
+\sinh x = x+\frac{x^{3}}{3!}+\frac{x^{5}}{5!}+\dots.
+\]
+
+\textbf{2.} 若 $x$ 为正数，则指数级数中最大的一项是第
+$([x]+1)$ 项，除非 $x$ 是整数，此时前一项与它相等。
+
+\textbf{3.} 证明 $n!>(n/e)^{n}$。［因为 $n^{n}/n!$ 是 $e^{n}$ 的
+级数中的一项。］
+
+\textbf{4.} 证明 $e^{n}=(n^{n}/n!)(2+S_{1}+S_{2})$，其中
+\begin{gather*}
+S_{1} = \frac{1}{1+\nu}+\frac{1}{(1+\nu)(1+2\nu)}+\dots,\\
+S_{2} = (1-\nu)+(1-\nu)(1-2\nu)+\dots,
+\end{gather*}
+而 $\nu=1/n$；并由此推出 $n!$ 介于 $2(n/e)^{n}$ 与
+$2(n+1)(n/e)^{n}$ 之间。
+
+\textbf{5.} 用指数级数证明：$e^{x}$ 趋于无穷的速度比 $x$ 的任何
+幂都快。［用不等式 $e^{x}>x^{n}/n!$。］
+
+\textbf{6.} 证明 $e$ 不是有理数。［若 $e=p/q$，其中 $p$ 与 $q$ 是
+整数，则必有
+\[
+\frac{p}{q} = 1+1+\frac{1}{2!}+\frac{1}{3!}+\dots+\frac{1}{q!}+\dots,
+\]
+即两边乘以 $q!$ 得
+\[
+q!\left(\frac{p}{q}-1-1-\frac{1}{2!}-\dots-\frac{1}{q!}\right)
+  = \frac{1}{q+1}+\frac{1}{(q+1)(q+2)}+\dots,
+\]
+而这是荒谬的，因为左边是整数，右边却小于
+$\{1/(q+1)\}+\{1/(q+1)\}^{2}+\dots=1/q$。］
+
+\textbf{7.} 求级数 $\displaystyle\sum_{0}^{\infty}P_{r}(n)
+\frac{x^{n}}{n!}$ 的和，其中 $P_{r}(n)$ 是 $n$ 的 $r$ 次多项式。
+［我们可以把 $P_{r}(n)$ 写成
+\[
+A_{0}+A_{1}n+A_{2}n(n-1)+\dots+A_{r}n(n-1)\dots(n-r+1)
+\]
+的形式，于是
+\begin{align*}
+\sum_{0}^{\infty}P_{r}(n)\frac{x^{n}}{n!}
+  &= A_{0}\sum_{0}^{\infty}\frac{x^{n}}{n!}
+   +A_{1}\sum_{1}^{\infty}\frac{x^{n}}{(n-1)!}+\dots
+   +A_{r}\sum_{r}^{\infty}\frac{x^{n}}{(n-r)!}\\
+  &= (A_{0}+A_{1}x+A_{2}x^{2}+\dots+A_{r}x^{r})e^{x}.\text{］}
+\end{align*}
+
+\textbf{8.} 证明
+\[
+\sum_{1}^{\infty}\frac{n^{3}}{n!}x^{n} = (x+3x^{2}+x^{3})e^{x},\qquad
+\sum_{1}^{\infty}\frac{n^{4}}{n!}x^{n} = (x+7x^{2}+6x^{3}+x^{4})e^{x};
+\]
+并且若 $S_{n}=1^{3}+2^{3}+\dots+n^{3}$，则
+\[
+\sum_{1}^{\infty}S_{n}\frac{x^{n}}{n!}
+  = \frac{1}{4}(4x+14x^{2}+8x^{3}+x^{4})e^{x}.
+\]
+特别地，当 $x=-2$ 时最后一个级数等于零。（1904 年数学荣誉学位
+考试题。）
+
+\textbf{9.} 证明 $\sum(n/n!)=e$，$\sum(n^{2}/n!)=2e$，
+$\sum(n^{3}/n!)=5e$，并且当 $k$ 是任意正整数时，
+$\sum(n^{k}/n!)$ 是 $e$ 的一个正整数倍。
+
+\textbf{10.} 证明
+$\displaystyle\sum_{1}^{\infty}\frac{(n-1)x^{n}}{(n+2)n!}
+=\left\{(x^{2}-3x+3)e^{x}+\frac{1}{2}x^{2}-3\right\}/x^{2}$。
+［分子分母同乘 $n+1$，再按第 7 题的方法进行。］
+
+\textbf{11.} 确定 $a$、$b$、$c$，使得
+$\{(x+a)e^{x}+(bx+c)\}/x^{3}$ 当 $x\to0$ 时趋于一个极限，求出
+这个极限，并画出函数 $e^{x}+\dfrac{bx+c}{x+a}$ 的图形。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=1.05,yscale=0.16]
+  \draw[->,thick,deepblue] (-4.2,0) -- (3.6,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-9) -- (0,26) node[above] {$y$};
+  \draw[dashed,softred,thick] (2,-9) -- (2,26)
+    node[above left,softred] {竖直渐近线 $x=2$};
+  \draw[dashed,softgreen,thick] (-4.2,1) -- (1.9,1)
+    node[above left,softgreen] {$y=1$};
+  \draw[very thick,deepblue,domain=-4:1.72,samples=160]
+    plot (\x,{exp(\x)+(\x+2)/(\x-2)});
+  \draw[very thick,softorange,domain=2.34:3.3,samples=120]
+    plot (\x,{exp(\x)+(\x+2)/(\x-2)});
+  \fill[deepblue] (0,0) circle (2.4pt) node[below left] {$(0,0)$};
+  \fill[softorange] (2.557,21.08) circle (2.4pt)
+    node[right] {极小值点 $(2.56,\,21.08)$};
+  \node[deepblue] at (-2.6,-4.5) {$y=e^{x}+\dfrac{x+2}{x-2}$（左支）};
+  \node[softorange] at (3.05,12) {右支};
+\end{tikzpicture}
+\caption{习题 XC 第 11 题：函数 $y=e^{x}+(x+2)/(x-2)$ 的图形（示意图，
+纵轴比例已压缩；左支自下方趋于 $y=1$，在 $x=0$ 处有水平切线，
+右支在 $x\approx2.56$ 处取得极小值）}
+\end{figure}
+
+\textbf{12.} 画出 $1+x$、$1+x+\frac{1}{2}x^{2}$、
+$1+x+\frac{1}{2}x^{2}+\frac{1}{6}x^{3}$ 的图形，并与 $e^{x}$ 的
+图形比较。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=1.35,yscale=0.52]
+  \draw[->,thick,deepblue] (-2.8,0) -- (2.3,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-1.6) -- (0,8.2) node[above] {$y$};
+  \draw[very thick,softred,domain=-2.5:2,samples=80]
+    plot (\x,{1+\x});
+  \draw[very thick,softorange,domain=-2.5:2,samples=120]
+    plot (\x,{1+\x+\x*\x/2});
+  \draw[very thick,softgreen,domain=-2.5:2,samples=120]
+    plot (\x,{1+\x+\x*\x/2+\x*\x*\x/6});
+  \draw[very thick,deepblue,domain=-2.5:2,samples=160]
+    plot (\x,{exp(\x)});
+  \node[softred] at (-2.15,-1.15) {$1+x$};
+  \node[softorange] at (-2.35,2.6) {$1+x+\frac{x^{2}}{2}$};
+  \node[softgreen] at (1.15,2.2) {$1+x+\frac{x^{2}}{2}+\frac{x^{3}}{6}$};
+  \node[deepblue] at (1.55,6.9) {$e^{x}$};
+  \fill[deepblue] (0,1) circle (2.2pt) node[left] {$(0,1)$};
+\end{tikzpicture}
+\caption{习题 XC 第 12 题：$e^{x}$ 与它的前三个部分和多项式的图形
+（示意图；四条曲线在 $x=0$ 附近相切贴合，$x>0$ 时部分和在 $e^{x}$
+下方，$x<0$ 时交替位于其两侧）}
+\end{figure}
+
+\textbf{13.} 证明（设 $x>0$）：$e^{-x}-1+x-\dfrac{x^{2}}{2!}
++\dots-(-1)^{n}\dfrac{x^{n}}{n!}$ 随 $n$ 为奇数或偶数而为正或为
+负。由此推出指数定理。（译注：原书此处作 $-x^{n}/2!$，应为
+$-x^{2}/2!$；且须设 $x>0$，原书未明言。）
+
+\textbf{14.} 若
+\begin{gather*}
+X_{0} = e^{x},\quad X_{1} = e^{x}-1,\quad X_{2} = e^{x}-1-x,\\
+X_{3} = e^{x}-1-x-(x^{2}/2!),\ \dots,
+\end{gather*}
+则 $dX_{\nu}/dx=X_{\nu-1}$。由此证明：若 $t>0$，则
+\begin{gather*}
+X_{1}(t) = \int_{0}^{t}X_{0}\,dx < te^{t},\\
+X_{2}(t) = \int_{0}^{t}X_{1}\,dx < \int_{0}^{t}xe^{x}\,dx
+  < e^{t}\int_{0}^{t}x\,dx = \frac{t^{2}}{2!}e^{t},
+\end{gather*}
+一般地 $X_{\nu}(t)<\dfrac{t^{\nu}}{\nu!}e^{t}$。由此推出指数定理。
+
+\textbf{15.} 证明：$x^{2+p}=a^{2}$ 的正根按 $p$ 的幂展开时，
+开头几项是
+\[
+a\left\{1-\frac{1}{2}p\log a+\frac{1}{8}p^{2}\log a\,(2+\log a)\right\}.
+\]
+（1909 年数学荣誉学位考试题。）
+
+% ERRATA: §211 second integral lower limit printed with a stray correction
+%   mark in the source (\DPtypo{}{a}); read as a. 译文作 a。
+% ERRATA: Ex. LXXXVIII.4 "\log\log x>0 requires x>e^e" should read
+%   "\log_3 x>0 requires x>e^e" (source \DPtypo correction). 译文已改正。
+% ERRATA: Ex. LXXXIX.2 "\log(a+nb" lacks closing parenthesis
+%   (source \DPtypo correction). 译文已补全。
+% ERRATA: Ex. LXXXIX.5 sum \sum(u_n/s_{n-1}) must start at n>=2 since
+%   s_0=0. 译文加译注。
+% ERRATA: Ex. LXXXIX.8 sum printed from n=0 with term -\log n, undefined
+%   at n=0; read as sum from n=1. 译文加译注。
+% ERRATA: §212 "e^{\theta x}<e^x" holds only for x>0; in general
+%   e^{\theta x}<=max(1,e^x). 译文加译注。
+% ERRATA: Ex. XC.6 duplicated "1+" in source (\DPtypo correction);
+%   read p/q=1+1+1/2!+... 译文已改正。
+% ERRATA: Ex. XC.13 "-x^n/2!" should be "-x^2/2!", and x>0 must be
+%   assumed. 译文已改正并加译注。
+
+
+% ===== ch09-04a.tex =====
+\hpar{213}{对数级数}
+另一个非常重要的 $x$ 的幂展开式是 $\log(1+x)$ 的展开式。由于
+\[
+\log(1+x)=\int_{0}^{x}\frac{dt}{1+t},
+\]
+而当 $t$ 的绝对值小于 $1$ 时 $1/(1+t)=1-t+t^{2}-\dots$，人们自然会预期\footnote{关于这一问题的进一步说明，见附录 II。}：当 $-1<x<1$ 时，$\log(1+x)$ 等于把级数 $1-t+t^{2}-\dots$ 的每一项从 $t=0$ 积分到 $t=x$ 所得的级数，即级数 $x-\frac12x^{2}+\frac13x^{3}-\dots$。事实确实如此。因为
+\[
+\frac{1}{1+t}
+=1-t+t^{2}-\dots+(-1)^{m-1}t^{m-1}+\frac{(-1)^{m}t^{m}}{1+t},
+\]
+所以当 $x>-1$ 时，
+\[
+\log(1+x)=\int_{0}^{x}\frac{dt}{1+t}
+=x-\frac{x^{2}}{2}+\dots+(-1)^{m-1}\frac{x^{m}}{m}+(-1)^{m}R_{m},
+\]
+其中
+\[
+R_{m}=\int_{0}^{x}\frac{t^{m}\,dt}{1+t}.
+\]
+
+我们需要证明：当 $m$ 趋于 $\infty$ 时，$R_{m}$ 的极限为零。当 $0<x\leq 1$ 时，这几乎是显然的；因为这时 $R_{m}$ 为正且小于
+\[
+\int_{0}^{x}t^{m}\,dt=\frac{x^{m+1}}{m+1},
+\]
+因而小于 $1/(m+1)$。另一方面，若 $-1<x<0$，令 $t=-u$、$x=-\xi$，则
+\[
+R_{m}=(-1)^{m}\int_{0}^{\xi}\frac{u^{m}\,du}{1-u},
+\]
+由此可见 $R_{m}$ 的符号与 $(-1)^{m}$ 相同。又因为 $1/(1-u)$ 在积分区间上的最大值是 $1/(1-\xi)$，所以
+\[
+0<|R_{m}|<\frac{1}{1-\xi}\int_{0}^{\xi}u^{m}\,du
+=\frac{\xi^{m}}{(m+1)(1-\xi)}
+<\frac{1}{(m+1)(1-\xi)};
+\]
+于是 $R_{m}\to 0$。
+
+因此
+\[
+\log(1+x)=x-\frac12x^{2}+\frac13x^{3}-\dots,
+\]
+只要 $-1<x\leq 1$。若 $x$ 在这些界限之外，级数不收敛。若 $x=1$，便得到
+\[
+\log 2=1-\frac12+\frac13-\dots,
+\]
+这一结果此前已用别的方法证明过（习题 LXXXIX 第 7 题）。
+\index{duishujishu@对数级数}
+
+\hpar{214}{反正切函数的级数}
+用类似的方法很容易证明
+\begin{align*}
+\arctan x=\int_{0}^{x}\frac{dt}{1+t^{2}}
+&=\int_{0}^{x}(1-t^{2}+t^{4}-\dots)\,dt\\
+&=x-\frac13x^{3}+\frac15x^{5}-\dots,
+\end{align*}
+只要 $-1\leq x\leq 1$。唯一的区别是证明稍简单一些；因为 $\arctan x$ 是 $x$ 的奇函数，我们只需考虑 $x$ 的正值。而且级数在 $x=-1$ 时与在 $x=1$ 时一样收敛。我们把讨论留给读者。级数所表示的 $\arctan x$ 的值，当然是当 $-1\leq x\leq 1$ 时位于 $-\frac14\pi$ 与 $\frac14\pi$ 之间的那个值，也就是我们在第 VII 章（习题 LXIII 第 3 题）中看到的由积分所表示的值。若 $x=1$，便得到公式
+\[
+\frac14\pi=1-\frac13+\frac15-\dots.
+\]
+
+\exgroup{XCI}
+
+\textbf{1.} 若 $-1\leq x<1$，则
+$\displaystyle \log\left(\frac{1}{1-x}\right)=x+\frac12x^{2}+\frac13x^{3}+\dots$。
+
+\textbf{2.} 若 $-1<x<1$，则
+$\displaystyle \operatorname{argtanh}x=\frac12\log\left(\frac{1+x}{1-x}\right)
+=x+\frac13x^{3}+\frac15x^{5}+\dots$。
+
+\textbf{3.} 证明：若 $x$ 为正，则
+\[
+\log(1+x)=\frac{x}{1+x}
++\frac12\left(\frac{x}{1+x}\right)^{2}
++\frac13\left(\frac{x}{1+x}\right)^{3}+\dots.
+\]
+（1911 年数学荣誉学位考试。）
+
+\textbf{4.} 用泰勒定理求 $\log(1+x)$ 与 $\arctan x$ 的级数。
+
+[讨论第一个级数的余项时，若 $x$ 为负且使用拉格朗日（Lagrange）形式的余项 $R_{n}=(-1)^{n-1}x^{n}/\{n(1+\theta x)^{n}\}$，就会出现困难；应当使用柯西（Cauchy）形式，即
+\[
+R_{n}=(-1)^{n-1}(1-\theta)^{n-1}x^{n}/(1+\theta x)^{n}
+\]
+（参看二项级数的相应讨论，习题 LVI 第 2 题与 §163）。
+
+对于第二个级数，我们有
+\begin{align*}
+D_{x}^{n}\arctan x
+&=D_{x}^{n-1}\{1/(1+x^{2})\}\\
+&=(-1)^{n-1}(n-1)!(x^{2}+1)^{-n/2}\sin\{n\arctan(1/x)\}
+\end{align*}
+（习题 XLV 第 11 题），余项方面没有任何困难，它的绝对值显然不大于 $1/n$。\footnote{$D_{x}^{n}\arctan x$ 的公式在 $x=0$ 时失效，因为这时 $\arctan(1/x)$ 无定义。容易看出（参看习题 XLV 第 11 题），这时 $\arctan(1/x)$ 必须理解为 $\frac12\pi$。}]
+
+\textbf{5.} 若 $y>0$，则
+\[
+\log y=2\left\{\frac{y-1}{y+1}
++\frac13\left(\frac{y-1}{y+1}\right)^{3}
++\frac15\left(\frac{y-1}{y+1}\right)^{5}+\dots\right\}.
+\]
+
+[利用恒等式 $y=\biggl(1+\dfrac{y-1}{y+1}\biggr)\bigg/\biggl(1-\dfrac{y-1}{y+1}\biggr)$。这个级数可用来计算 $\log 2$；而级数 $1-\frac12+\frac13-\dots$ 由于收敛太慢，实际上无法用于这一目的。取 $y=2$，求 $\log 2$ 到小数点后 $3$ 位。]
+
+\textbf{6.} 由公式
+\[
+\log 10=3\log 2+\log\left(1+\frac14\right)
+\]
+求 $\log 10$ 到小数点后 $3$ 位。
+
+\textbf{7.} 证明：若 $x>0$，则
+\[
+\log\left(\frac{x+1}{x}\right)
+=2\left\{\frac{1}{2x+1}+\frac{1}{3(2x+1)^{3}}+\frac{1}{5(2x+1)^{5}}+\dots\right\};
+\]
+若 $x>2$，则
+\[
+\log\frac{(x-1)^{2}(x+2)}{(x+1)^{2}(x-2)}
+=2\left\{\frac{2}{x^{3}-3x}
++\frac13\left(\frac{2}{x^{3}-3x}\right)^{3}
++\frac15\left(\frac{2}{x^{3}-3x}\right)^{5}+\dots\right\}.
+\]
+已知 $\log 2=0.693\,147\,1\dots$、$\log 3=1.098\,612\,3\dots$，在第二个公式中取 $x=10$，证明 $\log 11=2.397\,895\dots$。
+（1912 年数学荣誉学位考试。）
+
+\textbf{8.} 证明：若 $\log 2$、$\log 5$ 与 $\log 11$ 已知，则公式
+\[
+\log 13=3\log 11+\log 5-9\log 2
+\]
+给出的 $\log 13$ 的误差实际上等于 $0.000\,15$。（1910 年数学荣誉学位考试。）
+
+\textbf{9.} 证明
+\[
+\frac12\log 2=7a+5b+3c,\quad
+\frac12\log 3=11a+8b+5c,\quad
+\frac12\log 5=16a+12b+7c,
+\]
+其中 $a=\operatorname{argtanh}(1/31)$，$b=\operatorname{argtanh}(1/49)$，$c=\operatorname{argtanh}(1/161)$。
+
+[这些公式使我们能够迅速而任意精确地求出 $\log 2$、$\log 3$ 与 $\log 5$。]
+
+\textbf{10.} 证明
+\[
+\frac14\pi=\arctan(1/2)+\arctan(1/3)=4\arctan(1/5)-\arctan(1/239),
+\]
+并计算 $\pi$ 到小数点后 $6$ 位。
+
+\textbf{11.} 证明 $(1+x)^{1+x}$ 按 $x$ 的幂展开时，开头几项是 $1+x+x^{2}+\frac12x^{3}$。（1910 年数学荣誉学位考试。）
+
+\textbf{12.} 证明：当 $x$ 很大时，近似地有
+\[
+\log_{10}e-\sqrt{x(x+1)}\log_{10}\left(\frac{1+x}{x}\right)
+=\frac{\log_{10}e}{24x^{2}}.
+\]
+当 $x=10$ 时应用这一公式，求 $\log_{10}e$ 的近似值，并估计结果的精度。
+（1910 年数学荣誉学位考试。）
+
+\textbf{13.} 证明：若 $-1<x<1$，则
+\[
+\frac{1}{1-x}\log\left(\frac{1}{1-x}\right)
+=x+\left(1+\frac12\right)x^{2}
++\left(1+\frac12+\frac13\right)x^{3}+\dots.
+\]
+[利用习题 LXXXI 第 2 题。]
+
+\textbf{14.} 利用对数级数以及已知事实 $\log_{10}2.3758=0.375\,809\,9\dots$ 与 $\log_{10}e=0.4343\dots$，证明方程 $x=100\log_{10}x$ 的一个近似解是 $237.581\,21$。（1910 年数学荣誉学位考试。）
+
+\textbf{15.} 把 $\log\cos x$ 与 $\log(\sin x/x)$ 按 $x$ 的幂展开到 $x^{4}$ 项，并验证到这一阶为止有
+\[
+\log\sin x
+=\log x-\frac1{45}\log\cos x+\frac{64}{45}\log\cos\frac12x.
+\]
+（1908 年数学荣誉学位考试。）
+
+\textbf{16.} 证明：若 $-1\leq x\leq 1$，则
+\[
+\int_{0}^{x}\frac{dt}{1+t^{4}}=x-\frac15x^{5}+\frac19x^{9}-\dots.
+\]
+由此推出
+\[
+1-\frac15+\frac19-\dots
+=\{\pi+2\log(\sqrt2+1)\}/4\sqrt2.
+\]
+（1896 年数学荣誉学位考试。）
+
+[按 §214 的方法进行，并利用习题 XLVIII 第 7 题的结果。]
+
+\textbf{17.} 类似地证明
+\[
+\frac13-\frac17+\frac1{11}-\dots
+=\int_{0}^{1}\frac{t^{2}\,dt}{1+t^{4}}
+=\{\pi-2\log(\sqrt2+1)\}/4\sqrt2.
+\]
+
+\textbf{18.} 一般地证明：若 $a$ 与 $b$ 是正整数，则
+\[
+\frac1a-\frac1{a+b}+\frac1{a+2b}-\dots
+=\int_{0}^{1}\frac{t^{a-1}\,dt}{1+t^{b}},
+\]
+从而级数的和可以求出。用这种方法计算 $1-\frac14+\frac17-\dots$ 与 $\frac12-\frac15+\frac18-\dots$ 的和。
+
+\hpar{215}{二项级数}
+我们已经（§163）研究过二项定理
+\[
+(1+x)^{m}=1+\binom{m}{1}x+\binom{m}{2}x^{2}+\dots,
+\]
+当时假定 $-1<x<1$ 且 $m$ 为有理数。当 $m$ 为无理数时，我们有
+\begin{gather*}
+(1+x)^{m}=e^{m\log(1+x)},\\
+D_{x}(1+x)^{m}=\{m/(1+x)\}e^{m\log(1+x)}=m(1+x)^{m-1},
+\end{gather*}
+所以 $(1+x)^{m}$ 的求导法则保持不变，§163 中给出的定理证明仍然有效。我们不讨论 $x=1$ 或 $x=-1$ 时级数的收敛问题。\footnote{见布罗姆维奇（Bromwich），\textit{Infinite Series}（《无穷级数》），第 150 页以下；霍布森（Hobson），\textit{Plane Trigonometry}（《平面三角学》）（第 3 版），第 271 页。}
+\index{erxiangjishu@二项级数}
+
+\exgroup{XCII}
+
+\textbf{1.} 证明：若 $-1<x<1$，则
+\[
+\frac{1}{\sqrt{1+x^{2}}}=1-\frac12x^{2}+\frac{1\cdot3}{2\cdot4}x^{4}-\dots,\quad
+\frac{1}{\sqrt{1-x^{2}}}=1+\frac12x^{2}+\frac{1\cdot3}{2\cdot4}x^{4}+\dots.
+\]
+
+\textbf{2.} \emph{二次根式及其他根式的近似计算。}设 $\sqrt M$ 是需要求其数值的二次根式。设 $N^{2}$ 是与 $M$ 最接近的平方数，并设 $M=N^{2}+x$ 或 $M=N^{2}-x$，其中 $x$ 为正。由于 $x$ 不可能大于 $N$，$x/N^{2}$ 比较小，根式 $\sqrt M=N\sqrt{1\pm(x/N^{2})}$ 可以展开成级数
+\[
+=N\left\{
+1\pm\frac12\left(\frac{x}{N^{2}}\right)
+-\frac{1\cdot1}{2\cdot4}\left(\frac{x}{N^{2}}\right)^{2}\pm\dots
+\right\},
+\]
+这个级数无论如何收敛得相当快，而且可能收敛得非常快。例如
+\[
+\sqrt{67}=\sqrt{64+3}
+=8\left\{
+1+\frac12\left(\frac{3}{64}\right)
+-\frac{1\cdot1}{2\cdot4}\left(\frac{3}{64}\right)^{2}+\dots
+\right\}.
+\]
+
+让我们考虑取 $8\frac3{16}$（前两项给出的值）作为近似值时所犯的误差。第二项之后各项符号交替且递减。因此误差是偏大的误差，并且小于 $3^{2}/64^{2}$，而这又小于 $0.003$。
+
+\textbf{3.} 若 $x$ 与 $N^{2}$ 相比很小，则
+\[
+\sqrt{N^{2}+x}=N+\frac{x}{4N}+\frac{Nx}{2(2N^{2}+x)},
+\]
+误差的数量级为 $x^{4}/N^{7}$。把这一方法应用于 $\sqrt{907}$。
+
+[用二项定理展开，有
+\[
+\sqrt{N^{2}+x}
+=N+\frac{x}{2N}-\frac{x^{2}}{8N^{3}}+\frac{x^{3}}{16N^{5}},
+\]
+误差小于下一项的绝对值，即 $5x^{4}/128N^{7}$。又有
+\[
+\frac{Nx}{2(2N^{2}+x)}
+=\frac{x}{4N}\left(1+\frac{x}{2N^{2}}\right)^{-1}
+=\frac{x}{4N}-\frac{x^{2}}{8N^{3}}+\frac{x^{3}}{16N^{5}},
+\]
+误差小于 $x^{4}/32N^{7}$。结果由此得出。同样的方法也可应用于二次根式以外的根式，例如 $\sqrt[3]{1031}$。]
+
+\textbf{4.} 若 $M$ 与 $N^{3}$ 之差小于二者中任一个的 $1\%$，则 $\sqrt[3]{M}$ 与 $\frac23N+\frac13(M/N^{2})$ 之差小于 $N/90\,000$。（1882 年数学荣誉学位考试。）
+
+\textbf{5.} 若 $M=N^{4}+x$，且 $x$ 与 $N$ 相比很小，则 $\sqrt[4]{M}$ 的一个很好的近似值是
+\[
+\frac{51}{56}N+\frac5{56}\,\frac{M}{N^{3}}+\frac{27Nx}{14(7M+5N^{4})}.
+\]
+证明：当 $N=10$、$x=1$ 时，这个近似值精确到小数点后 $16$ 位。（1886 年数学荣誉学位考试。）
+
+\textbf{6.} 说明如何求级数
+\[
+\sum_{0}^{\infty}P_{r}(n)\binom{m}{n}x^{n}
+\]
+的和，其中 $P_{r}(n)$ 是 $n$ 的 $r$ 次多项式。
+
+[如习题 XC 第 7 题那样，把 $P_{r}(n)$ 写成 $A_{0}+A_{1}n+A_{2}n(n-1)+\dots$ 的形式。]
+
+\textbf{7.} 求级数 $\sum\limits_{0}^{\infty}n\binom{m}{n}x^{n}$、$\sum\limits_{0}^{\infty}n^{2}\binom{m}{n}x^{n}$ 的和，并证明
+\[
+\sum_{0}^{\infty}n^{3}\binom{m}{n}x^{n}
+=\{m^{3}x^{3}+m(3m-1)x^{2}+mx\}(1+x)^{m-3}.
+\]
+
+\hpar{216}{指数函数与对数函数理论的另一种展开方法（原书注）}
+现在我们概述一种研究 $e^{x}$ 与 $\log x$ 的性质的方法，它在逻辑顺序上与前面几页所采用的方法完全不同。这种方法从指数级数 $1+x+\dfrac{x^{2}}{2!}+\dots$ 出发。我们知道这个级数对 $x$ 的一切值都收敛，因此可以由方程
+\begin{equation*}
+\exp x=1+x+\frac{x^{2}}{2!}+\dots\tag{1}
+\end{equation*}
+定义函数 $\exp x$。
+
+然后如习题 LXXXI 第 7 题那样证明
+\begin{equation*}
+\exp x\times\exp y=\exp(x+y).\tag{2}
+\end{equation*}
+
+又有
+\[
+\frac{\exp h-1}{h}
+=1+\frac{h}{2!}+\frac{h^{2}}{3!}+\dots
+=1+\rho(h),
+\]
+其中 $\rho(h)$ 的绝对值小于
+\[
+\left|\frac12h\right|+\left|\frac12h\right|^{2}+\left|\frac12h\right|^{3}+\dots
+=\left|\frac12h\right|/\bigl(1-\left|\frac12h\right|\bigr),
+\]
+所以当 $h\to0$ 时 $\rho(h)\to0$。于是当 $h\to0$ 时
+\[
+\frac{\exp(x+h)-\exp x}{h}
+=\exp x\left(\frac{\exp h-1}{h}\right)\to\exp x,
+\]
+即
+\begin{equation*}
+D_{x}\exp x=\exp x.\tag{3}
+\end{equation*}
+顺带地，我们已经证明 $\exp x$ 是连续函数。
+
+现在我们有两种做法可供选择。写 $y=\exp x$ 并注意到 $\exp0=1$，有
+\[
+\frac{dy}{dx}=y,\quad
+x=\int_{1}^{y}\frac{dt}{t},
+\]
+若把对数函数定义为指数函数的反函数，我们便回到了本章前面所采用的观点。
+
+但我们也可以换一种方式进行。由 (2) 可知，若 $n$ 是正整数，则
+\[
+(\exp x)^{n}=\exp nx,\quad
+(\exp1)^{n}=\exp n.
+\]
+若 $x$ 是正有理分数 $m/n$，则
+\[
+\{\exp(m/n)\}^{n}=\exp m=(\exp1)^{m},
+\]
+所以 $\exp(m/n)$ 等于 $(\exp1)^{m/n}$ 的正值。利用方程
+\[
+\exp x\exp(-x)=1
+\]
+可以把这一结果推广到 $x$ 的负有理值；于是对 $x$ 的一切有理值都有
+\[
+\exp x=(\exp1)^{x}=e^{x},
+\]
+比如说，其中
+\[
+e=\exp1=1+1+\frac1{2!}+\frac1{3!}+\dots.
+\]
+最后，当 $x$ 为无理数时，我们定义 $e^{x}$ 等于 $\exp x$。然后把对数定义为 $\exp x$ 或 $e^{x}$ 的反函数。
+
+\textbf{例.} 用类似的方法，从方程
+\[
+f(m,x)f(m',x)=f(m+m',x)
+\]
+（习题 LXXXI 第 6 题）出发，展开二项级数
+\[
+1+\binom{m}{1}x+\binom{m}{2}x^{2}+\dots=f(m,x)
+\]
+的理论，其中 $-1<x<1$。
+
+% ERRATA: §213 中 -1<x<0 的估计原书作 \xi^m/((m+1)(1-\xi))，积分 \int_0^\xi u^m du=\xi^{m+1}/(m+1)，故等号处指数应为 m+1；因 0<\xi<1，原不等式仍成立。译文照原文保留。
+% ERRATA: 习题 XCII.3 方括号提示中两处展开式原书用等号，实为截断展开（余项见提示）；译文照原文保留，解答中按近似式理解。
+
+
+% ===== ch09-04b.tex =====
+% Hardy《纯数学教程》第九章（末）：第九章杂题第 1--54 题
+\subsection*{第九章杂题\footnote{这些习题中有相当一部分取自布罗姆维奇（Bromwich）的《无穷级数》（\textit{Infinite Series}）。}}
+\index{jiuzhang zati@第九章杂题}
+
+\textbf{1.} 已知 $\log_{10}e=0.4343$，且 $2^{10}$ 与 $3^{21}$ 都接近 $10$ 的幂，计算 $\log_{10}2$ 与 $\log_{10}3$，精确到小数点后四位。（数学荣誉考试，1905 年。）
+
+\textbf{2.} 判断 $\left(\frac12e\right)^{\sqrt3}$ 与 $(\sqrt2)^{\frac12\pi}$ 哪一个较大。[取对数，并注意 $\sqrt3/(\sqrt3+\frac14\pi)<\frac25\sqrt3<0.6929<\log2$。]
+
+\textbf{3.} 证明：若 $n$ 是任一不是 $10$ 的幂的正整数，则 $\log_{10}n$ 不可能是有理数。[若 $n$ 不能被 $10$ 整除，且 $\log_{10}n=p/q$，则 $10^{p}=n^{q}$，这是不可能的，因为 $10^{p}$ 以 $0$ 结尾而 $n^{q}$ 不以 $0$ 结尾。若 $n=10^{a}N$，其中 $N$ 不能被 $10$ 整除，则 $\log_{10}N$，因而
+\[
+\log_{10}n=a+\log_{10}N
+\]
+也不可能是有理数。]
+
+\textbf{4.} 对 $x$ 的哪些值，函数 $\log x$、$\log\log x$、$\log\log\log x$、$\dots$ (i) 等于 $0$，(ii) 等于 $1$，(iii) 无定义？对函数 $lx$、$llx$、$lllx$、$\dots$ 也考虑同一问题，其中 $lx=\log|x|$。
+
+\textbf{5.} 证明
+\[
+\log x-\binom{n}{1}\log(x+1)+\binom{n}{2}\log(x+2)-\dots+(-1)^{n}\log(x+n)
+\]
+为负，并且当 $x$ 从 $0$ 增向 $\infty$ 时稳步增大趋于 $0$。
+
+[该函数的导数是
+\[
+\sum_{0}^{n}(-1)^{r}\binom{n}{r}\frac1{x+r}
+=\frac{n!}{x(x+1)\dots(x+n)},
+\]
+把右端拆成部分分式即可容易地看出。此式为正，而函数本身当 $x\to\infty$ 时趋于零，因为
+\[
+\log(x+r)=\log x+\epsilon_{x},
+\]
+其中 $\epsilon_{x}\to0$，且 $1-\binom{n}{1}+\binom{n}{2}-\dots=0$。]
+
+\textbf{6.} 证明
+\[
+\left(\frac{d}{dx}\right)^{n}\frac{\log x}{x}
+=\frac{(-1)^{n}n!}{x^{n+1}}
+\left(\log x-1-\frac12-\dots-\frac1n\right).
+\]
+（数学荣誉考试，1909 年。）
+
+\textbf{7.} 若 $x>-1$，则 $x^{2}>(1+x)\{\log(1+x)\}^{2}$。（数学荣誉考试，1906 年。）
+
+[令 $1+x=e^{\xi}$，并利用 $\xi>0$ 时 $\sinh\xi>\xi$ 这一事实。]
+
+\textbf{8.} 证明：当 $x$ 从 $0$ 增向 $\infty$ 时，$\{\log(1+x)\}/x$ 与 $x/\{(1+x)\log(1+x)\}$ 都稳步减小。
+
+\textbf{9.} 证明：当 $x$ 从 $-1$ 增向 $\infty$ 时，函数 $(1+x)^{-1/x}$ 恰好一次地取到 $0$ 与 $1$ 之间的每一个值。（数学荣誉考试，1910 年。）
+
+\textbf{10.} 证明：当 $x\to0$ 时，$\dfrac1{\log(1+x)}-\dfrac1x\to\dfrac12$。
+
+\textbf{11.} 证明：当 $x$ 从 $-1$ 增向 $\infty$ 时，$\dfrac1{\log(1+x)}-\dfrac1x$ 从 $1$ 稳步减小到 $0$。[该函数在 $x=0$ 时无定义，但若赋予它在 $x=0$ 时的值 $\frac12$，它在 $x=0$ 处便成为连续的。利用第 7 题证明其导数为负。]
+
+\textbf{12.} 证明：函数 $(\log\xi-\log x)/(\xi-x)$（其中 $\xi$ 为正）当 $x$ 从 $0$ 增至 $\xi$ 时稳步减小，并求它当 $x\to\xi$ 时的极限。
+
+\textbf{13.} 证明：$e^{x}>Mx^{N}$，其中 $M$ 与 $N$ 是很大的正数，只要 $x$ 大于 $2\log M$ 与 $16N^{2}$ 中的较大者。
+
+[容易证明 $\log x<2\sqrt{x}$；于是只要
+\[
+x>\log M+2N\sqrt{x},
+\]
+所给不等式便必定成立，因而只要 $\frac12x>\log M$、$\frac12x>2N\sqrt{x}$，它便必定成立。]
+
+\textbf{14.} 若 $f(x)$ 与 $\phi(x)$ 当 $x\to\infty$ 时趋于无穷，且 $f'(x)/\phi'(x)\to\infty$，则 $f(x)/\phi(x)\to\infty$。[利用第六章杂题第 33 题的结果。]取 $f(x)=x^{\alpha}$、$\phi(x)=\log x$，证明对一切正的 $\alpha$ 值都有 $(\log x)/x^{\alpha}\to0$。
+
+\textbf{15.} 若 $p$ 与 $q$ 是正整数，则当 $n\to\infty$ 时
+\[
+\frac1{pn+1}+\frac1{pn+2}+\dots+\frac1{qn}
+\to\log\left(\frac{q}{p}\right).
+\]
+[参看习题 LXXVIII 第 6 题。]
+
+\textbf{16.} 证明：若 $x$ 为正，则当 $n\to\infty$ 时 $n\log\{\frac12(1+x^{1/n})\}\to-\frac12\log x$。[我们有
+\[
+n\log\{\frac12(1+x^{1/n})\}
+=n\log\{1-\frac12(1-x^{1/n})\}
+=\frac12n(1-x^{1/n})\frac{\log(1-u)}{u},
+\]
+其中 $u=\frac12(1-x^{1/n})$。现在利用 §209 与习题 LXXXII 第 4 题。]
+
+\textbf{17.} 证明：若 $a$ 与 $b$ 为正，则
+\[
+\{\frac12(a^{1/n}+b^{1/n})\}^{n}\to\sqrt{ab}.
+\]
+[取对数，并利用第 16 题。]
+
+\textbf{18.} 证明
+\[
+1+\frac13+\frac15+\dots+\frac1{2n-1}
+=\frac12\log n+\log2+\frac12\gamma+\epsilon_{n},
+\]
+其中 $\gamma$ 是欧拉常数（习题 LXXXIX 第 1 题），且当 $n\to\infty$ 时 $\epsilon_{n}\to0$。
+
+\textbf{19.} 证明
+\[
+1+\frac13-\frac12+\frac15+\frac17-\frac14+\frac19+\dots
+=\frac32\log2,
+\]
+该级数由级数 $1-\frac12+\frac13-\dots$ 交替地取两个正项、再取一个负项而构成。[前 $3n$ 项之和是
+\begin{multline*}
+1+\frac13+\frac15+\dots+\frac1{4n-1}
+-\frac12\left(1+\frac12+\dots+\frac1n\right)\\
+=\frac12\log2n+\log2+\frac12\gamma+\epsilon_{n}
+-\frac12(\log n+\gamma+\epsilon_{n}'),
+\end{multline*}
+其中 $\epsilon_{n}$ 与 $\epsilon_{n}'$ 当 $n\to\infty$ 时趋于 $0$。（参看习题 LXXVIII 第 6 题。）]
+
+\textbf{20.} 证明 $1-\frac12-\frac14+\frac13-\frac16-\frac18+\frac15-\frac1{10}-\dots=\frac12\log2$。
+
+\textbf{21.} 证明
+\[
+\sum_{1}^{n}\frac1{\nu(36\nu^{2}-1)}
+=-3+3\Sigma_{3n+1}-\Sigma_{n}-S_{n},
+\]
+其中 $S_{n}=1+\dfrac12+\dots+\dfrac1n$，$\Sigma_{n}=1+\dfrac13+\dots+\dfrac1{2n-1}$。由此证明该级数延至无穷时的和是
+\[
+-3+\frac32\log3+2\log2.
+\]
+（数学荣誉考试，1905 年。）
+
+\textbf{22.} 证明
+\[
+\sum_{1}^{\infty}\frac1{n(4n^{2}-1)}=2\log2-1,\qquad
+\sum_{1}^{\infty}\frac1{n(9n^{2}-1)}=\frac32(\log3-1).
+\]
+
+\textbf{23.} 证明四个级数
+\[
+\sum_{1}^{\infty}\frac1{4n^{2}-1},\quad
+\sum_{1}^{\infty}\frac{(-1)^{n-1}}{4n^{2}-1},\quad
+\sum_{1}^{\infty}\frac1{(2n+1)^{2}-1},\quad
+\sum_{1}^{\infty}\frac{(-1)^{n-1}}{(2n+1)^{2}-1}
+\]
+的和分别是 $\frac12$、$\frac14\pi-\frac12$、$\frac14$、$\frac12\log2-\frac14$。
+
+\textbf{24.} 证明：$n!\,(a/n)^{n}$ 依 $a<e$ 或 $a>e$ 而趋于 $0$ 或趋于 $\infty$。
+
+[若 $u_{n}=n!\,(a/n)^{n}$，则 $u_{n+1}/u_{n}=a\{1+(1/n)\}^{-n}\to a/e$。可以证明该函数当 $a=e$ 时趋于 $\infty$：其证明多少超出了本章定理的范围，见布罗姆维奇的《无穷级数》第 461 页及以下。]
+
+\textbf{25.} 求当 $x\to\infty$ 时
+\[
+\left(\frac{a_{0}+a_{1}x+\dots+a_{r}x^{r}}
+{b_{0}+b_{1}x+\dots+b_{r}x^{r}}\right)^{\lambda_{0}+\lambda_{1}x}
+\]
+的极限，区分可能出现的不同情形。（数学荣誉考试，1886 年。）
+
+\textbf{26.} 证明
+\[
+\sum\log\left(1+\frac{x}{n}\right)\qquad(x>0)
+\]
+发散到 $\infty$。[与 $\sum(x/n)$ 比较。]由此推出：若 $x$ 为正，则当 $n\to\infty$ 时
+\[
+(1+x)(2+x)\dots(n+x)/n!\to\infty.
+\]
+[该函数的对数是 $\sum\limits_{1}^{n}\log\left(1+\dfrac{x}{\nu}\right)$。]
+
+\textbf{27.} 证明：若 $x>-1$，则
+\begin{multline*}
+\frac1{(x+1)^{2}}
+=\frac1{(x+1)(x+2)}
++\frac{1!}{(x+1)(x+2)(x+3)}\\
++\frac{2!}{(x+1)(x+2)(x+3)(x+4)}+\dots.
+\end{multline*}
+（数学荣誉考试，1908 年。）
+
+[$1/(x+1)^{2}$ 与该级数前 $n$ 项之和的差是
+\[
+\frac1{(x+1)^{2}}\,\frac{n!}{(x+2)(x+3)\dots(x+n+1)}.
+\]
+]
+
+\textbf{28.} 型如
+\[
+Ae^{\alpha x}+Be^{\beta x}+\dots=0
+\]
+的方程不可能对 $x$ 的一切值成立，其中 $A$、$B$、$\dots$ 是多项式，$\alpha$、$\beta$、$\dots$ 是不同的实数。[若 $\alpha$ 是 $\alpha$、$\beta$、$\dots$ 中代数上最大的，则当 $x\to\infty$ 时，项 $Ae^{\alpha x}$ 压倒其余一切项。]
+
+\textbf{29.} 证明序列
+\[
+a_{1}=e,\qquad a_{2}=e^{e^{2}},\qquad a_{3}=e^{e^{e^{3}}},\ \dots
+\]
+趋于无穷比指数尺度的任一成员都快。
+
+[令 $e_{1}(x)=e^{x}$，$e_{2}(x)=e^{e_{1}(x)}$，依此类推。则若 $e_{k}(x)$ 是指数尺度的任一成员，当 $n>k$ 时 $a_{n}>e_{k}(n)$。]
+
+\textbf{30.} 证明
+\[
+\frac{d}{dx}\{\phi(x)\}^{\psi(x)}
+=\frac{d}{dx}\{\phi(x)\}^{\alpha}+\frac{d}{dx}\{\beta^{\psi(x)}\},
+\]
+其中 $\alpha$ 要在求导之后令其等于 $\psi(x)$，$\beta$ 要令其等于 $\phi(x)$。为 $\phi(x)^{[\{\psi(x)\}^{\chi(x)}]}$ 的求导建立类似的规则。
+
+\textbf{31.} 证明：若 $D_{x}^{n}e^{-x^{2}}=e^{-x^{2}}\phi_{n}(x)$，则 (i) $\phi_{n}(x)$ 是 $n$ 次多项式，(ii) $\phi_{n+1}=-2x\phi_{n}+\phi_{n}'$，(iii) $\phi_{n}=0$ 的一切根都是实的、互不相同的，并且被 $\phi_{n-1}=0$ 的根所分隔。[为证明 (iii)，假设结果对 $\kappa=1,2,\dots,n$ 成立，并考虑 $\phi_{n+1}$ 在使 $\phi_{n}=0$ 的 $n$ 个 $x$ 值处以及在大的（正的或负的）$x$ 值处的符号。]
+
+\textbf{32.} $f(xy)=f(x)f(y)$（其中 $f$ 是可微函数）的通解是 $x^{a}$，其中 $a$ 是常数；而
+\[
+f(x+y)+f(x-y)=2f(x)f(y)
+\]
+的通解依 $f''(0)$ 为正或为负而是 $\cosh ax$ 或 $\cos ax$。[在证明第二个结果时，假设 $f$ 有一至三阶导数。则
+\[
+2f(x)+y^{2}\{f''(x)+\epsilon_{y}\}
+=2f(x)[f(0)+yf'(0)+\frac12y^{2}\{f''(0)+\epsilon_{y}'\}],
+\]
+其中 $\epsilon_{y}$ 与 $\epsilon_{y}'$ 随 $y$ 一同趋于零。由此得 $f(0)=1$，$f'(0)=0$，$f''(x)=f''(0)f(x)$，于是 $a=\sqrt{f''(0)}$ 或 $a=\sqrt{-f''(0)}$。]
+
+\textbf{33.} 当 $x\to+0$ 时，函数 $x^{\sin(1/x)}$、$x^{\sin^{2}(1/x)}$、$x^{\operatorname{cosec}(1/x)}$ 的性态如何？
+
+\textbf{34.} 描绘曲线 $y=\tan x\,e^{\tan x}$、$y=\sin x\log\tan\frac12x$。
+
+\textbf{35.} 方程 $e^{x}=ax+b$ 若 $a<0$，或 $a=0$、$b>0$，则有一个实根。若 $a>0$，则它依 $a\log a>b-a$ 或 $a\log a<b-a$ 而有两个实根或没有实根。
+
+\textbf{36.} 用图形的考虑证明：方程 $e^{x}=ax^{2}+2bx+c$ 若 $a>0$，则有一个、两个或三个实根；若 $a<0$，则没有、一个或两个实根；并说明如何区分不同的情形。
+
+\textbf{37.} 描绘曲线 $y=\dfrac1x\log\left(\dfrac{e^{x}-1}{x}\right)$，证明点 $(0,\frac12)$ 是对称中心，并且当 $x$ 取遍一切实值而增大时，$y$ 从 $0$ 稳步增大到 $1$。由此推出：方程
+\[
+\frac1x\log\left(\frac{e^{x}-1}{x}\right)=\alpha
+\]
+除非 $0<\alpha<1$，否则没有实根；而在 $0<\alpha<1$ 时有一个实根，其符号与 $\alpha-\frac12$ 的符号相同。[首先
+\[
+y-\frac12
+=\frac1x\left\{\log\left(\frac{e^{x}-1}{x}\right)-\log e^{\frac12x}\right\}
+=\frac1x\log\left(\frac{\sinh\frac12x}{\frac12x}\right)
+\]
+显然是 $x$ 的奇函数。又
+\[
+\frac{dy}{dx}
+=\frac1{x^{2}}\left\{\frac12x\coth\frac12x-1
+-\log\left(\frac{\sinh\frac12x}{\frac12x}\right)\right\}.
+\]
+大括号内的函数当 $x\to0$ 时趋于零；并且它的导数是
+\[
+\frac1x\left\{1-\left(\frac{\frac12x}{\sinh\frac12x}\right)^{2}\right\},
+\]
+它与 $x$ 同号。因此对 $x$ 的一切值都有 $dy/dx>0$。]
+
+\textbf{38.} 描绘曲线 $y=e^{1/x}\sqrt{x^{2}+2x}$，并证明：方程
+\[
+e^{1/x}\sqrt{x^{2}+2x}=\alpha
+\]
+若 $\alpha$ 为负则没有实根；若
+\[
+0<\alpha<a=e^{1/\sqrt2}\sqrt{2+2\sqrt2},
+\]
+则有一个负根；若 $\alpha>a$，则有两个正根和一个负根。
+
+\textbf{39.} 证明：方程 $f_{n}(x)=1+x+\dfrac{x^{2}}{2!}+\dots+\dfrac{x^{n}}{n!}=0$ 若 $n$ 为奇数则有一个实根，若 $n$ 为偶数则没有实根。
+
+[假设这对 $n=1,2,\dots,2k$ 已证。则 $f_{2k+1}(x)=0$ 至少有一个实根，因为它的次数是奇数；它不可能有更多，因为若有，则 $f_{2k+1}'(x)$ 即 $f_{2k}(x)$ 至少须消失一次。因此 $f_{2k+1}(x)=0$ 恰有一个根，于是 $f_{2k+2}(x)=0$ 不可能有两个以上的根。若它有两个根，设为 $\alpha$ 与 $\beta$，则 $f_{2k+2}'(x)$ 即 $f_{2k+1}(x)$ 必须在 $\alpha$ 与 $\beta$ 之间至少消失一次，设在 $\gamma$ 处。而
+\[
+f_{2k+2}(\gamma)=f_{2k+1}(\gamma)+\frac{\gamma^{2k+2}}{(2k+2)!}>0.
+\]
+但 $f_{2k+2}(x)$ 当 $x$ 很大（正的或负的）时也是正的，看一眼图形便可知这些结果互相矛盾。因此 $f_{2k+2}(x)=0$ 没有实根。]
+
+\textbf{40.} 证明：若 $a$ 与 $b$ 为正且近乎相等，则近似地有
+\[
+\log\frac{a}{b}=\frac12(a-b)\left(\frac1a+\frac1b\right),
+\]
+误差约为 $\frac16\{(a-b)/a\}^{3}$。[利用对数级数。此公式在历史上颇有意思，因为纳皮尔（Napier）曾用它来数值计算对数。]
+
+\textbf{41.} 用级数乘法证明：若 $-1<x<1$，则
+\begin{align*}
+\frac12\{\log(1+x)\}^{2}
+&=\frac12x^{2}
+-\frac13(1+\frac12)x^{3}
++\frac14(1+\frac12+\frac13)x^{4}-\dots,\\
+\frac12(\arctan x)^{2}
+&=\frac12x^{2}
+-\frac14(1+\frac13)x^{4}
++\frac16(1+\frac13+\frac15)x^{6}-\dots.
+\end{align*}
+
+\textbf{42.} 证明
+\[
+(1+\alpha x)^{1/x}
+=e^{\alpha}\{1-\frac12a^{2}x
++\frac1{24}(8+3a)a^{3}x^{2}(1+\epsilon_{x})\},
+\]
+其中 $\epsilon_{x}$ 随 $x$ 一同趋于 $0$。
+
+\textbf{43.} $\log\left(1+x+\dfrac{x^{2}}{2!}+\dots+\dfrac{x^{n}}{n!}\right)$ 按 $x$ 的幂展开时，前 $n+2$ 项是
+\[
+x-\frac{x^{n+1}}{n!}
+\left\{\frac1{n+1}
+-\frac{x}{1!\,(n+2)}
++\frac{x^{2}}{2!\,(n+3)}-\dots
++(-1)^{n}\frac{x^{n}}{n!\,(2n+1)}
+\right\}.
+\]
+（数学荣誉考试，1899 年。）
+
+\textbf{44.} 证明
+\[
+\exp\left(-x-\frac{x^{2}}2-\dots-\frac{x^{n}}n\right)
+\]
+按 $x$ 的幂展开时，开头几项是
+\[
+1-x+\frac{x^{n+1}}{n+1}
+-\sum_{s=1}^{n}\frac{x^{n+s+1}}{(n+s)(n+s+1)}.
+\]
+（数学荣誉考试，1909 年。）
+
+\textbf{45.} 证明：若 $-1<x<1$，则
+\begin{align*}
+\frac13x+\frac{1\cdot4}{3\cdot6}2^{2}x^{2}
++\frac{1\cdot4\cdot7}{3\cdot6\cdot9}3^{2}x^{3}+\dots
+&=\frac{x(x+3)}{9(1-x)^{7/3}},\\
+\frac13x+\frac{1\cdot4}{3\cdot6}2^{3}x^{2}
++\frac{1\cdot4\cdot7}{3\cdot6\cdot9}3^{3}x^{3}+\dots
+&=\frac{x(x^{2}+18x+9)}{27(1-x)^{10/3}}.
+\end{align*}
+
+[利用习题 XCII 第 6 题的方法。这些结果用求导更容易得到；但无穷级数求导的问题超出了我们的范围。]
+
+\textbf{46.} 证明
+\begin{align*}
+\int_{0}^{\infty}\frac{dx}{(x+a)(x+b)}
+&=\frac1{a-b}\log\left(\frac{a}{b}\right),\\
+\int_{0}^{\infty}\frac{dx}{(x+a)(x+b)^{2}}
+&=\frac1{(a-b)^{2}b}
+\left\{a-b-b\log\left(\frac{a}{b}\right)\right\},\\
+\int_{0}^{\infty}\frac{x\,dx}{(x+a)(x+b)^{2}}
+&=\frac1{(a-b)^{2}}
+\left\{a\log\left(\frac{a}{b}\right)-a+b\right\},\\
+\int_{0}^{\infty}\frac{dx}{(x+a)(x^{2}+b^{2})}
+&=\frac1{(a^{2}+b^{2})b}
+\left\{\frac12\pi a-b\log\left(\frac{a}{b}\right)\right\},\\
+\int_{0}^{\infty}\frac{x\,dx}{(x+a)(x^{2}+b^{2})}
+&=\frac1{a^{2}+b^{2}}
+\left\{\frac12\pi b+a\log\left(\frac{a}{b}\right)\right\},
+\end{align*}
+只要 $a$ 与 $b$ 为正。由此推出，并独立地验证：函数
+\[
+a-1-\log a,\qquad
+a\log a-a+1,\qquad
+\frac12\pi a-\log a,\qquad
+\frac12\pi+a\log a
+\]
+中的每一个对 $a$ 的一切正值都是正的。
+
+\textbf{47.} 证明：若 $\alpha$、$\beta$、$\gamma$ 全为正，且 $\beta^{2}>\alpha\gamma$，则
+\[
+\int_{0}^{\infty}\frac{dx}{\alpha x^{2}+2\beta x+\gamma}
+=\frac1{\sqrt{\beta^{2}-\alpha\gamma}}
+\log\left\{\frac{\beta+\sqrt{\beta^{2}-\alpha\gamma}}
+{\sqrt{\alpha\gamma}}\right\};
+\]
+而若 $\alpha$ 为正且 $\alpha\gamma>\beta^{2}$，则该积分的值是
+\[
+\frac1{\sqrt{\alpha\gamma-\beta^{2}}}
+\arctan\left\{\frac{\sqrt{\alpha\gamma-\beta^{2}}}{\beta}\right\},
+\]
+其中反正切取介于 $0$ 与 $\pi$ 之间的那个值。积分收敛的情形还有没有其他真正不同的？
+
+\textbf{48.} 证明：若 $a>-1$，则
+\[
+\int_{1}^{\infty}\frac{dx}{(x+a)\sqrt{x^{2}-1}}
+=\int_{0}^{\infty}\frac{dt}{\cosh t+a}
+=2\int_{1}^{\infty}\frac{du}{u^{2}+2au+1};
+\]
+并由此推出：该积分的值在 $-1<a<1$ 时是
+\[
+\frac2{\sqrt{1-a^{2}}}\arctan\sqrt{\frac{1-a}{1+a}},
+\]
+在 $a>1$ 时是
+\[
+\frac1{\sqrt{a^{2}-1}}
+\log\frac{\sqrt{a+1}+\sqrt{a-1}}{\sqrt{a+1}-\sqrt{a-1}}
+=\frac2{\sqrt{a^{2}-1}}\operatorname{argtanh}\sqrt{\frac{a-1}{a+1}}.
+\]
+讨论 $a=1$ 的情形。
+
+\textbf{49.} 用同样的方式变换积分 $\displaystyle\int_{0}^{\infty}\frac{dx}{(x+a)\sqrt{x^{2}+1}}$，其中 $a>0$，证明它的值是
+\[
+\frac1{\sqrt{a^{2}+1}}
+\log\frac{a+1+\sqrt{a^{2}+1}}{a+1-\sqrt{a^{2}+1}}
+=\frac2{\sqrt{a^{2}+1}}\operatorname{argtanh}\frac{\sqrt{a^{2}+1}}{a+1}.
+\]
+
+\textbf{50.} 证明
+\[
+\int_{0}^{1}\arctan x\,dx=\frac14\pi-\frac12\log2.
+\]
+
+\textbf{51.} 若 $0<\alpha<1$、$0<\beta<1$，则
+\[
+\int_{-1}^{1}\frac{dx}{\sqrt{(1-2\alpha x+\alpha^{2})(1-2\beta x+\beta^{2})}}
+=\frac1{\sqrt{\alpha\beta}}
+\log\frac{1+\sqrt{\alpha\beta}}{1-\sqrt{\alpha\beta}}.
+\]
+
+\textbf{52.} 证明：若 $a>b>0$，则
+\[
+\int_{-\infty}^{\infty}\frac{d\theta}{a\cosh\theta+b\sinh\theta}
+=\frac{\pi}{\sqrt{a^{2}-b^{2}}}.
+\]
+
+\textbf{53.} 证明
+\[
+\int_{0}^{1}\frac{\log x}{1+x^{2}}\,dx
+=-\int_{1}^{\infty}\frac{\log x}{1+x^{2}}\,dx,\qquad
+\int_{0}^{\infty}\frac{\log x}{1+x^{2}}\,dx=0,
+\]
+并由此推出：若 $a>0$，则
+\[
+\int_{0}^{\infty}\frac{\log x}{a^{2}+x^{2}}\,dx=\frac{\pi}{2a}\log a.
+\]
+
+[利用代换 $x=1/t$ 与 $x=au$。]
+
+\textbf{54.} 证明：若 $a>0$，则
+\[
+\int_{0}^{\infty}\log\left(1+\frac{a^{2}}{x^{2}}\right)dx=\pi a.
+\]
+[分部积分。]
+
+% ERRATA: 第7题 x=0 时两端同为0，严格不等式不成立，应加 x\ne0（或改为 \ge）。
+% ERRATA: 第9、11、37题原函数在 x=0 无定义；题面结论须按在 x=0 处连续延拓
+%        （分别赋值为 e^{-1}、1/2、1/2）理解，否则第9题 e^{-1}、第37题 alpha=1/2 时无根。
+% ERRATA: 第16题极限符号有误：应为 +\frac12\log x 而非 -\frac12\log x
+%        （由题面提示的计算亦得正号；第17题亦依赖正号）。译文照原书，解答册更正。
+% ERRATA: 第35题遗漏 a>0 且 a\log a=b-a 时恰有一（二重）根的情形；
+%        a=0、b\le0 时无根亦未述。
+% ERRATA: 第38题遗漏 alpha=0（根 x=-2）与 alpha=a（一负根加 x=\sqrt2 处二重正根）两情形。
+% ERRATA: 第42题右端 a 应为 alpha（原书 alpha 与 a 混用）；译文照原书，解答册更正。
+% ERRATA: 第46题 a-1-\log a 与 a\log a-a+1 在 a=1 时为0，并非对一切 a>0 为正，
+%        应为非负；且公式默认 a\ne b。
+% ERRATA: 第47题第一式右端少因子2：应为
+%        \frac{2}{\sqrt{\beta^2-\alpha\gamma}}\log\{(\beta+\sqrt{\beta^2-\alpha\gamma})/\sqrt{\alpha\gamma}\}。
+%        译文照原书，解答册更正。
+
+

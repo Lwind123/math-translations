@@ -1,0 +1,2017 @@
+% Assembled by assemble.py from sections/chunks/ch10-*.tex
+% Edit the chunk files, then re-run assemble.py.
+
+% ===== ch10-01.tex =====
+\chapter{对数、指数与圆函数的一般理论}
+\index{duishu@对数}\index{zhishu@指数}\index{yuanhanshu@圆函数}
+
+\hpar{217}{复变量的函数}
+在第 III 章中，我们定义了复变量\index{fubianliang@复变量}
+\[
+z = x + iy,\footnote{在本章中，我们通常觉得写 $x + iy$ 比写 $x + yi$ 更方便。}
+\]
+并考察了涉及 $z$ 的几类表达式的一些简单性质，例如多项式 $P(z)$。把这类表达式称为 $z$ 的\emph{函数}是很自然的，事实上我们已经把商 $P(z)/Q(z)$（其中 $P(z)$ 与 $Q(z)$ 是多项式）称为一个``有理函数''。然而，我们还没有给出 $z$ 的函数究竟是什么意思的一般定义。
+
+似乎很自然地可以仿照定义实变量 $x$ 的函数的方式来定义 $z$ 的函数，也就是说，若 $z$ 与 $Z$ 之间存在某种关系，凭借这种关系，$Z$ 的一个值或一些值对应于 $z$ 的某些值或全部值，则称 $Z$ 是 $z$ 的函数。但仔细考察便会发现，这个定义并不能带来任何收益。因为若 $z$ 给定，则 $x$ 与 $y$ 也给定，反之亦然：指定 $z$ 的一个值，恰好等同于指定 $x$ 与 $y$ 的一对值。因此，按照所提出的定义，一个``$z$ 的函数''恰好就是\emph{两个实变量 $x$ 与 $y$ 的一个复函数
+\[
+f(x, y) + ig(x, y)
+\]
+}。例如
+\[
+x - iy,\quad
+xy,\quad
+|z| = \sqrt{x^{2} + y^{2}},\quad
+\operatorname{am} z = \arctan(y/x)
+\]
+都是``$z$ 的函数''。这个定义虽然完全合法，却是徒劳的，因为它实际上根本没有定义任何新概念。因此，更方便的做法是在一种更受限制的意义下使用``复变量 $z$ 的函数''这一说法，换句话说，从两个实变量 $x$ 与 $y$ 的复函数的一般类中，挑出一个特殊的类，把这一说法限制于该类。但若我们试图解释这种挑选是如何进行的，以及所挑选的特殊类函数有什么特征性质，我们就会被引到远远超出本书范围的地方。因此，我们不打算给出任何一般定义，而将完全局限于直接定义的特殊函数。
+
+\hpar{218}{}
+我们已经定义了 $z$ 的\emph{多项式}（§39）、$z$ 的\emph{有理函数}（§46）以及 $z$ 的\emph{根}（§47）。把我们在实变量 $x$ 的情形下给出的\emph{代数函数}（显式与隐式）的定义（§§26--27）推广到复变量，也没有任何困难。在所有这些情形中，我们将把复数 $z$（即点 $z$ 的辐角，见 §44）称为所考察的函数 $f(z)$ 的\emph{自变量}（原文 argument）。本章要讨论的问题，是定义 $z$ 的对数函数、指数函数以及三角函数或圆函数，并确定它们的主要性质。当然，这些函数目前只对 $z$ 的实值有定义，对数甚至只对正值有定义。
+
+我们先从对数函数开始。很自然地可以尝试用下面这个定义的某种推广来定义它：
+\[
+\log x = \int_{1}^{x} \frac{dt}{t}\quad (x > 0);
+\]
+而为了做到这一点，我们将发现有必要简要地考察积分概念的某些推广。
+
+\hpar{219}{实的与复的曲线积分}
+设 $AB$ 是由方程
+\[
+x = \phi(t),\quad
+y = \psi(t)
+\]
+定义的一条曲线的弧 $C$，其中 $\phi$ 与 $\psi$ 是 $t$ 的函数，具有连续的导数 $\phi'$ 与 $\psi'$；并设当 $t$ 从 $t_{0}$ 变到 $t_{1}$ 时，点 $(x, y)$ 沿曲线朝同一方向从 $A$ 移动到 $B$。
+
+于是我们把\emph{曲线积分}\index{quxianjifen@曲线积分}
+\[
+\int_{C} \{g(x, y)\, dx + h(x, y)\, dy\}
+\qquad (1)
+\]
+（其中 $g$ 与 $h$ 是 $x$ 与 $y$ 的连续函数）定义为：作形式代换 $x = \phi(t)$、$y = \psi(t)$ 后得到的普通积分，即
+\[
+\int_{t_{0}}^{t_{1}} \{g(\phi, \psi) \phi' + h(\phi, \psi) \psi'\}\, dt.
+\]
+我们称 $C$ 为\emph{积分路径}\index{jifenlujing@积分路径}。
+
+现在设
+\[
+z = x + iy = \phi(t) + i\psi(t),
+\]
+于是当 $t$ 变化时，$z$ 在阿尔冈图（Argand 图）中描出曲线 $C$。再设
+\[
+f(z) = u + iv
+\]
+是 $z$ 的多项式或 $z$ 的有理函数。
+
+于是我们把
+\[
+\int_{C} f(z)\, dz
+\qquad (2)
+\]
+定义为
+\[
+\int_{C} (u + iv) (dx + i\, dy),
+\]
+而后者本身又定义为
+\[
+\int_{C} (u\,dx-v\,dy)+i\int_{C} (v\,dx+u\,dy).
+\]
+
+\hpar{220}{$\operatorname{Log} \zeta$ 的定义}
+现在设 $\zeta = \xi + i\eta$ 是任意复数。我们用方程
+\[
+\operatorname{Log} \zeta = \int_{C} \frac{dz}{z}
+\]
+来定义 $\operatorname{Log} \zeta$，即 $\zeta$ 的一般对数\index{yibanduishu@一般对数}，其中 $C$ 是从 $1$ 出发、到 $\zeta$ 结束、且不通过原点的曲线。于是（图 54）路径 (a)、(b)、(c) 都是定义中所设想的那种路径。这样，一旦选定了特定的积分路径，$\operatorname{Log} z$ 的值便被定义了。但目前还不清楚，由这个定义得出的 $\operatorname{Log} z$ 的值在多大程度上取决于所选的路径。例如，设 $\zeta$ 是正实数，比如说等于 $\xi$。那么一条可能的积分路径是从 $1$ 到 $\xi$ 的直线，我们可以设想它由方程 $x = t$、$y = 0$ 定义。在这种情形下、并作了这一特定的积分路径选择时，我们有
+\[
+\operatorname{Log} \xi = \int_{1}^{\xi} \frac{dt}{t},
+\]
+于是 $\operatorname{Log} \xi$ 等于 $\log \xi$，即按照上一章所给定义 $\xi$ 的对数。因此，当 $\xi$ 为正实数时，$\operatorname{Log} \xi$ 至少有一个值是 $\log \xi$。但在这种情形下，正如在一般情形下一样，积分路径可以有无穷多种不同的选法。没有任何理由表明 $\operatorname{Log} \xi$ 的\emph{每一个}值都等于 $\log \xi$；事实上我们将看到，情况并非如此。这就是为什么我们采用记号 $\operatorname{Log} \zeta$、$\operatorname{Log} \xi$，而不是 $\log \zeta$、$\log \xi$。$\operatorname{Log} \xi$（至少可能）是一个多值函数，而 $\log \xi$ 只是它的值之一。而在一般情形下，就目前所能看到的而言，以下三种可能同样都是可能的，即：
+
+\textbf{(1)} 无论我们沿什么路径从 $1$ 到 $\zeta$，总是得到 $\operatorname{Log} \zeta$ 的同一个值；
+
+\textbf{(2)} 每一条不同的路径都给出一个不同的值；
+
+\textbf{(3)} 我们得到若干个不同的值，其中每一个对应于一整类路径；
+
+\noindent 而这三种可能中任何一种的真假，都丝毫不蕴含在我们的定义之中。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.92]
+  \draw[deepblue,thick,->] (-2.6,0) -- (3.6,0) node[right] {$x$};
+  \draw[deepblue,thick,->] (0,-2.0) -- (0,2.6) node[above] {$y$};
+  \fill[softred] (0,0) circle (2.4pt) node[below left] {$O$（原点）};
+  \fill[softred] (1,0) circle (2.4pt) node[below] {$1$};
+  \fill[softred] (2.7,1.7) circle (2.4pt) node[above right] {$\zeta$};
+  \draw[softgreen,very thick,->] (1,0) .. controls (1.7,0.25) and (2.2,0.9) .. (2.7,1.7)
+    node[midway,below right] {(a)};
+  \draw[softorange,very thick,->] (1,0) .. controls (0.2,1.5) and (1.2,2.5) .. (2.7,1.7)
+    node[midway,above left] {(b)};
+  \draw[softpurple,very thick,->] (1,0) .. controls (0.6,-1.5) and (2.4,-1.3) .. (2.9,0.5)
+    .. controls (3.0,1.1) and (2.85,1.45) .. (2.7,1.7)
+    node[pos=0.25,below] {(c)};
+\end{tikzpicture}
+\caption{图 54：从 $1$ 到 $\zeta$ 的三条积分路径 (a)、(b)、(c)，均不通过原点（示意图）}
+\end{figure}
+
+\hpar{221}{$\operatorname{Log} \zeta$ 的值}
+设点 $z = \zeta$ 的极坐标为 $\rho$ 与 $\phi$，于是
+\[
+\zeta = \rho(\cos\phi + i\sin\phi).
+\]
+我们暂时设 $-\pi < \phi < \pi$，而 $\rho$ 可取任意正值。于是 $\zeta$ 可以取除零与负实数以外的任意值。
+
+路径 $C$ 上任一点的坐标 $(x, y)$ 是 $t$ 的函数，其极坐标 $(r, \theta)$ 也是如此。并且由 §219 的定义，
+\begin{align*}
+\operatorname{Log} \zeta
+  &= \int_{C} \frac{dz}{z}
+   = \int_{C} \frac{dx + i\, dy}{x + iy} \\
+  &= \int_{t_{0}}^{t_{1}} \frac{1}{x + iy} \left(\frac{dx}{dt} + i\frac{dy}{dt}\right) dt.
+\end{align*}
+但 $x = r\cos\theta$、$y = r\sin\theta$，且
+\begin{align*}
+\frac{dx}{dt} + i\frac{dy}{dt}
+  &= \left(\cos\theta\, \frac{dr}{dt} - r\sin\theta\, \frac{d\theta}{dt}\right)
+  + i\left(\sin\theta\, \frac{dr}{dt} + r\cos\theta\, \frac{d\theta}{dt}\right)
+\\
+  &= (\cos\theta + i\sin\theta) \left(\frac{dr}{dt} + ir\frac{d\theta}{dt}\right);
+\end{align*}
+于是
+\[
+\operatorname{Log} \zeta
+  = \int_{t_{0}}^{t_{1}} \frac{1}{r}\, \frac{dr}{dt}\, dt
+ + i\int_{t_{0}}^{t_{1}} \frac{d\theta}{dt}\, dt
+  = [\log r] + i[\theta],
+\]
+其中 $[\log r]$ 表示 $\log r$ 在对应于 $t = t_{1}$ 与 $t = t_{0}$ 的两点处的值之差，$[\theta]$ 含义类似。
+
+显然
+\[
+[\log r] = \log \rho - \log 1 = \log \rho;
+\]
+但 $[\theta]$ 的值需要稍加考虑。首先设积分路径是从 $1$ 到 $\zeta$ 的直线。$\theta$ 的初始值是 $1$ 的辐角，或者更确切地说，是 $1$ 的辐角之一，即 $2k\pi$，其中 $k$ 是任意整数。设初始时 $\theta = 2k\pi$。从图上显然可见，当 $t$ 沿直线移动时，$\theta$ 从 $2k\pi$ 增大到 $2k\pi + \phi$。于是
+\[
+[\theta] = (2k\pi + \phi) - 2k\pi = \phi,
+\]
+而当积分路径是直线时，$\operatorname{Log} \zeta = \log \rho + i\phi$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+  \draw[deepblue,thick,->] (-0.6,0) -- (3.8,0) node[right] {$x$};
+  \draw[deepblue,thick,->] (0,-0.6) -- (0,2.8) node[above] {$y$};
+  \fill[softred] (0,0) circle (2.4pt) node[below left] {$O$};
+  \fill[softred] (1,0) circle (2.4pt) node[below] {$1$};
+  \coordinate (Z) at (2.8,1.9);
+  \fill[softred] (Z) circle (2.4pt) node[above right] {$\zeta=\rho(\cos\phi+i\sin\phi)$};
+  \draw[softgreen,very thick,->] (1,0) -- (Z) node[midway,below right] {直线路径};
+  \draw[softpurple,thick] (0,0) -- (Z) node[midway,above left] {$\rho$};
+  \draw[softorange,thick,->] (0.85,0) arc (0:34:0.85) node[midway,right] {$\phi$};
+\end{tikzpicture}
+\caption{图 55：沿直线从 $1$ 到 $\zeta$ 积分，$\theta$ 由 $2k\pi$ 增至 $2k\pi+\phi$（示意图）}
+\end{figure}
+
+我们把 $\operatorname{Log} \zeta$ 的这一个特定值称为\emph{主值}\index{zhuzhi@主值}。当 $\zeta$ 为正实数时，$\zeta = \rho$ 且 $\phi = 0$，于是 $\operatorname{Log} \zeta$ 的主值就是通常的对数 $\log \zeta$。因此，一般地用 $\log \zeta$ 来记 $\operatorname{Log} \zeta$ 的主值是方便的。于是
+\[
+\log \zeta = \log \rho + i\phi,
+\]
+而主值的特征是：它的虚部介于 $-\pi$ 与 $\pi$ 之间。
+
+其次，考虑任意一条路径（如图 56 所示），使得该路径与从 $1$ 到 $\zeta$ 的直线之间所夹的区域（一个或多个）不包含原点。容易看出，$[\theta]$ 仍然等于 $\phi$。例如，沿图中实线所示的曲线，$\theta$ 初始等于 $2k\pi$，先减小到值
+\[
+2k\pi - \angle XOP,
+\]
+然后再增大，在 $Q$ 处等于 $2k\pi$，最后增至 $2k\pi + \phi$。虚线所示的曲线是类似但稍复杂一点的情形，其中直线与曲线围出两个区域，二者都不包含原点。于是我们得到结论：\emph{若积分路径使得由它与从 $1$ 到 $\zeta$ 的直线所组成的闭曲线不包含原点，则
+\[
+\operatorname{Log} \zeta = \log \zeta = \log \rho + i\phi.
+\]}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[deepblue,thick,->] (-2.4,0) -- (3.9,0) node[right] {$x$（$OX$）};
+  \draw[deepblue,thick,->] (0,-2.1) -- (0,2.7) node[above] {$y$};
+  \fill[softred] (0,0) circle (2.4pt) node[below left] {$O$};
+  \fill[softred] (1,0) circle (2.4pt) node[below] {$1$};
+  \coordinate (Z) at (2.9,1.8);
+  \fill[softred] (Z) circle (2.4pt) node[above right] {$\zeta$};
+  \draw[deepblue,thick,dashed] (1,0) -- (Z) node[midway,above left] {直线};
+  \coordinate (P) at (1.15,-1.25);
+  \coordinate (Q) at (2.25,0.55);
+  \draw[softgreen,very thick,->] (1,0) .. controls (0.7,-0.9) and (0.85,-1.35) .. (P)
+    .. controls (1.7,-1.15) and (2.05,-0.1) .. (Q)
+    .. controls (2.45,1.15) and (2.7,1.55) .. (Z);
+  \fill[softorange] (P) circle (2.4pt) node[below] {$P$};
+  \fill[softorange] (Q) circle (2.4pt) node[right] {$Q$};
+  \draw[softpurple,thin] (0,0) -- (P);
+  \draw[softorange,thick,->] (0.8,0) arc (0:-47:0.8) node[midway,below right] {$\angle XOP$};
+  \draw[softpurple,very thick,densely dotted,->] (1,0)
+    .. controls (0.1,1.3) and (1.0,2.45) .. (2.0,2.1)
+    .. controls (2.75,1.85) and (2.6,1.15) .. (2.45,0.95)
+    .. controls (2.7,1.25) and (2.85,1.55) .. (Z)
+    node[pos=0.12,above left] {虚线路径};
+\end{tikzpicture}
+\caption{图 56：路径与直线 $1\zeta$ 所夹区域不含原点时，$[\theta]=\phi$（示意图）}
+\end{figure}
+
+另一方面，容易构造出使 $[\theta]$ 不等于 $\phi$ 的积分路径。例如，考虑图 57 中实线所示的曲线。若 $\theta$ 初始等于 $2k\pi$，则当我们到达 $P$ 时它已增大了 $2\pi$，到达 $Q$ 时已增大了 $4\pi$；其最终值将是 $2k\pi + 4\pi + \phi$，于是 $[\theta] = 4\pi + \phi$，且
+\[
+\operatorname{Log} \zeta = \log \rho + i(4\pi + \phi).
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.88]
+  \draw[deepblue,thick,->] (-2.5,0) -- (3.9,0) node[right] {$x$};
+  \draw[deepblue,thick,->] (0,-2.4) -- (0,2.9) node[above] {$y$};
+  \fill[softred] (0,0) circle (2.6pt) node[below left] {$O$};
+  \fill[softred] (1,0) circle (2.4pt) node[below] {$1$};
+  \coordinate (Z) at (2.85,1.75);
+  \fill[softred] (Z) circle (2.4pt) node[above right] {$\zeta$};
+  \draw[softgreen,very thick,->] plot[domain=0:720,samples=220,smooth]
+    ({(1.75-0.00055*\x)*cos(\x+8)},{(1.75-0.00055*\x)*sin(\x+8)});
+  \draw[softgreen,very thick,->] ({1.354*cos(8)},{1.354*sin(8)}) .. controls (1.9,0.7) and (2.4,1.25) .. (Z)
+    node[midway,above right] {绕原点两周};
+  \coordinate (P) at ({1.552*cos(368)},{1.552*sin(368)});
+  \coordinate (Q) at ({1.354*cos(728)},{1.354*sin(728)});
+  \fill[softorange] (P) circle (2.4pt) node[below right] {$P$（增 $2\pi$）};
+  \fill[softorange] (Q) circle (2.4pt) node[above right] {$Q$（增 $4\pi$）};
+  \draw[softpurple,very thick,densely dotted,->] plot[domain=0:360,samples=140,smooth]
+    ({(2.15-0.0009*\x)*cos(-\x)},{(2.15-0.0009*\x)*sin(-\x)});
+  \node[softpurple] at (-1.55,-1.95) {虚线：反向绕行};
+\end{tikzpicture}
+\caption{图 57：路径沿正向绕原点两周时 $[\theta]=4\pi+\phi$；虚线为反向绕行的路径（示意图）}
+\end{figure}
+
+在这种情形下，积分路径沿正向绕原点绕了两周。若我们取一条绕原点绕 $k$ 周的路径，用完全类似的方式将得到 $[\theta] = 2k\pi+ \phi$，且
+\[
+\operatorname{Log} \zeta = \log \rho + i(2k\pi + \phi).
+\]
+这里 $k$ 是正数。让路径沿相反方向绕原点绕行（如图 57 中虚线路径所示），我们得到类似的一系列值，其中 $k$ 为负数。由于 $|\zeta| = \rho$，而不同的角 $2k\pi + \phi$ 是 $\operatorname{am} \zeta$ 的不同值，我们断定：$\log |\zeta| + i\operatorname{am} \zeta$ 的每一个值都是 $\operatorname{Log} \zeta$ 的一个值；而从前面的讨论清楚可见，$\operatorname{Log} \zeta$ 的每一个值必为这种形式。
+
+我们可以把结论总结如下：\emph{$\operatorname{Log} \zeta$ 的一般值是
+\[
+\log |\zeta| + i\operatorname{am} \zeta = \log \rho + i(2k\pi + \phi),
+\]
+其中 $k$ 是任意正整数或负整数。$k$ 的值由所选的积分路径决定。若该路径是直线，则 $k = 0$，且
+\[
+\operatorname{Log} \zeta = \log \zeta = \log \rho + i\phi.
+\]}
+
+在前面，我们用 $\zeta$ 表示函数 $\operatorname{Log} \zeta$ 的自变量，用 $(\xi, \eta)$ 或 $(\rho, \phi)$ 表示 $\zeta$ 的坐标；并用 $z$、$(x, y)$、$(r, \theta)$ 表示积分路径上的任意一点及其坐标。然而现在没有理由不回到自然的记号，即用 $z$ 作为函数 $\operatorname{Log} z$ 的自变量，我们在下面的习题中将这样做。
+
+\exgroup{XCIII}
+
+\textbf{1.} 我们在上面设了 $-\pi < \theta < \pi$，从而排除了 $z$ 为\emph{负实数}的情形。在这种情形下，从 $1$ 到 $z$ 的直线通过 $0$，因此不能用作积分路径。$\pi$ 与 $-\pi$ 都是 $\operatorname{am} z$ 的值，而 $\theta$ 等于其中之一；并且 $r = -z$。$\operatorname{Log} z$ 的值仍然是 $\log |z| + i\operatorname{am} z$ 的值，即
+\[
+\log (-z) + (2k + 1)\pi i,
+\]
+其中 $k$ 是整数。值 $\log (-z) + \pi i$ 与 $\log (-z) - \pi i$ 分别对应于从 $1$ 到 $z$、完全位于实轴上方与完全位于实轴下方的路径。两者中任一个都可以按方便取作 $\operatorname{Log} z$ 的主值。我们将选取对应于第一条路径的值 $\log (-z) + \pi i$。
+
+\textbf{2.} $\operatorname{Log} z$ 的任一值的实部与虚部都是 $x$ 与 $y$ 的连续函数，只有 $x = 0$、$y = 0$ 处除外。
+
+\textbf{3.} \emph{$\operatorname{Log} z$ 所满足的函数方程。}函数 $\operatorname{Log} z$ 满足方程
+\[
+\operatorname{Log} z_{1} z_{2} = \operatorname{Log} z_{1} + \operatorname{Log} z_{2},
+\qquad (1)
+\]
+其意义是：这个方程任一边的\emph{每一个}值都是另一边的\emph{一个}值。这只要令
+\[
+z_{1} = r_{1}(\cos\theta_{1} + i\sin\theta_{1}),\quad
+z_{2} = r_{2}(\cos\theta_{2} + i\sin\theta_{2}),
+\]
+并应用第 401 页的公式便可立即得到。然而
+\[
+\log z_{1}z_{2} = \log z_{1} + \log z_{2}
+\qquad (2)
+\]
+并非在一切情形下都成立。例如，若
+\[
+z_{1} = z_{2} = \frac{1}{2}(-1 + i\sqrt{3})
+  = \cos \frac{2}{3}\pi + i \sin \frac{2}{3}\pi,
+\]
+则 $\log z_{1} = \log z_{2} = \frac{2}{3}\pi i$，且 $\log z_{1} + \log z_{2} = \frac{4}{3}\pi i$，这是 $\operatorname{Log} z_{1}z_{2}$ 的一个值，但不是主值。事实上 $\log z_{1}z_{2} = -\frac{2}{3}\pi i$。
+
+像 (1) 这样、任一边的值都是另一边的值的方程，我们称为\emph{完全的}方程，或称它\emph{完全成立}\index{wanquanchengli@完全成立}。
+
+\textbf{4.} 方程 $\operatorname{Log} z^{m} = m\operatorname{Log} z$（其中 $m$ 是整数）并不完全成立：右边的值都是左边的值，但逆命题不成立。
+
+\textbf{5.} 方程 $\operatorname{Log} (1/z) = -\operatorname{Log} z$ 完全成立。$\log (1/z) = -\log z$ 也成立，只有 $z$ 为负实数时除外。
+
+\textbf{6.} 方程
+\[
+\log \left(\frac{z - a}{z - b}\right) = \log (z - a) - \log (z - b)
+\]
+当 $z$ 位于由连接点 $z = a$、$z = b$ 的线段以及通过这两点、平行于 $OX$ 并向负方向伸向无穷远的直线所围成的区域之外时成立。
+
+\textbf{7.} 方程
+\[
+\log \left(\frac{a - z}{b - z}\right)
+  = \log \left(1 - \frac{a}{z}\right) - \log \left(1 - \frac{b}{z}\right)
+\]
+当 $z$ 位于由三点 $O$、$a$、$b$ 构成的三角形之外时成立。
+
+\textbf{8.} 画出实变量 $x$ 的函数 $\operatorname{Im}(\operatorname{Log} x)$ 的图形。[图形由直线 $y = 2k\pi$ 的正半部分与直线 $y = (2k + 1)\pi$ 的负半部分组成。]
+
+\textbf{9.} 实变量 $x$ 的函数 $f(x)$ 由
+\[
+\pi f(x) = p\pi + (q - p)\operatorname{Im}(\log x)
+\]
+定义，它在 $x$ 为正时等于 $p$，在 $x$ 为负时等于 $q$。
+
+\textbf{10.} 函数 $f(x)$ 由
+\[
+\pi f(x) = p\pi + (q - p)\operatorname{Im}\{\log(x - 1)\} + (r - q)\operatorname{Im}(\log x)
+\]
+定义，它在 $x > 1$ 时等于 $p$，在 $0 < x < 1$ 时等于 $q$，在 $x < 0$ 时等于 $r$。
+
+\textbf{11.} 对 $z$ 的哪些值，(i) $\log z$、(ii) $\operatorname{Log} z$ 的任一值是 (a) 实数或 (b) 纯虚数？
+
+\textbf{12.} 若 $z = x + iy$，则 $\operatorname{Log}\operatorname{Log} z = \log R + i(\Theta + 2k'\pi)$，其中
+\[
+R^{2} = (\log r)^{2} + (\theta + 2k\pi)^{2},
+\]
+而 $\Theta$ 是由方程
+\[
+\cos\Theta : \sin\Theta : 1 ::
+\log r : \theta + 2k\pi : \sqrt{(\log r)^{2} + (\theta + 2k\pi)^{2}}
+\]
+确定的最小正角。粗略画出 $\operatorname{Log}\operatorname{Log}(1 + i\sqrt{3})$ 的二重无穷多个值，并指出其中哪些是 $\log\operatorname{Log}(1 + i \sqrt{3})$ 的值，哪些是 $\operatorname{Log}\log(1 + i\sqrt{3})$ 的值。
+
+% ERRATA: §220 原文在以 ζ 为终点叙述时两处误写 Log z（"The value of Log z is thus
+%   defined..." 及 "...value of Log z resulting..."），应为 Log ζ；译文照译为 Log z 并在此注明。
+% ERRATA: 习题 XCIII.1 原文 "We supposed above that -π<θ<π" 中 θ 应为 φ
+%   （§221 设 -π<φ<π）；译文照译并在此注明。
+% ERRATA: 习题 XCIII.1 原文末句 "log(-z)+π i" 在源码中排作 $\log (-z) + \pi$ i，
+%   i 误排在公式外；译文改正为 $\log (-z) + \pi i$。
+% ERRATA: 习题 XCIII.2 原文称 Log z 任一值的虚部除原点外处处连续；严格说主值虚部
+%   在负实轴上不连续，整个去心平面上不存在单值连续的辐角分支，详见解答册该题说明。
+
+
+% ===== ch10-02.tex =====
+% Hardy《纯数学教程》第十章分块 ch10-02（§222--§228，习题 XCIV）
+\hpar{222}{指数函数}
+在第 IX 章中，我们把实变量 $y$ 的函数 $e^{y}$ 定义为函数 $y=\log x$ 的反函数。自然地，我们会想到去定义复变量 $z$ 的函数 $\operatorname{Log} z$ 的反函数。
+
+\begin{definition}
+若 $\operatorname{Log} z$ 的某个值等于 $\zeta$，我们就称 $z$ 为 $\zeta$ 的指数\index{zhishuhanshu@指数函数}，并记
+\[
+z=\exp\zeta.
+\]
+\end{definition}
+
+于是，$z=\exp\zeta$ 当且仅当 $\zeta=\operatorname{Log} z$（取 $\operatorname{Log} z$ 的某个值）。可以肯定，对于 $z$ 的任一给定值，都有无穷多个不同的 $\zeta$ 值与之对应。人们也许会自然地猜想：反过来，对于 $\zeta$ 的任一给定值，也有无穷多个 $z$ 值与之对应，换言之 $\exp\zeta$ 是 $\zeta$ 的无穷多值函数。然而事实并非如此，如下一定理所示。
+
+\begin{theorem}
+指数函数 $\exp\zeta$ 是 $\zeta$ 的单值函数。
+\end{theorem}
+
+事实上，设
+\[
+z_{1}=r_{1}(\cos\theta_{1}+i\sin\theta_{1}),\quad
+z_{2}=r_{2}(\cos\theta_{2}+i\sin\theta_{2})
+\]
+都是 $\exp\zeta$ 的值。则
+\[
+\zeta=\operatorname{Log} z_{1}=\operatorname{Log} z_{2},
+\]
+从而
+\[
+\log r_{1}+i(\theta_{1}+2m\pi)=\log r_{2}+i(\theta_{2}+2n\pi),
+\]
+其中 $m$ 与 $n$ 是整数。这蕴含
+\[
+\log r_{1}=\log r_{2},\quad
+\theta_{1}+2m\pi=\theta_{2}+2n\pi.
+\]
+于是 $r_{1}=r_{2}$，且 $\theta_{1}$ 与 $\theta_{2}$ 相差 $2\pi$ 的整数倍。故 $z_{1}=z_{2}$。
+
+\begin{corollary}
+若 $\zeta$ 是实数，则 $\exp\zeta=e^{\zeta}$，即第 IX 章中所定义的 $\zeta$ 的实指数函数。
+\end{corollary}
+
+事实上，若 $z=e^{\zeta}$，则 $\log z=\zeta$，即 $\operatorname{Log} z$ 的一个值是 $\zeta$。故 $z=\exp\zeta$。
+
+\hpar{223}{$\exp\zeta$ 的值}
+设 $\zeta=\xi+i\eta$，且
+\[
+z=\exp\zeta=r(\cos\theta+i\sin\theta).
+\]
+则
+\[
+\xi+i\eta=\operatorname{Log} z=\log r+i(\theta+2m\pi),
+\]
+其中 $m$ 是整数。于是 $\xi=\log r$，$\eta=\theta+2m\pi$，即
+\[
+r=e^{\xi},\quad
+\theta=\eta-2m\pi;
+\]
+从而
+\[
+\exp(\xi+i\eta)=e^{\xi}(\cos\eta+i\sin\eta).
+\]
+
+若 $\eta=0$，则 $\exp\xi=e^{\xi}$，这正是我们在 §222 中已经推出的结论。显然，$\exp(\xi+i\eta)$ 的实部与虚部都是 $\xi$ 与 $\eta$ 的连续函数，对 $\xi$ 与 $\eta$ 的一切值都成立。
+
+\hpar{224}{$\exp\zeta$ 所满足的函数方程}
+设 $\zeta_{1}=\xi_{1}+i\eta_{1}$，$\zeta_{2}=\xi_{2}+i\eta_{2}$。则
+\begin{align*}
+\exp\zeta_{1}\times\exp\zeta_{2}
+  &=e^{\xi_{1}}(\cos\eta_{1}+i\sin\eta_{1})
+   \times e^{\xi_{2}}(\cos\eta_{2}+i\sin\eta_{2})\\
+  &=e^{\xi_{1}+\xi_{2}}\{\cos(\eta_{1}+\eta_{2})+i\sin(\eta_{1}+\eta_{2})\}\\
+  &=\exp(\zeta_{1}+\zeta_{2}).
+\end{align*}
+因此指数函数满足函数关系 $f(\zeta_{1}+\zeta_{2})=f(\zeta_{1})f(\zeta_{2})$；这一方程对 $\zeta_{1}$ 与 $\zeta_{2}$ 为实值的情形，我们在 §205 中已经证明过。
+
+\hpar{225}{一般的幂 $a^{\zeta}$}
+既然 $\zeta$ 为实数时 $\exp\zeta=e^{\zeta}$，似乎自然可以当 $\zeta$ 为复数时也采用同一记号，完全舍弃 $\exp\zeta$ 这一记号。我们不这样做，因为我们还要给符号 $e^{\zeta}$ 一个更一般的定义：到时我们将看到，$e^{\zeta}$ 表示一个有无穷多个值的函数，而 $\exp\zeta$ 只是其中的一个值。
+
+我们已经在相当多种情形下定义了符号 $a^{\zeta}$ 的意义。初等代数中定义了 $a$ 为正实数、$\zeta$ 为有理数的情形，以及 $a$ 为负实数、$\zeta$ 为分母是奇数的有理分数的情形。按那里的定义，$a^{\zeta}$ 至多有两个值。在第 III 章中，我们把定义推广到 $a$ 为任意实数或复数、$\zeta$ 为任意有理数 $p/q$ 的情形；而在第 IX 章中，我们给出了一个新的定义，由方程
+\[
+a^{\zeta}=e^{\zeta\log a}
+\]
+表述，它适用于 $\zeta$ 为实数、$a$ 为正实数的一切情形。
+
+这样，我们以这样或那样的方式，给诸如
+\[
+3^{1/2},\quad
+(-1)^{1/3},\quad
+\bigl(\sqrt{3}+\frac{1}{2}i\bigr)^{-1/2},\quad
+(3.5)^{1+\sqrt{2}}
+\]
+这样的表达式赋予了意义；但我们尚未给出任何定义，使我们能给诸如
+\[
+(1+i)^{\sqrt{2}},\quad
+2^{i},\quad
+(3+2i)^{2+3i}
+\]
+这样的表达式赋予意义。现在我们来给出 $a^{\zeta}$ 的一个一般定义\index{yibandeimi@一般的幂}，它适用于 $a$ 与 $\zeta$ 的一切实值或复值，唯一的限制是 $a$ 不得等于零。
+
+\begin{definition}
+函数 $a^{\zeta}$ 由方程
+\[
+a^{\zeta}=\exp(\zeta\operatorname{Log} a)
+\]
+定义，其中 $\operatorname{Log} a$ 是 $a$ 的对数的任意一个值。
+\end{definition}
+
+我们必须先确信，这一定义与先前的各个定义相容，并把它们全都包含为特殊情形。
+
+\textbf{(1)} 若 $a$ 为正数、$\zeta$ 为实数，则 $\zeta\operatorname{Log} a$ 的一个值，即 $\zeta\log a$，是实数；而 $\exp(\zeta\log a)=e^{\zeta\log a}$，与第 IX 章所采用的定义一致。第 IX 章的定义正如我们当时所见，与初等代数中给出的定义相容；故我们的新定义也与之相容。
+
+\textbf{(2)} 若 $a=e^{\tau}(\cos\psi+i\sin\psi)$，则
+\begin{gather*}
+\operatorname{Log} a=\tau+i(\psi+2m\pi),\\
+\exp\{(p/q)\operatorname{Log} a\}=e^{p\tau/q}\operatorname{cis}\{(p/q)(\psi+2m\pi)\},
+\end{gather*}
+其中 $m$ 可取任意整数值。容易看出，当 $m$ 取遍一切可能的整数值时，这个表达式恰好取 $q$ 个不同的值，而这正是 §48 中求得的 $a^{p/q}$ 的各个值。故我们的新定义也与第 III 章的定义相容。
+
+\hpar{226}{$a^{\zeta}$ 的一般值}
+设
+\[
+\zeta=\xi+i\eta,\quad
+a=\sigma(\cos\psi+i\sin\psi),
+\]
+其中 $-\pi<\psi\leq\pi$，于是按 §225 的记号，$\sigma=e^{\tau}$，即 $\tau=\log\sigma$。
+
+则
+\[
+\zeta\operatorname{Log} a=(\xi+i\eta)\{\log\sigma+i(\psi+2m\pi)\}=L+iM,
+\]
+其中
+\[
+L=\xi\log\sigma-\eta(\psi+2m\pi),\quad
+M=\eta\log\sigma+\xi(\psi+2m\pi);
+\]
+而
+\[
+a^{\zeta}=\exp(\zeta\operatorname{Log} a)=e^{L}(\cos M+i\sin M).
+\]
+因此 $a^{\zeta}$ 的一般值是
+\[
+e^{\xi\log\sigma-\eta(\psi+2m\pi)}
+    \bigl[\cos\{\eta\log\sigma+\xi(\psi+2m\pi)\}
+  +i\sin\{\eta\log\sigma+\xi(\psi+2m\pi)\}\bigr].
+\]
+
+一般说来，$a^{\zeta}$ 是无穷多值函数。因为
+\[
+|a^{\zeta}|=e^{\xi\log\sigma-\eta(\psi+2m\pi)}
+\]
+对 $m$ 的每一个值都取不同的值，除非 $\eta=0$。另一方面，若 $\eta=0$，则 $a^{\zeta}$ 的各个不同值的模都相同。但任意两个值，除非它们的辐角相同或相差 $2\pi$ 的整数倍，否则便是不同的。这要求 $\xi(\psi+2m\pi)$ 与 $\xi(\psi+2n\pi)$（其中 $m$ 与 $n$ 是不同的整数）至多相差 $2\pi$ 的整数倍。但若
+\[
+\xi(\psi+2m\pi)-\xi(\psi+2n\pi)=2k\pi,
+\]
+则 $\xi=k/(m-n)$ 是有理数。我们得出结论：\emph{除非 $\zeta$ 是实有理数，否则 $a^{\zeta}$ 是无穷多值的}。另一方面我们已经看到，当 $\zeta$ 是实有理数时，$a^{\zeta}$ 只有有限多个值。
+
+\begin{remark}
+$a^{\zeta}=\exp(\zeta\operatorname{Log} a)$ 的\emph{主值}\index{zhuzhi@主值}是取 $\operatorname{Log} a$ 的主值而得到的，即在一般公式中取 $m=0$。因此 $a^{\zeta}$ 的主值是
+\[
+e^{\xi\log\sigma-\eta\psi}
+  \{\cos(\eta\log\sigma+\xi\psi)+i\sin(\eta\log\sigma+\xi\psi)\}.
+\]
+
+两个特殊情形尤其值得注意。若 $a$ 是正实数、$\zeta$ 是实数，则 $\sigma=a$，$\psi=0$，$\xi=\zeta$，$\eta=0$，而 $a^{\zeta}$ 的主值是 $e^{\zeta\log a}$，正是上一章中所定义的值。若 $|a|=1$、$\zeta$ 是实数，则 $\sigma=1$，$\xi=\zeta$，$\eta=0$，而 $(\cos\psi+i\sin\psi)^{\zeta}$ 的主值是 $\cos\zeta\psi+i\sin\zeta\psi$。这是棣莫弗（de Moivre）定理（§§45、49）的进一步推广。
+\end{remark}
+
+\exgroup{XCIV}
+
+\textbf{1.} 求 $i^{i}$ 的全部值。［按定义
+\[
+i^{i}=\exp(i\operatorname{Log} i).
+\]
+但
+\[
+i=\cos\frac{1}{2}\pi+i\sin\frac{1}{2}\pi,\quad
+\operatorname{Log} i=\bigl(2k+\frac{1}{2}\bigr)\pi i,
+\]
+其中 $k$ 是任意整数。于是
+\[
+i^{i}=\exp\bigl\{-\bigl(2k+\frac{1}{2}\bigr)\pi\bigr\}=e^{-(2k+\frac{1}{2})\pi}.
+\]
+因此 $i^{i}$ 的全部值都是正实数。］
+
+\textbf{2.} 求 $(1+i)^{i}$、$i^{1+i}$、$(1+i)^{1+i}$ 的全部值。
+
+\textbf{3.} $a^{\zeta}$ 的各个值在阿尔冈（Argand）图上画出来，是内接于一条等角螺线的等角多边形的顶点，而该螺线的角与 $a$ 无关。（数学荣誉学位考试，1899 年。）
+
+［若 $a^{\zeta}=r(\cos\theta+i\sin\theta)$，则有
+\[
+r=e^{\xi\log\sigma-\eta(\psi+2m\pi)},\quad
+\theta=\eta\log\sigma+\xi(\psi+2m\pi);
+\]
+而所有的点都落在螺线 $r=\sigma^{(\xi^{2}+\eta^{2})/\xi}e^{-\eta\theta/\xi}$ 上。］
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[->,thick,deepblue] (-3.4,0) -- (3.8,0) node[right] {实轴};
+  \draw[->,thick,deepblue] (0,-2.9) -- (0,3.1) node[above] {虚轴};
+  \draw[softpurple,very thick,domain=0:800,samples=220,smooth,variable=\t]
+    plot ({3.1*exp(-0.00135*\t)*cos(\t)},{3.1*exp(-0.00135*\t)*sin(\t)});
+  \foreach \t in {20,140,260,380,500,620,740} {
+    \fill[softred] ({3.1*exp(-0.00135*\t)*cos(\t)},{3.1*exp(-0.00135*\t)*sin(\t)}) circle (2.6pt);
+  }
+  \draw[softorange,thick,dashed]
+    ({3.1*exp(-0.00135*20)*cos(20)},{3.1*exp(-0.00135*20)*sin(20)}) --
+    ({3.1*exp(-0.00135*140)*cos(140)},{3.1*exp(-0.00135*140)*sin(140)}) --
+    ({3.1*exp(-0.00135*260)*cos(260)},{3.1*exp(-0.00135*260)*sin(260)}) --
+    ({3.1*exp(-0.00135*380)*cos(380)},{3.1*exp(-0.00135*380)*sin(380)}) --
+    ({3.1*exp(-0.00135*500)*cos(500)},{3.1*exp(-0.00135*500)*sin(500)});
+  \node[softpurple] at (2.45,2.35) {等角螺线};
+  \node[softred] at (-2.7,-2.35) {$a^{\zeta}$ 的各个值（顶点）};
+  \node[softorange] at (1.9,-2.55) {等角多边形};
+\end{tikzpicture}
+\caption{图 XCIV-3：$a^{\zeta}$ 的各值内接于等角螺线（译者所加示意图）}
+\end{figure}
+
+\textbf{4.} \textbf{函数 $e^{\zeta}$。} 若在一般公式中以 $e$ 代替 $a$，于是 $\log\sigma=1$，$\psi=0$，便得到
+\[
+e^{\zeta}=e^{\xi-2m\pi\eta}\{\cos(\eta+2m\pi\xi)+i\sin(\eta+2m\pi\xi)\}.
+\]
+$e^{\zeta}$ 的主值是 $e^{\xi}(\cos\eta+i\sin\eta)$，它等于 $\exp\zeta$（§223）。特别地，若 $\zeta$ 是实数，于是 $\eta=0$，我们得到
+\[
+e^{\zeta}(\cos 2m\pi\zeta+i\sin 2m\pi\zeta)
+\]
+为其一般值，而 $e^{\zeta}$ 为其主值；这里 $e^{\zeta}$ 表示第 IX 章中所定义的指数的正值。
+
+\textbf{5.} 证明 $\operatorname{Log} e^{\zeta}=(1+2m\pi i)\zeta+2n\pi i$，其中 $m$ 与 $n$ 是任意整数；并证明一般说来 $\operatorname{Log} a^{\zeta}$ 有双重无穷多个值。
+
+\textbf{6.} 方程 $1/a^{\zeta}=a^{-\zeta}$ 完全成立（习题 XCIII 第 3 题）：它对主值也成立。
+
+\textbf{7.} 方程 $a^{\zeta}\times b^{\zeta}=(ab)^{\zeta}$ 完全成立，但对主值并不总是成立。
+
+\textbf{8.} 方程 $a^{\zeta}\times a^{\zeta'}=a^{\zeta+\zeta'}$ 并非完全成立，但对主值成立。［右端的每一个值都是左端的一个值，但 $a^{\zeta}\times a^{\zeta'}$ 的一般值，即
+\[
+\exp\{\zeta(\log a+2m\pi i)+\zeta'(\log a+2n\pi i)\},
+\]
+一般说来并不是 $a^{\zeta+\zeta'}$ 的一个值，除非 $m=n$。］
+
+\textbf{9.} 关于方程
+\[
+\operatorname{Log} a^{\zeta}=\zeta\operatorname{Log} a,\quad
+(a^{\zeta})^{\zeta'}=(a^{\zeta'})^{\zeta}=a^{\zeta\zeta'},
+\]
+相应的结论是什么？
+
+\textbf{10.} 对于 $\zeta$ 的什么值，$e^{\zeta}$ 的（a）某一个值、（b）主值是（i）实数、（ii）纯虚数、（iii）模为 $1$ 的数？
+
+\textbf{11.} $a^{\zeta}$ 的全部值都是实数的充要条件是：$2\xi$ 与 $\{\eta\log|a|+\xi\operatorname{am}a\}/\pi$（其中 $\operatorname{am}a$ 表示辐角的任意一个值）都是整数。全部值模都为 $1$ 的相应条件是什么？
+
+\textbf{12.} $|x^{i}+x^{-i}|$ 的一般值（其中 $x>0$）是
+\[
+e^{-(m-n)\pi}\sqrt{2\{\cosh 2(m+n)\pi+\cos(2\log x)\}}.
+\]
+
+\textbf{13.} 解释下述论证中的谬误：既然 $e^{2m\pi i}=e^{2n\pi i}=1$，其中 $m$ 与 $n$ 是任意整数，于是把两边都升到 $i$ 次幂，便得到 $e^{-2m\pi}=e^{-2n\pi}$。
+
+\textbf{14.} 当 $x$ 为实数时，在什么情况下 $x^{x}$ 的某些值本身是实数？［若 $x>0$，则
+\[
+x^{x}=\exp(x\operatorname{Log} x)=\exp(x\log x)\operatorname{cis}2m\pi x,
+\]
+其中第一个因子是实数。主值对应于 $m=0$，总是实数。
+
+若 $x$ 是有理分数 $p/(2q+1)$，或是无理数，则没有其他实值。但若 $x$ 形如 $p/2q$，则还有另一个实值，即 $-\exp(x\log x)$，由 $m=q$ 给出。
+
+若 $x=-\xi<0$，则
+\[
+x^{x}=\exp\{-\xi\operatorname{Log}(-\xi)\}
+      =\exp(-\xi\log\xi)\operatorname{cis}\{-(2m+1)\pi\xi\}.
+\]
+有某个值是实数的唯一情形是 $\xi=p/(2q+1)$，此时 $m=q$ 给出实值
+\[
+\exp(-\xi\log\xi)\operatorname{cis}(-p\pi)=(-1)^{p}\xi^{-\xi}.
+\]
+实值的这些情形可用下列例子说明：
+\[
+\bigl(\frac{1}{3}\bigr)^{1/3}=\sqrt[3]{\frac{1}{3}},\quad
+\bigl(\frac{1}{2}\bigr)^{\frac{1}{2}}=\pm\sqrt{\frac{1}{2}},\quad
+\bigl(-\frac{2}{3}\bigr)^{-\frac{2}{3}}=\sqrt[3]{\frac{9}{4}},\quad
+\bigl(-\frac{1}{3}\bigr)^{-\frac{1}{3}}=-\sqrt[3]{3}.
+\]
+］
+
+\textbf{15.} \textbf{任意底的对数。} 我们可以用两种不同的方式定义 $\zeta=\operatorname{Log}_{a}z$。我们可以说（i）若 $a^{\zeta}$ 的\emph{主}值等于 $z$，则 $\zeta=\operatorname{Log}_{a}z$；或者我们可以说（ii）若 $a^{\zeta}$ 的\emph{任意}一个值等于 $z$，则 $\zeta=\operatorname{Log}_{a}z$。
+
+于是若 $a=e$，则按第一种定义，$\zeta=\operatorname{Log}_{e}z$ 当且仅当 $e^{\zeta}$ 的主值等于 $z$，即 $\exp\zeta=z$；故 $\operatorname{Log}_{e}z$ 与 $\operatorname{Log} z$ 相同。但按第二种定义，$\zeta=\operatorname{Log}_{e}z$ 当且仅当
+\[
+e^{\zeta}=\exp(\zeta\operatorname{Log} e)=z,\quad
+\zeta\operatorname{Log} e=\operatorname{Log} z,
+\]
+即 $\zeta=(\operatorname{Log} z)/(\operatorname{Log} e)$，其中对数取任意值。于是
+\[
+\zeta=\operatorname{Log}_{e}z=\frac{\log|z|+(\operatorname{am}z+2m\pi)i}{1+2n\pi i},
+\]
+故 $\zeta$ 是 $z$ 的双重无穷多值函数。一般地，按这一种定义，$\operatorname{Log}_{a}z=(\operatorname{Log} z)/(\operatorname{Log} a)$。
+
+\textbf{16.} $\operatorname{Log}_{e}1=2m\pi i/(1+2n\pi i)$，$\operatorname{Log}_{e}(-1)=(2m+1)\pi i/(1+2n\pi i)$，其中 $m$ 与 $n$ 是任意整数。
+
+\hpar{227}{正弦与余弦的指数表示}
+由公式
+\[
+\exp(\xi+i\eta)=\exp\xi(\cos\eta+i\sin\eta)
+\]
+我们可以推出一系列极为重要的辅助公式。取 $\xi=0$，得到 $\exp(i\eta)=\cos\eta+i\sin\eta$；改变 $\eta$ 的符号，则 $\exp(-i\eta)=\cos\eta-i\sin\eta$。于是
+\begin{align*}
+\cos\eta&=\frac{1}{2}\{\exp(i\eta)+\exp(-i\eta)\},\\
+\sin\eta&=-\frac{1}{2}i\{\exp(i\eta)-\exp(-i\eta)\}.
+\end{align*}
+当然，我们可以用 $\exp(i\eta)$ 表出 $\eta$ 的任何三角比。
+
+\hpar{228}{对 $\zeta$ 的一切值定义 $\sin\zeta$ 与 $\cos\zeta$}
+我们在上一节中看到，当 $\zeta$ 为实数时，
+\begin{align*}
+\cos\zeta&=\frac{1}{2}\{\exp(i\zeta)+\exp(-i\zeta)\},\tag{1a}\\
+\sin\zeta&=-\frac{1}{2}i\{\exp(i\zeta)-\exp(-i\zeta)\}.\tag{1b}
+\end{align*}
+
+这些方程的左端，按初等三角学中所采用的通常几何定义，只对 $\zeta$ 的实值有定义。而右端则已对 $\zeta$ 的一切值——无论实数还是复数——都有定义。因此我们自然地采用公式 (1) 作为对 $\zeta$ 的一切值的 $\cos\zeta$ 与 $\sin\zeta$ 的\emph{定义}\index{yuanhanshu@圆函数}。凭借 §227 的结果，这些定义与 $\zeta$ 为实值时的初等定义一致。
+
+定义了 $\cos\zeta$ 与 $\sin\zeta$ 之后，我们用方程
+\begin{equation*}
+\tan\zeta=\frac{\sin\zeta}{\cos\zeta},\quad
+\cot\zeta=\frac{\cos\zeta}{\sin\zeta},\quad
+\sec\zeta=\frac{1}{\cos\zeta},\quad
+\operatorname{cosec}\zeta=\frac{1}{\sin\zeta}
+\tag{2}
+\end{equation*}
+定义其余的三角比。显然 $\cos\zeta$ 与 $\sec\zeta$ 是 $\zeta$ 的偶函数，而 $\sin\zeta$、$\tan\zeta$、$\cot\zeta$ 与 $\operatorname{cosec}\zeta$ 是奇函数。此外，若 $\exp(i\zeta)=t$，则有
+\begin{gather*}
+\cos\zeta=\frac{1}{2}\{t+(1/t)\},\quad
+\sin\zeta=-\frac{1}{2}i\{t-(1/t)\},\\
+\cos^{2}\zeta+\sin^{2}\zeta
+  =\frac{1}{4}\bigl[\{t+(1/t)\}^{2}-\{t-(1/t)\}^{2}\bigr]=1.
+\qquad\text{(3)}
+\end{gather*}
+
+我们还可以完全用初等三角学中成立的那些公式，把 $\zeta+\zeta'$ 的三角函数用 $\zeta$ 与 $\zeta'$ 的三角函数表出。事实上，若 $\exp(i\zeta)=t$，$\exp(i\zeta')=t'$，则有
+\begin{align*}
+\cos(\zeta+\zeta')
+  &=\frac{1}{2}\left(tt'+\frac{1}{tt'}\right)\\
+  &=\frac{1}{4}\left\{
+      \left(t+\frac{1}{t}\right)\left(t'+\frac{1}{t'}\right)
+    +\left(t-\frac{1}{t}\right)\left(t'-\frac{1}{t'}\right)\right\}\\
+  &=\cos\zeta\cos\zeta'-\sin\zeta\sin\zeta';\tag{4}
+\end{align*}
+类似地可以证明
+\begin{equation*}
+\sin(\zeta+\zeta')=\sin\zeta\cos\zeta'+\cos\zeta\sin\zeta'.
+\tag{5}
+\end{equation*}
+特别地，
+\begin{equation*}
+\cos\bigl(\zeta+\frac{1}{2}\pi\bigr)=-\sin\zeta,\quad
+\sin\bigl(\zeta+\frac{1}{2}\pi\bigr)=\cos\zeta.
+\tag{6}
+\end{equation*}
+
+初等三角学的一切通常公式都是方程 (2)--(6) 的代数推论；因此一切这类关系对本节所定义的推广的三角函数也都成立。
+
+% NOTE: 源块末尾的 \begin{Remark} 为下一块（§229 起）的开头，本块未译，见 ch10-03。
+% ERRATA: 习题14中 x=p/(2q+1)、x=p/2q 及 \xi=p/(2q+1) 须理解为既约分数，否则结论不成立（如 x=2/6=1/3 亦可写成 p/2q 形式）；原书未明言。/ Ex.14: the fractions must be in lowest terms, unstated in the original.
+
+
+% ===== ch10-03.tex =====
+\hpar{229}{推广的双曲函数}
+\index{shuangqu hanshu@双曲函数}
+在习题 LXXXVII 第 19 题中，我们对 $\zeta$ 的实数值用方程
+\begin{equation*}
+\cosh\zeta = \frac{1}{2} \{\exp \zeta + \exp (-\zeta)\},\quad
+\sinh\zeta = \frac{1}{2} \{\exp \zeta - \exp (-\zeta)\}
+\tag{1}
+\end{equation*}
+定义了 $\cosh \zeta$ 与 $\sinh \zeta$。
+
+现在我们可以把这个定义推广到变量的复数值；也就是说，我们可以约定方程 (1) 对 $\zeta$ 的一切值（无论实数还是复数）都定义 $\cosh \zeta$ 与 $\sinh \zeta$。读者不难验证下列关系：
+\[
+\cos i\zeta =  \cosh \zeta,\quad
+\sin i\zeta = i\sinh \zeta,\quad
+\cosh i\zeta =  \cos \zeta,\quad
+\sinh i\zeta = i\sin \zeta.
+\]
+
+我们已经看到，任何初等三角公式，例如公式 $\cos 2\zeta = \cos^{2} \zeta - \sin^{2} \zeta$，当 $\zeta$ 允许取复数值时仍然成立。因此，若以 $\cos i\zeta$ 代替 $\cos \zeta$、以 $\sin i\zeta$ 代替 $\sin \zeta$、以 $\cos 2i\zeta$ 代替 $\cos 2\zeta$，它仍然成立；换句话说，若以 $\cosh \zeta$ 代替 $\cos \zeta$、以 $i\sinh \zeta$ 代替 $\sin \zeta$、以 $\cosh 2\zeta$ 代替 $\cos 2\zeta$，它仍然成立。于是
+\[
+\cosh 2\zeta = \cosh^{2} \zeta + \sinh^{2} \zeta.
+\]
+同样的变换过程可以应用于任何三角恒等式。当然，正是这一事实解释了习题 LXXXVII 第 21 题中指出的双曲函数公式与普通三角函数公式之间的对应关系。
+
+\hpar{230}{$\cos(\xi + i\eta)$、$\sin(\xi + i\eta)$ 等的公式}
+由加法公式可得
+\begin{align*}
+\cos (\xi + i\eta)
+  &=  \cos\xi \cos i\eta -  \sin\xi \sin i\eta
+  = \cos\xi \cosh \eta - i\sin\xi \sinh \eta,\\
+\sin (\xi + i\eta)
+  &=  \sin\xi \cos i\eta +  \cos\xi \sin i\eta
+  = \sin\xi \cosh \eta + i\cos\xi \sinh \eta.
+\end{align*}
+这些公式对 $\xi$ 与 $\eta$ 的一切值都成立。有趣的情形是 $\xi$ 与 $\eta$ 为实数的情形。这时它们给出一个复数的余弦与正弦的实部和虚部的表达式。
+
+\exgroup{XCV}
+\textbf{1.} 求使 $\cos\zeta$ 与 $\sin\zeta$ 为 (i) 实数、(ii) 纯虚数的 $\zeta$ 的值。［例如，当 $\eta = 0$ 或当 $\xi$ 是 $\pi$ 的任意倍数时，$\cos\zeta$ 是实数。］
+
+\textbf{2.}
+\begin{align*}
+|\cos (\xi + i\eta)|
+  &=  \sqrt{\cos^{2} \xi + \sinh^{2} \eta}
+  = \sqrt{\frac{1}{2} (\cosh 2\eta + \cos 2\xi)}, \\
+|\sin (\xi + i\eta)|
+  &=  \sqrt{\sin^{2} \xi + \sinh^{2} \eta}
+  = \sqrt{\frac{1}{2} (\cosh 2\eta - \cos 2\xi)}.
+\end{align*}
+［例如用方程 $|\cos(\xi + i\eta)| = \sqrt{\cos(\xi + i\eta) \cos(\xi - i\eta)}$。］
+
+\textbf{3.}
+$\tan (\xi + i \eta)
+  = \dfrac{\sin 2\xi + i\sinh 2\eta}{\cosh 2\eta + \cos 2\xi}$，\quad
+$\cot (\xi + i \eta)
+  = \dfrac{\sin 2\xi - i\sinh 2\eta}{\cosh 2\eta - \cos 2\xi}$。
+
+［例如
+\[
+\tan (\xi + i\eta)
+  = \frac{\sin (\xi + i\eta) \cos (\xi - i\eta)}
+         {\cos (\xi + i\eta) \cos (\xi - i\eta)}
+  = \frac{\sin 2\xi + \sin 2i\eta}{\cos 2\xi + \cos 2i\eta},
+\]
+由此立即得出所给的结果。］
+
+\textbf{4.}
+\begin{align*}
+\sec (\xi + i \eta)
+  &= \frac{\cos\xi \cosh\eta + i\sin\xi \sinh\eta}
+          {\frac{1}{2} (\cosh 2\eta + \cos 2\xi)}, \\
+\operatorname{cosec} (\xi + i \eta)
+  &= \frac{\sin\xi \cosh\eta - i\cos\xi \sinh\eta}
+          {\frac{1}{2} (\cosh 2\eta - \cos 2\xi)}.
+\end{align*}
+
+\textbf{5.} 若 $|\cos (\xi + i\eta)| = 1$，则 $\sin^{2} \xi = \sinh^{2} \eta$；若 $|\sin (\xi + i\eta)| = 1$，则
+$\cos^{2} \xi = \sinh^{2} \eta$。
+
+\textbf{6.} 若 $|\cos (\xi + i\eta)| = 1$，则
+\[
+\sin \{\operatorname{am} \cos (\xi + i\eta)\} = \pm\sin^{2} \xi =  \pm\sinh^{2} \eta.
+\]
+
+\textbf{7.} 证明 $\operatorname{Log} \cos (\xi + i\eta) = A + iB$，其中
+\[
+A = \frac{1}{2} \log \left\{\frac{1}{2} (\cosh 2\eta + \cos 2\xi)\right\}
+\]
+而 $B$ 是满足
+\[
+\frac{\cos B}{\cos\xi \cosh\eta}
+  = -\frac{\sin B}{\sin\xi \sinh\eta}
+  = \frac{1}{\sqrt{\frac{1}{2} (\cosh 2\eta + \cos 2\xi)}}
+\]
+的任意角。求 $\operatorname{Log} \sin (\xi + i\eta)$ 的类似公式。
+
+\textbf{8.} \textbf{方程 $\cos\zeta = a$ 的解，其中 $a$ 是实数。}令
+$\zeta = \xi + i\eta$，并令实部与虚部分别相等，我们得到
+\[
+\cos\xi \cosh\eta = a,\quad
+\sin\xi \sinh\eta = 0.
+\]
+于是或者 $\eta = 0$，或者 $\xi$ 是 $\pi$ 的倍数。若 (i) $\eta = 0$，则 $\cos\xi = a$，这除非 $-1 \leq a \leq 1$ 是不可能的。这一假设导致解
+\[
+\zeta = 2k\pi \pm \arccos a,
+\]
+其中 $\arccos a$ 介于 $0$ 与 $\frac{1}{2}\pi$ 之间。若 (ii) $\xi = m\pi$，则 $\cosh\eta = (-1)^{m}a$，因而或者 $a \geq 1$ 且 $m$ 是偶数，或者 $a \leq -1$ 且 $m$ 是奇数。若 $a = \pm 1$，则 $\eta = 0$，我们又回到第一种情形。若 $|a| > 1$，则 $\cosh\eta = |a|$，我们得到解
+\begin{align*}
+\zeta &= 2k\pi \pm i\log \{a + \sqrt{a^{2} - 1}\}\quad &&(a > 1), \\
+\zeta &= (2k + 1)\pi \pm i\log \{-a + \sqrt{a^{2} - 1}\}\quad &&(a < -1).
+\end{align*}
+例如，$\cos\zeta = -\frac{5}{3}$ 的通解是 $\zeta = (2k + 1)\pi \pm i\log 3$。
+
+\textbf{9.} 解 $\sin\zeta = \alpha$，其中 $\alpha$ 是实数。
+
+\textbf{10.} \textbf{$\cos\zeta = \alpha + i\beta$ 的解，其中 $\beta \neq 0$。}我们可以假定 $\beta > 0$，
+因为 $\beta < 0$ 时的结果只要改变 $i$ 的符号即可推出。在这种情形下
+\begin{equation*}
+\cos\xi \cosh\eta = \alpha,\quad
+\sin\xi \sinh\eta = -\beta,
+\tag{1}
+\end{equation*}
+并且
+\[
+(\alpha/\cosh\eta)^{2} + (\beta/\sinh\eta)^{2} = 1.
+\]
+
+若令 $\cosh^{2} \eta = x$，我们求得
+\[
+x^{2} - (1 + \alpha^{2} + \beta^{2})x + \alpha^{2} = 0,
+\]
+即 $x = (A_{1} \pm A_{2})^{2}$，其中
+\[
+A_{1} = \frac{1}{2}\sqrt{(\alpha + 1)^{2} + \beta^{2}},\quad
+A_{2} = \frac{1}{2}\sqrt{(\alpha - 1)^{2} + \beta^{2}}.
+\]
+假定 $\alpha > 0$。则 $A_{1} > A_{2} > 0$，且 $\cosh\eta = A_{1} \pm A_{2}$。又有
+\[
+\cos\xi = \alpha/(\cosh\eta) = A_{1} \mp A_{2},
+\]
+而由于 $\cosh\eta > \cos\xi$，我们必须取
+\[
+\cosh\eta = A_{1} + A_{2},\quad
+\cos\xi = A_{1} - A_{2}.
+\]
+这些方程的通解是
+\begin{equation*}
+\xi  = 2k\pi \pm \arccos M,\quad
+\eta = \pm\log \{L + \sqrt{L^{2} - 1}\},
+\tag{2}
+\end{equation*}
+其中 $L = A_{1} + A_{2}$，$M = A_{1} - A_{2}$，而 $\arccos M$ 介于 $0$ 与 $\frac{1}{2}\pi$ 之间。
+
+然而，上面这样求得的 $\eta$ 与 $\xi$ 的值，除了方程 (1) 的解之外，还包含方程
+\begin{equation*}
+\cos\xi \cosh\eta = \alpha,\quad
+\sin\xi \sinh\eta = \beta
+\tag{3}
+\end{equation*}
+的解，因为我们只在把 (1) 的第二个方程平方之后才用了它。为了区分这两组解，我们注意：$\sin\xi$ 的符号与方程 (2) 第一个式子中不定符号的符号相同，而 $\sinh\eta$ 的符号与第二个式子中不定符号的符号相同。由于 $\beta > 0$，这两个符号必须不同。因此所求的通解是
+\[
+\zeta = 2k\pi \pm [\arccos M - i\log \{L + \sqrt{L^{2} - 1}\}].
+\]
+
+\textbf{11.} 用同样的方法处理 $\alpha < 0$ 与 $\alpha = 0$ 的情形。
+
+\textbf{12.} 若 $\beta = 0$，则 $L = \frac{1}{2}|\alpha + 1| + \frac{1}{2}|\alpha - 1|$，$M = \frac{1}{2}|\alpha + 1| - \frac{1}{2}|\alpha - 1|$。
+验证这样得到的结果与第 8 题的结果一致。
+
+\textbf{13.} 证明：若 $\alpha$ 与 $\beta$ 都是正数，则 $\sin\zeta = \alpha + i\beta$ 的通解是
+\[
+\zeta = k\pi +(-1)^{k} [\arcsin M + i\log \{L + \sqrt{L^{2} - 1}\}],
+\]
+其中 $\arcsin M$ 介于 $0$ 与 $\frac{1}{2}\pi$ 之间。求其他各种可能情形下的解。
+
+\textbf{14.} 解 $\tan\zeta = \alpha$，其中 $\alpha$ 是实数。［一切根都是实数。］
+
+\textbf{15.} 证明：$\tan \zeta = \alpha + i\beta$（其中 $\beta \neq 0$）的通解是
+\[
+\zeta = k\pi + \frac{1}{2}\theta + \frac{1}{4} i\log\left\{
+  \frac{\alpha^{2} + (1 + \beta)^{2}}
+       {\alpha^{2} + (1 - \beta)^{2}}
+  \right\},
+\]
+其中 $\theta$ 是满足
+\[
+\cos \theta : \sin \theta : 1 ::
+1 - \alpha^{2} - \beta^{2} : 2\alpha :
+  \sqrt{(1 - \alpha^{2} - \beta^{2})^{2} + 4\alpha^{2}}
+\]
+的绝对值最小的角。
+
+\textbf{16.} 若 $z = \xi\exp(\frac{1}{4}\pi i)$，其中 $\xi$ 是实数，而 $c$ 也是实数，则
+$\cos 2\pi z - \cos 2\pi c$ 的模是
+\[
+\sqrt{\frac{1}{2}\{1 + \cos 4\pi c + \cos(2\pi\xi\sqrt{2}) + \cosh(2\pi\xi\sqrt{2})
+  - 4\cos 2\pi c \cos(\pi\xi\sqrt{2}) \cosh(\pi\xi\sqrt{2})\}}.
+\]
+
+\textbf{17.} 证明
+\begin{gather*}
+|\exp \exp(\xi + i\eta)| = \exp(\exp\xi \cos\eta), \\
+\begin{aligned}
+\operatorname{Re} \{\cos\cos(\xi + i\eta)\}
+  &= \cos(\cos\xi \cosh\eta) \cosh(\sin\xi \sinh\eta),\\
+\operatorname{Im} \{\sin\sin(\xi + i\eta)\}
+  &= \cos(\sin\xi \cosh\eta) \sinh(\cos\xi \sinh\eta).
+\end{aligned}
+\end{gather*}
+
+\textbf{18.} 证明：若 $\zeta$ 沿着一条通过原点、与 $OX$ 的夹角小于 $\frac{1}{2}\pi$ 的直线远离而趋于无穷，则 $|\exp\zeta|$ 趋于 $\infty$；若 $\zeta$ 沿着一条类似的、与 $OX$ 的夹角大于 $\frac{1}{2}\pi$ 的直线远离，则 $|\exp\zeta|$ 趋于 $0$。
+
+\textbf{19.} 证明：若 $\zeta$ 沿着任何一条通过原点、但不是实轴的任一半的直线远离而趋于无穷，则 $|\cos\zeta|$ 与 $|\sin\zeta|$ 都趋于 $\infty$。
+
+\textbf{20.} 证明：若 $\zeta$ 沿着第 19 题的直线远离而趋于无穷，则 $\tan\zeta$ 趋于 $-i$ 或趋于 $i$：若该直线位于实轴上方，则趋于 $-i$；若位于实轴下方，则趋于 $i$。
+
+\hpar{231}{对数函数与反三角函数之间的联系}
+\index{fan sanjiao hanshu@反三角函数}
+\index{duishu hanshu@对数函数}
+我们在第六章中看到，有理函数或代数函数 $\phi(x, \alpha, \beta, \dots)$（其中 $\alpha$、$\beta$、$\dots$ 是常数）的积分，常常随 $\alpha$、$\beta$、$\dots$ 的值不同而取不同的形式；有时它可以用对数表示，有时可以用反三角函数表示。例如，
+\begin{equation*}
+\int \frac{dx}{x^{2} + \alpha}
+  = \frac{1}{\sqrt{\alpha}} \arctan \frac{x}{\sqrt{\alpha}}
+\tag{1}
+\end{equation*}
+若 $\alpha > 0$；但
+\begin{equation*}
+\int \frac{dx}{x^{2} + \alpha}
+  = \frac{1}{2\sqrt{-\alpha}}
+      \log \left|\frac{x - \sqrt{-\alpha}}{x + \sqrt{-\alpha}}\right|
+\tag{2}
+\end{equation*}
+若 $\alpha < 0$。这些事实提示，对数函数与反圆函数之间存在某种函数联系。由我们已经用 $\exp i\zeta$ 表示了 $\zeta$ 的圆函数、而对数是指数函数的反函数这些事实，也可以推断存在这样的联系。
+
+让我们更具体地考察方程
+\[
+\int \frac{dx}{x^{2} - \alpha^{2}}
+  = \frac{1}{2\alpha} \log \left(\frac{x - \alpha}{x + \alpha}\right),
+\]
+它在 $\alpha$ 是实数且 $(x - \alpha)/(x + \alpha)$ 为正时成立。若我们能在这个方程中以 $i\alpha$ 代替 $\alpha$，我们就会得到公式
+\begin{equation*}
+\arctan \left(\frac{x}{\alpha}\right)
+  = \frac{1}{2i} \log\left(\frac{x - i\alpha}{x + i\alpha}\right) + C,
+\tag{3}
+\end{equation*}
+其中 $C$ 是常数；于是问题就提出来了：现在我们已经定义了复数的对数，这个方程是否实际上是真的。
+
+现在（§221）
+\[
+\operatorname{Log}(x \pm i\alpha) = \frac{1}{2} \log(x^{2} + \alpha^{2}) \pm i(\phi + 2k\pi),
+\]
+其中 $k$ 是整数，$\phi$ 是满足 $\cos\phi = x/\sqrt{x^{2} + \alpha^{2}}$ 与 $\sin\phi = \alpha/\sqrt{x^{2} + \alpha^{2}}$ 的绝对值最小的角。于是
+\[
+\frac{1}{2i} \operatorname{Log}\left(\frac{x - i\alpha}{x + i\alpha}\right) = -\phi - l\pi,
+\]
+其中 $l$ 是整数，而这确实与 $\arctan(x/\alpha)$ 的任一值只差一个常数。
+
+联系对数函数与反圆函数的标准公式是
+\begin{equation*}
+\arctan x = \frac{1}{2i} \operatorname{Log}\left(\frac{1 + ix}{1 - ix}\right),
+\tag{4}
+\end{equation*}
+其中 $x$ 是实数。验证它最容易的方法是令 $x = \tan y$，这时右端化为
+\[
+\frac{1}{2i} \operatorname{Log}\left(\frac{\cos y + i\sin y}{\cos y - i\sin y}\right)
+  = \frac{1}{2i} \operatorname{Log}(\exp 2iy) = y + k\pi,
+\]
+其中 $k$ 是任意整数，所以方程 (4) 是「完全」成立的（习题 XCIII 第 3 题）。
+读者还应当验证公式
+\begin{equation*}
+\arccos x = -i \operatorname{Log}\{x \pm i\sqrt{1 - x^{2}}\},\quad
+\arcsin x = -i \operatorname{Log}\{ix \pm \sqrt{1 - x^{2}}\},
+\tag{5}
+\end{equation*}
+其中 $-1 \leq x \leq 1$：这些公式中的每一个也都是「完全」成立的。
+
+\textbf{例。}就 $y$ 解方程
+\[
+\cos u = x = \frac{1}{2}\{y + (1/y)\},
+\]
+其中 $y = \exp(iu)$，我们得到 $y = x \pm i\sqrt{1 - x^{2}}$。于是
+\[
+u = -i \operatorname{Log} y = -i \operatorname{Log}\{x \pm i\sqrt{1 - x^{2}}\},
+\]
+这等价于方程 (5) 的第一个式子。用类似的推理得到其余的方程 (4) 与 (5)。
+
+\hpar{232}{$\exp z$ 的幂级数}
+\index{mijishu@幂级数}
+我们在 §212 中看到\footnote{现在用 $z$ 代替 $\zeta$ 作为指数函数的自变量，将会比较方便。}，当 $z$ 是实数时
+\begin{equation*}
+\exp z = 1 + z +\frac{z^{2}}{2!} + \dots.
+\tag{1}
+\end{equation*}
+而且我们在 §191 中看到，右端的级数当 $z$ 是复数时仍然收敛（实际上是绝对收敛）。自然会想到，方程 (1) 也仍然成立；现在我们来证明确实如此。
+
+记级数 (1) 的和为 $F(z)$。由于级数绝对收敛，由直接相乘（如习题 LXXXI 第 7 题中那样）可知 $F(z)$ 满足函数方程
+\begin{equation*}
+F(z) F(h) = F(z + h).
+\tag{2}
+\end{equation*}
+现在令 $z = iy$，其中 $y$ 是实数，并令 $F(z) = f(y)$。则
+\[
+f(y) f(k) = f(y + k);
+\]
+因而
+\[
+\frac{f(y + k) - f(y)}{k} = f(y) \left\{\frac{f(k) - 1}{k}\right\}.
+\]
+
+但
+\[
+\frac{f(k) - 1}{k}
+  = i\left\{1 + \frac{ik}{2!} + \frac{(ik)^{2}}{3!} + \dots\right\};
+\]
+因而，若 $|k| < 1$，
+\[
+\left|\frac{f(k) - 1}{k} - i\right|
+  < \left(\frac{1}{2!} + \frac{1}{3!} + \dots\right)|k|
+  < (e - 2)|k|.
+\]
+于是当 $k \to 0$ 时 $\{f(k) - 1\}/k\to i$，从而
+\begin{equation*}
+f'(y) = \lim_{k \to 0} \frac{f(y + k) - f(y)}{k} = if(y).
+\tag{3}
+\end{equation*}
+
+现在
+\[
+f(y) = F(iy) = 1 + (iy) + \frac{(iy)^{2}}{2!} + \dots
+     = \phi(y) + i\psi(y),
+\]
+其中 $\phi(y)$ 是 $y$ 的偶函数，$\psi(y)$ 是 $y$ 的奇函数，因而
+\begin{align*}
+|f(y)| &= \sqrt{\{\phi(y)\}^{2} + \{\psi(y)\}^{2}}\\
+       &= \sqrt{\{\phi(y) + i\psi(y)\}\{\phi(y) - i\psi(y)\}}\\
+       &= \sqrt{F(iy) F(-iy)} = \sqrt{F(0)} = 1;
+\end{align*}
+因此
+\[
+f(y) = \cos Y + i \sin Y,
+\]
+其中 $Y$ 是 $y$ 的一个函数，满足 $-\pi < Y \leq \pi$。由于 $f(y)$ 有导数，它的实部与虚部 $\cos Y$ 与 $\sin Y$ 都有导数，因而更是 $y$ 的连续函数。于是 $Y$ 是 $y$ 的连续函数。设当 $y$ 变为 $y + k$ 时 $Y$ 变为 $Y + K$。则 $K$ 随 $k$ 一起趋于零，并且
+\[
+\frac{K}{k}
+  = \biggl\{\frac{\cos(Y + K) - \cos Y}{k}\biggr\} \bigg/
+    \biggl\{\frac{\cos(Y + K) - \cos Y}{K}\biggr\}.
+\]
+右端的两个商中，第一个当 $k \to 0$ 时趋于一个极限，因为 $\cos Y$ 对 $y$ 有导数；第二个趋于极限 $-\sin Y$。于是 $K/k$ 趋于一个极限，从而 $Y$ 对 $y$ 有导数。
+
+进一步，
+\[
+f'(y) = (-\sin Y + i\cos Y) \frac{dY}{dy}.
+\]
+但我们已经看到
+\[
+f'(y) = if(y) = -\sin Y + i\cos Y.
+\]
+于是
+\[
+\frac{dY}{dy} = 1,\quad
+Y = y + C,
+\]
+其中 $C$ 是常数，并且
+\[
+f(y) = \cos(y + C) + i\sin(y + C).
+\]
+
+但当 $y = 0$ 时 $f(0) = 1$，所以 $C$ 是 $2\pi$ 的倍数，并且
+$f(y) = \cos y + i\sin y$。于是对 $y$ 的一切实数值都有 $F(iy) = \cos y + i\sin y$。而若 $x$ 也是实数，我们有
+\[
+F(x + iy) = F(x) F(iy) = \exp x(\cos y + i\sin y) = \exp(x + iy),
+\]
+即
+\[
+\exp z = 1 + z + \frac{z^{2}}{2!} + \dots,
+\]
+对 $z$ 的一切值成立。
+
+% ERRATA: 习题 XCV 第 8 题原文称 arccos a 介于 0 与 pi/2 之间（"where arccos a lies between 0 and 1/2 pi"），当 a<0 时不成立，应为介于 0 与 pi 之间；译文照译，解答中已更正。
+% ERRATA: 习题 XCV 第 20 题原文称直线在实轴上方时 tan zeta 趋于 -i、下方时趋于 i（"to -i if the line lies above the real axis and to i if it lies below"），符号恰好相反：上方应趋于 +i，下方应趋于 -i（见第 3 题公式或 tan(i eta)=i tanh eta）；译文照译，解答中已更正。
+% ERRATA: §232 中 K/k 的论证在 sin Y=0 时分母商趋于 0 而失效，须改用 sin Y 的差商（此时 cos Y=+-1）；原文未作此区分。
+
+
+% ===== ch10-04.tex =====
+% Hardy《纯数学教程》第十章分块 ch10-04（§233--§236）
+\hpar{233}{$\cos z$ 与 $\sin z$ 的幂级数}
+由上一节的结果以及 §228 的方程 (1)，立即得到
+\[
+\cos z = 1 - \frac{z^{2}}{2!} + \frac{z^{4}}{4!} - \dots,\quad
+\sin z = z - \frac{z^{3}}{3!} + \frac{z^{5}}{5!} - \dots
+\]
+对 $z$ 的一切值成立。这些结果对实数 $z$ 已在习题 LVI 第 1 题中证明。
+
+\exgroup{XCVI}
+\textbf{1.} 用 $\cos z$ 与 $\sin z$ 的幂级数计算 $\cos i$ 与 $\sin i$，精确到小数点后两位。
+
+\textbf{2.} 证明 $|\cos z| \leq \cosh|z|$ 且 $|\sin z| \leq \sinh|z|$。
+
+\textbf{3.} 证明：若 $|z| < 1$，则 $|\cos z| < 2$ 且 $|\sin z| < \frac{6}{5}|z|$。
+
+\textbf{4.} 由于 $\sin 2z = 2\sin z \cos z$，我们有
+\[
+(2z) - \frac{(2z)^{3}}{3!} + \frac{(2z)^{5}}{5!} - \dots
+  = 2\left(z - \frac{z^{3}}{3!} + \dots\right)
+     \left(1 - \frac{z^{2}}{2!} + \dots\right).
+\]
+将右边的两个级数相乘（§195），再比较系数（§194），证明
+\[
+\binom{2n + 1}{1} + \binom{2n + 1}{3} + \dots + \binom{2n + 1}{2n + 1} = 2^{2n}.
+\]
+用二项式定理验证这一结果。再从方程
+\[
+\cos^{2}z + \sin^{2}z = 1,\quad
+\cos2z = 2\cos^{2}z - 1 = 1 - 2\sin^{2}z
+\]
+推出类似的恒等式。
+
+\textbf{5.} 证明
+\[
+\exp\{(1 + i)z\}
+  = \sum_{0}^{\infty} 2^{\frac{1}{2}n} \exp(\frac{1}{4}n\pi i) \frac{z^{n}}{n!}.
+\]
+
+\textbf{6.} 将 $\cos z \cosh z$ 展开为 $z$ 的幂。[我们有
+\begin{align*}
+\cos z \cosh z + i\sin z \sinh z
+  &= \cos\{(1 - i)z\}
+   = \frac{1}{2} [\exp\{(1 + i)z\} + \exp\{-(1 + i)z\}]\\
+  &= \frac{1}{2} \sum_{0}^{\infty} 2^{\frac{1}{2}n}
+       \{1 + (-1)^{n}\} \exp(\frac{1}{4}n\pi i) \frac{z^{n}}{n!},
+\end{align*}
+同理
+\[
+\cos z \cosh z - i\sin z \sinh z = \cos (1 + i)z
+  = \frac{1}{2} \sum_{0}^{\infty} 2^{\frac{1}{2}n}
+      \{1 + (-1)^{n}\} \exp(-\frac{1}{4}n\pi i) \frac{z^{n}}{n!}.
+\]
+于是
+\[
+\cos z \cosh z
+  = \frac{1}{2} \sum_{0}^{\infty} 2^{\frac{1}{2}n}\{1 + (-1)^{n}\} \cos \frac{1}{4}n\pi \frac{z^{n}}{n!}
+  = 1 - \frac{2^{2}z^{4}}{4!} + \frac{2^{4}z^{8}}{8!} - \dots.\text{]}
+\]
+
+\textbf{7.} 将 $\sin z \sinh z$、$\cos z \sinh z$ 与 $\sin z \cosh z$ 展开为 $z$ 的幂。
+
+\textbf{8.} 将 $\sin^{2} z$ 与 $\sin^{3} z$ 展开为 $z$ 的幂。[用公式
+\[
+\sin^{2} z = \frac{1}{2} (1 - \cos 2z),\quad
+\sin^{3} z = \frac{1}{4} (3\sin z - \sin 3z),\ \dots.
+\]
+显然，同样的方法可用来展开 $\cos^{n} z$ 与 $\sin^{n} z$，其中 $n$ 为任意整数。]
+
+\textbf{9.} 求级数
+\[
+C = 1 + \frac{\cos z}{1!} + \frac{\cos 2z}{2!} + \frac{\cos 3z}{3!} +\dots,\quad
+S = \frac{\sin z}{1!} + \frac{\sin 2z}{2!} + \frac{\sin 3z}{3!} + \dots
+\]
+的和。
+
+[这里
+\begin{align*}
+C + iS &= 1 + \frac{\exp(iz)}{1!} + \frac{\exp(2iz)}{2!} + \dots
+   = \exp\{\exp(iz)\} \\
+  &= \exp(\cos z) \{\cos(\sin z) + i\sin(\sin z)\},
+\end{align*}
+同理
+\[
+C - iS = \exp\{\exp(-iz)\} = \exp(\cos z)\{\cos(\sin z) - i\sin(\sin z)\}.
+\]
+于是
+\[
+C = \exp(\cos z)\cos(\sin z),\quad
+S = \exp(\cos z)\sin(\sin z).\text{]}
+\]
+
+\textbf{10.} 求
+\[
+1 + \frac{a\cos z}{1!} + \frac{a^{2}\cos 2z}{2!} + \dots,\quad
+\frac{a\sin z}{1!} + \frac{a^{2}\sin 2z}{2!} + \dots
+\]
+的和。
+
+\textbf{11.} 求
+\[
+1 - \frac{\cos 2z}{2!} + \frac{\cos 4z}{4!} - \dots,\quad
+\frac{\cos z}{1!} - \frac{\cos 3z}{3!} + \dots
+\]
+的和，以及相应的含正弦的级数的和。
+
+\textbf{12.} 证明
+\begin{align*}
+&1 + \frac{\cos 4z}{4!} + \frac{\cos 8z}{8!} + \dots\\
+&\qquad= \frac{1}{2}\{\cos(\cos z) \cosh(\sin z) + \cos(\sin z) \cosh(\cos z)\}.
+\end{align*}
+
+\textbf{13.} 证明 $\cos(x + h)$ 与 $\sin(x + h)$ 按 $h$ 的幂的展开式（习题 LVI 第 1 题）对 $x$ 与 $h$ 的一切值都成立，不论它们是实数还是复数。
+
+\hpar{234}{对数级数}
+我们曾在 §213 中得到
+\[
+\log(1 + z) = z - \frac{1}{2} z^{2} + \frac{1}{3} z^{3} - \dots
+\qquad (1)
+\]
+其中 $z$ 为实数且绝对值小于 $1$。当 $z$ 取模小于 $1$ 的任意复数值时，右边的级数收敛，事实上是绝对收敛的。自然会想到，方程 (1) 对这样的复数 $z$ 仍然成立。这一点可以把 §213 的论证稍加修改来证明。事实上我们要证明的还要多一些，即 (1) 对一切满足 $|z| \leq 1$ 的 $z$ 都成立，惟一例外的是 $z=-1$。\index{duishujishu@对数级数}
+
+还记得，$\log(1 + z)$ 是 $\operatorname{Log}(1 + z)$ 的主值，并且
+\[
+\log(1 + z) = \int_{C} \frac{du}{u},
+\]
+其中 $C$ 是复变量 $u$ 的平面上连接点 $1$ 与 $1 + z$ 的直线段。我们可以假定 $z$ 不是实数，因为公式 (1) 对实数 $z$ 已经证明过了。
+
+若令
+\[
+z = r(\cos\theta + i\sin\theta) = \zeta r,
+\]
+于是 $|r| \leq 1$，再令
+\[
+u = 1 + \zeta t,
+\]
+则当 $t$ 从 $0$ 增大到 $r$ 时，$u$ 描出 $C$。并且
+\begin{align*}
+\int_{C} \frac{du}{u}
+  &= \int_{0}^{r} \frac{\zeta\, dt}{1 + \zeta t} \\
+  &= \int_{0}^{r} \left\{\zeta - \zeta^{2} t + \zeta^{3} t^{2} - \dots
+     + (-1)^{m-1} \zeta^{m} t^{m-1}
+     + \frac{(-1)^{m} \zeta^{m+1} t^{m}}{1 + \zeta t}\right\} dt \\
+  &= \zeta r - \frac{(\zeta r)^{2}}{2} + \frac{(\zeta r)^{3}}{3} - \dots
+     + (-1)^{m-1} \frac{(\zeta r)^{m}}{m} + R_{m} \\
+  &= z - \frac{z^{2}}{2} + \frac{z^{3}}{3} - \dots
+     + (-1)^{m-1} \frac{z^{m}}{m} + R_{m},
+\qquad (2)
+\end{align*}
+其中
+\[
+R_{m} = (-1)^{m} \zeta^{m+1} \int_{0}^{r} \frac{t^{m}\, dt}{1 + \zeta t}.
+\qquad (3)
+\]
+
+由 §164 的方程 (1) 可得
+\[
+|R_{m}| \leq \int_{0}^{r} \frac{t^{m}\, dt}{|1 + \zeta t|}.
+\qquad (4)
+\]
+而 $|1 + \zeta t|$ 即 $|u|$，永远不小于 $\varpi$，即从 $O$ 向直线 $C$ 所作垂线的长度。\footnote{由于 $z$ 不是实数，$C$ 延长后不可能通过 $O$。建议读者画一幅图来说明这一论证。}
+于是
+\[
+|R_{m}| \leq \frac{1}{\varpi} \int_{0}^{r} t^{m}\, dt
+  = \frac{r^{m+1}}{(m + 1) \varpi}
+  \leq \frac{1}{(m + 1) \varpi},
+\]
+所以当 $m \to \infty$ 时 $R_{m} \to 0$。由 (2) 可得
+\[
+\log(1 + z) = z - \frac{1}{2} z^{2} + \frac{1}{3} z^{3} - \dots.
+\qquad (5)
+\]
+
+当然，我们在证明过程中已经表明该级数收敛；不过这一点此前已经证明过（习题 LXXX 第 4 题）。事实上，当 $|z| < 1$ 时级数绝对收敛，当 $|z| = 1$ 时条件收敛。
+
+把 $z$ 换成 $-z$，得到
+\[
+\log \left(\frac{1}{1 - z}\right)
+  = -\log(1 - z)
+  = z + \frac{1}{2} z^{2} + \frac{1}{3} z^{3} + \dots.
+\qquad (6)
+\]
+
+\hpar{235}{}
+现在
+\begin{align*}
+\log(1 + z)
+  &= \log\{(1 + r \cos\theta) + ir\sin\theta\} \\
+  &= \frac{1}{2} \log(1 + 2r\cos\theta + r^{2})
+     + i\arctan \left(\frac{r\sin\theta}{1 + r\cos\theta}\right).
+\end{align*}
+这里反正切必须取介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间的那个值。因为 $1 + z$ 是由从 $-1$ 到 $z$ 的线段所表示的向量，当 $z$ 位于圆 $|z| = 1$ 之内时，$\arg(1 + z)$ 的主值总介于这两个界限之间。\footnote{见前一脚注。}
+
+由于 $z^{m} = r^{m}(\cos m\theta + i\sin m\theta)$，在 §234 的方程 (5) 中令实部与虚部分别相等，得到
+\begin{align*}
+\frac{1}{2} \log(1 + 2r\cos\theta + r^{2})
+  &= r\cos\theta - \frac{1}{2}r^{2} \cos 2\theta
+                 + \frac{1}{3}r^{3} \cos 3\theta - \dots, \\
+\arctan \left(\frac{r\sin\theta}{1 + r\cos\theta}\right)
+  &= r\sin\theta - \frac{1}{2}r^{2} \sin 2\theta
+                 + \frac{1}{3}r^{3} \sin 3\theta - \dots.
+\end{align*}
+这些方程在 $0 \leq r \leq 1$ 且 $\theta$ 取一切值时成立，只是当 $r = 1$ 时，$\theta$ 不得等于 $\pi$ 的奇数倍。不难看出，它们在 $-1 \leq r \leq 0$ 时也成立，只是当 $r = -1$ 时，$\theta$ 不得等于 $\pi$ 的偶数倍。
+
+特别有趣的是 $r = 1$ 的情形。此时我们有
+\begin{align*}
+\log(1 + z) = \log(1 + \cos\theta + i\sin\theta)
+  &= \frac{1}{2} \log(2 + 2\cos\theta)
+       + i\arctan\left(\frac{\sin\theta}{1 + \cos\theta}\right) \\
+  &= \frac{1}{2} \log(4\cos^{2} \frac{1}{2}\theta) + \frac{1}{2}i\theta,
+\end{align*}
+只要 $-\pi < \theta < \pi$。于是
+\begin{align*}
+\cos\theta - \frac{1}{2} \cos 2\theta + \frac{1}{3} \cos 3\theta - \dots
+  &= \frac{1}{2} \log(4\cos^{2} \frac{1}{2}\theta), \\
+\sin\theta - \frac{1}{2} \sin 2\theta + \frac{1}{3} \sin 3\theta - \dots
+  &= \frac{1}{2} \theta.
+\end{align*}
+对 $\theta$ 的其他值，级数的和很容易求得，因为它们是 $\theta$ 的以 $2\pi$ 为周期的周期函数。这样，余弦级数的和对一切 $\theta$ 都是 $\frac{1}{2} \log(4\cos^{2} \frac{1}{2}\theta)$，惟 $\pi$ 的奇数倍除外（对这些值级数发散）；而正弦级数的和在 $(2k - 1)\pi < \theta < (2k + 1)\pi$ 时为 $\frac{1}{2} (\theta - 2k\pi)$，在 $\theta$ 为 $\pi$ 的奇数倍时为零。正弦级数所表示的函数的图像见图 58。该函数在 $\theta = (2k + 1)\pi$ 处不连续。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.52cm,y=1.55cm,>=Stealth]
+  % 坐标轴
+  \draw[->,thick,deepblue] (-10.6,0) -- (10.6,0) node[right] {$\theta$};
+  \draw[->,thick,deepblue] (0,-2.15) -- (0,2.15) node[above] {$y$};
+  % 锯齿波三段：y=(theta-2k pi)/2
+  \foreach \k in {-1,0,1} {
+    \draw[very thick,softred]
+      ({(2*\k-1)*3.14159},-1.5708) -- ({(2*\k+1)*3.14159},1.5708);
+    \draw[softred,fill=white,thick] ({(2*\k-1)*3.14159},-1.5708) circle (2.2pt);
+    \draw[softred,fill=white,thick] ({(2*\k+1)*3.14159},1.5708) circle (2.2pt);
+  }
+  % 奇数倍 pi 处的函数值 0
+  \foreach \x in {-9.42478,-3.14159,3.14159,9.42478} {
+    \fill[softgreen] (\x,0) circle (2.6pt);
+  }
+  % 刻度与标注
+  \foreach \x/\lab in {-6.28319/{$-2\pi$},-3.14159/{$-\pi$},3.14159/{$\pi$},6.28319/{$2\pi$}} {
+    \draw[deepblue] (\x,0.07) -- (\x,-0.07);
+    \node[below,deepblue] at (\x,-0.12) {\lab};
+  }
+  \node[below left,deepblue] at (0,-0.05) {$0$};
+  \draw[deepblue] (0.12,1.5708) -- (-0.12,1.5708);
+  \node[left,deepblue] at (-0.15,1.5708) {$\frac{\pi}{2}$};
+  \draw[deepblue] (0.12,-1.5708) -- (-0.12,-1.5708);
+  \node[left,deepblue] at (-0.15,-1.5708) {$-\frac{\pi}{2}$};
+  \node[softpurple] at (1.55,1.15) {$y=\frac{1}{2}\theta$};
+  \node[softgreen] at (4.9,-0.55) {$\theta=\pi$ 处函数值为 $0$};
+\end{tikzpicture}
+\caption{图 58：正弦级数 $\sin\theta-\frac12\sin2\theta+\frac13\sin3\theta-\dots$ 的和的图像（示意图）：在 $(2k-1)\pi<\theta<(2k+1)\pi$ 上等于 $\frac12(\theta-2k\pi)$，在 $\theta=(2k+1)\pi$ 处为 $0$，函数在这些点不连续；空心点表示线段端点不取该值，实心点表示实际函数值。}
+\end{figure}
+
+\begin{remark}
+若在 (5) 中以 $iz$ 与 $-iz$ 代替 $z$ 再相减，得到
+\[
+\frac{1}{2i} \log\left(\frac{1 + iz}{1 - iz}\right)
+  = z - \frac{1}{3}z^{3} + \frac{1}{5}z^{5} - \dots.
+\]
+若 $z$ 为实数且绝对值小于 $1$，由 §231 的结果便得到公式
+\[
+\arctan z = z - \frac{1}{3}z^{3} + \frac{1}{5}z^{5} - \dots,
+\]
+这已在 §214 中用不同的方法证明过。
+\end{remark}
+
+\exgroup{XCVII}
+\textbf{1.} 证明：在任意满足 $a > b$ 的三角形中，
+\[
+\log c = \log a - \frac{b}{a} \cos C - \frac{b^{2}}{2a^{2}} \cos 2C - \dots.
+\]
+[用公式 $\log c = \frac{1}{2} \log(a^{2} + b^{2} - 2ab\cos C )$。]
+
+\textbf{2.} 证明：若 $-1 < r < 1$ 且 $-\frac{1}{2}\pi < \theta < \frac{1}{2}\pi$，则
+\[
+r\sin 2\theta
+  - \frac{1}{2}r^{2} \sin 4\theta
+  + \frac{1}{3}r^{3} \sin 6\theta - \dots
+  = \theta - \arctan \left\{\left(\frac{1 - r}{1 + r}\right) \tan\theta\right\},
+\]
+其中反正切介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间。求该级数对 $\theta$ 的一切其他值的和。
+
+\textbf{3.} 考虑 $\log(1 + iz)$ 与 $\log(1 - iz)$ 按 $z$ 的幂的展开式，证明：若 $-1 < r < 1$，则
+\begin{align*}
+&r\sin\theta + \frac{1}{2}r^{2} \cos 2\theta
+  - \frac{1}{3}r^{3} \sin 3\theta
+  - \frac{1}{4}r^{4} \cos 4\theta + \dots
+  = \frac{1}{2} \log(1 + 2r \sin\theta + r^{2}),\\
+&r\cos\theta + \frac{1}{2}r^{2} \sin 2\theta
+  - \frac{1}{3}r^{3} \cos 3\theta
+  - \frac{1}{4}r^{4} \sin 4\theta + \dots
+  = \arctan \left(\frac{r\cos\theta}{1 - r\sin\theta}\right),\\
+&r\sin\theta - \frac{1}{3}r^{3} \sin 3\theta + \dots
+  = \frac{1}{4} \log\left(\frac{1 + 2r \sin\theta + r^{2}}
+                                  {1 - 2r \sin\theta + r^{2}}\right),\\
+&r\cos\theta - \frac{1}{3}r^{3} \cos 3\theta + \dots
+  = \frac{1}{2} \arctan \left(\frac{2r\cos\theta}{1 - r^{2}}\right),
+\end{align*}
+其中各反正切都介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间。
+
+\textbf{4.} 证明
+\begin{align*}
+&\cos\theta \cos\theta - \frac{1}{2} \cos 2\theta \cos^{2}\theta
+  + \frac{1}{3} \cos 3\theta \cos^{3} \theta - \dots
+  = \frac{1}{2} \log(1 + 3\cos^{2} \theta),\\
+&\sin\theta \sin\theta - \frac{1}{2} \sin 2\theta \sin^{2}\theta
+  + \frac{1}{3} \sin 3\theta \sin^{3} \theta - \dots
+  = \operatorname{arccot} (1 + \cot\theta + \cot^{2}\theta),
+\end{align*}
+其中反余切介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间；并求级数
+\[
+\cos\theta \sin\theta - \frac{1}{2} \cos 2\theta \sin^{2}\theta + \dots,\quad
+\sin\theta \cos\theta - \frac{1}{2} \sin 2\theta \cos^{2}\theta + \dots
+\]
+的和的类似表达式。
+
+\hpar{236}{对数级数的一些应用。指数极限}
+设 $z$ 为任意复数，$h$ 为实数且充分小，使得 $|hz| < 1$。则
+\[
+\log(1 + hz) = hz - \frac{1}{2}(hz)^{2} + \frac{1}{3}(hz)^{3} - \dots,
+\]
+于是
+\[
+\frac{\log(1 + hz)}{h} = z + \phi(h, z),
+\]
+其中
+\begin{gather*}
+\phi(h, z) = -\frac{1}{2}hz^{2}
+  + \frac{1}{3}h^{2}z^{3}
+  - \frac{1}{4}h^{3}z^{4} + \dots,\\
+|\phi(h, z)| < |hz^{2}| (1 + |hz| + |h^{2}z^{2}| + \dots)
+  = \frac{|hz^{2}|}{1 - |hz|},
+\end{gather*}
+所以当 $h \to 0$ 时 $\phi(h, z) \to 0$。由此得到
+\[
+\lim_{h\to 0} \frac{\log(1 + hz)}{h} = z.
+\qquad (1)
+\]
+\index{zhishujixian@指数极限}
+
+特别地，若取 $h = 1/n$，其中 $n$ 为正整数，则得到
+\[
+\lim_{n\to \infty} n\log \left(1 + \frac{z}{n}\right) = z,
+\]
+于是
+\[
+\lim_{n\to \infty} \left(1 + \frac{z}{n}\right)^{n}
+  = \lim_{n\to \infty} \exp\left\{n\log\left(1 + \frac{z}{n}\right)\right\}
+  = \exp z.
+\qquad (2)
+\]
+这是 §208 中对实数 $z$ 所证结果的推广。
+
+由 (1) 还可以推出下一节将要用到的一些其他结果。若 $t$ 与 $h$ 为实数且 $h$ 充分小，则
+\[
+\frac{\log(1 + tz + hz) - \log(1 + tz)}{h}
+  = \frac{1}{h}\log\left(1 + \frac{hz}{1 + tz}\right)
+\]
+当 $h \to 0$ 时趋于极限 $z/(1 + tz)$。于是
+\[
+\frac{d}{dt} \{\log(1 + tz)\} = \frac{z}{1 + tz}.
+\qquad (3)
+\]
+
+我们还需要 $(1 + tz)^{m}$ 对 $t$ 求导的公式，其中 $m$ 为任意实数或复数。首先注意，若 $\phi(t) = \psi(t) + i\chi(t)$ 是 $t$ 的复值函数，其实部与虚部 $\psi(t)$ 与 $\chi(t)$ 都可导，则
+\begin{align*}
+\frac{d}{dt}(\exp\phi)
+  &= \frac{d}{dt}\{(\cos\chi + i\sin\chi) \exp\psi\}\\
+  &= \{(\cos\chi + i\sin\chi) \psi' + (-\sin\chi + i\cos\chi)\chi'\} \exp\psi\\
+  &= (\psi' + i\chi')(\cos\chi + i\sin\chi) \exp\psi\\
+  &= (\psi' + i\chi') \exp(\psi + i\chi) = \phi' \exp\phi,
+\end{align*}
+所以 $\exp\phi$ 的求导法则与 $\phi$ 为实数时相同。由此我们有
+\begin{align*}
+\frac{d}{dt}(1 + tz)^{m}
+  &= \frac{d}{dt} \exp\{m\log(1 + tz)\}\\
+  &= \frac{mz}{1 + tz} \exp\{m\log(1 + tz)\}\\
+  &= mz(1 + tz)^{m-1}.
+\qquad (4)
+\end{align*}
+这里 $(1 + tz)^{m}$ 与 $(1 + tz)^{m-1}$ 都取主值。
+
+% ERRATA: §234 原文 "when $\DPtypo{z|}{|z|} < 1$" 为底本排印标记，实指 |z|<1，译文已作 |z|<1。
+% ERRATA: §236 原文 "whose real and imaginary parts $\phi(t)$ and $\chi(t)$" 中 $\phi(t)$ 应为 $\psi(t)$（real part is psi, not phi），译文已按 $\psi(t)$ 译出。
+
+
+% ===== ch10-05.tex =====
+% Hardy《纯数学教程》第十章末分块 ch10-05（§237、习题 XCVIII、第十章杂题）
+\hpar{237}{二项式定理的一般形式}
+我们已经证明（§215），级数
+\[
+1 + \binom{m}{1} z + \binom{m}{2} z^{2} + \dots
+\]
+的和是 $(1 + z)^{m} = \exp\{m\log(1 + z)\}$，其中 $m$ 取一切实数值，$z$ 取 $-1$ 与 $1$ 之间的一切实数值。若 $a_{n}$ 是 $z^{n}$ 的系数，则
+\[
+\left|\frac{a_{n+1}}{a_{n}}\right| = \left|\frac{m - n}{n + 1}\right| \to 1,
+\]
+无论 $m$ 是实数还是复数。因此（习题 LXXX 第 3 题），只要 $z$ 的模小于 $1$，级数总是收敛的；我们现在要证明，它的和仍是 $\exp\{m\log(1 + z)\}$，即 $(1 + z)^{m}$ 的主值\index{erxiangshi jishu@二项式级数}。
+
+由 §236 可知，若 $t$ 是实数，则
+\[
+\frac{d}{dt}(1 + tz)^{m} = mz(1 + tz)^{m-1},
+\]
+其中 $z$ 与 $m$ 取任意实数值或复数值，两边都取主值。因此，若 $\phi(t) = (1 + tz)^{m}$，则
+\[
+\phi^{(n)}(t) = m(m - 1) \dots (m - n + 1)z^{n} (1 + tz)^{m-n}.
+\]
+此公式在 $t = 0$ 时仍成立，于是
+\[
+\frac{\phi^{(n)}(0)}{n!} = \binom{m}{n} z^{n}.
+\]
+
+现在，由 §164 末尾的注记，我们有
+\[
+\phi(1) = \phi(0) + \phi'(0) + \frac{\phi''(0)}{2!} + \dots
+  + \frac{\phi^{(n-1)}(0)}{(n - 1)!} + R_{n},
+\]
+其中
+\[
+R_{n} = \frac{1}{(n - 1)!}\int_{0}^{1} (1 - t)^{n-1} \phi^{(n)}(t)\, dt.
+\]
+但若 $z = r(\cos\theta + i\sin\theta)$，则
+\[
+|1 + tz| = \sqrt{1 + 2tr\cos\theta + t^{2}r^{2}} \geq 1 - tr,
+\]
+因此
+\begin{align*}
+|R_{n}|
+  &< \frac{|m(m - 1) \dots (m - n + 1)|}{(n - 1)!}\,
+       r^{n} \int_{0}^{1} \frac{(1 - t)^{n-1}}{(1 - tr)^{n-m}}\, dt\\
+  &< \frac{|m(m - 1) \dots (m - n + 1)|}{(n - 1)!}\,
+       \frac{(1 - \theta)^{n-1} r^{n}}{(1 - \theta r)^{n-m}},
+\end{align*}
+其中 $0 < \theta < 1$；于是（参看 §163）
+\[
+|R_{n}| < K\frac{|m(m - 1) \dots (m - n + 1)|}{(n - 1)!}\, r^{n} = \rho_{n},
+\]
+比如说。但
+\[
+\frac{\rho_{n+1}}{\rho_{n}} = \frac{|m - n|}{n}r \to r,
+\]
+故（习题 XXVII 第 6 题）当 $n \to \infty$ 时 $\rho_{n} \to 0$，从而 $R_{n} \to 0$。于是我们得到下述定理。
+
+\begin{theorem}
+二项式级数
+\[
+1 + \binom{m}{1} z + \binom{m}{2} z^{2} + \dots
+\]
+的和是 $\exp\{m\log(1 + z)\}$，其中对数取主值；此结论对 $m$ 的一切值（实数或复数）以及满足 $|z| < 1$ 的一切 $z$ 成立。
+\end{theorem}
+
+关于二项式级数更完整的讨论，包括 $|z| = 1$ 这一较困难的情形，可见布罗姆维奇（Bromwich）《无穷级数》（\textit{Infinite Series}）第 225 页起。
+
+\exgroup{XCVIII}
+\textbf{1.} 设 $m$ 为实数。由于
+\[
+\log(1 + z) = \frac{1}{2} \log(1 + 2r\cos\theta + r^{2})
+  + i\arctan\left(\frac{r\sin\theta}{1 + r\cos\theta}\right),
+\]
+我们得到
+\begin{align*}
+\sum_{0}^{\infty} \binom{m}{n} z^{n}
+  &= \exp\left\{\frac{1}{2}m \log(1 + 2r\cos\theta + r^{2})\right\} \\
+     &\qquad\cdot \operatorname{cis} \left\{m\arctan\frac{r\sin\theta}{1 + r\cos\theta}\right\} \\
+  &= (1 + 2r\cos\theta + r^{2})^{\frac{1}{2}m} \\
+     &\qquad\cdot \operatorname{cis} \left\{m\arctan\frac{r\sin\theta}{1 + r\cos\theta}\right\},
+\end{align*}
+其中一切反正切都介于 $-\frac{1}{2}\pi$ 与 $\frac{1}{2}\pi$ 之间。特别地，取 $\theta = \frac{1}{2}\pi$、$z = ir$，并令实部与虚部分别相等，得到
+\begin{align*}
+1 - \binom{m}{2} r^{2} + \binom{m}{4} r^{4} - \dots
+  &= (1 + r^{2})^{\frac{1}{2}m} \cos(m\arctan r), \\
+\binom{m}{1} r - \binom{m}{3} r^{3} + \binom{m}{5} r^{5} - \dots
+  &= (1 + r^{2})^{\frac{1}{2}m} \sin(m\arctan r).
+\end{align*}
+
+\textbf{2.} 当 $m = 1$、$2$、$3$ 时验证习题 1 的公式。[当然，当 $m$ 是正整数时级数是有限的。]
+
+\textbf{3.} 证明：若 $0 \leq r < 1$，则
+\begin{align*}
+1 - \frac{1\cdot 3}{2\cdot 4} r^{2} + \frac{1\cdot 3\cdot 5\cdot 7}{2\cdot 4\cdot 6\cdot 8} r^{4} - \dots
+  &= \sqrt{\frac{\sqrt{1 + r^{2}} + 1}{2(1 + r^{2})}}, \\
+\frac{1}{2} r - \frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6} r^{3} + \frac{1\cdot 3\cdot 5\cdot 7\cdot 9}{2\cdot 4\cdot 6\cdot 8\cdot 10} r^{5} - \dots
+  &= \sqrt{\frac{\sqrt{1 + r^{2}} - 1}{2(1 + r^{2})}}.
+\end{align*}
+[在习题 1 的最后两个公式中取 $m = -\frac{1}{2}$。]
+
+\textbf{4.} 证明：若 $-\frac{1}{4}\pi < \theta < \frac{1}{4}\pi$，则对 $m$ 的一切实数值，
+\begin{align*}
+\cos m\theta &= \cos^{m} \theta \left\{1 - \binom{m}{2} \tan^{2} \theta
+      + \binom{m}{4} \tan^{4} \theta - \dots\right\}, \\
+\sin m\theta &= \cos^{m} \theta \left\{\binom{m}{1} \tan\theta
+      - \binom{m}{3} \tan^{3} \theta + \dots\right\}.
+\end{align*}
+[这些结果可由方程
+\[
+\cos m\theta + i\sin m\theta
+  = (\cos\theta + i\sin\theta )^{m}
+  = \cos^{m} \theta(1 + i\tan\theta)^{m}
+\]
+立即得出。]
+
+\textbf{5.} 我们曾用级数的直接相乘证明（习题 LXXXI 第 6 题）：$f(m, z) = \sum\binom{m}{n} z^{n}$（其中 $|z| < 1$）满足函数方程
+\[
+f(m, z) f(m', z) = f(m + m', z).
+\]
+用与 §216 类似的论证，并不假定第 423 页的一般结果，推出：若 $m$ 是实有理数，则
+\[
+f(m, z) = \exp\{m\log(1 + z)\}.
+\]
+
+\textbf{6.} 若 $z$ 与 $\mu$ 是实数，且 $-1 < z < 1$，则
+\[
+\sum \binom{i\mu}{n} z^{n} = \cos\{\mu\log(1 + z)\} + i\sin\{\mu\log(1 + z)\}.
+\]
+
+\subsection*{第十章杂题}
+\addcontentsline{toc}{section}{第十章杂题}
+
+\textbf{1.} 证明 $i^{\log(1+i)}$ 的实部是
+\[
+e^{(4k+1)\pi^{2}/8 } \cos \left\{\frac{1}{4}(4k + 1)\pi\log 2\right\},
+\]
+其中 $k$ 是任意整数。
+
+\textbf{2.} 若 $a\cos\theta + b\sin\theta + c = 0$，其中 $a$、$b$、$c$ 是实数且 $c^{2} > a^{2} + b^{2}$，则
+\[
+\theta = m\pi + \alpha
+  \pm i\log \frac{|c| + \sqrt{c^{2} - a^{2} - b^{2}}}{\sqrt{a^{2} + b^{2}}},
+\]
+其中当 $c$ 为正时 $m$ 是任意奇整数，当 $c$ 为负时 $m$ 是任意偶整数，而 $\alpha$ 是余弦与正弦分别为 $a/\sqrt{a^{2} + b^{2}}$ 与 $b/\sqrt{a^{2} + b^{2}}$ 的角。
+
+\textbf{3.} 证明：若 $\theta$ 是实数且 $\sin\theta \sin\phi = 1$，则
+\[
+\phi = \left(k + \frac{1}{2}\right)\pi \pm i\log \cot \frac{1}{2}(k\pi + \theta),
+\]
+其中当 $\sin\theta$ 为正时 $k$ 是任意偶整数，当 $\sin\theta$ 为负时 $k$ 是任意奇整数。
+
+\textbf{4.} 证明：若 $x$ 是实数，则
+\begin{gather*}
+\frac{d}{dx} \exp\{(a + ib)x\} = (a + ib) \exp\{(a + ib) x\}, \\
+\int \exp \{(a + ib)x\}\, dx = \frac{\exp\{(a + ib)x\}}{a + ib}.
+\end{gather*}
+由此推出习题 LXXXVII 第 3 题的结果。
+
+\textbf{5.} 证明：若 $a > 0$，则 $\displaystyle\int_{0}^{\infty} \exp\{-(a + ib)x\}\, dx = \frac{1}{a + ib}$，并由此推出习题 LXXXVII 第 5 题的结果。
+
+\textbf{6.} 证明：若 $(x/a)^{2} + (y/b)^{2} = 1$ 是椭圆的方程，$f(x, y)$ 表示另一条任意代数曲线方程中最高次的那些项，则椭圆与该曲线交点的离心角之和与
+\[
+-i\{\log f(a, ib) - \log f(a, -ib)\}
+\]
+相差 $2\pi$ 的倍数。
+
+[离心角由 $f(a\cos\alpha, b\sin\alpha) + \dots = 0$ 给出，即由
+\[
+f\left\{\frac{1}{2} a  \left(u + \frac{1}{u}\right),\
+       -\frac{1}{2} ib \left(u - \frac{1}{u}\right) \right\} + \dots = 0
+\]
+给出，其中 $u = \exp i\alpha$；而 $\sum\alpha$ 等于 $-i\operatorname{Log} P$ 的诸值之一，其中 $P$ 是此方程诸根的乘积。]
+
+\textbf{7.} 确定方程 $\tan z = az$ 的根的个数与近似位置，其中 $a$ 是实数。
+
+[我们已经知道（习题 XVII 第 4 题），此方程有无穷多个实根。现设 $z = x + iy$，令实部与虚部分别相等，得到
+\[
+\sin 2x/(\cos 2x + \cosh 2y) = ax,\quad
+\sinh 2y/(\cos 2x + \cosh 2y) = ay,
+\]
+于是除非 $x$ 或 $y$ 为零，我们有
+\[
+(\sin 2x)/2x = (\sinh 2y)/2y.
+\]
+这是不可能的，因为左边数值上小于 $1$，右边数值上大于 $1$。故 $x = 0$ 或 $y = 0$。若 $y = 0$，便回到方程的实根。若 $x = 0$，则 $\tanh y = ay$。容易看出：当 $a \leq 0$ 或 $a \geq 1$ 时，此方程除零外没有实根；当 $0 < a < 1$ 时，有两个这样的根。因此，当 $0 < a < 1$ 时有两个纯虚根；否则一切根都是实根。]
+
+\textbf{8.} 方程 $\tan z = az + b$（其中 $a$ 与 $b$ 是实数，$b$ 不等于零）当 $a \leq 0$ 时没有复根。若 $a > 0$，则一切复根的实部在数值上都大于 $|b/2a|$。
+
+\textbf{9.} 方程 $\tan z = a/z$（其中 $a$ 是实数）没有复根，但当 $a < 0$ 时有两个纯虚根。
+
+\textbf{10.} 方程 $\tan z = a\tanh cz$（其中 $a$ 与 $c$ 是实数）有无穷多个实根与纯虚根，但没有复根。
+
+\textbf{11.} 证明：若 $x$ 是实数，则
+\[
+e^{ax} \cos bx = \sum_{0}^{\infty} \frac{x^{n}}{n!} \left\{
+  a^{n} - \binom{n}{2} a^{n-2} b^{2} + \binom{n}{4} a^{n-4} b^{4} - \dots
+\right\},
+\]
+其中大括号内有 $\frac{1}{2}(n + 1)$ 或 $\frac{1}{2}(n + 2)$ 项。求 $e^{ax} \sin bx$ 的类似级数。
+
+\textbf{12.} 若当 $n \to \infty$ 时 $n\phi(z, n) \to z$，则 $\{1 + \phi(z, n)\}^{n} \to \exp z$。
+
+\textbf{13.} 若 $\phi(t)$ 是实变量 $t$ 的复函数，则
+\[
+\frac{d}{dt} \log \phi(t) = \frac{\phi'(t)}{\phi(t)}.
+\]
+[用公式
+\[
+\phi = \psi + i\chi,\quad
+\log \phi = \frac{1}{2}\log(\psi^{2} + \chi^{2}) + i\arctan(\chi/\psi).
+\]
+]
+
+\textbf{14.} \textbf{变换。}在第 III 章（习题 XXI 第 21 题起，以及第三章杂题第 22 题起）中，我们讨论过由关系 $z = f(Z)$ 联系的两个变量 $z$、$Z$ 的平面中图形之间的几何关系的几个简单例子。现在我们来讨论关系中涉及对数函数、指数函数或圆函数的一些情形。
+
+首先设
+\[
+z = \exp(\pi Z/a),\quad
+Z = (a/\pi) \operatorname{Log} z,
+\]
+其中 $a$ 为正。$Z$ 的一个值对应 $z$ 的一个值，但 $z$ 的一个值对应 $Z$ 的无穷多个值。若 $x$、$y$、$r$、$\theta$ 是 $z$ 的坐标，$X$、$Y$、$R$、$\Theta$ 是 $Z$ 的坐标，则有关系
+\begin{alignat*}{2}
+x &= e^{\pi X/a} \cos(\pi Y/a),\qquad & y &= e^{\pi X/a} \sin(\pi Y/a),\\
+X &= (a/\pi) \log r, &                 Y &= (a\theta/\pi) + 2ka,
+\end{alignat*}
+其中 $k$ 是任意整数。若设 $-\pi < \theta \leq \pi$，且 $\operatorname{Log} z$ 取主值 $\log z$，则 $k = 0$，$Z$ 被限制在其平面中一条平行于 $OX$ 轴、且在轴两侧各伸展到距离 $a$ 处的带形区域内；此带形的一点对应整个 $z$ 平面的一点，反之亦然。取 $\operatorname{Log} z$ 的非主值，便得到 $z$ 平面与 $Z$ 平面中另一条宽度为 $2a$ 的带形之间的类似关系。
+
+$Z$ 平面中 $X$ 与 $Y$ 为常数的直线，分别对应 $z$ 平面中 $r$ 与 $\theta$ 为常数的圆与半径向量（射线）。后一类线中的一条对应整条平行于 $OX$ 的直线，但 $r$ 为常数的圆只对应平行于 $OY$ 的直线中长度为 $2a$ 的一段。要使 $Z$ 描出后一条直线的全部，必须使 $z$ 沿圆一圈又一圈地不断运动。
+
+\textbf{15.} 证明：$Z$ 平面中的直线对应 $z$ 平面中的等角螺线\index{dengjiao luoxian@等角螺线}。
+
+\textbf{16.} 类似地讨论变换 $z = c\cosh(\pi Z/a)$，特别要证明：整个 $z$ 平面对应 $Z$ 平面中无穷多条带形中的任意一条，每条带形都平行于 $OX$ 轴且宽度为 $2a$。还要证明：直线 $X = X_{0}$ 对应椭圆
+\[
+\left\{\frac{x}{c\cosh(\pi X_{0}/a)}\right\}^{2} +
+\left\{\frac{y}{c\sinh(\pi X_{0}/a)}\right\}^{2} = 1,
+\]
+且对 $X_{0}$ 的不同值，这些椭圆构成一个共焦系；直线 $Y = Y_{0}$ 对应相伴的共焦双曲线系。追踪当 $Z$ 描出整条直线 $X = X_{0}$ 或 $Y = Y_{0}$ 时 $z$ 的变化。当 $z$ 描出由共焦系两焦点之间的线段与 $x$ 轴的其余线段构成的退化椭圆与退化双曲线时，$Z$ 如何变化？
+
+\textbf{17.} 验证习题 16 的结果与习题 14 的结果以及第 III 章杂题第 25 题的结果相一致。[变换 $z = c\cosh(\pi Z/a)$ 可看作由变换
+\[
+z = cz_{1},\quad
+z_{1} = \frac{1}{2}\{z_{2} + (1/z_{2})\},\quad
+z_{2} = \exp(\pi Z/a)
+\]
+复合而成。]
+
+\textbf{18.} 类似地讨论变换 $z = c\tanh(\pi Z/a)$，证明直线 $X = X_{0}$ 对应共轴圆系
+\[
+\{x - c\coth(2\pi X_{0}/a)\}^{2} + y^{2} = c^{2}\operatorname{cosech}^{2}(2\pi X_{0}/a),
+\]
+而直线 $Y = Y_{0}$ 对应与之正交的共轴圆系。
+
+\textbf{19.} \textbf{球极投影与墨卡托投影。}球心在原点的单位球面上的点，从南极（坐标为 $0$、$0$、$-1$）投影到北极处的切平面上。球面上一点的坐标为 $\xi$、$\eta$、$\zeta$，切平面上取笛卡尔轴 $OX$、$OY$，分别平行于 $\xi$ 轴与 $\eta$ 轴。证明该点投影的坐标是
+\[
+x = 2\xi/(1 + \zeta),\quad
+y = 2\eta/(1 + \zeta),
+\]
+且 $x + iy = 2\tan \frac{1}{2}\theta \operatorname{cis}\phi$，其中 $\phi$ 是经度（从平面 $\eta = 0$ 量起），$\theta$ 是球面上该点的北极距（余纬）。
+
+此投影给出球面在切平面上的一幅地图，通常称为\emph{球极投影}\index{qiu ji touying@球极投影}。若现在引入新的复变量
+\[
+Z = X + iY = -i\log \frac{1}{2}z = -i\log \frac{1}{2}(x + iy),
+\]
+使得 $X = \phi$、$Y = \log \cot \frac{1}{2}\theta$，便得到 $Z$ 平面中的另一幅地图，通常称为\emph{墨卡托投影}\index{mokatuo touying@墨卡托投影}。在此地图中，纬线与经线分别表示为平行于 $X$ 轴与 $Y$ 轴的直线。
+
+\textbf{20.} 讨论由方程
+\[
+z = \operatorname{Log} \left(\frac{Z - a}{Z - b}\right)
+\]
+给出的变换，证明 $x$ 与 $y$ 为常数的直线对应 $Z$ 平面中两个正交的共轴圆系。
+
+\textbf{21.} 讨论变换
+\[
+z = \operatorname{Log} \left\{\frac{\sqrt{Z - a} + \sqrt{Z - b}}{\sqrt{b - a}}\right\},
+\]
+证明 $x$ 与 $y$ 为常数的直线对应焦点为 $Z = a$ 与 $Z = b$ 两点的共焦椭圆与双曲线。
+
+[我们有
+\begin{alignat*}{2}
+\sqrt{Z - a} + \sqrt{Z - b} &= \sqrt{b - a}\, \exp(& &x + iy), \\
+\sqrt{Z - a} - \sqrt{Z - b} &= \sqrt{b - a}\, \exp(&-&x - iy);
+\end{alignat*}
+并且可以发现
+\[
+|Z - a| + |Z - b| = |b - a|\cosh 2x,\quad
+|Z - a| - |Z - b| = |b - a|\cos 2y.
+\]
+]
+
+\textbf{22.} \textbf{变换 $z = Z^{i}$。}若 $z = Z^{i}$，其中虚数幂取主值，则
+\[
+\exp(\log r + i\theta) = z = \exp(i\log Z) = \exp(i\log R - \Theta),
+\]
+故 $\log r = -\Theta$，$\theta = \log R + 2k\pi$，其中 $k$ 是整数。由于 $k$ 的一切值给出同一点 $z$，我们设 $k = 0$，于是
+\[
+\log r = -\Theta,\quad
+\theta = \log R. \qquad (1)
+\]
+
+当 $R$ 取遍一切正值、$\Theta$ 从 $-\pi$ 变到 $\pi$ 时，$Z$ 的整个平面被覆盖：此时 $r$ 的范围是 $\exp(-\pi)$ 到 $\exp\pi$，而 $\theta$ 取遍一切实值。因此 $Z$ 平面对应由圆 $r = \exp(-\pi)$、$r = \exp\pi$ 界定的圆环；但此圆环被覆盖无穷多次。不过，若只许 $\theta$ 在 $-\pi$ 与 $\pi$ 之间变化，使圆环只被覆盖一次，则 $R$ 只能从 $\exp(-\pi)$ 变到 $\exp \pi$，于是 $Z$ 的变化被限制在一个与 $z$ 变化的圆环各方面都相似的圆环内。此外，每个圆环都必须看作沿负实轴有一道屏障，$z$（或 $Z$）不得跨越，因为它的辐角不得超出 $-\pi$ 与 $\pi$ 这两个界限。
+
+这样我们得到两个圆环之间的对应，由方程组
+\[
+z = Z^{i},\quad
+Z = z^{-i}
+\]
+给出，其中每个幂都取主值。一个平面中以原点为圆心的圆，对应另一个平面中过原点的直线。
+
+\textbf{23.} 追踪当 $Z$ 从点 $\exp \pi$ 出发，沿较大的圆按正方向运动到点 $-\exp \pi$，沿屏障、沿较小的圆按负方向、再沿屏障返回，并沿较大圆的其余部分回到原位置时，$z$ 的变化。
+
+\textbf{24.} 设每个平面都被半径为
+\[
+\dots,\quad e^{-(2n+1)\pi},\ \dots,\quad
+e^{-\pi},\quad e^{\pi},\quad e^{3\pi},\ \dots,\quad
+e^{(2n+1)\pi},\ \dots
+\]
+的圆划分成无穷多个圆环。证明如何通过在方程 $z = Z^{i}$、$Z = z^{-i}$ 中取幂的适当值，使一个平面中的任意圆环对应另一个平面中的任意圆环。
+
+\textbf{25.} 若 $z = Z^{i}$（幂取任意值），且 $Z$ 沿其平面中以原点为极点的等角螺线运动，则 $z$ 沿其平面中以原点为极点的等角螺线运动。
+
+\textbf{26.} 当 $z$ 沿实轴趋于原点时，$Z = z^{ai}$（其中 $a$ 是实数）表现如何？[$Z$ 沿一个以原点为圆心的圆一圈又一圈地运动（若 $z^{ai}$ 取主值，则是单位圆），$Z$ 的实部与虚部都作有限振荡。]
+
+\textbf{27.} 对 $Z = z^{a+bi}$（其中 $a$ 与 $b$ 是任意实数）讨论同一问题。
+
+\textbf{28.} 证明形如 $\sum\limits_{-\infty}^{\infty} a_{n}z^{nai}$（其中 $a$ 是实数）的级数的收敛区域是一个角域，即由形如 $\theta_{0} < \arg z < \theta_{1}$ 的不等式界定的区域。[此角域可以退化为一条线，也可以覆盖整个平面。]
+
+\textbf{29.} \textbf{等高线。}若 $f(z)$ 是复变量 $z$ 的函数，我们把 $|f(z)|$ 为常数的曲线称为 $f(z)$ 的\emph{等高线}\index{denggaoxian@等高线}。画出下列函数的等高线的形状：
+\begin{align*}
+&z - a && \text{（同心圆）},\\
+&(z - a)(z - b) && \text{（笛卡尔卵形线）},\\
+&(z - a)/(z - b) && \text{（共轴圆）},\\
+&\exp z && \text{（直线）}.
+\end{align*}
+
+\textbf{30.} 画出 $(z - a)(z - b)(z - c)$、$(1 + z\sqrt{3} + z^{2})/z$ 的等高线的形状。[后一函数的一些等高线画在图 59 中，标有 I--VII 的曲线分别对应 $|f(z)|$ 的值
+\[
+.10,\quad 2 - \sqrt{3} = .27,\quad
+.40,\quad 1.00,\quad 2.00,\quad
+2 + \sqrt{3} = 3.73,\quad 4.53.
+\]
+读者大概不难对任意给定有理函数的等高线形状形成一个总的认识；但深入细节会把我们带入复变函数的一般理论。]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=stealth]
+  \fill[lightblue!35] (-3.4,-2.5) rectangle (3.4,2.5);
+  \draw[->,deepblue,thick] (-3.4,0)--(3.4,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.5)--(0,2.5) node[above]{虚轴};
+  \draw[softpurple,very thick] (0,0) ellipse (3.05 and 2.15);
+  \draw[softred,thick] (0,0) ellipse (2.55 and 1.75);
+  \draw[softorange,thick] (0,0) ellipse (2.0 and 1.35);
+  \draw[softgreen,thick] plot[smooth cycle] coordinates {(-1.9,0) (-1.45,0.95) (-0.55,0.75) (0,0) (-0.55,-0.75) (-1.45,-0.95)};
+  \draw[softgreen,thick] plot[smooth cycle] coordinates {(1.9,0) (1.45,0.95) (0.55,0.75) (0,0) (0.55,-0.75) (1.45,-0.95)};
+  \foreach \p in {(-1.15,0.65),(-1.15,-0.65)}{
+    \draw[deepblue,thick] \p ellipse (0.42 and 0.30);
+    \draw[softred,thick] \p ellipse (0.24 and 0.17);
+    \fill[deepblue] \p circle (1.6pt);
+  }
+  \draw[softpurple,thick] (0,0) circle (0.30);
+  \draw[softred,thick] (0,0) circle (0.17);
+  \fill[softred] (0,0) circle (2pt) node[below right]{极点 $0$};
+  \node[deepblue] at (-1.15,1.25){零点};
+  \node[softpurple] at (2.35,1.75){VII};
+  \node[softred] at (1.95,1.35){V};
+  \node[softorange] at (1.45,1.05){IV};
+  \node[softgreen] at (-2.05,0.55){III};
+  \node[deepblue] at (-0.62,0.78){II};
+  \node[softred] at (-0.82,0.42){I};
+\end{tikzpicture}
+\caption{图 59：$|(1+\sqrt{3}z+z^{2})/z|$ 的等高线（示意图，曲线 I--VII 对应原书所列 $|f(z)|$ 的值）}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=stealth]
+  \fill[lightgreen!30] (-3.6,-2.6) rectangle (3.6,2.6);
+  \draw[->,deepblue,thick] (-3.6,0)--(3.6,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.6)--(0,2.6) node[above]{虚轴};
+  \foreach \cx in {-2.4,0,2.4}{
+    \fill[deepblue] (\cx,0) circle (1.8pt);
+    \draw[softred,thick] (\cx,0) ellipse (0.45 and 0.38);
+    \draw[softorange,thick] (\cx,0) ellipse (0.85 and 0.72);
+    \draw[softgreen,thick] (\cx,0) ellipse (1.18 and 1.05);
+  }
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{1.55+0.22*cos(150*\x)});
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{-1.55-0.22*cos(150*\x)});
+  \draw[deepblue,thick] plot[domain=-3.5:3.5,samples=80] (\x,{2.15+0.10*cos(150*\x)});
+  \draw[deepblue,thick] plot[domain=-3.5:3.5,samples=80] (\x,{-2.15-0.10*cos(150*\x)});
+  \node[softred] at (0.55,0.25){I};
+  \node[softorange] at (0.95,0.55){III};
+  \node[softpurple] at (2.9,1.95){VI};
+  \node[deepblue] at (0,-0.45){零点 $k\pi$};
+\end{tikzpicture}
+\caption{图 60：$|\sin z|$ 的等高线（示意图，曲线 I--VIII 对应 $k=.35,.50,.71,1.00,1.41,2.00,2.83,4.00$）}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=stealth]
+  \fill[lightorange!35] (-3.2,-2.6) rectangle (3.6,2.6);
+  \draw[->,deepblue,thick] (-3.2,0)--(3.6,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.6)--(0,2.6) node[above]{虚轴};
+  \foreach \cy in {-1.7,0,1.7}{
+    \fill[deepblue] (0,\cy) circle (1.8pt);
+    \draw[softred,thick] (0,\cy) ellipse (0.42 and 0.36);
+    \draw[softorange,thick] (0,\cy) ellipse (0.78 and 0.68);
+  }
+  \draw[softgreen,thick] (0.25,0) ellipse (1.25 and 2.25);
+  \draw[softpurple,very thick] (0.75,0) ellipse (1.95 and 2.45);
+  \draw[deepblue,thick] plot[domain=-1.7:1.7,samples=60] ({2.55+0.35*cos(120*\x)},\x);
+  \node[deepblue] at (0.75,-0.35){零点 $2k\pi i$};
+  \node[softred] at (0.55,0.3){I};
+  \node[softgreen] at (1.35,1.55){IV};
+  \node[softpurple] at (2.45,1.95){VII};
+\end{tikzpicture}
+\caption{图 61：$|\exp z-1|$ 的等高线（示意图，曲线 I--VII 对应 $\log k=-1.00,-.20,-.05,0.00,.05,.20,1.00$）}
+\end{minipage}
+\end{figure}
+
+\textbf{31.} 画出 (i) $z\exp z$、(ii) $\sin z$ 的等高线的形状。[见图 60，它表示 $\sin z$ 的等高线。标有 I--VIII 的曲线对应 $k = .35$、$.50$、$.71$、$1.00$、$1.41$、$2.00$、$2.83$、$4.00$。]
+
+\textbf{32.} 画出 $\exp z - c$（其中 $c$ 是实常数）的等高线的形状。[图 61 表示 $|\exp z - 1|$ 的等高线，曲线 I--VII 对应由 $\log k = -1.00$、$-.20$、$-.05$、$0.00$、$.05$、$.20$、$1.00$ 给出的 $k$ 值。]
+
+\textbf{33.} $\sin z - c$（其中 $c$ 是正常数）的等高线画在图 62、63 中。[曲线的性质随 $c < 1$ 还是 $c > 1$ 而不同。在图 62 中我们取 $c = .5$，曲线 I--VIII 对应 $k = .29$、$.37$、$.50$、$.87$、$1.50$、$2.60$、$4.50$、$7.79$。在图 63 中我们取 $c = 2$，曲线 I--VII 对应 $k = .58$、$1.00$、$1.73$、$3.00$、$5.20$、$9.00$、$15.59$。若 $c = 1$，则曲线与图 60 的相同，只是原点与尺度不同。]
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=stealth]
+  \fill[lightpurple!30] (-3.6,-2.6) rectangle (3.6,2.6);
+  \draw[->,deepblue,thick] (-3.6,0)--(3.6,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.6)--(0,2.6) node[above]{虚轴};
+  \foreach \cx in {-2.7,-0.9,0.9,2.7}{
+    \fill[deepblue] (\cx,0) circle (1.8pt);
+    \draw[softred,thick] (\cx,0) ellipse (0.38 and 0.34);
+    \draw[softorange,thick] (\cx,0) ellipse (0.72 and 0.65);
+  }
+  \draw[softgreen,thick] (-1.8,0) ellipse (1.75 and 1.25);
+  \draw[softgreen,thick] (1.8,0) ellipse (1.75 and 1.25);
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{1.85+0.18*cos(100*\x)});
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{-1.85-0.18*cos(100*\x)});
+  \node[deepblue] at (0,-0.5){零点（实轴上）};
+  \node[softred] at (1.35,0.3){I};
+  \node[softpurple] at (2.9,2.2){VIII};
+\end{tikzpicture}
+\caption{图 62：$|\sin z-.5|$ 的等高线（示意图，曲线 I--VIII 对应原书所列 $k$ 值）}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=stealth]
+  \fill[lightred!30] (-3.6,-2.6) rectangle (3.6,2.6);
+  \draw[->,deepblue,thick] (-3.6,0)--(3.6,0) node[right]{实轴};
+  \draw[->,deepblue,thick] (0,-2.6)--(0,2.6) node[above]{虚轴};
+  \foreach \cx in {-1.8,1.8}{
+    \foreach \cy in {-1.15,1.15}{
+      \fill[deepblue] (\cx,\cy) circle (1.8pt);
+      \draw[softred,thick] (\cx,\cy) ellipse (0.42 and 0.36);
+      \draw[softorange,thick] (\cx,\cy) ellipse (0.82 and 0.70);
+    }
+    \draw[softgreen,thick] (\cx,0) ellipse (1.25 and 2.05);
+  }
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{2.35+0.10*cos(100*\x)});
+  \draw[softpurple,very thick] plot[domain=-3.5:3.5,samples=80] (\x,{-2.35-0.10*cos(100*\x)});
+  \node[deepblue] at (0,0.35){零点（不在实轴上）};
+  \node[softred] at (2.3,1.45){I};
+  \node[softpurple] at (2.9,2.55){VII};
+\end{tikzpicture}
+\caption{图 63：$|\sin z-2|$ 的等高线（示意图，曲线 I--VII 对应原书所列 $k$ 值）}
+\end{minipage}
+\end{figure}
+
+\textbf{34.} 证明：若 $0 < \theta < \pi$，则
+\begin{alignat*}{3}
+\cos\theta &+ \frac{1}{3} \cos 3\theta &&+ \frac{1}{5} \cos 5\theta &&+ \dots
+  = \frac{1}{4} \log \cot^{2}\frac{1}{2}\theta,\\
+\sin\theta &+ \frac{1}{3} \sin 3\theta &&+ \frac{1}{5} \sin 5\theta &&+ \dots
+  = \frac{1}{4}\pi,
+\end{alignat*}
+并确定级数对使它们收敛的一切其他 $\theta$ 值的和。[用方程
+\[
+z + \frac{1}{3}z^{3} + \frac{1}{5}z^{5} + \dots
+  = \frac{1}{2} \log \left(\frac{1 + z}{1 - z}\right),
+\]
+其中 $z = \cos\theta + i\sin\theta$。当 $\theta$ 增加 $\pi$ 时，每个级数的和只是改变符号。由此可知，第一个公式对 $\theta$ 的一切值成立，但 $\pi$ 的倍数除外（对这些值级数发散）；而第二个级数的和：当 $2k\pi < \theta < (2k + 1)\pi$ 时为 $\frac{1}{4}\pi$，当 $(2k + 1)\pi < \theta < (2k + 2)\pi$ 时为 $-\frac{1}{4}\pi$，当 $\theta$ 是 $\pi$ 的倍数时为 $0$。]
+
+\textbf{35.} 证明：若 $0 < \theta < \frac{1}{2}\pi$，则
+\begin{alignat*}{3}
+\cos\theta &- \frac{1}{3} \cos 3\theta &&+ \frac{1}{5} \cos 5\theta &&- \dots
+  = \frac{1}{4}\pi,\\
+\sin\theta &- \frac{1}{3} \sin 3\theta &&+ \frac{1}{5} \sin 5\theta &&- \dots
+  = \frac{1}{4} \log (\sec\theta + \tan\theta)^{2};
+\end{alignat*}
+并确定级数对使它们收敛的一切其他 $\theta$ 值的和。
+
+\textbf{36.} 证明
+\begin{align*}
+&\cos\theta \cos\alpha
+  + \frac{1}{2} \cos 2\theta \cos 2\alpha
+  + \frac{1}{3} \cos 3\theta \cos 3\alpha + \dots\\
+&\qquad = -\frac{1}{4} \log \{4(\cos\theta - \cos\alpha)^{2}\},
+\end{align*}
+除非 $\theta - \alpha$ 或 $\theta + \alpha$ 是 $2\pi$ 的倍数。
+
+\textbf{37.} 证明：若 $a$ 与 $b$ 都不是实数，则
+\[
+\int_{0}^{\infty} \frac{dx}{(x - a)(x - b)}
+  = -\frac{\log(-a) - \log(-b)}{a - b},
+\]
+其中每个对数都取主值。当 $a = ci$、$b = -ci$（其中 $c$ 为正）时验证此结果。还要讨论 $a$ 或 $b$ 或两者都是负实数的情形。
+
+\textbf{38.} 证明：若 $\alpha$ 与 $\beta$ 是实数，且 $\beta > 0$，则
+\[
+\int_{0}^{\infty} \frac{dx}{x^{2} - (\alpha + i\beta)^{2}}
+  = \frac{\pi i}{2(\alpha + i\beta)}.
+\]
+当 $\beta < 0$ 时积分的值是什么？
+
+\textbf{39.} 证明：若 $Ax^{2} + 2Bx + C = 0$ 的两根的虚部符号相反，则
+\[
+\int_{-\infty}^{\infty} \frac{dx}{Ax^{2} + 2Bx + C}
+  = \frac{\pi i}{\sqrt{B^{2} - AC}},
+\]
+其中 $\sqrt{B^{2} - AC}$ 的符号选得使 $\{\sqrt{B^{2} - AC}\}/Ai$ 的实部为正。
+
+% ERRATA: §237 原书 $\phi^{n}(0)/n!$ 应为 $\phi^{(n)}(0)/n!$（"phi^n(0)" for "phi^{(n)}(0)"），译文已改正。
+% ERRATA: §237 余项估计中分母 $(1-tr)^{n-m}$ 与 $(1-\theta r)^{n-m}$ 在 $m$ 为复数时字面上无意义（不等式两边须为实数），且第二个 $\theta$ 与 $z=r(\cos\theta+i\sin\theta)$ 中的 $\theta$ 重名；严格写法应取 $n-\Re m$ 并吸收因子 $e^{\pi|\Im m|}$，中值点另记为 $\theta_1$。译文照原书公式译出，解答册中给出修正估计。
+% ERRATA: 杂题 1 原书指数 $e^{(4k+1)\pi^{2}/8}$ 符号有误，应为 $e^{-(4k+1)\pi^{2}/8}$（"e^{(4k+1)\pi^2/8}" for "e^{-(4k+1)\pi^2/8}"）；译文照原书译出，解答册中注明并证明修正公式。
+% ERRATA: 杂题 38 原书积分分子印作 $d$（"\int_0^\infty \frac{d}{x^2-(\alpha+i\beta)^2}"），应为 $dx$；译文已改正。
+
+
