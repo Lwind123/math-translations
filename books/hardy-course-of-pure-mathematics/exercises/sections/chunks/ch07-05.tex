@@ -1,0 +1,380 @@
+% ch07-05 习题解答（§160--161，习题 LXV、LXVI）
+
+\exgroup{LXV}
+
+\solhead{LXV}{1}
+用直接定义（§156 的黎曼和）验证三组对称性等式。关键是取与对称性相适配的分割，使对应小区间上的和逐项相等，再取极限；式 (3) 用来拆分区间。
+
+(i) 设 $a>0$（$a<0$ 时由式 (1) 化归）。把 $[0,a]$ 分割为 $0=x_0<x_1<\dots<x_N=a$，并取 $[-a,0]$ 的镜像分割 $-x_N<\dots<-x_0$。函数 $\phi(x^2)$ 是偶函数，在镜像小区间 $[-x_{i},-x_{i-1}]$ 与 $[x_{i-1},x_i]$ 上取相同的值组，故两边黎曼和相等，取极限得 $\int_{-a}^{0}\phi(x^2)dx=\int_0^a\phi(x^2)dx$，再由式 (3) 相加即得第一个等式。函数 $x\phi(x^2)$ 是奇函数，镜像小区间上的和恰好互为相反数，故 $\int_{-a}^{0}x\phi(x^2)dx=-\int_0^a x\phi(x^2)dx$，相加为 $0$。
+
+(ii) 把 $[0,\frac12\pi]$ 的分割 $x_i$ 映为 $y_i=\frac12\pi-x_{N-i}$，仍是 $[0,\frac12\pi]$ 的分割，且 $\cos x_i=\sin y_{N-i}$；对应黎曼和相等，取极限得第一个等式。再把 $[0,\pi]$ 在 $\frac12\pi$ 处拆开：后半区间 $[\frac12\pi,\pi]$ 用镜像 $x\mapsto\pi-x$ 映到前半区间，$\sin(\pi-x)=\sin x$，故两半积分相等，$\int_0^\pi\phi(\sin x)dx=2\int_0^{\pi/2}\phi(\sin x)dx$，即第二个等式。
+
+(iii) $\cos^2x$ 以 $\pi$ 为周期。把 $[0,m\pi]$ 按式 (3) 拆成 $m$ 段 $[k\pi,(k+1)\pi]$（$m$ 为正整数；$m$ 为负整数时用式 (1) 化归，$m=0$ 时两边为 $0$）。第 $k$ 段的分割由 $[0,\pi]$ 的分割平移 $k\pi$ 得到，被积函数在对应点取值相同，故每段积分都等于 $\int_0^\pi\phi(\cos^2x)dx$，相加得结论。
+
+\solhead{LXV}{2}
+求 $\int_0^\pi \frac{\sin nx}{\sin x}dx$。被积函数在 $x=0,\pi$ 处是可去奇点，按连续延拓理解（$x\to0$ 时趋于 $n$，$x\to\pi$ 时趋于 $(-1)^{n+1}n$）。
+
+由 $2\cos kx\sin x=\sin(k+1)x-\sin(k-1)x$ 逐项相消可得提示中的展开：$n=2m+1$ 为奇数时
+\[
+\frac{\sin nx}{\sin x}=1+2\sum_{k=1}^{m}\cos 2kx;
+\]
+$n=2m$ 为偶数时
+\[
+\frac{\sin nx}{\sin x}=2\sum_{k=1}^{m}\cos(2k-1)x.
+\]
+而对一切非零整数 $j$，$\int_0^\pi\cos jx\,dx=[\frac{\sin jx}{j}]_0^\pi=0$。故 $n$ 为奇数时积分等于 $\int_0^\pi1\,dx=\pi$；$n$ 为偶数时每一项积分都是 $0$，总积分是 $0$。
+
+\solhead{LXV}{3}
+求 $\int_0^\pi\sin nx\cot x\,dx$（端点处按连续延拓理解）。由
+\[
+\sin(n+1)x=\sin nx\cos x+\cos nx\sin x
+\]
+两边除以 $\sin x$ 得 $\frac{\sin(n+1)x}{\sin x}=\sin nx\cot x+\cos nx$，即
+\[
+\sin nx\cot x=\frac{\sin(n+1)x}{\sin x}-\cos nx.
+\]
+在 $[0,\pi]$ 上积分，$\int_0^\pi\cos nx\,dx=0$（$n\ge1$），故所求积分等于第 2 题中 $n$ 换成 $n+1$ 的积分：$n$ 为奇数时 $n+1$ 为偶数，积分是 $0$；$n$ 为偶数时 $n+1$ 为奇数，积分是 $\pi$。
+
+\solhead{LXV}{4}
+三角多项式在 $[0,2\pi]$ 上的正交关系。用积化和差：对正整数 $j\ne k$，
+\[
+\int_0^{2\pi}\cos jx\cos kx\,dx=\frac12\int_0^{2\pi}\bigl[\cos(j-k)x+\cos(j+k)x\bigr]dx=0,
+\]
+\[
+\int_0^{2\pi}\sin jx\sin kx\,dx=\frac12\int_0^{2\pi}\bigl[\cos(j-k)x-\cos(j+k)x\bigr]dx=0,
+\]
+\[
+\int_0^{2\pi}\cos jx\sin kx\,dx=\frac12\int_0^{2\pi}\bigl[\sin(k+j)x+\sin(k-j)x\bigr]dx=0,
+\]
+因为非零整数倍角的正弦、余弦在整周期上积分都是 $0$；而 $j=k\ge1$ 时
+\[
+\int_0^{2\pi}\cos^2kx\,dx=\int_0^{2\pi}\sin^2kx\,dx=\pi.
+\]
+这正是习题 LXIII 第 9 题的内容。把 $\phi$ 逐项积分：$\int_0^{2\pi}\phi\,dx=2\pi a_0$（其余各项积分均为 $0$）；$\int_0^{2\pi}\cos kx\,\phi(x)dx$ 中只有 $a_k\cos kx$ 一项给出非零贡献 $\pi a_k$；同理 $\int_0^{2\pi}\sin kx\,\phi(x)dx=\pi b_k$。若 $k>n$，$\phi$ 中没有 $k$ 次谐波，所有交叉项积分都是 $0$，后两个积分均为 $0$。
+
+\solhead{LXV}{5}
+余弦多项式在 $[0,\pi]$ 上的正交关系。同样用积化和差：$j\ne k$ 时 $\int_0^\pi\cos jx\cos kx\,dx=\frac12\int_0^\pi[\cos(j-k)x+\cos(j+k)x]dx=0$（非零整数倍角余弦在 $[0,\pi]$ 上积分是 $0$）；$j=k\ge1$ 时 $\int_0^\pi\cos^2kx\,dx=\frac12\pi$；$\int_0^\pi\cos kx\,dx=0$。这正是习题 LXIII 第 10 题。逐项积分得 $\int_0^\pi\phi\,dx=\pi a_0$，$\int_0^\pi\cos kx\,\phi(x)dx=\frac12\pi a_k$（$1\le k\le n$）；$k>n$ 时无对应谐波，积分为 $0$。
+
+\solhead{LXV}{6}
+设 $a,b>0$，求 $\int_0^{2\pi}\frac{dx}{a^2\cos^2x+b^2\sin^2x}$。被积函数以 $\pi$ 为周期，且关于 $x=\frac12\pi$ 对称（$\cos^2,\sin^2$ 在 $x\mapsto\pi-x$ 下不变），故由第 1 题的对称性论证，
+\[
+\int_0^{2\pi}\frac{dx}{a^2\cos^2x+b^2\sin^2x}=4\int_0^{\pi/2}\frac{dx}{a^2\cos^2x+b^2\sin^2x}.
+\]
+习题 LXIII 第 8 题给出 $\int_0^{\pi/2}\frac{dx}{a^2\cos^2x+b^2\sin^2x}=\frac{\pi}{2ab}$（分子分母同除 $\cos^2x$ 后令 $t=\tan x$ 即可验证）。乘以 $4$ 得 $\frac{2\pi}{ab}$。
+
+\solhead{LXV}{7}
+若 $a\le x\le b$ 时 $f(x)\le\phi(x)$，则 $\phi-f\ge0$，由 §160 式 (6)，$\int_a^b(\phi-f)dx\ge0$；再由式 (4)、(5) 拆开即得 $\int_a^b f\,dx\le\int_a^b\phi\,dx$。
+
+\solhead{LXV}{8}
+比较 $\sin^n x$ 与 $\sin^{n+1}x$ 在 $[0,\frac12\pi]$ 上、$\tan^n x$ 与 $\tan^{n+1}x$ 在 $[0,\frac14\pi]$ 上的积分（$n\ge0$）。
+
+在 $(0,\frac12\pi)$ 上 $0<\sin x<1$，故 $0<\sin^{n+1}x<\sin^n x$；在 $(0,\frac14\pi)$ 上 $0<\tan x<1$，故 $0<\tan^{n+1}x<\tan^n x$。由第 7 题先得非严格不等式；严格性来自：差函数连续且在任一内闭子区间上取正的最小值，故其积分大于 $0$（例如在 $[\frac14\pi,\frac13\pi]$ 上 $\sin^n x-\sin^{n+1}x$ 有正的下界）。同理两个积分本身都大于 $0$。于是两组严格不等式成立。
+
+\solhead{LXV}{9}
+设 $n>1$，估计 $\int_0^{1/2}\frac{dx}{\sqrt{1-x^{2n}}}$。当 $0<x<\frac12$ 时 $0<x^{2n}<1$，故 $\sqrt{1-x^{2n}}<1$，被积函数大于 $1$，积分大于 $\frac12$。又因 $2n>2$ 且 $x<1$，有 $x^{2n}<x^2$，故 $\sqrt{1-x^{2n}}>\sqrt{1-x^2}$，被积函数小于 $\frac{1}{\sqrt{1-x^2}}$，于是
+\[
+\int_0^{1/2}\frac{dx}{\sqrt{1-x^{2n}}}<\int_0^{1/2}\frac{dx}{\sqrt{1-x^2}}=\arcsin\frac12=\frac{\pi}{6}\approx0.5236<0.524.
+\]
+两端不等式都是严格的，理由与第 8 题相同。
+
+\solhead{LXV}{10}
+估计 $\int_0^1\frac{dx}{\sqrt{4-x^2+x^3}}$。注意 $4-x^2+x^3=4-x^2(1-x)$。当 $0<x<1$ 时 $x^2(1-x)>0$，故根号内小于 $4$，被积函数大于 $\frac12$，积分大于 $\frac12$。另一方面 $4-x^2+x^3>4-x^2$，故被积函数小于 $\frac{1}{\sqrt{4-x^2}}$，于是
+\[
+\int_0^1\frac{dx}{\sqrt{4-x^2+x^3}}<\int_0^1\frac{dx}{\sqrt{4-x^2}}=\Bigl[\arcsin\frac{x}{2}\Bigr]_0^1=\arcsin\frac12=\frac{\pi}{6}.
+\]
+
+\solhead{LXV}{11}
+先证逐点不等式，再积分。设 $0<x<1$。右端不等式：$4-3x+x^3>4-3x>0$，开方取倒数即得 $\frac{1}{\sqrt{4-3x+x^3}}<\frac{1}{\sqrt{4-3x}}$。左端不等式两边为正，平方并交叉相乘，等价于 $(3x+8)^2(4-3x+x^3)<256$。直接展开验证
+\[
+256-(3x+8)^2(4-3x+x^3)=x^2\bigl(108-37x-48x^2-9x^3\bigr)>0\qquad(0<x<1),
+\]
+因为括号内大于 $108-37-48-9=14>0$。故逐点不等式成立。逐项在 $[0,1]$ 上积分（严格性如前）：
+\[
+\int_0^1\frac{3x+8}{16}dx=\frac{1}{16}\Bigl(\frac32+8\Bigr)=\frac{19}{32},\qquad
+\int_0^1\frac{dx}{\sqrt{4-3x}}=\Bigl[-\frac23\sqrt{4-3x}\Bigr]_0^1=\frac23,
+\]
+于是 $\frac{19}{32}<\int_0^1\frac{dx}{\sqrt{4-3x+x^3}}<\frac23$。
+
+\solhead{LXV}{12}
+估计 $\int_1^2\frac{dx}{\sqrt{4-3x+x^3}}$。令 $x=1+u$，则 $4-3x+x^3=2+3u^2+u^3$，$u\in[0,1]$，积分化为 $\int_0^1\frac{du}{\sqrt{2+3u^2+u^3}}$。
+
+下界：$u^3\le u^2$（$0\le u\le1$），故分母 $\le\sqrt{2+4u^2}$，
+\[
+\int_0^1\frac{du}{\sqrt{2+3u^2+u^3}}\ge\int_0^1\frac{du}{\sqrt{2+4u^2}}
+=\frac12\operatorname{arsinh}\sqrt2\approx0.5731>0.573.
+\]
+上界：原书提示用 $2+3u^2$ 代替只能给出 $\int_0^1\frac{du}{\sqrt{2+3u^2}}\approx0.5957<0.596$，还差一点；把区间在 $u=\frac12$ 处分开加密：$u\in[\frac12,1]$ 时 $u^3\ge\frac12u^2$，故
+\[
+\int_0^1\frac{du}{\sqrt{2+3u^2+u^3}}
+\le\int_0^{1/2}\frac{du}{\sqrt{2+3u^2}}+\int_{1/2}^1\frac{du}{\sqrt{2+\frac72u^2}}
+\approx0.587<0.595,
+\]
+其中两个积分都可用 $\int\frac{du}{\sqrt{2+cu^2}}=\frac{1}{\sqrt c}\operatorname{arsinh}\bigl(u\sqrt{c/2}\bigr)$ 算出。于是 $0.573<\int_1^2\frac{dx}{\sqrt{4-3x+x^3}}<0.595$（实际值约 $0.580$）。
+% ERRATA: 原书提示的估计只给出上界约 0.596，不足以推出 0.595；上文已分段加密。
+
+\solhead{LXV}{13}
+设 $\alpha,\phi$ 为正锐角。当 $0<x<\phi$ 时 $\sin x<\sin\phi$，故
+\[
+1<\frac{1}{\sqrt{1-\sin^2\alpha\sin^2x}}<\frac{1}{\sqrt{1-\sin^2\alpha\sin^2\phi}},
+\]
+在 $[0,\phi]$ 上积分即得所求双边不等式。若 $\alpha=\phi=\frac16\pi$，则 $\sin\alpha=\frac12$，下界为 $\frac\pi6\approx0.5236>0.523$，上界为
+\[
+\frac{\pi/6}{\sqrt{1-\frac14\cdot\frac14}}=\frac{\pi}{6}\cdot\frac{4}{\sqrt{15}}\approx0.5408<0.541,
+\]
+故积分介于 $0.523$ 与 $0.541$ 之间。
+
+\solhead{LXV}{14}
+证明 $\bigl|\int_a^b f(x)dx\bigr|\le\int_a^b|f(x)|dx$（设 $a<b$）。按提示用 §156 的直接定义：取分割，$\sigma=\sum f(\xi_i)\Delta x_i$，$\sigma'=\sum|f(\xi_i)|\Delta x_i$，则由三角不等式 $|\sigma|\le\sigma'$；取极限得结论。也可以这样看：$-|f(x)|\le f(x)\le|f(x)|$，由第 7 题积分得 $-\int_a^b|f|\le\int_a^b f\le\int_a^b|f|$，即为所求。
+
+\solhead{LXV}{15}
+设 $|f(x)|\le M$（$a<b$）。则 $|f(x)\phi(x)|\le M|\phi(x)|$，由第 14 题与第 7 题，
+\[
+\Bigl|\int_a^b f(x)\phi(x)dx\Bigr|\le\int_a^b|f(x)\phi(x)|dx\le M\int_a^b|\phi(x)|dx.
+\]
+
+\exgroup{LXVI}
+
+\solhead{LXVI}{1}
+分部积分：取 $u=x$，$dv=f''(x)dx$，则
+\[
+\int_a^b xf''(x)dx=\bigl[xf'(x)\bigr]_a^b-\int_a^b f'(x)dx
+=\bigl[xf'(x)-f(x)\bigr]_a^b,
+\]
+即 $\{bf'(b)-f(b)\}-\{af'(a)-f(a)\}$。
+
+\solhead{LXVI}{2}
+验证 $F$ 是 $x^m f^{(m+1)}(x)$ 的原函数。逐项求导：
+\[
+F'(x)=\sum_{k=0}^{m}(-1)^k\frac{m!}{(m-k)!}\Bigl[(m-k)x^{m-k-1}f^{(m-k)}(x)+x^{m-k}f^{(m-k+1)}(x)\Bigr]
+\]
+（约定 $x^{-1}$ 项系数为 $0$）。相邻两项中，$k$ 项的第二部分与 $k+1$ 项的第一部分恰好相消（系数 $\frac{m!}{(m-k)!}$ 与 $\frac{m!}{(m-k-1)!}(m-k)$ 相等、符号相反），只剩下 $k=0$ 项的第二部分 $x^m f^{(m+1)}(x)$。故由积分学基本定理，$\int_a^b x^m f^{(m+1)}(x)dx=F(b)-F(a)$。这也可以看作反复分部积分 $m+1$ 次的结果。
+
+\solhead{LXVI}{3}
+两个积分都用分部积分。其一，取 $u=\arcsin x$，$dv=dx$：
+\[
+\int_0^1\arcsin x\,dx=\bigl[x\arcsin x\bigr]_0^1-\int_0^1\frac{x\,dx}{\sqrt{1-x^2}}
+=\frac\pi2-\Bigl[-\sqrt{1-x^2}\Bigr]_0^1=\frac\pi2-1.
+\]
+其二，取 $u=\arctan x$，$dv=x\,dx$：
+\begin{align*}
+\int_0^1x\arctan x\,dx
+&=\Bigl[\frac{x^2}{2}\arctan x\Bigr]_0^1-\frac12\int_0^1\frac{x^2}{1+x^2}dx\\
+&=\frac\pi8-\frac12\int_0^1\Bigl(1-\frac{1}{1+x^2}\Bigr)dx\\
+&=\frac\pi8-\frac12\Bigl(1-\frac\pi4\Bigr)=\frac\pi4-\frac12.
+\end{align*}
+
+\solhead{LXVI}{4}
+设 $a,b>0$，求 $I=\int_0^{\pi/2}\frac{x\cos x\sin x}{(a^2\cos^2x+b^2\sin^2x)^2}dx$。记 $D(x)=a^2\cos^2x+b^2\sin^2x$，则 $D'(x)=2(b^2-a^2)\sin x\cos x$。
+
+先设 $a\ne b$。$\frac{\sin x\cos x}{D(x)^2}$ 的原函数是 $-\frac{1}{2(b^2-a^2)D(x)}$，故分部积分（$u=x$）给出
+\[
+I=\Bigl[-\frac{x}{2(b^2-a^2)D(x)}\Bigr]_0^{\pi/2}+\frac{1}{2(b^2-a^2)}\int_0^{\pi/2}\frac{dx}{D(x)}.
+\]
+由习题 LXIII 第 8 题，$\int_0^{\pi/2}\frac{dx}{D(x)}=\frac{\pi}{2ab}$；又 $D(\frac12\pi)=b^2$，于是
+\[
+I=\frac{1}{2(b^2-a^2)}\Bigl(-\frac{\pi}{2b^2}+\frac{\pi}{2ab}\Bigr)
+=\frac{\pi}{4(b^2-a^2)}\cdot\frac{b-a}{ab^2}
+=\frac{\pi}{4ab^2(a+b)}.
+\]
+若 $a=b$，则 $D\equiv a^2$，$I=\frac{1}{a^4}\int_0^{\pi/2}x\sin x\cos x\,dx=\frac{1}{a^4}\cdot\frac\pi8$，与公式 $\frac{\pi}{4a\cdot a^2\cdot2a}=\frac{\pi}{8a^4}$ 一致。
+
+\solhead{LXVI}{5}
+重积分次序的归纳（与反复分部积分等价）。$k=1$ 时公式即定义。设公式对 $k$ 成立（$x>0$；$x<0$ 时同样的计算带符号成立），则
+\[
+f_{k+1}(x)=\int_0^x f_k(s)ds=\frac{1}{(k-1)!}\int_0^x\int_0^s f(t)(s-t)^{k-1}dt\,ds.
+\]
+交换积分次序（区域 $0\le t\le s\le x$），内层对 $s$ 积分得 $\int_t^x(s-t)^{k-1}ds=\frac{(x-t)^k}{k}$，于是
+\[
+f_{k+1}(x)=\frac{1}{(k-1)!}\int_0^x f(t)\frac{(x-t)^k}{k}dt=\frac{1}{k!}\int_0^x f(t)(x-t)^kdt,
+\]
+即公式对 $k+1$ 成立。归纳完成。
+
+\solhead{LXVI}{6}
+设 $u_{m,n}=\int_0^1x^m(1-x)^ndx$，$m,n$ 为正整数。分部积分（$u=(1-x)^n$，$dv=x^mdx$，边界项在两端均为 $0$）：
+\[
+u_{m,n}=\frac{n}{m+1}\int_0^1x^{m+1}(1-x)^{n-1}dx=\frac{n}{m+1}u_{m+1,n-1}.
+\]
+另一方面 $(1-x)^{n-1}=(1-x)^n+x(1-x)^{n-1}$，故 $u_{m,n-1}=u_{m,n}+u_{m+1,n-1}=u_{m,n}\bigl(1+\frac{m+1}{n}\bigr)$，即 $(m+n+1)u_{m,n}=nu_{m,n-1}$。反复使用这一递推把 $n$ 降到 $0$：
+\[
+u_{m,n}=\frac{n}{m+n+1}\cdot\frac{n-1}{m+n}\cdots\frac{1}{m+2}\,u_{m,0},
+\qquad u_{m,0}=\int_0^1x^mdx=\frac{1}{m+1},
+\]
+整理得 $u_{m,n}=\frac{m!\,n!}{(m+n+1)!}$。
+
+\solhead{LXVI}{7}
+设 $u_n=\int_0^{\pi/4}\tan^nx\,dx$，$n\ge2$。由 $\tan^nx=\tan^{n-2}x(\sec^2x-1)$，
+\[
+u_n+u_{n-2}=\int_0^{\pi/4}\tan^{n-2}x\sec^2x\,dx
+=\Bigl[\frac{\tan^{n-1}x}{n-1}\Bigr]_0^{\pi/4}=\frac{1}{n-1}.
+\]
+初值 $u_0=\frac\pi4$，$u_1=\int_0^{\pi/4}\tan x\,dx=[-\ln\cos x]_0^{\pi/4}=\frac12\ln2$。由递推 $u_n=\frac{1}{n-1}-u_{n-2}$ 逐级下降，得一切正整数 $n$ 的值：$n=2m$ 为偶数时
+\[
+u_{2m}=(-1)^m\frac\pi4+\sum_{j=1}^{m}\frac{(-1)^{m-j}}{2j-1};
+\]
+$n=2m+1$ 为奇数时
+\[
+u_{2m+1}=(-1)^m\frac12\ln2+\sum_{j=1}^{m}\frac{(-1)^{m-j}}{2j}.
+\]
+
+\solhead{LXVI}{8}
+设 $n>1$（$n=1$ 时 $1/\{2(n-1)\}$ 无意义，原书未注明）。由习题 LXV 第 8 题，$\tan$ 的幂次积分随幂次增大而严格减小，故 $u_n<u_{n-2}$；结合 $u_n+u_{n-2}=\frac{1}{n-1}$ 得 $2u_n<\frac{1}{n-1}$。同理 $u_n>u_{n+2}$，结合 $u_{n+2}+u_n=\frac{1}{n+1}$ 得 $2u_n>\frac{1}{n+1}$。于是
+\[
+\frac{1}{2(n+1)}<u_n<\frac{1}{2(n-1)},
+\]
+即 $u_n$ 介于题中两数之间。
+% ERRATA: 原书未注明 n>1。
+
+\solhead{LXVI}{9}
+设 $u_n=\int_0^{\pi/2}\sin^nx\,dx$，$n\ge2$。把 $\sin^nx$ 写成 $\sin^{n-1}x\cdot\sin x$ 分部积分（$u=\sin^{n-1}x$，$dv=\sin x\,dx$，边界项为 $0$）：
+\[
+u_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx
+=(n-1)\int_0^{\pi/2}\sin^{n-2}x(1-\sin^2x)dx=(n-1)(u_{n-2}-u_n),
+\]
+故 $nu_n=(n-1)u_{n-2}$，即 $u_n=\frac{n-1}{n}u_{n-2}$。
+
+\solhead{LXVI}{10}
+由第 9 题递推下降，初值 $u_0=\frac\pi2$，$u_1=\int_0^{\pi/2}\sin x\,dx=1$。$n=2m+1$ 为奇数时
+\[
+u_n=\frac{2m}{2m+1}\cdot\frac{2m-2}{2m-1}\cdots\frac{2}{3}\,u_1
+=\frac{2\cdot4\cdot6\dots(n-1)}{3\cdot5\cdot7\dots n};
+\]
+$n=2m$ 为偶数时
+\[
+u_n=\frac{2m-1}{2m}\cdot\frac{2m-3}{2m-2}\cdots\frac{1}{2}\,u_0
+=\frac12\pi\,\frac{1\cdot3\cdot5\dots(n-1)}{2\cdot4\cdot6\dots n}.
+\]
+
+\solhead{LXVI}{11}
+积分第二中值定理。设 $f'$ 在 $[a,b]$ 上符号不变，$\Phi(x)=\int_a^x\phi(t)dt$，则 $\Phi'=\phi$，$\Phi(a)=0$。分部积分：
+\[
+\int_a^b f(x)\phi(x)dx=\int_a^b f(x)\Phi'(x)dx
+=f(b)\Phi(b)-\int_a^b f'(x)\Phi(x)dx.
+\]
+$f'$ 符号不变，故可对 $\int_a^b\Phi(x)f'(x)dx$ 用 §160 式 (9) 的广义中值定理（$f'\ge0$ 时直接用；$f'\le0$ 时用读者自述的负权版本；$f'\equiv0$ 时结论平凡）：存在 $\xi\in[a,b]$ 使 $\int_a^b\Phi(x)f'(x)dx=\Phi(\xi)\int_a^b f'(x)dx=\Phi(\xi)\{f(b)-f(a)\}$。于是
+\[
+\int_a^b f(x)\phi(x)dx=f(b)\Phi(b)+\{f(a)-f(b)\}\Phi(\xi)
+=f(a)\Phi(\xi)+f(b)\{\Phi(b)-\Phi(\xi)\},
+\]
+而 $\Phi(\xi)=\int_a^\xi\phi$，$\Phi(b)-\Phi(\xi)=\int_\xi^b\phi$，即为所求。
+
+\solhead{LXVI}{12}
+博内（Bonnet）形式。沿用第 11 题的记号，已有 $\int_a^b f\phi=f(b)\Phi(b)+\{f(a)-f(b)\}\Phi(\xi)$。设 $f(b)$ 与 $f(a)-f(b)$ 同号（同为非负或同为非正）。若 $f(a)=0$，则两者皆为 $0$，积分是 $0$，取 $X=a$ 即可。否则右端可写成 $f(a)\mu$，其中
+\[
+\mu=\frac{f(b)\Phi(b)+\{f(a)-f(b)\}\Phi(\xi)}{f(a)}
+\]
+是 $\Phi(b)$ 与 $\Phi(\xi)$ 以同号权重作的加权平均，故 $\mu$ 介于 $\Phi(\xi)$ 与 $\Phi(b)$ 之间。$\Phi$ 连续，由介值定理存在 $X$ 介于 $\xi$ 与 $b$ 之间（从而介于 $a$ 与 $b$ 之间）使 $\Phi(X)=\mu$，于是 $\int_a^b f\phi=f(a)\Phi(X)=f(a)\int_a^X\phi$。重要的情形 $0\le f(b)\le f(x)\le f(a)$（$f$ 递减且非负）满足同号条件。
+
+对称的结论：令 $\Psi(x)=\int_x^b\phi(t)dt$，则 $\Psi'(x)=-\phi(x)$，分部积分并用广义中值定理得
+\[
+\int_a^b f\phi=f(a)\Psi(a)+\{f(b)-f(a)\}\Psi(\xi)
+\]
+（$\xi$ 为 $[a,b]$ 中某点）。若 $f(a)$ 与 $f(b)-f(a)$ 同号，同样的加权平均论证给出 $\mu$ 介于 $\Psi(a)$ 与 $\Psi(\xi)$ 之间，存在 $X\in[a,b]$ 使 $\Psi(X)=\mu$，于是 $\int_a^b f\phi=f(b)\Psi(X)=f(b)\int_X^b\phi$。重要的情形是 $0\le f(a)\le f(x)\le f(b)$（$f$ 递增且非负）。
+
+\solhead{LXVI}{13}
+设 $X'>X>0$，估计 $\int_X^{X'}\frac{\sin x}{x}dx$。$f(x)=\frac1x$ 在 $[X,X']$ 上递减且为正，满足第 12 题博内形式的条件（$0<f(X')\le f(x)\le f(X)$），故存在 $X_1\in[X,X']$ 使
+\[
+\int_X^{X'}\frac{\sin x}{x}dx=\frac1X\int_X^{X_1}\sin x\,dx
+=\frac{\cos X-\cos X_1}{X},
+\]
+于是绝对值不超过 $\frac2X$。严格小于号可由分部积分看出：
+\[
+\int_X^{X'}\frac{\sin x}{x}dx=\Bigl[-\frac{\cos x}{x}\Bigr]_X^{X'}-\int_X^{X'}\frac{\cos x}{x^2}dx,
+\]
+右端绝对值 $\le\frac{1}{X'}+\frac1X+\int_X^{X'}\frac{dx}{x^2}=\frac2X$，而等号要求 $\cos x$ 在整个 $[X,X']$ 上恒为 $\pm1$，不可能，故严格不等式 $\bigl|\int_X^{X'}\frac{\sin x}{x}dx\bigr|<\frac2X$ 成立。（原书提示只直接给出 $\le\frac2X$。）
+
+\solhead{LXVI}{14}
+用 §161 的换元公式重证习题 LXV 第 1 题。
+
+(i) 由式 (3) 拆成 $[-a,0]$ 与 $[0,a]$ 两段（设 $a>0$）。第一段令 $x=-y$，$dx=-dy$，$x$ 从 $-a$ 到 $0$ 对应 $y$ 从 $a$ 到 $0$：
+\[
+\int_{-a}^0\phi(x^2)dx=\int_a^0\phi(y^2)(-dy)=\int_0^a\phi(y^2)dy,
+\]
+\[
+\int_{-a}^0x\phi(x^2)dx=\int_a^0(-y)\phi(y^2)(-dy)=-\int_0^a y\phi(y^2)dy.
+\]
+与第二段相加，分别得 $2\int_0^a\phi(x^2)dx$ 与 $0$。
+
+(ii) 令 $x=\frac12\pi-y$，则 $\cos x=\sin y$，$dx=-dy$，积分限互换后得 $\int_0^{\pi/2}\phi(\cos x)dx=\int_0^{\pi/2}\phi(\sin y)dy$，即第一个等式。再把 $[0,\pi]$ 拆成 $[0,\frac12\pi]$ 与 $[\frac12\pi,\pi]$，后段令 $x=\frac12\pi+y$，$\sin x=\cos y$，得 $\int_{\pi/2}^\pi\phi(\sin x)dx=\int_0^{\pi/2}\phi(\cos y)dy=\int_0^{\pi/2}\phi(\sin y)dy$，两段相等，相加即第二个等式。
+
+(iii) 把 $[0,m\pi]$ 拆成 $m$ 段 $[k\pi,(k+1)\pi]$（$m$ 为正整数），第 $k$ 段令 $x=k\pi+y$，$\cos^2x=\cos^2y$，积分化为 $\int_0^\pi\phi(\cos^2y)dy$；$m$ 段相加得结论（$m\le0$ 时由式 (1) 化归）。
+
+\solhead{LXVI}{15}
+令 $x=a+b-y$，则 $dx=-dy$，$x$ 从 $a$ 到 $b$ 对应 $y$ 从 $b$ 到 $a$，且 $F(a+b-x)=F(y)$，故
+\[
+\int_a^b F(a+b-x)dx=\int_b^a F(y)(-dy)=\int_a^b F(y)dy=\int_a^b F(x)dx.
+\]
+
+\solhead{LXVI}{16}
+$\cos^mx\sin^mx=2^{-m}\sin^m2x$。令 $u=2x$，
+\[
+\int_0^{\pi/2}\cos^mx\sin^mx\,dx=2^{-m}\cdot\frac12\int_0^\pi\sin^mu\,du.
+\]
+$\sin u$ 关于 $u=\frac12\pi$ 对称，故 $\int_0^\pi\sin^mu\,du=2\int_0^{\pi/2}\sin^mu\,du$；再由第 14 题 (ii) 的对称性（或令 $u=\frac12\pi-y$），$\int_0^{\pi/2}\sin^mu\,du=\int_0^{\pi/2}\cos^mu\,du$。合并即得 $\int_0^{\pi/2}\cos^mx\sin^mx\,dx=2^{-m}\int_0^{\pi/2}\cos^mx\,dx$。
+
+\solhead{LXVI}{17}
+令 $x=\pi-y$，$\sin x=\sin y$，得
+\[
+\int_0^\pi x\phi(\sin x)dx=\int_0^\pi(\pi-y)\phi(\sin y)dy
+=\pi\int_0^\pi\phi(\sin y)dy-\int_0^\pi y\phi(\sin y)dy.
+\]
+右端第二项就是左端本身，移项除以 $2$ 即得 $\int_0^\pi x\phi(\sin x)dx=\frac12\pi\int_0^\pi\phi(\sin x)dx$。
+
+\solhead{LXVI}{18}
+在第 17 题中取 $\phi(t)=\frac{t}{1+(1-t^2)}=\frac{t}{2-t^2}$ 使 $\phi(\sin x)=\frac{\sin x}{1+\cos^2x}$，则
+\[
+\int_0^\pi\frac{x\sin x}{1+\cos^2x}dx=\frac\pi2\int_0^\pi\frac{\sin x}{1+\cos^2x}dx.
+\]
+令 $u=\cos x$，右端内层积分化为 $\int_{-1}^{1}\frac{du}{1+u^2}=[\arctan u]_{-1}^{1}=\frac\pi2$。故原积分等于 $\frac\pi2\cdot\frac\pi2=\frac14\pi^2$。
+
+\solhead{LXVI}{19}
+设 $a<b$（原书未注明；$a>b$ 时左端为负、右端为正，公式不成立）。令 $x=a\cos^2\theta+b\sin^2\theta=a+(b-a)\sin^2\theta$，$\theta$ 从 $0$ 到 $\frac12\pi$ 时 $x$ 从 $a$ 单调增至 $b$，且
+\[
+dx=2(b-a)\sin\theta\cos\theta\,d\theta,\qquad
+\sqrt{(x-a)(b-x)}=(b-a)\sin\theta\cos\theta.
+\]
+于是
+\[
+\int_a^b\sqrt{(x-a)(b-x)}dx=2(b-a)^2\int_0^{\pi/2}\sin^2\theta\cos^2\theta\,d\theta
+=2(b-a)^2\cdot\frac\pi{16}=\frac18\pi(b-a)^2,
+\]
+其中 $\int_0^{\pi/2}\sin^2\theta\cos^2\theta\,d\theta=\frac14\int_0^{\pi/2}\sin^22\theta\,d\theta=\frac\pi{16}$。
+% ERRATA: 原书未注明 a<b。
+
+\solhead{LXVI}{20}
+设 $n$ 为正整数，$a>|b|$（$b=0$ 时结论平凡，以下设 $b\ne0$）。换元关系 $(a+b\cos x)(a-b\cos y)=a^2-b^2$ 把 $x\in[0,\pi]$ 单调地映到 $y\in[0,\pi]$：$x=0$ 时 $a-b\cos y=a-b$，得 $y=0$；$x=\pi$ 时 $a-b\cos y=a+b$，得 $y=\pi$。
+
+由关系式解出 $\cos y=\dfrac{b+a\cos x}{a+b\cos x}$，于是
+\[
+\sin^2y=1-\cos^2y=\frac{(a+b\cos x)^2-(b+a\cos x)^2}{(a+b\cos x)^2}
+=\frac{(a^2-b^2)\sin^2x}{(a+b\cos x)^2},
+\]
+即 $\sin y=\dfrac{\sqrt{a^2-b^2}\sin x}{a+b\cos x}$（两边非负）。对关系式取对数微分：
+\[
+-\frac{b\sin x}{a+b\cos x}dx=\frac{b\sin y}{a-b\cos y}dy
+\quad\Longrightarrow\quad
+\frac{dx}{dy}=\frac{a+b\cos x}{a-b\cos y}\cdot\frac{\sin y}{\sin x}
+=\frac{a+b\cos x}{\sqrt{a^2-b^2}},
+\]
+最后一步用了 $a-b\cos y=\dfrac{a^2-b^2}{a+b\cos x}$ 与上面的 $\sin y$ 表达式。于是
+\[
+(a+b\cos x)^{-n}dx=\frac{(a+b\cos x)^{-(n-1)}}{\sqrt{a^2-b^2}}dy
+=(a^2-b^2)^{-(n-\frac12)}(a-b\cos y)^{n-1}dy,
+\]
+在对应区间上积分即得所求公式。
+
+取 $n=1,2,3$，右端积分逐项算出（$\int_0^\pi\cos y\,dy=0$，$\int_0^\pi\cos^2y\,dy=\frac\pi2$）：
+\[
+\int_0^\pi\frac{dx}{a+b\cos x}=\frac{\pi}{\sqrt{a^2-b^2}},\qquad
+\int_0^\pi\frac{dx}{(a+b\cos x)^2}=\frac{\pi a}{(a^2-b^2)^{3/2}},
+\]
+\[
+\int_0^\pi\frac{dx}{(a+b\cos x)^3}=\frac{\pi(2a^2+b^2)}{2(a^2-b^2)^{5/2}}.
+\]
+
+\solhead{LXVI}{21}
+设 $m,n$ 为正整数（$a<b$；公式对 $a>b$ 由符号也成立）。令 $x=a+(b-a)y$，则 $x-a=(b-a)y$，$b-x=(b-a)(1-y)$，$dx=(b-a)dy$，$y$ 从 $0$ 到 $1$，故
+\[
+\int_a^b(x-a)^m(b-x)^ndx=(b-a)^{m+n+1}\int_0^1y^m(1-y)^ndy
+=(b-a)^{m+n+1}\frac{m!\,n!}{(m+n+1)!},
+\]
+最后一步用第 6 题。

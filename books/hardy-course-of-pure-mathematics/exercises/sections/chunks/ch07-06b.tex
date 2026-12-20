@@ -1,0 +1,454 @@
+% Hardy《纯数学教程》第七章杂题解答（续）：第 20--50 题（本块不写 \chapter，题号照原样）
+\exgroup{第七章杂题（续）}
+
+\solhead{杂题}{20}
+题意：相关与独立函数、雅可比行列式的定义与判别条件。设 $u,v$ 是 $x,y$ 的（可微）函数，并有恒等关系 $\phi(u,v)=0$，其中 $\phi$ 不恒为零。把恒等式 $\phi(u(x,y),v(x,y))\equiv0$ 分别对 $x,y$ 求导，得
+\[
+\phi_{u}u_{x}+\phi_{v}v_{x}=0,\qquad \phi_{u}u_{y}+\phi_{v}v_{y}=0.
+\]
+这是关于 $\phi_{u},\phi_{v}$ 的齐次线性方程组。在 $\phi_{u},\phi_{v}$ 不全为零的点上，它有非平凡解，故系数行列式为零：
+\[
+J=\frac{\partial(u,v)}{\partial(x,y)}=
+\begin{vmatrix}u_{x}&u_{y}\\ v_{x}&v_{y}\end{vmatrix}=u_{x}v_{y}-u_{y}v_{x}\equiv0.
+\]
+所以 $J\equiv0$ 是 $u,v$ 相关（即存在函数关系 $\phi(u,v)=0$）的必要条件。反过来，若 $J\equiv0$ 且 $(u,v)$ 的微分秩恒定，则局部地 $u,v$ 之间确有函数关系；这一充分性的证明较长，原书引古尔萨《分析教程》第 I 卷第 125 页及以下，此处不重证。$J$ 称为 $u,v$ 对 $x,y$ 的雅可比行列式（函数行列式）。三元情形完全类似：$u,v,w$ 是 $x,y,z$ 的函数时，由 $\phi(u,v,w)\equiv0$ 对 $x,y,z$ 求导得到关于 $\phi_{u},\phi_{v},\phi_{w}$ 的齐次方程组，故
+\[
+J=\frac{\partial(u,v,w)}{\partial(x,y,z)}=
+\begin{vmatrix}u_{x}&u_{y}&u_{z}\\ v_{x}&v_{y}&v_{z}\\ w_{x}&w_{y}&w_{z}\end{vmatrix}\equiv0
+\]
+是相关的必要条件，在秩恒定的通常假设下也是（局部）充分条件。以下各题即用这一判别法：雅可比行列式不恒为零则独立，恒为零则相关（并尽可能具体求出关系）。
+
+\solhead{杂题}{21}
+题意：两个二次型何时相关（源文 $by_{2}$ 应为 $by^{2}$，见译文勘误）。设 $u=ax^{2}+2hxy+by^{2}$，$v=Ax^{2}+2Hxy+By^{2}$。则 $u_{x}=2(ax+hy)$，$u_{y}=2(hx+by)$，$v_{x}=2(Ax+Hy)$，$v_{y}=2(Hx+By)$，故
+\[
+\frac{J}{4}=(ax+hy)(Hx+By)-(hx+by)(Ax+Hy)
+=(aH-hA)x^{2}+(aB-bA)xy+(hB-bH)y^{2}.
+\]
+$J\equiv0$ 当且仅当三个系数全为零，即 $aH=hA$、$aB=bA$、$hB=bH$，也就是向量 $(a,h,b)$ 与 $(A,H,B)$ 成比例。在分母不为零时这正是 $a/A=h/H=b/B$；分母为零时应理解为上述比例关系（例如 $u\equiv0$ 或 $v\equiv0$ 时二者当然相关）。若成比例，则 $v$ 是 $u$ 的常数倍（或 $u\equiv0$），确有函数关系；若不成比例，则 $J$ 不恒为零，由第 20 题 $u,v$ 独立。证毕。
+
+\solhead{杂题}{22}
+题意：三元二次型分解为两个线性因子之积的条件，以及方括号中的函数关系条件。记
+\[
+Q=ax^{2}+by^{2}+cz^{2}+2fyz+2gzx+2hxy,\qquad
+M=\begin{pmatrix}a&h&g\\ h&b&f\\ g&f&c\end{pmatrix},
+\]
+则 $\det M=abc+2fgh-af^{2}-bg^{2}-ch^{2}$，且 $Q$ 是对称矩阵 $M$ 的二次型。
+若 $Q=L_{1}L_{2}$，其中 $L_{i}$ 是线性函数、系数向量为 $\ell_{i}$，则 $M=\frac12(\ell_{1}\ell_{2}^{\mathsf T}+\ell_{2}\ell_{1}^{\mathsf T})$ 的像包含在 $\ell_{1},\ell_{2}$ 张成的（至多二维）子空间内，故 $\operatorname{rank}M\le2$，$\det M=0$。
+反过来，若 $\det M=0$，则 $\operatorname{rank}M\le2$。实对称矩阵可由正交变换对角化，故在适当的正交坐标 $X,Y,Z$ 下 $Q=\lambda_{1}X^{2}+\lambda_{2}Y^{2}$（第三个特征值为 $0$）。取 $\alpha^{2}=\lambda_{1}$、$\beta^{2}=-\lambda_{2}$（$\alpha,\beta$ 可以是复数），则 $Q=(\alpha X+\beta Y)(\alpha X-\beta Y)$，是两个线性函数之积。注意：线性因子一般须允许复系数，例如 $x^{2}+y^{2}=(x+iy)(x-iy)$ 在实数范围内不能分解，但其行列式确为零；原书结论应在这个意义下理解。
+方括号部分：记 $L=px+qy+rz$，$L'=p'x+q'y+r'z$。三者有函数关系的条件是雅可比行列式恒为零：
+\[
+\begin{vmatrix}p&q&r\\ p'&q'&r'\\ Q_{x}&Q_{y}&Q_{z}\end{vmatrix}\equiv0,
+\qquad \frac12\nabla Q=M\begin{pmatrix}x\\y\\z\end{pmatrix}.
+\]
+记 $\mathbf n=(p,q,r)\times(p',q',r')=(qr'-rq',\,rp'-pr',\,pq'-qp')$。上式左端（除以 $2$）等于 $\mathbf n\cdot M(x,y,z)^{\mathsf T}$，它对一切 $x,y,z$ 为零当且仅当 $M\mathbf n=0$，即
+\[
+\begin{cases}
+a(qr'-rq')+h(rp'-pr')+g(pq'-qp')=0,\\
+h(qr'-rq')+b(rp'-pr')+f(pq'-qp')=0,\\
+g(qr'-rq')+f(rp'-pr')+c(pq'-qp')=0.
+\end{cases}
+\]
+这就是所求条件；特别地，若 $\det M\ne0$，则须 $\mathbf n=0$，即 $L$ 与 $L'$ 成比例。
+
+\solhead{杂题}{23}
+题意：雅可比行列式的链式法则。由链式法则，
+\[
+u_{x}=u_{\xi}\xi_{x}+u_{\eta}\eta_{x},\quad u_{y}=u_{\xi}\xi_{y}+u_{\eta}\eta_{y},\quad
+v_{x}=v_{\xi}\xi_{x}+v_{\eta}\eta_{x},\quad v_{y}=v_{\xi}\xi_{y}+v_{\eta}\eta_{y},
+\]
+即雅可比矩阵相乘：
+\[
+\begin{pmatrix}u_{x}&u_{y}\\ v_{x}&v_{y}\end{pmatrix}
+=\begin{pmatrix}u_{\xi}&u_{\eta}\\ v_{\xi}&v_{\eta}\end{pmatrix}
+\begin{pmatrix}\xi_{x}&\xi_{y}\\ \eta_{x}&\eta_{y}\end{pmatrix}.
+\]
+两边取行列式即得 $\dfrac{\partial(u,v)}{\partial(x,y)}=\dfrac{\partial(u,v)}{\partial(\xi,\eta)}\dfrac{\partial(\xi,\eta)}{\partial(x,y)}$。任意多个变量时同一论证成立：若 $u_{1},\dots,u_{n}$ 是 $\xi_{1},\dots,\xi_{n}$ 的函数，$\xi_{i}$ 又是 $x_{1},\dots,x_{n}$ 的函数，则雅可比矩阵是两个雅可比矩阵之积，取行列式得
+\[
+\frac{\partial(u_{1},\dots,u_{n})}{\partial(x_{1},\dots,x_{n})}
+=\frac{\partial(u_{1},\dots,u_{n})}{\partial(\xi_{1},\dots,\xi_{n})}\,
+\frac{\partial(\xi_{1},\dots,\xi_{n})}{\partial(x_{1},\dots,x_{n})}.
+\]
+
+\solhead{杂题}{24}
+题意：用雅可比行列式导出对数与反正切的加法公式。先设 $x,y>0$，$f'=1/x$，$f(1)=0$（即 $f=\log$），$u=f(x)+f(y)$，$v=xy$。则 $u_{x}=1/x$，$u_{y}=1/y$，$v_{x}=y$，$v_{y}=x$，故
+\[
+u_{x}v_{y}-u_{y}v_{x}=\frac{x}{x}-\frac{y}{y}=0.
+\]
+于是 $u$ 只通过 $v$ 依赖于 $x,y$：事实上沿双曲线 $xy=\text{常数}$，$u$ 的微分 $du=\frac{dx}{x}+\frac{dy}{y}$ 在 $y\,dx+x\,dy=0$ 时为零，故 $u=F(v)$ 对某个一元函数 $F$ 成立。令 $y=1$ 得 $F(x)=f(x)+f(1)=f(x)$，所以 $f(x)+f(y)=f(xy)$。
+再设 $f'=1/(1+x^{2})$，$f(0)=0$（即 $f=\arctan$），$u=f(x)+f(y)$，$v=\dfrac{x+y}{1-xy}$（$xy\ne1$）。计算
+\[
+v_{x}=\frac{(1-xy)+(x+y)y}{(1-xy)^{2}}=\frac{1+y^{2}}{(1-xy)^{2}},\qquad
+v_{y}=\frac{1+x^{2}}{(1-xy)^{2}},
+\]
+而 $u_{x}=1/(1+x^{2})$，$u_{y}=1/(1+y^{2})$，故
+\[
+u_{x}v_{y}-u_{y}v_{x}=\frac{1}{(1-xy)^{2}}-\frac{1}{(1-xy)^{2}}=0.
+\]
+同理 $u=F(v)$；令 $y=0$ 得 $F=f$，于是 $f(x)+f(y)=f\!\left(\dfrac{x+y}{1-xy}\right)$。注：此式在 $xy<1$ 时成立；当 $xy>1$ 时两边相差 $\pm\pi$（例如 $x=y=2$ 时左端为 $2\arctan2$，右端为 $\arctan(-4/3)$），原书未提这一分支修正，公式应理解为局部（或模 $\pi$）成立。
+
+\solhead{杂题}{25}
+题意：椭圆积分 $f(x)=\int_{0}^{x}dt/\sqrt{1-t^{4}}$ 的加法公式（双纽线正弦的加法公式）。记 $A=\sqrt{1-x^{4}}$，$B=\sqrt{1-y^{4}}$，
+\[
+z=\frac{xB+yA}{1+x^{2}y^{2}},\qquad
+N=(1-x^{2}y^{2})AB-2xy(x^{2}+y^{2}).
+\]
+直接展开（用 $A^{2}=1-x^{4}$，$B^{2}=1-y^{4}$）可验证两条恒等式
+\[
+1-z^{4}=\frac{N^{2}}{(1+x^{2}y^{2})^{4}},\qquad
+\frac{\partial z}{\partial x}=\frac{N}{A(1+x^{2}y^{2})^{2}},
+\]
+第二式由对 $z$ 求导并化简得到；由对称性 $\partial z/\partial y=N/[B(1+x^{2}y^{2})^{2}]$。当 $x,y$ 足够小（例如 $N>0$）时，$\sqrt{1-z^{4}}=N/(1+x^{2}y^{2})^{2}$，于是
+\[
+\frac{\partial}{\partial x}f(z)=\frac{1}{\sqrt{1-z^{4}}}\frac{\partial z}{\partial x}
+=\frac{1}{A}=\frac{1}{\sqrt{1-x^{4}}}=\frac{\partial}{\partial x}\bigl(f(x)+f(y)\bigr),
+\]
+同理对 $y$ 的偏导数也相等。故 $f(z)-f(x)-f(y)$ 为常数，令 $x=y=0$ 知常数为 $0$，即
+\[
+f(x)+f(y)=f\left\{\frac{x\sqrt{1-y^{4}}+y\sqrt{1-x^{4}}}{1+x^{2}y^{2}}\right\}.
+\]
+注：与第 24 题一样，这是局部公式；当 $f(x)+f(y)$ 超过 $f(1)$（四分之一周期）时右端须取 $f$ 的另一分支，例如 $x=y=0.9$ 时字面等式不成立。原书未注明这一限制。
+
+\solhead{杂题}{26}
+题意：$u,v,w$ 为 $f(x),f(y),f(z)$ 的初等对称函数时，相关性迫使 $f$ 为常数。记 $X=f(x)$，$Y=f(y)$，$Z=f(z)$，则 $u=X+Y+Z$，$v=XY+YZ+ZX$，$w=XYZ$。由第 23 题的链式法则，
+\[
+\frac{\partial(u,v,w)}{\partial(x,y,z)}
+=\frac{\partial(u,v,w)}{\partial(X,Y,Z)}\,f'(x)f'(y)f'(z),
+\]
+而
+\[
+\frac{\partial(u,v,w)}{\partial(X,Y,Z)}=
+\begin{vmatrix}1&1&1\\ Y+Z&Z+X&X+Y\\ YZ&ZX&XY\end{vmatrix}
+=-(X-Y)(Y-Z)(Z-X),
+\]
+（把第一列从其余两列中减去后提出因子即可验证。）故相关性的条件正是方括号中给出的
+\[
+f'(x)f'(y)f'(z)\{f(y)-f(z)\}\{f(z)-f(x)\}\{f(x)-f(y)\}\equiv0.
+\]
+按本组习题第 17 题脚注的约定，各导数连续。若某点 $x_{0}$ 处 $f'(x_{0})\ne0$，则 $f'$ 在 $x_{0}$ 的邻域内不变号，$f$ 在该邻域严格单调；在其中取互不相同的 $x,y,z$，则 $f'(x)f'(y)f'(z)\ne0$ 且 $f(x),f(y),f(z)$ 两两不同，上式左端不为零，矛盾。因此 $f'\equiv0$，$f$ 为常数。反之 $f$ 为常数时 $u,v,w$ 都是常数，当然相关。
+
+\solhead{杂题}{27}
+题意：由 $f(y,z),f(z,x),f(x,y)$ 相关推出 $f(x,x)$ 为常数。记 $f_{1},f_{2}$ 为 $f$ 对第一、第二变元的偏导数。三个函数的雅可比行列式为
+\[
+\begin{vmatrix}
+0 & f_{1}(y,z) & f_{2}(y,z)\\
+f_{2}(z,x) & 0 & f_{1}(z,x)\\
+f_{1}(x,y) & f_{2}(x,y) & 0
+\end{vmatrix}
+=f_{1}(y,z)f_{1}(z,x)f_{1}(x,y)+f_{2}(y,z)f_{2}(z,x)f_{2}(x,y).
+\]
+相关性使它对一切 $x,y,z$ 为零。特别地令 $x=y=z=t$，得 $f_{1}(t,t)^{3}+f_{2}(t,t)^{3}=0$。对实数，$a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2})$，而 $a^{2}-ab+b^{2}=0$ 仅当 $a=b=0$，两种情形都给出 $f_{1}(t,t)+f_{2}(t,t)=0$。但 $\dfrac{d}{dt}f(t,t)=f_{1}(t,t)+f_{2}(t,t)$，故 $f(t,t)$ 的导数恒为零，即 $f(x,x)$ 与 $x$ 无关。
+
+\solhead{杂题}{28}
+题意：三圆的雅可比行列式给出与三圆正交的圆。按第 19 题的齐次化，三个圆可写为
+\[
+u=x^{2}+y^{2}+2g_{1}xz+2f_{1}yz+c_{1}z^{2}=0,
+\]
+$v,w$ 类似，下标分别为 $2,3$（仿射平面为 $z=1$，圆心 $(-g_{i},-f_{i})$，半径平方 $g_{i}^{2}+f_{i}^{2}-c_{i}$）。雅可比行列式的三行是 $\nabla u,\nabla v,\nabla w$，其中 $\frac12\nabla u=(x+g_{1}z,\;y+f_{1}z,\;g_{1}x+f_{1}y+c_{1}z)$，余类推。直接展开行列式（$x^{3},y^{3}$ 等项相消）得
+\[
+\frac{1}{8}\frac{\partial(u,v,w)}{\partial(x,y,z)}
+=z\bigl[K(x^{2}+y^{2})+Lxz+Myz+Nz^{2}\bigr],
+\]
+其中
+\[
+\begin{aligned}
+K&=\sum f_{1}(g_{2}-g_{3}), &
+L&=\sum c_{1}(f_{3}-f_{2}),\\
+M&=\sum c_{1}(g_{2}-g_{3}), &
+N&=\sum c_{1}(f_{3}g_{2}-f_{2}g_{3}),
+\end{aligned}
+\]
+求和号表示对下标 $1,2,3$ 轮换求和。除去因子 $z=0$（无穷远直线），在仿射平面 $z=1$ 上方程是
+\[
+K(x^{2}+y^{2})+Lx+My+N=0,
+\]
+这是圆的方程（$K=0$ 时退化为直线，即三圆心的共线情形下的根轴）。下证它与三圆正交。圆 $x^{2}+y^{2}+2Gx+2Fy+C=0$ 与第 $i$ 个圆正交相交，当且仅当圆心距平方等于半径平方之和，即
+\[
+(G-g_{i})^{2}+(F-f_{i})^{2}=(G^{2}+F^{2}-C)+(g_{i}^{2}+f_{i}^{2}-c_{i})
+\iff 2Gg_{i}+2Ff_{i}=C+c_{i}.
+\]
+对上式取 $2G=L/K$，$2F=M/K$，$C=N/K$（设 $K\ne0$），需要 $Lg_{i}+Mf_{i}=N+c_{i}K$。但这正是把 $K,L,M,N$ 的表达式代入后逐项相消的恒等式（它是某个有两行相同的行列式展开为零），对 $i=1,2,3$ 都成立。故该圆与三圆全都正交。证毕。
+
+\solhead{杂题}{29}
+题意：朗斯基行列式为零与线性相关。逆命题：若不全为零的常数 $\lambda,\mu,\nu$ 使 $\lambda A+\mu B+\nu C\equiv0$，求导两次得 $\lambda A'+\mu B'+\nu C'\equiv0$ 与 $\lambda A''+\mu B''+\nu C''\equiv0$，即行列式的三行线性相关，故行列式恒为零。
+正命题按提示：令 $\alpha=BC'-B'C$，$\beta=CA'-C'A$，$\gamma=AB'-A'B$。则 $\alpha A+\beta B+\gamma C=0$（这是把行列式按第一行展开、两行相同的行列式为零），且 $\alpha'=BC''-B''C$，$\beta'=CA''-C''A$，$\gamma'=AB''-A''B$。直接验算（或用向量恒等式 $(\mathbf a\times\mathbf a')\times(\mathbf a\times\mathbf a'')=\det(\mathbf a,\mathbf a',\mathbf a'')\mathbf a$，其中 $\mathbf a=(A,B,C)$）得
+\[
+\beta\gamma'-\beta'\gamma=A\,W,\qquad
+\gamma\alpha'-\gamma'\alpha=B\,W,\qquad
+\alpha\beta'-\alpha'\beta=C\,W,
+\]
+其中 $W$ 是题中的行列式。由假设 $W\equiv0$，故 $(\alpha,\beta,\gamma)$ 与 $(\alpha',\beta',\gamma')$ 处处成比例；只要 $(\alpha,\beta,\gamma)$ 不恒为零，其方向 $(\alpha:\beta:\gamma)$ 在它不为零的区间上为常数，即存在不全为零的常数 $\lambda,\mu,\nu$ 使 $(\alpha,\beta,\gamma)$ 与 $(\lambda,\mu,\nu)$ 成比例，代入 $\alpha A+\beta B+\gamma C=0$ 得 $\lambda A+\mu B+\nu C\equiv0$。
+注：退化情形 $\alpha\equiv\beta\equiv\gamma\equiv0$（三个两两朗斯基行列式全为零）需要额外假设才能推出线性相关：若例如 $A$ 处处不为零，则 $(B/A)'=(C/A)'=0$，$B,C$ 是 $A$ 的常数倍，结论成立；但对一般的（仅假设导数连续的）函数原命题不成立——取支集互不相交的三个非零光滑函数 $A,B,C$，则 $W\equiv0$ 却不存在非平凡的常数线性关系。原书提示的证法默认了非退化情形（或函数解析）。
+
+\solhead{杂题}{30}
+题意：隐函数偏导数之间的关系。把 $z=z(x,y)$ 与 $x=x(y,z)$ 代入恒等式 $z\equiv z(x(y,z),y)$，分别对 $z$ 与 $y$ 求导（链式法则）：
+\[
+1=z_{x}x_{z},\qquad 0=z_{x}x_{y}+z_{y}.
+\]
+因 $x$ 能表示为 $y,z$ 的函数，$z_{x}\ne0$，故 $x_{z}=1/z_{x}$，$x_{y}=-z_{y}/z_{x}$。这正是提示中用微分 $dz=z_{x}dx+z_{y}dy$、$dx=x_{y}dy+x_{z}dz$ 代入比较系数所得到的结果。
+
+\solhead{杂题}{31}
+题意：四变量两关系时偏导数之间的恒等式。用微分形式最简洁。两个关系把 $(x,y,z,u)$ 限制在一个二维曲面上，$dx,dy,dz,du$ 是该曲面切平面上的线性形式。记 $\Delta_{ab}$ 为 $da\wedge db$ 相对切平面某个基底的行列式系数，则 $\Delta_{ba}=-\Delta_{ab}$。由 $dy=y_{z}^{u}dz+y_{u}^{z}du$ 两边与 $du$ 作外积得 $dy\wedge du=y_{z}^{u}\,dz\wedge du$，即
+\[
+y_{z}^{u}=\frac{\Delta_{yu}}{\Delta_{zu}},
+\]
+其余偏导数同理：任一偏导数 $(\partial a/\partial b)_{c}=\Delta_{ac}/\Delta_{bc}$。于是
+\[
+y_{z}^{u}z_{x}^{u}x_{y}^{u}
+=\frac{\Delta_{yu}}{\Delta_{zu}}\cdot\frac{\Delta_{zu}}{\Delta_{xu}}\cdot\frac{\Delta_{xu}}{\Delta_{yu}}=1,
+\]
+\[
+-\,y_{z}^{x}z_{x}^{y}x_{y}^{z}
+=-\frac{\Delta_{yx}}{\Delta_{zx}}\cdot\frac{\Delta_{zy}}{\Delta_{xy}}\cdot\frac{\Delta_{xz}}{\Delta_{yz}}
+=-\frac{(-\Delta_{xy})(-\Delta_{yz})(-\Delta_{zx})}{\Delta_{zx}\Delta_{xy}\Delta_{yz}}=1.
+\]
+第二个恒等式用四个二维线性形式的普吕克关系
+\[
+\Delta_{xy}\Delta_{zu}-\Delta_{xz}\Delta_{yu}+\Delta_{xu}\Delta_{yz}=0
+\]
+（取坐标直接展开即得）。事实上
+\[
+x_{z}^{u}z_{x}^{y}+y_{z}^{u}z_{y}^{x}
+=\frac{\Delta_{xu}}{\Delta_{zu}}\cdot\frac{\Delta_{zy}}{\Delta_{xy}}
++\frac{\Delta_{yu}}{\Delta_{zu}}\cdot\frac{\Delta_{zx}}{\Delta_{yx}}
+=\frac{\Delta_{xu}\Delta_{zy}-\Delta_{yu}\Delta_{zx}}{\Delta_{zu}\Delta_{xy}}
+=\frac{\Delta_{xy}\Delta_{zu}}{\Delta_{zu}\Delta_{xy}}=1,
+\]
+其中分子用了普吕克关系 $\Delta_{xu}\Delta_{zy}-\Delta_{yu}\Delta_{zx}=\Delta_{xy}\Delta_{zu}$。证毕（各分母不为零正是``任意两个变量可表示为其余两个的函数''的假设）。
+
+\solhead{杂题}{32}
+题意：求积公式的待定系数（辛普森公式与四点高斯--洛巴托公式）。展开
+\begin{align*}
+\int_{a}^{a+x}f(t)\,dt&=\sum_{k\ge0}\frac{f^{(k)}(a)}{(k+1)!}x^{k+1},\\
+x\bigl[Af(a)+Bf(a+\lambda x)+Cf(a+x)\bigr]
+&=x\sum_{k\ge0}\frac{B\lambda^{k}+C}{k!}f^{(k)}(a)x^{k}
+\end{align*}
+（$k=0$ 时 $B\lambda^{0}+C$ 应理解为 $A+B+C$）。差的前四阶导数在 $x=0$ 为零，等价于 $x,x^{2},x^{3},x^{4}$ 的系数相消，即
+\[
+A+B+C=1,\quad B\lambda+C=\frac12,\quad B\lambda^{2}+C=\frac13,\quad B\lambda^{3}+C=\frac14.
+\]
+后三式两两相减：$B\lambda(1-\lambda)=\frac16$，$B\lambda^{2}(1-\lambda)=\frac1{12}$。$\lambda\ne0,1$（否则左端为零），两式相除得 $\lambda=\frac12$；再由 $B/4=\frac16$ 得 $B=\frac23$，$C=\frac12-\frac13=\frac16$，$A=1-\frac23-\frac16=\frac16$。即辛普森公式 $\int_{a}^{a+x}f\approx\frac{x}{6}[f(a)+4f(a+x/2)+f(a+x)]$。
+第二部分同理得六个方程
+\[
+A+B+C+D=1,\qquad B\lambda^{k}+C\mu^{k}+D=\frac{1}{k+1}\quad(k=1,\dots,5),
+\]
+即求积公式对 $[0,1]$ 上次数 $\le5$ 的多项式精确。设节点多项式 $\omega(t)=t(t-1)(t-\lambda)(t-\mu)$。对任一次数 $\le1$ 的 $q$，$\omega q$ 次数 $\le5$，求积公式对它精确而右端在节点处全为零，故 $\int_{0}^{1}\omega(t)q(t)\,dt=0$。取 $q=1,t$，并记 $s=\lambda+\mu$，$p=\lambda\mu$，展开 $\omega(t)=t^{4}-(s+1)t^{3}+(p+s)t^{2}-pt$，积分得
+\[
+-3+5s-10p=0,\qquad -2+3s-5p=0,
+\]
+解得 $s=1$，$p=\frac15$。故 $\lambda,\mu$ 是 $t^{2}-t+\frac15=0$ 的根：$\lambda=\frac12\bigl(1-\frac{1}{\sqrt5}\bigr)$，$\mu=\frac12\bigl(1+\frac{1}{\sqrt5}\bigr)$（取 $\lambda<\mu$）。节点关于 $t=\frac12$ 对称，由权重的唯一性（范德蒙德方程组）$A=D$，$B=C$；再由 $A+B+C+D=1$ 与 $B\lambda+C\mu+D=\frac12$、$B\lambda^{2}+C\mu^{2}+D=\frac13$（或直接积分拉格朗日基函数）得
+\[
+A=D=\frac1{12},\qquad B=C=\frac5{12}.
+\]
+验算 $k=3,4,5$ 的方程均成立（由构造的精确性保证）。
+
+\solhead{杂题}{33}
+题意：二次分母积分的反正切闭式。记 $\Delta=ac-b^{2}>0$。配方 $ax^{2}+2bx+c=a\bigl[(x+b/a)^{2}+\Delta/a^{2}\bigr]$，故
+\[
+\int_{x_{0}}^{x_{1}}\frac{dx}{ax^{2}+2bx+c}
+=\frac{1}{\sqrt{\Delta}}\left[\arctan\frac{ax_{1}+b}{\sqrt{\Delta}}-\arctan\frac{ax_{0}+b}{\sqrt{\Delta}}\right].
+\]
+括号内是两个反正切之差，因 $x_{1}>x_{0}$ 而落在 $(0,\pi)$ 内。由正切差公式，
+\[
+\tan(\text{差})=\frac{(ax_{1}+b)/\sqrt{\Delta}-(ax_{0}+b)/\sqrt{\Delta}}
+{1+(ax_{1}+b)(ax_{0}+b)/\Delta}
+=\frac{\sqrt{\Delta}\,(x_{1}-x_{0})}{ax_{1}x_{0}+b(x_{1}+x_{0})+c},
+\]
+其中分母化简用了 $\Delta+(ax_{1}+b)(ax_{0}+b)=a[ax_{1}x_{0}+b(x_{1}+x_{0})+c]$。差本身在 $(0,\pi)$ 内，故等于该正切值在 $(0,\pi)$ 内的反正切，即题中公式。
+
+\solhead{杂题}{34}
+题意：含参数积分的值与不连续点。分母 $1-2x\cos\alpha+x^{2}=(x-\cos\alpha)^{2}+\sin^{2}\alpha$。当 $\sin\alpha\ne0$ 时用第 33 题（$a=1$，$b=-\cos\alpha$，$c=1$，$x_{0}=-1$，$x_{1}=1$，$\Delta=\sin^{2}\alpha$）：
+\[
+\int_{-1}^{1}\frac{dx}{1-2x\cos\alpha+x^{2}}
+=\frac{1}{|\sin\alpha|}\arctan\frac{2|\sin\alpha|}{-1+0+1}
+=\frac{1}{|\sin\alpha|}\cdot\frac{\pi}{2},
+\]
+其中反正切取 $(0,\pi)$ 内的值，分母为零给出 $\pi/2$。乘以 $\sin\alpha$ 得积分 $=\frac{\pi}{2}\operatorname{sgn}(\sin\alpha)$：当 $2n\pi<\alpha<(2n+1)\pi$ 时为 $\pi/2$，当 $(2n-1)\pi<\alpha<2n\pi$ 时为 $-\pi/2$。当 $\alpha=n\pi$ 时被积函数在 $(-1,1)$ 内恒为零，积分 $=0$。与题面方括号给出的值一致。积分作为 $\alpha$ 的函数在 $\alpha$ 的每个 $\pi$ 的倍数处有跳跃间断（左、右极限为 $\mp\pi/2$，函数值为 $0$），在其余点连续。
+
+\solhead{杂题}{35}
+题意：$\int dx/\sqrt{ax^{2}+2bx+c}$ 的闭式。按提示作代换 $t=\dfrac{x-x_{0}}{y+y_{0}}$，其中 $y=\sqrt{ax^{2}+2bx+c}$，$y_{0}=f(x_{0})$。先算
+\[
+(y+y_{0})^{2}-a(x-x_{0})^{2}=2\bigl[yy_{0}+axx_{0}+b(x+x_{0})+c\bigr],
+\]
+（展开并用 $y^{2}=ax^{2}+2bx+c$，$y_{0}^{2}=ax_{0}^{2}+2bx_{0}+c$。）再求导，$y'=(ax+b)/y$，
+\[
+\frac{dt}{dx}=\frac{(y+y_{0})-(x-x_{0})y'}{(y+y_{0})^{2}}
+=\frac{yy_{0}+axx_{0}+b(x+x_{0})+c}{y(y+y_{0})^{2}}
+=\frac{1-at^{2}}{2y},
+\]
+即 $\dfrac{dx}{y}=\dfrac{2\,dt}{1-at^{2}}$。当 $x$ 由 $x_{0}$ 变到 $x_{1}$ 时 $t$ 由 $0$ 变到 $X=(x_{1}-x_{0})/(y_{1}+y_{0})$，故
+\[
+\int_{x_{0}}^{x_{1}}\frac{dx}{y}=2\int_{0}^{X}\frac{dt}{1-at^{2}}.
+\]
+$a>0$ 时 $2\int_{0}^{X}\frac{dt}{1-at^{2}}=\frac{1}{\sqrt a}\log\frac{1+X\sqrt a}{1-X\sqrt a}$；$a<0$ 时 $2\int_{0}^{X}\frac{dt}{1+|a|t^{2}}=\frac{2}{\sqrt{-a}}\arctan\{X\sqrt{-a}\}$，当 $x_{1}>x_{0}$ 时 $X>0$，反正切在 $(0,\pi/2)$ 内。注意原书 $a<0$ 的公式带负号，与左端为正矛盾，系符号之误（见译文勘误）；$a=0$ 时公式的极限为 $2X$。
+% ERRATA: 第 35 题源文 $a<0$ 公式为 $\frac{-2}{\sqrt{-a}}\arctan\{X\sqrt{-a}\}$，应为正号。
+
+\solhead{杂题}{36}
+题意：$\int_{0}^{a}dx/(x+\sqrt{a^{2}-x^{2}})=\pi/4$（设 $a>0$）。令 $x=a\sin\theta$，$\theta$ 由 $0$ 到 $\pi/2$，$dx=a\cos\theta\,d\theta$，$\sqrt{a^{2}-x^{2}}=a\cos\theta$，积分化为
+\[
+I=\int_{0}^{\pi/2}\frac{\cos\theta}{\sin\theta+\cos\theta}\,d\theta.
+\]
+作代换 $\theta\mapsto\pi/2-\theta$ 得 $I=\int_{0}^{\pi/2}\frac{\sin\theta}{\sin\theta+\cos\theta}d\theta$。两式相加，$2I=\int_{0}^{\pi/2}1\,d\theta=\pi/2$，故 $I=\pi/4$。
+
+\solhead{杂题}{37}
+题意：$\int_{-1}^{1}\sqrt{1-x^{2}}/(a-x)\,dx$（$a>1$）。令 $x=\cos\theta$，则 $\sqrt{1-x^{2}}=\sin\theta$，$dx=-\sin\theta\,d\theta$，积分化为 $\int_{0}^{\pi}\frac{\sin^{2}\theta}{a-\cos\theta}d\theta$。作除法：$\sin^{2}\theta=1-\cos^{2}\theta=(a-\cos\theta)(a+\cos\theta)+(1-a^{2})$，故
+\[
+I=\int_{0}^{\pi}(a+\cos\theta)\,d\theta+(1-a^{2})\int_{0}^{\pi}\frac{d\theta}{a-\cos\theta}
+=a\pi+(1-a^{2})\cdot\frac{\pi}{\sqrt{a^{2}-1}},
+\]
+其中用了标准积分 $\int_{0}^{\pi}d\theta/(a-\cos\theta)=\pi/\sqrt{a^{2}-1}$（$a>1$；可由第 40 题取 $b=-1$、$c=0$ 得到）。于是 $I=\pi\{a-\sqrt{a^{2}-1}\}$。
+
+\solhead{杂题}{38}
+题意：根式二次式倒数的积分。被积函数分母的平方
+\[
+\{1+(p^{2}-1)x\}\{1-(1-q^{2})x\}
+\]
+是 $x$ 的二次式，首项系数 $a=-(p^{2}-1)(1-q^{2})<0$；在 $x=0$ 处根式值为 $1$，在 $x=1$ 处为 $\sqrt{p^{2}q^{2}}=pq$。用第 35 题（改正符号后），$X=(1-0)/(pq+1)=1/(1+pq)$，
+\[
+I=\frac{2}{\sqrt{(p^{2}-1)(1-q^{2})}}
+\arctan\frac{\sqrt{(p^{2}-1)(1-q^{2})}}{1+pq}.
+\]
+记 $\cos\omega=(1+pq)/(p+q)$，$\omega$ 为正锐角。则
+\[
+\sin^{2}\omega=1-\frac{(1+pq)^{2}}{(p+q)^{2}}
+=\frac{(p+q)^{2}-(1+pq)^{2}}{(p+q)^{2}}
+=\frac{(p^{2}-1)(1-q^{2})}{(p+q)^{2}},
+\]
+故 $\sqrt{(p^{2}-1)(1-q^{2})}=(p+q)\sin\omega$，且 $\tan\omega=\dfrac{(p+q)\sin\omega}{1+pq}=\dfrac{\sqrt{(p^{2}-1)(1-q^{2})}}{1+pq}$，上式中的反正切正是 $\omega$。于是 $I=\dfrac{2\omega}{(p+q)\sin\omega}$。
+
+\solhead{杂题}{39}
+题意：$\int_{0}^{2\pi}\sin^{2}\theta/(a-b\cos\theta)\,d\theta$（$a>b>0$）。作除法：
+\[
+\sin^{2}\theta=1-\cos^{2}\theta
+=(a-b\cos\theta)\left(\frac{\cos\theta}{b}+\frac{a}{b^{2}}\right)+\left(1-\frac{a^{2}}{b^{2}}\right),
+\]
+（展开右端：$a\cos\theta/b+a^{2}/b^{2}-\cos^{2}\theta-a\cos\theta/b$，再加 $1-a^{2}/b^{2}$ 即得 $1-\cos^{2}\theta$。）故
+\[
+I=\int_{0}^{2\pi}\left(\frac{\cos\theta}{b}+\frac{a}{b^{2}}\right)d\theta
++\frac{b^{2}-a^{2}}{b^{2}}\int_{0}^{2\pi}\frac{d\theta}{a-b\cos\theta}
+=\frac{2\pi a}{b^{2}}+\frac{b^{2}-a^{2}}{b^{2}}\cdot\frac{2\pi}{\sqrt{a^{2}-b^{2}}},
+\]
+其中用了 $\int_{0}^{2\pi}d\theta/(a-b\cos\theta)=2\pi/\sqrt{a^{2}-b^{2}}$（由第 37 题所用的半周期积分加倍，或 $t=\tan(\theta/2)$ 代换）。化简得 $I=\dfrac{2\pi}{b^{2}}\{a-\sqrt{a^{2}-b^{2}}\}$。
+
+\solhead{杂题}{40}
+题意：$\int_{0}^{\pi}d\theta/(a+b\cos\theta+c\sin\theta)$（$a>\sqrt{b^{2}+c^{2}}$）。令 $t=\tan(\theta/2)$，则 $\cos\theta=\frac{1-t^{2}}{1+t^{2}}$，$\sin\theta=\frac{2t}{1+t^{2}}$，$d\theta=\frac{2\,dt}{1+t^{2}}$，$t$ 由 $0$ 到 $\infty$，
+\[
+I=\int_{0}^{\infty}\frac{2\,dt}{(a-b)t^{2}+2ct+(a+b)}.
+\]
+记 $A=a-b>0$，$C=a+b>0$，$\Delta=AC-c^{2}=a^{2}-b^{2}-c^{2}>0$。由 $\int\frac{dt}{At^{2}+2ct+C}=\frac{1}{\sqrt{\Delta}}\arctan\frac{At+c}{\sqrt{\Delta}}$，
+\[
+I=\frac{2}{\sqrt{\Delta}}\left[\frac{\pi}{2}-\arctan\frac{c}{\sqrt{\Delta}}\right].
+\]
+括号内的角在 $(0,\pi)$ 内且其正切为 $\sqrt{\Delta}/c$（$c=0$ 时为 $\pi/2$，公式按极限理解），即题中取 $(0,\pi)$ 内值的 $\arctan\{\sqrt{\Delta}/c\}$。证毕。
+
+\solhead{杂题}{41}
+题意：连续非负函数的积分为零则函数恒为零。若某点 $\xi\in[a,b]$ 处 $f(\xi)=k>0$，由连续性存在 $\delta>0$，使在 $[\xi-\delta,\xi+\delta]\cap[a,b]$ 上 $f(x)>k/2$；这一交集至少包含一个长度为 $\delta$ 的区间（$\xi$ 在端点时取单侧区间，$\xi$ 在内部时长度为 $2\delta$，如提示所说积分大于 $\delta k$）。$f$ 在其余处非负，故 $\int_{a}^{b}f>\delta k/2>0$，与假设矛盾。因此 $f(x)=0$ 对一切 $x\in[a,b]$ 成立。
+
+\solhead{杂题}{42}
+题意：积分的施瓦茨不等式。设 $\phi,\psi$ 连续（提示的方法是先对 §156、§157 的黎曼和用第 I 章杂题 I 第 10 题的有限和施瓦茨不等式，再取极限；下面的判别式证法等价而更短）。对任意实数 $\lambda$，
+\[
+0\le\int_{a}^{b}(\phi+\lambda\psi)^{2}dx
+=\int_{a}^{b}\phi^{2}dx+2\lambda\int_{a}^{b}\phi\psi\,dx+\lambda^{2}\int_{a}^{b}\psi^{2}dx.
+\]
+若 $\int_{a}^{b}\psi^{2}dx>0$，右端是 $\lambda$ 的非负二次式，故判别式非正：
+\[
+4\left(\int_{a}^{b}\phi\psi\,dx\right)^{2}-4\int_{a}^{b}\phi^{2}dx\int_{a}^{b}\psi^{2}dx\le0,
+\]
+即所求不等式。若 $\int_{a}^{b}\psi^{2}dx=0$，由第 41 题 $\psi\equiv0$，两边均为零，不等式也成立。
+
+\solhead{杂题}{43}
+题意：移位勒让德多项式 $P_{n}$ 的正交性。$w(x)=(x-\alpha)^{n}(\beta-x)^{n}$ 是 $2n$ 次多项式，首项系数 $(-1)^{n}$；求导 $n$ 次得 $n$ 次多项式，首项系数 $(-1)^{n}(2n)!/(n!)^{2}\ne0$，故 $P_{n}$ 是 $n$ 次多项式。设 $\theta$ 次数为 $m<n$。分部积分 $m+1$ 次：
+\begin{align*}
+\int_{\alpha}^{\beta}w^{(n)}(x)\theta(x)\,dx
+&=\Bigl[\sum_{j=0}^{m}(-1)^{j}w^{(n-1-j)}(x)\theta^{(j)}(x)\Bigr]_{\alpha}^{\beta}\\
+&\quad+(-1)^{m+1}\int_{\alpha}^{\beta}w^{(n-m-1)}(x)\theta^{(m+1)}(x)\,dx.
+\end{align*}
+$w$ 在 $\alpha,\beta$ 处都有 $n$ 重零点，故 $w,w',\dots,w^{(n-1)}$ 在两端点全为零，边界项全消；又 $\theta^{(m+1)}\equiv0$，故积分值为零。除以常数 $(\beta-\alpha)^{n}n!$ 得 $\int_{\alpha}^{\beta}P_{n}\theta\,dx=0$。
+
+\solhead{杂题}{44}
+题意：$P_{m}$ 与 $P_{n}$ 的正交关系与范数。若 $m\ne n$，不妨 $m<n$，则 $P_{m}$ 次数小于 $n$，由第 43 题积分值为零。设 $m=n$。分部积分 $n$ 次（边界项如上全消）：
+\[
+\int_{\alpha}^{\beta}P_{n}^{2}dx
+=\frac{(-1)^{n}}{(\beta-\alpha)^{n}n!}\int_{\alpha}^{\beta}w(x)P_{n}^{(n)}(x)\,dx,
+\qquad w(x)=(x-\alpha)^{n}(\beta-x)^{n}.
+\]
+$P_{n}$ 的首项系数为 $(-1)^{n}(2n)!/[(\beta-\alpha)^{n}(n!)^{2}]$（见第 43 题），故常数 $P_{n}^{(n)}=(-1)^{n}(2n)!/[(\beta-\alpha)^{n}n!]$。于是
+\[
+\int_{\alpha}^{\beta}P_{n}^{2}dx
+=\frac{(2n)!}{(\beta-\alpha)^{2n}(n!)^{2}}\int_{\alpha}^{\beta}(x-\alpha)^{n}(\beta-x)^{n}dx.
+\]
+令 $x=\alpha+(\beta-\alpha)t$，末一积分 $=(\beta-\alpha)^{2n+1}\int_{0}^{1}t^{n}(1-t)^{n}dt=(\beta-\alpha)^{2n+1}\dfrac{n!\,n!}{(2n+1)!}$（贝塔积分，反复分部积分可得）。代入化简得 $(\beta-\alpha)/(2n+1)$。
+
+\solhead{杂题}{45}
+题意：正交多项式的唯一性（差一常数倍）。设 $Q_{n}$ 是 $n$ 次多项式且与一切次数 $<n$ 的多项式正交。取 $\kappa$ 为 $Q_{n}$ 与 $P_{n}$ 首项系数之比，则 $R=Q_{n}-\kappa P_{n}$ 次数 $\le n-1$（$R\equiv0$ 时结论已成立）。由 $Q_{n}$ 的性质（取 $\theta=R$）$\int_{\alpha}^{\beta}Q_{n}R\,dx=0$；由第 43 题 $\int_{\alpha}^{\beta}P_{n}R\,dx=0$。两式相减（第二式乘 $\kappa$）得 $\int_{\alpha}^{\beta}R^{2}dx=0$。$R^{2}$ 连续非负，由第 41 题 $R\equiv0$，即 $Q_{n}=\kappa P_{n}$。这正是提示的论证。
+
+\solhead{杂题}{46}
+题意：梯形公式、中点公式与辛普森公式的误差界，以及辛普森公式的几何意义。令 $F'=\phi$，则 $\int_{a}^{b}\phi=F(b)-F(a)$。把本组第 4、5、6 题的公式用于 $F$（注意 $F'''=\phi''$，$F^{(5)}=\phi^{(4)}$）：
+\[
+\begin{aligned}
+\int_{a}^{b}\phi\,dx&=\frac12(b-a)\{\phi(a)+\phi(b)\}-\frac1{12}(b-a)^{3}\phi''(\alpha_{1}),\\
+\int_{a}^{b}\phi\,dx&=(b-a)\phi\{\frac12(a+b)\}+\frac1{24}(b-a)^{3}\phi''(\alpha_{2}),\\
+\int_{a}^{b}\phi\,dx&=\frac16(b-a)\bigl[\phi(a)+\phi(b)+4\phi\{\frac12(a+b)\}\bigr]
+-\frac1{2880}(b-a)^{5}\phi^{(4)}(\alpha_{3}),
+\end{aligned}
+\]
+其中 $\alpha_{i}\in(a,b)$。取绝对值即得三个误差界 $\frac1{12}M(b-a)^{3}$、$\frac1{24}M(b-a)^{3}$、$\frac1{2880}M(b-a)^{5}$，其中前两个 $M$ 是 $|\phi''|$ 的最大值，第三个 $M$ 应是 $|\phi^{(4)}|$ 的最大值（原书漏写绝对值，见译文勘误）；严格小于号应理解为小于或等于，例如 $\phi$ 为二次多项式时梯形公式的误差可以取到等号。辛普森近似值是梯形值与中点值的加权平均：$\frac13\cdot\frac12(b-a)[\phi(a)+\phi(b)]+\frac23(b-a)\phi(\frac{a+b}{2})=\frac16(b-a)[\phi(a)+\phi(b)+4\phi(\frac{a+b}{2})]$。
+几何意义：设抛物线 $y=p(x)$（轴线平行于 $OY$，即 $p$ 为二次多项式）通过曲线 $y=\phi(x)$ 上横坐标为 $a,\frac{a+b}{2},b$ 的三点。记 $m=\frac{a+b}{2}$，$h=\frac{b-a}{2}$，$p(m+t)=A+Bt+Ct^{2}$。则抛物线下（与 $x=a,x=b,y=0$ 围成）的面积为
+\[
+\int_{-h}^{h}(A+Bt+Ct^{2})dt=2hA+\frac23h^{3}C,
+\]
+而辛普森近似值为 $\frac{2h}{6}[(A-Bh+Ch^{2})+(A+Bh+Ch^{2})+4A]=\frac{h}{3}[6A+2Ch^{2}]=2hA+\frac23h^{3}C$，两者相等。
+最后，若 $\phi$ 是三次多项式，则 $\phi^{(4)}\equiv0$，由误差公式辛普森公式精确；通过三点的三次曲线 $y=\alpha+\beta x+\gamma x^{2}+\delta x^{3}$ 有无穷多条（$\delta$ 任意，其余系数随之确定），但辛普森值只依赖三点的纵坐标，故它们在 $[a,b]$ 下的面积全都相同，其中 $\delta=0$ 的一条就是上述抛物线。
+
+\solhead{杂题}{47}
+题意：五次多项式的三点求积公式。$\alpha,\beta$ 是 $x^{2}-x+\frac1{10}=0$ 的根，即 $\alpha=\frac12-\frac{\sqrt{15}}{10}$，$\beta=\frac12+\frac{\sqrt{15}}{10}$，关于 $\frac12$ 对称。记节点多项式
+\[
+\omega(x)=(x-\alpha)(x-\frac12)(x-\beta)
+=\left(x-\frac12\right)\left[\left(x-\frac12\right)^{2}-\frac{3}{20}\right].
+\]
+任一五次多项式 $\phi$ 可写为 $\phi=\omega q+r$，其中 $q$ 为二次多项式、$r$ 为次数 $\le2$ 的多项式。求积公式右端对 $\omega q$ 给出零（节点处 $\omega=0$）；而 $\int_{0}^{1}\omega q\,dx=0$：令 $t=x-\frac12$，$\omega=t^{3}-\frac{3}{20}t$ 为奇函数，写 $q=A+Bt+Ct^{2}$，奇偶性使含 $A,C$ 的项积分零，含 $B$ 的项为 $B\int_{-1/2}^{1/2}(t^{4}-\frac{3}{20}t^{2})dt=B(\frac1{80}-\frac1{80})=0$。故只需对次数 $\le2$ 的 $r$ 验证公式。由对称性，公式对 $1$ 给出 $\frac{5+8+5}{18}=1=\int_{0}^{1}1\,dx$，对 $t=x-\frac12$ 两边均为零，对 $t^{2}$ 右端为 $\frac5{18}\cdot\frac3{20}+\frac5{18}\cdot\frac3{20}=\frac1{12}=\int_{-1/2}^{1/2}t^{2}dt$。于是公式对一切五次多项式成立。
+
+\solhead{杂题}{48}
+题意：用辛普森公式计算 $\pi/4=\int_{0}^{1}dx/(1+x^{2})$。被积函数 $\phi(x)=1/(1+x^{2})$ 在 $0,\frac12,1$ 处的值为 $1,\frac45,\frac12$，辛普森公式给出
+\[
+\frac16\left[1+\frac12+4\cdot\frac45\right]=\frac16\cdot\frac{47}{10}=\frac{47}{60}=0.78333\dots,
+\]
+与题面一致。把区间二等分，在 $[0,\frac12]$ 与 $[\frac12,1]$ 上分别用辛普森公式（中点值 $\phi(\frac14)=\frac{16}{17}$，$\phi(\frac34)=\frac{16}{25}$）：
+\[
+\frac1{12}\left[1+\frac45+\frac{64}{17}\right]+\frac1{12}\left[\frac45+\frac12+\frac{64}{25}\right]
+=\frac{473}{1020}+\frac{193}{600}=0.78539216\dots
+\]
+正确值 $\pi/4=0.78539816\dots$，二分后误差已降到约 $6\times10^{-6}$。注：题面方括号中印作 $0.7853916\dots$，与实际计算的 $0.78539216\dots$ 不符，系小数位之误（见译文勘误）；正确值题面作 $0.7853981\dots$ 是截断值。
+% ERRATA: 第 48 题源文分段辛普森结果 $0.7853916\dots$ 应为 $0.78539216\dots$。
+
+\solhead{杂题}{49}
+题意：估计 $\int_{3}^{5}\sqrt{4+x^{2}}dx$。记 $\phi(x)=\sqrt{4+x^{2}}$，则 $\phi''(x)=4/(4+x^{2})^{3/2}>0$。由第 46 题误差公式的符号，中点公式低估、梯形公式高估：
+\[
+2\phi(4)<\int_{3}^{5}\phi(x)\,dx<\phi(3)+\phi(5),
+\qquad\text{即}\qquad
+2\sqrt{20}<\int_{3}^{5}\sqrt{4+x^{2}}dx<\sqrt{13}+\sqrt{29}.
+\]
+而 $4.45^{2}=19.8025<20$，故 $2\sqrt{20}>8.9$；$3.61^{2}=13.0321>13$，$5.39^{2}=29.0521>29$，故 $\sqrt{13}+\sqrt{29}<3.61+5.39=9$。于是 $8.9<\int_{3}^{5}\sqrt{4+x^{2}}dx<9$。（实际值约 $8.960$。）
+
+\solhead{杂题}{50}
+题意：四个积分算到小数点后两位。用复化辛普森公式（第 46 题）逐次二分区间计算，相邻两次结果之差可估计误差。结果如下（$n$ 为子区间数）：
+\[
+\begin{array}{lccc}
+\text{积分} & n=4 & n=8 & n=16\\\hline
+\int_{0}^{1}\frac{dx}{1+x} & 0.69325 & 0.69315 & 0.69315\\
+\int_{0}^{1}\frac{dx}{\sqrt{1+x^{4}}} & 0.92716 & 0.92704 & 0.92704\\
+\int_{0}^{\pi}\frac{\sin x}{x}dx & 1.85221 & 1.85195 & 1.85194
+\end{array}
+\]
+其中第三个积分被积函数在 $x=0$ 处按题面取值为 $1$ 后连续（实为解析函数）。第三个积分 $\int_{0}^{\pi}\sqrt{\sin x}\,dx$ 的被积函数在端点导数无界，直接用辛普森公式收敛慢；由对称性它等于 $2\int_{0}^{\pi/2}\sqrt{\sin x}\,dx$，再令 $x=t^{2}$ 化为光滑被积函数的积分 $4\int_{0}^{\sqrt{\pi/2}}t\sqrt{\sin t^{2}}\,dt$，复化辛普森公式给出 $n=4$ 时 $2.39249$，$n=8$ 时 $2.39603$，$n=16$ 时 $2.39626$。于是到小数点后两位：
+\begin{align*}
+\int_{0}^{1}\frac{dx}{1+x}&\approx0.69, &
+\int_{0}^{1}\frac{dx}{\sqrt{1+x^{4}}}&\approx0.93,\\
+\int_{0}^{\pi}\sqrt{\sin x}\,dx&\approx2.40, &
+\int_{0}^{\pi}\frac{\sin x}{x}\,dx&\approx1.85.
+\end{align*}
+（更精确的值依次约为 $0.69315$、$0.92704$、$2.39628$、$1.85194$；第一个即 $\log2$。）
+
+% ERRATA: 第 21 题源文 $by_{2}$ 应为 $by^{2}$，本解答按 $by^{2}$ 处理。
+% ERRATA: 第 24、25 题的加法公式字面上对一切值不成立（反正切公式在 $xy>1$ 时差 $\pm\pi$；椭圆积分公式在 $f(x)+f(y)>f(1)$ 时须换分支），解答中已注明局部成立的范围。
+% ERRATA: 第 29 题在 $\alpha\equiv\beta\equiv\gamma\equiv0$ 的退化情形下、仅假设导数连续时命题不成立（支集互不相交的光滑函数为反例），解答中已注明。
+% ERRATA: 第 46 题源文 $M$ 应为 $|\phi^{(4)}(x)|$ 的最大值，误差界的严格小于号应为小于或等于。

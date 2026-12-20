@@ -1,0 +1,212 @@
+\chapter{第八章（Chapter VIII）习题解答}
+
+本块为 §165--§170，习题 LXVII（正项级数的柯西判别法与达朗贝尔判别法等）共 14 题、习题 LXVIII（正项级数的重排与乘法）共 4 题。以下逐题求解；所引定理 A--D 与定理 1--4、$2'$ 均指 §167--§168 的编号，$r$ 按本章约定为正数或零，级数均为正项级数（“正”包括零）。
+
+\exgroup{LXVII}
+
+\solhead{LXVII}{1}
+级数 $\sum n^{k}r^{n}$，$k$ 为正有理数。记 $v_{n}=n^{k}r^{n}$（$n\geq 1$）。先设 $r>0$。相邻项之比为
+\[
+\frac{v_{n+1}}{v_{n}}=\left(\frac{n+1}{n}\right)^{k}r\longrightarrow r
+\qquad(n\to\infty),
+\]
+因为 $(1+1/n)^{k}\to 1$。由 §168 定理 4 及其发散的对应结论（正文 §168 末段），达朗贝尔判别法给出：$r<1$ 时级数收敛，$r>1$ 时级数发散。$r=1$ 时 $v_{n}=n^{k}\to\infty$（$k>0$），通项不趋于零，级数显然发散。
+
+再用柯西判别法：$v_{n}^{1/n}=r\cdot n^{k/n}=r\,(n^{1/n})^{k}$。由 $\lim n^{1/n}=1$（习题 XXVII 第 11 题）得 $v_{n}^{1/n}\to r$，于是由定理 4（及 $r>1$ 时的对应结论、$r=1$ 时通项不趋于零）得到与上面完全相同的结论。$r=0$ 时各项（$n\geq1$）皆为零，级数收敛。综上：\textbf{级数收敛当且仅当 $r<1$}。
+
+\solhead{LXVII}{2}
+级数 $\sum P(n)r^{n}$，其中 $P(n)=An^{k}+Bn^{k-1}+\dots+K$ 为 $k$ 次多项式。把 $P$ 换成 $-P$ 只改变级数各项的符号，不改变收敛性，故可假定 $A>0$（原书提示），此时 $n$ 充分大时 $P(n)>0$。$r=0$ 时级数平凡收敛，以下设 $r>0$。由于
+\[
+\frac{P(n)}{n^{k}}=A+\frac{B}{n}+\dots+\frac{K}{n^{k}}\longrightarrow A\neq 0,
+\]
+取 §167 定理 D 中的 $u_{n}=n^{k}r^{n}$、$v_{n}=P(n)r^{n}$，则 $u_{n}/v_{n}=n^{k}/P(n)\to 1/A$，为非零极限。故本级数与 $\sum n^{k}r^{n}$ 同敛散。由第 1 题：\textbf{$r<1$ 时收敛，$r\geq1$ 时发散}（$r=1$ 时也可直接看出通项 $P(n)$ 不趋于零）。
+
+\solhead{LXVII}{3}
+级数 $\sum \frac{P(n)}{Q(n)}r^{n}$，其中 $P$、$Q$ 分别为 $k$ 次、$l$ 次多项式，首项系数 $A>0$、$\alpha>0$，故 $n$ 充分大时通项为正。记通项为 $v_{n}$。有理函数 $P(n)/Q(n)$ 满足
+\[
+\frac{P(n)/Q(n)}{n^{k-l}}\longrightarrow\frac{A}{\alpha}\neq0,
+\qquad
+\frac{P(n+1)/Q(n+1)}{P(n)/Q(n)}\longrightarrow1,
+\]
+故 $v_{n+1}/v_{n}\to r$。由达朗贝尔判别法（定理 4 及其对应结论）：$r<1$ 时收敛，$r>1$ 时发散。
+
+$r=1$ 时，由上式第一式与 §167 定理 D，级数与 $\sum n^{k-l}$ 同敛散，即“性态与 $\sum n^{k-l}r^{n}$ 相同”（原书提示）。按下面第 6 题的结论（$k$、$l$ 为整数）：$l>k+1$ 时收敛，$l\leq k+1$ 时发散；特别地原书提示所说需要进一步考察的情形 $r=1$、$k<l$ 中，$k<l\leq k+1$（即 $l=k+1$）时发散，$l>k+1$ 时收敛。综上：\textbf{$r<1$ 必收敛，$r>1$ 必发散，$r=1$ 时收敛当且仅当 $l>k+1$}。
+
+\solhead{LXVII}{4}
+级数 $\sum \frac{1}{n(n+1)}$ 与 $\sum\frac{1}{n(n+1)\dots(n+p)}$（$p$ 为固定正整数）已知收敛（第 IV 章杂题 IV 第 17 题），要证柯西、达朗贝尔两判别法对它们都失效。记后一级数的通项为 $u_{n}$（前者是 $p=1$ 的情形）。相邻项之比为
+\[
+\frac{u_{n+1}}{u_{n}}=\frac{n}{\,n+p+1\,}\longrightarrow1,
+\]
+故比值趋于 $1$，达朗贝尔判别法（定理 3、4 的形式）不能判定。再看 $n$ 次根：由 $n^{p+1}\leq n(n+1)\dots(n+p)\leq(n+p)^{p+1}$ 得
+\[
+\frac{1}{(n+p)^{(p+1)/n}}\leq u_{n}^{1/n}\leq\frac{1}{n^{(p+1)/n}}.
+\]
+$n\geq p$ 时 $n+p\leq2n$，而 $(2n)^{1/n}=2^{1/n}n^{1/n}\to1$（用 $\lim n^{1/n}=1$），$n^{1/n}\to1$，故由夹逼定理 $u_{n}^{1/n}\to1$。于是根值也趋于 $1$，柯西判别法（定理 2、$2'$、4 的形式）同样不能判定。两判别法都失效，级数的收敛性须靠别的办法（如裂项或比较）得知。$\square$
+
+\solhead{LXVII}{5}
+级数 $\sum n^{-p}$，$p\geq2$ 为整数。由第 4 题，级数 $\sum w_{n}$ 收敛，其中 $w_{n}=1/[n(n+1)\dots(n+p-1)]$（共 $p$ 个因子）。而
+\[
+\frac{w_{n}}{n^{-p}}=\frac{n^{p}}{n(n+1)\dots(n+p-1)}
+=\prod_{j=0}^{p-1}\frac{n}{n+j}\longrightarrow1,
+\]
+故由 §167 定理 D，$\sum n^{-p}$ 与 $\sum w_{n}$ 同为收敛。附带地，$p=1$ 时级数发散（§77 的 (7)，即调和级数发散，另见下面第 14 题的反证法）；$p\leq0$ 时通项 $n^{-p}\geq1$ 不趋于零，显然发散。故对整数 $p$，\textbf{$\sum n^{-p}$ 收敛当且仅当 $p\geq2$}。
+
+\solhead{LXVII}{6}
+级数 $\sum P(n)/Q(n)$，$P$、$Q$ 如第 3 题。按正项级数的语境 $A/\alpha>0$（若 $A$、$\alpha$ 同为负数，比值不变；若异号，通项最终恒为负，取绝对值后结论相同）。由
+\[
+\frac{P(n)/Q(n)}{n^{k-l}}\longrightarrow\frac{A}{\alpha}\neq0
+\]
+及 §167 定理 D，级数与 $\sum n^{k-l}=\sum n^{-(l-k)}$ 同敛散。记整数 $d=l-k$。若 $l>k+1$，即 $d\geq2$，则由第 5 题 $\sum n^{-d}$ 收敛，故原级数收敛。若 $l=k+1$，即 $d=1$，则与调和级数 $\sum 1/n$ 同为发散。若 $l\leq k$，即 $d\leq0$，则通项 $P(n)/Q(n)\sim (A/\alpha)n^{-d}$ 不趋于零（$d=0$ 时趋于 $A/\alpha>0$，$d<0$ 时趋于 $\infty$），级数发散。综上：\textbf{收敛当且仅当 $l>k+1$}。
+
+\solhead{LXVII}{7}
+$m_{n}$ 为严格递增的正整数列，级数 $\sum r^{m_{n}}$。由严格递增，$m_{n}\geq m_{1}+(n-1)\geq n$。若 $r<1$，则 $0\leq r^{m_{n}}\leq r^{n}$，而 $\sum r^{n}$ 收敛，故由比较定理（§167 定理 C）$\sum r^{m_{n}}$ 收敛。若 $r\geq1$，则每一项 $r^{m_{n}}\geq1$，通项不趋于零，级数发散。例子 $1+r+r^{4}+r^{9}+\dots$ 即指数取平方数 $0,1,4,9,\dots$ 的情形（首项 $1=r^{0}$ 为有限一项，不影响敛散性），结论相同。$\square$
+
+\solhead{LXVII}{8}
+级数 $1+2r+2r^{4}+2r^{9}+\dots=1+\sum_{n\geq1}2r^{n^{2}}$（由第 7 题，$r<1$ 时收敛），要求数值求和并控制误差。关键是尾项指数的间隔越来越大，尾和可用几何级数估计。
+
+$r=.1$：前 $5$ 项（指数 $0,1,4,9,16$）之和为
+\[
+1+0.2+0.0002+2\times10^{-9}+2\times10^{-16}
+=1.200\,200\,002\,000\,000\,2.
+\]
+余项的指数为 $25,36,49,\dots$，相邻间隔至少为 $11$，故（原书提示）
+\[
+2r^{25}+2r^{36}+\dots
+<2r^{25}+2r^{36}+2r^{47}+\dots
+=\frac{2r^{25}}{1-r^{11}}
+=\frac{2\times10^{-25}}{1-10^{-11}}<3\times10^{-25}.
+\]
+误差小于 $0.3\times10^{-24}$，不影响小数点后第 $24$ 位的四舍五入，故和到小数点后 $24$ 位为
+\[
+1.200200002000000200000000.
+\]
+
+$r=.9$：前 $8$ 项（指数 $0,1,4,9,16,25,36,49$）之和为
+\[
+1+2(0.9)+2(0.9)^{4}+2(0.9)^{9}+2(0.9)^{16}+2(0.9)^{25}+2(0.9)^{36}+2(0.9)^{49}
+=5.4577\dots
+\]
+（原书提示写作 $5.458\dots$）。余项指数为 $64,81,100,\dots$，间隔至少为 $17$，故误差
+\[
+<\frac{2r^{64}}{1-r^{17}}=\frac{2(0.9)^{64}}{1-(0.9)^{17}}\approx0.00283<0.003
+\]
+（原书提示）。于是真和介于 $5.4577$ 与 $5.4606$ 之间，到小数点后 $2$ 位为 $\mathbf{5.46}$。
+
+\solhead{LXVII}{9}
+$0<a<b<1$，级数 $a+b+a^{2}+b^{2}+a^{3}+\dots$。按本章记号取 $v_{0}=a$、$v_{1}=b$、$v_{2}=a^{2}$、$v_{3}=b^{2}$、$\dots$，即 $v_{2n}=a^{n+1}$、$v_{2n+1}=b^{n+1}$（$n\geq0$）。级数收敛，因为它可拆成两个几何级数之和 $\sum_{n\geq0}a^{n+1}+\sum_{n\geq0}b^{n+1}=\frac{a}{1-a}+\frac{b}{1-b}$（正项级数可任意分组、重排，见 §169）。
+
+柯西判别法可用：当 $n\geq1$ 时，
+\[
+v_{2n}^{1/(2n)}=a^{(n+1)/(2n)}\longrightarrow\sqrt{a},
+\qquad
+v_{2n+1}^{1/(2n+1)}=b^{(n+1)/(2n+1)}\longrightarrow\sqrt{b}<1,
+\]
+故 $v_{n}^{1/n}$ 的一切充分大的值都 $\leq r$，其中 $r$ 是任一满足 $\sqrt{b}<r<1$ 的数（$v_{0}$ 一项有限，不予考虑），由 §168 定理 2 级数收敛。
+
+达朗贝尔判别法失效：由原书提示，
+\[
+\frac{v_{2n+1}}{v_{2n}}=\left(\frac{b}{a}\right)^{n+1}\longrightarrow\infty,
+\qquad
+\frac{v_{2n+2}}{v_{2n+1}}=b\left(\frac{a}{b}\right)^{n+2}\longrightarrow0,
+\]
+比值 $v_{n+1}/v_{n}$ 在趋于 $\infty$ 与趋于 $0$ 之间振荡，既不最终 $\leq r<1$，也不趋于小于 $1$ 的极限，故定理 3、4 的条件都不满足。这也说明 §168 所说达朗贝尔判别法不如柯西判别法一般。$\square$
+
+\solhead{LXVII}{10}
+两个级数对一切 $r>0$ 收敛，用达朗贝尔判别法。第一个级数通项 $v_{n}=r^{n}/n!$（$n\geq0$），
+\[
+\frac{v_{n+1}}{v_{n}}=\frac{r}{n+1}\longrightarrow0<1,
+\]
+故由 §168 定理 4 收敛。第二个级数通项 $v_{n}=r^{n}/n^{n}$（$n\geq1$，首项 $1$ 有限），
+\[
+\frac{v_{n+1}}{v_{n}}
+=\frac{r}{n+1}\left(\frac{n}{n+1}\right)^{n}
+\leq\frac{r}{n+1}\longrightarrow0<1,
+\]
+故同样收敛。两级数对任意大的正数 $r$ 都收敛，是因为分母 $n!$、$n^{n}$ 的增长压倒了 $r^{n}$。$\square$
+
+\solhead{LXVII}{11}
+$\sum u_{n}$ 为收敛的正项级数，则通项 $u_{n}\to0$，故 $n$ 充分大时 $u_{n}\leq1$，从而 $0\leq u_{n}^{2}\leq u_{n}$；由比较定理（§167 定理 C，条件只需对充分大的 $n$ 成立）$\sum u_{n}^{2}$ 收敛。又对一切 $n$ 有 $0\leq u_{n}/(1+u_{n})\leq u_{n}$，故由比较定理 $\sum u_{n}/(1+u_{n})$ 也收敛。$\square$
+（注：正项条件不可少；一般级数 $\sum u_{n}$ 收敛并不蕴含 $\sum u_{n}^{2}$ 收敛。）
+
+\solhead{LXVII}{12}
+$\sum u_{n}^{2}$ 收敛（$u_{n}\geq0$），要证 $\sum u_{n}/n$ 收敛。由 $(u_{n}-1/n)^{2}\geq0$ 得原书提示的不等式
+\[
+\frac{2u_{n}}{n}\leq u_{n}^{2}+\frac{1}{n^{2}}.
+\]
+右端两级数 $\sum u_{n}^{2}$（假设）与 $\sum 1/n^{2}$（第 5 题，$p=2$）都收敛，故其和的级数收敛；由比较定理（§167 定理 C），$\sum 2u_{n}/n$ 收敛，从而 $\sum u_{n}/n$ 收敛。$\square$
+
+\solhead{LXVII}{13}
+记 $S=\sum_{n\geq1}1/n^{2}$，由第 5 题 $S$ 有限。正项级数可以任意分组、拆分（§169 狄利克雷定理），子级数也收敛（比较定理）。
+
+第一式：把 $S$ 拆成奇数项与偶数项之和 $S=O+E$，其中 $O=1+\frac1{3^{2}}+\frac1{5^{2}}+\dots$，而偶数项之和
+\[
+E=\sum_{k\geq1}\frac{1}{(2k)^{2}}=\frac14\sum_{k\geq1}\frac1{k^{2}}=\frac{S}{4},
+\]
+故 $O=S-\frac{S}{4}=\frac34S$，即第一式（这正是原书提示用 §77 定理 (8)、(6) 的论证）。
+
+第二式：左端级数的项恰为 $1/n^{2}$ 中 $n$ 不被 $4$ 整除的那些项（$n=1,2,3,5,6,7,9,\dots$）。被删去的是 $n$ 为 $4$ 的倍数的项，其和为
+\[
+\sum_{k\geq1}\frac{1}{(4k)^{2}}=\frac1{16}S.
+\]
+故左端 $=S-\frac1{16}S=\frac{15}{16}S$，即第二式。$\square$
+
+\solhead{LXVII}{14}
+用反证法证明调和级数 $\sum 1/n$ 发散。假设它收敛，和为 $S$。仿第 13 题把 $S$ 拆成奇数项与偶数项：
+\[
+S=\left(1+\frac13+\frac15+\dots\right)+\left(\frac12+\frac14+\frac16+\dots\right),
+\]
+而偶数项之和 $=\frac12\left(1+\frac12+\frac13+\dots\right)=\frac12S$。于是奇数项之和 $=S-\frac12S=\frac12S$，即
+\[
+\frac12+\frac14+\frac16+\dots=1+\frac13+\frac15+\dots
+\]
+（原书提示）。但左端每一项都小于右端对应项：$\frac1{2k}<\frac1{2k-1}$，且前 $N$ 对之差
+\[
+\sum_{k=1}^{N}\left(\frac1{2k-1}-\frac1{2k}\right)\geq1-\frac12=\frac12
+\qquad(N\geq1),
+\]
+故奇数项之和至少比偶数项之和大 $\frac12$，不可能相等，矛盾。因此假设不成立，$\sum 1/n$ 发散。$\square$
+
+\exgroup{LXVIII}
+
+\solhead{LXVIII}{1}
+$r<1$（按本章约定 $0\leq r<1$），验证两个级数都等于 $1/(1-r)$。两个级数都是几何级数 $1+r+r^{2}+\dots$ 的重排：每一个非负整数次幂 $r^{n}$ 在每个级数中恰出现一次（第一个级数指数依次为 $0,2,1,4,6,3,\dots$，第二个为 $0,1,3,2,5,7,\dots$）。几何级数是正项级数，和为 $1/(1-r)$；由 §169 狄利克雷定理，重排不改变正项级数的和，故两级数都收敛且和为 $1/(1-r)$。$\square$
+
+\solhead{LXVIII}{2}
+$u_{n}$、$v_{n}$ 为正项（习题 2--4 的脚注），乘积级数按对角线 $m+n=k$ 分组：
+\[
+u_{0}v_{0}+(u_{1}v_{0}+u_{0}v_{1})+(u_{2}v_{0}+u_{1}v_{1}+u_{0}v_{2})+\dots
+\]
+设 $\sum u_{n}$ 发散，且 $\sum v_{n}$ 不是每一项都为零，即存在 $j$ 使 $v_{j}>0$。乘积级数前 $N+1$ 组（$N\geq j$）之和包含一切 $m+n\leq N$ 的项 $u_{m}v_{n}$，特别包含 $v_{j}u_{0},v_{j}u_{1},\dots,v_{j}u_{N-j}$，故
+\[
+\sum_{k=0}^{N}\Big(\sum_{m+n=k}u_{m}v_{n}\Big)
+\geq v_{j}\sum_{m=0}^{N-j}u_{m}\longrightarrow\infty
+\qquad(N\to\infty),
+\]
+因为正项级数 $\sum u_{n}$ 发散意味着其部分和趋于 $\infty$（§167 定理 A、B）。于是乘积级数的部分和无界，乘积级数发散。$\sum v_{n}$ 发散而 $\sum u_{n}$ 不恒为零的情形完全对称。唯一的例外是平凡情形：若一个级数的每一项都是零，则乘积级数每一项都是零，收敛（和为零），无论另一个级数是否发散。$\square$
+
+\solhead{LXVIII}{3}
+三个正项级数 $\sum u_{n}$、$\sum v_{n}$、$\sum w_{n}$ 分别收敛到 $r$、$s$、$t$，$\lambda_{k}=\sum_{m+n+p=k}u_{m}v_{n}w_{p}$（有限和），要证 $\sum\lambda_{k}$ 收敛到 $rst$。把 §170 的乘法定理用两次：先令 $a_{i}=\sum_{m+n=i}u_{m}v_{n}$，则 $\sum a_{i}$ 收敛到 $rs$；再把 $\sum a_{i}$ 与 $\sum w_{p}$ 相乘，所得级数的第 $k$ 组为
+\[
+\sum_{i+p=k}a_{i}w_{p}
+=\sum_{i+p=k}\Big(\sum_{m+n=i}u_{m}v_{n}\Big)w_{p}
+=\sum_{m+n+p=k}u_{m}v_{n}w_{p}=\lambda_{k},
+\]
+其中有限和的重新分组是合法的。由 §170 定理，$\sum\lambda_{k}$ 收敛且和为 $(rs)t=rst$。$\square$
+
+\solhead{LXVIII}{4}
+$\sum u_{n}$、$\sum v_{n}$ 为收敛的正项级数，和分别为 $s$、$t$；$w_{n}=\sum_{lm=n}u_{l}v_{m}$，要证 $\sum w_{n}$ 收敛到 $st$。先说明指标的读法：正如 §165 脚注所指出的，本题中 $u_{1}$ 是第一项，即级数为 $\sum_{l\geq1}u_{l}$、$\sum_{m\geq1}v_{m}$（若指标从 $0$ 开始，$w_{0}$ 将涉及无穷多对 $(l,m)$，且含零指标的项会被遗漏，题面无从成立；见本文件末尾勘误注释）。每个 $w_{n}$ 是有限和（$n$ 的因子对有限），且各项为正。
+
+用夹逼法比较两种分组。一方面，$\sum_{n\leq N}w_{n}=\sum_{lm\leq N}u_{l}v_{m}$，而 $lm\leq N$ 蕴含 $l\leq N$、$m\leq N$，故
+\[
+\sum_{n=1}^{N}w_{n}\leq
+\Big(\sum_{l=1}^{N}u_{l}\Big)\Big(\sum_{m=1}^{N}v_{m}\Big)\leq st.
+\]
+另一方面，正方形 $1\leq l\leq M$、$1\leq m\leq M$ 中的乘积满足 $lm\leq M^{2}$，故
+\[
+\sum_{n=1}^{M^{2}}w_{n}\geq
+\Big(\sum_{l=1}^{M}u_{l}\Big)\Big(\sum_{m=1}^{M}v_{m}\Big)
+\longrightarrow st\qquad(M\to\infty).
+\]
+于是 $\sum w_{n}$ 的部分和单调递增、有上界 $st$，且子列 $\sum_{n\leq M^{2}}w_{n}$ 趋于 $st$，故 $\sum_{n\geq1}w_{n}$ 收敛且和为 $st$。这本质上是 §169 狄利克雷定理对乘积阵列 $u_{l}v_{m}$ 按 $lm=n$ 分组的应用。$\square$
+
+% ERRATA: Ex. LXVIII.4 as printed does not state the starting index; with indices from 0, w_0 would involve infinitely many pairs and zero-index terms would be omitted. Solved above with indices from 1, as indicated by the §165 footnote referring to this exercise. The hint/answer values in Ex. LXVII.8 were checked numerically: r=.9 partial sum 5.457734..., error bound 0.002830... < .003, giving 5.46 to 2 places, consistent with the book.

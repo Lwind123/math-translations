@@ -1,0 +1,626 @@
+% Hardy《纯数学教程》第四章（末）习题解答：§86 定理、习题 XXXIII、第四章杂题
+\subsubsection*{§86 定理 (1)--(12) 的证明}
+以下 $\phi(n)=\rho(n)+i\sigma(n)$，$\psi(n)=\rho'(n)+i\sigma'(n)$，
+$l=r+is$，$m=r'+is'$；复函数收敛即实部、虚部分别收敛。
+正文已证 (5)、(10)、(11)、(12)，这里补齐其余各条并复述要点。
+
+\paragraph{§86 定理 (1)} $\lim\phi(n)=l$ 蕴含 $\lim\phi(n+p)=l$（$p$ 固定）。
+实部 $\rho(n+p)\to r$、虚部 $\sigma(n+p)\to s$ 都是实情形的移位结论，
+故 $\phi(n+p)\to r+is=l$。
+
+\paragraph{§86 定理 (2)} 在收敛级数前添有限项、或去掉前 $p$ 项。
+部分和只差一个固定常数：新级数的部分和为
+$(a+b+\dots+k)+s_n$ 或 $s_{n+p}-(u_1+\dots+u_p)$，
+由 (1) 及常数加法即得和分别为 $a+b+\dots+k+l$ 与 $l-u_1-\dots-u_p$。
+
+\paragraph{§86 定理 (3)} 和的极限。
+$\phi(n)+\psi(n)=(\rho+\rho')+i(\sigma+\sigma')\to(r+r')+i(s+s')=l+m$。
+
+\paragraph{§86 定理 (4)} 常数倍。设 $k=\kappa+i\lambda$（$k$ 为实数时 $\lambda=0$），
+$k\phi(n)=(\kappa\rho-\lambda\sigma)+i(\kappa\sigma+\lambda\rho)
+\to(\kappa r-\lambda s)+i(\kappa s+\lambda r)=kl$。
+
+\paragraph{§86 定理 (5)} 积的极限。正文已证：
+$\phi(n)\psi(n)=\rho\rho'-\sigma\sigma'+i(\rho\sigma'+\rho'\sigma)
+\to rr'-ss'+i(rs'+r's)=lm$。
+
+\paragraph{§86 定理 (6)} 两收敛级数逐项相加。
+部分和为两部分和之和，由 (3) 趋于 $l+m$。
+
+\paragraph{§86 定理 (7)} 级数乘常数。部分和为 $k s_n$，由 (4) 趋于 $kl$。
+
+\paragraph{§86 定理 (8)} 收敛级数的通项趋于零。
+$u_n=s_n-s_{n-1}\to l-l=0$（用 (3) 于 $\psi(n)=-s_{n-1}$ 及 (1)）。
+
+\paragraph{§86 定理 (9)} 加括号。分组后级数的部分和是原部分和序列
+$s_n$ 的一个子序列，故仍趋于 $l$；和不变。
+（逆命题不成立：加括号后收敛不能推出原级数收敛。）
+
+\paragraph{§86 定理 (10)} $\phi(n)\to0\iff|\phi(n)|\to0$。
+$|\rho|,|\sigma|\leq\sqrt{\rho^2+\sigma^2}\leq|\rho|+|\sigma|$，
+两边夹逼即得。
+
+\paragraph{§86 定理 (11)} $\phi(n)\to l\iff|\phi(n)-l|\to0$。
+对 $\phi(n)-l$ 应用 (10)。
+
+\paragraph{§86 定理 (12)} 柯西准则对复数成立。
+正文已证：$|\phi(n_2)-\phi(n_1)|<\Delta$（$n_2>n_1\geq n_0$）
+的必要性由实、虚部各取 $\Delta/2$ 并用三角不等式得到，
+充分性由 $|\rho(n_2)-\rho(n_1)|\leq|\phi(n_2)-\phi(n_1)|$（虚部同理）
+化为实情形。级数情形对部分和应用同一准则。
+
+\exgroup{XXXIII}
+以下第 1--2 题按原书语境取 $r\geq0$（$r$ 为模）；
+若 $r<0$，把 $r^n\cos n\theta$ 写成 $|r|^n\cos n(\theta+\pi)$ 后同理讨论。
+
+\solhead{XXXIII}{1}
+$r^n\cos n\theta$ 在各种 $r,\theta$ 下的性态（有限振荡指有界而不收敛，
+无限振荡指振荡且无界，见 §62）。
+
+$r<1$ 时 $|r^n\cos n\theta|\leq r^n\to0$（§72），故 $\phi(n)\to0$。
+$r=1$ 且 $\theta=2k\pi$ 时 $\cos n\theta\equiv1$，$\phi(n)\equiv1\to1$。
+
+$r=1$、$\theta$ 不是 $2\pi$ 的倍数时 $\phi(n)=\cos n\theta$ 有界，
+只需证它不收敛。若 $\sin\theta=0$，则 $\theta$ 为 $\pi$ 的奇数倍，
+$\cos n\theta=(-1)^n$ 振荡。若 $\sin\theta\neq0$ 且 $\cos n\theta\to l$，
+则由 $\cos(n+1)\theta-\cos(n-1)\theta=-2\sin n\theta\sin\theta\to0$
+得 $\sin n\theta\to0$，于是 $l^2=1$；再由
+$\cos(n+1)\theta=\cos n\theta\cos\theta-\sin n\theta\sin\theta\to l\cos\theta$
+得 $l\cos\theta=l$，因 $l=\pm1$ 得 $\cos\theta=1$，与 $\theta$ 不是
+$2\pi$ 的倍数矛盾。故 $\phi(n)$ 有限振荡。
+
+$r>1$ 且 $\theta=2k\pi$ 时 $\phi(n)=r^n\to+\infty$。
+$r>1$、$\theta$ 不是 $2\pi$ 的倍数时，先证无界：
+$\cos^2n\theta+\cos^2(n+1)\theta=1+\cos(2n+1)\theta\cos\theta
+\geq1-|\cos\theta|$。若 $|\cos\theta|<1$，则每相邻两项中至少一项
+$|\cos|\geq\sqrt{(1-|\cos\theta|)/2}=c>0$，于是 $|\phi|$ 在无穷多处
+$\geq cr^n$，无界；若 $|\cos\theta|=1$，则 $\theta$ 为 $\pi$ 的奇数倍，
+$|\phi(n)|=r^n$，亦无界。再证 $\phi(n)$ 既不趋于 $+\infty$ 也不趋于
+$-\infty$：步长 $\theta$（模 $2\pi$）非零，$n\theta$ 不可能最终恒落在
+$\cos>0$ 的开半圆内，也不可能最终恒落在 $\cos<0$ 的开半圆内
+（在半圆内以固定非零步长行走，有限步内必走出），故 $\cos n\theta$
+在无穷多处 $\leq0$、也在无穷多处 $\geq0$，$\phi(n)$ 不能趋于
+$+\infty$ 或 $-\infty$。于是 $\phi(n)$ 无限振荡。
+
+\solhead{XXXIII}{2}
+$r^n\sin n\theta$ 的类似结果。
+
+$r<1$ 时 $|r^n\sin n\theta|\leq r^n\to0$。
+$r=1$ 时：$\theta$ 为 $\pi$ 的倍数则 $\sin n\theta\equiv0$，$\phi(n)\to0$；
+否则 $\phi(n)$ 有限振荡。事实上 $\sin\theta=0$ 即 $\theta$ 为 $\pi$ 的倍数；
+若 $\sin\theta\neq0$ 且 $\sin n\theta\to l$，由
+$\sin(n+1)\theta-\sin(n-1)\theta=2\cos n\theta\sin\theta\to0$
+得 $\cos n\theta\to0$，故 $l=\pm1$；再由
+$\sin(n+1)\theta=\sin n\theta\cos\theta+\cos n\theta\sin\theta\to l\cos\theta$
+得 $\cos\theta=1$，与 $\sin\theta\neq0$ 矛盾。
+$r>1$ 时：$\theta$ 为 $\pi$ 的倍数则 $\phi(n)\equiv0$；
+否则 $\phi(n)$ 无限振荡——无界性由
+$\sin^2n\theta+\sin^2(n+1)\theta=1-\cos(2n+1)\theta\cos\theta
+\geq1-|\cos\theta|$ 及 $|\cos\theta|=1$ 时 $\theta$ 为 $\pi$ 的倍数
+（已排除）得到，如第 1 题；$\sin n\theta$ 在无穷多处 $\geq0$、
+也在无穷多处 $\leq0$（步长非零时 $n\theta$ 不能最终恒留在
+$\sin$ 同号的开半圆内；$\theta$ 为 $2\pi$ 的倍数时 $\sin n\theta\equiv0$，
+属 $\pi$ 的倍数情形），故 $\phi(n)$ 不趋于 $\pm\infty$。
+
+\solhead{XXXIII}{3}
+两个几何型级数的收敛条件与和。
+
+第一级数是首项 $z^m$、公比 $z$ 的几何级数，由 §88（及 §86(7) 乘常数
+$z^m$）知 $|z|<1$ 时收敛于 $z^m/(1-z)$；$|z|\geq1$ 时通项
+$z^{m+k}$ 的模 $\geq1$（$z=0$ 已含于 $|z|<1$），不趋于零，
+由 §86(8) 发散。故等式成立当且仅当 $|z|<1$。
+
+第二级数：$|z|<1$ 时由 §86(2) 拆出首项、§86(7) 提出常数 $2z^{m+1}$，
+\[
+z^m+2z^{m+1}+2z^{m+2}+\dots
+=z^m+\frac{2z^{m+1}}{1-z}
+=z^m\frac{1-z+2z}{1-z}=z^m\frac{1+z}{1-z}.
+\]
+$|z|\geq1$ 时通项 $2z^{m+k}$（$k\geq1$）模 $\geq2$，不趋于零，级数发散。
+用到的 §86 定理：(2) 添去有限项、(7) 乘常数、(8) 通项趋于零
+（第一级数还可用 (6) 逐项相加理解第二级数：
+$z^m+z^{m+1}+\dots$ 与 $z^{m+1}+z^{m+2}+\dots$ 相加）。
+
+\solhead{XXXIII}{4}
+由 §88 的余弦级数求 $1+2r\cos\theta+\dots$（$-1<r<1$）。
+
+§88 给出 $1+r\cos\theta+r^2\cos2\theta+\dots
+=(1-r\cos\theta)/(1-2r\cos\theta+r^2)$。
+所求级数等于该级数的两倍减 $1$（§86(3)(7)），故
+\[
+\frac{2(1-r\cos\theta)}{1-2r\cos\theta+r^2}-1
+=\frac{2-2r\cos\theta-(1-2r\cos\theta+r^2)}{1-2r\cos\theta+r^2}
+=\frac{1-r^2}{1-2r\cos\theta+r^2}.
+\]
+
+\solhead{XXXIII}{5}
+条件 $|z/(1+z)|<1$ 等价于 $\operatorname{Re}z>-\frac12$。
+
+设 $z=x+iy$。$|z/(1+z)|<1\iff|z|<|1+z|$（此时 $z\neq-1$），
+平方得 $x^2+y^2<(x+1)^2+y^2$，即 $0<2x+1$，$x>-\frac12$。
+几何级数公比为 $z/(1+z)$，和为
+$1/(1-z/(1+z))=(1+z)/((1+z)-z)=1+z$。
+几何地看，$|z|<|1+z|$ 表示 $z$ 离 $0$ 比离 $-1$ 近，
+即位于两点垂直平分线 $\operatorname{Re}z=-\frac12$ 的右侧。
+
+\exgroup{第四章杂题}
+\solhead{杂题}{1}
+求 $\phi(n)=1,0,0,0,1,\dots$（$n=0,1,2,\dots$）的公式。
+$\phi(n)=1$ 当且仅当 $4\mid n$。用四次单位根筛选：
+$\frac14\{1+(-1)^n+i^n+(-i)^n\}$ 在 $n\equiv0\pmod4$ 时为
+$\frac14(1+1+1+1)=1$；$n\equiv1$ 时为 $\frac14(1-1+i-i)=0$；
+$n\equiv2$ 时为 $\frac14(1+1-1-1)=0$；$n\equiv3$ 时为
+$\frac14(1-1-i+i)=0$。与题面一致，不涉及三角函数。
+
+\solhead{杂题}{2}
+单调递增的 $\phi$ 与单调递减的 $\psi$ 恒有 $\phi(n)<\psi(n)$。
+$\phi$ 有上界 $\psi(1)$（因 $\phi(n)<\psi(n)\leq\psi(1)$），
+$\psi$ 有下界 $\phi(1)$；由 §69 单调有界函数必有极限，
+$\phi(n)\to l$、$\psi(n)\to m$，且 $\phi(n)<\psi(n)$ 取极限得
+$l\leq m$（严格不等式在极限下只能保证 $\leq$）。
+
+\solhead{杂题}{3}
+$\phi(n)=(1+1/n)^n$ 递增、$\psi(n)=(1-1/n)^{-n}$ 递减
+（$\psi$ 须 $n\geq2$，见勘误）。
+$\phi$ 递增已在 §73 证明。$\psi$ 递减等价于
+$a_n=(1-1/n)^n=((n-1)/n)^n$ 递增。由伯努利不等式，
+\[
+\frac{a_{n+1}}{a_n}
+=\frac{(n/(n+1))^{n+1}}{((n-1)/n)^n}
+=\frac{n}{n+1}\left(1+\frac{1}{n^2-1}\right)^n
+>\frac{n}{n+1}\left(1+\frac{n}{n^2-1}\right)>1,
+\]
+末一步因 $n\bigl(n^2-1+n\bigr)-(n+1)(n^2-1)=1>0$。
+故 $a_{n+1}>a_n$，$\psi(n+1)<\psi(n)$。
+
+\solhead{杂题}{4}
+$\psi(n)>\phi(n)$ 且两者都收敛（$n\geq2$）。
+$\phi(n)/\psi(n)=(1+1/n)^n(1-1/n)^n=(1-1/n^2)^n<1$，
+故 $\phi(n)<\psi(n)$。由第 2、3 题（从 $n=2$ 起应用），
+$\phi$ 递增有上界、$\psi$ 递减有下界，两者都趋于极限，
+且 $\lim\phi\leq\lim\psi$。（两极限相等且为 $e$，见题面脚注与第 IX 章。）
+
+\solhead{杂题}{5}
+和为 $n$ 的不同正整数对乘积的平均 $S_n$，证 $S_n/n^2\to1/6$。
+数对为 $(k,n-k)$，$1\leq k<n-k$，即 $1\leq k\leq m$，
+$m=\lfloor(n-1)/2\rfloor$。乘积和
+\[
+\sum_{k=1}^m k(n-k)=n\frac{m(m+1)}2-\frac{m(m+1)(2m+1)}6
+=\frac{m(m+1)(3n-2m-1)}6,
+\]
+故平均 $S_n=(m+1)(3n-2m-1)/6$。因 $m/n\to1/2$，
+\[
+\frac{S_n}{n^2}
+=\frac16\cdot\frac{m+1}{n}\cdot\frac{3n-2m-1}{n}
+\to\frac16\cdot\frac12\cdot(3-1)=\frac16.
+\]
+
+\solhead{杂题}{6}
+牛顿迭代 $x_{n+1}=\frac12(x_n+A/x_n)$ 趋于 $\sqrt A$（$x,A>0$）。
+记 $x_0=x$。直接计算
+\[
+x_{n+1}-\sqrt A=\frac{(x_n-\sqrt A)^2}{2x_n},\qquad
+x_{n+1}+\sqrt A=\frac{(x_n+\sqrt A)^2}{2x_n},
+\]
+相除得 $\dfrac{x_{n+1}-\sqrt A}{x_{n+1}+\sqrt A}
+=\left(\dfrac{x_n-\sqrt A}{x_n+\sqrt A}\right)^2$，
+归纳得题面提示的公式
+$\dfrac{x_n-\sqrt A}{x_n+\sqrt A}
+=\left(\dfrac{x-\sqrt A}{x+\sqrt A}\right)^{2^n}$。
+因 $x,\sqrt A>0$，$\bigl|\frac{x-\sqrt A}{x+\sqrt A}\bigr|<1$，
+其 $2^n$ 次幂趋于 $0$（§87）。记此比值为 $\varepsilon_n\to0$，
+则 $x_n=\sqrt A\,(1+\varepsilon_n)/(1-\varepsilon_n)\to\sqrt A$。
+
+\solhead{杂题}{7}
+$\phi(n)$ 为正整数且 $\phi(n)\to\infty$ 时 $x^{\phi(n)}$ 的性态。
+$0<x<1$ 时取对数或用 §72：指数趋于 $\infty$ 使 $x^{\phi(n)}\to0$
+（对任一 $\Delta>0$，$\phi(n)$ 大于使 $x^N<\Delta$ 的 $N$ 后即有
+$x^{\phi(n)}<\Delta$）；$x>1$ 时同理 $x^{\phi(n)}\to+\infty$。
+其余情形：$x=1$ 时恒为 $1$；$x=0$ 时 $0^{\phi(n)}=0$（指数为正整数），
+趋于 $0$；$-1<x<0$ 时 $|x|^{\phi(n)}\to0$，故 $x^{\phi(n)}\to0$；
+$x=-1$ 时 $(-1)^{\phi(n)}$ 只取 $\pm1$，当且仅当 $\phi(n)$ 的奇偶性
+最终恒定时收敛（极限为 $1$ 或 $-1$），否则有限振荡；
+$x<-1$ 时 $|x|^{\phi(n)}\to\infty$，符号由 $\phi(n)$ 的奇偶性决定：
+奇偶性最终恒为偶（奇）时趋于 $+\infty$（$-\infty$），
+否则无限振荡。
+
+\solhead{杂题}{8}
+$a_n$ 单调则算术平均 $A_n=(a_1+\dots+a_n)/n$ 同向单调。
+$A_{n+1}-A_n=(a_{n+1}-A_n)/(n+1)$。若 $a_n$ 递增，
+则 $A_n\leq a_n\leq a_{n+1}$（平均不超过最大项），故
+$A_{n+1}\geq A_n$；若 $a_n$ 递减，则 $A_n\geq a_n\geq a_{n+1}$，
+故 $A_{n+1}\leq A_n$。
+
+\solhead{杂题}{9}
+$x_{n+1}=\sqrt{k+x_n}$（$k,x_1>0$）趋于 $x^2=x+k$ 的正根 $\alpha$。
+$f(x)=\sqrt{k+x}$ 递增，且对 $x>0$，
+$f(x)>x\iff k+x>x^2\iff x<\alpha$（$\alpha=(1+\sqrt{1+4k})/2$），
+$f(x)<x\iff x>\alpha$。若 $x_1<\alpha$，则 $x_2=f(x_1)>x_1$ 且
+$x_2<f(\alpha)=\alpha$；归纳得 $x_n$ 递增且恒 $<\alpha$，
+故收敛于 $L\leq\alpha$，由 $x_{n+1}=\sqrt{k+x_n}$ 取极限得
+$L=\sqrt{k+L}$，$L>0$ 蕴含 $L=\alpha$。
+若 $x_1>\alpha$，同理 $x_n$ 递减且恒 $>\alpha$，极限仍满足
+$L=\sqrt{k+L}$，故 $L=\alpha$。$x_1=\alpha$ 时恒为 $\alpha$。
+
+\solhead{杂题}{10}
+$x_{n+1}=k/(1+x_n)$（$k,x_1>0$）的奇、偶子序列趋于
+$x^2+x=k$ 的正根 $\alpha=(-1+\sqrt{1+4k})/2$。
+记 $f(x)=k/(1+x)$，$g=f\circ f$，则
+\[
+g(x)-x=\frac{k(1+x)-x(1+x+k)}{1+x+k}
+=\frac{k-x-x^2}{1+x+k}
+=\frac{(\alpha-x)(\alpha+1+x)}{1+x+k},
+\]
+故 $x<\alpha$ 时 $g(x)>x$，$x>\alpha$ 时 $g(x)<x$，且 $g$ 递增
+（两个递减函数复合）。若 $x_1<\alpha$，则 $x_3=g(x_1)$ 满足
+$x_1<x_3<\alpha$（后者因 $g$ 递增、$g(\alpha)=\alpha$），
+归纳得奇子序列递增且以 $\alpha$ 为上界；同时
+$x_2=f(x_1)>f(\alpha)=\alpha$，偶子序列递减且以 $\alpha$ 为下界。
+$x_1>\alpha$ 时方向互换。两子序列的极限 $L,M$ 满足
+$M=f(L)$、$L=f(M)$，于是 $L=g(L)$，由 $g(x)-x$ 的符号公式
+（$x>0$ 时 $g(x)=x\iff x=\alpha$）得 $L=\alpha$，同理 $M=\alpha$。
+$x_1=\alpha$ 时恒为 $\alpha$。
+
+\solhead{杂题}{11}
+$x_{n+1}=f(x_n)$，$f$ 递增连续，图形讨论。
+若 $x_2>x_1$，对不等式两边作用递增的 $f$ 得 $x_3\geq x_2$，
+归纳知 $x_n$ 递增；若 $x_2<x_1$ 则 $x_n$ 递减；若 $x_2=x_1$
+则恒定。单调序列或收敛于有限 $L$，或趋于 $\pm\infty$；
+前一情形由连续性在 $x_{n+1}=f(x_n)$ 中取极限得 $L=f(L)$，
+即极限必为根。图形上这是蛛网图：从 $(x_1,x_1)$ 竖直走到曲线
+$y=f(x)$，再水平走到直线 $y=x$，如此往复；$f$ 递增使步子
+始终同向，不会来回跳。
+
+设 $x=f(x)$ 只有一个根 $\alpha$。
+情形一：曲线自上而下穿过直线，即 $x<\alpha$ 时 $f(x)>x$、
+$x>\alpha$ 时 $f(x)<x$。$x_1<\alpha$ 时 $x_n$ 递增且
+$x_n<\alpha\Rightarrow x_{n+1}=f(x_n)<f(\alpha)=\alpha$，
+故收敛于根，只能是 $\alpha$；$x_1>\alpha$ 时 $x_n$ 递减且
+恒 $>\alpha$，同样收敛于 $\alpha$。即从任一点出发都趋于 $\alpha$
+（$\alpha$ 是吸引的不动点）。
+情形二：曲线自下而上穿过，即 $x<\alpha$ 时 $f(x)<x$、
+$x>\alpha$ 时 $f(x)>x$。$x_1<\alpha$ 时 $x_n$ 递减且恒 $<\alpha$；
+若收敛于有限 $L$ 则 $L$ 为根、$L\leq x_1<\alpha$，与根唯一矛盾，
+故 $x_n\to-\infty$；$x_1>\alpha$ 时同理 $x_n\to+\infty$。
+只有 $x_1=\alpha$ 时停留在根处（$\alpha$ 是排斥的不动点）。
+根不唯一时同理：$x_n$ 被困在相邻两根之间单调移动，
+或收敛于其中一根，或在无根的方向上趋于 $\pm\infty$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[deepblue,thick,->] (-0.4,0) -- (5.2,0) node[right] {$x$};
+  \draw[deepblue,thick,->] (0,-0.4) -- (0,5.0) node[above] {$y$};
+  \draw[softpurple,thick,dashed] (0,0) -- (4.6,4.6) node[above right] {$y=x$};
+  \draw[softorange,very thick,domain=0.2:4.8,samples=80]
+    plot (\x,{2.6+0.9*tanh((\x-2.6)*0.9)});
+  \node[softorange] at (4.35,3.05) {$y=f(x)$};
+  \fill[softred] (2.6,2.6) circle (3pt) node[above left] {$\alpha$};
+  \draw[softgreen,thick] (0.7,0.7) -- (0.7,1.72) -- (1.72,1.72)
+    -- (1.72,2.24) -- (2.24,2.24) -- (2.24,2.45) -- (2.45,2.45);
+  \node[softgreen,below] at (0.7,-0.15) {$x_1$};
+  \node[deepblue] at (2.6,-0.55) {自上而下穿过：蛛网图步步逼近 $\alpha$};
+\end{tikzpicture}
+\caption{图：杂题 11 情形一的蛛网图（示意图）}
+\end{figure}
+
+\solhead{杂题}{12}
+$x_{n+1}=\frac12(x_n+x_{n-1})$（$x_1,x_2>0$）的奇、偶子序列。
+差 $d_n=x_{n+1}-x_n$ 满足
+$d_n=\frac12(x_{n-1}-x_n)=-\frac12d_{n-1}$，
+故 $d_n=(-1/2)^{n-1}(x_2-x_1)$。于是
+$x_3-x_1=\frac12(x_2-x_1)$、$x_5-x_3=\frac18(x_2-x_1)$、$\dots$，
+奇子序列每步同号、步长成等比 $\frac14$，单调收敛；
+偶子序列步长为 $-\frac14(x_2-x_1),-\frac1{16}(x_2-x_1),\dots$，
+反向单调收敛。共同极限由求和得
+\[
+\lim x_n=x_1+\sum_{k=1}^\infty d_k
+=x_1+(x_2-x_1)\sum_{k=0}^\infty\Bigl(-\frac12\Bigr)^k
+=x_1+\frac23(x_2-x_1)=\frac13(x_1+2x_2),
+\]
+奇、偶子序列同趋于此值，一递增一递减（$x_1=x_2$ 时恒定）。
+
+\solhead{杂题}{13}
+$y=\lim_{n\to\infty}\dfrac{x^{2n}\sin\frac12\pi x+x^2}{x^{2n}+1}$ 的图形。
+$|x|<1$ 时 $x^{2n}\to0$，$y=x^2$。
+$|x|>1$ 时分子分母同除以 $x^{2n}$，
+$y=\lim\dfrac{\sin\frac12\pi x+x^2/x^{2n}}{1+1/x^{2n}}
+=\sin\frac12\pi x$。
+$x=1$ 时 $y=(\sin\frac\pi2+1)/2=1$（与两侧公式 $x^2$、$\sin\frac12\pi x$
+在 $x=1$ 的值都一致，此处连续）；
+$x=-1$ 时 $y=(\sin(-\frac\pi2)+1)/2=0$，而左侧 $\sin\frac12\pi x\to-1$、
+右侧 $x^2\to1$，是跳跃间断点，图形在 $(-1,0)$ 有孤立点。
+即图形由 $|x|>1$ 处的正弦曲线 $y=\sin\frac12\pi x$、
+$|x|\leq1$ 处的抛物线 $y=x^2$（但 $x=-1$ 处取孤立值 $0$）拼成。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+  \draw[deepblue,thick,->] (-4.6,0) -- (4.8,0) node[right] {$x$};
+  \draw[deepblue,thick,->] (0,-1.7) -- (0,1.9) node[above] {$y$};
+  \draw[softorange,very thick,domain=-4.4:-1.02,samples=120]
+    plot (\x,{sin(90*\x)});
+  \draw[softorange,very thick,domain=1.02:4.4,samples=120]
+    plot (\x,{sin(90*\x)});
+  \draw[softgreen,very thick,domain=-0.98:1,samples=60]
+    plot (\x,{\x*\x});
+  \draw[softorange,thick] (-1,-1) circle (3pt);
+  \draw[softgreen,thick] (-1,1) circle (3pt);
+  \fill[softred] (-1,0) circle (3pt);
+  \fill[softgreen] (1,1) circle (3pt);
+  \node[below] at (-1,-0.12) {$-1$};
+  \node[below] at (1,-0.12) {$1$};
+  \node[softorange] at (3.6,1.35) {$y=\sin\frac12\pi x\ (|x|>1)$};
+  \node[softgreen] at (0.15,1.35) {$y=x^2$};
+\end{tikzpicture}
+\caption{图：杂题 13 的函数图形，$(-1,0)$ 为孤立点（示意图）}
+\end{figure}
+
+\solhead{杂题}{14}
+两个逐点极限函数。
+$y=\lim 1/(1+n\sin^2\pi x)$：$x$ 为整数时 $\sin\pi x=0$，$y=1$；
+否则 $\sin^2\pi x>0$ 为正常数，分母 $\to\infty$，$y=0$。
+第二式：$x$ 为整数时分子为 $\psi(x)$、分母为 $1$，$y=\psi(x)$；
+否则分子分母同除以 $n$，
+$y=\lim\dfrac{\psi(x)/n+\phi(x)\sin^2\pi x}{1/n+\sin^2\pi x}=\phi(x)$。
+
+\solhead{杂题}{15}
+$y=\lim\dfrac{x^n\phi(x)+x^{-n}\psi(x)}{x^n+x^{-n}}$ 的图形与定义域
+（设 $\phi,\psi$ 在所论 $x$ 处有定义）。
+$|x|>1$ 时分子分母同除以 $x^n$：
+$y=\lim\dfrac{\phi(x)+x^{-2n}\psi(x)}{1+x^{-2n}}=\phi(x)$，
+因 $x^{-2n}=(x^2)^{-n}\to0$。
+$0<|x|<1$ 时同除以 $x^{-n}$：
+$y=\lim\dfrac{x^{2n}\phi(x)+\psi(x)}{x^{2n}+1}=\psi(x)$。
+故图形在 $|x|>1$ 处是 $\phi$ 的图形，在 $0<|x|<1$ 处是 $\psi$ 的图形。
+(i) $x=1$：表达式恒为 $(\phi(1)+\psi(1))/2$，$y$ 有定义且等于此平均值，
+通常不在 $\phi$、$\psi$ 任一图形上，是孤立点。
+(ii) $x=-1$：$x^n=x^{-n}=(-1)^n$，表达式恒为
+$(\phi(-1)+\psi(-1))/2$，$y$ 有定义，同为（通常的）孤立点。
+(iii) $x=0$：$x^{-n}$ 无意义，表达式对每个 $n$ 都无定义，$y$ 无定义。
+
+\solhead{杂题}{16}
+用极限表示有理/无理示性函数。
+$\operatorname{sgn}t=\lim(2/\pi)\arctan(nt)$ 在 $t>0$ 时为 $1$、
+$t=0$ 时为 $0$、$t<0$ 时为 $-1$。取 $t=\sin^2(m!\pi x)\geq0$。
+$x$ 有理时，$m$ 大于 $x$ 的分母后 $m!x$ 为整数，
+$\sin^2(m!\pi x)=0$，$\operatorname{sgn}$ 值为 $0$，极限为 $0$。
+$x$ 无理时 $m!x$ 永不为整数（否则 $x$ 有理），
+$\sin^2(m!\pi x)>0$，$\operatorname{sgn}$ 值恒为 $1$，极限为 $1$。
+第二种表示：内层 $\lim_n\{\cos(m!\pi x)\}^{2n}$ 在
+$|\cos(m!\pi x)|<1$ 时为 $0$、在 $\cos(m!\pi x)=\pm1$
+（即 $m!x$ 为整数）时为 $1$。$x$ 有理时 $m$ 充分大后内层恒为 $1$，
+$1-\lim_m[\,\cdot\,]=0$；$x$ 无理时内层恒为 $0$，结果为 $1$。
+与 $y$ 一致。
+
+\solhead{杂题}{17}
+求 $\sum_\nu1/[\nu(\nu+1)\dots(\nu+k)]$（$k\geq1$）。
+题面提示已给出裂项：
+$\dfrac1{\nu(\nu+1)\dots(\nu+k)}
+=\dfrac1k\Bigl\{\dfrac1{\nu\dots(\nu+k-1)}
+-\dfrac1{(\nu+1)\dots(\nu+k)}\Bigr\}$，
+求和望远镜式相消，前 $n$ 项和为
+$\dfrac1k\Bigl\{\dfrac1{k!}-\dfrac1{(n+1)\dots(n+k)}\Bigr\}
+\to\dfrac1{k\cdot k!}$。
+特别 $k=1$ 时 $\sum_1^\infty1/[\nu(\nu+1)]=1$。
+
+\solhead{杂题}{18}
+$L/(z-\alpha)$ 的两种几何展开（$\alpha\neq0$）。
+$|z|<|\alpha|$ 时 $L/(z-\alpha)=-\dfrac{L}{\alpha}\cdot\dfrac1{1-z/\alpha}$，
+公比 $z/\alpha$ 模小于 $1$，由 §88 展开为
+$-\dfrac{L}{\alpha}\bigl(1+\dfrac{z}{\alpha}+\dfrac{z^2}{\alpha^2}+\dots\bigr)$。
+$|z|>|\alpha|$ 时 $L/(z-\alpha)=\dfrac{L}{z}\cdot\dfrac1{1-\alpha/z}$，
+公比 $\alpha/z$ 模小于 $1$，展开为
+$\dfrac{L}{z}\bigl(1+\dfrac{\alpha}{z}+\dfrac{\alpha^2}{z^2}+\dots\bigr)$。
+
+\solhead{杂题}{19}
+$(Az+B)/(az^2+2bz+c)$ 按 $z$ 的幂展开，$\alpha\neq\beta$ 为分母的根。
+部分分式（题面已验证）
+\[
+\frac{Az+B}{az^2+2bz+c}=\frac{C_\alpha}{z-\alpha}+\frac{C_\beta}{z-\beta},
+\quad
+C_\alpha=\frac{A\alpha+B}{a(\alpha-\beta)},\ 
+C_\beta=-\frac{A\beta+B}{a(\alpha-\beta)}.
+\]
+由第 18 题，
+$\dfrac1{z-\alpha}=-\sum_{n\geq0}\dfrac{z^n}{\alpha^{n+1}}$（$|z|<|\alpha|$），
+$=\sum_{n\geq0}\alpha^nz^{-n-1}$（$|z|>|\alpha|$），对 $\beta$ 同理。
+
+\textbf{(1)} $b^2>ac$，$\alpha,\beta$ 为相异实根。
+$|z|<\min(|\alpha|,|\beta|)$ 时两项都按升幂展开：
+\[
+\frac{Az+B}{az^2+2bz+c}
+=-\sum_{n=0}^\infty\left(\frac{C_\alpha}{\alpha^{n+1}}
++\frac{C_\beta}{\beta^{n+1}}\right)z^n.
+\]
+$|z|>\max(|\alpha|,|\beta|)$ 时两项都按降幂展开：
+\[
+\frac{Az+B}{az^2+2bz+c}
+=\sum_{n=0}^\infty\bigl(C_\alpha\alpha^n+C_\beta\beta^n\bigr)z^{-n-1}.
+\]
+$|\alpha|<|z|<|\beta|$ 时第一项降幂、第二项升幂：
+$\displaystyle\sum_{n\geq0}C_\alpha\alpha^nz^{-n-1}
+-\sum_{n\geq0}\frac{C_\beta}{\beta^{n+1}}z^n$；
+$|\beta|<|z|<|\alpha|$ 时两项互换。
+$|z|=|\alpha|$ 或 $|\beta|$ 时相应几何级数通项模恒为常数
+（$|C_\alpha|/|\alpha|$ 等），不趋于零，展开不可能
+（除非 $C_\alpha=0$ 或 $C_\beta=0$，即分子也在该根处为零、
+奇点可去的退化情形，原书未提）。
+
+\textbf{(2)} $b^2<ac$，$\alpha=\rho\operatorname{cis}\phi$、
+$\beta=\rho\operatorname{cis}(-\phi)$ 共轭。
+此时 $\rho^2=c/a$，$\rho\cos\phi=-b/a$，故
+$\cos\phi=-b/\sqrt{ac}$（原书作 $-\sqrt{b^2/ac}$，$b<0$ 时符号有误，
+见勘误），$\sin\phi=\sqrt{1-b^2/ac}>0$。
+$|z|<\rho$ 时由 (1) 的升幂公式及
+$\alpha^{-n}-\beta^{-n}=-2i\rho^{-n}\sin n\phi$ 等，
+$z^n$ 的系数为
+\[
+-\frac1{a(\alpha-\beta)}
+\left(\frac{A\alpha+B}{\alpha^{n+1}}-\frac{A\beta+B}{\beta^{n+1}}\right)
+=\frac{A\rho\sin n\phi+B\sin(n+1)\phi}{a\rho^{n+2}\sin\phi}.
+\]
+注意分母是 $\rho^{n+2}$ 而非原书的 $\rho^{n+1}$
+（$n=0$ 时系数应为 $B/c$，上式给出
+$B/(a\rho^2)=B/c$，原书公式给出 $B/(a\rho)$，见勘误）。
+$|z|>\rho$ 时降幂展开中 $z^{-n-1}$（$n\geq0$）的系数为
+\[
+\frac{C_\alpha\alpha^n+C_\beta\beta^n}{1}
+=\frac{\rho^{\,n-1}\bigl[A\rho\sin(n+1)\phi+B\sin n\phi\bigr]}
+{a\sin\phi},
+\]
+由 $\alpha^{n+1}-\beta^{n+1}=2i\rho^{n+1}\sin(n+1)\phi$、
+$\alpha^n-\beta^n=2i\rho^n\sin n\phi$、$\alpha-\beta=2i\rho\sin\phi$ 算得。
+$|z|=\rho$ 时通项不趋于零（退化情形除外），展开不可能。
+
+\solhead{杂题}{20}
+$|z|<1$ 时 $\sum_{n\geq0}(n+1)z^n=1/(1-z)^2$。
+题面提示：前 $n$ 项和
+$S_n=\dfrac{1-z^n}{(1-z)^2}-\dfrac{nz^n}{1-z}$
+（可由 $(1-z)S_n=1+z+\dots+z^{n-1}-nz^n=(1-z^n)/(1-z)-nz^n$
+再除以 $1-z$ 验证）。$|z|<1$ 时 $z^n\to0$ 且 $nz^n\to0$
+（$|nz^n|$ 相邻项比值 $\to|z|<1$，或用 §74 的 $n^k x^n\to0$），
+故 $S_n\to1/(1-z)^2$。
+
+\solhead{杂题}{21}
+$L/(z-\alpha)^2$ 的展开。$|z|<|\alpha|$ 时
+$\dfrac{L}{(z-\alpha)^2}=\dfrac{L}{\alpha^2}\cdot\dfrac1{(1-z/\alpha)^2}$，
+由第 20 题（公比 $z/\alpha$）
+$=\dfrac{L}{\alpha^2}\sum_{n=0}^\infty(n+1)\left(\dfrac{z}{\alpha}\right)^n
+=L\sum_{n=0}^\infty\dfrac{(n+1)z^n}{\alpha^{n+2}}$。
+$|z|>|\alpha|$ 时
+$\dfrac{L}{(z-\alpha)^2}=\dfrac{L}{z^2}\cdot\dfrac1{(1-\alpha/z)^2}
+=L\sum_{n=0}^\infty\dfrac{(n+1)\alpha^n}{z^{n+2}}$。
+
+\solhead{杂题}{22}
+$b^2=ac$（重根情形，设 $a,b\neq0$）时
+$(Az+B)/(az^2+2bz+c)$ 的展开。
+分母 $=a(z-\alpha)^2$，$\alpha=-b/a$；分子
+$Az+B=A(z-\alpha)+(B+A\alpha)$，故
+\[
+\frac{Az+B}{az^2+2bz+c}
+=\frac{A}{a(z-\alpha)}+\frac{B+A\alpha}{a(z-\alpha)^2}.
+\]
+$|az|<|b|$ 即 $|z|<|\alpha|$ 时，用第 18、21 题展开，
+$z^n$ 的系数为
+$-\dfrac{A}{a\alpha^{n+1}}+\dfrac{(B+A\alpha)(n+1)}{a\alpha^{n+2}}$；
+代入 $\alpha=-b/a$ 化简（或直接验证递推
+$cp_n+2bp_{n-1}+ap_{n-2}=0$ 与初值 $p_0=B/c=aB/b^2$、
+$p_1=(-a)(2aB-bA)/b^3$ 与公式一致）得题面的
+$p_n=\dfrac{(-a)^n}{b^{n+2}}\bigl\{(n+1)aB-nbA\bigr\}$。
+$|az|>|b|$ 即 $|z|>|\alpha|$ 时降幂展开
+$\displaystyle\sum_{n=0}^\infty q_nz^{-n-1}$，其中 $q_0=A/a$，
+$n\geq1$ 时由第 18、21 题
+\[
+q_n=\frac{A\alpha^n}{a}+\frac{(B+A\alpha)\,n\alpha^{n-1}}{a}
+=\frac{\alpha^{n-1}}{a}\bigl[nB+(n+1)A\alpha\bigr],
+\quad\alpha=-\frac{b}{a},
+\]
+即 $q_n=\dfrac{(-b)^{n-1}\bigl[naB-(n+1)Ab\bigr]}{a^{n+1}}$（$n\geq1$）。
+
+\solhead{杂题}{23}
+用第 19 题验证 $1/(1+z^2)$ 的展开（$|z|<1$）。
+$a=1,b=0,c=1,A=0,B=1$，$\rho=1$，$\cos\phi=0$，$\phi=\pi/2$。
+由第 19(2) 题更正后的系数公式，$z^n$ 的系数为
+$\sin\frac{(n+1)\pi}{2}/\sin\frac\pi2=\sin\frac{(n+1)\pi}{2}$，
+依次为 $1,0,-1,0,1,\dots$，故
+$1/(1+z^2)=\sum_nz^n\sin\{\frac12(n+1)\pi\}=1-z^2+z^4-\dots$，
+与几何级数（公比 $-z^2$）一致。此例 $\rho=1$，原书系数公式的
+$\rho$ 因子误差不显现。
+
+\solhead{杂题}{24}
+$|z|<1$ 时 $1/(1+z+z^2)=\dfrac2{\sqrt3}\sum_nz^n\sin\frac23(n+1)\pi$。
+$a=1,b=\frac12,c=1,A=0,B=1$；根为 $e^{\pm2\pi i/3}$，
+$\rho=1$，$\phi=2\pi/3$，$\sin\phi=\sqrt3/2$。
+由第 19(2) 题，$z^n$ 的系数为
+$\sin\frac{2(n+1)\pi}{3}/\sin\frac{2\pi}{3}
+=\dfrac2{\sqrt3}\sin\frac23(n+1)\pi$，即得所求。
+
+\solhead{杂题}{25}
+三个分式的升幂展开。用几何级数
+$1/(1+w)=1-w+w^2-\dots$（$|w|<1$）：
+\[
+\frac{1+z}{1+z^2}=(1+z)\sum_{k=0}^\infty(-1)^kz^{2k}
+=1+z-z^2-z^3+z^4+z^5-\dots,\quad|z|<1;
+\]
+\[
+\frac{1+z^2}{1+z^3}=(1+z^2)\sum_{k=0}^\infty(-1)^kz^{3k}
+=1+z^2-z^3-z^5+z^6+z^8-\dots,\quad|z|<1;
+\]
+\[
+\frac{1+z+z^2}{1+z^4}=(1+z+z^2)\sum_{k=0}^\infty(-1)^kz^{4k}
+=1+z+z^2-z^4-z^5-z^6+z^8+\dots,\quad|z|<1.
+\]
+三者分母的根模均为 $1$、分子在这些根处不为零，
+故展开成立的范围恰为 $|z|<1$（$|z|\geq1$ 时通项不趋于零）。
+
+\solhead{杂题}{26}
+$a/(a+bz+cz^2)=\sum p_nz^n$（$p_0=1$）时 $\sum p_n^2z^n$ 的闭式。
+设 $u,v$ 使 $a+bz+cz^2=a(1-uz)(1-vz)$，即
+$u+v=-b/a$，$uv=c/a$（$u,v$ 为分母根的倒数）。
+$u\neq v$ 时部分分式给出
+$p_n=\dfrac{u^{n+1}-v^{n+1}}{u-v}$，于是形式地（$|z|$ 充分小）
+\[
+\sum_{n=0}^\infty p_n^2z^n
+=\frac1{(u-v)^2}\left(\frac{u^2}{1-u^2z}
++\frac{v^2}{1-v^2z}-\frac{2uv}{1-uvz}\right)
+=\frac{1+uvz}{(1-uvz)(1-u^2z)(1-v^2z)},
+\]
+末一步是通分后的恒等式（分子化为 $(u-v)^2(1+uvz)$，可直接展开验证）。
+代入 $uv=c/a$、$u^2+v^2=(b^2-2ac)/a^2$、$u^2v^2=c^2/a^2$：
+\[
+\sum p_n^2z^n
+=\frac{1+(c/a)z}{1-(c/a)z}\cdot
+\frac1{1-\frac{b^2-2ac}{a^2}z+\frac{c^2}{a^2}z^2}
+=\frac{a+cz}{a-cz}\cdot\frac{a^2}{a^2-(b^2-2ac)z+c^2z^2}.
+\]
+$u=v$（重根）时两边都是系数关于 $u,v$ 的连续函数，公式由取极限仍成立。
+
+\solhead{杂题}{27}
+切萨罗（Cesàro）平均：$s_n\to l$ 蕴含
+$(s_1+\dots+s_n)/n\to l$。题面提示已用 $p\approx\sqrt n$ 分组证明；
+这里给等价的简洁证法。设 $t_n=s_n-l\to0$，只需证
+$(t_1+\dots+t_n)/n\to0$。任给 $\Delta>0$，取 $p$ 使
+$n>p$ 时 $|t_n|<\Delta/2$；固定此 $p$，$n$ 充分大时
+$|t_1+\dots+t_p|/n<\Delta/2$。于是 $n$ 充分大时
+$\bigl|(t_1+\dots+t_n)/n\bigr|
+\leq|t_1+\dots+t_p|/n+(n-p)(\Delta/2)/n<\Delta$。
+要点与原书相同：前段项数少、后段每项小。
+
+\solhead{杂题}{28}
+$\phi(n)-\phi(n-1)\to l$ 蕴含 $\phi(n)/n\to l$。
+记 $s_k=\phi(k)-\phi(k-1)$，则
+$\phi(n)=\phi(0)+s_1+\dots+s_n$，
+$\phi(n)/n=\phi(0)/n+(s_1+\dots+s_n)/n\to0+l$，
+由第 27 题（$s_k\to l$）。
+
+\solhead{杂题}{29}
+$s_n=\frac12\{1-(-1)^n\}$ 的切萨罗平均趋于 $\frac12$，
+说明第 27 题逆命题不成立。
+$s_1+\dots+s_n$ 是不超过 $n$ 的奇数个数，即 $\lceil n/2\rceil$，
+除以 $n$ 趋于 $\frac12$；但 $s_n$ 本身在 $1,0$ 间振荡，无极限。
+
+\solhead{杂题}{30}
+$c_n=\frac12+\cos\theta+\dots+\cos n\theta$、
+$s_n=\sin\theta+\dots+\sin n\theta$ 的切萨罗平均
+（须 $\theta$ 不是 $2\pi$ 的倍数，见勘误）。
+用几何级数求和（或积化和差）：
+\[
+c_n=\frac{\sin(n+\frac12)\theta}{2\sin\frac\theta2},\qquad
+s_n=\frac{\cos\frac\theta2-\cos(n+\frac12)\theta}{2\sin\frac\theta2}
+=\frac12\cot\frac\theta2
+-\frac{\cos(n+\frac12)\theta}{2\sin\frac\theta2}.
+\]
+$c_1+\dots+c_n$ 是 $\sum_k\sin(k+\frac12)\theta$ 的常数倍，
+而 $\sum_{k=1}^ne^{i(k+1/2)\theta}$ 是公比 $e^{i\theta}\neq1$ 的
+几何级数部分和，有界；故 $(c_1+\dots+c_n)/n\to0$。
+同理 $s_n$ 等于常数 $\frac12\cot\frac\theta2$ 加一个
+$\cos(n+\frac12)\theta$ 的常数倍，后者的前 $n$ 项和有界，
+故 $(s_1+\dots+s_n)/n\to\frac12\cot\frac\theta2$。
+
+% ERRATA: 杂题3--4 psi(n) 在 n=1 无定义，应从 n>=2 起理解。
+% ERRATA: 杂题19(2) 原书 cos(phi)=-sqrt{b^2/(ac)} 应为 -b/sqrt(ac)；
+%        z^n 系数分母应为 a*rho^{n+2}*sin(phi)，原书少一因子 rho。本解答已更正。
+% ERRATA: 杂题30 须 theta 不是 2pi 的倍数；theta=2k*pi 时 c_n=n+1/2，
+%        (c_1+...+c_n)/n 趋于 +infty，cot(theta/2) 无意义。
+% ERRATA: 习题XXXIII第1--2题默认 r>=0。

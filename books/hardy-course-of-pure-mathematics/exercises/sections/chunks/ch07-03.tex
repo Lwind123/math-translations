@@ -1,0 +1,334 @@
+% Hardy《纯数学教程》第七章（续）习题解答：习题 LXI、LXII（§153--§155）
+% 本块不是本章第一块，故不写 \chapter。
+
+\exgroup{LXI}
+\solhead{LXI}{1}
+题意：对单位圆的参数表示应用 §153 的全微分系数定理，并以 $f(x,y)=x^{2}+y^{2}$ 验证。
+
+由商的求导法则，
+\begin{align*}
+\phi'(t)&=\frac{-2t(1+t^{2})-(1-t^{2})\cdot 2t}{(1+t^{2})^{2}}
+=\frac{-4t}{(1+t^{2})^{2}},\\
+\psi'(t)&=\frac{2(1+t^{2})-2t\cdot 2t}{(1+t^{2})^{2}}
+=\frac{2(1-t^{2})}{(1+t^{2})^{2}}.
+\end{align*}
+又
+\[
+\phi(t)^{2}+\psi(t)^{2}
+=\frac{(1-t^{2})^{2}+4t^{2}}{(1+t^{2})^{2}}=1,
+\]
+故 $(x,y)$ 在单位圆上。由 §153，$F(t)=f\{\phi(t),\psi(t)\}$ 满足
+\[
+F'(t)=\frac{-4t}{(1+t^{2})^{2}}f_{x}'(x,y)
++\frac{2(1-t^{2})}{(1+t^{2})^{2}}f_{y}'(x,y),
+\]
+其中求偏导数之后再代入 $x=\phi(t)$、$y=\psi(t)$，与题面一致。
+
+特别取 $f(x,y)=x^{2}+y^{2}$，则 $f_{x}'=2x$、$f_{y}'=2y$，于是
+\[
+F'(t)=2x\phi'(t)+2y\psi'(t)
+=\frac{-8tx+4(1-t^{2})y}{(1+t^{2})^{2}}.
+\]
+代入 $x=(1-t^{2})/(1+t^{2})$、$y=2t/(1+t^{2})$，分子为
+$-8t(1-t^{2})+8t(1-t^{2})=0$，故 $F'(t)=0$。这与 $F(t)=x^{2}+y^{2}\equiv1$ 相符。验算完毕。
+
+\solhead{LXI}{2}
+题意：在两个具体情形下直接计算，并与 §153 的公式对照。
+
+（i）$x=t^{m}$、$y=1-t^{m}$、$f(x,y)=x+y$。直接代入得 $F(t)=t^{m}+(1-t^{m})\equiv1$，故 $F'(t)=0$。另一方面 $f_{x}'=f_{y}'=1$，$x'=mt^{m-1}$、$y'=-mt^{m-1}$，§153 给出
+\[
+F'(t)=f_{x}'x'+f_{y}'y'=mt^{m-1}-mt^{m-1}=0,
+\]
+一致。
+
+（ii）$x=a\cos t$、$y=a\sin t$、$f(x,y)=x^{2}+y^{2}$。直接代入得 $F(t)=a^{2}\cos^{2}t+a^{2}\sin^{2}t\equiv a^{2}$，故 $F'(t)=0$。另一方面 $f_{x}'=2x$、$f_{y}'=2y$，$x'=-a\sin t$、$y'=a\cos t$，§153 给出
+\[
+F'(t)=2x(-a\sin t)+2y(a\cos t)
+=-2a^{2}\cos t\sin t+2a^{2}\sin t\cos t=0,
+\]
+一致。两情形都是「沿等值线移动时 $f$ 不变」的例子。
+
+\solhead{LXI}{3}
+题意：说明 $t=x$ 的情形，并辨析 $df/dx$ 与 $\partial f/\partial x$ 两个记号。
+
+在 §153 中取 $\phi(x)=x$、$y=\psi(x)$，则 $\phi'(x)=1$，公式
+$F'(t)=f_{x}'\phi'(t)+f_{y}'\psi'(t)$ 成为
+\[
+D_{x}f\{x,\psi(x)\}=D_{x}f(x,y)+D_{y}f(x,y)\psi'(x),
+\]
+右端求偏导数之后再把 $y$ 换成 $\psi(x)$。用偏导数记号写，即
+\[
+\frac{df}{dx}=\frac{\partial f}{\partial x}
++\frac{\partial f}{\partial y}\frac{dy}{dx},
+\]
+其中左端是复合函数 $x\mapsto f\{x,\psi(x)\}$ 的（全）导数，右端两项是二元函数 $f$ 的偏导数在曲线上取值。
+
+题中的例子说明二者不可混淆：$y=1-x$、$f(x,y)=x+y$ 时，先代入再求导得 $f(x,1-x)\equiv1$，全导数为 $0$；而偏导数 $\partial f/\partial x\equiv1$。用公式核对：$\partial f/\partial x+\partial f/\partial y\cdot dy/dx=1+1\cdot(-1)=0$，正确。可见多出的项 $(\partial f/\partial y)(dy/dx)$ 正是 $y$ 随 $x$ 变化所带来的贡献。
+
+\solhead{LXI}{4}
+题意：曲线由参数方程给出、又满足隐式方程 $f(x,y)=0$ 时，两个偏导数与 $x',y'$ 的关系。
+
+消去 $t$ 后 $f(x,y)=0$，即对一切 $t$ 有 $f\{\phi(t),\psi(t)\}\equiv0$。左端作为 $t$ 的函数恒为零，导数为零；由 §153，
+\[
+0=\frac{d}{dt}f\{\phi(t),\psi(t)\}
+=\frac{\partial f}{\partial x}\frac{dx}{dt}
++\frac{\partial f}{\partial y}\frac{dy}{dt},
+\]
+其中偏导数在曲线上的点 $(\phi(t),\psi(t))$ 处取值。这正是要证的等式；几何上它说向量 $(f_{x}',f_{y}')$ 与曲线的切向量 $(x',y')$ 垂直（参看习题 LXII 第 9 题）。
+
+\solhead{LXI}{5}
+题意：由直角坐标对 $t$ 的导数求极坐标 $r,\theta$ 对 $t$ 的导数（设 $r>0$，$\theta$ 取可微的分支）。
+
+由 $r^{2}=x^{2}+y^{2}$ 两边对 $t$ 求导，得 $2rr'=2xx'+2yy'$，即
+\[
+r'=\frac{xx'+yy'}{r}.
+\]
+再由 $x=r\cos\theta$、$y=r\sin\theta$ 求导：
+\[
+x'=r'\cos\theta-r\sin\theta\,\theta',\qquad
+y'=r'\sin\theta+r\cos\theta\,\theta'.
+\]
+把第一式乘以 $-y=-r\sin\theta$、第二式乘以 $x=r\cos\theta$ 后相加，$r'$ 的项抵消，得
+\[
+xy'-yx'=r^{2}(\cos^{2}\theta+\sin^{2}\theta)\theta'=r^{2}\theta',
+\qquad\text{即}\qquad
+\theta'=\frac{xy'-yx'}{r^{2}}.
+\]
+两式得证。附带地，$r'$ 是速度在径向的分量，$r\theta'$ 是速度在横向的分量。
+
+\exgroup{LXII}
+\solhead{LXII}{1}
+题意：椭圆面积 $A=\pi ab$ 的微分与相对增量的近似公式。
+
+$A$ 是 $a,b$ 的函数，$\partial A/\partial a=\pi b$、$\partial A/\partial b=\pi a$，故由 §155 方程 (9)，
+\[
+dA=\pi b\,da+\pi a\,db.
+\]
+两边除以 $A=\pi ab$，得
+\[
+\frac{dA}{A}=\frac{da}{a}+\frac{db}{b},
+\]
+即面积的相对微分等于两半轴相对微分之和。
+
+相应的增量方程是精确式
+\[
+\delta A=\pi\{(a+\delta a)(b+\delta b)-ab\}
+=\pi(b\,\delta a+a\,\delta b+\delta a\,\delta b),
+\]
+即
+\[
+\frac{\delta A}{A}=\frac{\delta a}{a}+\frac{\delta b}{b}
++\frac{\delta a\,\delta b}{ab}.
+\]
+当 $\delta a,\delta b$ 很小时，末项是二阶小量，略去便得近似方程
+$\dfrac{\delta A}{A}\approx\dfrac{\delta a}{a}+\dfrac{\delta b}{b}$，
+这正是 §154 意义下「近似成立」的方程。
+
+\solhead{LXII}{2}
+题意：把三角形面积 $\Delta$ 分别用 $(a,B,C)$、$(A,b,c)$、$(a,b,c)$ 表示并求微分。以下 $a,b,c$ 为边 $BC,CA,AB$，$A,B,C$ 为对角，$R$ 为外接圆半径，正弦定理 $a=2R\sin A$ 等照常用。
+
+（i）由正弦定理 $b=\dfrac{a\sin B}{\sin A}$、$c=\dfrac{a\sin C}{\sin A}$，而 $\Delta=\tfrac12 bc\sin A$，故
+\[
+\Delta=\frac{a^{2}\sin B\sin C}{2\sin A},\qquad A=\pi-B-C.
+\]
+取对数求微分（$a,B,C$ 为独立变量）：
+\[
+\frac{d\Delta}{\Delta}=2\frac{da}{a}+\cot B\,dB+\cot C\,dC-\cot A\,dA,
+\]
+而 $dA=-dB-dC$，故 $dB$ 的系数为 $\cot A+\cot B$。由
+\[
+\cot A+\cot B=\frac{\sin(A+B)}{\sin A\sin B}
+=\frac{\sin C}{\sin A\sin B}=\frac{c}{a\sin B}
+\]
+（末一步用 $c/a=\sin C/\sin A$），同理 $\cot A+\cot C=\dfrac{b}{a\sin C}$，于是
+\[
+\frac{d\Delta}{\Delta}
+=2\frac{da}{a}+\frac{c\,dB}{a\sin B}+\frac{b\,dC}{a\sin C},
+\]
+为所求第一式。
+
+（ii）$\Delta=\tfrac12 bc\sin A$ 直接给出 $\ln\Delta=\ln b+\ln c+\ln\sin A-\ln2$，求微分得
+\[
+\frac{d\Delta}{\Delta}=\cot A\,dA+\frac{db}{b}+\frac{dc}{c},
+\]
+为所求第二式。
+
+（iii）把 $\Delta$ 看作 $a,b,c$ 的函数。固定 $b,c$ 让 $a$ 变化：由余弦定理 $a^{2}=b^{2}+c^{2}-2bc\cos A$ 对 $a$ 求偏导数，
+\[
+2a=2bc\sin A\,\frac{\partial A}{\partial a},
+\qquad\text{即}\qquad
+\frac{\partial A}{\partial a}=\frac{a}{bc\sin A}.
+\]
+再由 $\Delta=\tfrac12 bc\sin A$，
+\[
+\frac{\partial\Delta}{\partial a}
+=\tfrac12 bc\cos A\cdot\frac{a}{bc\sin A}
+=\frac{a\cos A}{2\sin A}=R\cos A,
+\]
+末一步用 $a=2R\sin A$（这里 $R$ 是该三角形的外接圆半径的数值，并非把 $R$ 当作常数）。轮换字母同理得 $\partial\Delta/\partial b=R\cos B$、$\partial\Delta/\partial c=R\cos C$。于是由 §155 方程 (9)，
+\[
+d\Delta=R(\cos A\,da+\cos B\,db+\cos C\,dc),
+\]
+为所求第三式。三式均与原书一致。
+
+\solhead{LXII}{3}
+题意：面积不变时，$a$ 作为 $b,c$ 的函数的两个偏导数。
+
+面积恒定即 $d\Delta=0$；由第 2 题（iii）的公式且 $R\neq0$，
+\begin{equation*}
+\cos A\,da+\cos B\,db+\cos C\,dc=0. \tag{*}
+\end{equation*}
+另一方面，把 $a$ 看作 $b,c$ 的函数（这要求 $\cos A\neq0$，即 $A$ 不是直角，否则由 (*) 中 $da$ 的系数为零，$a$ 一般不能由 $b,c$ 局部唯一确定），有
+\[
+da=\frac{\partial a}{\partial b}\,db+\frac{\partial a}{\partial c}\,dc.
+\]
+代入 (*) 并利用 $db,dc$ 可以独立取值（§154 末尾注记中系数唯一性的论证），比较 $db,dc$ 的系数：
+\[
+\cos A\,\frac{\partial a}{\partial b}+\cos B=0,\qquad
+\cos A\,\frac{\partial a}{\partial c}+\cos C=0,
+\]
+即
+\[
+\frac{\partial a}{\partial b}=-\frac{\cos B}{\cos A},\qquad
+\frac{\partial a}{\partial c}=-\frac{\cos C}{\cos A},
+\]
+得证。
+
+\solhead{LXII}{4}
+题意：外接圆半径 $R$ 不变时三边的微分关系，以及 $a$ 对 $b,c$ 的偏导数。
+
+由 $a=2R\sin A$、$b=2R\sin B$、$c=2R\sin C$ 且 $R$ 为常数，
+\[
+da=2R\cos A\,dA,\qquad db=2R\cos B\,dB,\qquad dc=2R\cos C\,dC.
+\]
+当 $\cos A,\cos B,\cos C$ 均不为零时，
+\[
+\frac{da}{\cos A}+\frac{db}{\cos B}+\frac{dc}{\cos C}
+=2R(dA+dB+dC)=0,
+\]
+因为 $A+B+C=\pi$ 为常数。这就证明了第一式。
+
+再把 $a$ 看作 $b,c$ 的函数，$da=\dfrac{\partial a}{\partial b}db+\dfrac{\partial a}{\partial c}dc$，代入第一式并比较独立的 $db,dc$ 的系数：
+\[
+\frac{1}{\cos A}\frac{\partial a}{\partial b}+\frac{1}{\cos B}=0,\qquad
+\frac{1}{\cos A}\frac{\partial a}{\partial c}+\frac{1}{\cos C}=0,
+\]
+即
+\[
+\frac{\partial a}{\partial b}=-\frac{\cos A}{\cos B},\qquad
+\frac{\partial a}{\partial c}=-\frac{\cos A}{\cos C},
+\]
+得证。（与第 3 题对照：约束不同，偏导数公式中余弦的位置恰好互换。）
+
+\solhead{LXII}{5}
+题意：二元复合函数的链式法则，$z=z(u,v)$、$u=u(x,y)$、$v=v(x,y)$。
+
+由 §155，
+\[
+dz=\frac{\partial z}{\partial u}\,du+\frac{\partial z}{\partial v}\,dv,\quad
+du=\frac{\partial u}{\partial x}\,dx+\frac{\partial u}{\partial y}\,dy,\quad
+dv=\frac{\partial v}{\partial x}\,dx+\frac{\partial v}{\partial y}\,dy.
+\]
+把 $du,dv$ 的表达式代入第一式：
+\[
+dz=\left(\frac{\partial z}{\partial u}\frac{\partial u}{\partial x}
++\frac{\partial z}{\partial v}\frac{\partial v}{\partial x}\right)dx
++\left(\frac{\partial z}{\partial u}\frac{\partial u}{\partial y}
++\frac{\partial z}{\partial v}\frac{\partial v}{\partial y}\right)dy.
+\]
+但又有 $dz=\dfrac{\partial z}{\partial x}dx+\dfrac{\partial z}{\partial y}dy$，而 $dx,dy$ 独立，由 §154 末尾注记的系数唯一性，比较系数即得
+\[
+\frac{\partial z}{\partial x}
+=\frac{\partial z}{\partial u}\frac{\partial u}{\partial x}
++\frac{\partial z}{\partial v}\frac{\partial v}{\partial x},\qquad
+\frac{\partial z}{\partial y}
+=\frac{\partial z}{\partial u}\frac{\partial u}{\partial y}
++\frac{\partial z}{\partial v}\frac{\partial v}{\partial y},
+\]
+得证。各偏导数分别在相应的点 $(u,v)$、$(x,y)$ 处取值。
+
+\solhead{LXII}{6}
+题意：线性变量替换下，曲面 $z=z(x,y)$ 变为 $Z=Z(X,Y)$，用 $p=\partial z/\partial x$、$q=\partial z/\partial y$ 表示 $P=\partial Z/\partial X$、$Q=\partial Z/\partial Y$。
+
+曲面上恒有 $dz=p\,dx+q\,dy$，即 $dz-p\,dx-q\,dy=0$。把
+\[
+x=a_{1}X+b_{1}Y+c_{1}Z,\quad
+y=a_{2}X+b_{2}Y+c_{2}Z,\quad
+z=a_{3}X+b_{3}Y+c_{3}Z
+\]
+的微分 $dx=a_{1}dX+b_{1}dY+c_{1}dZ$ 等代入，并乘以 $-1$，得
+\[
+(c_{1}p+c_{2}q-c_{3})\,dZ+(a_{1}p+a_{2}q-a_{3})\,dX
++(b_{1}p+b_{2}q-b_{3})\,dY=0.
+\]
+另一方面 $Z$ 是 $X,Y$ 的函数给出 $dZ-P\,dX-Q\,dY=0$。当 $c_{1}p+c_{2}q-c_{3}\neq0$ 时（这正是 $Z$ 能局部表示为 $X,Y$ 的函数的条件），把上式除以 $dZ$ 的系数并与后一式比较 $dX,dY$ 的系数（系数唯一性同 §154 注记），得
+\[
+P=-\frac{a_{1}p+a_{2}q-a_{3}}{c_{1}p+c_{2}q-c_{3}},\qquad
+Q=-\frac{b_{1}p+b_{2}q-b_{3}}{c_{1}p+c_{2}q-c_{3}},
+\]
+与原书提示一致。
+
+\solhead{LXII}{7}
+题意：证明一个一阶偏微分方程在第 6 题的线性变量替换下形式不变。记号同第 6 题。
+
+思路：结论左端的系数恰好就是 $x,y,z$ 本身，再用第 6 题的 $P,Q$ 公式代入化简。
+
+事实上由定义 $a_{1}X+b_{1}Y+c_{1}Z=x$，同理另两个系数为 $y,z$，故要证的等式即 $xP+yQ=z$。记 $D=c_{1}p+c_{2}q-c_{3}$（设 $D\neq0$），由第 6 题
+\[
+P=-\frac{a_{1}p+a_{2}q-a_{3}}{D},\qquad
+Q=-\frac{b_{1}p+b_{2}q-b_{3}}{D}.
+\]
+于是
+\begin{align*}
+xP+yQ-z
+&=\frac{-x(a_{1}p+a_{2}q-a_{3})-y(b_{1}p+b_{2}q-b_{3})-zD}{D}\\
+&=-\frac{1}{D}\Bigl[(a_{1}x+b_{1}y+c_{1}z)p+(a_{2}x+b_{2}y+c_{2}z)q\\
+&\qquad\qquad-(a_{3}x+b_{3}y+c_{3}z)\Bigr]=0,
+\end{align*}
+最后一步用了假设的方程。故 $xP+yQ=z$，即
+\[
+(a_{1}X+b_{1}Y+c_{1}Z)P+(a_{2}X+b_{2}Y+c_{2}Z)Q
+=a_{3}X+b_{3}Y+c_{3}Z,
+\]
+得证。也就是说，方程在新变量下保持同一形式。
+
+\solhead{LXII}{8}
+题意：隐函数定理——$f(a,b)=0$、$f_{y}'(a,b)\neq0$ 时，$f(x,y)=0$ 在 $(a,b)$ 附近确定唯一的连续（进而可微）函数 $y(x)$，并求其导数。以下 $f_{a}'$、$f_{b}'$ 分别表示对第一、第二变元的偏导数在 $(a,b)$ 处的值。
+
+存在唯一性：由 $f_{y}'$ 连续且 $f_{y}'(a,b)\neq0$，在 $(a,b)$ 的某个邻域内 $f_{y}'$ 不变号；设其为正（为负时论证相同）。取 $\delta>0$ 充分小，使在矩形 $|x-a|\le\delta$、$|y-b|\le\delta$ 内 $f_{y}'>0$。对每个固定的 $x$，$f(x,\cdot)$ 关于 $y$ 严格递增（§95），故方程 $f(x,y)=0$ 至多有一个解。又 $f(a,b-\delta)<f(a,b)=0<f(a,b+\delta)$，由 $f$ 对 $x$ 的连续性，当 $|x-a|$ 充分小时仍有 $f(x,b-\delta)<0<f(x,b+\delta)$；由 §108 的定理（连续函数取中间值），存在唯一的 $y\in(b-\delta,b+\delta)$ 使 $f(x,y)=0$。这样得到的 $y$ 是 $x$ 的函数，$y(a)=b$；其连续性由同样的夹逼论证得出：$x\to a$ 时若 $y$ 不趋于 $b$，则 $f(x,y)$ 将与 $0$ 保持正的距离，与 $f(x,y)=0$ 矛盾（这正是 §108 定理中反函数连续性的内容）。
+
+求导：再设 $f_{x}'$ 在 $(a,b)$ 附近连续。令 $x=a+h$、$y=b+k$，则 $h\to0$ 时由连续性 $k\to0$。由 §154 的中值定理公式，
+\[
+0=f(x,y)-f(a,b)=(f_{a}'+\epsilon)h+(f_{b}'+\eta)k,
+\]
+其中 $\epsilon,\eta\to0$（当 $h,k\to0$）。因 $f_{b}'\neq0$，当 $h\neq0$ 且充分小时可解出
+\[
+\frac{k}{h}=-\frac{f_{a}'+\epsilon}{f_{b}'+\eta}
+\longrightarrow -\frac{f_{a}'}{f_{b}'}\qquad(h\to0),
+\]
+即 $y$ 在 $x=a$ 处可微且
+\[
+\frac{dy}{dx}=-\frac{f_{a}'}{f_{b}'}
+=-\frac{f_{x}'(a,b)}{f_{y}'(a,b)}.
+\]
+同一论证适用于邻域内的每一点，故在该邻域内 $dy/dx=-f_{x}'(x,y)/f_{y}'(x,y)$。
+
+\solhead{LXII}{9}
+题意：隐曲线 $f(x,y)=0$ 在其上一点 $(x_{0},y_{0})$ 处的切线方程。
+
+沿曲线 $f$ 恒为零，故由 §155 的微分公式（或习题 LXI 第 4 题），在 $(x_{0},y_{0})$ 处切方向 $(dx,dy)$ 满足
+\[
+f_{x}'(x_{0},y_{0})\,dx+f_{y}'(x_{0},y_{0})\,dy=0,
+\]
+即切向量与向量 $(f_{x}',f_{y}')$ 垂直。过 $(x_{0},y_{0})$、方向满足上式的直线方程因此是
+\[
+(x-x_{0})f_{x_{0}}'(x_{0},y_{0})+(y-y_{0})f_{y_{0}}'(x_{0},y_{0})=0,
+\]
+其中下标表示对第一、第二变元求偏导数。这就是要证的切线方程。
+
+用第 8 题核对：若 $f_{y}'(x_{0},y_{0})\neq0$，曲线在该点附近是 $y=y(x)$ 的图像，斜率 $y'=-f_{x}'/f_{y}'$，切线 $y-y_{0}=y'(x-x_{0})$ 整理后正是上式。若 $f_{y}'=0$ 而 $f_{x}'\neq0$，上式化为 $x=x_{0}$，即竖直切线，同样正确。仅当 $f_{x}'=f_{y}'=0$（奇点）时上式退化为 $0=0$，此时切线未必唯一，原书的陈述应理解为在非奇点处成立。
+
+% ERRATA: LXII.9 as stated degenerates to 0=0 at a singular point
+% f_x'=f_y'=0; the tangent formula presupposes a non-singular point.
+% No other discrepancy with the answers/hints printed in the original was found:
+% LXI.1 and LXII.2,3,4,5,6,8 formulae were verified as printed.

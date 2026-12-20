@@ -1,0 +1,331 @@
+% Hardy《纯数学教程》第四章分块 ch04-04 习题解答：习题 XXVII（§72 后）、XXVIII（§74 后）
+\exgroup{XXVII}
+
+\solhead{XXVII}{1}
+题意：$\phi(n)>0$ 且 $\phi(n+1)>K\phi(n)$（$K>1$，对一切 $n$），
+证明 $\phi(n)\to+\infty$。
+
+逐次迭代不等式，得
+\[
+\phi(n)>K\phi(n-1)>K^{2}\phi(n-2)>\dots>K^{\,n-1}\phi(1)
+=\frac{\phi(1)}{K}\,K^{n}.
+\]
+由 §72，$K>1$ 时 $K^{n}\to+\infty$；又 $\phi(1)/K$ 是正常数，
+故右端趋于 $+\infty$。于是任给 $\Delta$，
+当 $n$ 充分大时 $\phi(n)>\Delta$，即 $\phi(n)\to+\infty$。$\square$
+
+\solhead{XXVII}{2}
+题意：上题条件只在 $n\geq n_{0}$ 时成立，结论仍真。
+
+对 $n>n_{0}$ 从 $n_{0}$ 起迭代：
+\[
+\phi(n)>K\phi(n-1)>\dots>K^{\,n-n_{0}}\phi(n_{0}).
+\]
+$\phi(n_{0})>0$ 为常数，$K^{\,n-n_{0}}\to+\infty$（§72），
+故 $\phi(n)\to+\infty$，同上题。$\square$
+
+\solhead{XXVII}{3}
+题意：$\phi(n)>0$ 且 $\phi(n+1)<K\phi(n)$（$0<K<1$），
+证明 $\lim\phi(n)=0$；条件只在 $n\geq n_{0}$ 时成立亦然。
+
+迭代得
+\[
+0<\phi(n)<K^{\,n-1}\phi(1)=\frac{\phi(1)}{K}K^{n}.
+\]
+由 §72，$0<K<1$ 时 $K^{n}\to0$，由夹逼定理 $\phi(n)\to0$。
+若条件只在 $n\geq n_{0}$ 时成立，则对 $n>n_{0}$ 有
+$0<\phi(n)<K^{\,n-n_{0}}\phi(n_{0})\to0$，结论相同。$\square$
+
+\solhead{XXVII}{4}
+题意：$n\geq n_{0}$ 时 $|\phi(n+1)|<K|\phi(n)|$（$0<K<1$），
+证明 $\lim\phi(n)=0$。
+
+迭代绝对值不等式，对 $n>n_{0}$ 有
+\[
+|\phi(n)|<K^{\,n-n_{0}}|\phi(n_{0})|\to0,
+\]
+故由夹逼定理 $|\phi(n)|\to0$，即 $\phi(n)\to0$。$\square$
+
+\solhead{XXVII}{5}
+题意：$\phi(n)>0$ 且 $\lim\phi(n+1)/\phi(n)=l>1$，
+证明 $\phi(n)\to+\infty$。
+
+取 $K$ 满足 $1<K<l$，例如 $K=(1+l)/2$（原书提示）。
+由极限定义，存在 $n_{0}$，使 $n\geq n_{0}$ 时
+$\phi(n+1)/\phi(n)>K$；因 $\phi(n)>0$，
+得 $\phi(n+1)>K\phi(n)$。由第 2 题，$\phi(n)\to+\infty$。$\square$
+
+\solhead{XXVII}{6}
+题意：$\lim\phi(n+1)/\phi(n)=l$ 且 $|l|<1$，证明 $\lim\phi(n)=0$。
+
+取 $K$ 满足 $|l|<K<1$。存在 $n_{0}$，使 $n\geq n_{0}$ 时
+$|\phi(n+1)/\phi(n)|<K$（比值的极限存在，
+故 $\phi(n)$ 在 $n$ 充分大时不为零，比值有意义），
+即 $|\phi(n+1)|<K|\phi(n)|$。由第 4 题，$\phi(n)\to0$。$\square$
+
+\solhead{XXVII}{7}
+题意：$r$ 为正整数，判定 $\phi(n)=n^{r}x^{n}$ 当 $n\to\infty$ 时的表现。
+
+若 $x=0$，则 $\phi(n)=0$（$n\geq1$），$\phi(n)\to0$。
+设 $x\neq0$，则
+\[
+\frac{\phi(n+1)}{\phi(n)}=\left(\frac{n+1}{n}\right)^{r}x
+=\left(1+\frac1n\right)^{r}x\to x,
+\]
+因为 $(1+1/n)^{r}$ 是 $r$ 个趋于 $1$ 的因子之积（§66 的乘积定理）。
+
+(i) $x>1$：$\phi(n)>0$ 且比值极限 $x>1$，由第 5 题 $\phi(n)\to+\infty$。
+
+(ii) $x=1$：$\phi(n)=n^{r}\to+\infty$。
+
+(iii) $|x|<1$（$x\neq0$）：比值极限的绝对值小于 $1$，
+由第 6 题 $\phi(n)\to0$。这包含 $0<x<1$ 与 $-1<x<0$。
+
+(iv) $x\leq-1$：$|\phi(n)|=n^{r}|x|^{n}$，
+其相邻比值趋于 $|x|\geq1$；当 $|x|>1$ 时由第 5 题
+（应用于 $|\phi(n)|$）得 $|\phi(n)|\to+\infty$，
+当 $x=-1$ 时 $|\phi(n)|=n^{r}\to+\infty$。
+而 $\phi(n)$ 的符号随 $n$ 交替，
+故偶数项趋于 $+\infty$、奇数项趋于 $-\infty$
+（或反之，视符号约定），即 $\phi(n)$ 无穷振荡。
+
+总结：$x\geq1$ 时 $\phi(n)\to+\infty$；$-1<x<1$ 时 $\phi(n)\to0$；
+$x\leq-1$ 时 $\phi(n)$ 无穷振荡。与原书提示一致。$\square$
+
+\solhead{XXVII}{8}
+题意：同样讨论 $\phi(n)=n^{-r}x^{n}$（$r$ 为正整数）。
+
+$x=0$ 时 $\phi(n)=0\to0$。$x\neq0$ 时
+\[
+\frac{\phi(n+1)}{\phi(n)}=\left(\frac{n}{n+1}\right)^{r}x\to x,
+\]
+与上题同一论证给出：$x>1$ 时 $\phi(n)\to+\infty$
+（$\phi(n)>0$，用第 5 题）；$|x|<1$ 时 $\phi(n)\to0$（第 6 题）；
+$x<-1$ 时 $|\phi(n)|$ 的比值趋于 $|x|>1$，
+故 $|\phi(n)|\to+\infty$ 且符号交替，$\phi(n)$ 无穷振荡。
+剩下 $x=\pm1$：$x=1$ 时 $\phi(n)=1/n^{r}\to0$；
+$x=-1$ 时 $\phi(n)=(-1)^{n}/n^{r}$，
+$|\phi(n)|=1/n^{r}\to0$，故 $\phi(n)\to0$。
+即与上题相同，只是 $x=1$ 或 $-1$ 时 $\phi(n)\to0$，
+与原书提示一致。$\square$
+
+\solhead{XXVII}{9}
+题意：列表说明 $n^{k}x^{n}$（$x$ 为任意实数，
+$k$ 为正、负整数）当 $n\to\infty$ 时的表现。
+
+$\phi(n)=n^{k}x^{n}$，$x\neq0$ 时
+$\phi(n+1)/\phi(n)=\{(n+1)/n\}^{k}x\to x$
+（$k$ 为负整数时 $\{(n+1)/n\}^{k}=1/\{(n+1)/n\}^{-k}\to1$）。
+故由第 5、6 题及对 $|\phi(n)|$ 的同样论证，
+$|x|\neq1$ 时表现只取决于 $x$，与 $k$ 无关；
+$k$ 只在 $|x|=1$ 时起作用。$x=0$ 时 $\phi(n)=0\to0$。列表如下
+（$k=0$ 一行原书未要求，附记以便对照 §72）：
+
+\begin{center}
+\begin{tabular}{l|ccc}
+ & $k>0$ & $k=0$ & $k<0$\\
+\hline
+$x>1$ & $\to+\infty$ & $\to+\infty$ & $\to+\infty$\\
+$x=1$ & $\to+\infty$ & $\to1$ & $\to0$\\
+$-1<x<1$ & $\to0$ & $\to0$ & $\to0$\\
+$x=-1$ & 无穷振荡 & 有限振荡 & $\to0$\\
+$x<-1$ & 无穷振荡 & 无穷振荡 & 无穷振荡
+\end{tabular}
+\end{center}
+
+其中 $x=-1,k>0$ 时 $|\phi(n)|=n^{k}\to+\infty$ 且符号交替；
+$x=-1,k<0$ 时 $|\phi(n)|=n^{k}\to0$。
+这正是原书提示所说：因子 $n^{k}$ 只有当 $|x|=1$ 时才起作用，
+一般情形下 $\phi(n)$ 的表现由 $x^{n}$ 主导。$\square$
+
+\solhead{XXVII}{10}
+题意：$x>0$ 时证明 $\sqrt[n]{x}\to1$。
+
+先设 $x>1$。记 $\sqrt[n]{x}=1+h_{n}$，则 $h_{n}>0$，
+由二项式定理（或伯努利不等式）
+$x=(1+h_{n})^{n}\geq1+nh_{n}$，
+故 $0<h_{n}\leq(x-1)/n\to0$，即 $\sqrt[n]{x}\to1$。
+（这与原书提示的单调性论证等价而更直接：
+原书指出 $\sqrt[n]{x}$ 递减且大于 $1$，故趋于 $l\geq1$；
+若 $l>1$ 则恒有 $x>l^{n}$，与 $l^{n}\to+\infty$ 矛盾。）
+$x=1$ 时 $\sqrt[n]{x}=1\to1$。
+$0<x<1$ 时 $1/x>1$，
+$\sqrt[n]{x}=1/\sqrt[n]{1/x}\to1/1=1$（§66 的商定理）。$\square$
+
+\solhead{XXVII}{11}
+题意：证明 $\sqrt[n]{n}\to1$。
+
+$n=1$ 时值为 $1$；$n\geq2$ 时记 $\sqrt[n]{n}=1+h_{n}$，$h_{n}>0$。
+由二项式定理取前三项，
+\[
+n=(1+h_{n})^{n}\geq1+nh_{n}+\frac{n(n-1)}{2}h_{n}^{2}
+>\frac{n(n-1)}{2}h_{n}^{2},
+\]
+故 $0<h_{n}^{2}<2/(n-1)\to0$，$h_{n}\to0$，
+即 $\sqrt[n]{n}\to1$。
+（原书提示的路线是：$\sqrt[n]{n}$ 自 $n\geq3$ 起递减
+——因 $(1+1/n)^{n}<3\leq n$（§73）——且大于 $1$，
+故趋于 $l\geq1$；若 $l>1$ 则 $n>l^{n}$，
+与 $l^{n}/n\to+\infty$（第 7、8 题）矛盾。两条路线结论相同。）$\square$
+
+\solhead{XXVII}{12}
+题意：证明 $\sqrt[n]{n!}\to+\infty$。
+
+任给 $\Delta$。$\Delta\leq0$ 时结论显然
+（$\sqrt[n]{n!}>0\geq\Delta$ 恒成立，实际要证的是超过任意正数），
+故设 $\Delta>0$。令 $u_{n}=\Delta^{n}/n!$，则
+\[
+\frac{u_{n+1}}{u_{n}}=\frac{\Delta}{n+1}\to0,
+\]
+由第 6 题 $u_{n}\to0$。于是当 $n$ 充分大时 $u_{n}<1$，
+即 $\Delta^{n}<n!$，$\Delta<\sqrt[n]{n!}$。
+$\Delta$ 任意，故 $\sqrt[n]{n!}\to+\infty$。$\square$
+
+\solhead{XXVII}{13}
+题意：$-1<x<1$ 时证明二项式系数项
+$u_{n}=\binom{m}{n}x^{n}$ 趋于零。
+
+$x=0$ 时 $u_{n}=0$（$n\geq1$）；$m=0$ 时 $u_{n}=0$（$n\geq1$）；
+$m$ 为正整数时 $n>m$ 后因子中出现零，$u_{n}=0$。
+这三种情形结论显然。以下设 $x\neq0$ 且 $m$ 不是非负整数，
+则一切 $u_{n}\neq0$，且
+\[
+\frac{u_{n+1}}{u_{n}}=\frac{m-n}{n+1}\,x\longrightarrow -x,
+\]
+因为 $(m-n)/(n+1)\to-1$。
+$|-x|=|x|<1$，由第 6 题 $u_{n}\to0$。$\square$
+
+\exgroup{XXVIII}
+
+\solhead{XXVIII}{1}
+题意：对 $r=2,3$ 验证 §74 式 (9)
+$rx^{r-1}(x-y)>x^{r}-y^{r}>ry^{r-1}(x-y)$，
+对 $s=\frac12,\frac13$ 验证式 (10)
+$sx^{s-1}(x-y)<x^{s}-y^{s}<sy^{s-1}(x-y)$（设 $x>y>0$）。
+
+$r=2$：$x^{2}-y^{2}-2y(x-y)=(x-y)^{2}>0$，
+$2x(x-y)-(x^{2}-y^{2})=(x-y)^{2}>0$，
+即 $2x(x-y)>x^{2}-y^{2}>2y(x-y)$。
+
+$r=3$：$x^{3}-y^{3}-3y^{2}(x-y)=(x-y)^{2}(x+2y)>0$，
+$3x^{2}(x-y)-(x^{3}-y^{3})=(x-y)^{2}(2x+y)>0$，
+即 $3x^{2}(x-y)>x^{3}-y^{3}>3y^{2}(x-y)$。
+
+$s=\frac12$：因 $x-y=(\sqrt{x}-\sqrt{y})(\sqrt{x}+\sqrt{y})$，
+\[
+\frac{\sqrt{x}-\sqrt{y}}{x-y}=\frac{1}{\sqrt{x}+\sqrt{y}},
+\]
+而 $2\sqrt{y}<\sqrt{x}+\sqrt{y}<2\sqrt{x}$，
+取倒数得 $\frac{1}{2\sqrt{x}}<\frac{\sqrt{x}-\sqrt{y}}{x-y}
+<\frac{1}{2\sqrt{y}}$，
+乘以 $x-y>0$ 即
+$\frac12x^{-1/2}(x-y)<x^{1/2}-y^{1/2}<\frac12y^{-1/2}(x-y)$。
+
+$s=\frac13$：因
+$x-y=(x^{1/3}-y^{1/3})(x^{2/3}+x^{1/3}y^{1/3}+y^{2/3})$，
+\[
+\frac{x^{1/3}-y^{1/3}}{x-y}
+=\frac{1}{x^{2/3}+x^{1/3}y^{1/3}+y^{2/3}},
+\]
+分母三项每项介于 $y^{2/3}$ 与 $x^{2/3}$ 之间且不全相等，
+故 $3y^{2/3}<\text{分母}<3x^{2/3}$，
+取倒数并乘以 $x-y>0$ 即得式 (10) 对 $s=\frac13$ 的情形。$\square$
+
+\solhead{XXVIII}{2}
+题意：证明 $y>x>0$ 时式 (9) 与 (10) 仍成立
+（式子形式不变）。
+
+在式 (9) 中交换 $x,y$ 的角色（此时第一个字母较大）：
+\[
+ry^{r-1}(y-x)>y^{r}-x^{r}>rx^{r-1}(y-x).
+\]
+三边同乘 $-1$ 并反转不等号，得
+\[
+ry^{r-1}(x-y)<x^{r}-y^{r}<rx^{r-1}(x-y),
+\]
+即 $rx^{r-1}(x-y)>x^{r}-y^{r}>ry^{r-1}(x-y)$，
+正是式 (9)。同理，在式 (10) 中交换 $x,y$：
+$sy^{s-1}(y-x)<y^{s}-x^{s}<sx^{s-1}(y-x)$，
+乘以 $-1$ 得
+$sx^{s-1}(x-y)<x^{s}-y^{s}<sy^{s-1}(x-y)$，
+正是式 (10)。$\square$
+
+\solhead{XXVIII}{3}
+题意：证明式 (9) 对 $r<0$ 也成立（$x>y>0$；
+$y>x>0$ 的情形由上题同样的交换论证得到）。
+
+设 $r=-t$，$t>0$ 为有理数。式 (9) 除以 $x-y>0$ 后是
+\[
+-tx^{-t-1}>\frac{x^{-t}-y^{-t}}{x-y}>-ty^{-t-1}.
+\]
+因 $x^{-t}-y^{-t}=-(x^{t}-y^{t})/(x^{t}y^{t})$，
+上式等价于（乘以 $-1$ 并整理）
+\[
+t\,\frac{y^{t}}{x}<\frac{x^{t}-y^{t}}{x-y}<t\,\frac{x^{t}}{y}.
+\qquad(*)
+\]
+而由式 (9)（$t>1$ 时）或式 (10)（$0<t<1$ 时），
+$(x^{t}-y^{t})/(x-y)$ 严格介于 $tx^{t-1}$ 与 $ty^{t-1}$ 之间；
+$t=1$ 时它等于 $1$。我们只需再证
+$ty^{t}/x$ 小于 $tx^{t-1},ty^{t-1}$ 两者，
+且 $tx^{t}/y$ 大于两者。事实上：
+$y^{t}/x<y^{t-1}$（因 $y/x<1$），
+$y^{t}/x<x^{t}/x=x^{t-1}$（因 $y^{t}<x^{t}$）；
+$x^{t}/y>x^{t-1}$（因 $x/y>1$），
+$x^{t}/y>y^{t}/y=y^{t-1}$（因 $x^{t}>y^{t}$）。
+于是 $(*)$ 成立，式 (9) 对一切 $r<0$（有理数）成立。$\square$
+
+\solhead{XXVIII}{4}
+题意：$\phi(n)\to l>0$ 时证明 $\phi^{k}\to l^{k}$，
+$k$ 为任意有理数（$\phi$ 记 $\phi(n)$）。
+
+$k=0$ 时 $\phi^{k}=1$（$n$ 充分大时 $\phi>0$），结论显然。
+$k<0$ 时 $\phi^{k}=1/\phi^{-k}$，由 §66 定理 III
+（商的极限）化归于 $-k>0$ 的情形，
+故设 $k>0$，$k\neq1$（$k=1$ 平凡）。
+当 $n$ 充分大时 $\frac12l<\phi<2l$（特别地 $\phi>0$，
+$\phi^{k}$ 有意义）。由式 (9)（$k>1$）、式 (10)（$0<k<1$）
+以及第 2 题（$\phi<l$ 的情形），
+$|\phi^{k}-l^{k}|$ 介于 $k m^{k-1}|\phi-l|$ 与
+$k M^{k-1}|\phi-l|$ 之间，
+其中 $m=\min(\phi,l)$，$M=\max(\phi,l)$；
+特别地
+\[
+|\phi^{k}-l^{k}|\leq C|\phi-l|,\qquad
+C=k\max\left\{\left(\frac12l\right)^{k-1},(2l)^{k-1}\right\},
+\]
+$C$ 与 $n$ 无关。因 $|\phi-l|\to0$，由夹逼定理
+$\phi^{k}\to l^{k}$。这正是原书提示中
+「比值介于 $k(\frac12l)^{k-1}$ 与 $k(2l)^{k-1}$ 之间」的说法。
+
+附注（原书提示末句）：$l=0$、$k>0$ 时结论也成立，
+只要 $\phi^{k}$ 有定义（例如 $\phi(n)\geq0$）：
+任给 $\varepsilon>0$，当 $0\leq\phi<\varepsilon^{1/k}$ 时
+$0\leq\phi^{k}<\varepsilon$。$\square$
+
+\solhead{XXVIII}{5}
+题意：把习题 XXVII 第 7、8、9 题推广到 $r$ 或 $k$ 为任意有理数。
+
+设 $\phi(n)=n^{k}x^{n}$，$k$ 为任意有理数。
+$x=0$ 时 $\phi(n)=0\to0$。$x\neq0$ 时
+\[
+\frac{\phi(n+1)}{\phi(n)}=\left(1+\frac1n\right)^{k}x\longrightarrow x,
+\]
+因为 $1+1/n\to1$，由上题（$l=1>0$）$(1+1/n)^{k}\to1^{k}=1$。
+于是与 XXVII 第 7--9 题完全相同的论证给出同一张表，
+只是 $k$ 现在可取任意有理数：
+$x>1$ 时 $\phi(n)\to+\infty$（第 5 题，$\phi(n)>0$）；
+$|x|<1$ 时 $\phi(n)\to0$（XXVII 第 6 题）；
+$x<-1$ 时 $|\phi(n)|$ 的比值趋于 $|x|>1$，
+故 $|\phi(n)|\to+\infty$ 且符号交替，$\phi(n)$ 无穷振荡。
+剩下 $|x|=1$，由因子 $n^{k}$ 决定：
+$x=1$ 时 $\phi(n)=n^{k}$，当 $k>0$ 时 $\to+\infty$，
+$k=0$ 时 $\to1$，$k<0$ 时 $\to0$；
+$x=-1$ 时 $\phi(n)=(-1)^{n}n^{k}$，当 $k>0$ 时无穷振荡，
+$k=0$ 时有限振荡，$k<0$ 时 $\to0$。
+特别地，XXVII 第 7 题（$r>0$ 有理数，$\phi(n)=n^{r}x^{n}$）
+与第 8 题（$\phi(n)=n^{-r}x^{n}$）的结论逐字不变。$\square$
+
+% ERRATA: 无。原书各题提示经核对均正确；
+%   XXVII 第 10、11 题解答另给出二项式定理的直接证明，
+%   并注明与原书提示路线的关系。

@@ -1,0 +1,848 @@
+% Hardy《纯数学教程》习题 LXXVI 解答（分块 ch08-04，§180--§182）
+\exgroup{LXXVI}
+
+以下各题中，凡涉及端点处无穷大点的积分，一律按 §180 的
+定义理解为相应有限积分的极限；比较时反复用到第 2、3 题
+的基准积分 $\int_{a}^{A}(x-a)^{-s}\,dx$（$s<1$ 收敛、
+$s\geq1$ 发散）及其在上限处的对应形式。未特别说明时
+假定 $a<A$，且出现的参数使根式在积分区间内部有意义。
+
+\solhead{LXXVI}{1}
+题意：$\phi$ 除 $x=a$ 外连续、$x\to a$ 时
+$\phi(x)\to\infty$，证明 $\int_{a}^{A}\phi(x)\,dx$ 收敛
+当且仅当 $\int_{a+\epsilon}^{A}\phi(x)\,dx$ 对一切小
+$\epsilon>0$ 有上界。思路是把积分在 $\phi$ 已变正的
+一点处切开，前段随 $\epsilon$ 减小单调增大。
+
+取 $A'$ 满足 $a<A'<A$ 且 $\phi(x)>0$ 于 $(a,A']$
+（由 $\phi(x)\to\infty$，$x$ 充分接近 $a$ 时
+$\phi(x)>0$；若 $\phi$ 在整个 $(a,A]$ 上为正，可取
+$A'=A$）。对 $0<\epsilon<A'-a$，
+\[
+\int_{a+\epsilon}^{A}\phi(x)\,dx
+  =\int_{a+\epsilon}^{A'}\phi(x)\,dx
+   +\int_{A'}^{A}\phi(x)\,dx,
+\]
+第二项是与 $\epsilon$ 无关的有限积分（$\phi$ 在
+$[A',A]$ 上连续）。第一项中被积函数为正，故当
+$\epsilon$ 减小时积分区间向左扩大、积分值单调增大；
+单调增大的量当 $\epsilon\to+0$ 时或者趋于有限极限，
+或者趋于 $+\infty$。于是
+$\int_{a+\epsilon}^{A}\phi(x)\,dx$ 当 $\epsilon\to+0$
+时有有限极限，当且仅当它对一切 $\epsilon$ 有上界 $K$，
+即当且仅当 $\int_{a}^{A}\phi(x)\,dx$ 按 §180 的定义
+收敛。若条件不满足，则该积分趋于 $+\infty$，我们说
+$\int_{a}^{A}\phi(x)\,dx$ 发散到 $\infty$；可见在
+$\phi(x)\to+\infty\ (x\to a+0)$ 的前提下，收敛与发散
+到 $\infty$ 是仅有的两种可能。$\phi(x)\to-\infty$ 的
+情形对 $-\phi$ 应用同一论证：收敛当且仅当
+$\int_{a+\epsilon}^{A}\phi(x)\,dx$ 有下界，否则发散到
+$-\infty$。证毕。
+
+注：原书本题证明中两处把下限误印作 $a-\epsilon$，
+应为 $a+\epsilon$（见译文末尾勘误）；上面已按
+$a+\epsilon$ 写。
+
+\solhead{LXXVI}{2}
+题意：求基准积分 $\int_{a}^{A}(x-a)^{-s}\,dx$ 并判定
+其收敛范围。直接按定义计算截断积分的极限。
+
+对 $\epsilon>0$ 及 $s\ne1$，
+\[
+\int_{a+\epsilon}^{A}(x-a)^{-s}\,dx
+  =\left[\frac{(x-a)^{1-s}}{1-s}\right]_{a+\epsilon}^{A}
+  =\frac{(A-a)^{1-s}-\epsilon^{\,1-s}}{1-s}.
+\]
+若 $s<1$，则 $1-s>0$，$\epsilon^{\,1-s}\to0$
+（$\epsilon\to+0$），故极限存在且
+\[
+\int_{a}^{A}(x-a)^{-s}\,dx=\frac{(A-a)^{1-s}}{1-s}.
+\]
+若 $s>1$，则 $\epsilon^{\,1-s}\to+\infty$，上式
+$\to+\infty$，积分发散（到 $+\infty$）。若 $s=1$，
+\[
+\int_{a+\epsilon}^{A}\frac{dx}{x-a}
+  =\log(A-a)-\log\epsilon\longrightarrow+\infty
+  \qquad(\epsilon\to+0),
+\]
+亦发散。故收敛当且仅当 $s<1$，且收敛时值如上。证毕。
+上限处同理：
+$\int_{a}^{A}(A-x)^{-s}\,dx=(A-a)^{1-s}/(1-s)$
+（$s<1$），$s\geq1$ 时发散，下面反复使用。
+
+\solhead{LXXVI}{3}
+题意：与基准积分比较的判别法。设 $x\to a+0$ 时
+$\phi(x)\to\infty$（特别地 $\phi$ 在 $a$ 附近为正），
+$K$ 为正常数。
+
+若 $\phi(x)<K(x-a)^{-s}$ 于 $(a,A]$（或至少于
+$(a,A']$，其余部分是有限积分，不影响收敛性），其中
+$s<1$，则对一切 $\epsilon>0$，
+\[
+\int_{a+\epsilon}^{A'}\phi(x)\,dx
+  <K\int_{a+\epsilon}^{A'}(x-a)^{-s}\,dx
+  \leq K\,\frac{(A'-a)^{1-s}}{1-s},
+\]
+右端与 $\epsilon$ 无关。由第 1 题的判别法，
+$\int_{a}^{A}\phi(x)\,dx$ 收敛。
+
+若 $\phi(x)>K(x-a)^{-s}$，其中 $s\geq1$，则
+\[
+\int_{a+\epsilon}^{A'}\phi(x)\,dx
+  >K\int_{a+\epsilon}^{A'}(x-a)^{-s}\,dx
+  \longrightarrow+\infty\qquad(\epsilon\to+0)
+\]
+（第 2 题），故 $\int_{a}^{A}\phi(x)\,dx$ 发散到
+$+\infty$。证毕。这正是 §178 比较定理在第二类无穷
+积分上的对应形式；上限 $A$ 处的版本把 $x-a$ 换成
+$A-x$ 即可。
+
+\solhead{LXXVI}{4}
+题意：判定七个积分的收敛性。以下假定 $0<a<A$
+（原书未明说；第 4、6 个积分需要 $a>0$ 才在 $x=a$
+处有如所述的性态）。逐个看被积函数在奇点附近与
+$(x-a)^{-s}$ 或 $(A-x)^{-s}$ 的比，用第 3 题判别。
+
+(1) $\displaystyle\int_{a}^{A}\frac{dx}{\sqrt{(x-a)(A-x)}}$：
+$x\to a+0$ 时被积函数 $\sim(A-a)^{-1/2}(x-a)^{-1/2}$，
+指数 $\frac12<1$；$x\to A-0$ 时
+$\sim(A-a)^{-1/2}(A-x)^{-1/2}$，指数亦 $\frac12<1$。
+两端都收敛，故积分\emph{收敛}（其值由第 22 题为
+$\pi$）。
+
+(2) $\displaystyle\int_{a}^{A}\frac{dx}{(A-x)\sqrt[3]{x-a}}$：
+$x\to A-0$ 时被积函数
+$\sim(A-a)^{-1/3}(A-x)^{-1}$，指数 $1\geq1$，在上限处
+发散，故积分\emph{发散}（下限处指数 $\frac13<1$ 本
+收敛，但一端发散即全积分发散）。
+
+(3) $\displaystyle\int_{a}^{A}\frac{dx}{(A-x)\sqrt[3]{A-x}}
+=\int_{a}^{A}(A-x)^{-4/3}\,dx$：指数
+$\frac43\geq1$，\emph{发散}。
+
+(4) $\displaystyle\int_{a}^{A}\frac{dx}{\sqrt{x^{2}-a^{2}}}$：
+$x^{2}-a^{2}=(x-a)(x+a)$，$x\to a+0$ 时被积函数
+$\sim(2a)^{-1/2}(x-a)^{-1/2}$，指数 $\frac12<1$；
+上限处连续。故\emph{收敛}。
+
+(5) $\displaystyle\int_{a}^{A}\frac{dx}{\sqrt[3]{A^{3}-x^{3}}}$：
+$A^{3}-x^{3}=(A-x)(A^{2}+Ax+x^{2})$，$x\to A-0$ 时
+被积函数 $\sim(3A^{2})^{-1/3}(A-x)^{-1/3}$，指数
+$\frac13<1$；下限处连续。故\emph{收敛}。
+
+(6) $\displaystyle\int_{a}^{A}\frac{dx}{x^{2}-a^{2}}$：
+$x\to a+0$ 时被积函数 $\sim\dfrac{1}{2a}(x-a)^{-1}$，
+指数 $1\geq1$，\emph{发散}（到 $+\infty$）。
+
+(7) $\displaystyle\int_{a}^{A}\frac{dx}{A^{3}-x^{3}}$：
+$x\to A-0$ 时被积函数
+$\sim\dfrac{1}{3A^{2}}(A-x)^{-1}$，指数 $1\geq1$，
+\emph{发散}。
+
+综上：(1)、(4)、(5) 收敛；(2)、(3)、(6)、(7) 发散。
+
+\solhead{LXXVI}{5}
+题意：两个含 $\sqrt[3]{x}$（实立方根）的积分收敛且
+值为零。奇点在区间内部，先按 §180 在奇点处切开，
+两半分别按定义求极限（不是只取主值）。
+
+$\phi(x)=x^{-1/3}$（实立方根）在 $x\to0$ 两侧分别
+趋于 $\pm\infty$。对 $\epsilon>0$，
+\[
+\int_{\epsilon}^{1}\frac{dx}{\sqrt[3]{x}}
+  =\left[\frac32x^{2/3}\right]_{\epsilon}^{1}
+  =\frac32\bigl(1-\epsilon^{2/3}\bigr)
+  \longrightarrow\frac32\qquad(\epsilon\to+0),
+\]
+\[
+\int_{-1}^{-\epsilon}\frac{dx}{\sqrt[3]{x}}
+  =\left[\frac32x^{2/3}\right]_{-1}^{-\epsilon}
+  =\frac32\bigl(\epsilon^{2/3}-1\bigr)
+  \longrightarrow-\frac32,
+\]
+这里 $x^{2/3}=(\sqrt[3]{x})^{2}$ 对负 $x$ 取实值。
+两半都收敛（指数 $\frac13<1$，与第 3 题一致），故
+\[
+\int_{-1}^{1}\frac{dx}{\sqrt[3]{x}}
+  =\int_{-1}^{0}+\int_{0}^{1}=-\frac32+\frac32=0,
+\]
+这也与被积函数为奇函数、区间关于原点对称相符。
+第二个积分作代换 $u=x-a$ 即化为第一个，故亦收敛且
+值为 $0$。证毕。
+
+\solhead{LXXVI}{6}
+题意：$\int_{0}^{\pi}dx/\sqrt{\sin x}$ 收敛。被积
+函数在两端都趋于 $\infty$，在 $\frac12\pi$ 处切开
+分别判别。
+
+$x\to0+0$ 时 $\sin x\sim x$，故
+$(\sin x)^{-1/2}\sim x^{-1/2}$，指数 $\frac12<1$；
+更确切地，由 $\sin x\geq\frac{2}{\pi}x$
+（$0\leq x\leq\frac12\pi$）得
+$(\sin x)^{-1/2}\leq\sqrt{\pi/2}\;x^{-1/2}$，由第 3 题
+$\int_{0}^{\pi/2}dx/\sqrt{\sin x}$ 收敛。$x\to\pi-0$
+时令 $y=\pi-x$，$\sin x=\sin y\sim y$，同理
+$\int_{\pi/2}^{\pi}dx/\sqrt{\sin x}$ 收敛。两半相加，
+原积分收敛。证毕。
+
+\solhead{LXXVI}{7}
+题意：$\int_{0}^{\pi}(\sin x)^{-s}\,dx$ 收敛当且仅当
+$s<1$。与第 6 题同一方法，并补上发散方向。
+
+在 $\frac12\pi$ 处切开。由对称性
+（$\sin(\pi-x)=\sin x$）两半相等，只看
+$\int_{0}^{\pi/2}(\sin x)^{-s}\,dx$。当 $x\to0+0$ 时
+$(\sin x)^{-s}\sim x^{-s}$，即
+$(\sin x)^{-s}/x^{-s}=(x/\sin x)^{s}\to1$。于是存在
+$\delta>0$ 与正常数 $K_{1},K_{2}$，使
+$K_{1}x^{-s}\leq(\sin x)^{-s}\leq K_{2}x^{-s}$
+于 $(0,\delta]$（$s$ 为任意实数时 $x/\sin x$ 在
+$(0,\frac12\pi]$ 上有界且下界为正，此估计都成立；
+$s\leq0$ 时被积函数甚至在 $0$ 处连续）。由第 2、3
+题，$\int_{0}^{\pi/2}(\sin x)^{-s}\,dx$ 收敛当且仅当
+$\int_{0}^{\delta}x^{-s}\,dx$ 收敛，即当且仅当 $s<1$。
+故原积分收敛当且仅当 $s<1$。证毕。
+
+\solhead{LXXVI}{8}
+题意：$\int_{0}^{\pi/2}x^{s}(\sin x)^{-t}\,dx$ 在
+$t<s+1$ 时收敛。事实上条件也是必要的，下面一并证明。
+
+上限 $\frac12\pi$ 处被积函数连续，只看 $x\to0+0$：
+\[
+\frac{x^{s}}{(\sin x)^{t}}
+  =x^{\,s-t}\left(\frac{x}{\sin x}\right)^{t}
+  \sim x^{\,s-t}.
+\]
+与第 7 题同样的双侧估计表明，该积分收敛当且仅当
+$\int_{0}^{\delta}x^{s-t}\,dx$ 收敛，即 $s-t>-1$，
+亦即 $t<s+1$。特别地，$t<s+1$ 时收敛，如题所言；
+$t\geq s+1$ 时发散。证毕。
+
+\solhead{LXXVI}{9}
+题意：$\int_{0}^{h}\sin x/x^{p}\,dx$（$h>0$）在
+$p<2$ 时收敛；且 $0<p<2$ 时各整周期块积分符号交替、
+绝对值递减。
+
+$x\to0+0$ 时 $\sin x/x^{p}\sim x^{1-p}$（因
+$\sin x\sim x$），故与第 8 题同理，积分在下限处
+收敛当且仅当 $1-p>-1$，即 $p<2$；其余部分
+$[\delta,h]$ 上被积函数连续。故 $p<2$ 时积分收敛
+（且 $p\geq2$ 时发散）。
+
+再设 $0<p<2$，记
+$I_{k}=\int_{k\pi}^{(k+1)\pi}\sin x/x^{p}\,dx$
+（$k=0,1,2,\dots$；$k=0$ 时为第二类无穷积分，已证
+收敛）。作代换 $x=k\pi+y$，则
+$\sin x=\sin(k\pi+y)=(-1)^{k}\sin y$，于是
+\[
+I_{k}=(-1)^{k}\int_{0}^{\pi}\frac{\sin y}{(k\pi+y)^{p}}\,dy.
+\]
+括号内的积分记为 $a_{k}$：$\sin y\geq0$ 于
+$[0,\pi]$ 且不恒为零，分母为正，故 $a_{k}>0$，
+$I_{k}$ 的符号为 $(-1)^{k}$，即各块符号交替。又
+$p>0$ 时分母 $(k\pi+y)^{p}$ 随 $k$ 增大而逐点增大，
+被积函数 $\sin y/(k\pi+y)^{p}$ 逐点（在
+$\sin y>0$ 处严格）减小，故
+$a_{0}>a_{1}>a_{2}>\dots>0$，即 $|I_{k}|$ 稳步减小。
+证毕。（另外 $a_{k}\leq\pi/(k\pi)^{p}\to0$，第 10 题
+要用到。）
+
+\solhead{LXXVI}{10}
+题意：$0<p<2$ 时 $F(h)=\int_{0}^{h}\sin x/x^{p}\,dx$
+在 $h=\pi$ 处取得最大值。思路：$F$ 在 $(0,\pi)$ 上
+递增，而 $h>\pi$ 时超出部分是第 9 题交错递减块的
+部分和，恒 $\leq0$。
+
+$F$ 在 $[0,\infty)$ 上连续（$F(0)=0$ 按第二类无穷
+积分的定义），且 $h>0$ 时 $F'(h)=\sin h/h^{p}$。
+$0<h<\pi$ 时 $F'(h)>0$，故 $F$ 在 $[0,\pi]$ 上严格
+递增，$h\leq\pi$ 时 $F(h)\leq F(\pi)$。
+
+设 $h>\pi$，沿用第 9 题记号
+$I_{k}=(-1)^{k}a_{k}$，$a_{0}>a_{1}>\dots>0$。则
+$F(h)-F(\pi)=\int_{\pi}^{h}\sin x/x^{p}\,dx$ 是从
+$I_{1}=-a_{1}$ 开始的交错块的部分和（最后一块可能
+不完整）。分两种情形：
+
+若 $h$ 落在某个负块 $[(2m+1)\pi,(2m+2)\pi]$
+（$m\geq0$）内，则
+\[
+F(h)-F(\pi)
+ =-(a_{1}-a_{2})-\dots-(a_{2m-1}-a_{2m})
+  -\int_{(2m+1)\pi}^{h}\frac{|\sin x|}{x^{p}}\,dx
+ \leq0,
+\]
+因为每对 $a_{2j-1}-a_{2j}>0$，末项亦 $\geq0$。
+
+若 $h$ 落在某个正块 $[2m\pi,(2m+1)\pi]$
+（$m\geq1$）内，则
+\[
+F(h)-F(\pi)
+ =-(a_{1}-a_{2})-\dots-(a_{2m-3}-a_{2m-2})
+  -a_{2m-1}+\int_{2m\pi}^{h}\frac{\sin x}{x^{p}}\,dx,
+\]
+而末项积分 $\leq a_{2m}$（整块的值，被积函数在该块
+上非负），故
+$F(h)-F(\pi)\leq-(a_{2m-1}-a_{2m})<0$。
+
+两种情形下 $F(h)\leq F(\pi)$，且 $h\ne\pi$ 时严格
+小于。故 $F$ 在 $h=\pi$ 处取得（唯一的）最大值。
+证毕。
+
+\solhead{LXXVI}{11}
+题意：$\int_{0}^{\pi/2}(\cos x)^{l}(\sin x)^{m}\,dx$
+收敛当且仅当 $l>-1$、$m>-1$。两端分别判别。
+
+在 $\frac14\pi$ 处切开。$x\to0+0$ 时
+$(\cos x)^{l}\to1$、$(\sin x)^{m}\sim x^{m}$，故被积
+函数 $\sim x^{m}$，下半积分收敛当且仅当 $m>-1$
+（第 8 题的方法）。$x\to\frac12\pi-0$ 时令
+$y=\frac12\pi-x$，$\cos x=\sin y\sim y$、
+$\sin x\to1$，被积函数 $\sim y^{l}$，上半积分收敛
+当且仅当 $l>-1$。两半都收敛当且仅当 $l>-1$ 且
+$m>-1$，即原积分收敛当且仅当 $l>-1$、$m>-1$。
+证毕。
+
+\solhead{LXXVI}{12}
+题意：$\int_{0}^{\infty}x^{s-1}/(1+x)\,dx$（$s<1$）
+既是第一类又是第二类无穷积分，按题中定义在 $1$ 处
+切开判定。题面已给出论证，整理如下并补齐估计。
+
+按定义，该积分指
+$\int_{0}^{1}x^{s-1}/(1+x)\,dx
++\int_{1}^{\infty}x^{s-1}/(1+x)\,dx$，
+两项都收敛时才称它收敛。第一项：$x\to0+0$ 时被积
+函数 $\sim x^{s-1}$，故它（第二类）收敛当且仅当
+$s-1>-1$，即 $s>0$；$s>1$ 时被积函数在 $0$ 处甚至
+连续，是普通有限积分，$s=1$ 时亦然。第二项：
+$x\to\infty$ 时被积函数 $\sim x^{s-2}$，由 §175 的
+基准积分 $\int_{1}^{\infty}x^{s-2}\,dx$ 知它（第一类）
+收敛当且仅当 $s-2<-1$，即 $s<1$。两项同时收敛
+当且仅当 $0<s<1$。特别地 $s>1$ 时第一项是有限积分
+而第二项发散，$s\leq0$ 时第一项发散。故从 $0$ 到
+$\infty$ 的积分收敛当且仅当 $0<s<1$。证毕。
+
+\solhead{LXXVI}{13}
+题意：$\int_{0}^{\infty}x^{s-1}/(1+x^{t})\,dx$ 收敛
+当且仅当 $0<s<t$。以下按原书的隐含假定 $t>0$ 证明
+（$t\leq0$ 的情形见本题末注）。
+
+在 $1$ 处切开。$x\to0+0$ 时 $x^{t}\to0$，被积函数
+$\sim x^{s-1}$，$\int_{0}^{1}$ 收敛当且仅当 $s>0$。
+$x\to\infty$ 时 $1+x^{t}\sim x^{t}$，被积函数
+$\sim x^{s-1-t}$，$\int_{1}^{\infty}$ 收敛当且仅当
+$s-1-t<-1$，即 $s<t$。两端同时收敛当且仅当
+$0<s<t$。证毕。
+
+注：结论须假定 $t>0$。若 $t<0$，则 $x\to0+0$ 时
+被积函数 $\sim x^{s-1-t}$、$x\to\infty$ 时
+$\sim x^{s-1}$，收敛条件变为 $t<s<0$（例如
+$s=-1$、$t=-2$ 时被积函数为 $1/(1+x^{2})$，显然
+收敛）；$t=0$ 时被积函数为 $\frac12x^{s-1}$，两端
+不可能同时收敛。原书未声明 $t>0$，见译文末尾勘误。
+
+\solhead{LXXVI}{14}
+题意：$\int_{0}^{\infty}(x^{s-1}-x^{t-1})/(1-x)\,dx$
+收敛当且仅当 $0<s<1$、$0<t<1$。先按题中提示处理
+$x=1$ 处的可去间断，再判别两端。以下假定 $s\ne t$
+（$s=t$ 的退化情形见本题末注）。
+
+$x\to1$ 时，由洛必达法则或导数定义，
+\[
+\frac{x^{s-1}-x^{t-1}}{1-x}
+ \longrightarrow-\left.\frac{d}{dx}
+   \bigl(x^{s-1}-x^{t-1}\bigr)\right|_{x=1}
+ =-\bigl[(s-1)-(t-1)\bigr]=t-s,
+\]
+故在 $x=1$ 处赋予被积函数值 $t-s$ 后，它在
+$(0,\infty)$ 上连续，$x=1$ 不构成奇点（题中
+$\int_{0}^{\pi/2}\sin mx/x\,dx$、
+$\int_{0}^{\pi/2}\sin mx/\sin x\,dx$ 在 $x=0$ 处
+同理，被积函数补上值 $m$ 后为普通有限积分）。
+
+在 $1$ 的两侧切开判别两端。$x\to0+0$ 时：若
+$s<t$，$x^{s-1}$ 占主导，被积函数 $\sim x^{s-1}$；
+若 $t<s$，被积函数 $\sim-x^{t-1}$。两种情形下
+$|$被积函数$|\sim x^{\min(s,t)-1}$，故
+$\int_{0}^{1}$（绝对）收敛当且仅当
+$\min(s,t)>0$，即 $s>0$ 且 $t>0$（符号不变时发散
+方向由主导项决定，不影响「收敛与否」）。
+$x\to\infty$ 时
+\[
+\frac{x^{s-1}-x^{t-1}}{1-x}
+ \sim-\bigl(x^{s-2}-x^{t-2}\bigr),
+\]
+$|$被积函数$|\sim x^{\max(s,t)-2}$，故
+$\int_{1}^{\infty}$ 收敛当且仅当 $\max(s,t)-2<-1$，
+即 $s<1$ 且 $t<1$。合起来，原积分收敛当且仅当
+$0<s<1$ 且 $0<t<1$。证毕。
+
+注：结论须假定 $s\ne t$。若 $s=t$，被积函数在
+$x\ne1$ 时恒为 $0$（$x=1$ 处可去），积分对一切 $s$
+都收敛且值为 $0$。原书未声明 $s\ne t$，见译文末尾
+勘误。
+
+\solhead{LXXVI}{15}
+题意：仿照 §179，为第二类（以及混合的）无穷积分
+陈述代换与分部积分定理。以下给出够用的充分条件版本，
+证明都是对截断的有限积分应用有限积分的相应公式，
+再令截断参数趋于奇点取极限。
+
+\emph{代换。}设 $\phi$ 在 $(a,A]$ 上连续（$a$ 处可为
+无穷大点），$x=f(t)$ 在 $[b,c]$ 上连续可微、严格单调，
+$f(b)=a$、$f(c)=A$（或反之），且 $f$ 在 $(b,c]$ 上
+把 $t$ 一一对应到 $(a,A]$。则
+\[
+\int_{a}^{A}\phi(x)\,dx
+  =\int_{b}^{c}\phi\{f(t)\}f'(t)\,dt,
+\]
+其中一侧按第二类无穷积分理解时，另一侧也如此理解，
+且两侧同时收敛或同时发散（收敛时值相等）。事实上，
+对 $a+\epsilon$ 对应的 $t$ 值 $\tau$，有限积分的
+代换公式给出
+$\int_{a+\epsilon}^{A}\phi(x)\,dx
+=\int_{\tau}^{c}\phi\{f(t)\}f'(t)\,dt$，
+令 $\epsilon\to+0$（即 $\tau\to b$）取极限即得。
+上限处为无穷大点、或两端都是、或一端为无穷区间
+（第一类）时，作同样的截断论证。§181 的等式 (1)
+正是把第一类积分代换成第二类（或有限）积分的例子；
+第 17--25 题都是这一原理的应用。应用时须注意
+§182 的警告：$f$ 必须在整个区间上单调，否则要先
+按单调段切开。
+
+\emph{分部积分。}设 $u,v$ 在 $(a,A]$ 上连续可微，
+且 $\int_{a}^{A}u'(x)v(x)\,dx$ 与
+$\int_{a}^{A}u(x)v'(x)\,dx$ 中至少一个（作为第二类
+无穷积分）收敛，极限 $\lim_{x\to a+0}u(x)v(x)$ 存在
+（有限）。则另一个积分也收敛，且
+\[
+\int_{a}^{A}u(x)v'(x)\,dx
+  =\Bigl[u(x)v(x)\Bigr]_{a}^{A}
+   -\int_{a}^{A}u'(x)v(x)\,dx,
+\]
+其中 $\bigl[uv\bigr]_{a}^{A}$ 理解为
+$u(A)v(A)-\lim_{x\to a+0}u(x)v(x)$。事实上，对
+$[a+\epsilon,A]$ 用有限积分的分部积分公式，再令
+$\epsilon\to+0$：由假设，式中除待证积分外的每一项
+都有极限，故待证积分的截断值也有极限，即它收敛且
+公式成立。两端都是奇点、或一端为 $\infty$ 时同理，
+边界项取相应的两端极限之差。第 16 题是直接应用。
+
+\solhead{LXXVI}{16}
+题意：$s>0$、$t>1$ 时用分部积分证明
+$\int_{0}^{1}x^{s-1}(1-x)^{t-1}\,dx
+=\frac{t-1}{s}\int_{0}^{1}x^{s}(1-x)^{t-2}\,dx$。
+两端在 $s<1$ 或 $t<2$ 时是第二类无穷积分，按第 15
+题的公式处理。
+
+取 $u=(1-x)^{t-1}$、$dv=x^{s-1}dx$，则
+$v=x^{s}/s$、$du=-(t-1)(1-x)^{t-2}dx$。在
+$[\epsilon,1-\delta]$ 上分部积分：
+\[
+\int_{\epsilon}^{1-\delta}x^{s-1}(1-x)^{t-1}\,dx
+ =\left[\frac{x^{s}}{s}(1-x)^{t-1}\right]_{\epsilon}^{1-\delta}
+  +\frac{t-1}{s}\int_{\epsilon}^{1-\delta}
+    x^{s}(1-x)^{t-2}\,dx.
+\]
+边界项：$x=1-\delta$ 处
+$(1-\delta)^{s}\delta^{\,t-1}/s\to0$（$t>1$）；
+$x=\epsilon$ 处
+$\epsilon^{s}(1-\epsilon)^{t-1}/s\to0$（$s>0$）。
+令 $\epsilon,\delta\to+0$，左端趋于原积分（$s>0$、
+$t>1$ 保证它在两端收敛：第 11 题的判别），右端积分
+趋于 $\int_{0}^{1}x^{s}(1-x)^{t-2}\,dx$（指数
+$s>-1$、$t-2>-1$，亦收敛）。于是
+\[
+\int_{0}^{1}x^{s-1}(1-x)^{t-1}\,dx
+  =\frac{t-1}{s}\int_{0}^{1}x^{s}(1-x)^{t-2}\,dx.
+\]
+证毕。
+
+\solhead{LXXVI}{17}
+题意：$s>0$ 时
+$\int_{0}^{1}x^{s-1}/(1+x)\,dx
+=\int_{1}^{\infty}t^{-s}/(1+t)\,dt$。按提示令
+$x=1/t$，这是把第二类（或有限）积分代换成第一类
+积分。
+
+在 $[\epsilon,1]$ 上作代换 $x=1/t$，则
+$dx=-dt/t^{2}$，$x=\epsilon$ 对应 $t=1/\epsilon$，
+$x=1$ 对应 $t=1$：
+\[
+\int_{\epsilon}^{1}\frac{x^{s-1}}{1+x}\,dx
+ =\int_{1/\epsilon}^{1}
+   \frac{t^{1-s}}{1+1/t}\cdot\left(-\frac{dt}{t^{2}}\right)
+ =\int_{1}^{1/\epsilon}\frac{t^{-s}}{1+t}\,dt,
+\]
+因为 $\dfrac{t^{1-s}}{1+1/t}\cdot\dfrac{1}{t^{2}}
+=\dfrac{t^{-s}}{1+t}$。令 $\epsilon\to+0$：左端趋于
+$\int_{0}^{1}x^{s-1}/(1+x)\,dx$（$s>0$ 时在 $0$ 处
+收敛，$s\geq1$ 时为有限积分），右端趋于第一类无穷
+积分 $\int_{1}^{\infty}t^{-s}/(1+t)\,dt$
+（$t\to\infty$ 时被积函数 $\sim t^{-s-1}$，$s>0$ 时
+收敛）。两端极限相等，即得所要等式。证毕。
+
+\solhead{LXXVI}{18}
+题意：$0<s<1$ 时
+$\int_{0}^{1}(x^{s-1}+x^{-s})/(1+x)\,dx
+=\int_{0}^{\infty}t^{-s}/(1+t)\,dt
+=\int_{0}^{\infty}t^{s-1}/(1+t)\,dt$。
+把左端拆成两项，分别用第 17 题与恒等变形。
+
+左端拆为
+$\int_{0}^{1}x^{s-1}/(1+x)\,dx
++\int_{0}^{1}x^{-s}/(1+x)\,dx$，
+两项都收敛（$0<s<1$ 时指数 $s-1>-1$、$-s>-1$）。
+第二项中 $x^{-s}=x^{(1-s)-1}$，对参数 $1-s>0$ 应用
+第 17 题，得
+\[
+\int_{0}^{1}\frac{x^{-s}}{1+x}\,dx
+  =\int_{1}^{\infty}\frac{t^{-(1-s)}}{1+t}\,dt
+  =\int_{1}^{\infty}\frac{t^{s-1}}{1+t}\,dt.
+\]
+于是左端
+$=\int_{0}^{1}x^{s-1}/(1+x)\,dx
++\int_{1}^{\infty}t^{s-1}/(1+t)\,dt
+=\int_{0}^{\infty}t^{s-1}/(1+t)\,dt$
+（第 12 题的定义，$0<s<1$ 时收敛）。这给出第二个
+等号。再对 $\int_{0}^{\infty}t^{-s}/(1+t)\,dt$ 在
+$1$ 处切开：$\int_{0}^{1}t^{-s}/(1+t)\,dt$ 即上面
+的第二项，$\int_{1}^{\infty}t^{-s}/(1+t)\,dt$ 由第
+17 题等于 $\int_{0}^{1}x^{s-1}/(1+x)\,dx$，故它也
+等于左端。这给出第一个等号。证毕。
+
+\solhead{LXXVI}{19}
+题意：$a+b>0$ 时
+$\int_{b}^{\infty}dx/\bigl((x+a)\sqrt{x-b}\bigr)
+=\pi/\sqrt{a+b}$。下限处是第二类奇点、上限为
+$\infty$，代换 $u=\sqrt{x-b}$ 同时消去两者。
+
+在 $[b+\epsilon,R]$ 上令 $u=\sqrt{x-b}$，则
+$x=u^{2}+b$、$dx=2u\,du$，
+\[
+\int_{b+\epsilon}^{R}\frac{dx}{(x+a)\sqrt{x-b}}
+ =\int_{\sqrt{\epsilon}}^{\sqrt{R-b}}
+   \frac{2u\,du}{(u^{2}+a+b)u}
+ =\int_{\sqrt{\epsilon}}^{\sqrt{R-b}}
+   \frac{2\,du}{u^{2}+a+b}.
+\]
+令 $\epsilon\to+0$、$R\to\infty$（两端极限分别存在：
+下端被积函数 $\sim(x-b)^{-1/2}/\,(a+b)$，指数
+$\frac12<1$；上端 $\sim x^{-3/2}$），并记
+$c=a+b>0$，得
+\[
+\int_{b}^{\infty}\frac{dx}{(x+a)\sqrt{x-b}}
+ =\int_{0}^{\infty}\frac{2\,du}{u^{2}+c}
+ =\frac{2}{\sqrt{c}}
+   \left[\arctan\frac{u}{\sqrt{c}}\right]_{0}^{\infty}
+ =\frac{2}{\sqrt{c}}\cdot\frac{\pi}{2}
+ =\frac{\pi}{\sqrt{a+b}}.
+\]
+证毕。
+
+\solhead{LXXVI}{20}
+题意：$l,m>0$ 时用代换 $x=t/(1-t)$ 证明
+$\int_{0}^{\infty}x^{l-1}/(1+x)^{l+m}\,dx
+=\int_{0}^{1}t^{l-1}(1-t)^{m-1}\,dt$。
+这是 §181 式的代换：把 $(0,\infty)$ 映到 $(0,1)$。
+
+$x=t/(1-t)$ 在 $t\in(0,1)$ 上严格递增，
+$t\to0+0$ 时 $x\to0$，$t\to1-0$ 时 $x\to\infty$。
+且
+\[
+1+x=\frac{1}{1-t},\qquad
+dx=\frac{dt}{(1-t)^{2}}.
+\]
+在截断区间上代换再取极限（第 15 题），
+\begin{align*}
+\int_{0}^{\infty}\frac{x^{l-1}}{(1+x)^{l+m}}\,dx
+&=\int_{0}^{1}
+  \frac{\bigl(t/(1-t)\bigr)^{l-1}}{(1-t)^{-(l+m)}}
+  \cdot\frac{dt}{(1-t)^{2}}\\
+&=\int_{0}^{1}t^{l-1}(1-t)^{-(l-1)+(l+m)-2}\,dt
+ =\int_{0}^{1}t^{l-1}(1-t)^{m-1}\,dt,
+\end{align*}
+因为 $-(l-1)+(l+m)-2=m-1$。两端收敛性一致：
+$l,m>0$ 时左端在 $0$ 处 $\sim x^{l-1}$、在 $\infty$
+处 $\sim x^{-m-1}$，右端在两端指数为 $l-1,m-1>-1$，
+都收敛。证毕。
+
+\solhead{LXXVI}{21}
+题意：$l,m,p>0$ 时用代换 $x=pt/(p+1-t)$ 证明
+$\int_{0}^{1}x^{l-1}(1-x)^{m-1}(x+p)^{-(l+m)}\,dx
+=\dfrac{1}{(1+p)^{l}p^{m}}
+\int_{0}^{1}t^{l-1}(1-t)^{m-1}\,dt$。
+逐项算出代换下各因子的表达式即可。
+
+记 $D=p+1-t$。$x=pt/D$ 在 $t\in[0,1]$ 上严格递增
+（$dx/dt=p(p+1)/D^{2}>0$），$t=0$ 时 $x=0$，$t=1$ 时
+$x=p/p=1$。逐项计算：
+\[
+1-x=\frac{D-pt}{D}=\frac{(p+1)(1-t)}{D},
+\]
+因为 $D-pt=p+1-t-pt=(p+1)(1-t)$；
+\[
+x+p=\frac{pt+pD}{D}=\frac{p(p+1)}{D},
+\]
+因为 $pt+p(p+1-t)=p(p+1)$；
+\[
+dx=\frac{p(p+1)}{D^{2}}\,dt.
+\]
+于是
+\begin{align*}
+&x^{l-1}(1-x)^{m-1}(x+p)^{-(l+m)}\,dx\\
+&\quad=
+\frac{p^{\,l-1}t^{l-1}}{D^{\,l-1}}
+\cdot\frac{(p+1)^{m-1}(1-t)^{m-1}}{D^{\,m-1}}
+\cdot\frac{D^{\,l+m}}{p^{\,l+m}(p+1)^{l+m}}
+\cdot\frac{p(p+1)}{D^{2}}\,dt\\
+&\quad=\frac{1}{(1+p)^{l}p^{m}}\,
+  t^{l-1}(1-t)^{m-1}\,dt,
+\end{align*}
+因为 $D$ 的指数 $-(l-1)-(m-1)+(l+m)-2=0$，
+$p$ 的指数 $(l-1)-(l+m)+1=-m$，$p+1$ 的指数
+$(m-1)-(l+m)+1=-l$。在截断区间上代换并取极限
+（$l,m>0$ 保证两端收敛），即得所要等式。证毕。
+
+\solhead{LXXVI}{22}
+题意：$a<b$ 时用三种代换证明
+$\int_{a}^{b}dx/\sqrt{(x-a)(b-x)}=\pi$ 与
+$\int_{a}^{b}x\,dx/\sqrt{(x-a)(b-x)}
+=\frac12\pi(a+b)$。三种代换都把两端的平方根奇点
+同时消去；以下都在截断区间上代换再取极限。
+
+(i) $x=a+(b-a)t^{2}$，$t$ 从 $0$ 到 $1$。则
+$x-a=(b-a)t^{2}$，$b-x=(b-a)(1-t^{2})$，
+$\sqrt{(x-a)(b-x)}=(b-a)t\sqrt{1-t^{2}}$（$t\geq0$），
+$dx=2(b-a)t\,dt$，故
+\[
+\frac{dx}{\sqrt{(x-a)(b-x)}}=\frac{2\,dt}{\sqrt{1-t^{2}}},
+\qquad
+\int_{a}^{b}\frac{dx}{\sqrt{(x-a)(b-x)}}
+ =\int_{0}^{1}\frac{2\,dt}{\sqrt{1-t^{2}}}
+ =2\bigl[\arcsin t\bigr]_{0}^{1}=\pi.
+\]
+又
+\[
+\int_{a}^{b}\frac{x\,dx}{\sqrt{(x-a)(b-x)}}
+ =\int_{0}^{1}\frac{2\bigl(a+(b-a)t^{2}\bigr)}
+        {\sqrt{1-t^{2}}}\,dt
+ =2a\cdot\frac{\pi}{2}
+  +2(b-a)\int_{0}^{1}\frac{t^{2}\,dt}{\sqrt{1-t^{2}}}.
+\]
+末项令 $t=\sin\theta$ 化为
+$\int_{0}^{\pi/2}\sin^{2}\theta\,d\theta=\pi/4$，故
+总数 $=a\pi+(b-a)\pi/2=\frac12\pi(a+b)$。
+
+(ii) $(b-x)/(x-a)=t$。$x$ 从 $a$ 增到 $b$ 时 $t$
+从 $\infty$ 减到 $0$。解出
+$x=\dfrac{b+at}{1+t}$，于是
+$x-a=\dfrac{b-a}{1+t}$，
+$b-x=\dfrac{t(b-a)}{1+t}$，
+$\sqrt{(x-a)(b-x)}=\dfrac{(b-a)\sqrt{t}}{1+t}$，
+$dx=-\dfrac{b-a}{(1+t)^{2}}\,dt$，故
+\[
+\frac{dx}{\sqrt{(x-a)(b-x)}}=-\frac{dt}{(1+t)\sqrt{t}},
+\qquad
+\int_{a}^{b}\frac{dx}{\sqrt{(x-a)(b-x)}}
+ =\int_{0}^{\infty}\frac{dt}{(1+t)\sqrt{t}}.
+\]
+再令 $u=\sqrt{t}$，$dt=2u\,du$，得
+$\int_{0}^{\infty}\dfrac{2\,du}{1+u^{2}}
+=2\bigl[\arctan u\bigr]_{0}^{\infty}=\pi$。
+第二个积分：
+\[
+\int_{a}^{b}\frac{x\,dx}{\sqrt{(x-a)(b-x)}}
+ =\int_{0}^{\infty}\frac{b+at}{(1+t)^{2}\sqrt{t}}\,dt
+ =\int_{0}^{\infty}\frac{2(b+au^{2})}{(1+u^{2})^{2}}\,du
+ \quad(u=\sqrt{t}).
+\]
+令 $u=\tan\theta$，
+$\int_{0}^{\infty}\dfrac{du}{(1+u^{2})^{2}}
+=\int_{0}^{\pi/2}\cos^{2}\theta\,d\theta=\dfrac{\pi}{4}$，
+$\int_{0}^{\infty}\dfrac{u^{2}\,du}{(1+u^{2})^{2}}
+=\int_{0}^{\pi/2}\sin^{2}\theta\,d\theta=\dfrac{\pi}{4}$，
+故总数 $=2(b+a)\cdot\pi/4=\frac12\pi(a+b)$。
+
+(iii) $x=a\cos^{2}t+b\sin^{2}t$，$t$ 从 $0$ 到
+$\frac12\pi$。则 $x-a=(b-a)\sin^{2}t$，
+$b-x=(b-a)\cos^{2}t$，
+$\sqrt{(x-a)(b-x)}=(b-a)\sin t\cos t$，
+$dx=2(b-a)\sin t\cos t\,dt$，故
+$\dfrac{dx}{\sqrt{(x-a)(b-x)}}=2\,dt$，
+\[
+\int_{a}^{b}\frac{dx}{\sqrt{(x-a)(b-x)}}
+ =\int_{0}^{\pi/2}2\,dt=\pi,
+\]
+\[
+\int_{a}^{b}\frac{x\,dx}{\sqrt{(x-a)(b-x)}}
+ =\int_{0}^{\pi/2}2\bigl(a\cos^{2}t+b\sin^{2}t\bigr)\,dt
+ =2\left(a\cdot\frac{\pi}{4}+b\cdot\frac{\pi}{4}\right)
+ =\frac12\pi(a+b),
+\]
+因为 $\int_{0}^{\pi/2}\cos^{2}t\,dt
+=\int_{0}^{\pi/2}\sin^{2}t\,dt=\pi/4$。三种方法
+结果一致，证毕。
+
+\solhead{LXXVI}{23}
+题意：$s>-1$ 时证明一串等式
+$\int_{0}^{\pi/2}(\sin\theta)^{s}\,d\theta
+=\int_{0}^{1}x^{s}/\sqrt{1-x^{2}}\,dx
+=\frac12\int_{0}^{1}x^{(s-1)/2}/\sqrt{1-x}\,dx
+=\frac12\int_{0}^{1}(1-x)^{(s-1)/2}/\sqrt{x}\,dx$。
+依次用代换 $x=\sin\theta$、$u=x^{2}$、$u\mapsto1-u$。
+
+第一个等号：令 $x=\sin\theta$，$\theta$ 从 $0$ 到
+$\frac12\pi$ 对应 $x$ 从 $0$ 到 $1$，
+$dx=\cos\theta\,d\theta=\sqrt{1-x^{2}}\,d\theta$，故
+\[
+\int_{0}^{\pi/2}(\sin\theta)^{s}\,d\theta
+ =\int_{0}^{1}\frac{x^{s}}{\sqrt{1-x^{2}}}\,dx
+\]
+（$s>-1$ 保证两端收敛：第 11 题；截断后取极限）。
+第二个等号：在右端令 $u=x^{2}$，则
+$dx=du/(2\sqrt{u})$，
+\[
+\int_{0}^{1}\frac{x^{s}}{\sqrt{1-x^{2}}}\,dx
+ =\int_{0}^{1}\frac{u^{s/2}}{\sqrt{1-u}}
+   \cdot\frac{du}{2\sqrt{u}}
+ =\frac12\int_{0}^{1}
+   \frac{u^{(s-1)/2}}{\sqrt{1-u}}\,du,
+\]
+把哑变量 $u$ 改写为 $x$ 即得。第三个等号：在上式
+中作代换 $x\mapsto1-x$（区间 $[0,1]$ 反向），得
+\[
+\frac12\int_{0}^{1}\frac{x^{(s-1)/2}}{\sqrt{1-x}}\,dx
+ =\frac12\int_{0}^{1}
+   \frac{(1-x)^{(s-1)/2}}{\sqrt{x}}\,dx.
+\]
+证毕。
+
+\solhead{LXXVI}{24}
+题意：建立三个含任意函数 $f$ 的代换公式。假定 $f$
+在相应区间上连续（更一般地，假定一侧积分收敛，
+则由第 15 题另一侧亦然）；第三式假定 $a>0$。
+
+第一式 $\int_{0}^{1}f(x)/\sqrt{1-x^{2}}\,dx
+=\int_{0}^{\pi/2}f(\sin\theta)\,d\theta$：
+令 $x=\sin\theta$，如第 23 题
+$dx/\sqrt{1-x^{2}}=d\theta$，$\theta$ 从 $0$ 到
+$\frac12\pi$，即得。
+
+第二式 $\int_{a}^{b}f(x)/\sqrt{(x-a)(b-x)}\,dx
+=2\int_{0}^{\pi/2}f(a\cos^{2}\theta+b\sin^{2}\theta)
+\,d\theta$（$a<b$）：令
+$x=a\cos^{2}\theta+b\sin^{2}\theta$，如第 22 题 (iii)
+$dx/\sqrt{(x-a)(b-x)}=2\,d\theta$，即得。第 22 题
+的两个积分正是 $f\equiv1$ 与 $f(x)=x$ 的特例。
+
+第三式 $\int_{-a}^{a}
+f\bigl\{\sqrt{(a-x)/(a+x)}\bigr\}\,dx
+=4a\int_{0}^{\pi/2}f(\tan\theta)\cos\theta\sin\theta
+\,d\theta$：令 $x=a\cos2\theta$。则
+$a-x=2a\sin^{2}\theta$，$a+x=2a\cos^{2}\theta$，故
+$\sqrt{(a-x)/(a+x)}=\tan\theta$
+（$0\leq\theta<\frac12\pi$）；且
+$dx=-2a\sin2\theta\,d\theta
+=-4a\sin\theta\cos\theta\,d\theta$。
+$x$ 从 $-a$ 增到 $a$ 时 $\theta$ 从 $\frac12\pi$
+减到 $0$，于是
+\[
+\int_{-a}^{a}f\left\{\sqrt{\frac{a-x}{a+x}}\right\}dx
+ =\int_{\pi/2}^{0}f(\tan\theta)
+   \bigl(-4a\sin\theta\cos\theta\bigr)\,d\theta
+ =4a\int_{0}^{\pi/2}f(\tan\theta)
+   \cos\theta\sin\theta\,d\theta.
+\]
+证毕。（两端 $x=\pm a$ 处的奇性在代换下分别对应
+$\theta=\frac12\pi$ 处 $\tan\theta\to\infty$ 与
+$\theta=0$，按截断取极限理解。）
+
+\solhead{LXXVI}{25}
+题意：证明
+$\int_{0}^{1}dx/\bigl((1+x)(2+x)\sqrt{x(1-x)}\bigr)
+=\pi\bigl(1/\sqrt{2}-1/\sqrt{6}\bigr)$。
+按提示令 $x=\sin^{2}\theta$，再用部分分式与习题
+LXIII 第 8 题型的积分
+$\int_{0}^{\pi/2}d\theta/(\alpha+\sin^{2}\theta)$。
+
+$x=\sin^{2}\theta$，$\theta$ 从 $0$ 到 $\frac12\pi$，
+$dx=2\sin\theta\cos\theta\,d\theta$，
+$\sqrt{x(1-x)}=\sin\theta\cos\theta$，故
+$dx/\sqrt{x(1-x)}=2\,d\theta$（与第 22 题 (iii)
+同一机制），
+\[
+\int_{0}^{1}\frac{dx}{(1+x)(2+x)\sqrt{x(1-x)}}
+ =\int_{0}^{\pi/2}
+   \frac{2\,d\theta}
+        {(1+\sin^{2}\theta)(2+\sin^{2}\theta)}.
+\]
+部分分式：
+$\dfrac{1}{(1+u)(2+u)}=\dfrac{1}{1+u}-\dfrac{1}{2+u}$，
+故只需算 $J(\alpha)=\int_{0}^{\pi/2}
+d\theta/(\alpha+\sin^{2}\theta)$（$\alpha>0$）。
+分子分母同除以 $\cos^{2}\theta$ 并令
+$t=\tan\theta$：
+\begin{align*}
+J(\alpha)&=\int_{0}^{\infty}
+ \frac{dt}{\alpha(1+t^{2})+t^{2}}\\
+ &=\int_{0}^{\infty}\frac{dt}{\alpha+(\alpha+1)t^{2}}\\
+ &=\frac{1}{\sqrt{\alpha(\alpha+1)}}
+   \left[\arctan\left(t\sqrt{\frac{\alpha+1}{\alpha}}
+   \right)\right]_{0}^{\infty}\\
+ &=\frac{\pi}{2\sqrt{\alpha(\alpha+1)}}.
+\end{align*}
+于是 $J(1)=\pi/(2\sqrt{2})$，$J(2)=\pi/(2\sqrt{6})$，
+原积分 $=2\bigl(J(1)-J(2)\bigr)
+=\pi\bigl(1/\sqrt{2}-1/\sqrt{6}\bigr)$。证毕。
+
+\paragraph{附记：§182 例的核验}
+题面要求分别用代换 $4x^{2}-x+\frac{1}{16}=y$ 与
+$x=\arcsin y$ 变换
+$\int_{0}^{1}(4x^{2}-x+\frac{1}{16})\,dx$ 与
+$\int_{0}^{\pi}\cos^{2}x\,dx$ 并验证结果；要点都是
+先按极小点（或 $\frac12\pi$）切开再定符号。
+
+第一式：$y=(2x-\frac14)^{2}$，在 $x=\frac18$ 处取
+极小值 $0$；$x=0$ 时 $y=\frac{1}{16}$，$x=1$ 时
+$y=\frac{49}{16}$。$dy/dx=8x-1=\pm4\sqrt{y}$，
+$x<\frac18$ 时取负号、$x>\frac18$ 时取正号，即
+$dx/dy=\mp1/(4\sqrt{y})$ 相应地取
+$-1/(4\sqrt{y})$ 与 $+1/(4\sqrt{y})$。于是
+\begin{align*}
+\int_{0}^{1}y\,dx
+ &=\int_{1/16}^{0}y\left(-\frac{1}{4\sqrt{y}}\right)dy
+  +\int_{0}^{49/16}\frac{y}{4\sqrt{y}}\,dy\\
+ &=\frac16\left(\frac{1}{16}\right)^{3/2}
+  +\frac16\left(\frac{49}{16}\right)^{3/2}\\
+ &=\frac{1}{384}+\frac{343}{384}\\
+ &=\frac{43}{48},
+\end{align*}
+与直接积分
+$\int_{0}^{1}(4x^{2}-x+\frac{1}{16})\,dx
+=\frac43-\frac12+\frac{1}{16}=\frac{43}{48}$ 一致。
+
+第二式：$x=\arcsin y$ 须分两段，
+$0\leq x<\frac12\pi$ 时 $dx/dy=1/\sqrt{1-y^{2}}$，
+$\frac12\pi<x\leq\pi$ 时 $dx/dy=-1/\sqrt{1-y^{2}}$；
+且 $\cos^{2}x=1-y^{2}$。于是
+\begin{align*}
+\int_{0}^{\pi}\cos^{2}x\,dx
+ &=\int_{0}^{1}\frac{1-y^{2}}{\sqrt{1-y^{2}}}\,dy
+  +\int_{1}^{0}(1-y^{2})
+    \left(-\frac{1}{\sqrt{1-y^{2}}}\right)dy\\
+ &=2\int_{0}^{1}\sqrt{1-y^{2}}\,dy\\
+ &=2\cdot\frac{\pi}{4}=\frac{\pi}{2},
+\end{align*}
+与直接积分 $\int_{0}^{\pi}\cos^{2}x\,dx=\pi/2$
+一致。两例都说明：不切开、不分符号地套用代换，
+就会重蹈 §182 中 $\pm80/3$ 的错误（正确值 $48$：
+$\int_{8}^{4}\{-y/(2\sqrt{y-4})\}\,dy
++\int_{4}^{20}y/(2\sqrt{y-4})\,dy
+=F(20)+F(8)-2F(4)=\frac{112}{3}+\frac{32}{3}=48$，
+其中 $F(y)=\frac13(y-4)^{3/2}+4(y-4)^{1/2}$）。
+
+% ERRATA: 第 1 题原书 a-\epsilon 应为 a+\epsilon（两处），解答按 a+\epsilon 写。
+% ERRATA: 第 13 题结论须假定 t>0；t<0 时收敛条件为 t<s<0，t=0 时恒发散。
+% ERRATA: 第 14 题结论须假定 s\ne t；s=t 时被积函数恒为 0，对一切 s 收敛。
+% ERRATA: 第 4 题原书未声明 0<a<A；第 4、6 个积分的判别以此为前提。

@@ -1,0 +1,335 @@
+% ch06-07b 习题解答：第六章杂题第 1--50 题（不写 chapter）
+\exgroup{杂题 VI}
+
+\solhead{杂题 VI}{1}
+分段函数在分界点的连续与可导性。$x=0$：左极限与函数值均为 $1$，右极限为 $0$，故不连续，从而不可导。$x=1$：左右极限与函数值均为 $1$，连续；左导数为 $1$、右导数为 $-1$，故 $f'(1)$ 不存在。$x=2$：左极限与函数值均为 $0$，右极限为 $6-4=2$，不连续、不可导。其余点 $f'$ 分别为 $1\ (x<0)$、$1\ (0<x<1)$、$-1\ (1<x<2)$、$3-2x\ (x>2)$；在三个分界点 $f'$ 本身无定义，故谈不上在该点连续（单侧极限分别为 $1,1$；$1,-1$；$-1,-1$）。
+
+\solhead{杂题 VI}{2}
+记 $u_{3}=ax^{3}+3bx^{2}+3cx+d$、$u_{4}=ax^{4}+4bx^{3}+6cx^{2}+4dx+e$，则 $u_{k}'=ku_{k-1}\ (k\ge1)$。对第一式求导：
+\[
+2u_{0}u_{0}'u_{3}+u_{0}^{2}\cdot3u_{2}-3u_{0}'u_{1}u_{2}-3u_{0}u_{0}u_{2}-3u_{0}u_{1}\cdot2u_{1}+6u_{1}^{2}u_{0}=0
+\]
+（用 $u_{0}'=0,u_{1}'=u_{0},u_{2}'=2u_{1}$，各项两两相消）；对第二式求导：
+\[
+u_{0}\cdot4u_{3}-4u_{0}u_{3}-4u_{1}\cdot3u_{2}+6u_{2}\cdot2u_{1}=0.
+\]
+故两式均为常数（展开即 $a^{2}d-3abc+2b^{3}$ 与 $ae-4bd+3c^{2}$）。
+
+\solhead{杂题 VI}{3}
+记 $S=\sum_{k=0}^{2n}(-1)^{k}\binom{2n}{k}U_{k}U_{2n-k}$。由 $U_{r}'=rU_{r-1}$，
+\[
+S'=\sum_{k}(-1)^{k}\binom{2n}{k}\bigl[kU_{k-1}U_{2n-k}+(2n-k)U_{k}U_{2n-k-1}\bigr].
+\]
+第二部分换指标 $k\mapsto k-1$ 后，$U_{k-1}U_{2n-k}$ 的系数为 $(-1)^{k-1}\binom{2n}{k-1}(2n-k+1)=-(-1)^{k}k\binom{2n}{k}$，与第一部分恰好相消。故 $S'=0$，$S$ 与 $x$ 无关。
+
+\solhead{杂题 VI}{4}
+先注意定义域：$\mu>1$ 时须 $\mu\sin x\le1$，即 $0\le x\le\arcsin(1/\mu)<\pi/2$（原题区间右端应如此理解）。在此区间上
+\begin{align*}
+\phi'&=\frac{\mu\cos x}{\sqrt{1-\mu^{2}\sin^{2}x}}-1,\\
+\phi''&=\frac{\mu(\mu^{2}-1)\sin x}{(1-\mu^{2}\sin^{2}x)^{3/2}},\\
+\frac{\phi'''}{\phi''}
+&=\cot x+\frac{3\mu^{2}\sin x\cos x}{1-\mu^{2}\sin^{2}x}\ (x>0).
+\end{align*}
+$\phi'(0)=\mu-1>0$ 且 $\phi''>0\ (x>0)$，故 $\phi'>0$；$\phi''>0\ (x>0)$（在 $0$ 处为 $0$）；由对数导数式 $\phi'''>0\ (x>0)$，且 $\phi'''(0)=\mu(\mu^{2}-1)>0$。
+% ERRATA: 原题称 0<=x<=pi/2 且三阶导数皆正；mu>1 时函数在 arcsin(1/mu) 以后无定义，且 phi''(0)=0。
+
+\solhead{杂题 VI}{5}
+行列式对每一行都是线性的。把第 $i$ 行元素记作 $a_{ij}(x)$，展开式是乘积 $\prod_i a_{i,\sigma(i)}$ 的带号和；对每个乘积用乘积求导法则，导数是 $n$ 项之和，第 $i$ 项只对第 $i$ 行元素求导。再按行列式定义重新合并，即得 $n$ 个行列式之和，第 $i$ 个只把第 $i$ 行求导、其余行不变。
+
+\solhead{杂题 VI}{6}
+记该行列式为 $D(x)$。由第 5 题反复求导，$D^{(5)}$ 是许多行列式之和，每项的四行分别是 $f_j$ 的某阶导数，阶数 $r_1,r_2,r_3,r_4$ 之和为 $(0+1+2+3)+5=11$。若两行阶数相同则两行相同、行列式为零，故非零项中 $r_i$ 两两不同；四个互不相同且都 $\le4$ 的非负整数之和至多 $1+2+3+4=10<11$，故必有某 $r_i\ge5$，该行因 $f_j$ 次数 $\le4$ 而恒为零。于是 $D^{(5)}\equiv0$，$D$ 次数 $\le4$。
+
+\solhead{杂题 VI}{7}
+对 $y^{3}+3xy+2x^{3}=0$ 求导两次：
+\[
+(y^{2}+x)y'+y+2x^{2}=0,\qquad (2yy'+1)y'+(y^{2}+x)y''+y'+4x=0.
+\]
+由第一式解出 $y'$、代入第二式解出 $y''$，通分后分子可分解为 $-(y^{3}+3xy+2x^{3})(\cdots)$ 与目标式左端之差（直接展开验算），利用原方程即得 $x^{2}(1+x^{3})y''-\frac32xy'+y=0$（在 $y^{2}+x\ne0$ 的点；由连续性延拓到其余可导点）。
+
+\solhead{杂题 VI}{8}
+记 $c=\psi(y_{1})$，即 $y_{1}=\phi'(c)$。若 $y=\phi(c_0)+\phi(x-c_0)$（$c_0$ 为常数），则 $y_{1}=\phi'(x-c_0)$，故 $\psi(y_{1})=x-c_0$（在 $\phi'$ 可逆的范围内），右端 $=\phi(x-c_0)+\phi(c_0)=y$。若 $y=2\phi(x/2)$，则 $y_{1}=\phi'(x/2)$，$\psi(y_{1})=x/2$，右端 $=\phi(x/2)+\phi(x/2)=y$。两族函数都满足方程（前者为通解型，后者为奇解型）。
+
+\solhead{杂题 VI}{9}
+若 $y=c\phi(x/c)$，则 $y_{1}=\phi'(x/c)$，$\psi(y_{1})=x/c$，右端 $=\{x/(x/c)\}\phi(x/c)=c\phi(x/c)=y$。若 $y=\beta x$，$y_{1}=\beta=\phi'(\alpha)$（因 $\phi(\alpha)=\alpha\phi'(\alpha)$ 且 $\beta=\phi(\alpha)/\alpha$），故 $\psi(y_{1})=\alpha$，右端 $=(x/\alpha)\phi(\alpha)=\beta x=y$。
+
+\solhead{杂题 VI}{10}
+逐族写一般方程、求导消常数（$y_k$ 为 $k$ 阶导数）：
+(i) $(x-a)^{2}+y^{2}=r^{2}$：求导得 $(x-a)+yy_{1}=0$，再求导得 $1+y_{1}^{2}+yy_{2}=0$。
+(ii) 轴为 $x$ 轴：$y^{2}=4a(x-h)$：$2yy_{1}=4a$，再求导 $y_{1}^{2}+yy_{2}=0$。
+(iii) $y=ax^{2}+bx+c$：$y_{3}=0$。
+(iv) $(x-a)^{2}+(y-b)^{2}=r^{2}$：依次得 $(x-a)+(y-b)y_{1}=0$、$1+y_{1}^{2}+(y-b)y_{2}=0$、$3y_{1}y_{2}+(y-b)y_{3}=0$；由后两式消去 $(y-b)$ 得 $(1+y_{1}^{2})y_{3}=3y_{1}y_{2}^{2}$。
+(v)(vi) 由第 11 题的表示：抛物线时 $y_{2}^{-2/3}$ 是一次函数、圆锥曲线时是二次函数。记 $w=y_{2}^{-2/3}$，则
+\[
+w''=-\frac{2\,(3y_{2}y_{4}-5y_{3}^{2})}{9y_{2}^{8/3}},\qquad
+w'''=-\frac{2\,(9y_{2}^{2}y_{5}-45y_{2}y_{3}y_{4}+40y_{3}^{3})}{27y_{2}^{11/3}},
+\]
+故 $w''=0$ 即 $5y_{3}^{2}=3y_{2}y_{4}$，$w'''=0$ 即 $9y_{2}^{2}y_{5}-45y_{2}y_{3}y_{4}+40y_{3}^{3}=0$，与原书所给一致。
+
+\solhead{杂题 VI}{11}
+圆锥曲线可写为 $y=ax+b\pm\sqrt{px^{2}+2qx+r}$。求导两次：
+\[
+y_{2}=\pm\frac{pr-q^{2}}{(px^{2}+2qx+r)^{3/2}},
+\]
+故 $y_{2}^{-2/3}$ 与 $px^{2}+2qx+r$ 成正比，是 $x$ 的二次多项式，三阶导数为零。抛物线时 $p=0$，$y_{2}^{-2/3}$ 是一次函数，二阶导数为零。反之积分回去即得相应曲线族（$y_{2}\ne0$ 处）。
+
+\solhead{杂题 VI}{12}
+由反函数求导（或级数反演：$y$ 关于 $x$ 的展开系数为 $t,a,b,c,d$，反演得 $x$ 关于 $y$ 的系数）：
+\begin{align*}
+\tau&=\frac1t, &
+\alpha&=-\frac{a}{t^{3}},\\
+\beta&=\frac{2a^{2}-bt}{t^{5}}, &
+\gamma&=\frac{-5a^{3}+5abt-ct^{2}}{t^{7}},\\
+\delta&=\frac{14a^{4}-21a^{2}bt+6act^{2}+3b^{2}t^{2}-dt^{3}}{t^{9}}.
+\end{align*}
+直接代入展开即得题中两式，以及类似公式
+\[
+2ct-5ab=-\frac{2\gamma\tau-5\alpha\beta}{\tau^{7}},\qquad
+(1+t^{2})b-2a^{2}t=-\frac{(1+\tau^{2})\beta-2\alpha^{2}\tau}{\tau^{6}},
+\]
+\[
+a^{2}d-3abc+2b^{3}=-\frac{\alpha^{2}\delta-3\alpha\beta\gamma+2\beta^{3}}{\tau^{12}}.
+\]
+注：最后一式左端 $b^{3}$ 前应为 $+$ 号；原书作 $-2b^{3}$，与验算不符（见译文末勘误）。
+
+\solhead{杂题 VI}{13}
+$k=0$：$y=\sin(n\arcsin x)$，$y'=n\cos(n\arcsin x)/\sqrt{1-x^{2}}$，再求导整理得 $(1-x^{2})y''-xy'+n^{2}y=0$。对此式用莱布尼茨定理求导 $k$ 次：$(1-x^{2})y_{k+2}-2kxy_{k+1}-k(k-1)y_{k}$ 与 $-xy_{k+1}-ky_{k}$ 及 $n^{2}y_{k}$ 相加，即得 $(1-x^{2})y_{k+2}-(2k+1)xy_{k+1}+(n^{2}-k^{2})y_{k}=0$。
+
+\solhead{杂题 VI}{14}
+右端记作 $\sum_{j=0}^{n}(-1)^{j}\binom{n}{j}D_{x}^{\,n-j}(uD_{x}^{j}v)$。用莱布尼茨定理展开 $D_{x}^{\,n-j}(uD_{x}^{j}v)=\sum_{m}\binom{n-j}{m-j}D_{x}^{\,n-m}u\,D_{x}^{m}v$（$m\ge j$）。$D_{x}^{\,n-m}u\,D_{x}^{m}v$（$m\ge1$）的系数为 $\binom{n}{m}\sum_{j=0}^{m}(-1)^{j}\binom{m}{j}=0$；$m=0$ 项系数为 $1$，即 $vD_{x}^{n}u$。证毕（归纳法亦可）。
+
+\solhead{杂题 VI}{15}
+$x'(t)=-4a\sin\frac{3t}{2}\cos\frac{t}{2}$，$y'(t)=4a\sin\frac{3t}{2}\sin\frac{t}{2}$，故切线方向为 $(-\cos\frac t2,\sin\frac t2)$、法线方向为 $(\sin\frac t2,\cos\frac t2)$（$\sin\frac{3t}{2}=0$ 的尖点处由连续性理解）。验证 $P$ 满足题中两直线方程且方向相符，即得 (i)（例如切线方程左端代入 $P$：$a[(2\cos t+\cos2t)\sin\frac t2+(2\sin t-\sin2t)\cos\frac t2]=a[2\sin\frac{3t}{2}-\sin\frac{3t}{2}]=a\sin\frac{3t}{2}$）。
+(ii) 参数为 $s$ 的点代入切线方程化为 $\sin(\frac t2-2s)+2\sin(s+\frac t2)=\sin\frac{3t}{2}$；令 $u=s+\frac t2$，左端减右端 $=2\sin u\,[1-\cos(u-\frac{3t}{2})]$，故 $\sin u=0$ 或 $u=\frac{3t}{2}$，即 $s=-\frac t2,\pi-\frac t2$ 或 $s=t$（二重，对应切点）。
+(iii) $Q,R$ 坐标差为 $(-4a\cos\frac t2,\,4a\sin\frac t2)$，故 $QR=4|a|$。
+(iv) $Q,R$ 处切线法向量分别为 $(-\sin\frac t4,\cos\frac t4)$、$(\cos\frac t4,\sin\frac t4)$，点积为零；两切线方程平方相加得交点满足 $x^{2}+y^{2}=a^{2}$。
+(v) 点 $3a(\cos t,\sin t)$ 满足 $P,Q,R$ 三处法线方程（直接代入验证），且在圆 $x^{2}+y^{2}=9a^{2}$ 上。
+(vi) $2x+3a=a(2\cos t+1)^{2}$，而 $x^{2}+y^{2}=a^{2}(5+4\cos3t)$，故 $x^{2}+y^{2}+12ax+9a^{2}=2a^{2}(2\cos t+1)^{3}$，平方即得所求方程。曲线是三尖瓣曲线（内摆线），尖点在 $3a$、$3ae^{\pm2\pi i/3}$，形状见译文图。
+
+\solhead{杂题 VI}{16}
+$u=e^{it}$ 时 $\xi=x+iy=a(2u+u^{-2})$、$\eta=x-iy=a(2u^{-1}+u^{2})$。切线、法线方程由第 15 题 (i) 两式分别作线性组合得到（把 $x=(\xi+\eta)/2$、$y=(\xi-\eta)/(2i)$ 代入整理）。参数为 $v$ 的点代入切线方程，乘以 $v^{2}$ 后分解为 $(v-u)^{2}(v^{2}-1/u)=0$，故除切点外 $v=\pm u^{-1/2}$，即 $Q,R$，得 (ii)；$\xi_Q-\xi_R=4au^{-1/2}$，模为 $4|a|$，得 (iii)；$Q,R$ 处切线方程联立解得 $\xi=-au$、$\eta=-a/u$，故 $x^{2}+y^{2}=\xi\eta=a^{2}$，且方向向量之比为纯虚数（$\frac{w-w^{-2}}{-w-w^{-2}}=-\frac{w^{3}-1}{w^{3}+1}$，$w=u^{-1/2}$，$|w|=1$），得 (iv)；点 $\xi=3au$、$\eta=3a/u$ 满足三处法线方程，得 (v)。
+
+\solhead{杂题 VI}{17}
+等根 $\alpha\ne0$（因 $f(0)=-1$）满足 $f(\alpha)=f'(\alpha)=0$，即关于 $p,q$ 的线性方程组，解得
+\[
+p=-\frac{1+3\alpha^{4}}{8\alpha^{3}},\qquad q=-\frac{3+\alpha^{4}}{8\alpha}.
+\]
+于是 $p+q=-(\alpha^{2}+1)^{3}/(8\alpha^{3})$、$p-q=(\alpha^{2}-1)^{3}/(8\alpha^{3})$。取实立方根再平方：
+\[
+(p+q)^{2/3}=\frac{(\alpha^{2}+1)^{2}}{4\alpha^{2}},\qquad
+(p-q)^{2/3}=\frac{(\alpha^{2}-1)^{2}}{4\alpha^{2}},
+\]
+相减得 $1$。反之若此式成立，取 $\alpha$ 使上两式成立（由两式可解出 $\alpha^{2}$）即得等根。
+
+\solhead{杂题 VI}{18}
+平移使 $\beta=0$，另两根为 $-u<0<v$（$u=\beta-\alpha$，$v=\gamma-\beta$）。$f=x(x+u)(x-v)$，$f'=3x^{2}+2(u-v)x-uv$，负根为 $x_1=-\frac{(u-v)+\sqrt{u^{2}+uv+v^{2}}}{3}$。因 $\frac u2+v<\sqrt{u^{2}+uv+v^{2}}<u+v$，得 $\frac u2<|x_1|<\frac{2u}{3}$，即落在从 $\beta$ 向左数第四个小区间 $(\frac u2,\frac{2u}{3})$ 内；右根同理落在 $(\frac v2,\frac{2v}{3})$ 内。等号只能在极限情形取得：$|x_1|=\frac{2u}{3}$ 要求 $v=0$，即 $\beta=\gamma$ 为二重根；$|x_1|\to\frac u2$ 要求 $v/u\to\infty$。故分点情形对应三次方程有二重根（$\alpha=\beta$ 或 $\beta=\gamma$），此时 $f'$ 的一个根与二重根重合。
+
+\solhead{杂题 VI}{19}
+第一函数（$\alpha\ne\pi/2$；$\alpha=\pi/2$ 时 $\tan\alpha$ 无意义）：$f'=1-\cos x-\tan\alpha\sin x$，临界点为 $x=2k\pi$ 与 $x=2\alpha+2k\pi$；$f(2k\pi)=2k\pi$，$f(2\alpha+2k\pi)=2(\alpha-\tan\alpha+k\pi)$；$f''(2k\pi)=-\tan\alpha$，$f''(2\alpha+2k\pi)=\tan\alpha$。故 $\alpha<\pi/2$ 时前者为极大、后者为极小，$\alpha>\pi/2$ 时相反。$f$ 在相邻临界点间单调、$x\to\pm\infty$ 时 $f\to\pm\infty$，实根个数由上述极值符号决定：每个周期区间内，极大值与极小值异号时有两根（分居两单调段），同号时在该周期无根、根移到相邻周期；总根数为无穷可数、每 $2\pi$ 长区间平均一根。$x=0$ 恒为二重根（$f(0)=f'(0)=0$）；另一临界点处为二重根当且仅当 $\alpha-\tan\alpha+k\pi=0$，即 $\tan\alpha-\alpha$ 为 $\pi$ 的倍数。
+第二函数：$g'=1-\cos x-\tan\frac\alpha2\sin x$，临界点 $x=2k\pi$（极大，$g=2k\pi-\alpha+2\tan\frac\alpha2$）与 $x=\alpha+2k\pi$（极小，$g=2k\pi$）。特别 $x=\alpha$ 恒为二重根；其余实根由极值符号如上判定。
+
+\solhead{杂题 VI}{20}
+设两二次式为 $P,Q$（首项系数非零）。若 $P,Q$ 的实根不交错：取 $\lambda:\mu$ 使组合首项系数 $\lambda a+\mu a'\to0$ 而一次项系数不趋于零，则一根趋于无穷、另一根有界，差可任意大且根为实（首项系数充分小时判别式为正）；若 $(a',b')$ 与 $(a,b)$ 成比例，则组合化为 $A(x-h)^{2}+C$ 型，除非 $P,Q$ 成比例（根重合、弱交错），否则选比值使 $C/A<0$ 且 $|C/A|$ 任意大，根差任意大。
+若根严格交错 $\alpha_1<\beta_1<\alpha_2<\beta_2$：组合在 $\beta_1,\beta_2$ 处取值为 $\lambda P(\beta_i)$、异号，在 $\alpha_1,\alpha_2$ 处为 $\mu Q(\alpha_i)$、异号，故恒有两相异实根。根差平方 $=D(\lambda,\mu)/(\lambda a+\mu a')^{2}$，其中判别式 $D$ 是 $(\lambda,\mu)$ 的二次型且恒正（$D=0$ 将给出重根或组合退化为常数，与交错矛盾）；该比值在射影直线 $\lambda:\mu$ 上连续恒正，故有正的下限。
+
+\solhead{杂题 VI}{21}
+$f$ 关于 $x=\frac12$ 对称，$x\to0^{+}$ 与 $x\to1^{-}$ 时 $f\to\pi$，$f(\frac12)=4$。下界：令 $t=x-\frac12$，$\sin\pi x-\pi x(1-x)=\cos\pi t-\pi(\frac14-t^{2})=:h(t)$，$h(\frac12)=0$，$h'(t)=\pi(2t-\sin\pi t)<0\ (0<t<\frac12)$，故 $h>0$，$f>\pi$。上界：$1-4t^{2}-\cos\pi t$ 在 $t=0,\frac12$ 为零、二阶导数 $-8+\pi^{2}\cos\pi t$ 先正后负只变号一次，故在 $(0,\frac12)$ 内为正，即 $\sin\pi x\le4x(1-x)$，$f\le4$。单调性：$\frac{f'}f=\pi\cot\pi x-\frac1x+\frac1{1-x}=\frac1{1-x}-2x\sum_{n\ge1}\frac1{n^{2}-x^{2}}$（用 $\pi\cot$ 的部分分式展开）；$0<x<\frac12$ 时 $\sum\frac1{n^{2}-x^{2}}\le\sum\frac1{n^{2}-1/4}=2$，而 $4x\le\frac1{1-x}$，故 $f'>0$。图象见译文：自 $(0,\pi)$（空心）升至 $(\frac12,4)$ 再对称降至 $(1,\pi)$（空心）。
+
+\solhead{杂题 VI}{22}
+$g(x)=\pi\cot\pi x-\frac1x-\frac1{x-1}$。由 $\pi\cot\pi x=\sum_{n\in\mathbb Z}\frac1{x-n}$（主值），$g(x)=\sum_{n\ne0,1}\frac1{x-n}$，故 $g'(x)=-\sum_{n\ne0,1}\frac1{(x-n)^{2}}<0$，在每个区间上严格递减。$x=0,1$ 为可去奇点，极限分别为 $1,-1$；其余整数 $n$ 处为单极点、留数 $1$。$g(\frac12)=0$，$g(1-x)=-g(x)$。图象：在 $(0,1)$ 上由 $1$ 递减至 $-1$ 过 $(\frac12,0)$；在 $(1,2)$ 上由 $-1$ 递减至 $-\infty$；在 $(-1,0)$ 上由 $+\infty$ 递减至 $1$；余类推。见译文图。
+
+\solhead{杂题 VI}{23}
+$6x^{2}+x-1=(3x-1)(2x+1)$，故 $y'$ 零点为 $-1,-\frac12,\frac13,1$，$x=0$ 为极点。符号：$x<-1$ 时 $y'<0$；$(-1,-\frac12)$ 时 $y'>0$；$(-\frac12,0)$ 与 $(0,\frac13)$ 时 $y'<0$；$(\frac13,1)$ 与 $x>1$ 时 $y'>0$。故 $x=-1$ 极小、$x=-\frac12$ 极大、$x=\frac13$ 极小，$x=1$ 为水平拐点。$x\to0$ 时 $y'\sim-1/x^{2}$，$y\sim1/x$，左支趋于 $-\infty$、右支自 $+\infty$ 降下；$|x|\to\infty$ 时 $y\sim x^{6}\to+\infty$。图象结构见译文图。
+
+\solhead{杂题 VI}{24}
+原题未给出纸的尺寸；以边长为 $1$ 的正方形纸为例（一般矩形结论类似：极值在端点取得）。设折起的角落到对边上距该边一端 $p\in[0,1]$ 处，折痕为两点连线的垂直平分线，方程 $px+y=(p^{2}+1)/2$，与纸的两边交于 $(0,(1+p^{2})/2)$、$(1,(1-p^{2})/2)$，折痕长 $L=\sqrt{1+p^{4}}$，随 $p$ 递增。故 $p=1$ 时最长，即沿对角线对折、角落到对角顶点，折痕为另一条对角线，长 $\sqrt2$（若要求落点在对边内部，则此为上确界、不能达到）。
+
+\solhead{杂题 VI}{25}
+设 $a>b$，椭圆上点 $(a\cos t,b\sin t)$。椭圆法向量方向 $(b\cos t,a\sin t)$，同心圆法向量方向为径向 $(a\cos t,b\sin t)$。两法线夹角 $\phi$ 满足
+\[
+\tan\phi=\frac{|(a^{2}-b^{2})\sin t\cos t|}{ab},
+\]
+（分子为两向量叉积的模、分母为点积 $ab$）。$|\sin t\cos t|$ 在 $t=\pi/4$ 最大，故最大锐角为 $\arctan\frac{a^{2}-b^{2}}{2ab}$。
+
+\solhead{杂题 VI}{26}
+由原书提示：$a+b+c=2s$、$s(s-a)(s-b)(s-c)=\Delta^{2}$，把 $a$ 看作 $c$ 的函数求导，$da/dc=0$ 给出 $b=c$、$s-b=s-c=a/2$，代入海伦公式得 $s(a-s)a^{2}+4\Delta^{2}=0$。记 $g(x)=sx^{2}(x-s)+4\Delta^{2}$，$g$ 在 $x=2s/3$ 取极小值 $4\Delta^{2}-4s^{4}/27\le0$（等边三角形时 $s^{4}=27\Delta^{2}$，且这是给定面积下 $s$ 的最小情形，故 $s^{4}\ge27\Delta^{2}$）。于是 $g$ 有三实根：一负根与两正根 $0<x_1<2s/3<x_2<s$。可行边长 $a$ 的范围以两等腰构形为端点：$a=x_1$（$b=c$ 较大）为最小边长，$a=x_2$ 为最大边长。
+
+\solhead{杂题 VI}{27}
+设等边三角形三边外法线单位向量为 $n_1,n_2,n_3$（互成 $120^{\circ}$），边线方程 $n_k\cdot x=d_k$，$A,B,C$ 分别在三边上：$d_1=n_1\cdot A$ 等。三角形高 $h=d_1+d_2+d_3$，面积 $=h^{2}/\sqrt3$。固定 $ABC$、转动方向角 $\theta$，$S(\theta)=n_1\cdot A+n_2\cdot B+n_3\cdot C$ 是 $\theta$ 的正弦型函数，最大值等于复数 $|A+\omega B+\omega^{2}C|$（$\omega=e^{2\pi i/3}$，取向使面积项为正）。展开模平方并用重心坐标化简得
+\[
+|A+\omega B+\omega^{2}C|^{2}=\frac{a^{2}+b^{2}+c^{2}}2+2\sqrt3\,\Delta.
+\]
+故最大面积 $=S_{\max}^{2}/\sqrt3=2\Delta+\frac{a^{2}+b^{2}+c^{2}}{2\sqrt3}$。
+
+\solhead{杂题 VI}{28}
+顶点在原点、底角顶点在心脏线上的等腰三角形，两底角顶点极角必为 $\pm\phi$（因 $r$ 只依赖 $\cos\theta$，等腰要求两 $r$ 相等），面积
+\[
+\Delta(\phi)=\tfrac12a^{2}(1+\cos\phi)^{2}|\sin2\phi|
+=a^{2}|\cos\phi|(1+\cos\phi)^{2}\sqrt{1-\cos^{2}\phi}.
+\]
+记 $c=\cos\phi$，$\Delta^{2}\propto c^{2}(1+c)^{5}(1-c)$，对数求导得 $2+4c-8c^{2}=0$，即 $c=(1\pm\sqrt5)/4$，给出两个极大值 $\Delta,\Delta'$。由 $c_1c_2=-1/4$、$(1+c_1)(1+c_2)=5/4$、$(1-c_1)(1-c_2)=1/4$，
+\[
+\Delta\Delta'=a^{4}\cdot\tfrac14\cdot\bigl(\tfrac54\bigr)^{2}\cdot\tfrac{\sqrt5}{4}
+=\frac{25\sqrt5}{256}a^{4},
+\]
+即 $256\Delta\Delta'=25a^{4}\sqrt5$。
+
+\solhead{杂题 VI}{29}
+按原书提示平移原点至 $(2,3)$：曲线化为 $\xi^{2}\eta-\xi^{2}+\eta^{2}=0$，函数化为 $(\xi^{2}+4\xi-4\eta)/(\eta^{2}+6\eta-6\xi)$。令 $\eta=t\xi$ 得 $\xi=(1-t^{2})/t$、$\eta=1-t^{2}$；趋于原点对应 $t\to1$ 或 $t\to-1$（圈的两个分支）。函数用 $t$ 表示后取极限，$t\to1$ 得 $-2/3$，$t\to-1$ 得 $-3/2$。故两个极限值是 $-3/2$ 与 $-2/3$（沿不同分支）。
+
+\solhead{杂题 VI}{30}
+展开 $\sin x$ 于 $a$ 处（$h=x-a$）：
+\[
+\frac1{\sin x-\sin a}=\frac{\sec a}{h}+\tfrac12\sec a\tan a+O(h),
+\]
+故 $\lim_{x\to a}f(x)=\frac12\sec a\tan a$，对 $a$ 求导得 $\sec^{3}a-\frac12\sec a$。又
+\[
+f'(x)=-\frac{\cos x}{(\sin x-\sin a)^{2}}+\frac1{\cos a\,h^{2}}
+=\tfrac14\sec^{3}a-\tfrac1{12}\sec a+O(h)
+\]
+（展开至常数项）。相减得 $\frac34\sec^{3}a-\frac5{12}\sec a$。
+
+\solhead{杂题 VI}{31}
+(i) 对 $\phi^{(n)}=Q_n/(1+x^{2})^{n+1}$ 求导即得递推式，且 $Q_{n+1}$ 次数为 $n+1$。
+(ii) $\phi$ 满足 $(1+x^{2})\phi'+2x\phi=0$，求导 $n+1$ 次（莱布尼茨）得 $(1+x^{2})\phi^{(n+2)}+2(n+2)x\phi^{(n+1)}+(n+2)(n+1)\phi^{(n)}=0$，代入 $Q$ 的表示并约去分母即得。
+(iii) 由 (i) 求导并用 (ii) 消去 $Q_{n+1},Q_{n+2}$（或对 (ii) 中 $n$ 换 $n-2$ 与 (i) 联立）整理得 $(1+x^{2})Q_n''-2nxQ_n'+n(n+1)Q_n=0$。
+(iv) 由 (i) 归纳比较系数：设 $Q_n=(-1)^nn!\{(n+1)x^n+c_{n-2}x^{n-2}+\cdots\}$，递推给出 $c_{n-2}=-(n+1)n(n-1)/3!$，余类推。
+(v) 归纳：$\phi^{(n-1)}$ 有 $n-1$ 个相异实零点且在 $\pm\infty$ 处趋于 $0$；由罗尔定理 $\phi^{(n)}$ 在相邻零点间各有一零点，又在最左零点左侧、最右零点右侧各有一零点（否则 $\phi^{(n-1)}$ 在该区间单调、极限与端点值同为 $0$，只能恒为零，矛盾）。故 $Q_n$ 有 $n$ 个相异实根且被 $Q_{n-1}$ 的根分隔。
+
+\solhead{杂题 VI}{32}
+作行列式 $F(x)$，前两行同题中、第三行换为 $f(x),\phi(x),\psi(x)$。$F(a)=F(b)=0$（两行相同），由罗尔定理存在 $\xi\in(a,b)$ 使 $F'(\xi)=0$；由第 5 题 $F'$ 只需对第三行求导（前两行为常数行），即得所求行列式为零。
+
+\solhead{杂题 VI}{33}
+在第 32 题取 $\psi\equiv1$，展开行列式得
+\[
+-(f(b)-f(a))\phi'(\xi)+(\phi(b)-\phi(a))f'(\xi)=0.
+\]
+当 $\phi(b)\ne\phi(a)$ 且 $\phi'(\xi)\ne0$ 时即得柯西中值定理公式 $\frac{f(b)-f(a)}{\phi(b)-\phi(a)}=\frac{f'(\xi)}{\phi'(\xi)}$。
+
+\solhead{杂题 VI}{34}
+固定 $x_0$，$x>x_0$ 时由中值定理 $\phi(x)-\phi(x_0)=(x-x_0)\phi'(\xi)$，$x_0<\xi<x$。若 $\phi'\to a$，先取 $x_0$ 大使 $|\phi'-a|$ 小，再令 $x\to\infty$，得 $\phi(x)/x\to a$。若 $\phi'\to\infty$，取 $x_0$ 使 $x>x_0$ 时 $\phi'>1$，则 $\phi(x)\ge\phi(x_0)+(x-x_0)\to\infty$。
+
+\solhead{杂题 VI}{35}
+若 $\phi'(x)\to L\ne0$（或 $\pm\infty$），由第 34 题 $\phi(x)/x\to L$，于是 $|\phi(x)|\to\infty$，与 $\phi(x)\to a$ 矛盾。故 $\phi'$ 若有极限只能为零。
+
+\solhead{杂题 VI}{36}
+令 $\psi=\phi-a$，则 $\psi+\psi'=\varepsilon(x)\to0$。积分因子 $e^{x}$：$(e^{x}\psi)'=e^{x}\varepsilon(x)$，故
+\[
+\psi(x)=e^{-x}\Bigl[C+\int_{x_0}^{x}e^{t}\varepsilon(t)\,dt\Bigr].
+\]
+给定 $\delta>0$，取 $x_0$ 使 $t>x_0$ 时 $|\varepsilon(t)|<\delta$，则积分项绝对值 $\le\delta e^{x}$，得 $\limsup|\psi|\le\delta$；$\delta$ 任意，故 $\psi\to0$，即 $\phi\to a$，进而 $\phi'=\varepsilon-\psi\to0$。
+
+\solhead{杂题 VI}{37}
+设 $m\ne0$（$m=0$ 时根号内已是 $x$ 的一次式，属习题 XLIX 第 13 题情形）。令 $mx+n=1/t$，则 $x$ 是 $t$ 的有理函数、$dx$ 是 $t$ 的有理函数乘 $dt$，且
+\[
+\frac{ax+b}{mx+n}=\frac{a+(bm-an)t}{m},\qquad
+\frac{cx+d}{mx+n}=\frac{c+(dm-cn)t}{m},
+\]
+都是 $t$ 的一次式。于是被积函数化为 $R_1\{t,\sqrt{\alpha t+\beta},\sqrt{\gamma t+\delta}\}$ 型，再按习题 XLIX 第 13 题（令其中一个根号为新变量）化为有理函数的积分。
+
+\solhead{杂题 VI}{38}
+以下 $C$ 为任意常数，公式在被积函数有定义的区间上成立。
+(1) $x=\tan\theta$ 或递推：$\displaystyle\int\frac{dx}{(1+x^{2})^{3}}=\frac{x(5+3x^{2})}{8(1+x^{2})^{2}}+\frac38\arctan x+C$。
+(2) 令 $t=\sqrt{(x-1)/(x+1)}$：被积式化为 $\frac{4t^{2}}{1-t^{4}}dt=\bigl(\frac2{1-t^{2}}-\frac2{1+t^{2}}\bigr)dt$，积分 $=\log\bigl|\frac{1+t}{1-t}\bigr|-2\arctan t+C$。
+(3) 令 $t=(1+x)^{1/6}$：化为 $6\int t^{3}(t^{5}+t^{4}+t^{3}+t^{2}+t+1)dt=6\bigl(\frac{t^{9}}9+\frac{t^{8}}8+\frac{t^{7}}7+\frac{t^{6}}6+\frac{t^{5}}5+\frac{t^{4}}4\bigr)+C$。
+(4) 令 $t=\sqrt{a^{2}+\sqrt{b^{2}+c/x}}$，化为有理积分 $-4c\int\frac{t^{2}(t^{2}-a^{2})}{((t^{2}-a^{2})^{2}-b^{2})^{2}}dt$；记 $u=t^{2}-a^{2}$，部分分式
+\[
+\frac{u(u+a^{2})}{(u^{2}-b^{2})^{2}}=\frac1{4b(u-b)}-\frac1{4b(u+b)}+\frac{a^{2}+b}{4b(u-b)^{2}}-\frac{a^{2}-b}{4b(u+b)^{2}},
+\]
+再用 $\int\frac{dt}{t^{2}-k}$、$\int\frac{dt}{(t^{2}-k)^{2}}$ 的初等公式（对数/反正切）即得。
+(5) $\displaystyle\int\csc^{3}x\,dx=-\tfrac12\csc x\cot x+\tfrac12\log\bigl|\tan\tfrac x2\bigr|+C$。
+(6) 分子 $=2(2\cos x+\sin x+3)+(-2\sin x+\cos x)$，故积分 $=2x+\log|2\cos x+\sin x+3|+C$。
+(7) 以 $s=\sin x$ 作部分分式：$\frac1{(2-s^{2})(2+s-s^{2})}=-\frac{s}{2(s^{2}-2)}+\frac1{3(s+1)}+\frac1{6(s-2)}$，逐项积分得 $-\frac12\arctan(\cos x)-\frac13\frac{\cos x}{1+\sin x}-\frac2{3\sqrt3}\arctan\frac{2\tan\frac x2-1}{\sqrt3}+C$。
+(8) 令 $u=\sin^{2}x$：$\frac12\int\frac{du}{2u^{2}-2u+1}=\frac12\arctan(2\sin^{2}x-1)+C$。
+(9) 令 $t=\tan x$：化为 $\int\frac{dt}{t\sqrt{1-t^{2}}}=\log\bigl|\frac{t}{1+\sqrt{1-t^{2}}}\bigr|+C$（$\cos2x>0$ 处）。
+(10) 令 $u=\pi/4-x/2$、$t=\sin u$：化为 $-\sqrt2\int\frac{dt}{(1-t^{2})\sqrt{3-2t^{2}}}=-\sqrt2\,\operatorname{artanh}\frac{t}{\sqrt{3-2t^{2}}}+C$。
+(11) $\displaystyle\int\frac{x+\sin x}{1+\cos x}dx=x\tan\frac x2+C$（求导验证；分部积分中对数项相消）。
+(12) 分部积分：$x\operatorname{arcsec}x-\log|x+\sqrt{x^{2}-1}|+C\ (x>1)$。
+(13) $x(\arcsin x)^{2}+2\sqrt{1-x^{2}}\arcsin x-2x+C$。
+(14) $\frac{(2x^{2}-1)\arcsin x+x\sqrt{1-x^{2}}}4+C$。
+(15) 令 $t=\arcsin x$：$\int t\sin t\,dt=x-\sqrt{1-x^{2}}\arcsin x+C$。
+(16) 分部积分：$-\frac{\arcsin x}{2x^{2}}-\frac{\sqrt{1-x^{2}}}{2x}+C$。
+(17) 分部积分：$-\frac{\arcsin x}{1+x}-\sqrt{\frac{1-x}{1+x}}+C$。
+(18) $-\frac{\arctan x}{x}+\log|x|-\frac12\log(1+x^{2})+C$。
+(19) 令 $x=\tan t$：$\int t\cos t\,dt=\frac{x\arctan x+1}{\sqrt{1+x^{2}}}+C$。
+(20) 分部积分：$-\frac{\log(\alpha^{2}+\beta^{2}x^{2})}{x}+2\beta\arctan\frac{\beta x}{\alpha}+C\ (\alpha>0)$。
+(21) 分部积分并部分分式：$-\frac{\log(\alpha+\beta x)}{b(a+bx)}+\frac{\beta}{b(a\beta-b\alpha)}\log\bigl|\frac{\alpha+\beta x}{a+bx}\bigr|+C$（$a\beta\ne b\alpha$）。
+
+\solhead{杂题 VI}{39}
+递推公式均由分部积分或求导验证：
+(i) 见原书提示：平移后分部积分。
+(ii) 对 $I_{p,q}$ 分部积分（$u=(1+x)^{q}$）得第一式；对 $x^{p}(1+x)^{q+1}$ 求导得 $(q+1)I_{p,q}=x^{p}(1+x)^{q+1}-pI_{p-1,q+1}$；代换 $x=-y/(1+y)$ 给出 $1+x=1/(1+y)$、$dx=-dy/(1+y)^{2}$，代入即得第三式。
+(iii) 对右端求导验证（或令 $X=a+bx$ 化为 $\int (X-a)X^{-1/3}dX/b^{2}$ 等直接积分）。
+(iv) 对 $x^{m-1}(1+x^{2})^{-(n-1)}$ 求导：$=(m-1)x^{m-2}(1+x^{2})^{-(n-1)}-2(n-1)x^{m}(1+x^{2})^{-n}$，积分即得。
+(v) 分部积分：$I_n=\frac{x^{n}\sin\beta x}{\beta}-\frac{n}{\beta}J_{n-1}$，$J_n$ 类似。
+(vi) $\cos^{n}x=\cos^{n-2}x-\sin^{2}x\cos^{n-2}x$，对后项分部积分；$J_n$ 类似。
+(vii) $\tan^{n}x=\tan^{n-2}x(\sec^{2}x-1)$，积分得 $I_n=\frac{\tan^{n-1}x}{n-1}-I_{n-2}$。
+(viii) 见原书提示得第一式；交换 $\sin,\cos$ 得第二式。
+(ix) 两次分部积分（先对 $\sin nx$、再对 $\cos nx$）得
+\[
+(m^{2}-n^{2})I_{m,n}=n\sin^{m}x\cos nx-m\sin^{m-1}x\cos x\sin nx+m(m-1)I_{m-2,n}.
+\]
+(x) 记 $A=\int x^{m}\csc^{n-2}x\cot^{2}x\,dx$，则 $I_{m,n}=I_{m,n-2}+A$；由 $\frac{d}{dx}(\csc^{n-2}x\cot x)=-(n-2)\csc^{n-2}x\cot^{2}x-\csc^{n}x$ 分部积分，并用 $\int x^{m-1}\csc^{n-2}x\cot x\,dx=-\frac{x^{m-1}\csc^{n-2}x}{n-2}+\frac{m-1}{n-2}I_{m-2,n-2}$，消去 $A$ 即得所求式。
+(xi) 对 $-b\sin x(a+b\cos x)^{-(n-1)}$ 求导，用 $\cos x=\frac{(a+b\cos x)-a}{b}$、$\sin^{2}x=1-\cos^{2}x$ 展开，即得右端三项。
+(xii) 记 $Q=a\cos^{2}x+2h\cos x\sin x+b\sin^{2}x$，则 $Q''=2(a+b)-4Q$、$Q'^{2}=4(-Q^{2}+(a+b)Q-(ab-h^{2}))$。于是 $-\frac{d}{dx}I_n''$ 展开恰为左端被积式，故两边导数相等；适当选取积分常数即得等式。
+(xiii) 分部积分：$I_{m,n}=\frac{x^{m+1}(\log x)^{n}}{m+1}-\frac{n}{m+1}I_{m,n-1}$。
+
+\solhead{杂题 VI}{40}
+对 $n$ 归纳用第 39 题 (xiii)：$I_{m,n}=\frac{x^{m+1}(\log x)^{n}}{m+1}-\frac{n}{m+1}I_{m,n-1}$（$m\ne-1$），逐次展开得题中有限级数，末项为 $x^{m+1}(-1)^{n}n!/(m+1)^{n+1}$。
+
+\solhead{杂题 VI}{41}
+取 $A=\phi(0)$、$B=\phi'(0)/a$（$a\ne0$），$\psi=\phi-A\cos ax-B\sin ax$ 满足 $\psi''+a^{2}\psi=0$、$\psi(0)=\psi'(0)=0$。能量 $\psi'^{2}+a^{2}\psi^{2}$ 导数为零且初值为零，故 $\psi\equiv0$。写 $A=\rho\cos\epsilon$、$B=-\rho\sin\epsilon$ 即得 $\rho\cos(ax+\epsilon)$ 形式。$a=0$ 时 $\phi$ 为一次函数，是上式的极限情形。
+
+\solhead{杂题 VI}{42}
+$y''=-\omega z' =-\omega^{2}y$，由第 41 题 $y=A\cos\omega x+B\sin\omega x$（$\omega\ne0$），再由 $z=-y'/\omega$ 得 $z=A\sin\omega x-B\cos\omega x$。$\omega=0$ 时 $y,z$ 均为常数。
+
+\solhead{杂题 VI}{43}
+记 $s=\sin\alpha$、$c=\cos\alpha$、$\zeta=x+iy$。则 $\zeta=e^{i\phi}\bigl(1-\frac{is}{1-c^{2}\sin^{2}\phi}\bigr)$。记 $f(\phi)=s/(1-c^{2}\sin^{2}\phi)$，面积
+\[
+\frac12\int_0^{2\pi}\operatorname{Im}(\bar\zeta\zeta')\,d\phi
+=\frac12\int_0^{2\pi}(1+f^{2}-f')\,d\phi
+=\pi+\frac{s^{2}}2\int_0^{2\pi}\frac{d\phi}{(1-c^{2}\sin^{2}\phi)^{2}}.
+\]
+由 $\int_0^{2\pi}\frac{d\phi}{a-c^{2}\sin^{2}\phi}=\frac{2\pi}{\sqrt{a(a-c^{2})}}$ 对 $a$ 求导并令 $a=1$，得该积分 $=\pi(1+s^{2})/s^{3}$。代入：面积 $=\pi+\frac{\pi(1+s^{2})}{2s}=\frac{\pi(1+s)^{2}}{2s}$。
+
+\solhead{杂题 VI}{44}
+取直径为 $x$ 轴，弦端点极角为 $\theta\pm\delta$，中点极坐标为 $(a\cos\delta,\theta)$，弦在 $x$ 轴上投影长 $2a|\sin\theta\sin\delta|=2a\cos\beta$。上半圈：$\sin\theta\ge\cos\beta$，$r^{2}=a^{2}\bigl(1-\cos^{2}\beta\csc^{2}\theta\bigr)$，$\theta\in[\pi/2-\beta,\pi/2+\beta]$。面积
+\[
+\frac12\int r^{2}d\theta=\frac{a^{2}}2\Bigl[2\beta-\cos^{2}\beta\cdot2\tan\beta\Bigr]
+=a^{2}(\beta-\sin\beta\cos\beta).
+\]
+下半圈对称，轨迹为两圈。
+
+\solhead{杂题 VI}{45}
+参数化 $x=a\cos^{3}t$、$y=b\sin^{3}t$（$0\le t\le\pi/2$），弧长元 $ds=3\sin t\cos t\sqrt{a^{2}\cos^{2}t+b^{2}\sin^{2}t}\,dt$。令 $w=a^{2}\cos^{2}t+b^{2}\sin^{2}t$，$dw=2(b^{2}-a^{2})\sin t\cos t\,dt$，长度
+\[
+\frac3{2(b^{2}-a^{2})}\int_{a^{2}}^{b^{2}}\sqrt w\,dw=\frac{b^{3}-a^{3}}{b^{2}-a^{2}}=\frac{a^{2}+ab+b^{2}}{a+b}
+\]
+（$a=b$ 时取极限 $3a/2$，公式仍成立）。
+
+\solhead{杂题 VI}{46}
+设圆心为原点、$A=(b,0)$，切点方向单位向量 $n=(\cos\theta,\sin\theta)$，切线为 $n\cdot x=a$。垂足 $P=A+(a-b\cos\theta)n=an-b\sin\theta\,n^{\perp}$（$n^{\perp}=(-\sin\theta,\cos\theta)$）。求导得 $P'=b\sin\theta\,n+(a-b\cos\theta)n^{\perp}$，故
+\[
+x y'-y x'=P\times P'=a^{2}-ab\cos\theta+b^{2}\sin^{2}\theta.
+\]
+面积 $=\frac12\int_0^{2\pi}(a^{2}-ab\cos\theta+b^{2}\sin^{2}\theta)d\theta=\pi\bigl(a^{2}+\frac12b^{2}\bigr)$。
+
+\solhead{杂题 VI}{47}
+设圆锥曲线光滑、弦 $lx+my+n=0$ 与之交于 $T,T'$。微分形式 $\omega=\frac{dx}{(lx+my+n)(hx+by+f)}$ 中，$\frac{dx}{hx+by+f}=\frac{2dx}{F_y}=-\frac{2dy}{F_x}$ 是圆锥曲线上处处非零的全纯微分（$F$ 为圆锥曲线方程），故 $\omega$ 只在 $T,T'$ 处有单极点且留数互为相反数。另一方面 $PT$ 正比于 $T$ 处切线线性式在 $P$ 处的值，它作为圆锥曲线上的函数只在 $T$ 处为单零点；$PT'$ 类似。故 $\log(PT/PT')$ 的微分与 $\omega$ 有相同极点与留数（差一个常数倍 $\alpha$），两者之差为全纯微分、在有理参数化下只能为零。于是 $\int\omega=\alpha\log(PT/PT')+\beta$。
+
+\solhead{杂题 VI}{48}
+设 $A\ne0$（真二次式）。平移 $X=x+B/A$，$Q=Ax^{2}+2Bx+C=A(X^{2}+\Delta)$，$\Delta=(AC-B^{2})/A^{2}$；分子写为 $\alpha X^{2}+2\beta X+\gamma$（$\alpha=a$，$\gamma$ 为分子在 $x=-B/A$ 处的值）。被积函数
+\[
+\frac1{A^{2}}\Bigl[\frac{\alpha}{X^{2}+\Delta}+\frac{\gamma-\alpha\Delta}{(X^{2}+\Delta)^{2}}+\frac{2\beta X}{(X^{2}+\Delta)^{2}}\Bigr].
+\]
+$\Delta\ne0$ 时用 $\int\frac{dX}{(X^{2}+\Delta)^{2}}=\frac{X}{2\Delta(X^{2}+\Delta)}+\frac1{2\Delta}\int\frac{dX}{X^{2}+\Delta}$，非有理部分系数正比于 $\alpha\Delta+\gamma=\frac{aC+cA-2bB}{A}$；故积分有理当且仅当 $aC+cA-2bB=0$。$\Delta=0$ 即 $AC-B^{2}=0$ 时 $Q$ 为完全平方，积分恒有理。合并即得结论。
+
+\solhead{杂题 VI}{49}
+有理函数 $f/F^{2}$ 的原函数为有理函数，当且仅当它在每个有限极点处留数为零（部分分式中无 $1/(x-r)$ 项）。$F$ 无重因子，极点为 $F$ 的单根 $r$。在 $r$ 处展开：
+\[
+\operatorname{Res}_{x=r}\frac{f}{F^{2}}=\frac{f'(r)F'(r)-f(r)F''(r)}{F'(r)^{3}}.
+\]
+故全部留数为零当且仅当多项式 $f'F'-fF''$ 在 $F$ 的每个根处为零，即被 $F$ 整除（$F$ 无重因子）。
+
+\solhead{杂题 VI}{50}
+记 $D=1-e\cos x$。$\frac{d}{dx}\frac{\sin x}{D}=\frac{\cos x-e}{D^{2}}$，$\frac{d}{dx}\frac{-\cos x}{D}=\frac{\sin x}{D^{2}}$。分子 $\alpha\cos x+\beta\sin x+\gamma=\alpha(\cos x-e)+\beta\sin x+(\gamma+\alpha e)$，故积分 $=\frac{\alpha\sin x-\beta\cos x}{D}+(\gamma+\alpha e)\int\frac{dx}{D^{2}}$。当 $e^{2}\ne1$ 时 $\frac1{D^{2}}=\frac1{1-e^{2}}\bigl(\frac1D+e\frac{\cos x-e}{D^{2}}\bigr)$，而 $\int\frac{dx}{1-e\cos x}$ 不是 $\cos x,\sin x$ 的有理函数（$|e|<1$ 时其周期积分非零、而周期函数的导数周期积分为零；一般情形由 $t=e^{ix}$ 的留数同理）。故积分有理当且仅当 $\gamma+\alpha e=0$，此时积分 $=\frac{\alpha\sin x-\beta\cos x}{1-e\cos x}+C$。
+% ERRATA: e^2=1 时结论不成立（积分恒为 tan(x/2) 的有理函数）；原题应默认 e^2<1。

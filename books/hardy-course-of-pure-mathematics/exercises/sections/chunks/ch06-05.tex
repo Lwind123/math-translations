@@ -1,0 +1,380 @@
+\exgroup{XLVII}
+
+\solhead{XLVII}{1}
+题意：指出 §125 证明中所用辅助函数是曲线与弦在同一横坐标处的纵坐标之差。
+
+弦 $AB$ 通过 $A(a,\phi(a))$ 与 $B(b,\phi(b))$，故弦上横坐标为 $x$ 的点的纵坐标是
+\[
+y_{\text{弦}}=\phi(a)+\frac{x-a}{b-a}\{\phi(b)-\phi(a)\}
+=\phi(b)-\frac{b-x}{b-a}\{\phi(b)-\phi(a)\},
+\]
+后一式由 $\phi(a)=\phi(b)-\{\phi(b)-\phi(a)\}$ 及 $1-\frac{x-a}{b-a}=\frac{b-x}{b-a}$ 得出。曲线上对应点的纵坐标是 $\phi(x)$，于是
+\[
+y_{\text{弦}}-\phi(x)
+=\phi(b)-\phi(x)-\frac{b-x}{b-a}\{\phi(b)-\phi(a)\},
+\]
+正是所给的表达式。它在 $x=a$ 与 $x=b$ 处为零，因为在端点处弦与曲线相遇。附带指出：该式是“弦的纵坐标减去曲线的纵坐标”；若按相反次序作差，则差一个负号。
+
+\solhead{XLVII}{2}
+题意：对 $\phi(x)=x^{2}$ 与 $\phi(x)=x^{3}$ 直接验证中值定理，即找出介于 $a$ 与 $b$ 之间的 $\xi$ 使等式成立。设 $a<b$。
+
+若 $\phi(x)=x^{2}$，则须
+\[
+b^{2}-a^{2}=(b-a)\cdot2\xi,\qquad\text{即}\qquad \xi=\frac{a+b}{2},
+\]
+而 $a<\frac{a+b}{2}<b$，验证完毕。
+
+若 $\phi(x)=x^{3}$，则须
+\[
+\frac{b^{3}-a^{3}}{b-a}=3\xi^{2},\qquad\text{即}\qquad
+\xi^{2}=\frac{a^{2}+ab+b^{2}}{3}:=s.
+\]
+注意 $s=\frac14(a-b)^{2}+\frac1{12}(a+b)^{2}\cdot3$ 一类配方表明 $s\ge0$（事实上 $a^{2}+ab+b^{2}=\frac34(a+b)^{2}+\frac14(a-b)^{2}\ge0$），故 $\xi=\pm\sqrt{s}$ 有实数解；剩下的是说明两个符号中至少一个给出 $a<\xi<b$。分两种情形。
+
+若 $0\notin[a,b]$，则 $a,b$ 同号，$t\mapsto t^{2}$ 在 $[a,b]$ 上单调。此时 $s$ 介于 $a^{2}$ 与 $b^{2}$ 之间：例如 $0<a<b$ 时 $3a^{2}<a^{2}+ab+b^{2}<3b^{2}$，$a<b<0$ 时同理。由连续函数的介值性，$[a,b]$ 中有一点 $\xi$ 使 $\xi^{2}=s$。
+
+若 $0\in[a,b]$，则 $ab\le0$，故 $a^{2}+ab+b^{2}\le a^{2}+b^{2}\le2\max(a^{2},b^{2})$，从而 $\sqrt{s}\le\max(|a|,|b|)$。取与绝对值较大的那个端点同号的 $\xi=\pm\sqrt{s}$，则 $\xi$ 位于 $0$ 与该端点之间，因而位于 $[a,b]$ 之中（除非 $a=b$ 的平凡情形，此时无从谈起 $a<\xi<b$）。
+
+两种情形都得到 $a<\xi<b$ 且 $b^{3}-a^{3}=3(b-a)\xi^{2}$，即中值定理对 $x^{3}$ 成立。
+
+\solhead{XLVII}{3}
+题意：用中值定理证明 §124 末尾的定理：若 $\phi$ 在 $0$ 附近有导数，$\phi'(0)=c$，且 $\lim_{x\to+0}\phi'(x)=a$、$\lim_{x\to-0}\phi'(x)=b$ 都存在，则 $a=b=c$。（这正是 §127 中断言“阶梯函数不是任何函数的导数”的依据。）
+
+先看右侧。任给 $\varepsilon>0$。由 $\phi'(0)=c$ 的定义，存在 $\delta>0$，使当 $0<x<\delta$ 时
+\[
+\left|\frac{\phi(x)-\phi(0)}{x}-c\right|<\varepsilon.
+\]
+对区间 $[0,x]$ 用中值定理，存在 $\xi$，$0<\xi<x<\delta$，使
+\[
+\phi'(\xi)=\frac{\phi(x)-\phi(0)}{x},
+\]
+故 $|\phi'(\xi)-c|<\varepsilon$。另一方面，$\xi$ 可以任意小（取 $x$ 任意小即可），而 $\phi'(\xi)\to a$（当 $\xi\to+0$），于是 $|a-c|\le\varepsilon$。$\varepsilon$ 是任意的，故 $a=c$。
+
+左侧同理：对 $x<0$ 在区间 $[x,0]$ 上用中值定理，得到介于 $x$ 与 $0$ 之间的 $\xi$ 使 $\phi'(\xi)=\{\phi(0)-\phi(x)\}/(0-x)=\{\phi(x)-\phi(0)\}/x$，当 $x\to-0$ 时右端趋于 $c$、左端趋于 $b$，故 $b=c$。于是 $a=b=c$。证毕。
+
+\solhead{XLVII}{4}
+题意：假设所出现的导数都连续，用中值定理证明 §113 定理 (6)，即复合函数的求导法则 $\frac{d}{dx}F\{f(x)\}=F'\{f(x)\}f'(x)$。
+
+按定义，
+\[
+\frac{d}{dx}F\{f(x)\}=\lim_{h\to0}\frac{F\{f(x+h)\}-F\{f(x)\}}{h}.
+\]
+由中值定理，$f(x+h)=f(x)+hf'(\xi)$，其中 $\xi$ 介于 $x$ 与 $x+h$ 之间。再对 $F$ 用一次中值定理（在自变量从 $f(x)$ 变到 $f(x)+hf'(\xi)$ 的区间上），得
+\[
+F\{f(x)+hf'(\xi)\}=F\{f(x)\}+hf'(\xi)\,F'(\xi_{1}),
+\]
+其中 $\xi_{1}$ 介于 $f(x)$ 与 $f(x)+hf'(\xi)$ 之间。于是差商等于 $f'(\xi)F'(\xi_{1})$。当 $h\to0$ 时 $\xi\to x$，且 $hf'(\xi)\to0$（$f'$ 连续从而在 $x$ 附近有界），故 $\xi_{1}\to f(x)$。由 $f'$ 与 $F'$ 的连续性，
+\[
+\lim_{h\to0}f'(\xi)F'(\xi_{1})=f'(x)F'\{f(x)\},
+\]
+这正是要证的求导法则。注意这里用到了导数的连续性；一般的链式法则并不需要这一假设，但那需要 §113 中的直接论证。
+
+\exgroup{XLVIII}
+
+以下各题中，积分常数 $C$ 一律略去不写（或在最后统一加上）；$\log$ 指 §128 所定义的对数函数。
+
+\solhead{XLVIII}{1}
+题意：积分 $\dfrac{Ax+B}{ax^{2}+2bx+c}$，其中 $\Delta=ac-b^{2}$，$D=aB-bA$（设 $a\ne0$）。思路是把分子拆成分母导数的倍数加上常数。
+
+记 $X=ax^{2}+2bx+c$，则 $X'=2ax+2b$，而
+\[
+Ax+B=\frac{A}{2a}(2ax+2b)+\left(B-\frac{Ab}{a}\right)
+=\frac{A}{2a}X'+\frac{D}{a}.
+\]
+由 §130 的公式 (5)，$\int\frac{X'}{X}dx=\log|X|$，故只需再算 $\frac{D}{a}\int\frac{dx}{X}$。配方得
+\[
+X=\frac{(ax+b)^{2}+\Delta}{a},
+\]
+于是令 $u=ax+b$（$du=a\,dx$），
+\[
+\frac{D}{a}\int\frac{dx}{X}
+=D\int\frac{dx}{(ax+b)^{2}+\Delta}
+=\frac{D}{a}\int\frac{du}{u^{2}+\Delta}.
+\]
+
+若 $\Delta<0$，记 $\Delta=-\kappa^{2}$，$\kappa=\sqrt{-\Delta}>0$。由部分分式
+$\frac1{u^{2}-\kappa^{2}}=\frac1{2\kappa}\left(\frac1{u-\kappa}-\frac1{u+\kappa}\right)$ 得
+\[
+\frac{D}{a}\int\frac{du}{u^{2}-\kappa^{2}}
+=\frac{D}{2a\kappa}\log\left|\frac{u-\kappa}{u+\kappa}\right|
+=\frac{D}{2a\sqrt{-\Delta}}
+\log\left|\frac{ax+b-\sqrt{-\Delta}}{ax+b+\sqrt{-\Delta}}\right|,
+\]
+与原书公式一致。
+
+若 $\Delta>0$，由 §128 公式 (6) 及 §130 公式 (4)，
+\[
+\frac{D}{a}\int\frac{du}{u^{2}+\Delta}
+=\frac{D}{a\sqrt{\Delta}}\arctan\frac{u}{\sqrt{\Delta}}
+=\frac{D}{a\sqrt{\Delta}}\arctan\left(\frac{ax+b}{\sqrt{\Delta}}\right).
+\]
+合起来，
+\[
+\int\frac{Ax+B}{ax^{2}+2bx+c}\,dx
+=\frac{A}{2a}\log|X|+\frac{D}{a\sqrt{\Delta}}
+\arctan\left(\frac{ax+b}{\sqrt{\Delta}}\right)\qquad(\Delta>0).
+\]
+注意：原书此式中反正切项的系数写作 $D/(2a\sqrt{\Delta})$，少了因子 $2$；求导验算即可看出应为 $D/(a\sqrt{\Delta})$。另外原书把 $X$ 写作 $ax^{2}+bx+c$，应为 $ax^{2}+2bx+c$。
+% ERRATA: XLVIII.1 原书 X=ax^2+bx+c 应为 ax^2+2bx+c；Delta>0 时系数 D/(2a sqrt(Delta)) 应为 D/(a sqrt(Delta))。
+
+\solhead{XLVIII}{2}
+题意：在 $ac=b^{2}$（即 $\Delta=0$）的特殊情形求同一积分。
+
+此时 $X=ax^{2}+2bx+c=\dfrac{(ax+b)^{2}}{a}$。沿用上一题的拆分，
+\[
+\int\frac{Ax+B}{X}dx=\frac{A}{2a}\log|X|+\frac{D}{a}\int\frac{dx}{X}.
+\]
+而 $\frac{A}{2a}\log|X|=\frac{A}{2a}\log\frac{(ax+b)^{2}}{|a|}
+=\frac{A}{a}\log|ax+b|+\text{常数}$，并且
+\[
+\frac{D}{a}\int\frac{dx}{X}=D\int\frac{dx}{(ax+b)^{2}}
+=-\frac{D}{a(ax+b)}.
+\]
+于是积分等于 $-\dfrac{D}{a(ax+b)}+\dfrac{A}{a}\log|ax+b|$（差一个常数），与原书一致。
+
+\solhead{XLVIII}{3}
+题意：$R(x)=P(x)/Q(x)$，$Q$ 的根 $\alpha$ 都是实数且互不相同，$\deg P<\deg Q$；证明积分是 $\sum\frac{P(\alpha)}{Q'(\alpha)}\log|x-\alpha|$，求和遍及一切根。
+
+由 §117 的部分分式分解，$R(x)=\sum_{\alpha}\frac{A_{\alpha}}{x-\alpha}$（无多项式部分，因为 $\deg P<\deg Q$；每个根都是单根，故只有一次项）。固定一个根 $\alpha$，把等式两边乘以 $x-\alpha$ 再令 $x\to\alpha$：右边趋于 $A_{\alpha}$（其余各项都含因子 $x-\alpha$ 而趋于零），左边是
+\[
+(x-\alpha)\frac{P(x)}{Q(x)}=\frac{P(x)}{Q(x)/(x-\alpha)}
+\longrightarrow\frac{P(\alpha)}{Q'(\alpha)},
+\]
+因为 $\frac{Q(x)}{x-\alpha}=\frac{Q(x)-Q(\alpha)}{x-\alpha}\to Q'(\alpha)$（这里用了 $Q(\alpha)=0$）。故 $A_{\alpha}=P(\alpha)/Q'(\alpha)$。逐项积分并用 §130 的 $\int\frac{dx}{x-\alpha}=\log|x-\alpha|$，即得
+\[
+\int R(x)\,dx=\sum_{\alpha}\frac{P(\alpha)}{Q'(\alpha)}\log|x-\alpha|.
+\]
+证毕。
+
+\solhead{XLVIII}{4}
+题意：$Q$ 的根都是实数，$\alpha$ 是二重根、其余根 $\beta$ 都是单根，$\deg P<\deg Q$；求积分中 $1/(x-\alpha)$、$\log|x-\alpha|$、$\log|x-\beta|$ 的系数。
+
+部分分式形如
+\[
+R(x)=\frac{A_{2}}{(x-\alpha)^{2}}+\frac{A_{1}}{x-\alpha}
++\sum_{\beta}\frac{B_{\beta}}{x-\beta},
+\]
+积分后 $1/(x-\alpha)$ 的系数是 $-A_{2}$，$\log|x-\alpha|$ 的系数是 $A_{1}$，$\log|x-\beta|$ 的系数是 $B_{\beta}$。单根处与上一题同理，$B_{\beta}=P(\beta)/Q'(\beta)$。
+
+为求 $A_{2},A_{1}$，写 $Q(x)=(x-\alpha)^{2}S(x)$，其中 $S(\alpha)\ne0$。则
+\[
+Q''(\alpha)=2S(\alpha),\qquad Q'''(\alpha)=6S'(\alpha)
+\]
+（对 $Q=(x-\alpha)^{2}S$ 求导两次、三次后令 $x=\alpha$ 即得）。另一方面，
+\[
+(x-\alpha)^{2}R(x)=\frac{P(x)}{S(x)}=:g(x),
+\]
+而部分分式给出 $g(x)=A_{2}+A_{1}(x-\alpha)+O((x-\alpha)^{2})$，故 $A_{2}=g(\alpha)$，$A_{1}=g'(\alpha)$。于是
+\[
+A_{2}=\frac{P(\alpha)}{S(\alpha)}=\frac{2P(\alpha)}{Q''(\alpha)},
+\qquad\text{故}\qquad
+A=-A_{2}=-\frac{2P(\alpha)}{Q''(\alpha)};
+\]
+\begin{align*}
+A_{1}=g'(\alpha)
+&=\frac{P'(\alpha)S(\alpha)-P(\alpha)S'(\alpha)}{S(\alpha)^{2}}\\
+&=\frac{P'(\alpha)\frac{Q''(\alpha)}2-P(\alpha)\frac{Q'''(\alpha)}6}
+{\left(\frac{Q''(\alpha)}2\right)^{2}}\\
+&=\frac{2\{3P'(\alpha)Q''(\alpha)-P(\alpha)Q'''(\alpha)\}}
+{3\{Q''(\alpha)\}^{2}}=A'.
+\end{align*}
+因此
+\[
+\int R(x)\,dx=\frac{A}{x-\alpha}+A'\log|x-\alpha|
++\sum_{\beta}B_{\beta}\log|x-\beta|,
+\]
+其中 $A,A',B_{\beta}$ 如上。注意原书 $A'$ 的公式中写作 $P(a)$，应为 $P(\alpha)$。
+% ERRATA: XLVIII.4 原书 A' 公式中 P(a) 应为 P(alpha)。
+
+\solhead{XLVIII}{5}
+题意：计算 $\displaystyle\int\frac{dx}{\{(x-1)(x^{2}+1)\}^{2}}$。原书已给出复部分分式与答案，这里用实部分分式求解并核对。
+
+被积函数是实有理函数，分母为 $(x-1)^{2}(x^{2}+1)^{2}$。按 §130 的实形式设
+\[
+\frac{1}{(x-1)^{2}(x^{2}+1)^{2}}
+=\frac{u}{x-1}+\frac{v}{(x-1)^{2}}
++\frac{px+q}{x^{2}+1}+\frac{rx+s}{(x^{2}+1)^{2}}.
+\]
+通分后分子恒等于 $1$：
+\[
+1=\bigl[u(x-1)+v\bigr](x^{2}+1)^{2}
++\bigl[(px+q)(x^{2}+1)+(rx+s)\bigr](x-1)^{2}.
+\]
+令 $x=1$ 得 $1=4v$，即 $v=\frac14$；对恒等式求导后再令 $x=1$ 得
+$0=4u+8v$，即 $u=-\frac12$（这也正是第 4 题的方法：
+$u$ 是 $(x^{2}+1)^{-2}$ 在 $x=1$ 处的导数 $-4/2^{3}=-\frac12$）。
+再比较系数：$x^{5}$ 的系数给 $u+p=0$，即 $p=\frac12$；
+$x^{4}$ 的系数给 $(v-u)+(q-2p)=0$，即 $q=\frac14$；
+$x^{3}$ 的系数给 $2u+(2p+r-2q)=0$，即 $r=\frac12$；
+令 $x=0$ 给 $(v-u)+(q+s)=1$，即 $s=0$。于是
+\[
+\frac{1}{(x-1)^{2}(x^{2}+1)^{2}}
+=-\frac{1}{2(x-1)}+\frac{1}{4(x-1)^{2}}
++\frac{2x+1}{4(x^{2}+1)}+\frac{x}{2(x^{2}+1)^{2}}.
+\]
+这与原书的复部分分式一致：把
+$-\frac{i}{8(x-i)^{2}}+\frac{i}{8(x+i)^{2}}
++\frac{2-i}{8(x-i)}+\frac{2+i}{8(x+i)}$ 的共轭项合并，
+正好得到后两项。逐项积分：
+$\int-\frac{dx}{2(x-1)}=-\frac12\log|x-1|$，
+$\int\frac{dx}{4(x-1)^{2}}=-\frac1{4(x-1)}$，
+$\int\frac{2x+1}{4(x^{2}+1)}dx
+=\frac14\log(x^{2}+1)+\frac14\arctan x$
+（前一部分用 §130 公式 (5)，后一部分用 §128 公式 (6)），
+$\int\frac{x\,dx}{2(x^{2}+1)^{2}}=-\frac1{4(x^{2}+1)}$
+（令 $u=x^{2}+1$）。合起来，
+\[
+\int\frac{dx}{\{(x-1)(x^{2}+1)\}^{2}}
+=-\frac{1}{4(x-1)}-\frac{1}{4(x^{2}+1)}
+-\frac12\log|x-1|+\frac14\log(x^{2}+1)+\frac14\arctan x,
+\]
+与原书答案完全一致。求导验算：右端导数通分后分子为 $1$、
+分母为 $(x-1)^{2}(x^{2}+1)^{2}$，故答案正确。
+
+\solhead{XLVIII}{6}
+题意：积分所列八个有理函数。以下设参数处于一般位置（分母的根互不相同、有关常数非零），退化情形在注中说明；每个结果都可用求导验算。
+
+(1) $\dfrac{x}{(x-a)(x-b)(x-c)}$（$a,b,c$ 互不相同）。由第 3 题的公式（$P(x)=x$，$Q(x)=(x-a)(x-b)(x-c)$，$Q'(a)=(a-b)(a-c)$ 等），
+\begin{align*}
+\int\frac{x\,dx}{(x-a)(x-b)(x-c)}
+&=\frac{a}{(a-b)(a-c)}\log|x-a|\\
+&\quad+\frac{b}{(b-a)(b-c)}\log|x-b|\\
+&\quad+\frac{c}{(c-a)(c-b)}\log|x-c|.
+\end{align*}
+
+(2) $\dfrac{x}{(x-a)^{2}(x-b)}$（$a\ne b$）。设部分分式为
+$\frac{A}{(x-a)^{2}}+\frac{B}{x-a}+\frac{C}{x-b}$。令 $x=a$ 得
+$A=\frac{a}{a-b}$；令 $x=b$ 得 $C=\frac{b}{(b-a)^{2}}$；比较 $x^{2}$ 的系数得
+$B+C=0$，即 $B=-\frac{b}{(a-b)^{2}}$。积分得
+\[
+-\frac{a}{(a-b)(x-a)}+\frac{b}{(a-b)^{2}}\log\left|\frac{x-b}{x-a}\right|.
+\]
+
+(3) $\dfrac{x}{(x-a)^{2}(x-b)^{2}}$（$a\ne b$）。设部分分式为
+$\frac{A}{(x-a)^{2}}+\frac{B}{x-a}+\frac{C}{(x-b)^{2}}+\frac{D}{x-b}$。
+由第 4 题的方法，$A=\frac{a}{(a-b)^{2}}$，$C=\frac{b}{(a-b)^{2}}$，
+$B=\left.\frac{d}{dx}\frac{x}{(x-b)^{2}}\right|_{x=a}
+=\frac{-a-b}{(a-b)^{3}}$，$D=-B=\frac{a+b}{(a-b)^{3}}$。积分得
+\[
+-\frac{1}{(a-b)^{2}}\left(\frac{a}{x-a}+\frac{b}{x-b}\right)
++\frac{a+b}{(a-b)^{3}}\log\left|\frac{x-b}{x-a}\right|.
+\]
+
+(4) $\dfrac{x}{(x-a)^{3}}=\dfrac{1}{(x-a)^{2}}+\dfrac{a}{(x-a)^{3}}$，积分得
+\[
+-\frac{1}{x-a}-\frac{a}{2(x-a)^{2}}.
+\]
+
+(5) $\dfrac{x}{(x^{2}+a^{2})(x^{2}+b^{2})}$（$a^{2}\ne b^{2}$）。令 $u=x^{2}$，$du=2x\,dx$：
+\[
+\int\frac{x\,dx}{(x^{2}+a^{2})(x^{2}+b^{2})}
+=\frac12\int\frac{du}{(u+a^{2})(u+b^{2})}
+=\frac{1}{2(b^{2}-a^{2})}\log\frac{x^{2}+a^{2}}{x^{2}+b^{2}}.
+\]
+（若 $a^{2}=b^{2}$，则积分是 $-\frac1{2(x^{2}+a^{2})}$。）
+
+(6) $\dfrac{x^{2}}{(x^{2}+a^{2})(x^{2}+b)^{2}}$（按原书印刷；设 $a\ne0$，$b>0$，$a^{2}\ne b$）。
+以 $u=x^{2}$ 作部分分式：
+\[
+\frac{u}{(u+a^{2})(u+b)^{2}}
+=\frac{\alpha}{u+a^{2}}+\frac{\beta}{u+b}+\frac{\gamma}{(u+b)^{2}},
+\]
+其中 $\alpha=-\dfrac{a^{2}}{(a^{2}-b)^{2}}$，
+$\beta=\dfrac{a^{2}}{(a^{2}-b)^{2}}$，
+$\gamma=-\dfrac{b}{a^{2}-b}$
+（分别令 $u=-a^{2}$、比较 $u^{2}$ 系数、令 $u=-b$ 得出）。
+再用 $\int\frac{dx}{x^{2}+a^{2}}=\frac1a\arctan\frac{x}{a}$、
+$\int\frac{dx}{x^{2}+b}=\frac1{\sqrt b}\arctan\frac{x}{\sqrt b}$ 与
+$\int\frac{dx}{(x^{2}+b)^{2}}=\frac{x}{2b(x^{2}+b)}+\frac1{2b\sqrt b}\arctan\frac{x}{\sqrt b}$，
+合并反正切项后得
+\[
+-\frac{a}{(a^{2}-b)^{2}}\arctan\frac{x}{a}
++\frac{a^{2}+b}{2\sqrt b\,(a^{2}-b)^{2}}\arctan\frac{x}{\sqrt b}
+-\frac{x}{2(a^{2}-b)(x^{2}+b)}.
+\]
+注：此式中 $(x^{2}+b)^{2}$ 与前后各式的记号不一致，疑为 $(x^{2}+b^{2})^{2}$ 之误；
+若按后者读（$a^{2}\ne b^{2}$），同样的方法给出
+\[
+-\frac{a}{(a^{2}-b^{2})^{2}}\arctan\frac{x}{a}
++\frac{a^{2}+b^{2}}{2b(a^{2}-b^{2})^{2}}\arctan\frac{x}{b}
+-\frac{x}{2(a^{2}-b^{2})(x^{2}+b^{2})}.
+\]
+% ERRATA: XLVIII.6 第六式 (x^2+b)^2 疑为 (x^2+b^2)^2；解答按原文求解并附改读结果。
+
+(7) $\dfrac{x^{2}-a^{2}}{x^{2}(x^{2}+a^{2})}$（$a\ne0$）。部分分式：
+$\dfrac{x^{2}-a^{2}}{x^{2}(x^{2}+a^{2})}=-\dfrac1{x^{2}}+\dfrac{2}{x^{2}+a^{2}}$
+（比较分子：$-(x^{2}+a^{2})+2x^{2}=x^{2}-a^{2}$）。积分得
+\[
+\frac1x+\frac{2}{a}\arctan\frac{x}{a}.
+\]
+
+(8) $\dfrac{x^{2}-a^{2}}{x(x^{2}+a^{2})^{2}}$（$a\ne0$）。设部分分式为
+$\frac{A}{x}+\frac{Bx}{x^{2}+a^{2}}+\frac{Dx}{(x^{2}+a^{2})^{2}}$
+（被积函数是奇函数，故只需这些项）。比较
+$x^{2}-a^{2}=A(x^{2}+a^{2})^{2}+Bx^{2}(x^{2}+a^{2})+Dx^{2}$ 的系数：
+常数项给 $A=-\frac1{a^{2}}$，$x^{4}$ 项给 $B=\frac1{a^{2}}$，
+$x^{2}$ 项给 $D=2$。积分得
+\[
+-\frac1{a^{2}}\log|x|+\frac1{2a^{2}}\log(x^{2}+a^{2})-\frac1{x^{2}+a^{2}}
+=\frac1{2a^{2}}\log\frac{x^{2}+a^{2}}{x^{2}}-\frac1{x^{2}+a^{2}}.
+\]
+
+\solhead{XLVIII}{7}
+题意：证明三个四次分母的积分公式。思路是把被积函数拆成
+$\frac{1+x^{2}}{1+x^{4}}$ 与 $\frac{1-x^{2}}{1+x^{4}}$ 的组合，分子分母同除以 $x^{2}$
+后分别作代换 $t=x-\frac1x$ 与 $t=x+\frac1x$。
+
+记 $I=\int\frac{dx}{1+x^{4}}$，$J=\int\frac{x^{2}dx}{1+x^{4}}$。则
+\[
+I+J=\int\frac{1+x^{2}}{1+x^{4}}dx
+=\int\frac{1+\frac1{x^{2}}}{x^{2}+\frac1{x^{2}}}dx
+=\int\frac{1+\frac1{x^{2}}}{\left(x-\frac1x\right)^{2}+2}dx.
+\]
+令 $t=x-\frac1x$，$dt=\left(1+\frac1{x^{2}}\right)dx$，得
+$I+J=\int\frac{dt}{t^{2}+2}=\frac1{\sqrt2}\arctan\frac{t}{\sqrt2}
+=\frac1{\sqrt2}\arctan\frac{x^{2}-1}{\sqrt2\,x}$。
+又
+\[
+I-J=\int\frac{1-x^{2}}{1+x^{4}}dx
+=-\int\frac{1-\frac1{x^{2}}}{x^{2}+\frac1{x^{2}}}dx
+=-\int\frac{1-\frac1{x^{2}}}{\left(x+\frac1x\right)^{2}-2}dx.
+\]
+令 $t=x+\frac1x$，$dt=\left(1-\frac1{x^{2}}\right)dx$，得
+$I-J=-\int\frac{dt}{t^{2}-2}
+=-\frac1{2\sqrt2}\log\left|\frac{t-\sqrt2}{t+\sqrt2}\right|
+=\frac1{2\sqrt2}\log\frac{x^{2}+\sqrt2\,x+1}{x^{2}-\sqrt2\,x+1}$。
+两式相加、相减再除以 $2$，并注意
+$\arctan\frac{x^{2}-1}{\sqrt2\,x}$ 与 $\arctan\frac{\sqrt2\,x}{1-x^{2}}$
+的宗量互为负倒数，故两者相差一个常数（在 $x\ne\pm1$ 的每个区间上），便得到
+\[
+I=\frac1{4\sqrt2}\left\{
+\log\frac{1+\sqrt2\,x+x^{2}}{1-\sqrt2\,x+x^{2}}
++2\arctan\frac{\sqrt2\,x}{1-x^{2}}\right\},
+\]
+\[
+J=\frac1{4\sqrt2}\left\{
+-\log\frac{1+\sqrt2\,x+x^{2}}{1-\sqrt2\,x+x^{2}}
++2\arctan\frac{\sqrt2\,x}{1-x^{2}}\right\},
+\]
+即前两个公式。第三个公式同理：记 $K=\int\frac{dx}{1+x^{2}+x^{4}}$，把
+$\frac{2}{1+x^{2}+x^{4}}=\frac{1+x^{2}}{1+x^{2}+x^{4}}+\frac{1-x^{2}}{1+x^{2}+x^{4}}$，
+分子分母同除以 $x^{2}$：
+\[
+\int\frac{1+x^{2}}{1+x^{2}+x^{4}}dx
+=\int\frac{1+\frac1{x^{2}}}{\left(x-\frac1x\right)^{2}+3}dx
+=\frac1{\sqrt3}\arctan\frac{x^{2}-1}{\sqrt3\,x},
+\]
+\[
+\int\frac{1-x^{2}}{1+x^{2}+x^{4}}dx
+=-\int\frac{1-\frac1{x^{2}}}{\left(x+\frac1x\right)^{2}-1}dx
+=\frac12\log\frac{x^{2}+x+1}{x^{2}-x+1}.
+\]
+两式相加再除以 $2$，并同样把反正切的宗量换成负倒数（差一个常数），得
+\[
+K=\frac1{4\sqrt3}\left\{
+\sqrt3\log\frac{1+x+x^{2}}{1-x+x^{2}}
++2\arctan\frac{\sqrt3\,x}{1-x^{2}}\right\},
+\]
+即第三个公式。附带说明：三个公式右端的反正切项在 $x=\pm1$ 处有跳跃，
+故它们是在不含 $\pm1$ 的区间上成立的原函数；被积函数本身处处光滑，
+在跨过 $\pm1$ 时须在不同区间上取不同的积分常数。证毕。

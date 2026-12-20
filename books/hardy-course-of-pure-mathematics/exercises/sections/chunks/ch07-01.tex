@@ -1,0 +1,328 @@
+\chapter{第七章（Chapter VII）习题解答}
+
+\exgroup{LV}
+
+\solhead{LV}{1}
+题意：对 $r$ 次多项式应用泰勒定理，得到有限展开式。
+
+$f$ 是 $r$ 次多项式时，$f^{(r)}$ 是常数，而 $n>r$ 时 $f^{(n)}(x)\equiv0$。在 §147 的定理中取 $n=r+1$，余项 $\frac{h^{r+1}}{(r+1)!}f^{(r+1)}(a+\theta_{r+1}h)$ 为零，于是
+\[
+f(a+h)=f(a)+hf'(a)+\frac{h^{2}}{2!}f''(a)+\dots+\frac{h^{r}}{r!}f^{(r)}(a),
+\]
+这对一切 $a,h$ 成立，是纯代数恒等式。例如 $f(x)=x^{r}$ 时它就是二项式展开。
+
+\solhead{LV}{2}
+题意：对 $f(x)=1/x$ 应用泰勒定理（$x,x+h>0$）。
+
+$f^{(k)}(x)=(-1)^{k}k!\,x^{-k-1}$（$k\ge0$，归纳可得）。以 $x$ 为展开点、$h$ 为增量用 §147 定理：
+\[
+\frac1{x+h}=\sum_{k=0}^{n-1}\frac{h^{k}}{k!}(-1)^{k}k!\,x^{-k-1}
++\frac{h^{n}}{n!}(-1)^{n}n!\,(x+\theta_{n}h)^{-n-1},
+\]
+即
+\[
+\frac{1}{x+h}=\frac1x-\frac{h}{x^{2}}+\frac{h^{2}}{x^{3}}-\dots
++\frac{(-1)^{n-1}h^{n-1}}{x^{n}}
++\frac{(-1)^{n}h^{n}}{(x+\theta_{n}h)^{n+1}},\qquad0<\theta_{n}<1.
+\]
+与原书提示核对：几何级数求和给出余项 $(-1)^{n}h^{n}/\{x^{n}(x+h)\}$；当 $x,x+h>0$ 时 $x^{n}(x+h)$ 介于 $x^{n+1}$ 与 $(x+h)^{n+1}$ 之间（设 $h>0$；$h<0$ 时不等号方向互换），故由介值性存在 $\theta_{n}\in(0,1)$ 使 $x^{n}(x+h)=(x+\theta_{n}h)^{n+1}$，两种余项一致。
+
+\solhead{LV}{3}
+题意：写出 $\sin(x+h)$、$\cos(x+h)$ 展开到 $h^{2n}$ 与 $h^{2n+1}$ 的公式。
+
+$\sin x$ 的各阶导数依次是 $\cos x,-\sin x,-\cos x,\sin x,\dots$，周期为 $4$；$\cos x$ 的依次是 $-\sin x,-\cos x,\sin x,\cos x,\dots$。对 $\sin$ 用 §147 定理、取阶数 $2n$（即展开到 $h^{2n-1}$ 项、余项为 $2n$ 阶）：
+\begin{multline*}
+\sin(x+h)=\sin x+h\cos x-\frac{h^{2}}{2!}\sin x-\frac{h^{3}}{3!}\cos x+\dots\\
++(-1)^{n-1}\frac{h^{2n-1}}{(2n-1)!}\cos x
++(-1)^{n}\frac{h^{2n}}{(2n)!}\sin(x+\theta_{2n}h).
+\end{multline*}
+（规律：$h^{2k}$ 项系数 $(-1)^{k}\sin x/(2k)!$，$h^{2k+1}$ 项系数 $(-1)^{k}\cos x/(2k+1)!$；余项中 $2n$ 阶导数是 $(-1)^{n}\sin$。）
+同理 $\cos$ 展开到 $h^{2n}$ 项：
+\begin{multline*}
+\cos(x+h)=\cos x-h\sin x-\frac{h^{2}}{2!}\cos x+\frac{h^{3}}{3!}\sin x+\dots\\
++(-1)^{n}\frac{h^{2n}}{(2n)!}\cos x
++(-1)^{n+1}\frac{h^{2n+1}}{(2n+1)!}\sin(x+\theta_{2n+1}h).
+\end{multline*}
+展开到 $h^{2n+1}$ 项时，只需再多写一项、余项阶数加一：
+\begin{multline*}
+\sin(x+h)=\sin x+h\cos x-\dots+(-1)^{n}\frac{h^{2n+1}}{(2n+1)!}\cos x\\
++(-1)^{n+1}\frac{h^{2n+2}}{(2n+2)!}\sin(x+\theta_{2n+2}h),
+\end{multline*}
+\begin{multline*}
+\cos(x+h)=\cos x-h\sin x-\dots+(-1)^{n+1}\frac{h^{2n+1}}{(2n+1)!}\sin x\\
++(-1)^{n+1}\frac{h^{2n+2}}{(2n+2)!}\cos(x+\theta_{2n+2}h).
+\end{multline*}
+
+\solhead{LV}{4}
+题意：对幂函数应用泰勒定理，得到二项式展开的余项形式。
+
+设 $f(t)=t^{m}$，则 $f^{(k)}(t)=m(m-1)\dots(m-k+1)t^{m-k}$，故 $\frac{1}{k!}f^{(k)}(x)=\binom{m}{k}x^{m-k}$。在 $x$ 处展开、增量为 $h$，§147 定理给出
+\[
+(x+h)^{m}=x^{m}+\binom{m}{1}x^{m-1}h+\dots
++\binom{m}{n-1}x^{m-n+1}h^{n-1}
++\binom{m}{n}(x+\theta_{n}h)^{m-n}h^{n}.
+\]
+当 $m$ 为正整数、$n\le m$ 时 $f$ 是多项式，公式对一切 $x,h$ 成立。当 $m$ 为任意实数、区间 $[x,x+h]$ 位于正半轴上时，$t^{m}$ 在该区间上有各阶导数，公式对一切正整数 $n$ 成立（原书说区间不含 $0$；若区间在负半轴上，非整数次幂在实数范围内一般无定义，见文件末勘误）。若区间跨过 $0$，则需要 $f$ 的直到 $n$ 阶导数在整个区间上存在：当 $m$ 为整数时显然成立；当 $m$ 为分母是奇数的有理数（实根式有定义）且 $m-n>0$ 时，$f^{(n)}(t)=\text{常数}\cdot t^{m-n}$ 在 $t=0$ 处连续且取值为 $0$，低阶导数亦然，§147 的证明（罗尔定理）仍可用，公式成立。
+
+\solhead{LV}{5}
+题意：$f(x)=1/x$、$x<0<x+h$ 时中值定理公式不成立。
+
+此时 $h>0$，$f(x+h)=1/(x+h)>0$，$f(x)=1/x<0$，故 $f(x+h)-f(x)>0$。而 $f'(t)=-1/t^{2}<0$（$t\ne0$），故对任何 $\theta_{1}$（只要 $x+\theta_{1}h\ne0$）都有 $hf'(x+\theta_{1}h)=-h/(x+\theta_{1}h)^{2}<0$，两边符号相反，方程不可能成立。原因是 $f$ 在 $0$ 处无定义、不连续，§125（及 §147）的假设——$f$ 在整个闭区间上有导数——不满足。
+
+\solhead{LV}{6}
+题意：$f(x)=x^{1/3}$、$x=-a$、$h=2a$ 时求满足中值公式的 $\theta_{1}$。
+
+设 $a>0$。$f(-a)=-a^{1/3}$，$f(a)=a^{1/3}$，左端差为 $2a^{1/3}$。$f'(t)=\frac{1}{3t^{2/3}}=\frac{1}{3|t|^{2/3}}$（$t\ne0$），在 $t=-a+2a\theta_{1}=a(2\theta_{1}-1)$ 处，
+\[
+hf'(x+\theta_{1}h)=2a\cdot\frac{1}{3a^{2/3}|2\theta_{1}-1|^{2/3}}
+=\frac{2a^{1/3}}{3|2\theta_{1}-1|^{2/3}}.
+\]
+令它等于 $2a^{1/3}$，得 $|2\theta_{1}-1|^{2/3}=1/3$，即 $|2\theta_{1}-1|=(1/3)^{3/2}=\sqrt3/9$，故
+\[
+\theta_{1}=\frac12\pm\frac{\sqrt3}{18},
+\]
+两值都在 $(0,1)$ 内。虽然 $f'$ 在 $0$ 处不存在、定理假设不满足，结论仍成立，且 $\theta_{1}$ 有两个。
+
+\solhead{LV}{7}
+题意：牛顿法 $\xi\mapsto\xi-f(\xi)/f'(\xi)$ 的误差是二阶的。
+
+设真根为 $\xi+h$，即 $f(\xi+h)=0$。由二阶中值定理（§147 式 (2)），
+\[
+0=f(\xi)+hf'(\xi)+\frac12h^{2}f''(\xi+\theta_{2}h),
+\qquad
+h=-\frac{f(\xi)}{f'(\xi)}-\frac12h^{2}\frac{f''(\xi+\theta_{2}h)}{f'(\xi)}.
+\]
+于是取新近似值 $\xi_{1}=\xi-f(\xi)/f'(\xi)$ 时，误差为
+\[
+(\xi+h)-\xi_{1}=h+\frac{f(\xi)}{f'(\xi)}
+=-\frac12h^{2}\frac{f''(\xi+\theta_{2}h)}{f'(\xi)}.
+\]
+若根为单根，$f'$ 在根附近不为零；$h$ 足够小时存在 $K>0$ 使所论区间上 $|f'|>K$，又 $f''$ 连续故有界，设 $|f''|\le M$。则误差 $\le \frac{M}{2K}h^{2}$，是 $h$ 的二阶量。同时由中值定理 $f(\xi)=f(\xi)-f(\xi+h)=-hf'(\xi+\theta_{1}h)$，故 $|f(\xi)|$ 与 $|h|$ 同阶（一阶）。这就是牛顿法二次收敛的原因：每迭代一次，有效数字位数大约翻倍。
+
+\solhead{LV}{8}
+题意：用牛顿法解 $x^{2}=2$，初值 $\xi=3/2$。
+
+$f(x)=x^{2}-2$，$f'(x)=2x$，迭代公式 $\xi\mapsto\xi-\frac{\xi^{2}-2}{2\xi}=\frac12\left(\xi+\frac{2}{\xi}\right)$。取 $\xi=3/2$：修正量 $h=-\frac{(9/4)-2}{3}=-\frac{1}{12}$，新近似 $17/12=1.4166\dots$。再迭代：$\frac12\left(\frac{17}{12}+\frac{24}{17}\right)=\frac{577}{408}=1.41421\dots$。与 $\sqrt2=1.41421356\dots$ 比较，$577/408=1.41421568\dots$，误差约 $2.1\times10^{-6}$，精确到小数点后 $5$ 位，与原书提示一致。
+
+\solhead{LV}{9}
+题意：对 $x^{2}=1+y$ 用两次牛顿法，得到 $\sqrt{1+y}$ 的四阶精度近似。
+
+$f(x)=x^{2}-1-y$，初值 $\xi=1$ 给出 $\xi_{1}=1-\frac{-y}{2}=1+\frac12y$。再迭代一次：
+\[
+\xi_{2}=\xi_{1}-\frac{\xi_{1}^{2}-(1+y)}{2\xi_{1}}
+=1+\frac12y-\frac{y^{2}/4}{2+y},
+\]
+因为 $\xi_{1}^{2}-(1+y)=(1+y+\frac14y^{2})-(1+y)=\frac14y^{2}$，$2\xi_{1}=2+y$。误差阶数：记 $s=\sqrt{1+y}$。$\xi_{1}^{2}-s^{2}=\frac14y^{2}$，即 $(\xi_{1}-s)(\xi_{1}+s)=\frac14y^{2}$，而 $\xi_{1}+s\to2$（$y\to0$），故 $\xi_{1}-s=O(y^{2})$。牛顿迭代对平方根有精确误差公式 $\xi_{2}-s=\frac{(\xi_{1}-s)^{2}}{2\xi_{1}}$（由 $\xi_{2}=\frac12(\xi_{1}+s^{2}/\xi_{1})$ 直接验算），故 $\xi_{2}-s=O(y^{4})$，即误差是四阶的。事实上展开可得 $\xi_{2}-s=\frac{y^{4}}{128}+O(y^{5})$。
+
+\solhead{LV}{10}
+题意：修正项再加 $-\frac12 f^{2}f''/f'^{3}$ 后误差为三阶。
+
+设真根为 $\xi+h$，$f,f',f''$ 均在 $\xi$ 处取值。假设 $f'''$ 在根附近有界（原书说「一般」即指此类光滑情形）。三阶展开：
+\[
+0=f+hf'+\frac12h^{2}f''+O(h^{3}),
+\qquad
+h=-\frac{f}{f'}-\frac{h^{2}f''}{2f'}+O(h^{3}).
+\]
+由第 7 题，$h=-\frac{f}{f'}+O(h^{2})$，故 $h^{2}=\frac{f^{2}}{f'^{2}}+O(h^{3})$。代回：
+\[
+h=-\frac{f}{f'}-\frac12\frac{f^{2}f''}{f'^{3}}+O(h^{3}).
+\]
+因此取根的近似值为 $\xi-\frac{f}{f'}-\frac12\frac{f^{2}f''}{f'^{3}}$ 时，误差是 $O(h^{3})$，即三阶的。
+
+\solhead{LV}{11}
+题意：$\sin x=\alpha x$（$\alpha$ 小）在 $\pi$ 附近的根的逐次近似。
+
+设根为 $x=\pi+u$，则 $\sin x=-\sin u=-u+\frac{u^{3}}{6}-\dots$，方程化为
+\[
+-u+O(u^{3})=\alpha(\pi+u),\qquad\text{即}\qquad
+u=-\alpha\pi-\alpha u+O(u^{3}).
+\]
+$\alpha$ 小时根在 $\pi$ 附近（由介值定理，$\sin x-\alpha x$ 在 $\pi$ 两侧变号），$u=O(\alpha)$。先得 $u=-\alpha\pi+O(\alpha^{2})$，即 $x=(1-\alpha)\pi+O(\alpha^{2})$，比 $\pi$ 本身（误差 $O(\alpha)$）更好。再把 $u=-\alpha\pi+O(\alpha^{2})$ 代回 $u=-\alpha\pi-\alpha u+O(u^{3})$：
+\[
+u=-\alpha\pi+\alpha^{2}\pi+O(\alpha^{3}),\qquad
+x=(1-\alpha+\alpha^{2})\pi+O(\alpha^{3}),
+\]
+误差降为三阶，还要更好。这正是牛顿法式逐次代入（第 7--10 题的方法不要求 $f$ 是多项式，只需 $f',f''$ 连续）。
+
+\solhead{LV}{12}
+题意：广义中值定理中 $\theta_{n}\to\frac{1}{n+1}$（$h\to0$）。
+
+按原书提示，比较 $n$ 阶与 $n+1$ 阶两种展开：
+\[
+\frac{h^{n}}{n!}f^{(n)}(x+\theta_{n}h)
+=\frac{h^{n}}{n!}f^{(n)}(x)+\frac{h^{n+1}}{(n+1)!}f^{(n+1)}(x+\theta_{n+1}h),
+\]
+即 $f^{(n)}(x+\theta_{n}h)=f^{(n)}(x)+\frac{h}{n+1}f^{(n+1)}(x+\theta_{n+1}h)$。另一方面对 $f^{(n)}$ 用一阶中值定理（增量 $\theta_{n}h$）：
+\[
+f^{(n)}(x+\theta_{n}h)=f^{(n)}(x)+\theta_{n}hf^{(n+1)}(x+\theta\theta_{n}h),
+\qquad0<\theta<1.
+\]
+两式比较并约去 $h$（$h\ne0$）：
+\[
+\theta_{n}f^{(n+1)}(x+\theta\theta_{n}h)=\frac{1}{n+1}f^{(n+1)}(x+\theta_{n+1}h).
+\]
+若 $f^{(n+1)}$ 在 $x$ 处连续且 $f^{(n+1)}(x)\ne0$，则 $h\to0$ 时两边的 $f^{(n+1)}$ 值都趋于 $f^{(n+1)}(x)$，约去后得 $\theta_{n}\to\frac{1}{n+1}$。注意原书未写 $f^{(n+1)}(x)\ne0$ 这一条件；若 $f^{(n+1)}(x)=0$，结论一般不成立，见文件末勘误。
+
+\solhead{LV}{13}
+题意：二阶差商 $\{f(x+2h)-2f(x+h)+f(x)\}/h^{2}\to f''(x)$。
+
+用 §147 式 (2) 分别展开 $f(x+h)$ 与 $f(x+2h)$（后者增量为 $2h$）：
+\begin{multline*}
+f(x+h)=f(x)+hf'(x)+\frac{h^{2}}{2}f''(x+\theta h),\\
+f(x+2h)=f(x)+2hf'(x)+2h^{2}f''(x+\theta' h),
+\end{multline*}
+其中 $0<\theta<1$、$0<\theta'<2$。于是
+\[
+f(x+2h)-2f(x+h)+f(x)=h^{2}\bigl\{2f''(x+\theta'h)-f''(x+\theta h)\bigr\}.
+\]
+除以 $h^{2}$ 并令 $h\to0$，由 $f''$ 在 $x$ 处连续，右端趋于 $2f''(x)-f''(x)=f''(x)$。
+
+\solhead{LV}{14}
+题意：$f$ 在 $0$ 处的 $n$ 阶展开，余项写成 $\epsilon_{x}x^{n}$、$\epsilon_{x}\to0$。
+
+对 $f$ 在 $0$ 处用 §147 定理（增量 $x$）：
+\[
+f(x)=f(0)+xf'(0)+\dots+\frac{x^{n-1}}{(n-1)!}f^{(n-1)}(0)
++\frac{x^{n}}{n!}f^{(n)}(\theta_{n}x).
+\]
+记 $a_{r}=f^{(r)}(0)/r!$，并把最后一项写成 $(a_{n}+\epsilon_{x})x^{n}$，其中
+\[
+\epsilon_{x}=\frac{f^{(n)}(\theta_{n}x)-f^{(n)}(0)}{n!}.
+\]
+$f^{(n)}$ 在 $0$ 处连续且 $\theta_{n}x\to0$，故 $x\to0$ 时 $\epsilon_{x}\to0$。于是
+\[
+f(x)=a_{0}+a_{1}x+\dots+(a_{n}+\epsilon_{x})x^{n}.
+\]
+
+\solhead{LV}{15}
+题意：形如 $\sum(a_{r}+\text{小量})x^{r}$ 的展开系数唯一。
+
+设两边相等，$\epsilon_{x},\eta_{x}\to0$（$x\to0$）。令 $x\to0$，含 $x$ 的项都趋于 $0$，得 $a_{0}=b_{0}$。消去常数项、两边除以 $x$（$x\ne0$）：
+\[
+a_{1}+a_{2}x+\dots+(a_{n}+\epsilon_{x})x^{n-1}
+=b_{1}+b_{2}x+\dots+(b_{n}+\eta_{x})x^{n-1},
+\]
+再令 $x\to0$ 得 $a_{1}=b_{1}$。如此重复 $n$ 次，依次得 $a_{2}=b_{2},\dots,a_{n}=b_{n}$。特别地，若 $f(x)=a_{0}+a_{1}x+\dots+(a_{n}+\epsilon_{x})x^{n}$ 且 $f$ 的前 $n$ 阶导数连续，则由第 14 题 $f$ 也有系数为 $f^{(r)}(0)/r!$ 的同类展开，由唯一性 $a_{r}=f^{(r)}(0)/r!$。
+
+\exgroup{LVI}
+
+\solhead{LVI}{1}
+题意：$\sin x$、$\cos x$ 的泰勒级数对一切 $x,h$ 成立。
+
+$f(x)=\sin x$ 的各阶导数是 $\pm\sin x$、$\pm\cos x$，处处连续且 $|f^{(n)}(x)|\le1$。由 §148，余项 $R_{n}=\frac{h^{n}}{n!}f^{(n)}(x+\theta_{n}h)$ 满足 $|R_{n}|\le\frac{|h|^{n}}{n!}$。而 $\frac{|h|^{n}}{n!}\to0$（相邻项之比 $\frac{|h|}{n+1}\to0$，见习题 XXVII 第 12 题），故 $R_{n}\to0$ 对一切 $h$ 成立，泰勒级数表示 $\sin(x+h)$：
+\[
+\sin(x+h)=\sin x+h\cos x-\frac{h^{2}}{2!}\sin x-\frac{h^{3}}{3!}\cos x+\frac{h^{4}}{4!}\sin x+\dots
+\]
+取 $x=0$ 得 $\sin h=h-\frac{h^{3}}{3!}+\frac{h^{5}}{5!}-\dots$。对 $\cos x$ 同理（导数同样有界于 $1$）：
+\[
+\cos(x+h)=\cos x-h\sin x-\frac{h^{2}}{2!}\cos x+\frac{h^{3}}{3!}\sin x+\dots,\qquad
+\cos h=1-\frac{h^{2}}{2!}+\frac{h^{4}}{4!}-\dots,
+\]
+对一切 $x,h$ 成立。
+
+\solhead{LVI}{2}
+题意：二项级数 $(1+x)^{m}=1+\binom{m}{1}x+\binom{m}{2}x^{2}+\dots$ 的余项讨论。
+
+$f(x)=(1+x)^{m}$（$m$ 为有理数）时 $f^{(n)}(x)=m(m-1)\dots(m-n+1)(1+x)^{m-n}$，麦克劳林级数为 $1+\binom{m}{1}x+\binom{m}{2}x^{2}+\dots$，拉格朗日余项
+\[
+R_{n}=\binom{m}{n}x^{n}(1+\theta_{n}x)^{m-n},\qquad0<\theta_{n}<1.
+\]
+$m$ 为正整数时级数有限终止，即普通二项式定理。设 $m$ 不是正整数。当 $0\le x<1$、$n>m$ 时，$1+\theta_{n}x\ge1$ 而指数 $m-n<0$，故 $(1+\theta_{n}x)^{m-n}\le1$，于是 $|R_{n}|\le\left|\binom{m}{n}x^{n}\right|$。而 $\binom{m}{n}x^{n}\to0$：相邻项之比 $\left|\frac{m-n}{n+1}x\right|\to|x|<1$（见习题 XXVII 第 13 题），故 $R_{n}\to0$，级数在 $0\le x<1$ 上表示 $(1+x)^{m}$。当 $-1<x<0$ 时 $1+\theta_{n}x<1$，$(1+\theta_{n}x)^{m-n}>1$ 且可能很大（$\theta_{n}$ 未知，$1+\theta_{n}x$ 可能接近 $1+x$ 甚至更小），拉格朗日余项不足以估计；结论本身仍成立，但要用 §162 的另一种余项形式证明。
+
+\exgroup{LVII}
+
+\solhead{LVII}{1}
+题意：用 §149 判别法检验 $\phi(x)=(x-a)^{m}$ 在 $x=a$ 处。
+
+$\phi^{(k)}(x)=m(m-1)\dots(m-k+1)(x-a)^{m-k}$。当 $k<m$ 时 $\phi^{(k)}(a)=0$；第一个不为零的导数是 $m$ 阶的，$\phi^{(m)}(a)=m!>0$。由 §149 判别法：$m$ 为偶数时 $a$ 是极小值点（事实上 $\phi\ge0=\phi(a)$，是最小值）；$m$ 为奇数时 $\phi$ 在 $a$ 两侧变号，既非极大也非极小。与判别法完全吻合。
+
+\solhead{LVII}{2}
+题意：$\phi(x)=(x-a)^{m}(x-b)^{n}$（$m,n$ 为正整数）在 $x=a,b$ 处的极值与图像形状。
+
+不妨设 $a<b$（若 $a>b$，交换 $a,b$ 与 $m,n$ 的角色；若 $a=b$ 则退化为第 1 题的 $(x-a)^{m+n}$）。在 $x=a$ 附近 $\phi(x)\sim(a-b)^{n}(x-a)^{m}$，第一个不为零的导数是 $m$ 阶的，$\phi^{(m)}(a)=m!(a-b)^{n}$，符号为 $(-1)^{n}$。由 §149 判别法：
+\begin{itemize}
+\item $m$ 奇数：$a$ 处既非极大也非极小（$\phi$ 穿过零点变号）；
+\item $m$ 偶数、$n$ 偶数：$a$ 处取极小值 $0$；
+\item $m$ 偶数、$n$ 奇数：$a$ 处取极大值 $0$（附近 $\phi\le0$）。
+\end{itemize}
+在 $x=b$ 附近 $\phi(x)\sim(b-a)^{m}(x-b)^{n}$，$(b-a)^{m}>0$，$\phi^{(n)}(b)=n!(b-a)^{m}>0$。故：
+\begin{itemize}
+\item $n$ 奇数：$b$ 处既非极大也非极小；
+\item $n$ 偶数：$b$ 处取极小值 $0$。
+\end{itemize}
+图像的四种奇偶组合如图示（取 $a=-1$、$b=1$ 为例）。补充一点：$\phi'(x)=(x-a)^{m-1}(x-b)^{n-1}\{(m+n)x-(mb+na)\}$，故 $a,b$ 之间还有一个驻点 $c=\frac{mb+na}{m+n}$；两端性态由 $m+n$ 的奇偶决定：$m+n$ 偶时两端都趋于 $+\infty$，奇时左端 $-\infty$、右端 $+\infty$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.92]
+  % (m,n) = (2,2)
+  \begin{scope}[shift={(0,3.4)}]
+    \draw[->,deepblue] (-1.9,0)--(1.9,0) node[right]{$x$};
+    \draw[->,deepblue] (0,-0.4)--(0,2.2) node[above]{$y$};
+    \begin{scope}\clip (-1.85,-0.35) rectangle (1.85,2.15);
+      \draw[softorange,very thick,samples=120,domain=-1.65:1.65]
+        plot (\x,{0.75*(\x*\x-1)*(\x*\x-1)});
+    \end{scope}
+    \fill[softred] (-1,0) circle (2pt) node[below=3pt]{$a$};
+    \fill[softred] (1,0) circle (2pt) node[below=3pt]{$b$};
+    \node at (0,2.55) {$m$ 偶、$n$ 偶：$a,b$ 均为极小值};
+  \end{scope}
+  % (m,n) = (2,3)
+  \begin{scope}[shift={(5.2,3.4)}]
+    \draw[->,deepblue] (-1.9,0)--(1.9,0) node[right]{$x$};
+    \draw[->,deepblue] (0,-1.6)--(0,1.4) node[above]{$y$};
+    \begin{scope}\clip (-1.85,-1.55) rectangle (1.85,1.35);
+      \draw[softgreen,very thick,samples=120,domain=-1.8:1.8]
+        plot (\x,{0.28*(\x+1)*(\x+1)*(\x-1)*(\x-1)*(\x-1)});
+    \end{scope}
+    \fill[softred] (-1,0) circle (2pt) node[below=3pt]{$a$};
+    \fill[softred] (1,0) circle (2pt) node[below=3pt]{$b$};
+    \node at (0,2.55) {$m$ 偶、$n$ 奇：$a$ 极大，$b$ 穿过};
+  \end{scope}
+  % (m,n) = (3,2)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->,deepblue] (-1.9,0)--(1.9,0) node[right]{$x$};
+    \draw[->,deepblue] (0,-1.6)--(0,1.4) node[above]{$y$};
+    \begin{scope}\clip (-1.85,-1.55) rectangle (1.85,1.35);
+      \draw[softpurple,very thick,samples=120,domain=-1.8:1.8]
+        plot (\x,{0.28*(\x+1)*(\x+1)*(\x+1)*(\x-1)*(\x-1)});
+    \end{scope}
+    \fill[softred] (-1,0) circle (2pt) node[below=3pt]{$a$};
+    \fill[softred] (1,0) circle (2pt) node[below=3pt]{$b$};
+    \node at (0,1.95) {$m$ 奇、$n$ 偶：$a$ 穿过，$b$ 极小};
+  \end{scope}
+  % (m,n) = (3,3)
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[->,deepblue] (-1.9,0)--(1.9,0) node[right]{$x$};
+    \draw[->,deepblue] (0,-1.2)--(0,1.8) node[above]{$y$};
+    \begin{scope}\clip (-1.85,-1.15) rectangle (1.85,1.75);
+      \draw[deepblue,very thick,samples=120,domain=-1.7:1.7]
+        plot (\x,{0.45*(\x*\x-1)*(\x*\x-1)*(\x*\x-1)});
+    \end{scope}
+    \fill[softred] (-1,0) circle (2pt) node[below=3pt]{$a$};
+    \fill[softred] (1,0) circle (2pt) node[below=3pt]{$b$};
+    \node at (0,1.95) {$m$ 奇、$n$ 奇：$a,b$ 均穿过};
+  \end{scope}
+\end{tikzpicture}
+\caption{$y=(x-a)^{m}(x-b)^{n}$ 的四种奇偶组合示意图（取 $a=-1$、$b=1$，纵轴经缩放）}
+\end{figure}
+
+\solhead{LVII}{3}
+题意：检验 $\sin x$、$\cos x$ 的泰勒余项函数在 $x=0$ 处是否有极值。
+
+由习题 LVI 第 1 题的级数（或直接求导看第一个不为零的导数）：
+\begin{multline*}
+\sin x-x=-\frac{x^{3}}{6}+\frac{x^{5}}{120}-\dots,\qquad
+\sin x-x+\frac{x^{3}}{6}=\frac{x^{5}}{120}-\dots,\\
+\sin x-x+\frac{x^{3}}{6}-\frac{x^{5}}{120}=-\frac{x^{7}}{7!}+\dots
+\end{multline*}
+一般地，减去 $\sin x$ 级数直到 $x^{2k+1}$ 项后，首项是 $(-1)^{k+1}\frac{x^{2k+3}}{(2k+3)!}$，阶数 $2k+3$ 为奇数。由 §149 判别法，这些函数在 $x=0$ 处既非极大也非极小（在 $0$ 两侧变号、穿过零点）。
+\begin{multline*}
+\cos x-1=-\frac{x^{2}}{2}+\frac{x^{4}}{24}-\dots,\qquad
+\cos x-1+\frac{x^{2}}{2}=\frac{x^{4}}{24}-\dots,\\
+\cos x-1+\frac{x^{2}}{2}-\frac{x^{4}}{24}=-\frac{x^{6}}{720}+\dots
+\end{multline*}
+一般地，减去 $\cos x$ 级数直到 $x^{2k}$ 项后，首项是 $(-1)^{k+1}\frac{x^{2k+2}}{(2k+2)!}$，阶数为偶数。故在 $x=0$ 处有极值，且极大、极小交替出现：$\cos x-1$ 取极大值 $0$，$\cos x-1+\frac{x^{2}}{2}$ 取极小值 $0$，$\cos x-1+\frac{x^{2}}{2}-\frac{x^{4}}{24}$ 取极大值 $0$，依此类推。
+
+% ERRATA: LV.4 原书称区间不含 $0$ 时公式对一切实数 $m$ 成立；区间在负半轴上时非整数次幂在实数范围内一般无定义，应要求区间位于正半轴（或 $m$ 为整数/分母为奇数的有理数）。跨过 $0$ 且 $m-n>0$ 的说法同样需以 $f$ 的各阶导数在区间上存在为前提。/ LV.4 needs the interval in $(0,\infty)$ for arbitrary real $m$.
+% ERRATA: LV.12 原书未加条件 $f^{(n+1)}(x)\ne0$；若 $f^{(n+1)}(x)=0$ 结论一般不成立。反例：$f(t)=t^{n+2}$、$x=0$ 时 $\theta_{n}=\sqrt{2/\{(n+1)(n+2)\}}\ne1/(n+1)$（如 $n=1$、$f(t)=t^{3}$ 时 $\theta_{1}=1/\sqrt3\ne1/2$）。/ LV.12 needs $f^{(n+1)}(x)\ne0$.

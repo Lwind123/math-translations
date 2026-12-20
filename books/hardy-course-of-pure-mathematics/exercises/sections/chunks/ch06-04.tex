@@ -1,0 +1,534 @@
+% Hardy《纯数学教程》第六章分块 ch06-04 习题解答：习题 XLVI 第 1--34 题
+\exgroup{XLVI}
+
+\solhead{XLVI}{1}
+验证罗尔定理（§121 定理 B）对两个多项式的结论。设 $a<b<c$，$m,n,p$ 为正整数。
+
+第一种情形 $\phi(x)=(x-a)^{m}(x-b)^{n}$ 在 $x=a,b$ 处为零，而
+\[
+\phi'(x)=(x-a)^{m-1}(x-b)^{n-1}\{(m+n)x-mb-na\},
+\]
+故 $\phi'$ 在 $x=(mb+na)/(m+n)$ 处为零；这是 $a$ 与 $b$ 的加权平均，严格介于 $a$ 与 $b$ 之间。
+
+第二种情形 $\phi(x)=(x-a)^{m}(x-b)^{n}(x-c)^{p}$。求导得
+\[
+\phi'(x)=(x-a)^{m-1}(x-b)^{n-1}(x-c)^{p-1}Q(x),
+\]
+其中
+\[
+Q(x)=(m+n+p)x^{2}-\{m(b+c)+n(c+a)+p(a+b)\}x+mbc+nca+pab.
+\]
+直接代入可得
+\[
+Q(a)=m(a-b)(a-c)>0,\quad Q(b)=n(b-a)(b-c)<0,\quad Q(c)=p(c-a)(c-b)>0.
+\]
+（例如 $Q(a)$ 中含 $n,p$ 的项互相抵消，只剩 $m(a-b)(a-c)$，其余类推。）
+由连续性，$Q$ 在 $(a,b)$ 内有一根、在 $(b,c)$ 内有一根；在这两点 $\phi'=0$。
+特别地，在 $a$ 与 $b$ 之间、$b$ 与 $c$ 之间（从而也在 $a$ 与 $c$ 之间）都有使 $\phi'=0$ 的点，正是定理 B 的结论。
+
+\solhead{XLVI}{2}
+证明两个多项式在 $x>1$ 时为正。记第一个为 $\phi$、第二个为 $\psi$。则
+$\phi(1)=2+3-12+7=0$，且
+\[
+\phi'(x)=6x^{2}+6x-12=6(x-1)(x+2)>0\qquad(x>1),
+\]
+故由 §121 推论 2，$\phi$ 在 $[1,\infty)$ 上严格递增，于是 $x>1$ 时 $\phi(x)>\phi(1)=0$。
+同样 $\psi(1)=3+8-6-24+19=0$，且
+\[
+\psi'(x)=12x^{3}+24x^{2}-12x-24=12(x+2)(x-1)(x+1)>0\qquad(x>1),
+\]
+故 $x>1$ 时 $\psi(x)>\psi(1)=0$。
+
+\solhead{XLVI}{3}
+讨论 $x-\sin x$、$\tan x-x$ 与 $ax-\sin x$ 的单调性。
+$(x-\sin x)'=1-\cos x\geq 0$，且只在孤立点 $x=2k\pi$ 处为零。在任一有界区间上这样的例外点只有有限个，故由 §121 推论 3，$x-\sin x$ 在任意区间上严格递增。
+$(\tan x-x)'=\sec^{2}x-1=\tan^{2}x\geq 0$，在 $(-\frac{\pi}{2},\frac{\pi}{2})$ 内只在 $x=0$ 处为零，故 $\tan x-x$ 在该区间上严格递增（端点处 $\tan x$ 无定义，理解为开区间上的递增）。
+对 $ax-\sin x$，导数为 $a-\cos x$。
+若 $a\geq 1$，导数 $\geq 0$ 且至多在孤立点为零，函数严格递增；若 $a\leq -1$，导数 $\leq 0$ 且至多在孤立点为零，函数严格递减。
+若 $|a|<1$，则在 $\cos x=1$ 的点导数 $a-1<0$，由定理 A 函数在该点附近局部递减，故不可能整体递增；在 $\cos x=-1$ 的点导数 $a+1>0$，函数局部递增，故不可能整体递减。于是 $|a|<1$ 时既不稳定递增也不稳定递减。
+
+\solhead{XLVI}{4}
+在每个区间 $\bigl(\frac{(2k-1)\pi}{2},\frac{(2k+1)\pi}{2}\bigr)$（$k$ 为整数）上，
+$(\tan x-x)'=\tan^{2}x\geq 0$，只在中心点 $x=k\pi$ 处为零，故 $\tan x-x$ 在每个这样的区间上严格递增，特别在 $\bigl(\frac{\pi}{2},\frac{3\pi}{2}\bigr)$、$\bigl(\frac{3\pi}{2},\frac{5\pi}{2}\bigr)$ 等区间上递增。
+在每个区间两端，$\tan x$ 分别趋于 $-\infty$ 与 $+\infty$，故 $\tan x-x$ 也分别趋于 $-\infty$ 与 $+\infty$；它连续且严格递增，于是方程 $\tan x=x$ 在每个这样的区间中恰有一根。
+
+\solhead{XLVI}{5}
+由第 3 题，$x-\sin x$ 严格递增且在 $x=0$ 处为零，故 $x>0$ 时 $\sin x-x<0$。
+记
+\begin{align*}
+C_{2m}&=\cos x-1+\frac{x^{2}}{2!}-\dots-(-1)^{m}\frac{x^{2m}}{(2m)!},\\
+S_{2m+1}&=\sin x-x+\frac{x^{3}}{3!}-\dots-(-1)^{m}\frac{x^{2m+1}}{(2m+1)!}.
+\end{align*}
+逐项求导得递推关系
+\[
+C_{2m}'=-S_{2m-1},\qquad S_{2m+1}'=C_{2m}\qquad(m\geq 1),
+\]
+且 $C_{2m}(0)=S_{2m+1}(0)=0$。
+起点是 $S_{1}=\sin x-x<0$（$x>0$）。于是 $C_{2}'=-S_{1}>0$，得 $C_{2}=\cos x-1+\frac{x^{2}}{2}>0$；再由 $S_{3}'=C_{2}>0$ 得 $S_{3}=\sin x-x+\frac{x^{3}}{6}>0$。
+一般地，若 $S_{2m-1}$ 在 $x>0$ 时恒有符号 $\sigma$，则 $C_{2m}'=-S_{2m-1}$ 恒有符号 $-\sigma$，而 $C_{2m}(0)=0$，故 $C_{2m}$ 在 $x>0$ 时恒有符号 $-\sigma$；再由 $S_{2m+1}'=C_{2m}$ 得 $S_{2m+1}$ 与 $C_{2m}$ 同号。
+从 $m=1$ 时 $C_{2},S_{3}$ 为正出发，每增大一次 $m$ 符号翻转一次。于是 $x>0$ 时，$C_{2m}$ 与 $S_{2m+1}$ 在 $m$ 为奇数时为正、在 $m$ 为偶数时为负（$m\geq 1$）。
+
+\solhead{XLVI}{6}
+设 $f,f''$ 连续且处处同号，即 $f(x)f''(x)\geq 0$。考虑 $g=ff'$，则
+\[
+g'=(f')^{2}+ff''\geq 0,
+\]
+故 $g$ 单调不减。
+若 $f(\alpha)=f(\beta)=0$（$\alpha<\beta$），则 $g(\alpha)=g(\beta)=0$，由单调性 $g\equiv 0$ 于 $[\alpha,\beta]$，于是 $(f^{2})'=2g\equiv 0$，$f$ 在 $[\alpha,\beta]$ 上为常数，从而恒为零。
+若 $f'(\alpha)=f'(\beta)=0$，同样 $g(\alpha)=g(\beta)=0$，得 $f$ 在 $[\alpha,\beta]$ 上为常数、$f'\equiv 0$ 于该区间；若此常数非零，则其上 $f''=0$ 而 $f\neq 0$，与处处同号（零与非零不同号）矛盾，故该常数只能为零。
+因此，除退化情形``$f$ 在一段区间上恒为零''（特别 $f\equiv 0$）外，$f(x)=0$ 与 $f'(x)=0$ 在该区间内各自至多有一个根。这正是题意；在非退化情形下结论如题所述。
+
+\solhead{XLVI}{7}
+设 $u,v,u',v'$ 连续且 $uv'-u'v$ 处处不为零。设 $\alpha<\beta$ 是 $u=0$ 的两个根。
+若 $v$ 在 $[\alpha,\beta]$ 上处处不为零，则 $u/v$ 在 $[\alpha,\beta]$ 上连续、可微，且在两端为零。由罗尔定理，$(u/v)'=(u'v-uv')/v^{2}$ 在 $(\alpha,\beta)$ 内某点为零，即 $uv'-u'v$ 在该点为零，与假设矛盾。故 $v=0$ 在 $\alpha$ 与 $\beta$ 之间必有根。交换 $u,v$ 的角色（条件 $uv'-u'v\neq 0$ 对称），得 $v=0$ 的任意两个根之间必有 $u=0$ 的根。
+验证：$u=\cos x$、$v=\sin x$ 时 $uv'-u'v=\cos^{2}x+\sin^{2}x=1\neq 0$；$\cos x$ 的根 $\frac{\pi}{2}+k\pi$ 与 $\sin x$ 的根 $k\pi$ 果然交错出现。
+
+\solhead{XLVI}{8}
+逐个求导、看导数符号（$x\to\pm\infty$ 时多项式的走向由首项决定），得下表；图象形状随之确定（极大、极小点之间单调，端点行为如首项所示）。
+
+(1) $\phi=(x-1)^{2}(x+2)$，$\phi'=3(x-1)(x+1)$。$\phi'$ 符号为 $+,-,+$（分界点 $-1,1$），故 $x=-1$ 给出极大值 $\phi(-1)=4$，$x=1$ 给出极小值 $\phi(1)=0$。图象自 $-\infty$ 上升到 $(-1,4)$，下降到 $(1,0)$（与 $x$ 轴相切），再上升到 $+\infty$；零点为 $x=-2$ 与 $x=1$（二重）。
+
+(2) $\phi=x^{3}-3x$，$\phi'=3(x-1)(x+1)$。$x=-1$ 给出极大值 $2$，$x=1$ 给出极小值 $-2$；奇函数，零点 $0,\pm\sqrt{3}$。
+
+(3) $\phi=2x^{3}-3x^{2}-36x+10$，$\phi'=6(x-3)(x+2)$。$x=-2$ 给出极大值 $\phi(-2)=54$，$x=3$ 给出极小值 $\phi(3)=-71$。
+
+(4) $\phi=4x^{3}-18x^{2}+27x-7$，$\phi'=3(2x-3)^{2}\geq 0$，只在 $x=\frac{3}{2}$ 处为零且不变号。故无极大值也无极小值，函数严格递增，在 $x=\frac{3}{2}$ 处有水平切线的拐点，$\phi(\frac{3}{2})=\frac{13}{2}$。
+
+(5) $\phi=3x^{4}-4x^{3}+1$，$\phi'=12x^{2}(x-1)$。$x<1$（$x\neq 0$）时 $\phi'<0$，$x>1$ 时 $\phi'>0$。故 $x=1$ 给出极小值 $\phi(1)=0$（也是全局最小值，因两端 $\to+\infty$）；$x=0$ 处导数为零但不变号，既非极大也非极小，$\phi(0)=1$。
+
+(6) $\phi=x^{5}-15x^{3}+3$，$\phi'=5x^{2}(x-3)(x+3)$。$x<-3$ 时 $\phi'>0$，$-3<x<3$（$x\neq 0$）时 $\phi'<0$，$x>3$ 时 $\phi'>0$。故 $x=-3$ 给出极大值 $\phi(-3)=165$，$x=3$ 给出极小值 $\phi(3)=-159$，$x=0$ 既非极大也非极小（$\phi'$ 在其两侧都为负），$\phi(0)=3$，与原书提示一致。
+
+\solhead{XLVI}{9}
+讨论 $\phi(x)=(x-a)^{m}(x-b)^{n}$（$m,n$ 为正整数）。不妨设 $a<b$（否则交换记号）。
+\[
+\phi'(x)=(x-a)^{m-1}(x-b)^{n-1}\{(m+n)x-mb-na\},
+\]
+记 $\xi=(mb+na)/(m+n)$，则 $a<\xi<b$，且
+$\phi(\xi)=(-1)^{n}\dfrac{m^{m}n^{n}}{(m+n)^{m+n}}(b-a)^{m+n}$。
+$\phi'$ 在四个区间 $(-\infty,a)$、$(a,\xi)$、$(\xi,b)$、$(b,\infty)$ 上的符号依次为
+$(-1)^{m+n+1}$、$(-1)^{n}$、$(-1)^{n-1}$、$+$。分四种情形：
+
+$m,n$ 皆奇：符号 $-\,-\,+\,+$。$x=a$ 与 $x=b$ 都不是极值点（$\phi$ 分别递减、递增地穿过零点），$\xi$ 给出极小值（为负）；$\phi\geq 0$ 于 $(-\infty,a]$ 与 $[b,\infty)$，$\phi\leq 0$ 于 $[a,b]$，两端 $\to+\infty$。
+
+$m$ 奇 $n$ 偶：符号 $+\,+\,-\,+$。$x=a$ 不是极值点，$\xi$ 给出极大值（为正），$x=b$ 给出极小值 $0$；$\phi$ 自 $-\infty$ 递增穿过 $a$，升至极大值后降到 $(b,0)$，再升至 $+\infty$。
+
+$m$ 偶 $n$ 奇：符号 $+\,-\,+\,+$。$x=a$ 给出极大值 $0$，$\xi$ 给出极小值（为负），$x=b$ 不是极值点；$\phi$ 自 $-\infty$ 升到 $(a,0)$，降至极小值后递增穿过 $b$ 至 $+\infty$。
+
+$m,n$ 皆偶：符号 $-\,+\,-\,+$。$x=a$ 与 $x=b$ 都给出极小值 $0$，$\xi$ 给出极大值（为正）；$\phi\geq 0$ 处处成立，两端 $\to+\infty$。
+
+注：当 $m=1$（或 $n=1$）时 $x=a$（或 $x=b$）不是驻点，但上面的符号分析与极值结论照样成立。图象草图即由上述单调区间、零点 $a,b$ 与两端走向确定。
+
+\solhead{XLVI}{10}
+讨论 $\phi(x)=(x-a)(x-b)^{2}(x-c)^{3}$。先设 $a,b,c$ 两两不同。
+$\phi$ 的符号由 $(x-a)(x-c)$ 决定：$a,c$ 之间为负，外侧为正；两端 $\to+\infty$（六次多项式）。
+\[
+\phi'(x)=(x-b)(x-c)^{2}Q(x),\qquad
+Q(x)=6x^{2}-(5a+4b+3c)x+(bc+2ca+3ab).
+\]
+$Q$ 的判别式为 $16(b-a)^{2}+9(c-a)^{2}>0$，故 $Q$ 有两个不同实根 $\xi_{1}<\xi_{2}$。
+驻点为 $x=b$、$x=c$、$x=\xi_{1}$、$x=\xi_{2}$（$x=a$ 不是驻点）。$\phi'$ 在 $x=c$ 两侧不变号（因子 $(x-c)^{2}$），且 $\phi$ 在 $c$ 处变号，故 $c$ 既非极大也非极小（水平切线拐点）；$b$ 处 $\phi=0$，当 $b$ 在 $a,c$ 之间时 $\phi\leq 0$ 于其附近，$b$ 给出极大值 $0$，当 $b$ 在 $a,c$ 之外时给出极小值 $0$；$\xi_{1},\xi_{2}$ 处 $\phi'$ 都变号，都是极值点。
+由 $Q(a)=(a-b)(a-c)$、$Q(b)=2(b-a)(b-c)$、$Q(c)=3(c-a)(c-b)$ 的符号可定位 $\xi_{1},\xi_{2}$，再由 $\phi'$ 符号表（最左端为负）得六种次序下的结论：
+
+$a<b<c$：$\xi_{1}\in(a,b)$ 极小，$b$ 极大（$0$），$\xi_{2}\in(b,c)$ 极小，$c$ 非极值。
+
+$a<c<b$：$\xi_{1}\in(a,c)$ 极小，$c$ 非极值，$\xi_{2}\in(c,b)$ 极大，$b$ 极小（$0$）。
+
+$b<a<c$：$b$ 极小（$0$），$\xi_{1}\in(b,a)$ 极大，$\xi_{2}\in(a,c)$ 极小，$c$ 非极值。
+
+$c<a<b$：$c$ 非极值，$\xi_{1}\in(c,a)$ 极小，$\xi_{2}\in(a,b)$ 极大，$b$ 极小（$0$）。
+
+$b<c<a$：$b$ 极小（$0$），$\xi_{1}\in(b,c)$ 极大，$c$ 非极值，$\xi_{2}\in(c,a)$ 极小。
+
+$c<b<a$：$c$ 非极值，$\xi_{1}\in(c,b)$ 极小，$b$ 极大（$0$），$\xi_{2}\in(b,a)$ 极小。
+
+图象草图由两端 $\to+\infty$、零点 $a$（穿过）、$b$（相切）、$c$（穿过且切线水平）与上述极值次序确定。
+若有相等情形：$a=b\neq c$ 时 $\phi=[(x-a)(x-c)]^{3}$，只在中点 $\frac{a+c}{2}$ 处取极小值，$a,c$ 非极值；$b=c\neq a$ 时 $\phi=(x-a)(x-b)^{5}$，只在 $x=\frac{5a+b}{6}$ 处取极小值，$b$ 非极值；$a=c\neq b$ 时 $\phi=(x-a)^{4}(x-b)^{2}\geq 0$，$a,b$ 给出极小值 $0$，$x=\frac{a+2b}{3}$ 给出极大值；$a=b=c$ 时 $\phi=(x-a)^{6}$，在 $a$ 处取极小值 $0$。
+
+\solhead{XLVI}{11}
+$y=(ax+b)/(cx+d)$ 在定义域内
+\[
+y'=\frac{ad-bc}{(cx+d)^{2}},
+\]
+符号恒定。若 $ad-bc\neq 0$，$y'$ 处处不为零，故没有极大值也没有极小值；每支单调。
+若 $ad-bc=0$，$y$ 在定义域内为常数（$c\neq 0$ 时等于 $a/c$，在 $x=-d/c$ 处有一空点），按严格极值的定义也没有极大、极小值。
+图象：$c\neq 0$ 且 $ad\neq bc$ 时为双曲线，渐近线 $x=-d/c$ 与 $y=a/c$；$c=0$、$d\neq 0$ 时为直线 $y=(ax+b)/d$。
+
+\solhead{XLVI}{12}
+讨论 $y=N/D$，$N=ax^{2}+2bx+c$，$D=Ax^{2}+2Bx+C$，$D$ 有复根。
+于是 $A\neq 0$ 且 $D$ 处处不变号；分子分母同乘 $-1$ 可设 $A>0$，从而 $D>0$ 处处成立，$y$ 在全直线连续，且 $x\to\pm\infty$ 时 $y\to a/A$。
+\[
+y'=\frac{2E(x)}{D^{2}},\qquad
+E(x)=(ax+b)(Bx+C)-(Ax+B)(bx+c)
+\]
+\[
+\phantom{y'}=(aB-Ab)x^{2}+(aC-Ac)x+(bC-Bc).
+\]
+若 $y$ 为常数（即 $N$ 是 $D$ 的常数倍），则 $E\equiv 0$，无严格极值。以下设 $y$非常数。
+记 $\lambda=bA-aB$。若 $\lambda\neq 0$，$E$ 是二次多项式（首项系数 $-\lambda$）。
+$E$ 必有实根：否则 $y'$ 恒定号、$y$ 在全直线严格单调，与两端极限同为 $a/A$ 矛盾；
+$E$ 也不能有重根，否则 $y'$ 不变号，同样与两端极限相等矛盾（除非 $y$ 为常数）。
+故 $E$ 有两个不同实根 $\xi_{1}<\xi_{2}$，$y'$ 符号即 $E$ 的符号。
+若 $\lambda>0$，$E$ 首项系数为负，$y'$ 符号为 $-,+,-$，故 $\xi_{1}$ 给出极小值、$\xi_{2}$（代数上较大的根）给出极大值；
+若 $\lambda<0$，符号为 $+,-,+$，$\xi_{1}$ 给出极大值、$\xi_{2}$ 给出极小值。
+特别当 $a>0$（原书提示所设）时，$\lambda>0$ 等价于 $b/a>B/A$，这正是原书的结论：较大的根在 $b/a>B/A$ 时给出极大值，反之给出极小值。
+若 $\lambda=0$，记 $\mu=cA-aC$，则 $E(x)=-\mu(x+B/A)$。
+$\mu\neq 0$ 时只有一个驻点 $x=-B/A$，$\mu>0$ 时为极大值点、$\mu<0$ 时为极小值点；$\mu=0$ 时 $y\equiv a/A$ 为常数。
+极值的数值见下题。
+
+\solhead{XLVI}{13}
+设 $\xi$ 是极值点，$\lambda=y(\xi)$。则 $N-\lambda D$ 在 $x=\xi$ 处为零，且
+$(N-\lambda D)'=N'-\lambda D'=Dy'$ 在 $\xi$ 处也为零，故 $\xi$ 是二次式
+$(a-\lambda A)x^{2}+2(b-\lambda B)x+(c-\lambda C)$ 的二重根，即该二次式是完全平方
+（形如 $k(x-\xi)^{2}$；若首项与一次项系数同为零，则它是常数，此时 $N-\lambda D$ 恒为该常数，属 $y$ 为常数的退化情形）。
+反之，若某 $\lambda$ 使该二次式有二重根 $\xi$ 且 $D(\xi)\neq 0$（第 12 题中 $D$ 处处不为零），则 $y(\xi)=\lambda$ 且 $y'(\xi)=0$。
+二重根条件是判别式为零：
+\[
+(b-\lambda B)^{2}-(a-\lambda A)(c-\lambda C)=0,
+\]
+即 $(B^{2}-AC)\lambda^{2}+(aC+Ac-2bB)\lambda+(b^{2}-ac)=0$，其根即极大值与极小值本身。
+
+\solhead{XLVI}{14}
+一般地，设 $R(x)=P(x)/Q(x)$，$\xi$ 为极值点，$\lambda=R(\xi)$，且 $Q(\xi)\neq 0$。
+则 $P-\lambda Q$ 在 $\xi$ 处为零，其导数 $P'-\lambda Q'=QR'$ 在 $\xi$ 处也为零，
+故 $\xi$ 是方程 $P(x)-\lambda Q(x)=0$ 的（至少）二重根，即该方程有一对等根。
+于是极大值与极小值（原书第二个``maxima''疑为``minima''之误）都在使 $P-\lambda Q=0$ 有等根的那些 $\lambda$ 之中。
+反过来，这样得到的 $\lambda$ 只是候选值：还须检查对应的二重根 $\xi$ 满足 $Q(\xi)\neq 0$，且 $R'$ 在 $\xi$ 两侧确实变号。
+
+\solhead{XLVI}{15}
+设 $D=Ax^{2}+2Bx+C$ 有实根，$A\neq 0$。先纠正原书公式的一个因子：
+\[
+y-\frac{a}{A}=\frac{AN-aD}{AD}=\frac{2\lambda x+\mu}{AD},\qquad
+\lambda=bA-aB,\ \mu=cA-aC
+\]
+（原书分子写作 $\lambda x+\mu$，应为 $2\lambda x+\mu$；下面的仿射变换按改正后的式子进行，结论不变）。
+设 $\lambda\neq 0$。令 $\xi=2\lambda x+\mu$。$D$ 作为 $\xi$ 的二次式可写成
+$D=\dfrac{A}{4\lambda^{2}}(\xi-p)(\xi-q)$，其中 $p,q$ 是 $D$ 的两根 $x_{1},x_{2}$ 对应的 $\xi$ 值（$p=2\lambda x_{1}+\mu$，$q=2\lambda x_{2}+\mu$），为实数。
+再令 $\eta=\dfrac{A^{2}}{4\lambda^{2}}\bigl(y-\frac{a}{A}\bigr)$（正的常数倍），得
+\[
+\eta=\frac{\xi}{(\xi-p)(\xi-q)}.
+\]
+从 $(x,y)$ 到 $(\xi,\eta)$ 只是平移原点、沿两轴改变尺度，以及（$\lambda<0$ 时）横轴方向反转，故 $y$ 的极大、极小与 $\eta$ 的极大、极小一一对应、类型相同。
+\[
+\eta'=\frac{pq-\xi^{2}}{(\xi-p)^{2}(\xi-q)^{2}}.
+\]
+若 $pq<0$（$p,q$ 异号），$\eta'<0$ 处处成立，无驻点、无极值；图象有竖直渐近线 $\xi=p,q$，在 $\xi=0$ 处穿过横轴，每支严格递减，如图 41a。
+若 $pq>0$ 且 $p\neq q$，驻点为 $\xi=\pm\sqrt{pq}$；$\eta'$ 在 $-\sqrt{pq}$ 处由负变正、故给出极小值，在 $\sqrt{pq}$ 处由正变负、故给出极大值。
+当 $p,q>0$ 时图象如图 41b：极大值在 $\xi=\sqrt{pq}$（位于两条渐近线之间）取得，值为 $-1/(\sqrt{p}-\sqrt{q})^{2}$；极小值在 $\xi=-\sqrt{pq}$ 取得，值为 $-1/(\sqrt{p}+\sqrt{q})^{2}$，后者较大（直接代入 $\eta$ 验算即得）。
+若 $p=q\neq 0$，$\eta=\xi/(\xi-p)^{2}$：$p>0$ 时在 $\xi=-p$ 处取极小值 $-1/(4p)$，$\xi=p$ 是渐近线而非极值点，图象如图 41c；$p<0$ 时在 $\xi=-p$ 处取极大值 $-1/(4p)$。
+若 $pq=0$（如 $p=0\neq q$），$\eta=1/(\xi-q)$（$\xi\neq 0$），无极值。
+最后设 $\lambda=0$。则
+\[
+y-\frac{a}{A}=\frac{\mu}{AD}=\frac{\mu}{A^{2}(x-x_{1})(x-x_{2})}.
+\]
+$\mu=0$ 时 $y$ 为常数。$\mu\neq 0$ 且 $x_{1}\neq x_{2}$ 时，$y'=0$ 只在中点 $x=\frac{1}{2}(x_{1}+x_{2})$ 处成立：$\mu>0$ 时它给出极大值（中间一支为负、在中点最接近零，图 42），$\mu<0$ 时给出极小值；外侧两支无极值。若 $x_{1}=x_{2}$，中点即极点，无极值。
+
+\solhead{XLVI}{16}
+$f(x)=(x-\alpha)(x-\beta)/(x-\gamma)$ 的导数为
+\[
+f'(x)=\frac{(x-\gamma)^{2}-(\alpha-\gamma)(\beta-\gamma)}{(x-\gamma)^{2}}.
+\]
+若 $\gamma$ 严格介于 $\alpha$ 与 $\beta$ 之间，则 $(\alpha-\gamma)(\beta-\gamma)<0$，$f'>0$ 在两支上处处成立；
+$x\to-\infty$ 时 $f\to-\infty$，$x\to\gamma^{-}$ 时 $f\to+\infty$（分子在 $\gamma$ 处为负），
+$x\to\gamma^{+}$ 时 $f\to-\infty$，$x\to+\infty$ 时 $f\to+\infty$。故每支的值域都是全体实数，$f$ 取一切实数值。
+若 $\gamma$ 在 $\alpha,\beta$ 之外，则 $(\alpha-\gamma)(\beta-\gamma)>0$，记 $\delta=\sqrt{|\alpha-\gamma||\beta-\gamma|}$，驻点为 $x=\gamma\pm\delta$。
+写 $t=x-\gamma$，则 $f=t+(2\gamma-\alpha-\beta)+(\gamma-\alpha)(\gamma-\beta)/t$，故
+$f(\gamma-\delta)=2\gamma-\alpha-\beta-2\delta$（极大值），
+$f(\gamma+\delta)=2\gamma-\alpha-\beta+2\delta$（极小值）。
+由两支的单调性与端点极限，值域为 $(-\infty,\,2\gamma-\alpha-\beta-2\delta]\cup[2\gamma-\alpha-\beta+2\delta,\,\infty)$，
+即取除开区间 $(2\gamma-\alpha-\beta-2\delta,\;2\gamma-\alpha-\beta+2\delta)$ 外的全部值，该区间长度为 $4\delta=4\sqrt{|\alpha-\gamma||\beta-\gamma|}$。
+（$\gamma$ 与 $\alpha$ 或 $\beta$ 重合时 $f$ 退化为一次函数加一个空点，区间长度公式给出 $0$。）
+
+\solhead{XLVI}{17}
+设 $0<c<1$，$y=(x^{2}+2x+c)/(x^{2}+4x+3c)$。分子分母无公共根：两式之差为 $2x+2c$，公共根只能是 $x=-c$，而分子在 $-c$ 处的值为 $c^{2}-c\neq 0$。
+$y=\lambda$ 等价于 $(1-\lambda)x^{2}+(2-4\lambda)x+(c-3c\lambda)=0$。
+$\lambda=1$ 时方程为 $-2x-2c=0$，$x=-c$ 是解且不是极点，故 $1$ 被取到。
+$\lambda\neq 1$ 时判别式的四分之一为
+\[
+(1-2\lambda)^{2}-(1-\lambda)(c-3c\lambda)
+=(4-3c)\lambda^{2}-4(1-c)\lambda+(1-c),
+\]
+这是 $\lambda$ 的二次式，首项系数 $4-3c>0$，其判别式为
+$16(1-c)^{2}-4(4-3c)(1-c)=-4c(1-c)<0$，故它恒为正。
+于是对每个实数 $\lambda$ 方程都有实根 $x$，且 $x$ 不是极点（无公共根），即 $y$ 取一切实数值。
+图象：竖直渐近线 $x=-2\pm\sqrt{4-3c}$，水平渐近线 $y=1$（在 $x=-c$ 处穿过），零点 $x=-1\pm\sqrt{1-c}$，$y(0)=\frac{1}{3}$；
+导数分子为 $2(x^{2}+2cx+c)=2[(x+c)^{2}+c-c^{2}]>0$，故三支都严格递增：左支自 $y=1$ 上方升至 $+\infty$，中支自 $-\infty$ 升至 $+\infty$，右支自 $-\infty$ 升至 $y=1$ 下方。
+
+\solhead{XLVI}{18}
+设所求函数为 $y=N/D$（$N,D$ 为二次式）。在 $x=1$ 处转折值为 $2$，意味着 $N-2D$ 以 $x=1$ 为二重根，即 $N-2D=k(x-1)^{2}$；
+在 $x=-1$ 处转折值为 $3$，意味着 $N-3D=\ell(x+1)^{2}$。
+两式相减得 $D=k(x-1)^{2}-\ell(x+1)^{2}$，且 $N=2D+k(x-1)^{2}$。
+$y(0)=\frac{5}{2}$ 给出 $N(0)=\frac{5}{2}D(0)$，即 $3k-2\ell=\frac{5}{2}(k-\ell)$，化简得 $\ell=-k$。
+于是 $D=2k(x^{2}+1)$，$N=k(5x^{2}-2x+5)$，$k\neq 0$ 约去，得
+\[
+y=\frac{5x^{2}-2x+5}{2(x^{2}+1)}.
+\]
+验算：$y'=(x^{2}-1)/(x^{2}+1)^{2}$，故 $x=-1$ 给出极大值 $y(-1)=3$，$x=1$ 给出极小值 $y(1)=2$，且 $y(0)=\frac{5}{2}$，符合要求；由上面的推导它（在分子分母同乘常数的意义下）唯一。
+
+\solhead{XLVI}{19}
+设 $a,b>0$，$a\neq b$（$a=b$ 的退化情形见末），
+$f(x)=\dfrac{(x+a)(x+b)}{(x-a)(x-b)}$。求导得
+\[
+f'(x)=\frac{-2(a+b)(x^{2}-ab)}{(x-a)^{2}(x-b)^{2}}.
+\]
+驻点为 $x=\pm\sqrt{ab}$。$f'$ 的符号为 $-(x^{2}-ab)$ 的符号：$x<-\sqrt{ab}$ 时为负，$-\sqrt{ab}<x<\sqrt{ab}$（除极点外）时为正，$x>\sqrt{ab}$ 时为负。
+故 $x=-\sqrt{ab}$ 给出极小值，$x=\sqrt{ab}$ 给出极大值。代入并因式分解
+（例如 $\sqrt{ab}+a=\sqrt{a}(\sqrt{a}+\sqrt{b})$ 等），得
+\[
+f(\sqrt{ab})=-\left(\frac{\sqrt{a}+\sqrt{b}}{\sqrt{a}-\sqrt{b}}\right)^{2},\qquad
+f(-\sqrt{ab})=-\left(\frac{\sqrt{a}-\sqrt{b}}{\sqrt{a}+\sqrt{b}}\right)^{2},
+\]
+即极大值与极小值正是题中所给两式（注意极大值小于极小值，这是因为两点之间隔着极点）。
+若 $a=b$，$f=[(x+a)/(x-a)]^{2}\geq 0$，只在 $x=-a$ 处取极小值 $0$，无极大值，题中公式分母为零，不适用。
+
+\solhead{XLVI}{20}
+$f(x)=(x-1)^{2}/(x+1)^{3}$，
+\[
+f'(x)=-\frac{(x-1)(x-5)}{(x+1)^{4}}.
+\]
+驻点为 $x=1,5$；$f'$ 符号在 $(-\infty,-1)$、$(-1,1)$ 上为负，$(1,5)$ 上为正，$(5,\infty)$ 上为负。
+故 $x=1$ 给出极小值 $f(1)=0$，$x=5$ 给出极大值 $f(5)=16/216=2/27$。
+注：这是局部极大值；$x\to-1^{+}$ 时 $f\to+\infty$，故 $f$ 没有全局最大值。
+
+\solhead{XLVI}{21}
+(1) $f=x(x-1)/(x^{2}+3x+3)$，分母恒正，
+$f'=(4x^{2}+6x-3)/(x^{2}+3x+3)^{2}$。驻点为 $x=\frac{-3\pm\sqrt{21}}{4}$；
+$f'$ 符号为 $+,-,+$，故 $x=\frac{-3-\sqrt{21}}{4}$ 给出极大值，
+$x=\frac{-3+\sqrt{21}}{4}$ 给出极小值。利用驻点处 $4x^{2}+6x-3=0$ 化简，得极大值 $3+\frac{2\sqrt{21}}{3}$、极小值 $3-\frac{2\sqrt{21}}{3}$。
+
+(2) $f=x^{4}/\{(x-1)(x-3)^{3}\}$，
+\[
+f'=-\frac{2x^{3}(5x-6)}{(x-1)^{2}(x-3)^{4}},
+\]
+符号为 $-x(5x-6)$ 的符号（$x\neq 0$）。驻点 $x=0$ 与 $x=\frac{6}{5}$，极点 $x=1,3$。
+符号表：$x<0$ 时 $f'<0$，$0<x<1$ 与 $1<x<\frac{6}{5}$ 时 $f'>0$，$\frac{6}{5}<x<3$ 与 $x>3$ 时 $f'<0$。
+故 $x=0$ 给出极小值 $f(0)=0$，$x=\frac{6}{5}$ 给出极大值
+$f(\frac{6}{5})=\dfrac{(6/5)^{4}}{(1/5)(-9/5)^{3}}=-\dfrac{16}{9}$；极点 $x=3$ 两侧 $f'$ 不变号，不是极值点。
+
+(3) $f=P/Q$，$P=(x-1)^{2}(3x^{2}-2x-37)$，$Q=(x+5)^{2}(3x^{2}-14x-1)$。
+如原书提示，
+\[
+P'Q-PQ'=72(x-7)(x-3)(x-1)(x+1)(x+2)(x+5),
+\]
+故 $f'$ 的符号即右端乘积的符号（分母 $Q^{2}\geq 0$）。
+极点为 $x=-5$ 与 $x=\frac{7\pm2\sqrt{13}}{3}$（约 $-0.07$ 与 $4.74$）；定义域内的驻点为 $-2,-1,1,3,7$。
+自右向左，$f'$ 符号依次在区间 $(7,\infty)$、$(3,7)$、$(1,3)$、$(-1,1)$、$(-2,-1)$、$(-5,-2)$、$(-\infty,-5)$ 上为
+$+,-,+,-,+,-,+$（每过一个单因子变号一次，包括极点 $x=-5$，但那里 $f$ 无定义，不是极值点）。
+于是 $x=-2$ 给出极小值 $f(-2)=-\frac{7}{13}$，$x=-1$ 给出极大值 $f(-1)=-\frac{1}{2}$，
+$x=1$ 给出极小值 $f(1)=0$，$x=3$ 给出极大值 $f(3)=\frac{1}{16}$，$x=7$ 给出极小值 $f(7)=\frac{1}{2}$。
+极大值小于相邻极小值，是因为其间有极点隔开。
+
+\solhead{XLVI}{22}
+$f(x)=a\cos x+b\sin x$，$f'(x)=-a\sin x+b\cos x$。
+记 $R=\sqrt{a^{2}+b^{2}}$（$a=b=0$ 时 $f\equiv 0$，以下设 $R>0$），取 $\alpha$ 使
+$\cos\alpha=a/R$、$\sin\alpha=b/R$，则
+\[
+f(x)=R\cos(x-\alpha)
+\]
+（原书把相位也写作 $a$，这里改记 $\alpha$ 以免混淆）。
+于是极大值为 $R$，在 $x=\alpha+2k\pi$ 处取得；极小值为 $-R$，在 $x=\alpha+(2k+1)\pi$ 处取得。
+这也与 $f'=0$ 即 $\tan x=b/a$（$a\neq 0$）的解一致。
+
+\solhead{XLVI}{23}
+(1) $a^{2}\cos^{2}x+b^{2}\sin^{2}x=a^{2}+(b^{2}-a^{2})\sin^{2}x$。
+$\sin^{2}x$ 在 $[0,1]$ 中取值，故极大值为 $\max(a^{2},b^{2})$、极小值为 $\min(a^{2},b^{2})$，
+分别在 $x=k\pi$ 与 $x=\frac{\pi}{2}+k\pi$ 处取得（哪一个给出极大取决于 $a^{2}$ 与 $b^{2}$ 的大小；$a^{2}=b^{2}$ 时函数为常数）。
+
+(2) $A\cos^{2}x+2H\cos x\sin x+B\sin^{2}x
+=\dfrac{A+B}{2}+\dfrac{A-B}{2}\cos 2x+H\sin 2x$。
+记 $M=\frac{A+B}{2}$，$R=\sqrt{\bigl(\frac{A-B}{2}\bigr)^{2}+H^{2}}$，则它等于 $M+R\cos(2x-\delta)$，
+其中 $\cos\delta=\frac{A-B}{2R}$、$\sin\delta=\frac{H}{R}$（$R=0$ 时为常数 $M$）。
+故极大值为 $M+R$、极小值为 $M-R$，分别在 $2x=\delta+2k\pi$ 与 $2x=\delta+(2k+1)\pi$ 处取得；
+驻点条件也可写作 $\tan 2x=2H/(A-B)$（$A\neq B$），象限由 $\delta$ 的定义确定。
+
+\solhead{XLVI}{24}
+$f(x)=\sin(x+a)/\sin(x+b)$ 在定义域内
+\[
+f'(x)=\frac{\cos(x+a)\sin(x+b)-\sin(x+a)\cos(x+b)}{\sin^{2}(x+b)}
+=\frac{\sin(b-a)}{\sin^{2}(x+b)}.
+\]
+若 $\sin(b-a)\neq 0$，$f'$ 处处不为零且恒定号，故没有极大值也没有极小值；
+每支（相邻两条渐近线 $x=-b+k\pi$ 之间）严格单调，$\sin(b-a)>0$ 时递增、$<0$ 时递减，
+值域为全体实数，零点为 $x=-a+k\pi$，周期为 $\pi$。
+若 $\sin(b-a)=0$，则 $f\equiv\pm 1$（在定义域内为常数），按严格极值的定义也没有极大、极小值。
+
+\solhead{XLVI}{25}
+设 $0<a<b<\pi$，$f(x)=\sin^{2}x/\{\sin(x+a)\sin(x+b)\}$，周期为 $\pi$。
+在 $x=k\pi$ 处 $f=0$，而分母在该点为 $\sin a\sin b>0$，故 $f\geq 0$ 于其附近，
+$x=k\pi$ 给出极小值 $0$；这样的极小值有无穷多个。
+当 $\sin x\neq 0$ 时，
+\[
+\frac{1}{f(x)}=(\cos a+t\sin a)(\cos b+t\sin b),\qquad t=\cot x,
+\]
+右端是 $t$ 的二次式 $g(t)$，首项系数 $\sin a\sin b>0$。
+$g$ 的最小值在 $t_{0}=-\sin(a+b)/(2\sin a\sin b)$ 处取得，最小值为
+\[
+g(t_{0})=\frac{4\sin a\sin b\cos a\cos b-\sin^{2}(a+b)}{4\sin a\sin b}
+=\frac{-\sin^{2}(a-b)}{4\sin a\sin b}<0.
+\]
+取 $x_{0}$ 使 $\cot x_{0}=t_{0}$（每个长度为 $\pi$ 的区间内恰有一个）。
+在 $x_{0}$ 附近 $g(t)\in[g(t_{0}),0)$，故 $f(x)=1/g(\cot x)\leq 1/g(t_{0})=f(x_{0})$，
+即 $x_{0}$ 给出极大值
+\[
+f(x_{0})=-\frac{4\sin a\sin b}{\sin^{2}(a-b)}.
+\]
+由周期性，这样的极大值也有无穷多个，与题中所给一致。
+
+\solhead{XLVI}{26}
+设 $a,b>0$（一般实数时结论中的 $a+b$ 应改为 $|a|+|b|$）。
+令 $u=\sin^{2}x\in(0,1)$，则
+\[
+a^{2}\sec^{2}x+b^{2}\csc^{2}x=\frac{a^{2}}{1-u}+\frac{b^{2}}{u}\equiv F(u).
+\]
+$F'(u)=\dfrac{a^{2}}{(1-u)^{2}}-\dfrac{b^{2}}{u^{2}}$，$F'=0$ 给出
+$\dfrac{a}{1-u}=\dfrac{b}{u}$，即 $u=\dfrac{b}{a+b}$（另一符号的解不在 $(0,1)$ 内）。
+$u\to 0^{+}$ 或 $u\to 1^{-}$ 时 $F\to+\infty$，故这是全局最小点，最小值为
+\[
+\frac{a^{2}}{a/(a+b)}+\frac{b^{2}}{b/(a+b)}=a(a+b)+b(a+b)=(a+b)^{2}.
+\]
+
+\solhead{XLVI}{27}
+$f(x)=\tan 3x\cot 2x$ 的定义域要求 $\cos 3x\neq 0$、$\sin 2x\neq 0$；
+此时 $\cos x\neq 0$（否则 $\cos 3x=0$），可令 $t=\tan x\neq 0$。由
+$\tan 3x=\dfrac{3t-t^{3}}{1-3t^{2}}$、$\cot 2x=\dfrac{1-t^{2}}{2t}$，得
+\[
+f=\frac{(3-t^{2})(1-t^{2})}{2(1-3t^{2})}.
+\]
+记 $u=t^{2}>0$（$u\neq\frac{1}{3}$，否则 $\cos 3x=0$），
+$F(u)=-\dfrac{u^{2}-4u+3}{6u-2}$，则
+\[
+F'(u)=-\frac{2(3u-5)(u+1)}{(6u-2)^{2}}.
+\]
+在 $0<u<\frac{1}{3}$ 上 $F'>0$，$F$ 自 $\lim_{u\to0^{+}}F(u)=\frac{3}{2}$ 递增至 $+\infty$，故 $f>\frac{3}{2}$；
+在 $u>\frac{1}{3}$ 上，$F$ 自 $-\infty$ 递增至 $u=\frac{5}{3}$ 处的极大值
+$F(\frac{5}{3})=\frac{1}{9}$，再递减至 $-\infty$，故 $f\leq\frac{1}{9}$。
+于是 $f$ 永远不能介于 $\frac{1}{9}$ 与 $\frac{3}{2}$ 之间（实际上 $\frac{1}{9}$ 可以取到，$\frac{3}{2}$ 取不到）。
+
+\solhead{XLVI}{28}
+设斜边长为 $h$，与之相邻的一边长为 $s$，$h+s=L$ 为常数，两边夹角为 $\theta\in(0,\frac{\pi}{2})$。
+则 $s=h\cos\theta$，另一边为 $h\sin\theta$，面积
+\[
+\Delta=\frac{1}{2}h^{2}\sin\theta\cos\theta,\qquad
+h=\frac{L}{1+\cos\theta},\qquad
+\Delta=\frac{L^{2}}{2}\cdot\frac{\sin\theta\cos\theta}{(1+\cos\theta)^{2}}.
+\]
+$\Delta^{2}$ 与 $g(c)=\dfrac{(1-c)c^{2}}{(1+c)^{3}}$ 成正比，其中 $c=\cos\theta\in(0,1)$。
+\[
+\frac{g'(c)}{g(c)}=-\frac{1}{1-c}+\frac{2}{c}-\frac{3}{1+c}
+=\frac{2-4c}{c(1-c)(1+c)},
+\]
+故 $g$ 在 $c<\frac{1}{2}$ 时递增、$c>\frac{1}{2}$ 时递减，在 $c=\frac{1}{2}$ 处最大；
+两端 $\theta\to0$、$\theta\to\frac{\pi}{2}$ 时 $\Delta\to0$。
+于是面积在 $\cos\theta=\frac{1}{2}$、即 $\theta=60^{\circ}$ 时最大。
+
+\solhead{XLVI}{29}
+设 $a,b>0$，直线交正半轴于 $P=(p,0)$、$Q=(0,q)$，过 $(a,b)$ 给出截距式
+$\dfrac{a}{p}+\dfrac{b}{q}=1$（$p>a$，$q>b$）。
+记 $u=a/p$，则 $b/q=1-u$，$p=a/u$，$q=b/(1-u)$，$u\in(0,1)$。
+
+$OP+OQ=p+q=\dfrac{a}{u}+\dfrac{b}{1-u}$，导数为 $-\dfrac{a}{u^{2}}+\dfrac{b}{(1-u)^{2}}$，
+在 $\dfrac{\sqrt{a}}{u}=\dfrac{\sqrt{b}}{1-u}$ 时为零；两端 $\to+\infty$，故最小值在
+$u=\dfrac{\sqrt{a}}{\sqrt{a}+\sqrt{b}}$ 处取得，值为
+$p+q=(a+\sqrt{ab})+(b+\sqrt{ab})=(\sqrt{a}+\sqrt{b})^{2}$。
+
+$OP\cdot OQ=pq=\dfrac{ab}{u(1-u)}$，$u(1-u)$ 在 $u=\frac{1}{2}$ 处最大（为 $\frac{1}{4}$），
+故最小值为 $4ab$（此时 $p=2a$，$q=2b$）。
+
+$PQ$：设直线与 $x$ 轴的锐夹角为 $\theta\in(0,\frac{\pi}{2})$，则
+$p=a+b\cot\theta$，$PQ=p/\cos\theta=a\sec\theta+b\csc\theta$。
+求导得 $a\sec\theta\tan\theta-b\csc\theta\cot\theta=0$，即
+$\dfrac{a\sin\theta}{\cos^{2}\theta}=\dfrac{b\cos\theta}{\sin^{2}\theta}$，$\tan^{3}\theta=\dfrac{b}{a}$；
+两端 $PQ\to+\infty$，驻点唯一，故为最小点。
+此时 $\sec\theta=\dfrac{(a^{2/3}+b^{2/3})^{1/2}}{a^{1/3}}$，
+$\csc\theta=\dfrac{(a^{2/3}+b^{2/3})^{1/2}}{b^{1/3}}$，于是最小值
+$PQ=a\sec\theta+b\csc\theta=(a^{2/3}+b^{2/3})^{3/2}$。
+
+\solhead{XLVI}{30}
+设椭圆半轴为 $A,B$：$x^{2}/A^{2}+y^{2}/B^{2}=1$。
+第一象限内切点 $(A\cos t,B\sin t)$（$0<t<\frac{\pi}{2}$）处的切线为
+$\dfrac{x\cos t}{A}+\dfrac{y\sin t}{B}=1$，截距为 $p=A\sec t$、$q=B\csc t$，
+\[
+PQ^{2}=A^{2}\sec^{2}t+B^{2}\csc^{2}t.
+\]
+求导：$2A^{2}\sec^{2}t\tan t-2B^{2}\csc^{2}t\cot t=0$ 给出
+$\dfrac{A^{2}\sin t}{\cos^{3}t}=\dfrac{B^{2}\cos t}{\sin^{3}t}$，即 $\tan^{4}t=B^{2}/A^{2}$，$\tan^{2}t=B/A$；
+两端 $PQ\to+\infty$，故为最小点。此时
+$\sec^{2}t=1+B/A=(A+B)/A$，$\csc^{2}t=1+A/B=(A+B)/B$，于是
+\[
+PQ^{2}=A^{2}\cdot\frac{A+B}{A}+B^{2}\cdot\frac{A+B}{B}=(A+B)^{2},
+\]
+即 $PQ$ 的最小值等于半轴之和 $A+B$。其他象限取绝对值，结论相同。
+
+\solhead{XLVI}{31}
+求圆锥曲线 $ax^{2}+2hxy+by^{2}=1$ 的轴。以下设它是椭圆（$a>0$，$ab-h^{2}>0$）；
+与 $x$ 轴成 $\theta$ 角的半直径长 $r$ 满足
+\[
+\frac{1}{r^{2}}=a\cos^{2}\theta+2h\cos\theta\sin\theta+b\sin^{2}\theta
+=\frac{a+b}{2}+\frac{a-b}{2}\cos2\theta+h\sin2\theta.
+\]
+$r$ 取极值当且仅当右端取极值，求导得
+$-(a-b)\sin2\theta+2h\cos2\theta=0$，即
+\[
+\tan2\theta=\frac{2h}{a-b}\qquad(a\neq b)
+\]
+（$a=b$、$h\neq0$ 时 $2\theta=\frac{\pi}{2}$ 或 $\frac{3\pi}{2}$；$a=b$、$h=0$ 时为圆，任意方向都是轴）。
+这给出两条互相垂直的轴方向；更确切地，$1/r^{2}$ 最大（半短轴）时
+$(\cos2\theta,\sin2\theta)$ 与 $\bigl(\frac{a-b}{2},h\bigr)$ 同方向，最小（半长轴）时反方向。
+极值为
+\[
+\frac{1}{r^{2}}=\frac{a+b}{2}\pm\sqrt{\left(\frac{a-b}{2}\right)^{2}+h^{2}}\equiv\lambda_{\pm},
+\]
+即半轴长为 $1/\sqrt{\lambda_{-}}$（半长轴）与 $1/\sqrt{\lambda_{+}}$（半短轴），全轴长为其二倍。
+$\lambda=1/r^{2}$ 满足 $\lambda^{2}-(a+b)\lambda+(ab-h^{2})=0$，即
+$\{a-(1/r^{2})\}\{b-(1/r^{2})\}=h^{2}$，与原书提示一致。
+（若 $ab-h^{2}<0$ 为双曲线，$\lambda_{+}>0>\lambda_{-}$，实半轴长为 $1/\sqrt{\lambda_{+}}$，方向同上。）
+
+\solhead{XLVI}{32}
+设 $m,n>0$，$x,y>0$，$x+y=k>0$。最大化 $x^{m}y^{n}$ 等价于最大化
+$m\ln x+n\ln(k-x)$（$0<x<k$），导数为 $\dfrac{m}{x}-\dfrac{n}{k-x}$，
+在 $x=\dfrac{mk}{m+n}$（从而 $y=\dfrac{nk}{m+n}$）处为零；
+两端函数值 $\to0$，故这是最大值点，最大值为
+\[
+\left(\frac{mk}{m+n}\right)^{m}\left(\frac{nk}{m+n}\right)^{n}
+=\frac{m^{m}n^{n}k^{m+n}}{(m+n)^{m+n}}.
+\]
+
+\solhead{XLVI}{33}
+在约束 $x^{2}+xy+y^{2}=3\kappa^{2}$（$\kappa>0$）下最大化 $ax+by$。
+按原书提示，极值处 $a+b\dfrac{dy}{dx}=0$，而约束求导给出
+$(2x+y)+(x+2y)\dfrac{dy}{dx}=0$。消去 $dy/dx$ 得
+$\dfrac{a}{b}=\dfrac{2x+y}{x+2y}$，解得 $x:y=(2a-b):(2b-a)$。
+代回约束（或用二次型 $x^{2}+xy+y^{2}$ 的逆矩阵计算）得极值点
+\[
+x=\frac{\kappa(2a-b)}{\sqrt{a^{2}-ab+b^{2}}},\qquad
+y=\frac{\kappa(2b-a)}{\sqrt{a^{2}-ab+b^{2}}},
+\]
+极值为
+\[
+ax+by=\frac{\kappa\bigl(a(2a-b)+b(2b-a)\bigr)}{\sqrt{a^{2}-ab+b^{2}}}
+=2\kappa\sqrt{a^{2}-ab+b^{2}}.
+\]
+这是整个椭圆 $x^{2}+xy+y^{2}=3\kappa^{2}$ 上的最大值（线性函数在紧集上取得最大值，驻点唯一）。
+注：要求 $x,y>0$ 时，还需极值点落在正象限，即 $2a>b$ 且 $2b>a$（设 $a,b>0$）；
+否则正象限内的上确界在边界 $x=0$ 或 $y=0$ 处逼近，题中公式给出的是整条椭圆上的最大值。
+
+\solhead{XLVI}{34}
+设 $\theta,\phi$ 为锐角，$a\sec\theta+b\sec\phi=c$，$a,b,c>0$
+（可行性要求 $c>a+b$；$c=a+b$ 时 $\theta=\phi=0$ 为边界情形）。
+把 $\phi$ 看作 $\theta$ 的函数：$\theta$ 增大时 $\sec\theta$ 增大，故 $\sec\phi$ 减小、$\phi$ 减小。
+约束求导：
+\[
+a\sec\theta\tan\theta+b\sec\phi\tan\phi\,\phi'=0.
+\]
+记 $S=a\cos\theta+b\cos\phi$，则
+\[
+S'=-a\sin\theta-b\sin\phi\,\phi'
+=-a\sin\theta+a\sin\phi\,\frac{\sec\theta\tan\theta}{\sec\phi\tan\phi}
+=a\sin\theta\,\frac{\cos^{2}\phi-\cos^{2}\theta}{\cos^{2}\theta}.
+\]
+若 $\theta<\phi$，则 $\cos\phi<\cos\theta$，$S'<0$；若 $\theta>\phi$，则 $S'>0$。
+故 $S$ 在 $\theta$ 增至与 $\phi$ 相等之前递减、之后递增，在 $\theta=\phi$ 处最小。
+此时 $\cos\theta=(a+b)/c$，最小值 $S=(a+b)^{2}/c$。
+
+% ERRATA: 习题 XLVI 第 14 题原书 "the maxima and maxima" 第二个 maxima 疑为 minima 之误，解答按极大值与极小值处理。
+% ERRATA: 习题 XLVI 第 15 题原书公式分子 lambda x 应为 2 lambda x，解答中已改正并说明。
+% ERRATA: 习题 XLVI 第 20 题 "maximum value" 为局部极大值 2/27；x->-1+ 时函数 ->+infty，无全局最大值。

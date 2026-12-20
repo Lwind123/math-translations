@@ -1,0 +1,408 @@
+% Hardy《纯数学教程》习题 LXIX--LXXII 解答（分块 ch08-02，§171--§176）
+% 本块不写 \chapter（第八章章首在 ch08-01）。
+
+\exgroup{LXIX}
+
+\solhead{LXIX}{1}
+题意：用 §173 阿贝尔定理证明 $\sum(1/n)$ 与 $\sum\{1/(an+b)\}$ 发散。
+阿贝尔定理的逆否形式是：若 $u_n$ 为正、递减，而 $nu_n\not\to0$，则
+$\sum u_n$ 发散。
+
+对 $\sum(1/n)$：$u_n=1/n$ 为正且递减，$nu_n=1\to1\neq0$，故发散。
+
+对 $\sum\{1/(an+b)\}$：这里须设 $a>0$（且分母恒正），此时
+$u_n=1/(an+b)$ 为正且递减，并且
+\[
+nu_n=\frac{n}{an+b}=\frac{1}{a+b/n}\longrightarrow\frac1a\neq0,
+\]
+故由阿贝尔定理发散。与原书提示 $nu_n\to1$ 或 $nu_n\to1/a$ 一致。
+
+\solhead{LXIX}{2}
+题意：去掉递减条件后阿贝尔定理不成立，即存在收敛的正项级数使
+$nu_n\not\to0$。思路是把调和级数的少数项（平方数下标处）嵌进
+$\sum n^{-2}$ 之中。
+
+取
+\[
+u_n=\begin{cases}1/n,&n\text{ 为完全平方数},\\1/n^2,&n\text{ 不是完全平方数},\end{cases}
+\]
+即级数
+$1+\frac1{2^2}+\frac1{3^2}+\frac14+\frac1{5^2}+\dots$。
+把下标为完全平方数的项与非平方数的项分开重排（正项级数重排不改变
+敛散性，见 §172 备注所引狄利克雷定理），得
+\[
+\sum u_n
+=\sum_{\substack{n\geq1\\ n\text{ 非平方数}}}\frac1{n^2}
++\left(1+\frac14+\frac19+\dots+\frac1{k^2}+\dots\right).
+\]
+右边第一个级数是 $\sum n^{-2}$ 的子级数（去掉一些正项），故收敛；
+第二个级数正是 $\sum k^{-2}$，由 §175（$s=2>1$）收敛。两个收敛级数
+之和收敛，所以 $\sum u_n$ 收敛。
+
+但当 $n=k^2$ 时 $nu_n=n\cdot\frac1n=1$，即子列 $n u_n$ 在
+$n=1,4,9,\dots$ 处恒等于 $1$，故 $nu_n\not\to0$。这与阿贝尔定理的
+结论相反，可见递减条件不可去掉：本例中 $u_n$ 在平方数处向上跳，
+确实不递减（例如 $u_3=1/9<u_4=1/4$）。
+
+\solhead{LXIX}{3}
+题意：阿贝尔定理的逆命题不成立：$u_n$ 递减且 $nu_n\to0$ 时
+$\sum u_n$ 仍可能发散。思路是把调和级数分块乘上缓慢减小的因子
+$1/\nu$，使 $nu_n\to0$ 而块和仍像调和级数那样发散。
+
+按原书提示构造：$\sum(1/n)$ 的第一项乘以 $1$，第二项乘以
+$\frac12$，接下来两项乘以 $\frac13$，接下来四项乘以 $\frac14$，
+接下来八项乘以 $\frac15$，如此下去。一般地，当
+$2^{\nu-2}<n\leq2^{\nu-1}$（$\nu\geq1$，约定此式对 $\nu=1$ 给出
+$n=1$）时令
+\[
+u_n=\frac{1}{\nu}\cdot\frac1n.
+\]
+即级数为
+\[
+1+\frac12\cdot\frac12
++\frac13\cdot\frac13+\frac13\cdot\frac14
++\frac14\cdot\frac15+\frac14\cdot\frac16+\dots.
+\]
+
+先看递减性。同一块内 $u_n=1/(\nu n)$ 随 $n$ 减小；在块的交界处，
+第 $\nu$ 块末项为 $1/(\nu2^{\nu-1})$，第 $\nu+1$ 块首项为
+$1/\bigl((\nu+1)(2^{\nu-1}+1)\bigr)$，后者显然更小。故 $u_n$ 整体
+递减（且为正）。
+
+再看 $nu_n$。当 $2^{\nu-2}<n\leq2^{\nu-1}$ 时 $nu_n=1/\nu$；当
+$n\to\infty$ 时 $\nu\to\infty$（因 $\nu$ 约为 $\log_2 n$），故
+$nu_n\to0$。
+
+最后看发散性。把第 $\nu$ 块（$\nu\geq2$）括起来，块和为
+\[
+\frac1\nu\sum_{n=2^{\nu-2}+1}^{2^{\nu-1}}\frac1n
+>\frac1\nu\cdot2^{\nu-2}\cdot\frac1{2^{\nu-1}}
+=\frac1\nu\cdot\frac12,
+\]
+因为块内有 $2^{\nu-1}-2^{\nu-2}=2^{\nu-2}$ 项，每项
+$1/n\geq1/2^{\nu-1}$。于是括起来的级数各项大于
+$1+\frac12\cdot\frac12+\frac13\cdot\frac12+\frac14\cdot\frac12+\dots$，
+而后者是调和级数的常数倍，发散（习题 LXIX 第 1 题）。由比较
+判别法，$\sum u_n$ 发散。
+
+综上：$u_n$ 为正、递减，$nu_n\to0$，但 $\sum u_n$ 发散，逆命题
+不成立。与原书提示一致。
+
+\exgroup{LXX}
+
+\solhead{LXX}{1}
+题意：用积分判别法估计 $\sum_{n\geq1}1/(n^2+1)$ 的上界。
+
+取 $\phi(x)=1/(x^2+1)$（$x\geq1$），它为正、连续、递减。由 §174，
+级数和不超过 $\phi(1)+l$，其中
+\[
+\phi(1)=\frac12,\qquad
+l=\int_1^{\infty}\frac{dx}{x^2+1}
+=\bigl[\arctan x\bigr]_1^{\infty}
+=\frac\pi2-\frac\pi4=\frac\pi4.
+\]
+故 $\sum_1^{\infty}1/(n^2+1)\leq\frac12+\frac\pi4$；又由 §174 备注，
+和事实上严格小于 $\phi(1)+l$（$\phi$ 在每个区间 $[\nu-1,\nu]$ 上
+都不是常数），即
+\[
+\sum_1^{\infty}\frac{1}{n^2+1}<\frac12+\frac14\pi.
+\]
+证毕。
+
+\solhead{LXX}{2}
+题意：对（实数）$a$ 证明
+$-\frac\pi2<\sum_1^{\infty}a/(a^2+n^2)<\frac\pi2$。
+思路是把每一项与 $\int_{n-1}^{n}$ 上的积分比较，整段拼成
+$\int_0^{\infty}$。
+
+若 $a=0$，级数每项为 $0$，不等式显然成立。先设 $a>0$，取
+$\phi(x)=a/(a^2+x^2)$（$x\geq0$），它为正、连续、严格递减。
+于是在区间 $[n-1,n]$ 上 $\phi(x)>\phi(n)$（$x<n$ 时），故
+\[
+\frac{a}{a^2+n^2}=\phi(n)<\int_{n-1}^{n}\phi(x)\,dx
+=\int_{n-1}^{n}\frac{a\,dx}{a^2+x^2}.
+\]
+对 $n=1,2,\dots,N$ 求和，得
+\[
+\sum_{n=1}^{N}\frac{a}{a^2+n^2}
+<\int_0^{N}\frac{a\,dx}{a^2+x^2}
+<\int_0^{\infty}\frac{a\,dx}{a^2+x^2}
+=\Bigl[\arctan\frac{x}{a}\Bigr]_0^{\infty}=\frac\pi2.
+\]
+令 $N\to\infty$（级数由比较知收敛，事实上通项为 $O(1/n^2)$），得
+$\sum_1^{\infty}a/(a^2+n^2)\leq\frac\pi2$；严格性来自上面的逐项
+严格不等式：任取一项的差额为正数，其余项的差额非负，故总和与
+$\frac\pi2$ 之间留有正的间隙，即严格小于 $\frac\pi2$。又 $a>0$ 时
+级数和为正，当然大于 $-\frac\pi2$。
+
+若 $a<0$，记 $a=-|a|$，则
+$\sum a/(a^2+n^2)=-\sum|a|/(|a|^2+n^2)$，由已证情形它介于
+$-\frac\pi2$ 与 $0$ 之间，特别地介于 $-\frac\pi2$ 与 $\frac\pi2$
+之间。综上对一切实数 $a$ 都有
+\[
+-\frac12\pi<\sum_1^{\infty}\frac{a}{a^2+n^2}<\frac12\pi.
+\]
+证毕。
+
+\solhead{LXX}{3}
+题意：证明 $\sum_{k=0}^{\infty}1/(m+k)^2<(m+1)/m$。
+先指出题面须加条件：原题作 $m>0$，但当 $0<m<1$ 时结论不成立，
+例如 $m=\frac12$ 时首项 $1/m^2=4$，而右端 $(m+1)/m=3$，首项已
+超过右端。故应理解为 $m\geq1$（特别地 $m$ 为正整数时成立）；
+以下在此条件下证明，并给出对一切 $m>0$ 成立的正确估计。
+% ERRATA: LXX.3 as stated for m>0 is false for 0<m<1 (m=1/2: first term 4 > RHS 3); needs m>=1.
+
+取 $\phi(x)=1/x^2$（$x\geq m$），为正、连续、递减。把 §174 的
+论证的起点由 $1$ 改为 $m$（证明逐字相同），级数
+$\sum_{k=0}^{\infty}\phi(m+k)$ 的和严格小于
+$\phi(m)+\int_m^{\infty}\phi(x)\,dx$（严格性同 §174 备注），即对
+一切 $m>0$ 有
+\[
+\sum_{k=0}^{\infty}\frac{1}{(m+k)^2}
+<\frac1{m^2}+\int_m^{\infty}\frac{dx}{x^2}
+=\frac1{m^2}+\frac1m.
+\]
+当 $m\geq1$ 时 $1/m^2\leq1$，于是
+\[
+\sum_{k=0}^{\infty}\frac{1}{(m+k)^2}
+<\frac1{m^2}+\frac1m\leq1+\frac1m=\frac{m+1}{m},
+\]
+即所要证的不等式（$m=1$ 时第一步严格、第二步取等；$m>1$ 时
+第二步也严格）。证毕。
+
+\exgroup{LXXI}
+
+\solhead{LXXI}{1}
+题意：不用积分（即不用原函数公式）、仿照 §175 备注中 $s=1$ 的
+二进分段论证，证明 $s<1$ 时
+$\Phi(\xi)=\int_1^{\xi}x^{-s}\,dx\to\infty$（$\xi\to\infty$）。
+
+把积分按二进区间分段。令 $x=2^r u$，则
+\[
+\int_{2^r}^{2^{r+1}}\frac{dx}{x^s}
+=\int_1^2\frac{2^r\,du}{(2^r u)^s}
+=2^{r(1-s)}\int_1^2\frac{du}{u^s}.
+\]
+记 $c=\int_1^2u^{-s}\,du>0$（被积函数为正、连续）。由于 $s<1$，
+$1-s>0$，当 $r\geq0$ 时 $2^{r(1-s)}\geq1$，故每一段积分都不小于
+$c$。于是当 $\xi>2^n$ 时，
+\[
+\Phi(\xi)>\int_1^{2^n}\frac{dx}{x^s}
+=\sum_{r=0}^{n-1}\int_{2^r}^{2^{r+1}}\frac{dx}{x^s}
+\geq nc.
+\]
+$n$ 可任意大（取 $n$ 使 $2^n<\xi$，$\xi$ 越大 $n$ 越大），故
+$\Phi(\xi)\to\infty$（$\xi\to\infty$）。这正是 §175 备注对 $s=1$
+论证的推广：$s=1$ 时每段积分恰好都等于 $c=\int_1^2du/u$；
+$s<1$ 时每段积分只会更大。证毕。（由此再由积分判别法即得
+$\sum n^{-s}$ 在 $0<s<1$ 时发散，与 §175 一致。）
+
+\solhead{LXXI}{2}
+题意：由 §175 的结论读出五个级数的敛散性及前三个和的上界。
+
+§175 证明：$\sum n^{-s}$ 当 $s>1$ 时收敛且和小于 $s/(s-1)$，
+当 $s\leq1$ 时发散。于是：
+\begin{itemize}
+\item $s=2>1$：$\sum n^{-2}$ 收敛，和 $<2/(2-1)=2$；
+\item $s=3/2>1$：$\sum n^{-3/2}$ 收敛，和
+$<\frac{3/2}{3/2-1}=\frac{3/2}{1/2}=3$；
+\item $s=11/10>1$：$\sum n^{-11/10}$ 收敛，和
+$<\frac{11/10}{11/10-1}=\frac{11/10}{1/10}=11$；
+\item $s=1/2\leq1$：$\sum n^{-1/2}$ 发散；
+\item $s=10/11\leq1$：$\sum n^{-10/11}$ 发散。
+\end{itemize}
+即前三个级数收敛、和分别不超过 $2$、$3$、$11$（事实上严格小于），
+后两个级数发散。与题面一致。
+
+\solhead{LXXI}{3}
+题意：$a>0$ 时，$\sum n^s/(n^t+a)$ 收敛还是发散，取决于
+$t>1+s$ 还是 $t\leq1+s$。思路是与 $\sum n^{s-t}$ 作极限比较。
+这里须设 $t>0$（原书语境中 $s,t$ 取正值）；若允许 $t<0$ 结论
+不成立，例如 $t=-2$、$s=-3/2$ 时通项 $\sim n^{-3/2}/a$ 收敛，
+但 $t=-2\leq1+s=-1/2$。以下设 $t>0$。
+% ERRATA: LXXI.3 needs t>0; for t<0 the stated criterion fails (e.g. t=-2, s=-3/2).
+
+通项为正。把它与 $n^{s-t}$ 相比：
+\[
+\frac{n^s/(n^t+a)}{n^{s-t}}
+=\frac{n^t}{n^t+a}
+=\frac{1}{1+an^{-t}}\longrightarrow1\qquad(n\to\infty),
+\]
+因为 $t>0$ 时 $n^{-t}\to0$。由极限比较判别法（§168），
+$\sum n^s/(n^t+a)$ 与 $\sum n^{s-t}=\sum n^{-(t-s)}$ 同敛散。
+由 §175，后者收敛当且仅当 $t-s>1$，即 $t>1+s$；发散当且仅当
+$t-s\leq1$，即 $t\leq1+s$。证毕，与原书提示一致。
+
+\solhead{LXXI}{4}
+题意：讨论通项为两个``广义多项式''之商的级数的敛散性，其中
+系数 $a_i,b_j$ 皆为正数，指数 $s_1\geq s_2\geq\dots\geq s_k$、
+$t_1\geq t_2\geq\dots\geq t_l$ 为有理数。思路是只看分子分母的
+最高次项，与 $\sum n^{s_1-t_1}$ 作极限比较。
+
+通项为正。分子分母分别提出最高次幂：
+\[
+a_1n^{s_1}+\dots+a_kn^{s_k}
+=a_1n^{s_1}\left(1+\frac{a_2}{a_1}n^{s_2-s_1}
++\dots+\frac{a_k}{a_1}n^{s_k-s_1}\right),
+\]
+其中每个 $s_i-s_1\leq0$；指数严格小于 $s_1$ 的项
+$n^{s_i-s_1}\to0$，指数等于 $s_1$ 的项是常数。故括号内的量趋于
+一个正常数 $A$（即所有 $s_i=s_1$ 的 $a_i$ 之和除以 $a_1$；若
+$s_1$ 只出现一次则 $A=1$）。同理分母
+$=b_1n^{t_1}(B+o(1))$，其中 $B$ 为正常数。于是通项
+\[
+u_n=\frac{a_1A}{b_1B}\,n^{s_1-t_1}\bigl(1+o(1)\bigr),
+\qquad\text{即}\qquad
+\frac{u_n}{n^{s_1-t_1}}\longrightarrow\frac{a_1A}{b_1B}>0.
+\]
+由极限比较判别法（§168），$\sum u_n$ 与
+$\sum n^{s_1-t_1}=\sum n^{-(t_1-s_1)}$ 同敛散。再由 §175：
+
+\[
+\sum u_n\text{ 收敛}\iff t_1-s_1>1;\qquad
+\sum u_n\text{ 发散}\iff t_1-s_1\leq1.
+\]
+
+即敛散性只由分子、分母的最高指数之差决定：分母最高指数比分子的
+至少大 $1$（严格大于 $1$）时收敛，否则发散；其余各项与系数只
+影响通项的常数倍，不影响敛散性。特别地，若 $s_1=t_1$（通项趋于
+正常数）或 $t_1-s_1=1$（通项 $\sim$ 常数$/n$），级数发散。
+
+\solhead{LXXI}{5}
+题意：证明两个不等式：$\sum_{k=1}^{n}1/\sqrt{k}$ 的上下估计，
+以及级数 $\sum_{n\geq1}1/\bigl((n+1)\sqrt n\bigr)$ 的和介于
+$\pi/2$ 与 $(\pi+1)/2$ 之间。思路都是把每一项与适当的积分比较；
+第二个不等式中的 $\pi$ 来自 $\int 2\,dx/(1+x^2)$ 在
+$[\sqrt n,\sqrt{n+1}]$ 上的分段。
+
+\emph{第一个不等式。} $\phi(x)=1/\sqrt x$ 递减。在 $[k,k+1]$ 上
+$\phi(x)<\phi(k)$，在 $[k-1,k]$ 上 $\phi(x)>\phi(k)$（$k\geq2$），故
+\[
+\int_1^{n+1}\frac{dx}{\sqrt x}
+<\sum_{k=1}^{n}\frac1{\sqrt k}
+<1+\int_1^{n}\frac{dx}{\sqrt x}.
+\]
+而 $\int dx/\sqrt x=2\sqrt x$，于是左端 $=2\sqrt{n+1}-2>2\sqrt n-2$，
+右端 $=1+2\sqrt n-2=2\sqrt n-1$。即
+\[
+2\sqrt n-2<\frac1{\sqrt1}+\frac1{\sqrt2}+\dots+\frac1{\sqrt n}
+<2\sqrt n-1.
+\]
+
+\emph{第二个不等式。} 记 $a_n=1/\bigl((n+1)\sqrt n\bigr)$，
+$I_n=\int_{\sqrt n}^{\sqrt{n+1}}\frac{2\,dx}{1+x^2}$。先注意
+\[
+\sum_{n=1}^{\infty}I_n
+=\int_1^{\infty}\frac{2\,dx}{1+x^2}
+=2\Bigl[\arctan x\Bigr]_1^{\infty}
+=2\left(\frac\pi2-\frac\pi4\right)=\frac\pi2.
+\]
+区间 $[\sqrt n,\sqrt{n+1}]$ 的长度为
+$\sqrt{n+1}-\sqrt n=1/(\sqrt{n+1}+\sqrt n)$。
+
+下界：在该区间上 $1+x^2\geq1+n$，即 $2/(1+x^2)\leq2/(n+1)$；
+长度 $<1/(2\sqrt n)$。故
+\[
+I_n<\frac{2}{n+1}\cdot\frac1{2\sqrt n}
+=\frac1{(n+1)\sqrt n}=a_n.
+\]
+对 $n$ 求和得 $\sum a_n>\sum I_n=\pi/2$（级数 $\sum a_n$ 由
+$a_n\sim n^{-3/2}$ 及 §175、极限比较知收敛）。
+
+上界：在同一区间上 $1+x^2\leq1+(n+1)=n+2$，即
+$2/(1+x^2)\geq2/(n+2)$；长度 $>1/(2\sqrt{n+1})$。故
+\[
+I_n>\frac{2}{n+2}\cdot\frac1{2\sqrt{n+1}}
+=\frac1{(n+2)\sqrt{n+1}}=a_{n+1}.
+\]
+于是
+\[
+\sum_{n=1}^{\infty}a_n
+=a_1+\sum_{n=2}^{\infty}a_n
+<\frac12+\sum_{n=1}^{\infty}I_n
+=\frac12+\frac\pi2=\frac12(\pi+1),
+\]
+其中 $a_1=1/(2\sqrt1)=1/2$。合起来即
+\[
+\frac12\pi
+<\frac1{2\sqrt1}+\frac1{3\sqrt2}+\frac1{4\sqrt3}+\dots
+<\frac12(\pi+1).
+\]
+证毕。
+
+\solhead{LXXI}{6}
+题意：指数随 $n$ 变化时 $\sum n^{-\phi(n)}$ 的敛散性由
+$\phi(n)$ 的极限 $l$ 与 $1$ 的大小决定。思路是取中间指数 $s$
+与 $\sum n^{-s}$ 比较。
+
+设 $\phi(n)\to l>1$。取 $s$ 使 $1<s<l$。则当 $n$ 充分大时
+$\phi(n)\geq s$，从而（$n\geq1$ 时底数不小于 $1$、指数越大值
+越小）
+\[
+0<n^{-\phi(n)}\leq n^{-s}.
+\]
+$\sum n^{-s}$ 由 §175 收敛（$s>1$），故由比较判别法
+$\sum n^{-\phi(n)}$ 收敛（有限多项不影响敛散性）。
+
+设 $\phi(n)\to l<1$。取 $s$ 使 $l<s<1$。则当 $n$ 充分大时
+$\phi(n)\leq s$，从而
+\[
+n^{-\phi(n)}\geq n^{-s}>0.
+\]
+$\sum n^{-s}$ 由 §175 发散（$s<1$），故由比较判别法
+$\sum n^{-\phi(n)}$ 发散。证毕。（$l=1$ 时两种情形都可能发生，
+本题未作断言。）
+
+\exgroup{LXXII}
+
+\solhead{LXXII}{1}
+题意：把 §176 凝聚判别法中的 $2$ 换成任意大于 $1$ 的正整数
+$a$：$\phi$ 递减（为正）时，$\sum\phi(n)$ 与
+$\sum a^n\phi(a^n)$ 同敛散。思路与 §176 相同，只是按
+$a$ 的幂分块。
+
+第 $k$ 块取下标 $a^k<n\leq a^{k+1}$，共 $a^{k+1}-a^k=(a-1)a^k$
+项。由 $\phi$ 递减，块内每项介于 $\phi(a^{k+1})$ 与 $\phi(a^k)$
+之间，故
+\[
+(a-1)a^k\phi(a^{k+1})
+\leq\sum_{n=a^k+1}^{a^{k+1}}\phi(n)
+\leq(a-1)a^k\phi(a^k).\qquad(\ast)
+\]
+
+若 $\sum a^n\phi(a^n)$ 收敛，则由 $(\ast)$ 的右端不等式，
+$\sum\phi(n)$ 的各块和不超过收敛级数
+$(a-1)\sum a^k\phi(a^k)$ 的对应项；再加上有限的初始段
+$\phi(1)+\dots+\phi(a)$（$k=0$ 块之前），由比较判别法
+$\sum\phi(n)$ 收敛。
+
+反之若 $\sum a^n\phi(a^n)$ 发散，则由 $(\ast)$ 的左端不等式，
+块和不小于
+\[
+(a-1)a^k\phi(a^{k+1})=\frac{a-1}{a}\,a^{k+1}\phi(a^{k+1}),
+\]
+即不小于发散级数 $\frac{a-1}{a}\sum a^{k+1}\phi(a^{k+1})$ 的
+对应项，故 $\sum\phi(n)$ 发散。
+
+两方面合起来：$\sum\phi(n)$ 收敛还是发散，取决于
+$\sum a^n\phi(a^n)$ 收敛还是发散。$a=2$ 时即 §176 的凝聚
+判别法。证毕，与原书提示一致。
+
+\solhead{LXXII}{2}
+题意：由凝聚判别法推出 §173 的阿贝尔定理：$\sum u_n$ 为正的
+递减项的收敛级数时 $nu_n\to0$。
+
+设 $u_n=\phi(n)$ 递减、为正且 $\sum\phi(n)$ 收敛。由 §176 凝聚
+判别法，$\sum2^n\phi(2^n)$ 也收敛，故其通项趋于零：
+\[
+2^n\phi(2^n)\longrightarrow0\qquad(n\to\infty).
+\]
+现估计一般的 $mu_m$（$m$ 为正整数）。取 $k$ 使
+$2^k\leq m<2^{k+1}$。由 $\phi$ 递减，$\phi(m)\leq\phi(2^k)$，于是
+\[
+0\leq m\phi(m)\leq2^{k+1}\phi(2^k)
+=2\cdot\bigl(2^k\phi(2^k)\bigr).
+\]
+当 $m\to\infty$ 时 $k\to\infty$，右端趋于 $2\cdot0=0$。由夹逼，
+$m\phi(m)\to0$，即 $\lim mu_m=0$。这正是 §173 的阿贝尔定理。
+证毕。

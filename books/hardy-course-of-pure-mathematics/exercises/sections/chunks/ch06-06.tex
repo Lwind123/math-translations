@@ -1,0 +1,376 @@
+\exgroup{XLIX}
+\solhead{XLIX}{1}
+三个形如 $\int\sqrt{\pm x^{2}\pm a^{2}}\,dx$ 的积分（$a>0$）。用分部积分法（§138）并利用 §135 的标准积分。记所求积分为 $I$。对第一个，取 $u=\sqrt{x^{2}+a^{2}}$、$dv=dx$：
+\[
+I=x\sqrt{x^{2}+a^{2}}-\int\frac{x^{2}\,dx}{\sqrt{x^{2}+a^{2}}}
+=x\sqrt{x^{2}+a^{2}}-I+a^{2}\int\frac{dx}{\sqrt{x^{2}+a^{2}}},
+\]
+故 $2I=x\sqrt{x^{2}+a^{2}}+a^{2}\log\{x+\sqrt{x^{2}+a^{2}}\}$（§135 (2)），得第一式。对第二个同样地，
+\[
+I=x\sqrt{x^{2}-a^{2}}-\int\frac{x^{2}\,dx}{\sqrt{x^{2}-a^{2}}}
+=x\sqrt{x^{2}-a^{2}}-I-a^{2}\int\frac{dx}{\sqrt{x^{2}-a^{2}}},
+\]
+得第二式。对第三个，$\frac{d}{dx}\sqrt{a^{2}-x^{2}}=-x/\sqrt{a^{2}-x^{2}}$，故
+\[
+I=x\sqrt{a^{2}-x^{2}}+\int\frac{x^{2}\,dx}{\sqrt{a^{2}-x^{2}}}
+=x\sqrt{a^{2}-x^{2}}-I+a^{2}\arcsin(x/a),
+\]
+得第三式。三式均可直接求导验算。
+
+\solhead{XLIX}{2}
+用 $x=a\sin\theta$（$a>0$，$-\pi/2<\theta<\pi/2$）计算 §135 (3) 与习题 1 第三式。此时 $\sqrt{a^{2}-x^{2}}=a\cos\theta$，$dx=a\cos\theta\,d\theta$，于是
+\[
+\int\frac{dx}{\sqrt{a^{2}-x^{2}}}=\int d\theta=\theta=\arcsin(x/a),
+\]
+与 §135 (3) 一致。又
+\[
+\int\sqrt{a^{2}-x^{2}}\,dx=a^{2}\int\cos^{2}\theta\,d\theta
+=\frac{a^{2}}{2}\bigl(\theta+\sin\theta\cos\theta\bigr)
+=\frac12x\sqrt{a^{2}-x^{2}}+\frac12a^{2}\arcsin(x/a),
+\]
+与习题 1 一致。
+
+\solhead{XLIX}{3}
+用三种方法计算 $\int x(x+a)^{m}\,dx$（$m$ 有理）。先设 $m\ne-1,-2$。
+(i) 分部积分：取 $u=x$，$dv=(x+a)^{m}dx$，得
+\[
+\int x(x+a)^{m}dx=\frac{x(x+a)^{m+1}}{m+1}-\frac{(x+a)^{m+2}}{(m+1)(m+2)}.
+\]
+(ii) 代换 $(x+a)^{m}=t$（$m\ne0$）：$x=t^{1/m}-a$，$dx=\frac1m t^{1/m-1}dt$，积分化为
+\[
+\frac1m\int\bigl(t^{1/m}-a\bigr)t^{1/m}dt
+=\frac1m\left[\frac{t^{2/m+1}}{2/m+1}-a\frac{t^{1/m+1}}{1/m+1}\right]
+=\frac{(x+a)^{m+2}}{m+2}-\frac{a(x+a)^{m+1}}{m+1}.
+\]
+(iii) 写 $x=(x+a)-a$：
+\[
+\int\bigl[(x+a)^{m+1}-a(x+a)^{m}\bigr]dx
+=\frac{(x+a)^{m+2}}{m+2}-\frac{a(x+a)^{m+1}}{m+1}.
+\]
+(ii)、(iii) 相同；把 (i) 中的 $x$ 写成 $(x+a)-a$，$(x+a)^{m+2}$ 的系数成为 $\frac1{m+1}-\frac1{(m+1)(m+2)}=\frac1{m+2}$，(i) 也化为同一表达式。三者完全一致。特殊情形：$m=0$ 时积分为 $x^{2}/2$；$m=-1$ 时 $\int\frac{x}{x+a}dx=x-a\log|x+a|$；$m=-2$ 时 $\int\frac{x}{(x+a)^{2}}dx=\log|x+a|+\frac{a}{x+a}$，三法同样一致（(ii) 在 $m=0$ 不适用）。
+
+\solhead{XLIX}{4}
+证明 $\int dx/y^{3}=(ax+b)/(\Delta y)$ 与 $\int x\,dx/y^{3}=-(bx+c)/(\Delta y)$，其中 $y^{2}=ax^{2}+2bx+c$，$\Delta=ac-b^{2}$（§130 的记号）。注意 $y^{2}=\bigl[(ax+b)^{2}+\Delta\bigr]/a$。
+第一式：令 $ax+b=1/t$（$a\ne0$），$dx=-dt/(at^{2})$。在 $a>0$、$t>0$ 的分支上 $y=\sqrt{1+\Delta t^{2}}/(\sqrt{a}\,t)$，于是
+\[
+\int\frac{dx}{y^{3}}=-\sqrt{a}\int\frac{t\,dt}{(1+\Delta t^{2})^{3/2}}
+=\frac{\sqrt{a}}{\Delta\sqrt{1+\Delta t^{2}}}
+=\frac{ax+b}{\Delta y},
+\]
+因为 $\int t(1+\Delta t^{2})^{-3/2}dt=-1/(\Delta\sqrt{1+\Delta t^{2}})$。
+第二式：令 $x=1/u$，$dx=-du/u^{2}$，$y^{2}=(cu^{2}+2bu+a)/u^{2}$，在相应分支上
+\[
+\int\frac{x\,dx}{y^{3}}=-\int\frac{du}{(cu^{2}+2bu+a)^{3/2}}
+=-\frac{cu+b}{\Delta\sqrt{cu^{2}+2bu+a}}
+=-\frac{bx+c}{\Delta y},
+\]
+因为 $\frac{d}{du}\frac{cu+b}{\Delta\sqrt{cu^{2}+2bu+a}}=\frac{1}{(cu^{2}+2bu+a)^{3/2}}$（分子化简用 $\Delta=ac-b^{2}$）。
+两式在一切分支上均可直接求导验证：$\frac{d}{dx}\frac{ax+b}{\Delta y}=\frac{ay^{2}-(ax+b)^{2}}{\Delta y^{3}}=\frac1{y^{3}}$，$\frac{d}{dx}\bigl(-\frac{bx+c}{\Delta y}\bigr)=-\frac{by^{2}-(bx+c)(ax+b)}{\Delta y^{3}}=\frac{x}{y^{3}}$，因 $by^{2}-(bx+c)(ax+b)=-\Delta x$。
+
+\solhead{XLIX}{5}
+用三种方法计算 $\int dx/\sqrt{(x-a)(b-x)}$（$b>a$，$a<x<b$）。
+(i) 配方：$(x-a)(b-x)=r^{2}-(x-m)^{2}$，其中 $m=(a+b)/2$，$r=(b-a)/2$。由 §135 (3)，
+\[
+\int\frac{dx}{\sqrt{(x-a)(b-x)}}=\arcsin\frac{x-m}{r}
+=\arcsin\frac{2x-a-b}{b-a}+C.
+\]
+(ii) 令 $(b-x)/(x-a)=t^{2}$（$t>0$）：$x=(b+at^{2})/(1+t^{2})$，$dx=-2(b-a)t\,dt/(1+t^{2})^{2}$，$\sqrt{(x-a)(b-x)}=(b-a)t/(1+t^{2})$，故被积式化为 $-2\,dt/(1+t^{2})$，积分 $=-2\arctan t+C=-2\arctan\sqrt{(b-x)/(x-a)}+C$。
+(iii) 令 $x=a\cos^{2}\theta+b\sin^{2}\theta$（$0<\theta<\pi/2$）：$dx=2(b-a)\sin\theta\cos\theta\,d\theta$，$\sqrt{(x-a)(b-x)}=(b-a)\sin\theta\cos\theta$，被积式化为 $2\,d\theta$，积分 $=2\theta+C=2\arcsin\sqrt{(x-a)/(b-a)}+C$。
+三者只差常数：由 $\sin^{2}\theta=(x-a)/(b-a)$ 得 $(2x-a-b)/(b-a)=-\cos2\theta=\sin(2\theta-\pi/2)$，故 (i) $=2\theta-\pi/2$；又 $t=\cot\theta$，故 (ii) $=-2(\pi/2-\theta)=2\theta-\pi$。
+
+\solhead{XLIX}{6}
+求 $\sqrt{(x-a)(b-x)}$ 与 $\sqrt{(b-x)/(x-a)}$ 的积分（$b>a$）。
+前者用习题 5 的 $m,r$ 与 $u=x-m$，由习题 1 第三式：
+\[
+\int\sqrt{(x-a)(b-x)}\,dx
+=\frac{x-m}{2}\sqrt{(x-a)(b-x)}+\frac{r^{2}}{2}\arcsin\frac{x-m}{r}+C,
+\]
+即 $\frac{2x-a-b}{4}\sqrt{(x-a)(b-x)}+\frac{(b-a)^{2}}{8}\arcsin\frac{2x-a-b}{b-a}+C$。
+后者令 $t=\sqrt{(b-x)/(x-a)}$（如习题 5 (ii)）：$dx=-2(b-a)t\,dt/(1+t^{2})^{2}$，积分化为
+\[
+-2(b-a)\int\frac{t^{2}\,dt}{(1+t^{2})^{2}}
+=-(b-a)\left[\arctan t-\frac{t}{1+t^{2}}\right]+C,
+\]
+因 $\int t^{2}(1+t^{2})^{-2}dt=\frac12\bigl[\arctan t-t/(1+t^{2})\bigr]$。而 $(b-a)t/(1+t^{2})=\sqrt{(x-a)(b-x)}$，故
+\[
+\int\sqrt{\frac{b-x}{x-a}}\,dx
+=\sqrt{(x-a)(b-x)}-(b-a)\arctan\sqrt{\frac{b-x}{x-a}}+C,
+\]
+可求导验算。
+
+\solhead{XLIX}{7}
+证明 $\int dx/(\sqrt{x+a}+\sqrt{x+b})=\frac12\sqrt{a-b}\,\bigl(t+1/(3t^{3})\bigr)$（$a>b$），其中 $2x+a+b=\frac12(a-b)\{t^{2}+(1/t)^{2}\}$。由该关系，
+\[
+x+a=\frac{a-b}{4}\Bigl(t+\frac1t\Bigr)^{2},\qquad
+x+b=\frac{a-b}{4}\Bigl(t-\frac1t\Bigr)^{2}.
+\]
+在 $t>1$ 分支上 $\sqrt{x+a}+\sqrt{x+b}=\sqrt{a-b}\,t$，而 $2dx=\frac12(a-b)(2t-2t^{-3})dt$，即 $dx=\frac{a-b}{2}(t-t^{-3})dt$。于是被积式化为 $\frac{\sqrt{a-b}}{2}(1-t^{-4})dt$，积分即 $\frac12\sqrt{a-b}\,(t+1/(3t^{3}))+C$。
+另一法：分子分母同乘 $\sqrt{x+a}-\sqrt{x+b}$，积分化为
+$\frac{2}{3(a-b)}\bigl[(x+a)^{3/2}-(x+b)^{3/2}\bigr]$；代入上面 $x\pm$ 的表达式，$(t+1/t)^{3}-(t-1/t)^{3}=6t+2/t^{3}$，即得同一结果。
+
+\solhead{XLIX}{8}
+找代换把 $\int dx/\bigl[(x+a)^{3/2}+(x-a)^{3/2}\bigr]$ 化为有理函数的积分。令
+\[
+t=\sqrt{x+a}+\sqrt{x-a}\qquad(x>a).
+\]
+则 $\sqrt{x+a}-\sqrt{x-a}=2a/t$，故 $\sqrt{x+a}=(t+2a/t)/2$，$x=t^{2}/4+a^{2}/t^{2}$，$dx=\bigl(t/2-2a^{2}/t^{3}\bigr)dt$。又记 $s=\sqrt{x+a}$、$r=\sqrt{x-a}$，
+\[
+s^{3}+r^{3}=(s+r)(s^{2}-sr+r^{2})=t\,(2x-sr)
+=t\left(\frac{t^{2}}{4}+\frac{3a^{2}}{t^{2}}\right)=\frac{t^{4}+12a^{2}}{4t},
+\]
+因为 $sr=(t^{2}-2x)/2$。于是
+\[
+\int\frac{dx}{(x+a)^{3/2}+(x-a)^{3/2}}
+=\int\frac{2(t^{4}-4a^{2})}{t^{2}(t^{4}+12a^{2})}\,dt,
+\]
+右端是有理函数的积分，可用部分分式（§130）求出。
+
+\solhead{XLIX}{9}
+证明 $\int R\{x,\sqrt[n]{ax+b}\}\,dx$ 经 $ax+b=y^{n}$ 有理化（$a\ne0$）。此时 $x=(y^{n}-b)/a$，$\sqrt[n]{ax+b}=y$，$dx=ny^{n-1}dy/a$，三者都是 $y$ 的有理函数（$x$ 与 $dx/dy$ 甚至是多项式），故 $R\{x,y\}\,dx/dy$ 是 $y$ 的有理函数，积分化为有理函数的积分。
+
+\solhead{XLIX}{10}
+反复分部积分的公式。由 §138，
+\[
+\int f''F\,dx=f'F-\int f'F'\,dx=f'F-fF'+\int fF''\,dx.
+\]
+一般地断言
+\[
+\int f^{(n)}F\,dx=\sum_{k=0}^{n-1}(-1)^{k}f^{(n-1-k)}F^{(k)}+(-1)^{n}\int fF^{(n)}\,dx,
+\]
+即题中公式。对 $n$ 归纳：$n=1$ 是 §138。设对 $n$ 成立，对余项 $(-1)^{n}\int fF^{(n)}dx$ 再分部积分（或把公式用于 $f'$ 与 $F$ 并整理），即得 $n+1$ 的公式；等价地，对右端求导，相邻项两两抵消，只剩 $f^{(n)}F$，这也直接验证了公式。
+
+\solhead{XLIX}{11}
+二项微分式 $\int(1+x)^{p}x^{q}\,dx$（$p,q$ 有理）在三种情形可有理化。
+(i) $p$ 为整数：设 $s$ 为 $q$ 的分母，令 $x=u^{s}$。则 $x^{q}=u^{qs}$（$qs$ 为整数），$dx=su^{s-1}du$，被积式化为 $s(1+u^{s})^{p}u^{qs+s-1}du$，是 $u$ 的有理函数（$p$ 为负整数时仍为有理函数）。
+(ii) $q$ 为整数：设 $s$ 为 $p$ 的分母，令 $1+x=t^{s}$。则 $(1+x)^{p}=t^{ps}$，$x^{q}=(t^{s}-1)^{q}$，$dx=st^{s-1}dt$，被积式是有理函数。
+(iii) $p+q$ 为整数：设 $s$ 为 $p$ 的分母，令 $1+x=xt^{s}$，即 $x=1/(t^{s}-1)$，$1+x=t^{s}/(t^{s}-1)$。则
+\[
+(1+x)^{p}x^{q}=t^{ps}(t^{s}-1)^{-(p+q)},\qquad
+dx=-\frac{st^{s-1}}{(t^{s}-1)^{2}}dt,
+\]
+因 $ps$ 与 $p+q$ 都是整数，被积式是 $t$ 的有理函数。三情形都化为 §130 的有理函数积分。（这正是切比雪夫关于二项微分式初等可积的三种情形。）
+
+\solhead{XLIX}{12}
+把 $\int x^{m}(ax^{n}+b)^{q}\,dx$ 化为习题 11 的积分。令 $ax^{n}=bt$，则 $ax^{n}+b=b(t+1)$，$x=(bt/a)^{1/n}$，
+\[
+x^{m}dx=\Bigl(\frac{b}{a}\Bigr)^{(m+1)/n}\frac1n\,t^{(m+1)/n-1}dt.
+\]
+于是积分等于常数倍的 $\int t^{(m+1)/n-1}(1+t)^{q}\,dt$，即习题 11 中指数 $p=q$、$q$ 换成 $(m+1)/n-1$ 的形式。故当 $q$、$(m+1)/n$ 或 $q+(m+1)/n$ 为整数时可有理化。题中提示说实际计算常用递推公式（杂题 VI 第 39 题），与此并不矛盾。
+
+\solhead{XLIX}{13}
+把 $\int R\{x,\sqrt{ax+b},\sqrt{cx+d}\}\,dx$ 有理化。题面所给代换第二项符号有误（见下），正确代换为
+\[
+4x=-\frac{b}{a}\Bigl\{t+\frac1t\Bigr\}^{2}+\frac{d}{c}\Bigl\{t-\frac1t\Bigr\}^{2}
+\qquad(a,c\ne0).
+\]
+直接验算：
+\[
+ax+b=\frac{ad-bc}{4c}\Bigl(t-\frac1t\Bigr)^{2},\qquad
+cx+d=\frac{ad-bc}{4a}\Bigl(t+\frac1t\Bigr)^{2}.
+\]
+例如第一式：$ax+b=-\frac{b}{4}(t+1/t)^{2}+\frac{ad}{4c}(t-1/t)^{2}+b
+=\bigl[(ad-bc)(t^{2}+1/t^{2})-2(ad-bc)\bigr]/(4c)$。于是 $\sqrt{ax+b}$、$\sqrt{cx+d}$ 都是 $t$ 的有理函数乘以常数 $\sqrt{ad-bc}$（在相应分支上），$x$ 与 $dx/dt$ 也是 $t$ 的有理函数，故积分化为有理函数的积分。
+% ERRATA: XLIX.13 printed substitution has $-(d/c)\{t-(1/t)\}^2$; with the minus sign, e.g. $a=c=d=1$, $b=0$, $cx+d=1-\{t-(1/t)\}^2/4$ is not the square of a rational function. The sign should be $+$.
+
+\solhead{XLIX}{14}
+把 $\int R(x,y)\,dx$（$y^{2}(x-y)=x^{2}$）有理化。令 $y=tx$（过原点的直线与曲线相交），则 $t^{2}x^{2}\cdot x(1-t)=x^{2}$，当 $x\ne0$ 时
+\[
+x=\frac{1}{t^{2}(1-t)},\qquad y=\frac{1}{t(1-t)},
+\]
+都是 $t$ 的有理函数，$dx/dt$ 亦然，故 $R(x,y)dx$ 化为 $t$ 的有理函数的积分。
+
+\solhead{XLIX}{15}
+同样化简 (a) $y(x-y)^{2}=x$ 与 (b) $(x^{2}+y^{2})^{2}=a^{2}(x^{2}-y^{2})$。
+(a) 令 $x-y=t$，则 $yt^{2}=x=y+t$，故 $y(t^{2}-1)=t$，
+\[
+y=\frac{t}{t^{2}-1},\qquad x=\frac{t^{3}}{t^{2}-1},
+\]
+为 $t$ 的有理函数，积分有理化。
+(b) 令 $x^{2}+y^{2}=t(x-y)$。记 $d=x-y$，则由曲线方程 $t^{2}d^{2}=a^{2}d(x+y)$，得 $x+y=t^{2}d/a^{2}$；又 $x^{2}+y^{2}=\bigl[(x+y)^{2}+d^{2}\bigr]/2=td$，代入得 $d\,(t^{4}/a^{4}+1)/2=t$，即 $d=2a^{4}t/(t^{4}+a^{4})$。于是
+\[
+x=\frac{(x+y)+d}{2}=\frac{a^{2}t(t^{2}+a^{2})}{t^{4}+a^{4}},\qquad
+y=\frac{(x+y)-d}{2}=\frac{a^{2}t(t^{2}-a^{2})}{t^{4}+a^{4}},
+\]
+与题中提示一致，$x,y,dx/dt$ 都是 $t$ 的有理函数，积分有理化。
+
+\solhead{XLIX}{16}
+若 $y(x-y)^{2}=x$，证明 $\int dx/(x-3y)=\frac12\log\{(x-y)^{2}-1\}$。用习题 15 (a) 的参数 $t=x-y$：$x=t^{3}/(t^{2}-1)$，$y=t/(t^{2}-1)$，
+\[
+\frac{dx}{dt}=\frac{t^{4}-3t^{2}}{(t^{2}-1)^{2}},\qquad
+x-3y=\frac{t^{3}-3t}{t^{2}-1},
+\]
+故 $\dfrac{dx}{x-3y}=\dfrac{t\,dt}{t^{2}-1}$，积分 $=\frac12\log|t^{2}-1|+C=\frac12\log|(x-y)^{2}-1|+C$，即题中公式（差一常数，绝对值按分支取）。
+
+\solhead{XLIX}{17}
+若 $(x^{2}+y^{2})^{2}=2c^{2}(x^{2}-y^{2})$，证明 $\int\dfrac{dx}{y(x^{2}+y^{2}+c^{2})}=-\dfrac1{c^{2}}\log\dfrac{x^{2}+y^{2}}{x-y}$。用习题 15 (b) 的参数（其中 $a^{2}$ 换成 $2c^{2}$）：记 $A=2c^{2}$，
+\[
+x=\frac{At(t^{2}+A)}{t^{4}+A^{2}},\qquad
+y=\frac{At(t^{2}-A)}{t^{4}+A^{2}},\qquad x^{2}+y^{2}=t(x-y).
+\]
+于是 $(x^{2}+y^{2})/(x-y)=t$，右端即 $-\frac1{c^{2}}\log t$。记 $D=t^{4}+A^{2}$，则 $x^{2}+y^{2}=2A^{2}t^{2}/D$，
+\[
+x^{2}+y^{2}+c^{2}=\frac{A(t^{4}+4At^{2}+A^{2})}{2D},\qquad
+\frac{dx}{dt}=-\frac{A(t^{2}-A)(t^{4}+4At^{2}+A^{2})}{D^{2}},
+\]
+后一式由对 $x=At(t^{2}+A)/D$ 求导、分子因式分解 $-t^{6}-3At^{4}+3A^{2}t^{2}+A^{3}=-(t^{2}-A)(t^{4}+4At^{2}+A^{2})$ 得到。于是
+\[
+\frac{1}{y(x^{2}+y^{2}+c^{2})}\frac{dx}{dt}
+=\frac{-A(t^{2}-A)(t^{4}+4At^{2}+A^{2})/D^{2}}
+{A^{2}t(t^{2}-A)(t^{4}+4At^{2}+A^{2})/(2D^{2})}
+=-\frac{2}{At}=-\frac{1}{c^{2}t},
+\]
+积分即 $-\frac1{c^{2}}\log|t|+C$，与题中公式一致（差一常数）。
+
+\exgroup{L}
+\solhead{L}{1}
+求三个 $\int dx/\bigl[(x-p)\sqrt{ax^{2}+2bx+c}\bigr]$ 型积分。用 §139 (ii) 的代换 $x-p=1/t$。
+其一：$t=1/x$，$dx=-dt/t^{2}$，在 $x>0$ 分支上被积式化为 $-dt/\sqrt{3t^{2}+2t+1}$。由 §135，
+$\int dt/\sqrt{3t^{2}+2t+1}=\frac1{\sqrt3}\log\bigl|3t+1+\sqrt{9t^{2}+6t+3}\bigr|+C$，故
+\[
+\int\frac{dx}{x\sqrt{x^{2}+2x+3}}
+=-\frac1{\sqrt3}\log\left|\frac{x+3+\sqrt3\sqrt{x^{2}+2x+3}}{x}\right|+C.
+\]
+其二：$t=1/(x-1)$，被积式化为 $-dt/\sqrt{2t^{2}+2t+1}$，
+$\int dt/\sqrt{2t^{2}+2t+1}=\frac1{\sqrt2}\log\bigl|2t+1+\sqrt{4t^{2}+4t+2}\bigr|+C$，故
+\[
+\int\frac{dx}{(x-1)\sqrt{x^{2}+1}}
+=-\frac1{\sqrt2}\log\left|\frac{x+1+\sqrt2\sqrt{x^{2}+1}}{x-1}\right|+C.
+\]
+其三：$t=1/(x+1)$，$1+2x-x^{2}=(-2t^{2}+4t-1)/t^{2}$，被积式化为 $-dt/\sqrt{-2t^{2}+4t-1}$。配方 $-2t^{2}+4t-1=1-2(t-1)^{2}$，
+$\int dt/\sqrt{1-2(t-1)^{2}}=\frac1{\sqrt2}\arcsin\bigl(\sqrt2(t-1)\bigr)$，故
+\[
+\int\frac{dx}{(x+1)\sqrt{1+2x-x^{2}}}
+=\frac1{\sqrt2}\arcsin\frac{\sqrt2\,x}{x+1}+C.
+\]
+三式均可求导验算（其他分支差常数或符号）。
+
+\solhead{L}{2}
+证明 $\int\dfrac{dx}{(x-p)\sqrt{(x-p)(x-q)}}=\dfrac{2}{q-p}\sqrt{\dfrac{x-q}{x-p}}$。令 $u=\sqrt{(x-q)/(x-p)}$，则 $u^{2}=1+(p-q)/(x-p)$，$2u\,du=(q-p)dx/(x-p)^{2}$。在取带符号根号 $\sqrt{(x-p)(x-q)}=(x-p)u$ 的分支上，被积式 $=dx/\bigl[(x-p)^{2}u\bigr]=2\,du/(q-p)$，积分 $=2u/(q-p)+C$，即题中公式。
+
+\solhead{L}{3}
+若 $ag^{2}+ch^{2}=-\nu<0$，证明 $\int\dfrac{dx}{(hx+g)\sqrt{ax^{2}+c}}=-\dfrac1{\sqrt\nu}\arctan\dfrac{\sqrt{\nu(ax^{2}+c)}}{ch-agx}$。记 $S=\sqrt{ax^{2}+c}$，$D=ch-agx$，$u=\sqrt\nu\,S/D$。则
+\[
+\frac{du}{dx}=\sqrt\nu\,\frac{axD+agS^{2}}{SD^{2}}
+=\sqrt\nu\,\frac{ac(hx+g)}{SD^{2}},
+\]
+因 $ax(ch-agx)+ag(ax^{2}+c)=ac(hx+g)$。又
+\[
+D^{2}+\nu S^{2}=-ac(hx+g)^{2},
+\]
+因为展开后 $x^{2}$、$x$、常数项系数分别为 $a(ag^{2}+\nu)=-ach^{2}$、$-2acgh$、$c(ch^{2}+\nu)=-acg^{2}$（用 $\nu=-(ag^{2}+ch^{2})$）。于是 $1+u^{2}=-ac(hx+g)^{2}/D^{2}$，
+\[
+\frac{d}{dx}\arctan u=\frac{du/dx}{1+u^{2}}=-\frac{\sqrt\nu}{(hx+g)S},
+\]
+乘以 $-1/\sqrt\nu$ 即得被积函数，公式成立（$ac=0$ 的退化情形可直接验算或由连续性得到）。
+
+\solhead{L}{4}
+证明 $\int dx/\bigl[(x-x_{0})y\bigr]$（$y^{2}=ax^{2}+2bx+c$）的对数式与反正切式。记
+\[
+B=axx_{0}+b(x+x_{0})+c,\qquad X=y^{2},\quad X_{0}=ax_{0}^{2}+2bx_{0}+c,\quad \mu=ac-b^{2}.
+\]
+基本恒等式为 $B^{2}-XX_{0}=-\mu(x-x_{0})^{2}$（展开即得），且
+\[
+(x-x_{0})(ax_{0}+b)=B-X_{0},\qquad (x-x_{0})(ax+b)=X-B.
+\]
+情形一 $X_{0}=y_{0}^{2}>0$：令 $N=B+yy_{0}$，$u=N/(x-x_{0})$。由上面两式，
+$y(x-x_{0})N'=y(B-X_{0})+y_{0}(X-B)=(B+yy_{0})(y-y_{0})=N(y-y_{0})$，
+其中 $N'=(ax_{0}+b)+y_{0}(ax+b)/y$。故
+$\frac{u'}{u}=\frac{N'}{N}-\frac1{x-x_{0}}=-\frac{y_{0}}{(x-x_{0})y}$，
+于是 $\int dx/\bigl[(x-x_{0})y\bigr]=-\frac1{y_{0}}\log|u|+C$，即题中第一式。
+情形二 $X_{0}=-z_{0}^{2}<0$：令 $u=B/(yz_{0})$。则 $1+u^{2}=(B^{2}+y^{2}z_{0}^{2})/(y^{2}z_{0}^{2})=-\mu(x-x_{0})^{2}/(y^{2}z_{0}^{2})$（用基本恒等式），且 $u'=\bigl[(ax_{0}+b)X-B(ax+b)\bigr]/(z_{0}y^{3})$，分子乘以 $(x-x_{0})$ 后等于 $X(B+z_{0}^{2})-B(X-B)=-\mu(x-x_{0})^{2}$，故分子 $=-\mu(x-x_{0})$。于是
+\[
+\frac{d}{dx}\left[\frac1{z_{0}}\arctan u\right]
+=\frac1{z_{0}}\cdot\frac{u'}{1+u^{2}}=\frac{1}{(x-x_{0})y},
+\]
+即题中第二式（$\mu=0$ 时为退化情形，另行直接处理）。
+
+\solhead{L}{5}
+用代换 $y=\sqrt{ax^{2}+2bx+c}/(x-p)$ 证明积分化为 $\int dy/\sqrt{\lambda y^{2}-\mu}$，其中 $\lambda=ap^{2}+2bp+c$，$\mu=ac-b^{2}$。记 $X=ax^{2}+2bx+c$，$B=axp+b(x+p)+c$。由习题 4 的恒等式 $B^{2}-X\lambda=-\mu(x-p)^{2}$，得
+\[
+\lambda y^{2}-\mu=\frac{\lambda X-\mu(x-p)^{2}}{(x-p)^{2}}=\frac{B^{2}}{(x-p)^{2}}.
+\]
+又 $y=\sqrt{X}/(x-p)$ 求导得 $y'=-B/\bigl[y(x-p)^{3}\bigr]$，因为 $(ax+b)(x-p)-X=-B$。取带符号的根号 $\sqrt{\lambda y^{2}-\mu}=-B/(x-p)$，便有
+\[
+\frac{y'}{\sqrt{\lambda y^{2}-\mu}}=\frac{1}{y(x-p)^{2}}=\frac{1}{(x-p)\sqrt{X}},
+\]
+即 $\int\dfrac{dx}{(x-p)\sqrt{X}}=\int\dfrac{dy}{\sqrt{\lambda y^{2}-\mu}}$。若根号取主值，则等式差一个符号 $-\operatorname{sgn}\bigl(B/(x-p)\bigr)$；这正是题中提示所说此法虽巧妙但不如 §139 直接之处。
+
+\solhead{L}{6}
+题面所给代换 $x=(1+y^{2})/(3-y^{2})$ 并不能有理化 $\int dx/\bigl[x\sqrt{3x^{2}+2x+1}\bigr]$：代入得
+\[
+3x^{2}+2x+1=\frac{2(y^{4}+2y^{2}+9)}{(3-y^{2})^{2}},
+\]
+分子不是有理函数的平方。正确的欧拉代换是令 $\sqrt{3x^{2}+2x+1}=1+yx$，即
+\[
+x=\frac{2(y-1)}{3-y^{2}},\qquad
+\sqrt{3x^{2}+2x+1}=\frac{y^{2}-2y+3}{3-y^{2}},\qquad
+dx=\frac{2(y^{2}-2y+3)}{(3-y^{2})^{2}}dy,
+\]
+于是被积式化为 $dy/(y-1)$，积分 $=\log|y-1|+C
+=\log\left|\dfrac{\sqrt{3x^{2}+2x+1}-1}{x}-1\right|+C$，可求导验算。
+% ERRATA: L.6 printed substitution $x=(1+y^2)/(3-y^2)$ does not rationalise the integral; see above. A correct substitution is $x=2(y-1)/(3-y^2)$.
+
+\solhead{L}{7}
+计算 $\int\dfrac{(x+1)\,dx}{(x^{2}+4)\sqrt{x^{2}+9}}$。拆成两部分。第一部分令 $s=\sqrt{x^{2}+9}$，$x\,dx=s\,ds$，$x^{2}+4=s^{2}-5$：
+\[
+\int\frac{x\,dx}{(x^{2}+4)\sqrt{x^{2}+9}}=\int\frac{ds}{s^{2}-5}
+=\frac{1}{2\sqrt5}\log\left|\frac{s-\sqrt5}{s+\sqrt5}\right|+C.
+\]
+第二部分令 $u=x/\sqrt{x^{2}+9}$。则 $du=(1-u^{2})dx/\sqrt{x^{2}+9}$，且 $x^{2}+4=(5u^{2}+4)/(1-u^{2})$，故
+\[
+\int\frac{dx}{(x^{2}+4)\sqrt{x^{2}+9}}=\int\frac{du}{5u^{2}+4}
+=\frac{1}{2\sqrt5}\arctan\frac{\sqrt5\,u}{2}+C.
+\]
+合计
+\[
+\int\frac{(x+1)\,dx}{(x^{2}+4)\sqrt{x^{2}+9}}
+=\frac{1}{2\sqrt5}\log\left|\frac{\sqrt{x^{2}+9}-\sqrt5}{\sqrt{x^{2}+9}+\sqrt5}\right|
++\frac{1}{2\sqrt5}\arctan\frac{\sqrt5\,x}{2\sqrt{x^{2}+9}}+C.
+\]
+
+\solhead{L}{8}
+计算 $\int\dfrac{dx}{(5x^{2}+12x+8)\sqrt{5x^{2}+2x-7}}$。按题中提示用 §139 的方法：$\mu,\nu$ 满足 $\xi^{2}+3\xi+2=0$，取 $\mu=-2$、$\nu=-1$，代换 $x=-(2t+1)/(t+1)$ 把积分化为
+\[
+-\int\frac{dt}{(4t^{2}+1)\sqrt{9t^{2}-4}}
+-\int\frac{t\,dt}{(4t^{2}+1)\sqrt{9t^{2}-4}}.
+\]
+第一个积分令 $u=t/\sqrt{9t^{2}-4}$，由 §139 (6) 后的公式（$\alpha=4,\beta=1,\gamma=9,\delta=-4$）化为 $\int du/(1-25u^{2})=\frac1{10}\log\bigl|\frac{1+5u}{1-5u}\bigr|$。第二个积分令 $v=1/\sqrt{9t^{2}-4}$：$t\,dt=-dv/(9v^{3})$，$4t^{2}+1=(4+25v^{2})/(9v^{2})$，故被积式化为 $-dv/(4+25v^{2})$，积分 $=-\frac1{10}\arctan\frac{5v}{2}$。于是
+\[
+\int\frac{dx}{(5x^{2}+12x+8)\sqrt{5x^{2}+2x-7}}
+=-\frac1{10}\log\left|\frac{1+5u}{1-5u}\right|
++\frac1{10}\arctan\frac{5v}{2}+C,
+\]
+其中 $t=-(x+1)/(x+2)$，$u=t/\sqrt{9t^{2}-4}$，$v=1/\sqrt{9t^{2}-4}$。
+
+\solhead{L}{9}
+计算两个 §139 型积分。
+其一 $\int\dfrac{(x+1)\,dx}{(2x^{2}-2x+1)\sqrt{3x^{2}-2x+1}}$：此处 $\mu,\nu$ 的方程为 $-\xi^{2}+\xi=0$，取 $\mu=1$、$\nu=0$，代换 $x=t/(t+1)$。则 $2x^{2}-2x+1=(t^{2}+1)/(t+1)^{2}$，$3x^{2}-2x+1=(2t^{2}+1)/(t+1)^{2}$，积分化为
+\[
+\int\frac{(2t+1)\,dt}{(t^{2}+1)\sqrt{2t^{2}+1}}
+=\int\frac{2t\,dt}{(t^{2}+1)\sqrt{2t^{2}+1}}
++\int\frac{dt}{(t^{2}+1)\sqrt{2t^{2}+1}}.
+\]
+前者令 $v=1/\sqrt{2t^{2}+1}$ 化为 $\int-2\,dv/(1+v^{2})=-2\arctan v$；后者令 $u=t/\sqrt{2t^{2}+1}$，由 §139 的公式化为 $\int du/(1-u^{2})=\frac12\log\bigl|\frac{1+u}{1-u}\bigr|$。以 $t=x/(1-x)$ 回代（取带符号根号），得
+\[
+-2\arctan\frac{1-x}{\sqrt{3x^{2}-2x+1}}
++\frac12\log\left|\frac{\sqrt{3x^{2}-2x+1}+x}{\sqrt{3x^{2}-2x+1}-x}\right|+C.
+\]
+其二 $\int\dfrac{(x-1)\,dx}{(2x^{2}-6x+5)\sqrt{7x^{2}-22x+19}}$：$\mu,\nu$ 的方程为 $\xi^{2}-3\xi+2=0$，取 $\mu=2$、$\nu=1$，代换 $x=(2t+1)/(t+1)$。则 $2x^{2}-6x+5=(t^{2}+1)/(t+1)^{2}$，$7x^{2}-22x+19=(3t^{2}+4)/(t+1)^{2}$，$x-1=t/(t+1)$，积分化为 $\int\dfrac{t\,dt}{(t^{2}+1)\sqrt{3t^{2}+4}}$。令 $v=1/\sqrt{3t^{2}+4}$，被积式化为 $-dv/(1-v^{2})$，积分 $=-\frac12\log\bigl|\frac{1+v}{1-v}\bigr|$。以 $t=(x-1)/(2-x)$ 回代，$v=(2-x)/\sqrt{7x^{2}-22x+19}$（带符号），得
+\[
+-\frac12\log\left|
+\frac{\sqrt{7x^{2}-22x+19}+2-x}{\sqrt{7x^{2}-22x+19}-2+x}
+\right|+C.
+\]
+两式均可求导验算。
+
+\solhead{L}{10}
+证明 $\int R(x,y)\,dx$（$y^{2}=ax^{2}+2bx+c$）经 $t=(x-p)/(y+q)$ 有理化，其中 $(p,q)$ 在圆锥曲线上。记 $X=x-p$，$Y=y-q$。由 $q^{2}=ap^{2}+2bp+c$，曲线方程化为
+\[
+Y^{2}+2qY=aX^{2}+2(ap+b)X.
+\]
+而 $t=X/(y+q)=X/(Y+2q)$，即 $X=t(Y+2q)$。代入上式并约去 $X$（$X\ne0$）得 $Y/t=aX+2(ap+b)$，即 $Y=atX+2(ap+b)t$；再代回 $X=t(Y+2q)$ 解出
+\[
+X=\frac{2t\bigl[(ap+b)t+q\bigr]}{1-at^{2}},\qquad
+x=p+X,\quad y=q+atX+2(ap+b)t,
+\]
+故 $x$、$y$、$dx/dt$ 都是 $t$ 的有理函数，$R(x,y)dx$ 化为有理函数的积分。这与 §134 中过定点作斜率 $t$ 直线的参数化本质相同（此处的 $t$ 是斜率的倒数一类量），题中提示的 $t=(x-p)/(y-q)$ 亦然。

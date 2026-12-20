@@ -1,0 +1,112 @@
+% 第八章续（§189--193）：习题 LXXIX、LXXX 解答（不写 \chapter）
+
+\exgroup{LXXIX}
+
+\solhead{LXXIX}{1}
+题意：用收敛的一般原理（柯西准则，§84）证明阿贝尔判别法（并指出狄利克雷判别法同理）；分部求和恒等式 (1) 是关键。
+
+设 $\phi_{n}>0$ 递减（极限 $l\ge 0$ 不必为零），$\sum a_{n}$ 收敛（$a_{n}$ 为实数；复数情形见下注）。对 $n>m$，记 $s_{m,\nu}=a_{m}+\dots+a_{\nu}$，则 $a_{\nu}=s_{m,\nu}-s_{m,\nu-1}$（约定 $s_{m,m-1}=0$），分部求和得
+\[
+\sum_{\nu=m}^{n}a_{\nu}\phi_{\nu}
+=\sum_{\nu=m}^{n-1}s_{m,\nu}(\phi_{\nu}-\phi_{\nu+1})+s_{m,n}\phi_{n},
+\]
+即题面 (1) 式。右端各系数 $\phi_{\nu}-\phi_{\nu+1}\ge 0$、$\phi_{n}>0$，且系数之和为
+\[
+\sum_{\nu=m}^{n-1}(\phi_{\nu}-\phi_{\nu+1})+\phi_{n}=\phi_{m}.
+\]
+故右端是 $s_{m,m},\dots,s_{m,n}$ 的加权平均（权重非负、总和 $\phi_{m}$），介于 $h\phi_{m}$ 与 $H\phi_{m}$ 之间，其中 $h,H$ 为这些 $s_{m,\nu}$ 的最小、最大值。
+
+因 $\sum a_{n}$ 收敛，由柯西准则，给定 $\Delta>0$，存在 $m_{0}$ 使 $m\ge m_{0}$、$\nu\ge m$ 时 $|s_{m,\nu}|<\Delta$（尾段和任意小）。于是 $n>m\ge m_{0}$ 时 $|h|,|H|<\Delta$，从而
+\[
+\Bigl|\sum_{\nu=m}^{n}a_{\nu}\phi_{\nu}\Bigr|<\Delta\phi_{m}\le\Delta\phi_{1}
+\]
+（$\phi_{m}$ 递减；若下标自 $0$ 起则 $\phi_{0}$，同理）。$\Delta$ 任意，故 $\sum a_{n}\phi_{n}$ 满足柯西准则，收敛。$\square$
+
+注：若 $a_{n}$ 为复数，加权平均的``介于''说法失效，但由三角不等式
+$\bigl|\sum_{\nu=m}^{n}a_{\nu}\phi_{\nu}\bigr|\le\Delta\phi_{m}$ 仍成立，结论不变。狄利克雷判别法同理：此时只设 $\sum a_{n}$ 的部分和有界、$\phi_{n}\downarrow0$，则 $|s_{m,\nu}|\le 2K$，由 (1) 式得尾段 $\le 2K\phi_{m}\to0\ (m\to\infty)$，柯西准则成立。
+
+\solhead{LXXIX}{2}
+题意：$\theta$ 非 $\pi$ 的倍数时 $\sum\cos n\theta$、$\sum\sin n\theta$ 有限振荡；由此用狄利克雷判别法得 $\sum\phi_{n}\cos n\theta$、$\sum\phi_{n}\sin n\theta$（$\phi_{n}\downarrow0$，$\phi_{n}>0$）收敛，并讨论例外与绝对收敛性。
+
+级数自 $n=1$ 起。记 $z=\cos\theta+i\sin\theta=e^{i\theta}$，$|z|=1$，$\theta$ 非 $2\pi$ 倍数时 $z\ne1$，
+\[
+\sum_{k=1}^{n}z^{k}=\frac{z(1-z^{n})}{1-z},\qquad
+\Bigl|\sum_{k=1}^{n}z^{k}\Bigr|\le\frac{2}{|1-z|}.
+\]
+取实部、虚部得部分和 $s_{n}=\sum_{k\le n}\cos k\theta$、$t_{n}=\sum_{k\le n}\sin k\theta$ 均以 $2/|1-z|$ 为界（题面自 $n=0$ 起求和只差常数 $1$，界相同）。另一方面 $\cos n\theta$、$\sin n\theta$ 不趋于 $0$：若 $\cos n\theta\to0$，则 $\cos2n\theta=2\cos^{2}n\theta-1\to-1$，与子列 $\cos2n\theta\to0$ 矛盾；若 $\sin n\theta\to0$，则 $\sin(n+1)\theta=\sin n\theta\cos\theta+\cos n\theta\sin\theta\to0$ 且 $|\cos n\theta|\to1$，得 $\sin\theta=0$，与 $\theta$ 非 $\pi$ 倍数矛盾。故两级数不收敛、部分和有界，即有限振荡。
+
+例外：$\theta$ 为 $\pi$ 的倍数时 $\sin n\theta\equiv0$，正弦级数收敛于 $0$；$\theta$ 为 $\pi$ 的奇数倍时 $\cos n\theta=(-1)^{n}$，余弦级数有限振荡；$\theta$ 为 $\pi$ 的偶数倍时 $\cos n\theta\equiv1$，余弦级数发散到 $+\infty$。
+
+现设 $\phi_{n}>0$、$\phi_{n}\downarrow0$。只要 $\sum\cos n\theta$（相应地，$\sum\sin n\theta$）有限振荡或收敛，狄利克雷判别法（§189）即给出 $\sum\phi_{n}\cos n\theta$（相应地，$\sum\phi_{n}\sin n\theta$）收敛。唯一例外是余弦级数 $\theta$ 为 $2\pi$ 倍数时化为 $\sum\phi_{n}$，可收敛可发散；此时正弦级数恒为零。若 $\sum\phi_{n}$ 收敛，则 $|\phi_{n}\cos n\theta|,|\phi_{n}\sin n\theta|\le\phi_{n}$，两级数对一切 $\theta$ 绝对收敛；若 $\sum\phi_{n}$ 发散，则由第 6 题它们（除正弦级数 $\theta$ 为 $\pi$ 倍数恒为零外）不绝对收敛，即条件收敛。取 $\theta=\pi$ 得 $\sum(-1)^{n}\phi_{n}$，即 §188 的交错级数判别法。$\square$
+
+\solhead{LXXIX}{3}
+题意：$\sum n^{-s}\cos n\theta$、$\sum n^{-s}\sin n\theta$ 在 $s>0$ 时收敛，余弦级数 $\theta$ 为 $2\pi$ 倍数且 $0<s\le1$ 时除外。
+
+$s>0$ 时 $\phi_{n}=n^{-s}>0$ 且单调递减趋于 $0$，直接由第 2 题结论得两级数收敛，唯一可能的例外是余弦级数 $\theta$ 为 $2\pi$ 的倍数，此时它化为 $\sum n^{-s}$，当且仅当 $s>1$ 收敛、$0<s\le1$ 发散。故例外恰为 $\theta\equiv0\pmod{2\pi}$ 且 $0<s\le1$。$\square$
+
+\solhead{LXXIX}{4}
+题意：第 3 题级数按 $s$ 分类：$s>1$ 绝对收敛，$0<s\le1$ 条件收敛，$s\le0$ 振荡（$s=0$ 有限，$s<0$ 无限）；指出一切例外。
+
+$s>1$：$|n^{-s}\cos n\theta|,|n^{-s}\sin n\theta|\le n^{-s}$，$\sum n^{-s}$ 收敛，故两级数对一切 $\theta$ 绝对收敛，无例外。
+
+$0<s\le1$：由第 3 题收敛（余弦级数 $\theta$ 为 $2\pi$ 倍数时发散，为例外）；由第 6 题（$\phi_{n}=n^{-s}$，$\sum\phi_{n}$ 发散）不绝对收敛，唯一例外是正弦级数 $\theta$ 为 $\pi$ 倍数时恒为零、平凡地绝对收敛。故一般条件收敛，例外：(i) 余弦、$\theta\equiv0\pmod{2\pi}$：发散到 $+\infty$；(ii) 正弦、$\theta\equiv0\pmod\pi$：恒为零。
+
+$s=0$：即第 2 题。$\theta$ 非 $\pi$ 倍数时两级数有限振荡；正弦级数 $\theta$ 为 $\pi$ 倍数时收敛于 $0$；余弦级数 $\theta$ 为 $\pi$ 奇数倍时有限振荡、为 $\pi$ 偶数倍时发散到 $+\infty$。
+
+$s<0$：记 $p=-s>0$，通项为 $n^{p}\cos n\theta$、$n^{p}\sin n\theta$。先看例外：正弦级数 $\theta$ 为 $\pi$ 倍数时恒为零；余弦级数 $\theta$ 为 $2\pi$ 倍数时为 $\sum n^{p}$，发散到 $+\infty$。其余情形下部分和无界且取任意大的正、负值（无限振荡）。事实上，令 $z=e^{i\theta}\ne1$，$S_{N}=\sum_{n\le N}n^{p}z^{n}$。对几何级数部分和 $T_{n}=\sum_{k\le n}z^{k}=(z-z^{n+1})/(1-z)$ 作分部求和：
+\[
+S_{N}=N^{p}T_{N}-\sum_{n<N}\bigl((n+1)^{p}-n^{p}\bigr)T_{n}
+=-\frac{N^{p}z^{N+1}}{1-z}+o(N^{p}),
+\]
+因为代入 $T_{n}$ 的表达式后常数项相消，余项 $\frac1{1-z}\sum_{n<N}((n+1)^{p}-n^{p})z^{n+1}$ 再分部求和一次可估为 $O(N^{p-1})+O(1)=o(N^{p})$（$0<p<1$ 时差分递减趋于 $0$，由狄利克雷判别法该和有界；$p\ge1$ 时差分单调、总变差 $O(N^{p-1})$）。于是 $\operatorname{Re}S_{N}$、$\operatorname{Im}S_{N}$ 分别为 $N^{p}$ 乘以 $\cos(N\theta+\alpha)/|1-z|$、$\sin(N\theta+\alpha)/|1-z|$ 型量加 $o(N^{p})$；$z^{N}$ 在单位圆上循环或稠密，这些量在一个周期（或稠密轨道）上平均为零且不恒为零，故取到正、负的定值无穷多次。于是余弦级数（$\theta$ 非 $2\pi$ 倍数，含 $\theta$ 为 $\pi$ 奇数倍的交错情形）与正弦级数（$\theta$ 非 $\pi$ 倍数）的部分和都上下无界：无限振荡。特别地通项不趋于零（否则如第 2 题论证 $\cos n\theta\to0$ 或 $\sin n\theta\to0$ 导出矛盾），级数不可能收敛或有限振荡。$\square$
+
+\solhead{LXXIX}{5}
+题意：$\sum a_{n}n^{-s}$ 收敛或有限振荡，则 $t>s$ 时 $\sum a_{n}n^{-t}$ 收敛。
+
+写 $a_{n}n^{-t}=(a_{n}n^{-s})\cdot n^{-(t-s)}$。记 $b_{n}=a_{n}n^{-s}$（$n\ge1$），$\phi_{n}=n^{-(t-s)}$；$t>s$ 时 $\phi_{n}>0$、递减、趋于 $0$，而 $\sum b_{n}$ 按假设收敛或有限振荡（部分和有界）。由狄利克雷判别法（§189），$\sum b_{n}\phi_{n}=\sum a_{n}n^{-t}$ 收敛。$\square$
+（注：$a_{n}$ 为复数时 §189 的证明照样成立，只需 $|s_{\nu}|<K$ 与三角不等式。）
+
+\solhead{LXXIX}{6}
+题意：$\phi_{n}>0$、$\phi_{n}\downarrow0$、$\sum\phi_{n}$ 发散，则 $\sum\phi_{n}\cos n\theta$、$\sum\phi_{n}\sin n\theta$ 不绝对收敛，正弦级数 $\theta$ 为 $\pi$ 倍数时除外。题面已给余弦情形的提示，现补全并写正弦情形。
+
+余弦：设 $\sum\phi_{n}|\cos n\theta|$ 收敛。因 $\cos^{2}n\theta\le|\cos n\theta|$，$\sum\phi_{n}\cos^{2}n\theta=\frac12\sum\phi_{n}(1+\cos2n\theta)$ 收敛。若 $\theta$ 非 $\pi$ 的倍数，则 $2\theta$ 非 $2\pi$ 的倍数，由第 2 题 $\sum\phi_{n}\cos2n\theta$ 收敛，两式相减得 $\sum\phi_{n}$ 收敛，与假设矛盾。若 $\theta$ 为 $\pi$ 的倍数，则 $|\cos n\theta|\equiv1$，$\sum\phi_{n}|\cos n\theta|=\sum\phi_{n}$ 发散。故对一切 $\theta$，$\sum\phi_{n}|\cos n\theta|$ 发散，余弦级数不绝对收敛。
+
+正弦：设 $\sum\phi_{n}|\sin n\theta|$ 收敛。因 $\sin^{2}n\theta\le|\sin n\theta|$，$\sum\phi_{n}\sin^{2}n\theta=\frac12\sum\phi_{n}(1-\cos2n\theta)$ 收敛。若 $\theta$ 非 $\pi$ 的倍数，$\sum\phi_{n}\cos2n\theta$ 由第 2 题收敛，相加得 $\sum\phi_{n}$ 收敛，矛盾。故 $\theta$ 非 $\pi$ 倍数时正弦级数不绝对收敛。失效之处正在 $\theta$ 为 $\pi$ 的倍数：此时 $\sin n\theta\equiv0$，$\sum\phi_{n}\sin n\theta$ 恒为零、平凡地绝对收敛，且 $\sum\phi_{n}\cos2n\theta=\sum\phi_{n}$ 发散，上述相减论证不成立。这正是题面所指的例外。$\square$
+
+\exgroup{LXXX}
+
+\solhead{LXXX}{1}
+题意：$1+az+a^{2}z^{2}+\dots$（$a>0$）收敛半径为 $1/a$，在收敛圆上处处不收敛：$z=1/a$ 发散，其余点有限振荡。
+
+这是公比 $az$ 的几何级数。$|az|<1$ 即 $|z|<1/a$ 时绝对收敛，$|az|>1$ 时通项模 $|az|^{n}\to\infty$、不收敛，故收敛半径为 $1/a$（亦可由第 3 题比值 $|a_{n+1}|/|a_{n}|=a$ 得）。在圆 $|z|=1/a$ 上通项模恒为 $1$，不趋于零，故处处不收敛。$z=1/a$ 时级数为 $1+1+1+\dots$，发散到 $+\infty$。圆上其余点 $az\ne1$、$|az|=1$，部分和 $\sum_{k=0}^{n}(az)^{k}=(1-(az)^{n+1})/(1-az)$ 以 $2/|1-az|$ 为界，故有限振荡。$\square$
+
+\solhead{LXXX}{2}
+题意：$\sum_{n\ge1}z^{n}/n^{2}$ 收敛半径为 $1$，在收敛圆上处处绝对收敛。
+
+$a_{n}=1/n^{2}$，$|a_{n+1}|/|a_{n}|=(n/(n+1))^{2}\to1$，由第 3 题收敛半径为 $1$。在 $|z|=1$ 上 $|z^{n}/n^{2}|=1/n^{2}$，$\sum1/n^{2}$ 收敛，故圆上每点绝对收敛（从而收敛）。$\square$
+
+\solhead{LXXX}{3}
+题意：$|a_{n+1}|/|a_{n}|\to\lambda$ 或 $|a_{n}|^{1/n}\to\lambda$ 时，$\sum a_{n}z^{n}$ 的收敛半径为 $1/\lambda$。
+
+先设 $0<\lambda<\infty$（$\lambda=0,\infty$ 的约定见末）。比值情形：通项 $u_{n}=a_{n}z^{n}$ 满足 $|u_{n+1}|/|u_{n}|\to\lambda|z|$。$|z|<1/\lambda$ 时此极限 $<1$，由达朗贝尔判别法（§168 之 3）$\sum|u_{n}|$ 收敛，即原级数绝对收敛；$|z|>1/\lambda$ 时极限 $>1$，$|u_{n}|$ 最终递增（且 $u_{n}\ne0$），不趋于零，级数不收敛。故收敛半径恰为 $1/\lambda$。根值情形：$|u_{n}|^{1/n}\to\lambda|z|$，$|z|<1/\lambda$ 时由柯西判别法（§168 之 2）绝对收敛，$|z|>1/\lambda$ 时 $|u_{n}|^{1/n}$ 最终大于某个 $>1$ 的数、$|u_{n}|\to\infty$，不收敛，收敛半径同为 $1/\lambda$。圆 $|z|=1/\lambda$ 上两判别法都失效，行为不定（见第 1、2、4 题的三种情形）。
+
+约定与例外：$\lambda=0$ 时对一切 $z$ 绝对收敛，半径为 $\infty=1/0$；$\lambda=\infty$ 时仅 $z=0$ 收敛，半径为 $0$。比值形式还要求 $a_{n}$ 最终不为零；若级数终止（$a_{n}$ 最终为零，如第 5 题 $m$ 为正整数），半径为 $\infty$，比值无从谈起。$\square$
+
+\solhead{LXXX}{4}
+题意：对数级数 $z-\frac12z^{2}+\frac13z^{3}-\dots$ 收敛半径为 $1$，在收敛圆上除 $z=-1$ 外处处收敛；讨论实部、虚部的绝对收敛性。
+
+$a_{n}=(-1)^{n+1}/n$（$n\ge1$），$|a_{n+1}|/|a_{n}|=n/(n+1)\to1$，由第 3 题收敛半径为 $1$。圆内绝对收敛（§193），圆外不收敛。
+
+圆上 $z=e^{i\theta}$，级数为 $\sum_{n\ge1}(-1)^{n+1}e^{in\theta}/n=-\sum_{n\ge1}e^{in(\theta+\pi)}/n$。由习题 LXXIX 第 2、3 题（$\phi_{n}=1/n$），只要 $\theta+\pi$ 非 $2\pi$ 的倍数，即 $z\ne-1$，实部 $\sum(-1)^{n+1}\cos n\theta/n$ 与虚部 $\sum(-1)^{n+1}\sin n\theta/n$ 都收敛。$z=-1$（$\theta$ 为 $\pi$ 的奇数倍）时级数为 $-1-\frac12-\frac13-\dots$，发散到 $-\infty$（虚部恒为零）。故对数级数在收敛圆上除 $z=-1$ 外处处收敛。
+
+绝对收敛性：圆上通项模为 $1/n$，$\sum1/n$ 发散，故级数本身在圆上处处不绝对收敛。实部、虚部分别看：实部 $=-\sum\cos n(\theta+\pi)/n$，由习题 LXXIX 第 6 题对一切 $\theta$ 都不绝对收敛；虚部 $=-\sum\sin n(\theta+\pi)/n$，不绝对收敛，除非 $\theta+\pi$ 为 $\pi$ 的倍数、即 $\theta$ 为 $\pi$ 的倍数，此时虚部恒为零。特别地 $\theta$ 为 $\pi$ 的偶数倍（$z=1$）时实部为交错调和级数、条件收敛，虚部为零；$\theta$ 为 $\pi$ 的奇数倍时实部发散、虚部为零。原书``实部虚部都收敛但不绝对收敛，除非 $\theta$ 为 $\pi$ 的奇数倍''一语不确，见译文末尾勘误。$\square$
+% ERRATA: LXXX.4 原文绝对收敛性的表述漏掉 $\theta$ 为 $\pi$ 偶数倍时虚部恒为零的情形，且奇数倍时虚部亦为零；此处已订正。
+
+\solhead{LXXX}{5}
+题意：二项级数 $1+mz+\frac{m(m-1)}{2!}z^{2}+\dots$ 在 $m$ 为正整数时终止，一般收敛半径为 $1$；圆上行为不在此讨论（题面脚注给出参考文献）。
+
+$a_{n}=\binom{m}{n}=m(m-1)\dots(m-n+1)/n!$。$m$ 为正整数时 $n>m$ 后因子 $(m-n+1)$ 迟早为零，$a_{n}=0$，级数终止为多项式 $(1+z)^{m}$，对一切 $z$ 收敛，半径为 $\infty$（$m=0$ 时级数为 $1$，同理）。$m$ 非非负整数时 $a_{n}\ne0$ 对一切 $n$ 成立，
+\[
+\frac{|a_{n+1}|}{|a_{n}|}=\frac{|m-n|}{n+1}\to1,
+\]
+由第 3 题收敛半径为 $1$：$|z|<1$ 绝对收敛，$|z|>1$ 不收敛。圆 $|z|=1$ 上的收敛性依赖于 $m$ 的实部等，较为困难，原书脚注指向布罗姆维奇《无穷级数》第 225 页起与霍布森《平面三角学》（第 3 版）第 268 页起，本题不要求讨论。$\square$

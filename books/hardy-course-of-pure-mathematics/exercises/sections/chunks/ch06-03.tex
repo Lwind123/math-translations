@@ -1,0 +1,569 @@
+% Hardy《纯数学教程》第六章分块 ch06-03 习题解答（习题 XLIV、XLV）
+% 说明：反三角函数取主值分支时，下文逐题注明符号成立的区间；原书公式常默认取使符号成立的分支。
+
+\exgroup{XLIV}
+
+\solhead{XLIV}{1}
+逐个用链式法则（§113 定理 (6)）及商法则。$m$ 为有理数，定义域取使函数为实值的区间。
+\[
+\begin{aligned}
+D_x\cos^m x&=-m\cos^{m-1}x\sin x, &
+D_x\sin^m x&=m\sin^{m-1}x\cos x,\\
+D_x\cos x^m&=-mx^{m-1}\sin x^m, &
+D_x\sin x^m&=mx^{m-1}\cos x^m,\\
+D_x\cos(\sin x)&=-\sin(\sin x)\cos x, &
+D_x\sin(\cos x)&=-\cos(\cos x)\sin x.
+\end{aligned}
+\]
+记 $Q=a^2\cos^2x+b^2\sin^2x$，则 $Q'=2(b^2-a^2)\sin x\cos x$，故
+\[
+D_x\sqrt{Q}=\frac{Q'}{2\sqrt{Q}}=\frac{(b^2-a^2)\sin x\cos x}{\sqrt{a^2\cos^2x+b^2\sin^2x}}.
+\]
+再记 $N=\sin x\cos x$，$N'=\cos^2x-\sin^2x$。由商法则，
+\[
+D_x\frac{N}{\sqrt{Q}}=\frac{N'Q-\frac12NQ'}{Q^{3/2}}.
+\]
+分子展开：$(\cos^2x-\sin^2x)(a^2\cos^2x+b^2\sin^2x)-(b^2-a^2)\sin^2x\cos^2x
+=a^2\cos^4x-b^2\sin^4x$（交叉项恰好消去），于是
+\[
+D_x\frac{\cos x\sin x}{\sqrt{a^2\cos^2x+b^2\sin^2x}}
+=\frac{a^2\cos^4x-b^2\sin^4x}{\bigl(a^2\cos^2x+b^2\sin^2x\bigr)^{3/2}}.
+\]
+最后两个函数的导数大幅化简：
+\[
+D_x\bigl[x\arcsin x+\sqrt{1-x^2}\bigr]
+=\arcsin x+\frac{x}{\sqrt{1-x^2}}-\frac{x}{\sqrt{1-x^2}}=\arcsin x
+\quad(|x|<1),
+\]
+\[
+D_x\bigl[(1+x)\arctan\sqrt{x}-\sqrt{x}\bigr]
+=\arctan\sqrt{x}+\frac{1+x}{1+x}\cdot\frac{1}{2\sqrt{x}}-\frac{1}{2\sqrt{x}}
+=\arctan\sqrt{x}\quad(x>0).
+\]
+
+\solhead{XLIV}{2}
+由 §119 的公式（取主值分支），当 $0<x<1$ 时
+\[
+D_x(\arcsin x+\arccos x)=\frac{1}{\sqrt{1-x^2}}-\frac{1}{\sqrt{1-x^2}}=0,
+\]
+故它在该区间上是常数（导数恒为零的函数是常数）；代入 $x\to0^+$ 知常数为 $\pi/2$。
+当 $x>0$ 时
+\[
+D_x\bigl(\arctan x+\operatorname{arccot}x\bigr)=\frac{1}{1+x^2}-\frac{1}{1+x^2}=0,
+\]
+故也是常数；代入 $x=1$ 知常数为 $\pi/2$。
+
+\solhead{XLIV}{3}
+取主值分支。第一式：令 $u=\sqrt{1-x^2}$，
+\[
+D_x\arcsin u=\frac{1}{\sqrt{1-u^2}}\cdot\frac{-x}{\sqrt{1-x^2}}
+=\frac{-x}{|x|\sqrt{1-x^2}}=-\frac{\operatorname{sgn}x}{\sqrt{1-x^2}}\quad(0<|x|<1),
+\]
+特别 $x>0$ 时为 $-1/\sqrt{1-x^2}$。
+第二式：令 $u=2x\sqrt{1-x^2}$，则 $u'=2(1-2x^2)/\sqrt{1-x^2}$，
+$1-u^2=(1-2x^2)^2$，故
+\[
+D_x\arcsin u=\frac{2(1-2x^2)}{\sqrt{1-x^2}\,|1-2x^2|}
+=\frac{2\operatorname{sgn}(1-2x^2)}{\sqrt{1-x^2}},
+\]
+特别 $|x|<1/\sqrt2$ 时为 $2/\sqrt{1-x^2}$。
+第三式：记 $u=(a+x)/(1-ax)$，则 $u'=(1+a^2)/(1-ax)^2$，
+$1+u^2=\bigl[(1-ax)^2+(a+x)^2\bigr]/(1-ax)^2=(1+a^2)(1+x^2)/(1-ax)^2$，故
+\[
+D_x\arctan u=\frac{u'}{1+u^2}=\frac{1}{1+x^2}.
+\]
+简单的原因是它们都是三角函数的加法/倍角公式的伪装：$x>0$ 时
+$\arcsin\sqrt{1-x^2}=\frac\pi2-\arcsin x$；令 $x=\sin\theta$（$|\theta|$ 小）则
+$\arcsin(2x\sqrt{1-x^2})=\arcsin(\sin2\theta)=2\theta=2\arcsin x$；
+而 $(a+x)/(1-ax)=\tan(\arctan a+\arctan x)$，故第三式等于
+$\arctan a+\arctan x$（模 $\pi$），求导后常数项消失。超出主值范围时只差符号或 $\pi$ 的整数倍，故导数只差符号。
+
+\solhead{XLIV}{4}
+记 $k=\sqrt{ac-b^2}>0$（于是 $a\ne0$）。第一式求导：
+\[
+\frac1k\cdot\frac{1}{1+(ax+b)^2/k^2}\cdot\frac{a}{k}
+=\frac{a}{k^2+(ax+b)^2}=\frac{a}{ac-b^2+a^2x^2+2abx+b^2}
+=\frac{1}{ax^2+2bx+c}.
+\]
+第二式记 $D=b^2-ac>0$，取主值分支求导：
+\[
+-\frac{1}{\sqrt{-a}}\cdot\frac{1}{\sqrt{1-(ax+b)^2/D}}\cdot\frac{a}{\sqrt{D}}
+=\frac{-a}{\sqrt{-a}\,\sqrt{D-(ax+b)^2}}.
+\]
+而 $D-(ax+b)^2=-a(ax^2+2bx+c)$，在使根式为实数的区间上
+$\sqrt{D-(ax+b)^2}=\sqrt{-a}\sqrt{ax^2+2bx+c}$，于是结果为
+\[
+\frac{-a}{(-a)\sqrt{ax^2+2bx+c}}=\frac{1}{\sqrt{ax^2+2bx+c}}.
+\]
+两式正是二次式倒数与二次式平方根倒数的原函数（积分时常用）。
+
+\solhead{XLIV}{5}
+设 $\alpha>\beta$、$\beta<x<\alpha$（另一情形类似），作代换
+$x=\beta+(\alpha-\beta)\sin^2\theta$，$0<\theta<\pi/2$。则
+$\sqrt{(\alpha-x)(x-\beta)}=(\alpha-\beta)\sin\theta\cos\theta$，
+$dx/d\theta=2(\alpha-\beta)\sin\theta\cos\theta$，故
+\[
+\frac{d\theta}{dx}=\frac{1}{2\sqrt{(\alpha-x)(x-\beta)}}.
+\]
+三个函数在此代换下都化为 $2\theta$：第一个是
+$2\arcsin(\sin\theta)=2\theta$；第二个根式为 $\tan\theta$，
+$2\arctan(\tan\theta)=2\theta$；第三个的反正弦的宗量为
+$2\sin\theta\cos\theta=\sin2\theta$。
+前两个函数恒等于 $2\theta$，导数都是
+$2\,d\theta/dx=1/\sqrt{(\alpha-x)(x-\beta)}$。
+第三个函数按主值分支在 $2\theta\le\pi/2$（即 $x\le(\alpha+\beta)/2$）时等于
+$2\theta$、导数同上，在 $2\theta>\pi/2$ 时等于 $\pi-2\theta$、导数差一符号；
+原书的等式应理解为取连续分支 $\arcsin(\sin2\theta)=2\theta$（值域 $[0,\pi]$）。
+
+\solhead{XLIV}{6}
+在使各根式为实数且符号成立的区间（例如 $0<\theta<\pi/6$，此时
+$\sin\theta,\cos\theta,\cos3\theta>0$）上计算。记
+$u=\sqrt{\cos3\theta/\cos^3\theta}$，取对数求导：
+\[
+\frac{u'}{u}=\frac12\bigl(-3\tan3\theta+3\tan\theta\bigr)
+=\frac32\cdot\frac{\sin(\theta-3\theta)}{\cos\theta\cos3\theta}
+=-\frac{3\sin2\theta}{2\cos\theta\cos3\theta}.
+\]
+又由 $\cos3\theta=4\cos^3\theta-3\cos\theta$，
+\[
+1-u^2=\frac{\cos^3\theta-\cos3\theta}{\cos^3\theta}
+=\frac{3\sin^2\theta}{\cos^2\theta},\qquad
+\sqrt{1-u^2}=\frac{\sqrt3\sin\theta}{\cos\theta}.
+\]
+于是
+\[
+\frac{d}{d\theta}\arccos u=\frac{-u'}{\sqrt{1-u^2}}
+=\frac{3u\sin\theta}{\cos3\theta}\cdot\frac{\cos\theta}{\sqrt3\sin\theta}
+=\sqrt3\,u\,\frac{\cos\theta}{\cos3\theta}
+=\sqrt{\frac{3}{\cos\theta\cos3\theta}},
+\]
+末步用了 $u=\sqrt{\cos3\theta}/\cos^{3/2}\theta$。其他区间上符号随分支而定。
+
+\solhead{XLIV}{7}
+记 $u=\sqrt{C(ax^2+c)/\bigl(c(Ax^2+C)\bigr)}$，在使根式为实数、
+$Ac-aC$ 与 $C$ 同号等条件成立的区间上计算。先有
+\[
+1-u^2=\frac{c(Ax^2+C)-C(ax^2+c)}{c(Ax^2+C)}=\frac{x^2(Ac-aC)}{c(Ax^2+C)}.
+\]
+取对数求导：
+\[
+\frac{u'}{u}=\frac12\left(\frac{2ax}{ax^2+c}-\frac{2Ax}{Ax^2+C}\right)
+=\frac{x(aC-Ac)}{(ax^2+c)(Ax^2+C)}.
+\]
+于是（$x>0$ 时 $\sqrt{1-u^2}=x\sqrt{Ac-aC}/\sqrt{c(Ax^2+C)}$）
+\[
+\frac{d}{dx}\arccos u=\frac{-u'}{\sqrt{1-u^2}}
+=\frac{\sqrt{C}\,\sqrt{Ac-aC}}{(Ax^2+C)\sqrt{ax^2+c}},
+\]
+两边乘 $1/\sqrt{C(Ac-aC)}$ 即得所求。注意左端函数是 $x$ 的偶函数、
+其导数是奇函数，而右端是偶函数，故原式按主值分支只能在 $x>0$
+（或取定符号的区间）上成立，$x<0$ 时左端为右端的相反数。
+
+\solhead{XLIV}{8}
+设 $a>|b|$（于是 $a^2-b^2>0$、$a+b\cos x>0$），并先设 $\sin x>0$。
+第一式记 $u=(a\cos x+b)/(a+b\cos x)$。则
+\[
+1-u^2=\frac{(a+b\cos x)^2-(a\cos x+b)^2}{(a+b\cos x)^2}
+=\frac{(a^2-b^2)\sin^2x}{(a+b\cos x)^2},
+\]
+\[
+u'=\frac{-a\sin x\,(a+b\cos x)+b\sin x\,(a\cos x+b)}{(a+b\cos x)^2}
+=-\frac{(a^2-b^2)\sin x}{(a+b\cos x)^2}.
+\]
+故
+\[
+\frac{1}{\sqrt{a^2-b^2}}\cdot\frac{-u'}{\sqrt{1-u^2}}
+=\frac{1}{\sqrt{a^2-b^2}}\cdot
+\frac{(a^2-b^2)\sin x}{(a+b\cos x)^2}\cdot
+\frac{a+b\cos x}{\sqrt{a^2-b^2}\sin x}
+=\frac{1}{a+b\cos x}.
+\]
+第二式记 $k=\sqrt{(a-b)/(a+b)}$。求导得
+\[
+\frac{2}{\sqrt{a^2-b^2}}\cdot\frac{1}{1+k^2\tan^2\frac{x}{2}}
+\cdot k\cdot\frac12\sec^2\frac{x}{2}
+=\frac{k}{\sqrt{a^2-b^2}}\cdot
+\frac{1}{\cos^2\frac{x}{2}+k^2\sin^2\frac{x}{2}}.
+\]
+分母 $=\frac12\bigl[(1+\cos x)+k^2(1-\cos x)\bigr]=(a+b\cos x)/(a+b)$
+（代入 $k^2=(a-b)/(a+b)$ 化简），而 $k(a+b)=\sqrt{a^2-b^2}$，故结果为
+$1/(a+b\cos x)$。$\sin x<0$ 时第一式按主值分支差一符号，取原书分支则处处成立。
+
+\solhead{XLIV}{9}
+记 $R=\sqrt{b^2+c^2}$，设 $a^2>R^2$。写 $b\cos x+c\sin x=R\cos(x-\delta)$，
+则 $X=a+R\cos\varphi$（$\varphi=x-\delta$），$X'=-R\sin\varphi$，且
+$X^2+X'^2$ 的关系给出 $X'^2=R^2-(X-a)^2$。反余弦的宗量
+\[
+u=\frac{aX-a^2+R^2}{RX}=\frac{a}{R}+\frac{R^2-a^2}{RX},
+\qquad u'=\frac{(a^2-R^2)X'}{RX^2}.
+\]
+又 $aX-a^2+R^2=R(R+a\cos\varphi)$，故
+$u=(R+a\cos\varphi)/(a+R\cos\varphi)$，
+\[
+1-u^2=\frac{(a+R\cos\varphi)^2-(R+a\cos\varphi)^2}{X^2}
+=\frac{(a^2-R^2)\sin^2\varphi}{X^2}
+=\frac{(a^2-R^2)X'^2}{R^2X^2}.
+\]
+在 $X>0$、$X'<0$ 的区间上 $\sqrt{1-u^2}=\sqrt{a^2-R^2}\,(-X')/(RX)$，于是
+\[
+y'=\frac{1}{\sqrt{a^2-R^2}}\cdot\frac{-u'}{\sqrt{1-u^2}}
+=\frac{1}{\sqrt{a^2-R^2}}\cdot
+\frac{-(a^2-R^2)X'}{RX^2}\cdot\frac{RX}{\sqrt{a^2-R^2}\,(-X')}
+=\frac1X.
+\]
+符号说明：按主值分支一般有 $y'=-\operatorname{sgn}(X')/|X|$，
+原式在 $X$ 与 $X'$ 异号（特别 $X>0>X'$）的区间上成立，或理解为取定分支。
+
+\solhead{XLIV}{10}
+由链式法则，$D_x f\{\phi(x)\}=f'\{\phi(x)\}\phi'(x)$；再对
+$F$ 用一次链式法则：
+\[
+D_xF[f\{\phi(x)\}]=F'[f\{\phi(x)\}]\cdot D_x f\{\phi(x)\}
+=F'[f\{\phi(x)\}]\,f'\{\phi(x)\}\phi'(x).
+\]
+推广：$n$ 重复合 $F_n\circ F_{n-1}\circ\cdots\circ F_1$ 的导数是各层导数之积，
+\[
+D_x\bigl(F_n(F_{n-1}(\cdots F_1(x)\cdots))\bigr)
+=F_n'(\cdots)F_{n-1}'(\cdots)\cdots F_1'(x),
+\]
+对层数归纳即得，每一步都是两层情形。
+
+\solhead{XLIV}{11}
+由链式法则与商法则（$v\ne0$）：
+\[
+D_x\arctan\frac{u}{v}
+=\frac{1}{1+(u/v)^2}\cdot\frac{vD_xu-uD_xv}{v^2}
+=\frac{vD_xu-uD_xv}{u^2+v^2}.
+\]
+
+\solhead{XLIV}{12}
+记 $w=\tan x+\sec x$，则 $w'=\sec^2x+\sec x\tan x=\sec x\,w$。
+由幂函数链式法则 $y=w^m$ 给出
+$y'=mw^{m-1}w'=mw^{m-1}\cdot\sec x\cdot w=my\sec x$。
+
+\solhead{XLIV}{13}
+复值函数逐分量求导：
+$y'=-\sin x+i\cos x=i(\cos x+i\sin x)=iy$。
+
+\solhead{XLIV}{14}
+\[
+D_x(x\cos x)=\cos x-x\sin x,\qquad
+D_x\frac{\sin x}{x}=\frac{x\cos x-\sin x}{x^2}\quad(x\ne0).
+\]
+切线平行于 $x$ 轴即导数为零。第一式为零时 $\cos x=x\sin x$；
+此时 $\sin x\ne0$（否则左端 $\cos x=\pm1\ne0$），两边除以 $\sin x$ 得
+$\cot x=x$，反之亦然。第二式为零时 $x\cos x=\sin x$；此时
+$\cos x\ne0$（否则 $\sin x=\pm1\ne0$），两边除以 $\cos x$ 得
+$\tan x=x$，反之亦然。
+
+\solhead{XLIV}{15}
+$x=0$ 恒为根，根关于原点对称，只看 $x>0$。非零根满足
+$a=\sin x/x=:f(x)$，且 $|x|\le1/a$，故根有限个。
+当 $a>0$ 时只需看 $\sin x>0$ 的「波包」区间
+$I_k=(2k\pi,(2k+1)\pi)$（$k=0,1,2,\dots$）：$f$ 在端点为 $0$、内部为正，
+\[
+f'(x)=\frac{x\cos x-\sin x}{x^2},
+\]
+$f'(x)=0$ 当且仅当 $\tan x=x$（$\cos x=0$ 时 $f'=-\sin x/x^2\ne0$）。
+在 $I_0=(0,\pi)$ 上 $\tan x-x$ 在 $(0,\pi/2)$ 内导数为 $\tan^2x>0$ 且在 $0$ 处为 $0$，
+故 $\tan x>x$；在 $(\pi/2,\pi)$ 内 $\tan x<0<x$。于是 $f'$ 在 $I_0$ 内不变号，
+$f$ 由 $\lim_{x\to0^+}f(x)=1$ 单调降到 $0$：$a<1$ 时恰一个正根，$a\ge1$ 时无正根。
+在 $I_k$（$k\ge1$）的前半段 $(2k\pi,2k\pi+\pi/2)$ 上 $\tan x-x$ 严格递增、
+由 $-2k\pi$ 增至 $+\infty$，恰有一根 $\xi$；后半段 $\tan x<0<x$ 无根。
+故 $f$ 在 $I_k$ 内恰有一个临界点 $\xi$，是最大值点。于是该波包对根数的贡献为：
+$a>f(\xi)$ 时 $0$ 个，$a=f(\xi)$ 时 $1$ 个（相切），$a<f(\xi)$ 时 $2$ 个。
+因此正根个数发生变化的 $a$ 值恰是各 $f(\xi)$（以及 $a=1$ 这一 $I_0$ 的端点情形），
+而在 $\tan\xi=\xi$ 处 $\sin\xi=\xi\cos\xi$，故
+$f(\xi)=\sin\xi/\xi=\cos\xi$。这正是直线 $y=ax$ 与 $y=\sin x$ 相切
+（$\sin\xi=a\xi$ 且 $\cos\xi=a$）的情形。负根由对称性同时增减。
+注：$a=1$ 也是根数变化处（由 $1$ 个变为 $3$ 个），它对应 $\xi=0$ 的极限情形，
+原书只说 $\xi$ 为正根，严格说应补上这一端点值。
+% ERRATA: XLIV.15 omits threshold a=1 (xi=0 limiting case).
+
+\solhead{XLIV}{16}
+$x\ne0$ 时由乘积法则
+$\phi'(x)=2x\sin(1/x)+x^2\cos(1/x)\cdot(-1/x^2)=2x\sin(1/x)-\cos(1/x)$。
+在 $0$ 处差商为 $\phi(h)/h=h\sin(1/h)$，$|h\sin(1/h)|\le|h|\to0$，故
+$\phi'(0)=0$。但取 $x_n=1/(2n\pi)$ 得 $\phi'(x_n)=-1$，
+取 $x_n'=1/((2n+1)\pi)$ 得 $\phi'(x_n')=+1$，两者都趋于 $0$，
+故 $\phi'(x)$ 当 $x\to0$ 时无极限，在 $0$ 处不连续，尽管 $\phi$ 处处可导。
+
+\solhead{XLIV}{17}
+对 $x^2+y^2=a^2$ 隐函数求导：$2x+2yy'=0$，$y_0\ne0$ 时
+$y_0'=-x_0/y_0$（上半圆 $y=\sqrt{a^2-x^2}$ 时即原书提示的
+$-x_0/\sqrt{a^2-x_0^2}$）。切线
+$y-y_0=-\dfrac{x_0}{y_0}(x-x_0)$，即 $xx_0+yy_0=x_0^2+y_0^2=a^2$；
+$y_0=0$ 时切线竖直 $x=x_0=\pm a$，公式 $xx_0+yy_0=a^2$ 仍成立。
+法线方向是半径方向 $(x_0,y_0)$，方程为
+$(x,y)$ 与 $(x_0,y_0)$ 共线，即 $xy_0-yx_0=0$，通过原点与 $(x_0,y_0)$。
+
+\solhead{XLIV}{18}
+椭圆 $x^2/a^2+y^2/b^2=1$：隐函数求导得
+$2x/a^2+2yy'/b^2=0$，$y_0\ne0$ 时 $y_0'=-b^2x_0/(a^2y_0)$。切线化简为
+\[
+\frac{xx_0}{a^2}+\frac{yy_0}{b^2}=1,
+\]
+顶点处亦成立（如 $y_0=0$ 时给出 $x=\pm a$）。法线方向为梯度
+$(x_0/a^2,\,y_0/b^2)$，方程
+\[
+\frac{y_0}{b^2}(x-x_0)-\frac{x_0}{a^2}(y-y_0)=0,
+\qquad\text{即}\quad
+\frac{a^2(x-x_0)}{x_0}=\frac{b^2(y-y_0)}{y_0}\ (x_0y_0\ne0).
+\]
+双曲线 $x^2/a^2-y^2/b^2=1$：隐函数求导得
+$2x/a^2-2yy'/b^2=0$，$y_0\ne0$ 时 $y_0'=b^2x_0/(a^2y_0)$。切线为
+\[
+\frac{xx_0}{a^2}-\frac{yy_0}{b^2}=1,
+\]
+法线方向为梯度 $(x_0/a^2,\,-y_0/b^2)$，方程
+\[
+\frac{y_0}{b^2}(x-x_0)+\frac{x_0}{a^2}(y-y_0)=0,
+\qquad\text{即}\quad
+\frac{a^2(x-x_0)}{x_0}=-\frac{b^2(y-y_0)}{y_0}\ (x_0y_0\ne0).
+\]
+
+\solhead{XLIV}{19}
+参数曲线在参数 $t$ 处的切向量是 $(\phi'(t),\psi'(t))$
+（不全为零时）。切线是过 $(\phi(t),\psi(t))$、方向为该向量的直线：
+\[
+(x,y)=(\phi(t),\psi(t))+s(\phi'(t),\psi'(t)),
+\]
+消去 $s$ 即
+$\dfrac{x-\phi(t)}{\phi'(t)}=\dfrac{y-\psi(t)}{\psi'(t)}$
+（某分量为零时理解为相应坐标恒定）。法线与切向量垂直：
+$\bigl(x-\phi(t),\,y-\psi(t)\bigr)\cdot(\phi'(t),\psi'(t))=0$，即所求第二式。
+若 $\phi'(t)=\psi'(t)=0$ 则该点为奇点，两式退化，需另行讨论。
+
+\exgroup{XLV}
+
+\solhead{XLV}{1}
+逐次求导：$D_xx^m=mx^{m-1}$，$D_x^2x^m=m(m-1)x^{m-2}$，每求导一次
+系数多乘一个递减因子、指数减 $1$。对 $n$ 归纳即得
+$\phi^{(n)}(x)=m(m-1)\cdots(m-n+1)x^{m-n}$。
+多项式是幂的线性组合，逐项用此式即得其 $n$ 阶导数。
+
+\solhead{XLV}{2}
+每次求导除多出递减因子外，还由链式法则多乘内层导数 $a$：
+$D_x(ax+b)^m=ma(ax+b)^{m-1}$，归纳得
+$\phi^{(n)}(x)=m(m-1)\cdots(m-n+1)a^n(ax+b)^{m-n}$。
+$m$ 为正整数且 $n>m$ 时乘积中出现因子 $0$，导数为零，与多项式次数的直观一致。
+
+\solhead{XLV}{3}
+$A(x-\alpha)^{-p}$ 每求导一次，系数乘以 $-(p)$、$-(p+1)$、$\dots$，
+指数减 $1$，归纳得
+\[
+D_x^n\frac{A}{(x-\alpha)^p}
+=(-1)^n p(p+1)\cdots(p+n-1)A(x-\alpha)^{-p-n}.
+\]
+有理函数表成多项式加部分分式之和后逐项求导：多项式部分用第 1 题，
+每个部分分式 $A/(x-\alpha)^p$ 用本式，即得 $n$ 阶导数。
+
+\solhead{XLV}{4}
+部分分式 $\dfrac{1}{1-x^2}=\dfrac12\left(\dfrac{1}{1-x}+\dfrac{1}{1+x}\right)$。
+由第 3 题（或直接归纳），
+$D_x^n(1-x)^{-1}=n!(1-x)^{-n-1}$，
+$D_x^n(1+x)^{-1}=(-1)^nn!(1+x)^{-n-1}$，相加取半即得所求。
+
+\solhead{XLV}{5}
+莱布尼茨定理：先由乘积法则
+$(uv)_1=u_1v+uv_1$，$(uv)_2=u_2v+2u_1v_1+uv_2$。
+一般地，重复求导可知 $(uv)_n$ 必为
+$\sum_{r=0}^{n}a_{n,r}u_{n-r}v_r$ 的形式（每项共求导 $n$ 次，
+$a_{n,0}=a_{n,n}=1$）。对它再求导，$u_{n+1-r}v_r$ 的系数来自两处：
+对 $a_{n,r}u_{n-r}v_r$ 求导的第一部分与对 $a_{n,r-1}u_{n-r+1}v_{r-1}$
+求导的第二部分，故 $a_{n+1,r}=a_{n,r}+a_{n,r-1}$。
+若 $a_{n,r}=\binom{n}{r}$，则由帕斯卡恒等式
+$a_{n+1,r}=\binom{n}{r}+\binom{n}{r-1}=\binom{n+1}{r}$。
+$n=1$ 时成立，归纳得一切 $n$ 成立，即
+$(uv)_n=\sum_{r=0}^{n}\binom{n}{r}u_{n-r}v_r$。
+
+\solhead{XLV}{6}
+对 $u=x^m$、$v=f(x)$ 用莱布尼茨定理，并用第 1 题
+$u_{n-k}=\dfrac{m!}{(m-n+k)!}x^{m-n+k}$（$m$ 为非负整数时，
+阶乘比理解为下降阶乘 $m(m-1)\cdots(m-n+k+1)$，求导次数超过 $m$ 时为零）：
+\[
+D_x^n\bigl[x^mf(x)\bigr]
+=\sum_{k=0}^{n}\binom{n}{k}\frac{m!}{(m-n+k)!}x^{m-n+k}f^{(k)}(x).
+\]
+展开前三项正是原书的式子；共 $n+1$ 项，$m<n$ 时前面使 $x^m$ 求导次数
+超过 $m$ 的项自动为零，即「直至终止」。
+
+\solhead{XLV}{7}
+$D_x\cos x=-\sin x=\cos(x+\pi/2)$，
+$D_x\sin x=\cos x=\sin(x+\pi/2)$，即每求导一次相位增加 $\pi/2$。
+对 $n$ 归纳：
+$D_x^n\cos x=\cos(x+n\pi/2)$，$D_x^n\sin x=\sin(x+n\pi/2)$。
+
+\solhead{XLV}{8}
+$y=A\cos mx+B\sin mx$ 时
+$y'=-Am\sin mx+Bm\cos mx$，$y''=-m^2y$，即 $D_x^2y+m^2y=0$。
+若 $y=z+P_n(x)$，其中 $z$ 为上述三角部分，则
+$D_x^{n+1}P_n=0$、$D_x^{n+3}P_n=0$，故
+$D_x^{n+3}y+m^2D_x^{n+1}y
+=D_x^{n+1}\bigl(D_x^2z+m^2z\bigr)=0$。
+
+\solhead{XLV}{9}
+对方程 $x^2y''+xy'+y=0$ 求导 $n$ 次，用莱布尼茨定理：
+\[
+\begin{aligned}
+D_x^n(x^2y'')&=x^2y^{(n+2)}+2nx\,y^{(n+1)}+n(n-1)y^{(n)},\\
+D_x^n(xy')&=xy^{(n+1)}+ny^{(n)},\qquad D_x^n y=y^{(n)}.
+\end{aligned}
+\]
+三式相加为零，$y^{(n)}$ 的系数是 $n(n-1)+n+1=n^2+1$，即
+$x^2D_x^{n+2}y+(2n+1)xD_x^{n+1}y+(n^2+1)D_x^ny=0$。
+
+\solhead{XLV}{10}
+记 $Q=x^2-2Bx+C$，$y=(Lx+M)/Q$，即 $Qy=Lx+M$，$U_n=y^{(n)}$。
+求导两次：$Qy'+Q'y=L$，$Qy''+2Q'y'+2y=0$（因 $Q''=2$）。
+$Q'=2(x-B)$，除以 $2$ 得 $n=0$ 的情形：
+$\frac12QU_2+2(x-B)U_1+U_0=0$。
+再对此式求导 $n$ 次，用莱布尼茨定理：
+\[
+D_x^n\!\left(\frac12QU_2\right)
+=\frac12QU_{n+2}+n(x-B)U_{n+1}+\frac{n(n-1)}2U_n,
+\]
+\[
+D_x^n\bigl[2(x-B)U_1\bigr]=2(x-B)U_{n+1}+2nU_n,\qquad D_x^nU_0=U_n.
+\]
+相加为零：
+$\frac12QU_{n+2}+(n+2)(x-B)U_{n+1}+\frac{(n+1)(n+2)}2U_n=0$，
+除以 $(n+1)(n+2)/2$ 即得所求递推式。
+
+\solhead{XLV}{11}
+由
+$\dfrac{a}{a^2+x^2}=\dfrac1{2i}\left(\dfrac1{x-ai}-\dfrac1{x+ai}\right)$、
+$\dfrac{x}{a^2+x^2}=\dfrac12\left(\dfrac1{x-ai}+\dfrac1{x+ai}\right)$
+及第 3 题 $D_x^n(x-\alpha)^{-1}=(-1)^nn!(x-\alpha)^{-n-1}$，得
+\[
+D_x^n\frac{a}{a^2+x^2}
+=\frac{(-1)^nn!}{2i}\left\{\frac1{(x-ai)^{n+1}}-\frac1{(x+ai)^{n+1}}\right\},
+\]
+\[
+D_x^n\frac{x}{a^2+x^2}
+=\frac{(-1)^nn!}{2}\left\{\frac1{(x-ai)^{n+1}}+\frac1{(x+ai)^{n+1}}\right\}.
+\]
+记 $\rho=\sqrt{x^2+a^2}$，$\theta$ 为满足 $\cos\theta=x/\rho$、
+$\sin\theta=a/\rho$ 的角（即 $x+ai=\rho\operatorname{cis}\theta$，
+$\operatorname{cis}\theta=\cos\theta+i\sin\theta$）。则
+$(x\pm ai)^{-n-1}=\rho^{-n-1}\operatorname{cis}(\mp(n+1)\theta)$，代入得
+\begin{align*}
+D_x^n\frac{a}{a^2+x^2}
+&=(-1)^nn!\rho^{-n-1}\sin\bigl((n+1)\theta\bigr),\\
+D_x^n\frac{x}{a^2+x^2}
+&=(-1)^nn!\rho^{-n-1}\cos\bigl((n+1)\theta\bigr).
+\end{align*}
+当 $x>0$ 时 $\theta=\arctan(a/x)$（主值），即原书公式；
+$x<0$ 时 $\theta$ 与主值 $\arctan(a/x)$ 差 $\pi$，须用上述 $\theta$ 的定义，
+原书写法默认 $x>0$。
+
+\solhead{XLV}{12}
+对 $(\cos x)\cdot x^{-1}$ 用莱布尼茨定理，并用第 7 题与
+$D_x^rx^{-1}=(-1)^rr!x^{-1-r}$：
+\[
+D_x^n\frac{\cos x}{x}
+=\sum_{r=0}^{n}\binom{n}{r}\cos\!\left(x+\frac{(n-r)\pi}{2}\right)(-1)^rr!x^{-1-r}.
+\]
+写 $A=x+n\pi/2$，则
+$\cos(A-r\pi/2)=\cos A\cos\frac{r\pi}{2}+\sin A\sin\frac{r\pi}{2}$。
+两边乘 $x^{n+1}$ 并按 $\cos A$、$\sin A$ 收集系数：
+\[
+P_n=\sum_{r=0}^{n}\binom{n}{r}(-1)^rr!\cos\frac{r\pi}{2}\,x^{\,n-r},\qquad
+Q_n=\sum_{r=0}^{n}\binom{n}{r}(-1)^rr!\sin\frac{r\pi}{2}\,x^{\,n-r}.
+\]
+$P_n$ 中 $r=0$ 项为 $x^n$，故为 $n$ 次多项式；$Q_n$ 中 $r=0$ 项为零，
+其余项次数 $\le n-1$，故为至多 $n-1$ 次多项式（原书称 $n-1$ 次）。
+同理 $\sin(A-r\pi/2)=\sin A\cos\frac{r\pi}{2}-\cos A\sin\frac{r\pi}{2}$，
+对 $(\sin x)/x$ 用同一计算，得到同一对 $P_n,Q_n$ 的第二式。
+
+\solhead{XLV}{13}
+设 $y$ 为 $x$ 的函数、$x$ 为 $y$ 的反函数，$dy/dx\ne0$。
+由恒等式 $\dfrac{dx}{dy}\cdot\dfrac{dy}{dx}=1$ 得第一式。
+第二式：对 $dx/dy=(dy/dx)^{-1}$ 关于 $y$ 求导，
+$\dfrac{d}{dy}=\dfrac{dx}{dy}\dfrac{d}{dx}=\dfrac{1}{y'}\dfrac{d}{dx}$
+（撇号表示对 $x$ 求导），故
+\[
+\frac{d^2x}{dy^2}=\frac1{y'}\cdot\frac{d}{dx}(y'^{-1})
+=-\frac{y''}{y'^3}.
+\]
+第三式：再求导一次，
+\[
+\frac{d^3x}{dy^3}=\frac1{y'}\frac{d}{dx}\left(-\frac{y''}{y'^3}\right)
+=\frac1{y'}\left(-\frac{y'''}{y'^3}+\frac{3y''^2}{y'^4}\right)
+=-\frac{y'''y'-3y''^2}{y'^5},
+\]
+即
+\[
+\frac{d^3x}{dy^3}
+=-\left\{\frac{d^3y}{dx^3}\frac{dy}{dx}
+-3\left(\frac{d^2y}{dx^2}\right)^2\right\}\bigg/\left(\frac{dy}{dx}\right)^5.
+\]
+注：原书（及底本源码）此处印作 $-3(d^2y/dx^2)$，漏了平方，正确形式如上。
+% ERRATA: XLV.13 printed form lacks square on d2y/dx2; correct form derived above.
+
+\solhead{XLV}{14}
+$yz=1$ 求导 $n$ 次并除以 $n!$，由莱布尼茨定理得
+$\sum_{k=0}^{n}y_kz_{\,n-k}=0$（$n\ge1$），且 $y_0z_0=1$，其中
+$y_0=y$、$z_0=z$。考虑矩阵乘积
+\[
+\begin{pmatrix}
+y_0&0&0\\ y_1&y_0&0\\ y_2&y_1&y_0
+\end{pmatrix}
+\begin{pmatrix}
+z&z_1&z_2\\ z_1&z_2&z_3\\ z_2&z_3&z_4
+\end{pmatrix}.
+\]
+用上述关系化简：第一行是 $(1,\ y_0z_1,\ y_0z_2)$；第二行第一元
+$y_1z+y_0z_1=0$，其余为 $(-y_2z,\ -(y_2z_1+y_3z))$；第三行第一元
+$y_2z+y_1z_1+y_0z_2=0$，其余为 $(-y_3z,\ -(y_3z_1+y_4z))$。
+取行列式，左端为 $y_0^3$ 乘以 $z$ 的行列式，右端按第一列展开为
+\[
+(-y_2z)\bigl(-(y_3z_1+y_4z)\bigr)-\bigl(-(y_2z_1+y_3z)\bigr)(-y_3z)
+=z^2(y_2y_4-y_3^2).
+\]
+故 $y^3\det(z\text{ 阵})=z^2\det\begin{pmatrix}y_2&y_3\\y_3&y_4\end{pmatrix}$。
+因 $yz=1$，$y^3=1/z^3$、$z^2=1/y^2$，即得所求等式。
+
+\solhead{XLV}{15}
+记 $Z=z/y$、$U=u/y$（$y\ne0$）。则
+$z=yZ$，$z'=y'Z+yZ'$，$z''=y''Z+2y'Z'+yZ''$，对 $u$ 类似。
+在 $W(y,z,u)$ 的行列式中作列变换：第二列减 $Z$ 倍第一列，
+第三列减 $U$ 倍第一列，得
+\[
+\begin{vmatrix}
+y&0&0\\
+y'&yZ'&yU'\\
+y''&2y'Z'+yZ''&2y'U'+yU''
+\end{vmatrix}.
+\]
+再作行变换：第三行减 $(2y'/y)$ 倍第二行，行列式不变，
+按第一行展开得
+$y\cdot\det\begin{pmatrix}yZ'&yU'\\yZ''&yU''\end{pmatrix}
+=y^3\det\begin{pmatrix}Z'&U'\\Z''&U''\end{pmatrix}$。
+而 $W(1,Z,U)=\det\begin{pmatrix}1&Z&U\\0&Z'&U'\\0&Z''&U''\end{pmatrix}$
+按第一列展开正是同一二阶行列式，故
+$W(y,z,u)=y^3W(1,z/y,u/y)$。
+
+\solhead{XLV}{16}
+记 $P=ax+hy+g$、$Q=hx+by+f$。对
+$ax^2+2hxy+by^2+2gx+2fy+c=0$ 隐函数求导并除以 $2$：
+\[
+P+Qy'=0,\qquad\text{即}\quad y'=-\frac{P}{Q}=-\frac{ax+hy+g}{hx+by+f}
+\quad(Q\ne0).
+\]
+再求导：$P'=a+hy'$，$Q'=h+by'$，故
+$Qy''+Q'y'+P'=0$，即 $Qy''=-(a+2hy'+by'^2)$。代入 $y'=-P/Q$：
+\[
+y''=-\frac{aQ^2-2hPQ+bP^2}{Q^3}.
+\]
+只需证分子 $E:=bP^2-2hPQ+aQ^2$ 在曲线上等于
+$-\Delta$，其中 $\Delta=abc+2fgh-af^2-bg^2-ch^2$。
+事实上直接展开可验恒等式
+\[
+E+\Delta=(ab-h^2)\bigl(ax^2+2hxy+by^2+2gx+2fy+c\bigr),
+\]
+右端在曲线上为零，故 $E=-\Delta$，于是
+\[
+\frac{d^2y}{dx^2}=\frac{abc+2fgh-af^2-bg^2-ch^2}{(hx+by+f)^3},
+\]
+与原书一致。$\Delta$ 即二次曲线系数矩阵的行列式。

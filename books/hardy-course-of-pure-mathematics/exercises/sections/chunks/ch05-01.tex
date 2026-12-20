@@ -1,0 +1,299 @@
+\chapter{第五章（Chapter V）习题解答}
+
+本章解答沿用原书的记号：$\delta$ 表示容许的误差（现代教科书通常记作 $\epsilon$），$\epsilon$ 表示自变量邻域的半径（现代教科书通常记作 $\delta$），二者恰好对调。$[x]$ 表示不超过 $x$ 的最大整数。
+
+\exgroup{XXXIV}
+
+\solhead{XXXIV}{1}
+考察 $1/x$、$1+1/x$、$x^{2}$、$x^{k}$、$[x]$、$x-[x]$、$[x]+\sqrt{x-[x]}$ 当 $x\to\infty$ 时的性态。
+
+\textbf{解.} 逐个按 §89 的定义验证。
+
+(i) $1/x\to0$。任给 $\delta>0$，取 $x_{0}=1/\delta$；当 $x\geq x_{0}$ 时 $0<1/x\leq\delta$，实际上 $x>x_{0}$ 时 $1/x<\delta$，把 $x_{0}$取得稍大（例如 $2/\delta$）即可满足定义中的严格不等式。下文遇到这种端点问题时都作同样的理解。
+
+(ii) $1+1/x\to1$，因为 $\bigl|(1+1/x)-1\bigr|=1/x\to0$，由 (i) 即得。
+
+(iii) $x^{2}\to\infty$。任给 $\Delta$，取 $x_{0}=\sqrt{\max(\Delta,0)}+1$；当 $x\geq x_{0}$ 时 $x^{2}>\Delta$。
+
+(iv) $x^{k}$ 须按 $k$ 的符号讨论（与第 IV 章 $n^{k}$ 的情形相同，$k$ 为有理数）。若 $k>0$，任给 $\Delta>0$，取 $x_{0}=\Delta^{1/k}$（$\Delta\leq0$ 时任取 $x_{0}=1$），则 $x>x_{0}$ 时 $x^{k}>\Delta$，故 $x^{k}\to\infty$。若 $k=0$，$x^{k}\equiv1\to1$。若 $k<0$，写 $k=-h$、$h>0$，则 $x^{k}=1/x^{h}$，由 $x^{h}\to\infty$ 得 $x^{k}\to0$：任给 $\delta>0$，取 $x_{0}=\delta^{-1/h}$ 即可。
+
+(v) $[x]\to\infty$。因为 $[x]>x-1$，任给 $\Delta$，取 $x_{0}=\Delta+1$，则 $x\geq x_{0}$ 时 $[x]>x-1\geq\Delta$。
+
+(vi) $x-[x]$ 有限振荡。它恒满足 $0\leq x-[x]<1$，故有界，不可能趋于 $\pm\infty$；它在整数点 $x=n$ 处取值为 $0$，在 $x=n+\tfrac12$ 处取值为 $\tfrac12$，两列点都任意大，故它不可能趋于任何极限 $l$（若趋于 $l$，取 $\delta=\tfrac14$，当 $x$ 充分大时函数值应恒落在 $(l-\tfrac14,l+\tfrac14)$ 内，但 $0$ 与 $\tfrac12$ 不能同在这个长度为 $\tfrac12$ 的开区间内）。于是按定义 3 它有限振荡。
+
+(vii) $[x]+\sqrt{x-[x]}\to\infty$。因为根式项非负，该函数 $\geq[x]$，由 (v) 及比较即得：任给 $\Delta$，$x$ 充分大时 $[x]>\Delta$，函数值更大。
+
+注记中 $\phi(x)=x-[x]$ 与 $\phi(x)=\sin x\pi$ 的例子说明：$\phi(x)$ 当 $x\to\infty$ 的性态决定 $\phi(n)$ 当 $n\to\infty$ 的性态（整数点只是连续变量取值的一部分），反之不然，因为 $\phi$ 在整数之间的行为可以与在整数点处完全不同。三个含 $[x]$ 的函数的图形见图 1（示意图）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+\begin{scope}
+\draw[->] (-0.2,0) -- (3.6,0) node[right] {$x$};
+\draw[->] (0,-0.2) -- (0,3.4) node[above] {$y$};
+\foreach \n in {0,1,2}{
+  \draw[deepblue,very thick] (\n,\n) -- (\n+1,\n);
+  \fill[deepblue] (\n,\n) circle (2.2pt);
+  \draw[deepblue,fill=white] (\n+1,\n) circle (2.2pt);
+}
+\node at (1.5,-0.85) {$y=[x]$};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\draw[->] (-0.2,0) -- (3.6,0) node[right] {$x$};
+\draw[->] (0,-0.2) -- (0,1.7) node[above] {$y$};
+\draw[softorange,dashed] (0,1) -- (3.3,1) node[right] {$1$};
+\foreach \n in {0,1,2}{
+  \draw[softred,very thick] (\n,0) -- (\n+1,1);
+  \fill[softred] (\n,0) circle (2.2pt);
+  \draw[softred,fill=white] (\n+1,1) circle (2.2pt);
+}
+\node at (1.5,-0.85) {$y=x-[x]$};
+\end{scope}
+\begin{scope}[xshift=9.2cm]
+\draw[->] (-0.2,0) -- (3.6,0) node[right] {$x$};
+\draw[->] (0,-0.2) -- (0,3.4) node[above] {$y$};
+\draw[softgreen,very thick] plot[domain=0:1,samples=40] (\x,{sqrt(\x)});
+\draw[softgreen,very thick] plot[domain=1:2,samples=40] (\x,{1+sqrt(\x-1)});
+\draw[softgreen,very thick] plot[domain=2:3,samples=40] (\x,{2+sqrt(\x-2)});
+\node at (1.5,-0.85) {$y=[x]+\sqrt{x-[x]}$};
+\end{scope}
+\end{tikzpicture}
+\caption{习题 XXXIV 第 1 题：$[x]$、$x-[x]$ 与 $[x]+\sqrt{x-[x]}$ 的图形（示意图）}
+\end{figure}
+
+\solhead{XXXIV}{2}
+考察 $(\sin x\pi)/x$、$x\sin x\pi$、$(x\sin x\pi)^{2}$、$\tan x\pi$、$a\cos^{2}x\pi+b\sin^{2}x\pi$ 当 $x\to\infty$ 时的性态，并用图形说明。
+
+\textbf{解.} 关键事实是：$\sin x\pi$、$\cos x\pi$ 以 $2$ 为周期，在整数点处 $\sin x\pi=0$、$\cos^{2}x\pi=1$，在半整数点 $x=n+\tfrac12$ 处 $\sin x\pi=(-1)^{n}$、$\sin^{2}x\pi=1$。
+
+(i) $(\sin x\pi)/x\to0$。当 $x>0$ 时 $\bigl|(\sin x\pi)/x\bigr|\leq1/x\to0$，由夹逼即得。图形是一条振幅按 $1/x$ 衰减的波形曲线，夹在 $y=\pm1/x$ 之间（图 2 左）。
+
+(ii) $x\sin x\pi$ 无限振荡。它在整数点处为 $0$，在 $x=n+\tfrac12$ 处取值为 $(-1)^{n}(n+\tfrac12)$，故在任意大的 $x$ 处它既能取任意大的正值，也能取任意大的负值，还能取 $0$；因此它既不趋于极限，也不趋于 $+\infty$ 或 $-\infty$，且无界，即无限振荡。图形夹在直线 $y=\pm x$ 之间并交替触及它们（图 2 右）。
+
+(iii) $(x\sin x\pi)^{2}$ 无限振荡。它非负，在整数点处为 $0$（故不趋于 $+\infty$），在 $x=n+\tfrac12$ 处取值为 $(n+\tfrac12)^{2}\to\infty$（故无界、不趋于有限极限），于是无限振荡。图形是位于 $x$ 轴上方、波峰越来越高、波谷恒触及 $x$ 轴的波形曲线。
+
+(iv) $\tan x\pi$ 无限振荡。它以 $1$ 为周期，在整数点处为 $0$，在 $x=n+\tfrac12$ 处无定义，且在每个周期内取遍一切实数值：当 $x$ 从左侧趋于 $n+\tfrac12$ 时 $\tan x\pi\to+\infty$，从右侧趋于时 $\tan x\pi\to-\infty$。因此在任意大的 $x$ 附近它都无界、且取到 $0$，既不趋于极限也不趋于 $\pm\infty$，即无限振荡。图形是无穷多支相同的正切曲线，渐近线为 $x=n+\tfrac12$。
+
+(v) $a\cos^{2}x\pi+b\sin^{2}x\pi$：利用 $\cos^{2}x\pi=(1+\cos2x\pi)/2$、$\sin^{2}x\pi=(1-\cos2x\pi)/2$，它等于
+\[
+\frac{a+b}{2}+\frac{a-b}{2}\cos2x\pi,
+\]
+是以 $1$ 为周期的有界函数，数值恒在 $a$ 与 $b$ 之间（是 $a$、$b$ 以 $\cos^{2}x\pi$、$\sin^{2}x\pi$ 为权重的加权平均），在整数点处取 $a$、在半整数点处取 $b$。若 $a=b$，它恒等于 $a$，趋于极限 $a$；若 $a\neq b$，它在任意大的 $x$ 处反复取到两个不同的值 $a$ 与 $b$，故不趋于极限，而有界性排除了趋于 $\pm\infty$，于是有限振荡。图形是介于水平线 $y=a$ 与 $y=b$ 之间的余弦波。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+\begin{scope}
+\draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
+\draw[->] (0,-1.5) -- (0,1.7) node[above] {$y$};
+\draw[softorange,dashed] plot[domain=0.25:4.3,samples=60] (\x,{1/\x});
+\draw[softorange,dashed] plot[domain=0.25:4.3,samples=60] (\x,{-1/\x});
+\draw[deepblue,very thick] plot[domain=0.25:4.3,samples=160] (\x,{sin(180*\x)/\x});
+\node at (2.1,-2.1) {$y=(\sin x\pi)/x$};
+\end{scope}
+\begin{scope}[xshift=6.2cm,yscale=0.42]
+\draw[->] (-0.2,0) -- (4.6,0) node[right] {$x$};
+\draw[->] (0,-4.2) -- (0,4.6) node[above] {$y$};
+\draw[softorange,dashed] (0,0) -- (4.2,4.2) node[right] {$y=x$};
+\draw[softorange,dashed] (0,0) -- (4.2,-4.2) node[right] {$y=-x$};
+\draw[softred,very thick] plot[domain=0:4.2,samples=200] (\x,{\x*sin(180*\x)});
+\node at (2.1,-5.6) {$y=x\sin x\pi$};
+\end{scope}
+\end{tikzpicture}
+\caption{习题 XXXIV 第 2 题：衰减振荡与增幅振荡（示意图）}
+\end{figure}
+
+\solhead{XXXIV}{3}
+给出定义 1（$\phi(x)\to l$，$x\to\infty$）的几何解释。
+
+\textbf{解.} 画出曲线 $y=\phi(x)$。任给 $\delta>0$，作两条水平线 $y=l+\delta$ 与 $y=l-\delta$，它们围成一条以直线 $y=l$ 为中心、宽为 $2\delta$ 的水平带。定义 1 说的是：不论这条带多么窄，总存在一条竖直线 $x=x_{0}(\delta)$，使得曲线在该竖直线以右的部分全部落在这条带之内。$\delta$ 越小，带越窄，一般就需要把 $x_{0}$ 取到越靠右。换句话说，曲线当 $x\to\infty$ 时以直线 $y=l$ 为渐近线，并且最终被「压」进 $y=l$ 的任意窄的水平邻域内、再也不出来。见图 3（示意图）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+\fill[lightblue] (0,1.55) rectangle (6.6,2.45);
+\fill[lightgreen] (3.2,1.55) rectangle (6.6,2.45);
+\draw[->] (-0.2,0) -- (6.9,0) node[right] {$x$};
+\draw[->] (0,-0.2) -- (0,3.6) node[above] {$y$};
+\draw[softorange,dashed] (0,2.45) -- (6.6,2.45) node[right] {$y=l+\delta$};
+\draw[softorange,dashed] (0,1.55) -- (6.6,1.55) node[right] {$y=l-\delta$};
+\draw[deepblue,dashed] (0,2) -- (6.6,2) node[right] {$y=l$};
+\draw[softred,dashed,thick] (3.2,0) -- (3.2,3.1) node[above] {$x=x_{0}(\delta)$};
+\draw[deepblue,very thick] plot[domain=0.25:6.5,samples=200]
+  (\x,{2+1.15*exp(-0.5*\x)*sin(170*\x)});
+\node[deepblue] at (1.15,3.25) {$y=\phi(x)$};
+\node at (4.9,0.75) {$x\geq x_{0}$ 时曲线全在带内};
+\end{tikzpicture}
+\caption{习题 XXXIV 第 3 题：定义 1 的几何意义（示意图）}
+\end{figure}
+
+\solhead{XXXIV}{4}
+设 $\phi(x)\to l\neq0$，或 $\phi(x)\to\pm\infty$，讨论 $\phi(x)\cos x\pi$ 与 $\phi(x)\sin x\pi$ 的性态。
+
+\textbf{解.} 思路是分别在使三角因子取 $1$、$-1$、$0$ 的点列上考察乘积。
+
+情形一：$\phi(x)\to l\neq0$。则 $\phi$ 当 $x$ 充分大时有界（例如 $|\phi(x)|\leq|l|+1$），而 $|\cos x\pi|\leq1$、$|\sin x\pi|\leq1$，故两个乘积都有界，不趋于 $\pm\infty$。它们也不趋于极限：对余弦乘积，沿 $x=2n$ 有 $\phi(x)\cos x\pi=\phi(2n)\to l$，沿 $x=2n+1$ 有 $\phi(x)\cos x\pi=-\phi(2n+1)\to-l\neq l$；若乘积当 $x\to\infty$ 有极限，沿任何趋于 $\infty$ 的点列它都应趋于同一极限，矛盾。对正弦乘积，沿 $x=2n+\tfrac12$ 它趋于 $l$，沿 $x=2n+\tfrac32$ 它趋于 $-l$，同样矛盾。故二者都有限振荡。
+
+情形二：$\phi(x)\to\infty$。余弦乘积沿 $x=2n$ 等于 $\phi(2n)\to\infty$，沿 $x=2n+1$ 等于 $-\phi(2n+1)\to-\infty$，在 $x=n+\tfrac12$ 处为 $0$；故它既不趋于极限，也不趋于 $+\infty$（因任意远处有负值与零值）或 $-\infty$，且无界，即无限振荡。正弦乘积沿 $x=2n+\tfrac12$ 趋于 $+\infty$、沿 $x=2n+\tfrac32$ 趋于 $-\infty$、在整数点为 $0$，同理无限振荡。
+
+情形三：$\phi(x)\to-\infty$。与情形二完全类似，只是各点列上乘积的符号反转，结论仍是无限振荡。
+
+几何上，由于 $|\cos x\pi|\leq1$，乘积的图形恒夹在曲线 $y=\phi(x)$ 与 $y=-\phi(x)$ 之间（当 $\phi$ 变号时两条曲线上下互换，但「夹在中间」不变），并在三角因子等于 $\pm1$ 的点处交替触及这两条曲线，故是一条波形曲线。正弦乘积同理，只是触及点错开半个周期。
+
+\solhead{XXXIV}{5}
+讨论 $y=f(x)\cos^{2}x\pi+F(x)\sin^{2}x\pi$ 当 $x\to\infty$ 时的性态。
+
+\textbf{解.} 因为 $\cos^{2}x\pi+\sin^{2}x\pi=1$ 且两项非负，$y$ 在每一点都是 $f(x)$ 与 $F(x)$ 的加权平均，从而
+\[
+\min\{f(x),F(x)\}\leq y\leq\max\{f(x),F(x)\},
+\]
+即 $y$ 的图形恒夹在曲线 $y=f(x)$ 与 $y=F(x)$ 之间；并且在整数点处 $\cos^{2}x\pi=1$、$y=f(x)$，在半整数点处 $\sin^{2}x\pi=1$、$y=F(x)$，即图形交替触及两条曲线。由此可按 $f$、$F$ 的性态分类：
+
+(i) 若 $f(x)\to l$ 且 $F(x)\to l$（同一极限），则由夹逼 $y\to l$。
+
+(ii) 若 $f(x)\to\infty$ 且 $F(x)\to\infty$，则 $y\geq\min\{f(x),F(x)\}\to\infty$，故 $y\to\infty$。例如原书提示的 $f(x)=x$、$F(x)=x^{2}$：当 $x\geq1$ 时 $x\leq y\leq x^{2}$，图形在直线 $y=x$ 与抛物线 $y=x^{2}$ 之间来回触及二者（见图 4），但整体仍趋于 $\infty$，按定义 3 这不叫振荡——「在两条曲线之间振荡」是几何描述，与定义 3 的「振荡」（既不趋于极限也不趋于 $\pm\infty$）须加区别。
+
+(iii) 若 $f(x)\to l$、$F(x)\to L$ 且 $l\neq L$，则 $y$ 有界（当 $x$ 充分大时 $f$、$F$ 都有界），沿整数点 $y\to l$、沿半整数点 $y\to L$，故 $y$ 有限振荡。这正是第 2 题 (v) 中 $f\equiv a$、$F\equiv b$ 的推广。
+
+(iv) 若一者有界、另一者趋于 $\infty$，例如 $f(x)\to l$、$F(x)\to\infty$，则沿整数点 $y\to l$、沿半整数点 $y\to\infty$，故 $y$ 无限振荡；$f(x)\to\infty$、$F(x)\to-\infty$ 时沿两列点分别趋于 $+\infty$ 与 $-\infty$，也无限振荡。
+
+总之，$y$ 的性态完全由它交替触及的两条曲线 $y=f(x)$、$y=F(x)$ 的性态决定：两曲线趋于同一极限（或同趋于 $+\infty$、同趋于 $-\infty$）时 $y$ 随之；两曲线性态不同时，$y$ 在二者之间振荡，有界与否决定有限还是无限振荡。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+\draw[->] (-0.2,0) -- (2.7,0) node[right] {$x$};
+\draw[->] (0,-0.2) -- (0,5.2) node[above] {$y$};
+\draw[softorange,dashed,thick] (0,0) -- (2.35,2.35) node[right] {$y=x$};
+\draw[softpurple,dashed,thick] plot[domain=0:2.3,samples=60] (\x,{\x*\x})
+  node[right] {$y=x^{2}$};
+\draw[deepblue,very thick] plot[domain=0:2.3,samples=220]
+  (\x,{\x*pow(cos(180*\x),2)+\x*\x*pow(sin(180*\x),2)});
+\node[deepblue] at (0.75,3.9) {$y=x\cos^{2}x\pi+x^{2}\sin^{2}x\pi$};
+\end{tikzpicture}
+\caption{习题 XXXIV 第 5 题：$f(x)=x$、$F(x)=x^{2}$ 时 $y$ 在两曲线之间（示意图）}
+\end{figure}
+
+\noindent\textbf{附：§92 思考题提示}（原书正文提出的问题，非习题组题目）。下列函数当 $x\to\infty$ 时都趋于 $\infty$；问哪些稳步递增（或从某值起稳步递增）：$x^{2}-x$ 从 $x\geq\tfrac12$ 起严格递增，是；$x+\sin x$ 是稳步递增的（$x_{2}>x_{1}$ 时差为 $(x_{2}-x_{1})+(\sin x_{2}-\sin x_{1})\geq(x_{2}-x_{1})-|x_{2}-x_{1}|$ 的严格估计可用 $|\sin x_{2}-\sin x_{1}|<|x_{2}-x_{1}|$，$x_{1}\neq x_{2}$，故其实严格递增）；$x+2\sin x$ 不是，因为在 $\cos x<-\tfrac12$ 的区间上它局部递减，这种区间任意远处都有；$x^{2}+2\sin x$ 从充分大的 $x$ 起是（$x_{2}>x_{1}$ 充分大时 $x_{2}^{2}-x_{1}^{2}=(x_{2}-x_{1})(x_{2}+x_{1})$ 压过 $|\,2\sin x_{2}-2\sin x_{1}|\leq2|x_{2}-x_{1}|$）；$[x]$ 是稳步递增的（但非严格）；$[x]+\sin x$ 不是，因为在每个区间 $[n,n+1)$ 内它随 $\sin x$ 在 $\sin x$ 递减的那一段上递减；$[x]+\sqrt{x-[x]}$ 是严格递增的（在每个 $[n,n+1)$ 上严格递增，且左端点值 $n$ 等于上一段的右极限，跨段时数值只增不减）。这里用到的 $|\sin x_{2}-\sin x_{1}|\leq|x_{2}-x_{1}|$ 在本书后面由导数理论给出；此处仅作提示。
+
+\exgroup{XXXV}
+
+\solhead{XXXV}{1}
+设 $\phi(x)\to l$、$\psi(x)\to l'$（$x\to a$），证明和、积、商的极限法则（商须 $l'\neq0$）。
+
+\textbf{解.} 原书提示了两条路线：由 §91 的 $x\to\infty$ 情形经 $x=1/y$、$y=z-a$ 化归，或直接从 §94 的定义证明。下面给出直接证明（记号沿原书：给定 $\delta>0$，要找 $\epsilon>0$，使 $0<|x-a|\leq\epsilon$ 时误差小于 $\delta$）。
+
+和：取 $\epsilon$ 小到使 $0<|x-a|\leq\epsilon$ 时 $|\phi(x)-l|<\delta/2$ 且 $|\psi(x)-l'|<\delta/2$（对两个函数分别用定义再取较小的 $\epsilon$）。则
+\[
+|(\phi(x)+\psi(x))-(l+l')|\leq|\phi(x)-l|+|\psi(x)-l'|<\delta.
+\]
+
+积：先注意 $\phi$ 在 $a$ 附近有界：取 $\epsilon_{1}$ 使 $0<|x-a|\leq\epsilon_{1}$ 时 $|\phi(x)-l|<1$，于是 $|\phi(x)|\leq|l|+1$。写
+\[
+\phi(x)\psi(x)-ll'=\phi(x)(\psi(x)-l')+l'(\phi(x)-l),
+\]
+故
+\[
+|\phi(x)\psi(x)-ll'|\leq(|l|+1)|\psi(x)-l'|+|l'|\,|\phi(x)-l|.
+\]
+再取 $\epsilon\leq\epsilon_{1}$ 小到使 $|\psi(x)-l'|<\delta/\bigl(2(|l|+1)\bigr)$ 且 $|\phi(x)-l|<\delta/\bigl(2(|l'|+1)\bigr)$（分母加 $1$ 是为了 $l'=0$ 时也可用），则右端 $<\delta$。
+
+商：设 $l'\neq0$。先取 $\epsilon_{1}$ 使 $0<|x-a|\leq\epsilon_{1}$ 时 $|\psi(x)-l'|<|l'|/2$，于是 $|\psi(x)|\geq|l'|/2>0$，商有定义且分母远离零。写
+\[
+\frac{\phi(x)}{\psi(x)}-\frac{l}{l'}
+=\frac{l'\phi(x)-l\psi(x)}{l'\psi(x)}
+=\frac{l'(\phi(x)-l)-l(\psi(x)-l')}{l'\psi(x)},
+\]
+故当 $0<|x-a|\leq\epsilon_{1}$ 时
+\[
+\left|\frac{\phi(x)}{\psi(x)}-\frac{l}{l'}\right|
+\leq\frac{|l'|\,|\phi(x)-l|+|l|\,|\psi(x)-l'|}{|l'|\cdot|l'|/2}
+=\frac{2}{|l'|}|\phi(x)-l|+\frac{2|l|}{|l'|^{2}}|\psi(x)-l'|.
+\]
+取 $\epsilon\leq\epsilon_{1}$ 小到使右端两项各小于 $\delta/2$（例如 $|\phi(x)-l|<\delta|l'|/4$、$|\psi(x)-l'|<\delta|l'|^{2}/\bigl(4(|l|+1)\bigr)$），即得结论。若 $l'=0$，商的性态不能由 $l$、$l'$ 单独决定（见第 5 题），故须排除。
+
+\solhead{XXXV}{2}
+$m$ 为正整数时，$x^{m}\to0$（$x\to0$）。
+
+\textbf{解.} 任给 $\delta>0$，取 $\epsilon=\min(1,\delta)$。当 $0<|x|\leq\epsilon$ 时 $|x|\leq1$，故 $|x|^{m}\leq|x|\leq\delta$（$x$ 再取得稍小即得严格不等式；或直接取 $\epsilon=\delta^{1/m}$，则 $|x|<\epsilon$ 时 $|x^{m}|<\delta$）。于是 $x^{m}\to0$。
+
+\solhead{XXXV}{3}
+$m$ 为负整数时 $x^{m}$ 当 $x\to\pm0$ 的性态；$m=0$ 的情形。
+
+\textbf{解.} 设 $m=-h$、$h$ 为正整数，则 $x^{m}=1/x^{h}$（$x\neq0$）。当 $x\to+0$ 时 $x^{h}>0$ 且由第 2 题 $x^{h}\to0$，故 $1/x^{h}$ 大于任意给定的 $\Delta$（只要 $0<x$ 小到使 $x^{h}<1/\Delta$，$\Delta>0$ 时），即 $x^{m}\to+\infty$。当 $x\to-0$ 时，$x^{h}$ 的符号为 $(-1)^{h}=(-1)^{m}$：$m$ 为偶数时 $x^{h}>0$、$x^{m}\to+\infty$；$m$ 为奇数时 $x^{h}<0$ 而 $|x^{h}|\to0$，故 $x^{m}\to-\infty$。若 $m=0$，$x^{m}=1$（$x\neq0$），故 $x^{m}\to1$。
+
+\solhead{XXXV}{4}
+$\lim\limits_{x\to0}(a+bx+cx^{2}+\dots+kx^{m})=a$。
+
+\textbf{解.} 由第 2 题，$x^{r}\to0$（$r=1,2,\dots,m$），故每一项 $bx$、$cx^{2}$、$\dots$、$kx^{m}$ 都趋于 $0$（常数倍法则可由第 1 题取 $\phi$ 为常数函数得到），有限个这样的项之和趋于 $0$，再加上常数 $a$，由第 1 题的和法则即得极限为 $a$。也就是说，多项式当 $x\to0$ 时的极限等于它的常数项。
+
+\solhead{XXXV}{5}
+有理式 $(a+bx+\dots+kx^{m})/(\alpha+\beta x+\dots+\kappa x^{\mu})$ 当 $x\to0$ 的极限，及分母首项系数为零的情形。
+
+\textbf{解.} 记分子为 $P(x)$、分母为 $Q(x)$。由第 4 题 $P(x)\to a$、$Q(x)\to\alpha$。若 $\alpha\neq0$，由第 1 题的商法则，$P(x)/Q(x)\to a/\alpha$。
+
+若 $\alpha=0$、$a\neq0$、$\beta\neq0$，则 $Q(x)=x(\beta+\gamma x+\dots+\kappa x^{\mu-1})$，括号内的多项式趋于 $\beta\neq0$，故当 $x$ 充分小时它与 $\beta$ 同号、且绝对值 $\geq|\beta|/2$；同时 $P(x)$ 与 $a$ 同号、$|P(x)|\geq|a|/2$。于是
+\[
+\left|\frac{P(x)}{Q(x)}\right|\geq\frac{|a|/2}{|x|\cdot C}\to\infty\quad(x\to0),
+\]
+其中 $C$ 是括号内多项式在 $0$ 附近的上界（例如 $2|\beta|$）。符号方面：$P(x)/Q(x)$ 的符号当 $x$ 充分小时等于 $a/(\beta x)$ 的符号。故 $x\to+0$ 时，若 $a$、$\beta$ 同号则趋于 $+\infty$，异号则趋于 $-\infty$；$x\to-0$ 时因 $x$ 变号，情形恰好相反。这与原书所述一致。
+
+更一般地，设 $a\neq0$，而分母的前 $r$ 个系数为零、下一个系数不为零，即
+\[
+Q(x)=x^{r}\bigl(c+c_{1}x+\dots\bigr),\quad c\neq0,\ r\geq1
+\]
+（若分母恒为零，表达式根本无定义，不在讨论之列）。则
+\[
+\frac{P(x)}{Q(x)}=\frac{1}{x^{r}}\cdot\frac{P(x)}{c+c_{1}x+\dots},
+\qquad \frac{P(x)}{c+c_{1}x+\dots}\to\frac{a}{c}\neq0.
+\]
+由第 3 题，$1/x^{r}$ 当 $x\to+0$ 时趋于 $+\infty$，当 $x\to-0$ 时视 $r$ 的奇偶趋于 $+\infty$（$r$ 偶）或 $-\infty$（$r$ 奇）。乘上趋于 $a/c$ 的因子后：$x\to+0$ 时商趋于 $+\infty$ 还是 $-\infty$，由 $a/c$ 的符号决定（同号为 $+\infty$）；$x\to-0$ 时再按 $r$ 的奇偶决定是否反号。特别地，$r$ 为偶数时左右两侧同趋于同一个无穷大，$r$ 为奇数时两侧趋于符号相反的无穷大。$a$ 与 $\alpha$ 同时为零（分子分母都含因子 $x$）的情形须先约去公因子，见习题 XXXVI 第 5 题。
+
+\solhead{XXXV}{6}
+$m$ 为正、负整数时 $\lim\limits_{x\to a}x^{m}=a^{m}$（$a=0$ 且 $m$ 为负时除外）；多项式的极限。
+
+\textbf{解.} 若 $m>0$，令 $x=a+y$，则 $x\to a$ 等价于 $y\to0$，而
+\[
+x^{m}=(a+y)^{m}=a^{m}+ma^{m-1}y+\dots+y^{m}
+\]
+是 $y$ 的多项式、常数项为 $a^{m}$，由第 4 题它当 $y\to0$ 时趋于 $a^{m}$。这在 $a=0$ 时也成立（即第 2 题）。
+
+若 $m<0$，写 $m=-h$、$h>0$，则 $x^{m}=1/x^{h}$。当 $a\neq0$ 时，由正整数情形 $x^{h}\to a^{h}\neq0$，再由第 1 题的商法则（分子恒为 $1$），$1/x^{h}\to1/a^{h}=a^{m}$。当 $a=0$ 且 $m<0$ 时，$x^{m}$ 在 $x=0$ 处无定义、且当 $x\to0$ 时 $|x^{m}|\to\infty$（第 3 题），故排除。
+
+由此，任一多项式 $P(x)=c_{0}+c_{1}x+\dots+c_{m}x^{m}$ 的每一项 $c_{r}x^{r}\to c_{r}a^{r}$，有限和的极限为 $\sum c_{r}a^{r}=P(a)$，即 $\lim\limits_{x\to a}P(x)=P(a)$：多项式在每一点的极限等于它在该点的函数值。
+
+\solhead{XXXV}{7}
+有理函数 $R(x)$ 当 $x\to a$ 的极限（$a$ 不是分母的根）。
+
+\textbf{解.} 设 $R(x)=P(x)/Q(x)$，$P$、$Q$ 为多项式。由第 6 题，$P(x)\to P(a)$、$Q(x)\to Q(a)$；$a$ 不是 $Q$ 的根即 $Q(a)\neq0$，故由第 1 题的商法则，
+\[
+\lim_{x\to a}R(x)=\frac{P(a)}{Q(a)}=R(a).
+\]
+即有理函数在一切有定义之点处，极限等于函数值。
+
+\solhead{XXXV}{8}
+$m$ 为有理数时 $\lim\limits_{x\to a}x^{m}=a^{m}$（$a=0$ 且 $m$ 为负时除外）。
+
+\textbf{解.} 原书提示用 §74 的不等式 (9)、(10) 及习题 XXVIII 第 4 题得到 $|x^{m}-a^{m}|<H|x-a|$（$a>0$）。下面给出一个只用整数次幂极限（第 6 题）的完整论证，并补上原书未交代的定义域问题。
+
+先设 $a>0$。把 $m$ 写成 $m=p/q$，其中 $q$ 为正整数、$p$ 为整数。令 $u=x^{1/q}$、$v=a^{1/q}$（$x>0$ 时取正的 $q$ 次根；$x\to a>0$ 时可设 $x>0$）。则
+\[
+x-a=u^{q}-v^{q}=(u-v)\bigl(u^{q-1}+u^{q-2}v+\dots+v^{q-1}\bigr),
+\]
+括号内各项皆正、且含 $v^{q-1}$ 一项，故括号 $\geq v^{q-1}=a^{(q-1)/q}>0$，于是
+\[
+|u-v|\leq\frac{|x-a|}{a^{(q-1)/q}}\to0\quad(x\to a),
+\]
+即 $x^{1/q}\to a^{1/q}$。再由第 6 题（整数次幂 $p$，$p$ 为负时 $v\neq0$ 保证可用），
+\[
+x^{m}=u^{p}\to v^{p}=a^{m}.
+\]
+
+再设 $a=0$、$m>0$：当 $x\to0$（在 $x^{m}$ 有实数定义的范围内）时 $|x^{m}|=|x|^{m}\to0$，因为任给 $\delta>0$，$|x|<\delta^{1/m}$ 即使 $|x|^{m}<\delta$。$a=0$、$m<0$ 时 $|x^{m}|\to\infty$，排除。
+
+最后设 $a<0$。这里原书提示写作 $\lim x^{m}=\lim(-1)^{m}y^{m}=(-1)^{m}b^{m}=a^{m}$（$x=-y$、$a=-b$），但 $(-1)^{m}$ 对一般有理数 $m$ 没有实数意义，必须按定义域讨论。把 $m=p/q$ 写成既约分数、$q>0$。若 $q$ 为偶数，$x^{m}$ 对 $x<0$ 没有实数值，题目的断言作为实函数命题无从谈起（这正是原书题面与提示的疏漏之处）。若 $q$ 为奇数，负数有唯一的实 $q$ 次根，$x^{m}$ 对 $x<0$ 有定义，且当 $x=-y$、$y>0$ 时 $x^{m}=(-1)^{p}y^{m}$、$a^{m}=(-1)^{p}b^{m}$（$b=-a>0$）；$x\to a$ 时 $y\to b$，由 $a>0$ 的情形 $y^{m}\to b^{m}$，乘以常数 $(-1)^{p}$ 即得 $x^{m}\to a^{m}$。这就是原书提示中 $(-1)^{m}$ 应理解成的 $(-1)^{p}$。
+
+综上，在 $x^{m}$ 作为实函数有定义的范围内（$a>0$ 任意有理 $m$；$a=0$ 须 $m>0$；$a<0$ 须 $m$ 既约分母为奇数），恒有 $\lim\limits_{x\to a}x^{m}=a^{m}$。
+
+% ERRATA: 习题 XXXV 第 8 题原书提示 (-1)^m 对一般有理数 m 无意义，a<0 时须按既约分母奇偶
+% ERRATA: 讨论定义域；解答已补正，译文照原书排印并在译文文件末尾注释。

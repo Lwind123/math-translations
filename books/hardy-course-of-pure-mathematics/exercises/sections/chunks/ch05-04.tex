@@ -1,0 +1,428 @@
+% Hardy《纯数学教程》第五章末分块 ch05-04 习题解答（第五章杂题 1--26）
+% 说明：本块为第五章末，不写 \chapter（按任务要求）。
+% 记号：$u_x$ 当 $x$ 很大时为第 $k$ 阶小量，指 $x^{k}u_x$ 趋于非零极限（§92）；
+% 当 $x$ 很小时为第 $k$ 阶小量，指 $u_x/x^{k}$ 趋于非零极限。
+% 凡极限为零但阶更高者，文中将明确指出与原书严格定义的差别。
+\exgroup{杂题}
+
+\solhead{杂题}{1}
+多项式提出最高次项。设 $n\ge1$，$a\ne0$，$b\ne0$。则
+\[
+ax^{n}+bx^{n-1}+\dots+k
+=ax^{n}\Bigl(1+\frac{b}{a}\cdot\frac1x+\dots+\frac{k}{a}\cdot\frac1{x^{n}}\Bigr),
+\]
+故可取
+\[
+\epsilon_{x}=\frac{b}{ax}+O\!\left(\frac1{x^{2}}\right),\qquad
+x\epsilon_{x}\longrightarrow\frac{b}{a}\ne0\quad(x\to\infty),
+\]
+即 $\epsilon_{x}$ 当 $x$ 很大时是第一阶小量。这里 $b\ne0$ 不可少：
+若 $b=0$，则 $x\epsilon_{x}\to0$，$\epsilon_{x}$ 的阶更高。
+
+\solhead{杂题}{2}
+由第 1 题（$b=0$ 时结论更强），$P(x)=ax^{n}(1+\epsilon_{x})$，
+$\epsilon_{x}\to0$。当 $x\to+\infty$ 时 $x^{n}>0$（$n\ge1$），
+$1+\epsilon_{x}>0$ 最终成立，故 $P(x)$ 最终与 $a$ 同号。
+
+差分方面，展开
+\[
+P(x+\lambda)-P(x)=an\lambda x^{\,n-1}+\text{（次数 $\le n-2$ 的项）}
+\qquad(n\ge2),
+\]
+$n=1$ 时差分恒为 $a\lambda$。于是当 $\lambda>0$ 时，
+差分最终与 $a$ 同号；当 $\lambda<0$ 时最终与 $a$ 异号；
+$\lambda=0$ 时差分恒为零。
+% ERRATA: 原书称 $\lambda$ 为任意常数时差分最终与 $a$ 同号，不确；
+%   须 $\lambda>0$。反例 $P(x)=x$、$\lambda=-1$，差分恒为 $-1$。
+
+\solhead{杂题}{3}
+设 $A\ne0$。分子分母同除以 $x^{n}$，或用第 1 题：
+\[
+\frac{ax^{n}+bx^{n-1}+\dots+k}{Ax^{n}+Bx^{n-1}+\dots+K}
+=\frac{a}{A}\cdot
+\frac{1+\dfrac{b}{ax}+O(x^{-2})}{1+\dfrac{B}{Ax}+O(x^{-2})}
+=\alpha+\frac{\beta}{x}+O\!\left(\frac1{x^{2}}\right),
+\]
+其中 $\alpha=a/A$，
+$\beta=\alpha\bigl(\frac{b}{a}-\frac{B}{A}\bigr)=\dfrac{bA-aB}{A^{2}}$
+（$a=0$ 时此式仍成立，可直接验算）。
+把余项写成 $(\beta/x)\epsilon_{x}$，即
+$\epsilon_{x}=O(1/x)$，且
+$x\epsilon_{x}\to\gamma/\beta$，其中 $\gamma$ 是 $1/x^{2}$ 项的系数；
+当 $\beta\ne0$ 且 $\gamma\ne0$ 时 $\epsilon_{x}$ 为严格的第一阶小量，
+一般情形下至少有 $x\epsilon_{x}$ 有界、$\epsilon_{x}\to0$。
+
+例外情形：(i) $A=0$ 时分母次数降低，商一般趋于无穷或化为低次之比，
+公式无意义；(ii) $\beta=0$（即 $bA=aB$）时
+$(\beta/x)(1+\epsilon_{x})\equiv0$，而商与 $\alpha$ 之差一般是
+$O(1/x^{2})$ 而非零，须改写为 $\alpha+(\gamma/x^{2})(1+\epsilon_{x})$
+一类形式；(iii) $\gamma=0$ 时 $\epsilon_{x}$ 的阶高于第一阶。
+
+\solhead{杂题}{4}
+这是第 3 题对二次式的细化。设 $A\ne0$，作长除法或设
+\[
+\frac{ax^{2}+bx+c}{Ax^{2}+Bx+C}
+=\alpha+\frac{\beta}{x}+\frac{\gamma}{x^{2}}+O\!\left(\frac1{x^{3}}\right),
+\]
+比较 $(Ax^{2}+Bx+C)\bigl(\alpha+\beta/x+\gamma/x^{2}\bigr)$
+与分子在 $x^{2},x,1$ 处的系数，得
+\[
+\alpha=\frac{a}{A},\qquad
+\beta=\frac{bA-aB}{A^{2}},\qquad
+\gamma=\frac{A^{2}c-ABb-ACa+B^{2}a}{A^{3}}.
+\]
+于是余项为 $O(1/x^{3})=(\gamma/x^{2})\epsilon_{x}$，
+$\epsilon_{x}=O(1/x)$；当 $\gamma\ne0$ 且下一系数非零时
+$\epsilon_{x}$ 为严格的第一阶小量。$\gamma=0$ 时须取下一项，
+$A=0$ 时公式不适用，理由同第 3 题。
+
+\solhead{杂题}{5}
+用题给有理化公式（$x$ 充分大）：
+\[
+\sqrt{x}\,\{\sqrt{x+a}-\sqrt{x}\}
+=\sqrt{x}\cdot\frac{a}{\sqrt{x+a}+\sqrt{x}}
+=\frac{a}{\sqrt{1+a/x}+1}\longrightarrow\frac{a}{2}
+\qquad(x\to\infty).
+\]
+
+\solhead{杂题}{6}
+由第 5 题的公式，
+\[
+\sqrt{x+a}-\sqrt{x}=\frac{a}{\sqrt{x+a}+\sqrt{x}}
+=\frac12\cdot\frac{a}{\sqrt{x}}\cdot
+\frac{2}{1+\sqrt{1+a/x}}
+=\frac12\cdot\frac{a}{\sqrt{x}}\,(1+\epsilon_{x}),
+\]
+其中 $1+\epsilon_{x}=2/\bigl(1+\sqrt{1+a/x}\bigr)$。
+因 $\sqrt{1+a/x}=1+\frac{a}{2x}+O(x^{-2})$，得
+$\epsilon_{x}=-\frac{a}{4x}+O(x^{-2})$，
+$x\epsilon_{x}\to-a/4$；当 $a\ne0$ 时 $\epsilon_{x}$ 为第一阶小量
+（$a=0$ 时 $\epsilon_{x}\equiv0$）。
+
+\solhead{杂题}{7}
+须先有 $a>0$，否则 $ax^{2}+2bx+c$ 当 $x\to+\infty$ 时最终为负
+（$a<0$）或根式至多为 $\sqrt{2bx+c}$ 量级（$a=0$），
+不存在使差趋于零的 $\alpha,\beta$（$a=0,b=0$ 的退化情形除外）。
+设 $a>0$。提出 $\sqrt{a}\,x$ 并用第 6 题的展开：
+\[
+\sqrt{ax^{2}+2bx+c}
+=\sqrt{a}\,x\sqrt{1+\frac{2b}{ax}+\frac{c}{ax^{2}}}
+=\sqrt{a}\,x+\frac{b}{\sqrt{a}}
++\frac{ac-b^{2}}{2a^{3/2}}\cdot\frac1x+O\!\left(\frac1{x^{2}}\right).
+\]
+故取 $\alpha=\sqrt{a}$、$\beta=b/\sqrt{a}$ 时差趋于零
+（$\alpha,\beta$ 显然唯一），并且
+\[
+\lim_{x\to\infty}x\bigl\{\sqrt{ax^{2}+2bx+c}-\alpha x-\beta\bigr\}
+=\frac{ac-b^{2}}{2a^{3/2}}.
+\]
+% ERRATA: 原书极限作 $(ac-b^{2})/2a$，应为 $(ac-b^{2})/(2a^{3/2})$；
+%   原书亦未声明 $a>0$。已用 SymPy 级数展开核对。
+
+\solhead{杂题}{8}
+两次有理化估计。先
+\[
+0<\sqrt{x^{4}+1}-x^{2}=\frac{1}{\sqrt{x^{4}+1}+x^{2}}<\frac{1}{2x^{2}}
+=:\delta_{x}.
+\]
+再
+\begin{align*}
+0<\sqrt{x^{2}+\sqrt{x^{4}+1}}-x\sqrt{2}
+&=\sqrt{2x^{2}+\delta_{x}}-\sqrt{2x^{2}}\\
+&=\frac{\delta_{x}}{\sqrt{2x^{2}+\delta_{x}}+\sqrt{2}\,x}\\
+&<\frac{\delta_{x}}{2\sqrt{2}\,x}
+<\frac{1}{4\sqrt{2}\,x^{3}}.
+\end{align*}
+乘以 $x$ 后仍趋于零，故所求极限为 $0$。
+
+\solhead{杂题}{9}
+\[
+\sec x-\tan x=\frac{1-\sin x}{\cos x}
+=\frac{\cos x}{1+\sin x}\longrightarrow\frac{0}{2}=0
+\qquad\Bigl(x\to\frac{\pi}{2}\Bigr),
+\]
+其中用了 $(1-\sin x)(1+\sin x)=\cos^{2}x$。
+
+\solhead{杂题}{10}
+用基本极限 $\dfrac{1-\cos u}{u^{2}}\to\dfrac12$（$u\to0$）两次：
+令 $u=1-\cos x$，则 $u\to0$ 且 $u/x^{2}\to\frac12$，于是
+\[
+\frac{\phi(x)}{x^{4}}
+=\frac{1-\cos u}{u^{2}}\cdot\left(\frac{u}{x^{2}}\right)^{2}
+\longrightarrow\frac12\cdot\left(\frac12\right)^{2}=\frac18.
+\]
+极限非零，故 $\phi(x)$ 当 $x$ 很小时是第四阶小量。
+
+\solhead{杂题}{11}
+用正弦的展开 $\sin t=t-\frac{t^{3}}6+\frac{t^{5}}{120}+o(t^{5})$
+（$t\to0$）。记 $s=\sin x=x-\frac{x^{3}}6+\frac{x^{5}}{120}+o(x^{5})$，则
+\[
+\sin s=s-\frac{s^{3}}6+\frac{s^{5}}{120}+o(x^{5})
+=x-\frac{x^{3}}3+\frac{x^{5}}{10}+o(x^{5}),
+\]
+\[
+x\sin(\sin x)=x^{2}-\frac{x^{4}}3+\frac{x^{6}}{10}+o(x^{6}),\qquad
+\sin^{2}x=x^{2}-\frac{x^{4}}3+\frac{2x^{6}}{45}+o(x^{6}).
+\]
+两式相减，$x^{2}$ 与 $x^{4}$ 项恰好消去，得
+\[
+\phi(x)=\left(\frac1{10}-\frac2{45}\right)x^{6}+o(x^{6})
+=\frac{x^{6}}{18}+o(x^{6}),
+\]
+故 $\phi(x)/x^{6}\to\frac1{18}\ne0$，$\phi(x)$ 是第六阶小量。
+（已用 SymPy 级数核对系数 $1/18$。）
+
+\solhead{杂题}{12}
+设圆半径为 $r$，$OP=r+h$（$h=AP>0$）。直角三角形 $OTP$ 中
+$OT\perp PT$，$TN$ 是斜边 $OP$ 上的高所分出的一段的垂足，
+由相似三角形（射影定理）$OT^{2}=ON\cdot OP$，即
+$ON=r^{2}/(r+h)$。于是
+\[
+NA=r-ON=r-\frac{r^{2}}{r+h}=\frac{rh}{r+h},\qquad
+\frac{NA}{AP}=\frac{r}{r+h}\longrightarrow1\quad(h\to0),
+\]
+即 $P$ 移向 $A$ 时比值趋于 $1$。
+
+\solhead{杂题}{13}
+设圆半径为 $R$，弧所对半中心角为 $\theta$（弧长 $2R\theta\to0$
+即 $\theta\to0$）。取圆心为原点、弧的中点在 $y$ 轴正向上，
+则弧的端点为 $(\pm R\sin\theta,R\cos\theta)$，中点为 $(0,R)$，
+中点处切线为 $y=R$；端点处切线交 $y$ 轴于 $y=R\sec\theta$。
+
+$\Delta$ 以弦（长 $2R\sin\theta$，在 $y=R\cos\theta$ 处）为底、
+两端切线交点为顶，高为 $R(\sec\theta-\cos\theta)$，故
+\[
+\Delta=\frac12\cdot2R\sin\theta\cdot R(\sec\theta-\cos\theta)
+=R^{2}\frac{\sin^{3}\theta}{\cos\theta}.
+\]
+$\Delta'$ 以中点切线为底：两端切线与 $y=R$ 交于
+$x=\pm R(1-\cos\theta)/\sin\theta$，底长
+$2R(1-\cos\theta)/\sin\theta$，高为 $R(\sec\theta-1)$，故
+\[
+\Delta'=\frac12\cdot\frac{2R(1-\cos\theta)}{\sin\theta}
+\cdot R\frac{1-\cos\theta}{\cos\theta}
+=R^{2}\frac{(1-\cos\theta)^{2}}{\sin\theta\cos\theta}.
+\]
+于是
+\[
+\frac{\Delta}{\Delta'}
+=\frac{\sin^{4}\theta}{(1-\cos\theta)^{2}}
+=(1+\cos\theta)^{2}\longrightarrow4\qquad(\theta\to0).
+\]
+
+\solhead{杂题}{14}
+先按原书提示理解为 $x\to0^{+}$。此时 $1/x\to+\infty$。
+若 $a>1$，分子 $a+\sin(1/x)\ge a-1>0$，故商 $\ge(a-1)/x\to+\infty$；
+若 $a<-1$，分子 $\le a+1<0$，商 $\le(a+1)/x\to-\infty$。
+若 $-1\le a\le1$，取 $x$ 使 $\sin(1/x)=1$（如
+$x=1/(2k\pi+\pi/2)$），商为 $(a+1)/x$；取 $\sin(1/x)=-1$，
+商为 $(a-1)/x$。当 $-1<a<1$ 时两列分别趋于 $+\infty$ 与 $-\infty$，
+函数振荡；$a=1$ 时商在 $0$ 与 $2/x$ 之间振荡（沿
+$\sin(1/x)=-1$ 的点列取值为 $0$），不趋于 $+\infty$；
+$a=-1$ 类似。故 $x\to0^{+}$ 时趋于 $+\infty$ 当且仅当 $a>1$，
+趋于 $-\infty$ 当且仅当 $a<-1$，与原书提示一致。
+% ERRATA: 若按双侧 $x\to0$ 理解，$a>1$ 时右极限为 $+\infty$、
+%   左极限为 $-\infty$，并不趋于 $\infty$；原书结论只对 $x\to0^{+}$ 成立。
+
+\solhead{杂题}{15}
+约定 $p/q$ 为既约分数、$q>0$（否则 $1/q$ 的值不唯一），
+$\phi$ 即托梅（Thomae）函数。设 $\xi$ 为无理数，$\phi(\xi)=0$。
+给定 $\Delta>0$，在有界区间（如 $[\xi-1,\xi+1]$）内满足
+$1/q\ge\Delta$ 即 $q\le1/\Delta$ 的既约分数只有有限个，
+且都不等于 $\xi$；取 $\epsilon$ 小于 $\xi$ 到这些分数的最小距离，
+则 $|x-\xi|<\epsilon$ 时或 $x$ 为无理数、$\phi(x)=0$，
+或 $x=p/q$ 且 $q>1/\Delta$、$\phi(x)=1/q<\Delta$。
+故 $\phi$ 在 $\xi$ 处连续。
+
+设 $\xi=p/q$ 为有理数，$\phi(\xi)=1/q>0$；任意邻域内都有无理数
+$x$ 使 $\phi(x)=0$，与 $\phi(\xi)$ 相差 $1/q$，故 $\phi$ 在 $\xi$ 处不连续。
+
+\solhead{杂题}{16}
+图 32 的函数（§100）为：$\phi(0)=0$，$0<x<1$ 时 $\phi(x)=1-x$，
+$\phi(1)=1$；$[t]$ 表示不超过 $t$ 的最大整数。
+
+第一式：$x=0$ 时 $1-0+[0]-[1]=0$；$0<x<1$ 时
+$[x]=0$、$[1-x]=0$，得 $1-x$；$x=1$ 时 $1-1+[1]-[0]=1$。与 $\phi$ 一致。
+
+第二式：$x=0$ 时 $\cos^{2n+1}0=1$，得 $1-0-1=0$；
+$0<x<1$ 时 $|\cos\pi x|<1$，故 $\cos^{2n+1}\pi x\to0$，得 $1-x$；
+$x=1$ 时 $\cos^{2n+1}\pi=-1$，得 $1-1-(-1)=1$。亦与 $\phi$ 一致。
+
+\solhead{杂题}{17}
+当 $x$ 从 $0$ 增至 $1$ 时，$\phi$ 的取值依次为
+$\{0\}$、区间 $(0,\frac12)$（由 $\frac12-x$，$0<x<\frac12$）、
+$\{\frac12\}$、区间 $(\frac12,1)$（由 $\frac32-x$，
+$\frac12<x<1$）、$\{1\}$。这五部分互不相交且并为 $[0,1]$，
+故 $[0,1]$ 中每一值恰被取一次。不连续性：
+$x\to0^{+}$ 时 $\phi(x)\to\frac12\ne0=\phi(0)$；
+$x\to\frac12^{-}$ 时 $\phi(x)\to0$，$x\to\frac12^{+}$ 时
+$\phi(x)\to1$，而 $\phi(\frac12)=\frac12$；
+$x\to1^{-}$ 时 $\phi(x)\to\frac12\ne1=\phi(1)$。
+三处皆不连续（其余点处 $\phi$ 为线性函数，连续）。
+
+公式方面，逐段验算可知正确公式是
+\[
+\phi(x)=\frac12-x+\frac12[2x]-\frac12[1-2x]\qquad(0\le x\le1):
+\]
+$x=0$ 得 $\frac12-0+0-\frac12=0$；$0<x<\frac12$ 得 $\frac12-x$；
+$x=\frac12$ 得 $0+\frac12-0=\frac12$；
+$\frac12<x<1$ 得 $\frac12-x+\frac12-\frac12(-1)=\frac32-x$；
+$x=1$ 得 $-\frac12+1+\frac12=1$。
+% ERRATA: 原书公式作 $\frac12-x-\frac12[2x]-\frac12[1-2x]$，
+%   $[2x]$ 前符号应为 $+$；按原书公式在 $x=\frac12$ 处得 $-\frac12$、
+%   在 $x=1$ 处得 $-1$，与题面函数不符。
+
+\solhead{杂题}{18}
+在 $[0,1]$ 上讨论。若 $y\in[0,1]$ 为有理数，则 $x=y$（有理数）给出
+$\phi(x)=y$；若 $x$ 为无理数而 $1-x=y$，则 $x=1-y$ 为有理数，矛盾，
+故无其他原像。若 $y$ 为无理数，则 $x=1-y$ 为无理数且
+$\phi(x)=1-(1-y)=y$；有理数 $x$ 给出的 $\phi(x)=x$ 为有理数，
+不能等于 $y$。故每一值恰取一次。
+
+连续性：无论 $x$ 有理无理，都有
+$|\phi(x)-\frac12|=|x-\frac12|$，故 $\phi$ 在 $x=\frac12$ 处连续
+（且 $\phi(\frac12)=\frac12$）。若 $\xi\ne\frac12$，
+取有理数列 $x_{n}\to\xi$ 得 $\phi(x_{n})\to\xi$，
+取无理数列 $x_{n}'\to\xi$ 得 $\phi(x_{n}')\to1-\xi\ne\xi$，
+两极限不同，故 $\phi$ 在 $\xi$ 处不连续。
+
+\solhead{杂题}{19}
+$F(x)=\sin x$ 在 $[-\pi/2,\pi/2]$ 上连续且严格递增
+（较严格意义），由 $F(-\pi/2)=-1$ 增至 $F(\pi/2)=1$。
+由 §109 的全局反函数定理，存在唯一反函数
+$x=\arcsin y$，在 $[-1,1]$ 上连续、严格递增，
+且 $\sin(\arcsin y)=y$，$\arcsin(-1)=-\pi/2$，$\arcsin1=\pi/2$。
+
+\solhead{杂题}{20}
+$\tan x$ 在 $(-\pi/2,\pi/2)$ 上连续、严格递增，
+且 $x\to\pi/2^{-}$ 时 $\tan x\to+\infty$，
+$x\to-\pi/2^{+}$ 时 $\tan x\to-\infty$，故其值域为全体实数。
+由 §109（对每个有界子区间应用，再由唯一性拼接），
+反函数 $\arctan y$（取数值最小、即落在 $(-\pi/2,\pi/2)$ 内的值）
+对一切实数 $y$ 有定义、连续且严格递增。
+又对任意 $M<\pi/2$，$y>\tan M$ 蕴含 $\arctan y>M$，
+故 $y\to+\infty$ 时 $\arctan y\to\pi/2$；
+类似地 $y\to-\infty$ 时 $\arctan y\to-\pi/2$。
+即 $\arctan y$ 随 $y$ 取遍实数而稳定地从 $-\pi/2$ 增至 $\pi/2$。
+
+\solhead{杂题}{21}
+按 §108 检查 $f(0,0)=0$、$f$ 的连续性与 $f$ 关于 $y$ 的严格单调性。
+
+(1) $y^{2}-y-x=0$：$f(x,y)=y^{2}-y-x$ 在 $(0,0)$ 附近关于 $y$
+严格递减（$f(x,y)-f(x,y')=(y-y')(y+y'-1)$，$y,y'$ 小时括号为负），
+故 §108 给出唯一在 $x=0$ 附近连续、且 $y(0)=0$ 的隐函数。
+显式地 $y=\frac12\bigl(1-\sqrt{1+4x}\bigr)$（$x>-1/4$）；
+另一根 $\frac12\bigl(1+\sqrt{1+4x}\bigr)$ 在 $x=0$ 处取值为 $1$，
+不通过原点。
+
+(2) $y^{4}-y^{2}-x^{2}=0$：$f$ 关于 $y$ 为偶函数，
+在原点的任何邻域内都不单调，§108 的条件 (iii) 不满足。
+事实上令 $z=y^{2}$，$z=\frac12\bigl(1+\sqrt{1+4x^{2}}\bigr)$
+（另一根为负，舍去），故 $y=\pm\sqrt{z}$，$x=0$ 时 $y=\pm1$；
+原点是孤立解：$|y|<1$、$(x,y)\ne(0,0)$ 时
+$y^{4}-y^{2}-x^{2}<0$。因此不存在在 $x=0$ 的邻域内有定义、
+且通过原点的（连续或不连续）隐函数分支。
+
+(3) $y^{4}-y^{2}+x^{2}=0$：同样 $f$ 关于 $y$ 为偶函数，
+条件 (iii) 不满足，唯一性确实失败。令 $z=y^{2}$，
+$z=\frac12\bigl(1\pm\sqrt{1-4x^{2}}\bigr)$（$|x|\le\frac12$）。
+取小根 $z_{-}(x)=\frac12\bigl(1-\sqrt{1-4x^{2}}\bigr)=x^{2}+O(x^{4})$，
+则 $y^{2}=z_{-}(x)$；在 $x>0$ 与 $x<0$ 两侧可独立选符号，
+得到四条通过原点的连续分支，渐近于 $y\sim x$、$y\sim-x$、
+$y\sim|x|$、$y\sim-|x|$。取大根则 $y\approx\pm1$，不通过原点。
+故原点附近有隐函数但不唯一，与 §108 条件缺失相符。
+
+\solhead{杂题}{22}
+设 $e\ne0$（否则 $\alpha=-d/e$ 无意义）。
+$f(x,y)=ax^{2}+2bxy+cy^{2}+2dx+2ey$ 连续，
+$f(0,0)=0$，且 $f$ 关于 $y$ 的增量符号由
+$2bx+c(y+y')+2e$ 决定，在原点附近与 $e$ 同号，
+故 $f$ 关于 $y$ 严格单调；由 §108（递增或递减视 $e$ 的符号），
+存在唯一连续隐函数 $y=\phi(x)$，$\phi(0)=0$。
+下面求其展开。记 $\alpha=-d/e$，$\eta=y-\alpha x$，
+代入并用 $2d+2e\alpha=0$ 消去一次项，得原书提示的
+\[
+-2e\eta=Ax^{2}+2Bx\eta+C\eta^{2},
+\]
+其中 $A=a+2b\alpha+c\alpha^{2}$，$B=b+c\alpha$，$C=c$。
+因 $\eta\to0$（$x\to0$），右端含 $\eta$ 的项可被吸收，
+得 $\eta=O(x^{2})$；再代回得
+$\eta=-\dfrac{A}{2e}x^{2}-\dfrac{B}{e}x\eta+O(x^{4})
+=\beta x^{2}+\gamma x^{3}+O(x^{4})$，其中
+$\beta=-A/(2e)$，$\gamma=-B\beta/e$。
+计算 $A=\dfrac{ae^{2}-2bde+cd^{2}}{e^{2}}=-\dfrac{\Delta}{e^{2}}$，
+得 $\beta=\dfrac{\Delta}{2e^{3}}$；
+$B=\dfrac{be-cd}{e}$，得
+$\gamma=-\dfrac{be-cd}{e}\cdot\dfrac{\Delta}{2e^{3}}\cdot\dfrac1e
+=\dfrac{(cd-be)\Delta}{2e^{5}}$，与题给一致。
+余项 $O(x^{4})=\epsilon_{x}x^{3}$，$\epsilon_{x}=O(x)$；
+当 $x^{4}$ 项系数非零时 $\epsilon_{x}$ 为严格的第一阶小量
+（$\Delta=0$ 等退化情形下阶可能更高）。
+
+\solhead{杂题}{23}
+设 $a\ne0$。$F(y)=ay+by^{2}+cy^{3}$ 在 $y=0$ 附近连续且严格单调
+（增量 $F(y)-F(y')=(y-y')\bigl(a+b(y+y')+c(y^{2}+yy'+y'^{2})\bigr)$，
+括号在原点附近与 $a$ 同号），$F(0)=0$；
+由 §109 存在唯一连续反函数 $y=\phi(x)$，$\phi(0)=0$。
+由 $y=\dfrac{x}{a}-\dfrac{by^{2}+cy^{3}}{a}$ 及 $y=O(x)$ 迭代：
+先 $y=\frac{x}{a}+O(x^{2})$；代回得
+$y=\frac{x}{a}-\frac{b}{a^{3}}x^{2}+O(x^{3})$；再代回，
+$y^{2}=\frac{x^{2}}{a^{2}}-\frac{2b}{a^{4}}x^{3}+O(x^{4})$，
+$y^{3}=\frac{x^{3}}{a^{3}}+O(x^{4})$，故
+\[
+y=\frac1a x-\frac{b}{a^{3}}x^{2}
++\left(\frac{2b^{2}}{a^{5}}-\frac{c}{a^{4}}\right)x^{3}+O(x^{4}),
+\]
+即 $\alpha=1/a$，$\beta=-b/a^{3}$，
+$\gamma=(2b^{2}-ac)/a^{5}$，与题给一致；
+余项 $\epsilon_{x}x^{3}$ 中 $\epsilon_{x}=O(x)$，
+一般情形下为第一阶小量（$b=c=0$ 时 $y=x/a$ 精确成立）。
+
+\solhead{杂题}{24}
+设 $a\ne0$，$n>1$ 为整数。$F(y)=ay+by^{n}$ 在 $y=0$ 附近连续严格单调
+（增量括号 $a+b(y^{n}-y'^{n})/(y-y')\to a$），
+由 §109 得唯一连续反函数 $y=\phi(x)$，$\phi(0)=0$，且 $y=O(x)$。
+由 $y=\dfrac{x}{a}-\dfrac{b}{a}y^{n}$ 迭代：
+$y=\alpha x+O(x^{n})$（$\alpha=1/a$）；代回，
+$y^{n}=\alpha^{n}x^{n}+n\alpha^{n-1}\beta x^{2n-1}+O(x^{3n-2})$，
+其中先由 $x^{n}$ 项得 $\beta=-\dfrac{b}{a}\alpha^{n}
+=-\dfrac{b}{a^{n+1}}$，再由 $x^{2n-1}$ 项得
+\[
+\gamma=-\frac{b}{a}\cdot n\alpha^{n-1}\beta
+=-\frac{b}{a}\cdot n a^{-(n-1)}\cdot\left(-\frac{b}{a^{n+1}}\right)
+=\frac{nb^{2}}{a^{2n+1}},
+\]
+与题给一致。余项为 $O(x^{3n-2})=\epsilon_{x}x^{2n-1}$，
+$\epsilon_{x}=O(x^{\,n-1})$；当 $b\ne0$ 时
+$\epsilon_{x}/x^{\,n-1}$ 趋于非零极限（下一系数一般非零），
+即 $\epsilon_{x}$ 为第 $(n-1)$ 阶小量
+（$b=0$ 时 $y=x/a$ 精确成立，$\epsilon_{x}\equiv0$）。
+
+\solhead{杂题}{25}
+方程 $xy=\sin x$ 在 $x>0$ 时等价于 $y=\dfrac{\sin x}{x}$。
+函数 $g(x)=\sin x/x$ 在 $(0,\pi)$ 上连续且严格递减：
+$g'(x)=(x\cos x-\sin x)/x^{2}$，当 $0<x<\pi/2$ 时由
+$\tan x>x$ 得 $\sin x>x\cos x$；当 $\pi/2\le x<\pi$ 时
+$\cos x\le0<\sin x$；两种情形分子皆负。
+又 $x\to0^{+}$ 时 $g(x)\to1$，$x\to\pi^{-}$ 时 $g(x)\to0$。
+故对每个 $0<y<1$，方程在 $(0,\pi)$ 内恰有一解，
+且这是最小正根（$x\ge\pi$ 处的根更大）；
+$y=0$ 时最小正根为 $x=\pi$。
+由 §109，$g$ 的反函数在 $(0,1)$ 上连续、严格递减，
+并可连续延拓到 $[0,1]$，值从 $\pi$ 递减到 $0$。
+% ERRATA: $y=1$ 时 $\sin x=x$ 无正根，延拓值 $0$ 并非字面上的
+%   “最小正根”；原书说法应理解为该分支在 $[0,1]$ 上的连续延拓。
+
+\solhead{杂题}{26}
+方程 $xy=\tan x$ 在 $0<x<\pi/2$ 时等价于 $y=\dfrac{\tan x}{x}$。
+$h(x)=\tan x/x$ 在 $(0,\pi/2)$ 上连续且严格递增：
+$h'(x)=\bigl(x\sec^{2}x-\tan x\bigr)/x^{2}$，
+分子乘以 $\cos^{2}x$ 为 $x-\sin x\cos x>0$。
+又 $x\to0^{+}$ 时 $h(x)\to1$，$x\to\pi/2^{-}$ 时 $h(x)\to+\infty$。
+故对每个 $y>1$，方程在 $(0,\pi/2)$ 内恰有一解，
+且为最小正根；由 §109，其作为 $y$ 的函数在 $(1,\infty)$ 上
+连续、严格递增，$y\to1^{+}$ 时趋于 $0$，
+$y\to\infty$ 时趋于 $\pi/2$，并可连续延拓到 $[1,\infty)$，
+值从 $0$ 增至 $\pi/2$。
+% ERRATA: $y=1$ 时 $\tan x=x$ 的最小正根约为 $4.493$（在 $(\pi,3\pi/2)$ 内），
+%   并非 $0$；原书说法应理解为 $(0,\pi/2)$ 内分支在 $y=1$ 处的连续延拓。

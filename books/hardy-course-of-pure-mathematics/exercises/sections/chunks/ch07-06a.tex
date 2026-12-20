@@ -1,0 +1,440 @@
+% ch07-06a 习题解答（§162--§164，第七章杂题第 1--19 题）
+
+\exgroup{第七章杂题}
+
+\solhead{杂题}{1}
+验证 $\tan x$、$\sec x$、$x\csc x$、$x\cot x$ 的泰勒展开式中给出的前几项。用已知展开式作除法或比较系数即可，不必逐阶求导。
+
+(1) $\tan x$ 是奇函数，设 $\tan x=x+ax^{3}+bx^{5}+O(x^{7})$。由 $(\tan x)'=1+\tan^{2}x$ 比较系数：
+\[
+1+3ax^{2}+5bx^{4}+\dots=1+(x+ax^{3}+\dots)^{2}=1+x^{2}+2ax^{4}+\dots,
+\]
+故 $3a=1$，$5b=2a$，即 $a=\frac13$，$b=\frac{2}{15}$。
+
+(2) $\sec x$ 是偶函数，设 $\sec x=1+ax^{2}+bx^{4}+O(x^{6})$。由 $\sec x\cos x=1$ 及 $\cos x=1-\frac{x^{2}}2+\frac{x^{4}}{24}-\dots$，
+\[
+(1+ax^{2}+bx^{4})\left(1-\frac{x^{2}}2+\frac{x^{4}}{24}\right)=1+O(x^{6}),
+\]
+比较 $x^{2}$、$x^{4}$ 的系数得 $a-\frac12=0$，$b-\frac a2+\frac1{24}=0$，即 $a=\frac12$，$b=\frac14-\frac1{24}=\frac5{24}$。
+
+(3) $x\csc x=\dfrac{x}{\sin x}=\dfrac1{1-\frac{x^{2}}6+\frac{x^{4}}{120}-\dots}$。设它等于 $1+ax^{2}+bx^{4}+O(x^{6})$，则
+\[
+(1+ax^{2}+bx^{4})\left(1-\frac{x^{2}}6+\frac{x^{4}}{120}\right)=1+O(x^{6}),
+\]
+故 $a=\frac16$，$b-\frac a6+\frac1{120}=0$，即 $b=\frac1{36}-\frac1{120}=\frac7{360}$。
+
+(4) 由 (3)，$x\cot x=\dfrac{x\cos x}{\sin x}=\left(1+\frac{x^{2}}6+\frac{7x^{4}}{360}+\dots\right)\left(1-\frac{x^{2}}2+\frac{x^{4}}{24}-\dots\right)$。$x^{2}$ 的系数是 $\frac16-\frac12=-\frac13$；$x^{4}$ 的系数是 $\frac7{360}-\frac1{12}+\frac1{24}=-\frac8{360}=-\frac1{45}$。四式均得验证。
+
+\solhead{杂题}{2}
+求泰勒余项拉格朗日形式中 $\theta_{n}$ 当 $x\to0$ 时的渐近展开。思路是把余项的两种表达式都展开到 $x^{n+2}$ 阶再比较（设 $n\geq1$；$n=0$ 时公式退化，不在题意之内）。
+
+余项的拉格朗日形式是
+\[
+f(x)=\sum_{k=0}^{n-1}\frac{f^{(k)}(0)}{k!}x^{k}+\frac{f^{(n)}(\theta_{n}x)}{n!}x^{n},
+\qquad 0<\theta_{n}<1.
+\]
+另一方面，$f$ 展开到 $n+2$ 阶（佩亚诺余项）给出
+\[
+\frac{f^{(n)}(\theta_{n}x)}{n!}x^{n}
+=\frac{f^{(n)}(0)}{n!}x^{n}+\frac{f^{(n+1)}(0)}{(n+1)!}x^{n+1}
++\frac{f^{(n+2)}(0)}{(n+2)!}x^{n+2}+o(x^{n+2}),
+\]
+即
+\[
+f^{(n)}(\theta_{n}x)=f^{(n)}(0)+\frac{x}{n+1}f^{(n+1)}(0)
++\frac{x^{2}}{(n+1)(n+2)}f^{(n+2)}(0)+o(x^{2}). \qquad (*)
+\]
+再对 $g=f^{(n)}$ 在 $\theta_{n}x$ 处作二阶展开。$g$ 的二阶导数 $f^{(n+2)}$ 连续，故
+\[
+f^{(n)}(\theta_{n}x)=f^{(n)}(0)+\theta_{n}x f^{(n+1)}(0)
++\frac{\theta_{n}^{2}x^{2}}2\bigl[f^{(n+2)}(0)+\epsilon_{1}\bigr],
+\]
+其中 $\epsilon_{1}\to0$（因 $\theta_{n}x\to0$）。与 $(*)$ 比较，消去 $f^{(n)}(0)$，再除以 $x f^{(n+1)}(0)\neq0$，得
+\[
+\theta_{n}+\frac{\theta_{n}^{2}x}{2f^{(n+1)}(0)}\bigl[f^{(n+2)}(0)+\epsilon_{1}\bigr]
+=\frac1{n+1}+\frac{x}{(n+1)(n+2)}\cdot\frac{f^{(n+2)}(0)}{f^{(n+1)}(0)}+o(x).
+\]
+令 $x\to0$ 先得 $\theta_{n}\to\dfrac1{n+1}$。再移项：
+\[
+\theta_{n}-\frac1{n+1}
+=x\left\{\left[\frac1{(n+1)(n+2)}-\frac{\theta_{n}^{2}}2\right]
+\frac{f^{(n+2)}(0)}{f^{(n+1)}(0)}+o(1)\right\}.
+\]
+方括号内的量趋于 $\dfrac1{(n+1)(n+2)}-\dfrac1{2(n+1)^{2}}=\dfrac{n}{2(n+1)^{2}(n+2)}$。把这个极限系数提出、其余 $o(1)$ 吸收进 $\epsilon_{x}$，便得
+\[
+\theta_{n}=\frac1{n+1}+\frac{n}{2(n+1)^{2}(n+2)}
+\left\{\frac{f^{(n+2)}(0)}{f^{(n+1)}(0)}+\epsilon_{x}\right\}x,
+\qquad \epsilon_{x}\to0,
+\]
+即所求公式。
+
+\solhead{杂题}{3}
+当 $f(x)=1/(1+x)$ 时验证第 2 题的公式。
+
+$f$ 的前 $n$ 项泰勒多项式是 $\sum_{k=0}^{n-1}(-x)^{k}=\dfrac{1-(-x)^{n}}{1+x}$，故余项为 $\dfrac{(-x)^{n}}{1+x}$。拉格朗日形式给出余项 $\dfrac{f^{(n)}(\theta_{n}x)}{n!}x^{n}$，而 $f^{(n)}(t)=\dfrac{(-1)^{n}n!}{(1+t)^{n+1}}$，故余项也等于 $\dfrac{(-x)^{n}}{(1+\theta_{n}x)^{n+1}}$。两式相等（$x\neq0$）即提示中的 $(1+\theta_{n}x)^{n+1}=1+x$。于是
+\[
+\theta_{n}=\frac{(1+x)^{1/(n+1)}-1}{x}
+=\frac1{n+1}-\frac{n}{2(n+1)^{2}}x+o(x),
+\]
+这里用了二项式展开 $(1+x)^{1/(n+1)}=1+\frac{x}{n+1}-\frac{n\,x^{2}}{2(n+1)^{2}}+o(x^{2})$。
+
+另一方面，$f^{(n+1)}(0)=(-1)^{n+1}(n+1)!$，$f^{(n+2)}(0)=(-1)^{n+2}(n+2)!$，比值是 $-(n+2)$。代入第 2 题公式，$x$ 的系数是 $\dfrac{n}{2(n+1)^{2}(n+2)}\cdot(-(n+2))=-\dfrac{n}{2(n+1)^{2}}$，与上面直接算得的一致。
+
+\solhead{杂题}{4}
+梯形公式的误差项。用关于中点对称的辅助函数，论证比题面提示更简短，结论相同。以下第 4--7 题都用同一手法：记 $m=\frac12(a+b)$，$h=\frac12(b-a)$（设 $a<b$），把误差写成 $E(h)$，再对 $\Phi(t)=E(t)-Kt^{r}$（$K$ 由 $\Phi(h)=0$ 定出）反复用罗尔定理。
+
+本题误差 $E(t)=f(m+t)-f(m-t)-t\{f'(m+t)+f'(m-t)\}$，取 $\Phi(t)=E(t)-Kt^{3}$，$K$ 使 $\Phi(h)=0$。$\Phi(0)=0$，故有 $c\in(0,h)$ 使 $\Phi'(c)=0$。而
+\[
+E'(t)=-t\{f''(m+t)-f''(m-t)\},
+\]
+（求导时 $f'(m+t)+f'(m-t)$ 恰好消去），故 $0=\Phi'(c)=-c\{f''(m+c)-f''(m-c)\}-3Kc^{2}$。由中值定理 $f''(m+c)-f''(m-c)=2c f'''(\alpha)$，其中 $\alpha\in(m-c,m+c)\subset(a,b)$。于是 $K=-\frac23 f'''(\alpha)$，误差为
+\[
+E(h)=Kh^{3}=-\frac23h^{3}f'''(\alpha)=-\frac1{12}(b-a)^{3}f'''(\alpha),
+\]
+即 $f(b)=f(a)+\frac12(b-a)\{f'(a)+f'(b)\}-\frac1{12}(b-a)^{3}f'''(\alpha)$。
+
+\solhead{杂题}{5}
+中点公式的误差项。记号同第 4 题，误差 $E(t)=f(m+t)-f(m-t)-2tf'(m)$，取 $\Phi(t)=E(t)-Kt^{3}$，$K$ 使 $\Phi(h)=0$。
+
+$\Phi(0)=\Phi(h)=0$ 给出 $c_{1}\in(0,h)$ 使 $\Phi'(c_{1})=0$；又 $E'(t)=f'(m+t)+f'(m-t)-2f'(m)$，故 $\Phi'(0)=0$，于是有 $c\in(0,c_{1})$ 使 $\Phi''(c)=0$。而 $E''(t)=f''(m+t)-f''(m-t)$，故
+\[
+0=f''(m+c)-f''(m-c)-6Kc=2c f'''(\alpha)-6Kc
+\]
+（中值定理，$\alpha\in(m-c,m+c)$），得 $K=\frac13f'''(\alpha)$。误差 $E(h)=Kh^{3}=\frac{h^{3}}3f'''(\alpha)=\frac1{24}(b-a)^{3}f'''(\alpha)$，即
+\[
+f(b)=f(a)+(b-a)f'\left\{\frac12(a+b)\right\}+\frac1{24}(b-a)^{3}f'''(\alpha).
+\]
+
+\solhead{杂题}{6}
+辛普森公式（导数形式）的误差项。记号同第 4 题，误差
+\[
+E(t)=f(m+t)-f(m-t)-\frac t3\{f'(m-t)+4f'(m)+f'(m+t)\},
+\]
+取 $\Phi(t)=E(t)-Kt^{5}$，$K$ 使 $\Phi(h)=0$。逐次求导（注意对 $m-t$ 求导多一个负号）：
+\begin{align*}
+E'(t)&=\frac23\{f'(m+t)+f'(m-t)-2f'(m)\}-\frac t3\{f''(m+t)-f''(m-t)\},\\
+E''(t)&=\frac13\{f''(m+t)-f''(m-t)\}-\frac t3\{f'''(m+t)+f'''(m-t)\},\\
+E'''(t)&=-\frac t3\{f^{(4)}(m+t)-f^{(4)}(m-t)\}.
+\end{align*}
+特别地 $\Phi(0)=\Phi(h)=0$，$\Phi'(0)=\Phi''(0)=0$。反复用罗尔定理：先得 $c_{1}\in(0,h)$ 使 $\Phi'(c_{1})=0$，再由 $\Phi'(0)=0$ 得 $c_{2}\in(0,c_{1})$ 使 $\Phi''(c_{2})=0$，再由 $\Phi''(0)=0$ 得 $c\in(0,c_{2})$ 使 $\Phi'''(c)=0$，即
+\[
+-\frac c3\{f^{(4)}(m+c)-f^{(4)}(m-c)\}-60Kc^{2}=0.
+\]
+由中值定理 $f^{(4)}(m+c)-f^{(4)}(m-c)=2c f^{(5)}(\alpha)$，$\alpha\in(m-c,m+c)\subset(a,b)$，故 $K=-\dfrac{f^{(5)}(\alpha)}{90}$。误差
+\[
+E(h)=Kh^{5}=-\frac{h^{5}}{90}f^{(5)}(\alpha)=-\frac{(b-a)^{5}}{2880}f^{(5)}(\alpha),
+\]
+即所求公式。（这正是辛普森求积公式用于 $f'$ 的误差项。）
+
+\solhead{杂题}{7}
+带二阶导数修正的梯形公式（欧拉--麦克劳林型）的误差项。记号同第 4 题，误差
+\[
+E(t)=f(m+t)-f(m-t)-t\{f'(m+t)+f'(m-t)\}+\frac{t^{2}}3\{f''(m+t)-f''(m-t)\},
+\]
+取 $\Phi(t)=E(t)-Kt^{5}$，$K$ 使 $\Phi(h)=0$。逐次求导：
+\begin{align*}
+E'(t)&=-\frac t3\{f''(m+t)-f''(m-t)\}\\
+&\quad+\frac{t^{2}}3\{f'''(m+t)+f'''(m-t)\},\\
+E''(t)&=-\frac13\{f''(m+t)-f''(m-t)\}\\
+&\quad+\frac t3\{f'''(m+t)+f'''(m-t)\}\\
+&\quad+\frac{t^{2}}3\{f^{(4)}(m+t)-f^{(4)}(m-t)\},\\
+E'''(t)&=t\{f^{(4)}(m+t)-f^{(4)}(m-t)\}\\
+&\quad+\frac{t^{2}}3\{f^{(5)}(m+t)+f^{(5)}(m-t)\}.
+\end{align*}
+于是 $\Phi(0)=\Phi(h)=0$，$\Phi'(0)=\Phi''(0)=0$，与第 6 题一样反复用罗尔定理得 $c\in(0,h)$ 使 $\Phi'''(c)=0$，即
+\[
+\{f^{(4)}(m+c)-f^{(4)}(m-c)\}+\frac c3\{f^{(5)}(m+c)+f^{(5)}(m-c)\}-60Kc=0.
+\]
+由中值定理 $f^{(4)}(m+c)-f^{(4)}(m-c)=2c f^{(5)}(\xi)$，$\xi\in(m-c,m+c)$，故
+\begin{align*}
+K&=\frac1{60}\left[2f^{(5)}(\xi)+\frac13f^{(5)}(m+c)+\frac13f^{(5)}(m-c)\right]\\
+&=\frac2{45}\left[\frac34f^{(5)}(\xi)+\frac18f^{(5)}(m+c)+\frac18f^{(5)}(m-c)\right].
+\end{align*}
+方括号内是 $f^{(5)}$ 的三个值的加权平均（权为正、和为 $1$），介于这三个值的最小值与最大值之间。$f^{(5)}$ 是 $f^{(4)}$ 的导数，具有达布介值性质，故这个平均值在 $m-c$ 与 $m+c$ 之间的某点 $\alpha$ 处取得：$K=\frac2{45}f^{(5)}(\alpha)$。误差
+\[
+E(h)=Kh^{5}=\frac{2h^{5}}{45}f^{(5)}(\alpha)=\frac{(b-a)^{5}}{720}f^{(5)}(\alpha),
+\]
+即所求公式。
+
+\solhead{杂题}{8}
+两个行列式公式，本质上是中值定理与罗尔定理的行列式形式。设 $f,g,h$ 有所需的导数。
+
+(i) 若 $a=b$ 两边都是 $0$。设 $a\neq b$，令
+\[
+\phi(x)=\begin{vmatrix}f(a)&f(x)\\ g(a)&g(x)\end{vmatrix}
+-\frac{x-a}{b-a}\begin{vmatrix}f(a)&f(b)\\ g(a)&g(b)\end{vmatrix}.
+\]
+则 $\phi(a)=\phi(b)=0$，由罗尔定理有 $\beta$ 位于 $a$ 与 $b$ 之间使 $\phi'(\beta)=0$。而
+\[
+\phi'(x)=\begin{vmatrix}f(a)&f'(x)\\ g(a)&g'(x)\end{vmatrix}
+-\frac1{b-a}\begin{vmatrix}f(a)&f(b)\\ g(a)&g(b)\end{vmatrix},
+\]
+故 $\begin{vmatrix}f(a)&f(b)\\g(a)&g(b)\end{vmatrix}=(b-a)\begin{vmatrix}f(a)&f'(\beta)\\g(a)&g'(\beta)\end{vmatrix}$。
+
+(ii) 若 $a,b,c$ 中有两者相等，左端行列式有两列相同而为 $0$，右端因子 $(b-c)(c-a)(a-b)$ 也为 $0$。设三者互不相同，按题面提示取 $\phi$。$\phi$ 在 $a,b,c$ 三点为零，故 $\phi'$ 在其中最小者与最大者之间有两个零点，$\phi''$ 在该区间内有一零点 $\gamma$。求导得
+\[
+\phi''(x)=\begin{vmatrix}f(a)&f(b)&f''(x)\\g(a)&g(b)&g''(x)\\h(a)&h(b)&h''(x)\end{vmatrix}
+-\frac{2}{(c-a)(c-b)}D,
+\]
+其中 $D$ 是左端行列式（因为 $(x-a)(x-b)$ 的二阶导数是 $2$）。$\phi''(\gamma)=0$ 给出提示中的公式
+\[
+D=\frac12(c-a)(c-b)M,\qquad
+M=\begin{vmatrix}f(a)&f(b)&f''(\gamma)\\g(a)&g(b)&g''(\gamma)\\h(a)&h(b)&h''(\gamma)\end{vmatrix}.
+\]
+再把 (i) 的论证推广到三阶：固定第一、第三列，令 $\psi(x)=\begin{vmatrix}f(a)&f(x)&f''(\gamma)\\g(a)&g(x)&g''(\gamma)\\h(a)&h(x)&h''(\gamma)\end{vmatrix}-K(x-a)$，取 $K$ 使 $\psi(b)=0$，即 $K=M/(b-a)$。$\psi(a)=0$（两列相同），故有 $\beta$ 位于 $a$ 与 $b$ 之间使 $\psi'(\beta)=0$，即
+\[
+M=(b-a)\begin{vmatrix}f(a)&f'(\beta)&f''(\gamma)\\g(a)&g'(\beta)&g''(\gamma)\\h(a)&h'(\beta)&h''(\gamma)\end{vmatrix}.
+\]
+代回并注意 $(c-b)(b-a)=(b-c)(a-b)$，便得
+\[
+D=\frac12(b-c)(c-a)(a-b)
+\begin{vmatrix}f(a)&f'(\beta)&f''(\gamma)\\g(a)&g'(\beta)&g''(\gamma)\\h(a)&h'(\beta)&h''(\gamma)\end{vmatrix},
+\]
+$\beta,\gamma$ 都在 $a,b,c$ 的最小者与最大者之间。
+
+\solhead{杂题}{9}
+由最高阶导数的界推出函数本身的界，并由此得到泰勒定理。题面须补上 $F(0)=0$：若只有前 $n-1$ 阶导数在 $0$ 处为零而 $F(0)\neq0$（例如常值函数），结论不成立。以下按补上 $F(0)=0$ 理解，这也正是应用中所需的情形。
+
+设 $F(0)=F'(0)=\dots=F^{(n-1)}(0)=0$，且 $0\leq x\leq h$ 时 $A\leq F^{(n)}(x)\leq B$。从 $0$ 到 $x$ 积分，并用 $F^{(n-1)}(0)=0$，得 $Ax\leq F^{(n-1)}(x)\leq Bx$。再积分并用 $F^{(n-2)}(0)=0$，得 $A\frac{x^{2}}2\leq F^{(n-2)}(x)\leq B\frac{x^{2}}2$。如此逐次积分 $n$ 次，每次用相应阶导数在 $0$ 处为零，得
+\[
+A\frac{x^{n}}{n!}\leq F(x)\leq B\frac{x^{n}}{n!},\qquad 0\leq x\leq h.
+\]
+
+应用于 $G(x)=f(x)-f(0)-xf'(0)-\dots-\frac{x^{n-1}}{(n-1)!}f^{(n-1)}(0)$：$G(0)=G'(0)=\dots=G^{(n-1)}(0)=0$，而 $G^{(n)}(x)=f^{(n)}(x)$。设 $f^{(n)}$ 在 $[0,h]$ 上连续，取 $A,B$ 为它在该区间上的最小值与最大值，则余项 $R=G(h)$ 满足 $A\frac{h^{n}}{n!}\leq R\leq B\frac{h^{n}}{n!}$，即 $R=\mu\frac{h^{n}}{n!}$，其中 $\mu$ 介于 $A$ 与 $B$ 之间。由连续函数的介值定理，$\mu=f^{(n)}(\xi)$ 对某个 $\xi\in[0,h]$ 成立。这就是泰勒定理余项的拉格朗日形式（展开点为 $0$；一般展开点 $a$ 由平移得到）。
+
+\solhead{杂题}{10}
+差分 $\Delta_{h}\phi(x)=\phi(x)-\phi(x+h)$ 的 $n$ 次迭代的展开式与中值形式。
+
+展开式对 $n$ 归纳。$n=1$ 时即 $\phi(x)-\phi(x+h)$。设
+$\Delta_{h}^{n}\phi(x)=\sum_{r=0}^{n}(-1)^{r}\binom{n}{r}\phi(x+rh)$，则
+\begin{align*}
+\Delta_{h}^{n+1}\phi(x)
+&=\Delta_{h}^{n}\phi(x)-\Delta_{h}^{n}\phi(x+h)\\
+&=\sum_{r=0}^{n}(-1)^{r}\binom{n}{r}\phi(x+rh)
+-\sum_{r=0}^{n}(-1)^{r}\binom{n}{r}\phi(x+(r+1)h).
+\end{align*}
+$\phi(x+rh)$（$1\leq r\leq n$）的系数是 $(-1)^{r}\left[\binom{n}{r}+\binom{n}{r-1}\right]=(-1)^{r}\binom{n+1}{r}$（帕斯卡恒等式），两端系数也吻合，故展开式对 $n+1$ 成立。
+
+中值形式也对 $n$ 归纳。$n=1$ 时由中值定理 $\phi(x)-\phi(x+h)=-h\phi'(\xi)$，$\xi$ 在 $x$ 与 $x+h$ 之间。设结论对 $n-1$ 成立。记 $\psi=\Delta_{h}^{\,n-1}\phi$，则 $\Delta_{h}^{n}\phi(x)=\psi(x)-\psi(x+h)=-h\psi'(\xi_{1})$，$\xi_{1}$ 在 $x$ 与 $x+h$ 之间。求导与差分可交换：$\psi'(t)=\Delta_{h}^{\,n-1}\phi'(t)$。对 $\phi'$（它有前 $n-1$ 阶导数）用归纳假设，
+\[
+\psi'(\xi_{1})=(-h)^{n-1}\phi^{(n)}(\xi),
+\]
+其中 $\xi$ 在 $\xi_{1}$ 与 $\xi_{1}+(n-1)h$ 之间，因而在 $x$ 与 $x+nh$ 之间。乘以 $-h$ 得 $\Delta_{h}^{n}\phi(x)=(-h)^{n}\phi^{(n)}(\xi)$。
+
+若 $\phi^{(n)}$ 连续，则 $\{\Delta_{h}^{n}\phi(x)\}/h^{n}=(-1)^{n}\phi^{(n)}(\xi)$，而 $h\to0$ 时 $\xi\to x$（$\xi$ 夹在 $x$ 与 $x+nh$ 之间），故它趋于 $(-1)^{n}\phi^{(n)}(x)$。
+
+\solhead{杂题}{11}
+由第 10 题求 $x^{n-m}\Delta_{h}^{n}x^{m}$ 当 $x\to\infty$ 时的极限。注意题面一般公式漏了因子 $(-1)^{n}$（见译文勘误）：例如 $n=m=1$ 时 $\Delta_{h}x=-h$，左端是 $-h$ 而非 $h$。正确结论是极限为 $(-1)^{n}m(m-1)\dots(m-n+1)h^{n}$；特别情形 $n=2$ 不受影响。
+
+设 $h$ 固定，$x$ 充分大使 $x+rh>0$（$0\leq r\leq n$），对 $\phi(t)=t^{m}$（$t>0$）用第 10 题：
+\[
+\Delta_{h}^{n}x^{m}=(-h)^{n}\phi^{(n)}(\xi)
+=(-h)^{n}m(m-1)\dots(m-n+1)\xi^{\,m-n},
+\]
+$\xi$ 在 $x$ 与 $x+nh$ 之间。乘以 $x^{n-m}$：
+\[
+x^{n-m}\Delta_{h}^{n}x^{m}
+=(-h)^{n}m(m-1)\dots(m-n+1)\left(\frac{x}{\xi}\right)^{n-m}.
+\]
+$x\to\infty$ 时 $\xi/x\to1$（夹逼），故 $(x/\xi)^{n-m}\to1$，极限为 $(-1)^{n}m(m-1)\dots(m-n+1)h^{n}$。（若 $m$ 是小于 $n$ 的非负整数，系数为 $0$，差分本身恒为 $0$，结论仍成立。）
+
+特别地取 $n=2$，$h=1$，$m=\frac12$：$\Delta_{1}^{2}\sqrt{x}=\sqrt{x}-2\sqrt{x+1}+\sqrt{x+2}$，故
+\[
+x^{3/2}\{\sqrt{x}-2\sqrt{x+1}+\sqrt{x+2}\}
+\to \frac12\cdot\left(-\frac12\right)=-\frac14,
+\]
+即 $x\sqrt{x}\{\sqrt{x}-2\sqrt{x+1}+\sqrt{x+2}\}\to-\frac14$。
+
+\solhead{杂题}{12}
+求反函数的展开式，并计算 $\{\phi(x)\psi(x)-x^{2}\}/x^{4}$ 的极限。
+
+$\phi'(0)=1\neq0$ 且 $\phi'$ 连续，故 $\phi$ 在 $0$ 附近有反函数 $\psi$，$\psi(0)=0$；由 $y/x\to1$（$x\to0$）得 $x/y\to1$（$y\to0$），即 $x=y+o(y)$。记 $x=y+u$，则 $u=O(y^{2})$，而方程 $y=\phi(x)$ 写成
+\[
+u=-a_{2}x^{2}-a_{3}x^{3}-(a_{4}+\epsilon_{x})x^{4},\qquad x=y+u. \qquad (*)
+\]
+逐次代入求 $u$ 的展开。先由 $x=y+O(y^{2})$ 得 $u=-a_{2}y^{2}+O(y^{3})$。再把 $u=-a_{2}y^{2}+O(y^{3})$ 代入 $(*)$ 右端展开到 $y^{3}$：
+\[
+u=-a_{2}(y^{2}+2yu)-a_{3}y^{3}+O(y^{4})
+=-a_{2}y^{2}+(2a_{2}^{2}-a_{3})y^{3}+O(y^{4}).
+\]
+记 $b_{2}=-a_{2}$，$b_{3}=2a_{2}^{2}-a_{3}$，即 $u=b_{2}y^{2}+b_{3}y^{3}+O(y^{4})$。再代入 $(*)$ 展开到 $y^{4}$：$x^{2}=y^{2}+2b_{2}y^{3}+(2b_{3}+b_{2}^{2})y^{4}+o(y^{4})$，$x^{3}=y^{3}+3b_{2}y^{4}+o(y^{4})$，$x^{4}=y^{4}+o(y^{4})$，且 $\epsilon_{x}\to0$。$y^{4}$ 的系数是
+\[
+-a_{2}(2b_{3}+b_{2}^{2})-3a_{3}b_{2}-a_{4}
+=-a_{2}(5a_{2}^{2}-2a_{3})+3a_{2}a_{3}-a_{4}
+=-(5a_{2}^{3}-5a_{2}a_{3}+a_{4}),
+\]
+误差为 $o(1)$。故
+\[
+x=\psi(y)=y-a_{2}y^{2}+(2a_{2}^{2}-a_{3})y^{3}
+-(5a_{2}^{3}-5a_{2}a_{3}+a_{4}+\epsilon_{y})y^{4},
+\]
+$\epsilon_{y}\to0$（$y\to0$）。
+
+最后 $\phi(x)=x+a_{2}x^{2}+a_{3}x^{3}+O(x^{4})$，$\psi(x)=x-a_{2}x^{2}+(2a_{2}^{2}-a_{3})x^{3}+O(x^{4})$，相乘：
+\[
+\phi(x)\psi(x)=x^{2}+(a_{2}-a_{2})x^{3}
++\bigl[(2a_{2}^{2}-a_{3})+a_{3}-a_{2}^{2}\bigr]x^{4}+o(x^{4})
+=x^{2}+a_{2}^{2}x^{4}+o(x^{4}),
+\]
+故 $\dfrac{\phi(x)\psi(x)-x^{2}}{x^{4}}\to a_{2}^{2}$（$x\to0$）。
+
+\solhead{杂题}{13}
+参数曲线曲率中心与曲率半径的公式。设曲线在所论点正则（$x'^{2}+y'^{2}>0$）且 $x'y''-x''y'\neq0$。
+
+曲率中心 $(\xi,\eta)$ 是密切圆的圆心：圆 $(X-\xi)^{2}+(Y-\eta)^{2}=R^{2}$ 与曲线在该点有二阶接触。记 $F(t)=(x(t)-\xi)^{2}+(y(t)-\eta)^{2}-R^{2}$，接触条件是 $F=0$，$F'=0$，$F''=0$。后两式即
+\[
+(x-\xi)x'+(y-\eta)y'=0,\qquad
+x'^{2}+y'^{2}+(x-\xi)x''+(y-\eta)y''=0,
+\]
+即关于 $\xi-x$、$\eta-y$ 的线性方程组
+\[
+\begin{cases}
+x'(\xi-x)+y'(\eta-y)=0,\\
+x''(\xi-x)+y''(\eta-y)=x'^{2}+y'^{2}.
+\end{cases}
+\]
+行列式为 $D=x'y''-x''y'$。由克拉默法则，
+\[
+\xi-x=-\frac{y'(x'^{2}+y'^{2})}{D},\qquad
+\eta-y=\frac{x'(x'^{2}+y'^{2})}{D},
+\]
+即 $-(\xi-x)/y'=(\eta-y)/x'=(x'^{2}+y'^{2})/(x'y''-x''y')$（分母为零时应理解为上面两个分量式）。半径
+\[
+R=\sqrt{(\xi-x)^{2}+(\eta-y)^{2}}=\frac{(x'^{2}+y'^{2})^{3/2}}{|x'y''-x''y'|};
+\]
+题面公式给出的是带符号的半径（符号随定向而定），几何半径须取绝对值。
+
+\solhead{杂题}{14}
+半立方抛物线 $27ay^{2}=4x^{3}$ 的曲率中心。用参数方程代入第 13 题。
+
+取 $x=3at^{2}$，$y=2at^{3}$（确实满足 $27a\cdot4a^{2}t^{6}=4\cdot27a^{3}t^{6}$；$t$ 的符号给出上下两支）。则
+\[
+x'=6at,\quad y'=6at^{2},\quad x''=6a,\quad y''=12at,
+\]
+\[
+x'^{2}+y'^{2}=36a^{2}t^{2}(1+t^{2}),\qquad
+x'y''-x''y'=72a^{2}t^{2}-36a^{2}t^{2}=36a^{2}t^{2},
+\]
+比值 $(x'^{2}+y'^{2})/(x'y''-x''y')=1+t^{2}$（$t\neq0$）。由第 13 题，
+\[
+\xi-x=-y'(1+t^{2})=-6at^{2}(1+t^{2}),\qquad
+\eta-y=x'(1+t^{2})=6at(1+t^{2}),
+\]
+故 $\xi=-3at^{2}-6at^{4}$，$\eta=6at+8at^{3}$。验算：$3a(\xi+x)+2x^{2}=3a(-6at^{4})+18a^{2}t^{4}=0$；而 $4y+\dfrac{9ay}{x}=8at^{3}+\dfrac{9a\cdot2at^{3}}{3at^{2}}=8at^{3}+6at=\eta$。即
+\[
+3a(\xi+x)+2x^{2}=0,\qquad \eta=4y+\frac{9ay}{x}\quad(x\neq0).
+\]
+原点是尖点，公式在该点不适用。
+
+\solhead{杂题}{15}
+曲率圆何时与曲线有三阶接触；由此刻画圆与圆锥曲线上的特殊点。记 $y_{1},y_{2},y_{3}$ 为 $y=f(x)$ 在所论点的一、二、三阶导数，先设 $y_{2}\neq0$（曲率圆为有限圆）。
+
+平移使所论点为原点。曲率圆圆心在法线上：由第 13 题（取参数为 $x$）圆心为
+\[
+\xi=-\frac{y_{1}(1+y_{1}^{2})}{y_{2}},\qquad \eta=\frac{1+y_{1}^{2}}{y_{2}}.
+\]
+圆在原点附近可写成图像 $Y=Y(x)$，满足 $(x-\xi)^{2}+(Y-\eta)^{2}=R^{2}$，且 $Y(0)=0$，$Y'(0)=y_{1}$，$Y''(0)=y_{2}$（二阶接触）。隐函数求导三次：
+\[
+(x-\xi)+(Y-\eta)Y'=0,\quad
+1+Y'^{2}+(Y-\eta)Y''=0,\quad
+3Y'Y''+(Y-\eta)Y'''=0.
+\]
+在 $x=0$ 处 $Y-\eta=-\eta=-(1+y_{1}^{2})/y_{2}$，故
+\[
+Y'''(0)=\frac{3y_{1}y_{2}^{2}}{1+y_{1}^{2}}.
+\]
+三阶接触即 $Y'''(0)=y_{3}$，也就是 $(1+y_{1}^{2})y_{3}=3y_{1}y_{2}^{2}$。
+
+注意带符号曲率 $\kappa=\dfrac{y_{2}}{(1+y_{1}^{2})^{3/2}}$ 的导数是
+\[
+\kappa'=\frac{(1+y_{1}^{2})y_{3}-3y_{1}y_{2}^{2}}{(1+y_{1}^{2})^{5/2}},
+\]
+故三阶接触当且仅当 $\kappa'=0$，即曲率在该点驻定。若曲线在每一点都有此性质，则 $\kappa$ 恒为常数。若 $\kappa=0$，则 $y_{2}\equiv0$，曲线是直线（退化情形，题面所说「圆是唯一」应排除直线）。若 $\kappa\neq0$ 为常数，则 $y_{2}$ 处处不为零，记 $A=(1+y_{1}^{2})/y_{2}$（即 $\eta-y$），由三阶接触条件
+\[
+A'=\frac{2y_{1}y_{2}^{2}-(1+y_{1}^{2})y_{3}}{y_{2}^{2}}=-y_{1},
+\]
+故圆心纵坐标 $\eta=y+A$ 满足 $\eta'=y_{1}+A'=0$；又 $\xi=x-y_{1}A$ 满足 $\xi'=1-y_{2}A-y_{1}A'=1-(1+y_{1}^{2})+y_{1}^{2}=0$。圆心恒定，曲线上每点到圆心的距离都是曲率半径（恒定），故曲线是圆（的一段）。
+
+最后设曲线是非退化、非圆的圆锥曲线。三阶接触当且仅当曲率（对弧长）驻定；取标准形计算曲率（切线竖直的点交换 $x,y$ 角色，结论不变）：
+
+椭圆 $x=a\cos t$，$y=b\sin t$（$a\neq b$）：$\kappa=\dfrac{ab}{(a^{2}\sin^{2}t+b^{2}\cos^{2}t)^{3/2}}$，$\kappa'=0$ 当且仅当 $(a^{2}-b^{2})\sin2t=0$，即 $t=0,\frac\pi2,\pi,\frac{3\pi}2$，正是两轴的四个端点。
+
+双曲线 $x=a\cosh t$，$y=b\sinh t$（一支；另一支类似）：$|\kappa|=\dfrac{ab}{(a^{2}\sinh^{2}t+b^{2}\cosh^{2}t)^{3/2}}$，驻定当且仅当 $\sinh2t=0$，即 $t=0$，是实轴的端点（顶点）；虚轴与曲线无实交点。
+
+抛物线 $y^{2}=4ax$，参数 $x=at^{2}$，$y=2at$：$|\kappa|=\dfrac1{2a(1+t^{2})^{3/2}}$，驻定当且仅当 $t=0$，即顶点（轴的端点）。
+
+故圆锥曲线上具有该性质的点只有各轴的端点。（圆是例外：圆上每一点曲率都驻定；退化圆锥曲线亦除外。）
+
+\solhead{杂题}{16}
+最密切接触的圆锥曲线。设 $a\neq0$（否则下式退化）。
+
+过原点的一般圆锥曲线可写为 $Ax^{2}+Bxy+Cy^{2}+Dx+Ey=0$。把 $y=ax^{2}+bx^{3}+cx^{4}+\dots$ 代入，左端展开为
+\[
+Dx+(A+Ea)x^{2}+(Ba+Eb)x^{3}+(Bb+Ca^{2}+Ec)x^{4}+O(x^{5}).
+\]
+最密切接触要求 $x,x^{2},x^{3},x^{4}$ 的系数全为零（五个系数、差一个比例因子，正好四个条件）。于是 $D=0$；若 $E=0$ 则 $A=0$，$Ba=0$，圆锥曲线退化，故可取 $E=-a^{3}$ 归一化。依次得 $A=a^{4}$，$B=a^{2}b$，$a^{2}b^{2}+Ca^{2}-a^{3}c=0$ 即 $C=ac-b^{2}$。故最密切接触的圆锥曲线（差比例因子唯一）是
+\[
+a^{4}x^{2}+a^{2}bxy+(ac-b^{2})y^{2}-a^{3}y=0,
+\quad\text{即}\quad
+a^{3}y=a^{4}x^{2}+a^{2}bxy+(ac-b^{2})y^{2}.
+\]
+
+一般点 $(\xi,\eta)$ 处作平移与剪切：令 $X=x-\xi$，$T=(y-\eta)-\eta_{1}X$（$\eta_{k}=f^{(k)}(\xi)$），即以切线为新横轴。曲线在 $(X,T)$ 坐标下为
+\[
+T=\frac{\eta_{2}}2X^{2}+\frac{\eta_{3}}6X^{3}+\frac{\eta_{4}}{24}X^{4}+\dots
+\]
+仿射变换保持圆锥曲线与接触阶数，故对 $\alpha=\eta_{2}/2$，$\beta=\eta_{3}/6$，$\gamma=\eta_{4}/24$ 应用上式：
+\[
+\alpha^{3}T=\alpha^{4}X^{2}+\alpha^{2}\beta XT+(\alpha\gamma-\beta^{2})T^{2}.
+\]
+代入 $\alpha,\beta,\gamma$ 并乘以 $144$：
+\[
+18\eta_{2}^{3}T=9\eta_{2}^{4}X^{2}+6\eta_{2}^{2}\eta_{3}XT+(3\eta_{2}\eta_{4}-4\eta_{3}^{2})T^{2},
+\]
+其中 $X=x-\xi$，$T=(y-\eta)-\eta_{1}(x-\xi)$，即所求公式。（若 $\eta_{2}=0$，公式退化为 $T^{2}=0$ 的二重切线，最密切圆锥曲线不再唯一确定。）
+
+\solhead{杂题}{17}
+齐次函数的欧拉定理。设 $x\neq0$，记 $r=y/x$，$s=z/x$，$\dots$，$u=x^{n}f(r,s,\dots)$。直接求偏导数：
+\[
+\frac{\partial u}{\partial x}
+=nx^{n-1}f+x^{n}\left[f_{r}\left(-\frac{y}{x^{2}}\right)+f_{s}\left(-\frac{z}{x^{2}}\right)+\dots\right]
+=\frac{nu}{x}-\frac{y}{x}\cdot x^{n-1}f_{r}-\frac{z}{x}\cdot x^{n-1}f_{s}-\dots,
+\]
+而 $\dfrac{\partial u}{\partial y}=x^{n}f_{r}\cdot\dfrac1x=x^{n-1}f_{r}$，$\dfrac{\partial u}{\partial z}=x^{n-1}f_{s}$，$\dots$。故
+\[
+x\frac{\partial u}{\partial x}
+=nu-y\frac{\partial u}{\partial y}-z\frac{\partial u}{\partial z}-\dots,
+\]
+即 $x\dfrac{\partial u}{\partial x}+y\dfrac{\partial u}{\partial y}+z\dfrac{\partial u}{\partial z}+\dots=nu$。（也可以对恒等式 $u(\lambda x,\lambda y,\dots)=\lambda^{n}u(x,y,\dots)$ 关于 $\lambda$ 求导并取 $\lambda=1$。）
+
+\solhead{杂题}{18}
+齐次函数的偏导数是低一次的齐次函数。由第 17 题的计算，
+\[
+\frac{\partial u}{\partial x}=x^{\,n-1}\left[nf-\frac{y}{x}f_{r}-\frac{z}{x}f_{s}-\dots\right],
+\qquad
+\frac{\partial u}{\partial y}=x^{\,n-1}f_{r},\qquad
+\frac{\partial u}{\partial z}=x^{\,n-1}f_{s},\quad\dots,
+\]
+右端都是 $x^{\,n-1}$ 乘以仅依赖于比值 $y/x,z/x,\dots$ 的函数，故按定义是 $n-1$ 次齐次函数。（也可以对 $u(\lambda x,\lambda y,\dots)=\lambda^{n}u(x,y,\dots)$ 关于 $x$ 求导，得 $\lambda\, u_{x}(\lambda x,\lambda y,\dots)=\lambda^{n}u_{x}(x,y,\dots)$，即 $u_{x}$ 按 $\lambda^{\,n-1}$ 缩放；其余偏导数同理。）
+
+\solhead{杂题}{19}
+齐次化方程给出切线的齐次方程。设 $F$ 是 $N$ 次齐次函数，$f(x,y)=F(x,y,1)$，点 $(\xi,\eta)$ 在曲线 $f(x,y)=0$ 上且为正则点（梯度不为零）。
+
+切线方程是 $(x-\xi)f_{x}(\xi,\eta)+(y-\eta)f_{y}(\xi,\eta)=0$。而 $f_{x}(\xi,\eta)=F_{x}(\xi,\eta,1)=F_{\xi}$，$f_{y}(\xi,\eta)=F_{\eta}$，故切线为
+\[
+xF_{\xi}+yF_{\eta}=\xi F_{\xi}+\eta F_{\eta}.
+\]
+对 $F$ 在 $(\xi,\eta,1)$ 处用欧拉定理（第 17 题）：
+\[
+\xi F_{\xi}+\eta F_{\eta}+1\cdot F_{\zeta}=NF(\xi,\eta,1)=Nf(\xi,\eta)=0,
+\]
+故右端 $\xi F_{\xi}+\eta F_{\eta}=-F_{\zeta}$。于是切线方程是 $xF_{\xi}+yF_{\eta}+F_{\zeta}=0$；把常数项写成 $zF_{\zeta}$（平面上 $z=1$），即齐次形式
+\[
+xF_{\xi}+yF_{\eta}+zF_{\zeta}=0.
+\]
+例如 $x^{n}+y^{n}-x=0$ 齐次化为 $F=x^{n}+y^{n}-xz^{n-1}$，则 $F_{\xi}=n\xi^{\,n-1}-1$，$F_{\eta}=n\eta^{\,n-1}$，$F_{\zeta}=-(n-1)\xi$，切线即 $(n\xi^{\,n-1}-1)x+n\eta^{\,n-1}y-(n-1)\xi z=0$。
+
+% ERRATA: 杂题 9 题面漏 F(0)=0 的假设，本解答已补上并说明；无此假设结论不成立。
+% ERRATA: 杂题 11 一般公式漏因子 (-1)^n，本解答已更正；特别情形 n=2 的答案 -1/4 与题面一致。
+% ERRATA: 杂题 13 题面曲率半径为带符号半径，几何半径须取绝对值，本解答已注明。
+% ERRATA: 杂题 15 "圆是唯一" 须排除直线，"圆锥曲线只有轴端点" 须排除圆与退化圆锥曲线，本解答已注明。

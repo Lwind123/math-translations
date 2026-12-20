@@ -1,0 +1,233 @@
+% Hardy《纯数学教程》第四章分块 ch04-02 习题解答（习题 XXIII--XXV）
+% 约定：n 为正整数；[x] 为不超过 x 的最大整数；{x}=x-[x]。
+% 分类用语：趋于有限极限、趋于 +∞、趋于 -∞、有限振荡（振荡且有界）、无限振荡（振荡且无界）。
+
+\exgroup{XXIII}
+
+\solhead{XXIII}{1}
+题意：$k$ 为有理数时讨论 $n^{k}$ 的表现，并给出形式化证明。
+思路：按 $k$ 的符号分别用定义 I、II 选 $n_{0}$。
+
+$k>0$：任给 $\Delta$。若 $\Delta<1$，取 $n_{0}=1$ 已有 $n^{k}\geq1>\Delta$；若 $\Delta\geq1$，取整数 $n_{0}>\Delta^{1/k}$，则 $n\geq n_{0}$ 时由幂函数单调性 $n^{k}\geq n_{0}^{k}>\Delta$。故 $n^{k}\to+\infty$。例如 $k=4$、$\Delta=10{,}000$ 时 $10^{4}=10{,}000$ 不够大，须 $n\geq11$；$\Delta=100{,}000{,}000=100^{4}$ 时须 $n\geq101$，与原书一致。
+
+$k<0$：记 $h=-k>0$，则 $n^{k}=1/n^{h}>0$。任给 $\epsilon>0$，取 $n_{0}>\epsilon^{-1/h}$，则 $n\geq n_{0}$ 时 $0<n^{k}<\epsilon$，故 $\lim n^{k}=0$。
+
+$k=0$：$n^{k}\equiv1$，故 $\lim n^{k}=1$（同一个 $n_{0}=1$ 对一切 $\epsilon$ 适用，见 §58 注记）。
+
+\solhead{XXIII}{2}
+题意：第 $n$ 个素数 $p_{n}$ 趋于 $+\infty$；先证素数无穷多。
+按现代定义 $1$ 不是素数（原书把 $1$ 列入素数，见译文勘误），欧几里得（Euclid）的证明应表述为：若素数只有有限多个 $q_{1},\dots,q_{m}$，考虑 $N=q_{1}q_{2}\cdots q_{m}+1>1$。$N$ 必有素因子，而 $N$ 被每个 $q_{i}$ 除余 $1$，故其素因子不在表中，矛盾。所以素数无穷多，$p_{n}$ 对一切 $n$ 有定义。
+又 $p_{1}=2$ 且 $p_{n+1}\geq p_{n}+1$，归纳得 $p_{n}\geq n+1>n$ 对一切 $n$ 成立。任给 $\Delta$，取 $n_{0}>\Delta$，则 $n\geq n_{0}$ 时 $p_{n}>n\geq n_{0}>\Delta$，故 $p_{n}\to+\infty$。
+
+\solhead{XXIII}{3}
+题意：小于 $n$ 的素数个数 $\phi(n)\to+\infty$。
+任给 $\Delta$，取整数 $m>\Delta$。由素数无穷多，第 $m$ 个素数 $p_{m}$ 存在。取 $n_{0}=p_{m}+1$，则 $n\geq n_{0}$ 时 $p_{1},\dots,p_{m}$ 都小于 $n$，故 $\phi(n)\geq m>\Delta$。于是 $\phi(n)\to+\infty$。
+
+\solhead{XXIII}{4}
+题意：$\alpha>0$ 时 $[\alpha n]\to+\infty$。
+由取整性质 $\alpha n-1<[\alpha n]\leq\alpha n$，特别地 $\phi(n)>\alpha n-1$。任给 $\Delta$，取 $n_{0}>(\Delta+1)/\alpha$，则 $n\geq n_{0}$ 时 $\phi(n)>\alpha n_{0}-1>\Delta$。故 $\phi(n)\to+\infty$。（原书列出的分段取值是对实数 $n$ 说的；此处 $n$ 只取正整数，结论不变。）
+
+\solhead{XXIII}{5}
+题意：比较 $10^{6}/n$ 与 $n/10^{6}$ 的极限与大小。
+$\phi(n)=10^{6}/n$：任给 $\epsilon>0$，取 $n_{0}>10^{6}/\epsilon$，则 $n\geq n_{0}$ 时 $0<\phi(n)<\epsilon$，故 $\lim\phi(n)=0$。
+$\psi(n)=n/10^{6}$：任给 $\Delta$，取 $n_{0}>10^{6}\Delta$，则 $n\geq n_{0}$ 时 $\psi(n)>\Delta$，故 $\psi(n)\to+\infty$。
+大小方面，$\phi(n)>\psi(n)\iff 10^{12}>n^{2}\iff n<10^{6}$；$n=10^{6}$ 时两者都等于 $1$；$n>10^{6}$ 时 $\phi(n)<\psi(n)$。可见开头谁大与最终趋向无关。
+
+\solhead{XXIII}{6}
+题意：讨论 $1/\{n-(-1)^{n}\}$、$n-(-1)^{n}$、$n\{1-(-1)^{n}\}$。
+前两个函数中 $n-(-1)^{n}\geq n-1$。对第一个，$n\geq2$ 时 $0<\phi(n)\leq1/(n-1)$，任给 $\epsilon>0$ 取 $n_{0}>1+1/\epsilon$ 即得 $\phi(n)<\epsilon$，故趋于 $0$。对第二个，任给 $\Delta$ 取 $n_{0}>\Delta+1$，则 $\phi(n)\geq n-1>\Delta$，故趋于 $+\infty$。
+第三个：$n$ 为奇数时 $\phi(n)=0$，$n$ 为偶数时 $\phi(n)=2n$。它无界，故不趋于有限极限；又无穷多次取到 $0$，故不趋于 $+\infty$（更不趋于 $-\infty$）。所以它无限振荡。
+
+\solhead{XXIII}{7}
+题意：$(\sin n\theta\pi)/n\to0$（$\theta$ 为任意实数）。
+$|\sin n\theta\pi|\leq1$，故 $|\phi(n)|\leq1/n$（原书作 $<1/n$，当 $\sin n\theta\pi=\pm1$ 时应为等号，见译文勘误）。任给 $\epsilon>0$，取 $n_{0}>1/\epsilon$，则 $n\geq n_{0}$ 时 $|\phi(n)|<\epsilon$。故 $\lim\phi(n)=0$。
+
+\solhead{XXIII}{8}
+题意：$(\sin n\theta\pi)/\sqrt{n}$ 与 $(a\cos^{2}n\theta+b\sin^{2}n\theta)/n$ 的表现。
+两者都趋于 $0$。事实上
+\[
+\left|\frac{\sin n\theta\pi}{\sqrt{n}}\right|\leq\frac{1}{\sqrt{n}},\qquad
+\left|\frac{a\cos^{2}n\theta+b\sin^{2}n\theta}{n}\right|\leq\frac{|a|+|b|}{n},
+\]
+右端都趋于 $0$（第 1 题 $k=-1/2,-1$ 的情形），由习题 XXV 第 2 题的夹逼原理（也可直接按定义取 $n_{0}$）即得结论。注意第二式中是 $n\theta$ 而非 $n\theta\pi$，不影响有界性估计。
+
+\solhead{XXIII}{9}
+题意：$\sin n\theta\pi$ 在 $\theta$ 为整数、有理数时的表现（无理数情形见习题 XXIV 第 7 题）。
+$\theta$ 为整数时 $\sin n\theta\pi=0$ 对一切 $n$ 成立，故 $\lim\phi(n)=0$。
+$\theta=p/q$（$p,q$ 为正整数）但 $\theta$ 不是整数时：$\phi(n+2q)=\sin(n\theta\pi+2p\pi)=\phi(n)$，即值以 $2q$ 为周期循环重复，至多取有限多个值，且有界，故不趋于 $\pm\infty$。它也不趋于极限：$\phi(q)=\sin p\pi=0$，而 $\phi(1)=\sin\theta\pi\neq0$（否则 $\theta$ 为整数）；这两个不同的值都无穷多次出现（分别在 $n\equiv q$ 与 $n\equiv1\pmod{2q}$ 时），若 $\phi(n)\to l$，取 $\epsilon=|\sin\theta\pi|/2$ 便与定义矛盾。故 $\phi(n)$ 有限振荡。原书对 $p$ 为偶数时写出的循环列正是这一周期现象的特例。
+
+\exgroup{XXIV}
+以下反复用两个判别法：若偶数项与奇数项（或两条子序列）分别趋于不同的极限（有限或无穷），则原函数不趋于极限；若它还有界，则有限振荡，若无界且不趋于 $\pm\infty$，则无限振荡。
+
+\solhead{XXIV}{1}
+四个函数都有界且有限振荡。
+$(-1)^{n}$ 在 $1,-1$ 间交替；$5+3(-1)^{n}$ 在 $8,2$ 间交替；两者都取两个不同值无穷多次，故振荡，且 $|\phi(n)|\leq8$。
+$10^{6}/n+(-1)^{n}$：偶数项趋于 $1$，奇数项趋于 $-1$，故不趋于极限；$|\phi(n)|\leq10^{6}+1$，有限振荡。
+$10^{6}(-1)^{n}+1/n$：偶数项趋于 $10^{6}$，奇数项趋于 $-10^{6}$；有界，有限振荡。
+
+\solhead{XXIV}{2}
+两个函数都无限振荡。
+$(-1)^{n}n$：偶数项 $=n\to+\infty$，奇数项 $=-n\to-\infty$，故既不趋于极限，也不趋于 $+\infty$ 或 $-\infty$，且无界。
+$10^{6}+(-1)^{n}n$ 同理：偶数项趋于 $+\infty$，奇数项趋于 $-\infty$。
+
+\solhead{XXIV}{3}
+$10^{6}-n\to-\infty$：任给 $\Delta$，取 $n_{0}>10^{6}-\Delta$，则 $n\geq n_{0}$ 时 $10^{6}-n<\Delta$，这正是趋于 $-\infty$ 的定义（§60 留给读者的定义）。
+$(-1)^{n}(10^{6}-n)$ 无限振荡：偶数项 $10^{6}-n\to-\infty$，奇数项 $n-10^{6}\to+\infty$。
+
+\solhead{XXIV}{4}
+$n\{1+(-1)^{n}\}$：奇数项恒为 $0$，偶数项 $=2n\to+\infty$。无界且无穷多次为 $0$，故无限振荡（原书已给出）。
+
+\solhead{XXIV}{5}
+$n^{2}+(-1)^{n}2n\to+\infty$。因为 $\phi(n)\geq n^{2}-2n=(n-1)^{2}-1$，任给 $\Delta$，取 $n_{0}>1+\sqrt{\Delta+1}$（$\Delta<-1$ 时任取 $n_{0}$），则 $n\geq n_{0}$ 时 $\phi(n)>\Delta$。虽然 $\phi(2k+1)=4k^{2}-1<\phi(2k)=4k^{2}+4k$，即它一进一退地走向无穷，但按 §62 的定义这不叫振荡（原书已说明）。
+
+\solhead{XXIV}{6}
+$n^{2}\{1+(-1)^{n}\}$ 无限振荡：奇数项为 $0$，偶数项 $=2n^{2}\to+\infty$。
+$(-1)^{n}n^{2}+n$ 无限振荡：偶数项 $n^{2}+n\to+\infty$，奇数项 $-n^{2}+n=-n(n-1)\to-\infty$。
+$n^{3}+(-1)^{n}n^{2}\to+\infty$：$\phi(n)=n^{2}\{n+(-1)^{n}\}\geq n^{2}(n-1)$，右端趋于 $+\infty$（任给 $\Delta$，$n$ 大于 $\Delta+1$ 且 $n\geq2$ 时 $n^{2}(n-1)>\Delta$），由比较原理（习题 XXV 第 1 题）得结论。
+
+\solhead{XXIV}{7}
+题意：$\sin n\theta\pi$ 与 $\cos n\theta\pi$ 的表现。
+$\sin n\theta\pi$：$\theta$ 为整数时恒为 $0$，趋于 $0$；$\theta$ 为非整数有理数时有限振荡（习题 XXIII 第 9 题）。设 $\theta$ 为无理数。把 $\theta$ 换成 $\theta+2k$（$k$ 为整数）不改变 $\sin n\theta\pi$；把 $\theta$ 换成 $2-\theta$ 只改变符号。故可设 $0<\theta<1$（原书的“不妨设”即由此而来）。此时 $|\sin n\theta\pi|<1$（若等于 $\pm1$，则 $n\theta$ 为半整数，$\theta$ 为有理数，矛盾），故它或有限振荡或趋于极限。原书的证明表明后者不可能：若 $\sin n\theta\pi\to l$，则相邻两项之差趋于 $0$，即
+\[
+2\sin\frac{\theta\pi}{2}\cos\Bigl(n+\frac12\Bigr)\theta\pi=\sin(n+1)\theta\pi-\sin n\theta\pi\to0,
+\]
+而 $\sin\frac{\theta\pi}{2}\neq0$ 为固定非零数，故 $\cos(n+\frac12)\theta\pi\to0$；同理 $\cos(n-\frac12)\theta\pi\to0$。两式展开后相加、相减，得 $\cos n\theta\pi\cos\frac{\theta\pi}{2}\to0$ 与 $\sin n\theta\pi\sin\frac{\theta\pi}{2}\to0$；两个固定因子都非零，故 $\cos n\theta\pi\to0$ 且 $\sin n\theta\pi\to0$，与 $\sin^{2}+\cos^{2}=1$ 矛盾。所以 $\sin n\theta\pi$ 有限振荡。
+
+$\cos n\theta\pi$：$\theta$ 为偶整数时恒为 $1$，趋于 $1$；$\theta$ 为奇整数时等于 $(-1)^{n}$，有限振荡；$\theta$ 为非整数有理数时以 $2q$（$\theta=p/q$）为周期，取到 $1$（$n$ 为 $q$ 的倍数时）也取到 $\cos\theta\pi<1$，两个不同值无穷多次出现，有界，故有限振荡。$\theta$ 为无理数时仿上证明：若 $\cos n\theta\pi\to l$，则
+\[
+\cos(n+1)\theta\pi-\cos n\theta\pi=-2\sin\frac{\theta\pi}{2}\sin\Bigl(n+\frac12\Bigr)\theta\pi\to0,
+\]
+$\sin\frac{\theta\pi}{2}\neq0$（$\theta$ 不是偶整数），故 $\sin(n\pm\frac12)\theta\pi\to0$；展开相加、相减得 $\sin n\theta\pi\cos\frac{\theta\pi}{2}\to0$ 与 $\cos n\theta\pi\sin\frac{\theta\pi}{2}\to0$。$\theta$ 为无理数时 $\cos\frac{\theta\pi}{2}\neq0$（否则 $\theta$ 为奇整数），于是 $\sin n\theta\pi\to0$ 且 $\cos n\theta\pi\to0$，仍与平方和为 $1$ 矛盾。故除 $\theta$ 为偶整数（趋于 $1$）外，$\cos n\theta\pi$ 一律有限振荡。
+
+\solhead{XXIV}{8}
+$\sin n\theta\pi+1/n$：$\theta$ 为整数时等于 $1/n$，趋于 $0$；否则有限振荡。理由：它有界；若它趋于 $l$，则 $\sin n\theta\pi=(\sin n\theta\pi+1/n)-1/n$ 也趋于 $l$，与第 7 题矛盾。
+$\sin n\theta\pi+1$：$\theta$ 为整数时恒为 $1$，趋于 $1$；否则有限振荡（若它趋于极限，则 $\sin n\theta\pi$ 也趋于极限）。
+$\sin n\theta\pi+n\to+\infty$（一切 $\theta$）：因为它 $\geq n-1$。
+$(-1)^{n}\sin n\theta\pi=\sin n(\theta+1)\pi$（因 $\sin(x+n\pi)=(-1)^{n}\sin x$），由第 7 题：$\theta$ 为整数时趋于 $0$，否则有限振荡。
+
+\solhead{XXIV}{9}
+题意：$a\cos n\theta\pi+b\sin n\theta\pi$、$\sin^{2}n\theta\pi$、$a\cos^{2}n\theta\pi+b\sin^{2}n\theta\pi$（$a,b$ 为实常数）。
+第一个函数有界。$a=b=0$ 时恒为 $0$。$\theta$ 为偶整数时它恒等于 $a$；$\theta$ 为奇整数时它等于 $a(-1)^{n}$，故 $a=0$ 时趋于 $0$，$a\neq0$ 时有限振荡。$\theta$ 不是整数且 $(a,b)\neq(0,0)$ 时有限振荡：事实上，记 $t=\theta\pi$、$Z_{n}=(a-ib)e^{int}$，则 $\phi(n)=\operatorname{Re}Z_{n}$。若 $\phi(n)\to l$，由 $\phi(n-1)=\operatorname{Re}(e^{-it}Z_{n})=\cos t\operatorname{Re}Z_{n}+\sin t\operatorname{Im}Z_{n}$ 及 $\sin t\neq0$ 可解出 $\operatorname{Im}Z_{n}$ 也收敛，于是 $Z_{n}$ 收敛；但 $|Z_{n+1}-Z_{n}|=|a-ib|\,|e^{it}-1|>0$ 为正常数，矛盾。
+第二个函数 $\sin^{2}n\theta\pi=\frac12\{1-\cos2n\theta\pi\}$：$\theta$ 为整数时恒为 $0$；否则由第 7 题（对 $2\theta$ 用 $\cos$ 的结论，$2\theta$ 为偶整数当且仅当 $\theta$ 为整数）知 $\cos2n\theta\pi$ 有限振荡，故 $\sin^{2}n\theta\pi$ 有限振荡。
+第三个函数 $=\frac{a+b}{2}+\frac{a-b}{2}\cos2n\theta\pi$：$a=b$ 时恒等于 $a$；$\theta$ 为整数时恒等于 $a$；其余情形（$a\neq b$ 且 $\theta$ 非整数）有限振荡。
+
+\solhead{XXIV}{10}
+题意：$a+bn+(-1)^{n}(c+dn)+e\cos n\theta\pi+f\sin n\theta\pi$（系数均为实常数）。
+记有界的三角部分为 $T_{n}$，$|T_{n}|\leq|e|+|f|$。偶数项的主部是 $(b+d)n$，奇数项的主部是 $(b-d)n$。于是：
+$b>|d|$ 时 $b\pm d$ 皆正，$\phi(n)\geq(b-|d|)n-|a|-|c|-|e|-|f|\to+\infty$，故 $\phi(n)\to+\infty$；
+$b<-|d|$ 时同理 $\phi(n)\to-\infty$；
+$|d|>|b|$ 时 $b+d$ 与 $b-d$ 异号，偶、奇子序列分别趋于相反的无穷，$\phi(n)$ 无限振荡；
+$|d|=|b|\neq0$ 时一条子序列有界、另一条趋于 $+\infty$ 或 $-\infty$，$\phi(n)$ 无限振荡。
+剩下 $b=d=0$ 的有界情形 $\phi(n)=a+c(-1)^{n}+e\cos n\theta\pi+f\sin n\theta\pi$。$\theta$ 为偶整数时它等于 $a+e+c(-1)^{n}$：$c=0$ 时趋于 $a+e$，否则有限振荡。$\theta$ 为奇整数时它等于 $a+(c+e)(-1)^{n}$：$c+e=0$ 时趋于 $a$，否则有限振荡。$\theta$ 非整数时：$c=e=f=0$ 时恒等于 $a$；否则有限振荡。最后一句可用平均法证明：若 $\phi(n)\to l$，则对任何 $\omega\not\equiv0\pmod{2\pi}$，$\frac1N\sum_{n=1}^{N}\phi(n)e^{-i\omega n}\to0$（把 $\phi(n)$ 写成 $l+(\phi(n)-l)$，前一部分是等比级数除以 $N$，后一部分由 $\phi(n)-l\to0$ 控制）；分别取 $\omega=\pi,\theta\pi,-\theta\pi$（$\theta$ 非整数时三者互不相同且都不 $\equiv0$），便依次得到 $c=0$、$e-if=0$，矛盾。
+
+\solhead{XXIV}{11}
+题意：$n\sin n\theta\pi$。
+$\theta$ 为整数时恒为 $0$，趋于 $0$。以下设 $\theta$ 非整数，记 $t=\theta\pi$。
+先证无界：$\sin^{2}x+\sin^{2}(x+t)=1-\cos t\cos(2x+t)\geq1-|\cos t|>0$（$\theta$ 非整数时 $|\cos t|<1$）。故对每个 $n$，$|\sin nt|$ 与 $|\sin(n+1)t|$ 中至少一个 $\geq c:=\sqrt{(1-|\cos t|)/2}>0$，于是有无穷多个 $n$ 使 $|n\sin nt|\geq cn$，$\phi(n)$ 无界，不趋于有限极限。
+再证不趋于 $\pm\infty$：$\sin nt$ 无穷多次 $\leq0$，也无穷多次 $\geq0$。事实上把 $t$ 按模 $2\pi$ 化为步长 $s\in(0,2\pi)$，$s\neq\pi$；若 $s<\pi$，角度在上半圆内时每次增加 $s$，不可能永远停留在上半圆内，必无穷多次落入下半圆；若 $s>\pi$，等效步长为负的 $-(2\pi-s)$，同理必无穷多次落入下半圆。对下半圆同理。故 $\phi(n)$ 无穷多次 $\leq0$、无穷多次 $\geq0$，不趋于 $+\infty$ 也不趋于 $-\infty$。所以 $\phi(n)$ 无限振荡（$\theta$ 为有理数或无理数都一样；有理数时还可直接用周期性：$\sin n\theta\pi$ 周期地取到非零值与 $0$）。
+
+\solhead{XXIV}{12}
+题意：$n(a\cos^{2}n\theta\pi+b\sin^{2}n\theta\pi)$，含 $a,b$ 异号时的例外情形。
+记 $g_{n}=a\cos^{2}n\theta\pi+b\sin^{2}n\theta\pi$，它是 $a$ 与 $b$ 的加权平均，介于 $a,b$ 之间。
+$a,b$ 同为正时 $g_{n}\geq\min(a,b)>0$，$\phi(n)\to+\infty$；同为负时 $g_{n}\leq\max(a,b)<0$，$\phi(n)\to-\infty$；$a=b=0$ 时恒为 $0$。
+$a=0$、$b\neq0$ 时 $\phi(n)=bn\sin^{2}n\theta\pi$：$\theta$ 为整数时恒为 $0$；否则无限振荡。因为一方面由第 11 题的估计，$\sin^{2}n\theta\pi$ 无穷多次 $\geq c^{2}>0$，$|\phi(n)|$ 无界；另一方面 $\phi(n)$ 有子序列趋于 $0$：$\theta$ 为有理数时 $n$ 取分母的倍数使 $\sin n\theta\pi=0$；$\theta$ 为无理数时由狄利克雷（Dirichlet）逼近定理，有无穷多个 $n$ 使 $\|n\theta\|<1/n$（$\|\cdot\|$ 表示到最近整数的距离），于是 $|\sin n\theta\pi|\leq\pi\|n\theta\|<\pi/n$，$n\sin^{2}n\theta\pi<\pi^{2}/n\to0$ 沿该子序列成立。故 $\phi(n)$ 不趋于 $\pm\infty$，无限振荡（$b$ 的符号只决定无界的方向）。
+$b=0$、$a\neq0$ 时 $\phi(n)=an\cos^{2}n\theta\pi$，情形不对称：$\theta$ 为整数时 $\cos^{2}=1$，$\phi(n)\to+\infty$（$a>0$）或 $-\infty$（$a<0$）。$\theta=p/q$ 为既约分数且 $q$ 为奇数时，$\cos^{2}n\theta\pi$ 只取有限多个值且永不为 $0$（$\cos n\theta\pi=0$ 要求 $2np/q$ 为奇整数，$q$ 为奇数时不可能），故其最小值 $m>0$，$\phi(n)$ 仍趋于 $\operatorname{sgn}(a)\infty$；例如 $\theta=1/3$ 时 $\cos^{2}$ 只取 $1$ 与 $1/4$。$q$ 为偶数时 $\cos n\theta\pi$ 无穷多次为 $0$（$n=q/2$ 的奇数倍），而 $|\phi(n)|$ 无界（$\cos^{2}x+\cos^{2}(x+t)\geq1-|\cos t|>0$），故无限振荡。$\theta$ 为无理数时由非齐次狄利克雷逼近，有无穷多个 $n$ 使 $\|n\theta-\frac12\|<1/n$，于是 $n\cos^{2}n\theta\pi\to0$ 沿子序列成立，结合无界性得无限振荡。
+$a,b$ 异号时：$\theta$ 为无理数时，由逼近定理 $g_{n}$ 有子序列分别趋于 $a$ 与 $b$（取 $n\theta$ 接近整数、接近半整数的子序列），故 $\phi(n)$ 沿两条子序列分别无界地趋向相反符号，无限振荡。$\theta$ 为有理数时 $g_{n}$ 周期地取有限多个值，结论由这组值的符号决定：全为正时 $\phi(n)\to+\infty$，全为负时 $\phi(n)\to-\infty$，其余情形（取到 $0$，或正负都取到）无限振荡。例外确实存在：$\theta=1/3$、$a=-100$、$b=1$ 时 $g_{n}$ 只取 $-100$ 与 $-100\cdot\frac14+\frac34=-24.25$，故 $\phi(n)\to-\infty$，尽管 $a,b$ 异号；$\theta=1/3$、$a=100$、$b=-1$ 时 $g_{n}$ 只取 $100$ 与 $24.25$，$\phi(n)\to+\infty$。这正是原书所说“一般无限振荡”之外的例外情形。
+
+\solhead{XXIV}{13}
+题意：$\sin(n^{2}\theta\pi)$。
+$\theta$ 为整数时恒为 $0$，趋于 $0$。$\theta=p/q$ 为非整数有理数时：$\phi(n+2q)=\phi(n)$（因为 $(n+2q)^{2}\theta=n^{2}\theta+4np+4qp$，多出的部分是偶整数），故值周期重复；$\phi(q)=\sin pq\pi=0$ 而 $\phi(1)=\sin\theta\pi\neq0$，两个不同值无穷多次出现，有界，故有限振荡。$\theta$ 为无理数时，由外尔（Weyl）关于多项式序列的等分布定理，$n^{2}\theta/2$ 的小数部分在 $[0,1]$ 中稠密（等分布），故 $\sin(n^{2}\theta\pi)$ 在 $[-1,1]$ 中稠密，特别地有子序列分别趋于 $1$ 与 $-1$，有限振荡。这正是原书所说“类似但更复杂的论证”（见布罗姆维奇《无穷级数》第 485 页）；初等证明远比第 7 题困难，此处引用外尔定理作为依据。
+
+\solhead{XXIV}{14}
+题意：$\sin(n!\,\theta\pi)$。
+$\theta=p/q$ 为有理数时，$n\geq q$ 蕴含 $n!\,\theta$ 为整数，故 $\phi(n)=0$ 对一切充分大的 $n$ 成立，$\phi(n)\to0$（$\theta$ 为整数是其特例）。
+$\theta$ 为无理数时，结论取决于 $\theta$ 本身，不能一概而论，这正是原书所说需要“困难得多的考虑”之处。用阶乘进制展开 $\theta=\sum_{k\geq2}d_{k}/k!$（$0\leq d_{k}\leq k-1$；$\theta$ 为有理数当且仅当展开最终恒为 $0$ 或最终恒为最大值）可以造出两种无理数：取 $d_{k}=1$ 对一切 $k$（即 $\theta=e-2$ 的展开型），则 $n!\,\theta$ 的小数部分 $=\frac{1}{n+1}+\frac{1}{(n+1)(n+2)}+\cdots\to0$，故 $\sin(n!\,\theta\pi)\to0$；取稀疏子序列 $n_{j}$，令 $d_{n_{j}+1}=[(n_{j}+1)/2]$、其余 $d_{k}=0$，则 $n_{j}!\,\theta$ 的小数部分趋于 $1/2$，$\sin(n_{j}!\,\theta\pi)\to1$，而 $(n_{j}+1)!\,\theta$ 的小数部分趋于 $0$，$\sin$ 沿该子序列趋于 $0$，故 $\phi(n)$ 有限振荡。所以无理数情形两种表现都可能发生。
+
+\solhead{XXIV}{15}
+题意：$\theta$ 为有理数时 $\cos(n!\,\theta\pi)$ 与 $a\cos^{2}(n!\,\theta\pi)+b\sin^{2}(n!\,\theta\pi)$。
+设 $\theta=p/q$。当 $n\geq2q$ 时，$n!/q$ 是整数且为偶数（商中含有因子 $2$），故 $n!\,\theta=p\cdot(n!/q)$ 是偶整数，$\cos(n!\,\theta\pi)=1$。所以第一个函数最终恒为 $1$，趋于 $1$；第二个函数最终恒为 $a\cdot1+b\cdot0=a$，趋于 $a$。
+
+\solhead{XXIV}{16}
+题意：$an-[bn]$ 与 $(-1)^{n}(an-[bn])$（$a,b$ 为实常数）。
+$[bn]=bn-\{bn\}$，故 $an-[bn]=(a-b)n+\{bn\}$，其中 $0\leq\{bn\}<1$。
+$a>b$ 时它 $\geq(a-b)n\to+\infty$；$a<b$ 时它 $\leq(a-b)n+1\to-\infty$；$a=b$ 时它等于 $\{an\}$：$a$ 为整数时恒为 $0$；$a$ 为非整数有理数时周期地取到 $0$ 与 $\{a\}\neq0$，有限振荡；$a$ 为无理数时由克罗内克（Kronecker）定理 $\{an\}$ 在 $[0,1]$ 中稠密，有限振荡。
+第二个函数 $(-1)^{n}\{(a-b)n+\{bn\}\}$：$a\neq b$ 时偶、奇子序列分别趋于相反的无穷，无限振荡；$a=b$ 时等于 $(-1)^{n}\{an\}$，有界：$a$ 为整数时恒为 $0$，趋于 $0$；否则有限振荡（$a$ 为非整数有理数时以 $2q$ 为周期取到 $0$ 与非零值；$a$ 为无理数时偶数项子序列 $\{2am\}$ 与奇数项子序列 $\{a(2m+1)\}$ 都稠密，可选子序列使函数分别趋于 $1/2$ 与 $-1/2$）。
+
+\solhead{XXIV}{17}
+$[\sqrt{n}]\to+\infty$：$[\sqrt{n}]>\sqrt{n}-1$，任给 $\Delta$ 取 $n_{0}>(\Delta+1)^{2}$ 即可。
+$(-1)^{n}[\sqrt{n}]$ 无限振荡：偶数项趋于 $+\infty$，奇数项趋于 $-\infty$。
+$\sqrt{n}-[\sqrt{n}]=\{\sqrt{n}\}$ 有限振荡：它介于 $0$ 与 $1$ 之间；$n=k^{2}$ 时等于 $0$；$n=k^{2}+2k=(k+1)^{2}-1$ 时 $\sqrt{n}=(k+1)\sqrt{1-1/(k+1)^{2}}=k+1-\frac{1}{2(k+1)}+o(1/k)$，小数部分趋于 $1$。两条子序列极限不同，故有限振荡。
+
+\solhead{XXIV}{18}
+$n$ 的最小素因子（$n\geq2$；$n=1$ 时无定义，改动一个值不影响结论）：$n$ 为偶数时 $\phi(n)=2$，$n$ 为素数时 $\phi(n)=n$。它无界（沿素数子序列趋于无穷），又无穷多次等于 $2$，故不趋于 $\pm\infty$ 也不趋于极限，无限振荡（原书已给出）。
+
+\solhead{XXIV}{19}
+$n$ 的最大素因子（$n\geq2$）：$n$ 为素数时 $\phi(n)=n$，故无界；$n=2^{k}$ 时 $\phi(n)=2$，无穷多次取到 $2$。与第 18 题同理，无限振荡。
+
+\solhead{XXIV}{20}
+公元 $n$ 年的天数：按格里高利历（公历），闰年为能被 $4$ 整除但不能被 $100$ 整除、或能被 $400$ 整除的年份，天数 $366$；其余年份 $365$。两种天数都无穷多次出现（例如 $n\equiv0\pmod{400}$ 时为 $366$，$n\equiv1\pmod{400}$ 时为 $365$），函数有界，故有限振荡。（历法在历史上的变更只影响有限多个 $n$，不影响结论，见 §61(1)。）
+
+\exgroup{XXV}
+
+\solhead{XXV}{1}
+题意：比较原理（趋于 $+\infty$ 的情形）。
+任给 $\Delta$，由 $\phi(n)\to+\infty$，存在 $n_{0}$ 使 $n\geq n_{0}$ 时 $\phi(n)>\Delta$；于是 $\psi(n)\geq\phi(n)>\Delta$。故 $\psi(n)\to+\infty$。
+
+\solhead{XXV}{2}
+题意：夹逼原理（趋于 $0$ 的情形）。
+任给 $\epsilon>0$，由 $\phi(n)\to0$，存在 $n_{0}$ 使 $n\geq n_{0}$ 时 $|\phi(n)|<\epsilon$；于是 $|\psi(n)|\leq|\phi(n)|<\epsilon$。故 $\psi(n)\to0$。
+
+\solhead{XXV}{3}
+若 $\lim|\phi(n)|=0$，则 $\lim\phi(n)=0$。因为 $|\phi(n)-0|=|\phi(n)|$，定义 I 中对 $\phi(n)$ 与极限 $0$ 的条件正是 $|\phi(n)|<\epsilon$，与假设相同。也可以把第 2 题用于 $\psi=\phi$。
+
+\solhead{XXV}{4}
+题意：被有界函数控制的函数仍有界。
+先注意：趋于有限极限的函数必有界。事实上若 $\phi(n)\to l$，取 $\epsilon=1$，则 $n$ 充分大时 $|\phi(n)|\leq|l|+1$，而前面有限多项的绝对值有最大值，故存在 $K$ 使 $|\phi(n)|\leq K$ 对一切 $n$ 成立。有限振荡的函数按定义也有这样的 $K$。
+于是 $n\geq n_{0}$ 时 $|\psi(n)|\leq|\phi(n)|\leq K$；再把前面有限多项一并考虑，$\psi(n)$ 也有界。有界函数不可能趋于 $\pm\infty$，也不可能无限振荡；按 §62 的分类，它只能趋于极限或有限振荡。注意结论不能加强：$\phi(n)\equiv1$、$\psi(n)=(-1)^{n}$ 满足假设，但 $\psi(n)$ 并不趋于极限。
+
+\solhead{XXV}{5}
+题意：控制无界函数的函数也无界。
+$\phi(n)$ 趋于 $+\infty$、趋于 $-\infty$ 或无限振荡时，$|\phi(n)|$ 都无界（前两种情形由定义直接看出，第三种是无限振荡的定义）。由 $|\psi(n)|\geq|\phi(n)|$（$n\geq n_{0}$），$|\psi(n)|$ 也无界，故 $\psi(n)$ 不可能趋于有限极限（否则有界，见第 4 题），也不可能有限振荡。按分类，它只能趋于 $+\infty$、趋于 $-\infty$ 或无限振荡。
+
+\solhead{XXV}{6}
+题意：判断一句话的真伪。
+这句话是假的。反例：取 $\phi(n)=(-1)^{n}$（振荡），$\psi(n)\equiv0$（趋于 $0$，不振荡）。$n$ 为奇数时 $\psi(n)=0>-1=\phi(n)$，$n$ 为偶数时 $\psi(n)=0<1=\phi(n)$，两种情形都有任意大的 $n$，满足题设，但 $\psi(n)$ 并不振荡。
+
+\solhead{XXV}{7}
+题意：固定平移不改变表现（$p$ 为固定整数，$n$ 充分大时 $n+p$ 为正整数）。
+若 $\phi(n)\to l$，任给 $\epsilon>0$，存在 $N$ 使 $m\geq N$ 时 $|\phi(m)-l|<\epsilon$；取 $n_{0}=N+|p|$，则 $n\geq n_{0}$ 时 $n+p\geq N$，故 $|\phi(n+p)-l|<\epsilon$，即 $\phi(n+p)\to l$。
+趋于 $\pm\infty$ 的情形同理。振荡情形：若 $\phi(n+p)$ 趋于极限或 $\pm\infty$，把上结论用于平移 $-p$ 便得 $\phi(n)$ 也如此，矛盾；故 $\phi(n)$ 振荡时 $\phi(n+p)$ 也振荡（有限、无限亦然，因为平移只增删有限多项，不改变有界性）。
+
+\solhead{XXV}{8}
+题意：$p$ 随 $n$ 变化时的平移（设 $p=p(n)$ 为整数且 $n+p(n)$ 恒为正整数）。
+结论对趋于极限、$+\infty$、$-\infty$ 仍成立，关键是 $n+p(n)\to\infty$ 这一点在两种假设下都成立：若 $|p(n)|<N$，则 $n+p(n)>n-N$；若 $p(n)>0$，则 $n+p(n)>n$。于是任给 $\epsilon>0$（或 $\Delta$），先选 $M$ 使 $m\geq M$ 时 $|\phi(m)-l|<\epsilon$（或 $\phi(m)>\Delta$ 等），再取 $n$ 大到使 $n+p(n)\geq M$，即得 $\phi(n+p(n))$ 满足同样的估计。
+振荡情形则不成立：取 $\phi(n)=(-1)^{n}$，令 $p(n)=0$（$n$ 为偶数时）、$p(n)=1$（$n$ 为奇数时），则 $|p(n)|<2$ 且 $\phi(n+p(n))\equiv1$ 趋于极限；若要求 $p(n)>0$，取 $p(n)=n$，则 $\phi(n+p(n))=\phi(2n)\equiv1$。可见挑选下标可以“挑掉”振荡，这正是原书把振荡情形除外的原因。
+
+\solhead{XXV}{9}
+题意：求最小的 $n_{0}$ 使 $n^{2}+2n$ 超过给定数（$n\geq n_{0}$）。
+$n^{2}+2n=(n+1)^{2}-1$ 对 $n\geq1$ 严格递增，故只需找第一个超过给定数的 $n$。
+(a) $n=999$ 时 $n^{2}+2n=999999$，不大于 $999{,}999$；$n=1000$ 时 $=1{,}002{,}000>999{,}999$。故最小的 $n_{0}=1000$。
+(b) $n=999$ 时值为 $999{,}999$，不大于 $1{,}000{,}000$；$n=1000$ 时值为 $1{,}002{,}000>1{,}000{,}000$。故最小的 $n_{0}$ 仍为 $1000$。
+
+\solhead{XXV}{10}
+题意：求最小的 $n_{0}$ 使 $n+(-1)^{n}$ 超过给定数（$n\geq n_{0}$）。
+注意 $n+(-1)^{n}\geq n-1$，且 $n$ 为奇数时取等号。
+(a) $n=1001$ 时值为 $1000$，不大于 $1000$，故 $n_{0}>1001$；$n\geq1002$ 时 $n+(-1)^{n}\geq n-1\geq1001>1000$。故最小的 $n_{0}=1002$。
+(b) 同理 $n=1{,}000{,}001$ 时值为 $1{,}000{,}000$，不大于 $1{,}000{,}000$；$n\geq1{,}000{,}002$ 时值 $\geq n-1\geq1{,}000{,}001>1{,}000{,}000$。故最小的 $n_{0}=1{,}000{,}002$。
+
+\solhead{XXV}{11}
+题意：第 9、10 题对任意正数 $\Delta$ 的推广，并核对原书方括号中的答案。
+(a) $n^{2}+2n>\Delta\iff(n+1)^{2}>\Delta+1\iff n>\sqrt{\Delta+1}-1$。满足此式的最小正整数是 $n_{0}=[\sqrt{\Delta+1}]$：记 $s=\sqrt{\Delta+1}>1$；若 $s$ 为整数，$n>s-1$ 的最小整数是 $s=[s]$；若 $s$ 非整数，$[s]>s-1$ 而 $[s]-1\leq s-1$，故最小整数是 $[s]$。与原书答案一致（$\Delta=999{,}999$ 时 $[\sqrt{1000000}]=1000$，即第 9 题）。
+(b) 记 $m=[\Delta]$。$n\geq m+2$ 时 $n+(-1)^{n}\geq n-1\geq m+1>\Delta$，故 $n_{0}\leq m+2$。若 $m$ 为奇数，$n_{0}=m+1$ 已够：此时 $n=m+1$ 为偶数，值为 $m+2>\Delta$，而 $n\geq m+2$ 的情形已证；且 $n=m$（奇数）时值为 $m-1\leq\Delta$，故不能更小。若 $m$ 为偶数，$n=m+1$（奇数）时值为 $m\leq\Delta$，故 $n_{0}\geq m+2$，于是 $n_{0}=m+2$。合并即 $n_{0}=1+[\Delta]+\frac12\{1+(-1)^{[\Delta]}\}$，与原书答案一致。
+
+\solhead{XXV}{12}
+题意：求最小的 $n_{0}$ 使所给不等式对一切 $n\geq n_{0}$ 成立。
+(a) $\dfrac{n}{n^{2}+1}<0.0001\iff n^{2}-10000n+1>0\iff n>5000+\sqrt{5000^{2}-1}=9999.9999\ldots$（$n\geq1$ 时另一根 $5000-\sqrt{5000^{2}-1}<1$ 不合要求）。直接验算：$n=9999$ 时 $\frac{9999}{9999^{2}+1}>\frac1{10000}$（因 $10000\cdot9999=99{,}990{,}000>99{,}980{,}002=9999^{2}+1$）；$n=10000$ 时 $\frac{10000}{10000^{2}+1}<\frac1{10000}$。又 $\frac{n}{n^{2}+1}=\frac{1}{n+1/n}$ 对 $n\geq1$ 递减，故最小的 $n_{0}=10000$。
+(b) 题面与提示不一致（见译文勘误）：题面作 $0.00001$，提示作 $0.000001$，提示中的数值与后者相符。两种读法都求解如下。记 $\phi(n)=\frac1n+\frac{(-1)^{n}}{n^{2}}$。$n$ 为奇数时 $\phi(n)<\frac1n$；$n$ 为偶数时 $\phi(n)=\frac{n+1}{n^{2}}$，而 $\frac{n+1}{n^{2}}$ 对 $n\geq2$ 递减。
+按提示的读法（$<0.000001$）：$n=1{,}000{,}000$（偶数）时 $\phi(n)>\frac1n=0.000001$，不等式不成立，故 $n_{0}>1{,}000{,}000$；$n\geq1{,}000{,}001$ 时，奇数项 $\phi(n)<\frac1n\leq\frac1{1000001}<0.000001$，偶数项 $n\geq1{,}000{,}002$ 时 $\phi(n)=\frac{n+1}{n^{2}}\leq\frac{1000003}{1000002^{2}}<0.000001$（因 $1000003\cdot10^{6}=1{,}000{,}003{,}000{,}000<1{,}000{,}004{,}000{,}004=1000002^{2}$）。故最小的 $n_{0}=1{,}000{,}001$，与原书最终答案一致。顺带指出提示中一处小误：使 $\frac{n+1}{n^{2}}<0.000001$（$n\geq n_{0}$）成立的最小 $n_{0}$ 其实也是 $1{,}000{,}001$ 而非 $1{,}000{,}002$，因为 $n=1{,}000{,}001$ 时 $\frac{1000002}{1000001^{2}}<10^{-6}$（$1000002\cdot10^{6}=1{,}000{,}002{,}000{,}000<1{,}000{,}002{,}000{,}001=1000001^{2}$）。
+按题面的读法（$<0.00001$）：同理 $n=100{,}000$（偶数）时 $\phi(n)>10^{-5}$ 不成立，$n\geq100{,}001$ 时奇数项 $<\frac1n<10^{-5}$、偶数项 $\frac{n+1}{n^{2}}$ 递减且在 $n=100{,}002$ 时已 $<10^{-5}$，故最小的 $n_{0}=100{,}001$。
+
+% ERRATA: 习题 XXIII 第 2 题原书把 1 列入素数；解答按现代定义纠正（1 不是素数，p_n>n 对一切 n 成立）。
+% ERRATA: 习题 XXIII 第 7 题原书 |phi(n)|<1/n 应为 <=1/n。
+% ERRATA: 习题 XXV 第 12 题 (b) 题面 0.00001 与提示 0.000001 不一致，疑题面漏一个 0；解答两种读法都给出（n_0=100001 与 n_0=1000001）。
+% ERRATA: 习题 XXV 第 12 题提示中 (n+1)/n^2<0.000001 的最小 n_0 应为 1000001 而非 1000002；最终答案不受影响。

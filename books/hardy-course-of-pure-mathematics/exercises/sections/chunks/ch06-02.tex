@@ -1,0 +1,352 @@
+% Hardy《纯数学教程》第六章习题解答分块 ch06-02（习题 XL--XLIII，共 19 题；非章首，不写 \chapter）
+
+\exgroup{XL}
+
+\solhead{XL}{1}
+题意：把乘积求导法则推广到三个乃至 $n$ 个因子的乘积，并推出幂函数的导数。
+
+设 $y_i$ 都是 $x$ 的可微函数。先对三个因子：把 $y_1y_2$ 看作一个因子，用 §113 定理 (3)，
+\[
+\frac{d}{dx}(y_1y_2y_3)=(y_1y_2)\frac{dy_3}{dx}+y_3\frac{d}{dx}(y_1y_2)
+=(y_1y_2)\frac{dy_3}{dx}+y_3\Bigl(y_1\frac{dy_2}{dx}+y_2\frac{dy_1}{dx}\Bigr),
+\]
+即
+\[
+\frac{dy}{dx}=y_2y_3\frac{dy_1}{dx}+y_3y_1\frac{dy_2}{dx}+y_1y_2\frac{dy_3}{dx}.
+\]
+对 $n$ 个因子用归纳法：设公式对 $n-1$ 个因子成立，记 $Y=y_1\dots y_{n-1}$，则 $y=Yy_n$，
+\[
+\frac{dy}{dx}=Y\frac{dy_n}{dx}+y_n\frac{dY}{dx}
+=y_1\dots y_{n-1}\frac{dy_n}{dx}
++y_n\sum_{r=1}^{n-1}y_1\dots y_{r-1}y_{r+1}\dots y_{n-1}\frac{dy_r}{dx},
+\]
+正是
+\[
+\frac{dy}{dx}=\sum_{r=1}^{n}y_1y_2\dots y_{r-1}y_{r+1}\dots y_n\frac{dy_r}{dx},
+\]
+即每一项是「对其余因子不动、只对一个因子求导」的结果，$n$ 项相加。
+
+特别地，取 $y_1=\dots=y_n=z$，则 $y=z^n$，右边每一项都等于 $z^{n-1}dz/dx$，共 $n$ 项，故 $dy/dx=nz^{n-1}(dz/dx)$。再取 $z=x$（$dz/dx=1$），得 $y=x^n$ 时 $dy/dx=nx^{n-1}$，与习题 XXXIX 第 3 题的结果一致。
+
+\solhead{XL}{2}
+题意：求乘积的对数导数 $(1/y)dy/dx$，化为各因子对数导数之和。
+
+由第 1 题的公式两边除以 $y=y_1\dots y_n$（在 $y\ne 0$ 处；各 $y_r\ne 0$）：右边第 $r$ 项
+\[
+\frac{y_1\dots y_{r-1}y_{r+1}\dots y_n}{y_1\dots y_n}\frac{dy_r}{dx}
+=\frac{1}{y_r}\frac{dy_r}{dx},
+\]
+于是
+\[
+\frac1y\frac{dy}{dx}=\sum_{r=1}^{n}\frac1{y_r}\frac{dy_r}{dx}.
+\]
+特别地 $y=z^n$ 时右边是 $n$ 个相同的项 $(1/z)dz/dx$，故 $(1/y)dy/dx=(n/z)dz/dx$。（这正是以后对数求导法的根据。）
+
+\exgroup{XLI}
+
+\solhead{XLI}{1}
+题意：$\phi'(x)$ 是 $\phi(x+h)$ 按 $h$ 幂展开时 $h$ 的系数。
+
+设 $\phi(x)=a_0x^n+a_1x^{n-1}+\dots+a_n$。由二项式定理，
+\[
+(x+h)^k=x^k+kx^{k-1}h+\binom{k}{2}x^{k-2}h^2+\dots+h^k,
+\]
+其中 $h$ 的系数是 $kx^{k-1}$。于是
+\[
+\phi(x+h)=\sum_k a_{\,n-k}(x+h)^k
+=\phi(x)+\Bigl(\sum_k k a_{\,n-k}x^{k-1}\Bigr)h+O(h^2),
+\]
+$h$ 的系数正是 $na_0x^{n-1}+(n-1)a_1x^{n-2}+\dots+a_{n-1}=\phi'(x)$（§116）。换句话说 $\phi(x+h)=\phi(x)+h\phi'(x)+h^2(\text{多项式})$，这也直接给出 $[\phi(x+h)-\phi(x)]/h\to\phi'(x)$。
+
+\solhead{XLI}{2}
+题意：多项式有 $m$ 重因子 $(x-\alpha)^m$，则其导数至少有因子 $(x-\alpha)^{m-1}$。
+
+写 $\phi(x)=(x-\alpha)^m\psi(x)$，$\psi$ 为多项式。由乘积法则（§113 (3)，及 $(x-\alpha)^m$ 的导数为 $m(x-\alpha)^{m-1}$），
+\[
+\phi'(x)=m(x-\alpha)^{m-1}\psi(x)+(x-\alpha)^m\psi'(x)
+=(x-\alpha)^{m-1}\bigl[m\psi(x)+(x-\alpha)\psi'(x)\bigr].
+\]
+方括号内是多项式，故 $(x-\alpha)^{m-1}\mid\phi'(x)$。取 $m=2$ 即得前一断言。（若 $\psi(\alpha)\ne0$，即 $\alpha$ 恰为 $m$ 重根，则方括号在 $x=\alpha$ 处等于 $m\psi(\alpha)\ne0$，故 $\alpha$ 恰为 $\phi'$ 的 $m-1$ 重根。）
+
+\solhead{XLI}{3}
+题意：第 2 题的逆命题：由 $\phi$ 与 $\phi'$ 的公因子推出 $\phi$ 的重因子。
+
+设 $\phi(x)=(x-\alpha)\psi(x)$。则 $\phi'(x)=\psi(x)+(x-\alpha)\psi'(x)$。若 $x-\alpha\mid\phi'(x)$，则 $\phi'(\alpha)=0$，即 $\psi(\alpha)=0$，故 $x-\alpha\mid\psi(x)$，从而 $(x-\alpha)^2\mid\phi(x)$。
+
+一般地对 $m$ 归纳：设 $\phi(x)=(x-\alpha)\psi(x)$ 且 $(x-\alpha)^{m-1}\mid\phi'(x)$（$m\ge2$）。由 $\phi'=\psi+(x-\alpha)\psi'$，若 $(x-\alpha)^{m-1}\mid\phi'$，特别地 $\psi(\alpha)=\phi'(\alpha)=0$（当 $m\ge2$），写 $\psi(x)=(x-\alpha)\psi_1(x)$。则
+\[
+\phi'(x)=2(x-\alpha)\psi_1(x)+(x-\alpha)^2\psi_1'(x)
+=(x-\alpha)\bigl[2\psi_1(x)+(x-\alpha)\psi_1'(x)\bigr],
+\]
+而方括号正是 $\psi'(x)$。于是 $(x-\alpha)^{m-2}\mid\psi'(x)$，且 $x-\alpha\mid\psi(x)$；由归纳假设 $(x-\alpha)^{m-1}\mid\psi(x)$，故 $(x-\alpha)^m\mid\phi(x)$。归纳起点 $m=2$ 已证。等价地说：$\alpha$ 是 $\phi$ 的 $m$ 重根，当且仅当 $\phi(\alpha)=\phi'(\alpha)=\dots=\phi^{(m-1)}(\alpha)=0$ 而 $\phi^{(m)}(\alpha)\ne0$。
+
+\solhead{XLI}{4}
+题意：只用初等代数运算（求导、求最大公因式）分离多项式的各重根。
+
+思路：根的重数在求导时恰好减一（第 2、3 题），故最大公因式逐次「剥去」一层重数。
+
+设 $P$ 的根（复根计重数）为 $\alpha$，重数为 $m\ge1$。记 $H_0=P$，$H_1=\gcd(P,P')$，$H_2=\gcd(H_1,P'')$，$H_3=\gcd(H_2,P''')$，$\dots$，最大公因式用辗转相除法求得，只用到四则运算。由第 2、3 题，$\alpha$ 在 $P^{(k)}$ 中的重数是 $\max(m-k,0)$；而 $\alpha$ 在 $H_k$ 中的重数是它在 $H_{k-1}$ 与 $P^{(k)}$ 中重数的较小者，归纳得
+\[
+\text{$\alpha$ 在 $H_k$ 中的重数}=\max(m-k,0)\qquad(k=0,1,2,\dots).
+\]
+于是对固定的 $k\ge1$，$\alpha$ 在 $H_{k-1}H_{k+1}/H_k^2$ 中的重数（指数）为
+\[
+\max(m-k+1,0)+\max(m-k-1,0)-2\max(m-k,0)
+=\begin{cases}1,&m=k,\\0,&m\ne k,\end{cases}
+\]
+（分 $m<k$、$m=k$、$m>k$ 三种情形直接验算）。因此
+\[
+\frac{H_0H_2}{H_1^2},\ \frac{H_1H_3}{H_2^2},\ \frac{H_2H_4}{H_3^2},\ \dots
+\]
+的根（都只出现一次）恰好分别是 $P=0$ 的单根、二重根、三重根、$\dots$。过程在 $H_k$ 成为常数时终止，步数不超过 $P$ 的最高重数。这样，重根的\emph{分离}完全靠求导与辗转相除完成；但分离后每个方程本身未必能解出。例如原书的例子 $P(x)=(x-1)^3(x^5-x-7)^2$ 给出 $H_1H_3/H_2^2=x^5-x-7$（二重根满足的五次方程，一般不能用根式解）、$H_2H_4/H_3^2=x-1$（三重根 $x=1$）。这就是「尽可能完全」的含义。
+
+\solhead{XLI}{5}
+题意：求两个多项式方程的全部根及重数（可用第 4 题的方法，也可试根分解）。
+
+第一个：$P(x)=x^4+3x^3-3x^2-11x-6$。试根 $x=-1$：$1-3-3+11-6=0$；$P'(x)=4x^3+9x^2-6x-11$，$P'(-1)=-4+9+6-11=0$，故 $-1$ 至少是二重根。用 $(x+1)^2=x^2+2x+1$ 除 $P$：
+\[
+P(x)=(x+1)^2(x^2+x-6)=(x+1)^2(x+3)(x-2),
+\]
+（展开右边：$(x^2+2x+1)(x^2+x-6)=x^4+3x^3-3x^2-11x-6$，验算无误。）故根为 $x=2$（单根）、$x=-3$（单根）、$x=-1$（二重根）。
+
+第二个：$Q(x)=x^6+2x^5-8x^4-14x^3+11x^2+28x+12$。试根 $x=-1$：$1-2-8+14+11-28+12=0$；逐次求导验算 $Q'(-1)=Q''(-1)=0$、$Q'''(-1)\ne0$，故 $-1$ 是三重根。事实上
+\[
+Q(x)=(x+1)^3(x+3)(x-2)^2,
+\]
+验算：$(x+1)^3=x^3+3x^2+3x+1$，$(x+3)(x-2)^2=(x+3)(x^2-4x+4)=x^3-x^2-8x+12$，两式相乘得 $x^6+2x^5-8x^4-14x^3+11x^2+28x+12$，与原式一致。故根为 $x=-3$（单根）、$x=2$（二重根）、$x=-1$（三重根）。
+
+\solhead{XLI}{6}
+题意：二次多项式有二重根的条件。
+
+设 $ax^2+2bx+c=a(x-\alpha)^2$（$a\ne0$）。求导得 $2ax+2b=2a(x-\alpha)$，即 $2(ax+b)$ 能被 $x-\alpha$ 整除，比较常数项得 $\alpha=-b/a$。$\alpha$ 又须满足原方程：
+\[
+a\frac{b^2}{a^2}-2b\cdot\frac{b}{a}+c=c-\frac{b^2}{a}=0,
+\]
+即 $ac-b^2=0$。反之若 $ac=b^2$，则 $ax^2+2bx+c=a(x+b/a)^2$，确有二重根 $-b/a$。故条件 $ac-b^2=0$ 是充要的（这正是判别式 $4b^2-4ac=0$）。
+
+\solhead{XLI}{7}
+题意：$1/(x-a)+1/(x-b)+1/(x-c)=0$ 何时有等根（设 $a,b,c$ 为实数）。
+
+通分去分母（$x\ne a,b,c$），分子为
+\[
+(x-b)(x-c)+(x-c)(x-a)+(x-a)(x-b)
+=3x^2-2(a+b+c)x+(ab+bc+ca).
+\]
+这个二次方程的判别式为
+\begin{align*}
+4(a+b+c)^2-12(ab+bc+ca)&=4\bigl(a^2+b^2+c^2-ab-bc-ca\bigr)\\
+&=2\bigl[(a-b)^2+(b-c)^2+(c-a)^2\bigr]\ge0,
+\end{align*}
+它等于零当且仅当 $a=b=c$。故去分母后的二次方程只有在 $a=b=c$ 时才有等根，此时分子为 $3(x-a)^2$。
+
+注：严格说，当 $a=b=c$ 时原方程是 $3/(x-a)=0$，根本无根，$x=a$ 是去分母引入的增根；当 $a,b,c$ 中恰有两个相等时，原方程化为一次方程，只有一个（单）根。所以原方程实际上从不曾有等根，原书的说法应理解为关于去分母后二次方程的断言。另外结论需要 $a,b,c$ 为实数：若允许复数，判别式可以为零而 $a,b,c$ 不全相等。
+% ERRATA: XLI.7 须假定 a,b,c 实数；a=b=c 时原方程无根，等根只是去分母后二次方程的增根。 / XLI.7 needs a,b,c real; when a=b=c the original equation has no root, the equal root being extraneous.
+
+\solhead{XLI}{8}
+题意：三次方程 $ax^3+3bx^2+3cx+d=0$ 有二重根的条件 $G^2+4H^3=0$。
+
+令 $y=ax+b$（$a\ne0$），即 $x=(y-b)/a$。代入并乘以 $a^2$ 整理（用 $H=ac-b^2$、$G=a^2d-3abc+2b^3$），方程化为缺二次项的形式
+\[
+y^3+3Hy+G=0.
+\]
+（验算：$a^2\bigl[a x^3+3bx^2+3cx+d\bigr]$ 以 $ax=y-b$ 代入展开，$y^2$ 项系数为 $-3b+3b=0$，$y$ 项系数为 $3b^2-6b^2+3ac=3H$，常数项为 $-b^3+3b^3-3abc+a^2d=G$。）平移不改变根的重数，故只需对 $f(y)=y^3+3Hy+G$ 证明：它有二重根当且仅当 $G^2+4H^3=0$。
+
+$f'(y)=3y^2+3H=3(y^2+H)$。由第 2、3 题，$f$ 有二重根 $\beta$ 当且仅当 $\beta$ 是 $f$ 与 $f'$ 的公共根，即
+\[
+\beta^2=-H,\qquad \beta^3+3H\beta+G=\beta(\beta^2+3H)+G=2H\beta+G=0.
+\]
+若 $H\ne0$，则 $\beta=-G/(2H)$，代入 $\beta^2=-H$ 得 $G^2=4H^2\cdot(-H)$，即 $G^2+4H^3=0$；反之若此式成立，取 $\beta=-G/(2H)$，则 $\beta^2=G^2/(4H^2)=-H$ 且 $2H\beta+G=0$，故 $\beta$ 是公共根，从而是 $f$ 的二重根（若 $\beta$ 同时是三重根，则 $f=(y-\beta)^3$，比较系数得 $H=-\beta^2$、$G=-\beta^3$，仍满足 $G^2+4H^3=0$）。若 $H=0$，则 $f(y)=y^3+G$，有二重根当且仅当 $G=0$（此时 $0$ 是三重根），而条件 $G^2+4H^3=0$ 也化为 $G=0$。故条件是充要的。$\square$
+
+\solhead{XLI}{9}
+题意：四次方程的三个预解式 $\theta$ 满足三次方程 $4\theta^3-g_2\theta-g_3=0$，并由此推出二重根条件 $g_2^3-27g_3^2=0$。
+
+设 $\alpha,\beta,\gamma,\delta$ 是 $ax^4+4bx^3+6cx^2+4dx+e=0$ 的根（$a\ne0$）。记三组配对的乘积和
+\[
+p=\alpha\beta+\gamma\delta,\qquad q=\alpha\gamma+\beta\delta,\qquad r=\alpha\delta+\beta\gamma.
+\]
+把原书的表达式展开：
+\[
+(\alpha-\beta)(\gamma-\delta)-(\gamma-\alpha)(\beta-\delta)
+=p+q-2r,
+\]
+（左边展开为 $\alpha\beta+\gamma\delta+\alpha\gamma+\beta\delta-2\alpha\delta-2\beta\gamma$。）另外两个循环置换的表达式同理给出 $q+r-2p$ 与 $r+p-2q$。又 $p+q+r$ 是 $\alpha,\beta,\gamma,\delta$ 两两乘积之和，由根与系数关系等于 $6c/a$。故三个 $\theta$ 值是
+\[
+\theta=\frac{a}{12}(p+q-2r)=\frac{a}{12}\Bigl(\frac{6c}{a}-3r\Bigr)=\frac{c}{2}-\frac{a r}{4},
+\]
+以及 $\frac c2-\frac{a p}{4}$、$\frac c2-\frac{a q}{4}$。于是只需先求 $p,q,r$ 满足的方程。
+
+记初等对称式 $e_1=\alpha+\beta+\gamma+\delta=-4b/a$，$e_2=6c/a$，$e_3=\sum\alpha\beta\gamma=-4d/a$，$e_4=\alpha\beta\gamma\delta=e/a$。直接展开可验证（对称多项式的基本恒等式）
+\[
+p+q+r=e_2,\qquad pq+qr+rp=e_1e_3-4e_4,\qquad pqr=e_3^2+e_1^2e_4-4e_2e_4.
+\]
+代入 $e_i$ 的值：
+\[
+p+q+r=\frac{6c}{a},\quad
+pq+qr+rp=\frac{16bd-4ae}{a^2},\quad
+pqr=\frac{8\,(2b^2e-3ace+2ad^2)}{a^3}.
+\]
+故 $p,q,r$ 是三次方程 $t^3-(p+q+r)t^2+(pq+qr+rp)t-pqr=0$ 的三根。再作代换 $t=(2c-4\theta)/a$（即 $\theta=c/2-at/4$），代入并乘以适当的 $a$ 的幂整理，$ \theta^2$ 项恰好消去，得到
+\[
+4\theta^3-g_2\theta-g_3=0,\qquad
+g_2=ae-4bd+3c^2,\quad g_3=ace+2bcd-ad^2-eb^2-c^3,
+\]
+即原书的结论。（整理过程是纯代数展开，读者可逐项核对 $\theta^3$、$\theta$ 与常数项的系数。）
+
+最后，若 $\alpha,\beta,\gamma,\delta$ 中有两个相等，不妨 $\alpha=\beta$，则 $q=\alpha\gamma+\alpha\delta=r$，于是三个 $\theta$ 中有两个相等，即三次方程 $4\theta^3-g_2\theta-g_3=0$ 有二重根。对它应用第 8 题：写成 $A\theta^3+3B\theta^2+3C\theta+D$ 的形式，$A=4$、$B=0$、$C=-g_2/3$、$D=-g_3$，则
+\[
+H=AC-B^2=-\frac{4g_2}{3},\qquad G=A^2D-3ABC+2B^3=-16g_3,
+\]
+二重根条件 $G^2+4H^3=0$ 给出 $256g_3^2-\dfrac{256}{27}g_2^3=0$，即 $g_2^3-27g_3^2=0$。$\square$
+
+\solhead{XLI}{10}
+题意：多项式的罗尔定理——$\phi(x)=0$ 的任意两（实）根之间有 $\phi'(x)=0$ 的根。
+
+设 $\phi$ 为实系数多项式，$\alpha<\beta$ 是它的两个相继的实根，重数分别为 $m,n$（若所给两根不相继，取其间相继的一对即可）。写
+\[
+\phi(x)=(x-\alpha)^m(x-\beta)^n\theta(x),
+\]
+其中 $\theta$ 是多项式，在 $[\alpha,\beta]$ 上无根（否则与「相继」矛盾），故由连续性在 $[\alpha,\beta]$ 上保持同一符号，且 $\theta(\alpha),\theta(\beta)\ne0$。求导（乘积法则）：
+\begin{align*}
+\phi'(x)
+&=(x-\alpha)^{m-1}(x-\beta)^{n-1}F(x),\\
+F(x)&=(x-\alpha)(x-\beta)\theta'(x)+\{m(x-\beta)+n(x-\alpha)\}\theta(x).
+\end{align*}
+于是 $F(\alpha)=m(\alpha-\beta)\theta(\alpha)$，$F(\beta)=n(\beta-\alpha)\theta(\beta)$。因 $\alpha-\beta<0<\beta-\alpha$ 且 $\theta(\alpha),\theta(\beta)$ 同号，$F(\alpha)$ 与 $F(\beta)$ 异号。$F$ 是多项式从而连续，由介值定理，$F$ 在 $(\alpha,\beta)$ 内某点 $\xi$ 处为零，于是 $\phi'(\xi)=0$。$\square$
+（注：即使 $m>1$ 或 $n>1$ 使 $\alpha$ 或 $\beta$ 本身是 $\phi'$ 的根，上面仍给出严格位于两根之间的根 $\xi$。）
+
+\exgroup{XLII}
+
+\solhead{XLII}{1}
+题意：用商的求导法则验证两个有理函数的导数。
+
+由 §113 (5)（或 §117 的公式 $R'=(P'Q-PQ')/Q^2$）：
+\[
+\frac{d}{dx}\frac{x}{1+x^2}=\frac{1\cdot(1+x^2)-x\cdot2x}{(1+x^2)^2}=\frac{1-x^2}{(1+x^2)^2};
+\]
+\[
+\frac{d}{dx}\frac{1-x^2}{1+x^2}
+=\frac{-2x(1+x^2)-(1-x^2)\cdot2x}{(1+x^2)^2}
+=\frac{-2x-2x^3-2x+2x^3}{(1+x^2)^2}=-\frac{4x}{(1+x^2)^2}.
+\]
+两式均成立。
+
+\solhead{XLII}{2}
+题意：求两个二次多项式之商的导数。原书公式漏了因子 $2$，下面给出正确结果。
+
+记 $P=ax^2+2bx+c$，$Q=Ax^2+2Bx+C$，则 $P'=2(ax+b)$，$Q'=2(Ax+B)$。由商的法则，
+\[
+\frac{d}{dx}\frac{P}{Q}=\frac{P'Q-PQ'}{Q^2}
+=\frac{2\bigl[(ax+b)Q-(Ax+B)P\bigr]}{Q^2}.
+\]
+展开方括号：$(ax+b)(Ax^2+2Bx+C)-(Ax+B)(ax^2+2bx+c)$ 中 $x^3$ 项系数为 $aA-Aa=0$；$x^2$ 项系数为 $(2aB+bA)-(2Ab+Ba)=aB-Ab$；$x$ 项系数为 $(aC+2bB)-(Ac+2Bb)=aC-Ac$；常数项为 $bC-Bc$。故方括号等于
+\[
+(aB-Ab)x^2+(aC-Ac)x+(bC-Bc).
+\]
+另一方面
+\[
+(ax+b)(Bx+C)-(bx+c)(Ax+B)=(aB-bA)x^2+(aC-cA)x+(bC-cB),
+\]
+与方括号相同。于是正确结果是
+\[
+\boxed{\ \frac{d}{dx}\left(\frac{ax^2+2bx+c}{Ax^2+2Bx+C}\right)
+=\frac{2\bigl[(ax+b)(Bx+C)-(bx+c)(Ax+B)\bigr]}{(Ax^2+2Bx+C)^2}\ },
+\]
+即原书右端应乘以 $2$。（可用特殊值检验：取 $P=x^2$、$Q=1$，公式给出 $2x$，正确；原书公式给出 $x$，错误。）
+% ERRATA: XLII.2 原书公式右端漏因子 2，正确结果见上。 / XLII.2 as printed lacks a factor 2 on the right-hand side; correct result above.
+
+\solhead{XLII}{3}
+题意：$R=P/Q$（设已约成最简形式，$P,Q$ 互素），$Q$ 有 $m$ 重因子 $(x-\alpha)^m$，则 $R'$ 约简后的分母恰含 $(x-\alpha)^{m+1}$。
+
+写 $Q(x)=(x-\alpha)^mQ_1(x)$，其中 $Q_1(\alpha)\ne0$；由互素性 $P(\alpha)\ne0$。则
+\[
+Q'(x)=m(x-\alpha)^{m-1}Q_1(x)+(x-\alpha)^mQ_1'(x)
+=(x-\alpha)^{m-1}\bigl[mQ_1(x)+(x-\alpha)Q_1'(x)\bigr],
+\]
+方括号在 $x=\alpha$ 处等于 $mQ_1(\alpha)\ne0$，故 $Q'$ 恰含 $(x-\alpha)^{m-1}$。由 $R'=(P'Q-PQ')/Q^2$：分子中 $P'Q$ 含 $(x-\alpha)^m$，而 $PQ'$ 恰含 $(x-\alpha)^{m-1}$（因 $P(\alpha)\ne0$），故分子恰含 $(x-\alpha)^{m-1}$（低次项不能被高次项消去）；分母 $Q^2$ 恰含 $(x-\alpha)^{2m}$。约去公因子 $(x-\alpha)^{m-1}$ 后，$R'$ 的分母恰含 $(x-\alpha)^{2m-(m-1)}=(x-\alpha)^{m+1}$，不多不少。$\square$
+（若 $R$ 未约简，结论可不成立，如 $P=Q=(x-\alpha)^m$ 时 $R'=0$；原书默认 $R$ 已约成最简形式。）
+% ERRATA: XLII.3 须假定 P,Q 互素。 / XLII.3 requires P,Q coprime.
+
+\solhead{XLII}{4}
+题意：有理函数的导数，其分母不可能有单因子；故 $1/x$ 不是任何有理函数的导数。
+
+设 $S$ 是有理函数，$R=S'$。若 $S$ 约简后的分母含有因子 $(x-\alpha)^m$（$m\ge1$），由第 3 题，$R$ 约简后的分母恰含 $(x-\alpha)^{m+1}$，指数 $m+1\ge2$；若 $S$ 的分母不含 $x-\alpha$（即 $S$ 在 $\alpha$ 处无极点），则 $R=S'$ 在 $\alpha$ 处也无极点，分母不含 $x-\alpha$。两种情形下 $R$ 的分母都不可能恰含 $(x-\alpha)^1$ 这一单因子。特别地，$1/x$ 的分母含单因子 $x$，故不存在有理函数 $S$ 使 $S'=1/x$。（这正是以后必须引入对数函数的原因之一。）$\square$
+
+\exgroup{XLIII}
+
+\solhead{XLIII}{1}
+题意：求四个代数函数的导数（用链式法则 §113 (6) 与 $x^m$ 的导数公式）。
+
+以下在函数有定义且可微处计算；记号 $\sqrt{\ }$ 取定一支。
+
+(1) $y=\sqrt{(1+x)/(1-x)}=\bigl(\frac{1+x}{1-x}\bigr)^{1/2}$。由链式法则与商的法则，
+\begin{align*}
+\frac{dy}{dx}&=\frac12\Bigl(\frac{1+x}{1-x}\Bigr)^{-1/2}\cdot\frac{(1-x)+(1+x)}{(1-x)^2}\\
+&=\frac{1}{(1-x)^2}\sqrt{\frac{1-x}{1+x}}
+=\frac{1}{(1-x)\sqrt{1-x^2}}\quad(|x|<1).
+\end{align*}
+
+(2) $y=\sqrt{(ax+b)/(cx+d)}$。同理，$\frac{d}{dx}\frac{ax+b}{cx+d}=\frac{ad-bc}{(cx+d)^2}$，故
+\[
+\frac{dy}{dx}=\frac12\sqrt{\frac{cx+d}{ax+b}}\cdot\frac{ad-bc}{(cx+d)^2}
+=\frac{ad-bc}{2\sqrt{ax+b}\,(cx+d)^{3/2}}.
+\]
+
+(3) 记 $P=ax^2+2bx+c$，$Q=Ax^2+2Bx+C$，$y=\sqrt{P/Q}$。则
+\[
+\frac{dy}{dx}=\frac12\sqrt{\frac{Q}{P}}\cdot\frac{P'Q-PQ'}{Q^2}
+=\frac{y}{2}\left(\frac{P'}{P}-\frac{Q'}{Q}\right)
+=y\left(\frac{ax+b}{P}-\frac{Ax+B}{Q}\right),
+\]
+其中用了 $P'=2(ax+b)$、$Q'=2(Ax+B)$。也可写成 $\dfrac{(ax+b)Q-(Ax+B)P}{\sqrt{P}\,Q^{3/2}}$。
+
+(4) $y=(ax+b)^m(cx+d)^n$（$m,n$ 有理数）。由乘积法则与 §118 的公式 $\frac{d}{dx}(ax+b)^m=ma(ax+b)^{m-1}$，
+\begin{align*}
+\frac{dy}{dx}
+&=ma(ax+b)^{m-1}(cx+d)^n+nc(ax+b)^m(cx+d)^{n-1}\\
+&=(ax+b)^{m-1}(cx+d)^{n-1}\bigl[ma(cx+d)+nc(ax+b)\bigr]\\
+&=y\left(\frac{ma}{ax+b}+\frac{nc}{cx+d}\right).
+\end{align*}
+
+\solhead{XLIII}{2}
+题意：验证 $x/\sqrt{a^2\pm x^2}$ 的导数。
+
+用商的法则与链式法则：$\frac{d}{dx}\sqrt{a^2+x^2}=\frac{x}{\sqrt{a^2+x^2}}$，故
+\[
+\frac{d}{dx}\frac{x}{\sqrt{a^2+x^2}}
+=\frac{\sqrt{a^2+x^2}-x\cdot\frac{x}{\sqrt{a^2+x^2}}}{a^2+x^2}
+=\frac{(a^2+x^2)-x^2}{(a^2+x^2)^{3/2}}
+=\frac{a^2}{(a^2+x^2)^{3/2}}.
+\]
+同理 $\frac{d}{dx}\sqrt{a^2-x^2}=-\frac{x}{\sqrt{a^2-x^2}}$（$|x|<|a|$），故
+\[
+\frac{d}{dx}\frac{x}{\sqrt{a^2-x^2}}
+=\frac{\sqrt{a^2-x^2}+x\cdot\frac{x}{\sqrt{a^2-x^2}}}{a^2-x^2}
+=\frac{(a^2-x^2)+x^2}{(a^2-x^2)^{3/2}}
+=\frac{a^2}{(a^2-x^2)^{3/2}}.
+\]
+两式均成立。
+
+\solhead{XLIII}{3}
+题意：隐函数求导：由方程对 $x$ 求导，解出 $dy/dx$（在 $y$ 可微且分母不为零处）。
+
+(i) $ax^2+2hxy+by^2+2gx+2fy+c=0$。逐项对 $x$ 求导（$y$ 是 $x$ 的函数，用乘积与链式法则）：
+\[
+2ax+2h\Bigl(y+x\frac{dy}{dx}\Bigr)+2by\frac{dy}{dx}+2g+2f\frac{dy}{dx}=0,
+\]
+除以 $2$ 并收集 $dy/dx$ 的项：
+\[
+(hx+by+f)\frac{dy}{dx}=-(ax+hy+g),\qquad
+\frac{dy}{dx}=-\frac{ax+hy+g}{hx+by+f}.
+\]
+
+(ii) $x^5+y^5-5ax^2y^2=0$。对 $x$ 求导：
+\[
+5x^4+5y^4\frac{dy}{dx}-5a\Bigl(2xy^2+2x^2y\frac{dy}{dx}\Bigr)=0,
+\]
+除以 $5$ 并收集 $dy/dx$ 的项：
+\[
+\bigl(y^4-2ax^2y\bigr)\frac{dy}{dx}=2axy^2-x^4,\qquad
+\frac{dy}{dx}=\frac{2axy^2-x^4}{y^4-2ax^2y}
+=\frac{x\,(2ay^2-x^3)}{y\,(y^3-2ax^2)}.
+\]
+（分母为零处切线竖直，隐函数定理的条件不满足，须另行讨论。）

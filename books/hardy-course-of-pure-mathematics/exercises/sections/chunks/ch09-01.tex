@@ -1,0 +1,344 @@
+\chapter{第九章（Chapter IX）习题解答}
+
+\exgroup{LXXXII}
+\solhead{LXXXII}{1}
+题意：由 $\log$ 的积分定义证明 $u>0$ 时 $u/(1+u)<\log(1+u)<u$。
+
+作代换 $s=1+t$，得
+\[
+\log(1+u)=\int_{1}^{1+u}\frac{ds}{s}=\int_{0}^{u}\frac{dt}{1+t}.
+\]
+当 $0<t<u$ 时，$1<1+t<1+u$，故
+\[
+\frac{1}{1+u}<\frac{1}{1+t}<1.
+\]
+在 $[0,u]$ 上积分（被积函数连续且不等式在内部严格成立），得
+\[
+\frac{u}{1+u}<\int_{0}^{u}\frac{dt}{1+t}<u,
+\]
+即 $u/(1+u)<\log(1+u)<u$。与原书提示一致。
+
+\solhead{LXXXII}{2}
+题意：$u>0$ 时证明 $\log(1+u)$ 介于 $u-u^{2}/2$ 与 $u-u^{2}/\{2(1+u)\}$ 之间。
+
+由
+\[
+\frac{1}{1+t}=1-\frac{t}{1+t},
+\]
+积分得原书提示的恒等式
+\[
+\log(1+u)=\int_{0}^{u}\frac{dt}{1+t}=u-\int_{0}^{u}\frac{t\,dt}{1+t}.
+\]
+当 $0<t<u$ 时，$1<1+t<1+u$，故
+\[
+\frac{t}{1+u}<\frac{t}{1+t}<t.
+\]
+积分得
+\[
+\frac{1}{1+u}\int_{0}^{u}t\,dt
+<\int_{0}^{u}\frac{t\,dt}{1+t}
+<\int_{0}^{u}t\,dt,
+\qquad\text{即}\qquad
+\frac{u^{2}}{2(1+u)}<\int_{0}^{u}\frac{t\,dt}{1+t}<\frac{u^{2}}{2}.
+\]
+从 $u$ 中减去并注意不等号方向反转，得到
+\[
+u-\frac{u^{2}}{2}<\log(1+u)<u-\frac{u^{2}}{2(1+u)},
+\]
+正是要证的结论。
+
+\solhead{LXXXII}{3}
+题意：$0<u<1$ 时证明 $u<-\log(1-u)<u/(1-u)$。
+
+作代换 $s=1-t$，得
+\[
+-\log(1-u)=-\int_{1}^{1-u}\frac{ds}{s}=\int_{0}^{u}\frac{dt}{1-t}.
+\]
+当 $0<t<u<1$ 时，$1-u<1-t<1$，故
+\[
+1<\frac{1}{1-t}<\frac{1}{1-u}.
+\]
+在 $[0,u]$ 上积分，得
+\[
+u<\int_{0}^{u}\frac{dt}{1-t}<\frac{u}{1-u},
+\]
+即 $u<-\log(1-u)<u/(1-u)$。
+
+\solhead{LXXXII}{4}
+题意：证明 $\lim_{x\to1}\log x/(x-1)=\lim_{t\to0}\log(1+t)/t=1$。
+
+先设 $t>0$。由第 1 题的不等式除以 $t$，得
+\[
+\frac{1}{1+t}<\frac{\log(1+t)}{t}<1,
+\]
+由夹逼定理，右极限为 $1$。
+
+再设 $-1<t<0$，记 $u=-t$，则 $0<u<1$，且
+\[
+\frac{\log(1+t)}{t}=\frac{\log(1-u)}{-u}=\frac{-\log(1-u)}{u}.
+\]
+由第 3 题除以 $u$，得
+\[
+1<\frac{-\log(1-u)}{u}<\frac{1}{1-u},
+\]
+当 $u\to0^{+}$（即 $t\to0^{-}$）时两端都趋于 $1$，故左极限也是 $1$。于是
+\[
+\lim_{t\to0}\frac{\log(1+t)}{t}=1.
+\]
+最后令 $t=x-1$，则 $x\to1$ 等价于 $t\to0$，且 $\log x/(x-1)=\log(1+t)/t$，故
+\[
+\lim_{x\to1}\frac{\log x}{x-1}=1.
+\]
+（这也正是 $\log x$ 在 $x=1$ 处的导数 $1/x\big|_{x=1}=1$。）
+
+\exgroup{LXXXIII}
+\solhead{LXXXIII}{1}
+题意：证明泛函方程 $f(xy)=f(x)+f(y)$（$x,y>0$）的可微解本质上只有 $\log x$ 的常数倍。
+
+设 $f$ 在 $(0,\infty)$ 上可微且满足 $f(xy)=f(x)+f(y)$。固定 $y$ 对 $x$ 求导，固定 $x$ 对 $y$ 求导，得
+\[
+yf'(xy)=f'(x),\qquad xf'(xy)=f'(y).
+\]
+两式分别乘以 $x$、$y$，左端都等于 $xyf'(xy)$，故
+\[
+xf'(x)=yf'(y)\qquad(x>0,\ y>0).
+\]
+左端只依赖于 $x$、右端只依赖于 $y$，而等式对一切 $x,y$ 成立，所以两端都等于同一个常数 $C$：
+\[
+xf'(x)=C,\qquad f'(x)=\frac{C}{x}.
+\]
+积分得 $f(x)=C\log x+C'$。再把 $x=y=1$ 代入原方程得 $f(1)=2f(1)$，即 $f(1)=0$，而 $C\log1+C'=C'$，故 $C'=0$。于是
+\[
+f(x)=C\log x.
+\]
+反过来，任何这样的 $f$ 的确满足方程；$C=0$ 给出平凡解 $f\equiv0$。所以除常数倍与平凡解外，没有与 $\log x$ 本质不同的可微解。与原书论证一致。
+
+\solhead{LXXXIII}{2}
+题意：用同样方法证明 $f(x)+f(y)=f\bigl((x+y)/(1-xy)\bigr)$ 的可微解本质上只有 $\arctan x$ 的常数倍。
+
+设 $f$ 在含 $0$ 的区间上可微，方程在 $xy\ne1$ 且各量有定义的范围内成立。记
+\[
+z=\frac{x+y}{1-xy}.
+\]
+直接求偏导数：
+\[
+\frac{\partial z}{\partial x}
+=\frac{(1-xy)+(x+y)y}{(1-xy)^{2}}
+=\frac{1+y^{2}}{(1-xy)^{2}},\qquad
+\frac{\partial z}{\partial y}
+=\frac{1+x^{2}}{(1-xy)^{2}}.
+\]
+把原方程分别对 $x$、对 $y$ 求导，得
+\[
+f'(x)=f'(z)\,\frac{1+y^{2}}{(1-xy)^{2}},\qquad
+f'(y)=f'(z)\,\frac{1+x^{2}}{(1-xy)^{2}}.
+\]
+于是
+\[
+\frac{f'(x)}{1+y^{2}}=\frac{f'(y)}{1+x^{2}}=\frac{f'(z)}{(1-xy)^{2}},
+\]
+即
+\[
+(1+x^{2})f'(x)=(1+y^{2})f'(y)
+\]
+对一切容许的 $x,y$ 成立。左端只依赖于 $x$、右端只依赖于 $y$，故两端等于同一常数 $C$：
+\[
+f'(x)=\frac{C}{1+x^{2}},\qquad f(x)=C\arctan x+C'.
+\]
+把 $x=y=0$ 代入原方程得 $2f(0)=f(0)$，即 $f(0)=0$，故 $C'=0$。于是 $f(x)=C\arctan x$；$C=0$ 给出平凡解。除常数倍与平凡解外，没有与 $\arctan x$ 本质不同的可微解。
+
+\exgroup{LXXXIV}
+以下各题中 ``$f$ 比 $F$ 趋于 $\infty$ 更快'' 指 $f/F\to\infty$（$x\to\infty$），``更慢'' 指 $f/F\to0$；趋于零的快慢同理按比值判断。反复用到 §200 的结论：对一切 $\alpha>0$，$(\log x)/x^{\alpha}\to0$；把其中的 $x$ 换成 $\log x$ 或 $\log\log x$，便得 $(\log\log x)/(\log x)^{\alpha}\to0$、$(\log\log\log x)/(\log\log x)^{\alpha}\to0$ 等。
+
+\solhead{LXXXIV}{1}
+题意：在无穷尺度的任意两项之间插入一项，使其增长速度介于两者之间。
+
+设 $f$、$F$ 是序列中的两项，$f$ 在 $F$ 之前，于是 $f,F\to\infty$ 且 $f/F\to\infty$（若次序相反，交换名称即可）。按提示取
+\[
+\phi(x)=\sqrt{f(x)F(x)}.
+\]
+当 $x$ 充分大时 $f,F>0$，$\phi$ 有定义；且 $\phi^{2}=fF\to\infty$，故 $\phi\to\infty$。又
+\[
+\frac{\phi}{F}=\sqrt{\frac{f}{F}}\to\infty,\qquad
+\frac{f}{\phi}=\sqrt{\frac{f}{F}}\to\infty,
+\]
+即 $\phi$ 比 $F$ 增长更快、比 $f$ 增长更慢，正是所需插入的项。提示中的例子 $x^{5/12}=\sqrt{\sqrt{x}\cdot\sqrt[3]{x}}$、$(\log x)^{5/12}=\sqrt{\sqrt{\log x}\cdot\sqrt[3]{\log x}}$ 都是这一构造的特例。
+
+\solhead{LXXXIV}{2}
+题意：求一个比 $\sqrt{x}$ 增长慢、但比一切 $x^{\alpha}$（$\alpha<1/2$ 为有理数）增长快的函数。
+
+取提示中的 $\phi(x)=\sqrt{x}/\log x$（$x>1$）。一方面
+\[
+\frac{\phi(x)}{\sqrt{x}}=\frac{1}{\log x}\to0,
+\]
+故 $\phi$ 比 $\sqrt{x}$ 慢。另一方面，对任意有理数 $\alpha<1/2$，
+\[
+\frac{\phi(x)}{x^{\alpha}}=\frac{x^{1/2-\alpha}}{\log x}\to\infty,
+\]
+因为由 §200，$(\log x)/x^{1/2-\alpha}\to0$（指数 $1/2-\alpha>0$），取倒数即得。故 $\phi$ 比每个这样的 $x^{\alpha}$ 都快；特别取 $\alpha=0$ 知 $\phi\to\infty$。
+
+更一般地，$\sqrt{x}/(\log x)^{\beta}$（$\beta$ 为任意正有理数）也可以：它与 $\sqrt{x}$ 之比为 $(\log x)^{-\beta}\to0$；而对 $\alpha<1/2$，由 $\log x=o(x^{\eta})$ 对一切 $\eta>0$ 成立，得 $(\log x)^{\beta}=o(x^{\beta\eta})$，取 $\eta=(1/2-\alpha)/(2\beta)$ 便知 $(\log x)^{\beta}=o(x^{1/2-\alpha})$，即 $\sqrt{x}/\{(\log x)^{\beta}x^{\alpha}\}\to\infty$。与原书提示一致。
+
+\solhead{LXXXIV}{3}
+题意：求一个比 $\sqrt{x}$ 增长慢、但比 $\sqrt{x}/(\log x)^{\alpha}$ 增长快的函数。
+
+取提示中的 $\phi(x)=\sqrt{x}/\log\log x$（$x$ 充分大）。一方面
+\[
+\frac{\phi(x)}{\sqrt{x}}=\frac{1}{\log\log x}\to0,
+\]
+故 $\phi$ 比 $\sqrt{x}$ 慢。另一方面，当 $\alpha>0$ 时
+\[
+\frac{\phi(x)}{\sqrt{x}/(\log x)^{\alpha}}
+=\frac{(\log x)^{\alpha}}{\log\log x}\to\infty,
+\]
+因为令 $y=\log x$，由 §200 知 $(\log y)/y^{\alpha}\to0$，取倒数即得。所以 $\phi$ 比每个 $\sqrt{x}/(\log x)^{\alpha}$（$\alpha>0$）都快，特别地 $\phi\to\infty$。这说明第 2 题给出的函数列 $\sqrt{x}/(\log x)^{\beta}$ 仍不完备：总能再插入增长更慢的新函数，即原书所说对数尺度的不完备性。
+
+注：原书题面称 $\alpha$ 为``任意有理数''，但结论只对 $\alpha>0$ 成立；若 $\alpha\le0$，则 $\sqrt{x}/(\log x)^{\alpha}\ge\sqrt{x}$，比 $\phi$ 增长更快，题面结论不成立。此处按 $\alpha>0$ 理解。
+% ERRATA: LXXXIV.3 原文 alpha 为任意有理数，应为正有理数；alpha<=0 时所给函数不满足要求。
+
+\solhead{LXXXIV}{4}
+题意：讨论 $f(x)=x^{\alpha-\beta}(\log x)^{\alpha'-\beta'}(\log\log x)^{\alpha''-\beta''}$ 当 $x\to\infty$ 时的表现（指数为有理数，$x$ 充分大使 $\log\log x>0$）。
+
+思路：先看 $x$ 的指数，它支配一切对数因子；若 $x$ 的指数消失，再看 $\log x$ 的指数，它支配 $\log\log x$ 的因子；最后看 $\log\log x$ 的指数。
+
+为此注意：对任意有理数 $A,B$ 与任意 $\delta>0$，记 $g(x)=(\log x)^{A}(\log\log x)^{B}$，则
+\[
+x^{-\delta}\ll g(x)\ll x^{\delta},
+\qquad\text{即}\qquad
+\frac{g(x)}{x^{\delta}}\to0,\quad \frac{x^{-\delta}}{g(x)}\to0.
+\]
+事实上 $g$ 与 $1/g$ 都是同形状的对数幂乘积，而负指数因子在 $x$ 大时不超过 $1$、正指数因子由 §200 是 $o(x^{\eta})$（$\eta$ 可任意小），故 $g=o(x^{\delta})$ 且 $1/g=o(x^{\delta})$，两式随之成立。同理，对任意有理数 $B$ 与 $\delta>0$，
+\[
+(\log x)^{-\delta}\ll(\log\log x)^{B}\ll(\log x)^{\delta}
+\]
+（在 §200 中以 $\log x$ 代 $x$）。
+
+情形一：$\alpha>\beta$。取 $0<\delta<\alpha-\beta$，由上式 $g(x)\gg x^{-\delta}$，故
+\[
+f(x)=x^{\alpha-\beta}g(x)\gg x^{\alpha-\beta-\delta}\to\infty,
+\]
+即 $f(x)\to\infty$。情形 $\alpha<\beta$ 对 $1/f$ 用同一论证，得 $f(x)\to0$。
+
+情形二：$\alpha=\beta$，$\alpha'>\beta'$。此时 $f(x)=(\log x)^{\alpha'-\beta'}(\log\log x)^{\alpha''-\beta''}$，而 $(\log\log x)^{\alpha''-\beta''}\gg(\log x)^{-\delta}$ 对任意 $\delta>0$ 成立，取 $\delta<(\alpha'-\beta')/2$ 得 $f(x)\to\infty$。$\alpha=\beta$、$\alpha'<\beta'$ 时同理 $f(x)\to0$。
+
+情形三：$\alpha=\beta$，$\alpha'=\beta'$。此时 $f(x)=(\log\log x)^{\alpha''-\beta''}$，故 $\alpha''>\beta''$ 时 $f(x)\to\infty$，$\alpha''<\beta''$ 时 $f(x)\to0$；而 $\alpha''=\beta''$ 时 $f(x)\equiv1$，极限为 $1$（原书提示未单列此情形）。
+
+综上：$f(x)\to\infty$ 当且仅当 $(\alpha,\alpha',\alpha'')$ 在字典序下大于 $(\beta,\beta',\beta'')$；$f(x)\to0$ 当且仅当字典序下小于；三组指数全相等时 $f\equiv1$。与原书提示一致（补上全相等情形）。
+
+\solhead{LXXXIV}{5}
+题意：按 $x\to\infty$ 时趋于 $\infty$ 的快慢排列四个函数。
+
+记
+\[
+A=\frac{x}{\sqrt{\log x}},\quad
+B=\frac{x\sqrt{\log x}}{\log\log x},\quad
+C=\frac{x\log\log x}{\sqrt{\log x}},\quad
+D=\frac{x\log\log\log x}{\sqrt{\log\log x}}.
+\]
+两两作比（用 §200 及其对 $\log x$、$\log\log x$ 的对应结论）：
+\[
+\frac{B}{D}=\frac{\sqrt{\log x}}{\sqrt{\log\log x}\,\log\log\log x}\to\infty,\qquad
+\frac{D}{C}=\frac{\sqrt{\log x}\,\log\log\log x}{(\log\log x)^{3/2}}\to\infty,
+\]
+\[
+\frac{C}{A}=\log\log x\to\infty.
+\]
+其中 $B/D\to\infty$ 是因为 $\sqrt{\log x}$ 支配 $(\log\log x)^{1/2}\log\log\log x$；$D/C\to\infty$ 是因为令 $y=\log x$ 后 $(\log y)^{3/2}/y^{1/2}\to0$ 而 $\log\log\log x\to\infty$。于是
+\[
+B\ \text{最快},\quad D\ \text{次之},\quad C\ \text{再次},\quad A\ \text{最慢},
+\]
+即按趋于无穷由快到慢为
+\[
+\frac{x\sqrt{\log x}}{\log\log x}\;\succ\;
+\frac{x\log\log\log x}{\sqrt{\log\log x}}\;\succ\;
+\frac{x\log\log x}{\sqrt{\log x}}\;\succ\;
+\frac{x}{\sqrt{\log x}}.
+\]
+四者确实都趋于 $\infty$：最慢的 $A=x/\sqrt{\log x}\to\infty$（因 $\sqrt{\log x}=o(x)$），其余更快。
+
+\solhead{LXXXIV}{6}
+题意：按 $x\to\infty$ 时趋于零的快慢排列四个函数。
+
+记
+\[
+a=\frac{\log\log x}{x\log x},\quad
+b=\frac{\log x}{x},\quad
+c=\frac{x\log\log x}{\sqrt{x^{2}+1}},\quad
+d=\frac{\sqrt{x+1}}{x(\log x)^{2}}.
+\]
+先注意第三个函数并不趋于零：
+\[
+c=\frac{\log\log x}{\sqrt{1+1/x^{2}}}\to\infty,
+\]
+因为 $x/\sqrt{x^{2}+1}=1/\sqrt{1+1/x^{2}}\to1$ 而 $\log\log x\to\infty$。所以它排在最后（实际上根本不趋于零，见下方注）。
+
+其余三者都趋于零（由 §200，$\log x=o(x)$、$\sqrt{x}=o(x)$ 等）。两两作比：
+\[
+\frac{a}{b}=\frac{\log\log x}{(\log x)^{2}}\to0,\qquad
+\frac{b}{d}=\frac{(\log x)^{3}}{\sqrt{x+1}}\to0,
+\]
+后者由 §200 知 $(\log x)^{3}=o(x^{1/2})$。故 $a$ 比 $b$ 趋于零更快，$b$ 比 $d$ 更快。按趋于零由快到慢排列为
+\[
+\frac{\log\log x}{x\log x}\;\succ\;
+\frac{\log x}{x}\;\succ\;
+\frac{\sqrt{x+1}}{x(\log x)^{2}}\;\succ\;
+\frac{x\log\log x}{\sqrt{x^{2}+1}}\ (\text{趋于 }\infty).
+\]
+注：题面要求按``趋于零的快慢''排列，但第三个函数趋于 $\infty$ 而非 $0$；译文照译，此处指出并把它排在末尾。
+% ERRATA: LXXXIV.6 第三个函数 x log log x/sqrt{x^2+1} 趋于 infinity，不趋于 0，与题面不合。
+
+\solhead{LXXXIV}{7}
+题意：按 $x\to+0$ 时趋于零的快慢排列四个函数。
+
+记 $L=\log(1/x)$，则 $x\to+0$ 时 $L\to\infty$，且由 §201，$x^{\alpha}L\to0$ 对一切 $\alpha>0$ 成立。再用 $\sin x/x\to1$、$(1-\cos x)/x^{2}\to1/2$。四个函数（$x$ 充分小使 $\log\log(1/x)>0$）为
+\[
+a=x\log L,\quad
+b=\frac{\sqrt{x}}{L},\quad
+c=\sqrt{x\sin x\cdot L},\quad
+d=(1-\cos x)L.
+\]
+它们的量级分别是 $a\asymp x\log L$，$b=\sqrt{x}/L$，$c\sim x\sqrt{L}$（因 $x\sin x\sim x^{2}$），$d\sim \tfrac12x^{2}L$；四者都趋于零。两两作比：
+\[
+\frac{d}{a}\sim\frac{xL}{2\log L}\to0,\qquad
+\frac{a}{c}\sim\frac{\log L}{\sqrt{L}}\to0,\qquad
+\frac{c}{b}\sim\sqrt{x}\,L^{3/2}\to0,
+\]
+其中 $d/a\to0$ 用 $xL\to0$（§201），$a/c\to0$ 用 $(\log L)/\sqrt{L}\to0$（§200 以 $L$ 代 $x$），$c/b\to0$ 用 $\sqrt{x}L^{3/2}\to0$（§201 中取 $\alpha$ 使 $x^{1/2}L^{3/2}=(x^{1/3}L)^{3/2}\to0$）。故按趋于零由快到慢为
+\[
+(1-\cos x)\log(1/x)\;\succ\;
+x\log\log(1/x)\;\succ\;
+\sqrt{x\sin x\log(1/x)}\;\succ\;
+\frac{\sqrt{x}}{\log(1/x)}.
+\]
+
+\solhead{LXXXIV}{8}
+题意：求 $\log\log x$、$\log\log\log x$ 等的导数。
+
+用链式法则与 $D_{x}\log x=1/x$（§197）。当 $x>1$ 时 $\log x>0$，
+\[
+D_{x}\log\log x=\frac{1}{\log x}\cdot D_{x}\log x=\frac{1}{x\log x}.
+\]
+当 $x>e$ 时 $\log\log x>0$，再用一次链式法则：
+\[
+D_{x}\log\log\log x
+=\frac{1}{\log\log x}\cdot D_{x}\log\log x
+=\frac{1}{x\log x\log\log x}.
+\]
+依此类推，$n$ 重对数的导数是 $1/\bigl(x\cdot\log x\cdot\log\log x\cdots\bigr)$，分母为 $x$ 与各层对数之积（直到 $n-1$ 重对数为止），在各层对数均为正的范围内成立。
+
+\solhead{LXXXIV}{9}
+题意：求 $(\log x)^{\alpha}$、$(\log\log x)^{\alpha}$ 等的导数（$\alpha$ 为有理数，在底数为正的范围内）。
+
+用幂函数求导法则与链式法则。当 $x>1$ 时，
+\[
+D_{x}(\log x)^{\alpha}
+=\alpha(\log x)^{\alpha-1}\cdot\frac{1}{x}
+=\frac{\alpha}{x(\log x)^{1-\alpha}}.
+\]
+当 $x>e$ 时，用第 8 题的结果，
+\[
+D_{x}(\log\log x)^{\alpha}
+=\alpha(\log\log x)^{\alpha-1}\cdot\frac{1}{x\log x}
+=\frac{\alpha}{x\log x(\log\log x)^{1-\alpha}}.
+\]
+依此类推，$(\text{$n$ 重对数})^{\alpha}$ 的导数是 $\alpha$ 除以 $x$、各层对数（直到 $n-1$ 重）与 $(\text{$n$ 重对数})^{1-\alpha}$ 之积。

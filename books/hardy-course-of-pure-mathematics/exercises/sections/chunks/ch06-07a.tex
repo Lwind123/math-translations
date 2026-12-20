@@ -1,0 +1,780 @@
+% 本块为第六章续（§140--146），不写 \chapter。
+% 约定：不定积分一律略去任意常数 $+C$；对数积分在被积函数有定义的每个区间上理解，
+% 不同区间上的常数可以不同。
+
+\exgroup{LI}
+
+\solhead{LI}{1}
+题意：求 $\int\sin^{3}x\cos^{2}2x\,dx$，正文已给出两种算法，这里核对并说明两结果只差常数。
+
+由 $\sin^{3}x=\frac14(3\sin x-\sin3x)$ 与 $\cos^{2}2x=\frac12(1+\cos4x)$，
+再用积化和差 $\sin x\cos4x=\frac12(\sin5x-\sin3x)$、
+$\sin3x\cos4x=\frac12(\sin7x-\sin x)$，得
+\[
+\sin^{3}x\cos^{2}2x
+=\frac1{16}\bigl(7\sin x-5\sin3x+3\sin5x-\sin7x\bigr),
+\]
+逐项积分得
+\[
+\int\sin^{3}x\cos^{2}2x\,dx
+=-\frac7{16}\cos x+\frac5{48}\cos3x-\frac3{80}\cos5x+\frac1{112}\cos7x.
+\]
+另一算法：$\cos2x=2\cos^{2}x-1$，$\sin^{2}x=1-\cos^{2}x$，故被积函数等于
+$(4\cos^{4}x-4\cos^{2}x+1)(1-\cos^{2}x)\sin x$；令 $t=\cos x$，
+$dt=-\sin x\,dx$，而
+$(4t^{4}-4t^{2}+1)(1-t^{2})=-(4t^{6}-8t^{4}+5t^{2}-1)$，两个负号相消，得
+\[
+\int\sin^{3}x\cos^{2}2x\,dx
+=\int(4t^{6}-8t^{4}+5t^{2}-1)\,dt
+=\frac47\cos^{7}x-\frac85\cos^{5}x+\frac53\cos^{3}x-\cos x.
+\]
+把第一种结果中的 $\cos3x,\cos5x,\cos7x$ 用 $\cos x$ 的多项式展开，
+即得第二种结果（事实上两式恒等：导数相同，且在 $x=0$ 处同为
+$-\frac{38}{105}$）。
+
+\solhead{LI}{2}
+题意：积分九个三角函数的乘积。方法都是积化和差或降幂，
+把被积函数化为 $\cos kx$、$\sin kx$ 的有限和后逐项积分；
+$\cos^{5}x\sin^{7}x$ 则用代换 $t=\cos x$ 更快。
+
+(1) $\cos ax\cos bx=\frac12[\cos(a-b)x+\cos(a+b)x]$。若 $a\ne\pm b$，
+\[
+\int\cos ax\cos bx\,dx
+=\frac12\left\{\frac{\sin(a-b)x}{a-b}+\frac{\sin(a+b)x}{a+b}\right\}.
+\]
+若 $b=\pm a\ne0$，被积函数为 $\cos^{2}ax$，积分是
+$\frac{x}{2}+\frac{\sin2ax}{4a}$；若 $a=b=0$，积分是 $x$。
+
+(2) $\sin ax\sin bx=\frac12[\cos(a-b)x-\cos(a+b)x]$。若 $a\ne\pm b$，
+\[
+\int\sin ax\sin bx\,dx
+=\frac12\left\{\frac{\sin(a-b)x}{a-b}-\frac{\sin(a+b)x}{a+b}\right\}.
+\]
+若 $b=a\ne0$，得 $\frac{x}{2}-\frac{\sin2ax}{4a}$；
+若 $b=-a\ne0$，被积函数为 $-\sin^{2}ax$，得 $-\frac{x}{2}+\frac{\sin2ax}{4a}$；
+若 $a=b=0$，积分是 $0$。
+
+(3) $\cos ax\sin bx=\frac12[\sin(a+b)x+\sin(b-a)x]$。若 $a\ne\pm b$，
+\[
+\int\cos ax\sin bx\,dx
+=-\frac12\left\{\frac{\cos(a+b)x}{a+b}+\frac{\cos(b-a)x}{b-a}\right\}.
+\]
+若 $b=a\ne0$，得 $\frac{\sin^{2}ax}{2a}$；若 $b=-a\ne0$，得 $-\frac{\sin^{2}ax}{2a}$。
+
+(4) $\displaystyle\int\cos^{2}x\,dx=\int\frac{1+\cos2x}{2}\,dx
+=\frac{x}{2}+\frac{\sin2x}{4}$。
+
+(5) $\displaystyle\int\sin^{3}x\,dx
+=\int\frac{3\sin x-\sin3x}{4}\,dx
+=-\frac{3\cos x}{4}+\frac{\cos3x}{12}$
+（也可写成 $-\cos x+\frac13\cos^{3}x$，两者只差常数）。
+
+(6) $\cos^{4}x=\frac38+\frac12\cos2x+\frac18\cos4x$，故
+\[
+\int\cos^{4}x\,dx=\frac{3x}{8}+\frac{\sin2x}{4}+\frac{\sin4x}{32}.
+\]
+
+(7) $\cos x\cos2x=\frac12(\cos3x+\cos x)$，再乘 $\cos3x$ 并积化和差，
+\[
+\cos x\cos2x\cos3x
+=\frac14+\frac14\cos2x+\frac14\cos4x+\frac14\cos6x,
+\]
+故
+\[
+\int\cos x\cos2x\cos3x\,dx
+=\frac{x}{4}+\frac{\sin2x}{8}+\frac{\sin4x}{16}+\frac{\sin6x}{24}.
+\]
+
+(8) $\cos^{3}2x=\frac14(3\cos2x+\cos6x)$，$\sin^{2}3x=\frac12(1-\cos6x)$，
+相乘并积化和差得
+\[
+\cos^{3}2x\sin^{2}3x
+=-\frac1{16}+\frac38\cos2x-\frac3{16}\cos4x+\frac18\cos6x
+-\frac3{16}\cos8x-\frac1{16}\cos12x,
+\]
+故
+\[
+\int\cos^{3}2x\sin^{2}3x\,dx
+=-\frac{x}{16}+\frac{3\sin2x}{16}-\frac{3\sin4x}{64}
++\frac{\sin6x}{48}-\frac{3\sin8x}{128}-\frac{\sin12x}{192}.
+\]
+
+(9) 令 $t=\cos x$，则 $\sin^{7}x\,dx=-\sin^{6}x\,dt=-(1-t^{2})^{3}\,dt$，于是
+\[
+\int\cos^{5}x\sin^{7}x\,dx
+=-\int t^{5}(1-t^{2})^{3}\,dt
+=-\frac{\cos^{6}x}{6}+\frac{3\cos^{8}x}{8}
+-\frac{3\cos^{10}x}{10}+\frac{\cos^{12}x}{12}.
+\]
+
+\exgroup{LII}
+
+\solhead{LII}{1}
+题意：积分六个「多项式 $\times$ 三角函数」。先把三角部分化为
+$\cos kx$、$\sin kx$ 的有限和，再用分部积分的基本公式
+\begin{align*}
+\int x\cos kx\,dx
+&=\frac{x\sin kx}{k}+\frac{\cos kx}{k^{2}},\\
+\int x^{2}\cos kx\,dx
+&=\Bigl(\frac{x^{2}}{k}-\frac{2}{k^{3}}\Bigr)\sin kx
++\frac{2x}{k^{2}}\cos kx
+\quad(k\ne0),
+\end{align*}
+\[
+\int x^{3}\sin kx\,dx
+=-\frac{x^{3}\cos kx}{k}+\frac{3x^{2}\sin kx}{k^{2}}
++\frac{6x\cos kx}{k^{3}}-\frac{6\sin kx}{k^{4}}\quad(k\ne0),
+\]
+这些都由 §142 的递推反复分部积分得到。
+
+(1) $\displaystyle\int x\sin x\,dx=-x\cos x+\sin x$。
+
+(2) $\displaystyle\int x^{2}\cos x\,dx=x^{2}\sin x+2x\cos x-2\sin x$。
+
+(3) $x^{2}\cos^{2}x=\frac{x^{2}}2+\frac{x^{2}\cos2x}2$，故
+\[
+\int x^{2}\cos^{2}x\,dx
+=\frac{x^{3}}6+\frac{x^{2}\sin2x}{4}+\frac{x\cos2x}{4}-\frac{\sin2x}{8}.
+\]
+
+(4) $\sin^{2}x\sin^{2}2x
+=\frac14-\frac18\cos2x-\frac14\cos4x+\frac18\cos6x$
+（由 $\sin^{2}x=\frac{1-\cos2x}2$、$\sin^{2}2x=\frac{1-\cos4x}2$ 相乘积化和差），故
+\begin{align*}
+\int x^{2}\sin^{2}x\sin^{2}2x\,dx
+=\frac{x^{3}}{12}
+&-\frac18\Bigl[\Bigl(\frac{x^{2}}2-\frac14\Bigr)\sin2x+\frac{x}{2}\cos2x\Bigr]\\
+&-\frac14\Bigl[\Bigl(\frac{x^{2}}4-\frac1{32}\Bigr)\sin4x+\frac{x}{8}\cos4x\Bigr]\\
+&+\frac18\Bigl[\Bigl(\frac{x^{2}}6-\frac1{108}\Bigr)\sin6x+\frac{x}{18}\cos6x\Bigr].
+\end{align*}
+
+(5) $\sin^{2}x\cos^{4}x
+=\frac1{16}+\frac1{32}\cos2x-\frac1{16}\cos4x-\frac1{32}\cos6x$，故
+\[
+\int x\sin^{2}x\cos^{4}x\,dx
+=\frac{x^{2}}{32}+\frac{x\sin2x}{64}+\frac{\cos2x}{128}
+-\frac{x\sin4x}{64}-\frac{\cos4x}{256}
+-\frac{x\sin6x}{192}-\frac{\cos6x}{1152}.
+\]
+
+(6) $\sin^{3}\frac{x}{3}=\frac14\bigl(3\sin\frac{x}{3}-\sin x\bigr)$，用上面的
+$\int x^{3}\sin kx\,dx$ 公式分别取 $k=\frac13$ 与 $k=1$，得
+\begin{align*}
+\int x^{3}\sin^{3}\frac{x}{3}\,dx
+={}&\frac34\Bigl[-3x^{3}\cos\frac{x}{3}+27x^{2}\sin\frac{x}{3}
++162x\cos\frac{x}{3}-486\sin\frac{x}{3}\Bigr]\\
+&-\frac14\bigl[-x^{3}\cos x+3x^{2}\sin x+6x\cos x-6\sin x\bigr].
+\end{align*}
+
+\solhead{LII}{2}
+题意：求多项式 $P,Q$ 使 $\int\{(3x-1)\cos x+(1-2x)\sin x\}\,dx=P\cos x+Q\sin x$。
+
+对右端求导：
+$(P\cos x+Q\sin x)'=(P'+Q)\cos x+(Q'-P)\sin x$。
+于是须
+\[
+P'+Q=3x-1,\qquad Q'-P=1-2x.
+\]
+由第二式 $P$ 的一次项系数为 $2$，由第一式 $Q$ 的一次项系数为 $3$；
+设 $P=2x+p_{0}$，$Q=3x+q_{0}$，代入得
+$2+3x+q_{0}=3x-1$，$3-2x-p_{0}=1-2x$，故 $q_{0}=-3$，$p_{0}=2$。即
+\[
+P=2x+2,\qquad Q=3x-3,
+\]
+求导验算：$((2x+2)\cos x+(3x-3)\sin x)'
+=(3x-1)\cos x+(1-2x)\sin x$，正确。
+
+\solhead{LII}{3}
+题意：证明 $\int x^{n}\cos x\,dx=P_{n}\cos x+Q_{n}\sin x$，
+其中 $P_{n},Q_{n}$ 如题面所示（$n$ 为正整数）。
+
+把 $P_{n},Q_{n}$ 写成有限和（求和到指数不小于 $0$ 为止）：
+\[
+P_{n}=\sum_{2k+1\le n}(-1)^{k}\frac{n!}{(n-2k-1)!}\,x^{\,n-2k-1},
+\qquad
+Q_{n}=\sum_{2k\le n}(-1)^{k}\frac{n!}{(n-2k)!}\,x^{\,n-2k}.
+\]
+对 $P_{n}\cos x+Q_{n}\sin x$ 求导得
+$(P_{n}'+Q_{n})\cos x+(Q_{n}'-P_{n})\sin x$，只需证
+$P_{n}'+Q_{n}=x^{n}$ 与 $Q_{n}'-P_{n}=0$。
+事实上 $Q_{n}$ 中 $k=0$ 的项是 $x^{n}$，而 $k\ge1$ 的项
+$(-1)^{k}\frac{n!}{(n-2k)!}x^{n-2k}$ 恰与 $P_{n}'$ 中
+$j=k-1$ 的项
+$(-1)^{k-1}\frac{n!}{(n-2k+1)!}(n-2k+1)x^{n-2k}
+=(-1)^{k-1}\frac{n!}{(n-2k)!}x^{n-2k}$ 相消，
+故 $P_{n}'+Q_{n}=x^{n}$（末项若为常数，求导为 $0$，不影响相消）。
+同样，$Q_{n}'$ 的每一项
+$(-1)^{k}\frac{n!}{(n-2k-1)!}x^{n-2k-1}$ 正是 $P_{n}$ 的对应项，
+故 $Q_{n}'=P_{n}$。于是导数等于 $x^{n}\cos x$，证毕。
+这也正是 §142 反复分部积分的结果：每分部积分两次，
+$x$ 的幂降低 $2$，系数依次乘上 $n(n-1)$、$(n-2)(n-3)$、$\dots$
+
+\exgroup{LIII}
+
+\solhead{LIII}{1}
+题意：证明 $\int\sec x\,dx=\log|\sec x+\tan x|$ 与
+$\int\csc x\,dx=\log|\tan\frac{x}{2}|$。
+
+用 §143 的代换 $t=\tan\frac{x}{2}$：
+$\sec x=\frac{1+t^{2}}{1-t^{2}}$，$dx=\frac{2\,dt}{1+t^{2}}$，故
+\[
+\int\sec x\,dx=\int\frac{2\,dt}{1-t^{2}}
+=\log\left|\frac{1+t}{1-t}\right|.
+\]
+而 $\sec x+\tan x=\frac{1+\sin x}{\cos x}=\frac{1+t}{1-t}$
+（由 $\sin x=\frac{2t}{1+t^{2}}$、$\cos x=\frac{1-t^{2}}{1+t^{2}}$），
+故 $\int\sec x\,dx=\log|\sec x+\tan x|$。
+又 $\tan\bigl(\frac{\pi}{4}+\frac{x}{2}\bigr)=\frac{1+t}{1-t}$，
+且 $\frac{1+\sin x}{1-\sin x}=(\sec x+\tan x)^{2}$，
+这就给出题面括号中的另两种形式。
+对 $\csc x$：$\csc x=\frac{1+t^{2}}{2t}$，故
+$\int\csc x\,dx=\int\frac{dt}{t}=\log|t|=\log\bigl|\tan\frac{x}{2}\bigr|$。
+
+\solhead{LIII}{2}
+题意：核对六个基本积分。它们都由「分子是分母的导数」或直接求导得到：
+$\tan x=\frac{\sin x}{\cos x}$，分子 $\sin x$ 是 $-\cos x$ 的导数的负值，
+故 $\int\tan x\,dx=-\log|\cos x|$；同理
+$\int\cot x\,dx=\log|\sin x|$。
+$(\tan x)'=\sec^{2}x$，$(\cot x)'=-\csc^{2}x$，
+$(\sec x)'=\sec x\tan x$，$(\csc x)'=-\csc x\cot x$，
+故其余四式成立。
+
+\solhead{LIII}{3}
+题意：当 $a+b>0$ 时求 $\int\frac{dx}{a+b\cos x}$ 的两种形式，
+讨论 $a^{2}=b^{2}$ 的情形，并推出 $a+b<0$ 时的形式。
+
+令 $t=\tan\frac{x}{2}$，则
+\[
+\int\frac{dx}{a+b\cos x}
+=\int\frac{2\,dt}{(a+b)+(a-b)t^{2}}.
+\]
+若 $a^{2}>b^{2}$，由 $a+b>0$ 得 $a-b>0$（两因子乘积 $a^{2}-b^{2}>0$），
+分母是两个正系数之和，于是
+\[
+\int\frac{2\,dt}{(a+b)+(a-b)t^{2}}
+=\frac{2}{\sqrt{a^{2}-b^{2}}}
+\arctan\left\{t\sqrt{\frac{a-b}{a+b}}\right\},
+\]
+这正是第一种形式。若 $a^{2}<b^{2}$，则 $a-b<0$，写成部分分式或用
+$\int\frac{dt}{c^{2}-t^{2}}=\frac1{2c}\log\bigl|\frac{c+t}{c-t}\bigr|$，得
+\[
+\int\frac{2\,dt}{(a+b)-(b-a)t^{2}}
+=\frac{1}{\sqrt{b^{2}-a^{2}}}
+\log\left|\frac{\sqrt{b+a}+t\sqrt{b-a}}{\sqrt{b+a}-t\sqrt{b-a}}\right|,
+\]
+这正是第二种形式。两式求导都可验算回到被积函数。
+
+若 $a^{2}=b^{2}$：在 $a+b>0$ 之下只能 $b=a>0$，
+被积函数为 $\frac1{a(1+\cos x)}=\frac1{2a}\sec^{2}\frac{x}{2}$，
+积分是 $\frac1a\tan\frac{x}{2}=\frac{t}{a}$。
+（形式上的另一情形 $b=-a$ 给出 $a+b=0$，与假设不相容；
+若撇开假设，被积函数为 $\frac1{2a}\csc^{2}\frac{x}{2}$，
+积分是 $-\frac1a\cot\frac{x}{2}$。）
+% ERRATA: 原题在 a+b>0 下仍提 cosec^2(x/2) 的情形，该情形对应 b=-a、a+b=0，与假设矛盾。
+
+若 $a+b<0$，把 $(a,b)$ 换成 $(-a,-b)$ 后 $a+b$ 变号，
+积分变号，由上面结果推出：当 $a^{2}>b^{2}$（此时 $a<0$）时
+\[
+\int\frac{dx}{a+b\cos x}
+=-\frac{2}{\sqrt{a^{2}-b^{2}}}
+\arctan\left\{t\sqrt{\frac{a-b}{a+b}}\right\}
+\]
+（根号内 $\frac{a-b}{a+b}>0$）；当 $a^{2}<b^{2}$ 时
+\[
+\int\frac{dx}{a+b\cos x}
+=\frac{1}{\sqrt{b^{2}-a^{2}}}
+\log\left|\frac{\sqrt{a-b}\,t-\sqrt{-a-b}}{\sqrt{a-b}\,t+\sqrt{-a-b}}\right|;
+\]
+当 $a^{2}=b^{2}$ 时只能 $b=a<0$，积分仍是 $\frac{t}{a}$。
+注意 $t=\tan\frac{x}{2}$ 在 $x=\pi$ 处不连续，
+上述原函数只在不含 $\pi$ 的奇数倍的每个区间上成立，
+跨区间的常数须另行衔接。
+
+\solhead{LIII}{4}
+题意：由 $(a+b\cos x)(a-b\cos y)=a^{2}-b^{2}$（$a>0$，$a^{2}>b^{2}$）
+定义 $y$，证明 $x:0\to\pi$ 时可取 $y:0\to\pi$，并推出积分的反余弦形式。
+
+若 $b=0$ 则方程给出 $\cos y=\cos x$，取 $y=x$ 即可，以下设 $b\ne0$。
+由方程解出
+\[
+\cos y=\frac{a\cos x+b}{a+b\cos x},
+\]
+（验算：$a-b\cos y=\frac{a^{2}-b^{2}}{a+b\cos x}$。）
+因 $a>|b|$，分母 $a+b\cos x>0$ 恒成立。
+右端作为 $c=\cos x$ 的函数导数为 $\frac{a^{2}-b^{2}}{(a+bc)^{2}}>0$，
+故当 $x$ 从 $0$ 增到 $\pi$、$c$ 从 $1$ 减到 $-1$ 时，
+$\cos y$ 从 $1$ 单调减到 $-1$，于是 $[0,\pi]$ 中的 $y$ 从 $0$ 单调增到 $\pi$。
+
+再由 $1-\cos^{2}y=\frac{(a^{2}-b^{2})(1-\cos^{2}x)}{(a+b\cos x)^{2}}$
+且 $0\le x,y\le\pi$ 时正弦非负，得
+$\sin y=\frac{\sqrt{a^{2}-b^{2}}\sin x}{a+b\cos x}$；
+结合 $a-b\cos y=\frac{a^{2}-b^{2}}{a+b\cos x}$ 即得题面第一式
+$\sin x=\frac{\sqrt{a^{2}-b^{2}}\sin y}{a-b\cos y}$。
+对 $\cos y=\frac{a\cos x+b}{a+b\cos x}$ 求导：
+$-\sin y\,\frac{dy}{dx}=-\frac{(a^{2}-b^{2})\sin x}{(a+b\cos x)^{2}}$，
+用 $\sin y$ 的表达式化简得
+\[
+\frac{dy}{dx}=\frac{\sqrt{a^{2}-b^{2}}}{a+b\cos x},
+\qquad\text{即}\qquad
+\frac{dx}{a+b\cos x}=\frac{dy}{\sqrt{a^{2}-b^{2}}}.
+\]
+由此 $\frac{\sin x}{a+b\cos x}\frac{dx}{dy}
+=\frac{\sin x}{\sqrt{a^{2}-b^{2}}}
+=\frac{\sin y}{a-b\cos y}$（用第一式），这是题面第二式。
+积分 $\frac{dx}{a+b\cos x}=\frac{dy}{\sqrt{a^{2}-b^{2}}}$ 并注意 $x=0$ 时 $y=0$，得
+\[
+\int_{0}^{x}\frac{dx}{a+b\cos x}=\frac{y}{\sqrt{a^{2}-b^{2}}}
+=\frac{1}{\sqrt{a^{2}-b^{2}}}
+\arccos\left(\frac{a\cos x+b}{a+b\cos x}\right),
+\qquad 0<x<\pi,
+\]
+即题面公式（作为不定积分只差常数）。
+
+与第 3 题一致：由
+$1-\cos y=\frac{(a-b)(1-\cos x)}{a+b\cos x}$、
+$1+\cos y=\frac{(a+b)(1+\cos x)}{a+b\cos x}$，相除得
+$\tan^{2}\frac{y}{2}=\frac{a-b}{a+b}\tan^{2}\frac{x}{2}$，
+在 $(0,\pi)$ 上取正根，$y=2\arctan\bigl\{t\sqrt{\frac{a-b}{a+b}}\bigr\}$，
+除以 $\sqrt{a^{2}-b^{2}}$ 正是第 3 题第一种形式。
+
+\solhead{LIII}{5}
+题意：说明如何积分 $\frac1{a+b\cos x+c\sin x}$。
+
+若 $b=c=0$，积分是 $x/a$（$a\ne0$）。否则令
+$R=\sqrt{b^{2}+c^{2}}>0$，取 $\alpha$ 使 $\cos\alpha=b/R$、$\sin\alpha=c/R$，则
+$b\cos x+c\sin x=R\cos(x-\alpha)$，积分化为
+$\int\frac{d(x-\alpha)}{a+R\cos(x-\alpha)}$，
+由第 3 题（以 $x-\alpha$ 代 $x$、$R$ 代 $b$）即可写出：
+$a^{2}>R^{2}$ 时为反正切形式，$a^{2}<R^{2}$ 时为对数形式，
+$a^{2}=R^{2}$ 时为 $\frac1a\tan\frac{x-\alpha}{2}$ 型，
+符号规则与第 3 题相同。
+
+\solhead{LIII}{6}
+题意：积分 $\frac{a+b\cos x+c\sin x}{\alpha+\beta\cos x+\gamma\sin x}$。
+
+按提示设
+$a+b\cos x+c\sin x
+=\lambda+\mu(\alpha+\beta\cos x+\gamma\sin x)
++\nu(-\beta\sin x+\gamma\cos x)$，
+比较常数项、$\cos x$、$\sin x$ 的系数：
+\[
+a=\lambda+\mu\alpha,\qquad b=\mu\beta+\nu\gamma,\qquad c=\mu\gamma-\nu\beta.
+\]
+若 $\beta^{2}+\gamma^{2}>0$，由后两式解得
+$\mu=\frac{b\beta+c\gamma}{\beta^{2}+\gamma^{2}}$，
+$\nu=\frac{b\gamma-c\beta}{\beta^{2}+\gamma^{2}}$，
+再由第一式 $\lambda=a-\mu\alpha$。
+注意 $-\beta\sin x+\gamma\cos x$ 正是分母
+$\alpha+\beta\cos x+\gamma\sin x$ 的导数，于是被积函数分解为
+\[
+\mu+\nu\,\frac{(\alpha+\beta\cos x+\gamma\sin x)'}
+{\alpha+\beta\cos x+\gamma\sin x}
++\frac{\lambda}{\alpha+\beta\cos x+\gamma\sin x},
+\]
+积分得
+\[
+\mu x+\nu\log|\alpha+\beta\cos x+\gamma\sin x|
++\lambda\int\frac{dx}{\alpha+\beta\cos x+\gamma\sin x},
+\]
+最后一项由第 5 题求出。若 $\beta=\gamma=0$（$\alpha\ne0$），
+直接积分得 $\frac{ax+b\sin x-c\cos x}{\alpha}$。
+
+\solhead{LIII}{7}
+题意：积分 $\frac1{a\cos^{2}x+2b\cos x\sin x+c\sin^{2}x}$。
+
+分子分母同除以 $\cos^{2}x$ 并令 $t=\tan x$，$dt=\sec^{2}x\,dx$，得
+\[
+\int\frac{dx}{a\cos^{2}x+2b\cos x\sin x+c\sin^{2}x}
+=\int\frac{dt}{ct^{2}+2bt+a}.
+\]
+对右端配方，按判别式 $b^{2}-ac$ 的符号分情形（$c\ne0$ 时）：
+若 $ac-b^{2}>0$，
+\[
+\int\frac{dt}{ct^{2}+2bt+a}
+=\frac1{\sqrt{ac-b^{2}}}\arctan\frac{ct+b}{\sqrt{ac-b^{2}}};
+\]
+若 $ac-b^{2}<0$，
+\[
+\int\frac{dt}{ct^{2}+2bt+a}
+=\frac1{2\sqrt{b^{2}-ac}}
+\log\left|\frac{ct+b-\sqrt{b^{2}-ac}}{ct+b+\sqrt{b^{2}-ac}}\right|;
+\]
+若 $ac=b^{2}$，积分是 $-\frac1{ct+b}$。
+若 $c=0$、$b\ne0$，积分是 $\frac1{2b}\log|a+2bt|$；
+若 $c=b=0$，积分是 $t/a$。各式求导均可验算。
+注意 $t=\tan x$ 在 $x=\frac{\pi}{2}$ 的奇数倍处不连续，
+原函数在每个不含这类点的区间上成立。
+（提示中化为 $A+B\cos2x+C\sin2x$ 的路线同样可行，但 $\tan x$ 代换更直接。）
+
+\exgroup{LIV}
+
+\solhead{LIV}{1}
+题意：抛物线 $y=x^{2}/4a$ 由纵坐标 $x=\xi$ 截下的弓形（即曲线、$x$ 轴与
+$x=\xi$ 之间从原点起的那块区域）的面积与弧长。设 $a>0$、$\xi>0$
+（一般情形把 $a,\xi$ 换成 $|a|,|\xi|$ 即可）。
+
+由 §145，面积为
+\[
+\int_{0}^{\xi}\frac{x^{2}}{4a}\,dx=\frac{\xi^{3}}{12a}.
+\]
+由 §146，$y'=\frac{x}{2a}$，弧长为
+$\int_{0}^{\xi}\sqrt{1+\frac{x^{2}}{4a^{2}}}\,dx$。
+令 $u=\frac{x}{2a}$，用 $\int\sqrt{1+u^{2}}\,du
+=\frac12\bigl(u\sqrt{1+u^{2}}+\log\bigl(u+\sqrt{1+u^{2}}\bigr)\bigr)$，得弧长
+\[
+\frac{\xi}{2}\sqrt{1+\frac{\xi^{2}}{4a^{2}}}
++a\log\left(\frac{\xi+\sqrt{4a^{2}+\xi^{2}}}{2a}\right).
+\]
+
+\solhead{LIV}{2}
+题意：曲线 $ay^{2}=x^{3}$（设 $a>0$，取上半支 $y=x^{3/2}/\sqrt a$，
+$0\le x\le\xi$）的面积与弧长，并核对题面给出的弧长。
+
+面积为
+\[
+\int_{0}^{\xi}\frac{x^{3/2}}{\sqrt a}\,dx=\frac{2}{5\sqrt a}\,\xi^{5/2}.
+\]
+$y'=\frac{3\sqrt x}{2\sqrt a}$，故弧长为
+\[
+\int_{0}^{\xi}\sqrt{1+\frac{9x}{4a}}\,dx
+=\frac{4a}{9}\cdot\frac23\left[\left(1+\frac{9x}{4a}\right)^{3/2}\right]_{0}^{\xi}
+=\frac{8a}{27}\left\{\left(1+\frac{9\xi}{4a}\right)^{3/2}-1\right\},
+\]
+与题面一致。
+
+\solhead{LIV}{3}
+题意：用 §145--146 的公式求圆 $x^{2}+y^{2}=a^{2}$ 与 $x^{2}+y^{2}=2ax$
+的面积与周长（设 $a>0$）。
+
+对第一个圆，上半圆 $y=\sqrt{a^{2}-x^{2}}$。面积是第一象限面积的 $4$ 倍：
+\[
+4\int_{0}^{a}\sqrt{a^{2}-x^{2}}\,dx.
+\]
+令 $x=a\sin\theta$，积分化为
+$4a^{2}\int_{0}^{\pi/2}\cos^{2}\theta\,d\theta
+=4a^{2}\cdot\frac{\pi}{4}=\pi a^{2}$。
+弧长：$y'=-\frac{x}{\sqrt{a^{2}-x^{2}}}$，
+$\sqrt{1+y'^{2}}=\frac{a}{\sqrt{a^{2}-x^{2}}}$，第一象限弧长为
+$\int_{0}^{a}\frac{a\,dx}{\sqrt{a^{2}-x^{2}}}=a\bigl[\arcsin\frac{x}{a}\bigr]_{0}^{a}
+=\frac{\pi a}{2}$，故周长为 $2\pi a$。
+（在 $x=a$ 处 $y'$ 无穷大，积分是反常积分，但收敛，上述计算成立。）
+第二个圆 $x^{2}+y^{2}=2ax$ 即 $(x-a)^{2}+y^{2}=a^{2}$，
+是圆心在 $(a,0)$、半径为 $a$ 的圆，平移不改变面积与周长，
+故面积仍为 $\pi a^{2}$，周长仍为 $2\pi a$。
+
+\solhead{LIV}{4}
+题意：证明椭圆 $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1$ 的面积是 $\pi ab$
+（$a,b>0$）。
+
+上半椭圆 $y=b\sqrt{1-x^{2}/a^{2}}$，面积为第一象限的 $4$ 倍：
+\[
+4\int_{0}^{a}b\sqrt{1-\frac{x^{2}}{a^{2}}}\,dx.
+\]
+令 $x=a\sin\theta$，得
+$4ab\int_{0}^{\pi/2}\cos^{2}\theta\,d\theta
+=4ab\cdot\frac{\pi}{4}=\pi ab$。
+
+\solhead{LIV}{5}
+题意：求 $y=\sin x$ 与 $x$ 轴在 $0\le x\le2\pi$ 之间所围的面积。
+
+$\Phi(x)=-\cos x$ 是 $\sin x$ 的一个原函数。
+$0$ 到 $\pi$ 之间曲线在轴上方，面积为
+$\int_{0}^{\pi}\sin x\,dx=[-\cos x]_{0}^{\pi}=2$；
+$\pi$ 到 $2\pi$ 之间曲线在轴下方，
+$\int_{\pi}^{2\pi}\sin x\,dx=-2$，其绝对值也是 $2$。
+两块都按正数计，全部面积为 $4$。
+若不分段而直接用 $\Phi(2\pi)-\Phi(0)=0$，
+得到的是带符号的面积，正负相消，这正是题面提示所说明的。
+
+\solhead{LIV}{6}
+题意：参数曲线 $x=\phi(t)$、$y=\psi(t)$（导数连续），
+$x$ 随 $t$ 从 $t_{0}$ 到 $t_{1}$ 稳定增加时，
+证明曲线、$x$ 轴与两端纵坐标所围区域的面积除符号外是
+$A(t_{1})-A(t_{0})$，其中 $A(t)=\int\psi(t)\phi'(t)\,dt$。
+
+由 §145，该区域的带符号面积是 $\int_{x_{0}}^{x_{1}}y\,dx$，
+其中 $x_{0}=\phi(t_{0})$、$x_{1}=\phi(t_{1})$，$y$ 看作 $x$ 的函数
+（$x$ 稳定增加保证这有意义）。作代换 $x=\phi(t)$，
+$dx=\phi'(t)\,dt$，$y=\psi(t)$，得
+\[
+\int_{x_{0}}^{x_{1}}y\,dx
+=\int_{t_{0}}^{t_{1}}\psi(t)\phi'(t)\,dt
+=A(t_{1})-A(t_{0}).
+\]
+$y$ 为负或 $x$ 递减时右端带负号，故面积是其绝对值，即「除符号外」相等。
+
+\solhead{LIV}{7}
+题意：单一环路的闭曲线 $C$，任一平行于坐标轴的直线与它至多交于两点，
+参数表示下 $P$ 沿同一方向绕行一周；证明环路面积等于
+$-\int y\frac{dx}{dt}\,dt$、$\int x\frac{dy}{dt}\,dt$、
+$\frac12\int\bigl(x\frac{dy}{dt}-y\frac{dx}{dt}\bigr)\,dt$
+三者中任一个的终值减初值（取正值）。
+
+先设 $P$ 按逆时针方向绕行。由假设，环路可由横坐标最小、最大两点
+分成上下两支：下支 $y=Y_{-}(x)$ 从左向右描绘，
+上支 $y=Y_{+}(x)$ 从右向左描绘。由第 6 题（分段应用），
+\[
+-\oint y\,dx
+=-\left(\int_{x_{\min}}^{x_{\max}}Y_{-}(x)\,dx
++\int_{x_{\max}}^{x_{\min}}Y_{+}(x)\,dx\right)
+=\int_{x_{\min}}^{x_{\max}}\bigl(Y_{+}(x)-Y_{-}(x)\bigr)\,dx,
+\]
+右端正是上下两支之间的面积，即环路面积。
+同理，按纵坐标最小、最大两点把环路分成左右两支，
+$\oint x\,dy$ 等于左右两支之间的面积，也是环路面积。
+第三个积分是前两个的平均：
+$\frac12\oint(x\,dy-y\,dx)
+=\frac12\bigl(\oint x\,dy+(-\oint y\,dx)\bigr)$，
+故也等于环路面积。若绕行方向为顺时针，三者都变号，
+取绝对值即得面积。证毕。
+
+\solhead{LIV}{8}
+题意：用第 7 题求两条参数曲线的面积。
+
+(i) $\frac{x}{a}=\frac{1-t^{2}}{1+t^{2}}$，$\frac{y}{a}=\frac{2t}{1+t^{2}}$。
+这是圆 $x^{2}+y^{2}=a^{2}$（$t$ 从 $-\infty$ 到 $\infty$ 时描绘除点 $(-a,0)$ 外的整圆）。
+$\frac{dx}{dt}=-\frac{4at}{(1+t^{2})^{2}}$，
+$\frac{dy}{dt}=\frac{2a(1-t^{2})}{(1+t^{2})^{2}}$，于是
+\[
+x\frac{dy}{dt}-y\frac{dx}{dt}
+=\frac{2a^{2}(1-t^{2})^{2}+8a^{2}t^{2}}{(1+t^{2})^{3}}
+=\frac{2a^{2}}{1+t^{2}}.
+\]
+面积为
+$\frac12\int_{-\infty}^{\infty}\frac{2a^{2}}{1+t^{2}}\,dt
+=a^{2}\bigl[\arctan t\bigr]_{-\infty}^{\infty}=\pi a^{2}$，
+与第 3 题一致。
+
+(ii) $x=a\cos^{3}t$，$y=b\sin^{3}t$（星形线，$t$ 从 $0$ 到 $2\pi$ 绕行一周）。
+$\frac{dx}{dt}=-3a\cos^{2}t\sin t$，
+$\frac{dy}{dt}=3b\sin^{2}t\cos t$，于是
+$x\frac{dy}{dt}-y\frac{dx}{dt}
+=3ab\sin^{2}t\cos^{2}t$。面积为
+\[
+\frac12\int_{0}^{2\pi}3ab\sin^{2}t\cos^{2}t\,dt
+=\frac{3ab}{2}\cdot\frac{\pi}{4}=\frac{3\pi ab}{8},
+\]
+其中 $\int_{0}^{2\pi}\sin^{2}t\cos^{2}t\,dt
+=\frac14\int_{0}^{2\pi}\sin^{2}2t\,dt=\frac{\pi}{4}$。
+
+\solhead{LIV}{9}
+题意：求笛卡儿叶形线 $x^{3}+y^{3}=3axy$（$a>0$）环路的面积，
+核对提示。
+
+令 $y=tx$，代入得 $x^{3}(1+t^{3})=3atx^{2}$，环路上 $x\ne0$，故
+$x=\frac{3at}{1+t^{3}}$，$y=\frac{3at^{2}}{1+t^{3}}$。
+$t$ 从 $0$ 增到 $\infty$ 时，点从原点出发沿第一象限内的环路回到原点，
+环路恰描绘一次。由 $y=tx$ 得
+$x\frac{dy}{dt}-y\frac{dx}{dt}=x^{2}$，由第 7 题面积为
+\[
+\frac12\int_{0}^{\infty}x^{2}\,dt
+=\frac12\int_{0}^{\infty}\frac{9a^{2}t^{2}}{(1+t^{3})^{2}}\,dt.
+\]
+令 $u=1+t^{3}$，$du=3t^{2}\,dt$，积分化为
+$\frac{3a^{2}}2\int_{1}^{\infty}\frac{du}{u^{2}}=\frac32a^{2}$，
+与提示一致（提示中积分取相反的符号，绝对值相同）。
+
+\solhead{LIV}{10}
+题意：求曲线 $x^{5}+y^{5}=5ax^{2}y^{2}$（$a>0$）环路的面积。
+
+与第 9 题同样令 $y=tx$：$x^{5}(1+t^{5})=5at^{2}x^{4}$，
+环路上 $x\ne0$，故
+$x=\frac{5at^{2}}{1+t^{5}}$，$y=\frac{5at^{3}}{1+t^{5}}$，
+$t$ 从 $0$ 到 $\infty$ 时第一象限内的环路描绘一次。
+面积为
+\[
+\frac12\int_{0}^{\infty}x^{2}\,dt
+=\frac{25a^{2}}2\int_{0}^{\infty}\frac{t^{4}}{(1+t^{5})^{2}}\,dt.
+\]
+令 $u=1+t^{5}$，$du=5t^{4}\,dt$，得面积
+$=\frac{5a^{2}}2\int_{1}^{\infty}\frac{du}{u^{2}}=\frac52a^{2}$。
+
+\solhead{LIV}{11}
+题意：证明 $x=a\sin2t$、$y=a\sin t$ 的一个环路面积是 $\frac43a^{2}$。
+
+$t$ 从 $0$ 到 $\pi$ 时，点从原点出发，经 $(0,a)$（$t=\frac{\pi}{2}$）回到原点，
+描绘出一个环路（$y\ge0$）。$\frac{dx}{dt}=2a\cos2t$，
+$\frac{dy}{dt}=a\cos t$，于是
+\[
+x\frac{dy}{dt}-y\frac{dx}{dt}
+=a^{2}\sin2t\cos t-2a^{2}\sin t\cos2t
+=2a^{2}\sin^{3}t.
+\]
+由第 7 题面积为
+$\frac12\int_{0}^{\pi}2a^{2}\sin^{3}t\,dt
+=a^{2}\cdot\frac43=\frac43a^{2}$，
+其中 $\int_{0}^{\pi}\sin^{3}t\,dt=\frac43$。证毕。
+
+\solhead{LIV}{12}
+题意：椭圆 $x=a\cos t$、$y=b\sin t$ 在 $t_{1}$ 到 $t_{2}$ 之间的弧长
+是 $F(t_{2})-F(t_{1})$，$F(t)=a\int\sqrt{1-e^{2}\sin^{2}t}\,dt$，
+$e$ 为离心率。
+
+$\frac{dx}{dt}=-a\sin t$，$\frac{dy}{dt}=b\cos t$，
+弧长元为 $\sqrt{a^{2}\sin^{2}t+b^{2}\cos^{2}t}\,dt$。
+设 $a\ge b>0$（$a$ 为半长轴），离心率满足 $b^{2}=a^{2}(1-e^{2})$，于是
+$a^{2}\sin^{2}t+b^{2}\cos^{2}t
+=a^{2}\bigl(1-e^{2}\cos^{2}t\bigr)$，
+故 $t_{1}$ 到 $t_{2}$ 的弧长是
+\[
+a\int_{t_{1}}^{t_{2}}\sqrt{1-e^{2}\cos^{2}t}\,dt
+\]
+（取绝对值）。题面把根号内写成 $1-e^{2}\sin^{2}t$：
+这相当于把参数换成 $s=\frac{\pi}{2}-t$（从短轴端点量起）后
+$F$ 的形式，此时弧长是 $|F(s_{2})-F(s_{1})|$，
+其中 $s_{i}=\frac{\pi}{2}-t_{i}$；若 $t$ 仍按题面
+$x=a\cos t$、$y=b\sin t$ 理解，则根号内应为 $\cos^{2}t$
+（在 $t=0$ 处弧长元应为 $b\,dt$，而题面公式给出 $a\,dt$）。
+% ERRATA: 原题 F(t)=a\int\sqrt{1-e^2\sin^2 t}\,dt 与 x=a\cos t,y=b\sin t
+% 不对应（t=0 处应为 b 而非 a）；应为 a\int\sqrt{1-e^2\cos^2 t}\,dt，
+% 或把参数原点移到短轴端点。
+这个积分是椭圆积分，不能用初等函数表出，正如题面括号所说。
+
+\solhead{LIV}{13}
+题意：极坐标 $r=f(\theta)$ 下证明面积与弧长公式，
+并求 (i)--(iv) 四个例子。
+
+先证公式。写 $x=r\cos\theta$，$y=r\sin\theta$，则
+$x\frac{dy}{d\theta}-y\frac{dx}{d\theta}=r^{2}$，
+$\bigl(\frac{dx}{d\theta}\bigr)^{2}+\bigl(\frac{dy}{d\theta}\bigr)^{2}
+=r^{2}+\bigl(\frac{dr}{d\theta}\bigr)^{2}$。
+由第 7 题（沿两条半径 $\theta=\theta_{1},\theta_{2}$ 的贡献为零，
+因为半径上 $x\,dy-y\,dx=0$），
+$\theta_{1}$ 与 $\theta_{2}$ 之间扇形区域的面积是
+$\frac12\int_{\theta_{1}}^{\theta_{2}}r^{2}\,d\theta
+=F(\theta_{2})-F(\theta_{1})$，
+$F(\theta)=\frac12\int r^{2}\,d\theta$；
+弧长是
+$\int_{\theta_{1}}^{\theta_{2}}\sqrt{r^{2}+(dr/d\theta)^{2}}\,d\theta
+=\Phi(\theta_{2})-\Phi(\theta_{1})$。
+
+(i) $r=2a\sin\theta$（$a>0$，$0\le\theta\le\pi$）是半径为 $a$ 的圆。
+面积 $=\frac12\int_{0}^{\pi}4a^{2}\sin^{2}\theta\,d\theta=\pi a^{2}$。
+$\frac{dr}{d\theta}=2a\cos\theta$，
+$\sqrt{r^{2}+(r')^{2}}=2a$，周长 $=\int_{0}^{\pi}2a\,d\theta=2\pi a$。
+
+(ii) $r=\frac12l\sec^{2}\frac{\theta}{2}=\frac{l}{1+\cos\theta}$（$l>0$），
+这是以原点为焦点、顶点在 $(\frac{l}{2},0)$ 的抛物线，
+通径是直线 $x=0$，其端点对应 $\theta=\pm\frac{\pi}{2}$。
+面积为
+\[
+\frac12\int_{-\pi/2}^{\pi/2}r^{2}\,d\theta
+=\frac{l^{2}}2\int_{-\pi/2}^{\pi/2}\frac{d\theta}{(1+\cos\theta)^{2}}.
+\]
+令 $t=\tan\frac{\theta}{2}$（$\theta=\pm\frac{\pi}{2}$ 对应 $t=\pm1$），
+$r=\frac{l}{2}(1+t^{2})$，$d\theta=\frac{2\,dt}{1+t^{2}}$，得面积
+$=\int_{-1}^{1}\frac{l^{2}(1+t^{2})}{4}\,dt
+=\frac{l^{2}}4\bigl(2+\frac23\bigr)=\frac23l^{2}$。
+弧长：$\frac{dr}{d\theta}=\frac{l}{2}\sec^{2}\frac{\theta}{2}\tan\frac{\theta}{2}$，
+$\sqrt{r^{2}+(r')^{2}}=\frac{l}{2}\sec^{3}\frac{\theta}{2}$，故通径两端之间的弧长为
+\[
+\int_{-\pi/2}^{\pi/2}\frac{l}{2}\sec^{3}\frac{\theta}{2}\,d\theta
+=2l\int_{0}^{\pi/4}\sec^{3}u\,du
+=l\Bigl[\sqrt2+\log\bigl(1+\sqrt2\bigr)\Bigr],
+\]
+其中用了 $\int\sec^{3}u\,du
+=\frac12\bigl(\sec u\tan u+\log|\sec u+\tan u|\bigr)$。
+
+(iii) 蚶线 $r=a+b\cos\theta$，设 $a,b>0$。
+形式地 $\frac12\int_{0}^{2\pi}r^{2}\,d\theta
+=\pi\bigl(a^{2}+\frac{b^{2}}2\bigr)$。
+若 $a>b$，$r$ 恒正，曲线是简单闭曲线，所围面积就是
+$\pi\bigl(a^{2}+\frac{b^{2}}2\bigr)$。
+若 $a=b$，曲线是心脏线，面积为 $\frac32\pi a^{2}$，公式仍成立。
+若 $a<b$，曲线在原点自交，有内环。
+$r=0$ 当 $\cos\theta=-a/b$，记 $\alpha=\arccos(-a/b)\in(\frac{\pi}{2},\pi)$；
+内环由 $\theta$ 从 $\alpha$ 到 $2\pi-\alpha$ 描绘，外环由其余部分描绘。
+由 $\frac12\int r^{2}\,d\theta
+=\frac12\Bigl[\bigl(a^{2}+\frac{b^{2}}2\bigr)\theta
++2ab\sin\theta+\frac{b^{2}}4\sin2\theta\Bigr]$，得内环面积
+\[
+A_{\text{内}}
+=\Bigl(a^{2}+\frac{b^{2}}2\Bigr)\arccos\frac{a}{b}
+-\frac{3a}{2}\sqrt{b^{2}-a^{2}},
+\]
+外环所围面积
+\[
+A_{\text{外}}
+=\pi\Bigl(a^{2}+\frac{b^{2}}2\Bigr)-A_{\text{内}}
+=\Bigl(a^{2}+\frac{b^{2}}2\Bigr)\arccos\Bigl(-\frac{a}{b}\Bigr)
++\frac{3a}{2}\sqrt{b^{2}-a^{2}}.
+\]
+（两环之间的区域面积是 $A_{\text{外}}-A_{\text{内}}$。）
+
+(iv) 第一个椭圆 $\frac1{r^{2}}=a\cos^{2}\theta+2h\cos\theta\sin\theta
++b\sin^{2}\theta$，设二次型正定，即 $a>0$、$ab>h^{2}$。面积为
+\[
+\frac12\int_{0}^{2\pi}
+\frac{d\theta}{a\cos^{2}\theta+2h\cos\theta\sin\theta+b\sin^{2}\theta}.
+\]
+被积函数以 $\pi$ 为周期；在一个周期内分子分母同除以 $\cos^{2}\theta$
+并令 $t=\tan\theta$，积分化为
+$\int_{-\infty}^{\infty}\frac{dt}{at^{2}+2ht+b}$ 的一半再乘以 $2$，
+即总面积 $=\int_{-\infty}^{\infty}\frac{dt}{at^{2}+2ht+b}
+=\frac{\pi}{\sqrt{ab-h^{2}}}$
+（配方后用 $\int_{-\infty}^{\infty}\frac{dt}{t^{2}+c^{2}}=\frac{\pi}{c}$）。
+第二个椭圆 $\frac{l}{r}=1+e\cos\theta$（$l>0$，$0\le e<1$），面积为
+$\frac{l^{2}}2\int_{0}^{2\pi}\frac{d\theta}{(1+e\cos\theta)^{2}}$。
+由习题 LIII 第 3、4 题的方法（或对参数求导：
+$\int_{0}^{2\pi}\frac{d\theta}{A+e\cos\theta}
+=\frac{2\pi}{\sqrt{A^{2}-e^{2}}}$（$A>e$），对 $A$ 求导并令 $A=1$），
+得 $\int_{0}^{2\pi}\frac{d\theta}{(1+e\cos\theta)^{2}}
+=\frac{2\pi}{(1-e^{2})^{3/2}}$，故面积为
+$\dfrac{\pi l^{2}}{(1-e^{2})^{3/2}}$。
+（$e\ge1$ 时曲线是抛物线或双曲线，不围成有限面积。）
+
+\solhead{LIV}{14}
+题意：描绘曲线 $2\theta=\frac{a}{r}+\frac{r}{a}$（$a>0$，取 $r>0$），
+并证明矢径 $\theta=\beta$ 与在 $r=a$、$\theta=1$ 处相切的两支所围面积是
+$\frac23a^{2}(\beta^{2}-1)^{3/2}$（$\beta>1$）。
+
+令 $u=r/a>0$，方程为 $2\theta=u+\frac1u\ge2$，故 $\theta\ge1$，
+等号在 $u=1$ 即 $r=a$、$\theta=1$ 时成立。
+对每个 $\theta>1$，$u$ 有两个互为倒数的值
+$u=\theta\pm\sqrt{\theta^{2}-1}$，即两支
+$r_{\pm}=a\bigl(\theta\pm\sqrt{\theta^{2}-1}\bigr)$，
+在 $\theta=1$ 处相遇。以 $u$ 为参数时 $\theta=\frac12(u+1/u)$，
+在 $u=1$ 处 $\frac{d\theta}{du}=0$ 而 $\frac{dr}{du}=a\ne0$，
+故两支在该点有公共切线（沿矢径方向），即相切。
+当 $\theta\to\infty$ 时，$r_{+}\sim2a\theta$，
+外支像阿基米德螺线一样向外盘旋；
+$r_{-}=a\bigl(\theta-\sqrt{\theta^{2}-1}\bigr)\sim\frac{a}{2\theta}\to0$，
+内支无限盘旋着趋于原点。$\theta<1$ 时（$r>0$）曲线无点。
+
+所求区域是 $1\le\theta\le\beta$ 时两支之间的部分，
+由第 13 题的面积公式，
+\[
+A=\frac12\int_{1}^{\beta}\bigl(r_{+}^{2}-r_{-}^{2}\bigr)\,d\theta.
+\]
+$r_{+}^{2}-r_{-}^{2}
+=a^{2}\bigl[(\theta+\sqrt{\theta^{2}-1})^{2}
+-(\theta-\sqrt{\theta^{2}-1})^{2}\bigr]
+=4a^{2}\theta\sqrt{\theta^{2}-1}$，故
+\[
+A=2a^{2}\int_{1}^{\beta}\theta\sqrt{\theta^{2}-1}\,d\theta
+=2a^{2}\cdot\frac13\bigl(\beta^{2}-1\bigr)^{3/2}
+=\frac23a^{2}\bigl(\beta^{2}-1\bigr)^{3/2},
+\]
+证毕。
+
+\solhead{LIV}{15}
+题意：曲线由 $p=f(r)$ 给出，$r$ 是矢径，
+$p$ 是原点到切线的垂线长；证明弧与两条矢径所围区域的面积
+归结为积分 $\frac12\int\frac{pr\,dr}{\sqrt{r^{2}-p^{2}}}$。
+
+由第 13 题，面积元是 $\frac12r^{2}\,d\theta$，只需把 $d\theta$ 用 $dr$ 表示。
+设 $\phi$ 是矢径与切线之间的夹角。原点到切线的垂线长
+$p=r\sin\phi$；而极坐标中 $\tan\phi=r\frac{d\theta}{dr}$
+（因为沿曲线移动时，径向增量为 $dr$，横向增量为 $r\,d\theta$，
+两者之比是 $\cot\phi$）。
+由 $\sin\phi=p/r$ 得 $\cos\phi=\frac{\sqrt{r^{2}-p^{2}}}{r}$，
+$\tan\phi=\frac{p}{\sqrt{r^{2}-p^{2}}}$，于是
+\[
+r\frac{d\theta}{dr}=\frac{p}{\sqrt{r^{2}-p^{2}}},
+\qquad
+\frac12r^{2}\,d\theta
+=\frac12\,\frac{pr}{\sqrt{r^{2}-p^{2}}}\,dr.
+\]
+把 $p=f(r)$ 代入，面积（除符号外，符号取决于 $r$ 增减的方向）就是
+$\frac12\int\frac{pr\,dr}{\sqrt{r^{2}-p^{2}}}$ 在两条矢径对应的
+$r$ 值之间的定积分。证毕。

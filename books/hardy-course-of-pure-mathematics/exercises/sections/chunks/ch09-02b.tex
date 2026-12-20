@@ -1,0 +1,624 @@
+% 第九章续习题解答：LXXXVI 第 5 题（续）、LXXXVII 第 1--40 题（不写 \chapter）
+
+\exgroup{LXXXVI（续）}
+
+\solhead{LXXXVI}{5}
+题意：由 §208 的 (1) 式 $\lim_{n\to\infty}(1+x/n)^{n}=e^{x}$ 推出 $e^{y}$ 比 $y$ 的任何幂都增长得快，即对任意固定的 $\alpha$，$y^{-\alpha}e^{y}\to\infty\ (y\to+\infty)$。
+
+先取 $t>0$。由二项式定理，$(1+t/n)^{n}\ge1+t$（展开式各项为正，只保留前两项）；令 $n\to\infty$ 并用 §208 的 (1) 式，得
+\[
+e^{t}\ge1+t>t\qquad(t>0).
+\]
+设 $m$ 为正整数，$y>0$。把上式用于 $t=y/(m+1)$ 并作 $m+1$ 次幂：
+\begin{align*}
+&e^{y}=\bigl(e^{y/(m+1)}\bigr)^{m+1}>\left(\frac{y}{m+1}\right)^{m+1},\\
+&\text{故}\qquad
+\frac{e^{y}}{y^{m}}>\frac{y}{(m+1)^{m+1}}\to\infty\quad(y\to+\infty).
+\end{align*}
+对任意实数 $\alpha$，取整数 $m\ge\alpha$，则 $y\ge1$ 时 $y^{\alpha}\le y^{m}$，于是 $e^{y}/y^{\alpha}\ge e^{y}/y^{m}\to\infty$。即 $e^{y}$ 趋于无穷的速度比 $y$ 的任何（固定）幂都快。$\square$
+
+\exgroup{LXXXVII}
+
+\solhead{LXXXVII}{1}
+题意：求 $e^{ax}\cos bx$、$e^{ax}\sin bx$ 的一阶及 $n$ 阶导数。设 $(a,b)\ne(0,0)$（否则两函数为常数 $1$、$0$，结论平凡），$r=\sqrt{a^{2}+b^{2}}$，$\theta$ 由 $\cos\theta=a/r$、$\sin\theta=b/r$ 确定（即 $a+ib=re^{i\theta}$ 的辐角）。
+
+直接求导：
+\[
+D_{x}e^{ax}\cos bx=e^{ax}(a\cos bx-b\sin bx)
+=re^{ax}\bigl(\cos\theta\cos bx-\sin\theta\sin bx\bigr)
+=re^{ax}\cos(bx+\theta),
+\]
+\[
+D_{x}e^{ax}\sin bx=e^{ax}(a\sin bx+b\cos bx)
+=re^{ax}\bigl(\cos\theta\sin bx+\sin\theta\cos bx\bigr)
+=re^{ax}\sin(bx+\theta).
+\]
+每求导一次，振幅乘以 $r$、相位增加 $\theta$；对 $n$ 归纳得
+\[
+D_{x}^{n}e^{ax}\cos bx=r^{n}e^{ax}\cos(bx+n\theta),\qquad
+D_{x}^{n}e^{ax}\sin bx=r^{n}e^{ax}\sin(bx+n\theta).
+\]
+特别地取 $b=0$：此时 $r=|a|$，$\theta=0$ 或 $\pi$（视 $a$ 的符号），$r^{n}\cos n\theta=a^{n}$，故 $D_{x}^{n}e^{ax}=a^{n}e^{ax}$。$\square$
+
+\solhead{LXXXVII}{2}
+题意：描绘衰减振荡曲线 $y=e^{-ax}\sin bx$（$a,b>0$），并求其极大值。
+
+$y$ 的零点为 $x=k\pi/b\ (k\in\mathbb{Z})$，在相邻零点之间符号交替；$|y|\le e^{-ax}$，故 $x\to+\infty$ 时振幅按指数衰减、曲线被夹在包络线 $y=\pm e^{-ax}$ 之间并趋于 $0$；$x\to-\infty$ 时振幅指数增大。
+\[
+y'=e^{-ax}(b\cos bx-a\sin bx)=0\iff \tan bx=\frac{b}{a}.
+\]
+记 $\phi=\arctan(b/a)\in(0,\pi/2)$，驻点为 $bx=\phi+k\pi$。在 $k$ 为偶数时 $\sin bx=b/\sqrt{a^{2}+b^{2}}>0$，为极大值点
+\[
+x_{k}=\frac{\phi+2k\pi}{b},\qquad
+y_{k}=\frac{b}{\sqrt{a^{2}+b^{2}}}\,e^{-ax_{k}}\qquad(k\in\mathbb{Z}),
+\]
+有无穷多个；相邻极大值之比 $y_{k+1}/y_{k}=e^{-2a\pi/b}$ 为常数，故构成等比数列，且每个极大值点都满足 $y=\dfrac{b}{\sqrt{a^{2}+b^{2}}}e^{-ax}$，即位于该曲线上。$k$ 为奇数时得极小值，位于对称的曲线 $y=-\dfrac{b}{\sqrt{a^{2}+b^{2}}}e^{-ax}$ 上。示意图见图示（取 $a,b$ 的一组正数值）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[->,gray] (-0.3,0)--(7.2,0) node[right]{$x$};
+\draw[->,gray] (0,-1.9)--(0,1.9) node[above]{$y$};
+\draw[softorange,dashed,thick,domain=0:6.8,samples=100] plot (\x,{1.55*exp(-0.32*\x)});
+\draw[softorange,dashed,thick,domain=0:6.8,samples=100] plot (\x,{-1.55*exp(-0.32*\x)});
+\draw[softgreen,dotted,thick,domain=0:6.8,samples=100] plot (\x,{1.28*exp(-0.32*\x)});
+\draw[deepblue,very thick,domain=0:6.8,samples=300] plot (\x,{1.55*exp(-0.32*\x)*sin(2.4*\x r)});
+\node[deepblue] at (2.1,1.55) {$y=e^{-ax}\sin bx$};
+\node[softorange] at (5.6,0.75) {包络线 $\pm e^{-ax}$};
+\node[softgreen] at (4.6,-0.85) {极大值所在曲线};
+\end{tikzpicture}
+\caption{衰减振荡曲线与包络线（示意图）}
+\end{figure}
+
+\solhead{LXXXVII}{3}
+题意：求 $\int e^{ax}\cos bx\,dx$ 与 $\int e^{ax}\sin bx\,dx$。设 $(a,b)\ne(0,0)$。
+
+记两积分为 $I$、$J$。当 $a\ne0$ 时分部积分（取 $dv=e^{ax}dx$）：
+\[
+I=\frac{e^{ax}\cos bx}{a}+\frac{b}{a}J,\qquad
+J=\frac{e^{ax}\sin bx}{a}-\frac{b}{a}I,
+\]
+即题面提示的 $aI=e^{ax}\cos bx+bJ$，$aJ=e^{ax}\sin bx-bI$。解此线性方程组：第一式乘 $a$、第二式乘 $b$ 后相加（或代入消元），得 $(a^{2}+b^{2})I=e^{ax}(a\cos bx+b\sin bx)$；同理 $(a^{2}+b^{2})J=e^{ax}(a\sin bx-b\cos bx)$。于是
+\begin{align*}
+\int e^{ax}\cos bx\,dx&=\frac{a\cos bx+b\sin bx}{a^{2}+b^{2}}e^{ax}+C,\\
+\int e^{ax}\sin bx\,dx&=\frac{a\sin bx-b\cos bx}{a^{2}+b^{2}}e^{ax}+C.
+\end{align*}
+对右端求导可直接验证两式对一切 $(a,b)\ne(0,0)$（包括 $a=0$）都成立。$\square$
+
+\solhead{LXXXVII}{4}
+题意：求第 2 题曲线在 $x\ge0$ 一侧各“波瓣”的面积。
+
+第 $k$ 块（$k=0,1,2,\dots$）位于 $k\pi/b\le x\le(k+1)\pi/b$，其面积（取绝对值）为
+\[
+A_{k}=\left|\int_{k\pi/b}^{(k+1)\pi/b}e^{-ax}\sin bx\,dx\right|.
+\]
+用第 3 题的原函数 $F(x)=e^{-ax}(-a\sin bx-b\cos bx)/(a^{2}+b^{2})$（即在第 3 题公式中以 $-a$ 代 $a$）：在端点处 $\sin bx=0$，$\cos bx=(-1)^{k}$，故
+\[
+\int_{k\pi/b}^{(k+1)\pi/b}e^{-ax}\sin bx\,dx
+=\frac{b}{a^{2}+b^{2}}(-1)^{k}\Bigl(e^{-ak\pi/b}+e^{-a(k+1)\pi/b}\Bigr),
+\]
+\[
+A_{k}=\frac{b}{a^{2}+b^{2}}\bigl(1+e^{-a\pi/b}\bigr)e^{-ak\pi/b}.
+\]
+相邻面积之比为常数 $e^{-a\pi/b}<1$，构成等比数列；求和得总面积
+\[
+\sum_{k=0}^{\infty}A_{k}
+=\frac{b}{a^{2}+b^{2}}\,\frac{1+e^{-a\pi/b}}{1-e^{-a\pi/b}},
+\]
+与题面一致。$\square$
+
+\solhead{LXXXVII}{5}
+题意：求 $\int_{0}^{\infty}e^{-ax}\cos bx\,dx$ 与 $\int_{0}^{\infty}e^{-ax}\sin bx\,dx$（$a>0$）。
+
+由第 3 题（以 $-a$ 代 $a$），
+\begin{align*}
+\int_{0}^{R}e^{-ax}\cos bx\,dx
+&=\left[\frac{e^{-ax}(-a\cos bx+b\sin bx)}{a^{2}+b^{2}}\right]_{0}^{R},\\
+\int_{0}^{R}e^{-ax}\sin bx\,dx
+&=\left[\frac{e^{-ax}(-a\sin bx-b\cos bx)}{a^{2}+b^{2}}\right]_{0}^{R}.
+\end{align*}
+$a>0$ 时 $R\to\infty$ 的边界项因 $e^{-aR}\to0$ 而趋于 $0$（三角因子有界），只剩下限处的贡献：
+\[
+\int_{0}^{\infty}e^{-ax}\cos bx\,dx=\frac{a}{a^{2}+b^{2}},\qquad
+\int_{0}^{\infty}e^{-ax}\sin bx\,dx=\frac{b}{a^{2}+b^{2}}.
+\]
+$\square$
+
+\solhead{LXXXVII}{6}
+题意：$I_{n}=\int e^{ax}x^{n}dx$ 的递推公式。
+
+$a=0$ 时 $I_{n}=x^{n+1}/(n+1)+C$。设 $a\ne0$，分部积分（$u=x^{n}$，$dv=e^{ax}dx$）：
+\[
+I_{n}=\frac{e^{ax}x^{n}}{a}-\frac{n}{a}I_{n-1},
+\qquad\text{即}\qquad aI_{n}=e^{ax}x^{n}-nI_{n-1}.
+\]
+由 $I_{0}=e^{ax}/a+C$ 出发递推，可算出一切正整数 $n$ 的 $I_{n}$，结果形如 $e^{ax}\times(x$ 的 $n$ 次多项式$)+C$。$\square$
+
+\solhead{LXXXVII}{7}
+题意：求 $\int_{0}^{\xi}e^{-x}x^{n}dx$ 的闭式及其 $\xi\to\infty$ 的极限。
+
+记 $F_{n}(\xi)=\int_{0}^{\xi}e^{-x}x^{n}dx$。分部积分得 $F_{n}(\xi)=-\xi^{n}e^{-\xi}+nF_{n-1}(\xi)$，且 $F_{0}(\xi)=1-e^{-\xi}$。对 $n$ 归纳展开：
+\[
+F_{n}(\xi)=n!\left(1-e^{-\xi}\sum_{k=0}^{n}\frac{\xi^{k}}{k!}\right)
+=n!\,e^{-\xi}\left(e^{\xi}-1-\xi-\frac{\xi^{2}}{2!}-\dots-\frac{\xi^{n}}{n!}\right),
+\]
+即题面公式（归纳一步：设公式对 $n-1$ 成立，则 $F_{n}=-\xi^{n}e^{-\xi}+n\cdot(n-1)!\bigl(1-e^{-\xi}\sum_{k=0}^{n-1}\xi^{k}/k!\bigr)$，整理即得）。当 $\xi\to\infty$ 时，由习题 LXXXVI 第 5 题 $e^{\xi}$ 比 $\xi^{n}$ 增长快，故 $e^{-\xi}\xi^{k}\to0$（$k\le n$），于是
+\[
+\int_{0}^{\infty}e^{-x}x^{n}dx=n!.
+\]
+$\square$
+
+\solhead{LXXXVII}{8}
+题意：积分 $e^{x}$ 的有理函数 $R(e^{x})$。
+
+令 $u=e^{x}$，即 $x=\log u$，$dx=du/u$，则
+\[
+\int R(e^{x})\,dx=\int\frac{R(u)}{u}\,du,
+\]
+右端是 $u$ 的有理函数的积分，可用部分分式法求出（化为多项式、$\log|u-\alpha|$ 与 $\arctan$ 型项之和），最后把 $u$ 换回 $e^{x}$。$\square$
+
+\solhead{LXXXVII}{9}
+题意：求 $\displaystyle\int\frac{e^{2x}\,dx}{(c^{2}e^{x}+a^{2}e^{-x})(c^{2}e^{x}+b^{2}e^{-x})}$。设 $abc\ne0$（退化情形见末注）。
+
+令 $u=e^{x}$，$dx=du/u$。分母两因子各提出 $u^{-1}$：
+\[
+\text{原积分}=\int\frac{u^{2}}{(c^{2}u+a^{2}u^{-1})(c^{2}u+b^{2}u^{-1})}\cdot\frac{du}{u}
+=\int\frac{u^{3}\,du}{(c^{2}u^{2}+a^{2})(c^{2}u^{2}+b^{2})}.
+\]
+若 $a^{2}\ne b^{2}$，部分分式分解
+\[
+\frac{u^{3}}{(c^{2}u^{2}+a^{2})(c^{2}u^{2}+b^{2})}
+=\frac{1}{c^{2}(a^{2}-b^{2})}
+\left(\frac{a^{2}u}{c^{2}u^{2}+a^{2}}-\frac{b^{2}u}{c^{2}u^{2}+b^{2}}\right)
+\]
+（通分验算：右端分子为 $u\bigl[a^{2}(c^{2}u^{2}+b^{2})-b^{2}(c^{2}u^{2}+a^{2})\bigr]/\bigl[c^{2}(a^{2}-b^{2})\bigr]=u^{3}$ 除以分母，正确）。逐项积分得
+\[
+\int=\frac{1}{2c^{2}(a^{2}-b^{2})}
+\Bigl[a^{2}\log\bigl(c^{2}e^{2x}+a^{2}\bigr)-b^{2}\log\bigl(c^{2}e^{2x}+b^{2}\bigr)\Bigr]+C.
+\]
+若 $a^{2}=b^{2}$（特别地 $a=b$），则积分化为 $\int u^{3}(c^{2}u^{2}+a^{2})^{-2}du$。令 $t=c^{2}u^{2}+a^{2}$，$u\,du=dt/(2c^{2})$，$u^{2}=(t-a^{2})/c^{2}$：
+\[
+\int\frac{u^{3}du}{(c^{2}u^{2}+a^{2})^{2}}
+=\frac{1}{2c^{4}}\int\left(\frac{1}{t}-\frac{a^{2}}{t^{2}}\right)dt
+=\frac{1}{2c^{4}}\left[\log\bigl(c^{2}e^{2x}+a^{2}\bigr)
++\frac{a^{2}}{c^{2}e^{2x}+a^{2}}\right]+C.
+\]
+注：若 $c=0$ 而 $ab\ne0$，被积函数为 $e^{4x}/(a^{2}b^{2})$，积分是 $e^{4x}/(4a^{2}b^{2})+C$；$a$ 或 $b$ 为零时由第 8 题的方法同样可积。$\square$
+
+\solhead{LXXXVII}{10}
+题意：积分多项式型函数 $P(x,e^{ax},e^{bx},\dots)$。
+
+展开多项式 $P$，每一项形如 $Ax^{m}e^{kx}$，其中 $m$ 为非负整数，$k$ 是 $a,b,\dots$ 的非负整系数线性组合（常数 $A$）。只需逐项积分。若 $k=0$，$\int Ax^{m}dx=Ax^{m+1}/(m+1)$；若 $k\ne0$，由第 6 题的递推 $\int x^{m}e^{kx}dx$ 可逐步降幂算出，结果为 $e^{kx}\times(x$ 的 $m$ 次多项式$)$。有限项求和即得原函数的积分。$\square$
+
+\solhead{LXXXVII}{11}
+题意：积分 $P(x,e^{ax},e^{bx},\dots,\cos lx,\cos mx,\dots,\sin lx,\sin mx,\dots)$。
+
+展开 $P$ 后，每一项形如 $Ax^{m}e^{kx}\cos lx$ 或 $Ax^{m}e^{kx}\sin lx$（多个三角因子可用积化和差公式化为单个 $\cos$/$\sin$ 的线性组合，$k$、$l$ 为常数）。用复指数 $\cos lx=\operatorname{Re}e^{ilx}$、$\sin lx=\operatorname{Im}e^{ilx}$，只需积分 $x^{m}e^{(k+il)x}$：当 $k+il\ne0$ 时由第 6 题递推（对复常数 $k+il$ 同样成立）得 $e^{(k+il)x}\times(x$ 的 $m$ 次多项式，复系数$)$，取实部、虚部即得所求；当 $k=l=0$ 时化为多项式积分。等价地，也可设原函数形如 $e^{kx}\bigl(Q(x)\cos lx+R(x)\sin lx\bigr)$（$Q,R$ 为 $m$ 次多项式），求导后比较系数解出 $Q,R$。有限项求和即完成。$\square$
+
+\solhead{LXXXVII}{12}
+题意：证明 $\int_{a}^{\infty}e^{-\lambda x}R(x)dx$ 收敛（$\lambda>0$，$R$ 为有理函数，$a$ 大于 $R$ 的分母的最大（实）根）。
+
+因 $a$ 大于分母的一切实根，$R$ 在 $[a,\infty)$ 上连续；且有理函数至多多项式增长：存在常数 $C$ 与非负整数 $m$ 使 $x\ge a$ 时 $|R(x)|\le C(1+x^{m})$（$x$ 大时由首项控制，紧区间上连续故有界）。由习题 LXXXVI 第 5 题，$e^{\lambda x/2}$ 比 $x^{m}$ 增长快，故 $(1+x^{m})e^{-\lambda x}=O(e^{-\lambda x/2})$（$x\to\infty$），而 $\int^{\infty}e^{-\lambda x/2}dx$ 收敛。由比较判别法，原积分绝对收敛。$\square$
+
+\solhead{LXXXVII}{13}
+题意：证明 $\int_{-\infty}^{\infty}e^{-\lambda x^{2}+\mu x}x^{n}dx$ 收敛（$\lambda>0$，$n$ 为非负整数；$n=0$ 即题面前一积分）。
+
+配方：$-\lambda x^{2}+\mu x=-\lambda\bigl(x-\mu/(2\lambda)\bigr)^{2}+\mu^{2}/(4\lambda)$。只需证 $\int_{-\infty}^{\infty}|x|^{n}e^{-\lambda x^{2}}dx$ 收敛（平移不改变收敛性，$|x|^{n}$ 平移后仍是多项式量级）。当 $|x|\ge1$ 时 $x^{2}\ge|x|$，而由指数函数压倒幂函数，$|x|^{n}e^{-\lambda x^{2}/2}$ 有界，记为 $\le C$；于是
+\[
+|x|^{n}e^{-\lambda x^{2}}\le C e^{-\lambda x^{2}/2}\le C e^{-\lambda|x|/2}\qquad(|x|\ge1),
+\]
+右端在 $\pm\infty$ 处可积。有限区间上被积函数连续。故积分绝对收敛，对一切 $\mu$ 与一切非负整数 $n$ 成立。$\square$
+
+\solhead{LXXXVII}{14}
+题意：画出七个函数的图像并求极值与拐点。逐个用一、二阶导数讨论（$x\log x$ 的定义域为 $x>0$）。
+
+(1) $y=e^{x^{2}}$：偶函数，$y'=2xe^{x^{2}}$，在 $x=0$ 取极小值（也是最小值）$1$；$y''=(2+4x^{2})e^{x^{2}}>0$，处处下凸，无拐点；$x\to\pm\infty$ 时 $y\to+\infty$（比任何指数 $e^{k|x|}$ 都快）。
+
+(2) $y=e^{-x^{2}}$：偶函数，$y'=-2xe^{-x^{2}}$，在 $x=0$ 取极大值（最大值）$1$；$y''=(4x^{2}-2)e^{-x^{2}}$，拐点为 $x=\pm1/\sqrt{2}$，$y=e^{-1/2}\approx0.607$；$x\to\pm\infty$ 时 $y\to0^{+}$，$x$ 轴为水平渐近线（钟形曲线）。
+
+(3) $y=xe^{x}$：$y'=(x+1)e^{x}$，在 $x=-1$ 取极小值 $-1/e\approx-0.368$；$y''=(x+2)e^{x}$，拐点 $(-2,-2e^{-2})$；$x\to-\infty$ 时 $y\to0^{-}$，$x\to+\infty$ 时 $y\to+\infty$；过原点。
+
+(4) $y=xe^{-x}$：$y'=(1-x)e^{-x}$，在 $x=1$ 取极大值 $1/e$；$y''=(x-2)e^{-x}$，拐点 $(2,2e^{-2})$；$x\to-\infty$ 时 $y\to-\infty$，$x\to+\infty$ 时 $y\to0^{+}$；过原点（是 (3) 关于 $y$ 轴的镜像再变号）。
+
+(5) $y=xe^{x^{2}}$：奇函数，$y'=(1+2x^{2})e^{x^{2}}>0$，严格递增，无极值；$y''=(6x+4x^{3})e^{x^{2}}=2x(3+2x^{2})e^{x^{2}}$，只在 $x=0$ 变号，拐点为原点；$x\to\pm\infty$ 时 $y\to\pm\infty$。
+
+(6) $y=xe^{-x^{2}}$：奇函数，$y'=(1-2x^{2})e^{-x^{2}}$，在 $x=1/\sqrt{2}$ 取极大值 $1/\sqrt{2e}\approx0.429$，在 $x=-1/\sqrt{2}$ 取极小值 $-1/\sqrt{2e}$；$y''=(4x^{3}-6x)e^{-x^{2}}=2x(2x^{2}-3)e^{-x^{2}}$，拐点为 $x=0$ 与 $x=\pm\sqrt{3/2}$；$x\to\pm\infty$ 时 $y\to0^{\pm}$。
+
+(7) $y=x\log x\ (x>0)$：$y'=\log x+1$，在 $x=1/e$ 取极小值 $-1/e$；$y''=1/x>0$，处处下凸，无拐点；$x\to0^{+}$ 时 $y\to0^{-}$（由第 35 题），在 $x=1$ 处过零，$x\to\infty$ 时 $y\to\infty$。
+
+其中 (2)、(3)、(6)、(7) 的示意图如下。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[->,gray] (-3.2,0)--(3.4,0) node[right]{$x$};
+\draw[->,gray] (0,-1.6)--(0,1.7) node[above]{$y$};
+\draw[deepblue,very thick,domain=-2.6:2.6,samples=200] plot (\x,{1.35*exp(-\x*\x)});
+\draw[softred,very thick,domain=-2.9:1.35,samples=200] plot (\x,{0.75*\x*exp(\x)});
+\draw[softgreen,very thick,domain=-2.6:2.6,samples=200] plot (\x,{2.2*\x*exp(-\x*\x)});
+\draw[softpurple,very thick,domain=0.03:3.1,samples=200] plot (\x,{0.55*\x*ln(\x)});
+\node[deepblue] at (1.55,1.35) {$e^{-x^{2}}$};
+\node[softred] at (-2.15,-1.25) {$xe^{x}$};
+\node[softgreen] at (2.15,0.55) {$xe^{-x^{2}}$};
+\node[softpurple] at (2.75,1.15) {$x\log x$};
+\end{tikzpicture}
+\caption{第 14 题中四个函数的图像（示意图，纵向比例经压缩）}
+\end{figure}
+
+\solhead{LXXXVII}{15}
+题意：方程 $e^{ax}=bx$（$a,b>0$）的实根个数，并讨论 $a$、$b$ 为负的情形。
+
+$a,b>0$ 时根必为正。曲线 $y=e^{ax}$ 在点 $(\xi,e^{a\xi})$ 处的切线为 $y-e^{a\xi}=ae^{a\xi}(x-\xi)$；它过原点当且仅当 $a\xi=1$，即直线 $y=aex$ 在点 $(1/a,e)$ 处与曲线相切。因 $e^{ax}$ 严格下凸，曲线位于其切线上方：$e^{ax}\ge aex$，等号只在 $x=1/a$ 处成立。于是：$b<ae$ 时 $bx<aex\le e^{ax}$（$x>0$），无根；$b=ae$ 时唯一根 $x=1/a$；$b>ae$ 时函数 $f(x)=e^{ax}-bx$ 满足 $f(0)=1>0$，$f(1/a)=e-b/a<0$，且 $x\to\infty$ 时 $f\to+\infty$，由连续性在 $(0,1/a)$ 与 $(1/a,\infty)$ 内各有一根；又 $f''=a^{2}e^{ax}>0$，$f$ 至多两个零点，故恰有两根。
+
+负号情形：根须使 $bx>0$。
+\begin{itemize}
+\item $a>0$，$b<0$：根 $x<0$。令 $t=-x>0$，方程化为 $e^{-at}=|b|t$，左端从 $1$ 递减到 $0$，右端从 $0$ 递增到 $\infty$，恰有一根（$x<0$）。
+\item $a<0$，$b>0$：根 $x>0$，方程为 $e^{-|a|x}=bx$，同理恰有一根。
+\item $a<0$，$b<0$：根 $x<0$，令 $t=-x$ 化为 $e^{|a|t}=|b|t$，与正号情形相同：$|b|>|a|e$ 时两根，$|b|=|a|e$ 时一根，$|b|<|a|e$ 时无根。
+\item $a=0$：方程 $1=bx$，$b\ne0$ 时一根 $x=1/b$，$b=0$ 时无根；$b=0$、$a\ne0$ 时无根。
+\end{itemize}
+$\square$
+
+\solhead{LXXXVII}{16}
+题意：方程 $e^{x}=1+x$ 与 $e^{x}=1+x+\frac12x^{2}$ 的实根。注意：原书断言后者有三个实根，这是不正确的，见下。
+
+由第 15 题（或 $e^{x}\ge1+x$ 的熟知不等式：函数 $e^{x}-1-x$ 的导数为 $e^{x}-1$，在 $x=0$ 取最小值 $0$），$e^{x}=1+x$ 只有根 $x=0$。
+
+对 $f(x)=e^{x}-1-x-\frac12x^{2}$，$f'(x)=e^{x}-1-x\ge0$，且 $f'(x)=0$ 只在 $x=0$ 处，故 $f$ 严格递增；$f(0)=0$，于是 $f$ 只有唯一实根 $x=0$（$x<0$ 时 $f<0$，$x>0$ 时 $f>0$；例如 $f(-1)=e^{-1}-\frac12<0$）。所以 $e^{x}=1+x+\frac12x^{2}$ 并没有三个不同的实根；$x=0$ 处曲线与抛物线有三重接触（$f(0)=f'(0)=f''(0)=0$，$f'''(0)=1$），这大概是原书说法的来源，但作为“三个实根”则不成立。此处按纠正后的结论作答。% ERRATA: 原书 Ex.16 称三实根，实为唯一根 x=0（三重接触）。
+
+\solhead{LXXXVII}{17}
+题意：画出七个函数的图像。逐个讨论定义域、单调性、渐近线与拐点（第三个设 $a>0$、$b\ne0$，与第 2 题的约定一致）。
+
+(1) $y=\log(x+\sqrt{x^{2}+1})=\operatorname{argsinh}x$：定义域为全体实数，奇函数；$y'=1/\sqrt{x^{2}+1}>0$，严格递增，$y''=-x/(x^{2}+1)^{3/2}$，拐点为原点；$x\to\pm\infty$ 时 $y\sim\pm\log(2|x|)$，增长极慢。
+
+(2) $y=\log\frac{1+x}{1-x}=2\operatorname{argtanh}x$：定义域 $-1<x<1$，奇函数；$y'=2/(1-x^{2})>0$，严格递增，拐点为原点；$x\to1^{-}$ 时 $y\to+\infty$，$x\to-1^{+}$ 时 $y\to-\infty$，$x=\pm1$ 为竖直渐近线。
+
+(3) $y=e^{-ax}\cos^{2}bx\ge0$：零点（也是极小值点，值 $0$）在 $x=(k+\frac12)\pi/b$；在相邻零点之间有一个极大值：由 $y'=-e^{-ax}\cos bx\,(a\cos bx+2b\sin bx)=0$ 得极大值点满足 $\tan bx=-a/(2b)$，极大值为 $\frac{4b^{2}}{a^{2}+4b^{2}}e^{-ax}$，即位于曲线 $y=\frac{4b^{2}}{a^{2}+4b^{2}}e^{-ax}$ 上；$x\to+\infty$ 时振幅衰减到 $0$，$x\to-\infty$ 时振幅指数增大。图像是被包络线 $y=e^{-ax}$ 与 $x$ 轴夹住的“驼峰”串。
+
+(4) $y=e^{-1/x^{2}}\ (x\ne0)$：偶函数，$0<y<1$；$x\to0$ 时 $y\to0$ 且一切导数趋于 $0$（在 $0$ 处异常平坦，补充定义 $y(0)=0$ 后无穷可微）；$x\to\pm\infty$ 时 $y\to1^{-}$；$x>0$ 时递增，$x<0$ 时递减，无极大值（上确界 $1$）；$y''=2e^{-1/x^{2}}(2-3x^{2})/x^{6}$，拐点 $x=\pm\sqrt{2/3}$。
+
+(5) $y=e^{-1/x^{2}}\sqrt{1/x}\ (x>0)$：恒正；$x\to0^{+}$ 与 $x\to\infty$（此时 $y\sim1/\sqrt{x}$）时 $y\to0$；$\log y=-1/x^{2}-\frac12\log x$，导数 $2/x^{3}-1/(2x)$ 在 $x=2$ 处变号，故在 $x=2$ 取最大值 $e^{-1/4}/\sqrt{2}\approx0.551$；拐点由 $y''=0$ 给出，即 $3x^{4}-32x^{2}+16=0$，$x=\sqrt{(16\pm4\sqrt{13})/3}\approx0.73$ 与 $\approx3.18$。
+
+(6) $y=e^{-\cot x}$：周期 $\pi$，在每个区间 $(k\pi,(k+1)\pi)$ 上 $y'=y\csc^{2}x>0$，严格递增，从 $0^{+}$ 升到 $+\infty$（左端点为竖直渐近线方向的下确界 $0$，右端点处 $y\to+\infty$）；$y''=y\csc^{2}x(\cot x-1)^{2}\ge0$，处处下凸，无拐点（$y''=0$ 只在 $\cot x=1$ 处且不变号）。
+
+(7) $y=e^{-\cot^{2}x}$：周期 $\pi$，$0<y\le1$；在 $(0,\pi)$ 上从 $0^{+}$ 升到 $x=\pi/2$ 处的极大值 $1$，再降回 $0^{+}$，关于 $x=\pi/2$ 对称；拐点在 $\cot x=\pm1$ 即 $x=\pi/4$、$3\pi/4$ 处（$y''$ 的符号由 $\cot^{2}x-1$ 决定）。$\square$
+
+\solhead{LXXXVII}{18}
+题意：粗略确定四个方程的实根位置。
+
+(1) $\log(x+\sqrt{x^{2}+1})=x/100$，即 $\operatorname{argsinh}x=x/100$。左端为奇函数，故根关于原点对称，$x=0$ 是一根。$x>0$ 时记 $g(x)=\operatorname{argsinh}x-x/100$：$g'(x)=1/\sqrt{x^{2}+1}-1/100$ 先正后负（在 $x=\sqrt{9999}\approx100$ 处变号），$g$ 先升后降且 $x\to\infty$ 时 $g\to-\infty$（对数增长慢于线性），故恰有一个正根。由 $\operatorname{argsinh}x\approx\log(2x)$（$x$ 大），方程近似 $\log(2x)=x/100$，试值迭代得 $x\approx728.4$。故三根约为 $-728.4$、$0$、$728.4$。
+
+(2) $e^{x}-\frac{2+x}{2-x}=\frac{1}{10\,000}$（$x\ne2$）。$x>2$ 时左端 $=e^{x}+\frac{x+2}{x-2}>e^{2}+1>0$ 且远大于右端，无根。$x<2$ 时记 $f(x)=e^{x}-\frac{2+x}{2-x}-\frac1{10000}$，$f'(x)=e^{x}-\frac{4}{(2-x)^{2}}\le0$（等号只在 $x=0$ 处：$e^{x/2}=2/(2-x)\iff(2-x)e^{x/2}=2$，而左端在 $x=0$ 取最大值 $2$），故 $f$ 严格递减；$x\to-\infty$ 时 $f\to1-\frac1{10000}>0$，$x\to2^{-}$ 时 $f\to-\infty$，恰有一根。在 $x=0$ 附近展开：$e^{x}-\frac{2+x}{2-x}=-\frac{x^{3}}{12}+O(x^{4})$（两边展开到 $x^{2}$ 项相同），故根近似 $x\approx-(12/10000)^{1/3}\approx-0.106$；再迭代一步得 $x\approx-0.110$。
+
+(3) $e^{x}\sin x=7$。须 $\sin x>0$，即 $x\in(2k\pi,(2k+1)\pi)$；$x\le0$ 时 $|e^{x}\sin x|\le1<7$，无根。每个区间 $(2k\pi,(2k+1)\pi)$（$k\ge0$）上函数从 $0$ 升到极大值（在 $x=2k\pi+3\pi/4$ 处，值为 $e^{2k\pi+3\pi/4}/\sqrt2$）再降回 $0$；$k=0$ 时极大值 $e^{3\pi/4}/\sqrt2\approx7.46>7$，$k\ge1$ 时更大，故每区间恰有两根。$k=0$ 的两根约为 $x\approx2.08$ 与 $x\approx2.59$（在极大值点 $3\pi/4\approx2.36$ 两侧）。$k\ge1$ 时两根紧贴区间端点：左根 $x\approx2k\pi+7e^{-2k\pi}$，右根 $x\approx(2k+1)\pi-7e^{-(2k+1)\pi}$；例如 $k=1$ 时约为 $6.296$ 与 $9.424$。
+
+(4) $e^{x^{2}}\sin x=10\,000$。须 $\sin x>0$。在 $(0,\pi)$ 上函数最大值约为 $1157$（在 $x\approx2.98$ 处取得），小于 $10\,000$，无根；在 $(-\pi,0)$ 上 $\sin x<0$，无根。其余每个使 $\sin x>0$ 的区间 $(2k\pi,(2k+1)\pi)$（$k\ge1$）与 $(-(2k+2)\pi,-(2k+1)\pi)$（$k\ge0$）上，$e^{x^{2}}$ 巨大，函数从 $0$ 升到远超 $10\,000$ 的极大值再降回 $0$，各有两根，紧贴端点：端点 $x_{0}$ 附近 $\sin x\approx|x-x_{0}|$，故根与端点的距离约为 $10\,000\,e^{-x_{0}^{2}}$。唯一的例外是区间 $(-2\pi,-\pi)$ 的右根：它与 $-\pi$ 的距离并不极小，解 $e^{(\pi+\delta)^{2}}\sin\delta=10\,000$ 得 $\delta\approx0.171$，即 $x\approx-3.31$；该区间左根则约为 $-2\pi+10\,000e^{-4\pi^{2}}$，与 $-2\pi$ 几乎重合。$\square$
+
+\solhead{LXXXVII}{19}
+题意：双曲函数的定义与图像。由定义 $\cosh x=\frac12(e^{x}+e^{-x})$、$\sinh x=\frac12(e^{x}-e^{-x})$、$\tanh x=\sinh x/\cosh x$、$\coth x=\cosh x/\sinh x$、$\operatorname{sech}x=1/\cosh x$、$\operatorname{cosech}x=1/\sinh x$。
+
+$\cosh x$ 为偶函数，$\cosh x\ge1$，在 $x=0$ 取最小值 $1$，$x\to\pm\infty$ 时 $\sim\frac12e^{|x|}$（悬链线形状）。$\sinh x$ 为奇函数，严格递增，过原点，$x\to\pm\infty$ 时 $\sim\pm\frac12e^{|x|}$。$\tanh x$ 为奇函数，严格递增，$-1<\tanh x<1$，$x\to\pm\infty$ 时趋于 $\pm1$（水平渐近线 $y=\pm1$），过原点且在原点斜率为 $1$。$\coth x$（$x\ne0$）为奇函数，在 $(0,\infty)$ 与 $(-\infty,0)$ 上各严格递减，$x\to0^{\pm}$ 时 $\to\pm\infty$，$x\to\pm\infty$ 时趋于 $\pm1$。$\operatorname{sech}x$ 为偶函数，$0<\operatorname{sech}x\le1$，在 $x=0$ 取最大值 $1$，$x\to\pm\infty$ 时趋于 $0$（钟形）。$\operatorname{cosech}x$（$x\ne0$）为奇函数，符号与 $x$ 相同，$x\to0^{\pm}$ 时 $\to\pm\infty$，$x\to\pm\infty$ 时趋于 $0^{\pm}$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[->,gray] (-3.4,0)--(3.6,0) node[right]{$x$};
+\draw[->,gray] (0,-2.4)--(0,2.6) node[above]{$y$};
+\draw[deepblue,very thick,domain=-1.75:1.75,samples=200] plot (\x,{0.55*(exp(\x)+exp(-\x))/2+0.45});
+\draw[softred,very thick,domain=-1.9:1.9,samples=200] plot (\x,{0.55*(exp(\x)-exp(-\x))/2});
+\draw[softgreen,very thick,domain=-3.2:3.2,samples=200] plot (\x,{(exp(\x)-exp(-\x))/(exp(\x)+exp(-\x))});
+\draw[softpurple,very thick,domain=-3.2:3.2,samples=200] plot (\x,{2/(exp(\x)+exp(-\x))});
+\draw[softorange,dashed] (-3.4,1)--(3.6,1);
+\draw[softorange,dashed] (-3.4,-1)--(3.6,-1);
+\node[deepblue] at (1.9,2.15) {$\cosh x$};
+\node[softred] at (2.25,1.55) {$\sinh x$};
+\node[softgreen] at (2.6,0.72) {$\tanh x$};
+\node[softpurple] at (-1.7,0.45) {$\operatorname{sech}x$};
+\end{tikzpicture}
+\caption{双曲函数图像（示意图，$\cosh x$ 纵向经压缩平移）}
+\end{figure}
+
+\solhead{LXXXVII}{20}
+题意：建立双曲函数的基本恒等式。全部由定义 $\cosh x=\frac12(e^{x}+e^{-x})$、$\sinh x=\frac12(e^{x}-e^{-x})$ 直接验算。
+
+奇偶性：把 $x$ 换成 $-x$，$e^{x}$ 与 $e^{-x}$ 互换，得 $\cosh(-x)=\cosh x$、$\sinh(-x)=-\sinh x$、$\tanh(-x)=-\tanh x$。
+
+平方关系：
+\[
+\cosh^{2}x-\sinh^{2}x=\frac14\bigl[(e^{x}+e^{-x})^{2}-(e^{x}-e^{-x})^{2}\bigr]=e^{x}e^{-x}=1.
+\]
+两边除以 $\cosh^{2}x$ 得 $1-\tanh^{2}x=\operatorname{sech}^{2}x$；除以 $\sinh^{2}x$（$x\ne0$）得 $\coth^{2}x-1=\operatorname{cosech}^{2}x$。
+
+倍角公式：
+\[
+\cosh^{2}x+\sinh^{2}x=\frac14\bigl[(e^{x}+e^{-x})^{2}+(e^{x}-e^{-x})^{2}\bigr]
+=\frac12(e^{2x}+e^{-2x})=\cosh2x,
+\]
+\[
+2\sinh x\cosh x=2\cdot\frac14(e^{2x}-e^{-2x})=\sinh2x.
+\]
+
+和角公式：展开右端，
+\begin{align*}
+\cosh x\cosh y+\sinh x\sinh y
+&=\frac14\bigl[(e^{x}+e^{-x})(e^{y}+e^{-y})+(e^{x}-e^{-x})(e^{y}-e^{-y})\bigr]\\
+&=\frac12\bigl(e^{x+y}+e^{-(x+y)}\bigr)=\cosh(x+y),
+\end{align*}
+同理 $\sinh x\cosh y+\cosh x\sinh y=\frac12\bigl(e^{x+y}-e^{-(x+y)}\bigr)=\sinh(x+y)$。$\square$
+
+\solhead{LXXXVII}{21}
+题意：验证双曲公式可由三角公式经替换 $\cos x\to\cosh x$、$\sin x\to i\sinh x$ 得到。
+
+逐条验算第 20 题的公式。$\cos(-x)=\cos x$ 变为 $\cosh(-x)=\cosh x$；$\sin(-x)=-\sin x$ 变为 $i\sinh(-x)=-i\sinh x$；$\tan(-x)=-\tan x$ 中 $\tan x=\sin x/\cos x\to i\tanh x$，变为 $i\tanh(-x)=-i\tanh x$。$\cos^{2}x+\sin^{2}x=1$ 变为 $\cosh^{2}x+(i\sinh x)^{2}=\cosh^{2}x-\sinh^{2}x=1$；$\sec^{2}x-\tan^{2}x=1$ 变为 $\operatorname{sech}^{2}x-(i\tanh x)^{2}=\operatorname{sech}^{2}x+\tanh^{2}x=1$；$\csc^{2}x-\cot^{2}x=1$ 中 $\csc x\to1/(i\sinh x)=-i\operatorname{cosech}x$、$\cot x\to-i\coth x$，变为 $-\operatorname{cosech}^{2}x+\coth^{2}x=1$。$\cos2x=\cos^{2}x-\sin^{2}x$ 变为 $\cosh2x=\cosh^{2}x+\sinh^{2}x$；$\sin2x=2\sin x\cos x$ 变为 $i\sinh2x=2(i\sinh x)\cosh x$。$\cos(x+y)=\cos x\cos y-\sin x\sin y$ 变为 $\cosh(x+y)=\cosh x\cosh y+\sinh x\sinh y$；$\sin(x+y)=\sin x\cos y+\cos x\sin y$ 变为 $i\sinh(x+y)=i\sinh x\cosh y+i\cosh x\sinh y$。全部吻合。原因（第十章将说明）是 $\cosh x=\cos(ix)$、$\sinh x=-i\sin(ix)$，即双曲函数是虚自变量的圆函数；凡由 $\cos x$、$\sin x$ 的初等性质推出的恒等式都可如此搬运。$\square$
+
+\solhead{LXXXVII}{22}
+题意：用 $\cosh2x$、$\sinh2x$ 表示 $\cosh x$、$\sinh x$，讨论符号。
+
+(i) 由第 20 题，$\cosh2x=2\cosh^{2}x-1=2\sinh^{2}x+1$，故
+\[
+\cosh x=\sqrt{\frac{\cosh2x+1}{2}},\qquad
+\sinh x=\pm\sqrt{\frac{\cosh2x-1}{2}}.
+\]
+$\cosh x>0$ 恒成立，符号无不确定性；$\sinh x$ 的符号与 $x$ 相同，而 $\cosh2x$ 只决定 $|x|$（$\cosh$ 为偶函数），故 $\pm$ 不能由 $\cosh2x$ 本身判定，须另知 $x$ 的符号。
+
+(ii) 记 $t=\sinh2x=2\sinh x\cosh x$。由 $\cosh^{2}x-\sinh^{2}x=1$ 得 $4\sinh^{2}x(1+\sinh^{2}x)=t^{2}$，解出
+\[
+\sinh^{2}x=\frac{-1+\sqrt{1+t^{2}}}{2},\qquad
+\cosh^{2}x=\frac{1+\sqrt{1+t^{2}}}{2}
+\]
+（$\sqrt{1+\sinh^{2}2x}=\cosh2x$，与 (i) 一致）。此处 $\sinh x$ 的符号与 $t=\sinh2x$ 的符号相同（即与 $x$ 相同），$\cosh x$ 取正根：
+\[
+\cosh x=\sqrt{\frac{1+\sqrt{1+\sinh^{2}2x}}{2}},\qquad
+\sinh x=\operatorname{sgn}(x)\sqrt{\frac{-1+\sqrt{1+\sinh^{2}2x}}{2}}.
+\]
+因 $\sinh$ 严格递增，$\sinh2x$ 唯一决定 $x$，故无真正的符号不确定性。$\square$
+
+\solhead{LXXXVII}{23}
+题意：双曲函数的求导公式。由定义直接求导，并用第 20 题的恒等式化简。
+
+$D_{x}\cosh x=\frac12(e^{x}-e^{-x})=\sinh x$；$D_{x}\sinh x=\frac12(e^{x}+e^{-x})=\cosh x$。
+\begin{align*}
+D_{x}\tanh x&=\frac{\cosh^{2}x-\sinh^{2}x}{\cosh^{2}x}=\operatorname{sech}^{2}x,\\
+D_{x}\coth x&=\frac{\sinh^{2}x-\cosh^{2}x}{\sinh^{2}x}=-\operatorname{cosech}^{2}x\ (x\ne0).
+\end{align*}
+\begin{align*}
+D_{x}\operatorname{sech}x&=-\frac{\sinh x}{\cosh^{2}x}=-\operatorname{sech}x\tanh x,\\
+D_{x}\operatorname{cosech}x&=-\frac{\cosh x}{\sinh^{2}x}=-\operatorname{cosech}x\coth x.
+\end{align*}
+\[
+D_{x}\log\cosh x=\frac{\sinh x}{\cosh x}=\tanh x,\qquad
+D_{x}\log|\sinh x|=\frac{\cosh x}{\sinh x}=\coth x\ (x\ne0).
+\]
+\[
+D_{x}\arctan e^{x}=\frac{e^{x}}{1+e^{2x}}=\frac{1}{e^{-x}+e^{x}}=\frac12\operatorname{sech}x.
+\]
+最后一式：$\tanh\frac{x}{2}=\frac{e^{x}-1}{e^{x}+1}$，故
+\[
+D_{x}\log\left|\tanh\frac{x}{2}\right|
+=\frac{1}{\tanh\frac{x}{2}}\cdot\frac12\operatorname{sech}^{2}\frac{x}{2}
+=\frac{1}{2\sinh\frac{x}{2}\cosh\frac{x}{2}}=\frac{1}{\sinh x}=\operatorname{cosech}x\quad(x\ne0).
+\]
+这些公式反过来读即给出相应的积分公式，如 $\int\tanh x\,dx=\log\cosh x+C$、$\int\operatorname{sech}x\,dx=2\arctan e^{x}+C$、$\int\operatorname{cosech}x\,dx=\log|\tanh\frac{x}{2}|+C$。$\square$
+
+\solhead{LXXXVII}{24}
+题意：证明 $\cosh x>1$ 与 $-1<\tanh x<1$。注意第一式在 $x=0$ 处不成立，应修正为 $\cosh x\ge1$。
+
+$\cosh x-1=\frac12(e^{x/2}-e^{-x/2})^{2}\ge0$，等号只在 $x=0$ 处成立；故 $\cosh x\ge1$，$x\ne0$ 时 $\cosh x>1$（原书漏了 $x=0$ 的例外）。又 $\tanh x=\frac{e^{2x}-1}{e^{2x}+1}=1-\frac{2}{e^{2x}+1}$，因 $e^{2x}>0$，得 $-1<\tanh x<1$；或由 $\tanh^{2}x=1-\operatorname{sech}^{2}x<1$ 亦得。% ERRATA: 原书 Ex.24 cosh x>1 应为 >=1。
+
+\solhead{LXXXVII}{25}
+题意：反解 $y=\cosh x$、$y=\sinh x$、$y=\tanh x$。
+
+令 $t=e^{x}>0$。$y=\cosh x=\frac12(t+t^{-1})$ 给出 $t^{2}-2yt+1=0$，$t=y\pm\sqrt{y^{2}-1}$（须 $y\ge1$；两根互为倒数且均为正），故 $x=\log\{y\pm\sqrt{y^{2}-1}\}$。符号不确定源于 $\cosh$ 为偶函数：$y>1$ 时 $x$ 与 $-x$ 给出同一 $y$，两式互为相反数；$y=1$ 时两式同为 $0$。
+
+$y=\sinh x=\frac12(t-t^{-1})$ 给出 $t^{2}-2yt-1=0$，$t=y\pm\sqrt{y^{2}+1}$；负号一根为负，须舍去（$t=e^{x}>0$），故 $x=\log\{y+\sqrt{y^{2}+1}\}$，对一切实 $y$ 成立且唯一。
+
+$y=\tanh x=\frac{t^{2}-1}{t^{2}+1}$ 给出 $t^{2}=\frac{1+y}{1-y}$（须 $-1<y<1$），故 $x=\frac12\log\frac{1+y}{1-y}$，唯一。$\square$
+
+\solhead{LXXXVII}{26}
+题意：反双曲函数的定义域、单值性与图像。
+
+由第 25 题：$\operatorname{argcosh}x=\pm\log\{x+\sqrt{x^{2}-1}\}$，只在 $x\ge1$ 时有定义，$x>1$ 时双值（两支关于 $x$ 轴对称，在 $(1,0)$ 处相接；通常取非负的一支为单值主值）；$\operatorname{argsinh}x=\log\{x+\sqrt{x^{2}+1}\}$ 对一切实 $x$ 有定义、单值、奇函数、严格递增（即第 17 题 (1) 的图像）；$\operatorname{argtanh}x=\frac12\log\frac{1+x}{1-x}$ 在 $-1<x<1$ 时有定义、单值、奇函数、严格递增，$x\to\pm1^{\mp}$ 时趋于 $\pm\infty$（即第 17 题 (2) 图像的一半纵坐标）。三者分别是 $\cosh$、$\sinh$、$\tanh$ 图像关于直线 $y=x$ 的镜像。$\square$
+
+\solhead{LXXXVII}{27}
+题意：$\cos x\cosh y=1$（$|x|<\pi/2$，$y>0$）时求 $y$ 及导数。注意原书公式只在 $x>0$ 时成立，见下修正。
+
+$\cosh y=\sec x\ge1$，由第 25 题 $y=\pm\log\{\sec x+\sqrt{\sec^{2}x-1}\}=\pm\log\{\sec x+|\tan x|\}$；$y>0$（故 $x\ne0$）取正号：
+\[
+y=\log\{\sec x+|\tan x|\}.
+\]
+当 $0<x<\pi/2$ 时 $|\tan x|=\tan x$，即原书公式 $y=\log(\sec x+\tan x)$，求导得
+\[
+D_{x}y=\frac{\sec x\tan x+\sec^{2}x}{\sec x+\tan x}=\sec x,\qquad
+D_{y}x=\frac{1}{D_{x}y}=\cos x=\operatorname{sech}y
+\]
+（末一步用 $\cosh y=\sec x$）。当 $-\pi/2<x<0$ 时 $y=\log(\sec x-\tan x)$，$D_{x}y=-\sec x$，$D_{y}x=-\operatorname{sech}y$。用隐函数求导也可验证：$-\sin x\cosh y+\cos x\sinh y\cdot y'=0$，代入 $\cosh y=\sec x$、$\sinh y=|\tan x|$（$y>0$）得 $y'=\operatorname{sgn}(x)\sec x$。故原书三式应理解为 $x>0$ 的情形；一般情形须带符号 $\operatorname{sgn}(x)$。% ERRATA: 原书 Ex.27 漏 x<0 时的绝对值与符号。
+
+\solhead{LXXXVII}{28}
+题意：证明 $\int dx/\sqrt{x^{2}+a^{2}}=\operatorname{argsinh}(x/a)+C$ 与 $\int dx/\sqrt{x^{2}-a^{2}}$ 的相应公式（$a>0$）。
+
+由第 25、26 题 $\operatorname{argsinh}u=\log\{u+\sqrt{u^{2}+1}\}$，求导：
+\[
+D_{x}\operatorname{argsinh}\frac{x}{a}
+=\frac{1}{\sqrt{(x/a)^{2}+1}}\cdot\frac1a=\frac{1}{\sqrt{x^{2}+a^{2}}},
+\]
+故 $\int dx/\sqrt{x^{2}+a^{2}}=\operatorname{argsinh}(x/a)+C$（对一切实 $x$）。
+
+$x>a$ 时 $\operatorname{argcosh}(x/a)=\log\{x/a+\sqrt{(x/a)^{2}-1}\}$（取正支），
+\[
+D_{x}\operatorname{argcosh}\frac{x}{a}
+=\frac{1}{\sqrt{(x/a)^{2}-1}}\cdot\frac1a=\frac{1}{\sqrt{x^{2}-a^{2}}}.
+\]
+$x<-a$ 时 $-\operatorname{argcosh}(-x/a)$ 的导数为
+\[
+-\frac{1}{\sqrt{(x/a)^{2}-1}}\cdot\left(-\frac1a\right)=\frac{1}{\sqrt{x^{2}-a^{2}}}.
+\]
+故两式分别为 $x>a$ 与 $x<-a$ 区间上的原函数（原书写的 $x>0$、$x<0$ 应理解为 $|x|>a$ 的相应一侧）。$\square$
+
+\solhead{LXXXVII}{29}
+题意：证明 $\int dx/(x^{2}-a^{2})$ 用 $\operatorname{argtanh}$、$\operatorname{argcoth}$ 表示的公式（$a>0$）。
+
+$\operatorname{argcoth}u$ 定义为 $\coth$ 的反函数（$|u|>1$），$\operatorname{argcoth}u=\frac12\log\frac{u+1}{u-1}$。当 $|x|<a$ 时
+\[
+D_{x}\left[-\frac1a\operatorname{argtanh}\frac{x}{a}\right]
+=-\frac1a\cdot\frac{1}{1-(x/a)^{2}}\cdot\frac1a
+=\frac{1}{x^{2}-a^{2}};
+\]
+当 $|x|>a$ 时由 $\operatorname{argcoth}u=\operatorname{argtanh}(1/u)$ 或直接用对数式求导，
+\[
+D_{x}\left[-\frac1a\operatorname{argcoth}\frac{x}{a}\right]
+=-\frac1a\cdot\frac{1}{1-(x/a)^{2}}\cdot\frac1a
+=\frac{1}{x^{2}-a^{2}}.
+\]
+故两式成立（各区间上差一常数）。这与第六章的部分分式结果 $\frac{1}{2a}\log\left|\frac{x-a}{x+a}\right|+C$ 一致。$\square$
+
+\solhead{LXXXVII}{30}
+题意：验证三个含根式的积分公式。对右端求导即可。
+
+(1) $a<b<x$：
+\[
+D_{x}\,2\log\{\sqrt{x-a}+\sqrt{x-b}\}
+=2\,\frac{\frac{1}{2\sqrt{x-a}}+\frac{1}{2\sqrt{x-b}}}{\sqrt{x-a}+\sqrt{x-b}}
+=\frac{1}{\sqrt{(x-a)(x-b)}}.
+\]
+
+(2) $x<a<b$：同理
+\[
+D_{x}\bigl[-2\log\{\sqrt{a-x}+\sqrt{b-x}\}\bigr]
+=-2\,\frac{-\frac{1}{2\sqrt{a-x}}-\frac{1}{2\sqrt{b-x}}}{\sqrt{a-x}+\sqrt{b-x}}
+=\frac{1}{\sqrt{(a-x)(b-x)}}.
+\]
+
+(3) $a<x<b$：记 $t=\sqrt{(x-a)/(b-x)}$，则 $1+t^{2}=(b-a)/(b-x)$，$2tt'=(b-a)/(b-x)^{2}$，故
+\[
+D_{x}\,2\arctan t=\frac{2t'}{1+t^{2}}
+=\frac{1}{t(b-x)}=\frac{1}{\sqrt{(x-a)(b-x)}}.
+\]
+三式成立（各差一常数）。$\square$
+
+\solhead{LXXXVII}{31}
+题意：计算 $\int_{0}^{1}x\log(1+\frac12x)dx$ 并证明它小于 $1/6$。
+
+令 $u=1+x/2$，$x=2u-2$，$dx=2du$：
+\begin{align*}
+\int_{0}^{1}x\log\left(1+\frac12x\right)dx
+&=4\int_{1}^{3/2}(u-1)\log u\,du\\
+&=4\left[\left(\frac{u^{2}}2-u\right)\log u-\frac{u^{2}}4+u\right]_{1}^{3/2}\\
+&=\frac34-\frac32\log\frac32\approx0.142.
+\end{align*}
+不等式：$t>0$ 时 $\log(1+t)<t$，故 $0<x\le1$ 时 $x\log(1+x/2)<x^{2}/2$，积分得
+\[
+\int_{0}^{1}x\log\left(1+\frac12x\right)dx<\frac12\int_{0}^{1}x^{2}dx=\frac16.
+\]
+$\square$
+
+\solhead{LXXXVII}{32}
+题意：解 $a\cosh x+b\sinh x=c$（$c>0$）并按参数分类。
+
+写成指数形式：$\frac12\bigl[(a+b)e^{x}+(a-b)e^{-x}\bigr]=c$。令 $t=e^{x}>0$，得二次方程
+\[
+(a+b)t^{2}-2ct+(a-b)=0,
+\]
+判别式为 $4\bigl(c^{2}-(a^{2}-b^{2})\bigr)=4D$，其中 $D=b^{2}+c^{2}-a^{2}$。实根 $x$ 与正根 $t$ 一一对应。
+
+若 $D<0$，方程无实根 $t$，故无实根 $x$。
+
+设 $D>0$ 且 $a+b\ne0$。两根 $t$ 之积为 $(a-b)/(a+b)$，之和为 $2c/(a+b)$（$c>0$，和的符号同 $a+b$）。
+\begin{itemize}
+\item $a+b$ 与 $a-b$ 同为正数：积、和皆正，两根 $t$ 皆正，得两个 $x$；
+\item $a+b$ 与 $a-b$ 符号相反：积为负，两根 $t$ 一正一负，得一个 $x$；
+\item $a+b$ 与 $a-b$ 同为负数：积为正、和为负，两根 $t$ 皆负，无 $x$。
+\end{itemize}
+退化情形：$a+b=0$、$a\ne0$ 时方程化为 $t=(a-b)/(2c)=a/c$，$a>0$ 时一根、$a<0$ 时无根；$a-b=0$、$a\ne0$ 时 $t=c/a$，同样 $a>0$ 时一根、$a<0$ 时无根；$a=b=0$ 时方程为 $0=c$，无根。这些与上面的符号规则在边界上的极限情形一致。
+
+若 $D=0$：此时 $a+b\ne0$（否则 $D=c^{2}>0$，矛盾），$t$ 有重根 $t=c/(a+b)$；$a+b>0$ 时得唯一 $x=\log\frac{c}{a+b}$，$a+b<0$ 时 $t<0$，无实根。几何上这是直线与双曲线型曲线相切的情形。$\square$
+
+\solhead{LXXXVII}{33}
+题意：解联立方程 $\cosh x\cosh y=a$，$\sinh x\sinh y=b$。
+
+由和角公式（第 20 题），
+\[
+\cosh(x+y)=\cosh x\cosh y+\sinh x\sinh y=a+b,\qquad
+\cosh(x-y)=a-b.
+\]
+因 $\cosh\ge1$，必要条件是 $a+b\ge1$ 且 $a-b\ge1$，即 $a\ge1+|b|$；不满足时无（实）解。反之设 $a\ge1+|b|$，记 $\alpha=\operatorname{argcosh}(a+b)\ge0$，$\beta=\operatorname{argcosh}(a-b)\ge0$（取非负支）。令 $u=x+y=\varepsilon_{1}\alpha$，$v=x-y=\varepsilon_{2}\beta$（$\varepsilon_{1},\varepsilon_{2}\in\{+1,-1\}$ 独立取），即
+\[
+x=\frac{\varepsilon_{1}\alpha+\varepsilon_{2}\beta}{2},\qquad
+y=\frac{\varepsilon_{1}\alpha-\varepsilon_{2}\beta}{2}.
+\]
+验算：$\cosh x\cosh y=\frac12(\cosh u+\cosh v)=\frac12\bigl[(a+b)+(a-b)\bigr]=a$，$\sinh x\sinh y=\frac12(\cosh u-\cosh v)=b$。故这四组（$\alpha=0$ 或 $\beta=0$ 时有重合，组数减少）是全部解。$\square$
+
+\solhead{LXXXVII}{34}
+题意：$x^{1/x}\to1\ (x\to\infty)$，求极大值并画图像（$x>0$）。
+
+$x^{1/x}=e^{(\log x)/x}$，而 $(\log x)/x\to0$（对数比线性函数增长慢；例如由 $e^{y}$ 压倒 $y^{2}$ 令 $y=\log x$ 即得），故 $x^{1/x}\to e^{0}=1$。记 $y=x^{1/x}$，$\log y=(\log x)/x$，
+\[
+\frac{y'}{y}=\frac{1-\log x}{x^{2}},
+\]
+故 $y$ 在 $0<x<e$ 时递增、$x>e$ 时递减，在 $x=e$ 处取极大值（也是最大值）$e^{1/e}\approx1.445$。$x\to0^{+}$ 时 $(\log x)/x\to-\infty$，$y\to0^{+}$；$y(1)=1$；$x>e$ 时 $y$ 从 $e^{1/e}$ 单调降向 $1$（恒大于 $1$）。图像如下。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[->,gray] (-0.3,0)--(7.4,0) node[right]{$x$};
+\draw[->,gray] (0,-0.3)--(0,2.1) node[above]{$y$};
+\draw[softorange,dashed] (0,1)--(7.2,1) node[right]{$y=1$};
+\draw[deepblue,very thick,domain=0.08:7,samples=300] plot (\x,{exp(ln(\x)/\x)});
+\fill[softred] (2.718,1.445) circle (2.2pt);
+\node[softred] at (3.6,1.62) {极大值点 $(e,e^{1/e})$};
+\node[deepblue] at (5.6,1.28) {$y=x^{1/x}$};
+\end{tikzpicture}
+\caption{函数 $x^{1/x}$（$x>0$）的图像（示意图）}
+\end{figure}
+
+\solhead{LXXXVII}{35}
+题意：$x^{x}\to1\ (x\to+0)$。
+
+$x^{x}=e^{x\log x}$。令 $x=e^{-t}$，$t\to+\infty$，则 $x\log x=-te^{-t}\to0$（指数压倒幂，习题 LXXXVI 第 5 题）。故 $x^{x}\to e^{0}=1$。$\square$
+
+\solhead{LXXXVII}{36}
+题意：若 $f(n+1)/f(n)\to l>0$，则 $\sqrt[n]{f(n)}\to l$。（设 $f(n)>0$，至少当 $n$ 充分大时；否则 $n$ 次根与对数无实义。由比值趋于正数，$f(n)$ 最终不变号，负的情形对 $|f(n)|$ 同理。）
+
+取对数：$\log f(n+1)-\log f(n)=\log\frac{f(n+1)}{f(n)}\to\log l$。由切萨罗（Cesàro）平均定理（第四章杂题 IV 第 27 题：差分趋于极限则平均亦然），
+\[
+\frac{\log f(n)}{n}
+=\frac{\log f(1)+\sum_{k=1}^{n-1}\bigl(\log f(k+1)-\log f(k)\bigr)}{n}
+\to\log l.
+\]
+指数化得 $\sqrt[n]{f(n)}=e^{(\log f(n))/n}\to e^{\log l}=l$。$\square$
+
+\solhead{LXXXVII}{37}
+题意：$\sqrt[n]{n!}/n\to1/e$。
+
+取 $f(n)=n!/n^{n}$，则
+\[
+\frac{f(n+1)}{f(n)}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^{n}}{n!}
+=\left(\frac{n}{n+1}\right)^{n}=\left(1+\frac1n\right)^{-n}\to\frac1e
+\]
+（§208 的 (1) 式）。由第 36 题，$\sqrt[n]{f(n)}=\sqrt[n]{n!}/n\to1/e$。$\square$
+
+\solhead{LXXXVII}{38}
+题意：$\sqrt[n]{(2n)!/(n!)^{2}}\to4$。
+
+取 $f(n)=(2n)!/(n!)^{2}$（即二项式系数 $\binom{2n}{n}$），则
+\[
+\frac{f(n+1)}{f(n)}=\frac{(2n+2)(2n+1)}{(n+1)^{2}}\to4.
+\]
+由第 36 题，$\sqrt[n]{f(n)}\to4$。$\square$
+
+\solhead{LXXXVII}{39}
+题意：讨论 $e^{x}=x^{1\,000\,000}$ 的近似解。沿用题面提示的思路并补全根的个数与更准的数值。
+
+右端为偶次幂，对一切实 $x$ 有定义。$x=0$ 不是根。$x>0$ 时取对数得 $x=10^{6}\log x$；函数 $h(x)=x-10^{6}\log x$ 在 $(0,10^{6})$ 上递减、$(10^{6},\infty)$ 上递增，$x\to0^{+}$ 与 $x\to\infty$ 时 $h\to+\infty$，$h(1)=1>0$，$h(e)=e-10^{6}<0$，故在 $(1,e)$ 内有一根（比 $1$ 稍大：由 $\log x=x/10^{6}\approx10^{-6}$ 得 $x\approx1.000001$），在 $(10^{6},\infty)$ 内有另一根（大根）。$x<0$ 时方程为 $e^{x}=|x|^{10^{6}}$，即 $x=10^{6}\log|x|$；$|x|\ge1$ 时右端 $\ge0>$ 左端，无根；$-1<x<0$ 时函数 $x-10^{6}\log|x|$ 严格递增（导数 $1-10^{6}/x>0$），在 $x\to-1^{+}$ 时趋于 $-1<0$，在 $x\to0^{-}$ 时趋于 $+\infty$，故恰有一根；它满足 $\log|x|=x/10^{6}\approx-10^{-6}$，即 $x\approx-0.999999$，比 $-1$ 稍大。故共三根：约 $-0.999999$、$1.000001$ 与一个大根。
+
+大根的估计如题面提示：$x=10^{6}\log x$，$\log x=\log10^{6}+\log\log x\approx13.82+\log\log x$，$\log\log x\approx2.63$，得 $x\approx10^{6}(13.82+2.63)=16\,450\,000$，误差小于 $200\,000$。迭代一次可改进：$\log(16\,450\,000)\approx16.615$，$x\approx16\,615\,000$；再迭代得大根约为 $16\,626\,509$，与原书近似值之差约 $176\,509$，确在所估误差之内。$\square$
+
+\solhead{LXXXVII}{40}
+题意：用同样方法讨论 $e^{x}=10^{6}x^{10^{6}}$ 与 $e^{x^{2}}=x^{10^{6}}$。
+
+(1) $e^{x}=10^{6}x^{10^{6}}$。右端偶次幂。$x>0$ 时取对数：$x=\log10^{6}+10^{6}\log x\approx13.82+10^{6}\log x$。与第 39 题类似，恰有两个正根：一个比 $1$ 稍小，由 $\log x\approx(1-13.82)/10^{6}$ 得 $x\approx0.999987$；一个大根，由 $x\approx10^{6}(13.82+2.63)$ 起迭代，得 $x\approx16\,626\,524$（比第 39 题的大根大约大 $15$，即约 $\log10^{6}$ 量级的影响经迭代放大后的结果）。$x<0$ 时 $x=13.82+10^{6}\log|x|$，在 $(-1,0)$ 内有一根 $x\approx-0.999985$，$|x|\ge1$ 时右端为正、无根。共三根：约 $-0.999985$、$0.999987$、$16\,626\,524$。
+
+(2) $e^{x^{2}}=x^{10^{6}}$。两端都是偶函数，根关于原点对称；$x=0$ 不是根。$x>0$ 时取对数：$x^{2}=10^{6}\log x$，须 $x>1$。函数 $x^{2}-10^{6}\log x$ 在 $x=1$ 处为 $1>0$，导数 $2x-10^{6}/x$ 在 $x<\sqrt{5}\times10^{2}$ 时为负，故先降后升，恰有两根：一根紧贴 $1$ 的右侧，由 $10^{6}\log x\approx10^{6}(x-1)=x^{2}\approx1$ 得 $x\approx1.000001$；大根满足 $x=10^{3}\sqrt{\log x}$，迭代：$x\approx3000$ 时右端 $10^{3}\sqrt{\log3000}\approx2829$，再迭代得 $x\approx2818.5$。加上负根，共四根：约 $\pm1.000001$ 与 $\pm2818.5$。$\square$
+
+% ERRATA: Ex.16 原书称 e^x=1+x+x^2/2 有三个实根，实为唯一根 x=0（三重接触），解答已纠正。
+% ERRATA: Ex.24 原书 cosh x>1 在 x=0 处不成立，应为 >=1，解答已纠正。
+% ERRATA: Ex.27 公式仅 x>0 时成立，x<0 须用 |tan x| 且导数变号，解答已纠正。

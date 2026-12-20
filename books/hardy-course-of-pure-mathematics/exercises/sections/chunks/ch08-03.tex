@@ -1,0 +1,389 @@
+% Hardy《纯数学教程》习题 LXXIII--LXXV 解答（分块 ch08-03，§177--§179）
+\exgroup{LXXIII}
+
+\solhead{LXXIII}{1}
+题意：有理函数在无穷远处的积分何时收敛。思路是与 $x^{-(s-r)}$ 比较，用 §178 的比较判别法。
+
+被积函数当 $x\to\infty$ 时满足
+\[
+\frac{\alpha x^{r}+\beta x^{r-1}+\dots+\lambda}{Ax^{s}+Bx^{s-1}+\dots+L}
+=\frac{\alpha}{A}x^{r-s}\bigl(1+O(1/x)\bigr),
+\]
+即 $x^{\,s-r}$ 乘被积函数趋于正的极限 $\alpha/A>0$。又因 $a$ 大于分母的最大根，被积函数在 $[a,\infty)$ 上连续，且当 $x$ 充分大时为正。由 §178 的判别法（$\lim x^{p}\phi(x)=l>0$ 时积分收敛当且仅当 $p>1$，这里 $p=s-r$），积分收敛当且仅当 $s-r>1$，即 $s>r+1$；当 $s\leq r+1$ 时发散（发散到 $+\infty$）。证毕。
+
+\solhead{LXXIII}{2}
+题意：判断六个积分的收敛性。逐个看被积函数在无穷远处的阶，用 §178 与 $\int^{\infty}x^{-p}dx$ 比较（$p>1$ 收敛，$p\leq1$ 发散）。
+
+(1) $\displaystyle\int_{a}^{\infty}\frac{dx}{\sqrt{x}}$（$a>0$）：被积函数 $=x^{-1/2}$，$p=\frac12\leq1$，发散。事实上原函数为 $2\sqrt{x}\to\infty$。
+
+(2) $\displaystyle\int_{a}^{\infty}\frac{dx}{x^{4/3}}$：$p=\frac43>1$，收敛（值为 $3a^{-1/3}$）。
+
+以下设 $c\neq0$（原书的隐含假定；若 $c=0$ 且 $a>0$，结论不变，只是被积函数化为 $x^{-2}$、$x^{-1}$、$1$）。
+
+(3) $\displaystyle\int_{a}^{\infty}\frac{dx}{c^{2}+x^{2}}$：被积函数 $\sim x^{-2}$，$x^{2}$ 乘之趋于 $1>0$，收敛。
+
+(4) $\displaystyle\int_{a}^{\infty}\frac{x\,dx}{c^{2}+x^{2}}$：被积函数 $\sim x^{-1}$，$x$ 乘之趋于 $1$，发散。事实上原函数为 $\frac12\log(c^{2}+x^{2})\to\infty$。
+
+(5) $\displaystyle\int_{a}^{\infty}\frac{x^{2}\,dx}{c^{2}+x^{2}}$：被积函数 $\to1$，不趋于零，发散（积分 $\sim\xi$）。
+
+(6) $\displaystyle\int_{a}^{\infty}\frac{x^{2}\,dx}{\alpha+2\beta x^{2}+\gamma x^{4}}$：在通常假定 $\gamma>0$（分母为正的四次式）下，被积函数 $\sim \frac{1}{\gamma}x^{-2}$，收敛。
+
+故收敛的是第 (2)、(3)、(6) 个，发散的是第 (1)、(4)、(5) 个。
+
+注：若 $\gamma=0$、$\beta\neq0$，则 (6) 的被积函数趋于 $1/(2\beta)\neq0$ 而发散；原书默认 $\gamma\neq0$ 且被积函数最终为正。
+
+\solhead{LXXIII}{3}
+题意：三个三角函数的积分当上限 $\xi\to\infty$ 时有限振荡。直接求原函数即可（第三个需 $\alpha\neq0$，见末尾注）。
+
+\[
+\int_{a}^{\xi}\cos x\,dx=\sin\xi-\sin a,\qquad
+\int_{a}^{\xi}\sin x\,dx=-\cos\xi+\cos a.
+\]
+两者都有界（分别介于 $-1-\sin a$ 与 $1-\sin a$、$-1+\cos a$ 与 $1+\cos a$ 之间），但当 $\xi$ 沿 $\xi=2k\pi+\pi/2$ 与 $\xi=2k\pi-\pi/2$ 等序列趋于无穷时取到不同的极限值，故不趋于任何极限，即有限振荡。
+
+当 $\alpha\neq0$ 时
+\[
+\int_{a}^{\xi}\cos(\alpha x+\beta)\,dx
+=\frac1\alpha\bigl[\sin(\alpha\xi+\beta)-\sin(\alpha a+\beta)\bigr],
+\]
+同样有界而不收敛（$\sin(\alpha\xi+\beta)$ 在 $\xi\to\infty$ 时取遍 $[-1,1]$ 中的值无穷多次），故有限振荡。
+
+注：若 $\alpha=0$，第三个积分等于 $(\xi-a)\cos\beta$，当 $\cos\beta\neq0$ 时发散到 $\pm\infty$，当 $\cos\beta=0$ 时恒为零；原书结论以 $\alpha\neq0$ 为前提。
+% ERRATA: 原题未明言 alpha ne 0。
+
+\solhead{LXXIII}{4}
+题意：带多项式因子的三角积分无限振荡。求原函数后看主导项：它无界地取正值也无界地取负值。
+
+分部积分得
+\[
+\int_{a}^{\xi}x\cos x\,dx=\bigl[x\sin x+\cos x\bigr]_{a}^{\xi}
+=\xi\sin\xi+\cos\xi-a\sin a-\cos a.
+\]
+取 $\xi=2k\pi+\pi/2$ 时它 $\sim\xi\to+\infty$；取 $\xi=2k\pi-\pi/2$ 时它 $\sim-\xi\to-\infty$。故无限振荡。
+
+\[
+\int_{a}^{\xi}x^{2}\sin x\,dx
+=\bigl[-x^{2}\cos x+2x\sin x+2\cos x\bigr]_{a}^{\xi}.
+\]
+主导项为 $-\xi^{2}\cos\xi$：取 $\xi=2k\pi$ 时积分 $\sim-\xi^{2}\to-\infty$；取 $\xi=(2k+1)\pi$ 时 $\sim+\xi^{2}\to+\infty$。故无限振荡。
+
+一般地（$\alpha\neq0$），反复分部积分得
+\[
+\int_{a}^{\xi}x^{n}\cos(\alpha x+\beta)\,dx
+=\frac{\xi^{n}}{\alpha}\sin(\alpha\xi+\beta)+O(\xi^{\,n-1})\qquad(\xi\to\infty),
+\]
+其中 $O(\xi^{\,n-1})$ 表示至多为常数乘 $\xi^{\,n-1}$ 的量（其余各项次数更低）。取 $\xi$ 使 $\sin(\alpha\xi+\beta)=\pm1$（这样的 $\xi$ 有无穷多个且可任意大），主导项 $\pm\xi^{n}/\alpha$ 压过余项，积分分别趋于 $+\infty$ 与 $-\infty$ 的子列。故无限振荡。
+
+注：$\alpha=0$ 时第三个积分是 $\cos\beta\cdot(\xi^{n+1}-a^{n+1})/(n+1)$，一般发散而非振荡；原书以 $\alpha\neq0$ 为前提。
+% ERRATA: 原题未明言 alpha ne 0。
+
+\solhead{LXXIII}{5}
+题意：定义积分到 $-\infty$ 并说明其性质与 §177--§178 完全类似。
+
+定义：若 $\displaystyle\lim_{\xi\to-\infty}\int_{\xi}^{a}\phi(x)\,dx=l$，则称 $\displaystyle\int_{-\infty}^{a}\phi(x)\,dx$ 收敛且等于 $l$；若该积分当 $\xi\to-\infty$ 时趋于 $+\infty$（或 $-\infty$），则称它发散到 $+\infty$（或 $-\infty$）；否则称它（有限或无限）振荡。
+
+性质的移植只需作换元 $x=-t$：$\displaystyle\int_{\xi}^{a}\phi(x)\,dx=\int_{-a}^{-\xi}\phi(-t)\,dt$，当 $\xi\to-\infty$ 时 $-\xi\to+\infty$，于是化为 §177 的情形。由此立即得到：(i) 若 $\Phi$ 是 $\phi$ 的积分函数且 $\Phi(-\infty)=\lim_{x\to-\infty}\Phi(x)$ 存在，则积分值 $=\Phi(a)-\Phi(-\infty)$；(ii) $\phi$ 恒正时只有收敛或发散到 $+\infty$ 两种可能；(iii) 若 $b<a$ 且 $\int_{-\infty}^{a}$ 收敛，则 $\int_{-\infty}^{b}$ 收敛且 $\int_{-\infty}^{a}=\int_{-\infty}^{b}+\int_{b}^{a}$；(iv) §178 的比较判别法照样成立：$\phi$ 恒正时收敛当且仅当 $\int_{\xi}^{a}\phi$ 对一切 $\xi<a$ 有上界；$\psi\leq K\phi$ 且 $\int_{-\infty}^{a}\phi$ 收敛则 $\int_{-\infty}^{a}\psi$ 收敛；与 $|x|^{-s}$ 比较，$s>1$ 收敛、$s\leq1$ 发散。
+
+\solhead{LXXIII}{6}
+题意：定义从 $-\infty$ 到 $+\infty$ 的积分。
+
+定义：任取一点 $a$，若 $\displaystyle\int_{-\infty}^{a}\phi(x)\,dx$ 与 $\displaystyle\int_{a}^{\infty}\phi(x)\,dx$ 都收敛，值分别为 $k$、$l$，则称 $\displaystyle\int_{-\infty}^{\infty}\phi(x)\,dx$ 收敛且等于 $k+l$。
+
+补充说明（原书未展开，但定义要自洽必须核对）：这个值与分点 $a$ 的选取无关。事实上若另取 $b>a$，由第 5 题的 (iii) 与 §177 的 (vii)，
+\[
+\int_{-\infty}^{b}\phi=\int_{-\infty}^{a}\phi+\int_{a}^{b}\phi,\qquad
+\int_{b}^{\infty}\phi=\int_{a}^{\infty}\phi-\int_{a}^{b}\phi,
+\]
+两式相加仍得 $k+l$；$b<a$ 类似。还要注意：这里要求左右两半\emph{分别}收敛，这比 $\lim_{\xi\to\infty}\int_{-\xi}^{\xi}\phi(x)\,dx$ 存在（柯西主值）更强；后者存在而前者不成立的例子见第 9 题注。
+
+\solhead{LXXIII}{7}
+题意：计算 $\int_{-\infty}^{\infty}dx/(1+x^{2})$。
+
+$\arctan x$ 是 $1/(1+x^{2})$ 的积分函数，故对有限 $\xi$，
+\[
+\int_{0}^{\xi}\frac{dx}{1+x^{2}}=\arctan\xi\longrightarrow\frac12\pi\qquad(\xi\to\infty),
+\]
+即 $\displaystyle\int_{0}^{\infty}\frac{dx}{1+x^{2}}=\frac12\pi$。同理
+\[
+\int_{\xi}^{0}\frac{dx}{1+x^{2}}=-\arctan\xi\longrightarrow\frac12\pi\qquad(\xi\to-\infty),
+\]
+即 $\displaystyle\int_{-\infty}^{0}\frac{dx}{1+x^{2}}=\frac12\pi$。由第 6 题的定义，
+\[
+\int_{-\infty}^{\infty}\frac{dx}{1+x^{2}}=\frac12\pi+\frac12\pi=\pi,
+\]
+于是三式相等且都等于 $\frac12\pi$ 的两倍关系成立：$\int_{-\infty}^{0}=\int_{0}^{\infty}=\frac12\int_{-\infty}^{\infty}=\frac12\pi$。证毕。
+
+\solhead{LXXIII}{8}
+题意：偶函数 $\phi(x^{2})$ 在全直线上的积分等于右半边积分的两倍。
+
+设 $\displaystyle\int_{0}^{\infty}\phi(x^{2})\,dx=l$ 收敛。在左半边作换元 $x=-t$（§179 的换元法，或直接对有限积分换元再取极限）：
+\[
+\int_{\xi}^{0}\phi(x^{2})\,dx=\int_{0}^{-\xi}\phi(t^{2})\,dt\longrightarrow l\qquad(\xi\to-\infty),
+\]
+因为 $(-t)^{2}=t^{2}$。故 $\displaystyle\int_{-\infty}^{0}\phi(x^{2})\,dx$ 也收敛且等于 $l$。由第 6 题的定义，
+\[
+\int_{-\infty}^{\infty}\phi(x^{2})\,dx=l+l=2\int_{0}^{\infty}\phi(x^{2})\,dx.
+\]
+证毕。
+
+\solhead{LXXIII}{9}
+题意：奇函数 $x\phi(x^{2})$ 在全直线上的积分（在分别收敛的意义下）为零。
+
+设 $\displaystyle\int_{0}^{\infty}x\phi(x^{2})\,dx=l$ 收敛。在左半边作换元 $x=-t$：
+\[
+\int_{\xi}^{0}x\phi(x^{2})\,dx=\int_{0}^{-\xi}(-t)\phi(t^{2})\,dt
+=-\int_{0}^{-\xi}t\phi(t^{2})\,dt\longrightarrow -l\qquad(\xi\to-\infty).
+\]
+故左右两半分别收敛，值互为相反数，由第 6 题的定义 $\displaystyle\int_{-\infty}^{\infty}x\phi(x^{2})\,dx=l+(-l)=0$。证毕。
+
+注：若右半边不收敛，结论无从谈起；例如 $\phi\equiv1$ 时 $\int_{-\xi}^{\xi}x\,dx=0$ 对一切 $\xi$ 成立（主值为零），但 $\int_{0}^{\infty}x\,dx$ 发散，按第 6 题的定义 $\int_{-\infty}^{\infty}x\,dx$ 并不收敛。这正是第 6 题注所说的区别。
+
+\solhead{LXXIII}{10}
+题意：§173 阿贝尔定理的积分形式：$\phi$ 正且稳定递减、积分收敛，则 $x\phi(x)\to0$。两种证法。
+
+(a) 借助阿贝尔定理与积分判别法。由积分判别法（§177 (vi)），$\sum\phi(n)$ 与 $\int^{\infty}\phi(x)\,dx$ 同时收敛，故 $\sum\phi(n)$ 收敛。$\phi(n)$ 为正且递减，由 §173 的阿贝尔定理（$a_{n}$ 正、递减、$\sum a_{n}$ 收敛则 $na_{n}\to0$）得 $n\phi(n)\to0$。现设 $x$ 介于整数 $n$ 与 $n+1$ 之间（$n\geq1$）。由 $\phi$ 递减，$\phi(x)\leq\phi(n)$，于是
+\[
+0\leq x\phi(x)\leq(n+1)\phi(n)=\frac{n+1}{n}\cdot n\phi(n)\longrightarrow0\qquad(x\to\infty),
+\]
+由夹逼得 $x\phi(x)\to0$。
+
+(b) 直接证明。对充分大的 $x$（使 $x/2\geq a$），在区间 $[x/2,x]$ 上 $\phi(t)\geq\phi(x)$（递减），故
+\[
+0\leq\frac{x}{2}\phi(x)\leq\int_{x/2}^{x}\phi(t)\,dt.
+\]
+右端是收敛积分的两个部分之差：$\int_{a}^{x}\phi-\int_{a}^{x/2}\phi$，当 $x\to\infty$ 时两项都趋于积分值 $l$，故右端趋于 $0$。于是 $x\phi(x)\to0$。证毕。
+
+注：这与 §178 末尾的反例形成对照：没有单调性时 $\phi(x)$ 本身可以不趋于零；单调递减则迫使 $x\phi(x)\to0$，特别地 $\phi(x)\to0$。
+
+\solhead{LXXIII}{11}
+题意：把积分按分点 $x_{n}\to\infty$ 切成块 $u_{n}$，积分收敛与级数 $\sum u_{n}$ 收敛的关系。
+
+记 $S_{N}=u_{0}+u_{1}+\dots+u_{N}=\displaystyle\int_{a}^{x_{N+1}}\phi(x)\,dx$（相邻区间上的积分相加）。若 $\int_{a}^{\infty}\phi$ 收敛于 $l$，则当 $N\to\infty$ 时 $x_{N+1}\to\infty$，故 $S_{N}\to l$，即 $\sum u_{n}$ 收敛（且和为 $l$）。
+
+反之设 $\phi(x)$ 恒为正且 $\sum u_{n}$ 收敛于 $l$。任给 $\xi>a$，取 $N$ 使 $x_{N}\leq\xi<x_{N+1}$。由 $\phi>0$，$\int_{a}^{\xi}\phi$ 随 $\xi$ 递增，故
+\[
+S_{N-1}=\int_{a}^{x_{N}}\phi(x)\,dx\leq\int_{a}^{\xi}\phi(x)\,dx\leq\int_{a}^{x_{N+1}}\phi(x)\,dx=S_{N}
+\]
+（$N=0$ 时左端理解为 $0$）。当 $\xi\to\infty$ 时 $N\to\infty$，$S_{N-1}$ 与 $S_{N}$ 都趋于 $l$，由夹逼 $\int_{a}^{\xi}\phi\to l$，即积分收敛。
+
+逆命题一般不成立：取 $\phi(x)=\cos x$、$x_{n}=n\pi$（此时 $a=0$），则
+\[
+u_{n}=\int_{n\pi}^{(n+1)\pi}\cos x\,dx=\sin(n+1)\pi-\sin n\pi=0,
+\]
+$\sum u_{n}=0$ 收敛；但 $\int_{0}^{\xi}\cos x\,dx=\sin\xi$ 当 $\xi\to\infty$ 时有限振荡，积分不收敛。原因在于块内正负相消，块和看不见块内的振荡；$\phi$ 恒正时没有相消，夹逼才成立。
+
+\exgroup{LXXIV}
+
+\solhead{LXXIV}{1}
+题意：用换元 $x=t^{\alpha}$ 变换 $\int_{1}^{\infty}x^{-s}dx$ 并直接验算。
+
+设 $s>1$、$\alpha>0$。在有限区间上令 $x=t^{\alpha}$，则 $dx=\alpha t^{\alpha-1}dt$，$x$ 从 $1$ 到 $\xi$ 对应 $t$ 从 $1$ 到 $\xi^{1/\alpha}$，于是
+\[
+\int_{1}^{\xi}x^{-s}\,dx=\int_{1}^{\xi^{1/\alpha}}t^{-\alpha s}\cdot\alpha t^{\alpha-1}\,dt
+=\alpha\int_{1}^{\xi^{1/\alpha}}t^{\alpha(1-s)-1}\,dt.
+\]
+令 $\xi\to\infty$（则 $\xi^{1/\alpha}\to\infty$），由 §179 (1) 的换元法则得
+\[
+\int_{1}^{\infty}x^{-s}\,dx=\alpha\int_{1}^{\infty}t^{\alpha(1-s)-1}\,dt,
+\]
+两边同时收敛（这里确实收敛）。
+
+直接验算：$\displaystyle\int_{1}^{\infty}x^{-s}dx=\left[\frac{x^{1-s}}{1-s}\right]_{1}^{\infty}=\frac{1}{s-1}$。右边的积分指数为 $\alpha(1-s)-1=-p$，其中 $p=\alpha(s-1)+1>1$，故
+\[
+\alpha\int_{1}^{\infty}t^{-p}\,dt=\alpha\cdot\frac{1}{p-1}=\alpha\cdot\frac{1}{\alpha(s-1)}=\frac{1}{s-1},
+\]
+与左边一致。证毕。
+
+\solhead{LXXIV}{2}
+题意：线性换元 $x=\alpha t+\beta$ 下无穷积分的变换，$\alpha$ 正负两种情形。
+
+设 $\int_{a}^{\infty}\phi(x)\,dx$ 收敛，$\alpha\neq0$。对有限 $\xi>a$ 令 $x=\alpha t+\beta$，则 $dx=\alpha\,dt$，$x=a$ 对应 $t=(a-\beta)/\alpha$，$x=\xi$ 对应 $t=(\xi-\beta)/\alpha$，于是
+\[
+\int_{a}^{\xi}\phi(x)\,dx=\alpha\int_{(a-\beta)/\alpha}^{(\xi-\beta)/\alpha}\phi(\alpha t+\beta)\,dt.
+\]
+若 $\alpha>0$，当 $\xi\to\infty$ 时 $(\xi-\beta)/\alpha\to+\infty$，取极限得
+\[
+\int_{a}^{\infty}\phi(x)\,dx=\alpha\int_{(a-\beta)/\alpha}^{\infty}\phi(\alpha t+\beta)\,dt.
+\]
+若 $\alpha<0$，当 $\xi\to\infty$ 时 $(\xi-\beta)/\alpha\to-\infty$，于是
+\[
+\int_{a}^{\infty}\phi(x)\,dx
+=\alpha\lim_{\tau\to-\infty}\int_{(a-\beta)/\alpha}^{\tau}\phi(\alpha t+\beta)\,dt
+=-\alpha\int_{-\infty}^{(a-\beta)/\alpha}\phi(\alpha t+\beta)\,dt,
+\]
+最后一步用了第 LXXIII.5 题的定义（交换上下限变号）。证毕。
+
+\solhead{LXXIV}{3}
+题意：$\phi$ 正且稳定递减时，$\sum\phi(n)$ 与 $\sum\phi(\alpha n+\beta)$（$\alpha,\beta>0$）同时收敛。
+
+由积分判别法，$\sum\phi(n)$ 收敛当且仅当 $\int_{a}^{\infty}\phi(x)\,dx$ 收敛（取 $a$ 充分大，如 $a=1$）。作换元 $x=\alpha t+\beta$（$\alpha>0$），由第 2 题，
+\[
+\int_{a}^{\infty}\phi(x)\,dx=\alpha\int_{(a-\beta)/\alpha}^{\infty}\phi(\alpha t+\beta)\,dt,
+\]
+故左边积分收敛当且仅当 $\int^{\infty}\phi(\alpha t+\beta)\,dt$ 收敛。函数 $\psi(t)=\phi(\alpha t+\beta)$ 仍为正且稳定递减，再用积分判别法，$\int^{\infty}\psi(t)\,dt$ 收敛当且仅当 $\sum\psi(n)=\sum\phi(\alpha n+\beta)$ 收敛。串联起来：$\sum\phi(n)$ 收敛 $\iff$ $\int^{\infty}\phi$ 收敛 $\iff$ $\int^{\infty}\psi$ 收敛 $\iff$ $\sum\phi(\alpha n+\beta)$ 收敛。证毕。
+
+注：直观上，步长从 $1$ 换成 $\alpha$、起点平移 $\beta$，不改变正递减项级数的收敛性；$\alpha>1$ 时是抽稀，$\alpha<1$ 时是加密，积分判别法把两种情形统一处理。
+
+\solhead{LXXIV}{4}
+题意：计算 $\int_{1}^{\infty}dx/((1+x)\sqrt{x})$。
+
+令 $x=t^{2}$（$t>0$），则 $dx=2t\,dt$，$\sqrt{x}=t$，$x$ 从 $1$ 到 $\infty$ 对应 $t$ 从 $1$ 到 $\infty$，于是由 §179 的换元法则
+\[
+\int_{1}^{\infty}\frac{dx}{(1+x)\sqrt{x}}
+=\int_{1}^{\infty}\frac{2t\,dt}{(1+t^{2})t}
+=2\int_{1}^{\infty}\frac{dt}{1+t^{2}}
+=2\Bigl[\arctan t\Bigr]_{1}^{\infty}
+=2\left(\frac12\pi-\frac14\pi\right)=\frac12\pi.
+\]
+证毕。（被积函数 $\sim x^{-3/2}$，积分本就收敛。）
+
+\solhead{LXXIV}{5}
+题意：计算 $\int_{0}^{\infty}\sqrt{x}/(1+x)^{2}\,dx$。
+
+令 $x=t^{2}$，则 $dx=2t\,dt$，$\sqrt{x}=t$，得
+\[
+\int_{0}^{\infty}\frac{\sqrt{x}}{(1+x)^{2}}\,dx
+=\int_{0}^{\infty}\frac{2t^{2}}{(1+t^{2})^{2}}\,dt.
+\]
+再分部积分：取 $u=t$、$dv=\dfrac{2t\,dt}{(1+t^{2})^{2}}$，则 $v=-\dfrac{1}{1+t^{2}}$，于是对有限 $\xi$，
+\[
+\int_{0}^{\xi}\frac{2t^{2}}{(1+t^{2})^{2}}\,dt
+=\left[-\frac{t}{1+t^{2}}\right]_{0}^{\xi}+\int_{0}^{\xi}\frac{dt}{1+t^{2}}
+=-\frac{\xi}{1+\xi^{2}}+\arctan\xi.
+\]
+令 $\xi\to\infty$，第一项趋于 $0$，第二项趋于 $\frac12\pi$。故积分等于 $\frac12\pi$。证毕。
+
+\solhead{LXXIV}{6}
+题意：$\phi$ 在 $\pm\infty$ 处有极限 $h$、$k$ 时，$\int_{-\infty}^{\infty}\{\phi(x-a)-\phi(x-b)\}dx=-(a-b)(h-k)$。注意两个被积函数单独积分一般发散，差的积分却收敛；按第 LXXIII.6 题的定义，需左右两半分别收敛，下面的估计对 $\xi,\xi'$ 独立趋于无穷都成立，正说明这一点。
+
+对有限 $\xi,\xi'>0$，分别换元 $t=x-a$ 与 $t=x-b$：
+\[
+\begin{aligned}
+\int_{-\xi'}^{\xi}\{\phi(x-a)-\phi(x-b)\}\,dx
+&=\int_{-\xi'-a}^{\xi-a}\phi(t)\,dt-\int_{-\xi'-b}^{\xi-b}\phi(t)\,dt\\
+&=\int_{-\xi'-a}^{-\xi'-b}\phi(t)\,dt-\int_{\xi-a}^{\xi-b}\phi(t)\,dt,
+\end{aligned}
+\]
+中间重叠部分相消，只剩两端各一段长度为 $a-b$（带符号）的积分。
+
+看左端一段。写 $\phi(t)=k+\rho(t)$，其中 $\rho(t)\to0$（$t\to-\infty$）。则
+\[
+\int_{-\xi'-a}^{-\xi'-b}\phi(t)\,dt=(a-b)k+\int_{-\xi'-a}^{-\xi'-b}\rho(t)\,dt,
+\]
+而余项的模不超过 $|a-b|\kappa$，其中 $\kappa$ 是 $|\rho|$ 在该区间上的最大值；当 $\xi'\to\infty$ 时区间整体移向 $-\infty$，$\kappa\to0$，故左端一段趋于 $(a-b)k$。
+
+同理写 $\phi(t)=h+\rho_{1}(t)$，$\rho_{1}(t)\to0$（$t\to+\infty$），右端一段
+\[
+\int_{\xi-a}^{\xi-b}\phi(t)\,dt=(a-b)h+\int_{\xi-a}^{\xi-b}\rho_{1}(t)\,dt\longrightarrow(a-b)h\qquad(\xi\to\infty).
+\]
+两段相减，$\xi$ 与 $\xi'$ 独立趋于无穷时
+\[
+\int_{-\xi'}^{\xi}\{\phi(x-a)-\phi(x-b)\}\,dx\longrightarrow(a-b)k-(a-b)h=-(a-b)(h-k).
+\]
+特别地取 $\xi'= $ 固定分点左侧、$\xi\to\infty$ 等情形，可见左右两半分别收敛，故按定义
+\[
+\int_{-\infty}^{\infty}\{\phi(x-a)-\phi(x-b)\}\,dx=-(a-b)(h-k).
+\]
+证毕。
+
+注：符号可用 $\phi(x)=\arctan x$ 检验：$h=\frac12\pi$、$k=-\frac12\pi$，公式给出 $-(a-b)\pi$；当 $a>b$ 时 $\phi(x-a)<\phi(x-b)$，被积函数为负，积分应为负，一致。
+% ERRATA: 原书提示中 kappa 应为 |rho| 的最大值，rho=phi(t)-k 未明写；解答已补正。
+
+\exgroup{LXXV}
+
+\solhead{LXXV}{1}
+题意：用分部积分计算 $\int_{0}^{\infty}x/(1+x)^{3}\,dx$。
+
+对有限 $\xi$ 分部积分：取 $u=x$、$dv=dx/(1+x)^{3}$，则 $v=-1/(2(1+x)^{2})$，
+\[
+\int_{0}^{\xi}\frac{x}{(1+x)^{3}}\,dx
+=\left[-\frac{x}{2(1+x)^{2}}\right]_{0}^{\xi}
++\frac12\int_{0}^{\xi}\frac{dx}{(1+x)^{2}}.
+\]
+当 $\xi\to\infty$ 时边界项 $-\xi/(2(1+\xi)^{2})\to0$，而 $\int_{0}^{\infty}dx/(1+x)^{2}=\bigl[-1/(1+x)\bigr]_{0}^{\infty}=1$。故按 §179 (2) 的分部积分法则，
+\[
+\int_{0}^{\infty}\frac{x}{(1+x)^{3}}\,dx
+=\frac12\int_{0}^{\infty}\frac{dx}{(1+x)^{2}}=\frac12.
+\]
+证毕。
+
+\solhead{LXXV}{2}
+题意：计算 $\int_{0}^{\infty}x^{2}/(1+x)^{4}\,dx$，化归第 1 题。
+
+分部积分：取 $u=x^{2}$、$dv=dx/(1+x)^{4}$，则 $v=-1/(3(1+x)^{3})$，
+\[
+\int_{0}^{\xi}\frac{x^{2}}{(1+x)^{4}}\,dx
+=\left[-\frac{x^{2}}{3(1+x)^{3}}\right]_{0}^{\xi}
++\frac23\int_{0}^{\xi}\frac{x}{(1+x)^{3}}\,dx.
+\]
+令 $\xi\to\infty$，边界项趋于 $0$，由第 1 题第二项趋于 $\frac23\cdot\frac12=\frac13$。故
+\[
+\int_{0}^{\infty}\frac{x^{2}}{(1+x)^{4}}\,dx
+=\frac23\int_{0}^{\infty}\frac{x}{(1+x)^{3}}\,dx=\frac13.
+\]
+证毕。
+
+\solhead{LXXV}{3}
+题意：$I_{m,n}=\int_{0}^{\infty}x^{m}/(1+x)^{m+n}\,dx$ 的递推公式与闭式（需 $n\geq2$，见末尾注）。
+
+设 $m\geq1$。分部积分：取 $u=x^{m}$、$dv=dx/(1+x)^{m+n}$，则 $v=-1/((m+n-1)(1+x)^{m+n-1})$（这里用了 $m+n>1$），
+\[
+\int_{0}^{\xi}\frac{x^{m}\,dx}{(1+x)^{m+n}}
+=\left[-\frac{x^{m}}{(m+n-1)(1+x)^{m+n-1}}\right]_{0}^{\xi}
++\frac{m}{m+n-1}\int_{0}^{\xi}\frac{x^{m-1}\,dx}{(1+x)^{m+n-1}}.
+\]
+当 $\xi\to\infty$ 时边界项 $\sim\xi^{1-n}/(m+n-1)$；当 $n\geq2$ 时它趋于 $0$（下限处 $x^{m}=0$）。注意右边的积分正是 $I_{m-1,n}$（因为 $(m-1)+n=m+n-1$），且被积函数 $\sim x^{-n}$，$n\geq2$ 时收敛。于是
+\[
+I_{m,n}=\frac{m}{m+n-1}I_{m-1,n}.
+\]
+反复使用，把 $m$ 一直降到 $0$：
+\[
+I_{m,n}=\frac{m}{m+n-1}\cdot\frac{m-1}{m+n-2}\cdots\frac{1}{n}\,I_{0,n},
+\qquad
+I_{0,n}=\int_{0}^{\infty}\frac{dx}{(1+x)^{n}}=\frac{1}{n-1}\quad(n>1).
+\]
+分子连乘为 $m!$，分母连乘为 $(m+n-1)!/(n-1)!$，故
+\[
+I_{m,n}=m!\,\frac{(n-1)!}{(m+n-1)!}\cdot\frac{1}{n-1}
+=\frac{m!\,(n-2)!}{(m+n-1)!}.
+\]
+证毕。验算：第 1 题是 $m=1,n=2$，公式给出 $1!\,0!/2!=1/2$；第 2 题是 $m=2,n=2$，给出 $2!\,0!/3!=1/3$，都与前面一致。
+
+注：公式要求 $n\geq2$。当 $n=1$ 时被积函数 $\sim1/x$，积分发散，$(n-2)!$ 也无意义；原书未明言这一点。
+% ERRATA: 原题公式需 n>=2，n=1 时积分发散。
+
+\solhead{LXXV}{4}
+题意：$I_{m,n}=\int_{0}^{\infty}x^{2m+1}/(1+x^{2})^{m+n}\,dx$ 的递推与闭式，并用换元验证。
+
+设 $m\geq1$、$n\geq2$（同第 3 题，$n=1$ 时被积函数 $\sim1/x$ 发散）。分部积分：取 $u=x^{2m}$、$dv=x\,dx/(1+x^{2})^{m+n}$，则 $v=-1/(2(m+n-1)(1+x^{2})^{m+n-1})$，
+\[
+\begin{aligned}
+\int_{0}^{\xi}\frac{x^{2m+1}\,dx}{(1+x^{2})^{m+n}}
+&=\left[-\frac{x^{2m}}{2(m+n-1)(1+x^{2})^{m+n-1}}\right]_{0}^{\xi}\\
+&\quad+\frac{m}{m+n-1}\int_{0}^{\xi}\frac{x^{2m-1}\,dx}{(1+x^{2})^{m+n-1}}.
+\end{aligned}
+\]
+当 $\xi\to\infty$ 时边界项 $\sim\xi^{2-2n}/(2(m+n-1))\to0$（$n\geq2$），右边积分正是本题记号下的 $I_{m-1,n}$（因为 $2(m-1)+1=2m-1$、$(m-1)+n=m+n-1$）。故
+\[
+I_{m,n}=\frac{m}{m+n-1}I_{m-1,n},
+\]
+与第 3 题同一递推。降到 $m=0$：
+\[
+I_{0,n}=\int_{0}^{\infty}\frac{x\,dx}{(1+x^{2})^{n}}
+=\left[-\frac{1}{2(n-1)(1+x^{2})^{n-1}}\right]_{0}^{\infty}=\frac{1}{2(n-1)},
+\]
+恰为第 3 题 $I_{0,n}$ 的一半。于是连乘同第 3 题，得
+\[
+I_{m,n}=\frac12\cdot\frac{m!\,(n-2)!}{(m+n-1)!},
+\qquad\text{即}\qquad
+2I_{m,n}=\frac{m!\,(n-2)!}{(m+n-1)!}.
+\]
+
+换元验证：在第 3 题的积分 $\displaystyle\int_{0}^{\infty}\frac{t^{m}\,dt}{(1+t)^{m+n}}$ 中令 $t=x^{2}$，则 $dt=2x\,dx$，
+\[
+\int_{0}^{\infty}\frac{t^{m}\,dt}{(1+t)^{m+n}}
+=\int_{0}^{\infty}\frac{x^{2m}\cdot2x\,dx}{(1+x^{2})^{m+n}}
+=2I_{m,n},
+\]
+左边由第 3 题等于 $m!(n-2)!/(m+n-1)!$，与上面结果一致。证毕。
+% ERRATA: 同第3题，公式需 n>=2。

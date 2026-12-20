@@ -1,0 +1,360 @@
+\exgroup{LXIII}
+
+\solhead{LXIII}{1}
+题意：由不定积分求 $\int_a^b x^n\,dx$ 及 $\int_0^1 x^n\,dx$。
+原书未注明条件，以下设 $n\ne -1$，且 $x^n$ 在 $[a,b]$（或 $[0,1]$）上
+有定义并连续（例如 $n$ 为非负整数时恒成立；$n$ 为一般实数时取
+$0<a<b$ 亦可）。
+函数 $F(x)=\dfrac{x^{n+1}}{n+1}$ 满足
+\[
+F'(x)=\frac{(n+1)x^n}{n+1}=x^n.
+\]
+由 §157，定积分等于 $F(b)-F(a)$，即
+\[
+\int_a^b x^n\,dx=\frac{b^{n+1}-a^{n+1}}{n+1}.
+\]
+取 $a=0$、$b=1$（此时还需 $n>-1$ 使 $0^{n+1}=0$，例如 $n$ 为非负整数），得
+\[
+\int_0^1 x^n\,dx=\frac{1}{n+1}.
+\]
+注：$n=-1$ 时公式失效，$\int_a^b dx/x=\log b-\log a$（$0<a<b$），见 §157 注记。
+
+\solhead{LXIII}{2}
+题意：求 $\int_a^b\cos mx\,dx$ 与 $\int_a^b\sin mx\,dx$。设 $m\ne0$
+（原书未注明）。因为
+\[
+\frac{d}{dx}\left(\frac{\sin mx}{m}\right)=\cos mx,\qquad
+\frac{d}{dx}\left(-\frac{\cos mx}{m}\right)=\sin mx,
+\]
+由 §157 立得
+\[
+\int_a^b\cos mx\,dx=\frac{\sin mb-\sin ma}{m},\qquad
+\int_a^b\sin mx\,dx=\frac{\cos ma-\cos mb}{m}.
+\]
+注：$m=0$ 时两式右端无意义，但积分本身分别为 $\int_a^b1\,dx=b-a$ 与
+$\int_a^b0\,dx=0$，也正是上式当 $m\to0$ 时的极限。
+
+\solhead{LXIII}{3}
+题意：求 $\int_a^b dx/(1+x^2)$ 与 $\int_0^1 dx/(1+x^2)$，并说明
+$\arctan$ 的分支。由 §158，$\arctan x=\int_0^x dt/(1+t^2)$，
+故 $\dfrac{d}{dx}\arctan x=\dfrac1{1+x^2}$，于是
+\[
+\int_a^b\frac{dx}{1+x^2}=\arctan b-\arctan a.
+\]
+这里 $\arctan$ 取主值分支：$\arctan0=0$，且随 $x$ 增大稳步连续地增大，
+值域为 $(-\frac12\pi,\frac12\pi)$；当 $x\to\infty$ 时趋于 $\frac12\pi$，
+当 $x\to-\infty$ 时趋于 $-\frac12\pi$。特别地 $\arctan1=\frac14\pi$，
+$\arctan0=0$，故
+\[
+\int_0^1\frac{dx}{1+x^2}=\frac14\pi.
+\]
+同理，$\arcsin x=\int_0^x dt/\sqrt{1-t^2}$（$-1<x<1$）取
+$(-\frac12\pi,\frac12\pi)$ 内的值，故当 $|a|,|b|<1$ 时
+$\int_a^b dx/\sqrt{1-x^2}=\arcsin b-\arcsin a$。
+
+\solhead{LXIII}{4}
+题意：验证两个二次分母的积分。配方：
+\[
+1-x+x^2=\left(x-\frac12\right)^2+\frac34,\qquad
+1+x+x^2=\left(x+\frac12\right)^2+\frac34.
+\]
+一般地 $\int\dfrac{dx}{(x+c)^2+3/4}
+=\dfrac{2}{\sqrt3}\arctan\dfrac{2x+2c}{\sqrt3}+C$
+（对右端求导即可验算）。于是
+\begin{align*}
+\int_0^1\frac{dx}{1-x+x^2}
+&=\frac{2}{\sqrt3}\left[\arctan\frac{2x-1}{\sqrt3}\right]_0^1
+=\frac{2}{\sqrt3}\left(\arctan\frac1{\sqrt3}
+-\arctan\frac{-1}{\sqrt3}\right)\\
+&=\frac{2}{\sqrt3}\left(\frac\pi6+\frac\pi6\right)
+=\frac{2\pi}{3\sqrt3},
+\end{align*}
+\begin{align*}
+\int_0^1\frac{dx}{1+x+x^2}
+&=\frac{2}{\sqrt3}\left[\arctan\frac{2x+1}{\sqrt3}\right]_0^1
+=\frac{2}{\sqrt3}\left(\arctan\sqrt3-\arctan\frac1{\sqrt3}\right)\\
+&=\frac{2}{\sqrt3}\left(\frac\pi3-\frac\pi6\right)
+=\frac{\pi}{3\sqrt3}.
+\end{align*}
+与原书所给答案一致。
+
+\solhead{LXIII}{5}
+题意：设 $-\pi<\alpha<\pi$，求
+$\int_0^1 dx/(1+2x\cos\alpha+x^2)$。被积函数只通过 $\cos\alpha$
+依赖于 $\alpha$，故积分是 $\alpha$ 的偶函数；右端
+$\alpha/(2\sin\alpha)$ 也是偶函数。因此只需对 $0<\alpha<\pi$ 证明，
+$\alpha<0$ 的情形随之成立。此时 $\sin\alpha>0$，且
+\[
+1+2x\cos\alpha+x^2=(x+\cos\alpha)^2+\sin^2\alpha,
+\]
+故
+\[
+\int\frac{dx}{1+2x\cos\alpha+x^2}
+=\frac1{\sin\alpha}\arctan\frac{x+\cos\alpha}{\sin\alpha}+C.
+\]
+代入上下限：由 $\dfrac{1+\cos\alpha}{\sin\alpha}=\cot\dfrac\alpha2$、
+$\dfrac{\cos\alpha}{\sin\alpha}=\cot\alpha$，且
+$\arctan(\cot\theta)=\frac12\pi-\theta$（$0<\theta<\pi$），得
+\[
+\int_0^1\frac{dx}{1+2x\cos\alpha+x^2}
+=\frac1{\sin\alpha}\left[\left(\frac\pi2-\frac\alpha2\right)
+-\left(\frac\pi2-\alpha\right)\right]
+=\frac{\alpha}{2\sin\alpha}.
+\]
+$\alpha=0$ 时被积函数为 $1/(1+x)^2$，积分
+$\left[-\dfrac1{1+x}\right]_0^1=\dfrac12$；而
+$\lim_{\alpha\to0}\dfrac12\alpha\csc\alpha
+=\dfrac12\lim_{\alpha\to0}\dfrac{\alpha}{\sin\alpha}=\dfrac12$，
+与原书所说一致。
+
+\solhead{LXIII}{6}
+题意：求 $\int_0^1\sqrt{1-x^2}\,dx$ 与 $\int_0^a\sqrt{a^2-x^2}\,dx$
+（$a>0$）。$y=\sqrt{1-x^2}$（$0\leq x\leq1$）是单位圆在第一象限的
+四分之一圆弧，曲线下方区域是四分之一个单位圆盘，面积为 $\frac14\pi$；
+由 §156--§157，这正是该积分的值，故
+$\int_0^1\sqrt{1-x^2}\,dx=\frac14\pi$。
+第二个积分作代换 $x=au$（$dx=a\,du$）：
+\[
+\int_0^a\sqrt{a^2-x^2}\,dx
+=a^2\int_0^1\sqrt{1-u^2}\,du=\frac14\pi a^2,
+\]
+即半径为 $a$ 的圆的四分之一面积，与原书一致。
+
+\solhead{LXIII}{7}
+题意：设 $a>|b|$，求 $\int_0^\pi dx/(a+b\cos x)$，并讨论
+$|a|<|b|$ 与 $a<0$、$-a>|b|$ 的情形。
+用半角代换 $t=\tan\frac x2$：$\cos x=\dfrac{1-t^2}{1+t^2}$，
+$dx=\dfrac{2\,dt}{1+t^2}$，$x$ 从 $0$ 到 $\pi$ 时 $t$ 从 $0$ 到 $\infty$。
+于是
+\[
+\int_0^\pi\frac{dx}{a+b\cos x}
+=\int_0^\infty\frac{2\,dt}{(a+b)+(a-b)t^2}.
+\]
+$a>|b|$ 时 $a+b>0$、$a-b>0$，故
+\begin{align*}
+\int_0^\infty\frac{2\,dt}{(a+b)+(a-b)t^2}
+&=\frac{2}{\sqrt{a^2-b^2}}
+\left[\arctan\left(t\sqrt{\frac{a-b}{a+b}}\right)\right]_0^\infty\\
+&=\frac{2}{\sqrt{a^2-b^2}}\cdot\frac\pi2
+=\frac{\pi}{\sqrt{a^2-b^2}}.
+\end{align*}
+若 $a<0$ 且 $-a>|b|$，则分母 $a+b\cos x$ 恒负；把 $a$ 换成 $-a$
+（$b$ 不变）时积分变号，而 $\sqrt{a^2-b^2}$ 不变，故此时积分等于
+$-\dfrac{\pi}{\sqrt{a^2-b^2}}$。统一地写：$|a|>|b|$ 时积分等于
+$\dfrac{\pi\,\mathrm{sgn}\,a}{\sqrt{a^2-b^2}}$。
+若 $|a|<|b|$，则 $\cos x=-a/b$ 在 $(0,\pi)$ 内有解，被积函数在该点
+附近像常数除以 $(x-x_0)$，不可积（反常积分发散），这正是原书所说
+「被积表达式在 $0$ 与 $\pi$ 之间有一个无穷大」。
+
+\solhead{LXIII}{8}
+题意：设 $a,b>0$，求
+$\int_0^{\pi/2}dx/(a^2\cos^2x+b^2\sin^2x)$，并讨论 $a,b$ 异号或
+同为负数的情形。分子分母同除以 $\cos^2x$，并令 $t=\tan x$
+（$dt=\sec^2x\,dx$，$x:0\to\frac12\pi$ 时 $t:0\to\infty$）：
+\begin{align*}
+\int_0^{\pi/2}\frac{dx}{a^2\cos^2x+b^2\sin^2x}
+&=\int_0^\infty\frac{dt}{a^2+b^2t^2}
+=\frac1{ab}\left[\arctan\frac{bt}{a}\right]_0^\infty\\
+&=\frac1{ab}\cdot\frac\pi2=\frac{\pi}{2ab}\quad(a,b>0).
+\end{align*}
+被积函数只依赖于 $a^2$ 与 $b^2$，故只要 $a,b\ne0$，积分恒为
+$\dfrac{\pi}{2|a|\,|b|}=\dfrac{\pi}{2|ab|}$。因此：$a,b$ 异号时
+$ab<0$，积分等于 $-\dfrac{\pi}{2ab}$（为正数）；$a,b$ 同为负数时
+$ab>0$，积分仍等于 $\dfrac{\pi}{2ab}$。若 $a=0$ 或 $b=0$，
+被积函数在端点附近不可积，积分发散（原书未注明 $a,b\ne0$）。
+
+\solhead{LXIII}{9}
+题意：傅里叶积分。设 $m,n$ 为正整数，计算 $[0,2\pi]$ 上
+$\cos mx$、$\sin nx$ 两两乘积的积分。用积化和差：
+\[
+\cos mx\sin nx=\frac12\bigl[\sin(n+m)x+\sin(n-m)x\bigr],
+\]
+\begin{align*}
+\cos mx\cos nx&=\frac12\bigl[\cos(m-n)x+\cos(m+n)x\bigr],\\
+\sin mx\sin nx&=\frac12\bigl[\cos(m-n)x-\cos(m+n)x\bigr].
+\end{align*}
+对非零整数 $k$，$\int_0^{2\pi}\sin kx\,dx=0$，
+$\int_0^{2\pi}\cos kx\,dx=0$（原函数在两端取值相同）。
+第一式中 $n+m$ 为非零整数，$n-m$ 或为非零整数、或为零（此时
+$\sin(n-m)x\equiv0$），故
+\[
+\int_0^{2\pi}\cos mx\sin nx\,dx=0\quad\text{恒成立}.
+\]
+后两式中，若 $m\ne n$，则 $m-n$ 与 $m+n$ 都是非零整数，两积分均为零；
+若 $m=n$，则
+\begin{align*}
+\int_0^{2\pi}\cos^2mx\,dx
+&=\frac12\int_0^{2\pi}(1+\cos2mx)\,dx=\pi,\\
+\int_0^{2\pi}\sin^2mx\,dx
+&=\frac12\int_0^{2\pi}(1-\cos2mx)\,dx=\pi.
+\end{align*}
+这正是要证的。
+
+\solhead{LXIII}{10}
+题意：把上一题的区间换成 $[0,\pi]$（仍设 $m,n$ 为正整数，原书未重述）。
+仍用积化和差。对非零整数 $k$，
+$\int_0^\pi\cos kx\,dx=\dfrac{\sin k\pi}{k}=0$。故 $m\ne n$ 时
+\[
+\int_0^\pi\cos mx\cos nx\,dx
+=\frac12\int_0^\pi\bigl[\cos(m-n)x+\cos(m+n)x\bigr]dx=0,
+\]
+\[
+\int_0^\pi\sin mx\sin nx\,dx
+=\frac12\int_0^\pi\bigl[\cos(m-n)x-\cos(m+n)x\bigr]dx=0;
+\]
+$m=n$ 时
+\begin{align*}
+\int_0^\pi\cos^2mx\,dx&=\frac12\int_0^\pi(1+\cos2mx)\,dx=\frac\pi2,\\
+\int_0^\pi\sin^2mx\,dx&=\frac12\int_0^\pi(1-\cos2mx)\,dx=\frac\pi2.
+\end{align*}
+混合积分：当 $n\ne m$ 时，
+\[
+\int_0^\pi\cos mx\sin nx\,dx
+=\frac12\left[\int_0^\pi\sin(n+m)x\,dx+\int_0^\pi\sin(n-m)x\,dx\right]
+\]
+\[
+=\frac12\left[\frac{1-\cos(n+m)\pi}{n+m}
++\frac{1-\cos(n-m)\pi}{n-m}\right].
+\]
+$n+m$ 与 $n-m$ 同奇偶。若 $n-m$ 为偶数，两余弦均为 $1$，积分等于 $0$；
+若 $n-m$ 为奇数，两余弦均为 $-1$，积分等于
+\[
+\frac1{n+m}+\frac1{n-m}=\frac{2n}{n^2-m^2}.
+\]
+$n=m$ 时被积函数为 $\frac12\sin2mx$，积分等于 $0$，与「$n-m$ 为偶数」
+的结论一致（此时 $\dfrac{2n}{n^2-m^2}$ 无意义，故须分开叙述）。
+
+\exgroup{LXIV}
+
+\solhead{LXIV}{1}
+题意：按 §156 的定义（和的极限）求 $\int_a^b x\,dx$，并用图形验证。
+把 $[a,b]$ 分成 $n$ 等份，分点 $x_k=a+k(b-a)/n$，取左端点函数值作和
+$\sigma$（§156）。原书提示已算出
+\begin{align*}
+\sigma&=\frac{b-a}{n}\left[na+\frac{b-a}{n}\{1+2+\dots+(n-1)\}\right]\\
+&=(b-a)\left\{a+(b-a)\frac{n(n-1)}{2n^2}\right\},
+\end{align*}
+其中用了 $1+2+\dots+(n-1)=n(n-1)/2$。当 $n\to\infty$ 时
+$\dfrac{n(n-1)}{2n^2}\to\dfrac12$，故
+\[
+\int_a^b x\,dx=(b-a)\left(a+\frac{b-a}{2}\right)=\frac12(b^2-a^2).
+\]
+图形验证：$y=x$ 在 $[a,b]$ 下方的区域是两平行边长为 $a$ 与 $b$、
+宽为 $b-a$ 的梯形（$0\leq a<b$ 时），面积
+$\dfrac{a+b}{2}(b-a)=\dfrac12(b^2-a^2)$，与上式一致；
+$a$、$b$ 为一般实数时上式给出带符号的面积。
+
+\solhead{LXIV}{2}
+题意：用同样的方法（$n$ 等份、左端点和）计算 $\int_a^b x^2\,dx$。
+记 $h=(b-a)/n$，$x_k=a+kh$（$k=0,1,\dots,n-1$）。左端点和为
+\[
+\sigma=h\sum_{k=0}^{n-1}(a+kh)^2
+=h\left[na^2+2ah\sum_{k=0}^{n-1}k+h^2\sum_{k=0}^{n-1}k^2\right].
+\]
+用 $\sum_{k=0}^{n-1}k=\dfrac{n(n-1)}2$ 与
+$\sum_{k=0}^{n-1}k^2=\dfrac{(n-1)n(2n-1)}6$，并注意 $nh=b-a$，得
+\[
+\sigma=(b-a)\left[a^2+a(b-a)\frac{n-1}{n}
++(b-a)^2\frac{(n-1)(2n-1)}{6n^2}\right].
+\]
+当 $n\to\infty$ 时，$\dfrac{n-1}{n}\to1$，
+$\dfrac{(n-1)(2n-1)}{6n^2}\to\dfrac13$，故由 §156
+\[
+\int_a^b x^2\,dx
+=(b-a)\left[a^2+a(b-a)+\frac{(b-a)^2}{3}\right]
+=\frac{b^3-a^3}{3},
+\]
+末一步由展开 $(b-a)(a^2+ab-a^2+\frac13(b^2-2ab+a^2))
+=(b-a)\cdot\frac13(a^2+ab+b^2)$ 得到。与 LXIII 第 1 题
+（$n=2$）一致。
+
+\solhead{LXIV}{3}
+题意：设 $0<a<b$，用等比数列分点计算 $\int_a^b x\,dx$，并推广到
+$\int_a^b x^m\,dx$。分点为 $ar^k$（$k=0,1,\dots,n$），其中
+$r^n=b/a$，即 $r=(b/a)^{1/n}>1$。第 $k$ 个子区间
+$[ar^k,ar^{k+1}]$ 的长度为 $ar^k(r-1)$。取左端点函数值作和。
+对 $f(x)=x$：
+\[
+\sigma=\sum_{k=0}^{n-1}ar^k(r-1)\cdot ar^k
+=a^2(r-1)\sum_{k=0}^{n-1}r^{2k}
+=a^2(r-1)\,\frac{r^{2n}-1}{r^2-1}
+=a^2\,\frac{r^{2n}-1}{r+1}.
+\]
+$r^{2n}=(b/a)^2$，而 $n\to\infty$ 时 $r\to1$，故
+\[
+\int_a^b x\,dx=a^2\cdot\frac{(b/a)^2-1}{2}=\frac12(b^2-a^2),
+\]
+与第 1 题一致。
+对一般的 $f(x)=x^m$（$m\ne-1$）：
+\begin{align*}
+\sigma&=\sum_{k=0}^{n-1}ar^k(r-1)\cdot(ar^k)^m
+=a^{m+1}(r-1)\sum_{k=0}^{n-1}r^{k(m+1)}\\
+&=a^{m+1}(r-1)\,\frac{r^{n(m+1)}-1}{r^{m+1}-1}.
+\end{align*}
+$r^{n(m+1)}=(b/a)^{m+1}$；当 $n\to\infty$（$r\to1$）时
+$\dfrac{r-1}{r^{m+1}-1}\to\dfrac1{m+1}$
+（这是函数 $t^{m+1}$ 在 $t=1$ 处导数 $m+1$ 的倒数）。故
+\[
+\int_a^b x^m\,dx
+=a^{m+1}\cdot\frac{(b/a)^{m+1}-1}{m+1}
+=\frac{b^{m+1}-a^{m+1}}{m+1},
+\]
+与 LXIII 第 1 题一致。
+例外情形 $m=-1$（原书未注明）：每一项
+$ar^k(r-1)\cdot\dfrac1{ar^k}=r-1$，故 $\sigma=n(r-1)
+=n\bigl((b/a)^{1/n}-1\bigr)\to\log(b/a)$，即
+$\int_a^b dx/x=\log b-\log a$。
+
+\solhead{LXIV}{4}
+题意：用第 1 题的方法（$n$ 等份、左端点和）计算
+$\int_a^b\cos mx\,dx$ 与 $\int_a^b\sin mx\,dx$。
+$m=0$ 时两积分分别为 $b-a$ 与 $0$；以下设 $m\ne0$。
+记 $h=(b-a)/n$，$x_k=a+kh$。把余弦、正弦的和合并为复指数的和
+（第 III 章）：左端点和的复数形式为
+\[
+\sigma=h\sum_{k=0}^{n-1}e^{im(a+kh)}
+=h\,e^{ima}\,\frac{e^{imnh}-1}{e^{imh}-1}
+=h\,\frac{e^{imb}-e^{ima}}{e^{imh}-1},
+\]
+其中用了等比数列求和公式与 $nh=b-a$。当 $n\to\infty$ 时 $h\to0$，
+$\dfrac{h}{e^{imh}-1}\to\dfrac1{im}$
+（因 $\dfrac{e^{imh}-1}{h}\to im$），故
+\[
+\sigma\longrightarrow\frac{e^{imb}-e^{ima}}{im}
+=\frac{\sin mb-\sin ma}{m}
++i\,\frac{\cos ma-\cos mb}{m}.
+\]
+取实部与虚部，即得
+\[
+\int_a^b\cos mx\,dx=\frac{\sin mb-\sin ma}{m},\qquad
+\int_a^b\sin mx\,dx=\frac{\cos ma-\cos mb}{m},
+\]
+与 LXIII 第 2 题一致。
+
+\solhead{LXIV}{5}
+题意：证明 $n\sum_{r=0}^{n-1}\dfrac1{n^2+r^2}\to\dfrac14\pi$。
+把每一项改写为
+\[
+\frac{n}{n^2+r^2}=\frac{1/n}{1+(r/n)^2},
+\]
+则左端正是 $f(x)=\dfrac1{1+x^2}$ 在 $[0,1]$ 上、$n$ 等份分法下
+取左端点 $x=r/n$ 的和 $\sigma$（§156）。$f$ 在 $[0,1]$ 上连续，
+子区间长度 $1/n\to0$，故由 §156 的结论
+$\sigma\to\int_0^1\dfrac{dx}{1+x^2}$；再由 LXIII 第 3 题，
+该积分等于 $\frac14\pi$。证毕。
+
+\solhead{LXIV}{6}
+题意：证明 $\dfrac1{n^2}\sum_{r=0}^{n-1}\sqrt{n^2-r^2}\to\dfrac14\pi$。
+把每一项改写为
+\[
+\frac1{n^2}\sqrt{n^2-r^2}
+=\frac1n\sqrt{1-\left(\frac rn\right)^2},
+\]
+则左端是 $f(x)=\sqrt{1-x^2}$ 在 $[0,1]$ 上、$n$ 等份分法下取左端点
+$x=r/n$ 的和 $\sigma$（§156）。$f$ 在 $[0,1]$ 上连续，
+子区间长度 $1/n\to0$，故 $\sigma\to\int_0^1\sqrt{1-x^2}\,dx$；
+再由 LXIII 第 6 题，该积分等于 $\frac14\pi$。证毕。
+
+% ERRATA: LXIII.1 原书未注明 n\ne -1 及定义域条件；LXIII.2 未注明 m\ne 0；LXIII.8 未注明 a,b\ne 0；LXIII.10 未重述 m,n 为正整数。以上均已在解答中补明，例外情形的积分值一并给出。
+% ERRATA: LXIII.7 中 |a|<|b| 时原书只说被积表达式有无穷大；实际上该奇点不可积，反常积分发散。a<0 且 -a>|b| 时积分值为 -\pi/\sqrt{a^2-b^2}。
+% ERRATA: LXIV.3 中 m=-1 为例外情形，\int_a^b x^{-1}dx=\log(b/a)，原书未注明；解答中已单独处理。

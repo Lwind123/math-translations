@@ -1,0 +1,421 @@
+\exgroup{LVIII}
+
+\solhead{LVIII}{1}
+求分子、分母在 $x=1$ 处同为零的商的极限。用 §150 的定理：分子
+$f(x)=x-(n+1)x^{n+1}+nx^{n+2}$ 满足 $f(1)=1-(n+1)+n=0$，
+\[
+f'(x)=1-(n+1)^{2}x^{n}+n(n+2)x^{n+1},\qquad f'(1)=1-(n+1)^{2}+n(n+2)=0,
+\]
+\begin{align*}
+f''(x)&=-n(n+1)^{2}x^{n-1}+n(n+1)(n+2)x^{n},\\
+f''(1)&=n(n+1)\bigl[-(n+1)+(n+2)\bigr]=n(n+1).
+\end{align*}
+分母 $\phi(x)=(1-x)^{2}$ 满足 $\phi(1)=\phi'(1)=0$，$\phi''(1)=2$。分子分母第一个不为零的导数都是二阶的（$n=0$ 或 $n=-1$ 时分子恒为零，结论仍成立），故由 §150，
+\[
+\lim_{x\to1}\frac{x-(n+1)x^{n+1}+nx^{n+2}}{(1-x)^{2}}=\frac{f''(1)}{\phi''(1)}=\frac{n(n+1)}{2},
+\]
+与原书提示一致。
+
+\solhead{LVIII}{2}
+两个商在 $x=0$ 处都是 $0/0$ 型，用展开式（或 §150 反复求导）比较最低次项。由
+$\tan x=x+\frac{x^{3}}{3}+\frac{2x^{5}}{15}+\cdots$，
+$\sin x=x-\frac{x^{3}}{6}+\frac{x^{5}}{120}-\cdots$，得
+\[
+\tan x-x=\frac{x^{3}}{3}+O(x^{5}),\qquad
+x-\sin x=\frac{x^{3}}{6}+O(x^{5}),
+\]
+故
+\[
+\lim_{x\to0}\frac{\tan x-x}{x-\sin x}=\frac{1/3}{1/6}=2.
+\]
+同样，
+\begin{align*}
+\tan nx-n\tan x
+&=\left(nx+\frac{n^{3}x^{3}}{3}+O(x^{5})\right)-n\left(x+\frac{x^{3}}{3}+O(x^{5})\right)\\
+&=\frac{n(n^{2}-1)}{3}x^{3}+O(x^{5}),\\
+n\sin x-\sin nx
+&=n\left(x-\frac{x^{3}}{6}+O(x^{5})\right)-\left(nx-\frac{n^{3}x^{3}}{6}+O(x^{5})\right)\\
+&=\frac{n(n^{2}-1)}{6}x^{3}+O(x^{5}).
+\end{align*}
+当 $n(n^{2}-1)\ne0$ 时约去公因子，得极限为 $2$。若 $n=0$ 或 $n=\pm1$，分子分母恒为零，商处处无定义，极限问题本身不成立；原书默认 $n$ 为使表达式有意义的一般常数。
+
+\solhead{LVIII}{3}
+求 $x\to+\infty$ 时 $x(\sqrt{x^{2}+a^{2}}-x)$ 的极限。按提示令 $x=1/y$，则 $y\to0^{+}$，且（$y>0$）
+\[
+x\bigl(\sqrt{x^{2}+a^{2}}-x\bigr)
+=\frac1y\left(\sqrt{\frac1{y^{2}}+a^{2}}-\frac1y\right)
+=\frac{\sqrt{1+a^{2}y^{2}}-1}{y^{2}}.
+\]
+分子分母在 $y=0$ 处同为零，一阶导数也同为零；二阶导数分别为 $a^{2}$ 与 $2$。由 §150，极限为 $a^{2}/2$。也可以有理化验算：
+$x(\sqrt{x^{2}+a^{2}}-x)=a^{2}x/(\sqrt{x^{2}+a^{2}}+x)\to a^{2}/2$。
+
+\solhead{LVIII}{4}
+在整数 $n$ 附近展开。令 $t=x-n$，则 $\sin\pi x=\sin\pi(n+t)=(-1)^{n}\sin\pi t$，$\cot\pi x=\cot\pi t$。由
+$\csc u=\frac1u+\frac u6+\frac{7u^{3}}{360}+\cdots$、
+$\cot u=\frac1u-\frac u3-\frac{u^{3}}{45}-\cdots$（$u\to0$），取 $u=\pi t$：
+\[
+\csc\pi x=(-1)^{n}\csc\pi t
+=(-1)^{n}\left(\frac{1}{\pi t}+\frac{\pi t}{6}+O(t^{3})\right).
+\]
+于是
+\[
+(x-n)\csc\pi x=t\cdot(-1)^{n}\left(\frac1{\pi t}+O(t)\right)\to\frac{(-1)^{n}}{\pi},
+\]
+\[
+\frac1{x-n}\left\{\csc\pi x-\frac{(-1)^{n}}{(x-n)\pi}\right\}
+=\frac1t\cdot(-1)^{n}\left(\frac{\pi t}{6}+O(t^{3})\right)\to\frac{(-1)^{n}\pi}{6},
+\]
+正是要证的两式。涉及 $\cot\pi x$ 的相应极限为
+\[
+\lim_{x\to n}(x-n)\cot\pi x=\frac1\pi,\qquad
+\lim_{x\to n}\frac1{x-n}\left\{\cot\pi x-\frac1{\pi(x-n)}\right\}=-\frac\pi3,
+\]
+因为 $\cot\pi(n+t)=\cot\pi t=\frac1{\pi t}-\frac{\pi t}{3}+O(t^{3})$。
+
+\solhead{LVIII}{5}
+用第 4 题所用的展开式 $\csc x=\frac1x+\frac x6+\frac{7x^{3}}{360}+O(x^{5})$ 与
+$\cot x=\frac1x-\frac x3-\frac{x^{3}}{45}+O(x^{5})$，直接得到
+\[
+\frac1{x^{3}}\left(\csc x-\frac1x-\frac x6\right)
+=\frac1{x^{3}}\left(\frac{7x^{3}}{360}+O(x^{5})\right)\to\frac7{360},
+\]
+\[
+\frac1{x^{3}}\left(\cot x-\frac1x+\frac x3\right)
+=\frac1{x^{3}}\left(-\frac{x^{3}}{45}+O(x^{5})\right)\to-\frac1{45}.
+\]
+
+\solhead{LVIII}{6}
+验证两个商的极限。展开到 $x^{6}$ 项：
+$\sin x=x-\frac{x^{3}}6+\frac{x^{5}}{120}+O(x^{7})$，
+$\arcsin x=x+\frac{x^{3}}6+\frac{3x^{5}}{40}+O(x^{7})$，相乘得
+\[
+\sin x\arcsin x
+=x^{2}+\left(\frac16-\frac16\right)x^{4}
++\left(\frac3{40}-\frac1{36}+\frac1{120}\right)x^{6}+O(x^{8})
+=x^{2}+\frac1{18}x^{6}+O(x^{8}),
+\]
+故 $(\sin x\arcsin x-x^{2})/x^{6}\to\frac1{18}$。又
+$\tan x=x+\frac{x^{3}}3+\frac{2x^{5}}{15}+O(x^{7})$，
+$\arctan x=x-\frac{x^{3}}3+\frac{x^{5}}5+O(x^{7})$，相乘得
+\[
+\tan x\arctan x
+=x^{2}+\left(\frac13-\frac13\right)x^{4}
++\left(\frac15-\frac19+\frac2{15}\right)x^{6}+O(x^{8})
+=x^{2}+\frac29x^{6}+O(x^{8}),
+\]
+故 $(\tan x\arctan x-x^{2})/x^{6}\to\frac29$。两式均与题面一致。
+
+\exgroup{LIX}
+
+\solhead{LIX}{1}
+求与 $y=f(x)$ 在 $x=\xi$ 处相切的直线。直线 $y=ax+b$ 与曲线在 $x=\xi$ 处有公共点且切线相同，当且仅当 $a\xi+b=f(\xi)$ 且 $a=f'(\xi)$。解得 $a=f'(\xi)$，$b=f(\xi)-\xi f'(\xi)$，即切线方程
+\[
+y=xf'(\xi)+f(\xi)-\xi f'(\xi),\qquad\text{即}\qquad
+y-f(\xi)=(x-\xi)f'(\xi).
+\]
+
+\solhead{LIX}{2}
+说明拐点的判别条件。直线 $\phi(x)=ax+b$ 的二阶导数恒为零；它与曲线除相切外还有二阶切触，当且仅当 $f''(\xi)=\phi''(\xi)=0$。按原书定义，满足 $f''(\xi)=0$ 的点称为拐点。（注：现代定义通常还要求 $f''$ 在该点两侧变号；原书此处只用二阶切触来定义，故如 $y=x^{4}$ 在 $x=0$ 处按原书算是拐点，按现代定义则不是。）
+
+\solhead{LIX}{3}
+逐个求 $f''(x)=0$ 的解（拐点按原书定义，即 $f''=0$ 之点）。
+
+(i) $f=3x^{4}-6x^{3}+1$：$f''=36x^{2}-36x=36x(x-1)$，零点 $x=0,1$，拐点为 $(0,1)$ 与 $(1,-2)$。
+
+(ii) $f=2x/(1+x^{2})$：$f'=2(1-x^{2})/(1+x^{2})^{2}$，
+$f''=4x(x^{2}-3)/(1+x^{2})^{3}$，零点 $x=0,\pm\sqrt3$，拐点为 $(0,0)$、$(\sqrt3,\sqrt3/2)$、$(-\sqrt3,-\sqrt3/2)$。
+
+(iii) $f=\sin x$：$f''=-\sin x$，零点 $x=n\pi$（$n$ 为整数），拐点为 $(n\pi,0)$。
+
+(iv) $f=a\cos^{2}x+b\sin^{2}x=\frac{a+b}{2}+\frac{a-b}{2}\cos2x$：
+$f''=-2(a-b)\cos2x$。若 $a\ne b$，零点为 $\cos2x=0$，即 $x=\frac\pi4+\frac{k\pi}{2}$（$k$ 为整数），此时 $y=(a+b)/2$。若 $a=b$，$f$ 为常数，$f''\equiv0$，每一点形式上都满足原书的拐点条件，这是退化情形。
+
+(v) $f=\tan x$：$f''=2\sec^{2}x\tan x$，在定义域内零点为 $x=n\pi$，拐点为 $(n\pi,0)$。
+
+(vi) $f=\arctan x$：$f''=-2x/(1+x^{2})^{2}$，零点 $x=0$，拐点为 $(0,0)$。
+
+\solhead{LIX}{4}
+证明非退化圆锥曲线没有拐点。设圆锥曲线
+$ax^{2}+2hxy+by^{2}+2gx+2fy+c=0$ 非退化，即
+$\Delta=abc+2fgh-af^{2}-bg^{2}-ch^{2}\ne0$（$\Delta=0$ 正是它退化为两条直线的条件）。
+在切线不竖直的点处把 $y$ 看作 $x$ 的函数，隐函数求导（下标表示求导）得
+\[
+ax+hy+g+(hx+by+f)y_{1}=0,\qquad
+a+2hy_{1}+by_{1}^{2}+(hx+by+f)y_{2}=0.
+\]
+若该点为拐点，$y_{2}=0$，故 $a+2hy_{1}+by_{1}^{2}=0$。由第一式
+$y_{1}=-(ax+hy+g)/(hx+by+f)$（分母不为零正对应切线不竖直），代入并乘以 $(hx+by+f)^{2}$，得
+\[
+a(hx+by+f)^{2}-2h(ax+hy+g)(hx+by+f)+b(ax+hy+g)^{2}=0.
+\]
+左端恒等于
+$(ab-h^{2})\{ax^{2}+2hxy+by^{2}+2gx+2fy\}+af^{2}-2fgh+bg^{2}$
+（展开即可验证）。而点在圆锥曲线上给出
+$ax^{2}+2hxy+by^{2}+2gx+2fy=-c$，故
+$af^{2}-2fgh+bg^{2}=c(ab-h^{2})$，即 $\Delta=0$，与非退化矛盾。
+切线竖直的点处交换 $x$、$y$ 的角色，同理可得 $\Delta=0$。因此非退化圆锥曲线没有拐点；退化情形（两条直线）每一点的二阶导数形式上为零，不在此列。
+
+\solhead{LIX}{5}
+讨论有理函数 $y=(ax^{2}+2bx+c)/(\alpha x^{2}+2\beta x+\gamma)$ 的拐点个数。设 $\alpha\ne0$ 且曲线为一般情形（见下注）。先作多项式除法并平移 $y$，可设分子为一次式 $mx+n$；若 $m\ne0$，再平移 $x$ 使分子化为与 $\xi$ 成比例，于是经平移原点曲线化为提示中的形式
+\[
+\eta=\frac{\xi}{A\xi^{2}+2B\xi+C}=\frac{\xi}{A(\xi-p)(\xi-q)},
+\]
+其中 $p,q$ 是（平移后）分母的两个根，与原分母 $\alpha x^{2}+2\beta x+\gamma$ 的根同为实数或同为共轭复数。直接求导：
+\[
+\eta''=\frac{2\bigl[\xi^{3}-3pq\xi+pq(p+q)\bigr]}{A(\xi-p)^{3}(\xi-q)^{3}},
+\]
+故 $\eta''=0$ 当且仅当三次方程
+\[
+\xi^{3}-3pq\xi+pq(p+q)=0\qquad (*)
+\]
+成立（在 $\xi\ne p,q$ 处；一般情形下 $(*)$ 的根不会是 $p$ 或 $q$，因为把 $\xi=p$ 代入左端得 $p(p-q)^{2}$，把 $\xi=q$ 代入得 $q(p-q)^{2}$）。
+三次方程 $(*)$ 的判别式为
+\[
+\Delta=-27p^{2}q^{2}(p-q)^{2}=-27\{pq(p-q)\}^{2}.
+\]
+若 $p,q$ 为相异实数，则 $\{pq(p-q)\}^{2}>0$（设 $pq\ne0$），$\Delta<0$，$(*)$ 只有一个实根，曲线只有一个拐点。若 $p,q$ 为共轭复数，则 $pq=|p|^{2}>0$ 为实数，而 $(p-q)^{2}<0$ 为负实数，故 $\{pq(p-q)\}^{2}<0$，$\Delta>0$，$(*)$ 有三个相异实根，曲线有三个拐点。这就证明了题目的断言。
+
+注：这是一般情形的结论。若除法后分子的一次项系数 $m=0$（如习题 6 的后两条曲线），或 $p=q$、$pq=0$ 等退化情形，拐点个数可以不同，见习题 6。
+
+\solhead{LIX}{6}
+讨论三条具体曲线（求定义域、极值、渐近线与拐点）。
+
+(i) $y=(1-x)/(1+x^{2})$。定义域为全体实数，$y$ 截距为 $1$，零点为 $x=1$；$x\to+\infty$ 时 $y\to0^{-}$，$x\to-\infty$ 时 $y\to0^{+}$，$y=0$ 为水平渐近线。
+$f'(x)=(x^{2}-2x-1)/(1+x^{2})^{2}$，驻点 $x=1\pm\sqrt2$；$f$ 在 $x=1-\sqrt2$ 处取得极大值 $(1+\sqrt2)/2$，在 $x=1+\sqrt2$ 处取得极小值 $-(\sqrt2-1)/2$。
+$f''(x)=-2(x+1)(x^{2}-4x+1)/(1+x^{2})^{3}$，零点 $x=-1,\ 2\pm\sqrt3$，三个拐点为
+$(-1,1)$、$\bigl(2-\sqrt3,\frac{1+\sqrt3}{4}\bigr)$、$\bigl(2+\sqrt3,\frac{1-\sqrt3}{4}\bigr)$。
+这与习题 5 一致：分母 $1+x^{2}$ 的根为共轭复数，故有三个拐点。
+
+(ii) $y=(1-x^{2})/(1+x^{2})=2/(1+x^{2})-1$。偶函数，定义域为全体实数，在 $x=0$ 处取得最大值 $1$，零点 $x=\pm1$，$|x|\to\infty$ 时 $y\to-1^{+}$。
+$f'(x)=-4x/(1+x^{2})^{2}$；$f''(x)=4(3x^{2}-1)/(1+x^{2})^{3}$，拐点为 $(\pm1/\sqrt3,\,1/2)$，只有两个。这是习题 5 的退化情形：除法后分子为常数（$m=0$）。
+
+(iii) $y=(1+x^{2})/(1-x^{2})$。偶函数，定义域 $x\ne\pm1$，无零点；$y$ 截距为 $1$。在 $(-1,1)$ 上 $y\ge1$，在 $x=0$ 处取得最小值 $1$，$x\to\pm1$（从区间内）时 $y\to+\infty$；在 $|x|>1$ 上 $y=-1-2/(x^{2}-1)<-1$，$|x|\to\infty$ 时 $y\to-1^{-}$，$x\to\pm1$（从区间外）时 $y\to-\infty$。$x=\pm1$ 为竖直渐近线，$y=-1$ 为水平渐近线。
+$f'(x)=4x/(1-x^{2})^{2}$；$f''(x)=4(3x^{2}+1)/(1-x^{2})^{3}$ 永不为零，故没有拐点。这也是退化情形（除法后分子为常数），与习题 5 的一般结论不矛盾。
+
+\solhead{LIX}{7}
+证明习题 5 中三个拐点共线。在化简后的坐标 $(\xi,\eta)$ 中，拐点满足
+$\eta=\xi/[A(\xi-p)(\xi-q)]$ 以及
+$(\xi-p)(\xi-q)(\xi+p+q)+(p-q)^{2}\xi=0$（即 $(*)$ 的改写）。
+由后式（$\xi\ne p,q$）
+\[
+\frac{\xi}{(\xi-p)(\xi-q)}=-\frac{\xi+p+q}{(p-q)^{2}},
+\qquad\text{故}\qquad
+\eta=-\frac{\xi+p+q}{A(p-q)^{2}},
+\]
+即三个拐点都满足直线方程 $\xi+A(p-q)^{2}\eta+p+q=0$。再用
+$p+q=-2B/A$、$(p-q)^{2}=4(B^{2}-AC)/A^{2}$ 代入并乘以 $A$，得提示中的另一形式
+$A\xi-4(AC-B^{2})\eta=2B$。平移不改变共线性，故原坐标下三拐点也共线。
+
+\solhead{LIX}{8}
+证明两条曲线各有无穷多个拐点。
+
+(i) $y=x\sin x$：$y'= \sin x+x\cos x$，$y''=2\cos x-x\sin x$。记 $g(x)=2\cos x-x\sin x$。对正整数 $n$，
+$g(2n\pi)=2>0$，$g(2n\pi+\pi/2)=-(2n\pi+\pi/2)<0$，由连续性，$g$ 在 $(2n\pi,\,2n\pi+\pi/2)$ 内有零点。$n$ 可取任意正整数，故拐点有无穷多个。
+
+(ii) $y=(\sin x)/x$（$x\ne0$；$x=0$ 处可去奇点，补充定义 $y=1$）：
+\[
+y''=\frac{(2-x^{2})\sin x-2x\cos x}{x^{3}}.
+\]
+记 $h(x)=(2-x^{2})\sin x-2x\cos x$。对正整数 $n$，
+$h(2n\pi)=-4n\pi<0$，$h(2n\pi+\pi)=2(2n\pi+\pi)>0$，故 $h$ 在 $(2n\pi,\,2n\pi+\pi)$ 内有零点，对应的 $x$ 给出拐点。于是拐点有无穷多个。
+
+\solhead{LIX}{9}
+确定与 $y=f(x)$ 在 $(\xi,\eta)$（$\eta=f(\xi)$）处有二阶切触的圆。设圆为
+$(x-a)^{2}+(y-b)^{2}=r^{2}$ (1)。求导两次：
+$(x-a)+(y-b)y_{1}=0$ (2)，$1+y_{1}^{2}+(y-b)y_{2}=0$ (3)。
+二阶切触要求 (1)(2)(3) 在 $x=\xi$、$y=\eta$、$y_{1}=\eta_{1}=f'(\xi)$、$y_{2}=\eta_{2}=f''(\xi)$ 处同时成立。由 (3)，
+$\eta-b=-(1+\eta_{1}^{2})/\eta_{2}$（设 $\eta_{2}\ne0$），即
+$b=\eta+(1+\eta_{1}^{2})/\eta_{2}$；由 (2)，
+$\xi-a=-(\eta-b)\eta_{1}=\eta_{1}(1+\eta_{1}^{2})/\eta_{2}$，即
+$a=\xi-\eta_{1}(1+\eta_{1}^{2})/\eta_{2}$；再由 (1)，
+\[
+r^{2}=(\xi-a)^{2}+(\eta-b)^{2}
+=\frac{(1+\eta_{1}^{2})^{3}}{\eta_{2}^{2}},\qquad
+|r|=\frac{(1+\eta_{1}^{2})^{3/2}}{|\eta_{2}|}.
+\]
+原书把带符号的 $r=(1+\eta_{1}^{2})^{3/2}/\eta_{2}$ 称为曲率半径，曲率（带符号）为其倒数
+$\eta_{2}/(1+\eta_{1}^{2})^{3/2}$。若 $\eta_{2}=0$（拐点），没有有限的圆与曲线二阶切触，曲率为零，曲率圆退化为切线。
+
+\solhead{LIX}{10}
+圆的曲率为常数，且反之亦然。半径为 $R$ 的圆上每一点的曲率圆就是圆本身，故曲率恒为 $1/R$（带符号时为 $\pm1/R$，视定向而定）。直接验算：上半圆 $y=\sqrt{R^{2}-x^{2}}$ 有
+$y'=-x/y$，$y''=-R^{2}/y^{3}$，于是
+$y''/(1+y'^{2})^{3/2}=-R^{2}/y^{3}\big/(R^{3}/|y|^{3})=-1/R$，为常数。
+
+反之，设曲线 $y=f(x)$ 的带符号曲率恒为常数 $\kappa$：
+$f''/(1+f'^{2})^{3/2}=\kappa$。若 $\kappa=0$，则 $f''\equiv0$，曲线是直线（半径为无穷大的“圆”）。若 $\kappa\ne0$，令 $p=f'$，方程为
+$dp/dx=\kappa(1+p^{2})^{3/2}$，分离变量积分：
+\[
+\int\frac{dp}{(1+p^{2})^{3/2}}=\frac{p}{\sqrt{1+p^{2}}}=\kappa x+C.
+\]
+记 $a=-C/\kappa$，则 $p/\sqrt{1+p^{2}}=\kappa(x-a)$，解出
+$p=\kappa(x-a)/\sqrt{1-\kappa^{2}(x-a)^{2}}$。再积分，
+\[
+y=-\frac1\kappa\sqrt{1-\kappa^{2}(x-a)^{2}}+b,
+\]
+即 $(x-a)^{2}+(y-b)^{2}=1/\kappa^{2}$，是半径为 $1/|\kappa|$ 的圆。故圆（及直线这一极限情形）是曲率为常数的唯一曲线。
+
+\solhead{LIX}{11}
+求抛物线与椭圆的曲率中心和曲率半径。用参数方程的曲率公式
+$\kappa=(x'y''-y'x'')/(x'^{2}+y'^{2})^{3/2}$ 及曲率中心公式
+$\bigl(x-y'(x'^{2}+y'^{2})/(x'y''-y'x''),\ y+x'(x'^{2}+y'^{2})/(x'y''-y'x'')\bigr)$。
+
+抛物线 $y^{2}=4ax$（$a\ne0$）：取参数 $x=at^{2}$，$y=2at$。则
+$x'=2at$，$y'=2a$，$x''=2a$，$y''=0$，
+$x'y''-y'x''=-4a^{2}$，$x'^{2}+y'^{2}=4a^{2}(1+t^{2})$。于是曲率半径
+\[
+R=\frac{(x'^{2}+y'^{2})^{3/2}}{|x'y''-y'x''|}=2|a|(1+t^{2})^{3/2},
+\]
+曲率中心为 $(2a+3at^{2},\,-2at^{3})$。用 $t=y/(2a)$ 写回 $x,y$：
+中心为 $\bigl(2a+\frac{3y^{2}}{4a},\,-\frac{y^{3}}{4a^{2}}\bigr)$，
+$R=(4a^{2}+y^{2})^{3/2}/(4a^{2})$；顶点处 $R=2|a|$，中心为 $(2a,0)$。
+
+椭圆 $(x/a)^{2}+(y/b)^{2}=1$（$a,b>0$）：取参数 $x=a\cos\theta$，$y=b\sin\theta$。则
+$x'y''-y'x''=ab$，$x'^{2}+y'^{2}=a^{2}\sin^{2}\theta+b^{2}\cos^{2}\theta$。于是
+\[
+R=\frac{\bigl(a^{2}\sin^{2}\theta+b^{2}\cos^{2}\theta\bigr)^{3/2}}{ab},
+\qquad
+\text{曲率中心}=
+\left(\frac{a^{2}-b^{2}}{a}\cos^{3}\theta,\,
+-\frac{a^{2}-b^{2}}{b}\sin^{3}\theta\right).
+\]
+特别地，长轴端点 $(\pm a,0)$ 处 $R=b^{2}/a$，短轴端点 $(0,\pm b)$ 处 $R=a^{2}/b$。
+
+\solhead{LIX}{12}
+证明椭圆在 $P$ 处的曲率半径为 $CD^{3}/ab$。设 $C$ 为椭圆中心，
+$P=(a\cos\theta,b\sin\theta)$。与 $CP$ 共轭的半直径的端点可取
+$D=(-a\sin\theta,b\cos\theta)$（它在椭圆上，且 $CD$ 的方向与 $P$ 处切线平行），故
+\[
+CD^{2}=a^{2}\sin^{2}\theta+b^{2}\cos^{2}\theta.
+\]
+由习题 11，
+$R=\bigl(a^{2}\sin^{2}\theta+b^{2}\cos^{2}\theta\bigr)^{3/2}/(ab)=CD^{3}/ab$，得证。
+
+\solhead{LIX}{13}
+证明一般可作与 $y=f(x)$ 在 $P$ 处四阶切触的圆锥曲线。圆锥曲线
+$ax^{2}+2hxy+by^{2}+2gx+2fy+c=0$ 的六个系数只在相差一个公共倍数的意义下有意义，即有五个独立的比值。四阶切触要求曲线在 $P=(\xi,\eta)$ 处满足圆锥曲线方程，且其一至四阶导数分别等于 $\eta_{1},\eta_{2},\eta_{3},\eta_{4}$；把圆锥曲线方程求导四次（公式见题面提示），连同原方程共得到关于 $a,b,c,f,g,h$ 的五个齐次线性方程。五个方程、六个未知数，必有非零解，故这样的圆锥曲线存在；在一般情形下（系数行列式不为零）比值被唯一确定，且五阶导数一般不相等，切触恰为四阶。需注意：若所得圆锥曲线在 $P$ 处奇异或切线竖直，隐函数求导的论证要另行处理，这正是题面说“一般来说”的原因。
+
+\solhead{LIX}{14}
+证明三阶切触圆锥曲线的中心共线。取 $P$ 为原点、切线与法线为坐标轴，并设 $f''(0)\ne0$（非拐点）。过原点且以 $x$ 轴为切线的圆锥曲线方程可写为
+$2y=ax^{2}+2hxy+by^{2}$。当 $x$ 很小时，$y$ 的小根展开为
+$y=\frac12ax^{2}+\bigl(\frac12ah+\epsilon_{x}\bigr)x^{3}$，$\epsilon_{x}\to0$；
+而曲线本身展开为
+$y=\frac12f''(0)x^{2}+\bigl\{\frac16f'''(0)+\epsilon'_{x}\bigr\}x^{3}$。
+三阶切触要求两展开式 $x^{2}$、$x^{3}$ 的系数分别相等（习题 LV 第 15 题），故
+$a=f''(0)$，$h=f'''(0)/\bigl(3f''(0)\bigr)$ 被完全确定，只有 $b$ 可以任意取——这就给出无穷多条三阶切触的圆锥曲线。圆锥曲线
+$ax^{2}+2hxy+by^{2}-2y=0$ 的中心由
+$ax+hy=0$ 与 $hx+by=1$ 联立确定；由于 $a,h$ 已固定，一切中心都落在直线
+$ax+hy=0$ 上（这条直线过 $P$）。当 $b$ 变化时，中心描出这条直线去掉 $P$ 本身的部分。
+
+\solhead{LIX}{15}
+求在长轴端点与椭圆三阶切触的抛物线。设 $a>b$，长轴端点为 $(a,0)$（另一端点类似）。在该点附近把 $x$ 看作 $y$ 的函数：
+\[
+x=a\sqrt{1-y^{2}/b^{2}}=a-\frac{a}{2b^{2}}y^{2}-\frac{a}{8b^{4}}y^{4}-\cdots.
+\]
+所求抛物线以 $(a,0)$ 为顶点、以 $x$ 轴为轴，方程形如 $y^{2}=2p(a-x)$，即
+$x=a-y^{2}/(2p)$。比较 $y^{2}$ 的系数得 $1/(2p)=a/(2b^{2})$，即 $p=b^{2}/a$。故抛物线为
+\[
+y^{2}=\frac{2b^{2}}{a}(a-x).
+\]
+验算切触阶数：作为 $y$ 的函数，椭圆与抛物线的 $x(0)$、$x'(0)=0$、$x''(0)=-a/b^{2}$、$x'''(0)=0$ 都相同，而四阶导数分别为 $-3a/b^{4}$ 与 $0$，不相同，故切触恰为三阶。唯一性：一般圆锥曲线在该点的局部方程中，三阶切触先固定其二次项的比值（习题 14 的论证，交换 $x,y$ 角色），再要求它是抛物线（二次项判别式为零）便唯一确定上式。在另一端点 $(-a,0)$ 处，抛物线为 $y^{2}=\frac{2b^{2}}{a}(x+a)$。若 $b>a$，长轴为 $y$ 轴，端点 $(0,b)$ 处的抛物线相应为 $x^{2}=\frac{2a^{2}}{b}(b-y)$。
+
+\solhead{LIX}{16}
+求三阶切触圆锥曲线中心的轨迹。由习题 14，在 $P=(a\cos\alpha,b\sin\alpha)$ 处与椭圆三阶切触的一切圆锥曲线的中心都位于一条过 $P$ 的直线上。椭圆本身就是这样一条圆锥曲线，它的中心是原点 $O$；由于 $O\ne P$，这条直线就是直线 $OP$，即过 $P$ 的直径，其参数方程为
+$(x,y)=s(a\cos\alpha,b\sin\alpha)$。当 $\cos\alpha\sin\alpha\ne0$ 时可写为
+$x/(a\cos\alpha)=y/(b\sin\alpha)$；当 $\cos\alpha=0$ 或 $\sin\alpha=0$ 时，它分别是 $y$ 轴或 $x$ 轴。反之，由习题 14 中参数 $b$ 的变化可知，直径上除 $P$ 本身外的每一点都是某条三阶切触圆锥曲线的中心。故轨迹是这条直径（去掉 $P$）。
+
+\exgroup{LX}
+
+\solhead{LX}{1}
+验证极坐标变换的偏导数。由 $r=\sqrt{x^{2}+y^{2}}$，保持另一变量不变求导：
+\[
+\frac{\partial r}{\partial x}=\frac{x}{\sqrt{x^{2}+y^{2}}},\qquad
+\frac{\partial r}{\partial y}=\frac{y}{\sqrt{x^{2}+y^{2}}}.
+\]
+由 $\theta=\arctan(y/x)$（在 $x\ne0$ 的区域内取定一支）：
+\[
+\frac{\partial\theta}{\partial x}
+=\frac{1}{1+(y/x)^{2}}\cdot\left(-\frac{y}{x^{2}}\right)
+=-\frac{y}{x^{2}+y^{2}},\qquad
+\frac{\partial\theta}{\partial y}
+=\frac{1}{1+(y/x)^{2}}\cdot\frac1x
+=\frac{x}{x^{2}+y^{2}}.
+\]
+反过来，由 $x=r\cos\theta$，$y=r\sin\theta$ 直接求导：
+\[
+\frac{\partial x}{\partial r}=\cos\theta,\quad
+\frac{\partial y}{\partial r}=\sin\theta,\quad
+\frac{\partial x}{\partial\theta}=-r\sin\theta,\quad
+\frac{\partial y}{\partial\theta}=r\cos\theta.
+\]
+全部公式得证。注意 $\partial r/\partial x=x/r=\cos\theta=\partial x/\partial r$ 在数值上恰好相等，但这只是巧合，见下一题；一般地偏导数并不互为倒数。
+
+\solhead{LX}{2}
+解释偏导数为何不互为倒数。关键在于：$\partial r/\partial x$ 是在保持 $y$ 不变时 $r$ 随 $x$ 的变化率，而 $\partial x/\partial r$ 是在保持 $\theta$ 不变时 $x$ 随 $r$ 的变化率，两者所设想的点 $P$ 的运动方式不同。如图 46（译文）：保持 $y$ 不变把 $x$ 增大 $\delta x$，$P$ 沿水平线移到 $P_{1}$，$r$ 的增量 $\delta r=P'P_{1}$（其中 $OP'=OP$），
+$\partial r/\partial x=\lim(\delta r/\delta x)=\lim(P'P_{1}/PP_{1})=\cos\theta$；
+保持 $\theta$ 不变把 $r$ 增大 $\Delta r$，$P$ 沿射线 $OP$ 移到 $P_{2}$，$x$ 的增量为 $\Delta x$，
+$\partial x/\partial r=\lim(\Delta x/\Delta r)$，而
+$\lim(\Delta r/\Delta x)=\lim(PP_{2}/PP_{1})=\sec\theta$。
+在图中的取法下 $\Delta x=\delta x$，但 $\Delta r\ne\delta r$，
+$\lim(\delta r/\Delta r)=\cos^{2}\theta$。因此
+$\partial r/\partial x$ 与 $\partial x/\partial r$ 不是在同一假设下形成的量，一般不互为倒数；本题中两者数值同为 $\cos\theta$ 只是巧合。同样，
+$\partial\theta/\partial x=-y/(x^{2}+y^{2})=-\sin\theta/r$，而
+$1/(\partial x/\partial\theta)=-1/(r\sin\theta)$，两者不相等（除非 $\sin^{2}\theta=1$）。单变量情形 $dy/dx$ 与 $dx/dy$ 互为倒数，是因为那时没有“保持哪个变量不变”的选择问题。
+
+\solhead{LX}{3}
+证明 $z=f(ax+by)$ 满足 $b\,z_{x}=a\,z_{y}$。令 $u=ax+by$，则 $z=f(u)$，
+\[
+\frac{\partial z}{\partial x}=f'(u)\cdot\frac{\partial u}{\partial x}=af'(ax+by),\qquad
+\frac{\partial z}{\partial y}=bf'(ax+by),
+\]
+故 $b(\partial z/\partial x)=abf'(ax+by)=a(\partial z/\partial y)$。
+
+\solhead{LX}{4}
+求变换 $X+Y=x$，$Y=xy$ 两侧的偏导数。先把 $X,Y$ 用 $x,y$ 表示：
+$X=x-xy=x(1-y)$，$Y=xy$。于是
+\[
+\frac{\partial X}{\partial x}=1-y,\qquad
+\frac{\partial X}{\partial y}=-x,\qquad
+\frac{\partial Y}{\partial x}=y,\qquad
+\frac{\partial Y}{\partial y}=x.
+\]
+反解：$x=X+Y$，$y=Y/x=Y/(X+Y)$（设 $x\ne0$）。于是
+\[
+\frac{\partial x}{\partial X}=1,\qquad
+\frac{\partial x}{\partial Y}=1,\qquad
+\frac{\partial y}{\partial X}=-\frac{Y}{(X+Y)^{2}}=-\frac{y}{x},\qquad
+\frac{\partial y}{\partial Y}=\frac{X}{(X+Y)^{2}}=\frac{1-y}{x}.
+\]
+注意例如 $\partial X/\partial x=1-y$ 与 $\partial x/\partial X=1$ 不互为倒数，再次说明偏导数依赖于所选的自变量组。
+
+\solhead{LX}{5}
+求变换 $X+Y+Z=x$，$Y+Z=xy$，$Z=xyz$ 两侧的偏导数。先解出
+$X=x-xy=x(1-y)$，$Y=xy-xyz=xy(1-z)$，$Z=xyz$。于是
+\begin{align*}
+\frac{\partial X}{\partial x}&=1-y, &
+\frac{\partial X}{\partial y}&=-x, &
+\frac{\partial X}{\partial z}&=0,\\
+\frac{\partial Y}{\partial x}&=y(1-z), &
+\frac{\partial Y}{\partial y}&=x(1-z), &
+\frac{\partial Y}{\partial z}&=-xy,\\
+\frac{\partial Z}{\partial x}&=yz, &
+\frac{\partial Z}{\partial y}&=xz, &
+\frac{\partial Z}{\partial z}&=xy.
+\end{align*}
+反解：$x=X+Y+Z$；由 $xy=Y+Z$ 得 $y=(Y+Z)/(X+Y+Z)$；由 $xyz=Z$ 得
+$z=Z/(Y+Z)$（设 $x\ne0$，$xy\ne0$）。于是
+\begin{align*}
+\frac{\partial x}{\partial X}&=1, &
+\frac{\partial x}{\partial Y}&=1,\\
+\frac{\partial x}{\partial Z}&=1, &
+\frac{\partial y}{\partial X}&=-\frac{Y+Z}{(X+Y+Z)^{2}}=-\frac{y}{x},\\
+\frac{\partial y}{\partial Y}&=\frac{X}{(X+Y+Z)^{2}}=\frac{1-y}{x}, &
+\frac{\partial y}{\partial Z}&=\frac{X}{(X+Y+Z)^{2}}=\frac{1-y}{x},\\
+\frac{\partial z}{\partial X}&=0, &
+\frac{\partial z}{\partial Y}&=-\frac{Z}{(Y+Z)^{2}}=-\frac{z}{xy},\\
+\frac{\partial z}{\partial Z}&=\frac{Y}{(Y+Z)^{2}}=\frac{1-z}{xy}.
+\end{align*}
+这也印证了题后方括号中的提醒：偏导数只有在全部自变量指明后才确定。例如 $u=x+y+z$ 以 $x,y,z$ 为自变量时 $\partial u/\partial x=1$；但若改以 $x$、$\eta=x+y$、$\zeta=x+y+z$ 为自变量，则 $u=\zeta$，保持 $\eta,\zeta$ 不变时 $\partial u/\partial x=0$。
+
+% ERRATA: LVIII.2 第二个极限在 n=0 或 n=\pm1 时分子分母恒为零、商无定义；原书未注明，解答中已说明。
+% ERRATA: LIX.5 的结论为一般情形；除法后分子一次项系数为零等退化情形（如 LIX.6 后两条曲线）拐点个数不同，解答中已说明。
+% ERRATA: LIX.9 原书曲率半径公式带符号（\eta_2<0 时为负）；解答中同时给出绝对值形式。
