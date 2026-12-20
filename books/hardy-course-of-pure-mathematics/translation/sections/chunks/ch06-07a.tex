@@ -1,0 +1,387 @@
+\hpar{140}{超越函数}
+由于超越函数\index{chaoyuehanshu@超越函数}的种类繁多、千差万别，它们的积分理论远不如有理函数或代数函数的积分理论那样系统。下面我们依次考察几类其积分总能求出的超越函数。
+
+\hpar{141}{$x$ 的倍角的余弦与正弦的多项式}
+我们总能积分任何由有限多个形如
+\[
+A\cos^{m} ax \sin^{m'} ax \cos^{n} bx \sin^{n'} bx\dots
+\]
+的项相加而成的函数，其中 $m$、$m'$、$n$、$n'$、$\dots$ 是正整数，$a$、$b$、$\dots$ 是任意实数。因为这样的一项可以表为有限多个形如
+\[
+\alpha\cos\{(pa + qb + \dots)x\},\quad
+\beta \sin\{(pa + qb + \dots)x\}
+\]
+的项之和，而这些项的积分可以立即写出。
+
+\exgroup{LI}
+
+\textbf{1.} 积分 $\sin^{3} x \cos^{2} 2x$。在这种情形我们用公式
+\[
+\sin^{3}  x = \frac{1}{4}(3\sin x - \sin 3x),\quad
+\cos^{2} 2x = \frac{1}{2}(1 + \cos 4x).
+\]
+把这两个表达式相乘，并例如把 $\sin x\cos 4x$ 换成 $\frac{1}{2}(\sin 5x - \sin 3x)$，便得
+\begin{multline*}
+\frac{1}{16}\int (7\sin x - 5\sin 3x + 3\sin 5x - \sin 7x)\, dx\\
+  = - \frac{7}{16}\cos  x + \frac{5}{48}\cos 3x
+    - \frac{3}{80}\cos 5x + \frac{1}{112}\cos 7x.
+\end{multline*}
+
+当然，用不同的方法可以得到不同形式的积分。例如
+\[
+\int \sin^{3}x \cos^{2}2x\, dx
+  = \int(4\cos^{4}x - 4\cos^{2}x + 1) (1 - \cos^{2} x)\sin x\, dx,
+\]
+作代换 $\cos x = t$，它化为
+\[
+\int(4t^{6} - 8t^{4} + 5t^{2} - 1)\, dt
+  = \frac{4}{7}\cos^{7} x - \frac{8}{5}\cos^{5}x
+  + \frac{5}{3}\cos^{3}x - \cos x.
+\]
+可以验证，这个表达式与上面得到的表达式只差一个常数。
+
+\textbf{2.} 用任何方法积分 $\cos ax \cos bx$、$\sin ax \sin bx$、$\cos ax \sin bx$、
+$\cos^{2}x$、$\sin^{3}x$、$\cos^{4}x$、$\cos x \cos 2x \cos 3x$、$\cos^{3}2x \sin^{2}3x$、$\cos^{5}x \sin^{7}x$。[在这一类情形中，有时用一个递推公式（杂题 VI 第 39 题）是方便的。]
+
+\hpar{142}{积分 $\int x^{n}\cos x\, dx$、$\int x^{n}\sin x\, dx$ 及有关的积分}
+分部积分法使我们能推广前面的结果。因为
+\begin{align*}
+\int x^{n}\cos x\, dx &= x^{n}\sin x - n\int x^{n-1}\sin x\, dx,\\
+\int x^{n}\sin x\, dx &= -x^{n}\cos x + n\int x^{n-1}\cos x\, dx,
+\end{align*}
+显然，只要 $n$ 是正整数，重复这一过程便能把积分完全算出。由此可知，若 $n$ 是正整数，我们总能算出 $\int x^{n}\cos ax\, dx$ 与 $\int x^{n}\sin ax\, dx$；于是，用与上一节类似的过程，我们能算出
+\[
+\int P(x, \cos ax, \sin ax, \cos bx, \sin bx, \dots)\, dx,
+\]
+其中 $P$ 是任意多项式。
+
+\exgroup{LII}
+
+\textbf{1.} 积分 $x\sin x$、$x^{2}\cos x$、$x^{2}\cos^{2}x$、$x^{2}\sin^{2}x \sin^{2} 2x$、
+$x\sin^{2}x \cos^{4}x$、$x^{3}\sin^{3}\frac{1}{3}x$。
+
+\textbf{2.} 求多项式 $P$ 与 $Q$，使得
+\[
+\int\{(3x - 1)\cos x + (1 - 2x)\sin x\}\, dx = P\cos x + Q\sin x.
+\]
+
+\textbf{3.} 证明 $\int x^{n}\cos x\, dx = P_{n}\cos x + Q_{n}\sin x$，其中
+\[
+P_{n} = nx^{n-1} - n(n - 1)(n - 2) x^{n-3} + \dots,\quad
+Q_{n} = x^{n} - n(n - 1) x^{n-2} + \dots.
+\]
+
+\hpar{143}{$\cos x$ 与 $\sin x$ 的有理函数}
+$\cos x$ 与 $\sin x$ 的任何有理函数的积分，都可以用代换 $\tan \frac{1}{2}x = t$ 算出。因为
+\[
+\cos x = \frac{1 - t^{2}}{1 + t^{2}},\quad
+\sin x = \frac{2t}{1 + t^{2}},\quad
+\frac{dx}{dt} = \frac{2}{1 + t^{2}},
+\]
+所以这个代换把积分化为 $t$ 的有理函数的积分。
+
+\exgroup{LIII}
+
+\textbf{1.} 证明
+\[
+\int \sec x\, dx = \log |\sec x + \tan x|,\quad
+\int \csc x\, dx = \log \left|\tan \frac{1}{2}x\right|.
+\]
+[第一个积分的另一种形式是 $\log |\tan(\frac{1}{4}\pi + \frac{1}{2}x)|$；第三种形式是
+$\frac{1}{2}\log |(1 + \sin x)/(1 - \sin x)|$。]
+
+\textbf{2.} $\int \tan x\, dx = -\log |\cos x|$，$\int \cot x\, dx = \log |\sin x|$，$\int\sec^{2} x\, dx = \tan x$，
+$\int \csc^{2} x\, dx = -\cot x$，$\int \tan x\sec x\, dx = \sec x$，$\int \cot x \csc x\, dx = -\csc x$。
+
+[这些积分都包含在一般形式之中，但无须用代换，因为结果由 §119 与 §130 的方程 (5) 立即得出。]
+
+\textbf{3.} 证明：当 $a + b$ 为正时，$1/(a + b\cos x)$ 的积分可以表为下列两种形式之一：
+\[
+\frac{2}{\sqrt{a^{2} - b^{2}}}
+  \arctan \left\{t\sqrt{\frac{a - b}{a + b}}\right\},\quad
+\frac{1}{\sqrt{b^{2} - a^{2}}}
+  \log \left|\frac{\sqrt{b + a} + t\sqrt{b - a}}
+                  {\sqrt{b + a} - t\sqrt{b - a}}\right|,
+\]
+其中 $t = \tan\frac{1}{2}x$，视 $a^{2} > b^{2}$ 还是 $a^{2} < b^{2}$ 而定。若 $a^{2} = b^{2}$，则积分化为 $\sec^{2}\frac{1}{2}x$ 或 $\csc^{2}\frac{1}{2}x$ 的常数倍，其值可以立即写出。推出当 $a + b$ 为负时积分的形式。
+
+\textbf{4.} 证明：若 $y$ 由方程
+\[
+(a + b\cos x)(a - b\cos y) = a^{2} - b^{2}
+\]
+用 $x$ 定义，其中 $a$ 为正且 $a^{2} > b^{2}$，则当 $x$ 从 $0$ 变到 $\pi$ 时，$y$ 的一个值也从 $0$ 变到 $\pi$。并证明
+\[
+\sin x = \frac{\sqrt{a^{2} - b^{2}} \sin y}{a - b\cos y},\quad
+\frac{\sin x}{a + b\cos x}\, \frac{dx}{dy} = \frac{\sin y}{a - b\cos y};
+\]
+并由此推出：若 $0 < x < \pi$，则
+\[
+\int \frac{dx}{a + b\cos x}
+  = \frac{1}{\sqrt{a^{2} - b^{2}}}
+    \arccos \left(\frac{a\cos x + b}{a + b\cos x}\right).
+\]
+证明这个结果与第 3 题的结果一致。
+
+\textbf{5.} 说明如何积分 $1/(a + b\cos x + c\sin x)$。[把 $b\cos x + c\sin x$
+表为 $\sqrt{b^{2} + c^{2}} \cos(x - \alpha)$ 的形式。]
+
+\textbf{6.} 积分 $(a + b\cos x + c\sin x)/(\alpha + \beta\cos x + \gamma\sin x)$。
+
+[确定 $\lambda$、$\mu$、$\nu$，使得
+\[
+a + b\cos x + c\sin x
+  = \lambda + \mu(\alpha + \beta\cos x + \gamma\sin x)
+            + \nu(-\beta\sin x + \gamma\cos x).
+\]
+那么积分是
+\[
+\mu x + \nu \log |\alpha + \beta\cos x + \gamma\sin x|
+  + \lambda \int \frac{dx}{\alpha + \beta\cos x + \gamma\sin x}.]
+\]
+
+\textbf{7.} 积分 $1/(a\cos^{2} x + 2b\cos x\sin x + c\sin^{2} x)$。[被积函数
+可以表为 $1/(A + B\cos 2x + C\sin 2x)$ 的形式，其中
+$A = \frac{1}{2}(a + c)$，$B = \frac{1}{2}(a - c)$，$C = b$；但令 $\tan x = t$ 计算更简单，这时我们得到
+\[
+\int \frac{\sec^{2} x\, dx}{a + 2b\tan x + c\tan^{2} x}
+  = \int \frac{dt}{a + 2bt + ct^{2}}.]
+\]
+
+\hpar{144}{涉及 $\arcsin x$、$\arctan x$ 与 $\log x$ 的积分}
+反正弦、反正切与对数的积分可以很容易地用分部积分算出。于是
+\begin{align*}
+\int \arcsin x\, dx
+  &= x\arcsin x - \int \frac{x\, dx}{\sqrt{1 - x^{2}}}
+   = x\arcsin x + \sqrt{1 - x^{2}},\\
+\int \arctan x\, dx
+  &= x\arctan x - \int \frac{x\, dx}{1 + x^{2}}
+   = x\arctan x - \frac{1}{2} \log(1 + x^{2}),\\
+\int \log x\, dx
+  &= x\log x - \int dx = x(\log x - 1).
+\end{align*}
+
+不难看出，若我们能求出 $y = f(x)$ 的积分，则总能求出 $x = \phi(y)$ 的积分，其中 $\phi$ 是 $f$ 的反函数\index{fanhanshu@反函数}。因为作代换 $y = f(x)$，我们得到
+\[
+\int \phi(y)\, dy = \int xf'(x)\, dx = xf(x) - \int f(x)\, dx.
+\]
+读者应当用这种方法求 $\arcsin y$ 与 $\arctan y$ 的积分。
+
+形如
+\[
+\int P(x, \arcsin x)\, dx,\quad
+\int P(x, \log x)\, dx
+\]
+的积分，其中 $P$ 是多项式，总能算出。例如取第一种形式。我们要计算若干个形如 $\int x^{m} (\arcsin x)^{n}\, dx$ 的积分。作代换 $x = \sin y$，得到 $\int y^{n}\sin^{m}y \cos y\, dy$，它可以用 §142 的方法求出。在第二种形式的情形，我们要计算若干个形如 $\int x^{m} (\log x)^{n}\, dx$ 的积分。分部积分给出
+\[
+\int x^{m}(\log x)^{n}\, dx
+  = \frac{x^{m+1} (\log x)^{n}}{m + 1}
+  - \frac{n}{m + 1} \int x^{m}(\log x)^{n-1}\, dx,
+\]
+显然，把这一过程重复足够多次，我们最终总能得到积分的完全值。
+
+\hpar{145}{平面曲线的面积}
+前面几节所说明的积分过程的一个最重要的应用，是计算平面曲线的\emph{面积}\index{mianji@面积}。设 $P_{0}PP'$（图 44）是连续曲线 $y = \phi(x)$ 的图像，它完全位于 $x$ 轴上方，$P$ 是点 $(x, y)$，$P'$ 是点 $(x + h, y + k)$，$h$ 或正或负（在图中为正）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \fill[lightblue] (0,0) -- plot[domain=0:4.6,samples=60] (\x,{0.55+0.11*\x*\x}) -- (4.6,0) -- cycle;
+  \fill[lightorange] (4.6,0) -- (5.5,0) -- (5.5,{0.55+0.11*5.5*5.5}) -- (4.6,{0.55+0.11*4.6*4.6}) -- cycle;
+  \draw[->,thick,deepblue] (0,0) -- (6.4,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,0) -- (0,4.8) node[above] {$y$};
+  \draw[very thick,deepblue] plot[domain=0:5.9,samples=80] (\x,{0.55+0.11*\x*\x});
+  \coordinate (P0) at (0,0.55);
+  \coordinate (P1) at (1.6,{0.55+0.11*1.6*1.6});
+  \coordinate (P) at (4.6,{0.55+0.11*4.6*4.6});
+  \coordinate (Pp) at (5.5,{0.55+0.11*5.5*5.5});
+  \coordinate (R) at (5.5,{0.55+0.11*4.6*4.6});
+  \draw[softorange,thick,dashed] (1.6,0) -- (P1);
+  \draw[softorange,thick,dashed] (4.6,0) -- (P);
+  \draw[softorange,thick,dashed] (5.5,0) -- (Pp);
+  \draw[softgreen,thick,dashed] (P) -- (R) -- (Pp);
+  \fill[softred] (P0) circle (2.2pt) node[left] {$P_0$};
+  \fill[softred] (P1) circle (2.2pt) node[above left] {$P_1$};
+  \fill[softred] (P) circle (2.2pt) node[above left] {$P(x,y)$};
+  \fill[softred] (Pp) circle (2.2pt) node[above right] {$P'$};
+  \node[below left] at (0,0) {$O$};
+  \node[below] at (1.6,0) {$N_1$};
+  \node[below] at (4.6,0) {$N$};
+  \node[below] at (5.5,0) {$N'$};
+  \node[right] at (R) {$R$};
+  \node[deepblue] at (2.7,1.0) {面积 $\Phi(x)$};
+\end{tikzpicture}
+\caption{图 44：曲线 $y=\phi(x)$ 下方到纵坐标 $NP$ 为止的面积 $ONPP_0$（示意图）}
+\end{figure}
+
+读者当然熟悉“面积”的概念，特别是像 $ONPP_{0}$ 这样的面积。我们目前先把这个概念当作理所当然。它确实是一个需要、并且已经得到最仔细的数学分析的概念：以后我们将回到它，确切说明把一个“面积”赋予像 $ONPP_{0}$ 这样的空间区域是什么意思。目前我们只假定：每一个这样的区域都联系着一个确定的正数 $(ONPP_{0})$，我们称之为它的面积；并且这些面积具有常识所指示的显然性质，例如
+\[
+(PRP') + (NN'RP) = (NN'P'P),\quad
+(N_{1}NPP_{1}) < (ONPP_{0}),
+\]
+等等。
+
+把这一切当作理所当然，显然面积 $ONPP_{0}$ 是 $x$ 的函数；我们用 $\Phi(x)$ 表示它。而且 $\Phi(x)$ 是\emph{连续}函数。因为
+\begin{align*}
+\Phi(x + h) - \Phi(x)
+  &= (NN'P'P)\\
+  &= (NN'RP) + (PRP') = h\phi(x) + (PRP').
+\end{align*}
+
+按图中所画，面积 $PRP'$ 小于 $hk$。但这在一般情形下并不必然成立，因为弧 $PP'$ 并不必然从 $P$ 到 $P'$ 稳定地上升或下降（例如见图 44a）。但面积 $PRP'$ 总是小于 $|h|\lambda(h)$，其中 $\lambda(h)$ 是弧 $PP'$ 上任一点到 $PR$ 的最大距离。而且，由于 $\phi(x)$ 是连续函数，当 $h \to 0$ 时 $\lambda(h) \to 0$。于是我们有
+\[
+\Phi(x + h) - \Phi(x) = h\{\phi(x) + \mu(h)\},
+\]
+其中 $|\mu(h)| < \lambda(h)$，且当 $h \to 0$ 时 $\lambda(h) \to 0$。由此立即推出 $\Phi(x)$ 连续。而且
+\[
+\Phi'(x)
+  = \lim_{h \to 0} \frac{\Phi(x + h) - \Phi(x)}{h}
+  = \lim_{h \to 0} \{\phi(x) + \mu(h)\}
+  = \phi(x).
+\]
+于是\emph{曲线的纵坐标是面积的导数，而面积是纵坐标的积分}。
+
+这样我们就能给出确定面积 $ONPP_{0}$ 的规则。\emph{计算 $\Phi(x)$，即 $\phi(x)$ 的积分。这涉及一个任意常数，我们设它这样选取，使得 $\Phi(0) = 0$。那么所求的面积就是 $\Phi(x)$。}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,thick,deepblue] (0,0) -- (6.0,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,0) -- (0,3.6) node[above] {$y$};
+  \draw[very thick,softpurple] plot[domain=0.8:5.4,samples=120] (\x,{1.9+0.55*sin(140*\x)+0.18*\x});
+  \coordinate (P) at (2.2,{1.9+0.55*sin(308)+0.396});
+  \coordinate (Pp) at (4.4,{1.9+0.55*sin(616)+0.792});
+  \coordinate (R) at (4.4,{1.9+0.55*sin(308)+0.396});
+  \draw[softorange,thick,dashed] (2.2,0) -- (P);
+  \draw[softorange,thick,dashed] (4.4,0) -- (Pp);
+  \draw[softgreen,thick,dashed] (P) -- (R) -- (Pp);
+  \fill[softred] (P) circle (2.2pt) node[above left] {$P$};
+  \fill[softred] (Pp) circle (2.2pt) node[above right] {$P'$};
+  \node[below] at (2.2,0) {$N$};
+  \node[below] at (4.4,0) {$N'$};
+  \node[right] at (R) {$R$};
+  \node[softpurple] at (3.1,3.15) {弧 $PP'$ 起伏不定};
+\end{tikzpicture}
+\caption{图 44a：弧 $PP'$ 不稳定上升或下降的情形（示意图）}
+\end{figure}
+
+\textbf{注.} 若所求的是面积 $N_{1}NPP_{1}$，我们当然应这样确定常数，使得 $\Phi(x_{1}) = 0$，其中 $x_{1}$ 是 $P_{1}$ 的横坐标。若曲线位于 $x$ 轴下方，$\Phi(x)$ 将为负，面积将是 $\Phi(x)$ 的绝对值。
+
+\hpar{146}{平面曲线的长度}
+一条曲线（直线除外）的长度\index{quxianchangdu@曲线长度}的概念，实际上甚至比面积的概念更困难。事实上，假定 $P_{0}P$（图 44）有确定的长度，我们可以用 $S(x)$ 表示它，这对我们的目的并不够，不像关于面积的相应假定那样。我们甚至不能证明 $S(x)$ 是连续的，即 $\lim\{S(P') - S(P)\} = 0$。这在较大的图中看起来足够显然，但在较小的图所示的那种情形中就不那么显然了。事实上，不仔细分析一条曲线的长度究竟是什么意思，就不可能以任何程度的严格性再往前走。
+
+然而，不难看出\emph{公式}必须是什么。设曲线有一条方向连续变化的切线，使得 $\phi'(x)$ 连续。那么，假定曲线有长度，便导致方程
+\[
+\{S(x + h) - S(x)\}/h = \{PP'\}/h = (PP'/h) \times (\{PP'\}/PP'),
+\]
+其中 $\{PP'\}$ 是以 $PP'$ 为弦的弧。现在
+\[
+PP' = \sqrt{PR^{2} + RP'^{2}} = |h|\sqrt{1 + \frac{k^{2}}{h^{2}}},
+\]
+而
+\[
+k = \phi(x + h) - \phi(x) = h\phi'(\xi),
+\]
+其中 $\xi$ 位于 $x$ 与 $x + h$ 之间。因此（取 $h>0$）
+\[
+\lim (PP'/h) = \lim \sqrt{1 + [\phi'(\xi)]^{2}} = \sqrt{1 + [\phi'(x)]^{2}}.
+\]
+若再假定
+\[
+\lim \{PP'\}/PP' = 1,
+\]
+我们便得到结果
+\[
+S'(x) = \lim \{S(x + h) - S(x)\}/h = \sqrt{1 + [\phi'(x)]^{2}},
+\]
+于是
+\[
+S(x) = \int \sqrt{1 + [\phi'(x)]^{2}}\, dx.
+\]
+
+\exgroup{LIV}
+
+\textbf{1.} 计算由纵坐标 $x = \xi$ 从抛物线 $y = x^{2}/4a$ 上截下的弓形的面积，以及围成它的弧的长度。
+
+\textbf{2.} 对曲线 $ay^{2} = x^{3}$ 回答同样的问题，并证明弧长是
+\[
+\frac{8a}{27} \left\{\left(1 + \frac{9\xi}{4a}\right)^{3/2} - 1\right\}.
+\]
+
+\textbf{3.} 用 §145--146 的公式计算圆 $x^{2} + y^{2} = a^{2}$、$x^{2} + y^{2} = 2ax$ 的面积与长度。
+
+\textbf{4.} 证明椭圆 $(x^{2}/a^{2}) + (y^{2}/b^{2}) = 1$ 的面积是 $\pi ab$。
+
+\textbf{5.} 求由曲线 $y = \sin x$ 与 $x$ 轴上从 $x = 0$ 到 $x = 2\pi$ 的线段所围成的面积。[这里 $\Phi(x) = -\cos x$，而 $-\cos x$ 在 $x = 0$ 与 $x = 2\pi$ 处的值之差为零。其解释当然是：在 $x = \pi$ 与 $x = 2\pi$ 之间曲线位于 $x$ 轴下方，所以在应用此法时，面积的相应部分按负数计算。从 $x = 0$ 到 $x = \pi$ 的面积是 $-\cos \pi + \cos 0 = 2$；而当每一部分都按正数计算时，所求的全部面积是它的两倍，即 $4$。]
+
+\textbf{6.} 设曲线上任一点的坐标用参数 $t$ 的函数表为 $x = \phi(t)$、$y = \psi(t)$ 型的方程，$\phi$ 与 $\psi$ 是 $t$ 的具有连续导数的函数。证明：若当 $t$ 从 $t_{0}$ 变到 $t_{1}$ 时 $x$ 稳定地增加，则由曲线的相应部分、$x$ 轴以及对应于 $t_{0}$ 与 $t_{1}$ 的两条纵坐标所围成的区域的面积，除符号外，是 $A(t_{1}) - A(t_{0})$，其中
+\[
+A(t) = \int \psi(t)\phi'(t)\, dt = \int y \frac{dx}{dt}\, dt.
+\]
+
+\textbf{7.} 设 $C$ 是一条由单一环路构成的闭曲线，任一平行于坐标轴的直线与它相交都不多于两点。又设曲线上任一点 $P$ 的坐标可以像第 6 题那样用 $t$ 表示，并且当 $t$ 从 $t_{0}$ 变到 $t_{1}$ 时，$P$ 沿曲线以同一方向移动，绕行一周后回到原来的位置。证明环路的面积等于下列积分中任一个的初值与终值之差：
+\[
+-\int y \frac{dx}{dt}\, dt,\quad
+ \int x \frac{dy}{dt}\, dt,\quad
+\frac{1}{2} \int \left(x \frac{dy}{dt} - y \frac{dx}{dt}\right) dt,
+\]
+当然，这个差取正值。
+
+\textbf{8.} 应用第 7 题的结果确定由下列方程给出的曲线的面积：
+\[
+\text{(i)}\quad
+\frac{x}{a} = \frac{1 - t^{2}}{1 + t^{2}},\quad
+\frac{y}{a} = \frac{2t}{1 + t^{2}},\qquad
+\text{(ii)}\quad
+x = a\cos^{3} t,\quad
+y = b\sin^{3} t.
+\]
+
+\textbf{9.} 求曲线 $x^{3} + y^{3} = 3axy$ 的环路的面积。[令
+$y = tx$，我们得到 $x = 3at/(1 + t^{3})$，$y = 3at^{2}/(1 + t^{3})$。当 $t$ 从 $0$ 向 $\infty$ 变化时，环路被描绘一次。而且
+\[
+\frac{1}{2} \int \left(y \frac{dx}{dt} - x \frac{dy}{dt}\right)\, dt
+  = -\frac{1}{2} \int x^{2} \frac{d}{dt}\left(\frac{y}{x}\right)\, dt
+  = -\frac{1}{2} \int \frac{9a^{2}t^{2}}{(1 + t^{3})^{2}}\, dt
+  = \frac{3a^{2}}{2(1 + t^{3})},
+\]
+当 $t \to \infty$ 时它趋于 $0$。于是环路的面积是 $\frac{3}{2}a^{2}$。]
+
+\textbf{10.} 求曲线 $x^{5} + y^{5} = 5ax^{2}y^{2}$ 的环路的面积。
+
+\textbf{11.} 证明曲线 $x = a\sin 2t$、$y = a\sin t$ 的一个环路的面积是 $\frac{4}{3}a^{2}$。（1908 年数学荣誉学位考试。）
+
+\textbf{12.} 由 $x = a\cos t$、$y = b\sin t$ 给出的椭圆弧，在点 $t = t_{1}$ 与 $t = t_{2}$ 之间，是 $F(t_{2}) - F(t_{1})$，其中
+\[
+F(t) = a\int \sqrt{1 - e^{2}\sin^{2} t}\, dt,
+\]
+$e$ 是离心率。[然而，这个积分不能用我们目前所掌握的函数表出。]
+
+\textbf{13.} \emph{极坐标。}证明：由曲线 $r = f(\theta)$（其中 $f(\theta)$ 是 $\theta$ 的单值函数）与半径 $\theta = \theta_{1}$、$\theta = \theta_{2}$ 所围成的面积是
+$F(\theta_{2}) - F(\theta_{1})$，其中 $F(\theta) = \frac{1}{2} \int r^{2}\, d\theta$。而曲线相应弧的长度是 $\Phi(\theta_{2}) - \Phi(\theta_{1})$，其中
+\[
+\Phi(\theta)
+  = \int \sqrt{r^{2} + \left(\frac{dr}{d\theta}\right)^{2}}\, d\theta.
+\]
+由此确定：(i) 圆 $r = 2a\sin\theta$ 的面积与周长；
+(ii) 抛物线 $r = \frac{1}{2}l\sec^{2} \frac{1}{2}\theta$ 与它的通径之间的面积，以及抛物线相应弧的长度；(iii) 蚶线
+$r = a + b\cos\theta$ 的面积，区分 $a > b$、$a = b$ 与 $a < b$ 三种情形；
+以及 (iv) 椭圆 $1/r^{2} = a\cos^{2} \theta + 2h\cos\theta\sin\theta + b\sin^{2} \theta$ 与
+$l/r = 1 + e\cos\theta$ 的面积。[在最后一种情形，我们被引向积分 $\int \frac{d\theta}{(1 + e\cos\theta)^{2}}$，
+它可以（参看习题 LIII 第 4 题）借代换
+\[
+(1 + e\cos\theta) (1 - e\cos\phi) = 1 - e^{2}
+\]
+算出。]
+
+\textbf{14.} 描绘曲线 $2\theta = (a/r) + (r/a)$，并证明：由矢径 $\theta = \beta$ 与在点
+$r = a$、$\theta = 1$ 处相切的两支所围成的面积是 $\frac{2}{3} a^{2}(\beta^{2} - 1)^{3/2}$。（1900 年数学荣誉学位考试。）
+
+\textbf{15.} 一条曲线由方程 $p = f(r)$ 给出，$r$ 是矢径，$p$ 是从原点到切线的垂线。证明：计算由曲线的一段弧与两条矢径所围成的区域的面积，归结为计算积分 $\frac{1}{2} \int \frac{pr\, dr}{\sqrt{r^{2} - p^{2}}}$。
+
+% ERRATA: §146 原文作 "PP' + sqrt(PR^2+RP'^2) = h sqrt(1+k^2/h^2)"，其中 "+" 应为 "="，
+% 且 h<0 时右端应为 |h| sqrt(1+k^2/h^2)；译文已按改正后的式子译出并注明取 h>0。
+% ERRATA: 习题 LIII 第 3 题在 a+b>0 的假设下 a^2=b^2 只能是 b=a>0，
+% 原文所说化为 cosec^2(x/2) 的情形（b=-a）与 a+b>0 不相容；照译，解答中已说明。
+% ERRATA: 习题 LIV 第 12 题原题 F(t)=a\int\sqrt{1-e^2\sin^2 t}\,dt
+% 与 x=a\cos t、y=b\sin t 不对应（t=0 处弧长元应为 b\,dt 而非 a\,dt）；
+% 照译，解答中已给出改正形式 a\int\sqrt{1-e^2\cos^2 t}\,dt。

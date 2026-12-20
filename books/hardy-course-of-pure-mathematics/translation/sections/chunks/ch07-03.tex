@@ -1,0 +1,414 @@
+% Hardy《纯数学教程》第七章（续）：§153--§155，习题 LXI、LXII
+\hpar{153}{对两个函数的函数求导}
+关于对\emph{一个}变量的函数求导，有一个通常称为\emph{全微分系数定理}\index{quanweifengxishudingli@全微分系数定理}的定理，它十分重要，并且依赖于上一节中关于\emph{两个}变量的函数的那些概念。这个定理给我们一条法则，用来对
+\[
+f\{\phi(t), \psi(t)\}
+\]
+关于 $t$ 求导。
+
+先假设 $f(x, y)$ 是两个变量 $x$ 与 $y$ 的函数，并且对于所涉及的一切值，$f_{x}'$、$f_{y}'$ 都是这两个变量的连续函数（§107）。现在再假设 $x$ 与 $y$ 的变化受到限制，使得 $(x, y)$ 位于曲线
+\[
+x = \phi(t),\quad
+y = \psi(t)
+\]
+之上，其中 $\phi$ 与 $\psi$ 是 $t$ 的函数，具有连续的导数 $\phi'(t)$、$\psi'(t)$。于是 $f(x, y)$ 化为单个变量 $t$ 的函数，记作 $F(t)$。问题是确定 $F'(t)$。
+
+假设当 $t$ 变为 $t + \tau$ 时，$x$ 与 $y$ 变为 $x + \xi$ 与 $y + \eta$。那么由定义，
+\begin{align*}
+\frac{dF(t)}{dt}
+  &= \lim_{\tau\to 0}
+     \frac{1}{\tau}[f\{\phi(t + \tau), \psi(t + \tau)\} - f\{\phi(t), \psi(t)\}]\\
+  &= \lim \frac{1}{\tau}\{f(x + \xi, y + \eta) - f(x, y)\} \\
+  &= \lim \left[
+     \frac{f(x + \xi, y + \eta) - f(x, y + \eta)}{\xi}\, \frac{\xi}{\tau}
+     \right.\\
+  &\qquad\left.
+   + \frac{f(x, y + \eta) - f(x, y)}{\eta}\, \frac{\eta}{\tau}
+\right].
+\end{align*}
+
+但是，由中值定理\index{zhongzhidingli@中值定理}，
+\begin{align*}
+\{f(x + \xi, y + \eta) - f (x, y + \eta)\}/\xi
+  &= f_{x}'(x + \theta\xi, y + \eta),\\
+\{f(x, y + \eta) - f(x, y)\}/\eta
+  &= f_{y}'(x, y + \theta'\eta),
+\end{align*}
+其中 $\theta$ 与 $\theta'$ 都介于 $0$ 与 $1$ 之间。当 $\tau \to 0$ 时，$\xi \to 0$、$\eta \to 0$，并且 $\xi/\tau \to \phi'(t)$、$\eta/\tau \to \psi'(t)$；同时
+\[
+f_{x}'(x + \theta\xi, y + \eta) \to f_{x}'(x, y),\quad
+f_{y}'(x, y + \theta'\eta) \to f_{y}'(x, y).
+\]
+因此
+\[
+F'(t) = D_{t}f \{\phi(t), \psi(t)\}
+  = f_{x}'(x, y)\phi'(t) + f_{y}'(x, y)\psi'(t),
+\]
+其中在完成关于 $x$ 与 $y$ 的求导之后，要代入 $x = \phi(t)$、$y = \psi(t)$。这一结果也可以写成
+\[
+\frac{df}{dt}
+  = \frac{\partial f}{\partial x}\, \frac{dx}{dt}
+  + \frac{\partial f}{\partial y}\, \frac{dy}{dt}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.55,>=Stealth]
+  \fill[lightblue] (0,0) circle (1.35);
+  \draw[->,thick,deepblue] (-1.75,0) -- (1.85,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-1.75) -- (0,1.85) node[above] {$y$};
+  \draw[very thick,deepblue] (0,0) circle (1.35);
+  \coordinate (P) at ({1.35*cos(42)},{1.35*sin(42)});
+  \coordinate (Q) at ({1.35*cos(66)},{1.35*sin(66)});
+  \draw[thick,softpurple] (0,0) -- (P);
+  \draw[thick,softgreen] (0,0) -- (Q);
+  \fill[softred] (P) circle (2.4pt);
+  \fill[softorange] (Q) circle (2.4pt);
+  \node[softred,above right] at (P) {$(x,y)=(\phi(t),\psi(t))$};
+  \node[softorange,above left] at (Q) {$(x+\xi,y+\eta)$};
+  \draw[->,very thick,softred] (P) -- ($(P)+(-0.62,0.72)$)
+    node[above left] {切向移动};
+  \node[deepblue] at (-1.05,-1.15) {$x^{2}+y^{2}=1$};
+\end{tikzpicture}
+\caption{示意图：点 $(x,y)$ 沿曲线 $x=\phi(t)$、$y=\psi(t)$ 移动（图中取习题 LXI 第 1 题的单位圆）；$f$ 沿曲线的变化率由两个偏导数与 $\phi'(t)$、$\psi'(t)$ 共同决定。}
+\end{figure}
+
+\exgroup{LXI}
+\textbf{1.} 设 $\phi(t) = (1 - t^{2})/(1 + t^{2})$，$\psi(t) = 2t/(1 + t^{2})$，于是 $(x, y)$ 的轨迹是圆 $x^{2} + y^{2} = 1$。那么
+\begin{align*}
+\phi'(t) &= -4t/(1 + t^{2})^{2},\quad \psi'(t) = 2(1 - t^{2})/(1 + t^{2})^{2},\\
+F'(t)  &= \{-4t/(1 + t^{2})^{2}\}f_{x}' + \{2(1 - t^{2})/(1 + t^{2})^{2}\}f_{y}',
+\end{align*}
+其中在完成求导之后，要把 $x$ 与 $y$ 分别取为 $(1 - t^{2})/(1 + t^{2})$ 与 $2t/(1 + t^{2})$。
+
+我们很容易在特殊情形下验证这个公式。例如，设 $f(x, y) = x^{2} + y^{2}$。那么 $f_{x}' = 2x$，$f_{y}' = 2y$，并且很容易验证 $F'(t) = 2x\phi'(t) + 2y\psi'(t) = 0$，这显然是正确的，因为 $F(t) = 1$。
+
+\textbf{2.} 当（i）$x = t^{m}$，$y = 1 - t^{m}$，$f(x, y) = x + y$；（ii）$x = a\cos t$，$y = a\sin t$，$f(x, y) = x^{2} + y^{2}$ 时，用同样的方法验证这一定理。
+
+\textbf{3.} 最重要的情形之一是 $t$ 就是 $x$ 本身的情形。这时我们得到
+\[
+D_{x}f\{x, \psi(x)\} = D_{x}f(x, y) + D_{y}f(x, y)\psi'(x),
+\]
+其中在求导之后要把 $y$ 换成 $\psi(x)$。
+
+正是这种情形导致了记号 $\partial f/\partial x$、$\partial f/\partial y$ 的引入。因为用记号 $df/dx$ 来表示 $D_{x}f\{x, \psi(x)\}$ 与 $D_{x}f(x, y)$ 这两个函数中的\emph{任何一个}，似乎都很自然；而在这两个函数中，一个是在求导\emph{之前}把 $y$ 取为 $\psi(x)$，另一个是在求导\emph{之后}才这样做。例如，设 $y = 1 - x$，$f(x, y) = x + y$。那么 $D_{x}f(x, 1 - x) = D_{x}1 = 0$，但 $D_{x}f(x, y) = 1$。
+
+把第一个函数记作 $df/dx$、第二个函数记作 $\partial f/\partial x$，就能充分显示这两个函数之间的区别；在这种记号下，定理取如下形式：
+\[
+\frac{df}{dx} = \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y}\, \frac{dy}{dx};
+\]
+不过这种记号也并非无可指摘，因为在 $df/dx$ 与 $\partial f/\partial x$ 中用同一个字母 $f$ 来表示函数 $f\{x, \psi(x)\}$ 与 $f(x, y)$，多少有点误导：这两个函数作为 $x$ 的函数，其形式彼此很不相同。
+
+\textbf{4.} 如果从 $x = \phi(t)$、$y = \psi(t)$ 中消去 $t$ 所得的结果是 $f(x, y) = 0$，那么
+\[
+\frac{\partial f}{\partial x}\, \frac{dx}{dt} + \frac{\partial f}{\partial y}\, \frac{dy}{dt} = 0.
+\]
+
+\textbf{5.} 如果 $x$ 与 $y$ 是 $t$ 的函数，而 $r$ 与 $\theta$ 是 $(x, y)$ 的极坐标，那么 $r' = (xx' + yy')/r$，$\theta' = (xy' - yx')/r^{2}$，其中撇号表示关于 $t$ 求导。
+
+\hpar{154}{两个变量的函数的中值定理}
+上一章的许多结果都依赖于中值定理，它由方程
+\[
+\phi(x + h) - \phi(x) = h\phi'(x + \theta h)
+\]
+表述；或者，若 $y = \phi(x)$，也可以写成
+\[
+\delta y = \phi'(x + \theta\, \delta x)\, \delta x.
+\]
+
+现在设 $z = f(x, y)$ 是两个独立变量 $x$ 与 $y$ 的函数，并设 $x$ 与 $y$ 分别获得增量 $h$、$k$，即 $\delta x$、$\delta y$；让我们尝试用 $h$、$k$ 以及 $z$ 关于 $x$ 与 $y$ 的导数来表示 $z$ 的相应增量，即
+\[
+\delta z = f(x + h, y + k) - f(x, y).
+\]
+
+令 $f(x + ht, y + kt) = F(t)$。那么
+\[
+f(x + h, y + k) - f(x, y) = F(1) - F(0) = F'(\theta),
+\]
+其中 $0 < \theta < 1$。但是，由 §153，
+\begin{align*}
+F' (t)
+  &= D_{t} f(x + ht, y + kt)\\
+  &= hf_{x}'(x + ht, y + kt) + kf_{y}'(x + ht, y + kt).
+\end{align*}
+因此最后得到
+\begin{align*}
+\delta z &= f(x + h, y + k) - f(x, y)\\
+  &= hf_{x}'(x + \theta h, y + \theta k) + kf_{y}'(x + \theta h, y + \theta k),
+\end{align*}
+这就是所要的公式。由于假设 $f_{x}'$、$f_{y}'$ 是 $x$ 与 $y$ 的连续函数，我们有
+\begin{align*}
+f_{x}'(x + \theta h, y + \theta k) &= f_{x}'(x, y) + \epsilon_{h, k},\\
+f_{y}'(x + \theta h, y + \theta k) &= f_{y}'(x, y) + \eta_{h, k},
+\end{align*}
+其中当 $h$ 与 $k$ 趋于零时，$\epsilon_{h, k}$ 与 $\eta_{h, k}$ 趋于零。因此这一定理可以写成
+\begin{equation*}
+\delta z = (f_{x}' + \epsilon)\, \delta x + (f_{y}' + \eta)\, \delta y,
+\tag{(1)}
+\end{equation*}
+其中当 $\delta x$ 与 $\delta y$ 很小时，$\epsilon$ 与 $\eta$ 也很小。
+
+方程 (1) 所包含的结果可以这样表述：方程
+\[
+\delta z = f_{x}'\, \delta x + f_{y}'\, \delta y
+\]
+是\emph{近似地}成立的；也就是说，方程两边之差与 $\delta x$、$\delta y$ 中较大者相比很小。\footnote{或者说，与 $|\delta x| + |\delta y|$ 或 $\sqrt{\delta x^{2} + \delta y^{2}}$ 相比很小。}我们必须说「$\delta x$ 与 $\delta y$ 中较大者」，因为其中一个可能与另一个相比很小；事实上我们甚至可能有 $\delta x = 0$ 或 $\delta y = 0$。
+
+\begin{remark}
+应当注意，如果形如 $\delta z = \lambda\, \delta x + \mu\, \delta y$ 的任何方程在这种意义下是「近似地成立的」，那么必有 $\lambda = f_{x}'$，$\mu = f_{y}'$。因为我们有
+\[
+\delta z - f_{x}'\, \delta x - f_{y}'\, \delta y
+  = \epsilon\, \delta x + \eta\, \delta y,\quad
+\delta z - \lambda\, \delta x - \mu\, \delta y
+  = \epsilon'\, \delta x + \eta'\, \delta y,
+\]
+其中当 $\delta x$ 与 $\delta y$ 趋于零时，$\epsilon$、$\eta$、$\epsilon'$、$\eta'$ 都趋于零；于是
+\[
+(\lambda - f_{x}')\, \delta x + (\mu - f_{y}')\, \delta y
+  = \rho\, \delta x + \rho'\, \delta y,
+\]
+其中 $\rho$ 与 $\rho'$ 趋于零。因此，如果 $\zeta$ 是任意给定的正数，我们可以选取 $\sigma$，使得对于一切绝对值小于 $\sigma$ 的 $\delta x$ 与 $\delta y$，都有
+\[
+|(\lambda - f_{x}')\, \delta x + (\mu - f_{y}')\, \delta y|
+  < \zeta(|\delta x| + |\delta y|).
+\]
+取 $\delta y = 0$，我们得到 $|(\lambda - f_{x}')\, \delta x| < \zeta|\delta x|$，即 $|\lambda - f_{x}'| < \zeta$；而 $\zeta$ 可以任意小，所以这只有在 $\lambda = f_{x}'$ 时才可能。类似地，$\mu = f_{y}'$。
+\end{remark}
+
+\hpar{155}{微分}
+在微积分的应用中，尤其是在几何中，通常最方便的并不是像 §154 的方程 (1) 那样用函数 $x$、$y$、$z$ 的增量 $\delta x$、$\delta y$、$\delta z$ 来写方程，而是用所谓的它们的\emph{微分}\index{weifen@微分} $dx$、$dy$、$dz$ 来写。
+
+让我们暂时回到单个变量 $x$ 的函数 $y = f(x)$。如果 $f'(x)$ 连续，那么
+\begin{equation*}
+\delta y = \{f'(x) + \epsilon\}\, \delta x,
+\tag{(1)}
+\end{equation*}
+其中当 $\delta x \to 0$ 时 $\epsilon \to 0$：换句话说，方程
+\begin{equation*}
+\delta y = f'(x)\, \delta x
+\tag{(2)}
+\end{equation*}
+是「近似地」成立的。到目前为止，我们还没有赋予单独出现的符号 $dy$ 任何意义。现在我们约定用方程
+\begin{equation*}
+dy = f'(x)\, \delta x
+\tag{(3)}
+\end{equation*}
+来\emph{定义} $dy$。
+
+如果我们取 $y$ 为特殊的函数 $x$，就得到
+\begin{equation*}
+dx = \delta x,
+\tag{(4)}
+\end{equation*}
+于是
+\begin{equation*}
+dy = f'(x)\, dx.
+\tag{(5)}
+\end{equation*}
+如果把方程 (5) 的两边都除以 $dx$，我们得到
+\begin{equation*}
+\frac{dy}{dx} = f'(x),
+\tag{(6)}
+\end{equation*}
+其中 $dy/dx$ 表示的不是像迄今为止那样 $y$ 的导数，而是微分 $dy$、$dx$ 的商。符号 $dy/dx$ 于是获得了双重意义；但这并无不便，因为无论我们取哪一种意义，方程 (6) 都成立。
+
+\begin{remark}
+方程 (5) 相对于方程 (2) 有两个明显的优点。它是精确的，而不只是近似的；并且它的成立不依赖于关于 $f'(x)$ 连续性的任何假设。另一方面，正是这样一个事实——在某些条件下我们可以从精确的方程 (5) 过渡到近似的方程 (2)——赋予了前者以重要性。「微分」记号的优点实际上纯粹是技术性的。然而这些技术上的优点是如此之大，尤其当我们处理多个变量的函数时，以至于使用这种记号几乎是不可避免的。
+
+当 $f'(x)$ 连续时，当 $\delta x \to 0$ 时我们有
+\[
+\lim \frac{dy}{\delta y} = 1.
+\]
+这有时表述为：当 $\delta x$ 很小时，$dy$ 是 $\delta y$ 的\emph{主要部分}，正如当 $x$ 很小时，我们可以说 $ax$ 是 $ax + bx^{2}$ 的「主要部分」一样。
+\end{remark}
+
+现在我们转到与两个独立变量 $x$ 与 $y$ 的函数 $z$ 相联系的相应定义。我们用方程
+\begin{equation*}
+dz = f_{x}'\, \delta x + f_{y}'\, \delta y
+\tag{(7)}
+\end{equation*}
+来定义微分 $dz$。依次取 $z = x$ 与 $z = y$，我们得到
+\begin{align*}
+dx &= \delta x,\quad
+dy = \delta y,
+\tag{(8)}\\
+\intertext{于是}
+dz &= f_{x}'\, dx + f_{y}'\, dy,
+\tag{(9)}
+\end{align*}
+这就是与 §154 的近似方程 (1) 相对应的精确方程。这里同样应当注意，前者之所以重要，只是因为它在运算上有实际的方便之处，并且因为后者在某些情形下可以从它推出。
+
+\begin{remark}
+方程 (9) 的一个性质值得特别注意。我们在 §153 中看到，如果 $z = f(x, y)$，而 $x$ 与 $y$ 不是独立的，而是单个变量 $t$ 的函数，从而 $z$ 也只是 $t$ 的函数，那么
+\[
+\frac{dz}{dt}
+  = \frac{\partial f}{\partial x}\, \frac{dx}{dt}
+  + \frac{\partial f}{\partial y}\, \frac{dy}{dt}.
+\]
+把这个方程乘以 $dt$，并注意
+\[
+dx = \frac{dx}{dt}\, dt,\quad
+dy = \frac{dy}{dt}\, dt,\quad
+dz = \frac{dz}{dt}\, dt,
+\]
+我们得到
+\[
+dz = f_{x}'\, dx + f_{y}'\, dy,
+\]
+它与方程 (9) 形式相同。因此，\emph{用 $dx$ 与 $dy$ 表示 $dz$ 的公式，无论变量 $x$ 与 $y$ 是否独立，都是相同的}。这一注记在应用中十分重要。
+
+还应当注意，如果 $z$ 是两个独立变量 $x$ 与 $y$ 的函数，并且
+\[
+dz = \lambda\, dx + \mu\, dy,
+\]
+那么 $\lambda = f_{x}'$，$\mu = f_{y}'$。这由 §154 的最后一段立即得出。
+
+显然，最后三节的定理与定义都可以立即推广到任意多个变量的函数。
+\end{remark}
+
+\exgroup{LXII}
+\textbf{1.} 椭圆的面积由 $A = \pi ab$ 给出，其中 $a$、$b$ 是半轴。证明
+\[
+\frac{dA}{A} = \frac{da}{a} + \frac{db}{b},
+\]
+并写出连接半轴与面积的增量的相应近似方程。
+
+\textbf{2.} 把三角形 $ABC$ 的面积 $\Delta$ 分别表示为（i）$a$、$B$、$C$ 的函数，（ii）$A$、$b$、$c$ 的函数，（iii）$a$、$b$、$c$ 的函数，并建立公式
+\begin{gather*}
+\frac{d\Delta}{\Delta}
+  = 2\frac{da}{a} + \frac{c\, dB}{a\sin B} + \frac{b\, dC}{a\sin C},\quad
+\frac{d\Delta}{\Delta}
+  = \cot A\, dA + \frac{db}{b} + \frac{dc}{c},\\
+d\Delta = R(\cos A\, da + \cos B\, db + \cos C\, dc),
+\end{gather*}
+其中 $R$ 是外接圆的半径。
+
+\textbf{3.} 三角形的边以面积保持不变的方式变化，于是 $a$ 可以看作 $b$ 与 $c$ 的函数。证明
+\[
+\frac{\partial a}{\partial b} = -\frac{\cos B}{\cos A},\quad
+\frac{\partial a}{\partial c} = -\frac{\cos C}{\cos A}.
+\]
+
+［这由方程
+\[
+da = \frac{\partial a}{\partial b}\, db + \frac{\partial a}{\partial c}\, dc,\quad
+\cos A\, da + \cos B\, db + \cos C\, dc = 0
+\]
+得出。］
+
+\textbf{4.} 如果 $a$、$b$、$c$ 的变化使 $R$ 保持不变，那么
+\[
+\frac{da}{\cos A} + \frac{db}{\cos B} + \frac{dc}{\cos C} = 0,
+\]
+从而
+\[
+\frac{\partial a}{\partial b} = -\frac{\cos A}{\cos B},\quad
+\frac{\partial a}{\partial c} = -\frac{\cos A}{\cos C}.
+\]
+
+［使用公式 $a = 2R\sin A$，$\dots$，以及 $R$ 与 $A + B + C$ 为常数这一事实。］
+
+\textbf{5.} 如果 $z$ 是 $u$ 与 $v$ 的函数，而 $u$、$v$ 是 $x$ 与 $y$ 的函数，那么
+\[
+\frac{\partial z}{\partial x} = \frac{\partial z}{\partial u}\, \frac{\partial u}{\partial x}
+                    + \frac{\partial z}{\partial v}\, \frac{\partial v}{\partial x},\quad
+\frac{\partial z}{\partial y} = \frac{\partial z}{\partial u}\, \frac{\partial u}{\partial y}
+                    + \frac{\partial z}{\partial v}\, \frac{\partial v}{\partial y}.
+\]
+
+［我们有
+\[
+dz = \frac{\partial z}{\partial u}\, du + \frac{\partial z}{\partial v}\, dv,\quad
+du = \frac{\partial u}{\partial x}\, dx + \frac{\partial u}{\partial y}\, dy,\quad
+dv = \frac{\partial v}{\partial x}\, dx + \frac{\partial v}{\partial y}\, dy.
+\]
+把 $du$ 与 $dv$ 代入第一个方程，并把结果与方程
+\[
+dz = \frac{\partial z}{\partial x}\, dx + \frac{\partial z}{\partial y}\, dy
+\]
+相比较。］
+
+\textbf{6.} 设 $z$ 是 $x$ 与 $y$ 的函数，并设 $X$、$Y$、$Z$ 由方程
+\[
+x = a_{1} X + b_{1} Y + c_{1} Z,\quad
+y = a_{2} X + b_{2} Y + c_{2} Z,\quad
+z = a_{3} X + b_{3} Y + c_{3} Z
+\]
+定义。那么 $Z$ 可以表示为 $X$ 与 $Y$ 的函数。用 $\partial z/\partial x$、$\partial z/\partial y$ 表示 $\partial Z/\partial X$、$\partial Z/\partial Y$。［把这些导数分别记作 $P$、$Q$ 与 $p$、$q$。那么 $dz - p\, dx - q\, dy = 0$，即
+\[
+(c_{1} p + c_{2} q - c_{3})\, dZ +
+(a_{1} p + a_{2} q - a_{3})\, dX +
+(b_{1} p + b_{2} q - b_{3})\, dY = 0.
+\]
+把这个方程与 $dZ - P\, dX - Q\, dY = 0$ 相比较，我们看到
+\[
+P = -\frac{a_{1}p + a_{2}q - a_{3}}{c_{1}p + c_{2}q - c_{3}},\quad
+Q = -\frac{b_{1}p + b_{2}q - b_{3}}{c_{1}p + c_{2}q - c_{3}}.
+\]
+］
+
+\textbf{7.} 如果
+\[
+(a_{1} x + b_{1} y + c_{1} z)p + (a_{2} x + b_{2} y + c_{2} z)q
+  = a_{3} x + b_{3} y + c_{3} z,
+\]
+那么
+\[
+(a_{1} X + b_{1} Y + c_{1} Z) P + (a_{2} X + b_{2} Y + c_{2} Z) Q
+  = a_{3} X + b_{3} Y + c_{3} Z.
+\]
+（1899 年数学荣誉学位考试题。）
+
+\textbf{8.} \emph{隐函数的求导。}\index{yinhanshu@隐函数} 设 $f(x, y)$ 及其导数 $f_{y}'(x, y)$ 在点 $(a, b)$ 的邻域内连续，并且
+\[
+f(a, b) = 0,\quad
+f_{b}'(a, b) \neq 0
+\]
+（此处下标 $a$、$b$ 分别表示对第一、第二变元求偏导数，并在 $(a,b)$ 处取值）。那么我们可以找到 $(a, b)$ 的一个邻域，在整个邻域内 $f_{y}'(x, y)$ 始终保持同一符号。例如，设 $f_{y}'(x, y)$ 在 $(a, b)$ 附近为正。那么对于一切充分接近 $a$ 的 $x$ 值、以及充分接近 $b$ 的 $y$ 值，$f(x, y)$ 都是 $y$ 的、在 §95 的较严格意义下的递增函数。由 §108 的定理可知，存在唯一的连续函数 $y$，它在 $x = a$ 时等于 $b$，并且对于一切充分接近 $a$ 的 $x$ 值都满足方程 $f(x, y) = 0$。
+
+现在再设 $f(x, y)$ 还具有导数 $f_{x}'(x, y)$，它在 $(a, b)$ 附近也连续。如果 $f(x, y) = 0$，$x = a + h$，$y = b + k$，我们有
+\[
+0 = f(x, y) - f(a, b) = (f_{a}' + \epsilon) h + (f_{b}' + \eta) k,
+\]
+其中当 $h$ 与 $k$ 趋于零时，$\epsilon$ 与 $\eta$ 也趋于零。于是
+\[
+\frac{k}{h} = -\frac{f_{a}' + \epsilon}{f_{b}' + \eta} \to -\frac{f_{a}'}{f_{b}'},
+\]
+即
+\[
+\frac{dy}{dx} = -\frac{f_{a}'}{f_{b}'}.
+\]
+
+\textbf{9.} 曲线 $f(x, y) = 0$ 在点 $(x_{0}, y_{0})$ 处的切线方程是
+\[
+(x - x_{0}) f_{x_{0}}'(x_{0}, y_{0}) + (y - y_{0}) f_{y_{0}}'(x_{0}, y_{0}) = 0
+\]
+（下标 $x_{0}$、$y_{0}$ 分别表示对第一、第二变元求偏导数）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \draw[->,thick,deepblue] (-0.4,0) -- (5.6,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-0.4) -- (0,4.2) node[above] {$y$};
+  \draw[very thick,deepblue,domain=0.55:5.0,samples=120]
+    plot (\x,{0.55+0.32*(\x-0.55)+0.16*(\x-0.55)^2});
+  \coordinate (P) at (2.7,{0.55+0.32*2.15+0.16*2.15^2});
+  \draw[very thick,softred] ($(P)+(-1.9,-1.33)$) -- ($(P)+(1.9,1.33)$);
+  \fill[softorange] (P) circle (3pt);
+  \node[softorange,above left] at (P) {$(x_{0},y_{0})$};
+  \node[deepblue] at (4.85,3.75) {$f(x,y)=0$};
+  \node[softred] at (4.55,1.15) {切线};
+  \draw[dashed,softgreen,thick] (P) -- (2.7,0) node[below] {$x_{0}$};
+  \draw[dashed,softpurple,thick] (P) -- (0,{0.55+0.32*2.15+0.16*2.15^2})
+    node[left] {$y_{0}$};
+\end{tikzpicture}
+\caption{示意图：隐曲线 $f(x,y)=0$ 在 $(x_{0},y_{0})$ 处的切线（习题 LXII 第 9 题）；切线方向由微分关系 $f_{x}'\,dx+f_{y}'\,dy=0$ 决定。}
+\end{figure}
+
+% ERRATA: §154 opening: source writes \phi(x+h)-\phi(x)=h f'(x+\theta h) and
+% \delta y=f'(x+\theta\delta x)\delta x, with f' where \phi' is meant (y=\phi(x));
+% translation prints \phi' in both places.
+% ERRATA: §153 proof divides by \xi and \eta without treating \xi=0 or \eta=0;
+% the conclusion is unaffected (see exercise solutions, LXI preamble note is not
+% in the original). LXII.8--9: subscripts f_a', f_b', f_{x_0}', f_{y_0}' denote
+% partial differentiation with respect to the first/second argument, as glossed.

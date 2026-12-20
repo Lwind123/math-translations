@@ -1,0 +1,272 @@
+\hpar{79}{用极限表示连续实变量的函数}
+在前面的各节中，我们常常遇到形如
+\[
+\lim_{n \to \infty} \phi_{n}(x)
+\]
+的极限，以及形如
+\[
+u_{1}(x) + u_{2}(x) + \dots
+  = \lim_{n \to \infty}\{u_{1}(x) + u_{2}(x) + \dots + u_{n}(x)\}
+\]
+的级数，其中我们要求极限的那个关于 $n$ 的函数，除了 $n$ 之外还含有另一个变量 $x$。在这种情形下，极限自然是 $x$ 的函数。例如在 §75 中我们遇到了函数
+\[
+f(x) = \lim_{n \to \infty} n(\sqrt[n]{x} - 1);
+\]
+而几何级数 $1 + x + x^{2} + \dots$ 的和也是 $x$ 的函数，即当 $-1 < x < 1$ 时等于 $1/(1 - x)$、对其余一切 $x$ 值都无定义的那个函数。
+
+第二章中考察过的许多看似「任意」或「不自然」的函数，都可以用这种简单的方式表示出来，下面的例子即可说明这一点。
+
+\exgroup{XXXI}
+\textbf{1.} $\phi_{n}(x) = x$。这里 $\phi_{n}(x)$ 的表达式中根本不出现 $n$，而对一切 $x$ 值都有 $\phi(x) = \lim\phi_{n}(x) = x$。
+
+\textbf{2.} $\phi_{n}(x) = x/n$。这里对一切 $x$ 值都有 $\phi(x) = \lim\phi_{n}(x) = 0$。
+
+\textbf{3.} $\phi_{n}(x) = nx$。若 $x > 0$，则 $\phi_{n}(x) \to +\infty$；若 $x < 0$，则 $\phi_{n}(x) \to -\infty$：只有当 $x = 0$ 时，$\phi_{n}(x)$ 在 $n \to \infty$ 时才有极限（即 $0$）。因此当 $x = 0$ 时 $\phi(x) = 0$，而对其他任何 $x$ 值 $\phi(x)$ 都无定义。
+
+\textbf{4.} $\phi_{n}(x) = 1/nx$，$nx/(nx + 1)$。
+
+\textbf{5.} $\phi_{n}(x) = x^{n}$。这里 $\phi(x) = 0$（$-1 < x < 1$）；$\phi(x) = 1$（$x = 1$）；而对其他任何 $x$ 值 $\phi(x)$ 都无定义。
+
+\textbf{6.} $\phi_{n}(x) = x^{n}(1 - x)$。这里的 $\phi(x)$ 与例 5 的 $\phi(x)$ 的区别在于：当 $x = 1$ 时它取值 $0$。
+
+\textbf{7.} $\phi_{n}(x) = x^{n}/n$。这里的 $\phi(x)$ 与例 6 的 $\phi(x)$ 的区别在于：当 $x = -1$ 时它也取值 $0$，正如 $x = 1$ 时一样。
+
+\textbf{8.} $\phi_{n}(x) = x^{n}/(x^{n} + 1)$。[$\phi(x) = 0$（$-1 < x < 1$）；$\phi(x) = \frac{1}{2}$（$x = 1$）；$\phi(x) = 1$（$x < -1$ 或 $x > 1$）；而当 $x = -1$ 时 $\phi(x)$ 无定义。]
+
+\textbf{9.} $\phi_{n}(x) = x^{n}/(x^{n} - 1)$，$1/(x^{n} + 1)$，$1/(x^{n} - 1)$，$1/(x^{n} + x^{-n})$，$1/(x^{n} - x^{-n})$。
+
+\textbf{10.} $\phi_{n}(x) = (x^{n} - 1)/(x^{n} + 1)$，$(nx^{n} - 1)/(nx^{n} + 1)$，$(x^{n} - n)/(x^{n} + n)$。[在第一种情形下，当 $|x| > 1$ 时 $\phi(x) = 1$，当 $|x| < 1$ 时 $\phi(x) = -1$，当 $x = 1$ 时 $\phi(x) = 0$，而当 $x = -1$ 时 $\phi(x)$ 无定义。第二、第三个函数与第一个函数的区别在于：它们在 $x = 1$ 和 $x = -1$ 时都有定义；对这两个 $x$ 值，第二个函数都取值 $1$，第三个函数都取值 $-1$。]
+
+\textbf{11.} 构造一个例子，使得 $\phi(x) = 1$（$|x| > 1$）；$\phi(x) = -1$（$|x| < 1$）；而 $\phi(x) = 0$（$x = 1$ 和 $x = -1$）。
+
+\textbf{12.} $\phi_{n}(x) = x\{(x^{2n} - 1)/(x^{2n} + 1)\}^{2}$，$n/(x^{n} + x^{-n} + n)$。
+
+\textbf{13.} $\phi_{n}(x) = \{x^{n}f(x) + g(x)\}/(x^{n} + 1)$。[这里 $\phi(x) = f(x)$（$|x| > 1$）；$\phi(x) = g(x)$（$|x| < 1$）；$\phi(x) = \frac{1}{2}\{f(x) + g(x)\}$（$x = 1$）；而当 $x = -1$ 时 $\phi(x)$ 无定义。]
+
+\textbf{14.} $\phi_{n}(x) = (2/\pi) \arctan(nx)$。[$\phi(x) = 1$（$x > 0$）；$\phi(x) = 0$（$x = 0$）；$\phi(x) = -1$（$x < 0$）。这个函数在数论中很重要，通常记作 $\sgn x$。]
+
+\textbf{15.} $\phi_{n}(x) = \sin nx\pi$。[$x$ 为整数时 $\phi(x) = 0$；否则 $\phi(x)$ 无定义（习题 XXIV 第 7 题）。]
+
+\textbf{16.} 若 $\phi_{n}(x) = \sin (n!\, x\pi)$，则对一切有理数 $x$ 都有 $\phi(x) = 0$（习题 XXIV 第 14 题）。[考虑无理数值时困难要大得多。]
+
+\textbf{17.} $\phi_{n}(x) = (\cos^{2} x\pi)^{n}$。[$\phi(x) = 0$，除非 $x$ 为整数，此时 $\phi(x) = 1$。]
+
+\textbf{18.} 若 $N \geq 1752$，则公元 $N$ 年的天数是
+\[
+\lim \{365
+  + (\cos^{2} \frac{1}{4} N\pi)^{n} - (\cos^{2} \frac{1}{100} N\pi)^{n}
+  + (\cos^{2} \frac{1}{400} N\pi)^{n}\}.
+\]
+
+\hpar{80}{有界集合的界}
+设 $S$ 是实数 $s$ 的任一系统或集合\index{jihe@集合}。若有一个数 $K$，使得对 $S$ 的每一个 $s$ 都有 $s \leq K$，我们就说 $S$ 是\emph{上有界的}\index{shangyoujie@上有界}。若有一个数 $k$，使得对每一个 $s$ 都有 $s \geq k$，我们就说 $S$ 是\emph{下有界的}\index{xiayoujie@下有界}。若 $S$ 既上有界又下有界，我们就简单地说 $S$ 是\emph{有界的}\index{youjie@有界}。
+
+先设 $S$ 上有界（但不一定下有界）。具有 $K$ 所具有的性质的数有无穷多个；例如任何大于 $K$ 的数都具有这一性质。我们将证明\emph{这些数之中有一个最小的}\footnote{一个无穷的数集不一定有最小的成员。例如由数
+  \[
+  1,\ \frac{1}{2},\ \frac{1}{3},\ \dots,\ \frac {1}{n},\ \dots
+  \]
+  构成的集合就没有最小的成员。}，我们把它记作 $M$。$S$ 的成员都不超过这个数 $M$，但任何小于 $M$ 的数都被 $S$ 的至少一个成员超过。
+
+我们把实数 $\xi$ 分成两类 $L$ 和 $R$：视 $\xi$ 是否被 $S$ 的成员超过，而把它放入 $L$ 或 $R$。于是每一个 $\xi$ 都属于 $L$、$R$ 两类中的一类且仅属于一类。每一类都是非空的；因为任何小于 $S$ 的某个成员的数都属于 $L$，而 $K$ 属于 $R$。最后，$L$ 的任何成员都小于 $S$ 的某个成员，因而小于 $R$ 的任何成员。这样，戴德金（Dedekind）定理（§17）的三个条件都满足了，于是有一个数 $M$ 把两类分开。
+
+这个数 $M$ 正是我们所要证明其存在的数。首先，$M$ 不可能被 $S$ 的任何成员超过。因为若 $S$ 中有这样一个成员 $s$，我们便可写 $s = M + \eta$，其中 $\eta$ 为正数。那么数 $M + \frac{1}{2}\eta$ 一方面因小于 $s$ 而属于 $L$，另一方面因大于 $M$ 而属于 $R$；这是不可能的。另一方面，任何小于 $M$ 的数都属于 $L$，因而被 $S$ 的至少一个成员超过。这样 $M$ 就具有了所要求的一切性质。
+
+我们称这个数 $M$ 为 $S$ 的\emph{上界}\index{shangjie@上界}（即最小上界），并可陈述下述定理。
+
+\begin{theorem}
+任何上有界的集合 $S$ 都有一个上界 $M$。$S$ 的成员都不超过 $M$；但任何小于 $M$ 的数都被 $S$ 的至少一个成员超过。
+\end{theorem}
+
+用完全同样的方法，我们可以证明关于下有界集合的相应定理。
+
+\begin{theorem}
+任何下有界的集合 $S$ 都有一个下界 $m$。$S$ 的成员都不小于 $m$；但对任何大于 $m$ 的数，$S$ 中至少有一个成员小于它。
+\end{theorem}
+
+注意：当 $S$ 上有界时 $M \leq K$，当 $S$ 下有界时 $m \geq k$。当 $S$ 有界时，$k \leq m \leq M \leq K$。
+
+\hpar{81}{有界函数的界}
+设 $\phi(n)$ 是正整数变量 $n$ 的函数。$\phi(n)$ 的一切值构成一个集合 $S$，§80 的全部论证都可用于这个集合。若 $S$ 上有界、或下有界、或有界，我们就说 $\phi(n)$ 上有界、或下有界、或有界。若 $\phi(n)$ 上有界，即有一个数 $K$ 使得对一切 $n$ 值都有 $\phi(n) \leq K$，那么就有一个数 $M$ 使得
+
+\textbf{(i)} \emph{对一切 $n$ 值都有 $\phi(n) \leq M$}；
+
+\textbf{(ii)} \emph{若 $\delta$ 是任何正数，则至少对一个 $n$ 值有 $\phi(n) > M - \delta$}。
+
+我们称这个数 $M$ 为 $\phi(n)$ 的\emph{上界}。同样，若 $\phi(n)$ 下有界，即有一个数 $k$ 使得对一切 $n$ 值都有 $\phi(n) \leq k$（译注：此处疑为 $\phi(n) \geq k$ 之误，见文件末尾勘误），那么就有一个数 $m$ 使得
+
+\textbf{(i)} \emph{对一切 $n$ 值都有 $\phi(n) \geq m$}；
+
+\textbf{(ii)} \emph{若 $\delta$ 是任何正数，则至少对一个 $n$ 值有 $\phi(n) < m + \delta$}。
+
+我们称这个数 $m$ 为 $\phi(n)$ 的\emph{下界}\index{xiajie@下界}。
+
+若 $K$ 存在，则 $M \leq K$；若 $k$ 存在，则 $m \geq k$；而若 $k$ 与 $K$ 都存在，则
+\[
+k \leq m \leq M \leq K.
+\]
+
+\hpar{82}{有界函数的不定极限}
+设 $\phi(n)$ 是有界函数，$M$ 与 $m$ 分别是它的上界与下界。任取一个实数 $\xi$，现在考察 $\xi$ 与 $\phi(n)$ 在 $n$ 取\emph{大}值时所取的值之间可能成立的不等式关系。有三种互斥的可能情形：
+
+\textbf{(1)} 对一切充分大的 $n$ 值都有 $\xi \geq \phi(n)$；
+
+\textbf{(2)} 对一切充分大的 $n$ 值都有 $\xi \leq \phi(n)$；
+
+\textbf{(3)} 对无穷多个 $n$ 值有 $\xi < \phi(n)$，同时也对无穷多个 $n$ 值有 $\xi > \phi(n)$。
+
+在情形 (1) 中我们称 $\xi$ 为\emph{优数}（superior number）；在情形 (2) 中称它为\emph{劣数}（inferior number）；在情形 (3) 中称它为\emph{中间数}（intermediate number）。显然，优数不能小于 $m$，劣数不能大于 $M$。
+
+考察一切优数构成的集合。它是下有界的，因为它的成员都不小于 $m$，因而有下界，我们把它记作 $\Lambda$。同样，劣数构成的集合有上界，我们把它记作 $\lambda$。
+
+我们分别称 $\Lambda$ 与 $\lambda$ 为 $\phi(n)$ 当 $n$ 趋于无穷时的\emph{上不定极限}与\emph{下不定极限}\index{budingjixian@不定极限}，并记
+\[
+\Lambda = \limsup \phi(n),\quad
+\lambda = \liminf \phi(n).
+\]
+这两个数具有下述性质：
+
+\textbf{(1)} $m \leq \lambda \leq \Lambda \leq M$；
+
+\textbf{(2)} 若中间数存在，则 $\Lambda$ 与 $\lambda$ 分别是中间数集合的上界与下界；
+
+\textbf{(3)} 若 $\delta$ 是任何正数，则对一切充分大的 $n$ 值都有 $\phi(n) < \Lambda + \delta$，而对无穷多个 $n$ 值有 $\phi(n) > \Lambda - \delta$；
+
+\textbf{(4)} 同样，对一切充分大的 $n$ 值都有 $\phi(n) > \lambda - \delta$，而对无穷多个 $n$ 值有 $\phi(n) < \lambda + \delta$；
+
+\textbf{(5)} $\phi(n)$ 趋于一个极限的充分必要条件是 $\Lambda = \lambda$，此时极限就是 $\lambda$ 与 $\Lambda$ 的公共值 $l$。
+
+在这些性质中，(1) 是定义的直接推论；(2) 可证明如下。若 $\Lambda = \lambda = l$，则中间数至多只有一个，即 $l$，无须再证。于是设 $\Lambda > \lambda$。任何中间数 $\xi$ 都小于任何优数、大于任何劣数，所以 $\lambda \leq \xi \leq \Lambda$。但若 $\lambda < \xi < \Lambda$，则 $\xi$ 显然既不是优数也不是劣数，因而必须是中间数。由此可见，在 $\lambda$ 或 $\Lambda$ 的任意近处都有中间数。
+
+为证明 (3)，我们注意到 $\Lambda + \delta$ 是优数，而 $\Lambda - \delta$ 是中间数或劣数。于是结论由定义直接得出；(4) 的证明实质上相同。
+
+最后，(5) 可证明如下。若 $\Lambda = \lambda = l$，则对每一个正数 $\delta$ 和一切充分大的 $n$ 值都有
+\[
+l - \delta < \phi(n) < l + \delta,
+\]
+所以 $\phi(n)\to l$。反之，若 $\phi(n) \to l$，则上面写出的不等式对一切充分大的 $n$ 值成立。于是 $l - \delta$ 是劣数、$l + \delta$ 是优数，从而
+\[
+\lambda \geq l - \delta,\quad
+\Lambda \leq l + \delta,
+\]
+因而 $\Lambda - \lambda \leq 2\delta$。由于 $\Lambda - \lambda \geq 0$，这只有在 $\Lambda = \lambda$ 时才可能成立。
+
+\exgroup{XXXII}
+\textbf{1.} 无论怎样改变 $\phi(n)$ 的有限多个值，$\Lambda$ 与 $\lambda$ 都不受影响。
+
+\textbf{2.} 若对一切 $n$ 值都有 $\phi(n) = a$，则 $m = \lambda = \Lambda = M = a$。
+
+\textbf{3.} 若 $\phi(n) = 1/n$，则 $m = \lambda = \Lambda = 0$ 而 $M = 1$。
+
+\textbf{4.} 若 $\phi(n) = (-1)^{n}$，则 $m = \lambda = -1$ 而 $\Lambda = M = 1$。
+
+\textbf{5.} 若 $\phi(n) = (-1)^{n}/n$，则 $m = -1$，$\lambda = \Lambda = 0$，$M = \frac{1}{2}$。
+
+\textbf{6.} 若 $\phi(n) = (-1)^{n}\{1 + (1/n)\}$，则 $m = -2$，$\lambda = -1$，$\Lambda = 1$，$M = \frac{3}{2}$。
+
+\textbf{7.} 设 $\phi(n) = \sin n\theta\pi$，其中 $\theta > 0$。若 $\theta$ 是整数，则 $m = \lambda = \Lambda = M = 0$。若 $\theta$ 是有理数但不是整数，则会出现多种情形。例如设 $\theta = p/q$，其中 $p$ 与 $q$ 为正的奇数、互质，且 $q > 1$。那么 $\phi(n)$ 依次取循环序列的值
+\[
+\sin(p\pi/q),\quad
+\sin(2p\pi/q),\ \dots,\quad
+\sin\{(2q - 1)p\pi/q\},\quad
+\sin(2qp\pi/q),\ \dots
+\]
+容易验证，$\phi(n)$ 的数值最大与最小的值分别是 $\cos(\pi/2q)$ 与 $-\cos(\pi/2q)$，于是
+\[
+m = \lambda = -\cos(\pi/2q),\quad
+\Lambda = M =  \cos(\pi/2q).
+\]
+$p$ 与 $q$ 不都是奇数时出现的情形，读者可同样讨论。
+
+$\theta$ 为无理数的情形要困难一些：可以证明，此时 $m = \lambda = -1$ 而 $\Lambda = M = 1$。还可以证明，$\phi(n)$ 的值散布在整个区间 $[-1, 1]$ 上，使得对该区间的\emph{任何}一个数 $\xi$，都有一个序列 $n_{1}$、$n_{2}$、$\dots$，使当 $k \to \infty$ 时 $\phi(n_{k}) \to \xi$。\footnote{哈代与李特尔伍德（Littlewood）的论文《丢番图逼近的若干问题》（``Some Problems of Diophantine Approximation''，载 \textit{Acta Mathematica} 第 xxxvii 卷）给出了这一结果的若干简单证明。}
+
+当 $\phi(n)$ 是 $n\theta$ 的小数部分时，结果十分类似。
+
+\hpar{83}{有界函数的一般收敛原理}
+前面几节的结果使我们能够陈述一个非常重要的、关于有界函数 $\phi(n)$ 趋于极限的充分必要条件，这个条件通常称为\emph{一般收敛原理}\index{yibanshoulianyuanli@一般收敛原理}。
+
+\begin{theorem}
+（原书定理 1）有界函数 $\phi(n)$ 趋于一个极限的充分必要条件是：任给正数 $\delta$，都能找到一个数 $n_{0}(\delta)$，使得对一切满足 $n_{2} > n_{1} \geq n_{0}(\delta)$ 的 $n_{1}$ 与 $n_{2}$ 值都有
+\[
+|\phi(n_{2}) - \phi(n_{1})| < \delta.
+\]
+\end{theorem}
+
+首先，这个条件是\emph{必要的}。因为若 $\phi(n) \to l$，则可找到 $n_{0}$，使得当 $n \geq n_{0}$ 时
+\[
+l - \frac{1}{2}\delta < \phi(n) < l + \frac{1}{2}\delta,
+\]
+于是当 $n_{1} \geq n_{0}$ 且 $n_{2} \geq n_{0}$ 时
+\[
+|\phi(n_{2}) - \phi(n_{1})| < \delta. \qquad (1)
+\]
+
+其次，这个条件是\emph{充分的}。为证明这一点，只须表明它蕴含 $\lambda = \Lambda$。但若 $\lambda < \Lambda$，则无论 $\delta$ 多么小，都有无穷多个 $n$ 值使 $\phi(n) < \lambda + \delta$，也有无穷多个 $n$ 值使 $\phi(n) > \Lambda - \delta$；因而可以找到 $n_{1}$ 与 $n_{2}$，两者都大于任何指定的数 $n_{0}$，并使得
+\[
+\phi(n_{2}) - \phi(n_{1}) > \Lambda - \lambda - 2\delta,
+\]
+而当 $\delta$ 足够小时，右边大于 $\frac{1}{2}(\Lambda - \lambda)$。这显然与不等式 (1) 矛盾。于是 $\lambda = \Lambda$，从而 $\phi(n)$ 趋于一个极限。
+
+\hpar{84}{无界函数}
+到目前为止我们一直限于讨论有界函数；但「一般收敛原理」对无界函数与对有界函数是相同的，定理 1 的陈述中「\emph{有界函数}」几字可以删去。
+
+首先，若 $\phi(n)$ 趋于极限 $l$，则它必然有界；因为除有限多个值外，它的值都小于 $l + \delta$ 且大于 $l - \delta$。
+
+其次，若定理 1 的条件满足，则只要 $n_{1} \geq n_{0}$ 且 $n_{2} \geq n_{0}$，就有
+\[
+|\phi(n_{2}) - \phi(n_{1})| < \delta.
+\]
+取某个大于 $n_{0}$ 的特定值 $n_{1}$。那么当 $n_{2} \geq n_{0}$ 时
+\[
+\phi(n_{1}) - \delta < \phi(n_{2}) < \phi(n_{1}) + \delta.
+\]
+于是 $\phi(n)$ 有界；所以上一节证明的后半部分同样适用。
+
+「一般收敛原理」的理论重要性几乎怎么强调也不过分。与 §69 的定理一样，它给我们一种方法，可以判定函数 $\phi(n)$ 是否趋于极限，而无须事先知道极限（如果存在的话）必定是什么；而且它没有 §69 那种特殊定理所不可避免的局限性。不过在初等工作中，通常可以不用它，仅靠这些特殊定理就能得到我们所需要的一切。还会看到，尽管这一原理很重要，但在后面各章中实际上几乎没有用到它。\footnote{第八章中的少数证明可以用这一原理加以简化。}我们只指出一点：若设
+\[
+\phi(n) = s_{n} = u_{1} + u_{2} + \dots + u_{n},
+\]
+便立即得到无穷级数收敛的一个充分必要条件，即：
+
+\begin{theorem}
+（原书定理 2）级数 $u_{1} + u_{2} + \dots$ 收敛的充分必要条件是：任给正数 $\delta$，都能找到 $n_{0}$，使得对一切满足 $n_{2} > n_{1} \geq n_{0}$ 的 $n_{1}$ 与 $n_{2}$ 值都有
+\[
+|u_{n_{1}+1} + u_{n_{1}+2} + \dots + u_{n_{2}}| < \delta.
+\]
+\end{theorem}
+
+\hpar{85}{复函数的极限与复项级数}
+在本章中，到目前为止我们只讨论了 $n$ 的实函数以及各项皆为实数的级数。不过，把我们的想法与定义推广到函数或级数的项为复数的情形，并没有什么困难。
+
+设 $\phi(n)$ 是复数，等于
+\[
+\rho(n) + i\sigma(n),
+\]
+其中 $\rho(n)$、$\sigma(n)$ 是 $n$ 的实函数。那么，\emph{若 $\rho(n)$ 与 $\sigma(n)$ 当 $n \to \infty$ 时分别收敛于极限 $r$ 与 $s$，我们就说 $\phi(n)$ 收敛于极限 $l = r + is$，并记}
+\[
+\lim\phi(n) = l.
+\]
+同样，当 $u_{n}$ 是复数且等于 $v_{n} + iw_{n}$ 时，我们说：\emph{若级数
+\[
+v_{1} + v_{2} + v_{3} + \dots,\quad
+w_{1} + w_{2} + w_{3} + \dots
+\]
+收敛且和分别为 $r$、$s$，则级数
+\[
+u_{1} + u_{2} + u_{3} + \dots
+\]
+收敛且和为 $l = r + is$}。
+
+说 $u_{1} + u_{2} + u_{3} + \dots$ 收敛且和为 $l$，当然等同于说和
+\[
+s_{n}
+  = u_{1} + u_{2} + \dots + u_{n}
+  =  (v_{1} + v_{2} + \dots + v_{n})
+  + i(w_{1} + w_{2} + \dots + w_{n})
+\]
+当 $n \to \infty$ 时收敛于极限 $l$。
+
+对实函数与实级数，我们还给出了\emph{发散}与\emph{振荡}\index{zhendang@振荡}（\emph{有限}的或\emph{无限}的）的定义。但对复函数与复级数，由于要同时考虑 $\rho(n)$ 与 $\sigma(n)$ 的性态，可能的情形太多，这样做就不值得了。当需要作这类进一步区分时，我们将分别说明其实部或虚部单独看时的性态。
+
+% ERRATA: §81 原文 "if phi(n) is bounded below, that is to say if there is a number k such that phi(n) <= k for all values of n" 中不等号疑误，应为 phi(n) >= k；译文照译并加译注。
+% ERRATA: 习题 XXXI 第 18 题原文 lim 未写明 n\to\infty，译文照译。
+% ERRATA: 习题 XXXII 第 7 题原文区间记号 \DPmod{(-1,1)}{[-1,1]} 依上下文取 [-1,1]。

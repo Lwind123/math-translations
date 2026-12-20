@@ -1,0 +1,245 @@
+% 第九章续：习题 LXXXVI 第 5 题（续）、§210、习题 LXXXVII
+% 本块源文件从习题组 LXXXVI 中间开始，题号照原样；不写 \chapter。
+
+\exgroup{LXXXVI（续）}
+
+\textbf{5.} 由 §208 的 (1) 式推出下述定理：$e^{y}$ 趋于无穷的速度比 $y$ 的任何幂都快。
+
+\hpar{210}{常用对数}
+读者大概熟悉对数的概念以及它在数值计算中的用途。他会记得，在初等代数中，$\log_{a}x$，即以 $a$ 为底的 $x$ 的对数，是由方程
+\[
+x=a^{y},\qquad y=\log_{a}x
+\]
+定义的。当然，这个定义只在 $y$ 为有理数时才适用，尽管这一点常常被默默略过。
+
+因此，我们的对数是以 $e$ 为底的对数。数值计算中用的是以 $10$ 为底的对数\index{changyongduishu@常用对数}。若
+\[
+y=\log x=\log_{e}x,\qquad z=\log_{10}x,
+\]
+则 $x=e^{y}$，同时 $x=10^{z}=e^{z\log 10}$，于是
+\[
+\log_{10}x=(\log_{e}x)/(\log_{e}10).
+\]
+因此，一旦算出了 $\log_{e}10$，就很容易从一种对数换算到另一种。
+
+详细讨论对数的实际用途，并不在本书的目的之内。如果读者不熟悉这些用途，应当查阅某本初等代数或三角学的教科书。\footnote{例如见克里斯特尔（Chrystal）的《代数学》第一卷第二十一章。$\log_{e}10$ 的值是 $2.302\dots$，其倒数的值是 $.434\dots$。}
+
+\exgroup{LXXXVII}
+
+\textbf{1.} 证明
+\[
+D_{x}e^{ax}\cos bx=re^{ax}\cos(bx+\theta),\qquad
+D_{x}e^{ax}\sin bx=re^{ax}\sin(bx+\theta),
+\]
+其中 $r=\sqrt{a^{2}+b^{2}}$，$\cos\theta=a/r$，$\sin\theta=b/r$。由此求函数 $e^{ax}\cos bx$、$e^{ax}\sin bx$ 的 $n$ 阶导数，并特别证明 $D_{x}^{n}e^{ax}=a^{n}e^{ax}$。
+
+\textbf{2.} 描绘曲线 $y=e^{-ax}\sin bx$，其中 $a$、$b$ 为正数。证明 $y$ 有无穷多个极大值，这些极大值构成一个等比数列，并且都位于曲线
+\[
+y=\frac{b}{\sqrt{a^{2}+b^{2}}}\,e^{-ax}
+\]
+上。（剑桥大学数学荣誉学位考试，1912 年。）
+
+\textbf{3.} \emph{含指数函数的积分。}证明
+\begin{align*}
+\int e^{ax}\cos bx\,dx&=\frac{a\cos bx+b\sin bx}{a^{2}+b^{2}}\,e^{ax},\\
+\int e^{ax}\sin bx\,dx&=\frac{a\sin bx-b\cos bx}{a^{2}+b^{2}}\,e^{ax}.
+\end{align*}
+[把这两个积分记作 $I$、$J$，分部积分可得
+\[
+aI=e^{ax}\cos bx+bJ,\qquad aJ=e^{ax}\sin bx-bI.
+\]
+解此方程组求 $I$ 与 $J$。]
+
+\textbf{4.} 证明：第 2 题的曲线与 $x$ 轴正半轴所围的相继各块面积构成一个等比数列，并且它们的和是
+\[
+\frac{b}{a^{2}+b^{2}}\,\frac{1+e^{-a\pi/b}}{1-e^{-a\pi/b}}.
+\]
+
+\textbf{5.} 证明：若 $a>0$，则
+\[
+\int_{0}^{\infty}e^{-ax}\cos bx\,dx=\frac{a}{a^{2}+b^{2}},\qquad
+\int_{0}^{\infty}e^{-ax}\sin bx\,dx=\frac{b}{a^{2}+b^{2}}.
+\]
+
+\textbf{6.} 若 $I_{n}=\displaystyle\int e^{ax}x^{n}\,dx$，则 $aI_{n}=e^{ax}x^{n}-nI_{n-1}$。[分部积分。由此可知，对一切正整数 $n$，$I_{n}$ 都可以算出。]
+
+\textbf{7.} 证明：若 $n$ 为正整数，则
+\[
+\int_{0}^{\xi}e^{-x}x^{n}\,dx
+=n!\,e^{-\xi}\left(e^{\xi}-1-\xi-\frac{\xi^{2}}{2!}-\dots-\frac{\xi^{n}}{n!}\right),
+\]
+并且
+\[
+\int_{0}^{\infty}e^{-x}x^{n}\,dx=n!.
+\]
+
+\textbf{8.} 说明如何求 $e^{x}$ 的任意有理函数的积分。[令 $x=\log u$，此时 $e^{x}=u$，$dx/du=1/u$，积分便化为 $u$ 的有理函数的积分。]
+
+\textbf{9.} 求积分
+\[
+\int\frac{e^{2x}}{(c^{2}e^{x}+a^{2}e^{-x})(c^{2}e^{x}+b^{2}e^{-x})}\,dx,
+\]
+区分 $a$ 等于 $b$ 与 $a$ 不等于 $b$ 两种情形。
+
+\textbf{10.} 证明：形如 $P(x,e^{ax},e^{bx},\dots)$ 的任何函数都可以积分，其中 $P$ 表示一个多项式。[这是因为 $P$ 可以表为若干个形如 $Ax^{m}e^{kx}$ 的项之和，其中 $m$ 为正整数。]
+
+\textbf{11.} 说明如何积分形如
+\[
+P(x,\ e^{ax},\ e^{bx},\ \dots,\ \cos lx,\ \cos mx,\ \dots,\ \sin lx,\ \sin mx,\ \dots)
+\]
+的任何函数。
+
+\textbf{12.} 证明：$\displaystyle\int_{a}^{\infty}e^{-\lambda x}R(x)\,dx$ 收敛，其中 $\lambda>0$，且 $a$ 大于 $R(x)$ 的分母的最大根。[这是因为 $e^{\lambda x}$ 趋于无穷的速度比 $x$ 的任何幂都快。]
+
+\textbf{13.} 证明：$\displaystyle\int_{-\infty}^{\infty}e^{-\lambda x^{2}+\mu x}\,dx$（其中 $\lambda>0$）对 $\mu$ 的一切值都收敛；$\displaystyle\int_{-\infty}^{\infty}e^{-\lambda x^{2}+\mu x}x^{n}\,dx$（其中 $n$ 为任意正整数）也是如此。
+
+\textbf{14.} 画出 $e^{x^{2}}$、$e^{-x^{2}}$、$xe^{x}$、$xe^{-x}$、$xe^{x^{2}}$、$xe^{-x^{2}}$ 与 $x\log x$ 的图像，求出这些函数的任何极大值与极小值，以及它们图像上的任何拐点。
+
+\textbf{15.} 证明：方程 $e^{ax}=bx$（其中 $a$、$b$ 为正数）有两个实根、一个实根或没有实根，视 $b>ae$、$b=ae$ 或 $b<ae$ 而定。[曲线 $y=e^{ax}$ 在点 $(\xi,e^{a\xi})$ 处的切线是
+\[
+y-e^{a\xi}=ae^{a\xi}(x-\xi),
+\]
+当 $a\xi=1$ 时它通过原点，所以直线 $y=aex$ 在点 $(1/a,e)$ 处与曲线相切。再画出直线 $y=bx$，结论便一目了然。读者还应当讨论 $a$ 或 $b$ 或两者为负数的情形。]
+
+\textbf{16.} 证明：方程 $e^{x}=1+x$ 除 $x=0$ 外没有实根，而 $e^{x}=1+x+\frac{1}{2}x^{2}$ 有三个实根。
+
+\textbf{17.} 画出下列函数的图像：
+\begin{gather*}
+\log(x+\sqrt{x^{2}+1}),\qquad
+\log\left(\frac{1+x}{1-x}\right),\qquad
+e^{-ax}\cos^{2}bx,\\
+e^{-(1/x)^{2}},\qquad
+e^{-(1/x)^{2}}\sqrt{1/x},\qquad
+e^{-\cot x},\qquad
+e^{-\cot^{2}x}.
+\end{gather*}
+
+\textbf{18.} 粗略确定下列方程的实根的位置：
+\begin{gather*}
+\log(x+\sqrt{x^{2}+1})=\frac{x}{100},\qquad
+e^{x}-\frac{2+x}{2-x}=\frac{1}{10\,000},\\
+e^{x}\sin x=7,\qquad
+e^{x^{2}}\sin x=10\,000.
+\end{gather*}
+
+\textbf{19.} \emph{双曲函数。}双曲函数\index{shuangquhanshu@双曲函数} $\cosh x$、\footnote{“双曲余弦”：关于这一名称的解释，见霍布森（Hobson）的《三角学》第十六章。}$\sinh x$、$\dots$ 由方程
+\begin{gather*}
+\cosh x=\frac{1}{2}(e^{x}+e^{-x}),\qquad
+\sinh x=\frac{1}{2}(e^{x}-e^{-x}),\\
+\tanh x=(\sinh x)/(\cosh x),\qquad
+\coth x=(\cosh x)/(\sinh x),\\
+\operatorname{sech}x=1/(\cosh x),\qquad
+\operatorname{cosech}x=1/(\sinh x)
+\end{gather*}
+定义。画出这些函数的图像。
+
+\textbf{20.} 建立下列公式：
+\begin{gather*}
+\cosh(-x)=\cosh x,\qquad
+\sinh(-x)=-\sinh x,\qquad
+\tanh(-x)=-\tanh x,\\
+\cosh^{2}x-\sinh^{2}x=1,\qquad
+\operatorname{sech}^{2}x+\tanh^{2}x=1,\qquad
+\coth^{2}x-\operatorname{cosech}^{2}x=1,\\
+\cosh 2x=\cosh^{2}x+\sinh^{2}x,\qquad
+\sinh 2x=2\sinh x\cosh x,\\
+\begin{aligned}
+\cosh(x+y)&=\cosh x\cosh y+\sinh x\sinh y,\\
+\sinh(x+y)&=\sinh x\cosh y+\cosh x\sinh y.
+\end{aligned}
+\end{gather*}
+
+\textbf{21.} 验证：这些公式都可以由 $\cos x$ 与 $\sin x$ 的相应公式推出，办法是把 $\cos x$ 换成 $\cosh x$、把 $\sin x$ 换成 $i\sinh x$。
+
+[由此可知，凡是由 $\cos x$ 与 $\sin x$ 的相应初等性质推出的一切涉及 $\cos nx$ 与 $\sin nx$ 的公式，也都如此。这种类比的缘由将在第十章中显现。]
+
+\textbf{22.} 把 $\cosh x$ 与 $\sinh x$ 分别用 (i) $\cosh 2x$、(ii) $\sinh 2x$ 表示出来。讨论可能出现的符号不确定性。（剑桥大学数学荣誉学位考试，1908 年。）
+
+\textbf{23.} 证明：
+\begin{gather*}
+D_{x}\cosh x=\sinh x,\qquad
+D_{x}\sinh x=\cosh x,\\
+D_{x}\tanh x=\operatorname{sech}^{2}x,\qquad
+D_{x}\coth x=-\operatorname{cosech}^{2}x,\\
+D_{x}\operatorname{sech}x=-\operatorname{sech}x\tanh x,\qquad
+D_{x}\operatorname{cosech}x=-\operatorname{cosech}x\coth x,\\
+D_{x}\log\cosh x=\tanh x,\qquad
+D_{x}\log|\sinh x|=\coth x,\\
+D_{x}\arctan e^{x}=\frac{1}{2}\operatorname{sech}x,\qquad
+D_{x}\log\left|\tanh\frac{1}{2}x\right|=\operatorname{cosech}x.
+\end{gather*}
+[当然，这些公式都可以改写成积分公式。]
+
+\textbf{24.} 证明 $\cosh x>1$ 且 $-1<\tanh x<1$。
+
+\textbf{25.} 证明：若 $y=\cosh x$，则 $x=\log\{y\pm\sqrt{y^{2}-1}\}$；若 $y=\sinh x$，则 $x=\log\{y+\sqrt{y^{2}+1}\}$；若 $y=\tanh x$，则 $x=\frac{1}{2}\log\{(1+y)/(1-y)\}$。说明第一种情形中符号不确定的原因。
+
+\textbf{26.} 我们用 $\operatorname{argcosh}x$、$\operatorname{argsinh}x$、$\operatorname{argtanh}x$ 分别表示 $\cosh x$、$\sinh x$、$\tanh x$ 的反函数。证明：$\operatorname{argcosh}x$ 只在 $x\ge1$ 时有定义，并且一般是双值的；而 $\operatorname{argsinh}x$ 对 $x$ 的一切实数值都有定义，$\operatorname{argtanh}x$ 在 $-1<x<1$ 时有定义，并且后两个函数都是单值的。画出这些函数的图像草图。
+
+\textbf{27.} 证明：若 $-\frac{1}{2}\pi<x<\frac{1}{2}\pi$，$y$ 为正数，且 $\cos x\cosh y=1$，则
+\[
+y=\log(\sec x+\tan x),\qquad D_{x}y=\sec x,\qquad D_{y}x=\operatorname{sech}y.
+\]
+
+\textbf{28.} 证明：若 $a>0$，则 $\displaystyle\int\frac{dx}{\sqrt{x^{2}+a^{2}}}=\operatorname{argsinh}(x/a)$；而 $\displaystyle\int\frac{dx}{\sqrt{x^{2}-a^{2}}}$ 等于 $\operatorname{argcosh}(x/a)$ 或 $-\operatorname{argcosh}(-x/a)$，视 $x>0$ 或 $x<0$ 而定。
+
+\textbf{29.} 证明：若 $a>0$，则 $\displaystyle\int\frac{dx}{x^{2}-a^{2}}$ 等于 $-(1/a)\operatorname{argtanh}(x/a)$ 或 $-(1/a)\operatorname{argcoth}(x/a)$，视 $|x|$ 小于 $a$ 还是大于 $a$ 而定。[第 28、29 题的结果，为改写第六章的许多公式提供了另一种方法。]
+
+\textbf{30.} 证明：
+\begin{alignat*}{3}
+\int\frac{dx}{\sqrt{(x-a)(x-b)}}
+&=&&2\log\{\sqrt{x-a}+\sqrt{x-b}\}&&(a<b<x),\\
+\int\frac{dx}{\sqrt{(a-x)(b-x)}}
+&=-&&2\log\{\sqrt{a-x}+\sqrt{b-x}\}\quad&&(x<a<b),\\
+\int\frac{dx}{\sqrt{(x-a)(b-x)}}
+&=&&2\arctan\sqrt{\frac{x-a}{\,b-x\,}}&&(a<x<b).
+\end{alignat*}
+
+\textbf{31.} 证明：
+\[
+\int_{0}^{1}x\log\left(1+\frac{1}{2}x\right)dx
+=\frac{3}{4}-\frac{3}{2}\log\frac{3}{2}
+<\frac{1}{2}\int_{0}^{1}x^{2}\,dx
+=\frac{1}{6}.
+\]
+（剑桥大学数学荣誉学位考试，1913 年。）
+
+\textbf{32.} 解方程 $a\cosh x+b\sinh x=c$，其中 $c>0$；证明：若 $b^{2}+c^{2}-a^{2}<0$，它没有实根；而若 $b^{2}+c^{2}-a^{2}>0$，则它有两个、一个或没有实根，视 $a+b$ 与 $a-b$ 同为正数、符号相反或同为负数而定。讨论 $b^{2}+c^{2}-a^{2}=0$ 的情形。
+
+\textbf{33.} 解联立方程 $\cosh x\cosh y=a$，$\sinh x\sinh y=b$。
+
+\textbf{34.} 当 $x\to\infty$ 时，$x^{1/x}\to1$。[因为 $x^{1/x}=e^{(\log x)/x}$，而 $(\log x)/x\to0$。参看习题 XXVII 第 11 题。]再证明函数 $x^{1/x}$ 在 $x=e$ 时取得极大值，并画出该函数在 $x$ 取正值时的图像。
+
+\textbf{35.} 当 $x\to+0$ 时，$x^{x}\to1$。
+
+\textbf{36.} 若当 $n\to\infty$ 时 $\{f(n+1)\}/\{f(n)\}\to l$，其中 $l>0$，则 $\sqrt[n]{f(n)}\to l$。[因为 $\log f(n+1)-\log f(n)\to\log l$，于是 $(1/n)\log f(n)\to\log l$（第四章，杂题 IV 第 27 题）。]
+
+\textbf{37.} 当 $n\to\infty$ 时，$\sqrt[n]{n!}/n\to1/e$。
+
+[若 $f(n)=n^{-n}n!$，则 $\{f(n+1)\}/\{f(n)\}=\{1+(1/n)\}^{-n}\to1/e$。再用第 36 题。]
+
+\textbf{38.} 当 $n\to\infty$ 时，$\sqrt[n]{(2n)!/(n!)^{2}}\to4$。
+
+\textbf{39.} 讨论方程 $e^{x}=x^{1\,000\,000}$ 的近似解法。
+
+[由一般的图像考虑容易看出：这个方程有两个正根，一个比 $1$ 稍大，一个非常大，\footnote{“非常大”一语在这里当然不是在第四章所解释的技术意义上使用的。它指的是“比初等数学中通常出现的那些方程的根大得多”。“比……稍大”一语也必须作类似的理解。}还有一个比 $-1$ 稍大的负根。为了粗略确定那个大正根的大小，可以这样做。若 $e^{x}=x^{1\,000\,000}$，则粗略地有
+\[
+x=10^{6}\log x,\qquad
+\log x=13.82+\log\log x,\qquad
+\log\log x=2.63+\log\left(1+\frac{\log\log x}{13.82}\right),
+\]
+因为 $13.82$ 与 $2.63$ 分别是 $\log10^{6}$ 与 $\log\log10^{6}$ 的近似值。由这些方程容易看出，比值 $\log x:13.82$ 与 $\log\log x:2.63$ 都与 $1$ 相差不大，并且
+\[
+x=10^{6}(13.82+\log\log x)=10^{6}(13.82+2.63)=16\,450\,000
+\]
+给出这个根的一个尚可的近似值，所含误差粗略地可用 $10^{6}(\log\log x-2.63)$、或 $(10^{6}\log\log x)/13.82$、或 $(10^{6}\times2.63)/13.82$ 来衡量，它小于 $200\,000$。这些近似当然很粗糙，但足以使我们对这个根的数量级有一个很好的认识。]
+
+\textbf{40.} 用同样的方法讨论方程
+\[
+e^{x}=1\,000\,000\,x^{1\,000\,000},\qquad
+e^{x^{2}}=x^{1\,000\,000}.
+\]
+
+% ERRATA: Ex.16 原文称 e^x=1+x+x^2/2 有三个实根，实则只有 x=0 一个（三重接触）；译文照译，解答中纠正。
+% ERRATA: Ex.24 原文 cosh x>1 在 x=0 处不成立，应为 cosh x>=1，x!=0 时 >1；译文照译，解答中纠正。
+% ERRATA: Ex.27 公式在 x<0 时与 y>0 矛盾，应含 |tan x| 且导数带符号；译文照译，解答中纠正。

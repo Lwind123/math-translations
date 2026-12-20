@@ -1,0 +1,299 @@
+% Hardy《纯数学教程》第五章分块 ch05-02：§97--§99，习题 XXXVI、XXXVII
+\hpar{97}{}
+读者起初大概看不出，上面习题 4、5、6、7、8 那样的结果为什么还需要证明。他也许会问：「为什么不干脆令 $x=0$，或者 $x=a$？我们当然就得到 $a$、$a/\alpha$、$a^{m}$、$P(a)$、$R(a)$。」他必须确切看清自己错在哪里，这一点非常重要。因此，在转到更多例子之前，我们先仔细讨论这一点。
+
+命题
+\[
+\lim_{x\to 0}\phi(x)=l
+\]
+说的是：当 $x$ 取\emph{异于零、但与零相差很小}的任意值时，$\phi(x)$ 的值如何。\footnote{例如在 §93 的定义 A 中，我们谈的是满足 $0<y\le y_{0}$ 的 $y$ 值；第一个不等式正是特意写来排除 $y=0$ 这一值的。}
+它\emph{不是}关于\emph{$x=0$ 时 $\phi(x)$ 的值}的命题。我们作此断言时，是说当 $x$ \emph{近乎}等于零时，$\phi(x)$ 近乎等于 $l$；至于 $x$ \emph{真正}等于 $0$ 时发生什么，我们什么也没有断言。就我们所知，$\phi(x)$ 在 $x=0$ 处可能根本没有定义，也可能取一个异于 $l$ 的值。例如，考虑对一切 $x$ 由方程 $\phi(x)=0$ 定义的函数。显然
+\[
+\lim\phi(x)=0. \qquad (1)
+\]
+现在考虑函数 $\psi(x)$，它与 $\phi(x)$ 的唯一区别是：当 $x=0$ 时 $\psi(x)=1$。则
+\[
+\lim\psi(x)=0, \qquad (2)
+\]
+因为当 $x$ 近乎等于零时，$\psi(x)$ 不仅近乎、而且恰好等于零。可是 $\psi(0)=1$。这个函数的图形由 $x$ 轴去掉 $x=0$ 的点，再加上一个孤立点，即点 $(0,1)$，所组成。方程 (2) 表达的是：若沿图形从任一侧向 $y$ 轴移动，曲线的纵坐标恒等于零，因而趋于极限零。这一事实丝毫不受孤立点 $(0,1)$ 位置的影响。
+
+读者也许会嫌这个例子太人为而提出异议；但要写出在 $x=0$ 附近行为恰好如此的简单公式并不难。一个例子是
+\[
+\psi(x)=[1-x^{2}],
+\]
+其中 $[1-x^{2}]$ 按通常记号表示不超过 $1-x^{2}$ 的最大整数。因为若 $x=0$，则 $\psi(x)=[1]=1$；而若 $0<x<1$ 或 $-1<x<0$，则 $0<1-x^{2}<1$，于是 $\psi(x)=[1-x^{2}]=0$。
+
+再考虑函数
+\[
+y=x/x,
+\]
+它已在第 II 章 §24 的式 (2) 中讨论过。这个函数对除 $x=0$ 外的一切 $x$ 都等于 $1$。当 $x=0$ 时它\emph{不}等于 $1$：事实上它在 $x=0$ 处根本没有定义。因为我们说 $\phi(x)$ 在 $x=0$ 处有定义时，意思是（如第 II 章该处所解释的）把 $x=0$ 代入 $\phi(x)$ 的实际表达式便能算出它的值。而在当前情形做不到：把 $x=0$ 代入 $\phi(x)$，得到 $0/0$，这是一个无意义的表达式。读者也许会说「分子分母同除以 $x$」；但他必须承认，当 $x=0$ 时这是不可能的。于是 $y=x/x$ 与 $y=1$ 的唯一区别，就是它在 $x=0$ 处没有定义。尽管如此，
+\[
+\lim(x/x)=1,
+\]
+因为只要 $x$ 异于零，无论相差多么小，$x/x$ 都等于 $1$。
+
+同样，$\phi(x)=\{(x+1)^{2}-1\}/x=x+2$ 只要 $x$ 不等于零便成立，但在 $x=0$ 时无定义。尽管如此，$\lim\phi(x)=2$。
+
+另一方面，当然没有什么能阻止 $\phi(x)$ 当 $x$ 趋于零时的极限等于 $\phi(0)$，即 $\phi(x)$ 在 $x=0$ 处的值。例如若 $\phi(x)=x$，则 $\phi(0)=0$ 且 $\lim\phi(x)=0$。事实上，从实际应用的角度、即从应用中最常出现的情形来看，这正是通常的情形。
+
+\exgroup{XXXVI}
+
+\textbf{1.} $\displaystyle\lim_{x\to a}(x^{2}-a^{2})/(x-a)=2a$。
+
+\textbf{2.} $\displaystyle\lim_{x\to a}(x^{m}-a^{m})/(x-a)=ma^{m-1}$，其中 $m$ 是任意整数（包括零）。
+
+\textbf{3.} 证明：当 $m$ 取一切有理数值时，习题 2 的结果仍然成立，只要 $a$ 为正数。［这可由 §74 的不等式 (9) 与 (10) 立即推出。］
+
+\textbf{4.} $\displaystyle\lim_{x\to 1}(x^{7}-2x^{5}+1)/(x^{3}-3x^{2}+2)=1$。［注意 $x-1$ 是分子与分母的公因式。］
+
+\textbf{5.} 讨论
+\[
+\phi(x)=(a_{0}x^{m}+a_{1}x^{m+1}+\dots+a_{k}x^{m+k})/(b_{0}x^{n}+b_{1}x^{n+1}+\dots+b_{l}x^{n+l})
+\]
+当 $x$ 以正值或负值趋于 $0$ 时的行为。
+
+［若 $m>n$，则 $\lim\phi(x)=0$。若 $m=n$，则 $\lim\phi(x)=a_{0}/b_{0}$。若 $m<n$ 且 $n-m$ 为偶数，则依 $a_{0}/b_{0}>0$ 或 $a_{0}/b_{0}<0$，分别有 $\phi(x)\to+\infty$ 或 $\phi(x)\to-\infty$。若 $m<n$ 且 $n-m$ 为奇数，则依 $a_{0}/b_{0}>0$ 或 $a_{0}/b_{0}<0$，分别有：当 $x\to+0$ 时 $\phi(x)\to+\infty$、当 $x\to-0$ 时 $\phi(x)\to-\infty$；或当 $x\to+0$ 时 $\phi(x)\to-\infty$、当 $x\to-0$ 时 $\phi(x)\to+\infty$。］
+
+\textbf{6.} \textbf{小量阶（无穷小的阶）}\index{xiao liang jie@小量阶}。当 $x$ 很小时，$x^{2}$ 要小得多，$x^{3}$ 还要小得多，依此类推；换言之，
+\[
+\lim_{x\to 0}(x^{2}/x)=0,\quad \lim_{x\to 0}(x^{3}/x^{2})=0,\ \dots.
+\]
+
+另一种说法是：当 $x$ 趋于 $0$ 时，$x^{2}$、$x^{3}$、$\dots$ 也都趋于 $0$，但 $x^{2}$ 趋于 $0$ 比 $x$ 快，$x^{3}$ 比 $x^{2}$ 快，依此类推。我们需要一个尺度，来量度一个当 $x$ 趋于 $0$ 时极限为 $0$ 的函数随 $x$ 减小的快慢；自然的做法是取简单函数 $x$、$x^{2}$、$x^{3}$、$\dots$ 作为尺度的量度。
+
+因此我们说：若当 $x$ 趋于 $0$ 时 $\phi(x)/x$ 趋于一个异于 $0$ 的极限，则 \emph{$\phi(x)$ 是第一阶小量}。例如 $2x+3x^{2}+x^{7}$ 是第一阶小量，因为 $\lim(2x+3x^{2}+x^{7})/x=2$。
+
+同样可以定义第二、第三、第四、$\dots$ 阶小量。不要以为这个小量阶的尺度在任何意义上是完备的。若它完备，则每一个随 $x$ 趋于零的函数 $\phi(x)$ 不是第一阶、就是第二阶、或某个更高阶的小量。这显然不然。例如 $\phi(x)=x^{7/5}$ 趋于零比 $x$ 快、比 $x^{2}$ 慢。
+
+读者也许自然会想：把\emph{分数}阶小量也包括进来，尺度不就完备了吗？例如可以说 $x^{7/5}$ 是 $\frac75$ 阶小量。然而我们以后会看到，这样的阶的尺度仍然远远谈不上完备。而且事实上，上面定义的\emph{整数}阶小量在应用中远比其他阶重要，以致几乎没有必要把定义弄得更精细。
+
+\textbf{大量阶（无穷大的阶）}\index{da liang jie@大量阶}。当 $\phi(x)$ 在 $x$ 很小时很大（正的或负的）时，自然有相应的定义。我们说：若当 $x$ 趋于 $0$ 时 $\phi(x)/x^{-k}=x^{k}\phi(x)$ 趋于一个异于 $0$ 的极限，则当 $x$ 很小时 $\phi(x)$ 是第 $k$ 阶大量。
+
+这些定义针对的是 $x\to 0$ 的情形。当然也有对应于 $x\to\infty$ 或 $x\to a$ 的定义。例如，若当 $x\to\infty$ 时 $x^{k}\phi(x)$ 趋于一个异于零的极限，则说当 $x$ 很大时 $\phi(x)$ 是第 $k$ 阶小量；而若当 $x\to a$ 时 $(x-a)^{k}\phi(x)$ 趋于一个异于零的极限，则说当 $x$ 近乎等于 $a$ 时 $\phi(x)$ 是第 $k$ 阶大量。
+
+\textbf{7.}\footnote{以下习题中，除非（如习题 19、22 那样）明确说明相反情形，一律假定所求的是 $x\to 0$ 时的极限。} $\lim\sqrt{1+x}=\lim\sqrt{1-x}=1$。［令 $1+x=y$ 或 $1-x=y$，并用习题 XXXV 第 8 题。］
+
+\textbf{8.} $\lim\{\sqrt{1+x}-\sqrt{1-x}\}/x=1$。［分子分母同乘以 $\sqrt{1+x}+\sqrt{1-x}$。］
+
+\textbf{9.} 讨论 $\{\sqrt{1+x^{m}}-\sqrt{1-x^{m}}\}/x^{n}$ 当 $x\to 0$ 时的行为，其中 $m$、$n$ 为正整数。
+
+\textbf{10.} $\lim\{\sqrt{1+x+x^{2}}-1\}/x=\frac12$。
+
+\textbf{11.} $\displaystyle\lim\frac{\sqrt{1+x}-\sqrt{1+x^{2}}}{\sqrt{1-x^{2}}-\sqrt{1-x}}=1$。
+
+\textbf{12.} 画出函数
+\[
+y=\biggl\{\frac1{x-1}+\frac1{x-\frac12}+\frac1{x-\frac13}+\frac1{x-\frac14}\biggr\}\bigg/\biggl\{\frac1{x-1}+\frac1{x-\frac12}+\frac1{x-\frac13}+\frac1{x-\frac14}\biggr\}
+\]
+的图形。当 $x\to 0$ 时它有极限吗？［这里除 $x=1$、$\frac12$、$\frac13$、$\frac14$ 外 $y=1$，在那几处 $y$ 无定义，并且当 $x\to 0$ 时 $y\to 1$。］
+
+\textbf{13.} $\displaystyle\lim\frac{\sin x}{x}=1$。
+
+［由三角比的定义\footnote{这里所用不等式的证明依赖于圆扇形面积的某些性质，这些性质通常被当作几何上直观的；例如扇形的面积大于内接于扇形的三角形的面积。这些假定的论证必须推迟到第 VII 章。}可以推出：若 $x$ 为正且小于 $\frac12\pi$，则
+\[
+\sin x<x<\tan x,
+\]
+或
+\[
+\cos x<\frac{\sin x}{x}<1,
+\]
+或
+\[
+0<1-\frac{\sin x}{x}<1-\cos x=2\sin^{2}\frac12x.
+\]
+但 $2\sin^{2}\frac12x<2(\frac12x)^{2}=\frac12x^{2}$。于是 $\displaystyle\lim_{x\to+0}\left(1-\frac{\sin x}{x}\right)=0$，$\displaystyle\lim_{x\to+0}\frac{\sin x}{x}=1$。由于 $\dfrac{\sin x}{x}$ 是偶函数，结论随之成立。］
+
+\textbf{14.} $\displaystyle\lim\frac{1-\cos x}{x^{2}}=\frac12$。
+
+\textbf{15.} $\displaystyle\lim\frac{\sin\alpha x}{x}=\alpha$。当 $\alpha=0$ 时这还成立吗？
+
+\textbf{16.} $\displaystyle\lim\frac{\arcsin x}{x}=1$。［令 $x=\sin y$。］
+
+\textbf{17.} $\displaystyle\lim\frac{\tan\alpha x}{x}=\alpha$，\quad $\displaystyle\lim\frac{\arctan\alpha x}{x}=\alpha$。
+
+\textbf{18.} $\displaystyle\lim\frac{\operatorname{cosec}x-\cot x}{x}=\frac12$。
+
+\textbf{19.} $\displaystyle\lim_{x\to 1}\frac{1+\cos\pi x}{\tan^{2}\pi x}=\frac12$。
+
+\textbf{20.} 函数 $\sin(1/x)$、$(1/x)\sin(1/x)$、$x\sin(1/x)$ 当 $x\to 0$ 时行为如何？［第一个有限振荡，第二个无限振荡，第三个趋于极限 $0$。三者在 $x=0$ 时都无定义。见习题 XV 第 6、7、8 题。］
+
+\textbf{21.} 函数
+\[
+y=\biggl(\sin\frac1x\biggr)\bigg/\biggr(\sin\frac1x\biggr)
+\]
+当 $x$ 趋于 $0$ 时趋于一个极限吗？［\emph{不}。除 $\sin(1/x)=0$ 处外函数等于 $1$；即除 $x=1/\pi$、$1/2\pi$、$\dots$、$-1/\pi$、$-1/2\pi$、$\dots$ 外。在这些值处 $y$ 的公式取无意义的形式 $0/0$，因此 $y$ 在 $x=0$ 附近的无穷多个 $x$ 值处无定义。］
+
+\textbf{22.} 证明：若 $m$ 是任意整数，则当 $x\to m+0$ 时 $[x]\to m$ 且 $x-[x]\to 0$；当 $x\to m-0$ 时 $[x]\to m-1$ 且 $x-[x]\to 1$。
+
+
+\hpar{98}{实变量的连续函数}
+读者无疑对什么是\emph{连续曲线}已有些概念。例如他会说图 29 中的曲线 $C$ 是连续的，而曲线 $C'$ 大体连续、但在 $x=\xi'$ 与 $x=\xi''$ 处不连续。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % 左：连续曲线 C
+  \draw[->,deepblue] (-0.3,0) -- (4.6,0) node[right]{$x$};
+  \draw[->,deepblue] (0,-0.3) -- (0,3.4) node[above]{$y$};
+  \draw[deepblue,very thick] plot[domain=0.2:4.2,samples=80] (\x,{0.55+0.32*\x+0.55*sin(\x*75)});
+  \node[deepblue] at (3.9,3.0) {$C$（连续）};
+  \fill[softred] (2.1,{0.55+0.32*2.1+0.55*sin(2.1*75)}) circle (2.2pt);
+  \node[softred,above right] at (2.15,1.95) {$P$};
+  \draw[softorange,dashed,thick] (2.1,0) -- (2.1,{0.55+0.32*2.1+0.55*sin(2.1*75)});
+  \node[below] at (2.1,0) {$\xi$};
+  % 右：有跳跃的曲线 C'
+  \begin{scope}[xshift=6.2cm]
+    \draw[->,deepblue] (-0.3,0) -- (4.9,0) node[right]{$x$};
+    \draw[->,deepblue] (0,-0.3) -- (0,3.4) node[above]{$y$};
+    \draw[softpurple,very thick] plot[domain=0.2:1.55,samples=40] (\x,{0.7+0.45*\x});
+    \draw[softpurple,very thick] plot[domain=1.55:3.05,samples=40] (\x,{2.45-0.28*\x});
+    \draw[softpurple,very thick] plot[domain=3.05:4.5,samples=40] (\x,{0.55+0.42*\x});
+    \fill[softpurple] (1.55,{0.7+0.45*1.55}) circle (2.2pt);
+    \draw[softpurple,fill=white,thick] (1.55,{2.45-0.28*1.55}) circle (2.2pt);
+    \fill[softpurple] (3.05,{2.45-0.28*3.05}) circle (2.2pt);
+    \draw[softpurple,fill=white,thick] (3.05,{0.55+0.42*3.05}) circle (2.2pt);
+    \draw[softorange,dashed,thick] (1.55,0) -- (1.55,2.05);
+    \draw[softorange,dashed,thick] (3.05,0) -- (3.05,1.85);
+    \node[below] at (1.55,0) {$\xi'$};
+    \node[below] at (3.05,0) {$\xi''$};
+    \node[softpurple] at (4.15,3.0) {$C'$（有跳跃）};
+  \end{scope}
+\end{tikzpicture}
+\caption{图 29：连续曲线 $C$ 与在 $x=\xi'$、$x=\xi''$ 处间断的曲线 $C'$（示意图）}
+\end{figure}
+
+这两条曲线都可以看作某个函数 $\phi(x)$ 的图形。自然地，若一个函数的图形是连续曲线，就称它\emph{连续}\index{lian xu@连续}，否则称它不连续。让我们先把这作为临时定义，并试着更确切地区分其中所包含的性质。
+
+首先显然，$y=\phi(x)$ 以 $C$ 为图形这一性质，可以分解为曲线在它的每一点处所具有的某种性质。要定义\emph{对一切 $x$ 值}的连续性，必须先定义\emph{对某个特定 $x$ 值}的连续性。因此固定 $x$ 的一个特定值，例如对应于图形上点 $P$ 的值 $x=\xi$。与这个 $x$ 值相联系的、$\phi(x)$ 的特征性质是什么？
+
+第一，\emph{$\phi(x)$ 在 $x=\xi$ 处有定义}。这显然必不可少。若 $\phi(\xi)$ 无定义，曲线上就会缺一个点。
+
+第二，\emph{$\phi(x)$ 对 $x=\xi$ 附近的一切 $x$ 值都有定义}；即我们可以找到一个区间，$x=\xi$ 在其内部，而 $\phi(x)$ 对该区间的一切点都有定义。
+
+第三，\emph{若 $x$ 从任一侧趋近于值 $\xi$，则 $\phi(x)$ 趋近于极限 $\phi(\xi)$}。
+
+这样定义的性质，远没有穷尽常识的眼睛所看到的那条曲线所具有的性质。我们对曲线的这种图景，是从直线、圆这类特殊曲线概括而来的。但它们是最简单、最基本的性质：任何具有这些性质的函数的图形，就实际能画出的程度而言，都会满足我们对连续曲线应是什么样的几何感觉。因此我们选取这些性质，作为连续性这一数学概念的体现。于是得到下面的
+
+\begin{definition}
+若 $\phi(x)$ 当 $x$ 从任一侧趋于 $\xi$ 时都趋于一个极限，并且这两个极限都等于 $\phi(\xi)$，则称函数 $\phi(x)$ 在 $x=\xi$ 处连续。
+\end{definition}
+
+现在可以定义\emph{在整个区间上连续}。若 $\phi(x)$ 对某个 $x$ 值区间中的一切 $x$ 都连续，则称它在该区间上连续。若它对每一个 $x$ 值都连续，则称它\emph{处处连续}。例如 $[x]$ 在区间 $[\epsilon,1-\epsilon]$ 上连续，其中 $\epsilon$ 是任意小于 $\frac12$ 的正数；而 $1$ 与 $x$ 处处连续。
+
+回到极限的定义可以看到，我们的定义等价于：「\emph{$\phi(x)$ 在 $x=\xi$ 处连续，如果给定 $\Delta$，我们可以选取 $\epsilon(\Delta)$，使得只要 $0\le|x-\xi|\le\epsilon(\Delta)$，就有 $|\phi(x)-\phi(\xi)|<\Delta$}」。
+
+我们常常要考虑只在区间 $[a,b]$ 上有定义的函数。这时对连续性的定义作一点显而易见的小修改是方便的，修改只涉及 $a$、$b$ 这两个特殊点。这时我们说：若 $\phi(a+0)$ 存在且等于 $\phi(a)$，则 $\phi(x)$ 在 $x=a$ 处连续；若 $\phi(b-0)$ 存在且等于 $\phi(b)$，则 $\phi(x)$ 在 $x=b$ 处连续。
+
+\hpar{99}{}
+上一节给出的连续性定义可以作如下几何说明。画两条水平线 $y=\phi(\xi)-\Delta$ 与 $y=\phi(\xi)+\Delta$。则 $|\phi(x)-\phi(\xi)|<\Delta$ 表示曲线上对应于 $x$ 的点位于这两条线之间。同样，$|x-\xi|\le\epsilon$ 表示 $x$ 位于区间 $[\xi-\epsilon,\xi+\epsilon]$ 之中。于是我们的定义断言：若画两条这样的水平线，无论它们彼此多么接近，我们总能用两条竖直线从平面上截出一条竖直带，使得曲线包含在这条带内的那一部分全部位于两条水平线之间。对曲线 $C$（图 29）而言，无论 $\xi$ 取什么值，这显然都成立。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \fill[lightblue,opacity=0.55] (2.4,0.2) rectangle (4.6,4.1);
+  \fill[lightorange,opacity=0.65] (0.2,1.55) rectangle (7.4,3.15);
+  \draw[->,deepblue] (0,0.2) -- (7.8,0.2) node[right]{$x$};
+  \draw[->,deepblue] (0.2,0) -- (0.2,4.5) node[above]{$y$};
+  \draw[softorange,thick,dashed] (0.2,3.15) -- (7.4,3.15) node[right]{$\phi(\xi)+\Delta$};
+  \draw[softorange,thick,dashed] (0.2,1.55) -- (7.4,1.55) node[right]{$\phi(\xi)-\Delta$};
+  \draw[softgreen,thick,dashed] (2.4,0.2) -- (2.4,4.1);
+  \draw[softgreen,thick,dashed] (4.6,0.2) -- (4.6,4.1);
+  \draw[deepblue,very thick] plot[domain=0.5:7.1,samples=100] (\x,{2.35+0.62*sin((\x-3.5)*42)+0.16*(\x-3.5)});
+  \fill[softred] (3.5,2.35) circle (2.4pt);
+  \node[softred,above] at (3.5,2.5) {$(\xi,\phi(\xi))$};
+  \draw[softred,dashed] (3.5,0.2) -- (3.5,2.35);
+  \node[below] at (2.4,0.2) {$\xi-\epsilon$};
+  \node[below] at (3.5,0.2) {$\xi$};
+  \node[below] at (4.6,0.2) {$\xi+\epsilon$};
+  \node[deepblue] at (6.55,3.85) {$y=\phi(x)$};
+  \node[softgreen] at (3.5,4.25) {竖直带};
+\end{tikzpicture}
+\caption{图 30：连续性的几何说明——水平带 $|\phi(x)-\phi(\xi)|<\Delta$ 与竖直带 $|x-\xi|\le\epsilon$（示意图）}
+\end{figure}
+
+现在讨论几类特殊函数的连续性。下面有些结果（如我们当时指出的）曾在第 II 章中被默认使用。
+
+\exgroup{XXXVII}
+
+\textbf{1.} 两个在一点连续的函数的和或积在该点连续。商也连续，除非分母在该点为零。［这可由习题 XXXV 第 1 题立即推出。］
+
+\textbf{2.} 任何多项式对一切 $x$ 值连续。任何有理分式除使分母为零的 $x$ 值外都连续。［这可由习题 XXXV 第 6、7 题推出。］
+
+\textbf{3.} $\sqrt{x}$ 对一切正的 $x$ 值连续（习题 XXXV 第 8 题）。它在 $x<0$ 时无定义，但凭借 §98 末尾的说明，它在 $x=0$ 处连续。对 $x^{m/n}$ 也是如此，其中 $m$、$n$ 是任意正整数且 $n$ 为偶数。
+
+\textbf{4.} 函数 $x^{m/n}$（其中 $n$ 为奇数）对一切 $x$ 值连续。
+
+\textbf{5.} $1/x$ 在 $x=0$ 处不连续。它在 $x=0$ 时没有值，当 $x\to 0$ 时也不趋于一个极限。事实上，依 $x$ 以正值或负值趋于 $0$，分别有 $1/x\to+\infty$ 或 $1/x\to-\infty$。
+
+\textbf{6.} 讨论 $x^{-m/n}$ 在 $x=0$ 处的连续性，其中 $m$、$n$ 为正整数。
+
+\textbf{7.} 标准有理函数 $R(x)=P(x)/Q(x)$ 在 $x=a$ 处不连续，其中 $a$ 是 $Q(x)=0$ 的任意根。例如 $(x^{2}+1)/(x^{2}-3x+2)$ 在 $x=1$ 处不连续。注意到：在有理函数的情形，不连续总伴随着（i）函数对某个 $x$ 值无定义，以及（ii）当 $x$ 从任一侧趋近这个值时，函数趋于 $+\infty$ 或 $-\infty$。这种特殊类型的不连续点通常称为函数的\emph{无穷大点}\index{wu qiong da dian@无穷大点}。「无穷大点」是普通工作中最常出现的一种不连续。
+
+\textbf{8.} 讨论
+\[
+\sqrt{(x-a)(b-x)},\quad \sqrt[3]{(x-a)(b-x)},\quad \sqrt{(x-a)/(b-x)},\quad \sqrt[3]{(x-a)/(b-x)}
+\]
+的连续性。
+
+\textbf{9.} $\sin x$ 与 $\cos x$ 对一切 $x$ 值连续。
+
+［我们有
+\[
+\sin(x+h)-\sin x=2\sin\frac12h\cos\bigl(x+\frac12h\bigr),
+\]
+其数值小于 $h$ 的数值。］
+
+\textbf{10.} $\tan x$、$\cot x$、$\sec x$ 与 $\operatorname{cosec}x$ 对哪些 $x$ 值连续、对哪些不连续？
+
+\textbf{11.} 若 $f(y)$ 在 $y=\eta$ 处连续，而 $\phi(x)$ 是 $x$ 的连续函数且当 $x=\xi$ 时等于 $\eta$，则 $f\{\phi(x)\}$ 在 $x=\xi$ 处连续。
+
+\textbf{12.} 若 $\phi(x)$ 对某个特定的 $x$ 值连续，则 $\phi(x)$ 的任何多项式，如 $a\{\phi(x)\}^{m}+\dots$，也如此。
+
+\textbf{13.} 讨论
+\[
+1/(a\cos^{2}x+b\sin^{2}x),\quad \sqrt{2+\cos x},\quad \sqrt{1+\sin x},\quad 1/\sqrt{1+\sin x}
+\]
+的连续性。
+
+\textbf{14.} $\sin(1/x)$、$x\sin(1/x)$ 与 $x^{2}\sin(1/x)$ 除 $x=0$ 外都连续。
+
+\textbf{15.} 当 $x\ne 0$ 时等于 $x\sin(1/x)$、当 $x=0$ 时等于零的函数，对一切 $x$ 值连续。
+
+\textbf{16.} $[x]$ 与 $x-[x]$ 在一切整数 $x$ 值处不连续。
+
+\textbf{17.} 下列函数对哪些（若有的话）$x$ 值不连续：$[x^{2}]$、$[\sqrt{x}\,]$、$\sqrt{x-[x]}$、$[x]+\sqrt{x-[x]}$、$[2x]$、$[x]+[-x]$？
+
+\textbf{18.} \textbf{不连续点的分类}\index{bu lian xu dian fen lei@不连续点分类}。前面的一些例子提示了对不同类型不连续点的分类。
+
+\textbf{(1)} 设 $\phi(x)$ 当 $x\to a$ 时，无论 $x$ 取小于 $a$ 的值还是大于 $a$ 的值，都趋于一个极限。按 §95 的记号，把这两个极限分别记作 $\phi(a-0)$ 与 $\phi(a+0)$。则连续的必要充分条件是：$\phi(x)$ 在 $x=a$ 处有定义，并且 $\phi(a-0)=\phi(a)=\phi(a+0)$。不连续可以以多种方式发生。
+
+\textbf{($\alpha$)} $\phi(a-0)$ 可以等于 $\phi(a+0)$，但 $\phi(a)$ 可能无定义，或可能异于 $\phi(a-0)$ 与 $\phi(a+0)$。例如若 $\phi(x)=x\sin(1/x)$、$a=0$，则 $\phi(0-0)=\phi(0+0)=0$，但 $\phi(x)$ 在 $x=0$ 处无定义。又如若 $\phi(x)=[1-x^{2}]$、$a=0$，则 $\phi(0-0)=\phi(0+0)=0$，但 $\phi(0)=1$。
+
+\textbf{($\beta$)} $\phi(a-0)$ 与 $\phi(a+0)$ 可以不相等。这时 $\phi(a)$ 可以等于其中之一、两者都不等、或无定义。第一种情形可用 $\phi(x)=[x]$ 说明，此时 $\phi(0-0)=-1$、$\phi(0+0)=\phi(0)=0$；第二种可用 $\phi(x)=[x]-[-x]$ 说明，此时 $\phi(0-0)=-1$、$\phi(0+0)=1$、$\phi(0)=0$；第三种可用 $\phi(x)=[x]+x\sin(1/x)$ 说明，此时 $\phi(0-0)=-1$、$\phi(0+0)=0$，而 $\phi(0)$ 无定义。
+
+在上述任一情形，我们都说 $\phi(x)$ 在 $x=a$ 处有\emph{简单不连续}\index{jian dan bu lian xu@简单不连续}。还可以把下述情形也归入此类：$\phi(x)$ 只在 $x=a$ 的一侧有定义，$\phi(a-0)$ 或 $\phi(a+0)$（视情形而定）存在，但 $\phi(x)$ 或者在 $x=a$ 时无定义，或者在 $x=a$ 时的值异于 $\phi(a-0)$ 或 $\phi(a+0)$。
+
+由 §95 显然可见：\emph{一个在 $x=a$ 附近稳定递增或稳定递减的函数，在 $x=a$ 处至多有简单不连续}。
+
+\textbf{(2)} 可能只有 $\phi(a-0)$ 与 $\phi(a+0)$ 之一存在、或两者都不存在，但——例如设 $\phi(a+0)$ 不存在——当 $x\to a+0$ 时 $\phi(x)\to+\infty$ 或 $\phi(x)\to-\infty$，从而当 $x$ 从任一侧趋近 $a$ 时，$\phi(x)$ 或趋于一个极限、或趋于 $+\infty$、或趋于 $-\infty$。例如 $\phi(x)=1/x$ 或 $\phi(x)=1/x^{2}$、$a=0$ 时便是如此。在这类情形，我们说（参看习题 7）$x=a$ 是 $\phi(x)$ 的一个\emph{无穷大点}。同样还可以把下述情形归入此类：当 $x$ 从一侧趋于 $a$ 时 $\phi(x)\to+\infty$ 或 $\phi(x)\to-\infty$，但 $\phi(x)$ 在 $x=a$ 的另一侧根本无定义。
+
+\textbf{(3)} 任何既不是简单不连续点、也不是无穷大点的不连续点，称为\emph{振荡不连续点}\index{zhen dang bu lian xu@振荡不连续点}。例如函数 $\sin(1/x)$、$(1/x)\sin(1/x)$ 的点 $x=0$ 就是如此。
+
+\textbf{19.} 函数 $(\sin x)/x$、$[x]+[-x]$、$\operatorname{cosec}x$、$\sqrt{1/x}$、$\sqrt[3]{1/x}$、$\operatorname{cosec}(1/x)$、$\sin(1/x)/\sin(1/x)$ 在 $x=0$ 处的不连续是什么性质？
+
+\textbf{20.} 当 $x$ 为有理数时等于 $1$、当 $x$ 为无理数时等于 $0$ 的函数（第 II 章习题 XVI 第 10 题），对一切 $x$ 值都不连续。任何只对有理或只对无理 $x$ 值有定义的函数也是如此。
+
+\textbf{21.} 当 $x$ 为无理数时等于 $x$、当 $x$ 为有理分数 $p/q$ 时等于 $\sqrt{(1+p^{2})/(1+q^{2})}$ 的函数（第 II 章习题 XVI 第 11 题），对一切负的 $x$ 值和正的有理 $x$ 值不连续，但对正的无理值连续。
+
+\textbf{22.} 第 IV 章习题 XXXI 中所考虑的函数在哪些点不连续，其不连续的性质如何？［例如考虑函数 $y=\lim x^{n}$（第 5 题）。这里 $y$ 只在 $-1<x\le 1$ 时有定义：当 $-1<x<1$ 时它等于 $0$，当 $x=1$ 时等于 $1$。点 $x=1$ 与 $x=-1$ 是简单不连续点。］
+
+% ERRATA: §98/§99 原书旧式闭区间记号 (a,b)、(\epsilon,1-\epsilon)、(\xi-\epsilon,\xi+\epsilon)
+%   按现代记号译作 [a,b] 等（Gutenberg 现代化版亦然）；原书大写 Delta 为函数值容差、
+%   小写 epsilon 为自变量范围，与现代习惯相反，译文保留原记号。
+% ERRATA: XXXVI.2 "m any integer (zero included)" 未声明 a\ne 0；m\le 0 且 a=0 时
+%   右端 ma^{m-1} 无意义（见解答）。
+% ERRATA: XXXVII.7 断言有理函数在分母根处必趋于无穷，须假定 P、Q 无公因式
+%   （即 P(a)\ne 0）；有公因式时只是无定义的可去型简单不连续（见解答）。
+% ERRATA: XXXVII.21 中 p/q 须理解为既约分数（否则函数值依赖表示法而非良定）；
+%   且 x=1 处实际连续，与题面"正的有理值皆不连续"的断言不符（见解答）。

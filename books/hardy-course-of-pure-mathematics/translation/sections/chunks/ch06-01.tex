@@ -1,0 +1,370 @@
+\chapter{导数与积分}
+
+\hpar{110}{导数或微分系数}
+让我们回到与曲线概念自然联系在一起的那些性质上来。我们在上一章已经看到，其中第一个、也是最明显的性质，就是赋予曲线以连通感的那个性质，我们已把它体现在连续函数的定义之中。
+
+初等几何中出现的普通曲线，如直线、圆和圆锥曲线，当然还有许多其他带有普遍性的性质。其中最简单、也最值得注意的，或许是它们在每一点都有确定的\emph{方向}\index{fangxiang@方向}，换句话说，在曲线上的每一点我们都能作一条\emph{切线}\index{qiexian@切线}。读者大概还记得，在初等几何中，曲线在 $P$ 处的切线定义为``当 $Q$ 沿曲线移动而趋于与 $P$ 重合时，弦 $PQ$ 的极限位置''。让我们来考察一下，假定这样一个极限位置存在，究竟意味着什么。
+
+在图 36 中，$P$ 是曲线上的一个固定点，$Q$ 是一个变动点；$PM$、$QN$ 平行于 $OY$，$PR$ 平行于 $OX$。我们用 $x$、$y$ 表示 $P$ 的坐标，用 $x+h$、$y+k$ 表示 $Q$ 的坐标：$h$ 为正还是为负，取决于 $N$ 在 $M$ 的右侧还是左侧。
+
+我们已经假定曲线在 $P$ 处有一条切线，也就是说弦 $PQ$ 有一个确定的``极限位置''。设 $P$ 处的切线 $PT$ 与 $OX$ 的夹角为 $\psi$。那么，说 $PT$ 是 $PQ$ 的极限位置，就等价于说：当 $Q$ 从任一侧沿曲线趋近 $P$ 时，角 $QPR$ 的极限是 $\psi$。现在我们要区分两种情形：一种是一般情形，另一种是例外情形。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % 坐标轴
+  \draw[->,thick] (-0.4,0) -- (5.6,0) node[right] {$OX$};
+  \draw[->,thick] (0,-0.4) -- (0,4.6) node[above] {$OY$};
+  % 曲线 y = phi(x)
+  \draw[deepblue,very thick] plot[domain=0.3:5.0,samples=80]
+    (\x,{0.55+0.16*\x*\x});
+  \node[deepblue] at (4.75,4.35) {曲线 $y=\phi(x)$};
+  % P=(1.6,0.96), Q=(3.8,2.86)
+  \coordinate (P) at (1.6,0.96);
+  \coordinate (Q) at (3.8,2.86);
+  \coordinate (M) at (1.6,0);
+  \coordinate (N) at (3.8,0);
+  \coordinate (R) at (3.8,0.96);
+  % 切线 PT，斜率约 0.51
+  \draw[softred,very thick] (0.2,0.25) -- (5.2,2.80)
+    node[right] {$T$};
+  \node[softred] at (4.55,2.35) {切线 $PT$};
+  % 弦 PQ
+  \draw[softorange,very thick] (P) -- (Q);
+  \node[softorange] at (2.85,2.25) {弦 $PQ$};
+  % 辅助线 PM, QN, PR
+  \draw[softgreen,thick,dashed] (P) -- (M);
+  \draw[softgreen,thick,dashed] (Q) -- (N);
+  \draw[softpurple,thick,dashed] (P) -- (R);
+  % 角 psi 示意
+  \draw[softred,thick] (P) ++(0.85,0) arc (0:27:0.85);
+  \node[softred] at (2.62,1.18) {$\psi$};
+  % 点与标注
+  \fill[deepblue] (P) circle (2.2pt) node[above left] {$P(x,y)$};
+  \fill[softorange] (Q) circle (2.2pt) node[above right] {$Q(x+h,y+k)$};
+  \node[below] at (M) {$M$};
+  \node[below] at (N) {$N$};
+  \node[right] at (R) {$R$};
+  \node[softpurple] at (2.7,0.72) {$PR=h$};
+  \node[softgreen] at (4.15,1.45) {$QN$};
+\end{tikzpicture}
+\caption{图 36：弦 $PQ$ 的极限位置即 $P$ 处的切线 $PT$（示意图）}
+\end{figure}
+
+一般情形是 $\psi$ 不等于 $\frac{1}{2}\pi$，即 $PT$ 不平行于 $OY$ 的情形。在这种情形下，$RPQ$ 趋于极限 $\psi$，而
+\[
+RQ/PR=\tan RPQ
+\]
+趋于极限 $\tan\psi$。现在
+\[
+RQ/PR=(NQ-MP)/MN=\{\phi(x+h)-\phi(x)\}/h;
+\]
+于是
+\[
+\lim_{h\to 0}\frac{\phi(x+h)-\phi(x)}{h}=\tan\psi. \qquad (1)
+\]
+
+读者应当特别注意，在所有这些等式中，一切长度都看作带有适当的符号，因此例如在图中，当 $Q$ 位于 $P$ 的左侧时，$RQ$ 是负的；而且收敛到极限这一事实不受 $h$ 的符号影响。
+
+这样，假定作为 $\phi(x)$ 的图像的曲线在 $P$ 处有一条不垂直于 $x$ 轴的切线，就意味着：对于与 $P$ 对应的那个特定的 $x$ 值，$\phi(x)$ 具有这样的性质：\emph{当 $h$ 趋于零时，$\{\phi(x+h)-\phi(x)\}/h$ 趋于一个极限}。
+
+\begin{remark}
+这当然意味着，当 $h\to 0$ 且只取正值时，
+\[
+\{\phi(x+h)-\phi(x)\}/h,\quad
+\{\phi(x-h)-\phi(x)\}/(-h)
+\]
+两者都趋于极限，而且这两个极限相等。如果这两个极限存在但不相等，那么曲线 $y=\phi(x)$ 在所考察的那一点就形成一个角，如图 37 所示。
+\end{remark}
+
+现在设曲线（像圆或椭圆那样）在其全长上的每一点都有切线，或者至少在对应于 $x$ 的某个变化范围的那一部分上的每一点都有切线。再设这条切线永不垂直于 $x$ 轴：在圆的情形下，这当然会把我们限制在考虑一段小于半圆的弧上。那么，形如式 (1) 的等式对落在这个范围内的每一个 $x$ 值都成立。每一个这样的 $x$ 值都对应着一个 $\tan\psi$ 的值：$\tan\psi$ 是 $x$ 的一个函数，它对所考虑的取值范围内的每一个 $x$ 值都有定义，并且可以由原来的函数 $\phi(x)$ 计算出来，或者说\emph{导出}出来。我们把这个函数称为 $\phi(x)$ 的\emph{导数}\index{daoshu@导数}或\emph{导出函数}，并把它记作
+\[
+\phi'(x).
+\]
+
+$\phi(x)$ 的导出函数的另一个名称是 $\phi(x)$ 的\emph{微分系数}；而由 $\phi(x)$ 计算 $\phi'(x)$ 的运算通常称为\emph{求导}\index{qiudao@求导}。由于历史的原因，这套术语已经牢固地确立下来了：见 §115。
+
+在转而考察上面提到的 $\psi=\frac{1}{2}\pi$ 这一特殊情形之前，我们先用一些一般性的说明和具体的例子来阐明我们的定义。
+
+\hpar{111}{几点一般说明}
+\textbf{(1)} 导函数 $\phi'(x)$ 对区间 $a\le x\le b$ 内的每一个 $x$ 值都存在，这意味着 $\phi(x)$ 在这个区间的每一点都连续。因为很明显，除非 $\lim\phi(x+h)=\phi(x)$，否则 $\{\phi(x+h)-\phi(x)\}/h$ 不可能趋于一个极限，而这正是连续性所表示的性质。
+
+\textbf{(2)} 人们自然会问，其逆命题是否成立，也就是说，是否每条连续曲线在每一点都有确定的切线，\footnote{我们不考虑那个尚待考察的例外情形，即曲线被设想为有一条垂直于 $OX$ 的切线；除去这种可能性，上面提出的两种问法是等价的。}是否每个函数对它连续的每一个 $x$ 值都有微分系数。答案显然是\emph{否}：只要考虑由两条相交成角的直线所组成的曲线（图 37）就够了。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,thick] (-2.6,0) -- (2.8,0) node[right] {$OX$};
+  \draw[->,thick] (0,-0.4) -- (0,3.2) node[above] {$OY$};
+  % 两条直线在原点相交成角：左支斜率对应 alpha，右支对应 beta
+  \draw[deepblue,very thick] (-2.2,2.4) -- (0,0.6);
+  \draw[softorange,very thick] (0,0.6) -- (2.3,2.75);
+  \fill[softred] (0,0.6) circle (2.2pt) node[below left] {角点};
+  \draw[softpurple,thick,dashed] (-1.5,0.6) -- (1.5,0.6);
+  \node[deepblue] at (-1.85,1.15) {$\alpha$};
+  \node[softorange] at (1.15,1.35) {$\beta$};
+  \node at (0,-0.75) {左右两侧斜率不同};
+\end{tikzpicture}
+\caption{图 37：两条直线相交成角，曲线在角点没有唯一确定的切线（示意图）}
+\end{figure}
+
+读者立刻就会看出，在这种情形下，当 $h\to 0$ 且取正值时，$\{\phi(x+h)-\phi(x)\}/h$ 的极限是 $\tan\beta$；当 $h\to 0$ 且取负值时，它的极限是 $\tan\alpha$。
+
+\begin{remark}
+这当然是一种可以合理地说曲线在一点有\emph{两个}方向的情形。但是下面的例子虽然稍难一些，却确凿地表明：有些情形下，一条连续曲线在它的一点上既不能说有一个方向，也不能说有几个方向。画出函数 $x\sin(1/x)$ 的图像（图 14，第 53 页）。这个函数在 $x=0$ 处没有定义，因此在 $x=0$ 处不连续。另一方面，由等式
+\[
+\phi(x)=x\sin(1/x)\quad (x\ne 0),\qquad
+\phi(x)=0\quad (x=0)
+\]
+定义的函数在 $x=0$ 处是连续的（习题 XXXVII 第 14、15 题），而这个函数的图像是一条连续曲线。
+
+但是 $\phi(x)$ 在 $x=0$ 处没有导数。因为按定义，$\phi'(0)$ 将是 $\lim\{\phi(h)-\phi(0)\}/h$，也就是 $\lim\sin(1/h)$；而这样的极限并不存在。
+
+人们甚至已经证明：一个 $x$ 的函数可以处处连续，却对\emph{任何} $x$ 值都没有导数；不过这一点的证明要困难得多。对这个问题感兴趣的读者可以参看布罗姆维奇（Bromwich）的《无穷级数》（\textit{Infinite Series}）第 490--491 页，或霍布森（Hobson）的《实变量函数论》（\textit{Theory of Functions of a Real Variable}）第 620--625 页。
+\end{remark}
+
+\textbf{(3)} 导数或微分系数的概念是我们由几何考虑引出的。但是这个概念本身并无任何几何内容。函数 $\phi(x)$ 的导数 $\phi'(x)$ 可以完全不涉及 $\phi(x)$ 的任何几何表示，而由等式
+\[
+\phi'(x)=\lim_{h\to 0}\frac{\phi(x+h)-\phi(x)}{h}
+\]
+来定义；并且 $\phi(x)$ 对某个特定的 $x$ 值有没有导数，取决于这个极限是否存在。曲线几何只是导数概念得到应用的数学的许多部门之一。
+
+\begin{remark}
+另一个重要的应用是在动力学中。设一个质点沿直线运动，在时刻 $t$ 它与直线上一个固定点的距离是 $s=\phi(t)$。那么``质点在时刻 $t$ 的速度''按定义就是当 $h\to 0$ 时
+\[
+\frac{\phi(t+h)-\phi(t)}{h}
+\]
+的极限。事实上，``速度''的概念不过是函数导数概念的一个特殊情形。
+\end{remark}
+
+\exgroup{XXXIX}
+
+\textbf{1.} 若 $\phi(x)$ 是常数，则 $\phi'(x)=0$。请对这一结果作几何解释。
+
+\textbf{2.} 若 $\phi(x)=ax+b$，则 $\phi'(x)=a$。请证明这一点：(i) 由形式定义出发；(ii) 用几何考虑。
+
+\textbf{3.} 若 $\phi(x)=x^{m}$，其中 $m$ 是正整数，则 $\phi'(x)=mx^{m-1}$。
+
+[因为
+\begin{align*}
+\phi'(x)&=\lim\frac{(x+h)^{m}-x^{m}}{h}\\
+&=\lim\left\{mx^{m-1}+\frac{m(m-1)}{1\cdot 2}x^{m-2}h+\dots+h^{m-1}\right\}.
+\end{align*}
+
+读者应当注意，这一方法不能用于 $x^{p/q}$，其中 $p/q$ 是有理分数，因为我们没有办法把 $(x+h)^{p/q}$ 表示成 $h$ 的幂的有限级数。我们以后将证明（§118），本例的结果对 $m$ 的一切有理数值都成立。与此同时，读者不妨用某种特殊技巧求出 $m$ 取某个特殊分数值（例如 $\frac{1}{2}$）时的 $\phi'(x)$，这会很有启发。]
+
+\textbf{4.} 若 $\phi(x)=\sin x$，则 $\phi'(x)=\cos x$；若 $\phi(x)=\cos x$，则 $\phi'(x)=-\sin x$。
+
+[例如，若 $\phi(x)=\sin x$，则我们有
+\[
+\{\phi(x+h)-\phi(x)\}/h
+=\{2\sin\frac{1}{2}h\cos(x+\frac{1}{2}h)\}/h,
+\]
+当 $h\to 0$ 时，它的极限是 $\cos x$，因为 $\lim\cos(x+\frac{1}{2}h)=\cos x$（余弦是连续函数），而且 $\lim\{(\sin\frac{1}{2}h)/\frac{1}{2}h\}=1$（习题 XXXVI 第 13 题）。]
+
+\textbf{5.} \emph{曲线 $y=\phi(x)$ 的切线与法线方程。} 曲线在点 $(x_{0},y_{0})$ 处的切线，是通过 $(x_{0},y_{0})$ 且与 $OX$ 的夹角为 $\psi$ 的直线，其中 $\tan\psi=\phi'(x_{0})$。因此它的方程是
+\[
+y-y_{0}=(x-x_{0})\phi'(x_{0});
+\]
+而法线（在切点处与切线垂直的直线）\index{faxian@法线}的方程是
+\[
+(y-y_{0})\phi'(x_{0})+x-x_{0}=0.
+\]
+我们已经假定切线不平行于 $y$ 轴。在这一特殊情形下，显然切线与法线分别是 $x=x_{0}$ 与 $y=y_{0}$。
+
+\textbf{6.} 写出抛物线 $x^{2}=4ay$ 在任一点处的切线与法线方程。证明：若 $x_{0}=2a/m$，$y_{0}=a/m^{2}$，则 $(x_{0},y_{0})$ 处的切线是 $x=my+(a/m)$。
+
+\hpar{112}{}
+我们已经看到，如果 $\phi(x)$ 对某个 $x$ 值不连续，那么它就不可能对那个 $x$ 值有导数。因此，像 $1/x$ 或 $\sin(1/x)$ 这样的函数，在 $x=0$ 处没有定义，从而必然在 $x=0$ 处不连续，就不可能在 $x=0$ 处有导数。又如函数 $[x]$，它对每一个整数 $x$ 值都不连续，因而对任何这样的 $x$ 值都没有导数。
+
+\begin{remark}
+\emph{例。} 由于 $[x]$ 在每两个整数 $x$ 值之间是常数，它的导数只要存在，其值就是零。这样，$[x]$ 的导数——我们可以把它记作 $[x]'$——就是一个对一切非整数 $x$ 值等于零、而对整数值没有定义的函数。有趣的是，函数 $1-\dfrac{\sin\pi x}{\sin\pi x}$ 恰好具有完全相同的性质。
+\end{remark}
+
+我们在习题 XXXVII 第 7 题中还看到，当我们处理最简单、最显然的那类函数，如多项式、有理函数或三角函数时，最常出现的不连续类型与形如
+\[
+\phi(x)\to +\infty
+\]
+或 $\phi(x)\to -\infty$ 的关系相联系。在所有这些情形下，正如上面所考虑的那些情形一样，对 $x$ 的某些特殊值没有导数。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.76,>=Stealth]
+  % (a) y^3 = x
+  \begin{scope}[shift={(-4.8,0)}]
+    \draw[->,thick] (-1.5,0) -- (1.6,0);
+    \draw[->,thick] (0,-1.6) -- (0,1.7);
+    \draw[deepblue,very thick] plot[domain=-1.25:1.25,samples=60]
+      ({\x*\x*\x},{\x});
+    \draw[softred,thick,dashed] (0,-1.45) -- (0,1.55);
+    \fill[softred] (0,0) circle (2pt) node[right] {$P$};
+    \node at (0,-2.05) {(a) $y^{3}=x$};
+    \node[softred] at (0.62,1.35) {竖直切线};
+  \end{scope}
+  % (b) y^3 = -x
+  \begin{scope}[shift={(-1.6,0)}]
+    \draw[->,thick] (-1.5,0) -- (1.6,0);
+    \draw[->,thick] (0,-1.6) -- (0,1.7);
+    \draw[softorange,very thick] plot[domain=-1.25:1.25,samples=60]
+      ({-\x*\x*\x},{\x});
+    \draw[softred,thick,dashed] (0,-1.45) -- (0,1.55);
+    \fill[softred] (0,0) circle (2pt) node[right] {$P$};
+    \node at (0,-2.05) {(b) $y^{3}=-x$};
+    \node[softred] at (0.62,1.35) {竖直切线};
+  \end{scope}
+  % (c) y^2 = x
+  \begin{scope}[shift={(1.6,0)}]
+    \draw[->,thick] (-1.5,0) -- (1.6,0);
+    \draw[->,thick] (0,-1.6) -- (0,1.7);
+    \draw[softgreen,very thick] plot[domain=-1.25:1.25,samples=60]
+      ({\x*\x},{\x});
+    \draw[softred,thick,dashed] (0,-1.45) -- (0,1.55);
+    \fill[softred] (0,0) circle (2pt) node[left] {$P$};
+    \node at (0,-2.05) {(c) $y^{2}=x$};
+    \node[softred] at (-0.72,1.35) {竖直切线};
+  \end{scope}
+  % (d) y^2 = -x
+  \begin{scope}[shift={(4.8,0)}]
+    \draw[->,thick] (-1.6,0) -- (1.5,0);
+    \draw[->,thick] (0,-1.6) -- (0,1.7);
+    \draw[softpurple,very thick] plot[domain=-1.25:1.25,samples=60]
+      ({-\x*\x},{\x});
+    \draw[softred,thick,dashed] (0,-1.45) -- (0,1.55);
+    \fill[softred] (0,0) circle (2pt) node[right] {$P$};
+    \node at (0,-2.05) {(d) $y^{2}=-x$};
+    \node[softred] at (0.72,1.35) {竖直切线};
+  \end{scope}
+\end{tikzpicture}
+\caption{图 38：切线平行于 $OY$ 的四种典型情形（示意图）}
+\end{figure}
+
+事实上，正如 §111 (1) 所指出的，\emph{$\phi(x)$ 的一切不连续点也都是 $\phi'(x)$ 的不连续点}。但其逆命题不成立：如果我们回到 §110 的几何观点，考虑迄今搁置一旁的那种特殊情形，即 $\phi(x)$ 的图像有一条平行于 $OY$ 的切线，就可以很容易地看清这一点。这种情形可以细分为若干种，其中最典型的如图 38 所示。在情形 (c) 与 (d) 中，函数在 $P$ 的一侧是双值的，而在另一侧没有定义。在这类情形下，我们可以把在 $P$ 的这一侧或那一侧出现的两组 $\phi(x)$ 值看作定义了两个不同的函数 $\phi_{1}(x)$ 与 $\phi_{2}(x)$，曲线的上半部分对应于 $\phi_{1}(x)$。
+
+读者不难确信，在 (a) 中，当 $h\to 0$ 时
+\[
+\{\phi(x+h)-\phi(x)\}/h\to +\infty,
+\]
+而在 (b) 中
+\[
+\{\phi(x+h)-\phi(x)\}/h\to -\infty;
+\]
+同时在 (c) 中
+\[
+\{\phi_{1}(x+h)-\phi_{1}(x)\}/h\to +\infty,\quad
+\{\phi_{2}(x+h)-\phi_{2}(x)\}/h\to -\infty,
+\]
+而在 (d) 中
+\[
+\{\phi_{1}(x+h)-\phi_{1}(x)\}/h\to -\infty,\quad
+\{\phi_{2}(x+h)-\phi_{2}(x)\}/h\to +\infty,
+\]
+不过当然，在 (c) 中只能考虑 $h$ 的正值，在 (d) 中只能考虑 $h$ 的负值，而这一事实本身就排除了导数存在的可能。
+
+我们可以通过考虑由等式
+\[
+\textbf{(a)}\ y^{3}=x,\quad
+\textbf{(b)}\ y^{3}=-x,\quad
+\textbf{(c)}\ y^{2}=x,\quad
+\textbf{(d)}\ y^{2}=-x
+\]
+定义的函数，得到这四种情形的例子，其中所考察的 $x$ 的特殊值是 $x=0$。
+
+\hpar{113}{求导的几条一般法则}
+在下述各定理中，我们始终假定函数 $f(x)$ 与 $F(x)$ 对所考虑的 $x$ 值有导数 $f'(x)$ 与 $F'(x)$。
+
+\begin{theorem}
+\textbf{(1)} 若 $\phi(x)=f(x)+F(x)$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=f'(x)+F'(x).
+\]
+\end{theorem}
+
+\begin{theorem}
+\textbf{(2)} 若 $\phi(x)=kf(x)$，其中 $k$ 是常数，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=kf'(x).
+\]
+\end{theorem}
+
+我们把由习题 XXXV 第 1 题所陈述的一般定理推出这些结果，留作读者的练习。
+
+\begin{theorem}
+\textbf{(3)} 若 $\phi(x)=f(x)F(x)$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=f(x)F'(x)+f'(x)F(x).
+\]
+\end{theorem}
+
+因为
+\begin{align*}
+\phi'(x)
+&=\lim\frac{f(x+h)F(x+h)-f(x)F(x)}{h}\\
+&=\lim\left\{f(x+h)\frac{F(x+h)-F(x)}{h}\right.\\
+&\qquad\left.+F(x)\frac{f(x+h)-f(x)}{h}\right\}\\
+&=f(x)F'(x)+F(x)f'(x).
+\end{align*}
+
+\begin{theorem}
+\textbf{(4)} 若 $\phi(x)=\dfrac{1}{f(x)}$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=-\frac{f'(x)}{\{f(x)\}^{2}}.
+\]
+\end{theorem}
+
+在这个定理中，我们当然假定 $f(x)$ 对所考虑的那个特定的 $x$ 值不等于零。于是
+\[
+\phi'(x)
+=\lim\frac{1}{h}\left\{\frac{f(x)-f(x+h)}{f(x+h)f(x)}\right\}
+=-\frac{f'(x)}{\{f(x)\}^{2}}.
+\]
+
+\begin{theorem}
+\textbf{(5)} 若 $\phi(x)=\dfrac{f(x)}{F(x)}$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=\frac{f'(x)F(x)-f(x)F'(x)}{\{F(x)\}^{2}}.
+\]
+\end{theorem}
+
+这由 (3) 与 (4) 立刻得出。
+
+\begin{theorem}
+\textbf{(6)} 若 $\phi(x)=F\{f(x)\}$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=F'\{f(x)\}f'(x).
+\]
+\end{theorem}
+
+因为令
+\[
+f(x)=y,\quad f(x+h)=y+k.
+\]
+那么当 $h\to 0$ 时 $k\to 0$，并且 $k/h\to f'(x)$。于是
+\begin{align*}
+\phi'(x)
+&=\lim\frac{F\{f(x+h)\}-F\{f(x)\}}{h}\\
+&=\lim\left\{\frac{F(y+k)-F(y)}{k}\right\}
+\times\lim\left(\frac{k}{h}\right)\\
+&=F'(y)f'(x).
+\end{align*}
+
+这个定理把 (2) 与 (4) 作为特殊情形包含在内：取 $F(x)=kx$ 或 $F(x)=1/x$ 即可看出。另一个有趣的特殊情形是 $f(x)=ax+b$：这时定理表明，$F(ax+b)$ 的导数是 $aF'(ax+b)$。
+
+我们的最后一个定理需要几句预先的说明。设 $x=\psi(y)$，其中 $\psi(y)$ 在 $y$ 的某个取值区间内连续，并且按 §95 中更严格的意义稳步递增（或递减）。那么我们可以写 $y=\phi(x)$，其中 $\phi$ 是 $\psi$ 的``反''函数（§109）\index{fanhanshu@反函数}。
+
+\begin{theorem}
+\textbf{(7)} 若 $y=\phi(x)$，其中 $\phi$ 是 $\psi$ 的反函数，因而 $x=\psi(y)$，并且 $\psi(y)$ 有一个不等于零的导数 $\psi'(y)$，则 $\phi(x)$ 有导数
+\[
+\phi'(x)=\frac{1}{\psi'(y)}.
+\]
+\end{theorem}
+
+因为若 $\phi(x+h)=y+k$，则当 $h\to 0$ 时 $k\to 0$，并且
+\[
+\phi'(x)
+=\lim_{h\to 0}\frac{\phi(x+h)-\phi(x)}{(x+h)-x}
+=\lim_{k\to 0}\frac{(y+k)-y}{\psi(y+k)-\psi(y)}
+=\frac{1}{\psi'(y)}.
+\]
+最后这个函数现在可以借助于关系 $y=\phi(x)$ 用 $x$ 表示出来，因此 $\phi'(x)$ 是 $\psi'\{\phi(x)\}$ 的倒数。这个定理使我们能够在知道反函数的导数时，求出任一函数的导数。
+
+% ERRATA: §113 (6) 链式法则的证明把差商写成 {F(y+k)-F(y)}/k 与 k/h 之积，默认 k\ne 0；但当 h\to 0 时 k 可能无穷多次取零，此时该分解无意义，证明需另行处理 k=0 的情形（定理本身成立）。源文件转录者注亦指出这一点。 / The proof of the chain rule in §113 (6) writes the difference quotient as a product involving {F(y+k)-F(y)}/k, tacitly assuming k\ne 0; but k may vanish infinitely often as h\to 0, so the case k=0 needs separate treatment (the theorem itself is true).

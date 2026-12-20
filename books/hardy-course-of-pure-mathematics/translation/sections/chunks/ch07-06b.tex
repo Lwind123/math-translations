@@ -1,0 +1,284 @@
+% Hardy《纯数学教程》第七章杂题（续）：第 20--50 题（本块从习题组中间开始，题号照原样）
+
+\textbf{20.} \textbf{相关函数与独立函数。雅可比行列式或函数行列式。}\index{yakebihanglieshi@雅可比行列式}\index{hanshuhanglieshi@函数行列式}设 $u$ 与 $v$ 是 $x$ 与 $y$ 的函数，并由一个恒等关系
+\[
+\phi(u, v) = 0
+\qquad (1)
+\]
+联系起来。
+
+将 (1) 式分别对 $x$ 与 $y$ 求导，得到
+\[
+\frac{\partial \phi}{\partial u}\, \frac{\partial u}{\partial x} +
+\frac{\partial \phi}{\partial v}\, \frac{\partial v}{\partial x} = 0,\qquad
+\frac{\partial \phi}{\partial u}\, \frac{\partial u}{\partial y} +
+\frac{\partial \phi}{\partial v}\, \frac{\partial v}{\partial y} = 0,
+\qquad (2)
+\]
+消去 $\phi$ 的导数，便得
+\[
+J =
+\begin{vmatrix}
+  u_{x} & u_{y}\\
+  v_{x} & v_{y}
+\end{vmatrix}
+= u_{x}v_{y} - u_{y}v_{x} = 0,
+\qquad (3)
+\]
+其中 $u_{x}$、$u_{y}$、$v_{x}$、$v_{y}$ 是 $u$ 与 $v$ 对 $x$ 与 $y$ 的导数。因此，这一条件是形如 (1) 式的关系存在的\emph{必要}条件。可以证明它也是\emph{充分}条件；这一点须参看古尔萨（Goursat）的《分析教程》（\textit{Cours d'Analyse}）第 I 卷第 125 页及以下。
+
+两个函数 $u$ 与 $v$ 是否由形如 (1) 式的关系联系，分别称为\emph{相关}或\emph{独立}。通常称 $J$ 为 $u$ 与 $v$ 对 $x$ 与 $y$ 的\emph{雅可比行列式}或\emph{函数行列式}，并记作
+\[
+J = \frac{\partial(u, v)}{\partial(x, y)}.
+\]
+
+对任意多个变量的函数也有类似结果。例如，三个变量 $x$、$y$、$z$ 的三个函数 $u$、$v$、$w$ 是否由关系 $\phi(u, v, w) = 0$ 联系，取决于
+\[
+J =
+\begin{vmatrix}
+  u_{x} & u_{y} & u_{z}\\
+  v_{x} & v_{y} & v_{z}\\
+  w_{x} & w_{y} & w_{z}
+\end{vmatrix}
+= \frac{\partial(u, v, w)}{\partial(x, y, z)}
+\]
+是否对 $x$、$y$、$z$ 的一切值都为零。
+
+\textbf{21.} 证明：$ax^{2} + 2hxy + by_{2}$ 与 $Ax^{2} + 2Hxy + By^{2}$ 是独立的，除非 $a/A = h/H = b/B$。
+
+\textbf{22.} 证明：$ax^{2} + by^{2} + cz^{2} + 2fyz + 2gzx + 2hxy$ 能表示为 $x$、$y$、$z$ 的两个线性函数之积，当且仅当
+\[
+abc + 2fgh - af^{2} - bg^{2} - ch^{2} = 0.
+\]
+［写出 $px + qy + rz$ 与 $p'x + q'y + r'z$ 应与所给函数由一个函数关系联系的条件。］
+
+\textbf{23.} 若 $u$ 与 $v$ 是 $\xi$ 与 $\eta$ 的函数，而 $\xi$ 与 $\eta$ 本身又是 $x$ 与 $y$ 的函数，则
+\[
+\frac{\partial(u, v)}{\partial(x, y)}
+  = \frac{\partial(u, v)}{\partial(\xi, \eta)}\, \frac{\partial(\xi, \eta)}{\partial(x, y)}.
+\]
+把这一结果推广到任意多个变量。
+
+\textbf{24.} 设 $f(x)$ 是 $x$ 的一个函数，其导数为 $1/x$，且当 $x = 1$ 时为零。证明：若 $u = f(x) + f(y)$，$v = xy$，则 $u_{x}v_{y} - u_{y}v_{x} = 0$，从而 $u$ 与 $v$ 由一个函数关系联系。令 $y = 1$，证明这一关系必为 $f(x) + f(y) = f(xy)$。用类似方法证明：若 $f(x)$ 的导数是 $1/(1 + x^{2})$，且 $f(0) = 0$，则 $f(x)$ 必满足方程
+\[
+f(x) + f(y) = f\left(\frac{x + y}{1 - xy}\right).
+\]
+
+\textbf{25.} 证明：若 $\displaystyle f(x) = \int_{0}^{x} \frac{dt}{\sqrt{1 - t^{4}}}$，则
+\[
+f(x) + f(y) = f\left\{
+  \frac{x\sqrt{1 - y^{4}} + y\sqrt{1 - x^{4}}}{1 + x^{2}y^{2}}
+\right\}.
+\]
+
+\textbf{26.} 证明：若
+\[
+u = f(x) + f(y) + f(z),\qquad
+v = f(y)f(z) + f(z)f(x) + f(x)f(y),\qquad
+w = f(x)f(y)f(z)
+\]
+之间存在一个函数关系，则 $f$ 必为常数。［函数关系的条件将是
+\[
+f'(x)f'(y)f'(z) \{f(y) - f(z)\} \{f(z) - f(x)\} \{f(x) - f(y)\} = 0.
+\]］
+
+\textbf{27.} 若 $f(y, z)$、$f(z, x)$ 与 $f(x, y)$ 由一个函数关系联系，则 $f(x, x)$ 与 $x$ 无关。（数学荣誉考试，1909 年。）
+
+\textbf{28.} 若 $u = 0$、$v = 0$、$w = 0$ 是三个圆的方程，并已按第 19 题的方式齐次化，则方程
+\[
+\frac{\partial(u, v, w)}{\partial(x, y, z)} = 0
+\]
+表示与它们全都正交相交的那个圆。（数学荣誉考试，1900 年。）
+
+\textbf{29.} 若 $A$、$B$、$C$ 是 $x$ 的三个函数，使得
+\[
+\begin{vmatrix}
+  A & A' & A''\\
+  B & B' & B''\\
+  C & C' & C''
+\end{vmatrix}
+\]
+恒为零，则可以找到常数 $\lambda$、$\mu$、$\nu$，使得 $\lambda A + \mu B + \nu C$ 恒为零；反之亦然。［逆命题几乎是显然的。为证正命题，令 $\alpha = BC' - B'C$，$\dots$。则 $\alpha' = BC'' - B''C$，$\dots$，由行列式为零可得 $\beta\gamma' - \beta'\gamma = 0$，$\dots$；从而比 $\alpha : \beta : \gamma$ 为常数。而 $\alpha A + \beta B + \gamma C = 0$。］
+
+\textbf{30.} 设三个变量 $x$、$y$、$z$ 由一个关系联系，凭借这一关系：(i) $z$ 是 $x$ 与 $y$ 的函数，导数为 $z_{x}$、$z_{y}$；(ii) $x$ 是 $y$ 与 $z$ 的函数，导数为 $x_{y}$、$x_{z}$。证明
+\[
+x_{y} = - z_{y}/z_{x},\qquad
+x_{z} = 1/z_{x}.
+\]
+［我们有
+\[
+dz = z_{x}\, dx + z_{y}\, dy,\qquad
+dx = x_{y}\, dy + x_{z}\, dz.
+\]
+把 $dx$ 的表达式代入第一个方程，得到
+\[
+dz = (z_{x} x_{y} + z_{y})\, dy + z_{x}x_{z}\, dz,
+\]
+这只有在 $z_{x} x_{y} + z_{y} = 0$、$z_{x} x_{z} = 1$ 时才能成立。］
+
+\textbf{31.} 四个变量 $x$、$y$、$z$、$u$ 由两个关系联系，凭借这两个关系，任意两个变量都可以表示为其余两个变量的函数。证明
+\[
+y_{z}^{u}z_{x}^{u}x_{y}^{u} = -y_{z}^{x}z_{x}^{y}x_{y}^{z} = 1,\qquad
+x_{z}^{u}z_{x}^{y} + y_{z}^{u}z_{y}^{x} = 1,
+\]
+其中 $y_{z}^{u}$ 表示把 $y$ 表示为 $z$ 与 $u$ 的函数时，$y$ 对 $z$ 的导数。（数学荣誉考试，1897 年。）
+
+\textbf{32.} 求 $A$、$B$、$C$、$\lambda$，使得
+\[
+\int_{a}^{a+x} f(t)\, dt - x[Af(a) + Bf(a + \lambda x) + Cf(a + x)]
+\]
+的前四阶导数在 $x = 0$ 时为零；并求 $A$、$B$、$C$、$D$、$\lambda$、$\mu$，使得
+\[
+\int_{a}^{a+x} f(t)\, dt
+  - x[Af(a) + Bf(a + \lambda x) + Cf(a + \mu x) + Df(a + x)]
+\]
+的前六阶导数在 $x = 0$ 时为零。
+
+\textbf{33.} 若 $a > 0$，$ac - b^{2} > 0$，且 $x_{1} > x_{0}$，则
+\[
+\int_{x_{0}}^{x_{1}} \frac{dx}{ax^{2} + 2bx + c}
+  = \frac{1}{\sqrt{ac - b^{2}}} \arctan\left\{
+      \frac{(x_{1} - x_{0}) \sqrt{ac - b^{2}}}
+           {ax_{1}x_{0} + b(x_{1} + x_{0}) + c}
+  \right\},
+\]
+其中反正切的值在 $0$ 与 $\pi$ 之间。\footnote{关于第 33--35、38 与 40 题，见布罗姆维奇（Bromwich）博士在《数学信使》（\textit{Messenger of Mathematics}）第 XXXV 卷上的一篇论文。}
+
+\textbf{34.} 计算积分 $\displaystyle\int_{-1}^{1} \frac{\sin\alpha\, dx}{1 - 2x\cos\alpha + x^{2}}$。当 $\alpha$ 取何值时，该积分是 $\alpha$ 的不连续函数？（数学荣誉考试，1904 年。）
+
+［积分的值是：当 $2n\pi < \alpha < (2n + 1)\pi$ 时为 $\frac{1}{2}\pi$，当 $(2n - 1)\pi < \alpha < 2n\pi$ 时为 $-\frac{1}{2}\pi$，其中 $n$ 是任意整数；当 $\alpha$ 是 $\pi$ 的倍数时为 $0$。］
+
+\textbf{35.} 若当 $x_{0} \leq x \leq x_{1}$ 时 $ax^{2} + 2bx + c > 0$，$f(x) = \sqrt{ax^{2} + 2bx + c}$，且
+\[
+y = f(x),\qquad
+y_{0} = f(x_{0}),\qquad
+y_{1} = f(x_{1}),\qquad
+X = (x_{1} - x_{0})/(y_{1} + y_{0}),
+\]
+则
+\[
+\int_{x_{0}}^{x_{1}} \frac{dx}{y}
+  = \frac{1}{\sqrt{a}} \log \frac{1 + X\sqrt{a}}{1 - X\sqrt{a}},\qquad
+\frac{-2}{\sqrt{-a}} \arctan\{X\sqrt{-a}\},
+\]
+视 $a$ 为正或为负而定。在后一情形，反正切的值在 $0$ 与 $\frac{1}{2}\pi$ 之间。［将会发现，代换 $t = \dfrac{x - x_{0}}{y + y_{0}}$ 把积分化为 $\displaystyle 2\int_{0}^{X} \frac{dt}{1 - at^{2}}$ 的形式。］
+
+\textbf{36.} 证明
+\[
+\int_{0}^{a} \frac{dx}{x + \sqrt{a^{2} - x^{2}}} = \frac{1}{4}\pi.
+\]
+（数学荣誉考试，1913 年。）
+
+\textbf{37.} 若 $a > 1$，则
+\[
+\int_{-1}^{1} \frac{\sqrt{1 - x^{2}}}{a - x}\, dx = \pi\{a - \sqrt{a^{2} - 1}\}.
+\]
+
+\textbf{38.} 若 $p > 1$，$0 < q < 1$，则
+\[
+\int_{0}^{1} \frac{dx}{\sqrt{\{1 + (p^{2} - 1)x\}\{1 - (1 - q^{2}) x\}}}
+  = \frac{2\omega}{(p + q)\sin\omega},
+\]
+其中 $\omega$ 是余弦为 $(1 + pq)/(p + q)$ 的正锐角。
+
+\textbf{39.} 若 $a > b > 0$，则
+\[
+\int_{0}^{2\pi} \frac{\sin^{2}\theta\, d\theta}{a - b\cos\theta}
+  = \frac{2\pi}{b^{2}} \{a - \sqrt{a^{2} - b^{2}}\}.
+\]
+（数学荣誉考试，1904 年。）
+
+\textbf{40.} 证明：若 $a > \sqrt{b^{2} + c^{2}}$，则
+\[
+\int_{0}^{\pi} \frac{d\theta}{a + b\cos\theta + c\sin\theta}
+  = \frac{2}{\sqrt{a^{2} - b^{2} - c^{2}}}
+      \arctan \left\{\frac{\sqrt{a^{2} - b^{2} - c^{2}}}{c}\right\},
+\]
+其中反正切的值在 $0$ 与 $\pi$ 之间。
+
+\textbf{41.} 若 $f(x)$ 连续且永不为负，且 $\displaystyle\int_{a}^{b} f(x)\, dx = 0$，则对 $a$ 与 $b$ 之间的一切 $x$ 值都有 $f(x) = 0$。［若 $f(x)$ 在 $x = \xi$（比如说）处等于一个正数 $k$，则凭借 $f(x)$ 的连续性，可以找到一个区间 $[\xi - \delta, \xi + \delta]$，在整个区间上 $f(x) > \frac{1}{2}k$；于是积分的值将大于 $\delta k$。］
+
+\textbf{42.} \textbf{积分的施瓦茨不等式。}\index{shiwaci@施瓦茨不等式}证明
+\[
+\left(\int_{a}^{b} \phi\psi\, dx\right)^{2}
+  \leq \int_{a}^{b} \phi^{2}\, dx \int_{a}^{b} \psi^{2}\, dx.
+\]
+［用 §156 与 §157 的定义，以及不等式
+\[
+\left(\sum\phi_{\nu}\psi_{\nu}\, \delta_{\nu}\right)^{2}
+  \leq \sum\phi_{\nu}^{2}\, \delta_{\nu} \sum\psi_{\nu}^{2}\, \delta_{\nu}
+\]
+（第 I 章杂题 I 第 10 题）。］
+
+\textbf{43.} 若
+\[
+P_{n}(x) = \frac{1}{(\beta - \alpha)^{n} n!}
+    \left(\frac{d}{dx}\right)^{n} \{(x - \alpha)(\beta - x)\}^{n},
+\]
+则 $P_{n}(x)$ 是 $n$ 次多项式，并具有如下性质：
+\[
+\int_{\alpha}^{\beta} P_{n}(x)\theta(x)\, dx = 0,
+\]
+只要 $\theta(x)$ 是任一次数小于 $n$ 的多项式。［分部积分 $m + 1$ 次，其中 $m$ 是 $\theta(x)$ 的次数，并注意 $\theta^{(m+1)}(x) = 0$。］
+
+\textbf{44.} 证明：若 $m \neq n$，则
+\[
+\int_{\alpha}^{\beta} P_{m}(x) P_{n}(x)\, dx = 0;
+\]
+但若 $m = n$，则该积分的值为 $(\beta - \alpha)/(2n + 1)$。
+
+\textbf{45.} 若 $Q_{n}(x)$ 是 $n$ 次多项式，并具有如下性质：
+\[
+\int_{\alpha}^{\beta} Q_{n}(x)\theta(x)\, dx = 0,
+\]
+只要 $\theta(x)$ 是任一次数小于 $n$ 的多项式，则 $Q_{n}(x)$ 是 $P_{n}(x)$ 的常数倍。
+
+［可以选取 $\kappa$，使得 $Q_{n} - \kappa P_{n}$ 的次数为 $n - 1$：于是
+\[
+\int_{\alpha}^{\beta} Q_{n}(Q_{n} - \kappa P_{n})\, dx = 0,\qquad
+\int_{\alpha}^{\beta} P_{n}(Q_{n} - \kappa P_{n})\, dx = 0,
+\]
+从而
+\[
+\int_{\alpha}^{\beta} (Q_{n} - \kappa P_{n})^{2}\, dx = 0.
+\]
+现在应用第 41 题。］
+
+\textbf{46.} \textbf{定积分的近似值。}证明：以 $\frac{1}{2}(b - a) \{\phi(a) + \phi(b)\}$ 作为积分 $\displaystyle\int_{a}^{b} \phi(x)\, dx$ 的值时，误差小于 $\frac{1}{12}M(b - a)^{3}$，其中 $M$ 是 $|\phi''(x)|$ 在区间 $[a, b]$ 上的最大值；以 $(b - a)\phi\{\frac{1}{2}(a + b)\}$ 作为其值时，误差小于 $\frac{1}{24}M(b - a)^{3}$。［在第 4、5 题中令 $f'(x)= \phi(x)$。］证明：以
+\[
+\frac{1}{6}(b - a)[\phi(a) + \phi(b) + 4\phi\{\frac{1}{2}(a + b)\}]
+\]
+作为其值时，误差小于 $\frac{1}{2880}M(b - a)^{5}$，其中 $M$ 是 $\phi^{(4)}(x)$ 的最大值。［用第 6 题。这一法则能给出很好的近似，称为\emph{辛普森公式}。\index{xinpugongshi@辛普森公式}它相当于取上面第一个近似值的三分之一与第二个近似值的三分之二。］
+
+证明：辛普森公式所给出的近似值，是由直线 $x = a$、$x = b$、$y = 0$ 以及一条轴线平行于 $OY$、且通过曲线 $y = \phi(x)$ 上横坐标为 $a$、$\frac{1}{2}(a + b)$、$b$ 的三点的抛物线所围成的面积。
+
+应当注意，若 $\phi(x)$ 是任一三次多项式，则 $\phi^{(4)}(x) = 0$，辛普森公式是精确的。也就是说，给定横坐标为 $a$、$\frac{1}{2}(a + b)$、$b$ 的三点，可以通过它们作无穷多条形如 $y = \alpha + \beta x + \gamma x^{2} + \delta x^{3}$ 的曲线；所有这些曲线给出相同的面积。其中一条曲线有 $\delta = 0$，这条曲线是抛物线。
+
+\textbf{47.} 若 $\phi(x)$ 是五次多项式，则
+\[
+\int_{0}^{1} \phi(x)\, dx
+  = \frac{1}{18}\{5\phi(\alpha) + 8\phi(\frac{1}{2}) + 5\phi(\beta)\},
+\]
+其中 $\alpha$ 与 $\beta$ 是方程 $x^{2} - x + \frac{1}{10} = 0$ 的根。（数学荣誉考试，1909 年。）
+
+\textbf{48.} 用辛普森公式由公式 $\displaystyle\frac{1}{4}\pi = \int_{0}^{1} \frac{dx}{1 + x^{2}}$ 计算 $\pi$。［结果是 $0.7833\dots$。若把积分分成两个，从 $0$ 到 $\frac{1}{2}$ 与从 $\frac{1}{2}$ 到 $1$，并对两个积分分别应用辛普森公式，得到 $0.7853916\dots$。正确值是 $0.7853981\dots$。］
+
+\textbf{49.} 证明
+\[
+8.9 < \int_{3}^{5} \sqrt{4 + x^{2}}\, dx < 9.
+\]
+（数学荣誉考试，1903 年。）
+
+\textbf{50.} 把积分
+\[
+\int_{0}^{1} \frac{dx}{1 + x},\qquad
+\int_{0}^{1} \frac{dx}{\sqrt{1 + x^{4}}},\qquad
+\int_{0}^{\pi} \sqrt{\sin x}\, dx,\qquad
+\int_{0}^{\pi} \frac{\sin x}{x}\, dx
+\]
+计算到小数点后两位。［在最后一个积分中，被积函数在 $x = 0$ 处没有定义；但若赋予它在 $x = 0$ 处的值为 $1$，它就在整个积分范围内连续。］
+
+% ERRATA: 第 21 题源文作 $by_{2}$（"ax^{2} + 2hxy + by_{2}"），应为 $by^{2}$；译文照原样保留，解答按 $by^{2}$ 处理。
+% ERRATA: 第 35 题 $a<0$ 时源文公式作 $\frac{-2}{\sqrt{-a}}\arctan\{X\sqrt{-a}\}$，符号有误：当 $x_{1}>x_{0}$ 时左端为正、右端为负，应为 $\frac{2}{\sqrt{-a}}\arctan\{X\sqrt{-a}\}$；译文照原样保留，解答中已改正并注明。
+% ERRATA: 第 46 题源文说 $M$ 是 $\phi^{(4)}(x)$ 的最大值（"the maximum of $\phi^{(4)}(x)$"），应为 $|\phi^{(4)}(x)|$ 的最大值；且误差界严格小于号应为小于或等于（如 $\phi$ 为二次多项式时梯形公式误差可取等号）。译文照原样保留，解答中已注明。
+% ERRATA: 第 48 题方括号中分段辛普森结果源文作 $0.7853916\dots$，实际计算为 $0.78539216\dots$（见解答），小数第 6 位起有误；译文照原样保留。

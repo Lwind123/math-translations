@@ -1,0 +1,303 @@
+% Hardy《纯数学教程》第八章分块 ch08-02：§171--§176，习题 LXIX--LXXII
+\hpar{171}{收敛与发散的进一步判别法}
+第 311--313 页的例子足以表明，有一些简单而有趣的正项级数类型，是 §168 的一般判别法处理不了的。事实上，若我们考虑最简单的级数类型，其中当 $n\to\infty$ 时 $u_{n+1}/u_n$ 趋于一个极限，那么\emph{当这个极限为 $1$ 时，§168 的判别法一般都会失效}。例如在习题 LXVII 第 5 题中，这些判别法就失效了，我们不得不退而采用一种特殊的办法，其实质是拿习题 LXVII 第 4 题的级数、而不是几何级数，作为比较级数。
+
+\begin{remark}
+事实是，§168 的判别法赖以由比较得出的几何级数，不仅收敛，而且收敛得\emph{非常快}，远比保证收敛所必需的快得多。因此，由与它比较而得出的判别法自然非常粗糙，人们常常需要精细得多的判别法。
+
+我们在习题 XXVII 第 7 题中证明过：只要 $r<1$，无论 $k$ 取什么值，当 $n\to\infty$ 时都有 $n^k r^n\to 0$；在习题 LXVII 第 1 题中我们证明的还不止于此，即级数 $\sum n^k r^n$ 是收敛的。由此可见，序列 $r,\ r^2,\ r^3,\ \dots,\ r^n,\ \dots$（其中 $r<1$）比序列 $1^{-k},\ 2^{-k},\ 3^{-k},\ \dots,\ n^{-k},\ \dots$ 减小得更快。若 $r$ 不比 $1$ 小多少，而 $k$ 又很大，这乍看之下似乎自相矛盾。例如下面两个序列
+\[
+\frac23,\quad \frac49,\quad \frac{8}{27},\ \dots;\qquad
+1,\quad \frac{1}{4096},\quad \frac{1}{531441},\ \dots
+\]
+的通项分别是 $\left(\frac23\right)^n$ 与 $n^{-12}$，第二个序列乍看之下似乎减小得快得多。但事实远非如此；只要我们在序列中走得足够远，就会发现第一个序列的项小得多。例如，
+\[
+(2/3)^4=16/81<1/5,\quad
+(2/3)^{12}<(1/5)^3<(1/10)^2,\quad
+(2/3)^{1000}<(1/10)^{166},
+\]
+而
+\[
+1000^{-12}=10^{-36};
+\]
+所以第一个序列的第 $1000$ 项还不到第二个序列对应项的 $10^{130}$ 分之一。可见级数 $\sum(2/3)^n$ 比级数 $\sum n^{-12}$ 收敛得快得多，而即便是后一个级数，也比 $\sum n^{-2}$ 收敛得快得多。\footnote{五项就足以把 $\sum n^{-12}$ 的和算到小数点后 $7$ 位正确，而要得到 $\sum n^{-2}$ 同样好的近似，则需要约 $10{,}000{,}000$ 项。作者的小册子《无穷的阶》（\textit{Orders of Infinity}，《剑桥数学丛书》第 12 号）附录 III（由 J. 杰克逊（J. Jackson）编）中可以找到大量这类数值结果。}
+\end{remark}
+
+\hpar{172}{}
+我们接下来要建立正项级数收敛或发散的另外两个判别法：\emph{麦克劳林（或柯西）积分判别法}\index{jifenpanbiefa@积分判别法}与\emph{柯西凝聚判别法}\index{ningjupanbiefa@凝聚判别法}。这两个判别法虽然远谈不上完全普遍，但对本章的需要而言已经足够普遍了。
+
+在应用这两个判别法中的任何一个时，我们对函数 $u_n$ 的性质还要再作一个假定；到目前为止我们只假定了它是正的。我们假定\emph{$u_n$ 随 $n$ 稳定地减小}，即对一切 $n$ 值（或至少对一切充分大的 $n$ 值）都有 $u_{n+1}\leq u_n$。
+
+\begin{remark}
+在一切最重要的情形中，这个条件都是满足的。从某种观点看，只要我们处理的是正项级数，这个条件甚至可以看作根本不构成限制：因为根据上面的狄利克雷定理，我们可以重排各项而不影响收敛或发散的问题；于是我们完全可以把各项\emph{按大小的递减次序}重排，再对这样得到的递减项级数应用我们的判别法。
+\end{remark}
+
+但在叙述这两个判别法之前，我们先叙述并证明一个简单而重要的定理，我们称之为\emph{阿贝尔定理}\index{abei'erdingli@阿贝尔定理}。\footnote{这一定理由阿贝尔发现但被遗忘，后由普林斯海姆（Pringsheim）重新发现。}这是一个\emph{单侧}定理，因为它只给出一个发散的充分判别法，而不给出收敛的判别法；但它在本质上比上面提到的两个定理更为初等。
+
+\hpar{173}{阿贝尔（或普林斯海姆）定理}
+\begin{remark}
+\begin{theorem}[阿贝尔（或普林斯海姆）定理]
+若 $\sum u_n$ 是正的递减项的收敛级数，则 $\lim nu_n=0$。
+\end{theorem}
+
+设 $nu_n$ 不趋于零。则可以找到一个正数 $\delta$，使得对无穷多个 $n$ 值都有 $nu_n\geq\delta$。设 $n_1$ 是这样的 $n$ 值中的第一个；$n_2$ 是下一个这样的 $n$ 值，并且大于 $n_1$ 的两倍；$n_3$ 是再下一个这样的 $n$ 值，并且大于 $n_2$ 的两倍；如此下去。于是我们得到一列数 $n_1,\ n_2,\ n_3,\ \dots$，满足 $n_2>2n_1$，$n_3>2n_2$，$\dots$，从而 $n_2-n_1>\frac12 n_2$，$n_3-n_2>\frac12 n_3$，$\dots$；并且还有 $n_1u_{n_1}\geq\delta$，$n_2u_{n_2}\geq\delta$，$\dots$。但由于 $u_n$ 随 $n$ 增大而减小，我们有
+\begin{gather*}
+u_0+u_1+\dots+u_{n_1-1}\geq n_1u_{n_1}\geq\delta,\\
+u_{n_1}+\dots+u_{n_2-1}
+  \geq (n_2-n_1)u_{n_2}>\frac12 n_2u_{n_2}
+  \geq\frac12\delta,\\
+u_{n_2}+\dots+u_{n_3-1}
+  \geq (n_3-n_2)u_{n_3}>\frac12 n_3u_{n_3}
+  \geq\frac12\delta,
+\end{gather*}
+如此下去。因此我们可以把级数 $\sum u_n$ 的各项括起来，得到一个新级数，它的各项分别大于发散级数
+\[
+\delta+\frac12\delta+\frac12\delta+\dots
+\]
+的对应项；所以 $\sum u_n$ 发散。
+\end{remark}
+
+\exgroup{LXIX}
+\textbf{1.} 用阿贝尔定理证明 $\sum(1/n)$ 与 $\sum\{1/(an+b)\}$ 发散。[这里 $nu_n\to1$ 或 $nu_n\to1/a$。]
+
+\textbf{2.} 证明：若去掉 $u_n$ 随 $n$ 增大而减小这一条件，阿贝尔定理便不成立。[级数
+\[
+1+\frac{1}{2^2}+\frac{1}{3^2}
+  +\frac14
+  +\frac{1}{5^2}+\frac{1}{6^2}+\frac{1}{7^2}+\frac{1}{8^2}
+  +\frac19
+  +\frac{1}{10^2}+\dots,
+\]
+其中当 $n$ 是或不是完全平方数时，$u_n$ 分别等于 $1/n$ 或 $1/n^2$，这个级数是收敛的，因为它可以重排成
+\[
+\frac{1}{2^2}+\frac{1}{3^2}
+  +\frac{1}{5^2}+\frac{1}{6^2}+\frac{1}{7^2}+\frac{1}{8^2}
+  +\frac{1}{10^2}
+  +\dots+\left(1+\frac14+\frac19+\dots\right),
+\]
+而这两个级数都是收敛的。但由于每当 $n$ 是完全平方数时就有 $nu_n=1$，显然 $nu_n\to0$ 并不成立。]
+
+\textbf{3.} \emph{阿贝尔定理的逆命题不成立}，即：若 $u_n$ 随 $n$ 减小且 $\lim nu_n=0$，并不能推出 $\sum u_n$ 收敛。
+
+[取级数 $\sum(1/n)$，把第一项乘以 $1$，第二项乘以 $\frac12$，接下来两项乘以 $\frac13$，接下来四项乘以 $\frac14$，接下来八项乘以 $\frac15$，如此下去。把这样形成的新级数的各项括起来，我们得到
+\[
+1+\frac12\cdot\frac12
+  +\frac13\left(\frac13+\frac14\right)
+  +\frac14\left(\frac15+\frac16+\frac17+\frac18\right)+\dots;
+\]
+这个级数是发散的，因为它的各项大于
+\[
+1+\frac12\cdot\frac12
+  +\frac13\cdot\frac12
+  +\frac14\cdot\frac12+\dots
+\]
+的对应项，而后者发散。但不难看出，级数
+\[
+1+\frac12\cdot\frac12
+  +\frac13\cdot\frac13
+  +\frac13\cdot\frac14
+  +\frac14\cdot\frac15
+  +\frac14\cdot\frac16+\dots
+\]
+的各项满足 $nu_n\to0$ 这一条件。事实上，当 $2^{\nu-2}<n\leq2^{\nu-1}$ 时 $nu_n=1/\nu$，而当 $n\to\infty$ 时 $\nu\to\infty$。]
+
+\hpar{174}{麦克劳林（或柯西）积分判别法}
+\noindent\footnote{这一判别法由麦克劳林发现，后由柯西重新发现，人们通常把它归于柯西。}
+若 $u_n$ 随 $n$ 增大而稳定地减小，我们可以写 $u_n=\phi(n)$，并设 $\phi(n)$ 是连续变量 $x$ 的一个连续且稳定递减的函数 $\phi(x)$ 在 $x=n$ 时所取的值。于是，若 $\nu$ 是任一正整数，则当 $\nu-1\leq x\leq\nu$ 时有
+\[
+\phi(\nu-1)\geq\phi(x)\geq\phi(\nu).
+\]
+令
+\[
+v_\nu
+  =\phi(\nu-1)-\int_{\nu-1}^{\nu}\phi(x)\,dx
+  =\int_{\nu-1}^{\nu}\{\phi(\nu-1)-\phi(x)\}\,dx,
+\]
+于是
+\[
+0\leq v_\nu\leq\phi(\nu-1)-\phi(\nu).
+\]
+则 $\sum v_\nu$ 是正项级数，并且
+\[
+v_2+v_3+\dots+v_n\leq\phi(1)-\phi(n)\leq\phi(1).
+\]
+因此 $\sum v_\nu$ 收敛，从而 $v_2+v_3+\dots+v_n$，即
+\[
+\sum_1^{n-1}\phi(\nu)-\int_1^n\phi(x)\,dx,
+\]
+当 $n\to\infty$ 时趋于一个正的极限。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \draw[->,gray] (0,0) -- (7.6,0) node[right] {$x$};
+  \draw[->,gray] (0,0) -- (0,3.6) node[above] {$y$};
+  % 左端点矩形（高度 phi(nu-1)）
+  \foreach \i/\h in {1/3.0,2/2.25,3/1.75,4/1.42,5/1.18,6/1.0}{
+    \fill[lightblue] (\i,0) rectangle (\i+1,\h);
+    \draw[softorange,thick] (\i,0) rectangle (\i+1,\h);
+  }
+  \draw[deepblue,very thick,smooth] plot coordinates
+    {(1,3.0) (2,2.25) (3,1.75) (4,1.42) (5,1.18) (6,1.0) (7,0.86) (7.4,0.80)};
+  \foreach \i in {1,2,3,4,5,6,7}{
+    \draw[gray,dashed] (\i,0) -- (\i,0.12);
+    \node[below] at (\i,0) {\small $\i$};
+  }
+  \node[deepblue] at (5.6,2.75) {$y=\phi(x)$（递减）};
+  \node[softorange] at (2.0,3.35) {矩形高 $\phi(\nu-1)$};
+  \node[softred] at (4.5,0.45) {矩形与曲线之差即 $v_\nu$};
+  \fill[softred] (3,1.75) circle (2.2pt);
+  \node[softred,above right] at (3,1.75) {\small $\phi(3)$};
+\end{tikzpicture}
+\caption{积分判别法示意图（译者加图，原书此处无图）：在 $[\nu-1,\nu]$ 上以左端点值 $\phi(\nu-1)$ 为高的矩形面积与曲线下积分之差为 $v_\nu$，而 $\sum v_\nu$ 收敛，故级数与积分同敛散。}
+\end{figure}
+
+我们记
+\[
+\Phi(\xi)=\int_1^{\xi}\phi(x)\,dx,
+\]
+于是 $\Phi(\xi)$ 是 $\xi$ 的连续且稳定递增的函数。则当 $n\to\infty$ 时，
+\[
+u_1+u_2+\dots+u_{n-1}-\Phi(n)
+\]
+趋于一个正的极限，且不超过 $\phi(1)$。因此，$\sum u_\nu$ 收敛还是发散，取决于当 $n\to\infty$ 时 $\Phi(n)$ 趋于一个极限还是趋于无穷；又由于 $\Phi(n)$ 稳定递增，这也等价于当 $\xi\to\infty$ 时 $\Phi(\xi)$ 趋于一个极限还是趋于无穷。于是得到：
+
+\begin{theorem}[麦克劳林（或柯西）积分判别法]
+若 $\phi(x)$ 是 $x$ 的一个函数，它对一切大于 $1$ 的 $x$ 值都是正的、连续的，并且随 $x$ 增大而稳定地减小，则级数
+\[
+\phi(1)+\phi(2)+\dots
+\]
+收敛还是不收敛，取决于
+\[
+\Phi(\xi)=\int_1^{\xi}\phi(x)\,dx
+\]
+当 $\xi\to\infty$ 时是否趋于一个极限 $l$；并且在前一种情形下，级数的和不超过 $\phi(1)+l$。
+\end{theorem}
+
+\begin{remark}
+这个和事实上必定小于 $\phi(1)+l$。因为由 §160 的式 (6) 以及第七章杂题 VII 第 41 题可知，除非 $\phi(x)$ 在整个区间 $[\nu-1,\nu]$ 上恒等于 $\phi(\nu)$，否则 $v_\nu<\phi(\nu-1)-\phi(\nu)$；而这不可能对一切 $\nu$ 值都成立。
+\end{remark}
+
+\exgroup{LXX}
+\textbf{1.} 证明
+\[
+\sum_1^{\infty}\frac{1}{n^2+1}<\frac12+\frac14\pi.
+\]
+
+\textbf{2.} 证明
+\[
+-\frac12\pi<\sum_1^{\infty}\frac{a}{a^2+n^2}<\frac12\pi.
+\]
+（1909 年数学荣誉学位考试题。）
+
+\textbf{3.} 证明：若 $m>0$，则
+\[
+\frac{1}{m^2}+\frac{1}{(m+1)^2}+\frac{1}{(m+2)^2}+\dots
+  <\frac{m+1}{m}.
+\]
+
+\hpar{175}{级数 $\sum n^{-s}$}
+积分判别法迄今最重要的应用，是用于级数
+\[
+1^{-s}+2^{-s}+3^{-s}+\dots+n^{-s}+\dots,
+\]
+其中 $s$ 是任一有理数。我们已经看到（§77 以及习题 LXVII 第 14 题、习题 LXIX 第 1 题），当 $s=1$ 时级数发散。
+
+若 $s\leq0$，级数显然发散。若 $s>0$，则 $u_n$ 随 $n$ 增大而减小，我们可以应用这个判别法。此时除非 $s=1$，都有
+\[
+\Phi(\xi)=\int_1^{\xi}\frac{dx}{x^s}=\frac{\xi^{1-s}-1}{1-s}.
+\]
+若 $s>1$，则当 $\xi\to\infty$ 时 $\xi^{1-s}\to0$，并且
+\[
+\Phi(\xi)\to\frac{1}{s-1}=l,
+\]
+比如说。而若 $s<1$，则当 $\xi\to\infty$ 时 $\xi^{1-s}\to\infty$，从而 $\Phi(\xi)\to\infty$。于是得到：
+
+\begin{theorem}
+级数 $\sum n^{-s}$ 当 $s>1$ 时收敛，当 $s\leq1$ 时发散；并且在前一种情形下，它的和小于 $s/(s-1)$。
+\end{theorem}
+
+\begin{remark}
+就 $s<1$ 时的发散而言，这个结果本可以由与我们已知发散的 $\sum(1/n)$ 比较而直接得到。
+
+不过，看一看积分判别法如何应用于级数 $\sum(1/n)$（此时前面的分析失效）还是很有意思的。在这种情形下
+\[
+\Phi(\xi)=\int_1^{\xi}\frac{dx}{x},
+\]
+不难看出当 $\xi\to\infty$ 时 $\Phi(\xi)\to\infty$。因为若 $\xi>2^n$，则
+\[
+\Phi(\xi)>\int_1^{2^n}\frac{dx}{x}
+  =\int_1^2\frac{dx}{x}
+  +\int_2^4\frac{dx}{x}+\dots
+  +\int_{2^{n-1}}^{2^n}\frac{dx}{x}.
+\]
+但令 $x=2^r u$，我们得到
+\[
+\int_{2^r}^{2^{r+1}}\frac{dx}{x}=\int_1^2\frac{du}{u},
+\]
+从而 $\displaystyle\Phi(\xi)>n\int_1^2\frac{du}{u}$，这表明当 $\xi\to\infty$ 时 $\Phi(\xi)\to\infty$。
+\end{remark}
+
+\exgroup{LXXI}
+\textbf{1.} 用与上面类似的论证、且不用积分，证明 $\displaystyle\Phi(\xi)=\int_1^{\xi}\frac{dx}{x^s}$（其中 $s<1$）随 $\xi$ 一起趋于无穷。
+
+\textbf{2.} 级数 $\sum n^{-2}$、$\sum n^{-3/2}$、$\sum n^{-11/10}$ 收敛，并且它们的和分别不超过 $2$、$3$、$11$。级数 $\sum n^{-1/2}$、$\sum n^{-10/11}$ 发散。
+
+\textbf{3.} 级数 $\sum n^s/(n^t+a)$（其中 $a>0$）收敛还是发散，取决于 $t>1+s$ 还是 $t\leq1+s$。[与 $\sum n^{s-t}$ 比较。]
+
+\textbf{4.} 讨论级数
+\[
+\sum\bigl(a_1n^{s_1}+a_2n^{s_2}+\dots+a_kn^{s_k}\bigr)/
+     \bigl(b_1n^{t_1}+b_2n^{t_2}+\dots+b_ln^{t_l}\bigr)
+\]
+的收敛或发散，其中所有字母都表示正数，$s$ 与 $t$ 都是有理数，并按大小的递减次序排列。
+
+\textbf{5.} 证明
+\begin{gather*}
+2\sqrt{n}-2
+  <\frac{1}{\sqrt1}+\frac{1}{\sqrt2}+\dots+\frac{1}{\sqrt n}
+  <2\sqrt n-1,\\
+\frac12\pi
+  <\frac{1}{2\sqrt1}+\frac{1}{3\sqrt2}+\frac{1}{4\sqrt3}+\dots
+  <\frac12(\pi+1).
+\end{gather*}
+（1911 年数学荣誉学位考试题。）
+
+\textbf{6.} 若 $\phi(n)\to l>1$，则级数 $\sum n^{-\phi(n)}$ 收敛。若 $\phi(n)\to l<1$，则它发散。
+
+\hpar{176}{柯西凝聚判别法}
+§172 中提到的两个判别法中的第二个如下：
+
+\begin{theorem}[柯西凝聚判别法]
+若 $u_n=\phi(n)$ 是 $n$ 的递减函数，则级数 $\sum\phi(n)$ 收敛还是发散，取决于 $\sum2^n\phi(2^n)$ 收敛还是发散。
+\end{theorem}
+
+我们可以用一个已经用过的论证（§77 中处理级数 $\sum(1/n)$ 的特殊情形时）来证明这一点。首先，
+\begin{gather*}
+\phi(3)+\phi(4)\geq2\phi(4),\\
+\phi(5)+\phi(6)+\dots+\phi(8)\geq4\phi(8),\\
+\vdots\\
+\phi(2^n+1)+\phi(2^n+2)+\dots+\phi(2^{n+1})\geq2^n\phi(2^{n+1}).
+\end{gather*}
+若 $\sum2^n\phi(2^n)$ 发散，则 $\sum2^{n+1}\phi(2^{n+1})$ 与 $\sum2^n\phi(2^{n+1})$ 也发散，于是刚才得到的不等式表明 $\sum\phi(n)$ 发散。
+
+另一方面，
+\[
+\phi(2)+\phi(3)\leq2\phi(2),\quad
+\phi(4)+\phi(5)+\dots+\phi(7)\leq4\phi(4),
+\]
+如此下去。由这一组不等式可知，若 $\sum2^n\phi(2^n)$ 收敛，则 $\sum\phi(n)$ 也收敛。于是定理得证。
+
+就我们目前的目的而言，这个判别法的适用范围与积分判别法实际上相同。它使我们能同样容易地讨论级数 $\sum n^{-s}$。因为 $\sum n^{-s}$ 收敛还是发散，取决于 $\sum2^n2^{-ns}$ 收敛还是发散，即取决于 $s>1$ 还是 $s\leq1$。
+
+\exgroup{LXXII}
+\textbf{1.} 证明：若 $a$ 是任一大于 $1$ 的正整数，则 $\sum\phi(n)$ 收敛还是发散，取决于 $\sum a^n\phi(a^n)$ 收敛还是发散。[用与上面相同的论证，把项按 $a$、$a^2$、$a^3$、$\dots$ 个一组来分组。]
+
+\textbf{2.} 若 $\sum2^n\phi(2^n)$ 收敛，则显然 $\lim2^n\phi(2^n)=0$。由此推出 §173 的阿贝尔定理。
+
+% ERRATA: §172 原文 "for all values of n. or at any rate" 句点应为逗号（底本已以 DPtypo 标出），译文按逗号处理。/ §172: full stop after "n" should be a comma.
+% ERRATA: §173 原文 "n_3-n_1>1/2 n_3" 中 n_1 应为 n_2（底本已标出），译文已改正。/ §173: n_1 should be n_2.
+% ERRATA: 习题 LXIX 第 2 题提示中 "whenever u is a perfect square" 的 u 应为 n（底本已标出），译文已改正。/ LXIX.2: u should be n.
+% ERRATA: §175 备注中积分上下限原作 \int_{2^n}^{2^{n-1}}，应为 \int_{2^{n-1}}^{2^n}（底本已标出），译文已改正。/ §175 remark: integral limits reversed in original.
+% ERRATA: §174 称 v_2+...+v_n 趋于"正的"极限；若允许 phi 恒为正常数（与 §172 的 u_{n+1}<=u_n 相容），则 v_nu 恒为 0、极限为 0。故此处 steadily 须按严格递减理解，译文照译并在此注明。/ §174: "positive limit" needs strict decrease; for constant phi the limit is 0.
+% ERRATA: 习题 LXX 第 3 题题面作 m>0，但 m<1 时不成立（如 m=1/2 时首项 4>RHS 3）；应为 m>=1（或正整数）。题面照译，解答中指出。/ LXX.3: as stated for m>0 false when m<1; needs m>=1.

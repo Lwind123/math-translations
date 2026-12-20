@@ -1,0 +1,436 @@
+\hpar{156}{定积分与面积}
+读者当还记得，在第 VI 章 §145 中，我们曾假定：若 $f(x)$ 是 $x$ 的连续函数，
+$PQ$ 是 $y=f(x)$ 的图像，则图 47 所示的区域 $PpqQ$ 与一个确定的数相联系，
+我们称这个数为它的\emph{面积}\index{mianji@面积}。显然，若用 $a$ 与 $x$ 分别记
+$Op$ 与 $Oq$，并让 $x$ 变化，则这一面积是 $x$ 的函数，我们用 $F(x)$ 记它。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\fill[lightblue] (1,0) -- (1,0.90) -- plot[domain=1:3.4,samples=80]
+  (\x,{0.55+0.28*\x+0.07*\x*\x}) -- (3.4,0) -- cycle;
+\draw[->,thick] (-0.3,0) -- (4.3,0) node[right]{$x$};
+\draw[->,thick] (0,-0.3) -- (0,3.0) node[above]{$y$};
+\draw[deepblue,very thick,domain=0.35:3.9,samples=100]
+  plot (\x,{0.55+0.28*\x+0.07*\x*\x});
+\draw[softorange,thick,dashed] (1,0) -- (1,0.90);
+\draw[softorange,thick,dashed] (3.4,0) -- (3.4,2.31);
+\fill[deepblue] (1,0.90) circle (1.6pt) node[above left]{$P$};
+\fill[deepblue] (3.4,2.31) circle (1.6pt) node[above right]{$Q$};
+\node[below] at (0,0) {$O$};
+\node[below] at (1,0) {$p$};
+\node[below] at (3.4,0) {$q$};
+\node[below] at (1,-0.32) {$a$};
+\node[below] at (3.4,-0.32) {$x$};
+\node[deepblue] at (3.15,2.72) {$y=f(x)$};
+\node[deepblue] at (2.2,0.75) {面积 $F(x)$};
+\end{tikzpicture}
+\caption{图 47：曲线 $y=f(x)$ 下方区域 $PpqQ$ 的面积 $F(x)$（示意图）}
+\end{figure}
+
+在这一假定之下，我们在 §145 中证明了 $F'(x)=f(x)$，并说明了如何用这一结果
+计算特定曲线的面积。但是，我们还须论证那个基本假定：确实存在面积 $F(x)$
+这样一个数。
+
+我们确实知道\emph{矩形}的面积是什么意思，也知道它由两边之积来量度。
+欧几里得（Euclid）所证明的关于三角形、平行四边形和多边形的性质，
+也使我们能够赋予这类图形的面积以确定的意义。但是，我们迄今所知道的
+任何东西，都没有直接给出由曲线围成的图形的面积的定义。下面我们将说明，
+如何给出 $F(x)$ 的一个定义，使我们能够\emph{证明}它的存在。\footnote
+{下面的论证仿照古尔萨（Goursat）《分析教程》（\textit{Cours d'Analyse}，
+第二版）第 I 卷第 171 页以下给出的论证；但古尔萨的处理要一般得多。}
+
+设 $f(x)$ 在整个区间 $[a,b]$ 上连续，并用分点
+$x_{0}$、$x_{1}$、$x_{2}$、$\dots$、$x_{n}$ 把该区间分成若干子区间，其中
+\[
+a=x_{0}<x_{1}<\dots<x_{n-1}<x_{n}=b.
+\]
+再用 $\delta_{\nu}$ 记区间 $[x_{\nu},x_{\nu+1}]$ 的长度，用 $m_{\nu}$ 记
+$f(x)$ 在 $\delta_{\nu}$ 上的下确界（§102），并写
+\[
+s=m_{0}\delta_{0}+m_{1}\delta_{1}+\dots+m_{n-1}\delta_{n-1}
+  =\sum m_{\nu}\delta_{\nu},
+\]
+姑且如此记。
+
+显然，若 $M$ 是 $f(x)$ 在 $[a,b]$ 上的上确界，则 $s\leq M(b-a)$。
+因此，用 §80 的语言来说，$s$ 的诸值所成的集合上有界，并有一个上确界，
+我们用 $j$ 记它。没有一个 $s$ 的值超过 $j$，但有 $s$ 的值超过任何小于
+$j$ 的数。
+
+同样，若 $M_{\nu}$ 是 $f(x)$ 在 $\delta_{\nu}$ 上的上确界，我们可以定义和
+\[
+S=\sum M_{\nu}\delta_{\nu}.
+\]
+
+显然，若 $m$ 是 $f(x)$ 在 $[a,b]$ 上的下确界，则 $S\geq m(b-a)$。
+因此，$S$ 的诸值所成的集合下有界，并有一个下确界，我们用 $J$ 记它。
+没有一个 $S$ 的值小于 $J$，但有 $S$ 的值小于任何大于 $J$ 的数。
+
+\begin{remark}
+为了看清和 $s$ 与 $S$ 的意义，不妨考察一个简单情形：$f(x)$ 从 $x=a$ 到
+$x=b$ 稳步递增。此时 $m_{\nu}$ 是 $f(x_{\nu})$，$M_{\nu}$ 是 $f(x_{\nu+1})$。
+在这一情形中，$s$ 是图 48 中阴影矩形的总面积，而 $S$ 是粗线所围的面积。
+在一般情形中，$s$ 与 $S$ 仍将是由矩形组成的面积，分别包含于我们正试图
+定义其面积的曲边区域之内、并包含该区域。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\fill[lightgreen] (0.6,0) rectangle (1.4,0.54);
+\fill[lightgreen] (1.4,0) rectangle (2.2,0.83);
+\fill[lightgreen] (2.2,0) rectangle (3.0,1.23);
+\fill[lightgreen] (3.0,0) rectangle (3.8,1.75);
+\draw[->,thick] (-0.2,0) -- (4.4,0) node[right]{$x$};
+\draw[->,thick] (0,-0.3) -- (0,2.9) node[above]{$y$};
+\draw[softorange,very thick] (0.6,0) -- (0.6,0.83) -- (1.4,0.83)
+  -- (1.4,1.23) -- (2.2,1.23) -- (2.2,1.75) -- (3.0,1.75)
+  -- (3.0,2.38) -- (3.8,2.38) -- (3.8,0);
+\draw[softgreen,thick] (0.6,0.54) -- (1.4,0.54) -- (1.4,0.83)
+  -- (2.2,0.83) -- (2.2,1.23) -- (3.0,1.23) -- (3.0,1.75)
+  -- (3.8,1.75);
+\draw[deepblue,very thick,domain=0.6:3.8,samples=100]
+  plot (\x,{0.4+0.18*\x+0.09*\x*\x});
+\foreach \xx in {0.6,1.4,2.2,3.0,3.8}
+  \draw[gray,dashed] (\xx,0) -- (\xx,0.25);
+\node[below] at (0.6,0) {$a$};
+\node[below] at (3.8,0) {$b$};
+\node[deepblue] at (3.35,2.68) {$y=f(x)$};
+\node[softgreen] at (1.55,0.32) {下和 $s$（阴影）};
+\node[softorange] at (1.35,2.35) {上和 $S$（粗线）};
+\end{tikzpicture}
+\caption{图 48：$f$ 递增时下和 $s$ 与上和 $S$ 对应的矩形面积（示意图）}
+\end{figure}
+\end{remark}
+
+现在我们来证明：\emph{任何一个形如 $s$ 的和都不可能超过任何一个形如 $S$
+的和。}设 $s$、$S$ 是对应于一种分法的和，$s'$、$S'$ 是对应于另一种分法的和。
+我们要证明 $s\leq S'$ 且 $s'\leq S$。
+
+我们可以把一切对 $s$、$S$ 或 $s'$、$S'$ 而言是分点的点都取作分点，
+从而形成第三种分法。设 $\mathbf{s}$、$\mathbf{S}$ 是对应于这第三种分法的和。
+则不难看出
+\begin{equation}
+\mathbf{s}\geq s,\quad \mathbf{s}\geq s',\quad
+\mathbf{S}\leq S,\quad \mathbf{S}\leq S'.
+\tag{1}
+\end{equation}
+例如，$\mathbf{s}$ 与 $s$ 的区别在于：$s$ 中出现的至少一个区间 $\delta_{\nu}$
+被分成了若干个更小的区间
+\[
+\delta_{\nu,1},\ \delta_{\nu,2},\ \dots,\ \delta_{\nu,p},
+\]
+于是 $s$ 的一项 $m_{\nu}\delta_{\nu}$ 在 $\mathbf{s}$ 中被和
+\[
+m_{\nu,1}\delta_{\nu,1}+m_{\nu,2}\delta_{\nu,2}
+  +\dots+m_{\nu,p}\delta_{\nu,p}
+\]
+所代替，其中 $m_{\nu,1}$、$m_{\nu,2}$、$\dots$ 是 $f(x)$ 在
+$\delta_{\nu,1}$、$\delta_{\nu,2}$、$\dots$ 上的下确界。但显然
+$m_{\nu,1}\geq m_{\nu}$、$m_{\nu,2}\geq m_{\nu}$、$\dots$，所以刚才写下的
+那个和不小于 $m_{\nu}\delta_{\nu}$。因此 $\mathbf{s}\geq s$；式 (1) 的其余
+不等式可以用同样的方法建立。但由于 $\mathbf{s}\leq\mathbf{S}$，可得
+\[
+s\leq\mathbf{s}\leq\mathbf{S}\leq S',
+\]
+这正是我们要证明的。
+
+由此还可得 $j\leq J$。因为我们可以找到与 $j$ 任意接近的 $s$，也可以找到
+与 $J$ 任意接近的 $S$，\footnote{$s$ 与 $S$ 一般并不对应于同一种分法。}
+所以 $j>J$ 将导致存在一个 $s$ 和一个 $S$ 使 $s>S$。
+
+到目前为止，我们还没有用到 $f(x)$ 连续这一事实。现在我们来证明 $j=J$，
+并且当分点 $x_{\nu}$ 无限加密、使一切区间 $\delta_{\nu}$ 都趋于零时，
+和 $s$、$S$ 趋于极限 $J$。更确切地说，我们要证明：
+
+\begin{theorem}
+给定任何正数 $\epsilon$，都可以找到 $\delta$，使得只要对一切 $\nu$ 的值
+都有 $\delta_{\nu}<\delta$，便有
+\[
+0\leq J-s<\epsilon,\quad 0\leq S-J<\epsilon.
+\]
+\end{theorem}
+
+由 §106 的定理 II，存在一个数 $\delta$，使得只要每个 $\delta_{\nu}$ 都
+小于 $\delta$，便有
+\[
+M_{\nu}-m_{\nu}<\epsilon/(b-a).
+\]
+因此
+\[
+S-s=\sum (M_{\nu}-m_{\nu})\,\delta_{\nu}<\epsilon.
+\]
+但
+\[
+S-s=(S-J)+(J-j)+(j-s);
+\]
+右端三项都是非负的，因而都小于 $\epsilon$。由于 $J-j$ 是一个常数，
+它必为零。因此 $j=J$，且 $0\leq j-s<\epsilon$、$0\leq S-J<\epsilon$，
+这正是要证明的。
+
+我们把 $PpqQ$ 的面积定义为\emph{$s$ 与 $S$ 的公共极限，也就是 $J$}。
+不难给这一定义一个更一般的形式。考虑和
+\[
+\sigma=\sum f_{\nu}\delta_{\nu},
+\]
+其中 $f_{\nu}$ 表示 $f(x)$ 在 $\delta_{\nu}$ 中任一点处的值。则 $\sigma$
+显然介于 $s$ 与 $S$ 之间，因而当区间 $\delta_{\nu}$ 趋于零时趋于极限 $J$。
+因此，我们也可以把面积定义为 $\sigma$ 的极限。
+
+\hpar{157}{定积分}
+现在设 $f(x)$ 是连续函数，于是由曲线 $y=f(x)$、纵坐标线 $x=a$ 与 $x=b$
+以及 $x$ 轴所围的区域有确定的面积。我们在第 VI 章 §145 中证明过：
+若 $F(x)$ 是 $f(x)$ 的一个「积分函数」，即若
+\[
+F'(x)=f(x),\quad F(x)=\int f(x)\,dx,
+\]
+则所论面积是 $F(b)-F(a)$。
+
+由于实际上确定 $F(x)$ 的形式并不总是切实可行，有一个表示面积 $PpqQ$、
+而又不明显提及 $F(x)$ 的公式是方便的。我们将写
+\[
+(PpqQ)=\int_{a}^{b} f(x)\,dx.
+\]
+
+这个等式右端的表达式，于是可以看作按两种方式中的任一种来定义。
+我们可以把它仅仅看作 $F(b)-F(a)$ 的缩写，其中 $F(x)$ 是 $f(x)$ 的某一个
+积分函数，不论表达它的实际公式是否已知；或者，我们也可以把它看作
+§156 中直接定义的面积 $PpqQ$ 的值。
+
+数
+\[
+\int_{a}^{b} f(x)\,dx
+\]
+称为\emph{定积分}\index{dingjifen@定积分}；$a$ 与 $b$ 称为它的
+\emph{下限与上限}\index{jifenxian@积分限}；$f(x)$ 称为\emph{被积表达式}
+或\emph{被积函数}\index{beijihanshu@被积函数}；区间 $[a,b]$ 称为
+\emph{积分范围}。定积分只依赖于 $a$、$b$ 和函数 $f(x)$ 的形式，
+不是 $x$ 的函数。另一方面，积分函数
+\[
+F(x)=\int f(x)\,dx
+\]
+有时称为 $f(x)$ 的\emph{不定积分}\index{budingjifen@不定积分}。
+
+\begin{remark}
+定积分与不定积分的区别仅仅是观点上的区别。定积分
+$\int_{a}^{b} f(x)\,dx=F(b)-F(a)$ 是 $b$ 的函数，可以看作 $f(b)$ 的一个
+特定的积分函数。另一方面，不定积分 $F(x)$ 总可以用一个定积分来表示，
+因为
+\[
+F(x)=F(a)+\int_{a}^{x} f(t)\,dt.
+\]
+
+但当我们考虑「不定积分」或「积分函数」时，我们通常想的是\emph{两个函数
+之间的一种关系}，凭借这种关系，其中一个是另一个的导数。而当我们考虑
+「定积分」时，我们通常并不关心积分限可能发生的变化。通常积分限是
+$0$ 与 $1$ 这样的常数；而
+\[
+\int_{0}^{1} f(x)\,dx=F(1)-F(0)
+\]
+根本不是函数，只是一个数。
+
+应当注意，积分 $\int_{a}^{x} f(t)\,dt$ 的导数是 $f(x)$，因此它更有甚者
+是 $x$ 的连续函数。
+
+由于 $1/x$ 对 $x$ 的一切正值都连续，前面几节的讨论为我们提供了函数
+$\log x$ 实际存在的一个证明；我们在 §128 中曾约定暂时假定它存在。
+\end{remark}
+
+\hpar{158}{圆的扇形面积。圆函数}
+三角函数 $\cos x$、$\sin x$ 等的理论，按初等三角学教科书通常的讲法，
+建立在一个未经证明的假定之上。一个\emph{角}是由两条直线 $OA$、$OP$
+构成的图形；把这一「几何的」定义翻译成纯粹解析的语言，并没有特别的
+困难。假定出现在下一步：假定\emph{角可以作数值量度}，也就是说，
+有一个实数 $x$ 与这一图形相联系，正如有一个实数与图 47 的区域 $PpqQ$
+相联系一样。一旦承认了这一点，$\cos x$ 与 $\sin x$ 便可以按通常方式
+定义，理论的展开在原理上便再无困难。全部困难在于这样一个问题：
+\emph{$\cos x$ 与 $\sin x$ 中出现的 $x$ 是什么？}要回答这个问题，
+我们必须定义角的量度，而我们现在已能做到这一点。最自然的定义会是这样：
+设 $AP$ 是圆心为 $O$、半径为 $1$ 的圆的一段弧，于是 $OA=OP=1$。
+那么，角的量度 $x$ 是\emph{弧 $AP$ 的长度}。实质上，这正是教科书在讲述
+「弧度制」理论时采用的定义。然而，就我们现在的目的而言，它有一个致命的
+缺陷：我们还没有证明一段曲线弧——甚至一段圆弧——具有长度。曲线长度的
+概念固然和面积的概念一样，可以作精确的数学分析；但这种分析虽然与前面
+几节的分析性质相同，却明显更为困难，我们不可能在这里对这一课题作任何
+一般的处理。
+
+因此，我们必须把定义建立在\emph{面积}而不是长度的概念之上。我们把角
+$AOP$ 的量度定义为\emph{单位圆的扇形 $AOP$ 的面积的两倍}。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\fill[lightpurple] (0,0) -- (2.6,0) arc[start angle=0,end angle=50,radius=2.6] -- cycle;
+\draw[->,thick] (-0.3,0) -- (3.3,0) node[right]{$x$};
+\draw[->,thick] (0,-0.3) -- (0,3.0) node[above]{$y$};
+\draw[gray,thick] (0,0) circle (2.6);
+\draw[deepblue,very thick] (0,0) -- (2.6,0);
+\draw[deepblue,very thick] (0,0) -- (1.67,1.99);
+\draw[softorange,very thick] (2.6,0) arc[start angle=0,end angle=50,radius=2.6];
+\draw[softpurple,thick] (0.85,0) arc[start angle=0,end angle=50,radius=0.85];
+\node[below left] at (0,0) {$O$};
+\node[below] at (2.6,0) {$A$};
+\node[above right] at (1.67,1.99) {$P$};
+\node[softpurple] at (1.05,0.30) {$x$};
+\node[deepblue] at (1.55,0.95) {扇形 $AOP$};
+\node[softorange] at (2.85,1.15) {弧 $AP$};
+\node[below] at (1.3,-0.05) {半径 $1$};
+\end{tikzpicture}
+\caption{图 49：单位圆的扇形 $AOP$；角 $AOP$ 的量度 $x$ 定义为扇形面积的两倍（示意图）}
+\end{figure}
+
+特别地，设 $OA$ 是 $y=0$，$OP$ 是 $y=mx$，其中 $m>0$。面积是 $m$ 的函数，
+我们用 $\phi(m)$ 记它。若用 $\mu$ 记 $(1+m^{2})^{-\frac12}$，则 $P$ 是点
+$(\mu,m\mu)$，并且我们有
+\[
+\phi(m)=\frac12 m\mu^{2}+\int_{\mu}^{1}\sqrt{1-x^{2}}\,dx.
+\]
+对 $m$ 求导，我们得到
+\[
+\phi'(m)=\frac{1}{2(1+m^{2})},\quad
+\phi(m)=\frac12\int_{0}^{m}\frac{dt}{1+t^{2}}.
+\]
+因此，我们的定义的解析等价形式，就是用等式
+\[
+\arctan m=\int_{0}^{m}\frac{dt}{1+t^{2}}
+\]
+来定义 $\arctan m$；而\emph{圆函数}\index{yuanhanshu@圆函数}的全部理论
+都可以从这一出发点展开，正如对数的理论在第 IX 章中从一个类似的定义
+展开一样。见附录 III。
+
+\exgroup{LXIII}
+\textbf{由不定积分计算定积分。}
+
+\textbf{1.} 证明
+\[
+\int_{a}^{b} x^{n}\,dx=\frac{b^{n+1}-a^{n+1}}{n+1},
+\]
+特别地
+\[
+\int_{0}^{1} x^{n}\,dx=\frac{1}{n+1}.
+\]
+
+\textbf{2.} $\int_{a}^{b}\cos mx\,dx=\dfrac{\sin mb-\sin ma}{m}$，
+$\int_{a}^{b}\sin mx\,dx=\dfrac{\cos ma-\cos mb}{m}$。
+
+\textbf{3.} $\int_{a}^{b}\dfrac{dx}{1+x^{2}}=\arctan b-\arctan a$，
+$\int_{0}^{1}\dfrac{dx}{1+x^{2}}=\dfrac14\pi$。
+
+［这里有一个表面上的困难，其原因是 $\arctan x$ 是一个多值函数。
+这一困难可以这样避开：注意，在等式
+\[
+\int_{0}^{x}\frac{dt}{1+t^{2}}=\arctan x
+\]
+中，$\arctan x$ 必须表示一个介于 $-\frac12\pi$ 与 $\frac12\pi$ 之间的角。
+因为该积分在 $x=0$ 时为零，并随 $x$ 增大而稳步、连续地增大。
+因此 $\arctan x$ 也是如此，从而当 $x\to\infty$ 时它趋于 $\frac12\pi$。
+用同样的方法可以证明，当 $x\to-\infty$ 时 $\arctan x\to-\frac12\pi$。
+类似地，在等式
+\[
+\int_{0}^{x}\frac{dt}{\sqrt{1-t^{2}}}=\arcsin x
+\]
+中，其中 $-1<x<1$，$\arcsin x$ 表示一个介于 $-\frac12\pi$ 与
+$\frac12\pi$ 之间的角。因此，若 $a$ 与 $b$ 的数值都小于 $1$，我们有
+\[
+\int_{a}^{b}\frac{dx}{\sqrt{1-x^{2}}}=\arcsin b-\arcsin a.
+\]
+］
+
+\textbf{4.} $\int_{0}^{1}\dfrac{dx}{1-x+x^{2}}=\dfrac{2\pi}{3\sqrt3}$，
+$\int_{0}^{1}\dfrac{dx}{1+x+x^{2}}=\dfrac{\pi}{3\sqrt3}$。
+
+\textbf{5.} 若 $-\pi<\alpha<\pi$，则
+$\int_{0}^{1}\dfrac{dx}{1+2x\cos\alpha+x^{2}}=\dfrac{\alpha}{2\sin\alpha}$，
+但 $\alpha=0$ 时除外，此时积分的值是 $\frac12$，它是当 $\alpha\to0$ 时
+$\frac12\alpha\csc\alpha$ 的极限。
+
+\textbf{6.} $\int_{0}^{1}\sqrt{1-x^{2}}\,dx=\frac14\pi$，
+$\int_{0}^{a}\sqrt{a^{2}-x^{2}}\,dx=\frac14\pi a^{2}$\quad $(a>0)$。
+
+\textbf{7.} 若 $a>|b|$，则
+$\int_{0}^{\pi}\dfrac{dx}{a+b\cos x}=\dfrac{\pi}{\sqrt{a^{2}-b^{2}}}$。
+［关于不定积分的形式，见习题 LIII 第 3、4 题。若 $|a|<|b|$，则被积表达式
+在 $0$ 与 $\pi$ 之间有一个无穷大。当 $a$ 为负数且 $-a>|b|$ 时，
+积分的值是什么？］
+
+\textbf{8.} 若 $a$ 与 $b$ 为正数，则
+$\int_{0}^{\frac12\pi}\dfrac{dx}{a^{2}\cos^{2}x+b^{2}\sin^{2}x}
+=\dfrac{\pi}{2ab}$。当 $a$ 与 $b$ 符号相反时，或当两者都是负数时，
+积分的值是什么？
+
+\textbf{9.} \textbf{傅里叶积分。}证明：若 $m$ 与 $n$ 是正整数，则
+\[
+\int_{0}^{2\pi}\cos mx\sin nx\,dx
+\]
+恒等于零，而
+\[
+\int_{0}^{2\pi}\cos mx\cos nx\,dx,\quad
+\int_{0}^{2\pi}\sin mx\sin nx\,dx
+\]
+都等于零，除非 $m=n$，此时每一个都等于 $\pi$。
+
+\textbf{10.} 证明：$\int_{0}^{\pi}\cos mx\cos nx\,dx$ 与
+$\int_{0}^{\pi}\sin mx\sin nx\,dx$ 每一个都等于零，除非 $m=n$，
+此时每一个都等于 $\frac12\pi$；并且当 $n-m$ 为奇数或偶数时，分别有
+\[
+\int_{0}^{\pi}\cos mx\sin nx\,dx=\frac{2n}{n^{2}-m^{2}},\quad
+\int_{0}^{\pi}\cos mx\sin nx\,dx=0.
+\]
+
+\hpar{159}{按定积分作为和的极限的定义来计算定积分}
+在少数情形中，我们可以从 §156 与 §157 的定义出发，通过直接计算求出
+定积分的值。一般说来，使用不定积分要简单得多，但读者会发现，
+做几个例子是很有启发的。
+
+\exgroup{LXIV}
+
+\textbf{1.} 用分点 $a=x_{0}$、$x_{1}$、$x_{2}$、$\dots$、$x_{n}=b$
+把 $[a,b]$ 分成 $n$ 等份，并计算当 $n\to\infty$ 时
+\[
+(x_{1}-x_{0})f(x_{0})+(x_{2}-x_{1})f(x_{1})
+  +\dots+(x_{n}-x_{n-1})f(x_{n-1})
+\]
+的极限，由此求 $\int_{a}^{b}x\,dx$ 的值。
+
+［这个和是
+\begin{gather*}
+\frac{b-a}{n}\left[
+  a+\left(a+\frac{b-a}{n}\right)+\left(a+2\frac{b-a}{n}\right)
+    +\dots+\left\{a+(n-1)\frac{b-a}{n}\right\}
+  \right]\\
+  =\frac{b-a}{n}\left[
+    na+\frac{b-a}{n}\{1+2+\dots+(n-1)\}
+  \right]\\
+  =(b-a)\left\{a+(b-a)\frac{n(n-1)}{2n^{2}}\right\},
+\end{gather*}
+当 $n\to\infty$ 时它趋于极限 $\frac12(b^{2}-a^{2})$。用图形推理验证这一结果。］
+
+\textbf{2.} 用同样的方法计算 $\int_{a}^{b}x^{2}\,dx$。
+
+\textbf{3.} 设 $0<a<b$，用分点 $a$、$ar$、$ar^{2}$、$\dots$、$ar^{n-1}$、
+$ar^{n}$ 把 $[a,b]$ 分成 $n$ 份，其中 $r^{n}=b/a$，由此计算
+$\int_{a}^{b}x\,dx$。把同样的方法应用于更一般的积分 $\int_{a}^{b}x^{m}\,dx$。
+
+\textbf{4.} 用习题 1 的方法计算 $\int_{a}^{b}\cos mx\,dx$ 与
+$\int_{a}^{b}\sin mx\,dx$。
+
+\textbf{5.} 证明：当 $n\to\infty$ 时，
+$n\sum\limits_{r=0}^{n-1}\dfrac{1}{n^{2}+r^{2}}\to\frac14\pi$。
+
+［这是因为
+\[
+\frac{n}{n^{2}}+\frac{n}{n^{2}+1^{2}}+\dots+\frac{n}{n^{2}+(n-1)^{2}}
+  =\sum_{r=0}^{n-1}\frac{(1/n)}{1+(r/n)^{2}},
+\]
+而由积分的直接定义，当 $n\to\infty$ 时它趋于极限
+$\int_{0}^{1}\dfrac{dx}{1+x^{2}}$。］
+
+\textbf{6.} 证明
+$\dfrac{1}{n^{2}}\sum\limits_{r=0}^{n-1}\sqrt{n^{2}-r^{2}}\to\frac14\pi$。
+［极限是 $\int_{0}^{1}\sqrt{1-x^{2}}\,dx$。］
+
+% ERRATA: §156 下和 s 的展开式原书末项作 m_n\delta_n；子区间为 \nu=0,\dots,n-1，末项应为 m_{n-1}\delta_{n-1}，译文已改正。(In §156 the last term of s is printed m_n\delta_n; it should be m_{n-1}\delta_{n-1}.)
+% ERRATA: §156 证明 j=J 时原书称 S-s=(S-J)+(J-j)+(j-s) 右端三项皆为正数（positive）；严格说应为非负数，译文作“非负”。(The three terms are non-negative, not necessarily positive.)
+% ERRATA: §156 注记中 s、S 作为包含于/包含曲边区域的矩形面积，几何说法默许 f\geq 0（如图 47、48）；f 取负值时应理解为带符号的和。
+% ERRATA: LXIII.1 未注明 n\ne -1（及 x^n 的定义域条件）；LXIII.2 未注明 m\ne 0；LXIII.8 未注明 a,b\ne 0；LXIII.10 未重述 m,n 为正整数。解答中均已补明并处理例外情形。
+% ERRATA: LXIV.3 更一般的积分 \int_a^b x^m dx 未注明 m=-1 为例外情形，此时极限为 \log(b/a)；解答中已单独处理。

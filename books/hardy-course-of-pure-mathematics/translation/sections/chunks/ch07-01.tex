@@ -1,0 +1,277 @@
+\chapter{微积分的补充定理}
+
+\hpar{147}{高阶中值定理}
+在前一章（§125）中我们证明了：若 $f(x)$ 在整个区间 $[a,b]$ 上有导数 $f'(x)$，则
+\[
+f(b)-f(a)=(b-a)f'(\xi),
+\]
+其中 $a<\xi<b$；或者说，若 $f(x)$ 在整个 $[a,a+h]$ 上有导数，则
+\[
+f(a+h)-f(a)=hf'(a+\theta_{1}h),\qquad\text{(1)}
+\]
+其中 $0<\theta_{1}<1$。我们的证明是考察函数
+\[
+f(b)-f(x)-\frac{b-x}{b-a}\{f(b)-f(a)\},
+\]
+它在 $x=a$ 与 $x=b$ 时都为零。
+
+现在设 $f(x)$ 在整个 $[a,b]$ 上还有二阶导数 $f''(x)$；这个假设当然蕴含一阶导数 $f'(x)$ 的连续性。再考察函数
+\[
+f(b)-f(x)-(b-x)f'(x)
+-\left(\frac{b-x}{b-a}\right)^{2}\{f(b)-f(a)-(b-a)f'(a)\}.
+\]
+这个函数在 $x=a$ 与 $x=b$ 时也都为零；而它的导数是
+\[
+\frac{2(b-x)}{(b-a)^{2}}
+\left\{f(b)-f(a)-(b-a)f'(a)-\frac12(b-a)^{2}f''(x)\right\},
+\]
+并且这个导数必在 $a$ 与 $b$ 之间的某个 $x$ 值处（不包括 $a$ 与 $b$）为零（§121）。因此，$x$ 有一个位于 $a$ 与 $b$ 之间的值 $\xi$，从而可以写成 $a+\theta_{2}(b-a)$ 的形式，其中 $0<\theta_{2}<1$，使得
+\[
+f(b)=f(a)+(b-a)f'(a)+\frac12(b-a)^{2}f''(\xi).
+\]
+
+若令 $b=a+h$，便得到方程
+\[
+f(a+h)=f(a)+hf'(a)+\frac12h^{2}f''(a+\theta_{2}h),\qquad\text{(2)}
+\]
+这就是可以称为\emph{二阶中值定理}\index{erjiezhongzhidingli@二阶中值定理}的标准形式。
+
+式 (1) 与式 (2) 所提示的类比，立刻引导我们表述下述定理：
+
+\begin{theorem}[泰勒（Taylor）定理，或广义中值定理]
+若 $f(x)$ 是 $x$ 的一个函数，它在整个区间 $[a,b]$ 上有直到 $n$ 阶的各阶导数，则
+\begin{multline*}
+f(b)=f(a)+(b-a)f'(a)+\frac{(b-a)^{2}}{2!}f''(a)+\dots\\
++\frac{(b-a)^{n-1}}{(n-1)!}f^{(n-1)}(a)
++\frac{(b-a)^{n}}{n!}f^{(n)}(\xi),
+\end{multline*}
+其中 $a<\xi<b$；而若 $b=a+h$，则
+\begin{multline*}
+f(a+h)=f(a)+hf'(a)+\frac12h^{2}f''(a)+\dots\\
++\frac{h^{n-1}}{(n-1)!}f^{(n-1)}(a)
++\frac{h^{n}}{n!}f^{(n)}(a+\theta_{n}h),
+\end{multline*}
+其中 $0<\theta_{n}<1$。
+\end{theorem}
+
+证明的思路与前面 $n=1$、$n=2$ 两种特殊情形完全相同。我们考察函数
+\[
+F_{n}(x)-\left(\frac{b-x}{b-a}\right)^{n}F_{n}(a),
+\]
+其中
+\begin{multline*}
+F_{n}(x)=f(b)-f(x)-(b-x)f'(x)-\frac{(b-x)^{2}}{2!}f''(x)-\dots\\
+-\frac{(b-x)^{n-1}}{(n-1)!}f^{(n-1)}(x).
+\end{multline*}
+这个函数在 $x=a$ 与 $x=b$ 时为零；它的导数是
+\[
+\frac{n(b-x)^{n-1}}{(b-a)^{n}}
+\left\{F_{n}(a)-\frac{(b-a)^{n}}{n!}f^{(n)}(x)\right\};
+\]
+而在 $a$ 与 $b$ 之间必有某个 $x$ 值使导数为零。由此立刻得到所要的结果。
+
+鉴于这条定理极其重要，我们将在本章末尾再给出一个证明；它与上面的证明本质上并无不同，只是形式有别，所依据的是分部积分法。
+
+\exgroup{LV}
+
+\textbf{1.} 设 $f(x)$ 是 $r$ 次多项式。则当 $n>r$ 时 $f^{(n)}(x)$ 恒为零，于是定理给出代数恒等式
+\[
+f(a+h)=f(a)+hf'(a)+\frac{h^{2}}{2!}f''(a)+\dots
++\frac{h^{r}}{r!}f^{(r)}(a).
+\]
+
+\textbf{2.} 把定理应用于 $f(x)=1/x$，并设 $x$ 与 $x+h$ 都是正数，求得结果
+\[
+\frac{1}{x+h}=\frac1x-\frac{h}{x^{2}}+\frac{h^{2}}{x^{3}}-\dots
++\frac{(-1)^{n-1}h^{n-1}}{x^{n}}
++\frac{(-1)^{n}h^{n}}{(x+\theta_{n}h)^{n+1}}.
+\]
+［由于
+\[
+\frac{1}{x+h}=\frac1x-\frac{h}{x^{2}}+\frac{h^{2}}{x^{3}}-\dots
++\frac{(-1)^{n-1}h^{n-1}}{x^{n}}
++\frac{(-1)^{n}h^{n}}{x^{n}(x+h)},
+\]
+我们可以通过证明 $x^{n}(x+h)$ 可以写成 $(x+\theta_{n}h)^{n+1}$ 的形式来验证这个结果；也就是说 $x^{n+1}<x^{n}(x+h)<(x+h)^{n+1}$，而这显然成立。］
+
+\textbf{3.} 求得公式
+\begin{multline*}
+\sin(x+h)
+=\sin x+h\cos x-\frac{h^{2}}{2!}\sin x-\frac{h^{3}}{3!}\cos x+\dots\\
++(-1)^{n-1}\frac{h^{2n-1}}{(2n-1)!}\cos x
++(-1)^{n}\frac{h^{2n}}{(2n)!}\sin(x+\theta_{2n}h),
+\end{multline*}
+以及 $\cos(x+h)$ 的相应公式，还有 $h$ 的幂次一直延伸到 $h^{2n+1}$ 的类似公式。
+
+\textbf{4.} 证明：若 $m$ 是正整数，$n$ 是不大于 $m$ 的正整数，则
+\[
+(x+h)^{m}=x^{m}+\binom{m}{1}x^{m-1}h+\dots
++\binom{m}{n-1}x^{m-n+1}h^{n-1}
++\binom{m}{n}(x+\theta_{n}h)^{m-n}h^{n}.
+\]
+再证明：若区间 $[x,x+h]$ 不包含 $x=0$，则公式对一切实数 $m$ 与一切正整数 $n$ 都成立；并且，即使 $x<0<x+h$ 或 $x+h<0<x$，只要 $m-n$ 为正，公式仍然成立。
+
+\textbf{5.} 若 $f(x)=1/x$ 且 $x<0<x+h$，则公式 $f(x+h)=f(x)+hf'(x+\theta_{1}h)$ 不成立。［因为 $f(x+h)-f(x)>0$，而 $hf'(x+\theta_{1}h)=-h/(x+\theta_{1}h)^{2}<0$；显然，中值定理成立的条件没有得到满足。］
+
+\textbf{6.} 若 $x=-a$、$h=2a$、$f(x)=x^{1/3}$，则方程
+\[
+f(x+h)=f(x)+hf'(x+\theta_{1}h)
+\]
+由 $\theta_{1}=\frac12\pm\frac{1}{18}\sqrt3$ 满足。［这个例子表明，即使证明定理时所用的条件不满足，定理的结论仍可能成立。］
+
+\textbf{7.} \emph{牛顿（Newton）的方程根近似法。}设 $\xi$ 是代数方程 $f(x)=0$ 的根的一个近似值，真正的根是 $\xi+h$。则
+\[
+0=f(\xi+h)=f(\xi)+hf'(\xi)+\frac12h^{2}f''(\xi+\theta_{2}h),
+\]
+于是
+\[
+h=-\frac{f(\xi)}{f'(\xi)}
+-\frac12h^{2}\frac{f''(\xi+\theta_{2}h)}{f'(\xi)}.
+\]
+
+由此可见，一般说来，比 $x=\xi$ 更好的近似值是
+\[
+x=\xi-\frac{f(\xi)}{f'(\xi)}.
+\]
+若根是单根，从而 $f'(\xi+h)\ne0$，那么当 $h$ 足够小时，我们可以找到一个正常数 $K$，使得对所考察的一切 $x$ 值都有 $|f'(x)|>K$；这时若把 $h$ 看作一阶小量，则 $f(\xi)$ 是一阶小量，而取 $\xi-\{f(\xi)/f'(\xi)\}$ 作为根所产生的误差是二阶的。
+
+\textbf{8.} 把这个方法应用于方程 $x^{2}=2$，取 $\xi=3/2$ 作为第一个近似值。［我们求得 $h=-1/12$，$\xi+h=17/12=1.417\dots$；尽管第一个近似值很粗糙，这个近似值已经相当好。现在若重复这个方法，取 $\xi=17/12$，便得到 $\xi+h=577/408=1.4142\dots$，它精确到小数点后 $5$ 位。］
+
+\textbf{9.} 以同样方式考察方程 $x^{2}-1-y=0$，其中 $y$ 很小，证明 $\sqrt{1+y}=1+\frac12y-\{\frac14y^{2}/(2+y)\}$ 近似成立，误差是四阶的。
+
+\textbf{10.} 证明：取根为 $\xi-(f/f')-\frac12(f^{2}f''/f'^{3})$ 时的误差一般是三阶的，其中 $\xi$ 是每个函数的自变量。
+
+\textbf{11.} 方程 $\sin x=\alpha x$（其中 $\alpha$ 很小）有一个近似等于 $\pi$ 的根。证明 $(1-\alpha)\pi$ 是更好的近似值，而 $(1-\alpha+\alpha^{2})\pi$ 还要更好。［习题 7--10 的方法并不依赖于 $f(x)=0$ 是代数方程，只要 $f'$ 与 $f''$ 连续即可。］
+
+\textbf{12.} 证明：当 $h\to0$ 时，广义中值定理中出现的数 $\theta_{n}$ 的极限是 $1/(n+1)$，条件是 $f^{(n+1)}(x)$ 连续。
+
+［因为 $f(x+h)$ 等于下面两式中的每一个：
+\begin{multline*}
+f(x)+\dots+\frac{h^{n}}{n!}f^{(n)}(x+\theta_{n}h),\\
+f(x)+\dots+\frac{h^{n}}{n!}f^{(n)}(x)
++\frac{h^{n+1}}{(n+1)!}f^{(n+1)}(x+\theta_{n+1}h),
+\end{multline*}
+其中 $\theta_{n+1}$ 与 $\theta_{n}$ 一样，都在 $0$ 与 $1$ 之间。因此
+\[
+f^{(n)}(x+\theta_{n}h)
+=f^{(n)}(x)+\frac{hf^{(n+1)}(x+\theta_{n+1}h)}{n+1}.
+\]
+但若把原先的中值定理应用于函数 $f^{(n)}(x)$，并以 $\theta_{n}h$ 代替 $h$，我们求得
+\[
+f^{(n)}(x+\theta_{n}h)
+=f^{(n)}(x)+\theta_{n}hf^{(n+1)}(x+\theta\theta_{n}h),
+\]
+其中 $\theta$ 也在 $0$ 与 $1$ 之间。因此
+\[
+\theta_{n}f^{(n+1)}(x+\theta\theta_{n}h)
+=\frac{f^{(n+1)}(x+\theta_{n+1}h)}{n+1},
+\]
+由此即得结果，因为当 $h\to0$ 时，$f^{(n+1)}(x+\theta\theta_{n}h)$ 与 $f^{(n+1)}(x+\theta_{n+1}h)$ 趋于同一极限 $f^{(n+1)}(x)$。］
+
+\textbf{13.} 证明：当 $h\to0$ 时，$\{f(x+2h)-2f(x+h)+f(x)\}/h^{2}\to f''(x)$，条件是 $f''(x)$ 连续。［利用 §147 的式 (2)。］
+
+\textbf{14.} 证明：若 $f^{(n)}(x)$ 在 $x=0$ 处连续，则
+\[
+f(x)=a_{0}+a_{1}x+a_{2}x^{2}+\dots+(a_{n}+\epsilon_{x})x^{n},
+\]
+其中 $a_{r}=f^{(r)}(0)/r!$，而当 $x\to0$ 时 $\epsilon_{x}\to0$。\footnote{事实上，只需假设 $f^{(n)}(0)$ 存在。见 R.~H. 福勒（R.~H. Fowler），《平面曲线的初等微分几何》（\textit{The elementary differential geometry of plane curves}，《剑桥数学丛刊》（\textit{Cambridge Tracts in Mathematics}）第 20 号，第 104 页）。}
+
+\textbf{15.} 证明：若
+\[
+a_{0}+a_{1}x+a_{2}x^{2}+\dots+(a_{n}+\epsilon_{x})x^{n}=
+b_{0}+b_{1}x+b_{2}x^{2}+\dots+(b_{n}+\eta_{x})x^{n},
+\]
+其中 $\epsilon_{x}$ 与 $\eta_{x}$ 在 $x\to0$ 时趋于零，则 $a_{0}=b_{0}$、$a_{1}=b_{1}$、$\dots$、$a_{n}=b_{n}$。［令 $x\to0$，我们看出 $a_{0}=b_{0}$。现在除以 $x$，然后令 $x\to0$，便得到 $a_{1}=b_{1}$；这个过程可以按需要重复任意多次。由此可见，若 $f(x)=a_{0}+a_{1}x+a_{2}x^{2}+\dots+(a_{n}+\epsilon_{x})x^{n}$，且 $f(x)$ 的前 $n$ 阶导数连续，则 $a_{r}=f^{(r)}(0)/r!$。］
+
+\hpar{148}{泰勒级数}
+设 $f(x)$ 是一个函数，它的一切导数都在环绕点 $x=a$ 的区间 $[a-\eta,a+\eta]$ 上连续。则当 $h$ 的绝对值小于 $\eta$ 时，我们有
+\[
+f(a+h)=f(a)+hf'(a)+\dots
++\frac{h^{n-1}}{(n-1)!}f^{(n-1)}(a)
++\frac{h^{n}}{n!}f^{(n)}(a+\theta_{n}h),
+\]
+其中 $0<\theta_{n}<1$，这对 $n$ 的一切值都成立。或者说，若
+\[
+S_{n}=\sum_{0}^{n-1}\frac{h^{\nu}}{\nu!}f^{(\nu)}(a),\qquad
+R_{n}=\frac{h^{n}}{n!}f^{(n)}(a+\theta_{n}h),
+\]
+则我们有
+\[
+f(a+h)-S_{n}=R_{n}.
+\]
+
+现在再设我们可以证明：当 $n\to\infty$ 时 $R_{n}\to0$。则
+\[
+f(a+h)=\lim_{n\to\infty}S_{n}
+=f(a)+hf'(a)+\frac{h^{2}}{2!}f''(a)+\dots.
+\]
+
+$f(a+h)$ 的这个展开式称为\emph{泰勒级数}\index{tailejishu@泰勒级数}。当 $a=0$ 时，公式化为
+\[
+f(h)=f(0)+hf'(0)+\frac{h^{2}}{2!}f''(0)+\dots,
+\]
+它称为\emph{麦克劳林级数}\index{maikelaolinjishu@麦克劳林级数}。函数 $R_{n}$ 称为\emph{拉格朗日形式的余项}\index{lagelangrixingshideyuxiang@拉格朗日形式的余项}。
+
+\begin{remark}
+读者应当小心，不要以为 $f(x)$ 的一切导数都连续，就足以保证泰勒级数成立。对 $R_{n}$ 的性态作直接讨论，总是必不可少的。
+\end{remark}
+
+\exgroup{LVI}
+
+\textbf{1.} 设 $f(x)=\sin x$。则 $f(x)$ 的一切导数对 $x$ 的一切值都连续。而且对 $x$ 与 $n$ 的一切值都有 $|f^{(n)}(x)|\le1$。因此在这种情形中 $|R_{n}|\le|h|^{n}/n!$，而无论 $h$ 取什么值，它都在 $n\to\infty$ 时趋于零（习题 XXVII 第 12 题）。由此可见，对 $x$ 与 $h$ 的一切值都有
+\[
+\sin(x+h)=\sin x+h\cos x-\frac{h^{2}}{2!}\sin x
+-\frac{h^{3}}{3!}\cos x+\frac{h^{4}}{4!}\sin x+\dots.
+\]
+特别地，对 $h$ 的一切值都有
+\[
+\sin h=h-\frac{h^{3}}{3!}+\frac{h^{5}}{5!}-\dots.
+\]
+类似地，我们可以证明
+\[
+\cos(x+h)=\cos x-h\sin x-\frac{h^{2}}{2!}\cos x
++\frac{h^{3}}{3!}\sin x+\dots,\qquad
+\cos h=1-\frac{h^{2}}{2!}+\frac{h^{4}}{4!}-\dots.
+\]
+
+\textbf{2.} \emph{二项级数。}设 $f(x)=(1+x)^{m}$，其中 $m$ 是任意有理数，正的或负的。则 $f^{(n)}(x)=m(m-1)\dots(m-n+1)(1+x)^{m-n}$，而麦克劳林级数取形式
+\[
+(1+x)^{m}=1+\binom{m}{1}x+\binom{m}{2}x^{2}+\dots.
+\]
+
+当 $m$ 是正整数时，级数终止，我们得到正整数指数的二项式定理的通常公式。在一般情形中
+\[
+R_{n}=\frac{x^{n}}{n!}f^{(n)}(\theta_{n}x)
+=\binom{m}{n}x^{n}(1+\theta_{n}x)^{m-n},
+\]
+而为了证明当 $m$ 不是正整数时，麦克劳林级数在 $x$ 的某个取值范围内确实表示 $(1+x)^{m}$，我们必须证明：对该范围内的每一个 $x$ 值都有 $R_{n}\to0$。事实上，当 $-1<x<1$ 时这是成立的；当 $0\le x<1$ 时，可以用上面给出的 $R_{n}$ 的表达式来证明，因为当 $n>m$ 时 $(1+\theta_{n}x)^{m-n}<1$，而当 $n\to\infty$ 时 $\binom{m}{n}x^{n}\to0$（习题 XXVII 第 13 题）。但当 $-1<x<0$ 时会出现困难，因为 $1+\theta_{n}x<1$，而当 $n>m$ 时 $(1+\theta_{n}x)^{m-n}>1$；只知道 $0<\theta_{n}<1$，我们无法保证 $1+\theta_{n}x$ 不是相当小、$(1+\theta_{n}x)^{m-n}$ 不是相当大。
+
+事实上，为了用泰勒定理证明二项式定理，我们需要 $R_{n}$ 的某种不同形式，如后面（§162）将要给出的那样。
+
+\hpar{149}{泰勒定理的应用}
+\textbf{A. 极大值与极小值。}泰勒定理可以用来使第 VI 章 §122--§123 的判别法在理论上更加完备，尽管其结果在实际上并不十分重要。读者想必记得，我们曾在假设 $\phi(x)$ 有一阶与二阶导数的前提下，把下面这些条件列为 $\phi(x)$ 在 $x=\xi$ 处取得极大值或极小值的充分条件：\emph{对极大值}，$\phi'(\xi)=0$、$\phi''(\xi)<0$；\emph{对极小值}，$\phi'(\xi)=0$、$\phi''(\xi)>0$。显然，若 $\phi''(\xi)$ 与 $\phi'(\xi)$ 一样为零，这些判别法便失效。
+
+设前 $n$ 阶导数
+\[
+\phi'(x),\qquad\phi''(x),\ \dots,\ \phi^{(n)}(x)
+\]
+都连续，并且除最后一个外，其余都在 $x=\xi$ 时为零。则当 $h$ 的值足够小时，
+\[
+\phi(\xi+h)-\phi(\xi)=\frac{h^{n}}{n!}\phi^{(n)}(\xi+\theta_{n}h).
+\]
+为了有极大值或极小值，这个表达式必须对一切足够小的 $h$ 值（正的或负的）保持常号。这显然要求 $n$ 是偶数。而若 $n$ 是偶数，则根据 $\phi^{(n)}(\xi)$ 为负或为正，将分别有极大值或极小值。
+
+于是我们得到判别法：\emph{若要有极大值或极小值，则第一个不为零的导数必须是偶数阶导数；若它为负，便有极大值，若它为正，便有极小值。}
+
+\exgroup{LVII}
+
+\textbf{1.} 当 $\phi(x)=(x-a)^{m}$（$m$ 为正整数）且 $\xi=a$ 时，验证这个结果。
+
+\textbf{2.} 检验函数 $(x-a)^{m}(x-b)^{n}$（其中 $m$ 与 $n$ 是正整数）在点 $x=a$、$x=b$ 处是否有极大值或极小值。画出曲线 $y=(x-a)^{m}(x-b)^{n}$ 的各种可能形式的图像。
+
+\textbf{3.} 检验函数 $\sin x-x$、$\sin x-x+\frac{x^{3}}{6}$、$\sin x-x+\frac{x^{3}}{6}-\frac{x^{5}}{120}$、$\dots$、$\cos x-1$、$\cos x-1+\frac{x^{2}}{2}$、$\cos x-1+\frac{x^{2}}{2}-\frac{x^{4}}{24}$、$\dots$ 在 $x=0$ 处是否有极大值或极小值。
+
+% ERRATA: LV.3 源文件作 $-h^{3}\frac{3!}\cos x$ 与 $(-1)^{n}h^{2n}\frac{2n!}\sin(x+\theta_{2n}h)$，分母排版有误；应为 $-h^{3}/3!\cos x$ 与 $(-1)^{n}h^{2n}/(2n)!\sin(x+\theta_{2n}h)$，译文已按正确公式译出。/ Source LV.3 has malformed fractions; corrected to $-h^3/3!$ and $h^{2n}/(2n)!$.
+% ERRATA: LVI.1 源文件作 $|f^{n}(x)|\le1$，应为 $|f^{(n)}(x)|\le1$；且 $|R_{n}|\le h^{n}/n!$ 应为 $|h|^{n}/n!$（$h$ 可为负）。译文已改正。/ Source LVI.1: $|f^n(x)|$ should be $|f^{(n)}(x)|$, and $|R_n|\le h^n/n!$ should be $|h|^n/n!$.
+% ERRATA: LV.8 源文件 1.414...（数字残缺） 中数字残缺且方括号未闭合；$577/408=1.41421\dots$，译文作 $1.4142\dots$ 并补闭合括号。/ Source LV.8 digit garbled and bracket unclosed; corrected.
+% ERRATA: LV.14 源文件 "if the $f^{(n)}(x)$ is continuous" 中 "the" 为衍字（转录者已注 [sic]），译文按 "if $f^{(n)}(x)$ is continuous" 译出。

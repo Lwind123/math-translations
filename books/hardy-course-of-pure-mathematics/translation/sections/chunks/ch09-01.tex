@@ -1,0 +1,294 @@
+\chapter{对数函数与指数函数}
+
+\hpar{196}{}
+我们在前面各章里所涉及的、本质上彼此不同的函数类型，数目并不很多。其中对通常用途而言最重要的，是多项式、有理函数、代数函数（显的或隐的），以及三角函数（直接的或反的）。
+
+然而，我们远没有穷尽数学中重要的函数。数学知识范围的逐步扩大，伴随着一个又一个新的函数类被引入分析。这些新函数一般之所以被引入，是因为看来某个正占据数学家注意力的题目，用已经知道的函数无法解决。这个过程完全可以同无理数与复数最初被引入的过程相比：当时人们发现，某些代数方程用已经承认的数无法求解。新函数最富成果的来源之一，是\emph{积分}问题。人们曾试图用已经知道的函数来积分某个函数 $f(x)$。这些尝试失败了；在失败了若干次之后，人们便开始觉得这个题目大概是无解的。有时这一点已经得到\emph{证明}；但通常说来，这样严格的证明要到后来才出现。一般情形是：数学家一旦对无解一事有了相当的把握，便把这种不可能性当作理所当然，并引入一个新函数 $F(x)$，用它具有所要求的性质来\emph{定义}它，即 $F'(x)=f(x)$。从这个定义出发，他们研究 $F(x)$ 的性质；于是便看出，$F(x)$ 具有此前所知函数的任何有限组合都不可能具有的性质；这样，原题目不可能解决这一假设的正确性便得到了确立。前面就出现过这样一个例子：在第 VI 章中，我们用方程
+\[
+\log x=\int\frac{dx}{x}
+\]
+定义了函数 $\log x$。
+
+\begin{remark}
+让我们来考虑：我们有什么根据认为 $\log x$ 是一个真正的新函数。我们已经看到（习题 XLII 第 4 题），它不可能是有理函数，因为有理函数的导数仍是有理函数，而其分母只含有重因子。至于它能不能是代数函数或三角函数，这个问题比较困难。不过，只需做几次试验，就很容易相信：求导永远消不掉代数无理式。例如，把 $\sqrt{1+x}$ 求导任意多次，结果总是 $\sqrt{1+x}$ 与一个有理函数的乘积，一般情形也是如此。读者应当用许多例子来检验这一断言是否正确。同样，如果我们对一个含有 $\sin x$ 或 $\cos x$ 的函数求导，这两个函数中的一个总会在结果中留下来。
+
+因此，我们并没有严格证明 $\log x$ 是一个新函数——我们并不打算给出这样的证明\footnote{关于这样的证明，见第 236 页所引作者的小册子。}——但我们有理由推测它是新函数。所以我们就把它当作新函数来处理；并且考察之后将会发现，它的性质与我们迄今遇到的任何函数的性质都很不相同。
+\end{remark}
+
+\hpar{197}{$\log x$ 的定义}
+\begin{definition}
+我们用方程
+\[
+\log x=\int_{1}^{x}\frac{dt}{t}
+\]
+定义 $\log x$，即 $x$ 的对数\index{duishu@对数}。
+\end{definition}
+我们必须假定 $x$ 是正的，因为（习题 LXXVI 第 2 题）如果积分区间包含点 $x=0$，这个积分就没有意义。我们本可以选取 $1$ 以外的下限；但事实证明 $1$ 最为方便。按照这个定义，$\log 1=0$。
+
+现在我们来考察，当 $x$ 从 $0$ 向 $\infty$ 变化时，$\log x$ 如何表现。由定义立刻可知，$\log x$ 是 $x$ 的连续函数\index{duishuhanshu@对数函数}，随 $x$ 稳步递增，并且有导数
+\[
+D_{x}\log x=1/x;
+\]
+又由 §175 可知，当 $x\to\infty$ 时，$\log x$ 趋于 $\infty$。
+
+如果 $x$ 为正但小于 $1$，那么 $\log x$ 是负的。因为
+\[
+\log x=\int_{1}^{x}\frac{dt}{t}=-\int_{x}^{1}\frac{dt}{t}<0.
+\]
+此外，在积分中作代换 $t=1/u$，我们得到
+\[
+\log x=\int_{1}^{x}\frac{dt}{t}
+      =-\int_{1}^{1/x}\frac{du}{u}
+      =-\log(1/x).
+\]
+因此，当 $x$ 从 $1$ 减小到 $0$ 时，$\log x$ 稳步趋于 $-\infty$。
+
+对数函数图像的一般形状如图 52 所示。由于 $\log x$ 的导数是 $1/x$，当 $x$ 很大时曲线斜率非常平缓，当 $x$ 很小时曲线斜率非常陡峭。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=1.05cm,>=Stealth]
+  % 坐标轴
+  \draw[->,thick] (-0.45,0) -- (5.7,0) node[right] {$x$};
+  \draw[->,thick] (0,-3.15) -- (0,2.25) node[above] {$y$};
+  % 竖直渐近线 x=0
+  \draw[softred,thick,dashed] (0,-3.0) -- (0,2.05);
+  \node[softred,rotate=90] at (-0.28,-1.55) {渐近线 $x=0$};
+  % 曲线 y=log x
+  \draw[deepblue,very thick] plot[domain=0.07:5.2,samples=120]
+    (\x,{ln(\x)});
+  \node[deepblue] at (4.35,1.95) {对数曲线 $y=\log x$};
+  % 特殊点 (1,0) 与 (e,1)
+  \draw[softgreen,thick,dashed] (1,0) -- (1,-0.55);
+  \draw[softorange,thick,dashed] (2.718,0) -- (2.718,1) -- (0,1);
+  \fill[softgreen] (1,0) circle (2.4pt) node[above right] {$(1,0)$};
+  \fill[softorange] (2.718,1) circle (2.4pt) node[above right] {$(e,1)$};
+  \node[below] at (1,-0.55) {$1$};
+  \node[below] at (2.718,-0.08) {$e$};
+  \node[left] at (-0.08,1) {$1$};
+  % 斜率说明
+  \node[softpurple] at (1.15,-2.35) {$x$ 很小时斜率陡峭};
+  \node[softpurple] at (4.15,0.55) {$x$ 很大时斜率平缓};
+  \node[softred] at (1.55,-2.85) {$x\to 0^{+}$ 时 $y\to-\infty$};
+\end{tikzpicture}
+\caption{图 52：对数函数 $y=\log x$ 的图像（示意图）}
+\end{figure}
+
+\exgroup{LXXXII}
+\textbf{1.} 由定义证明：如果 $u>0$，那么
+\[
+u/(1+u)<\log(1+u)<u.
+\]
+[因为 $\displaystyle\log(1+u)=\int_{0}^{u}\frac{dt}{1+t}$，而被积函数介于 $1$ 与 $1/(1+u)$ 之间。]
+
+\textbf{2.} 证明：当 $u$ 为正时，$\log(1+u)$ 介于 $u-\frac{u^{2}}{2}$ 与 $u-\frac{u^{2}}{2(1+u)}$ 之间。[利用 $\displaystyle\log(1+u)=u-\int_{0}^{u}\frac{t\,dt}{1+t}$ 这一事实。]
+
+\textbf{3.} 如果 $0<u<1$，那么 $u<-\log(1-u)<u/(1-u)$。
+
+\textbf{4.} 证明
+\[
+\lim_{x\to 1}\frac{\log x}{x-1}=\lim_{t\to 0}\frac{\log(1+t)}{t}=1.
+\]
+[利用习题 1。]
+
+\hpar{198}{$\log x$ 所满足的泛函方程}
+\begin{theorem}
+函数 $\log x$ 满足泛函方程\index{fanhanfangcheng@泛函方程}
+\[
+f(xy)=f(x)+f(y). \qquad (1)
+\]
+\end{theorem}
+事实上，作代换 $t=yu$，我们看到
+\begin{align*}
+\log xy
+  &=\int_{1}^{xy}\frac{dt}{t}
+   =\int_{1/y}^{x}\frac{du}{u}
+   =\int_{1}^{x}\frac{du}{u}-\int_{1}^{1/y}\frac{du}{u}\\
+  &=\log x-\log(1/y)=\log x+\log y,
+\end{align*}
+这就证明了该定理。
+
+\exgroup{LXXXIII}
+\textbf{1.} 可以证明：方程 (1) 没有这样的解——它具有微分系数，并且与 $\log x$ 有本质区别。事实上，把泛函方程先对 $x$ 求导，再对 $y$ 求导，我们得到两个方程
+\[
+yf'(xy)=f'(x),\quad xf'(xy)=f'(y);
+\]
+于是消去 $f'(xy)$，便得 $xf'(x)=yf'(y)$。但如果这对每一对 $x$、$y$ 值都成立，那么我们必有 $xf'(x)=C$，即 $f'(x)=C/x$，其中 $C$ 是常数。因此
+\[
+f(x)=\int\frac{C}{x}\,dx+C'=C\log x+C',
+\]
+并且容易看出 $C'=0$。因此，除了取 $C=0$ 得到的平凡解 $f(x)=0$ 之外，没有与 $\log x$ 有本质区别的解。
+
+\textbf{2.} 用同样的方法证明：方程
+\[
+f(x)+f(y)=f\left(\frac{x+y}{1-xy}\right)
+\]
+没有这样的解——它具有微分系数，并且与 $\arctan x$ 有本质区别。
+
+\hpar{199}{当 $x$ 增大时 $\log x$ 趋于无穷的方式}
+读者会记得，在习题 XXXVI 第 6 题中，我们定义了函数 $f(x)$ 随 $x$ 趋于无穷的几种不同方式，区分了当 $x$ 很大时具有第一、第二、第三、$\dots$ 阶大小的函数。如果当 $x$ 趋于无穷时 $f(x)/x^{k}$ 趋于一个不为零的极限，就说 $f(x)$ 具有第 $k$ 阶大小。
+
+很容易定义一整列随 $x$ 趋于无穷、但大小的阶小于第一阶的函数。例如 $\sqrt{x}$、$\sqrt[3]{x}$、$\sqrt[4]{x}$、$\dots$ 就是这样的函数。一般地说，我们可以说 $x^{\alpha}$（其中 $\alpha$ 是任意正有理数）当 $x$ 很大时具有第 $\alpha$ 阶大小。我们可以把 $\alpha$ 取得任意小，例如小于 $0.0000001$。人们也许会以为，把 $\alpha$ 的一切可能值都取遍，就会穷尽 $f(x)$ 可能的``无穷的阶''。无论如何，人们也许会设想：如果 $f(x)$ 随 $x$ 趋于无穷，无论多么缓慢，我们总能找到一个 $\alpha$ 值小到使 $x^{\alpha}$ 趋于无穷还要更缓慢；反过来，如果 $f(x)$ 随 $x$ 趋于无穷，无论多么迅速，我们总能找到一个 $\alpha$ 值大到使 $x^{\alpha}$ 趋于无穷还要更迅速。
+
+函数 $\log x$ 最有意思的特点，或许就是它在 $x$ 趋于无穷时的表现。它表明，上面那个看似如此自然的预设是没有根据的。
+\begin{theorem}
+$x$ 的对数随 $x$ 趋于无穷，但比 $x$ 的\emph{任何}正幂（整幂或分数幂）都更缓慢。换句话说，$\log x\to\infty$，但对\emph{一切}正的 $\alpha$ 值，都有
+\[
+\frac{\log x}{x^{\alpha}}\to 0.
+\]
+\end{theorem}
+这一事实有时被粗略地说成``$\log x$ 的无穷的阶是无穷小的''；但到了现在这个阶段，读者大概无须再被提醒提防这类说法了。
+
+\hpar{200}{证明当 $x\to\infty$ 时 $(\log x)/x^{\alpha}\to 0$}
+设 $\beta$ 是任意正数。那么当 $t>1$ 时 $1/t<1/t^{1-\beta}$，于是
+\[
+\log x=\int_{1}^{x}\frac{dt}{t}<\int_{1}^{x}\frac{dt}{t^{1-\beta}},
+\]
+即当 $x>1$ 时
+\[
+\log x<(x^{\beta}-1)/\beta<x^{\beta}/\beta.
+\]
+现在，如果 $\alpha$ 是任意正数，我们可以选取一个更小的正的 $\beta$ 值。于是
+\[
+0<(\log x)/x^{\alpha}<x^{\beta-\alpha}/\beta\quad(x>1).
+\]
+但由于 $\alpha>\beta$，当 $x\to\infty$ 时 $x^{\beta-\alpha}/\beta\to 0$，因此
+\[
+(\log x)/x^{\alpha}\to 0.
+\]
+
+\hpar{201}{当 $x\to +0$ 时 $\log x$ 的表现}
+由于当 $x=1/y$ 时
+\[
+(\log x)/x^{\alpha}=-y^{\alpha}\log y,
+\]
+由上面证明的定理可得
+\[
+\lim_{y\to +0}y^{\alpha}\log y=-\lim_{x\to +\infty}(\log x)/x^{\alpha}=0.
+\]
+因此，当 $x$ 取正值趋于零时，$\log x$ 趋于 $-\infty$，而 $\log(1/x)=-\log x$ 趋于 $\infty$，但 $\log(1/x)$ 趋于 $\infty$ 比 $1/x$ 的任何正幂（整幂或分数幂）都更缓慢。
+
+\hpar{202}{无穷的尺度。对数尺度}
+\begin{remark}
+让我们再来考虑函数列
+\[
+x,\quad \sqrt{x},\quad \sqrt[3]{x},\ \dots,\quad \sqrt[n]{x},\ \dots,
+\]
+它具有这样的性质：如果 $f(x)$ 与 $\phi(x)$ 是其中任意两个函数，那么当 $x\to\infty$ 时 $f(x)$ 与 $\phi(x)$ 都趋于 $\infty$，而 $f(x)/\phi(x)$ 趋于 $0$ 还是趋于 $\infty$，取决于 $f(x)$ 在该序列中位于 $\phi(x)$ 的右侧还是左侧。现在我们可以在已经写下的所有项的右侧插入新项，从而继续这个序列。我们可以从 $\log x$ 开始，它趋于无穷比一切旧项都更缓慢。然后 $\sqrt{\log x}$ 趋于 $\infty$ 比 $\log x$ 更缓慢，$\sqrt[3]{\log x}$ 比 $\sqrt{\log x}$ 更缓慢，依此类推。这样我们得到序列
+\[
+x,\quad \sqrt{x},\quad \sqrt[3]{x},\ \dots,\quad \sqrt[n]{x},\ \dots\quad
+\log x,\quad \sqrt{\log x},\quad
+\sqrt[3]{\log x},\ \dots\quad
+\sqrt[n]{\log x},\ \dots
+\]
+它由两个一前一后排列的单无穷序列构成。但这还不是全部。考虑函数 $\log\log x$，即 $\log x$ 的对数。由于对一切正的 $\alpha$ 值都有 $(\log x)/x^{\alpha}\to 0$，令 $x=\log y$ 便得
+\[
+(\log\log y)/(\log y)^{\alpha}=(\log x)/x^{\alpha}\to 0.
+\]
+因此 $\log\log y$ 随 $y$ 趋于 $\infty$，但比 $\log y$ 的任何幂都更缓慢。于是我们可以把序列继续写成
+\begin{gather*}
+x,\quad \sqrt{x},\quad \sqrt[3]{x},\ \dots\qquad
+\log x,\quad \sqrt{\log x},\quad \sqrt[3]{\log x},\ \dots\\
+\log\log x,\quad \sqrt{\log\log x},\ \dots\quad \sqrt[n]{\log\log x},\ \dots;
+\end{gather*}
+而现在已经很明显，引入函数 $\log\log\log x$、$\log\log\log\log x$、$\dots$，我们可以把这个序列任意延长。令 $x=1/y$，我们便得到一个类似的无穷的尺度\index{wuqiongdechidu@无穷的尺度}，适用于当 $y$ 取正值趋于 $0$ 时趋于 $\infty$ 的 $y$ 的函数。\footnote{关于``无穷的尺度''的更详细介绍，见作者的小册子《无穷的阶》（\textit{Orders of Infinity}，《剑桥数学丛书》第 12 号）。}
+\end{remark}
+
+\exgroup{LXXXIV}
+\textbf{1.} 在该序列的任意两项 $f(x)$、$F(x)$ 之间，我们都可以插入一个新项 $\phi(x)$，使 $\phi(x)$ 趋于 $\infty$ 比 $f(x)$ 更缓慢、比 $F(x)$ 更迅速。[例如，在 $\sqrt{x}$ 与 $\sqrt[3]{x}$ 之间可以插入 $x^{5/12}$；在 $\sqrt{\log x}$ 与 $\sqrt[3]{\log x}$ 之间可以插入 $(\log x)^{5/12}$。一般地，$\phi(x)=\sqrt{f(x)F(x)}$ 满足所述条件。]
+
+\textbf{2.} 求一个函数，它趋于 $\infty$ 比 $\sqrt{x}$ 更缓慢，但比 $x^{\alpha}$ 更迅速，其中 $\alpha$ 是任意小于 $1/2$ 的有理数。[$\sqrt{x}/(\log x)$ 就是这样一个函数；或者 $\sqrt{x}/(\log x)^{\beta}$，其中 $\beta$ 是任意正有理数。]
+
+\textbf{3.} 求一个函数，它趋于 $\infty$ 比 $\sqrt{x}$ 更缓慢，但比 $\sqrt{x}/(\log x)^{\alpha}$ 更迅速，其中 $\alpha$ 是任意有理数。[函数 $\sqrt{x}/(\log\log x)$ 就是这样一个函数。从这些例子可以看出，\emph{不完备性}是对数无穷尺度固有的特征。]
+
+\textbf{4.} 当 $x$ 趋于 $\infty$ 时，函数
+\[
+f(x)=\{x^{\alpha}(\log x)^{\alpha'}(\log\log x)^{\alpha''}\}/
+      \{x^{\beta}(\log x)^{\beta'}(\log\log x)^{\beta''}\}
+\]
+表现如何？[如果 $\alpha\ne\beta$，那么
+\[
+f(x)=x^{\alpha-\beta}(\log x)^{\alpha'-\beta'}(\log\log x)^{\alpha''-\beta''}
+\]
+的表现由 $x^{\alpha-\beta}$ 的表现所支配。如果 $\alpha=\beta$，那么 $x$ 的幂消失，$f(x)$ 的表现由 $(\log x)^{\alpha'-\beta'}$ 的表现所支配，除非 $\alpha'=\beta'$，此时它由 $(\log\log x)^{\alpha''-\beta''}$ 的表现所支配。因此，当 $\alpha>\beta$，或 $\alpha=\beta$、$\alpha'>\beta'$，或 $\alpha=\beta$、$\alpha'=\beta'$、$\alpha''>\beta''$ 时，$f(x)\to\infty$；当 $\alpha<\beta$，或 $\alpha=\beta$、$\alpha'<\beta'$，或 $\alpha=\beta$、$\alpha'=\beta'$、$\alpha''<\beta''$ 时，$f(x)\to 0$。]
+
+\textbf{5.} 按照当 $x\to\infty$ 时趋于无穷的快慢，把函数 $x/\sqrt{\log x}$、$x\sqrt{\log x}/\log\log x$、$x\log\log x/\sqrt{\log x}$、$(x\log\log\log x)/\sqrt{\log\log x}$ 排列起来。
+
+\textbf{6.} 按照当 $x\to\infty$ 时趋于零的快慢，把
+\[
+\log\log x/(x\log x),\quad
+(\log x)/x,\quad
+x\log\log x/\sqrt{x^{2}+1},\quad
+\{\sqrt{x+1}\}/x(\log x)^{2}
+\]
+排列起来。
+
+\textbf{7.} 按照当 $x\to +0$ 时趋于零的快慢，把
+\[
+x\log\log(1/x),\quad
+\sqrt{x}/\{\log(1/x)\},\quad
+\sqrt{x\sin x\log(1/x)},\quad
+(1-\cos x)\log(1/x)
+\]
+排列起来。
+
+\textbf{8.} 证明
+\[
+D_{x}\log\log x=1/(x\log x),\quad
+D_{x}\log\log\log x=1/(x\log x\log\log x),
+\]
+依此类推。
+
+\textbf{9.} 证明
+\[
+D_{x}(\log x)^{\alpha}=\alpha/\{x(\log x)^{1-\alpha}\},\quad
+D_{x}(\log\log x)^{\alpha}=\alpha/\{x\log x(\log\log x)^{1-\alpha}\},
+\]
+依此类推。
+
+\hpar{203}{数 $e$}
+现在我们要引入一个数，通常记作 $e$\index{shue@数 $e$}，它在高等数学中极其重要。它和 $\pi$ 一样，是分析学的基本常数之一。
+
+我们把 $e$ 定义为\emph{对数等于 $1$ 的那个数}。换句话说，$e$ 由方程
+\[
+1=\int_{1}^{e}\frac{dt}{t}
+\]
+定义。由于 $\log x$ 是 $x$ 的递增函数（在 §95 的较严格意义下），它只能一次取到值 $1$。因此，我们的定义确实定义了一个确定的数。
+
+现在 $\log xy=\log x+\log y$，于是
+\[
+\log x^{2}=2\log x,\quad
+\log x^{3}=3\log x,\ \dots,\quad
+\log x^{n}=n\log x,
+\]
+其中 $n$ 是任意正整数。因此
+\[
+\log e^{n}=n\log e=n.
+\]
+再者，如果 $p$ 与 $q$ 是任意正整数，而 $e^{p/q}$ 表示 $e^{p}$ 的正的 $q$ 次根，我们有
+\[
+p=\log e^{p}=\log(e^{p/q})^{q}=q\log e^{p/q},
+\]
+所以 $\log e^{p/q}=p/q$。因此，如果 $y$ 取任意正有理数值，而 $e^{y}$ 表示 $e$ 的正的 $y$ 次幂，我们有
+\[
+\log e^{y}=y, \qquad (1)
+\]
+并且 $\log e^{-y}=-\log e^{y}=-y$。因此方程 (1) 对 $y$ 的一切有理数值（正的或负的）都成立。换句话说，只要 $y$ 是有理数且 $e^{y}$ 取正值，方程
+\[
+y=\log x,\quad x=e^{y} \qquad (2)
+\]
+便互为推论。目前我们还没有给指数为无理数的幂 $e^{y}$ 下定义，函数 $e^{y}$ 只对 $y$ 的有理数值有定义。
+
+\textbf{例.} 证明 $2<e<3$。[首先显然有
+\[
+\int_{1}^{2}\frac{dt}{t}<1,
+\]
+所以 $2<e$。另外
+\[
+\int_{1}^{3}\frac{dt}{t}=\int_{1}^{2}\frac{dt}{t}+\int_{2}^{3}\frac{dt}{t}
+  =\int_{0}^{1}\frac{du}{2-u}+\int_{0}^{1}\frac{du}{2+u}
+  =4\int_{0}^{1}\frac{du}{4-u^{2}}>1,
+\]
+所以 $e<3$。]
+% ERRATA: 习题 LXXXIV 第 3 题原文称 alpha 为任意有理数，但所给函数 sqrt{x}/(log log x) 仅当 alpha>0 时才比 sqrt{x}/(log x)^alpha 增长更快；alpha<=0 时结论不成立。译文照译，解答中注明。
+% ERRATA: 习题 LXXXIV 第 6 题第三个函数 x log log x/sqrt{x^2+1} 当 x->infty 时趋于 infinity 而非 0，与题面“趋于零的快慢”不合；译文照译，解答中指出。

@@ -1,0 +1,303 @@
+% Hardy《纯数学教程》第六章分块 ch06-02（§114--§118，习题 XL--XLIII）
+\hpar{114}{复函数的导数}
+迄今我们一直假定 $y=\phi(x)$ 是 $x$ 的纯\emph{实}函数。若 $y$ 是复函数 $\phi(x)+i\psi(x)$，则我们把 $y$ 的导数定义为 $\phi'(x)+i\psi'(x)$。读者不难看出，上面定理 (1)--(5) 在 $\phi(x)$ 为复函数时仍然成立。定理 (6) 与 (7) 对复函数也有相应的形式，但这要用到「复变量的函数」这一一般概念，而我们目前只在少数特殊情形中遇到过这个概念。
+
+\hpar{115}{微分学的记号\index{weifenxuejihao@微分学记号}}
+我们已经说明，我们所说的\emph{导数}常常称为\emph{微分系数}。人们常用的不只是另一个名称，还有另一套记号；函数 $y=\phi(x)$ 的导数常记作下列两个表达式之一：
+\[
+D_{x}y,\quad \frac{dy}{dx}.
+\]
+其中后者最为常用，也最为方便；但读者务必记住，$dy/dx$ 并不表示「某个数 $dy$ 除以另一个数 $dx$」：它表示「把某个运算 $D_{x}$ 或 $d/dx$ 作用于 $y=\phi(x)$ 所得的结果」，而这个运算就是先作商 $\{\phi(x+h)-\phi(x)\}/h$，再令 $h\to 0$。
+
+\begin{remark}
+当然，一种乍看如此奇特的记号若无某种理由，是不会被采用的，理由如下。分数 $\{\phi(x+h)-\phi(x)\}/h$ 的分母 $h$ 是自变量 $x$ 的两个值 $x+h$ 与 $x$ 之差；同样，分子是因变量 $y$ 的相应值 $\phi(x+h)$ 与 $\phi(x)$ 之差。这些差可分别称为 $x$ 与 $y$ 的\emph{增量}\index{zengliang@增量}，记作 $\delta x$ 与 $\delta y$。于是该分数就是 $\delta y/\delta x$，而在许多场合，把这个分数的极限——它与 $\phi'(x)$ 是同一回事——记作 $dy/dx$ 是方便的。但就目前而言，这一记号必须看作纯粹的符号。出现在其中的 $dy$ 与 $dx$ 不能分开，单独拿出来它们什么也不表示：特别地，$dy$ 与 $dx$ 并不表示 $\lim\delta y$ 与 $\lim\delta x$，因为这两个极限都恰好等于零。读者将不得不熟悉这一记号；但只要它还使他感到困惑，明智的做法是避开它，把微分系数写成 $D_{x}y$ 的形式，或者像我们在本章前面几节中所做的那样，使用 $\phi(x)$、$\phi'(x)$ 这样的记号。
+
+不过，在第 VII 章中我们将说明，怎样定义符号 $dx$ 与 $dy$，使它们具有独立的意义，并且使导数 $dy/dx$ 真正成为它们的商。
+\end{remark}
+
+§113 的定理当然可以立刻翻译成这一记号。它们可陈述如下：
+
+\textbf{(1)} 若 $y=y_{1}+y_{2}$，则
+\[
+\frac{dy}{dx}=\frac{dy_{1}}{dx}+\frac{dy_{2}}{dx};
+\]
+
+\textbf{(2)} 若 $y=ky_{1}$，则
+\[
+\frac{dy}{dx}=k\frac{dy_{1}}{dx};
+\]
+
+\textbf{(3)} 若 $y=y_{1}y_{2}$，则
+\[
+\frac{dy}{dx}=y_{1}\frac{dy_{2}}{dx}+y_{2}\frac{dy_{1}}{dx};
+\]
+
+\textbf{(4)} 若 $y=\dfrac{1}{y_{1}}$，则
+\[
+\frac{dy}{dx}=-\frac{1}{y_{1}^{2}}\,\frac{dy_{1}}{dx};
+\]
+
+\textbf{(5)} 若 $y=\dfrac{y_{1}}{y_{2}}$，则
+\[
+\frac{dy}{dx}=\biggl(y_{2}\frac{dy_{1}}{dx}-y_{1}\frac{dy_{2}}{dx}\biggr)\bigg/y_{2}^{2};
+\]
+
+\textbf{(6)} 若 $y$ 是 $x$ 的函数，而 $z$ 是 $y$ 的函数，则
+\[
+\frac{dz}{dx}=\frac{dz}{dy}\,\frac{dy}{dx};
+\]
+
+\textbf{(7)} $\dfrac{dy}{dx}=1\bigg/\biggl(\dfrac{dx}{dy}\biggr)$。
+
+\exgroup{XL}
+
+\textbf{1.} 若 $y=y_{1}y_{2}y_{3}$，则
+\[
+\frac{dy}{dx}=y_{2}y_{3}\,\frac{dy_{1}}{dx}+y_{3}y_{1}\,\frac{dy_{2}}{dx}+y_{1}y_{2}\,\frac{dy_{3}}{dx},
+\]
+而若 $y=y_{1}y_{2}\dots y_{n}$，则
+\[
+\frac{dy}{dx}=\sum_{r=1}^{n}y_{1}y_{2}\dots y_{r-1}y_{r+1}\dots y_{n}\,\frac{dy_{r}}{dx}.
+\]
+特别地，若 $y=z^{n}$，则 $dy/dx=nz^{n-1}(dz/dx)$；而若 $y=x^{n}$，则 $dy/dx=nx^{n-1}$，这已在习题 XXXIX 第 3 题中用别的方法证明过。
+
+\textbf{2.} 若 $y=y_{1}y_{2}\dots y_{n}$，则
+\[
+\frac{1}{y}\,\frac{dy}{dx}=\frac{1}{y_{1}}\,\frac{dy_{1}}{dx}+\frac{1}{y_{2}}\,\frac{dy_{2}}{dx}+\dots+\frac{1}{y_{n}}\,\frac{dy_{n}}{dx}.
+\]
+特别地，若 $y=z^{n}$，则 $\dfrac{1}{y}\,\dfrac{dy}{dx}=\dfrac{n}{z}\,\dfrac{dz}{dx}$。
+
+\hpar{116}{标准形式}
+我们现在来更系统地考察几类最简单的函数的导数形式。
+
+\textbf{A. 多项式\index{duoxiangshi@多项式}。}若 $\phi(x)=a_{0}x^{n}+a_{1}x^{n-1}+\dots+a_{n}$，则
+\[
+\phi'(x)=na_{0}x^{n-1}+(n-1)a_{1}x^{n-2}+\dots+a_{n-1}.
+\]
+有时，把 $x$ 的 $n$ 次多项式的标准形式取为所谓的\emph{二项式形式}更为方便，即
+\[
+a_{0}x^{n}+\binom{n}{1}a_{1}x^{n-1}+\binom{n}{2}a_{2}x^{n-2}+\dots+a_{n}.
+\]
+在这种情形下
+\[
+\phi'(x)=n\left\{a_{0}x^{n-1}+\binom{n-1}{1}a_{1}x^{n-2}+\binom{n-1}{2}a_{2}x^{n-3}+\dots+a_{n-1}\right\}.
+\]
+
+$\phi(x)$ 的二项式形式常象征性地写成
+\[
+(a_{0},a_{1},\dots,a_{n}\mathbin{)\kern-5pt(}x,1)^{n};
+\]
+于是
+\[
+\phi'(x)=n(a_{0},a_{1},\dots,a_{n-1}\mathbin{)\kern-5pt(}x,1)^{n-1}.
+\]
+
+我们以后将看到，$\phi(x)$ 总可以表示为 $n$ 个因子的乘积，形式为
+\[
+\phi(x)=a_{0}(x-\alpha_{1})(x-\alpha_{2})\dots(x-\alpha_{n}),
+\]
+其中各 $\alpha$ 是实数或复数。于是
+\[
+\phi'(x)=a_{0}{\textstyle\sum}(x-\alpha_{2})(x-\alpha_{3})\dots(x-\alpha_{n}),
+\]
+这一记号的意思是：作出一切可能的 $n-1$ 个因子的乘积，并把它们全部加起来。这一结果形式即使在若干个 $\alpha$ 相等时也成立；但这时右边自然有一些项是重复的。读者不难验证，若
+\[
+\phi(x)=a_{0}(x-\alpha_{1})^{m_{1}}(x-\alpha_{2})^{m_{2}}\dots(x-\alpha_{\nu})^{m_{\nu}},
+\]
+则
+\[
+\phi'(x)=a_{0}{\textstyle\sum}m_{1}(x-\alpha_{1})^{m_{1}-1}(x-\alpha_{2})^{m_{2}}\dots(x-\alpha_{\nu})^{m_{\nu}}.
+\]
+
+\exgroup{XLI}
+
+\textbf{1.} 证明：若 $\phi(x)$ 是多项式，则 $\phi'(x)$ 是把 $\phi(x+h)$ 按 $h$ 的幂展开时 $h$ 的系数。
+
+\textbf{2.} 若 $\phi(x)$ 能被 $(x-\alpha)^{2}$ 整除，则 $\phi'(x)$ 能被 $x-\alpha$ 整除；一般地，若 $\phi(x)$ 能被 $(x-\alpha)^{m}$ 整除，则 $\phi'(x)$ 能被 $(x-\alpha)^{m-1}$ 整除。
+
+\textbf{3.} 反之，若 $\phi(x)$ 与 $\phi'(x)$ \emph{都}能被 $x-\alpha$ 整除，则 $\phi(x)$ 能被 $(x-\alpha)^{2}$ 整除；若 $\phi(x)$ 能被 $x-\alpha$ 整除，而 $\phi'(x)$ 能被 $(x-\alpha)^{m-1}$ 整除，则 $\phi(x)$ 能被 $(x-\alpha)^{m}$ 整除。
+
+\textbf{4.} 说明怎样用初等代数运算尽可能完全地确定 $P(x)=0$ 的重根及其重数，其中 $P(x)$ 是多项式。
+
+[若 $H_{1}$ 是 $P$ 与 $P'$ 的最大公因式，$H_{2}$ 是 $H_{1}$ 与 $P''$ 的最大公因式，$H_{3}$ 是 $H_{2}$ 与 $P'''$ 的最大公因式，依此类推，则 $H_{1}H_{3}/H_{2}^{2}=0$ 的根是 $P=0$ 的\emph{二重}根，$H_{2}H_{4}/H_{3}^{2}=0$ 的根是\emph{三重}根，依此类推。但 $H_{1}H_{3}/H_{2}^{2}=0$、$H_{2}H_{4}/H_{3}^{2}=0$、$\dots$ 的解未必能够求出。例如若 $P(x)=(x-1)^{3}(x^{5}-x-7)^{2}$，则 $H_{1}H_{3}/H_{2}^{2}=x^{5}-x-7$，而 $H_{2}H_{4}/H_{3}^{2}=x-1$；第一个方程我们解不出来。]
+
+\textbf{5.} 求下列方程的全部根及其重数：
+\[
+x^{4}+3x^{3}-3x^{2}-11x-6=0,\quad
+x^{6}+2x^{5}-8x^{4}-14x^{3}+11x^{2}+28x+12=0.
+\]
+
+\textbf{6.} 若 $ax^{2}+2bx+c$ 有一个二重根，即具有 $a(x-\alpha)^{2}$ 的形式，则 $2(ax+b)$ 必须能被 $x-\alpha$ 整除，从而 $\alpha=-b/a$。$x$ 的这个值必须满足 $ax^{2}+2bx+c=0$。验证由此得到的条件是 $ac-b^{2}=0$。
+
+\textbf{7.} 方程 $1/(x-a)+1/(x-b)+1/(x-c)=0$ 只有在 $a=b=c$ 时才可能有一对相等的根。（数学 Tripos 考试，1905 年。）
+
+\textbf{8.} 证明：当 $G^{2}+4H^{3}=0$ 时，
+\[
+ax^{3}+3bx^{2}+3cx+d=0
+\]
+有一个二重根，其中 $H=ac-b^{2}$，$G=a^{2}d-3abc+2b^{3}$。
+
+[令 $ax+b=y$，方程化为 $y^{3}+3Hy+G=0$。它必须与 $y^{2}+H=0$ 有一个公共根。]
+
+\textbf{9.} 读者可以验证：若 $\alpha$、$\beta$、$\gamma$、$\delta$ 是
+\[
+ax^{4}+4bx^{3}+6cx^{2}+4dx+e=0
+\]
+的根，则以
+\[
+\frac{1}{12}a\{(\alpha-\beta)(\gamma-\delta)-(\gamma-\alpha)(\beta-\delta)\}
+\]
+以及把 $\alpha$、$\beta$、$\gamma$ 循环置换而得到的另外两个类似表达式为根的方程是
+\[
+4\theta^{3}-g_{2}\theta-g_{3}=0,
+\]
+其中
+\[
+g_{2}=ae-4bd+3c^{2},\quad
+g_{3}=ace+2bcd-ad^{2}-eb^{2}-c^{3}.
+\]
+显然，若 $\alpha$、$\beta$、$\gamma$、$\delta$ 中有两个相等，则这个三次方程的根中有两个相等。利用第 8 题的结果，我们推出 $g_{2}^{3}-27g_{3}^{2}=0$。
+
+\textbf{10. 多项式的罗尔定理\index{luoerdingli@罗尔定理}。}若 $\phi(x)$ 是任一多项式，则在 $\phi(x)=0$ 的任意一对根之间，必有 $\phi'(x)=0$ 的一个根。
+
+这个定理的一般证明——它不仅适用于多项式，也适用于其他类型的函数——将在后面给出。下面的证明是代数证明，只对多项式有效。我们假定 $\alpha$、$\beta$ 是两个相继的根，分别重复 $m$ 次与 $n$ 次，从而
+\[
+\phi(x)=(x-\alpha)^{m}(x-\beta)^{n}\theta(x),
+\]
+其中 $\theta(x)$ 是多项式，它对 $\alpha\le x\le\beta$ 保持同一符号，比如说正号。于是
+\begin{align*}
+\phi'(x)
+&=(x-\alpha)^{m}(x-\beta)^{n}\theta'(x)
++\{m(x-\alpha)^{m-1}(x-\beta)^{n}
++n(x-\alpha)^{m}(x-\beta)^{n-1}\}\theta(x)\\
+&=(x-\alpha)^{m-1}(x-\beta)^{n-1}
+\big[(x-\alpha)(x-\beta)\theta'(x)
++\{m(x-\beta)+n(x-\alpha)\}\theta(x)\big]\\
+&=(x-\alpha)^{m-1}(x-\beta)^{n-1}F(x),
+\end{align*}
+比如说。现在 $F(\alpha)=m(\alpha-\beta)\theta(\alpha)$，$F(\beta)=n(\beta-\alpha)\theta(\beta)$，二者符号相反。因此 $F(x)$，从而 $\phi'(x)$，在 $\alpha$ 与 $\beta$ 之间的某个 $x$ 值处为零。
+
+\hpar{117}{B. 有理函数\index{youlihanshu@有理函数}}
+若
+\[
+R(x)=\frac{P(x)}{Q(x)},
+\]
+其中 $P$ 与 $Q$ 是多项式，则由 §113 的 (5) 立刻得到
+\[
+R'(x)=\frac{P'(x)Q(x)-P(x)Q'(x)}{\{Q(x)\}^{2}},
+\]
+这个公式使我们能够写出任一有理函数的导数。不过，我们得到的这一形式未必是最简单的。若 $Q(x)$ 与 $Q'(x)$ 没有公因子，即若 $Q(x)$ 没有重因子，则它是最简单的。但若 $Q(x)$ 有重因子，则我们得到的 $R'(x)$ 的表达式还能进一步约简。
+
+对有理函数求导时，使用部分分式\index{bufenfenshi@部分分式}的方法常常非常方便。我们假定 $Q(x)$ 如 §116 中那样表示为
+\[
+a_{0}(x-\alpha_{1})^{m_{1}}(x-\alpha_{2})^{m_{2}}\dots(x-\alpha_{\nu})^{m_{\nu}}
+\]
+的形式。代数学专著中证明了\footnote{例如见克里斯特尔（Chrystal）《代数》（\textit{Algebra}）第 i 卷第 151 页起。}，$R(x)$ 可以表示为
+\begin{align*}
+\Pi(x)&+\frac{A_{1,1}}{x-\alpha_{1}}
++\frac{A_{1,2}}{(x-\alpha_{1})^{2}}+\dots
++\frac{A_{1,m_{1}}}{(x-\alpha_{1})^{m_{1}}}\\
+&+\frac{A_{2,1}}{x-\alpha_{2}}
++\frac{A_{2,2}}{(x-\alpha_{2})^{2}}+\dots
++\frac{A_{2,m_{2}}}{(x-\alpha_{2})^{m_{2}}}+\dots
+\end{align*}
+的形式，其中 $\Pi(x)$ 是多项式；也就是说，表示为一个多项式与若干个形如
+\[
+\frac{A}{(x-\alpha)^{p}}
+\]
+的项之和，其中 $\alpha$ 是 $Q(x)=0$ 的根。我们已经知道怎样求多项式的导数；而由 §113 的定理 (4)，或者当 $\alpha$ 为复数时由 §114 中所指出的它的推广，立刻得到：上面最后写出的那个有理函数的导数是
+\[
+-\frac{pA(x-\alpha)^{p-1}}{(x-\alpha)^{2p}}=-\frac{pA}{(x-\alpha)^{p+1}}.
+\]
+
+我们现在能够把一般有理函数 $R(x)$ 的导数写成
+\[
+\Pi'(x)-\frac{A_{1,1}}{(x-\alpha_{1})^{2}}
+-\frac{2A_{1,2}}{(x-\alpha_{1})^{3}}-\dots
+-\frac{A_{2,1}}{(x-\alpha_{2})^{2}}
+-\frac{2A_{2,2}}{(x-\alpha_{2})^{3}}-\dots
+\]
+的形式。顺便我们证明了：\emph{$x^{m}$ 的导数是 $mx^{m-1}$，对一切正的或负的整数 $m$ 都成立}。
+
+本节所讲的方法，在我们需要对一个有理函数求多次导数时特别有用（见习题 XLV）。
+
+\exgroup{XLII}
+
+\textbf{1.} 证明
+\[
+\frac{d}{dx}\left(\frac{x}{1+x^{2}}\right)=\frac{1-x^{2}}{(1+x^{2})^{2}},\quad
+\frac{d}{dx}\left(\frac{1-x^{2}}{1+x^{2}}\right)=-\frac{4x}{(1+x^{2})^{2}}.
+\]
+
+\textbf{2.} 证明
+\[
+\frac{d}{dx}\left(\frac{ax^{2}+2bx+c}{Ax^{2}+2Bx+C}\right)
+=\frac{(ax+b)(Bx+C)-(bx+c)(Ax+B)}{(Ax^{2}+2Bx+C)^{2}}.
+\]
+
+\textbf{3.} 若 $Q$ 有因子 $(x-\alpha)^{m}$，则 $R'$ 的分母（当 $R'$ 约成最简形式时）能被 $(x-\alpha)^{m+1}$ 整除，但不能被 $x-\alpha$ 的更高次幂整除。
+
+\textbf{4.} 在任何情形下，$R'$ 的分母都不可能有\emph{单}因子 $x-\alpha$。因此，任何分母含有单因子的有理函数（例如 $1/x$）都不可能是另一个有理函数的导数。
+
+\hpar{118}{C. 代数函数\index{daishuhanshu@代数函数}}
+前面几节的结果，连同 §113 的定理 (6)，使我们能够求出任一显式代数函数的导数。
+
+这类函数中最重要的是 $x^{m}$，其中 $m$ 是有理数。我们已经看到（§117），当 $m$ 是正的或负的整数时，这个函数的导数是 $mx^{m-1}$；我们现在来证明，这一结果对 $m$ 的一切有理数值都成立。假定 $y=x^{m}=x^{p/q}$，其中 $p$ 与 $q$ 是整数且 $q$ 为正；令 $z=x^{1/q}$，于是 $x=z^{q}$，$y=z^{p}$。则
+\[
+\frac{dy}{dx}=\biggl(\frac{dy}{dz}\biggr)\bigg/\biggl(\frac{dx}{dz}\biggr)
+=\frac{p}{q}z^{p-q}=mx^{m-1}.
+\]
+
+这一结果也可以作为习题 XXXVI 第 3 题的推论得出。因为若 $\phi(x)=x^{m}$，则我们有
+\begin{align*}
+\phi'(x)&=\lim_{h\to 0}\frac{(x+h)^{m}-x^{m}}{h}\\
+&=\lim_{\xi\to x}\frac{\xi^{m}-x^{m}}{\xi-x}=mx^{m-1}.
+\end{align*}
+显然，更一般的公式
+\[
+\frac{d}{dx}(ax+b)^{m}=ma(ax+b)^{m-1}
+\]
+对 $m$ 的一切有理数值也成立。
+
+\emph{隐}代数函数\index{yinhanshu@隐函数}的求导涉及某些理论上的困难，我们将在第 VII 章再回到这个问题。但在实际计算这种函数的导数时，并没有什么实际困难：所用的方法用一个例子便足以说明。假定 $y$ 由方程
+\[
+x^{3}+y^{3}-3axy=0
+\]
+给出。对 $x$ 求导，我们得到
+\[
+x^{2}+y^{2}\frac{dy}{dx}-a\left(y+x\frac{dy}{dx}\right)=0,
+\]
+于是
+\[
+\frac{dy}{dx}=-\frac{x^{2}-ay}{y^{2}-ax}.
+\]
+
+\exgroup{XLIII}
+
+\textbf{1.} 求下列函数的导数：
+\[
+\sqrt{\frac{1+x}{1-x}},\quad
+\sqrt{\frac{ax+b}{cx+d}},\quad
+\sqrt{\frac{ax^{2}+2bx+c}{Ax^{2}+2Bx+C}},\quad
+(ax+b)^{m}(cx+d)^{n}.
+\]
+
+\textbf{2.} 证明
+\[
+\frac{d}{dx}\left\{\frac{x}{\sqrt{a^{2}+x^{2}}}\right\}
+=\frac{a^{2}}{(a^{2}+x^{2})^{3/2}},\quad
+\frac{d}{dx}\left\{\frac{x}{\sqrt{a^{2}-x^{2}}}\right\}
+=\frac{a^{2}}{(a^{2}-x^{2})^{3/2}}.
+\]
+
+\textbf{3.} 当
+\[
+\text{(i)}\ ax^{2}+2hxy+by^{2}+2gx+2fy+c=0,\quad
+\text{(ii)}\ x^{5}+y^{5}-5ax^{2}y^{2}=0
+\]
+时，求 $y$ 的微分系数。
+
+% ERRATA: 习题 XLII 第 2 题原书公式右端漏因子 2，正确结果应为 2[(ax+b)(Bx+C)-(bx+c)(Ax+B)]/(Ax^2+2Bx+C)^2（译文照原书译出，解答册中已订正）。 / In Ex. XLII.2 the printed formula lacks a factor 2 on the right-hand side; the correct result is 2[(ax+b)(Bx+C)-(bx+c)(Ax+B)]/(Ax^2+2Bx+C)^2 (translated as printed; corrected in the solutions).
+% ERRATA: 习题 XLI 第 7 题须假定 a,b,c 为实数；且当 a=b=c 时原方程化为 3/(x-a)=0，根本无根，相等的根只是去分母后二次方程的（增）根。 / Ex. XLI.7 requires a,b,c real; and when a=b=c the equation becomes 3/(x-a)=0, which has no root at all -- the equal root belongs only to the cleared quadratic and is extraneous.
+% ERRATA: 习题 XLII 第 3 题须假定 R=P/Q 已约成最简形式（P 与 Q 互素）；否则结论不成立，如 P=Q=(x-\alpha)^m 时 R'=0。 / Ex. XLII.3 requires R=P/Q in lowest terms (P,Q coprime); otherwise it fails, e.g. P=Q=(x-\alpha)^m gives R'=0.
+% ERRATA: 习题 XLI 第 10 题（多项式罗尔定理）的证明须假定 \phi 为实系数多项式、\alpha,\beta 为相异实根；原文未明言。 / The proof of Ex. XLI.10 (Rolle's theorem for polynomials) tacitly assumes \phi has real coefficients and \alpha,\beta are distinct real roots.

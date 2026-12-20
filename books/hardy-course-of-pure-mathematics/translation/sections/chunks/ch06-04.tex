@@ -1,0 +1,388 @@
+% Hardy《纯数学教程》第六章分块 ch06-04：§121--§124，习题 XLVI
+\hpar{121}{关于导函数的几个一般定理}
+在以下全部讨论中，我们假定 $\phi(x)$ 是 $x$ 的一个函数，它对所考虑的每一个 $x$ 值都有导数 $\phi'(x)$。这一假定当然蕴含 $\phi(x)$ 的连续性。
+
+\begin{theorem}[定理 A：$\phi'(x)$ 的符号的意义]
+若 $\phi'(x_{0})>0$，则对一切小于 $x_{0}$ 而又充分接近 $x_{0}$ 的 $x$ 值，有 $\phi(x)<\phi(x_{0})$；对一切大于 $x_{0}$ 而又充分接近 $x_{0}$ 的 $x$ 值，有 $\phi(x)>\phi(x_{0})$。
+\end{theorem}
+
+这是因为当 $h\to 0$ 时，$\{\phi(x_{0}+h)-\phi(x_{0})\}/h$ 收敛于正的极限 $\phi'(x_{0})$。这只有在 $h$ 充分小时 $\phi(x_{0}+h)-\phi(x_{0})$ 与 $h$ 同号才可能，而这正是定理所断言的。当然，从几何观点看，这一结果是直观的：不等式 $\phi'(x)>0$ 表示曲线 $y=\phi(x)$ 的切线与 $x$ 轴构成正的锐角。读者应当自己叙述 $\phi'(x)<0$ 时的相应定理。
+
+由定理 A 立即推出下面这个重要定理，它通常称为罗尔定理\index{luoerdingli@罗尔定理}（Rolle's Theorem）。鉴于这一定理极为重要，不妨再强调一遍：它的真实性依赖于 $\phi'(x)$ 对所考虑的每一个 $x$ 值都存在的假定。
+
+\begin{theorem}[定理 B]
+若 $\phi(a)=0$ 且 $\phi(b)=0$，则必至少有一个介于 $a$ 与 $b$ 之间的 $x$ 值，使 $\phi'(x)=0$。
+\end{theorem}
+
+有两种可能：第一种是 $\phi(x)$ 在整个区间 $[a,b]$ 上恒等于零。此时 $\phi'(x)$ 在整个区间上也等于零。反之，若 $\phi(x)$ 并不恒等于零，则必有使 $\phi(x)$ 为正或为负的 $x$ 值。例如，设 $\phi(x)$ 有时为正。于是由 §102 的定理 2，存在一个 $x$ 值 $\xi$，它不等于 $a$ 也不等于 $b$，并且 $\phi(\xi)$ 至少不小于 $\phi(x)$ 在该区间中任何其他点的值。而 $\phi'(\xi)$ 必须等于零。因为若它为正，则由定理 A，当 $x$ 大于 $\xi$ 而又充分接近 $\xi$ 时，$\phi(x)$ 将大于 $\phi(\xi)$，于是肯定会有大于 $\phi(\xi)$ 的 $\phi(x)$ 值。类似地可以证明 $\phi'(\xi)$ 不能为负。
+
+\begin{corollary}[推论 1]
+若 $\phi(a)=\phi(b)=k$，则必有介于 $a$ 与 $b$ 之间的 $x$ 值，使 $\phi'(x)=0$。
+\end{corollary}
+
+只需令 $\phi(x)-k=\psi(x)$，再对 $\psi(x)$ 应用定理 B。
+
+\begin{corollary}[推论 2]
+若在某个区间内对一切 $x$ 值都有 $\phi'(x)>0$，则在该整个区间上，$\phi(x)$ 是 $x$ 的递增函数\index{dizenghanshu@递增函数}，这里的递增是 §95 中较严格的意义。
+\end{corollary}
+
+设 $x_{1}$ 与 $x_{2}$ 是所考虑区间中的两个 $x$ 值，且 $x_{1}<x_{2}$。我们要证明 $\phi(x_{1})<\phi(x_{2})$。首先，$\phi(x_{1})$ 不能等于 $\phi(x_{2})$；因为若如此，由定理 B，$x_{1}$ 与 $x_{2}$ 之间必有使 $\phi'(x)=0$ 的 $x$ 值。$\phi(x_{1})$ 也不能大于 $\phi(x_{2})$。因为 $\phi'(x_{1})$ 为正，由定理 A，当 $x$ 大于 $x_{1}$ 而又充分接近 $x_{1}$ 时，$\phi(x)$ 大于 $\phi(x_{1})$。由此可知，$x_{1}$ 与 $x_{2}$ 之间有一个 $x$ 值 $x_{3}$，使 $\phi(x_{3})=\phi(x_{1})$；于是由定理 B，$x_{1}$ 与 $x_{3}$ 之间有使 $\phi'(x)=0$ 的 $x$ 值。
+
+\begin{corollary}[推论 3]
+若所考虑的区间 $[a,b]$ 包含有限个例外 $x$ 值，在这些点上 $\phi'(x)$ 不存在或不为正，但 $\phi(x)$ 即使在这些例外 $x$ 值处也连续，则推论 2 的结论仍然成立。
+\end{corollary}
+
+显然，只需考虑只有一个例外 $x$ 值、且它对应于区间一端（比如 $a$）的情形。若 $a<x_{1}<x_{2}<b$，我们可以选取 $a+\epsilon$ 使 $a+\epsilon<x_{1}$，并且在 $[a+\epsilon,b]$ 上处处有 $\phi'(x)>0$，于是由推论 2 得 $\phi(x_{1})<\phi(x_{2})$。剩下的只需证明 $\phi(a)<\phi(x_{1})$。现在，当 $x_{1}$ 向 $a$ 减小时，$\phi(x_{1})$ 稳定地、且在较严格的意义下减小，所以
+\[
+\phi(a)=\phi(a+0)=\lim_{x_{1}\to a+0}\phi(x_{1})<\phi(x_{1}).
+\]
+
+\begin{corollary}[推论 4]
+若在整个区间 $[a,b]$ 上 $\phi'(x)>0$，且 $\phi(a)\geq 0$，则 $\phi(x)$ 在整个区间 $[a,b]$ 上为正。
+\end{corollary}
+
+\begin{remark}
+读者应当把这些推论中的第二个与定理 A 非常仔细地加以比较。若像在定理 A 中那样，只假定 $\phi'(x)$ 在\emph{单独一点 $x=x_{0}$} 处为正，则当 $x_{1}$ 与 $x_{2}$ 充分接近 $x_{0}$ 且 $x_{1}<x_{0}<x_{2}$ 时，我们可以证明 $\phi(x_{1})<\phi(x_{2})$。因为由定理 A，$\phi(x_{1})<\phi(x_{0})$ 而 $\phi(x_{2})>\phi(x_{0})$。但这并不能证明存在一个包含 $x_{0}$ 的区间，在其上 $\phi(x)$ 处处是稳定递增的函数，因为 $x_{1}$ 与 $x_{2}$ 位于 $x_{0}$ 两侧这一假定对我们的结论是必不可少的。我们马上还要回到这一点，并用一个具体例子加以说明（§124）。
+\end{remark}
+
+\hpar{122}{极大值与极小值}
+当 $x=\xi$ 时 $\phi(x)$ 所取的值 $\phi(\xi)$，若它大于 $\phi(x)$ 在 $x=\xi$ 的紧邻附近所取的任何其他值，即若能找到一个 $x$ 值的区间 $[\xi-\epsilon,\xi+\epsilon]$，使得当 $\xi-\epsilon<x<\xi$ 以及当 $\xi<x<\xi+\epsilon$ 时都有 $\phi(\xi)>\phi(x)$，我们就称 $\phi(\xi)$ 是一个\emph{极大值}\index{jidazhi@极大值}；\emph{极小值}\index{jixiaozhi@极小值}以类似方式定义。于是，在图 39 中，点 $A$ 对应于极大值，点 $B$ 对应于图中所示函数的极小值。应当注意，$A_{3}$ 对应于极大值、$B_{1}$ 对应于极小值这一事实，与函数在 $B_{1}$ 处的值大于在 $A_{3}$ 处的值这一事实毫无矛盾。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,gray] (-0.4,0) -- (10.6,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.4) -- (0,4.6) node[above] {$y$};
+  \draw[deepblue,very thick,smooth] plot coordinates
+    {(0.2,0.7) (1.0,3.4) (1.8,1.6) (2.7,0.9) (3.8,2.6) (4.7,3.9)
+     (5.6,2.2) (6.3,2.05) (7.0,2.2) (7.9,1.0) (8.8,0.6) (9.6,1.5) (10.2,1.15)};
+  \foreach \p/\lab/\col in {(1.0,3.4)/$A_1$/softred,(2.7,0.9)/$B_1$/softgreen,
+      (4.7,3.9)/$A_2$/softred,(6.3,2.05)/$C$/softpurple,
+      (8.8,0.6)/$B_2$/softgreen,(9.6,1.5)/$A_3$/softred}{
+    \fill[\col] \p circle (2.6pt);
+    \node[\col,above=3pt] at \p {\lab};}
+  \node[softred] at (8.8,3.9) {极大值点 $A$};
+  \node[softgreen] at (8.8,3.35) {极小值点 $B$};
+  \node[softpurple] at (8.8,2.8) {$C$：导数为零而非极值};
+\end{tikzpicture}
+\caption{图 39：极大值点 $A$ 与极小值点 $B$；$B_{1}$ 处的函数值可以大于 $A_{3}$ 处的函数值（示意图）。}
+\end{figure}
+
+\begin{theorem}[定理 C]
+$\phi(x)$ 在 $x=\xi$ 处取极大值或极小值的\emph{必要}条件是 $\phi'(\xi)=0$。\footnote{一个连续但没有导数的函数可以有极大值和极小值。我们当然假定导数存在。}
+\end{theorem}
+
+这由定理 A 立即得出。这一条件不是\emph{充分}的，看一眼图中的点 $C$ 便很清楚。例如，若 $y=x^{3}$，则 $\phi'(x)=3x^{2}$，它在 $x=0$ 时为零。但 $x=0$ 既不给出 $x^{3}$ 的极大值，也不给出极小值，这从 $x^{3}$ 的图象形状（图 10，第 45 页）是显然的。
+
+但\emph{若 $\phi'(\xi)=0$，且对一切小于 $\xi$ 而又接近 $\xi$ 的 $x$ 值有 $\phi'(x)>0$，对一切大于 $\xi$ 而又接近 $\xi$ 的 $x$ 值有 $\phi'(x)<0$，则在 $x=\xi$ 处肯定有极大值}；若这两个不等式的符号反过来，则肯定有极小值。因为这时（由 §121 的推论 3）可以确定一个区间 $[\xi-\epsilon,\xi]$，在其上 $\phi(x)$ 随 $x$ 递增；又可以确定一个区间 $[\xi,\xi+\epsilon]$，在其上 $\phi(x)$ 随 $x$ 递增而递减：而这显然保证 $\phi(\xi)$ 是极大值。
+
+这一结果也可以这样叙述。若 $\phi'(x)$ 的符号在 $x=\xi$ 处由正变负，则 $x=\xi$ 给出 $\phi(x)$ 的极大值；若 $\phi'(x)$ 的符号以相反的方式改变，则 $x=\xi$ 给出极小值。
+
+\hpar{123}{}
+还有另一种叙述极大值或极小值条件的方式，它常常很有用。设 $\phi(x)$ 有二阶导数 $\phi''(x)$：这当然并不由 $\phi'(x)$ 的存在推出，正如 $\phi'(x)$ 的存在并不由 $\phi(x)$ 的存在推出一样。但在我们目前可能遇到的情形中，这一条件一般是满足的。
+
+\begin{theorem}[定理 D]
+若 $\phi'(\xi)=0$ 且 $\phi''(\xi)\neq 0$，则 $\phi(x)$ 在 $x=\xi$ 处有极大值或极小值：当 $\phi''(\xi)<0$ 时为极大值，当 $\phi''(\xi)>0$ 时为极小值。
+\end{theorem}
+
+例如，设 $\phi''(\xi)<0$。于是由定理 A，当 $x$ 小于 $\xi$ 而又充分接近 $\xi$ 时，$\phi'(x)$ 为负；当 $x$ 大于 $\xi$ 而又充分接近 $\xi$ 时，$\phi'(x)$ 为正。于是 $x=\xi$ 给出极大值。
+
+\hpar{124}{}
+\begin{remark}
+在前面的讨论中（最后一节除外），我们只是假定了 $\phi(x)$ 对所考虑区间中的每一个 $x$ 值都有导数。若这一条件不满足，上述定理便不再成立。例如，定理 B 对函数
+\[
+y=1-\sqrt{x^{2}}
+\]
+便不成立，其中平方根取正值。该函数的图象如图 40 所示。这里 $\phi(-1)=\phi(1)=0$；但从图中显然可见，$\phi'(x)$ 在 $x$ 为负时等于 $1$，在 $x$ 为正时等于 $-1$，永不为零。当 $x=0$ 时没有导数，图象在 $P$ 处也没有切线。而在这种情形下，$x=0$ 显然给出 $\phi(x)$ 的极大值，但 $\phi'(0)$ 由于不存在，不能等于零，所以极大值的判别法失效。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \draw[->,gray] (-2.2,0) -- (2.2,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.5) -- (0,1.9) node[above] {$y$};
+  \draw[deepblue,very thick] (-1.7,-0.7) -- (0,1) -- (1.7,-0.7);
+  \fill[softred] (0,1) circle (2.6pt) node[above right,softred] {$P$（无切线）};
+  \fill[softorange] (-1,0) circle (2.4pt) node[below left] {$-1$};
+  \fill[softorange] (1,0) circle (2.4pt) node[below right] {$1$};
+  \node[deepblue] at (-1.25,0.85) {$\phi'(x)=1$};
+  \node[deepblue] at (1.25,0.85) {$\phi'(x)=-1$};
+  \node at (0,-0.95) {$y=1-\sqrt{x^{2}}=1-|x|$};
+\end{tikzpicture}
+\caption{图 40：$y=1-\sqrt{x^{2}}$ 在 $x=0$ 处取得极大值，但那里导数不存在。}
+\end{figure}
+
+然而，我们所假定的只是导数 $\phi'(x)$ 的存在。特别是，有一个假定我们并没有作出，那就是\emph{$\phi'(x)$ 本身是连续函数}。这引出一个相当微妙、但仍非常有趣的问题。一个函数 $\phi(x)$ 能否对一切 $x$ 值都有导数，而这导数本身却不连续？换言之，一条曲线能否在每一点都有切线，而切线的方向却不连续变化？读者若思考这问题的意思，并试图凭常识回答，多半会倾向于回答\emph{不能}。然而，不难看出这一回答是错的。
+
+考虑函数 $\phi(x)$，当 $x\neq 0$ 时由方程
+\[
+\phi(x)=x^{2}\sin(1/x)
+\]
+定义，并设 $\phi(0)=0$。于是 $\phi(x)$ 对一切 $x$ 值都连续。若 $x\neq 0$，则
+\[
+\phi'(x)=2x\sin(1/x)-\cos(1/x);
+\]
+而
+\[
+\phi'(0)=\lim_{h\to 0}\frac{h^{2}\sin(1/h)}{h}=0.
+\]
+于是 $\phi'(x)$ 对一切 $x$ 值都存在。但 $\phi'(x)$ 在 $x=0$ 处不连续；因为当 $x\to 0$ 时 $2x\sin(1/x)$ 趋于 $0$，而 $\cos(1/x)$ 在不定极限 $-1$ 与 $1$ 之间振荡\index{zhendang@振荡}，所以 $\phi'(x)$ 也在同样的极限之间振荡。
+
+实质上是同一个例子，也能使我们说明 §121 末尾提到的那一点。设当 $x\neq 0$ 时
+\[
+\phi(x)=x^{2}\sin(1/x)+ax,
+\]
+其中 $0<a<1$，并设 $\phi(0)=0$。于是 $\phi'(0)=a>0$。这样，§121 定理 A 的条件得到满足。但若 $x\neq 0$，则
+\[
+\phi'(x)=2x\sin(1/x)-\cos(1/x)+a,
+\]
+当 $x\to 0$ 时它在不定极限 $a-1$ 与 $a+1$ 之间振荡。由于 $a-1<0$，我们可以找到任意接近 $0$ 的 $x$ 值，使 $\phi'(x)<0$；因此不可能找到任何包含 $x=0$ 的区间，使 $\phi(x)$ 在其上处处是 $x$ 的稳定递增函数。
+
+然而，$\phi'(x)$ 不可能具有第 V 章（习题 xxxvii 第 18 题）所称的``简单''间断；例如，不可能有 $\phi'(x)\to a$（当 $x\to +0$）、$\phi'(x)\to b$（当 $x\to -0$）且 $\phi'(0)=c$，除非 $a=b=c$，而在这种情形下 $\phi'(x)$ 在 $x=0$ 处连续。证明见 §125，习题 xlvii 第 3 题。
+\end{remark}
+
+\exgroup{XLVI}
+
+\textbf{1.} 当 $\phi(x)=(x-a)^{m}(x-b)^{n}$ 或 $\phi(x)=(x-a)^{m}(x-b)^{n}(x-c)^{p}$ 时验证定理 B，其中 $m$、$n$、$p$ 为正整数，且 $a<b<c$。
+
+[第一个函数在 $x=a$ 与 $x=b$ 时为零。而
+\[
+\phi'(x)=(x-a)^{m-1}(x-b)^{n-1}\{(m+n)x-mb-na\}
+\]
+在 $x=(mb+na)/(m+n)$ 时为零，该值介于 $a$ 与 $b$ 之间。在第二种情形下，我们需要验证二次方程
+\[
+(m+n+p)x^{2}-\{m(b+c)+n(c+a)+p(a+b)\}x+mbc+nca+pab=0
+\]
+在 $a$ 与 $b$ 之间以及在 $b$ 与 $c$ 之间各有根。]
+
+\textbf{2.} 证明多项式
+\[
+2x^{3}+3x^{2}-12x+7,\qquad 3x^{4}+8x^{3}-6x^{2}-24x+19
+\]
+当 $x>1$ 时为正。
+
+\textbf{3.} 证明 $x-\sin x$ 在任意 $x$ 值区间上都是递增函数，而 $\tan x-x$ 当 $x$ 从 $-\frac{1}{2}\pi$ 递增到 $\frac{1}{2}\pi$ 时递增。对哪些 $a$ 值，$ax-\sin x$ 是 $x$ 的稳定递增或稳定递减函数？
+
+\textbf{4.} 证明 $\tan x-x$ 也从 $x=\frac{1}{2}\pi$ 到 $x=\frac{3}{2}\pi$、从 $x=\frac{3}{2}\pi$ 到 $x=\frac{5}{2}\pi$ 等等递增，并由此推出方程 $\tan x=x$ 在每一个这样的区间中恰有一个根（参看习题 xvii 第 4 题）。
+
+\textbf{5.} 由第 3 题推出：若 $x>0$，则 $\sin x-x<0$；由此推出 $\cos x-1+\frac{1}{2}x^{2}>0$；再由此推出 $\sin x-x+\frac{1}{6}x^{3}>0$。并且，一般地，证明若
+\begin{align*}
+C_{2m}&=\cos x-1+\frac{x^{2}}{2!}-\dots-(-1)^{m}\frac{x^{2m}}{(2m)!},\\
+S_{2m+1}&=\sin x-x+\frac{x^{3}}{3!}-\dots-(-1)^{m}\frac{x^{2m+1}}{(2m+1)!},
+\end{align*}
+且 $x>0$，则 $C_{2m}$ 与 $S_{2m+1}$ 依 $m$ 为奇数或偶数而分别为正或为负。
+
+\textbf{6.} 若 $f(x)$ 与 $f''(x)$ 连续，并且在区间 $[a,b]$ 的每一点同号，则该区间至多包含方程 $f(x)=0$、$f'(x)=0$ 中任一个方程的一个根。
+
+\textbf{7.} 函数 $u$、$v$ 及其导数 $u'$、$v'$ 在某个 $x$ 值区间上处处连续，并且 $uv'-u'v$ 在该区间的任何一点都不为零。证明：在 $u=0$ 的任意两个根之间必有 $v=0$ 的一个根，反之亦然。当 $u=\cos x$、$v=\sin x$ 时验证这一定理。
+
+[若 $v$ 在 $u=0$ 的两个根（比如 $\alpha$ 与 $\beta$）之间不为零，则函数 $u/v$ 在整个区间 $[\alpha,\beta]$ 上连续，并在其端点为零。于是 $(u/v)'=(u'v-uv')/v^{2}$ 必在 $\alpha$ 与 $\beta$ 之间为零，这与我们的假设矛盾。]
+
+\textbf{8.} 确定 $(x-1)^{2}(x+2)$、$x^{3}-3x$、$2x^{3}-3x^{2}-36x+10$、$4x^{3}-18x^{2}+27x-7$、$3x^{4}-4x^{3}+1$、$x^{5}-15x^{3}+3$ 的极大值与极小值（如有）。在每种情形下画出该函数图象的形状草图。
+
+[例如，考虑最后一个函数。这里 $\phi'(x)=5x^{2}(x^{2}-9)$，它在 $x=-3$、$x=0$ 与 $x=3$ 时为零。不难看出 $x=-3$ 给出极大值、$x=3$ 给出极小值，而 $x=0$ 两者都不给出，因为 $\phi'(x)$ 在 $x=0$ 的两侧都为负。]
+
+\textbf{9.} 讨论函数 $(x-a)^{m}(x-b)^{n}$ 的极大值与极小值，其中 $m$ 与 $n$ 为任意正整数，考虑依 $m$ 与 $n$ 为奇数或偶数而出现的各种情形。画出该函数的图象草图。
+
+\textbf{10.} 类似地讨论函数 $(x-a)(x-b)^{2}(x-c)^{3}$，区分对应于 $a$、$b$、$c$ 相对大小的不同假设的图象的各种形式。
+
+\textbf{11.} 证明 $(ax+b)/(cx+d)$ 没有极大值也没有极小值，无论 $a$、$b$、$c$、$d$ 取什么值。画出该函数的图象。
+
+\textbf{12.} 讨论函数
+\[
+y=(ax^{2}+2bx+c)/(Ax^{2}+2Bx+C)
+\]
+的极大值与极小值，其中分母有复根。
+
+[我们可以假定 $a$ 与 $A$ 为正。导数在
+\[
+(ax+b)(Bx+C)-(Ax+B)(bx+c)=0\qquad (1)
+\]
+时为零。此方程必须有实根。因为若不然，导数将始终同号，而这是不可能的，因为 $y$ 对一切 $x$ 值都连续，并且当 $x\to+\infty$ 或 $x\to-\infty$ 时 $y\to a/A$。不难验证：曲线与直线 $y=a/A$ 恰交于一点；并且依 $b/a>B/A$ 或 $b/a<B/A$，它对充分大的正 $x$ 值位于该直线上方、对充分大的负 $x$ 值位于该直线下方，或者反之。于是，方程 (1) 代数上较大的根在 $b/a>B/A$ 时给出极大值，在相反情形下给出极小值。]
+
+\textbf{13.} 极大值与极小值本身，就是使 $ax^{2}+2bx+c-\lambda(Ax^{2}+2Bx+C)$ 成为完全平方的那些 $\lambda$ 值。[这就是 $y=\lambda$ 与曲线相切的条件。]
+
+\textbf{14.} 一般地，$R(x)=P(x)/Q(x)$ 的极大值与极大值，都在由条件``$P(x)-\lambda Q(x)=0$ 有一对等根''所得到的那些 $\lambda$ 值之中。
+
+\textbf{15.} 若 $Ax^{2}+2Bx+C=0$ 有实根，则采用如下做法是方便的。我们有
+\[
+y-(a/A)=(\lambda x+\mu)/\{A(Ax^{2}+2Bx+C)\},
+\]
+其中 $\lambda=bA-aB$，$\mu=cA-aC$。再以 $\xi$ 记 $\lambda x+\mu$，以 $\eta$ 记 $(A/\lambda^{2})(Ay-a)$，便得到形如
+\[
+\eta=\xi/\{(\xi-p)(\xi-q)\}
+\]
+的方程。
+
+这种从 $(x,y)$ 到 $(\xi,\eta)$ 的变换，无非是保持坐标轴彼此平行的原点平移、沿每条坐标轴的尺度改变，以及（若 $\lambda<0$）横坐标轴方向的反转；所以，作为 $x$ 的函数来考虑的 $y$ 的极小值，对应于作为 $\xi$ 的函数来考虑的 $\eta$ 的极小值，反之亦然；极大值也类似。
+
+$\eta$ 对 $\xi$ 的导数在
+\[
+(\xi-p)(\xi-q)-\xi(\xi-p)-\xi(\xi-q)=0
+\]
+时为零，即在 $\xi^{2}=pq$ 时为零。于是，若 $p$ 与 $q$ 同号，导数有两个根；若它们异号，则没有根。在后一种情形下，$\eta$ 的图象形状如图 41a 所示。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+  \draw[->,gray] (-2.6,0) -- (2.6,0) node[right] {$\xi$};
+  \draw[->,gray] (0,-2.4) -- (0,2.4) node[above] {$\eta$};
+  \draw[softorange,dashed] (-1,-2.3) -- (-1,2.3) node[above] {$p$};
+  \draw[softorange,dashed] (1,-2.3) -- (1,2.3) node[above] {$q$};
+  \draw[deepblue,very thick,domain=-2.5:-1.18,samples=60] plot (\x,{\x/(\x*\x-1)});
+  \draw[deepblue,very thick,domain=-0.82:0.82,samples=60] plot (\x,{\x/(\x*\x-1)});
+  \draw[deepblue,very thick,domain=1.18:2.5,samples=60] plot (\x,{\x/(\x*\x-1)});
+  \node at (0,-2.85) {图 41a：$p,q$ 异号};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+  \draw[->,gray] (-2.6,0) -- (3.4,0) node[right] {$\xi$};
+  \draw[->,gray] (0,-2.4) -- (0,2.4) node[above] {$\eta$};
+  \draw[softorange,dashed] (0.8,-2.3) -- (0.8,2.3) node[above] {$p$};
+  \draw[softorange,dashed] (2.2,-2.3) -- (2.2,2.3) node[above] {$q$};
+  \draw[deepblue,very thick,smooth] plot coordinates {(-2.5,0.25) (-1.33,-0.55) (0,0) (0.62,1.9)};
+  \draw[deepblue,very thick,smooth] plot coordinates {(0.98,-2.1) (1.33,-1.15) (2.02,-2.1)};
+  \draw[deepblue,very thick,smooth] plot coordinates {(2.38,2.1) (3.3,0.45)};
+  \fill[softgreen] (-1.33,-0.55) circle (3pt) node[below left] {$-\sqrt{pq}$};
+  \fill[softred] (1.33,-1.15) circle (3pt) node[below] {$\sqrt{pq}$};
+  \node at (0.4,-2.85) {图 41b：$p,q$ 为正};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.62,>=Stealth]
+  \draw[->,gray] (-2.8,0) -- (2.8,0) node[right] {$\xi$};
+  \draw[->,gray] (0,-1.6) -- (0,2.6) node[above] {$\eta$};
+  \draw[softorange,dashed] (1,-1.5) -- (1,2.5) node[above] {$p=q$};
+  \draw[deepblue,very thick,domain=-2.7:0.62,samples=80] plot (\x,{0.55*\x/(\x-1)^2});
+  \draw[deepblue,very thick,domain=1.42:2.7,samples=60] plot (\x,{0.55*\x/(\x-1)^2});
+  \fill[softgreen] (-1,-0.1375) circle (3pt) node[below left] {$-p$};
+  \node at (0,-2.05) {图 41c：$p=q$};
+\end{tikzpicture}
+\caption{图 41：$\eta=\xi/\{(\xi-p)(\xi-q)\}$ 的图象（示意图）。}
+\end{figure}
+
+当 $p$ 与 $q$ 为正时，图象的一般形状如图 41b 所示，并且不难看出 $\xi=\sqrt{pq}$ 给出极大值、$\xi=-\sqrt{pq}$ 给出极小值。\footnote{极大值是 $-1/(\sqrt{p}-\sqrt{q})^{2}$，极小值是 $-1/(\sqrt{p}+\sqrt{q})^{2}$，后者较大。}
+
+在 $p=q$ 的特殊情形下，函数为
+\[
+\eta=\xi/(\xi-p)^{2},
+\]
+其图象形状如图 41c 所示。
+
+前面的讨论在 $\lambda=0$（即 $a/A=b/B$）时失效。但在这种情形下，我们有
+\begin{align*}
+y-(a/A)&=\mu/\{A(Ax^{2}+2Bx+C)\}\\
+&=\mu/\{A^{2}(x-x_{1})(x-x_{2})\},
+\end{align*}
+比如说，而 $dy/dx=0$ 给出唯一的值 $x=\frac{1}{2}(x_{1}+x_{2})$。画出图象便可清楚地看到，依 $\mu$ 为正或为负，这一值给出极大值或极小值。图 42 所示的图象对应于前一种情形。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+  \draw[->,gray] (-3.2,0) -- (3.2,0) node[right] {$x$};
+  \draw[->,gray] (0,-2.2) -- (0,2.6) node[above] {$y-a/A$};
+  \draw[softorange,dashed] (-1.4,-2.1) -- (-1.4,2.5) node[above] {$x_1$};
+  \draw[softorange,dashed] (1.4,-2.1) -- (1.4,2.5) node[above] {$x_2$};
+  \draw[deepblue,very thick,smooth] plot coordinates {(-3.1,0.18) (-1.75,1.1) (-1.52,2.4)};
+  \draw[deepblue,very thick,smooth] plot coordinates {(-1.28,-2.0) (0,-0.85) (1.28,-2.0)};
+  \draw[deepblue,very thick,smooth] plot coordinates {(1.52,2.4) (1.75,1.1) (3.1,0.18)};
+  \fill[softred] (0,-0.85) circle (2.6pt) node[below] {$\frac{x_1+x_2}{2}$（极大值）};
+\end{tikzpicture}
+\caption{图 42：$\lambda=0$、$\mu>0$ 时 $y-a/A$ 的图象（示意图）。}
+\end{figure}
+
+[用纯代数方法对一般函数 $y=(ax^{2}+2bx+c)/(Ax^{2}+2Bx+C)$ 的完整讨论，见克里斯托尔（Chrystal）的《代数学》（\textit{Algebra}）第 i 卷第 464--467 页。]
+
+\textbf{16.} 证明：若 $\gamma$ 介于 $\alpha$ 与 $\beta$ 之间，则 $(x-\alpha)(x-\beta)/(x-\gamma)$ 当 $x$ 变化时取一切实数值；否则，它取除一个长度为 $4\sqrt{|\alpha-\gamma||\beta-\gamma|}$ 的区间中所包含的值以外的全部值。
+
+\textbf{17.} 证明
+\[
+y=\frac{x^{2}+2x+c}{x^{2}+4x+3c}
+\]
+当 $0<c<1$ 时可以取任意实数值，并画出这种情形下该函数的图象。（数学荣誉学位考试，1910 年。）
+
+\textbf{18.} 确定形如 $(ax^{2}+2bx+c)/(Ax^{2}+2Bx+C)$ 的函数，它在 $x=1$ 与 $x=-1$ 时的转折值（即极大值或极小值）分别为 $2$ 与 $3$，并且在 $x=0$ 时的值为 $2.5$。（数学荣誉学位考试，1908 年。）
+
+\textbf{19.} $(x+a)(x+b)/\{(x-a)(x-b)\}$ 的极大值与极小值，其中 $a$ 与 $b$ 为正，分别是
+\[
+-\left(\frac{\sqrt{a}+\sqrt{b}}{\sqrt{a}-\sqrt{b}}\right)^{2},\qquad
+-\left(\frac{\sqrt{a}-\sqrt{b}}{\sqrt{a}+\sqrt{b}}\right)^{2}.
+\]
+
+\textbf{20.} $(x-1)^{2}/(x+1)^{3}$ 的最大值是 $\frac{2}{27}$。
+
+\textbf{21.} 讨论
+\begin{gather*}
+x(x-1)/(x^{2}+3x+3),\qquad x^{4}/\{(x-1)(x-3)^{3}\},\\
+(x-1)^{2}(3x^{2}-2x-37)/\{(x+5)^{2}(3x^{2}-14x-1)\}
+\end{gather*}
+的极大值与极小值。（数学荣誉学位考试，1898 年。）
+
+[若把最后一个函数记作 $P(x)/Q(x)$，将会发现
+\[
+P'Q-PQ'=72(x-7)(x-3)(x-1)(x+1)(x+2)(x+5).]
+\]
+
+\textbf{22.} 求 $a\cos x+b\sin x$ 的极大值与极小值。把该函数表示成 $A\cos(x-a)$ 的形式来验证结果。
+
+\textbf{23.} 求
+\[
+a^{2}\cos^{2}x+b^{2}\sin^{2}x,\qquad
+A\cos^{2}x+2H\cos x\sin x+B\sin^{2}x
+\]
+的极大值与极小值。
+
+\textbf{24.} 证明 $\sin(x+a)/\sin(x+b)$ 没有极大值也没有极小值。画出该函数的图象。
+
+\textbf{25.} 证明函数
+\[
+\frac{\sin^{2}x}{\sin(x+a)\sin(x+b)}\qquad(0<a<b<\pi)
+\]
+有无穷多个等于 $0$ 的极小值和无穷多个等于
+\[
+-4\sin a\sin b/\sin^{2}(a-b)
+\]
+的极大值。（数学荣誉学位考试，1909 年。）
+
+\textbf{26.} $a^{2}\sec^{2}x+b^{2}\csc^{2}x$ 的最小值是 $(a+b)^{2}$。
+
+\textbf{27.} 证明 $\tan 3x\cot 2x$ 不能介于 $\frac{1}{9}$ 与 $\frac{3}{2}$ 之间。
+
+\textbf{28.} 证明：若一个直角三角形的斜边与另一边长度之和给定，则当这两边之间的夹角为 $60^{\circ}$ 时，该三角形的面积最大。（数学荣誉学位考试，1909 年。）
+
+\textbf{29.} 过定点 $(a,b)$ 作一条直线，交坐标轴 $OX$、$OY$ 于 $P$ 与 $Q$。证明 $PQ$、$OP+OQ$ 与 $OP\cdot OQ$ 的最小值分别是 $(a^{2/3}+b^{2/3})^{3/2}$、$(\sqrt{a}+\sqrt{b})^{2}$ 与 $4ab$。
+
+\textbf{30.} 椭圆的一条切线交坐标轴于 $P$ 与 $Q$。证明 $PQ$ 的最小值等于该椭圆的半轴之和。
+
+\textbf{31.} 求圆锥曲线
+\[
+ax^{2}+2hxy+by^{2}=1
+\]
+的轴的长度与方向。
+
+[与 $x$ 轴成 $\theta$ 角的半直径长度 $r$ 由
+\[
+1/r^{2}=a\cos^{2}\theta+2h\cos\theta\sin\theta+b\sin^{2}\theta
+\]
+给出。$r$ 取极大值或极小值的条件是 $\tan 2\theta=2h/(a-b)$。从这两个方程中消去 $\theta$，我们得到
+\[
+\{a-(1/r^{2})\}\{b-(1/r^{2})\}=h^{2}.]
+\]
+
+\textbf{32.} $x^{m}y^{n}$ 的最大值，其中 $x$ 与 $y$ 为正且 $x+y=k$，是
+\[
+m^{m}n^{n}k^{m+n}/(m+n)^{m+n}.
+\]
+
+\textbf{33.} $ax+by$ 的最大值，其中 $x$ 与 $y$ 为正且 $x^{2}+xy+y^{2}=3\kappa^{2}$，是
+\[
+2\kappa\sqrt{a^{2}-ab+b^{2}}.
+\]
+
+[若 $ax+by$ 为极大值，则 $a+b(dy/dx)=0$。$x$ 与 $y$ 之间的关系给出 $(2x+y)+(x+2y)(dy/dx)=0$。令 $dy/dx$ 的两个值相等。]
+
+\textbf{34.} 若 $\theta$ 与 $\phi$ 是由关系 $a\sec\theta+b\sec\phi=c$ 相联系的锐角，其中 $a$、$b$、$c$ 为正，则当 $\theta=\phi$ 时 $a\cos\theta+b\cos\phi$ 最小。
+
+% ERRATA: §123 定理 D 的证明中，原书在 phi''(xi)<0 时写 phi'(x) 在 xi 左侧为负、右侧为正，
+% 与定理 A 应用于 phi' 所得符号恰好相反（应为左侧为正、右侧为负）；译文照译。
+% ERRATA: 习题 XLVI 第 14 题原书作 "the maxima and maxima"，第二个 maxima 疑为 minima 之误；译文照译。
+% ERRATA: 习题 XLVI 第 19、21 题原书分式排版省略分母括号，译文按通常读法补明分母为乘积。
+% ERRATA: 习题 XLVI 第 15 题原书公式 y-(a/A)=(lambda x+mu)/{A(Ax^2+2Bx+C)} 中
+% lambda x 应为 2 lambda x（因 A(ax^2+2bx+c)-a(Ax^2+2Bx+C)=2(bA-aB)x+(cA-aC)）；
+% 译文照译，解答册中用改正后的仿射变换。

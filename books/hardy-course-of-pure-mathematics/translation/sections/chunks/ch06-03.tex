@@ -1,0 +1,346 @@
+% Hardy《纯数学教程》第六章分块 ch06-03（§119--§120，习题 XLIV、XLV）
+\hpar{119}{D. 超越函数\index{chaoyuehanshu@超越函数}}
+我们已经证明过（习题 XXXIX 第 4 题）
+\[
+D_{x} \sin x =  \cos x, \quad
+D_{x} \cos x = -\sin x.
+\]
+
+利用 §113 的定理 (4) 与 (5)，读者不难验证
+\begin{alignat*}{2}
+D_{x} \tan x &= \sec^{2} x,          & D_{x} \cot x &= -\csc^{2} x,\\
+D_{x} \sec x &= \tan x \sec x, \quad & D_{x} \csc x &= -\cot x\csc x.
+\end{alignat*}
+再利用定理 (7)，便可求出通常的反三角函数\index{fansanjiaohanshu@反三角函数}的导数。读者应验证下列公式：
+\begin{alignat*}{2}
+D_{x} \arcsin x &= \pm 1/\sqrt{1 - x^{2}}, &
+D_{x} \arccos x &= \mp 1/\sqrt{1 - x^{2}},\\
+D_{x} \arctan x &= 1/(1 + x^{2}), &
+D_{x} \operatorname{arccot} x &= -1/(1 + x^{2}),\\
+D_{x} \operatorname{arcsec} x &= \pm 1/\{x\sqrt{x^{2} - 1}\}, \quad &
+D_{x} \operatorname{arccosec} x &= \mp 1/\{x\sqrt{x^{2} - 1}\}.
+\end{alignat*}
+在反正弦与反余割的情形，不定的符号与 $\cos(\arcsin x)$ 的符号相同；在反余弦与反正割的情形，不定的符号与 $\sin(\arccos x)$ 的符号相同。
+
+更一般的公式
+\[
+D_{x} \arcsin(x/a) = \pm 1/\sqrt{a^{2} - x^{2}},\quad
+D_{x} \arctan(x/a) = a/(x^{2} + a^{2}),
+\]
+同样容易由 §113 的定理 (7) 推出，也相当重要。其中第一个公式里不定的符号与 $a\cos\{\arcsin(x/a)\}$ 的符号相同，因为
+\[
+a\sqrt{1 - (x^{2}/a^{2})} = \pm\sqrt{a^{2} - x^{2}},
+\]
+正负号依 $a$ 为正还是为负而定。
+
+最后，利用 §113 的定理 (6)，我们便能对同时含有代数函数符号与三角函数符号的复合函数求导，从而写出下述习题中出现的任何这类函数的导数。
+
+\exgroup{XLIV}\footnote{在这些习题中，$m$ 是有理数，而 $a$、$b$、$\dots$、$\alpha$、$\beta$、$\dots$ 取这样的值，使得涉及它们的函数都是实值的。}
+
+\textbf{1.} 求下列函数的导数：
+\begin{gather*}
+\cos^{m} x, \quad \sin^{m} x, \quad
+\cos x^{m}, \quad \sin x^{m}, \quad
+\cos (\sin x), \quad \sin (\cos x),\\
+\sqrt{a^{2}\cos^{2} x + b^{2}\sin^{2} x}, \quad
+\frac{\cos x\sin x}{\sqrt{a^{2}\cos^{2} x + b^{2}\sin^{2} x}},\\
+x\arcsin x + \sqrt{1 - x^{2}}, \quad
+(1 + x)\arctan\sqrt{x} - \sqrt{x}.
+\end{gather*}
+
+\textbf{2.} 用求导法验证：当 $x$ 在 $0$ 与 $1$ 之间取一切值时，$\arcsin x + \arccos x$ 是常数；当 $x$ 取一切正值时，$\arctan x + \operatorname{arccot} x$ 是常数。
+
+\textbf{3.} 求下列函数的导数：
+\[
+\arcsin\sqrt{1 - x^{2}},\quad
+\arcsin\{2x\sqrt{1 - x^{2}}\},\quad
+\arctan \left(\frac{a + x}{1 - ax}\right).
+\]
+你如何解释结果为何如此简单？
+
+\textbf{4.} 对下列函数求导：
+\[
+ \frac{1}{\sqrt{ac - b^{2}}} \arctan \frac{ax + b}{\sqrt{ac - b^{2}}},\quad
+-\frac{1}{\sqrt{-a}} \arcsin\frac{ax + b}{\sqrt{b^{2} - ac}}.
+\]
+
+\textbf{5.} 证明下列每个函数的导数都是
+\[
+\frac{1}{\sqrt{(\alpha - x)(x - \beta)}}:
+\]
+\[
+2\arcsin \sqrt{\frac{x - \beta}{\alpha - \beta}},\quad
+2\arctan \sqrt{\frac{x - \beta}{\alpha - x}},\quad
+\arcsin \frac{2\sqrt{(\alpha - x)(x - \beta)}}{\alpha - \beta}.
+\]
+
+\textbf{6.} 证明
+\[
+\frac{d}{d\theta}\left\{
+  \arccos \sqrt{\frac{\cos 3\theta}{\cos^{3}\theta}}
+\right\}
+  = \sqrt{\frac{3}{\cos\theta \cos 3\theta}}.
+\]
+（1904 年数学荣誉学位考试题。）
+
+\textbf{7.} 证明
+\[
+\frac{1}{\sqrt{C(Ac - aC)}}\, \frac{d}{dx} \left[
+  \arccos \sqrt{\frac{C(ax^{2} + c)}{c(Ax^{2} + C)}}
+\right]
+  = \frac{1}{(Ax^{2} + C) \sqrt{ax^{2} + c}}.
+\]
+
+\textbf{8.} 下列每个函数的导数都是 $1/(a + b\cos x)$：
+\[
+\frac{1}{\sqrt{a^{2} - b^{2}}}
+  \arccos \left(\frac{a\cos x + b}{a + b\cos x}\right),\quad
+\frac{2}{\sqrt{a^{2} - b^{2}}}
+  \arctan \left\{\sqrt{\frac{a - b}{a + b }} \tan \frac{1}{2}x\right\}.
+\]
+
+\textbf{9.} 若 $X = a + b\cos x + c\sin x$，且
+\[
+y = \frac{1}{\sqrt{a^{2} - b^{2} -c^{2}}}
+  \arccos \frac{aX - a^{2} + b^{2} + c^{2}}{X \sqrt{b^{2} + c^{2}}},
+\]
+则 $dy/dx = 1/X$。
+
+\textbf{10.} 证明 $F[f\{\phi(x)\}]$ 的导数是 $F'[f\{\phi(x)\}]\, f'\{\phi(x)\}\phi'(x)$，并把结果推广到更复杂的情形。
+
+\textbf{11.} 若 $u$ 与 $v$ 是 $x$ 的函数，则
+\[
+D_{x} \arctan(u/v) = (vD_{x}u - uD_{x}v)/(u^{2} + v^{2}).
+\]
+
+\textbf{12.} $y = (\tan x + \sec x)^{m}$ 的导数是 $my\sec x$。
+
+\textbf{13.} $y = \cos x + i\sin x$ 的导数是 $iy$。
+
+\textbf{14.} 对 $x\cos x$、$(\sin x)/x$ 求导。证明：使曲线 $y = x\cos x$、$y = (\sin x)/x$ 的切线平行于 $x$ 轴的 $x$ 值，分别是 $\cot x = x$、$\tan x = x$ 的根。
+
+\textbf{15.} 容易看出（参看习题 XVII 第 5 题），方程 $\sin x = ax$（其中 $a$ 为正数）在 $a \geq 1$ 时除 $x = 0$ 外没有实根；在 $a < 1$ 时有有限个根，且根的个数随 $a$ 减小而增加。证明：使根的个数发生变化的 $a$ 值，正是 $\cos\xi$ 的值，其中 $\xi$ 是方程 $\tan\xi = \xi$ 的正根。［所求的 $a$ 值，就是使 $y = ax$ 与 $y = \sin x$ 相切的那些值。］
+
+\textbf{16.} 若 $x \neq 0$ 时 $\phi(x) = x^{2}\sin(1/x)$，而 $\phi(0) = 0$，则当 $x\neq 0$ 时
+\[
+\phi'(x) = 2x\sin(1/x) - \cos(1/x),
+\]
+且 $\phi'(0) = 0$。并且 $\phi'(x)$ 在 $x = 0$ 处不连续（参看 §111 的 (2)）。
+
+\textbf{17.} 求圆 $x^{2} + y^{2} = a^{2}$ 在点 $(x_{0}, y_{0})$ 处的切线与法线方程。
+
+［这里 $y = \sqrt{a^{2} - x^{2}}$，$dy/dx = -x/\sqrt{a^{2} - x^{2}}$，切线是
+\[
+y - y_{0} = (x - x_{0}) \left\{-x_{0}/\sqrt{a^{2} - x_{0}^{2}}\right\},
+\]
+可化简为 $xx_{0} + yy_{0} = a^{2}$ 的形式。法线是 $xy_{0} - yx_{0} = 0$，它当然通过原点。］
+
+\textbf{18.} 求椭圆 $(x/a)^{2} + (y/b)^{2} = 1$ 与双曲线 $(x/a)^{2} - (y/b)^{2} = 1$ 在任一点处的切线与法线方程。
+
+\textbf{19.} 曲线 $x = \phi(t)$、$y = \psi(t)$ 在参数为 $t$ 的点处的切线与法线方程分别是
+\[
+\frac{x - \phi(t)}{\phi'(t)} = \frac{y - \psi(t)}{\psi'(t)},\quad
+\{x - \phi(t)\} \phi'(t) + \{y - \psi(t)\} \psi'(t) = 0.
+\]
+
+\hpar{120}{反复求导}
+我们可以由 $\phi'(x)$ 形成一个新函数 $\phi''(x)$，正如由 $\phi(x)$ 形成 $\phi'(x)$ 一样。这个函数称为 $\phi(x)$ 的\emph{二阶导数}\index{erjie daoshu@二阶导数}或\emph{二阶微分系数}。$y = \phi(x)$ 的二阶导数也可以写成下列任一形式：
+\[
+D_{x}^{2}y,\quad
+\left(\frac{d}{dx}\right)^{2}y,\quad
+\frac{d^{2}y}{dx^{2}}.
+\]
+
+完全同样地，我们可以定义 $y = \phi(x)$ 的\emph{$n$ 阶导数或 $n$ 阶微分系数}\index{n jie daoshu@$n$ 阶导数}，它可以写成下列任一形式：
+\[
+\phi^{(n)}(x),\quad
+D_{x}^{n}y,\quad
+\left(\frac{d}{dx}\right)^{n}y,\quad
+\frac{d^{n}y}{dx^{n}}.
+\]
+但只有在少数情形下，才容易写出给定函数的 $n$ 阶微分系数的一般公式。其中一些情形见于下面的习题。
+
+\exgroup{XLV}
+
+\textbf{1.} 若 $\phi(x) = x^{m}$，则
+\[
+\phi^{(n)}(x) = m(m - 1) \dots (m - n + 1)x^{m-n}.
+\]
+由此结果便可写出任一多项式的 $n$ 阶导数。
+
+\textbf{2.} 若 $\phi(x) = (ax + b)^{m}$，则
+\[
+\phi^{(n)}(x) = m(m - 1) \dots (m - n + 1)a^{n}(ax + b)^{m-n}.
+\]
+在这两道题中，$m$ 可取任一有理数值。若 $m$ 是正整数且 $n > m$，则 $\phi^{(n)}(x) = 0$。
+
+\textbf{3.} 公式
+\[
+\left(\frac{d}{dx}\right)^{n} \frac{A}{(x - \alpha)^{p}}
+  = (-1)^{n} \frac{p(p + 1) \dots (p + n - 1)A}{(x - \alpha)^{p+n}}
+\]
+使我们能够写出任一有理函数的 $n$ 阶导数，只要它已表成部分分式之和的标准形式。
+
+\textbf{4.} 证明 $1/(1 - x^{2})$ 的 $n$ 阶导数是
+\[
+\frac{1}{2}(n!) \{(1 - x)^{-n-1} + (-1)^{n}(1 + x)^{-n-1}\}.
+\]
+
+\textbf{5.} \textbf{莱布尼茨（Leibniz）定理。}\index{laibunici dingli@莱布尼茨定理}若 $y$ 是乘积 $uv$，且我们能形成 $u$ 与 $v$ 的前 $n$ 阶导数，则可用\emph{莱布尼茨定理}形成 $y$ 的 $n$ 阶导数，其法则是
+\[
+(uv)_{n} = u_{n}v
+  + \binom{n}{1}u_{n-1}v_{1}
+  + \binom{n}{2}u_{n-2}v_{2} + \dots
+  + \binom{n}{r}u_{n-r}v_{r} + \dots + uv_{n},
+\]
+其中下标表示求导的次数，例如 $u_{n}$ 表示 $u$ 的 $n$ 阶导数。为证明这一定理，我们注意
+\begin{align*}
+(uv)_{1} &= u_{1}v + uv_{1},\\
+(uv)_{2} &= u_{2}v + 2u_{1}v_{1} + uv_{2},
+\end{align*}
+等等。显然，重复这一过程便得到形如
+\[
+(uv)_{n} = u_{n}v
+  + a_{n, 1} u_{n-1} v_{1}
+  + a_{n, 2} u_{n-2} v_{2} + \dots
+  + a_{n, r} u_{n-r} v_{r} + \dots + uv_{n}
+\]
+的公式。
+
+设当 $r = 1$、$2$、$\dots$、$n - 1$ 时 $a_{n, r} = \binom{n}{r}$，并证明：若此式成立，则当 $r = 1$、$2$、$\dots$、$n$ 时 $a_{n+1, r} = \binom{n + 1}{r}$。于是由数学归纳法原理可知，对所论的一切 $n$ 与 $r$ 的值，都有 $a_{n, r} = \binom{n}{r}$。
+
+当我们对 $(uv)_{n}$ 求导而形成 $(uv)_{n+1}$ 时，显然 $u_{n+1-r}v_{r}$ 的系数是
+\[
+a_{n, r} + a_{n, r-1} = \binom{n}{r} + \binom{n}{r - 1} = \binom{n + 1}{r}.
+\]
+这就证明了定理。
+
+\textbf{6.} $x^{m}f(x)$ 的 $n$ 阶导数是
+\begin{multline*}
+\frac{m!}{(m - n)!} x^{m-n} f(x) + n \frac{m!}{(m - n + 1)!} x^{m-n+1} f'(x)\\
+  + \frac{n(n - 1)}{1\cdot 2}\, \frac{m!}{(m - n + 2)!} x^{m-n+2} f''(x) + \dots,
+\end{multline*}
+级数继续 $n + 1$ 项，或直至终止为止。
+
+\textbf{7.} 证明 $D_{x}^{n}\cos x = \cos(x + \frac{1}{2}n\pi)$，$D_{x}^{n}\sin x = \sin(x + \frac{1}{2}n\pi)$。
+
+\textbf{8.} 若 $y = A\cos mx + B\sin mx$，则 $D_{x}^{2} y + m^{2} y = 0$。若
+\[
+y = A\cos mx + B\sin mx + P_{n}(x),
+\]
+其中 $P_{n}(x)$ 是 $n$ 次多项式，则 $D_{x}^{n+3} y + m^{2} D_{x}^{n+1} y = 0$。
+
+\textbf{9.} 若 $x^{2} D_{x}^{2}y + x D_{x} y + y = 0$，则
+\[
+x^{2} D_{x}^{n+2} y + (2n + 1)x D_{x}^{n+1} y + (n^{2} + 1) D_{x}^{n} y = 0.
+\]
+
+［用莱布尼茨定理求导 $n$ 次。］
+
+\textbf{10.} 若 $U_{n}$ 表示 $(Lx + M)/(x^{2} - 2Bx + C)$ 的 $n$ 阶导数，则
+\[
+\frac{x^{2} - 2Bx + C}{(n + 1)(n + 2)} U_{n+2}
+  + \frac{2(x - B)}{n + 1} U_{n+1} + U_{n} = 0.
+\]
+（1900 年数学荣誉学位考试题。）
+
+［先求出 $n = 0$ 时的方程；再用莱布尼茨定理求导 $n$ 次。］
+
+\textbf{11.} \textbf{$a/(a^{2} + x^{2})$ 与 $x/(a^{2} + x^{2})$ 的 $n$ 阶导数。}由于
+\[
+\frac{a}{a^{2} + x^{2}}
+  = \frac{1}{2i} \left(\frac{1}{x - ai} - \frac{1}{x + ai}\right), \quad
+\frac{x}{a^{2} + x^{2}}
+  = \frac{1}{2} \left(\frac{1}{x - ai} + \frac{1}{x + ai}\right),
+\]
+我们有
+\[
+D_{x}^{n} \left(\frac{a}{a^{2} + x^{2}}\right)
+  = \frac{(-1)^{n} n!}{2i} \left\{
+      \frac{1}{(x - ai)^{n+1}} - \frac{1}{(x + ai)^{n+1}}
+\right\},
+\]
+对 $D_{x}^{n}\{x/(a^{2} + x^{2})\}$ 也有类似的公式。若 $\rho = \sqrt{x^{2} + a^{2}}$，而 $\theta$ 是余弦与正弦分别为 $x/\rho$ 与 $a/\rho$ 的绝对值最小的角，则 $x + ai = \rho\operatorname{cis}\theta$，$x - ai = \rho\operatorname{cis}(-\theta)$，于是
+\begin{align*}
+D_{x}^{n} \{a/(a^{2} + x^{2})\}
+  &= \{(-1)^{n} n!/2i\} \rho^{-n-1}
+       [\operatorname{cis} \{(n + 1)\theta\} - \operatorname{cis} \{-(n + 1)\theta\}]\\
+  &= (-1)^{n} n!\, (x^{2} + a^{2})^{-(n+1)/2} \sin \{(n + 1) \arctan(a/x)\}.
+\end{align*}
+类似地，
+\[
+D_{x}^{n} \{x/(a^{2} + x^{2})\}
+  = (-1)^{n} n!\, (x^{2} + a^{2})^{-(n+1)/2} \cos \{(n + 1) \arctan (a/x)\}.
+\]
+
+\textbf{12.} 证明
+\begin{align*}
+D_{x}^{n} \{(\cos x)/x\}
+  &= \{P_{n} \cos(x + \frac{1}{2}n\pi)
+     + Q_{n} \sin(x + \frac{1}{2}n\pi)\}/x^{n+1},\\
+D_{x}^{n} \{(\sin x)/x\}
+  &= \{P_{n} \sin(x + \frac{1}{2}n\pi)
+     - Q_{n} \cos(x + \frac{1}{2}n\pi)\}/x^{n+1},
+\end{align*}
+其中 $P_{n}$ 与 $Q_{n}$ 分别是 $x$ 的 $n$ 次与 $n-1$ 次多项式。
+
+\textbf{13.} 建立下列公式：
+\begin{gather*}
+\frac{dx}{dy} = 1 \bigg/\biggl(\frac{dy}{dx}\biggr),\quad
+\frac{d^{2} x}{dy^{2}}
+  = -\frac{d^{2} y}{dx^{2}} \bigg/ \biggl(\frac{dy}{dx}\biggr)^{3},\\
+\frac{d^{3} x}{dy^{3}}
+  = -\biggl\{\frac{d^{3} y}{dx^{3}}\, \frac{dy}{dx}
+    - 3\biggl(\frac{d^{2} y}{dx^{2}}\biggr)\biggr\} \bigg/
+     \biggl(\frac{dy}{dx}\biggr)^{5}.
+\end{gather*}
+
+\textbf{14.} 若 $yz = 1$，且 $y_{r} = (1/r!) D_{x}^{r}y$，$z_{s} = (1/s!) D_{x}^{s}z$，则
+\[
+\frac{1}{z^{3}}
+\begin{vmatrix}
+z    & z_{1}& z_{2}\\
+z_{1}& z_{2}& z_{3}\\
+z_{2}& z_{3}& z_{4}
+\end{vmatrix}
+= \frac{1}{y^{2}}
+\begin{vmatrix}
+y_{2}& y_{3}\\
+y_{3}& y_{4}
+\end{vmatrix}.
+\]
+（1905 年数学荣誉学位考试题。）
+
+\textbf{15.} 若
+\[
+W(y, z, u) =
+\begin{vmatrix}
+y  & z  & u\\
+y' & z' & u'\\
+y''& z''& u''
+\end{vmatrix},
+\]
+其中撇号表示对 $x$ 求导，则
+\[
+W(y, z, u) = y^{3}\, W\left(1, \frac{z}{y}, \frac{u}{y}\right).
+\]
+
+\textbf{16.} 若
+\[
+ax^{2} + 2hxy + by^{2} + 2gx + 2fy + c = 0,
+\]
+则
+\[
+dy/dx = -(ax + hy + g)/(hx + by + f)
+\]
+且
+\[
+d^{2}y/dx^{2} = (abc + 2fgh - af^{2} - bg^{2} - ch^{2})/(hx + by + f)^{3}.
+\]
+
+% ERRATA: XLV.13 third formula as printed lacks the square on d2y/dx2; correct form is
+%   d3x/dy3 = -{ (d3y/dx3)(dy/dx) - 3 (d2y/dx2)^2 } / (dy/dx)^5. Translated as printed; see solutions.
+% ERRATA: XLIV.7 and XLIV.9 as printed hold only on intervals where the sign works out
+%   (e.g. x>0 in XLIV.7; X>0, X'<0 in XLIV.9) for principal branches; see solutions.
+% ERRATA: XLV.11 final formulae with arctan(a/x) need x>0 (principal value); in general
+%   theta must be the angle with cos=x/rho, sin=a/rho, not principal arctan(a/x) when x<0.

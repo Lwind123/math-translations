@@ -1,0 +1,400 @@
+\hpar{160}{定积分的一般性质}
+定积分\index{dingjifen@定积分}具有由下列各式表达的重要性质。\footnote{这些等式中提到的函数当然都是连续的，因为定积分只对连续函数作了定义。}
+\[
+\textbf{(1)}\qquad \int_{a}^{b} f(x)\, dx = -\int_{b}^{a} f(x)\, dx.
+\]
+
+这从用积分函数 $F(x)$ 给出的积分定义立即得出，因为 $F(b)-F(a)=-\{F(a)-F(b)\}$。应当注意，在直接定义中曾预先假定上限大于下限；因此当 $a<b$ 时，这种定义方法不适用于积分 $\int_{b}^{a} f(x)\, dx$。如果我们采用那个定义作为根本定义，就必须把式 (1) 看作其右端的一个定义，以此把定义扩充到这类情形。
+\[
+\textbf{(2)}\qquad \int_{a}^{a} f(x)\, dx = 0.
+\]
+\[
+\textbf{(3)}\qquad \int_{a}^{b}f(x)\, dx + \int_{b}^{c}f(x)\, dx = \int_{a}^{c}f(x)\, dx.
+\]
+\[
+\textbf{(4)}\qquad \int_{a}^{b}kf(x)\, dx = k \int_{a}^{b}f(x)\, dx.
+\]
+\[
+\textbf{(5)}\qquad \int_{a}^{b}\{f(x) + \phi(x)\}\, dx
+= \int_{a}^{b}f(x)\, dx + \int_{a}^{b}\phi(x)\, dx.
+\]
+
+读者不妨把这些性质的正式证明写出来，这是一个很有教益的练习：在每一种情形中，分别从 ($\alpha$) 用积分函数给出的定义和 ($\beta$) 直接定义出发给出证明。
+
+下列定理也很重要。
+
+\begin{theorem}
+\textbf{(6)} 若当 $a \leq x \leq b$ 时 $f(x) \geq 0$，则 $\int_{a}^{b}f(x)\, dx \geq 0$。
+\end{theorem}
+
+我们只需注意，§156 中的和 $s$ 不可能是负的。以后将证明（第七章杂题 41），除非 $f(x)$ 恒等于零，否则积分的值不可能是零：这也可以从 §121 的第二个推论推出。
+
+\begin{theorem}
+\textbf{(7)} 若当 $a \leq x \leq b$ 时 $H \leq f(x) \leq K$，则
+\[
+H(b - a) \leq \int_{a}^{b}f(x)\, dx \leq K(b - a).
+\]
+\end{theorem}
+
+把 (6) 应用于 $f(x)-H$ 和 $K-f(x)$，便立即得到这一结果。
+
+\begin{theorem}
+\textbf{(8)} $\int_{a}^{b}f(x)\, dx = (b-a)f(\xi)$，其中 $\xi$ 位于 $a$ 与 $b$ 之间。
+\end{theorem}
+
+这由 (7) 推出。因为我们可以取 $H$ 为 $f(x)$ 在 $[a,b]$ 上的最小值，$K$ 为最大值。于是积分等于 $\eta(b-a)$，其中 $\eta$ 位于 $H$ 与 $K$ 之间。但由于 $f(x)$ 连续，必有某个 $\xi$ 的值使 $f(\xi)=\eta$（§100）。
+
+如果 $F(x)$ 是积分函数，我们可以把 (8) 的结果写成
+\[
+F(b) - F(a) = (b - a)F'(\xi)
+\]
+的形式，于是 (8) 现在看来不过是 §125 的中值定理\index{zhongzhidingli@中值定理}的另一种说法。我们可以称 (8) 为\emph{积分第一中值定理}\index{jifendiyizhongzhidingli@积分第一中值定理}。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,thick,deepblue] (-0.3,0) -- (6.2,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-0.3) -- (0,3.4) node[above] {$y$};
+  \fill[lightblue,opacity=0.75] (0.8,0) -- plot[domain=0.8:5.2,samples=80] (\x,{1.55+0.75*sin((\x-0.8)*62)}) -- (5.2,0) -- cycle;
+  \draw[thick,deepblue] plot[domain=0.8:5.2,samples=80] (\x,{1.55+0.75*sin((\x-0.8)*62)});
+  \draw[thick,softorange] (0.8,1.55) -- (5.2,1.55);
+  \draw[dashed,softred] (3.0,0) -- (3.0,1.55);
+  \fill[softred] (3.0,1.55) circle (2.2pt);
+  \node[below] at (0.8,0) {$a$};
+  \node[below] at (5.2,0) {$b$};
+  \node[below] at (3.0,0) {$\xi$};
+  \node[right,softorange] at (5.2,1.55) {$f(\xi)$};
+  \node[deepblue] at (4.55,2.75) {$y=f(x)$};
+  \node at (3.0,0.75) {面积 $=(b-a)f(\xi)$};
+\end{tikzpicture}
+\caption{积分第一中值定理示意图：曲线下的面积等于以 $b-a$ 为宽、$f(\xi)$ 为高的矩形面积。}
+\end{figure}
+
+\begin{theorem}
+\textbf{(9) 积分的广义中值定理。}若 $\phi(x)$ 为正，$H$ 与 $K$ 如式 (7) 中那样定义，则
+\[
+H\int_{a}^{b} \phi(x)\, dx
+  \leq \int_{a}^{b} f(x)\phi(x)\, dx
+  \leq K\int_{a}^{b} \phi(x)\, dx;
+\]
+并且
+\[
+\int_{a}^{b} f(x)\phi(x)\, dx = f(\xi) \int_{a}^{b} \phi(x)\, dx,
+\]
+其中 $\xi$ 如式 (8) 中那样定义。
+\end{theorem}
+
+把定理 (6) 应用于积分
+\[
+\int_{a}^{b} \{f(x) - H\}\phi(x)\, dx,\qquad
+\int_{a}^{b} \{K - f(x)\}\phi(x)\, dx,
+\]
+便立即得到这一结果。读者应当自己叙述当 $\phi(x)$ 恒为负时成立的相应结果。
+
+\begin{theorem}
+\textbf{(10) 积分学基本定理。}函数
+\[
+F(x) = \int_{a}^{x} f(t)\, dt
+\]
+的导数等于 $f(x)$。
+\end{theorem}
+
+这已在 §145 中证明，但在这里把它重述为一个正式的定理是方便的。如 §157 中所指出的，由此作为推论得到：\emph{$F(x)$ 是 $x$ 的连续函数}。
+
+\exgroup{LXV}
+
+\textbf{1.} 用定积分的直接定义以及上面的式 (1)--(5) 证明：
+\[
+\textbf{(i)}\qquad \int_{-a}^{a} \phi(x^{2})\, dx = 2\int_{0}^{a} \phi(x^{2})\, dx,\qquad
+\int_{-a}^{a} x\phi(x^{2})\, dx = 0;
+\]
+\[
+\textbf{(ii)}\qquad \int_{0}^{\frac{1}{2}\pi} \phi(\cos x)\, dx
+= \int_{0}^{\frac{1}{2} \pi} \phi(\sin x)\, dx
+= \frac{1}{2} \int_{0}^{\pi} \phi(\sin x)\, dx;
+\]
+\[
+\textbf{(iii)}\qquad \int_{0}^{m\pi} \phi(\cos^{2} x)\, dx = m\int_{0}^{\pi} \phi(\cos^{2} x)\, dx,
+\]
+其中 $m$ 是整数。[如果画出被积函数的图像，这些等式的真实性在几何上将显得直观。]
+
+\textbf{2.} 证明 $\int_{0}^{\pi} \frac{\sin nx}{\sin x}\, dx$ 依 $n$ 为奇数或偶数而等于 $\pi$ 或 $0$。[用公式 $(\sin nx)/(\sin x) = 2\cos \{(n - 1)x\} + 2\cos \{(n - 3)x\} + \dots$，其最后一项为 $1$ 或 $2\cos x$。]
+
+\textbf{3.} 证明 $\int_{0}^{\pi} \sin nx \cot x\, dx$ 依 $n$ 为奇数或偶数而等于 $0$ 或 $\pi$。
+
+\textbf{4.} 若 $\phi(x) = a_{0} + a_{1}\cos x + b_{1}\sin x + a_{2}\cos 2x + \dots + a_{n}\cos nx + b_{n}\sin nx$，且 $k$ 是不大于 $n$ 的正整数，则
+\[
+\int_{0}^{2\pi} \phi(x)\, dx = 2\pi a_{0},\qquad
+\int_{0}^{2\pi} \cos kx\, \phi(x)\, dx = \pi a_{k},\qquad
+\int_{0}^{2\pi} \sin kx\, \phi(x)\, dx = \pi b_{k}.
+\]
+若 $k > n$，则后两个积分的值都是零。[用习题 LXIII 第 9 题。]
+
+\textbf{5.} 若 $\phi(x) = a_{0} + a_{1} \cos x + a_{2}\cos 2x + \dots + a_{n}\cos nx$，且 $k$ 是不大于 $n$ 的正整数，则
+\[
+\int_{0}^{\pi} \phi(x)\, dx = \pi a_{0},\qquad
+\int_{0}^{\pi} \cos kx\, \phi(x)\, dx = \frac{1}{2}\pi a_{k}.
+\]
+若 $k > n$，则后一个积分的值为零。[用习题 LXIII 第 10 题。]
+
+\textbf{6.} 证明：若 $a$ 与 $b$ 为正，则
+\[
+\int_{0}^{2\pi} \frac{dx}{a^{2}\cos^{2} x + b^{2}\sin^{2} x} = \frac{2\pi}{ab}.
+\]
+[用习题 LXIII 第 8 题和上面的第 1 题。]
+
+\textbf{7.} 若当 $a \leq x \leq b$ 时 $f(x) \leq \phi(x)$，则
+$\int_{a}^{b} f\, dx \leq \int_{a}^{b}\phi\, dx$。
+
+\textbf{8.} 证明
+\begin{align*}
+0 &< \int_{0}^{\frac{1}{2}\pi} \sin^{n+1}x\, dx
+  < \int_{0}^{\frac{1}{2}\pi} \sin^{n}x\, dx,\\
+0 &< \int_{0}^{\frac{1}{4}\pi} \tan^{n+1}x\, dx
+  < \int_{0}^{\frac{1}{4}\pi} \tan^{n}x\, dx.
+\end{align*}
+
+\textbf{9.}\footnote{第 9--13 题取自吉布森（Gibson）教授的《微积分初等论著》（\textit{Elementary Treatise on the Calculus}）。} 若 $n > 1$，则
+\[
+0.5 < \int_{0}^{\frac{1}{2}} \frac{dx}{\sqrt{1 - x^{2n}}} < 0.524.
+\]
+[第一个不等式源于 $\sqrt{1 - x^{2n}} < 1$ 这一事实，第二个源于 $\sqrt{1 - x^{2n}} > \sqrt{1 - x^{2}}$。]
+
+\textbf{10.} 证明
+\[
+\frac{1}{2} < \int_{0}^{1} \frac{dx}{\sqrt{4 - x^{2} + x^{3}}}
+  < \frac{1}{6}\pi.
+\]
+
+\textbf{11.} 证明：若 $0 < x < 1$，则 $(3x + 8)/16 < 1/\sqrt{4 - 3x + x^{3}} < 1/\sqrt{4 - 3x}$，并由此证明
+\[
+\frac{19}{32} < \int_{0}^{1} \frac{dx}{\sqrt{4 - 3x + x^{3}}} < \frac{2}{3}.
+\]
+
+\textbf{12.} 证明
+\[
+0.573 < \int_{1}^{2} \frac{dx}{\sqrt{4 - 3x + x^{3}}} < 0.595.
+\]
+[令 $x = 1 + u$：然后分别用 $2 + 4u^{2}$ 和 $2 + 3u^{2}$ 代替 $2 + 3u^{2} + u^{3}$。]
+
+\textbf{13.} 若 $\alpha$ 与 $\phi$ 是正的锐角，则
+\[
+\phi < \int_{0}^{\phi} \frac{dx}{\sqrt{1 - \sin^{2}\alpha \sin^{2} x}}
+     < \frac{\phi}{\sqrt{1 - \sin^{2}\alpha \sin^{2}\phi}}.
+\]
+若 $\alpha = \phi = \frac{1}{6}\pi$，则该积分介于 $0.523$ 与 $0.541$ 之间。
+
+\textbf{14.} 证明
+\[
+\left|\int_{a}^{b} f(x)\, dx\right| \leq \int_{a}^{b}|f(x)|\, dx.
+\]
+[若 $\sigma$ 是 §156 末尾所考虑的和，$\sigma'$ 是由函数 $|f(x)|$ 构成的相应和，则 $|\sigma| \leq \sigma'$。]
+
+\textbf{15.} 若 $|f(x)| \leq M$，则
+\[
+\left|\int_{a}^{b} f(x)\phi(x)\, dx\right| \leq M\int_{a}^{b}|\phi(x)|\, dx.
+\]
+
+\hpar{161}{分部积分法与换元积分法}
+由 §138 可知
+\[
+\int_{a}^{b} f(x)\phi'(x)\, dx
+  = f(b)\phi(b) - f(a)\phi(a) - \int_{a}^{b} f'(x)\phi(x)\, dx.
+\]
+这个公式称为\emph{定积分的分部积分公式}\index{fenbujifen@分部积分}。
+
+再者，我们知道（§133），若 $F(t)$ 是 $f(t)$ 的积分函数，则
+\[
+\int f\{\phi(x)\}\phi'(x)\, dx = F\{\phi(x)\}.
+\]
+因此，若 $\phi(a) = c$，$\phi(b) = d$，则有
+\[
+\int_{c}^{d} f(t)\, dt
+  = F(d) - F(c)
+  = F\{\phi(b)\} - F\{\phi(a)\}
+  = \int_{a}^{b} f\{\phi(x)\}\phi'(x)\, dx;
+\]
+这就是用\emph{换元}\index{huanyuanjifen@换元积分}变换定积分的公式。
+
+分部积分与变换的公式常常使我们能够求出一个定积分的值，而无须费力地真正求出被积函数的积分函数，有时甚至在积分函数求不出来时也能做到。下面的习题中将给出这类例子。一个定积分的值有时可以在不知道积分函数的情况下求出，这本来就是意料之中的：因为我们不能确定函数 $F(x)$ 的一般形式，这绝不排除我们有可能确定它的两个特殊值之差 $F(b)-F(a)$。但一般说来，这只能靠使用比我们目前所掌握的更高级的方法才能做到。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,thick,deepblue] (-0.3,0) -- (6.2,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-0.3) -- (0,3.6) node[above] {$y$};
+  \fill[lightorange,opacity=0.85] (0.8,0) rectangle (5.0,2.7);
+  \fill[lightblue,opacity=0.8] (0.8,0) -- plot[domain=0.8:5.0,samples=80] (\x,{0.55+0.43*\x}) -- (5.0,0) -- cycle;
+  \draw[thick,deepblue] plot[domain=0.8:5.0,samples=80] (\x,{0.55+0.43*\x});
+  \draw[thick,softorange] (0.8,0) rectangle (5.0,2.7);
+  \node[below] at (0.8,0) {$a$};
+  \node[below] at (5.0,0) {$b$};
+  \node[deepblue] at (4.1,1.15) {曲线下方的面积};
+  \node[softorange] at (2.2,3.05) {矩形面积之差};
+\end{tikzpicture}
+\caption{分部积分示意图：两部分面积与端点矩形面积之间存在互补关系。}
+\end{figure}
+
+\exgroup{LXVI}
+
+\textbf{1.} 证明
+\[
+\int_{a}^{b} x f''(x)\, dx = \{bf'(b) - f(b)\} - \{af'(a) - f(a)\}.
+\]
+
+\textbf{2.} 更一般地，
+\[
+\int_{a}^{b} x^{m} f^{(m+1)}(x)\, dx = F(b) - F(a),
+\]
+其中
+\begin{multline*}
+F(x) = x^{m} f^{(m)}(x)
+     - mx^{m-1} f^{(m-1)}(x) \\
+     + m(m - 1)x^{m-2} f^{(m-2)}(x) - \dots
+     + (-1)^{m} m!\,  f(x).
+\end{multline*}
+
+\textbf{3.} 证明
+\[
+\int_{0}^{1} \arcsin x\, dx = \frac{1}{2}\pi - 1,\qquad
+\int_{0}^{1}x\arctan x\, dx = \frac{1}{4}\pi - \frac{1}{2}.
+\]
+
+\textbf{4.} 证明：若 $a$ 与 $b$ 为正，则
+\[
+\int_{0}^{\frac{1}{2}\pi}
+  \frac{x\cos x\sin x\, dx}{(a^{2}\cos^{2}x + b^{2}\sin^{2}x)^{2}}
+  = \frac{\pi}{4ab^{2}(a + b)}.
+\]
+[分部积分，并用习题 LXIII 第 8 题。]
+
+\textbf{5.} 若
+\[
+f_{1}(x) = \int_{0}^{x}f(t)\, dt,\qquad
+f_{2}(x) = \int_{0}^{x}f_{1}(t)\, dt,\ \dots,\qquad
+f_{k}(x) = \int_{0}^{x} f_{k-1}(t)\, dt,
+\]
+则
+\[
+f_{k}(x) = \frac{1}{(k - 1)!} \int_{0}^{x} f(t)(x - t)^{k-1}\, dt.
+\]
+[反复分部积分。]
+
+\textbf{6.} 用分部积分法证明：若
+\[
+u_{m, n} = \int_{0}^{1} x^{m} (1 - x)^{n}\, dx,
+\]
+其中 $m$ 与 $n$ 是正整数，则 $(m + n + 1) u_{m, n} = nu_{m, n-1}$，并由此推出
+\[
+u_{m, n} = \frac{m!\,  n!}{(m + n + 1)!}.
+\]
+
+\textbf{7.} 证明：若
+\[
+u_{n} = \int_{0}^{\frac{1}{4}\pi} \tan^{n}x\, dx,
+\]
+则 $u_{n} + u_{n-2} = 1/(n - 1)$。由此对 $n$ 的一切正整数值求出该积分。[令 $\tan^{n}x = \tan^{n-2}x(\sec^{2}x - 1)$ 并分部积分。]
+
+\textbf{8.} 从上一题推出：$u_{n}$ 介于 $1/\{2(n - 1)\}$ 与 $1/\{2(n + 1)\}$ 之间。
+
+\textbf{9.} 证明：若
+\[
+u_{n} = \int_{0}^{\frac{1}{2}\pi} \sin^{n} x\, dx,
+\]
+则 $u_{n} = \{(n - 1)/n\} u_{n-2}$。[把 $\sin^{n}x$ 写成 $\sin^{n-1}x\sin x$ 并分部积分。]
+
+\textbf{10.} 由此推出：依 $n$ 为奇数或偶数，$u_{n}$ 等于
+\[
+\frac{2\cdot4\cdot6 \dots (n - 1)}{3\cdot5\cdot7 \dots n},\qquad
+\frac{1}{2}\pi \frac{1\cdot3\cdot5 \dots (n - 1)}{2\cdot4\cdot6 \dots n}.
+\]
+
+\textbf{11. 积分第二中值定理。}若 $f(x)$ 是 $x$ 的一个函数，它对从 $x=a$ 到 $x=b$ 的一切 $x$ 值都有符号不变的导数，则在 $a$ 与 $b$ 之间存在一个数 $\xi$，使得
+\[
+\int_{a}^{b} f(x)\phi(x)\, dx
+  = f(a) \int_{a}^{\xi} \phi(x)\, dx
+  + f(b) \int_{\xi}^{b} \phi(x)\, dx.
+\]
+[令 $\int_{a}^{x}\phi(t)\, dt = \Phi(x)$。则
+\begin{align*}
+\int_{a}^{b} f(x)\phi(x)\, dx
+   = \int_{a}^{b} f(x)\Phi'(x)\, dx
+  &= f(b)\Phi(b) - \int_{a}^{b} f'(x)\Phi(x)\, dx\\
+  &= f(b)\Phi(b) - \Phi(\xi) \int_{a}^{b}f'(x)\, dx,
+\end{align*}
+这是由 §160 的广义中值定理得出的；即
+\[
+\int_{a}^{b} f(x)\phi(x)\, dx = f(b)\Phi(b) + \{f(a) - f(b)\}\Phi(\xi),
+\]
+它与所给的结果等价。]
+
+\textbf{12. 积分第二中值定理的博内（Bonnet）形式。}若 $f'(x)$ 符号不变，且 $f(b)$ 与 $f(a)-f(b)$ 同号，则
+\[
+\int_{a}^{b} f(x)\phi(x)\, dx = f(a) \int_{a}^{X} \phi(x)\, dx,
+\]
+其中 $X$ 位于 $a$ 与 $b$ 之间。[因为 $f(b)\Phi(b) + \{f(a) - f(b)\}\Phi(\xi) = \mu f(a)$，其中 $\mu$ 位于 $\Phi(\xi)$ 与 $\Phi(b)$ 之间，因而是 $\Phi(x)$ 在某个如 $X$ 这样的 $x$ 值处的值。重要的情形是 $0 \leq f(b) \leq f(x) \leq f(a)$。]
+
+类似地证明：若 $f(a)$ 与 $f(b)-f(a)$ 同号，则
+\[
+\int_{a}^{b} f(x)\phi(x)\, dx = f(b) \int_{X}^{b} \phi(x)\, dx,
+\]
+其中 $X$ 位于 $a$ 与 $b$ 之间。[用函数 $\Psi(\xi) = \int_{\xi}^{b} \phi(x)\, dx$。将发现该积分可以表示成
+\[
+f(a)\Psi(a) + \{f(b) - f(a)\}\Psi(\xi)
+\]
+的形式。重要的情形是 $0 \leq f(a) \leq f(x) \leq f(b)$。]
+
+\textbf{13.} 证明：若 $X' > X > 0$，则
+\[
+\left|\int_{X}^{X'} \frac{\sin x}{x}\, dx\right| < \frac{2}{X}.
+\]
+[应用第 12 题的第一个公式，并注意 $\sin x$ 在任一区间上的积分的绝对值小于 $2$。]
+
+\textbf{14.} 用换元法则建立习题 LXV 第 1 题的结果。[在 (i) 中，把积分区间分成 $[-a,0]$、$[0,a]$ 两部分，并在第一部分中令 $x=-y$。在 (ii) 中，用换元 $x=\frac12\pi-y$ 得到第一个等式；为得到第二个等式，把区间 $[0,\pi]$ 分成相等的两部分，并用换元 $x=\frac12\pi+y$。在 (iii) 中，把区间分成 $m$ 个相等的部分，并用换元 $x=\pi+y$、$x=2\pi+y$、$\dots$。]
+
+\textbf{15.} 证明
+\[
+\int_{a}^{b} F(x)\, dx = \int_{a}^{b}  F(a + b - x)\, dx.
+\]
+
+\textbf{16.} 证明
+\[
+\int_{0}^{\frac{1}{2}\pi} \cos^{m} x\sin^{m} x\, dx
+  = 2^{-m} \int_{0}^{\frac{1}{2}\pi} \cos^{m} x\, dx.
+\]
+
+\textbf{17.} 证明
+\[
+\int_{0}^{\pi} x\phi(\sin x)\, dx
+  = \frac{1}{2}\pi \int_{0}^{\pi} \phi(\sin x)\, dx.
+\]
+[令 $x = \pi - y$。]
+
+\textbf{18.} 证明
+\[
+\int_{0}^{\pi} \frac{x\sin x}{1 + \cos^{2} x}\, dx = \frac{1}{4}\pi^{2}.
+\]
+
+\textbf{19.} 用变换 $x = a\cos^{2}\theta + b\sin^{2}\theta$ 证明
+\[
+\int_{a}^{b} \sqrt{(x - a)(b - x)}\, dx = \frac{1}{8}\pi (b - a)^{2}.
+\]
+
+\textbf{20.} 用换元 $(a + b\cos x) (a - b\cos y) = a^{2} - b^{2}$ 证明：当 $n$ 是正整数且 $a > |b|$ 时，
+\[
+\int_{0}^{\pi} (a + b\cos x)^{-n}\, dx
+  = (a^{2} - b^{2})^{-(n - \frac{1}{2})} \int_{0}^{\pi} (a - b\cos y)^{n-1}\, dy,
+\]
+并在 $n=1$、$2$、$3$ 时求出该积分。
+
+\textbf{21.} 若 $m$ 与 $n$ 是正整数，则
+\[
+\int_{a}^{b} (x - a)^{m} (b - x)^{n}\, dx
+  = (b - a)^{m+n+1} \frac{m!\,  n!}{(m + n + 1)!}.
+\]
+[令 $x = a + (b - a)y$，并用第 6 题。]
+
+% ERRATA: LXV.2 原文 "according as n is odd or or even" 中 or 重复，译文按 "odd or even" 处理。
+% ERRATA: LXV.12 原书提示用 2+3u^2 代替后只能得到上界约 0.596，不足以推出 0.595；题面结论本身为真，解答中已加密估计。
+% ERRATA: LXVI.8 未注明 n>1；n=1 时 1/{2(n-1)} 无意义，结论应理解为 n>1。
+% ERRATA: LXVI.19 未注明 a<b；若 a>b 左端为负而右端为正，公式应理解为 a<b（或取绝对值）。

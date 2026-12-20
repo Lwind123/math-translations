@@ -1,0 +1,309 @@
+% Hardy《纯数学教程》第九章 §204--§209 译文（分块 ch09-02a）
+\hpar{204}{指数函数}
+现在我们把\emph{指数函数}\index{zhishuhanshu@指数函数} $e^{y}$ 对一切实数值 $y$
+定义为对数函数的反函数。换句话说，当 $y=\log x$ 时，我们写
+\[
+x=e^{y}.
+\]
+
+我们已经看到，当 $x$ 从 $0$ 变向 $\infty$ 时，$y$ 以严格的意义稳步递增，
+从 $-\infty$ 趋向 $\infty$。因此，一个 $x$ 值对应一个 $y$ 值，反之亦然。
+而且 $y$ 是 $x$ 的连续函数，由 §109 可知，$x$ 同样是 $y$ 的连续函数。
+
+\textbf{注记。}指数函数的连续性很容易直接证明。因为若 $x=e^{y}$ 且
+$x+\xi=e^{y+\eta}$，则
+\[
+\eta=\int_{x}^{x+\xi}\frac{dt}{t}.
+\]
+于是当 $\xi>0$ 时，$|\eta|$ 大于 $\xi/(x+\xi)$；当 $\xi<0$ 时，$|\eta|$
+大于 $|\xi|/x$；而如果 $\eta$ 非常小，$\xi$ 也必定非常小。
+
+因此，$e^{y}$ 是 $y$ 的一个正的连续函数；当 $y$ 从 $-\infty$ 递增趋向
+$\infty$ 时，它从 $0$ 稳步递增趋向 $\infty$。此外，只要 $y$ 是有理数，
+$e^{y}$ 就是按照初等定义所理解的数 $e$ 的正的 $y$ 次幂。特别地，当
+$y=0$ 时 $e^{y}=1$。$e^{y}$ 的图像的大致形状如图 53 所示。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  % 坐标轴
+  \draw[->,thick] (-3.6,0) -- (2.6,0) node[below right] {$X$};
+  \draw[->,thick] (0,-0.35) -- (0,3.4) node[above left] {$Y$};
+  % 水平渐近线（X 轴左半部以虚线强调）
+  \draw[softorange,thick,dashed] (-3.6,0.02) -- (-0.15,0.02);
+  \node[softorange] at (-2.55,0.42) {渐近线};
+  % 指数曲线 y=e^x（原图坐标记号）
+  \draw[deepblue,very thick,smooth,domain=-3.5:1.18,samples=100]
+    plot (\x,{exp(\x)});
+  \node[deepblue] at (1.55,2.55) {$y=e^{x}$};
+  % 点 (0,1)
+  \fill[softred] (0,1) circle (2.2pt);
+  \draw[softred,dashed] (-0.55,1) -- (0,1);
+  \node[left] at (-0.08,1) {$1$};
+  \node[below] at (0,-0.08) {$0$};
+\end{tikzpicture}
+\caption{图 53：指数函数的图像（示意图，彩色重绘；曲线过点 $(0,1)$，
+当自变量趋于 $-\infty$ 时以横轴为渐近线）}
+\end{figure}
+
+\hpar{205}{指数函数的主要性质}
+\textbf{(1)} 若 $x=e^{y}$，从而 $y=\log x$，则 $dy/dx=1/x$，并且
+\[
+\frac{dx}{dy}=x=e^{y}.
+\]
+因此，\emph{指数函数的导数等于函数本身}。更一般地，若 $x=e^{ay}$，
+则 $dx/dy=ae^{ay}$。
+
+\textbf{(2)} \emph{指数函数满足函数方程}\index{hanshufangcheng@函数方程}
+\[
+f(y+z)=f(y)f(z).
+\]
+
+当 $y$ 与 $z$ 都是有理数时，这由通常的指数律推出。若 $y$ 或 $z$ 是
+无理数，或者两者都是无理数，我们可以选取两个有理数序列
+$y_{1},y_{2},\dots,y_{n},\dots$ 与 $z_{1},z_{2},\dots,z_{n},\dots$，
+使得 $\lim y_{n}=y$、$\lim z_{n}=z$。于是，由于指数函数连续，我们有
+\[
+e^{y}\times e^{z}=\lim e^{y_{n}}\times\lim e^{z_{n}}
+=\lim e^{y_{n}+z_{n}}=e^{y+z}.
+\]
+特别地，$e^{y}\times e^{-y}=e^{0}=1$，即 $e^{-y}=1/e^{y}$。
+
+我们也可以从 $\log x$ 所满足的函数方程推出 $e^{y}$ 所满足的函数方程。
+因为若 $y_{1}=\log x_{1}$、$y_{2}=\log x_{2}$，从而 $x_{1}=e^{y_{1}}$、
+$x_{2}=e^{y_{2}}$，则
+$y_{1}+y_{2}=\log x_{1}+\log x_{2}=\log x_{1}x_{2}$，并且
+\[
+e^{y_{1}+y_{2}}=e^{\log x_{1}x_{2}}=x_{1}x_{2}
+=e^{y_{1}}\times e^{y_{2}}.
+\]
+
+\exgroup{LXXXV}
+\textbf{1.} 若 $dx/dy=ax$，则 $x=Ke^{ay}$，其中 $K$ 是常数。
+
+\textbf{2.} 方程 $f(y+z)=f(y)f(z)$ 没有与指数函数本质上不同的解。
+[我们假定 $f(y)$ 有导数。把方程依次对 $y$ 与 $z$ 求导，得到
+\[
+f'(y+z)=f'(y)f(z),\qquad f'(y+z)=f(y)f'(z),
+\]
+于是 $f'(y)/f(y)=f'(z)/f(z)$，因此两者都是常数。这样，若 $x=f(y)$，
+则 $dx/dy=ax$，其中 $a$ 是常数，从而 $x=Ke^{ay}$（习题 1）。]
+
+\textbf{3.} 证明当 $y\to0$ 时 $(e^{ay}-1)/y\to a$。[应用中值定理，
+我们得到 $e^{ay}-1=aye^{a\eta}$，其中 $0<|\eta|<|y|$。]
+
+\hpar{206}{}
+\textbf{(3)} \textit{函数 $e^{y}$ 随 $y$ 趋于无穷的速度比 $y$ 的任何幂
+都快，即当 $y\to\infty$ 时}
+\[
+\lim y^{\alpha}/e^{y}=\lim e^{-y}y^{\alpha}=0,
+\]
+\textit{对一切 $\alpha$ 值都成立，无论 $\alpha$ 多大。}
+
+我们已经看到，对 $\beta$ 的任何正值，无论 $\beta$ 多小，当
+$x\to\infty$ 时都有 $(\log x)/x^{\beta}\to0$。把 $1/\beta$ 记作
+$\alpha$，便看出对任何 $\alpha$ 值，无论 $\alpha$ 多大，都有
+$(\log x)^{\alpha}/x\to0$。令 $x=e^{y}$ 即得所要的结果。同样清楚的是，
+若 $\gamma>0$，则 $e^{\gamma y}$ 趋于 $\infty$；若 $\gamma<0$，则
+$e^{\gamma y}$ 趋于 $0$；而且在两种情形下，速度都比 $y$ 的任何幂快。
+
+\textbf{注记。}由这个结果可知，我们可以构造一个与 §202 中所构造的
+类似、但向相反方向延伸的``无穷大尺度''，即一列当 $x\to\infty$ 时
+趋于 $\infty$ 的速度越来越快的函数。\footnote{指数函数是通过把方程
+$y=\log x$ 反转为 $x=e^{y}$ 而引入的；因此到目前为止，在讨论它的
+性质时，我们一直用 $y$ 作自变量、$x$ 作因变量。现在我们恢复较为
+自然的作法，取 $x$ 为自变量；除非需要同时考虑形如 $y=\log x$、
+$x=e^{y}$ 的一对方程，或者有其他特殊理由作相反的选择。}
+这个尺度是
+\[
+x,\quad x^{2},\quad x^{3},\ \dots\quad
+e^{x},\quad e^{2x},\ \dots\quad
+e^{x^{2}},\ \dots,\quad e^{x^{3}},\ \dots,\quad e^{e^{x}},\ \dots,
+\]
+其中当然 $e^{x^{2}},\dots,e^{e^{x}},\dots$ 表示
+$e^{(x^{2})},\dots,e^{(e^{x})},\dots$。
+
+读者应当试着把 §202 与习题 LXXXIV 中关于对数尺度的说明，也应用到
+这个``指数尺度''\index{zhishuchidu@指数尺度}上来。这两个尺度当然
+可以（把其中一个的次序倒过来）合并成一个尺度
+\[
+\dots\ \log\log x,\ \dots\quad \log x,\ \dots\quad
+x,\ \dots\quad e^{x},\ \dots\quad e^{e^{x}},\ \dots.
+\]
+
+\hpar{207}{一般幂 $a^{x}$}
+函数 $a^{x}$ 此前只对 $x$ 的有理数值作了定义，只有 $a=e$ 这一特殊
+情形除外。现在我们考虑 $a$ 为任意正数的情形。设 $x$ 是正有理数
+$p/q$。则幂 $a^{p/q}$ 的正值 $y$ 由 $y^{q}=a^{p}$ 给出；由此推出
+\[
+q\log y=p\log a,\qquad \log y=(p/q)\log a=x\log a,
+\]
+从而
+\[
+y=e^{x\log a}.
+\]
+当 $x$ 是无理数时，我们就把这取作 $a^{x}$ 的\emph{定义}。这样，
+$10^{\sqrt{2}}=e^{\sqrt{2}\log 10}$。应当注意，当 $x$ 是无理数时，
+$a^{x}$ 只对 $a$ 的正值有定义，并且它本身本质上是正的；而且
+$\log a^{x}=x\log a$。函数 $a^{x}$ 最重要的性质如下。
+
+\textbf{(1)} 无论 $a$ 取什么值，都有 $a^{x}\times a^{y}=a^{x+y}$ 与
+$(a^{x})^{y}=a^{xy}$。换句话说，指数律\index{zhishulv@指数律}对无理
+指数与对有理指数同样成立。因为首先，
+\[
+a^{x}\times a^{y}=e^{x\log a}\times e^{y\log a}
+=e^{(x+y)\log a}=a^{x+y};
+\]
+其次，
+\[
+(a^{x})^{y}=e^{y\log a^{x}}=e^{xy\log a}=a^{xy}.
+\]
+
+\textbf{(2)} 若 $a>1$，则 $a^{x}=e^{x\log a}=e^{\alpha x}$，其中
+$\alpha$ 为正。此时 $a^{x}$ 的图像与 $e^{x}$ 的图像相似，并且当
+$x\to\infty$ 时 $a^{x}\to\infty$，速度比 $x$ 的任何幂都快。
+
+若 $a<1$，则 $a^{x}=e^{x\log a}=e^{-\beta x}$，其中 $\beta$ 为正。
+此时 $a^{x}$ 的图像形状与 $e^{x}$ 的图像相似，但左右互换，并且当
+$x\to\infty$ 时 $a^{x}\to0$，速度比 $1/x$ 的任何幂都快。
+
+\textbf{(3)} $a^{x}$ 是 $x$ 的连续函数，并且
+\[
+D_{x}a^{x}=D_{x}e^{x\log a}=e^{x\log a}\log a=a^{x}\log a.
+\]
+
+\textbf{(4)} $a^{x}$ 也是 $a$ 的连续函数，并且
+\[
+D_{a}a^{x}=D_{a}e^{x\log a}=e^{x\log a}(x/a)=xa^{x-1}.
+\]
+
+\textbf{(5)} 当 $x\to0$ 时 $(a^{x}-1)/x\to\log a$。这当然只是
+$D_{x}a^{x}=a^{x}\log a$ 这一事实的一个推论，但这个结果的这一特殊
+形式常常有用；它当然等价于习题 LXXXV 第 3 题的结果：当 $x\to0$ 时
+$(e^{\alpha x}-1)/x\to\alpha$。
+
+\textbf{注记。}在前面各章中，许多涉及函数 $a^{x}$ 的结果都是在 $x$
+为有理数这一限制下陈述的。本节给出的定义与定理使我们能够去掉
+这一限制。
+
+\hpar{208}{$e^{x}$ 表示为极限}
+在第 IV 章 §73 中，我们证明了 $\{1+(1/n)\}^{n}$ 当 $n\to\infty$ 时
+趋于一个极限，我们曾暂时把这个极限记作 $e$。现在我们要把这个极限
+等同于前面几节中的数 $e$。不过我们还能建立一个更一般的结果，即
+下列等式所表达的结果：
+\[
+\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^{n}
+=\lim_{n\to\infty}\left(1-\frac{x}{n}\right)^{-n}
+=e^{x}. \qquad (1)
+\]
+由于这个结果极为重要，我们将给出几种不同的证明思路。
+
+\textbf{(1)} 由于
+\[
+\frac{d}{dt}\log(1+xt)=\frac{x}{1+xt},
+\]
+由此推出
+\[
+\lim_{h\to0}\frac{\log(1+xh)}{h}=x.
+\]
+若令 $h=1/\xi$，便看出当 $\xi\to\infty$ 或 $\xi\to-\infty$ 时
+\[
+\lim \xi\log\left(1+\frac{x}{\xi}\right)=x.
+\]
+由于指数函数连续，由此推出当 $\xi\to\infty$ 或 $\xi\to-\infty$ 时
+\[
+\left(1+\frac{x}{\xi}\right)^{\xi}
+=e^{\xi\log\{1+(x/\xi)\}}\to e^{x},
+\]
+即
+\[
+\lim_{\xi\to\infty}\left(1+\frac{x}{\xi}\right)^{\xi}
+=\lim_{\xi\to-\infty}\left(1+\frac{x}{\xi}\right)^{\xi}
+=e^{x}. \qquad (2)
+\]
+
+若我们假定 $\xi$ 只取整数值而趋于 $\infty$ 或 $-\infty$，便得到
+等式 (1) 所表达的结果。
+
+\textbf{注记。}
+\textbf{(2)} 若 $n$ 是任意正整数，无论多大，并且 $x>1$，我们有
+\[
+\int_{1}^{x}\frac{dt}{t^{1+(1/n)}}
+<\int_{1}^{x}\frac{dt}{t}
+<\int_{1}^{x}\frac{dt}{t^{1-(1/n)}},
+\]
+即
+\[
+n(1-x^{-1/n})<\log x<n(x^{1/n}-1). \qquad (3)
+\]
+把 $\log x$ 记作 $y$，于是 $y$ 为正且 $x=e^{y}$；经过一些简单的变形，
+我们得到
+\[
+\left(1+\frac{y}{n}\right)^{n}<x<\left(1-\frac{y}{n}\right)^{-n}.
+\qquad (4)
+\]
+现在令
+\[
+1+\frac{y}{n}=\eta_{1},\qquad 1-\frac{y}{n}=\frac{1}{\eta_{2}}.
+\]
+则 $0<\eta_{1}<\eta_{2}$，至少当 $n$ 充分大时如此；并且由 §74 的
+式 (9)，
+\[
+\eta_{2}^{n}-\eta_{1}^{n}
+<n\eta_{2}^{n-1}(\eta_{2}-\eta_{1})
+=y^{2}\eta_{2}^{n}/n,
+\]
+它显然当 $n\to\infty$ 时趋于 $0$。于是结果由不等式 (4) 推出。
+更一般的结果 (2) 也可以用同样的方法证明，只要把 $1/n$ 换成连续
+变量 $h$。
+
+\hpar{209}{$\log x$ 表示为极限}
+我们还可以证明（参看 §75）
+\[
+\lim n(1-x^{-1/n})=\lim n(x^{1/n}-1)=\log x.
+\]
+
+因为
+\[
+n(x^{1/n}-1)-n(1-x^{-1/n})=n(x^{1/n}-1)(1-x^{-1/n}),
+\]
+它当 $n\to\infty$ 时趋于零，因为 $n(x^{1/n}-1)$ 趋于一个极限
+（§75），而 $x^{-1/n}$ 趋于 $1$（习题 XXVII 第 10 题）。于是结果由
+§208 的不等式 (3) 推出。
+
+\exgroup{LXXXVI}
+\textbf{1.} 在 §208 的不等式 (4) 中取 $y=1$、$n=6$，证明
+$2.5<e<2.9$。
+
+\textbf{2.} 证明：若 $t>1$，则
+$(t^{1/n}-t^{-1/n})/(t-t^{-1})<1/n$；从而若 $x>1$，则
+\[
+\begin{aligned}
+\int_{1}^{x}\frac{dt}{t^{1-(1/n)}}
+-\int_{1}^{x}\frac{dt}{t^{1+(1/n)}}
+&<\frac{1}{n}\int_{1}^{x}\left(t-\frac{1}{t}\right)\frac{dt}{t}\\
+&=\frac{1}{n}\left(x+\frac{1}{x}-2\right).
+\end{aligned}
+\]
+由此推出 §209 的结果。
+
+\textbf{3.} 若 $\xi_{n}$ 是 $n$ 的函数，使得当 $n\to\infty$ 时
+$n\xi_{n}\to l$，则 $(1+\xi_{n})^{n}\to e^{l}$。[把 $n\log(1+\xi_{n})$
+写成
+\[
+l\left(\frac{n\xi_{n}}{l}\right)\frac{\log(1+\xi_{n})}{\xi_{n}}
+\]
+的形式，并利用习题 LXXXII 第 4 题，便看出 $n\log(1+\xi_{n})\to l$。]
+
+\textbf{4.} 若 $n\xi_{n}\to\infty$，则 $(1+\xi_{n})^{n}\to\infty$；
+而若 $1+\xi_{n}>0$ 且 $n\xi_{n}\to-\infty$，则
+\[
+(1+\xi_{n})^{n}\to0.
+\]
+
+% ERRATA: 习题 LXXXVI 第 1 题原书作 "by taking y=1 and n=6 ... 2.5<e<2.9"，
+% 但 (1-1/6)^{-6}=(6/5)^6=46656/15625=2.985984>2.9，仅凭 n=6 的不等式 (4)
+% 只能得到 2.5<e<2.986，不能得到上界 2.9；译文照译，解答册中已注明并补正。
+% ERRATA: §208 注记 (2) 中 "y^2\eta_2^n/n evidently tends to 0" 需先知
+% \eta_2^n 有界（例如由 -\log(1-y/n) 的估计），原书未明说，译文照译。
+% ERRATA: §209 陈述未写 x>0（不等式 (3) 在 §208 中只对 x>1 导出），译文照译。

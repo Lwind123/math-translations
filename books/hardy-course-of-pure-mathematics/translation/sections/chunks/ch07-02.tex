@@ -1,0 +1,374 @@
+\hpar{150}{B. 某些极限的计算}
+设 $f(x)$ 与 $\phi(x)$ 是 $x$ 的两个函数，它们的导数 $f'(x)$ 与 $\phi'(x)$ 在 $x=\xi$ 处连续，并且 $f(\xi)$ 与 $\phi(\xi)$ 都等于零。于是函数
+\[
+\psi(x)=f(x)/\phi(x)
+\]
+在 $x=\xi$ 时没有定义。不过，当 $x\to\xi$ 时，它当然完全可能趋于一个极限。
+
+现在
+\[
+f(x)=f(x)-f(\xi)=(x-\xi)f'(x_{1}),
+\]
+其中 $x_{1}$ 位于 $\xi$ 与 $x$ 之间；同样，$\phi(x)=(x-\xi)\phi'(x_{2})$，其中 $x_{2}$ 也位于 $\xi$ 与 $x$ 之间。因此
+\[
+\psi(x)=f'(x_{1})/\phi'(x_{2}).
+\]
+我们现在必须区分四种情形。
+
+\textbf{(1)} 若 $f'(\xi)$ 与 $\phi'(\xi)$ 都不是零，则
+\[
+f(x)/\phi(x)\to f'(\xi)/\phi'(\xi).
+\]
+
+\textbf{(2)} 若 $f'(\xi)=0$，$\phi'(\xi)\ne 0$，则
+\[
+f(x)/\phi(x)\to 0.
+\]
+
+\textbf{(3)} 若 $f'(\xi)\ne 0$，$\phi'(\xi)=0$，则当 $x\to\xi$ 时，$f(x)/\phi(x)$ 的绝对值变得非常大；但 $f(x)/\phi(x)$ 究竟是趋于 $\infty$ 还是 $-\infty$，还是有时为大的正数、有时为大的负数，若不知道当 $x\to\xi$ 时 $\phi'(x)\to 0$ 的方式，我们便无从断定。
+
+\textbf{(4)} 若 $f'(\xi)=0$，$\phi'(\xi)=0$，则关于当 $x\to\xi$ 时 $f(x)/\phi(x)$ 的性态，我们目前还什么也不能说。
+
+但在后两种情形的任一种中，都可能出现 $f(x)$ 与 $\phi(x)$ 有连续二阶导数的情形。这时
+\begin{align*}
+f(x)&=f(x)-f(\xi)-(x-\xi)f'(\xi)
+=\frac12(x-\xi)^{2}f''(x_{1}),\\
+\phi(x)&=\phi(x)-\phi(\xi)-(x-\xi)\phi'(\xi)
+=\frac12(x-\xi)^{2}\phi''(x_{2}),
+\end{align*}
+其中 $x_{1}$ 与 $x_{2}$ 仍位于 $\xi$ 与 $x$ 之间；于是
+\[
+\psi(x)=f''(x_{1})/\phi''(x_{2}).
+\]
+现在我们可以区分与上面所考虑的情形类似的种种情形。特别地，若两个二阶导数在 $x=\xi$ 时都不为零，我们便有
+\[
+f(x)/\phi(x)\to f''(\xi)/\phi''(\xi).
+\]
+
+显然，这一论证可以无限地重复下去，于是我们得到下述定理。
+
+\begin{theorem}
+设 $f(x)$ 与 $\phi(x)$ 以及它们所需要用到的各阶导数都在 $x=\xi$ 处连续。再设 $f^{(p)}(x)$ 与 $\phi^{(q)}(x)$ 分别是 $f(x)$ 与 $\phi(x)$ 的导数中在 $x=\xi$ 时不为零的最低阶导数。则
+
+\textbf{(1)} 若 $p=q$，则 $f(x)/\phi(x)\to f^{(p)}(\xi)/\phi^{(p)}(\xi)$；
+
+\textbf{(2)} 若 $p>q$，则 $f(x)/\phi(x)\to 0$；
+
+\textbf{(3)} 若 $p<q$ 且 $q-p$ 为偶数，则或者 $f(x)/\phi(x)\to+\infty$，或者 $f(x)/\phi(x)\to-\infty$，其符号与 $f^{(p)}(\xi)/\phi^{(q)}(\xi)$ 的符号相同；
+
+\textbf{(4)} 若 $p<q$ 且 $q-p$ 为奇数，则当 $x\to\xi+0$ 时，或者 $f(x)/\phi(x)\to+\infty$，或者 $f(x)/\phi(x)\to-\infty$，其符号与 $f^{(p)}(\xi)/\phi^{(q)}(\xi)$ 的符号相同；而当 $x\to\xi-0$ 时，符号必须反过来。
+\end{theorem}
+
+事实上，这个定理是方程
+\[
+f(x)=\frac{(x-\xi)^{p}}{p!}f^{(p)}(x_{1}),\qquad
+\phi(x)=\frac{(x-\xi)^{q}}{q!}\phi^{(q)}(x_{2})
+\]
+的直接推论。
+
+\exgroup{LVIII}
+
+\textbf{1.} 求
+\[
+\{x-(n+1)x^{n+1}+nx^{n+2}\}/(1-x)^{2}
+\]
+当 $x\to 1$ 时的极限。［这里函数及其一阶导数在 $x=1$ 时都为零，并且 $f''(1)=n(n+1)$，$\phi''(1)=2$。］
+
+\textbf{2.} 求当 $x\to 0$ 时
+\[
+(\tan x-x)/(x-\sin x),\qquad
+(\tan nx-n\tan x)/(n\sin x-\sin nx)
+\]
+的极限。
+
+\textbf{3.} 求 $x\{\sqrt{x^{2}+a^{2}}-x\}$ 当 $x\to\infty$ 时的极限。［令 $x=1/y$。］
+
+\textbf{4.} 证明
+\[
+\lim_{x\to n}(x-n)\csc x\pi=\frac{(-1)^{n}}{\pi},\qquad
+\lim_{x\to n}\frac{1}{x-n}\left\{
+\csc x\pi-\frac{(-1)^{n}}{(x-n)\pi}
+\right\}=\frac{(-1)^{n}\pi}{6},
+\]
+其中 $n$ 是任意整数；并求涉及 $\cot x\pi$ 的相应极限。
+
+\textbf{5.} 求当 $x\to 0$ 时
+\[
+\frac{1}{x^{3}}\left(\csc x-\frac{1}{x}-\frac{x}{6}\right),\qquad
+\frac{1}{x^{3}}\left(\cot x-\frac{1}{x}+\frac{x}{3}\right)
+\]
+的极限。
+
+\textbf{6.} 当 $x\to 0$ 时，$(\sin x\arcsin x-x^{2})/x^{6}\to\frac{1}{18}$，$(\tan x\arctan x-x^{2})/x^{6}\to\frac{2}{9}$。
+
+\hpar{151}{C. 平面曲线的切触}
+若一个点同时位于两条曲线上，就说这两条曲线在该点\emph{相交}（或\emph{相割}）。若它们在该点有同一条切线，就说它们在该点\emph{相切}\index{xiangqie@相切}。
+
+现在设 $f(x)$、$\phi(x)$ 是两个函数，它们在 $x=\xi$ 处有连续的各阶导数，并考虑曲线 $y=f(x)$、$y=\phi(x)$。一般来说，$f(\xi)$ 与 $\phi(\xi)$ 不会相等。在这种情形下，横坐标 $x=\xi$ 不对应于两条曲线的一个交点。但若 $f(\xi)=\phi(\xi)$，两条曲线便交于点 $x=\xi$，$y=f(\xi)=\phi(\xi)$。我们设情形正是如此。于是，为了使两条曲线在这一点不仅相割而且相切，显然必要且充分的是：一阶导数 $f'(x)$、$\phi'(x)$ 在 $x=\xi$ 时也取相同的值。
+
+在这种情形下，曲线的切触可以从另一个观点来看。在图中，两条曲线画成在 $P$ 处相切，而 $QR$ 等于 $\phi(\xi+h)-f(\xi+h)$，或者，由于 $\phi(\xi)=f(\xi)$、$\phi'(\xi)=f'(\xi)$，等于
+\[
+\frac12 h^{2}\{\phi''(\xi+\theta h)-f''(\xi+\theta h)\},
+\]
+其中 $\theta$ 位于 $0$ 与 $1$ 之间。因此，当 $h\to 0$ 时，
+\[
+\lim\frac{QR}{h^{2}}=\frac12\{\phi''(\xi)-f''(\xi)\}.
+\]
+换句话说，当两条曲线在横坐标为 $\xi$ 的点相切时，\emph{它们在横坐标为 $\xi+h$ 的点处的纵坐标之差，当 $h$ 很小时，至少是二阶小量}。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,thick,deepblue] (-0.4,0) -- (5.6,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-0.4) -- (0,4.2) node[above] {$y$};
+  \draw[very thick,deepblue,domain=0.3:5.2,samples=100] plot (\x,{0.55+0.32*\x+0.10*(\x-2.2)^2});
+  \draw[very thick,softorange,domain=0.3:5.2,samples=100] plot (\x,{0.55+0.32*\x+0.20*(\x-2.2)^2});
+  \node[deepblue] at (4.9,2.55) {$y=f(x)$};
+  \node[softorange] at (4.75,3.75) {$y=\phi(x)$};
+  \coordinate (P) at (2.2,1.254);
+  \coordinate (Q) at (3.9,2.087);
+  \coordinate (R) at (3.9,2.376);
+  \draw[softgreen,thick,dashed] (2.2,0) -- (P);
+  \draw[softgreen,thick,dashed] (3.9,0) -- (R);
+  \draw[very thick,softred] (Q) -- (R);
+  \fill[softred] (P) circle (2.5pt) node[above left] {$P$};
+  \fill[deepblue] (Q) circle (2.2pt) node[right] {$Q$};
+  \fill[softorange] (R) circle (2.2pt) node[right] {$R$};
+  \node[below] at (2.2,0) {$\xi$};
+  \node[below] at (3.9,0) {$\xi+h$};
+  \node[softred,left] at (3.85,2.23) {$QR$};
+  \node at (2.7,0.35) {两曲线在 $P$ 处相切};
+\end{tikzpicture}
+\caption{图 45：两条曲线在 $P$ 处相切，$QR$ 为横坐标 $\xi+h$ 处两纵坐标之差（示意图）}
+\end{figure}
+
+读者很容易验证：当两条曲线相割而不相切时，$\lim (QR/h)=\phi'(\xi)-f'(\xi)$，因此这时 $QR$ 只是\emph{一阶}小量。
+
+显然，$QR$ 的小量阶数可以看作曲线\emph{切触紧密程度}\index{qiechu@切触}的一种度量。我们立刻会想到：若 $f$ 与 $\phi$ 的前 $n-1$ 阶导数在 $x=\xi$ 时取相等的值，则 $QR$ 将是 $n$ 阶小量；读者不难证明情形确实如此，并且
+\[
+\lim\frac{QR}{h^{n}}=\frac{1}{n!}\{\phi^{(n)}(\xi)-f^{(n)}(\xi)\}.
+\]
+因此我们被引向如下的定义：
+
+\begin{definition}
+\emph{$n$ 阶切触。}若 $f(\xi)=\phi(\xi)$，$f'(\xi)=\phi'(\xi)$，$\dots$，$f^{(n)}(\xi)=\phi^{(n)}(\xi)$，但 $f^{(n+1)}(\xi)\ne\phi^{(n+1)}(\xi)$，则称曲线 $y=f(x)$、$y=\phi(x)$ 在横坐标为 $\xi$ 的点处有 $n$ 阶切触。
+\end{definition}
+
+前面的讨论使 $n$ 阶切触的概念依赖于坐标轴的选取，并且当曲线的切线平行于 $y$ 轴时完全失效。我们可以把 $y$ 取作自变量、$x$ 取作因变量来处理这种情形。不过，更好的办法是把 $x$ 与 $y$ 看作一个参数 $t$ 的函数。关于这一理论的极好论述，见第 266 页所引福勒（Fowler）先生的小册子，或者德拉瓦莱普桑（de la Vallée Poussin）的《分析教程》（\textit{Cours d'Analyse}）第 ii 卷第 396 页起。
+
+\exgroup{LIX}
+
+\textbf{1.} 设 $\phi(x)=ax+b$，于是 $y=\phi(x)$ 是一条直线。在横坐标为 $x=\xi$ 的点处相切的条件是 $f(\xi)=a\xi+b$，$f'(\xi)=a$。若我们确定 $a$ 与 $b$ 使之满足这些方程，便得到 $a=f'(\xi)$，$b=f(\xi)-\xi f'(\xi)$，而 $y=f(x)$ 在点 $x=\xi$ 处的切线方程是
+\[
+y=xf'(\xi)+\{f(\xi)-\xi f'(\xi)\},
+\]
+即 $y-f(\xi)=(x-\xi)f'(\xi)$。参看习题 XXXIX 第 5 题。
+
+\textbf{2.} 直线要与曲线有简单切触这一事实，完全决定了这条直线。为了使切线与曲线有\emph{二阶切触}，我们必须有 $f''(\xi)=\phi''(\xi)$，即 $f''(\xi)=0$。曲线的一点，若在该点处曲线的切线与曲线有二阶切触，就称为一个\emph{拐点}\index{guaidian@拐点}。
+
+\textbf{3.} 求下列函数的图像上的拐点：$3x^{4}-6x^{3}+1$，$2x/(1+x^{2})$，$\sin x$，$a\cos^{2}x+b\sin^{2}x$，$\tan x$，$\arctan x$。
+
+\textbf{4.} 证明圆锥曲线 $ax^{2}+2hxy+by^{2}+2gx+2fy+c=0$ 不可能有拐点。［这里 $ax+hy+g+(hx+by+f)y_{1}=0$，并且
+\[
+a+2hy_{1}+by_{1}^{2}+(hx+by+f)y_{2}=0,
+\]
+下标表示求导。因此在拐点处
+\[
+a+2hy_{1}+by_{1}^{2}=0,
+\]
+即
+\[
+a(hx+by+f)^{2}-2h(ax+hy+g)(hx+by+f)+b(ax+hy+g)^{2}=0,
+\]
+即
+\[
+(ab-h^{2})\{ax^{2}+2hxy+by^{2}+2gx+2fy\}+af^{2}-2fgh+bg^{2}=0.
+\]
+但这与圆锥曲线的方程不相容，除非
+\[
+af^{2}-2fgh+bg^{2}=c(ab-h^{2}),
+\]
+即 $abc+2fgh-af^{2}-bg^{2}-ch^{2}=0$；而这正是圆锥曲线退化为两条直线的条件。］
+
+\textbf{5.} 曲线 $y=(ax^{2}+2bx+c)/(\alpha x^{2}+2\beta x+\gamma)$ 有一个或三个拐点，视 $\alpha x^{2}+2\beta x+\gamma=0$ 的根是实数还是复数而定。
+
+［通过平移原点（参看习题 XLVI 第 15 题），曲线方程可以化为
+\[
+\eta=\xi/(A\xi^{2}+2B\xi+C)=\xi/\{A(\xi-p)(\xi-q)\}
+\]
+的形式，其中 $p$、$q$ 是实数或共轭复数。拐点的条件将是 $\xi^{3}-3pq\xi+pq(p+q)=0$，它有一个或三个实根，视 $\{pq(p-q)\}^{2}$ 为正还是为负而定，即视 $p$ 与 $q$ 是实数还是共轭复数而定。］
+
+\textbf{6.} 特别讨论曲线 $y=(1-x)/(1+x^{2})$，$y=(1-x^{2})/(1+x^{2})$，$y=(1+x^{2})/(1-x^{2})$。
+
+\textbf{7.} 证明：当习题 5 中的曲线有三个拐点时，它们位于一条直线上。［方程 $\xi^{3}-3pq\xi+pq(p+q)=0$ 可以写成 $(\xi-p)(\xi-q)(\xi+p+q)+(p-q)^{2}\xi=0$ 的形式，因此拐点位于直线 $\xi+A(p-q)^{2}\eta+p+q=0$ 上，即 $A\xi-4(AC-B^{2})\eta=2B$ 上。］
+
+\textbf{8.} 证明曲线 $y=x\sin x$、$y=(\sin x)/x$ 各有无穷多个拐点。
+
+\textbf{9.} \emph{圆与曲线的切触。曲率。}\footnote{关于曲率理论的更充分论述，见第 266 页所引福勒先生的小册子。}
+圆的一般方程，即
+\[
+(x-a)^{2}+(y-b)^{2}=r^{2},\qquad\text{(1)}
+\]
+含有三个任意常数。让我们试着确定它们，使圆在点 $(\xi,\eta)$ 处与曲线 $y=f(x)$ 有尽可能高阶的切触，其中 $\eta=f(\xi)$。我们用 $\eta_{1}$、$\eta_{2}$ 记 $f'(\xi)$、$f''(\xi)$。把圆的方程求导两次，得到
+\begin{align}
+(x-a)+(y-b)y_{1}&=0,\tag{2}\\
+1+y_{1}^{2}+(y-b)y_{2}&=0.\tag{3}
+\end{align}
+
+若圆与曲线相切，则当 $x=\xi$，$y=\eta$，$y_{1}=\eta_{1}$ 时，方程 (1) 与 (2) 成立。这给出 $(\xi-a)/\eta_{1}=-(\eta-b)=r/\sqrt{1+\eta_{1}^{2}}$。若切触是二阶的，则当 $y_{2}=\eta_{2}$ 时，方程 (3) 也必须成立。因此 $b=\eta+\{(1+\eta_{1}^{2})/\eta_{2}\}$；由此我们得到
+\[
+a=\xi-\frac{\eta_{1}(1+\eta_{1}^{2})}{\eta_{2}},\qquad
+b=\eta+\frac{1+\eta_{1}^{2}}{\eta_{2}},\qquad
+r=\frac{(1+\eta_{1}^{2})^{3/2}}{\eta_{2}}.
+\]
+
+在点 $(\xi,\eta)$ 处与曲线有二阶切触的圆称为\emph{曲率圆}\index{qulvyuan@曲率圆}，它的半径称为\emph{曲率半径}\index{qulvbanjing@曲率半径}。\emph{曲率的度量}（或简称\emph{曲率}\index{qulv@曲率}）是半径的倒数：因此曲率的度量是 $f''(\xi)/\{1+[f'(\xi)]^{2}\}^{3/2}$，即
+\[
+\frac{d^{2}\eta}{d\xi^{2}}\bigg/
+\left\{1+\left(\frac{d\eta}{d\xi}\right)^{2}\right\}^{3/2}.
+\]
+
+\textbf{10.} 验证圆的曲率是常数，并且等于半径的倒数；并证明圆是曲率为常数的唯一曲线。
+
+\textbf{11.} 求圆锥曲线 $y^{2}=4ax$、$(x/a)^{2}+(y/b)^{2}=1$ 在任意一点处的曲率中心与曲率半径。
+
+\textbf{12.} 在椭圆中，$P$ 处的曲率半径是 $CD^{3}/ab$，其中 $CD$ 是与 $CP$ 共轭的半直径。
+
+\textbf{13.} 证明：一般来说，可以作一条圆锥曲线，使它在给定点 $P$ 处与曲线 $y=f(x)$ 有四阶切触。
+
+［取圆锥曲线的一般方程，即
+\[
+ax^{2}+2hxy+by^{2}+2gx+2fy+c=0,
+\]
+并对 $x$ 求导四次。用下标表示求导，我们得到
+\begin{align*}
+ax+hy+g+(hx+by+f)y_{1}&=0,\\
+a+2hy_{1}+by_{1}^{2}+(hx+by+f)y_{2}&=0,\\
+3(h+by_{1})y_{2}+(hx+by+f)y_{3}&=0,\\
+4(h+by_{1})y_{3}+3by_{2}^{2}+(hx+by+f)y_{4}&=0.
+\end{align*}
+若圆锥曲线有四阶切触，则把 $\xi$、$\eta$、$\eta_{1}$、$\eta_{2}$、$\eta_{3}$、$\eta_{4}$ 分别代入 $x$、$y$、$y_{1}$、$y_{2}$、$y_{3}$、$y_{4}$ 时，这五个方程必须成立。这样我们恰好有足够多的方程来确定比值 $a:b:c:f:g:h$。］
+
+\textbf{14.} 可以作无穷多条圆锥曲线，使它们在 $P$ 处与曲线有三阶切触。证明它们的中心都位于一条直线上。
+
+［取切线与法线为坐标轴。则圆锥曲线的方程形如 $2y=ax^{2}+2hxy+by^{2}$，而当 $x$ 很小时，$y$ 的一个值可以表示（第 V 章，杂题 V 第 22 题）为
+\[
+y=\frac12 ax^{2}+\left(\frac12 ah+\epsilon_{x}\right)x^{3},
+\]
+其中 $\epsilon_{x}$ 随 $x$ 一起趋于 $0$。但这个表达式必须与
+\[
+y=\frac12 f''(0)x^{2}+\left\{\frac16 f'''(0)+\epsilon'_{x}\right\}x^{3}
+\]
+相同，其中 $\epsilon'_{x}$ 随 $x$ 一起趋于 $0$，因此由习题 LV 第 15 题的结果，$a=f''(0)$，$h=f'''(0)/3f''(0)$。但中心位于直线 $ax+hy=0$ 上。］
+
+\textbf{15.} 确定一条抛物线，使它在长轴的端点处与椭圆 $(x/a)^{2}+(y/b)^{2}=1$ 有三阶切触。
+
+\textbf{16.} 在点 $(a\cos\alpha,b\sin\alpha)$ 处与椭圆 $(x/a)^{2}+(y/b)^{2}=1$ 有三阶切触的圆锥曲线的中心的轨迹，是直径 $x/(a\cos\alpha)=y/(b\sin\alpha)$。［因为椭圆本身就是这样一条圆锥曲线。］
+
+\hpar{152}{多变量函数的微分}
+到目前为止，我们只涉及单变量 $x$ 的函数，但没有任何东西妨碍我们把微分的概念应用到多变量 $x$、$y$、$\dots$ 的函数上。
+
+于是设 $f(x,y)$ 是两个\footnote{当我们考虑多变量函数时出现的新问题，在只有两个变量时已经得到充分说明。我们的定理对三个或更多变量的推广，一般来说是显而易见的。}实变量 $x$ 与 $y$ 的函数，并且极限
+\[
+\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}{h},\qquad
+\lim_{k\to 0}\frac{f(x,y+k)-f(x,y)}{k}
+\]
+对所考虑的 $x$ 与 $y$ 的一切值都存在，也就是说，$f(x,y)$ 有关于 $x$ 的导数 $df/dx$ 或 $D_{x}f(x,y)$，以及关于 $y$ 的导数 $df/dy$ 或 $D_{y}f(x,y)$。通常把这些导数称为 $f$ 的\emph{偏导数}\index{piandaoshu@偏导数}，并用
+\[
+\frac{\partial f}{\partial x},\qquad
+\frac{\partial f}{\partial y}
+\]
+或
+\[
+f_{x}'(x,y),\qquad
+f_{y}'(x,y)
+\]
+或简记为 $f_{x}'$、$f_{y}'$ 或 $f_{x}$、$f_{y}$ 来表示它们。不过，读者不要以为这些新记号意味着思想上有任何实质性的新东西：关于 $x$ 的“偏微分”与普通微分完全是同一过程，唯一的新颖之处在于 $f$ 中还出现了一个与 $x$ 无关的第二个变量 $y$。
+
+在前面的讨论中，我们设 $x$ 与 $y$ 是两个完全彼此独立的实变量。若 $x$ 与 $y$ 由一个关系联系着，情形就会很不相同。在这种情形下，我们对 $f_{x}'$ 的定义将完全失效，因为我们不能在把 $x$ 变成 $x+h$ 的同时不改变 $y$。但这时 $f(x,y)$ 实际上根本不是两个变量的函数。正如我们在第 II 章所定义的，两变量函数本质上是两个\emph{独立}变量的函数。若 $y$ 依赖于 $x$，则 $y$ 是 $x$ 的函数，设 $y=\phi(x)$；这时
+\[
+f(x,y)=f\{x,\phi(x)\}
+\]
+实际上是单变量 $x$ 的函数。当然，我们也可以把它表示为单变量 $y$ 的函数。或者，正如常常最为方便的那样，我们可以把 $x$ 与 $y$ 看作第三个变量 $t$ 的函数，这时 $f(x,y)$ 形如 $f\{\phi(t),\psi(t)\}$，是单变量 $t$ 的函数。
+
+\exgroup{LX}
+
+\textbf{1.} 证明：若 $x=r\cos\theta$，$y=r\sin\theta$，于是 $r=\sqrt{x^{2}+y^{2}}$，$\theta=\arctan(y/x)$，则
+\begin{align*}
+\frac{\partial r}{\partial x}&=\frac{x}{\sqrt{x^{2}+y^{2}}},
+&\frac{\partial r}{\partial y}&=\frac{y}{\sqrt{x^{2}+y^{2}}},
+&\frac{\partial\theta}{\partial x}&=-\frac{y}{x^{2}+y^{2}},
+&\frac{\partial\theta}{\partial y}&=\frac{x}{x^{2}+y^{2}},\\
+\frac{\partial x}{\partial r}&=\cos\theta,
+&\frac{\partial y}{\partial r}&=\sin\theta,
+&\frac{\partial x}{\partial\theta}&=-r\sin\theta,
+&\frac{\partial y}{\partial\theta}&=r\cos\theta.
+\end{align*}
+
+\textbf{2.} 解释为什么
+$\dfrac{\partial r}{\partial x}\ne 1\bigg/\left(\dfrac{\partial x}{\partial r}\right)$ 且
+$\dfrac{\partial\theta}{\partial x}\ne 1\bigg/\left(\dfrac{\partial x}{\partial\theta}\right)$。［当我们考虑单变量 $x$ 的函数 $y$ 时，由定义可知 $dy/dx$ 与 $dx/dy$ 互为倒数。当我们处理两变量函数时，情形就不再如此。设 $P$（图 46）是点 $(x,y)$ 或 $(r,\theta)$。为了求 $\partial r/\partial x$，我们必须在保持 $y$ 不变的条件下增大 $x$，设增量为 $MM_{1}=\delta x$。这把 $P$ 带到 $P_{1}$。若在 $OP_{1}$ 上取 $OP'=OP$，则 $r$ 的增量是 $P'P_{1}=\delta r$，设如此记；并且 $\partial r/\partial x=\lim(\delta r/\delta x)$。另一方面，若我们想计算 $\partial x/\partial r$，这时 $x$ 与 $y$ 被看作 $r$ 与 $\theta$ 的函数，我们必须在保持 $\theta$ 不变的条件下把 $r$ 增大 $\Delta r$，设如此记。这把 $P$ 带到 $P_{2}$，其中 $PP_{2}=\Delta r$；$x$ 的相应增量是 $MM_{1}=\Delta x$，设如此记；并且
+\[
+\partial x/\partial r=\lim(\Delta x/\Delta r).
+\]
+现在 $\Delta x=\delta x$：\footnote{当然，$\Delta x=\delta x$ 这一事实仅仅是由于我们所选取的 $\Delta r$ 的特殊值（即 $PP_{2}$）。任何其他选取都会给出与这里所用数值成比例的 $\Delta x$、$\Delta r$ 值。}但 $\Delta r\ne\delta r$。事实上，从图中很容易看出
+\[
+\lim(\delta r/\delta x)=\lim(P'P_{1}/PP_{1})=\cos\theta,
+\]
+但
+\[
+\lim(\Delta r/\Delta x)=\lim(PP_{2}/PP_{1})=\sec\theta,
+\]
+因此
+\[
+\lim(\delta r/\Delta r)=\cos^{2}\theta.
+\]
+
+当然，事实是：\emph{$\partial x/\partial r$ 与 $\partial r/\partial x$ 并不是在关于 $P$ 的变化方式的同一假设下形成的。}］
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,thick,deepblue] (-0.4,0) -- (6.2,0) node[right] {$x$};
+  \draw[->,thick,deepblue] (0,-0.4) -- (0,4.6) node[above] {$y$};
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (3.2,2.4);
+  \coordinate (P1) at (4.4,2.4);
+  \coordinate (P2) at (4.4,3.3);
+  \coordinate (Pp) at (3.636,1.982);
+  \coordinate (M) at (3.2,0);
+  \coordinate (M1) at (4.4,0);
+  \draw[softpurple,thick] (O) -- (P2);
+  \draw[softorange,thick,dashed] (O) -- (P1);
+  \draw[softgreen,thick,dashed] (M) -- (P);
+  \draw[softgreen,thick,dashed] (M1) -- (P2);
+  \draw[very thick,softred] (P) -- (P1);
+  \draw[very thick,softred] (Pp) -- (P1);
+  \draw[very thick,softorange] (P) -- (P2);
+  \fill[deepblue] (O) circle (2.2pt) node[below left] {$O$};
+  \fill[softred] (P) circle (2.5pt) node[left] {$P$};
+  \fill[softred] (P1) circle (2.5pt) node[right] {$P_{1}$};
+  \fill[softorange] (P2) circle (2.5pt) node[right] {$P_{2}$};
+  \fill[softpurple] (Pp) circle (2.2pt) node[below] {$P'$};
+  \node[below] at (M) {$M$};
+  \node[below] at (M1) {$M_{1}$};
+  \node at (3.8,2.65) {$\delta x$};
+  \node[softorange] at (3.55,3.15) {$\Delta r$};
+  \node at (1.15,0.55) {$\theta$};
+  \draw[deepblue,thick] (1.0,0) arc (0:36.87:1.0);
+  \node at (2.9,4.25) {保持 $y$ 不变与保持 $\theta$ 不变是两种不同的变化};
+\end{tikzpicture}
+\caption{图 46：$\partial r/\partial x$ 与 $\partial x/\partial r$ 中 $P$ 的变化方式不同（示意图）}
+\end{figure}
+
+\textbf{3.} 证明：若 $z=f(ax+by)$，则 $b(\partial z/\partial x)=a(\partial z/\partial y)$。
+
+\textbf{4.} 当 $X+Y=x$，$Y=xy$ 时，求 $\partial X/\partial x$，$\partial X/\partial y$，$\dots$。把 $x$、$y$ 表示为 $X$、$Y$ 的函数，并求 $\partial x/\partial X$，$\partial x/\partial Y$，$\dots$。
+
+\textbf{5.} 当 $X+Y+Z=x$，$Y+Z=xy$，$Z=xyz$ 时，求 $\partial X/\partial x$，$\dots$；把 $x$、$y$、$z$ 用 $X$、$Y$、$Z$ 表示，并求 $\partial x/\partial X$，$\dots$。
+
+［当然，把上一节的思想推广到任意多个变量的函数并没有困难。但读者必须注意，要牢记：多变量函数的偏导数这一概念，只有当\emph{全部}自变量都已指明时才是确定的。例如，若 $u=x+y+z$，其中 $x$、$y$、$z$ 是自变量，则 $\partial u/\partial x=1$。但若我们把 $u$ 看作变量 $x$、$x+y=\eta$ 与 $x+y+z=\zeta$ 的函数，于是 $u=\zeta$，则 $\partial u/\partial x=0$。］
+
+% ERRATA: §150 情形 (4) 原书作 "as x -> 0"，应为 "as x -> \xi"；译文已改正。(In §150 case (4) the original reads "as x -> 0" for "as x -> \xi"; corrected in translation.)
+% ERRATA: LIX.5 提示中判别量源文件经转录校订为 {pq(p-q)}^2，原印本作 {pq(p-q)}；译文按校订后的平方形式。(The discriminant quantity in LIX.5 is corrected to {pq(p-q)}^2.)
+% ERRATA: LIX.9 脚注所指页码源文件经校订为 p.266（原印本误作 272）；译文作第 266 页。

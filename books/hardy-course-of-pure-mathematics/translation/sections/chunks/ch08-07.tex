@@ -1,0 +1,505 @@
+% Hardy《纯数学教程》第八章末分块 ch08-07（§194--§195、习题 LXXXI、第八章综合习题）
+\hpar{194}{幂级数的唯一性}
+若 $\sum a_{n}z^{n}$ 是一个幂级数\index{mijishu@幂级数}，它至少对除 $z=0$ 以外的某些 $z$ 值收敛，
+且 $f(z)$ 是它的和，则不难看出 $f(z)$ 可以表示为
+\[
+a_{0}+a_{1}z+a_{2}z^{2}+\dots+(a_{n}+\epsilon_{z})z^{n}
+\]
+的形式，其中当 $|z|\to0$ 时 $\epsilon_{z}\to0$。事实上，若 $\mu$ 是小于该级数
+收敛半径\index{shoulianbanjing@收敛半径}的任意数，且 $|z|<\mu$，则 $|a_{n}|\mu^{n}<K$，其中 $K$ 是常数
+（参看 §192），于是
+\begin{align*}
+\left|f(z)-\sum_{0}^{n}a_{\nu}z^{\nu}\right|
+&\leq |a_{n+1}||z^{n+1}|+|a_{n+2}||z^{n+2}|+\dots\\
+&<K\left(\frac{|z|}{\mu}\right)^{n+1}
+\left(1+\frac{|z|}{\mu}+\frac{|z|^{2}}{\mu^{2}}+\dots\right)
+=\frac{K|z|^{n+1}}{\mu^{n}(\mu-|z|)},
+\end{align*}
+其中 $K$ 是与 $z$ 无关的数。由习题 LV 第 15 题可知，若对一切模小于某个数
+$\mu$ 的 $z$ 值都有 $\sum a_{n}z^{n}=\sum b_{n}z^{n}$，则对一切 $n$ 都有
+$a_{n}=b_{n}$。这一结果可以作相当大的推广，我们现在不能深入讨论。它表明：
+\emph{同一个函数 $f(z)$ 不能由两个不同的幂级数表示}。
+
+\hpar{195}{级数的乘法}
+我们在 §170 中看到，若 $\sum u_{n}$ 与 $\sum v_{n}$ 是两个收敛的正项级数，则
+$\sum u_{n}\times\sum v_{n}=\sum w_{n}$，其中
+\[
+w_{n}=u_{0}v_{n}+u_{1}v_{n-1}+\dots+u_{n}v_{0}.
+\]
+现在我们可以把这一结果推广到 $\sum u_{n}$ 与 $\sum v_{n}$ 都\emph{绝对收敛}
+\index{jueduishoulian@绝对收敛}的一切情形；因为我们的证明不过是狄利克雷
+（Dirichlet）定理的一个简单应用，而我们已经把这一定理推广到一切绝对收敛的级数。
+
+\exgroup{LXXXI}
+
+\textbf{1.} 若 $|z|$ 小于级数 $\sum a_{n}z^{n}$、$\sum b_{n}z^{n}$ 中任一个的收敛半径，
+则这两个级数的乘积是 $\sum c_{n}z^{n}$，其中
+$c_{n}=a_{0}b_{n}+a_{1}b_{n-1}+\dots+a_{n}b_{0}$。
+
+\textbf{2.} 若 $\sum a_{n}z^{n}$ 的收敛半径是 $R$，$|z|<R$ 时级数的和是 $f(z)$，
+且 $|z|$ 小于 $R$ 与 $1$ 中的任一个，则 $f(z)/(1-z)=\sum s_{n}z^{n}$，其中
+$s_{n}=a_{0}+a_{1}+\dots+a_{n}$。
+
+\textbf{3.} 把 $1/(1-z)$ 的级数平方，证明当 $|z|<1$ 时
+$1/(1-z)^{2}=1+2z+3z^{2}+\dots$。
+
+\textbf{4.} 类似地证明 $1/(1-z)^{3}=1+3z+6z^{2}+\dots$，其一般项为
+$\frac12(n+1)(n+2)z^{n}$。
+
+\textbf{5.} \textbf{负整数指数的二项式定理。}若 $|z|<1$，且 $m$ 是正整数，则
+\[
+\frac{1}{(1-z)^{m}}
+=1+mz+\frac{m(m+1)}{1\cdot2}z^{2}+\dots
++\frac{m(m+1)\dots(m+n-1)}{1\cdot2\dots n}z^{n}+\dots.
+\]
+［假定定理对直到 $m$ 为止的一切指数都成立。则由第 2 题，
+$1/(1-z)^{m+1}=\sum s_{n}z^{n}$，其中
+\begin{align*}
+s_{n}
+&=1+m+\frac{m(m+1)}{1\cdot2}+\dots
++\frac{m(m+1)\dots(m+n-1)}{1\cdot2\dots n}\\
+&=\frac{(m+1)(m+2)\dots(m+n)}{1\cdot2\dots n},
+\end{align*}
+这用归纳法很容易证明。］
+
+\textbf{6.} 用级数乘法证明：若
+\[
+f(m,z)=1+\binom{m}{1}z+\binom{m}{2}z^{2}+\dots,
+\]
+且 $|z|<1$，则 $f(m,z)f(m',z)=f(m+m',z)$。［这个等式是欧拉（Euler）证明
+二项式定理的基础。乘积级数中 $z^{n}$ 的系数是
+\[
+\binom{m'}{n}
++\binom{m}{1}\binom{m'}{n-1}
++\binom{m}{2}\binom{m'}{n-2}+\dots
++\binom{m}{n-1}\binom{m'}{1}
++\binom{m}{n}.
+\]
+这是 $m$ 与 $m'$ 的一个多项式；但当 $m$ 与 $m'$ 是正整数时，由正整数指数的
+二项式定理，这个多项式必须化为 $\binom{m+m'}{k}$，而若两个这样的多项式对
+$m$ 与 $m'$ 的一切正整数值都相等，则它们必须恒等。］
+
+\textbf{7.} 若 $f(z)=1+z+\dfrac{z^{2}}{2!}+\dots$，则 $f(z)f(z')=f(z+z')$。
+［因为 $f(z)$ 的级数对一切 $z$ 值都绝对收敛；并且不难看出，若
+$u_{n}=\dfrac{z^{n}}{n!}$，$v_{n}=\dfrac{z'^{n}}{n!}$，则
+$w_{n}=\dfrac{(z+z')^{n}}{n!}$。］
+
+\textbf{8.} 若
+\[
+C(z)=1-\frac{z^{2}}{2!}+\frac{z^{4}}{4!}-\dots,\quad
+S(z)=z-\frac{z^{3}}{3!}+\frac{z^{5}}{5!}-\dots,
+\]
+则
+\[
+C(z+z')=C(z)C(z')-S(z)S(z'),\quad
+S(z+z')=S(z)C(z')+C(z)S(z'),
+\]
+并且
+\[
+\{C(z)\}^{2}+\{S(z)\}^{2}=1.
+\]
+
+\textbf{9.} \textbf{乘法定理的失效。}当 $\sum u_{n}$ 与 $\sum v_{n}$ 不是
+\emph{绝对}收敛时，定理并不总是成立，这一点可以从下述情形看出：
+\[
+u_{n}=v_{n}=\frac{(-1)^{n}}{\sqrt{n+1}}.
+\]
+则
+\[
+w_{n}=(-1)^{n}\sum_{r=0}^{n}\frac{1}{\sqrt{(r+1)(n+1-r)}}.
+\]
+但 $\sqrt{(r+1)(n+1-r)}\leq\frac12(n+2)$，于是 $|w_{n}|>(2n+2)/(n+2)$，
+而后者趋于 $2$；所以 $\sum w_{n}$ 当然不收敛。
+
+\subsection*{第八章综合习题}
+\addcontentsline{toc}{section}{第八章综合习题}
+
+\textbf{1.} 讨论级数 $\sum n^{k}\{\sqrt{n+1}-2\sqrt{n}+\sqrt{n-1}\}$ 的收敛性，
+其中 $k$ 是实数。（1890 年数学荣誉学位考试）
+
+\textbf{2.} 证明
+\[
+\sum n^{r}\Delta^{k}(n^{s}),
+\]
+其中
+\[
+\Delta u_{n}=u_{n}-u_{n+1},\quad
+\Delta^{2}u_{n}=\Delta(\Delta u_{n}),
+\]
+余类推，当且仅当 $k>r+s+1$ 时收敛，但 $s$ 是小于 $k$ 的正整数时除外，
+此时级数的每一项都是零。
+
+［第 VII 章综合习题 11 的结果表明，$\Delta^{k}(n^{s})$ 一般是 $n^{s-k}$ 的数量级。］
+
+\textbf{3.} 证明
+\[
+\sum_{1}^{\infty}\frac{n^{2}+9n+5}{(n+1)(2n+3)(2n+5)(n+4)}=\frac{5}{36}.
+\]
+（1912 年数学荣誉学位考试）
+
+［把一般项分解为部分分式。］
+
+\textbf{4.} 证明：若 $R(n)$ 是 $n$ 的任意有理函数，则我们可以确定一个多项式
+$P(n)$ 和一个常数 $A$，使得 $\sum\{R(n)-P(n)-(A/n)\}$ 收敛。特别考虑
+$R(n)$ 是函数 $1/(an+b)$、$(an^{2}+2bn+c)/(\alpha n^{2}+2\beta n+\gamma)$ 之一的情形。
+
+\textbf{5.} 证明级数
+\[
+1-\frac{1}{1+z}
++\frac12-\frac{1}{2+z}
++\frac13-\frac{1}{3+z}+\dots
+\]
+收敛，只要 $z$ 不是负整数即可。
+
+\textbf{6.} 研究级数
+\begin{gather*}
+\sum\sin\frac{a}{n},\quad
+\sum\frac1n\sin\frac{a}{n},\quad
+\sum(-1)^{n}\sin\frac{a}{n},\\
+\sum\left(1-\cos\frac{a}{n}\right),\quad
+\sum(-1)^{n}n\left(1-\cos\frac{a}{n}\right)
+\end{gather*}
+的收敛性或发散性，其中 $a$ 是实数。
+
+\textbf{7.} 讨论级数
+\[
+\sum_{1}^{\infty}\left(1+\frac12+\frac13+\dots+\frac1n\right)
+\frac{\sin(n\theta+\alpha)}{n}
+\]
+的收敛性，其中 $\theta$ 与 $\alpha$ 是实数。（1989 年数学荣誉学位考试）
+
+\textbf{8.} 证明级数
+\[
+1-\frac12-\frac13+\frac14+\frac15+\frac16
+-\frac17-\frac18-\frac19-\frac1{10}+\dots,
+\]
+其中同号的相继项依次组成含 $1$、$2$、$3$、$4$、$\dots$ 项的组，是收敛的；
+但各组含 $1$、$2$、$4$、$8$、$\dots$ 项的相应级数则有限振荡。
+（1908 年数学荣誉学位考试）
+
+\textbf{9.} 若 $u_{1},u_{2},u_{3},\dots$ 是极限为零的递减正数序列，则级数
+\[
+u_{1}-\frac12(u_{1}+u_{2})+\frac13(u_{1}+u_{2}+u_{3})-\dots,\quad
+u_{1}-\frac13(u_{1}+u_{3})+\frac15(u_{1}+u_{3}+u_{5})-\dots
+\]
+收敛。［因为若 $(u_{1}+u_{2}+\dots+u_{n})/n=v_{n}$，则 $v_{1},v_{2},v_{3},\dots$
+也是极限为零的递减序列（第 IV 章综合习题 8、27）。这表明第一个级数收敛；
+第二个留给读者。特别地，级数
+\[
+1-\frac12\left(1+\frac12\right)
++\frac13\left(1+\frac12+\frac13\right)-\dots,\quad
+1-\frac13\left(1+\frac13\right)
++\frac15\left(1+\frac13+\frac15\right)-\dots
+\]
+收敛。］
+
+\textbf{10.} 若 $u_{0}+u_{1}+u_{2}+\dots$ 是正的递减项组成的发散级数，则
+\[
+(u_{0}+u_{2}+\dots+u_{2n})/(u_{1}+u_{3}+\dots+u_{2n+1})\to1.
+\]
+
+\textbf{11.} 证明：若 $\alpha>0$，则
+$\lim\limits_{p\to\infty}\sum\limits_{n=0}^{\infty}(p+n)^{-1-\alpha}=0$。
+
+\textbf{12.} 证明 $\lim\limits_{\alpha\to0+}\alpha\sum\limits_{1}^{\infty}n^{-1-\alpha}=1$。
+［由 §174 可知
+\[
+0<1^{-1-\alpha}+2^{-1-\alpha}+\dots+(n-1)^{-1-\alpha}
+-\int_{1}^{n}x^{-1-\alpha}\,dx\leq1,
+\]
+由此容易推出 $\sum n^{-1-\alpha}$ 介于 $1/\alpha$ 与 $(1/\alpha)+1$ 之间。］
+
+\textbf{13.} 对使级数收敛的一切实数 $x$，求级数 $\sum\limits_{1}^{\infty}u_{n}$ 的和，其中
+\[
+u_{n}=\frac{x^{n}-x^{-n-1}}{(x^{n}+x^{-n})(x^{n+1}+x^{-n-1})}
+=\frac{1}{x-1}
+\left(\frac{1}{x^{n}+x^{-n}}-\frac{1}{x^{n+1}+x^{-n-1}}\right).
+\]
+（1901 年数学荣誉学位考试）
+
+［若 $|x|$ 不等于 $1$，则级数的和是 $x/\{(x-1)(x^{2}+1)\}$。若 $x=1$，则
+$u_{n}=0$，和是 $0$。若 $x=-1$，则 $u_{n}=\frac12(-1)^{n+1}$，级数有限振荡。］
+
+\textbf{14.} 求级数
+\[
+\frac{z}{1+z}+\frac{2z^{2}}{1+z^{2}}+\frac{4z^{4}}{1+z^{4}}+\dots,\quad
+\frac{z}{1-z^{2}}+\frac{z^{2}}{1-z^{4}}+\frac{z^{4}}{1-z^{8}}+\dots
+\]
+（其中一切指数都是 $2$ 的幂）在它们收敛时的和。
+
+［第一个级数仅当 $|z|<1$ 时收敛，此时其和是 $z/(1-z)$；第二个级数当
+$|z|<1$ 时收敛于 $z/(1-z)$，当 $|z|>1$ 时收敛于 $1/(1-z)$。］
+
+\textbf{15.} 若对一切 $n$ 都有 $|a_{n}|\leq1$，则方程
+\[
+0=1+a_{1}z+a_{2}z^{2}+\dots
+\]
+不能有模小于 $\frac12$ 的根，而它能有模等于 $\frac12$ 的根的唯一情形是
+$a_{n}=-\mathrm{cis}(n\theta)$，此时 $z=\frac12\mathrm{cis}(-\theta)$ 是根。
+
+\textbf{16.} \textbf{循环级数。}幂级数 $\sum a_{n}z^{n}$ 称为\emph{循环级数}
+\index{xunhuanjishu@循环级数}，若它的系数满足形如
+\[
+a_{n}+p_{1}a_{n-1}+p_{2}a_{n-2}+\dots+p_{k}a_{n-k}=0
+\qquad (1)
+\]
+的关系，其中 $n\geq k$，且 $p_{1},p_{2},\dots,p_{k}$ 与 $n$ 无关。任何循环级数都是
+$z$ 的一个有理函数的展开式。为证明这一点，我们首先指出：对模充分小的 $z$ 值，
+该级数当然收敛。因为设 $G$ 是两个数
+\[
+1,\quad |p_{1}|+|p_{2}|+\dots+|p_{k}|
+\]
+中较大的一个。则由方程 (1) 可知 $|a_{n}|\leq G\alpha_{n}$，其中 $\alpha_{n}$ 是前面
+诸系数中数值最大者的模；由此可知 $|a_{n}|<KG^{n}$，其中 $K$ 与 $n$ 无关。
+因此，对模小于 $1/G$ 的 $z$ 值，循环级数当然收敛。
+
+但若把级数 $f(z)=\sum a_{n}z^{n}$ 分别乘以 $p_{1}z$、$p_{2}z^{2}$、$\dots$、$p_{k}z^{k}$，
+再把结果相加，我们得到一个新级数，其中第 $(k-1)$ 个系数之后的一切系数
+都因关系式 (1) 而消失，于是
+\[
+(1+p_{1}z+p_{2}z^{2}+\dots+p_{k}z^{k})f(z)
+=P_{0}+P_{1}z+\dots+P_{k-1}z^{k-1},
+\]
+其中 $P_{0},P_{1},\dots,P_{k-1}$ 是常数。多项式 $1+p_{1}z+p_{2}z^{2}+\dots+p_{k}z^{k}$
+称为该级数的\emph{关系尺度}（scale of relation）。
+
+反过来，由关于把任意有理函数表示为一个多项式与形如 $A/(z-a)^{p}$ 的若干
+部分分式之和的已知结果，以及负整数指数的二项式定理可知：任何分母不能被 $z$
+整除的有理函数，都可以展开为对模充分小的 $z$ 值收敛的幂级数，事实上当
+$|z|<\rho$ 时收敛，其中 $\rho$ 是分母各根的模中最小的一个（参看第 IV 章
+综合习题 18 及以下诸题）。并且把上面的论证倒过来不难看出，该级数是循环级数。
+因此，\emph{幂级数是循环级数的必要且充分条件是：它是 $z$ 的这样一个有理函数的展开式}。
+
+\textbf{17.} \textbf{差分方程的解。}第 16 题中形如 (1) 的关系称为
+\emph{关于 $a_{n}$ 的常系数线性差分方程}。这类方程可以用一个例子充分说明的方法求解。
+设方程是
+\[
+a_{n}-a_{n-1}-8a_{n-2}+12a_{n-3}=0.
+\]
+考虑循环幂级数 $\sum a_{n}z^{n}$。如第 16 题那样，我们求得它的和是
+\[
+\frac{a_{0}+(a_{1}-a_{0})z+(a_{2}-a_{1}-8a_{0})z^{2}}
+{1-z-8z^{2}+12z^{3}}
+=\frac{A_{1}}{1-2z}+\frac{A_{2}}{(1-2z)^{2}}+\frac{B}{1+3z},
+\]
+其中 $A_{1}$、$A_{2}$ 与 $B$ 是容易用 $a_{0}$、$a_{1}$ 与 $a_{2}$ 表示的数。
+把每个分式分别展开，我们看到 $z^{n}$ 的系数是
+\[
+a_{n}=2^{n}\{A_{1}+(n+1)A_{2}\}+(-3)^{n}B.
+\]
+$A_{1}$、$A_{2}$、$B$ 的值取决于前三个系数 $a_{0}$、$a_{1}$、$a_{2}$，
+它们当然可以任意选取。
+
+\textbf{18.} 差分方程 $u_{n}-2\cos\theta\,u_{n-1}+u_{n-2}=0$ 的解是
+$u_{n}=A\cos n\theta+B\sin n\theta$，其中 $A$ 与 $B$ 是任意常数。
+
+\textbf{19.} 若 $u_{n}$ 是 $n$ 的 $k$ 次多项式，则 $\sum u_{n}z^{n}$ 是循环级数，
+其关系尺度是 $(1-z)^{k+1}$。（1904 年数学荣誉学位考试）
+
+\textbf{20.} 把 $9/\{(z-1)(z+2)^{2}\}$ 展开为 $z$ 的升幂级数。
+（1913 年数学荣誉学位考试）
+
+\textbf{21.} 证明：若 $f(n)$ 是 $z/(1+z+z^{2})$ 按 $z$ 的幂展开时 $z^{n}$ 的系数，则
+\[
+\text{(1)}\ f(n)+f(n-1)+f(n-2)=0,\quad
+\text{(2)}\ f(n)=(\omega_{3}^{n}-\omega_{3}^{2n})/(\omega_{3}-\omega_{3}^{2}),
+\]
+其中 $\omega_{3}$ 是单位的复立方根。由此推出 $f(n)$ 等于 $0$ 或 $1$ 或 $-1$，
+视 $n$ 形如 $3k$ 或 $3k+1$ 或 $3k+2$ 而定，并用恒等式
+$z/(1+z+z^{2})=z(1-z)/(1-z^{3})$ 验证这一点。
+
+\textbf{22.} 一个掷硬币的玩家，每掷出一个正面得一分，每掷出一个反面得两分，
+一直玩到他的得分达到或超过总分 $n$ 为止。证明他恰好得到总分 $n$ 的机会是
+$\frac13\{2+(-\frac12)^{n}\}$。（1898 年数学荣誉学位考试）
+
+［若 $p_{n}$ 是这个概率，则 $p_{n}=\frac12(p_{n-1}+p_{n-2})$。此外
+$p_{0}=1$，$p_{1}=\frac12$。］
+
+\textbf{23.} 证明：若 $n$ 是正整数，且 $a$ 不是 $-1,-2,\dots,-n$ 中的数，则
+\[
+\frac{1}{a+1}+\frac{1}{a+2}+\dots+\frac{1}{a+n}
+=\binom{n}{1}\frac{1}{a+1}
+-\binom{n}{2}\frac{1!}{(a+1)(a+2)}+\dots.
+\]
+［这可由把右端每一项分解为部分分式得到。当 $a>-1$ 时，结果可以很简单地
+从等式
+\[
+\int_{0}^{1}x^{a}\frac{1-x^{n}}{1-x}\,dx
+=\int_{0}^{1}(1-x)^{a}\{1-(1-x)^{n}\}\frac{dx}{x}
+\]
+推出：把 $(1-x^{n})/(1-x)$ 与 $1-(1-x)^{n}$ 按 $x$ 的幂展开，再逐项积分。
+这个结果只是一个代数恒等式，所以对除 $-1,-2,\dots,-n$ 以外的一切 $a$ 值都必须成立。］
+
+\textbf{24.} 用级数乘法证明
+\[
+\sum_{0}^{\infty}\frac{z^{n}}{n!}\sum_{1}^{\infty}\frac{(-1)^{n-1}z^{n}}{n\cdot n!}
+=\sum_{1}^{\infty}\left(1+\frac12+\frac13+\dots+\frac1n\right)\frac{z^{n}}{n!}.
+\]
+［$z^{n}$ 的系数将是
+\[
+\frac{1}{n!}\left\{
+\binom{n}{1}-\frac12\binom{n}{2}+\frac13\binom{n}{3}-\dots
+\right\}.
+\]
+现在用第 23 题，取 $a=0$。］
+
+\textbf{25.} 若当 $n\to\infty$ 时 $A_{n}\to A$ 且 $B_{n}\to B$，则
+\[
+(A_{1}B_{n}+A_{2}B_{n-1}+\dots+A_{n}B_{1})/n\to AB.
+\]
+［设 $A_{n}=A+\epsilon_{n}$。则所给表达式等于
+\[
+A\frac{B_{1}+B_{2}+\dots+B_{n}}{n}
++\frac{\epsilon_{1}B_{n}+\epsilon_{2}B_{n-1}+\dots+\epsilon_{n}B_{1}}{n}.
+\]
+第一项趋于 $AB$（第 IV 章综合习题 27）。第二项的模小于
+$\beta\{|\epsilon_{1}|+|\epsilon_{2}|+\dots+|\epsilon_{n}|\}/n$，其中 $\beta$ 是大于
+$|B_{\nu}|$ 的最大值的任意数；而这个表达式趋于零。］
+
+\textbf{26.} 证明：若 $c_{n}=a_{1}b_{n}+a_{2}b_{n-1}+\dots+a_{n}b_{1}$，且
+\[
+A_{n}=a_{1}+a_{2}+\dots+a_{n},\quad
+B_{n}=b_{1}+b_{2}+\dots+b_{n},\quad
+C_{n}=c_{1}+c_{2}+\dots+c_{n},
+\]
+则
+\[
+C_{n}=a_{1}B_{n}+a_{2}B_{n-1}+\dots+a_{n}B_{1}
+=b_{1}A_{n}+b_{2}A_{n-1}+\dots+b_{n}A_{1},
+\]
+并且
+\[
+C_{1}+C_{2}+\dots+C_{n}=A_{1}B_{n}+A_{2}B_{n-1}+\dots+A_{n}B_{1}.
+\]
+由此证明：若级数 $\sum a_{n}$、$\sum b_{n}$ 收敛且和分别为 $A$、$B$，于是
+$A_{n}\to A$，$B_{n}\to B$，则
+\[
+(C_{1}+C_{2}+\dots+C_{n})/n\to AB.
+\]
+由此推出：\emph{若 $\sum c_{n}$ 收敛，则它的和是 $AB$}。这一结果称为
+\emph{阿贝尔（Abel）级数乘法定理}。我们已经看到，若两个级数都\emph{绝对}收敛，
+就可以这样把级数 $\sum a_{n}$、$\sum b_{n}$ 相乘：阿贝尔定理表明，即使其中
+一个或两个不是绝对收敛的，\emph{只要乘积级数收敛}，我们也可以这样做。
+
+\textbf{27.} 证明
+\begin{align*}
+\frac12\left(1-\frac12+\frac13-\dots\right)^{2}
+&=\frac12-\frac13\left(1+\frac12\right)
++\frac14\left(1+\frac12+\frac13\right)-\dots,\\
+\frac12\left(1-\frac13+\frac15-\dots\right)^{2}
+&=\frac12-\frac14\left(1+\frac13\right)
++\frac16\left(1+\frac13+\frac15\right)-\dots.
+\end{align*}
+［用第 9 题确立级数的收敛性。］
+
+\textbf{28.} 对 $m$ 与 $n$ 的哪些值，积分
+$\displaystyle\int_{0}^{\pi}\sin^{m}x\,(1-\cos x)^{n}\,dx$ 收敛？
+［若 $m+1$ 与 $m+2n+1$ 为正。］
+
+\textbf{29.} 证明：若 $a>1$，则
+\[
+\int_{-1}^{1}\frac{dx}{(a-x)\sqrt{1-x^{2}}}=\frac{\pi}{\sqrt{a^{2}-1}}.
+\]
+
+\textbf{30.} 建立公式
+\begin{align*}
+\int_{0}^{\infty}F\{\sqrt{x^{2}+1}+x\}\,dx
+&=\frac12\int_{1}^{\infty}\left(1+\frac{1}{y^{2}}\right)F(y)\,dy,\\
+\int_{0}^{\infty}F\{\sqrt{x^{2}+1}-x\}\,dx
+&=\frac12\int_{0}^{1}\left(1+\frac{1}{y^{2}}\right)F(y)\,dy.
+\end{align*}
+特别地，证明若 $n>1$，则
+\[
+\int_{0}^{\infty}\frac{dx}{\{\sqrt{x^{2}+1}+x\}^{n}}
+=\int_{0}^{\infty}\{\sqrt{x^{2}+1}-x\}^{n}\,dx
+=\frac{n}{n^{2}-1}.
+\]
+［在本题及以下诸题中，当然假定出现的任意函数使得所考虑的积分按照
+§177 及以下诸节的定义有意义。］
+
+\textbf{31.} 证明：若 $2y=ax-(b/x)$，其中 $a$ 与 $b$ 为正，则当 $x$ 从 $0$ 递增到
+$\infty$ 时，$y$ 从 $-\infty$ 稳定地递增到 $\infty$。由此证明
+\begin{align*}
+\int_{0}^{\infty}f\left\{\frac12\left(ax+\frac{b}{x}\right)\right\}dx
+&=\frac1a\int_{-\infty}^{\infty}f\{\sqrt{y^{2}+ab}\}
+\left\{1+\frac{y}{\sqrt{y^{2}+ab}}\right\}dy\\
+&=\frac2a\int_{0}^{\infty}f\{\sqrt{y^{2}+ab}\}\,dy.
+\end{align*}
+
+\textbf{32.} 证明：若 $2y=ax+(b/x)$，其中 $a$ 与 $b$ 为正，则对大于 $\sqrt{ab}$ 的
+任一 $y$ 值，有两个 $x$ 值与之对应。把其中较大的记为 $x_{1}$，较小的记为 $x_{2}$，
+证明：当 $y$ 从 $\sqrt{ab}$ 递增到 $\infty$ 时，$x_{1}$ 从 $\sqrt{b/a}$ 递增到 $\infty$，
+而 $x_{2}$ 从 $\sqrt{b/a}$ 递减到 $0$。由此证明
+\begin{align*}
+\int_{\sqrt{b/a}}^{\infty}f(y)\,dx_{1}
+&=\frac1a\int_{\sqrt{ab}}^{\infty}f(y)
+\left\{\frac{y}{\sqrt{y^{2}-ab}}+1\right\}dy,\\
+\int_{0}^{\sqrt{b/a}}f(y)\,dx_{2}
+&=\frac1a\int_{\sqrt{ab}}^{\infty}f(y)
+\left\{\frac{y}{\sqrt{y^{2}-ab}}-1\right\}dy,
+\end{align*}
+并且
+\[
+\int_{0}^{\infty}f\left\{\frac12\left(ax+\frac{b}{x}\right)\right\}dx
+=\frac2a\int_{\sqrt{ab}}^{\infty}\frac{yf(y)}{\sqrt{y^{2}-ab}}\,dy
+=\frac2a\int_{0}^{\infty}f\{\sqrt{z^{2}+ab}\}\,dz.
+\]
+
+\textbf{33.} 证明公式
+\[
+\int_{0}^{\pi}f(\sec\frac12x+\tan\frac12x)\frac{dx}{\sqrt{\sin x}}
+=\int_{0}^{\pi}f(\csc x)\frac{dx}{\sqrt{\sin x}}.
+\]
+
+\textbf{34.} 若 $a$ 与 $b$ 为正，则
+\[
+\int_{0}^{\infty}\frac{dx}{(x^{2}+a^{2})(x^{2}+b^{2})}
+=\frac{\pi}{2ab(a+b)},\quad
+\int_{0}^{\infty}\frac{x^{2}\,dx}{(x^{2}+a^{2})(x^{2}+b^{2})}
+=\frac{\pi}{2(a+b)}.
+\]
+由此推出：若 $\alpha$、$\beta$ 与 $\gamma$ 为正，且 $\beta^{2}\geq\alpha\gamma$，则
+\[
+\int_{0}^{\infty}\frac{dx}{\alpha x^{4}+2\beta x^{2}+\gamma}
+=\frac{\pi}{2\sqrt{2\gamma A}},\quad
+\int_{0}^{\infty}\frac{x^{2}\,dx}{\alpha x^{4}+2\beta x^{2}+\gamma}
+=\frac{\pi}{2\sqrt{2\alpha A}},
+\]
+其中 $A=\beta+\sqrt{\alpha\gamma}$。也从第 31 题推出最后一个结果，取
+$f(y)=1/(c^{2}+y^{2})$。最后两个结果在 $\beta^{2}<\alpha\gamma$ 时仍然成立，
+但那时它们的证明不那么简单。
+
+\textbf{35.} 证明：若 $b$ 为正，则
+\[
+\int_{0}^{\infty}\frac{x^{2}\,dx}{(x^{2}-a^{2})^{2}+b^{2}x^{2}}
+=\frac{\pi}{2b},\quad
+\int_{0}^{\infty}\frac{x^{4}\,dx}{\{(x^{2}-a^{2})^{2}+b^{2}x^{2}\}^{2}}
+=\frac{\pi}{4b^{3}}.
+\]
+
+\textbf{36.} 把施瓦茨（Schwarz）不等式（第 VII 章综合习题 42）推广到第一类与
+第二类无穷积分。
+
+\textbf{37.} 证明：若 $\phi(x)$ 是 §178 末尾所考虑的函数，则
+\[
+\int_{0}^{\infty}\phi(x)\,dx=\sum_{0}^{\infty}\frac{1}{(n+1)^{2}}.
+\]
+
+\textbf{38.} 证明
+\begin{align*}
+\int_{1}^{\infty}dx\left(\int_{1}^{\infty}\frac{x-y}{(x+y)^{3}}\,dy\right)
+&=-1, &
+\int_{1}^{\infty}dy\left(\int_{1}^{\infty}\frac{x-y}{(x+y)^{3}}\,dx\right)
+&=1;\\
+\int_{1}^{\infty}dx\left(\int_{1}^{\infty}\frac{x^{2}-y^{2}}{(x^{2}+y^{2})^{2}}\,dy\right)
+&=-\frac14\pi, &
+\int_{1}^{\infty}dy\left(\int_{1}^{\infty}\frac{x^{2}-y^{2}}{(x^{2}+y^{2})^{2}}\,dx\right)
+&=\frac14\pi.
+\end{align*}
+建立积分限为 $0$ 与 $1$ 的类似结果。（1913 年数学荣誉学位考试）
+
+% ERRATA: §194 源块开头有孤立的 \end{Remark}（注记始于上一分块），译文未保留该环境结束标记。
+% ERRATA: 习题 LXXXI 第6题提示中 \binom{m+m'}{k} 的 k 疑为 n 之误（the coefficient of z^n ... must reduce to binom{m+m'}{k}），译文照原样保留 k。
+% ERRATA: 第八章综合习题7的年份源文作 1989（MathTrip 1989），哈代原书不可能引1989年试题，疑为 1898 之误；译文照原样保留并在此注明。
+% ERRATA: 第八章综合习题28的提示原句不完整（If m+1 and m+2n+1 are positive.），译文照译为条件句。
+% ERRATA: 第八章综合习题9、22源文以 \DPtypo 标出订正（1/5→1/3、also→Also），译文采用订正后文本。

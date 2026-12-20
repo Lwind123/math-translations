@@ -1,0 +1,303 @@
+% Hardy《纯数学教程》第七章续：§162--§164、第七章杂题第 1--19 题
+
+\hpar{162}{用分部积分法证明泰勒定理}
+现在我们给出 §147 中提到的泰勒定理\index{tailaidingli@泰勒定理}证明的另一种形式。
+
+设 $f(x)$ 是一个前 $n$ 阶导数都连续的函数，并令
+\[
+F_{n}(x) = f(b) - f(x) - (b - x)f'(x) - \dots
+  - \frac{(b - x)^{n-1}}{(n - 1)!} f^{(n-1)}(x).
+\]
+则
+\[
+F_{n}'(x) = -\frac{(b - x)^{n-1}}{(n - 1)!} f^{(n)}(x),
+\]
+从而
+\[
+F_{n}(a) = F_{n}(b) - \int_{a}^{b}F_{n}'(x)\, dx
+  = \frac{1}{(n - 1)!} \int_{a}^{b} (b - x)^{n-1} f^{(n)}(x)\, dx.
+\]
+现在若以 $a + h$ 代替 $b$，并令 $x = a + th$ 变换这个积分，便得到
+\[
+f(a + h) = f(a) + hf'(a) + \dots + \frac{h^{n-1}}{(n - 1)!} f^{(n-1)}(a) + R_{n},
+\qquad (1)
+\]
+其中
+\[
+R_{n} = \frac{h^{n}}{(n - 1)!} \int_{0}^{1} (1 - t)^{n-1} f^{(n)}(a + th)\, dt.
+\qquad (2)
+\]
+
+现在，若 $p$ 是任一不超过 $n$ 的正整数，则由 §160 的定理 (9)，
+\begin{align*}
+\int_{0}^{1} (1 - t)^{n-1} f^{(n)}(a + th)\, dt
+  &= \int_{0}^{1}(1 - t)^{n-p} (1 - t)^{p-1} f^{(n)}(a + th)\, dt \\
+  &= (1 - \theta)^{n-p} f^{(n)}(a + \theta h) \int_{0}^{1} (1 - t)^{p-1}\, dt,
+\end{align*}
+其中 $0 < \theta < 1$。于是
+\[
+R_{n} = \frac{(1 - \theta)^{n-p} f^{(n)}(a + \theta h)h^{n}}{p(n - 1)!}.
+\qquad (3)
+\]
+
+取 $p = n$，便得到 $R_{n}$ 的拉格朗日形式\index{lagelangrixingyuxiang@拉格朗日型余项}（§148）。另一方面，取 $p = 1$，便得到\textbf{柯西形式}\index{kexixingyuxiang@柯西型余项}，即
+\[
+R_{n} = \frac{(1 - \theta)^{n-1} f^{(n)}(a + \theta h) h^{n}}{(n - 1)!}.\footnote{§147 中所用的方法也可以加以修改，以得到余项的这些其他形式。}
+\qquad (4)
+\]
+
+\hpar{163}{柯西形式对二项式级数的应用}
+若 $f(x) = (1 + x)^{m}$，其中 $m$ 不是正整数，则余项的柯西形式是
+\[
+R_{n} = \frac{m(m - 1)\dots (m - n + 1)}{1\cdot 2\dots (n - 1)}\,
+        \frac{(1 - \theta )^{n-1} x^{n}}{(1 + \theta x)^{n-m}}.
+\]
+
+现在，只要 $-1 < x < 1$，不论 $x$ 是正还是负，$(1 - \theta)/(1 + \theta x)$ 都小于 $1$；而 $(1 + \theta x)^{m-1}$ 对一切 $n$ 值都小于某个常数 $K$，事实上，当 $m > 1$ 时它小于 $(1 + |x|)^{m-1}$，当 $m < 1$ 时它小于 $(1 - |x|)^{m-1}$。于是
+\[
+|R_{n}| < K |m| \left|\binom{m - 1}{n - 1}\right| |x^{n}| = \rho_{n},
+\]
+比如说。但由习题 XXVII 第 13 题，当 $n \to \infty$ 时 $\rho_{n} \to 0$，从而 $R_{n} \to 0$。这样，二项式定理\index{erxiangshidingli@二项式定理}对一切有理数 $m$ 以及 $-1$ 与 $1$ 之间的一切 $x$ 值都得到了证明。读者会记得，在习题 LVI 第 2 题中使用拉格朗日形式时所遇到的困难，是与 $x$ 的负值有关的。
+
+\hpar{164}{实变量的复值函数的积分}
+迄今我们总是假定定积分中被积的函数是实的。我们用下列等式定义实变量 $x$ 的复值函数 $f(x) = \phi(x) + i\psi(x)$ 在 $a$ 与 $b$ 之间的积分\index{fuzhihanshudejifen@复值函数的积分}：
+\[
+\int_{a}^{b} f(x)\, dx
+  = \int_{a}^{b} \{\phi(x) + i\psi(x)\}\, dx
+  = \int_{a}^{b} \phi(x)\, dx + i \int_{a}^{b} \psi(x)\, dx;
+\]
+显然，这种积分的性质可以从已经讨论过的实积分的性质推出。
+
+这些性质中有一条我们以后要用到。它由不等式
+\[
+\left|\int_{a}^{b} f(x)\, dx\right| \leq \int_{a}^{b} |f(x)|\, dx\footnote{实积分的相应不等式已在习题 LXV 第 14 题中证明。}
+\qquad (1)
+\]
+表出。这个不等式不难从 §156 与 §157 的定义推出。若 $\delta_{\nu}$ 的意义与 §156 中相同，$\phi_{\nu}$ 与 $\psi_{\nu}$ 是 $\phi$ 与 $\psi$ 在 $\delta_{\nu}$ 中某一点的值，而 $f_{\nu} = \phi_{\nu} + i\psi_{\nu}$，则我们有
+\begin{align*}
+\int_{a}^{b} f\, dx
+   = \int_{a}^{b} \phi\, dx + i \int_{a}^{b} \psi\, dx
+  &= \lim \sum \phi_{\nu}\, \delta_{\nu} + i \lim \sum \psi_{\nu}\, \delta_{\nu} \\
+  &= \lim \sum (\phi_{\nu} +  i\psi_{\nu})\, \delta_{\nu}
+   = \lim \sum f_{\nu}\, \delta_{\nu},
+\end{align*}
+从而
+\[
+\left|\int_{a}^{b} f\, dx\right|
+  = \left|\lim \sum f_{\nu}\, \delta_{\nu}\right|
+  = \lim \left|\sum f_{\nu}\, \delta_{\nu}\right|;
+\]
+而
+\[
+\int_{a}^{b} |f|\, dx = \lim \sum |f_{\nu}|\, \delta_{\nu}.
+\]
+于是结论立即由不等式
+\[
+\left|\sum f_{\nu}\, \delta_{\nu}\right| \leq \sum |f_{\nu}|\, \delta_{\nu}
+\]
+得出。
+
+显然，当 $f$ 是复值函数 $\phi + i\psi$ 时，§162 的公式 (1) 与 (2) 仍然成立。
+
+\subsection*{第七章杂题}
+\addcontentsline{toc}{section}{第七章杂题}
+
+\textbf{1.} 验证下列泰勒级数\index{tailajishu@泰勒级数}中给出的各项：
+\begin{alignat*}{2}
+&\textbf{(1)} \qquad &
+\tan x &= x + \frac{1}{3} x^{3} + \frac{2}{15} x^{5} + \dots, \\
+&\textbf{(2)} &
+\sec x &= 1 + \frac{1}{2} x^{2} + \frac{5}{24} x^{4} + \dots, \\
+&\textbf{(3)} &
+x\csc x &= 1 + \frac{1}{6} x^{2} + \frac{7}{360} x^{4} + \dots, \\
+&\textbf{(4)} &
+x\cot x &= 1 - \frac{1}{3} x^{2} - \frac{1}{45} x^{4} - \dots.
+\end{alignat*}
+
+\textbf{2.} 证明：若 $f(x)$ 及其前 $n + 2$ 阶导数都连续，$f^{(n+1)}(0) \neq 0$，而 $\theta_{n}$ 是泰勒级数取 $n$ 项之后余项的拉格朗日形式中出现的 $\theta$ 值，则
+\[
+\theta_{n} = \frac{1}{n + 1}
+  + \frac{n}{2(n + 1)^{2}(n + 2)}
+    \left\{\frac{f^{(n+2)}(0)}{f^{(n+1)}(0)} + \epsilon_{x}\right\}x,
+\]
+其中当 $x \to 0$ 时 $\epsilon_{x} \to 0$。[仿照习题 LV 第 12 题的方法。]
+
+\textbf{3.} 当 $f(x) = 1/(1+ x)$ 时验证上一题的结果。[此处 $(1 + \theta_{n}x)^{n+1} = 1 + x$。]
+
+\textbf{4.} 证明：若 $f(x)$ 有前三阶导数，则
+\[
+f(b) = f(a) + \frac{1}{2}(b - a) \{f'(a) + f'(b)\}
+  - \frac{1}{12}(b - a)^{3} f'''(\alpha),
+\]
+其中 $a < \alpha < b$。[对函数
+\begin{multline*}
+f(x) - f(a) - \frac{1}{2}(x - a) \{f'(a) + f'(x)\}\\
+  - \left(\frac{x - a}{b - a}\right)^{3}
+      [f(b) - f(a) - \frac{1}{2}(b - a) \{f'(a) + f'(b)\}]
+\end{multline*}
+应用与 §147 类似的论证。]
+
+\textbf{5.} 证明在相同条件下
+\[
+f(b) = f(a) + (b - a) f'\left\{\frac{1}{2}(a + b)\right\}
+  + \frac{1}{24}(b - a)^{3}f'''(\alpha).
+\]
+
+\textbf{6.} 证明：若 $f(x)$ 有前五阶导数，则
+\[
+f(b) = f(a) + \frac{1}{6}(b - a) \left[f'(a) + f'(b) + 4f'\left\{\frac{1}{2}(a + b)\right\}\right]
+  - \frac{1}{2880}(b - a)^{5} f^{(5)}(\alpha).
+\]
+
+\textbf{7.} 证明在相同条件下
+\[
+f(b) = f(a) + \frac{1}{2}(b - a) \{f'(a) + f'(b)\}
+  - \frac{1}{12}(b - a)^{2} \{f''(b) - f''(a)\}
+  + \frac{1}{720}(b - a)^{5} f^{(5)}(\alpha).
+\]
+
+\textbf{8.} 建立下列公式：
+\[
+\textbf{(i)}\qquad
+\begin{vmatrix}
+  f(a) &  f(b)\\
+  g(a) &  g(b)
+\end{vmatrix}
+= (b - a)
+\begin{vmatrix}
+  f(a)  &  f'(\beta)\\
+  g(a)  &  g'(\beta)
+\end{vmatrix},
+\]
+其中 $\beta$ 位于 $a$ 与 $b$ 之间；以及
+\[
+\textbf{(ii)}\qquad
+\begin{vmatrix}
+  f(a) & f(b) & f(c)\\
+  g(a) & g(b) & g(c)\\
+  h(a) & h(b) & h(c)
+\end{vmatrix}
+= \frac{1}{2} (b - c)(c - a)(a - b)
+\begin{vmatrix}
+  f(a) & f'(\beta) & f''(\gamma)\\
+  g(a) & g'(\beta) & g''(\gamma)\\
+  h(a) & h'(\beta) & h''(\gamma)
+\end{vmatrix},
+\]
+其中 $\beta$ 与 $\gamma$ 位于 $a$、$b$、$c$ 三者中最小者与最大者之间。[为证明 (ii)，考虑函数
+\[
+\phi(x) =
+\begin{vmatrix}
+  f(a) & f(b) & f(x)\\
+  g(a) & g(b) & g(x)\\
+  h(a) & h(b) & h(x)
+\end{vmatrix}
+- \frac{(x - a)(x - b)}{(c - a)(c - b)}
+\begin{vmatrix}
+  f(a) & f(b) & f(c)\\
+  g(a) & g(b) & g(c)\\
+  h(a) & h(b) & h(c)
+\end{vmatrix},
+\]
+它在 $x = a$、$x = b$ 与 $x = c$ 时为零。由 §121 的定理 B，它的一阶导数必在位于 $a$、$b$、$c$ 三者中最小者与最大者之间的两个不同的 $x$ 值处为零；因此它的二阶导数必在满足同样条件的某个 $x$ 值 $\gamma$ 处为零。这样我们便得到公式
+\[
+\begin{vmatrix}
+  f(a) & f(b) & f(c)\\
+  g(a) & g(b) & g(c)\\
+  h(a) & h(b) & h(c)
+\end{vmatrix}
+= \frac{1}{2}(c - a)(c - b)
+\begin{vmatrix}
+  f(a) & f(b) & f''(\gamma)\\
+  g(a) & g(b) & g''(\gamma)\\
+  h(a) & h(b) & h''(\gamma)
+\end{vmatrix}.
+\]
+读者现在不难完成证明。]
+
+\textbf{9.} 若 $F(x)$ 是一个有前 $n$ 阶连续导数的函数，其中前 $n - 1$ 个在 $x = 0$ 时为零，并且当 $0 \leq x \leq h$ 时 $A \leq F^{(n)}(x) \leq B$，则当 $0 \leq x \leq h$ 时 $A(x^{n}/n!) \leq F(x) \leq B(x^{n}/n!)$。
+
+把这个结果应用于
+\[
+f(x) - f(0) - xf'(0) - \dots - \frac{x^{n-1}}{(n - 1)!} f^{(n-1)}(0),
+\]
+并由此推出泰勒定理。
+
+\textbf{10.} 若 $\Delta_{h}\phi(x) = \phi(x) - \phi(x + h)$，$\Delta_{h}^{2}\phi(x) = \Delta_{h}\{\Delta_{h}\phi(x)\}$，余类推，并且 $\phi(x)$ 有前 $n$ 阶导数，则
+\[
+\Delta_{h}^{n}\phi(x)
+  = \sum_{r=0}^{n}(-1)^{r} \binom{n}{r} \phi(x + rh)
+  = (-h)^{n} \phi^{(n)}(\xi),
+\]
+其中 $\xi$ 位于 $x$ 与 $x + nh$ 之间。由此推出：若 $\phi^{(n)}(x)$ 连续，则当 $h \to 0$ 时 $\{\Delta_{h}^{n}\phi(x)\}/h^{n} \to (-1)^{n}\phi^{(n)}(x)$。[当 $n = 2$ 时，这个结果已在习题 LV 第 13 题中叙述过。]
+
+\textbf{11.} 由第 10 题推出：当 $x \to \infty$ 时，$x^{n-m}\, \Delta_{h}^{n} x^{m} \to m(m - 1) \dots (m - n + 1)h^{n}$，其中 $m$ 是任一有理数，$n$ 是任一正整数。特别地，证明
+\[
+x\sqrt{x} \{\sqrt{x} - 2\sqrt{x + 1} + \sqrt{x + 2}\} \to -\frac{1}{4}.
+\]
+
+\textbf{12.} 设 $y = \phi(x)$ 是 $x$ 的一个函数，至少有前四阶连续导数，并且 $\phi(0) = 0$，$\phi'(0) = 1$，从而
+\[
+y = \phi(x) = x + a_{2}x^{2} + a_{3}x^{3} + (a_{4} + \epsilon_{x})x^{4},
+\]
+其中当 $x \to 0$ 时 $\epsilon_{x} \to 0$。对那个随 $y$ 一起为零的 $x$ 值，建立公式
+\[
+x = \psi(y)
+  = y - a_{2}y^{2} + (2a_{2}^{2} - a_{3})y^{3}
+      - (5a_{2}^{3} - 5a_{2}a_{3} + a_{4} + \epsilon_{y})y^{4},
+\]
+其中当 $y \to 0$ 时 $\epsilon_{y} \to 0$；并证明当 $x \to 0$ 时
+\[
+\frac{\phi(x)\psi(x) - x^{2}}{x^{4}} \to a_{2}^{2}.
+\]
+
+\textbf{13.} 曲线 $x = f(t)$、$y = F(t)$ 在点 $(x, y)$ 处的曲率中心\index{qulvzhongxin@曲率中心}的坐标 $(\xi, \eta)$ 由
+\[
+-(\xi - x)/y' = (\eta - y)/x' = (x'^{2} + y'^{2})/(x'y'' - x''y')
+\]
+给出；该曲线的曲率半径\index{qulvbanjing@曲率半径}是
+\[
+(x'^{2} + y'^{2})^{3/2}/(x'y'' - x''y'),
+\]
+其中撇号表示对 $t$ 求导。
+
+\textbf{14.} 曲线 $27ay^{2} = 4x^{3}$ 在点 $(x, y)$ 处的曲率中心的坐标 $(\xi, \eta)$ 由
+\[
+3a(\xi + x) + 2x^{2} = 0, \quad
+\eta = 4y + (9ay)/x
+\]
+给出。（剑桥数学荣誉学位考试，1899）
+
+\textbf{15.} 证明：点 $(x, y)$ 处的曲率圆\index{qulvyuan@曲率圆}与曲线有三阶接触\index{sanjiejiechu@三阶接触}，当且仅当在该点 $(1 + y_{1}^{2})y_{3} = 3y_{1}y_{2}^{2}$。又证明：圆是唯一在每一点都具有这一性质的曲线；而圆锥曲线上具有这一性质的点只有各轴的端点。[参看第 VI 章杂题第 10 题 (iv)。]
+
+\textbf{16.} 与曲线 $y = ax^{2} + bx^{3} + cx^{4} + \dots + kx^{n}$ 在原点处最密切接触的圆锥曲线是 $a^{3}y = a^{4}x^{2} + a^{2}bxy + (ac - b^{2})y^{2}$。由此推出：与曲线 $y = f(x)$ 在点 $(\xi, \eta)$ 处最密切接触的圆锥曲线是
+\[
+18\eta_{2}^{3}T
+  = 9\eta_{2}^{4}(x - \xi)^{2}
+  + 6\eta_{2}^{2}\eta_{3}(x - \xi)T
+  + (3\eta_{2}\eta_{4} - 4\eta_{3}^{2})T^{2},
+\]
+其中 $T = (y - \eta) - \eta_{1}(x - \xi)$。（剑桥数学荣誉学位考试，1907）
+
+\textbf{17.} \textbf{齐次函数。}\footnote{在本题及以下各题中，读者应假定出现的一切导数都是连续的。}
+若 $u = x^{n} f(y/x, z/x, \dots)$，则当 $x$、$y$、$z$、$\dots$ 全部按比例 $\lambda : 1$ 增大时，$u$ 除多出一个因子 $\lambda^{n}$ 外保持不变。在这种情形下，$u$ 称为变量 $x$、$y$、$z$、$\dots$ 的\emph{ $n$ 次齐次函数}\index{qicihanshu@齐次函数}。证明：若 $u$ 是 $n$ 次齐次函数，则
+\[
+x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} + z\frac{\partial u}{\partial z} + \dots = nu.
+\]
+这个结果称为关于齐次函数的\textbf{欧拉定理}\index{ouladingli@欧拉定理}。
+
+\textbf{18.} 若 $u$ 是 $n$ 次齐次函数，则 $\partial u/\partial x$、$\partial u/\partial y$、$\dots$ 是 $n - 1$ 次齐次函数。
+
+\textbf{19.} 设 $f(x, y) = 0$ 是 $x$ 与 $y$ 的一个方程（例如 $x^{n} + y^{n} - x = 0$），并设 $F(x, y, z) = 0$ 是它在引入第三个变量 $z$ 代替 $1$ 而齐次化后所取的形式（例如 $x^{n} + y^{n} - xz^{n-1} = 0$）。证明：曲线 $f(x, y) = 0$ 在点 $(\xi, \eta)$ 处的切线方程是
+\[
+xF_{\xi} + yF_{\eta} + zF_{\zeta} = 0,
+\]
+其中 $F_{\xi}$、$F_{\eta}$、$F_{\zeta}$ 表示 $F_{x}$、$F_{y}$、$F_{z}$ 在 $x = \xi$、$y = \eta$、$z = \zeta = 1$ 时的值。
+
+% ERRATA: §164 原文 "f(x) = \psi(x) + i\psi(x)" 经底本校订为 \phi(x)+i\psi(x)，译文从校订。
+% ERRATA: §164 证明中原文左端印作 \int_a^b f\,dx = |\lim\sum f_\nu\delta_\nu|，左端漏绝对值号，应为 |\int_a^b f\,dx|；译文已补。不等式 (1) 还须理解为 a<b（原文未明说）。
+% ERRATA: 杂题 6 原文 f^{(5)}(a) 经底本校订为 f^{(5)}(\alpha)，译文从校订。
+% ERRATA: 杂题 9 题面只说前 n-1 阶导数在 x=0 为零，未说 F(0)=0；若 F(0)\ne 0 结论不成立（如常值函数），须补 F(0)=0。译文照译，解答中注明。
+% ERRATA: 杂题 11 一般公式漏因子 (-1)^n：由第 10 题应为 x^{n-m}\Delta_h^n x^m\to(-1)^n m(m-1)\dots(m-n+1)h^n（如 n=m=1 时左端为 -h 而题面给出 h）。译文照译，解答中更正；特别情形 n=2 不受影响。
+% ERRATA: 杂题 13 曲率半径公式给出的是带符号的半径，几何半径应取绝对值 |x'y''-x''y'| 作分母；译文照译，解答中注明。
+% ERRATA: 杂题 15 "圆是唯一在每一点都具有这一性质的曲线" 须排除直线（曲率恒为零的退化情形）；"圆锥曲线上只有各轴端点" 须排除圆（圆上每一点都具有该性质）及退化圆锥曲线。译文照译，解答中注明。

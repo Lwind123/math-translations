@@ -1,0 +1,248 @@
+\hpar{189}{阿贝尔判别法与狄利克雷判别法}
+有一个更一般的判别法，它把 §188 的判别法包含为特例，如下所述。
+
+\begin{theorem}[狄利克雷（Dirichlet）判别法]
+\index{dilikelei panbiefa@狄利克雷判别法}
+若 $\phi_{n}$ 满足与 §188 中相同的条件，而 $\sum a_{n}$ 是任一收敛或有限振荡的级数，则级数
+\[
+a_{0}\phi_{0} + a_{1}\phi_{1} + a_{2}\phi_{2} + \dots
+\]
+收敛。
+\end{theorem}
+
+读者不难验证恒等式
+\[
+a_{0}\phi_{0} + a_{1}\phi_{1} + \dots + a_{n}\phi_{n}
+  = s_{0}(\phi_{0} - \phi_{1})
+  + s_{1}(\phi_{1} - \phi_{2}) + \dots
+  + s_{n-1}(\phi_{n-1} - \phi_{n}) + s_{n}\phi_{n},
+\]
+其中 $s_{n} = a_{0} + a_{1} + \dots + a_{n}$。现在级数 $(\phi_{0} - \phi_{1}) + (\phi_{1} - \phi_{2}) + \dots$ 是收敛的，因为它前 $n$ 项的和是 $\phi_{0} - \phi_{n}$，而 $\lim \phi_{n} = 0$；并且它的各项都是正的。又由于 $\sum a_{n}$ 即使不真正收敛，至少也是有限振荡的，我们可以定出一个常数 $K$，使得对一切 $\nu$ 都有 $|s_{\nu}| < K$。因此级数
+\[
+\sum s_{\nu}(\phi_{\nu} - \phi_{\nu+1})
+\]
+绝对收敛，于是
+\[
+s_{0}(\phi_{0} - \phi_{1})
+  + s_{1}(\phi_{1} - \phi_{2}) + \dots
+  + s_{n-1}(\phi_{n-1} - \phi_{n})
+\]
+当 $n \to \infty$ 时趋于一个极限。又 $\phi_{n}$ 趋于零，从而 $s_{n}\phi_{n}$ 也趋于零。因此
+\[
+a_{0}\phi_{0} + a_{1}\phi_{1} + \dots + a_{n}\phi_{n}
+\]
+趋于一个极限，即级数 $\sum a_{\nu}\phi_{\nu}$ 收敛。
+
+\textbf{阿贝尔判别法。}\index{abeier panbiefa@阿贝尔判别法}还有另一个判别法，出自阿贝尔（Abel），虽然不如狄利克雷判别法用得频繁，有时却很有用。
+
+设 $\phi_{n}$ 如在狄利克雷判别法中那样，是 $n$ 的正的递减函数，但它当 $n \to \infty$ 时的极限不一定为零。这样，我们对 $\phi_{n}$ 的要求放宽了，但作为补偿，我们对 $\sum a_{n}$ 的要求加强了，即要求它\emph{收敛}。于是我们有定理：\emph{若 $\phi_{n}$ 是 $n$ 的正的递减函数，而 $\sum a_{n}$ 收敛，则 $\sum a_{n}\phi_{n}$ 收敛。}
+
+因为 $\phi_{n}$ 当 $n \to \infty$ 时有极限，设为 $l$，且 $\lim (\phi_{n} - l) = 0$。故由狄利克雷判别法，$\sum a_{n}(\phi_{n} - l)$ 收敛；而 $\sum a_{n}$ 本身收敛，于是 $\sum a_{n}\phi_{n}$ 收敛。
+
+这个定理可以表述如下：\emph{一个收敛级数，若把它的各项乘以任一正的递减因子序列，仍然收敛。}
+
+\exgroup{LXXIX}
+\textbf{1.} 狄利克雷判别法与阿贝尔判别法也可以用收敛的一般原理（§84）来建立。例如，设阿贝尔判别法的条件满足。我们有恒等式
+\[
+\begin{aligned}
+&a_{m}\phi_{m} + a_{m+1}\phi_{m+1} + \dots + a_{n}\phi_{n}\\
+&\qquad = s_{m,m}(\phi_{m} - \phi_{m+1}) + s_{m,m+1}(\phi_{m+1} - \phi_{m+2}) + \dots\\
+&\qquad\qquad + s_{m,n-1}(\phi_{n-1} - \phi_{n}) + s_{m,n}\phi_{n},
+\end{aligned}
+\qquad (1)
+\]
+其中
+\[
+s_{m,\nu} = a_{m} + a_{m+1} + \dots + a_{\nu}.
+\]
+
+因此，(1) 式的左端介于 $h\phi_{m}$ 与 $H\phi_{m}$ 之间，其中 $h$ 与 $H$ 分别是 $s_{m,m}$、$s_{m,m+1}$、$\dots$、$s_{m,n}$ 中代数上最小与最大的一个。但给定任一正数 $\Delta$，我们可以选取 $m_{0}$，使得当 $m \geq m_{0}$ 时 $|s_{m,\nu}| < \Delta$，于是当 $n > m \geq m_{0}$ 时
+\[
+|a_{m}\phi_{m} + a_{m+1}\phi_{m+1} + \dots + a_{n}\phi_{n}|
+  < \Delta \phi_{m} \leq \Delta \phi_{1}.
+\]
+这样，级数 $\sum a_{n}\phi_{n}$ 收敛。
+
+\textbf{2.} 当 $\theta$ 不是 $\pi$ 的倍数时，级数 $\sum \cos n\theta$ 与 $\sum \sin n\theta$ 有限振荡。因为，若以 $s_{n}$ 与 $t_{n}$ 分别记这两个级数前 $n$ 项的和，并记 $z = \cos\theta + i\sin\theta$，于是 $|z| = 1$ 且 $z \neq 1$，我们有
+\[
+|s_{n} + it_{n}|
+  = \left|\frac{1 - z^{n}}{1 - z}\right|
+  \leq \frac{1 + |z^{n}|}{|1 - z|}
+  \leq \frac{2}{|1 - z|};
+\]
+于是 $|s_{n}|$ 与 $|t_{n}|$ 也不大于 $2/|1 - z|$。这两个级数并不真正收敛，这由它们的第 $n$ 项不趋于零这一事实得出（习题 XXIV 第 7、8 题）。
+
+若 $\theta$ 是 $\pi$ 的倍数，正弦级数收敛于零。余弦级数在 $\theta$ 为 $\pi$ 的奇数倍时有限振荡，在 $\theta$ 为 $\pi$ 的偶数倍时发散。
+
+由此得出：\emph{若 $\phi_{n}$ 是 $n$ 的正函数，当 $n \to \infty$ 时单调地趋于零，则级数
+\[
+\sum \phi_{n} \cos n\theta,\qquad
+\sum \phi_{n} \sin n\theta
+\]
+收敛}，但第一个级数在 $\theta$ 为 $2\pi$ 的倍数时可能例外。在这种情形下，第一个级数化为 $\sum \phi_{n}$，它可能收敛也可能不收敛；第二个级数恒等于零。若 $\sum \phi_{n}$ 收敛，则对一切 $\theta$ 值，两个级数都绝对收敛（习题 LXXVII 第 4 题），上述结果的全部意义在于它应用于 $\sum \phi_{n}$ 发散的情形。而在这种情形下，上面写出的级数是条件收敛而\emph{不是}绝对收敛的，这将在习题 LXXIX 第 6 题中证明。若在余弦级数中取 $\theta = \pi$，由于 $\cos n\pi = (-1)^{n}$，我们就回到 §188 的结果。
+
+\textbf{3.} 级数 $\sum n^{-s} \cos n\theta$、$\sum n^{-s} \sin n\theta$ 在 $s > 0$ 时收敛，除非（就第一个级数而言）$\theta$ 是 $2\pi$ 的倍数且 $0 < s \leq 1$。
+
+\textbf{4.} 第 3 题的级数一般在 $s > 1$ 时绝对收敛，在 $0 < s \leq 1$ 时条件收敛，在 $s \leq 0$ 时振荡（$s = 0$ 时有限振荡，$s < 0$ 时无限振荡）。指出一切例外情形。
+
+\textbf{5.} 若 $\sum a_{n}n^{-s}$ 收敛或有限振荡，则当 $t > s$ 时 $\sum a_{n}n^{-t}$ 收敛。
+
+\textbf{6.} 若 $\phi_{n}$ 是 $n$ 的正函数，当 $n \to \infty$ 时单调地趋于 $0$，且 $\sum \phi_{n}$ 发散，则级数 $\sum \phi_{n} \cos n\theta$、$\sum \phi_{n} \sin n\theta$ \emph{不是}绝对收敛的，但正弦级数在 $\theta$ 为 $\pi$ 的倍数时例外。[因为，譬如设 $\sum \phi_{n} |\cos n\theta|$ 收敛。由于 $\cos^{2} n\theta \leq |\cos n\theta|$，可知 $\sum \phi_{n} \cos^{2} n\theta$，即
+\[
+\frac{1}{2} \sum \phi_{n} (1 + \cos 2n\theta)
+\]
+收敛。但这是不可能的，因为 $\sum \phi_{n}$ 发散，而 $\sum \phi_{n} \cos 2n\theta$ 由狄利克雷判别法收敛，除非 $\theta$ 是 $\pi$ 的倍数。而在这种情形下，$\sum \phi_{n} |\cos n\theta|$ 显然发散。读者应把正弦级数的相应论证写出来，并注意它在 $\theta$ 为 $\pi$ 的倍数时在何处失效。]
+
+\hpar{190}{复项级数}
+到目前为止，我们只讨论了各项都是实数的级数。现在我们来考虑级数
+\[
+\sum u_{n} = \sum (v_{n} + iw_{n}),
+\]
+其中 $v_{n}$ 与 $w_{n}$ 是实数。讨论这种级数当然不会引入任何真正新的东西。这个级数收敛，当且仅当级数
+\[
+\sum v_{n},\qquad
+\sum w_{n}
+\]
+分别收敛。不过，有一类这样的级数重要到需要特别处理。因此我们给出下面的定义，它是 §184 中定义的明显推广。
+
+\begin{definition}
+级数 $\sum u_{n}$（其中 $u_{n} = v_{n} + iw_{n}$）称为\emph{绝对收敛}\index{juedui shoulian@绝对收敛}的，如果级数 $\sum v_{n}$ 与 $\sum w_{n}$ 都绝对收敛。
+\end{definition}
+
+\begin{theorem}
+$\sum u_{n}$ 绝对收敛的必要充分条件是 $\sum |u_{n}|$（即 $\sum \sqrt{v_{n}^{2} + w_{n}^{2}}$）收敛。
+\end{theorem}
+
+因为，若 $\sum u_{n}$ 绝对收敛，则 $\sum |v_{n}|$、$\sum |w_{n}|$ 两级数都收敛，于是 $\sum \{|v_{n}| + |w_{n}|\}$ 收敛；但
+\[
+|u_{n}| = \sqrt{v_{n}^{2} + w_{n}^{2}} \leq |v_{n}| + |w_{n}|,
+\]
+因此 $\sum |u_{n}|$ 收敛。另一方面，
+\[
+|v_{n}| \leq \sqrt{v_{n}^{2} + w_{n}^{2}},\qquad
+|w_{n}| \leq \sqrt{v_{n}^{2} + w_{n}^{2}},
+\]
+所以只要 $\sum |u_{n}|$ 收敛，$\sum |v_{n}|$ 与 $\sum |w_{n}|$ 就都收敛。
+
+显然，\emph{绝对收敛级数是收敛的}，因为它的实部与虚部分别收敛。而且，把狄利克雷定理（§169、§185）分别应用于级数 $\sum v_{n}$ 与 $\sum w_{n}$，就可以立刻把它推广到绝对收敛的复级数。
+
+\textbf{注。}绝对收敛级数的收敛性也可以直接由收敛的一般原理推出（参看习题 LXXVII 第 1 题）。我们把这留给读者作为练习。
+
+\hpar{191}{幂级数}
+在初等分析中出现的普通函数（如正弦、余弦，以及下一章将要讨论的对数与指数）的理论中，最重要的部分之一，是把它们展开成 $\sum a_{n}x^{n}$ 形式的级数。这样的级数称为关于 $x$ 的\emph{幂级数}\index{mijishu@幂级数}。在讨论泰勒级数与麦克劳林级数（§148）时，我们已经遇到过这种展开的若干情形。不过在那里，我们只涉及实变量 $x$。现在我们来考虑关于 $z$ 的幂级数的几个一般性质，其中 $z$ 是复变量。
+
+\textbf{A.} \emph{幂级数 $\sum a_{n}z^{n}$ 可能对一切 $z$ 值收敛，可能对某一区域内的 $z$ 值收敛，也可能除 $z = 0$ 外对任何 $z$ 值都不收敛。}
+
+给出每种可能性的一个例子就足够了。
+
+\textbf{1.} \emph{级数 $\sum \dfrac{z^{n}}{n!}$ 对一切 $z$ 值收敛。}因为若 $u_{n} = \dfrac{z^{n}}{n!}$，则
+\[
+|u_{n+1}|/|u_{n}| = |z|/(n + 1) \to 0
+\]
+当 $n \to \infty$ 时成立，无论 $z$ 取何值。因此，由达朗贝尔（d'Alembert）判别法，$\sum |u_{n}|$ 对一切 $z$ 值收敛，原级数对一切 $z$ 值绝对收敛。我们以后将看到，幂级数在收敛时\emph{一般}是绝对收敛的。
+
+\textbf{2.} \emph{级数 $\sum n!\, z^{n}$ 除 $z = 0$ 外不对任何 $z$ 值收敛。}因为若 $u_{n} = n!\, z^{n}$，则 $|u_{n+1}|/|u_{n}| = (n + 1)|z|$，它随 $n$ 趋于 $\infty$，除非 $z = 0$。因此（参看习题 XXVII 第 1、2、5 题）第 $n$ 项的模随 $n$ 趋于 $\infty$；于是这个级数不能收敛，除非 $z = 0$。显然，任一幂级数在 $z = 0$ 时都收敛。
+
+\textbf{3.} \emph{级数 $\sum z^{n}$ 当 $|z| < 1$ 时恒收敛，当 $|z| \geq 1$ 时永不收敛。}这已在 §88 中证明。这样，三种可能性我们都有了实际的例子。
+
+\hpar{192}{}
+\textbf{B.} \emph{若幂级数 $\sum a_{n}z^{n}$ 对 $z$ 的某一个特定值收敛，设为 $z_{1} = r_{1}(\cos\theta_{1} + i\sin\theta_{1})$，则它对一切满足 $|z| < r_{1}$ 的 $z$ 值绝对收敛。}
+
+因为 $\sum a_{n}z_{1}^{n}$ 收敛，所以 $\lim a_{n}z_{1}^{n} = 0$，从而我们当然可以找到一个常数 $K$，使得对一切 $n$ 值都有 $|a_{n}z_{1}^{n}| < K$。但若 $|z| = r < r_{1}$，我们有
+\[
+|a_{n}z^{n}|
+  = |a_{n}z_{1}^{n}| \left(\frac{r}{r_{1}}\right)^{n}
+  < K \left(\frac{r}{r_{1}}\right)^{n},
+\]
+于是与收敛的几何级数 $\sum (r/r_{1})^{n}$ 比较，结论立刻得出。
+
+换句话说，若级数在 $P$ 点收敛，\emph{则它在一切比 $P$ 更靠近原点的点处绝对收敛}。
+
+\textbf{例。}证明：即使级数在 $z = z_{1}$ 时只是有限振荡，上述结果也成立。[若 $s_{n} = a_{0} + a_{1}z_{1} + \dots + a_{n}z_{1}^{n}$，则我们可以找到 $K$，使得对一切 $n$ 都有 $|s_{n}| < K$。但 $|a_{n}z_{1}^{n}| = |s_{n} - s_{n-1}| \leq |s_{n-1}| + |s_{n}| < 2K$，于是论证可以照前完成。]
+
+\hpar{193}{幂级数的收敛区域。收敛圆}
+设 $z = r$ 是正实轴上的任一点。若幂级数在 $z = r$ 时收敛，则它在圆 $|z| = r$ 内部的一切点处绝对收敛。特别地，它对一切小于 $r$ 的实数值 $z$ 收敛。
+
+现在把正实轴上的点 $r$ 分成两类：级数收敛的一类与级数不收敛的一类。第一类至少包含 $z = 0$ 这一个点。第二类则不一定存在，因为级数可能对一切 $z$ 值收敛。但设它确实存在，并且第一类中除 $z = 0$ 外还包含别的点。那么显然，第一类中的每一点都在第二类中每一点的左边。因此有一个点，设为 $z = R$，它把这两类分开，而它本身可以属于其中任一类。\emph{那么，级数在圆 $|z| = R$ 内部的一切点处绝对收敛。}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=stealth]
+  \fill[lightblue,opacity=0.55] (0,0) circle (3);
+  \fill[lightgreen,opacity=0.65] (0,0) circle (2.2);
+  \draw[->,deepblue,thick] (-3.6,0) -- (4.6,0) node[right] {实轴};
+  \draw[->,deepblue,thick] (0,-3.5) -- (0,3.5) node[above] {虚轴};
+  \draw[softred,very thick] (0,0) circle (3);
+  \draw[softgreen,very thick] (0,0) circle (2.2);
+  \draw[softpurple,thick,dashed] (0,0) -- (35:4.1);
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (3,0);
+  \coordinate (Q) at (2.2,0);
+  \coordinate (Qp) at (3.55,0);
+  \coordinate (P) at (55:1.55);
+  \coordinate (Pp) at (35:4.1);
+  \foreach \pt/\lab/\pos in {O/$O$/below left, A/$A\ (R)$/below, Q/$Q$/below, Qp/$Q'$/below, P/$P$/above left, Pp/$P'$/above right}
+    {\fill[deepblue] (\pt) circle (2.2pt); \node[\pos] at (\pt) {\lab};}
+  \node[softred] at (-2.15,2.35) {收敛圆 $|z|=R$};
+  \node[softgreen] at (-1.75,-1.55) {内圆（半径 $<R$）};
+  \node[softorange] at (1.15,2.75) {圆内：绝对收敛};
+  \node[softred] at (3.15,-1.15) {圆外：不收敛};
+\end{tikzpicture}
+\caption{图 51：幂级数的收敛圆。$P$ 在圆内，$P'$ 在圆外，$Q$ 与 $Q'$ 在正实轴上分别位于 $A$（即 $z=R$）的内侧与外侧（示意图）。}
+\end{figure}
+
+因为，设 $P$ 是这样的任一点。我们可以画一个以 $O$ 为圆心、半径小于 $R$ 的圆，使它把 $P$ 包含在内部。设这个圆与 $OA$ 交于 $Q$。那么级数在 $Q$ 点收敛，因此由定理 B，它在 $P$ 点绝对收敛。
+
+另一方面，级数不可能在圆\emph{外}的任一点 $P'$ 处收敛。因为若它在 $P'$ 处收敛，它就会在一切比 $P'$ 更靠近 $O$ 的点处绝对收敛；而这是荒谬的，因为它在 $A$ 与 $Q'$ 之间的任何一点处都不收敛（图 51）。
+
+到目前为止，我们排除了幂级数 (1) 除 $z = 0$ 外不在正实轴上任何一点收敛、或 (2) 在正实轴上每一点都收敛这两种情形。显然，在情形 (1) 中，幂级数除 $z = 0$ 外处处不收敛；而在情形 (2) 中，它处处绝对收敛。这样我们得到下面的结果：\emph{一个幂级数或者}
+
+\textbf{(1)} \emph{在 $z = 0$ 时收敛，而对其他任何 $z$ 值都不收敛；或者}
+
+\textbf{(2)} \emph{对一切 $z$ 值绝对收敛；或者}
+
+\textbf{(3)} \emph{对某个半径为 $R$ 的圆内的一切 $z$ 值绝对收敛，而对这个圆外的任何 $z$ 值都不收敛。}
+
+在情形 (3) 中，这个圆称为幂级数的\emph{收敛圆}\index{shoulianyuan@收敛圆}，它的半径称为\emph{收敛半径}\index{shoulian banjing@收敛半径}。
+
+应当注意，这个一般结果对于级数在收敛圆\emph{上}的行为完全不提供任何信息。下面的例子表明，实际上这方面有非常多样的可能性。
+
+\exgroup{LXXX}
+\textbf{1.} 级数 $1 + az + a^{2}z^{2} + \dots$（其中 $a > 0$）的收敛半径等于 $1/a$。它在收敛圆上处处不收敛：在 $z = 1/a$ 处发散，在圆上其他一切点处有限振荡。
+
+\textbf{2.} 级数 $\dfrac{z}{1^{2}} + \dfrac{z^{2}}{2^{2}} + \dfrac{z^{3}}{3^{2}} + \dots$ 的收敛半径等于 $1$；它在收敛圆上的一切点处绝对收敛。
+
+\textbf{3.} 更一般地，若当 $n \to \infty$ 时 $|a_{n+1}|/|a_{n}| \to \lambda$，或 $|a_{n}|^{1/n} \to \lambda$，则级数 $a_{0} + a_{1}z + a_{2}z^{2} + \dots$ 以 $1/\lambda$ 为收敛半径。在第一种情形下，
+\[
+\lim |a_{n+1}z^{n+1}|/|a_{n}z^{n}| = \lambda |z|,
+\]
+它小于或大于 1，视 $|z|$ 小于或大于 $1/\lambda$ 而定，于是我们可以用达朗贝尔判别法（§168 之 3）。在第二种情形下，我们可以类似地用柯西（Cauchy）判别法（§168 之 2）。
+
+\textbf{4.} \textbf{对数级数。}级数
+\[
+z - \frac{1}{2} z^{2} + \frac{1}{3} z^{3} - \dots
+\]
+称为（理由以后会出现）``对数''级数。由第 3 题可知，它的收敛半径为 1。
+
+当 $z$ 在收敛圆上时，我们可以写 $z = \cos\theta + i\sin\theta$，级数取形式
+\[
+    \cos\theta - \frac{1}{2} \cos 2\theta + \frac{1}{3} \cos 3\theta - \dots
++ i\left(\sin\theta - \frac{1}{2} \sin 2\theta + \frac{1}{3} \sin 3\theta - \dots\right).
+\]
+
+实部与虚部都收敛，但不是绝对收敛的，除非 $\theta$ 是 $\pi$ 的奇数倍（习题 LXXIX 第 3、4 题）。若 $\theta$ 是 $\pi$ 的奇数倍，则 $z = -1$，级数取形式 $-1 - \frac{1}{2} - \frac{1}{3} - \dots$，于是发散到 $-\infty$。这样，对数级数在收敛圆上的一切点处都收敛，唯独 $z = -1$ 这一点除外。
+
+\textbf{5.} \textbf{二项级数。}考虑级数
+\[
+1 + mz + \frac{m(m - 1)}{2!} z^{2} + \frac{m(m - 1)(m - 2)}{3!} z^{3} + \dots.
+\]
+若 $m$ 是正整数，则级数终止。一般地，
+\[
+\frac{|a_{n+1}|}{|a_{n}|} = \frac{|m - n|}{n + 1} \to 1,
+\]
+所以收敛半径为 1。我们不在这里讨论它在圆上收敛与否的问题，这个问题要稍微难一些。\footnote{见布罗姆维奇（Bromwich），\textit{Infinite Series}（《无穷级数》），第 225 页起；霍布森（Hobson），\textit{Plane Trigonometry}（《平面三角学》，第 3 版），第 268 页起。}
+
+% ERRATA: LXXIX.2 原文 "if $\theta_n$ is a positive function of $n$ which tends steadily to zero" 中 $\theta_n$ 应为 $\phi_n$（下文级数与 §188 语境均如此），译文已改。
+% ERRATA: §193 原文 "absolutely at all points nearer to $O$ than $P$" 中 $P$ 应为 $P'$，译文已改。
+% ERRATA: LXXX.4 原文称实部虚部"都收敛但不绝对收敛，除非 $\theta$ 为 $\pi$ 的奇数倍"不确：$\theta$ 为 $\pi$ 的偶数倍时虚部恒为零（绝对收敛），$\theta$ 为奇数倍时虚部亦恒为零而实部发散；译文照译，解答中订正。
+% ERRATA: LXXIX.1 公式 (1) 末尾原文多出 "$\dots,$"，译文删去。

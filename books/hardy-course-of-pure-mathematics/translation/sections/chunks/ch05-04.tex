@@ -1,0 +1,516 @@
+% Hardy《纯数学教程》第五章末分块 ch05-04（§106--§109 及第五章杂题）
+\hpar{106}{}
+现在我们把海涅--博雷尔（Heine--Borel）定理\index{haineiboleierdingli@海涅--博雷尔定理}
+用于证明两个关于连续函数振荡\index{zhendang@振荡}的重要定理。
+
+\begin{theorem}[I]
+若 $\phi(x)$ 在整个区间 $[a,b]$ 上连续，则可以把 $[a,b]$ 分成有限个
+子区间 $[a,x_{1}]$、$[x_{1},x_{2}]$、\dots、$[x_{n},b]$，
+使 $\phi(x)$ 在每一个子区间上的振荡都小于预先给定的正数 $\Delta$。
+\end{theorem}
+
+设 $\xi$ 是 $a$ 与 $b$ 之间的任意一个数。由于 $\phi(x)$ 在 $x=\xi$ 处连续，
+我们可以定出一个区间 $[\xi-\epsilon,\xi+\epsilon]$，
+使 $\phi(x)$ 在这个区间上的振荡小于 $\Delta$。事实上，对每一个 $\xi$ 和
+每一个 $\Delta$，这样的区间显然有无穷多个，因为若条件对 $\epsilon$ 的
+某一个值成立，则对任何更小的值自然更成立。$\epsilon$ 的哪些值可用，
+自然要依赖于 $\xi$；我们目前没有理由认为，对一个 $\xi$ 值可用的
+$\epsilon$ 值，对另一个 $\xi$ 值也可用。我们把这样与 $\xi$ 联系起来的
+区间称为 $\xi$ 的 \emph{$\Delta$-区间}。
+
+若 $\xi=a$，则我们可以定出一个区间 $[a,a+\epsilon]$，
+并且有无穷多个这样的区间，具有同样的性质。我们把它们称为 $a$ 的
+$\Delta$-区间，并可用类似的方法定义 $b$ 的 $\Delta$-区间。
+
+现在考虑由 $[a,b]$ 的一切点的全部 $\Delta$-区间所组成的区间集合 $I$。
+显然，这个集合满足海涅--博雷尔定理的条件；区间的每一个内点至少是
+$I$ 中一个区间的内点，而 $a$ 与 $b$ 至少是这样一个区间的端点。
+因此我们可以定出一个集合 $I'$，它由 $I$ 中的有限个区间组成，
+并且具有与 $I$ 本身相同的性质。
+
+组成集合 $I'$ 的区间一般会像图 34 那样互相重叠。但它们的端点显然把
+$[a,b]$ 分成有限个区间 $I''$，其中每一个都包含在 $I'$ 的一个区间之内，
+并且 $\phi(x)$ 在每一个这样的区间上的振荡都小于 $\Delta$。
+这样就证明了定理 I。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  % 数轴与分点
+  \draw[deepblue,very thick,->] (0,0) -- (9.2,0) node[right] {$x$};
+  \foreach \x/\lab in {0.5/$a$,2.2/$x_{1}$,4.0/$x_{2}$,5.8/$x_{3}$,7.6/$x_{n}$,8.8/$b$}{
+    \draw[deepblue,thick] (\x,0.12) -- (\x,-0.12);
+    \node[deepblue,below] at (\x,-0.18) {\lab};
+  }
+  % I' 中互相重叠的区间（横条）
+  \draw[softorange,very thick] (0.5,0.75) -- (3.1,0.75);
+  \draw[softgreen,very thick] (1.7,1.35) -- (4.9,1.35);
+  \draw[softpurple,very thick] (3.6,1.95) -- (6.7,1.95);
+  \draw[softred,very thick] (5.4,2.55) -- (8.8,2.55);
+  \foreach \x/\y/\c in {0.5/0.75/softorange,3.1/0.75/softorange,
+      1.7/1.35/softgreen,4.9/1.35/softgreen,
+      3.6/1.95/softpurple,6.7/1.95/softpurple,
+      5.4/2.55/softred,8.8/2.55/softred}{
+    \fill[\c] (\x,\y) circle (2.2pt);
+    \draw[\c,dashed,thin] (\x,\y) -- (\x,0.08);
+  }
+  \node[softorange] at (1.8,1.02) {$I'$ 的区间};
+  \node[softgreen] at (3.3,1.62) {$I'$ 的区间};
+  \node[softpurple] at (5.15,2.22) {$I'$ 的区间};
+  \node[softred] at (7.1,2.82) {$I'$ 的区间};
+  \node[deepblue] at (4.65,-0.85) {端点把 $[a,b]$ 分成子区间 $I''$，每段振荡 $<\Delta$};
+\end{tikzpicture}
+\caption{图 34：有限个互相重叠的 $\Delta$-区间覆盖 $[a,b]$，其端点给出所需分划（示意图）}
+\end{figure}
+
+\begin{theorem}[II]
+给定任意正数 $\Delta$，我们可以找到一个数 $\eta$，使得若把区间
+$[a,b]$ 以任何方式分成长度小于 $\eta$ 的子区间，则 $\phi(x)$ 在
+每一个这样的子区间上的振荡都小于 $\Delta$。
+\end{theorem}
+
+取 $\Delta_{1}<\frac12\Delta$，并像定理 I 中那样作出有限个子区间 $j$，
+使 $\phi(x)$ 在每一个子区间上的振荡都小于 $\Delta_{1}$。
+设 $\eta$ 是这些子区间 $j$ 中最短者的长度。现在若把 $[a,b]$ 分成
+长度都小于 $\eta$ 的若干部分，则任何这样的一部分至多只能整个地落在
+相继的两个子区间 $j$ 之内。因此，由 §103 的 (3)，
+$\phi(x)$ 在一个长度小于 $\eta$ 的部分上的振荡，
+不可能超过 $\phi(x)$ 在一个子区间 $j$ 上的最大振荡的两倍，
+因而小于 $2\Delta_{1}$，也就小于 $\Delta$。
+
+这个定理在定积分理论中（见第 VII 章）具有根本的重要性。
+若不使用这个定理或某个类似的定理，就不可能证明：
+在一个区间上处处连续的函数，必然在该区间上具有积分。
+
+\hpar{107}{多元连续函数}
+连续与不连续的概念可以推广到多个自变量的函数（见第 II 章，§31 以下）。
+不过，把这些概念应用于这类函数时，会引出比本章所考虑的问题复杂得多、
+困难得多的问题。我们在这里不可能详细讨论这些问题；
+但在后文中，我们需要知道二元连续函数是什么意思，
+因此给出下面的定义。它是 §98 中定义最后一种形式的直接推广。
+
+\begin{definition}
+二元函数 $\phi(x,y)$ 称为在 $x=\xi$、$y=\eta$ 处\emph{连续}，
+如果给定任意小的正数 $\Delta$，我们都能选取 $\epsilon(\Delta)$，使得
+\[
+|\phi(x,y)-\phi(\xi,\eta)|<\Delta
+\]
+只要 $0\le|x-\xi|\le\epsilon(\Delta)$ 且
+$0\le|y-\eta|\le\epsilon(\Delta)$；也就是说，
+我们可以画一个边平行于坐标轴、边长为 $2\epsilon(\Delta)$、
+中心为点 $(\xi,\eta)$ 的正方形，使得 $\phi(x,y)$ 在其内部或边界上
+任一点处的值与 $\phi(\xi,\eta)$ 之差的绝对值小于 $\Delta$。%
+\footnote{读者应当画一幅图来说明这个定义。}
+\end{definition}
+
+这个定义当然预先假定 $\phi(x,y)$ 在所说的正方形的一切点上都有定义，
+特别是在点 $(\xi,\eta)$ 处有定义。陈述这个定义的另一种方法是：
+\emph{若当 $x\to\xi$、$y\to\eta$ 以任何方式进行时，
+$\phi(x,y)\to\phi(\xi,\eta)$，则 $\phi(x,y)$ 在 $x=\xi$、$y=\eta$ 处连续。}
+这种说法表面上更简单；但它含有一些说法，其确切意义尚未说明，
+而且只能借助我们原来陈述中出现的那类不等式来说明。
+
+容易证明，二元连续函数的和、积，以及一般地商，本身也是连续的。
+二元多项式对变量的一切值都连续；而在日常分析中出现的关于 $x$ 与 $y$ 的
+通常函数\emph{一般}是连续的，也就是说，除了 $x$ 与 $y$ 由特殊关系
+联系起来的那些值对外，都是连续的。
+
+\begin{remark}
+读者应当仔细注意：断言 $\phi(x,y)$ 关于两个变量 $x$ 与 $y$ 连续，
+所断言的远多于它关于每一个变量分别连续。显然，若 $\phi(x,y)$ 关于
+$x$ 与 $y$ 连续，则当给 $y$（或 $x$）指定任何固定值时，
+它关于 $x$（或 $y$）当然连续。但逆命题绝不是真的。
+例如，设
+\[
+\phi(x,y)=\frac{2xy}{x^{2}+y^{2}}
+\]
+当 $x$ 与 $y$ 都不为零时成立，而当 $x$ 或 $y$ 为零时 $\phi(x,y)=0$。
+那么，若 $y$ 取任何固定值，无论是否为零，$\phi(x,y)$ 都是 $x$ 的
+连续函数，特别在 $x=0$ 处连续；因为它在 $x=0$ 时的值为零，
+并且当 $x\to0$ 时趋于极限零。用同样的方法可以证明，
+$\phi(x,y)$ 是 $y$ 的连续函数。但 $\phi(x,y)$ 在 $x=0$、$y=0$ 处
+\emph{不是} $x$ 与 $y$ 的连续函数。它在 $x=0$、$y=0$ 时的值为零；
+但若 $x$ 与 $y$ 沿直线 $y=ax$ 趋于零，则
+\[
+\phi(x,y)=\frac{2a}{1+a^{2}},\qquad
+\lim\phi(x,y)=\frac{2a}{1+a^{2}},
+\]
+它可以取 $-1$ 与 $1$ 之间的任何值。
+\end{remark}
+
+\hpar{108}{隐函数}
+我们在第 II 章已经遇到了\emph{隐函数}\index{yinhanshu@隐函数}的思想。
+例如，若 $x$ 与 $y$ 由关系
+\[
+y^{5}-xy-y-x=0 \qquad (1)
+\]
+联系起来，则 $y$ 是 $x$ 的一个``隐函数''。
+
+但像这样的方程是否真的定义了 $x$ 的一个函数 $y$，或几个这样的函数，
+远不是显然的。在第 II 章中，我们满足于把这一点当作理所当然。
+现在我们已经能够考虑：我们当时所作的假定是否有根据。
+
+下面的术语将是有用的。设可以像 §107 那样，用一个正方形把点 $(a,b)$
+围起来，使得某个条件在整个正方形上都满足。我们把这样的正方形称为
+$(a,b)$ 的一个\emph{邻域}\index{linyu@邻域}，并说所说的条件在
+\emph{$(a,b)$ 的邻域内}满足，或在\emph{$(a,b)$ 附近}满足，
+意思仅仅是：可以找到\emph{某一个}正方形，条件在整个正方形上都满足。
+显然，在处理单变量时也可以使用类似的说法，只是把正方形换成直线上的区间。
+
+\begin{theorem}
+若
+\begin{enumerate}[label=(\roman*)]
+\item $f(x,y)$ 在 $(a,b)$ 的邻域内是 $x$ 与 $y$ 的连续函数；
+\item $f(a,b)=0$；
+\item 对 $a$ 的邻域内的一切 $x$ 值，$f(x,y)$ 都是 $y$ 的
+      稳定递增函数，取 §95 中较严格的意义，
+\end{enumerate}
+则
+\begin{enumerate}[label=(\arabic*)]
+\item 存在唯一的函数 $y=\phi(x)$，把它代入方程 $f(x,y)=0$ 后，
+      对 $a$ 的邻域内的一切 $x$ 值，方程都恒等地满足；
+\item $\phi(x)$ 对 $a$ 的邻域内的一切 $x$ 值都连续。
+\end{enumerate}
+\end{theorem}
+
+在图中，正方形表示 $(a,b)$ 的一个``邻域''，条件 (i) 与 (iii) 在整个
+正方形上都满足，$P$ 是点 $(a,b)$。若像图中那样取 $Q$ 与 $R$，
+则由 (iii) 可知，$f(x,y)$ 在 $Q$ 处为正，在 $R$ 处为负。
+既然如此，而 $f(x,y)$ 在 $Q$ 与 $R$ 处又连续，
+我们就可以画平行于 $OX$ 的直线 $QQ'$ 与 $RR'$，
+使得 $R'Q'$ 平行于 $OY$，并且 $f(x,y)$ 在 $QQ'$ 的一切点上为正，
+在 $RR'$ 的一切点上为负。特别地，$f(x,y)$ 在 $Q'$ 处为正，
+在 $R'$ 处为负，因此，由 (iii) 与 §100，
+它在 $R'Q'$ 上的一点 $P'$ 处为零，而且只在该点为零。
+同样的作图在 $RQ$ 与 $R'Q'$ 之间的每一条纵线段上，
+都给出 $f(x,y)=0$ 的唯一一点。此外显然，同样的作图也可以在
+$RQ$ 的左侧进行。像 $P'$ 这样的点的集合，就给出所求函数
+$y=\phi(x)$ 的图形。
+
+还剩下要证明 $\phi(x)$ 连续。用 $\phi(x)$ 当 $x\to a$ 时的
+``不确定极限''这一思想（§96）来证明最为简单。
+设 $x\to a$，并设 $\lambda$ 与 $\Lambda$ 是 $\phi(x)$ 当 $x\to a$ 时的
+不确定极限。显然，点 $(a,\lambda)$ 与 $(a,\Lambda)$ 都在 $QR$ 上。
+此外，我们可以找到一列 $x$ 值，使得当 $x$ 通过这一列的值趋于 $a$ 时，
+$\phi(x)\to\lambda$；而由于 $f\{x,\phi(x)\}=0$，
+且 $f(x,y)$ 是 $x$ 与 $y$ 的连续函数，我们有
+\[
+f(a,\lambda)=0.
+\]
+因此 $\lambda=b$；类似地 $\Lambda=b$。这样，$\phi(x)$ 当 $x\to a$ 时
+趋于极限 $b$，因而 $\phi(x)$ 在 $x=a$ 处连续。显然，
+我们可以用完全相同的方法证明，$\phi(x)$ 在 $a$ 的邻域内的
+任何一个 $x$ 值处都连续。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  % 坐标轴
+  \draw[deepblue,thick,->] (-0.6,0) -- (6.4,0) node[right] {$X$};
+  \draw[deepblue,thick,->] (0,-0.6) -- (0,5.6) node[above] {$Y$};
+  \node[deepblue,below left] at (0,0) {$O$};
+  % 邻域正方形
+  \fill[lightblue,opacity=0.55] (1.2,1.0) rectangle (5.2,5.0);
+  \draw[deepblue,very thick] (1.2,1.0) rectangle (5.2,5.0);
+  \node[deepblue] at (3.2,5.28) {$(a,b)$ 的邻域};
+  % 隐函数曲线 y=phi(x)
+  \draw[softpurple,very thick] plot[smooth] coordinates
+    {(1.35,1.75) (2.0,2.35) (3.2,3.0) (4.35,3.55) (5.05,4.05)};
+  \node[softpurple] at (4.55,4.35) {$y=\phi(x)$};
+  % 点 P(a,b)
+  \fill[softred] (3.2,3.0) circle (2.6pt);
+  \node[softred,below right] at (3.28,2.92) {$P(a,b)$};
+  % RQ 与 R'Q' 及水平线
+  \draw[softorange,very thick] (2.0,1.55) -- (2.0,4.45);
+  \draw[softgreen,very thick] (4.35,1.85) -- (4.35,4.35);
+  \draw[softorange,dashed,thick] (2.0,4.45) -- (4.35,4.35);
+  \draw[softgreen,dashed,thick] (2.0,1.55) -- (4.35,1.85);
+  \fill[softorange] (2.0,4.45) circle (2.4pt);
+  \fill[softorange] (2.0,1.55) circle (2.4pt);
+  \fill[softgreen] (4.35,4.35) circle (2.4pt);
+  \fill[softgreen] (4.35,1.85) circle (2.4pt);
+  \fill[softred] (4.35,3.55) circle (2.6pt);
+  \node[softorange,left] at (1.92,4.45) {$Q$（$f>0$）};
+  \node[softorange,left] at (1.92,1.55) {$R$（$f<0$）};
+  \node[softgreen,right] at (4.43,4.35) {$Q'$（$f>0$）};
+  \node[softgreen,right] at (4.43,1.85) {$R'$（$f<0$）};
+  \node[softred,right] at (4.43,3.55) {$P'$（$f=0$）};
+\end{tikzpicture}
+\caption{图 35：隐函数定理的作图：每条纵线段上 $f(x,y)=0$ 恰有一解（示意图）}
+\end{figure}
+
+显然，若把条件 (iii) 中的``递增''换成``递减''，
+定理的真实性也不会受到影响。
+
+作为例子，考虑方程 (1)，取 $a=0$、$b=0$。
+显然条件 (i) 与 (ii) 满足。此外，
+\[
+f(x,y)-f(x,y')
+=(y-y')\bigl(y^{4}+y^{3}y'+y^{2}y'^{2}+yy'^{3}+y'^{4}-x-1\bigr)
+\]
+当 $x$、$y$ 与 $y'$ 足够小时，其符号与 $y-y'$ 的符号相反。
+因此条件 (iii)（把``递增''换成``递减''）满足。
+由此可知，恰有一个连续函数 $y$ 恒等地满足方程 (1)，
+并且随 $x$ 一起为零。
+
+若方程是
+\[
+y^{2}-xy-y-x=0,
+\]
+也会得到同样的结论。在这种情形下，所说的函数是
+\[
+y=\frac12\bigl\{1+x-\sqrt{1+6x+x^{2}}\bigr\},
+\]
+其中平方根取正值。第二个根，即改变平方根符号所得到的根，
+不满足随 $x$ 一起为零的条件。
+
+证明中有一点，读者应当仔细注意。我们假定定理的假设在
+``$(a,b)$ 的邻域内''满足，也就是说，在某一个正方形
+$\xi-\epsilon\le x\le\xi+\epsilon$、
+$\eta-\epsilon\le y\le\eta+\epsilon$ 上处处满足。
+结论在``$x=a$ 的邻域内''成立，也就是说，在某一个区间
+$\xi-\epsilon_{1}\le x\le\xi+\epsilon_{1}$ 上处处成立。
+没有任何理由表明，结论中的 $\epsilon_{1}$ 就是假设中的 $\epsilon$，
+事实上一般说来这并不成立。
+
+\hpar{109}{反函数}
+特别地，设 $f(x,y)$ 具有 $F(y)-x$ 的形式。我们便得到下面的定理。
+
+\begin{theorem}[原书结论]
+若 $F(y)$ 是 $y$ 的函数，在 $y=b$ 的邻域内连续并且稳定递增
+（或递减），取 §95 中较严格的意义，并且 $F(b)=a$，
+则存在唯一的连续函数 $y=\phi(x)$，它在 $x=a$ 时等于 $b$，
+并且在 $x=a$ 的邻域内恒等地满足方程 $F(y)=x$。
+\end{theorem}
+
+这样定义的函数称为 $F(y)$ 的\emph{反函数}\index{fanhanshu@反函数}。
+
+例如，设 $y^{3}=x$，$a=0$、$b=0$。则定理的一切条件都满足。
+反函数是 $x=\sqrt[3]{y}$。
+
+若我们曾假定 $y^{2}=x$，则定理的条件便不会满足，
+因为在任何包含 $y=0$ 的区间内，$y^{2}$ 都不是 $y$ 的稳定递增函数：
+当 $y$ 为负时它递减，当 $y$ 为正时它递增。
+而在这种情形下，定理的结论也不成立，因为 $y^{2}=x$ 定义了 $x$ 的
+\emph{两个}函数，即 $y=\sqrt{x}$ 与 $y=-\sqrt{x}$，
+两者都在 $x=0$ 时为零，并且每一个都只对 $x$ 的正值有定义，
+所以这个方程有时有两个解，有时没有解。
+读者应当用同样的方法考虑更一般的方程
+\[
+y^{2n}=x,\qquad y^{2n+1}=x.
+\]
+另一个有趣的例子由方程
+\[
+y^{5}-y-x=0
+\]
+给出，它已在习题 XIV 第 7 题中考虑过。
+
+类似地，方程
+\[
+\sin y=x
+\]
+恰有一个随 $x$ 一起为零的解，即 $\arcsin x$ 的那个随 $x$ 一起为零的值。
+当然还有无穷多个解，由 $\arcsin x$ 的其他值给出
+（参看习题 XV 第 10 题），它们不满足这个条件。
+
+到目前为止，我们只考虑了 $x$ 的一个特定值附近所发生的事情。
+现在设 $F(y)$ 在整个区间 $[a,b]$ 上为正并且稳定递增（或递减）。
+给定 $[a,b]$ 的任意一点 $\xi$，我们可以定出一个包含 $\xi$ 的区间 $i$，
+以及一个在整个 $i$ 上有定义的、唯一且连续的反函数 $\phi_{i}(x)$。
+
+由区间 $i$ 组成的集合 $I$ 中，凭借海涅--博雷尔定理，
+我们可以挑出一个有限子集，覆盖整个区间 $[a,b]$；
+而显然，与这样选出的区间 $i$ 的有限集合相对应的有限个函数
+$\phi_{i}(x)$，共同定义了一个在整个 $[a,b]$ 上连续的唯一反函数 $\phi(x)$。
+
+这样我们得到定理：
+\begin{theorem}[原书结论]
+若 $x=F(y)$，其中 $F(y)$ 连续，并且当 $x$ 从 $a$ 递增到 $b$ 时，
+$F(y)$ 稳定且严格地从 $A$ 递增到 $B$，则存在唯一的反函数
+$y=\phi(x)$，它连续，并且当 $x$ 从 $A$ 递增到 $B$ 时，
+稳定且严格地从 $a$ 递增到 $b$。
+\end{theorem}
+
+值得说明的是，这个定理怎样可以直接得到，而不必借助 §108 中
+较困难的定理。设 $A<\xi<B$，考虑 $y$ 的这样一类值：
+(i) $a<y<b$，(ii) $F(y)\le\xi$。
+这一类值有一个上界 $\eta$，并且显然 $F(\eta)\le\xi$。
+若 $F(\eta)$ 小于 $\xi$，我们就可以找到一个 $y$ 值，
+使得 $y>\eta$ 且 $F(y)<\xi$，于是 $\eta$ 就不会是所考虑的那一类值的上界。
+因此 $F(\eta)=\xi$。所以方程 $F(y)=\xi$ 有唯一解 $y=\eta=\phi(\xi)$，
+姑且这样记；而显然 $\eta$ 随 $\xi$ 稳定且连续地递增，
+这就证明了定理。
+
+\subsection*{第五章杂题}
+\exgroup{杂题}
+
+\textbf{1.} 证明：若 $a$ 与 $b$ 都不为零，则
+\[
+ax^{n}+bx^{n-1}+\dots+k=ax^{n}(1+\epsilon_{x}),
+\]
+其中 $\epsilon_{x}$ 当 $x$ 很大时是第一阶小量。
+
+\textbf{2.} 若 $P(x)=ax^{n}+bx^{n-1}+\dots+k$，且 $a$ 不为零，
+则当 $x$ 递增时，$P(x)$ 最终具有 $a$ 的符号；
+$P(x+\lambda)-P(x)$ 也是如此，其中 $\lambda$ 是任意常数。
+
+\textbf{3.} 证明：一般地，
+\[
+(ax^{n}+bx^{n-1}+\dots+k)/(Ax^{n}+Bx^{n-1}+\dots+K)
+=\alpha+(\beta/x)(1+\epsilon_{x}),
+\]
+其中 $\alpha=a/A$，$\beta=(bA-aB)/A^{2}$，而 $\epsilon_{x}$ 当 $x$ 很大时
+是第一阶小量。指出任何例外情形。
+
+\textbf{4.} 把
+\[
+(ax^{2}+bx+c)/(Ax^{2}+Bx+C)
+\]
+表成
+\[
+\alpha+(\beta/x)+(\gamma/x^{2})(1+\epsilon_{x})
+\]
+的形式，其中 $\epsilon_{x}$ 当 $x$ 很大时是第一阶小量。
+
+\textbf{5.} 证明
+\[
+\lim_{x\to\infty}\sqrt{x}\,\{\sqrt{x+a}-\sqrt{x}\}=\frac12a.
+\]
+[用公式 $\sqrt{x+a}-\sqrt{x}=a/\{\sqrt{x+a}+\sqrt{x}\}$。]
+
+\textbf{6.} 证明 $\sqrt{x+a}=\sqrt{x}+\frac12(a/\sqrt{x})(1+\epsilon_{x})$，
+其中 $\epsilon_{x}$ 当 $x$ 很大时是第一阶小量。
+
+\textbf{7.} 求 $\alpha$ 与 $\beta$ 的值，使得
+$\sqrt{ax^{2}+2bx+c}-\alpha x-\beta$ 当 $x\to\infty$ 时极限为零；
+并证明 $\lim x\{\sqrt{ax^{2}+2bx+c}-\alpha x-\beta\}=(ac-b^{2})/2a$。
+
+\textbf{8.} 计算
+\[
+\lim_{x\to\infty}x\left\{\sqrt{x^{2}+\sqrt{x^{4}+1}}-x\sqrt{2}\right\}.
+\]
+
+\textbf{9.} 证明当 $x\to\frac12\pi$ 时 $(\sec x-\tan x)\to0$。
+
+\textbf{10.} 证明 $\phi(x)=1-\cos(1-\cos x)$ 当 $x$ 很小时是第四阶小量；
+并求 $\phi(x)/x^{4}$ 当 $x\to0$ 时的极限。
+
+\textbf{11.} 证明 $\phi(x)=x\sin(\sin x)-\sin^{2}x$ 当 $x$ 很小时是第六阶小量；
+并求 $\phi(x)/x^{6}$ 当 $x\to0$ 时的极限。
+
+\textbf{12.} 从圆的一条半径 $OA$ 延长到圆外的一点 $P$，
+向圆作切线 $PT$，切点为 $T$，并作 $TN$ 垂直于 $OA$。
+证明当 $P$ 移向 $A$ 时 $NA/AP\to1$。
+
+\textbf{13.} 对一段圆弧在其中点与端点处作切线；
+$\Delta$ 是由弧的弦与两端点处的两条切线所形成的三角形的面积，
+$\Delta'$ 是由三条切线所形成的三角形的面积。
+证明当弧长趋于零时 $\Delta/\Delta'\to4$。
+
+\textbf{14.} 对 $a$ 的哪些值，$\{a+\sin(1/x)\}/x$ 当 $x\to0$ 时
+趋于 (1) $\infty$，(2) $-\infty$？
+[若 $a>1$ 则趋于 $\infty$，若 $a<-1$ 则趋于 $-\infty$：
+若 $-1\le a\le1$，函数振荡。]
+
+\textbf{15.} 若当 $x=p/q$ 时 $\phi(x)=1/q$，当 $x$ 为无理数时
+$\phi(x)=0$，则 $\phi(x)$ 对 $x$ 的一切无理数值连续，
+对一切有理数值不连续。
+
+\textbf{16.} 证明：图 32 中所画图形的函数可以用下面两个公式中的
+任何一个表示：
+\[
+1-x+[x]-[1-x],\qquad
+1-x-\lim_{n\to\infty}(\cos^{2n+1}\pi x).
+\]
+
+\textbf{17.} 证明：函数 $\phi(x)$ 当 $x=0$ 时等于 $0$，
+当 $0<x<\frac12$ 时等于 $\frac12-x$，当 $x=\frac12$ 时等于 $\frac12$，
+当 $\frac12<x<1$ 时等于 $\frac32-x$，当 $x=1$ 时等于 $1$；
+当 $x$ 从 $0$ 递增到 $1$ 时，它把 $0$ 与 $1$ 之间的每一个值
+都恰好取一次，但它在 $x=0$、$x=\frac12$ 与 $x=1$ 处不连续。
+又证明：这个函数可以用公式
+\[
+\frac12-x-\frac12[2x]-\frac12[1-2x]
+\]
+表示。
+
+\textbf{18.} 设当 $x$ 为有理数时 $\phi(x)=x$，当 $x$ 为无理数时
+$\phi(x)=1-x$。证明：当 $x$ 从 $0$ 递增到 $1$ 时，
+$\phi(x)$ 把 $0$ 与 $1$ 之间的每一个值都恰好取一次，
+但除 $x=\frac12$ 外，它对 $x$ 的每一个值都不连续。
+
+\textbf{19.} 当 $x$ 从 $-\frac12\pi$ 递增到 $\frac12\pi$ 时，
+$y=\sin x$ 连续，并且以较严格的意义稳定地从 $-1$ 递增到 $1$。
+由此推出：存在一个函数 $x=\arcsin y$，它是 $y$ 的连续且稳定递增的函数，
+当 $y$ 从 $-1$ 变到 $1$ 时如此。
+
+\textbf{20.} 证明：$\arctan y$ 的数值最小的值对 $y$ 的一切值都连续，
+并且当 $y$ 取遍一切实数值时，它稳定地从 $-\frac12\pi$ 递增到 $\frac12\pi$。
+
+\textbf{21.} 按照 §108--§109 的思路，讨论方程
+\[
+y^{2}-y-x=0,\qquad
+y^{4}-y^{2}-x^{2}=0,\qquad
+y^{4}-y^{2}+x^{2}=0
+\]
+在 $x=0$、$y=0$ 附近的解。
+
+\textbf{22.} 若 $ax^{2}+2bxy+cy^{2}+2dx+2ey=0$ 且
+$\Delta=2bde-ae^{2}-cd^{2}$，则 $y$ 的一个值由
+$y=\alpha x+\beta x^{2}+(\gamma+\epsilon_{x})x^{3}$ 给出，其中
+\[
+\alpha=-d/e,\qquad
+\beta=\Delta/2e^{3},\qquad
+\gamma=(cd-be)\Delta/2e^{5},
+\]
+而 $\epsilon_{x}$ 当 $x$ 很小时是第一阶小量。
+
+[若 $y-\alpha x=\eta$，则
+\[
+-2e\eta
+=ax^{2}+2bx(\eta+\alpha x)+c(\eta+\alpha x)^{2}
+=Ax^{2}+2Bx\eta+C\eta^{2},
+\]
+姑且这样记。显然 $\eta$ 是第二阶小量，$x\eta$ 是第三阶小量，
+$\eta^{2}$ 是第四阶小量；而 $-2e\eta=Ax^{2}-(AB/e)x^{3}$，
+误差是第四阶的。]
+
+\textbf{23.} 若 $x=ay+by^{2}+cy^{3}$，则 $y$ 的一个值由
+\[
+y=\alpha x+\beta x^{2}+(\gamma+\epsilon_{x})x^{3}
+\]
+给出，其中 $\alpha=1/a$，$\beta=-b/a^{3}$，
+$\gamma=(2b^{2}-ac)/a^{5}$，而 $\epsilon_{x}$ 当 $x$ 很小时是第一阶小量。
+
+\textbf{24.} 若 $x=ay+by^{n}$，其中 $n$ 是大于 $1$ 的整数，
+则 $y$ 的一个值由 $y=\alpha x+\beta x^{n}+(\gamma+\epsilon_{x})x^{2n-1}$
+给出，其中 $\alpha=1/a$，$\beta=-b/a^{n+1}$，
+$\gamma=nb^{2}/a^{2n+1}$，而 $\epsilon_{x}$ 当 $x$ 很小时是第 $(n-1)$ 阶小量。
+
+\textbf{25.} 证明：方程 $xy=\sin x$ 的最小正根是 $y$ 在整个区间
+$[0,1]$ 上的连续函数，并且当 $y$ 从 $0$ 递增到 $1$ 时，
+它稳定地从 $\pi$ 递减到 $0$。
+[这个函数是 $(\sin x)/x$ 的反函数：应用 §109。]
+
+\textbf{26.} 方程 $xy=\tan x$ 的最小正根是 $y$ 在整个区间
+$[1,\infty)$ 上的连续函数，并且当 $y$ 从 $1$ 向 $\infty$ 递增时，
+它稳定地从 $0$ 递增到 $\frac12\pi$。
+
+% ERRATA: §108 末段原书作正方形 $\xi-\epsilon\le x\le\xi+\epsilon$、
+%   $\eta-\epsilon\le y\le\eta+\epsilon$ 及区间 $\xi-\epsilon_1\le x\le\xi+\epsilon_1$，
+%   其中 $\xi,\eta$ 应为 $a,b$（square/interval centred at $(a,b)$/$a$）。
+% ERRATA: §109 例 $y^3=x$ 的反函数原书作 $x=\sqrt[3]{y}$，应为 $y=\sqrt[3]{x}$。
+% ERRATA: §109 全局情形原书作 “$F(y)$ is positive and steadily increasing”，
+%   “positive” 疑衍（positivity is irrelevant）；其结论中
+%   “as $x$ increases from $a$ to $b$” 的 $x$ 应为 $y$。
+% ERRATA: 底本 Remark 环境自 §107 延续至 §109 末，译文在 §107 后关闭，
+%   §108、§109 按正文排（structural markup error in source）。
+% ERRATA: 杂题 2 中 $P(x+\lambda)-P(x)$ 最终与 $a$ 同号须 $\lambda>0$
+%   （且 $n\ge1$）；$\lambda<0$ 时符号相反，$\lambda=0$ 时差为零。
+% ERRATA: 杂题 7 极限原书作 $(ac-b^2)/2a$，应为 $(ac-b^2)/(2a^{3/2})$
+%   （并须 $a>0$）。
+% ERRATA: 杂题 14 的结论只对 $x\to0^+$ 成立；双侧 $x\to0$ 时左右极限符号相反。
+% ERRATA: 杂题 15 须约定 $p/q$ 为既约分数且 $q>0$，否则 $1/q$ 不唯一。
+% ERRATA: 杂题 17 公式中 $-\frac12[2x]$ 应为 $+\frac12[2x]$。
+% ERRATA: 杂题 25 在 $y=1$ 处、杂题 26 在 $y=1$ 处，所说“最小正根”
+%   实为该分支在端点的连续延拓值 $0$，并非字面上的最小正根（见解答）。

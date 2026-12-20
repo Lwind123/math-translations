@@ -1,0 +1,422 @@
+% ch06-07b：第六章杂题（Miscellaneous Examples on Chapter VI），第 1--50 题
+\subsection*{第六章杂题}
+\exgroup{杂题 VI}
+
+\textbf{1.} 函数 $f(x)$ 定义为：当 $x\le 0$ 时等于 $1+x$，当 $0<x<1$ 时等于 $x$，当 $1\le x\le 2$ 时等于 $2-x$，当 $x>2$ 时等于 $3x-x^{2}$。讨论 $f(x)$ 在 $x=0$、$x=1$、$x=2$ 处的连续性，以及 $f'(x)$ 在这些点处的存在性与连续性。（剑桥数学荣誉学位考试，1908 年。）
+
+\textbf{2.} 把 $a$、$ax+b$、$ax^{2}+2bx+c$、$\dots$ 分别记作 $u_{0}$、$u_{1}$、$u_{2}$、$\dots$，证明 $u_{0}^{2}u_{3}-3u_{0}u_{1}u_{2}+2u_{1}^{3}$ 与 $u_{0}u_{4}-4u_{1}u_{3}+3u_{2}^{2}$ 都与 $x$ 无关。
+
+\textbf{3.} 若 $a_{0},a_{1},\dots,a_{2n}$ 是常数，且 $U_{r}=(a_{0},a_{1},\dots,a_{r};x,1)^{r}$（即二项式型多项式 $\sum_{k=0}^{r}\binom{r}{k}a_{k}x^{\,r-k}$），则
+\[
+U_{0}U_{2n}-2nU_{1}U_{2n-1}+\frac{2n(2n-1)}{1\cdot2}U_{2}U_{2n-2}-\dots+U_{2n}U_{0}
+\]
+与 $x$ 无关。（剑桥数学荣誉学位考试，1896 年。）
+
+[求导并利用关系 $U_{r}'=rU_{r-1}$。]
+
+\textbf{4.} 当 $\mu>1$ 时，函数 $\arcsin(\mu\sin x)-x$ 的前三阶导数在 $0\le x\le\frac12\pi$ 上都是正的。
+
+\textbf{5.} 一个行列式的元素都是 $x$ 的函数。证明：它的导数等于这样一些行列式之和，其中每个行列式只把某一行的元素求导、其余元素保持不变。
+
+\textbf{6.} 若 $f_{1},f_{2},f_{3},f_{4}$ 都是次数不超过 $4$ 的多项式，则
+\[
+\begin{vmatrix}
+f_{1}&f_{2}&f_{3}&f_{4}\\
+f_{1}'&f_{2}'&f_{3}'&f_{4}'\\
+f_{1}''&f_{2}''&f_{3}''&f_{4}''\\
+f_{1}'''&f_{2}'''&f_{3}'''&f_{4}'''
+\end{vmatrix}
+\]
+也是次数不超过 $4$ 的多项式。[利用第 5 题的结果求导五次，并舍去为零的行列式。]
+
+\textbf{7.} 若 $y^{3}+3yx+2x^{3}=0$，则 $x^{2}(1+x^{3})y''-\frac32xy'+y=0$。（剑桥数学荣誉学位考试，1903 年。）
+
+\textbf{8.} 验证：微分方程 $y=\phi\{\psi(y_{1})\}+\phi\{x-\psi(y_{1})\}$（其中 $y_{1}$ 是 $y$ 的导数，$\psi$ 是 $\phi'$ 的反函数）以 $y=\phi(c)+\phi(x-c)$ 或 $y=2\phi(\frac12x)$ 为解。
+
+\textbf{9.} 验证：微分方程 $y=\{x/\psi(y_{1})\}\phi\{\psi(y_{1})\}$（记号与第 8 题相同）以 $y=c\phi(x/c)$ 或 $y=\beta x$ 为解，其中 $\beta=\phi(\alpha)/\alpha$，而 $\alpha$ 是方程 $\phi(\alpha)-\alpha\phi'(\alpha)=0$ 的任一根。
+
+\textbf{10.} 若 $ax+by+c=0$，则 $y_{2}=0$（下标表示对 $x$ 求导的次数）。我们可以把这句话表述为：\emph{所有直线的一般微分方程是 $y_{2}=0$}。求下列各族曲线的一般微分方程：(i) 圆心在 $x$ 轴上的所有圆；(ii) 轴沿 $x$ 轴的所有抛物线；(iii) 轴平行于 $y$ 轴的所有抛物线；(iv) 所有圆；(v) 所有抛物线；(vi) 所有圆锥曲线。
+
+[这些方程是：(i) $1+y_{1}^{2}+yy_{2}=0$；(ii) $y_{1}^{2}+yy_{2}=0$；(iii) $y_{3}=0$；(iv) $(1+y_{1}^{2})y_{3}=3y_{1}y_{2}^{2}$；(v) $5y_{3}^{2}=3y_{2}y_{4}$；(vi) $9y_{2}^{2}y_{5}-45y_{2}y_{3}y_{4}+40y_{3}^{3}=0$。每种情形都只需写出所论曲线的一般方程，再求导到方程个数足够消去全部任意常数为止。]
+
+\textbf{11.} 证明所有抛物线与所有圆锥曲线的一般微分方程分别是
+\[
+D_{x}^{2}(y_{2}^{-2/3})=0,\qquad D_{x}^{3}(y_{2}^{-2/3})=0.
+\]
+
+[圆锥曲线的方程可写成
+\[
+y=ax+b\pm\sqrt{px^{2}+2qx+r}.
+\]
+由此推出
+\[
+y_{2}=\pm(pr-q^{2})/(px^{2}+2qx+r)^{3/2}.
+\]
+若圆锥曲线是抛物线，则 $p=0$。]
+
+\textbf{12.} 把 $\dfrac{dy}{dx}$、$\dfrac1{2!}\dfrac{d^{2}y}{dx^{2}}$、$\dfrac1{3!}\dfrac{d^{3}y}{dx^{3}}$、$\dfrac1{4!}\dfrac{d^{4}y}{dx^{4}}$、$\dots$ 分别记作 $t$、$a$、$b$、$c$、$\dots$，把 $\dfrac{dx}{dy}$、$\dfrac1{2!}\dfrac{d^{2}x}{dy^{2}}$、$\dfrac1{3!}\dfrac{d^{3}x}{dy^{3}}$、$\dfrac1{4!}\dfrac{d^{4}x}{dy^{4}}$、$\dots$ 分别记作 $\tau$、$\alpha$、$\beta$、$\gamma$、$\dots$，证明
+\[
+4ac-5b^{2}=(4\alpha\gamma-5\beta^{2})/\tau^{8},\qquad
+bt-a^{2}=-(\beta\tau-\alpha^{2})/\tau^{6}.
+\]
+对函数 $a^{2}d-3abc-2b^{3}$、$(1+t^{2})b-2a^{2}t$、$2ct-5ab$ 建立类似的公式。
+
+\textbf{13.} 证明：若 $y_{k}$ 是 $y=\sin(n\arcsin x)$ 的 $k$ 阶导数，则
+\[
+(1-x^{2})y_{k+2}-(2k+1)xy_{k+1}+(n^{2}-k^{2})y_{k}=0.
+\]
+
+[先对 $k=0$ 证明，再用莱布尼茨（Leibniz）定理求导 $k$ 次。]
+
+\textbf{14.} 证明公式
+\[
+vD_{x}^{n}u=D_{x}^{n}(uv)-nD_{x}^{n-1}(uD_{x}v)
++\frac{n(n-1)}{1\cdot2}D_{x}^{n-2}(uD_{x}^{2}v)-\dots,
+\]
+其中 $n$ 是任一正整数。[用归纳法。]
+
+\textbf{15.} 一条曲线由
+\[
+x=a(2\cos t+\cos2t),\qquad y=a(2\sin t-\sin2t)
+\]
+给出。证明：(i) 在参数为 $t$ 的点 $P$ 处，切线与法线的方程分别是
+\[
+x\sin\tfrac12t+y\cos\tfrac12t=a\sin\tfrac32t,\qquad
+x\cos\tfrac12t-y\sin\tfrac12t=3a\cos\tfrac32t;
+\]
+(ii) $P$ 处的切线与曲线交于参数为 $-\frac12t$ 与 $\pi-\frac12t$ 的点 $Q$、$R$；(iii) $QR=4a$；(iv) $Q$、$R$ 处的切线互相垂直，且交于圆 $x^{2}+y^{2}=a^{2}$ 上；(v) $P$、$Q$、$R$ 处的法线共点，且交点在圆 $x^{2}+y^{2}=9a^{2}$ 上；(vi) 曲线的方程是
+\[
+(x^{2}+y^{2}+12ax+9a^{2})^{2}=4a(2x+3a)^{3}.
+\]
+画出曲线的形状。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+\draw[->] (-3.6,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-3.2)--(0,3.2) node[above]{$y$};
+\draw[deepblue,very thick,domain=0:360,samples=220] plot ({2*cos(\x)+cos(2*\x)},{2*sin(\x)-sin(2*\x)});
+\draw[softorange,dashed] (0,0) circle (1);
+\draw[softgreen,dashed] (0,0) circle (3);
+\fill[softred] (3,0) circle (2.5pt) node[below right,font=\small]{尖点 $(3a,0)$};
+\node[deepblue] at (-2.2,2.55) {三尖瓣曲线（$a=1$）};
+\node[softorange,font=\small] at (0.75,-1.25) {$x^{2}+y^{2}=a^{2}$};
+\node[softgreen,font=\small] at (2.15,2.35) {$x^{2}+y^{2}=9a^{2}$};
+\end{tikzpicture}
+\caption{图（第 15 题）：曲线 $x=a(2\cos t+\cos2t)$、$y=a(2\sin t-\sin2t)$ 的示意图}
+\end{figure}
+
+\textbf{16.} 证明第 15 题定义曲线的方程可以换成 $\xi/a=2u+(1/u^{2})$、$\eta/a=(2/u)+u^{2}$，其中 $\xi=x+iy$、$\eta=x-iy$、$u=\cos t+i\sin t$。证明在由 $u$ 定义的点处，切线与法线分别是
+\[
+u^{2}\xi-u\eta=a(u^{3}-1),\qquad u^{2}\xi+u\eta=3a(u^{3}+1),
+\]
+并由此推出第 15 题的性质 (ii)--(v)。
+
+\textbf{17.} 证明：$x^{4}+4px^{3}-4qx-1=0$ 有等根的条件可以表述为 $(p+q)^{2/3}-(p-q)^{2/3}=1$。（剑桥数学荣誉学位考试，1898 年。）
+
+\textbf{18.} 三次方程 $f(x)=0$ 的根按大小递增顺序是 $\alpha$、$\beta$、$\gamma$。证明：若把区间 $(\alpha,\beta)$ 与 $(\beta,\gamma)$ 各分成六个相等的小区间，则 $f'(x)=0$ 的一个根将落在 $\beta$ 两侧的第四个区间内。当 $f'(x)=0$ 的根落在分点上时，两种情形下三次函数的性质如何？（剑桥数学荣誉学位考试，1907 年。）
+
+\textbf{19.} 考察 $f(x)$ 的极大值与极小值，以及 $f(x)=0$ 的实根，其中 $f(x)$ 是下列两函数之一：
+\[
+x-\sin x-\tan\alpha(1-\cos x),\qquad
+x-\sin x-(\alpha-\sin\alpha)-\tan\tfrac12\alpha(\cos\alpha-\cos x),
+\]
+而 $\alpha$ 是 $0$ 与 $\pi$ 之间的角。证明在第一种情形，二重根的条件是 $\tan\alpha-\alpha$ 为 $\pi$ 的倍数。
+
+\textbf{20.} 证明：通过选择比值 $\lambda:\mu$，可以使 $\lambda(ax^{2}+bx+c)+\mu(a'x^{2}+b'x+c')=0$ 的根为实根且其差的绝对值任意大，除非两个二次方程的根都是实根且互相交错；而在这一例外情形，根总是实根，但其差的绝对值有一个下限。（剑桥数学荣誉学位考试，1895 年。）
+
+[考虑函数 $(ax^{2}+bx+c)/(a'x^{2}+b'x+c')$ 的图象形状：参看习题 XLVI 第 12 题及以后各题。]
+
+\textbf{21.} 证明当 $0<x<1$ 时
+\[
+\pi<\frac{\sin\pi x}{x(1-x)}\le4,
+\]
+并画出该函数的图象。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\draw[->] (-0.15,0)--(1.25,0) node[right]{$x$};
+\draw[->] (0,0)--(0,4.6) node[above]{$y$};
+\draw[dashed,gray] (0,3.1416)--(1,3.1416);
+\draw[dashed,gray] (0,4)--(1,4);
+\node[left,font=\small] at (0,3.1416) {$\pi$};
+\node[left,font=\small] at (0,4) {$4$};
+\draw[deepblue,very thick,domain=0.02:0.98,samples=120] plot ({\x},{sin(180*\x)/(\x*(1-\x))});
+\fill[softred] (0.5,4) circle (2.5pt) node[above right,font=\small]{$(1/2,4)$};
+\draw[softorange,fill=white,thick] (0,3.1416) circle (2.5pt);
+\draw[softorange,fill=white,thick] (1,3.1416) circle (2.5pt);
+\node[below,font=\small] at (0,0) {$0$};
+\node[below,font=\small] at (1,0) {$1$};
+\end{tikzpicture}
+\caption{图（第 21 题）：$y=\sin\pi x/[x(1-x)]$（$0<x<1$）的示意图}
+\end{figure}
+
+\textbf{22.} 画出函数
+\[
+\pi\cot\pi x-\frac1x-\frac1{x-1}
+\]
+的图象。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\draw[->] (-2.4,0)--(2.6,0) node[right]{$x$};
+\draw[->] (0,-3.4)--(0,3.4) node[above]{$y$};
+\foreach \n in {-2,-1,1,2}{\draw[dashed,gray] (\n,-3.2)--(\n,3.2); \node[below,font=\small] at (\n,0) {$\n$};}
+\foreach \a/\b in {-1.95/-1.05,-0.95/-0.05,0.05/0.95,1.05/1.95}{
+\draw[deepblue,very thick,domain=\a:\b,samples=90] plot ({\x},{3.1416*cos(180*\x)/sin(180*\x)-1/\x-1/(\x-1)});
+}
+\node[deepblue,font=\small] at (1.55,2.7) {$\pi\cot\pi x-\frac1x-\frac1{x-1}$};
+\end{tikzpicture}
+\caption{图（第 22 题）：$\pi\cot\pi x-1/x-1/(x-1)$ 的示意图（虚线为渐近线位置）}
+\end{figure}
+
+\textbf{23.} 画出 $y$ 的图象的大致形状，已知
+\[
+\frac{dy}{dx}=\frac{(6x^{2}+x-1)(x-1)^{2}(x+1)^{3}}{x^{2}}.
+\]
+（剑桥数学荣誉学位考试，1908 年。）
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.75,>=Stealth]
+\draw[->] (-2.6,0)--(2.6,0) node[right]{$x$};
+\draw[->] (0,-3)--(0,3.4) node[above]{$y$};
+\draw[dashed,softred] (0,-2.8)--(0,3.2);
+\node[softred,font=\small] at (0.35,2.9) {$x=0$ 渐近线};
+\foreach \p/\l in {-1/-1,-0.5/{-1/2},0.333/{1/3},1/1}{
+\fill[deepblue] (\p,0) circle (2pt); \node[below,font=\small] at (\p,-0.05) {$\l$};}
+\node[softgreen,font=\small] at (-1.9,1.2) {$y'$ 变号点};
+\node[softorange,font=\small] at (1.55,-1.6) {$x=1$ 处 $y'$ 不变号};
+\end{tikzpicture}
+\caption{图（第 23 题）：$y'$ 的零点与符号结构示意图}
+\end{figure}
+
+\textbf{24.} 把一张纸折起，使一个角恰好落到对边上。证明应如何折纸才能使折痕长度最大。
+
+\textbf{25.} 椭圆 $(x^{2}/a^{2})+(y^{2}/b^{2})=1$ 被同心圆所截的最大锐角是 $\arctan\{(a^{2}-b^{2})/2ab\}$。（剑桥数学荣誉学位考试，1900 年。）
+
+\textbf{26.} 在一个三角形中，面积 $\Delta$ 与半周长 $s$ 固定。证明任一边的一个极大值或极小值都是方程 $s(x-s)x^{2}+4\Delta^{2}=0$ 的根。讨论该方程根的实性，以及它们对应极大还是极小。
+
+[方程 $a+b+c=2s$、$s(s-a)(s-b)(s-c)=\Delta^{2}$ 把 $a$ 与 $b$ 确定为 $c$ 的函数。对 $c$ 求导，并设 $da/dc=0$。将得到 $b=c$、$s-b=s-c=\frac12a$，由此推出 $s(a-s)a^{2}+4\Delta^{2}=0$。
+
+若 $s^{4}>27\Delta^{2}$，该方程有三个实根；否则只有一个实根。在等边三角形（给定面积时周长最小的三角形）中 $s^{4}=27\Delta^{2}$；因此 $s^{4}<27\Delta^{2}$ 不可能。故关于 $a$ 的方程有三个实根，且因其和为正、积为负，两个根为正、第三个为负。两个正根中一个对应极大值、一个对应极小值。]
+
+\textbf{27.} 三边分别通过三个给定点 $A$、$B$、$C$ 的最大等边三角形的面积是
+\[
+2\Delta+\frac{a^{2}+b^{2}+c^{2}}{2\sqrt3},
+\]
+其中 $a$、$b$、$c$ 是 $ABC$ 的边长，$\Delta$ 是 $ABC$ 的面积。（剑桥数学荣誉学位考试，1899 年。）
+
+\textbf{28.} 若 $\Delta$、$\Delta'$ 是两个最大等腰三角形的面积，这两个三角形的顶点在原点、底角顶点在心脏线 $r=a(1+\cos\theta)$ 上，则 $256\Delta\Delta'=25a^{4}\sqrt5$。（剑桥数学荣誉学位考试，1907 年。）
+
+\textbf{29.} 求当曲线 $x^{2}y-4x^{2}-4xy+y^{2}+16x-2y-7=0$ 上的点 $(x,y)$ 趋于 $(2,3)$ 时，$(x^{2}-4y+8)/(y^{2}-6x+3)$ 所趋于的极限值。（剑桥数学荣誉学位考试，1903 年。）
+
+[若以 $(2,3)$ 为新原点，曲线方程化为 $\xi^{2}\eta-\xi^{2}+\eta^{2}=0$，所给函数化为 $(\xi^{2}+4\xi-4\eta)/(\eta^{2}+6\eta-6\xi)$。若令 $\eta=t\xi$，得 $\xi=(1-t^{2})/t$、$\eta=1-t^{2}$。曲线在原点处有一个圈的分支点，对应 $t=-1$ 与 $t=1$ 两个值。把所给函数用 $t$ 表示，并令 $t$ 趋于 $-1$ 或 $1$，得极限值 $-\frac32$、$-\frac23$。]
+
+\textbf{30.} 若 $f(x)=\dfrac1{\sin x-\sin a}-\dfrac1{(x-a)\cos a}$，则
+\[
+\frac{d}{da}\Bigl\{\lim_{x\to a}f(x)\Bigr\}-\lim_{x\to a}f'(x)
+=\tfrac34\sec^{3}a-\tfrac5{12}\sec a.
+\]
+（剑桥数学荣誉学位考试，1896 年。）
+
+\textbf{31.} 证明：若 $\phi(x)=1/(1+x^{2})$，则 $\phi^{(n)}(x)=Q_{n}(x)/(1+x^{2})^{n+1}$，其中 $Q_{n}(x)$ 是 $n$ 次多项式。并证明：
+
+(i) $Q_{n+1}=(1+x^{2})Q_{n}'-2(n+1)xQ_{n}$；
+
+(ii) $Q_{n+2}+2(n+2)xQ_{n+1}+(n+2)(n+1)(1+x^{2})Q_{n}=0$；
+
+(iii) $(1+x^{2})Q_{n}''-2nxQ_{n}'+n(n+1)Q_{n}=0$；
+
+(iv) $Q_{n}=(-1)^{n}n!\left\{(n+1)x^{n}-\dfrac{(n+1)n(n-1)}{3!}x^{n-2}+\dots\right\}$；
+
+(v) $Q_{n}=0$ 的所有根都是实根，且被 $Q_{n-1}=0$ 的根所分隔。
+
+\textbf{32.} 若 $f(x)$、$\phi(x)$、$\psi(x)$ 在 $a\le x\le b$ 上有导数，则存在介于 $a$ 与 $b$ 之间的 $\xi$，使
+\[
+\begin{vmatrix}
+f(a)&\phi(a)&\psi(a)\\
+f(b)&\phi(b)&\psi(b)\\
+f'(\xi)&\phi'(\xi)&\psi'(\xi)
+\end{vmatrix}=0.
+\]
+
+[考虑把第三行的元素换成 $f(x)$、$\phi(x)$、$\psi(x)$ 所得的函数。当 $\phi(x)=x$、$\psi(x)=1$ 时，本定理化为中值定理（§125）。]
+
+\textbf{33.} 由第 32 题推出公式
+\[
+\frac{f(b)-f(a)}{\phi(b)-\phi(a)}=\frac{f'(\xi)}{\phi'(\xi)}.
+\]
+
+\textbf{34.} 若当 $x\to\infty$ 时 $\phi'(x)\to a$，则 $\phi(x)/x\to a$。若 $\phi'(x)\to\infty$，则 $\phi(x)\to\infty$。[利用公式 $\phi(x)-\phi(x_{0})=(x-x_{0})\phi'(\xi)$，其中 $x_{0}<\xi<x$。]
+
+\textbf{35.} 若当 $x\to\infty$ 时 $\phi(x)\to a$，则 $\phi'(x)$ 不可能趋于零以外的任何极限。
+
+\textbf{36.} 若当 $x\to\infty$ 时 $\phi(x)+\phi'(x)\to a$，则 $\phi(x)\to a$ 且 $\phi'(x)\to0$。
+
+[令 $\phi(x)=a+\psi(x)$，则 $\psi(x)+\psi'(x)\to0$。若对一切充分大的 $x$，$\psi'(x)$ 符号恒定，例如为正，则 $\psi(x)$ 稳定递增，必趋于一个极限 $l$ 或 $\infty$。若 $\psi(x)\to\infty$，则 $\psi'(x)\to-\infty$，与假设矛盾。若 $\psi(x)\to l$，则 $\psi'(x)\to-l$，由第 35 题这不可能，除非 $l=0$。$\psi'(x)$ 最终为负的情形同样处理。若 $\psi(x)$ 在超过一切界限的 $x$ 值处变号，则这些是 $\psi(x)$ 的极大值与极小值。若 $x$ 取对应 $\psi(x)$ 极大或极小的大值，则 $\psi(x)+\psi'(x)$ 很小且 $\psi'(x)=0$，故 $\psi(x)$ 很小。\emph{更不用说}（a fortiori），当 $x$ 很大时 $\psi(x)$ 的其他值也很小。
+
+关于本定理的推广及别种证明途径，见作者题为《默塞尔（Mercer）先生一个极限定理的推广》的论文，载《数学季刊》（Quarterly Journal of Mathematics）第 43 卷。上面概述的简单证明是霍布森（E.~W. Hobson）教授建议的。]
+
+\textbf{37.} 证明如何把 $\displaystyle\int R\left\{x,\sqrt{\frac{ax+b}{mx+n}},\sqrt{\frac{cx+d}{mx+n}}\right\}dx$ 化为有理函数的积分。[令 $mx+n=1/t$，并利用习题 XLIX 第 13 题。]
+
+\textbf{38.} 计算下列积分：
+\begin{gather*}
+\int\frac{dx}{(1+x^{2})^{3}},\quad
+\int\sqrt{\frac{x-1}{x+1}}\,\frac{dx}{x},\quad
+\int\frac{x\,dx}{\sqrt{1+x}-\sqrt[3]{1+x}},\\
+\int\sqrt{a^{2}+\sqrt{b^{2}+\frac{c}{x}}}\,dx,\quad
+\int\csc^{3}x\,dx,\quad
+\int\frac{5\cos x+6}{2\cos x+\sin x+3}\,dx,\\
+\int\frac{dx}{(2-\sin^{2}x)(2+\sin x-\sin^{2}x)},\quad
+\int\frac{\cos x\sin x\,dx}{\cos^{4}x+\sin^{4}x},\quad
+\int\csc x\sqrt{\sec2x}\,dx,\\
+\int\frac{dx}{\sqrt{(1+\sin x)(2+\sin x)}},\quad
+\int\frac{x+\sin x}{1+\cos x}\,dx,\quad
+\int\operatorname{arcsec}x\,dx,\quad
+\int(\arcsin x)^{2}\,dx,\\
+\int x\arcsin x\,dx,\quad
+\int\frac{x\arcsin x}{\sqrt{1-x^{2}}}\,dx,\quad
+\int\frac{\arcsin x}{x^{3}}\,dx,\quad
+\int\frac{\arcsin x}{(1+x)^{2}}\,dx,\\
+\int\frac{\arctan x}{x^{2}}\,dx,\quad
+\int\frac{\arctan x}{(1+x^{2})^{3/2}}\,dx,\quad
+\int\frac{\log(\alpha^{2}+\beta^{2}x^{2})}{x^{2}}\,dx,\quad
+\int\frac{\log(\alpha+\beta x)}{(a+bx)^{2}}\,dx.
+\end{gather*}
+
+\textbf{39.} \textbf{递推公式。} (i) 证明
+\begin{multline*}
+2(n-1)\bigl(q-\tfrac14p^{2}\bigr)\int\frac{dx}{(x^{2}+px+q)^{n}}\\
+=\frac{x+\frac12p}{(x^{2}+px+q)^{n-1}}
++(2n-3)\int\frac{dx}{(x^{2}+px+q)^{n-1}}.
+\end{multline*}
+
+[令 $x+\frac12p=t$、$q-\frac14p^{2}=\lambda$，则
+\begin{align*}
+\int\frac{dt}{(t^{2}+\lambda)^{n}}
+&=\frac1\lambda\int\frac{dt}{(t^{2}+\lambda)^{n-1}}
+-\frac1\lambda\int\frac{t^{2}\,dt}{(t^{2}+\lambda)^{n}}\\
+&=\frac1\lambda\int\frac{dt}{(t^{2}+\lambda)^{n-1}}
++\frac1{2\lambda(n-1)}\int t\frac{d}{dt}\left\{\frac1{(t^{2}+\lambda)^{n-1}}\right\}dt,
+\end{align*}
+分部积分即得结果。
+
+这样的公式称为\emph{递推公式}\index{dituigongshi@递推公式}。当 $n$ 为正整数时它最有用：这时可把 $\displaystyle\int\frac{dx}{(x^{2}+px+q)^{n}}$ 用 $\displaystyle\int\frac{dx}{(x^{2}+px+q)^{n-1}}$ 表示，从而依次求出每个 $n$ 的积分。]
+
+(ii) 证明：若 $I_{p,q}=\displaystyle\int x^{p}(1+x)^{q}\,dx$，则
+\[
+(p+1)I_{p,q}=x^{p+1}(1+x)^{q}-qI_{p+1,q-1},
+\]
+并求出连接 $I_{p,q}$ 与 $I_{p-1,q+1}$ 的类似公式。再用代换 $x=-y/(1+y)$ 证明
+\[
+I_{p,q}=(-1)^{p+1}\int y^{p}(1+y)^{-p-q-2}\,dy.
+\]
+
+(iii) 证明：若 $X=a+bx$，则
+\begin{align*}
+\int xX^{-1/3}\,dx&=-3(3a-2bx)X^{2/3}/10b^{2},\\
+\int x^{2}X^{-1/3}\,dx&=3(9a^{2}-6abx+5b^{2}x^{2})X^{2/3}/40b^{3},\\
+\int xX^{-1/4}\,dx&=-4(4a-3bx)X^{3/4}/21b^{2},\\
+\int x^{2}X^{-1/4}\,dx&=4(32a^{2}-24abx+21b^{2}x^{2})X^{3/4}/231b^{3}.
+\end{align*}
+
+(iv) 若 $I_{m,n}=\displaystyle\int\frac{x^{m}\,dx}{(1+x^{2})^{n}}$，则
+\[
+2(n-1)I_{m,n}=-x^{m-1}(1+x^{2})^{-(n-1)}+(m-1)I_{m-2,n-1}.
+\]
+
+(v) 若 $I_{n}=\displaystyle\int x^{n}\cos\beta x\,dx$、$J_{n}=\displaystyle\int x^{n}\sin\beta x\,dx$，则
+\[
+\beta I_{n}=x^{n}\sin\beta x-nJ_{n-1},\qquad
+\beta J_{n}=-x^{n}\cos\beta x+nI_{n-1}.
+\]
+
+(vi) 若 $I_{n}=\displaystyle\int\cos^{n}x\,dx$、$J_{n}=\displaystyle\int\sin^{n}x\,dx$，则
+\[
+nI_{n}=\sin x\cos^{n-1}x+(n-1)I_{n-2},\qquad
+nJ_{n}=-\cos x\sin^{n-1}x+(n-1)J_{n-2}.
+\]
+
+(vii) 若 $I_{n}=\displaystyle\int\tan^{n}x\,dx$，则 $(n-1)(I_{n}+I_{n-2})=\tan^{n-1}x$。
+
+(viii) 若 $I_{m,n}=\displaystyle\int\cos^{m}x\sin^{n}x\,dx$，则
+\begin{align*}
+(m+n)I_{m,n}&=-\cos^{m+1}x\sin^{n-1}x+(n-1)I_{m,n-2}\\
+&=\cos^{m-1}x\sin^{n+1}x+(m-1)I_{m-2,n}.
+\end{align*}
+
+[我们有
+\begin{align*}
+(m+1)I_{m,n}&=-\int\sin^{n-1}x\frac{d}{dx}(\cos^{m+1}x)\,dx\\
+&=-\cos^{m+1}x\sin^{n-1}x+(n-1)\int\cos^{m+2}x\sin^{n-2}x\,dx\\
+&=-\cos^{m+1}x\sin^{n-1}x+(n-1)(I_{m,n-2}-I_{m,n}),
+\end{align*}
+由此得第一个递推公式。]
+
+(ix) 把 $I_{m,n}=\displaystyle\int\sin^{m}x\sin nx\,dx$ 与 $I_{m-2,n}$ 联系起来。（剑桥数学荣誉学位考试，1897 年。）
+
+(x) 若 $I_{m,n}=\displaystyle\int x^{m}\csc^{n}x\,dx$，则
+\begin{multline*}
+(n-1)(n-2)I_{m,n}=(n-2)^{2}I_{m,n-2}+m(m-1)I_{m-2,n-2}\\
+-x^{m-1}\csc^{n-1}x\,\{m\sin x+(n-2)x\cos x\}.
+\end{multline*}
+（剑桥数学荣誉学位考试，1896 年。）
+
+(xi) 若 $I_{n}=\displaystyle\int(a+b\cos x)^{-n}\,dx$，则
+\[
+(n-1)(a^{2}-b^{2})I_{n}
+=-b\sin x(a+b\cos x)^{-(n-1)}+(2n-3)aI_{n-1}-(n-2)I_{n-2}.
+\]
+
+(xii) 若 $I_{n}=\displaystyle\int(a\cos^{2}x+2h\cos x\sin x+b\sin^{2}x)^{-n}\,dx$，则
+\[
+4n(n+1)(ab-h^{2})I_{n+2}-2n(2n+1)(a+b)I_{n+1}+4n^{2}I_{n}
+=-\frac{d^{2}I_{n}}{dx^{2}}.
+\]
+（剑桥数学荣誉学位考试，1898 年。）
+
+(xiii) 若 $I_{m,n}=\displaystyle\int x^{m}(\log x)^{n}\,dx$，则
+\[
+(m+1)I_{m,n}=x^{m+1}(\log x)^{n}-nI_{m,n-1}.
+\]
+
+\textbf{40.} 若 $n$ 是正整数，则 $\displaystyle\int x^{m}(\log x)^{n}\,dx$ 的值是
+\[
+x^{m+1}\left\{\frac{(\log x)^{n}}{m+1}
+-\frac{n(\log x)^{n-1}}{(m+1)^{2}}
++\frac{n(n-1)(\log x)^{n-2}}{(m+1)^{3}}-\dots
++\frac{(-1)^{n}n!}{(m+1)^{n+1}}\right\}.
+\]
+
+\textbf{41.} 证明：对一切 $x$ 满足 $\phi''+a^{2}\phi=0$ 的最一般的函数 $\phi(x)$，可以表为 $A\cos ax+B\sin ax$ 或 $\rho\cos(ax+\epsilon)$ 两种形式，其中 $A$、$B$、$\rho$、$\epsilon$ 是常数。[乘以 $2\phi'$ 并积分得 $\phi'^{2}+a^{2}\phi^{2}=a^{2}b^{2}$，其中 $b$ 是常数，由此推出 $ax=\displaystyle\int\frac{d\phi}{\sqrt{b^{2}-\phi^{2}}}$。]
+
+\textbf{42.} 求满足 $y'+\omega z=0$ 与 $z'-\omega y=0$ 的最一般的函数 $y$ 与 $z$，其中 $\omega$ 是常数，撇号表示对 $x$ 求导。
+
+\textbf{43.} 曲线
+\[
+x=\cos\phi+\frac{\sin\alpha\sin\phi}{1-\cos^{2}\alpha\sin^{2}\phi},\qquad
+y=\sin\phi-\frac{\sin\alpha\cos\phi}{1-\cos^{2}\alpha\sin^{2}\phi}
+\]
+（其中 $\alpha$ 是正锐角）的面积是 $\frac12\pi(1+\sin\alpha)^{2}/\sin\alpha$。（剑桥数学荣誉学位考试，1904 年。）
+
+\textbf{44.} 半径为 $a$ 的圆的一条弦在一条直径上的投影长恒为 $2a\cos\beta$；证明弦中点的轨迹由两个圈组成，且任一圈的面积是 $a^{2}(\beta-\cos\beta\sin\beta)$。（剑桥数学荣誉学位考试，1903 年。）
+
+\textbf{45.} 证明曲线 $(x/a)^{2/3}+(y/b)^{2/3}=1$ 的一个象限部分的长度是 $(a^{2}+ab+b^{2})/(a+b)$。（剑桥数学荣誉学位考试，1911 年。）
+
+\textbf{46.} 点 $A$ 在半径为 $a$ 的圆内，距圆心 $b$。证明：从 $A$ 向圆的切线作垂线，垂足的轨迹所围面积是 $\pi(a^{2}+\frac12b^{2})$。（剑桥数学荣誉学位考试，1909 年。）
+
+\textbf{47.} 证明：若 $(a,b,c,f,g,h;x,y,1)^{2}=0$ 是圆锥曲线的方程（即 $ax^{2}+2hxy+by^{2}+2gx+2fy+c=0$），则
+\[
+\int\frac{dx}{(lx+my+n)(hx+by+f)}=\alpha\log\frac{PT}{PT'}+\beta,
+\]
+其中 $PT$、$PT'$ 是圆锥曲线上一点 $P$ 到弦 $lx+my+n=0$ 两端点处切线的垂线长，$\alpha$、$\beta$ 是常数。（剑桥数学荣誉学位考试，1902 年。）
+
+\textbf{48.} 证明：$\displaystyle\int\frac{ax^{2}+2bx+c}{(Ax^{2}+2Bx+C)^{2}}\,dx$ 是 $x$ 的有理函数，当且仅当 $AC-B^{2}$ 与 $aC+cA-2bB$ 之一为零。\footnote{见作者在第 236 页引用的专著。}
+
+\textbf{49.} 证明：$\displaystyle\int\frac{f(x)}{\{F(x)\}^{2}}\,dx$（其中 $f$ 与 $F$ 是多项式，后者无重因子）是 $x$ 的有理函数的充要条件是 $f'F'-fF''$ 能被 $F$ 整除。（剑桥数学荣誉学位考试，1910 年。）
+
+\textbf{50.} 证明：$\displaystyle\int\frac{\alpha\cos x+\beta\sin x+\gamma}{(1-e\cos x)^{2}}\,dx$ 是 $\cos x$ 与 $\sin x$ 的有理函数，当且仅当 $\alpha e+\gamma=0$；并在条件满足时求出该积分。（剑桥数学荣誉学位考试，1910 年。）
+% ERRATA: 第12题原书作 a^2d-3abc-2b^3；经反函数求导验算，能与反函数对应量成简单比例的是 a^2d-3abc+2b^3（见解答册该题注）。译文照原书。

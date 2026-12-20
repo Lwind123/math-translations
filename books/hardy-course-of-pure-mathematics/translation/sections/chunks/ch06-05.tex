@@ -1,0 +1,387 @@
+\hpar{125}{中值定理}
+现在我们可以来证明另一个极其重要的一般定理了，这个定理通常称为\emph{中值定理}\index{zhongzhidingli@中值定理}，或\emph{均值定理}。
+
+\begin{theorem}
+若 $\phi(x)$ 对区间 $[a,b]$ 中的一切 $x$ 值都有导数，则在 $a$ 与 $b$ 之间存在一个 $x$ 值 $\xi$，使得
+\[
+\phi(b)-\phi(a)=(b-a)\phi'(\xi).
+\]
+\end{theorem}
+
+在给出这个定理的严格证明之前——它也许是微分学中最重要的定理——先指出它明显的几何意义是很有好处的。这意义简单说来就是（见图 43）：若曲线 $APB$ 在其全长上的每一点都有切线，则必有一点，如 $P$，在该点的切线平行于 $AB$。因为 $\phi'(\xi)$ 是 $P$ 点切线与 $OX$ 所成角的正切，而 $\{\phi(b)-\phi(a)\}/(b-a)$ 是 $AB$ 与 $OX$ 所成角的正切。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,thick,deepblue] (-0.4,0) -- (7.2,0) node[right] {$X$};
+  \draw[->,thick,deepblue] (0,-0.4) -- (0,4.6) node[above] {$Y$};
+  \node[below left] at (0,0) {$O$};
+  % curve y = phi(x), chord AB, tangent at P parallel to AB
+  \draw[very thick,deepblue] (1.0,0.9) .. controls (2.2,2.9) and (3.6,3.5) .. (4.6,3.15)
+        .. controls (5.4,2.85) and (6.0,3.0) .. (6.5,3.7);
+  \coordinate (A) at (1.0,0.9);
+  \coordinate (B) at (6.5,3.7);
+  \coordinate (P) at (3.55,3.38);
+  \draw[thick,softorange] (A) -- (B);
+  % tangent at P, parallel to AB (slope 2.8/5.5)
+  \draw[thick,softgreen] (1.85,2.51) -- (5.25,4.25);
+  \draw[dashed,softpurple] (1.0,0) -- (A);
+  \draw[dashed,softpurple] (6.5,0) -- (B);
+  \draw[dashed,softred] (3.55,0) -- (P);
+  \fill[softred] (A) circle (2.5pt) node[below left] {$A$};
+  \fill[softred] (B) circle (2.5pt) node[above right] {$B$};
+  \fill[softgreen] (P) circle (2.5pt) node[above] {$P$};
+  \node[below] at (1.0,0) {$a$};
+  \node[below] at (3.55,0) {$\xi$};
+  \node[below] at (6.5,0) {$b$};
+  \node[softorange] at (4.9,1.75) {弦 $AB$};
+  \node[softgreen] at (5.35,4.35) {$P$ 点切线};
+  \node[deepblue] at (2.15,3.55) {曲线 $APB$};
+\end{tikzpicture}
+\caption{图 43：中值定理的几何意义——曲线 $APB$ 上有一点 $P$，其切线平行于弦 $AB$（示意图）}
+\end{figure}
+
+给出严格的解析证明并不困难。考虑函数
+\[
+\phi(b)-\phi(x)-\frac{b-x}{b-a}\{\phi(b)-\phi(a)\},
+\]
+它在 $x=a$ 与 $x=b$ 时都等于零。由 §121 的定理 B 可知，存在一个值 $\xi$，使它的导数在该处等于零。而这个导数是
+\[
+\frac{\phi(b)-\phi(a)}{b-a}-\phi'(x),
+\]
+这就证明了定理。应当注意，在这个证明中并未假设 $\phi'(x)$ 连续。
+
+把中值定理写成
+\[
+\phi(b)=\phi(a)+(b-a)\phi'\{a+\theta(b-a)\}
+\]
+的形式往往是方便的，其中 $\theta$ 是介于 $0$ 与 $1$ 之间的一个数。当然，$a+\theta(b-a)$ 只不过是“$a$ 与 $b$ 之间的某一个数 $\xi$”的另一种写法。若令 $b=a+h$，便得
+\[
+\phi(a+h)=\phi(a)+h\phi'(a+\theta h),
+\]
+这正是引用该定理时最常用的形式。
+
+\exgroup{XLVII}
+
+\textbf{1.} 证明
+\[
+\phi(b)-\phi(x)-\frac{b-x}{b-a}\{\phi(b)-\phi(a)\}
+\]
+是曲线上一点的纵坐标与弦上对应点的纵坐标之差。
+
+\textbf{2.} 当 $\phi(x)=x^{2}$ 以及当 $\phi(x)=x^{3}$ 时，验证该定理。
+
+[在后一情形，我们须证明 $(b^{3}-a^{3})/(b-a)=3\xi^{2}$，其中 $a<\xi<b$；即若 $\frac13(b^{2}+ab+a^{2})=\xi^{2}$，则 $\xi$ 介于 $a$ 与 $b$ 之间。]
+
+\textbf{3.} 用中值定理建立 §124 末尾所述的定理。
+
+[由于 $\phi'(0)=c$，我们可以找到一个小的正值 $x$，使 $\{\phi(x)-\phi(0)\}/x$ 几乎等于 $c$；于是由该定理，又可找到一个小的正值 $\xi$，使 $\phi'(\xi)$ 几乎等于 $c$，这与 $\lim\limits_{x\to+0}\phi'(x)=a$ 不相容，除非 $a=c$。同样地，$b=c$。]
+
+\textbf{4.} 假设所出现的导数都是连续的，用中值定理证明 §113 的定理 (6)。
+
+[$F\{f(x)\}$ 的导数按定义是
+\[
+\lim\frac{F\{f(x+h)\}-F\{f(x)\}}{h}.
+\]
+但由中值定理，$f(x+h)=f(x)+hf'(\xi)$，其中 $\xi$ 是介于 $x$ 与 $x+h$ 之间的一个数。而
+\[
+F\{f(x)+hf'(\xi)\}=F\{f(x)\}+hf'(\xi)\,F'(\xi_{1}),
+\]
+其中 $\xi_{1}$ 是介于 $f(x)$ 与 $f(x)+hf'(\xi)$ 之间的一个数。因此 $F\{f(x)\}$ 的导数是
+\[
+\lim f'(\xi)\,F'(\xi_{1})=f'(x)\,F'\{f(x)\},
+\]
+因为当 $h\to0$ 时 $\xi\to x$ 且 $\xi_{1}\to f(x)$。]
+
+\hpar{126}{}
+中值定理为我们提供了一个结果的证明，这个结果在下文十分重要：\emph{若 $\phi'(x)=0$ 在 $x$ 的某一区间上处处成立，则 $\phi(x)$ 在该区间上是常数}。
+
+事实上，若 $a$ 与 $b$ 是该区间中任意两个 $x$ 值，则
+\[
+\phi(b)-\phi(a)=(b-a)\phi'\{a+\theta(b-a)\}=0.
+\]
+一个直接的推论是：若 $\phi'(x)=\psi'(x)$ 在某一区间上处处成立，则函数 $\phi(x)$ 与 $\psi(x)$ 在该区间上相差一个常数。
+
+\hpar{127}{积分}
+在本章中，我们已经看到，在种种情形下——包括一切最常见的情形——如何求出给定函数 $\phi(x)$ 的导数。很自然地要考虑逆问题，即\emph{确定一个函数，使它的导数是给定的函数}。
+
+设 $\psi(x)$ 是给定的函数。我们希望确定一个函数，使 $\phi'(x)=\psi(x)$。稍加思考便可看出，这个问题实际上可以分解为三个部分。
+
+\textbf{(1)} 首先，我们想知道这样的函数 $\phi(x)$ 是否\emph{真的存在}。这个问题必须与下述问题仔细区分开来：假定这样的函数存在，我们能否找到表示它的简单公式。
+
+\textbf{(2)} 我们想知道是否可能存在不止一个这样的函数，即我们想知道我们的问题是否有\emph{唯一}解；若不唯一，我们还想知道不同解之间是否存在某种简单的关系，使我们能用任何一个特定的解把它们全部表示出来。
+
+\textbf{(3)} 若解存在，我们想知道\emph{如何求出它的具体表达式}。
+
+把这三个不同的问题与求导时出现的三个相应问题加以比较，将有助于看清它们的性质。
+
+\textbf{(1)} 函数 $\phi(x)$ 可能对一切 $x$ 值都有导数，如 $x^{m}$（其中 $m$ 是正整数）或 $\sin x$。它也可能一般有导数、但并非总有导数，如 $\sqrt[3]{x}$、$\tan x$ 或 $\sec x$。它还可能从来没有导数：例如习题 XXXVII 第 20 题所考虑的函数处处不连续，显然对任何 $x$ 值都没有导数。当然，在本章中我们只限于讨论除某些特殊 $x$ 值外都连续的函数。然而 $\sqrt[3]{x}$ 的例子表明，一个连续函数可能对某个特殊的 $x$ 值没有导数，在这个例子中就是 $x=0$。是否存在\emph{从来}没有导数的连续函数，或者从来没有切线的连续曲线，是一个目前超出我们范围的进一步问题。常识说\emph{不存在}；但正如我们在 §111 已经指出的，这是高等数学证明了常识有误的情形之一。
+
+但无论如何，有一点是足够清楚的：“$\phi(x)$ 有导数 $\phi'(x)$ 吗？”这个问题在不同情形下要作不同的回答。我们可以预期，逆问题“是否存在函数 $\phi(x)$，使 $\psi(x)$ 是它的导数？”也会有不同的答案。我们已经看到，在某些情形下答案是\emph{否}：例如，若 $\psi(x)$ 是当 $x$ 小于、等于或大于 $0$ 时分别等于 $a$、$b$ 或 $c$ 的函数，则除非 $a=b=c$，答案是\emph{否}（习题 XLVII 第 3 题）。
+
+这是给定函数不连续的一种情形。然而在下文中，我们总假设 $\psi(x)$ 连续。这时答案是\emph{是}：\emph{若 $\psi(x)$ 连续，则总存在函数 $\phi(x)$，使 $\phi'(x)=\psi(x)$}。这一点的证明将在第 VII 章给出。
+
+\textbf{(2)} 第二个问题没有什么困难。在求导的情形，我们有导数的直接定义，从一开始就清楚地表明导数不可能多于一个。在逆问题的情形，答案几乎同样简单：若 $\phi(x)$ 是问题的一个解，则对常数 $C$ 的任何值，$\phi(x)+C$ 是另一个解，并且一切可能的解都包含在 $\phi(x)+C$ 的形式之中。这由 §126 立刻得出。
+
+\textbf{(3)} 实际求出 $\phi(x)$ 的实用问题，在函数由通常的函数符号经有限次组合定义时，是相当简单的。逆问题则困难得多。困难的性质将在后面看得更清楚。
+
+\begin{definition}
+若 $\psi(x)$ 是 $\phi(x)$ 的导数，则我们称 $\phi(x)$ 为 $\psi(x)$ 的一个\emph{积分}\index{jifen@积分}或\emph{积分函数}。由 $\phi(x)$ 形成 $\psi(x)$ 的运算，我们称为\emph{积分}（运算）。
+\end{definition}
+
+我们将使用记号
+\[
+\phi(x)=\int\psi(x)\,dx.
+\]
+几乎无须指出，$\int\cdots dx$ 与 $d/dx$ 一样，至少目前必须纯粹看作运算符号：$\int$ 与 $dx$ 单独拿出来时并不表示什么，正如另一个运算符号 $d/dx$ 中的 $d$ 与 $dx$ 单独拿出来时不表示什么一样。
+
+\hpar{128}{积分的实用问题}
+本章前一部分的结果使我们能立刻写出某些最常见函数的积分。例如
+\[
+\int x^{m}\,dx=\frac{x^{m+1}}{m+1},\qquad
+\int\cos x\,dx=\sin x,\qquad
+\int\sin x\,dx=-\cos x.
+\qquad (1)
+\]
+
+这些公式必须理解为：右边的函数是积分号下那个函数的\emph{一个}积分。\emph{最一般的}积分当然是给前者加上一个常数 $C$ 而得到的，这个常数称为积分的\emph{任意常数}\index{renyichangshu@任意常数}。
+
+然而第一个公式有一个例外情形，即 $m=-1$ 的情形。在这种情形下公式变得毫无意义，这正是意料之中的，因为我们已经看到（习题 XLII 第 4 题），$1/x$ 不可能是任何多项式或有理分式的导数。
+
+确实存在函数 $F(x)$ 使 $D_{x}F(x)=1/x$，这一点将在下一章证明。目前我们满足于假设它的存在。这个函数 $F(x)$ 肯定不是多项式，也不是有理函数；而且可以证明它不是代数函数。事实上可以证明，$F(x)$ 是一个本质上新的函数，独立于我们迄今考虑过的任何一类函数，也就是说，它不能用与那些函数类相对应的函数符号经有限次组合来表示。这一点的证明不幸太繁琐冗长，不便收入本书；但在第 IX 章中可以找到对这个问题的进一步讨论，那里系统地研究了 $F(x)$ 的性质。
+
+先设 $x$ 为正。于是我们写
+\[
+\int\frac{dx}{x}=\log x,
+\qquad (2)
+\]
+并称等式右边的函数为\emph{对数函数}\index{duishuhanshu@对数函数}：迄今它只对正的 $x$ 值有定义。
+
+其次设 $x$ 为负。于是 $-x$ 为正，从而由前文 $\log(-x)$ 有定义。并且
+\[
+\frac{d}{dx}\log(-x)=\frac{-1}{-x}=\frac1x,
+\]
+所以当 $x$ 为负时，
+\[
+\int\frac{dx}{x}=\log(-x).
+\qquad (3)
+\]
+
+公式 (2) 与 (3) 可以合并为公式
+\[
+\int\frac{dx}{x}=\log(\pm x)=\log|x|,
+\qquad (4)
+\]
+其中双义符号应选得使 $\pm x$ 为正：这些公式对除 $x=0$ 以外的一切实数 $x$ 都成立。
+
+\begin{remark}
+$\log x$ 的最基本性质——将在第 IX 章证明——由方程
+\[
+\log 1=0,\qquad
+\log(1/x)=-\log x,\qquad
+\log xy=\log x+\log y
+\]
+表示，其中第二个方程是第一个与第三个方程的明显推论。就本章的目的而言，实际上无须假设这些公式中任何一个成立；但它们有时能使我们把公式写得比本来可能的更紧凑。
+
+由最后一个公式可知，若 $x>0$，则 $\log x^{2}$ 等于 $2\log x$；若 $x<0$，则等于 $2\log(-x)$；在两种情形下都等于 $2\log|x|$。因此公式 (4) 中任何一个都等价于公式
+\[
+\int\frac{dx}{x}=\frac12\log x^{2}.
+\qquad (5)
+\]
+\end{remark}
+
+五个公式 (1)--(3) 是积分学中最基本的五个\emph{标准形式}。还应再加上两个，即
+\[
+\int\frac{dx}{1+x^{2}}=\arctan x,\qquad
+\int\frac{dx}{\sqrt{1-x^{2}}}=\pm\arcsin x.\footnote{确定双义符号的规则见 §119。}
+\qquad (6)
+\]
+
+\hpar{129}{多项式}
+§113 的一切一般定理当然也可以表述为积分的定理。于是首先我们有公式
+\begin{gather*}
+\int\{f(x)+F(x)\}\,dx=\int f(x)\,dx+\int F(x)\,dx,\tag{1}\\
+\int kf(x)\,dx=k\int f(x)\,dx.\tag{2}
+\end{gather*}
+
+这里当然假设任意常数已作了适当的调整。例如公式 (1) 断言：$f(x)$ 的\emph{任一}积分与 $F(x)$ 的\emph{任一}积分之和，是 $f(x)+F(x)$ 的\emph{一个}积分。
+
+这些定理使我们能立刻写出形如 $\sum A_{\nu}f_{\nu}(x)$ 的任一函数的积分，即有限个已知积分的函数的常数倍之和。特别地，我们能写出任一\emph{多项式}的积分：例如
+\[
+\int(a_{0}x^{n}+a_{1}x^{n-1}+\dots+a_{n})\,dx
+=\frac{a_{0}x^{n+1}}{n+1}+\frac{a_{1}x^{n}}{n}+\dots+a_{n}x.
+\]
+
+\hpar{130}{有理函数}
+在积分了多项式之后，很自然地接下来把注意力转向\emph{有理函数}\index{youlihanshu@有理函数}。设 $R(x)$ 是任一有理函数，按 §117 的标准形式表示，即表示为一个多项式 $\Pi(x)$ 与若干个形如 $A/(x-\alpha)^{p}$ 的项之和。
+
+我们能立刻写出多项式以及除 $p=1$ 的那些项以外的一切其他项的积分，因为
+\[
+\int\frac{A}{(x-\alpha)^{p}}\,dx
+=-\frac{A}{p-1}\,\frac{1}{(x-\alpha)^{p-1}},
+\]
+无论 $\alpha$ 是实数还是复数（§117）。
+
+$p=1$ 的那些项带来稍多一些的困难。由 §113 的定理 (6) 立刻得出
+\[
+\int F'\{f(x)\}\,f'(x)\,dx=F\{f(x)\}.
+\qquad (3)
+\]
+特别地，若取 $f(x)=ax+b$，其中 $a$ 与 $b$ 是实数，并用 $\phi(x)$ 表示 $F(x)$、用 $\psi(x)$ 表示 $F'(x)$，从而 $\phi(x)$ 是 $\psi(x)$ 的一个积分，我们便得到
+\[
+\int\psi(ax+b)\,dx=\frac1a\phi(ax+b).
+\qquad (4)
+\]
+
+于是例如
+\[
+\int\frac{dx}{ax+b}=\frac1a\log|ax+b|,
+\]
+特别地，若 $\alpha$ 是实数，
+\[
+\int\frac{dx}{x-\alpha}=\log|x-\alpha|.
+\]
+因此我们能写出 $R(x)$ 中一切 $p=1$ 且 $\alpha$ 为实数的项的积分。剩下的是 $p=1$ 且 $\alpha$ 为复数的项。
+
+为了处理这些项，我们将引入一个限制性假设，即 $R(x)$ 的一切系数都是实数。于是若 $\alpha=\gamma+\delta i$ 是 $Q(x)=0$ 的一个重数为 $m$ 的根，则它的共轭 $\bar\alpha=\gamma-\delta i$ 也是根；并且若部分分式 $A_{p}/(x-\alpha)^{p}$ 出现在 $R(x)$ 的表达式中，则 $\bar A_{p}/(x-\bar\alpha)^{p}$ 也出现，其中 $\bar A_{p}$ 是 $A_{p}$ 的共轭。这源于求部分分式所用的代数过程的性质，这些过程在代数论著中有详细的解释。\footnote{例如见克里斯特尔（Chrystal）的《代数学》（\textit{Algebra}）第 i 卷第 151--159 页。}
+
+于是，若项 $(\lambda+\mu i)/(x-\gamma-\delta i)$ 出现在 $R(x)$ 的部分分式表达式中，则项 $(\lambda-\mu i)/(x-\gamma+\delta i)$ 也会出现；这两项之和是
+\[
+\frac{2\{\lambda(x-\gamma)-\mu\delta\}}{(x-\gamma)^{2}+\delta^{2}}.
+\]
+这个分式实际上是形如
+\[
+\frac{Ax+B}{ax^{2}+2bx+c}
+\]
+的最一般的分式，其中 $b^{2}<ac$。读者很容易验证这两种形式的等价性；把 $\lambda$、$\mu$、$\gamma$、$\delta$ 用 $A$、$B$、$a$、$b$、$c$ 表示的公式是
+\[
+\lambda=A/2a,\qquad
+\mu=-D/(2a\sqrt{\Delta}),\qquad
+\gamma=-b/a,\qquad
+\delta=\sqrt{\Delta}/a,
+\]
+其中 $\Delta=ac-b^{2}$，而 $D=aB-bA$。
+
+若在 (3) 中设 $F\{f(x)\}$ 为 $\log|f(x)|$，我们便得到
+\[
+\int\frac{f'(x)}{f(x)}\,dx=\log|f(x)|;
+\qquad (5)
+\]
+若进一步设 $f(x)=(x-\lambda)^{2}+\mu^{2}$，我们便得到
+\[
+\int\frac{2(x-\lambda)}{(x-\lambda)^{2}+\mu^{2}}\,dx
+=\log\{(x-\lambda)^{2}+\mu^{2}\}.
+\]
+而凭借 §128 的方程 (6) 与上面的方程 (4)，我们有
+\[
+\int\frac{-2\delta\mu}{(x-\lambda)^{2}+\mu^{2}}\,dx
+=-2\delta\arctan\left(\frac{x-\lambda}{\mu}\right).
+\]
+
+这两个公式使我们能积分我们一直在考虑的 $R(x)$ 表达式中的那两项之和；于是我们便能写出任一实有理函数的积分，只要它的分母的一切因子都能确定。任一这样的函数的积分由以下各部分组成：\emph{一个多项式、若干个形如
+\[
+-\frac{A}{p-1}\,\frac{1}{(x-\alpha)^{p-1}}
+\]
+的有理函数、若干个对数函数，以及若干个反正切函数之和}。
+
+最后只需补充一句：若 $\alpha$ 是复数，则刚刚写出的有理函数总与另一个函数相伴出现，在后者中 $A$ 与 $\alpha$ 换成了与它们共轭的复数，并且这两个函数之和是一个实有理函数。
+
+\exgroup{XLVIII}
+
+\textbf{1.} 证明：若 $\Delta<0$，则
+\[
+\int\frac{Ax+B}{ax^{2}+2bx+c}\,dx
+=\frac{A}{2a}\log|X|+\frac{D}{2a\sqrt{-\Delta}}
+\log\left|\frac{ax+b-\sqrt{-\Delta}}{ax+b+\sqrt{-\Delta}}\right|
+\]
+（其中 $X=ax^{2}+bx+c$）；而若 $\Delta>0$，则
+\[
+\int\frac{Ax+B}{ax^{2}+2bx+c}\,dx
+=\frac{A}{2a}\log|X|+\frac{D}{2a\sqrt{\Delta}}
+\arctan\left(\frac{ax+b}{\sqrt{\Delta}}\right),
+\]
+其中 $\Delta$ 与 $D$ 的意义与第 234 页相同。
+
+\textbf{2.} 在 $ac=b^{2}$ 的特殊情形，积分是
+\[
+-\frac{D}{a(ax+b)}+\frac{A}{a}\log|ax+b|.
+\]
+
+\textbf{3.} 证明：若 $Q(x)=0$ 的根都是实数且互不相同，并且 $P(x)$ 的次数低于 $Q(x)$，则
+\[
+\int R(x)\,dx=\sum\frac{P(\alpha)}{Q'(\alpha)}\log|x-\alpha|,
+\]
+求和遍及 $Q(x)=0$ 的一切根 $\alpha$。
+
+[对应于 $\alpha$ 的那个分式的形式可以从下述事实推出：当 $x\to\alpha$ 时，
+\[
+\frac{Q(x)}{x-\alpha}\to Q'(\alpha),\qquad
+(x-\alpha)R(x)\to\frac{P(\alpha)}{Q'(\alpha)}.
+\]]
+
+\textbf{4.} 若 $Q(x)$ 的一切根都是实数，$\alpha$ 是二重根、其他根都是单根，并且 $P(x)$ 的次数低于 $Q(x)$，则积分是 $A/(x-\alpha)+A'\log|x-\alpha|+\sum B\log|x-\beta|$，其中
+\[
+A=-\frac{2P(\alpha)}{Q''(\alpha)},\qquad
+A'=\frac{2\{3P'(\alpha)Q''(\alpha)-P(a)Q'''(\alpha)\}}
+{3\{Q''(\alpha)\}^{2}},\qquad
+B=\frac{P(\beta)}{Q'(\beta)},
+\]
+求和遍及 $Q(x)=0$ 的除 $\alpha$ 以外的一切根 $\beta$。
+
+\textbf{5.} 计算
+\[
+\int\frac{dx}{\{(x-1)(x^{2}+1)\}^{2}}.
+\]
+
+[部分分式表达式是
+\[
+\frac{1}{4(x-1)^{2}}
+-\frac{1}{2(x-1)}
+-\frac{i}{8(x-i)^{2}}
++\frac{2-i}{8(x-i)}
++\frac{i}{8(x+i)^{2}}
++\frac{2+i}{8(x+i)},
+\]
+而积分是
+\[
+-\frac{1}{4(x-1)}-\frac{1}{4(x^{2}+1)}
+-\frac12\log|x-1|
++\frac14\log(x^{2}+1)
++\frac14\arctan x.
+\]]
+
+\textbf{6.} 积分下列各式：
+\begin{gather*}
+\frac{x}{(x-a)(x-b)(x-c)},\qquad
+\frac{x}{(x-a)^{2}(x-b)},\qquad
+\frac{x}{(x-a)^{2}(x-b)^{2}},\qquad
+\frac{x}{(x-a)^{3}},\\
+\frac{x}{(x^{2}+a^{2})(x^{2}+b^{2})},\qquad
+\frac{x^{2}}{(x^{2}+a^{2})(x^{2}+b)^{2}},\qquad
+\frac{x^{2}-a^{2}}{x^{2}(x^{2}+a^{2})},\qquad
+\frac{x^{2}-a^{2}}{x(x^{2}+a^{2})^{2}}.
+\end{gather*}
+
+\textbf{7.} 证明下列公式：
+\begin{alignat*}{3}
+\int\frac{dx}{1+x^{4}}
+&=\frac{1}{4\sqrt2}\biggl\{
+&&\log\biggl(\frac{1+x\sqrt2+x^{2}}{1-x\sqrt2+x^{2}}\biggr)
+&&+2\arctan\biggl(\frac{x\sqrt2}{1-x^{2}}\biggr)\biggr\},\\
+\int\frac{x^{2}\,dx}{1+x^{4}}
+&=\frac{1}{4\sqrt2}\biggl\{
+&-&\log\biggl(\frac{1+x\sqrt2+x^{2}}{1-x\sqrt2+x^{2}}\biggr)
+&&+2\arctan\biggl(\frac{x\sqrt2}{1-x^{2}}\biggr)\biggr\},\\
+\int\frac{dx}{1+x^{2}+x^{4}}
+&=\frac{1}{4\sqrt3}\biggl\{
+&\sqrt3&\log\biggl(\frac{1+x+x^{2}}{1-x+x^{2}}\biggr)
+&&+2\arctan\biggl(\frac{x\sqrt3}{1-x^{2}}\biggr)\biggr\}.
+\end{alignat*}
+
+% ERRATA: §127(3) 原文 "actually finding phi'(x)" 应为 phi(x)，译文已按 phi(x) 译。
+% ERRATA: §128 公式(6) 原文第二式被积式作 x/sqrt(1-x^2) 且缺 dx，应为 dx/sqrt(1-x^2)（其积分才是 ±arcsin x），译文已改正。
+% ERRATA: §130 后段变量由 gamma,delta 换成 lambda,mu，与前文两项之和的记号不一致（两式本身成立）；译文照原文保留。
+% ERRATA: 习题 XLVIII.1 中 X=ax^2+bx+c 应为 ax^2+2bx+c；Delta>0 时 arctan 项系数 D/(2a sqrt(Delta)) 应为 D/(a sqrt(Delta))。译文照原文保留，解答中改正。
+% ERRATA: 习题 XLVIII.4 中 A' 公式里的 P(a) 应为 P(alpha)。译文照原文保留，解答中改正。
+% ERRATA: 习题 XLVIII.6 第六式 (x^2+b)^2 疑为 (x^2+b^2)^2 之误（与前后各式记号不一致）；译文照原文保留，解答按原文求解并附改读结果。
+% NOTE: 源块末尾的 \begin{Remark} 为下一块的开头，本块未译。

@@ -1,0 +1,419 @@
+% Hardy《纯数学教程》第八章分块 ch08-04（§180--§182，习题 LXXVI）
+\hpar{180}{其他类型的无穷积分}
+在第七章给出普通积分（即有限积分）的定义时，我们假定了：
+(1) 积分区间有限；(2) 被积函数连续。
+
+然而，我们可以推广「定积分」的概念，使它适用于许多不满足
+这些条件的情形。例如，前面几节讨论的「无穷」积分与第七章
+积分的不同之处，就在于积分区间是无穷的。现在我们设想
+条件 (1)、(2) 中不满足的是第二个。很自然，我们要尝试给出
+至少适用于某些这类情形的定义。这里我们只考虑一种情形：
+设 $\phi(x)$ 在整个积分区间 $[a,A]$ 上连续，只有有限个
+$x$ 值例外，比如 $x=\xi_{1},\xi_{2},\dots$，并且当 $x$ 从
+任一侧趋于这些例外值中的任何一个时，$\phi(x)\to\infty$
+或 $\phi(x)\to-\infty$。
+
+显然，我们只需考虑 $[a,A]$ 中含有\emph{一个}这样的点
+$\xi$ 的情形。若这样的点不止一个，我们可以把 $[a,A]$
+分成有限个子区间，使每个子区间只含一个这样的点；若每个
+子区间上的积分值都已定义，便可把整个区间上的积分定义为
+各子区间上积分之和。进一步，我们还可以假定 $[a,A]$ 中
+这唯一的一点 $\xi$ 位于端点 $a$ 或 $A$ 处。因为若它位于
+$a$ 与 $A$ 之间，我们便可把 $\displaystyle\int_{a}^{A}\phi(x)\,dx$
+定义为
+\[
+\int_{a}^{\xi}\phi(x)\,dx+\int_{\xi}^{A}\phi(x)\,dx,
+\]
+前提是这两个积分都已令人满意地定义。于是我们设
+$\xi=a$；显然，由此得到的定义稍加改动便适用于 $\xi=A$
+的情形。
+
+现在设 $\phi(x)$ 在 $[a,A]$ 上除 $x=a$ 外处处连续，
+而当 $x$ 取大于 $a$ 的值趋于 $a$ 时 $\phi(x)\to\infty$。
+这类函数的一个典型例子是
+\[
+\phi(x)=(x-a)^{-s},
+\]
+其中 $s>0$；特别地，若 $a=0$，则 $\phi(x)=x^{-s}$。
+因此我们来考虑，当 $s>0$ 时应如何定义
+\[
+\int_{0}^{A}\frac{dx}{x^{s}}.\qquad (1)
+\]
+
+积分 $\displaystyle\int_{1/A}^{\infty}y^{s-2}\,dy$ 在 $s<1$ 时收敛
+（§175），它表示
+$\lim\limits_{\eta\to\infty}\displaystyle\int_{1/A}^{\eta}y^{s-2}\,dy$。
+但若作代换 $y=1/x$，便得到
+\[
+\int_{1/A}^{\eta}y^{s-2}\,dy=\int_{1/\eta}^{A}x^{-s}\,dx.
+\]
+于是 $\lim\limits_{\eta\to\infty}\displaystyle\int_{1/\eta}^{A}x^{-s}\,dx$，
+或者说
+\[
+\lim_{\epsilon\to+0}\int_{\epsilon}^{A}x^{-s}\,dx,
+\]
+在 $s<1$ 时存在；把积分 (1) 的值定义为这个极限，是很
+自然的。类似的考虑引导我们用等式
+\[
+\int_{a}^{A}(x-a)^{-s}\,dx
+  =\lim_{\epsilon\to+0}\int_{a+\epsilon}^{A}(x-a)^{-s}\,dx
+\]
+来定义 $\displaystyle\int_{a}^{A}(x-a)^{-s}\,dx$。
+
+这样我们便得到如下一般定义：
+\begin{definition}
+若积分
+\[
+\int_{a+\epsilon}^{A}\phi(x)\,dx
+\]
+当 $\epsilon\to+0$ 时趋于极限 $l$，我们就说积分
+\[
+\int_{a}^{A}\phi(x)\,dx
+\]
+收敛\index{shoulian@收敛}，且其值为 $l$。
+\end{definition}
+
+类似地，当 $x$ 趋于上限 $A$ 时 $\phi(x)\to\infty$，我们
+把 $\displaystyle\int_{a}^{A}\phi(x)\,dx$ 定义为
+\[
+\lim_{\epsilon\to+0}\int_{a}^{A-\epsilon}\phi(x)\,dx;
+\]
+然后，如上所述，我们可以推广这些定义，以涵盖区间
+$[a,A]$ 含有 $\phi(x)$ 的任意有限个无穷大点的情形。
+
+若被积函数在 $x$ 趋于积分区间内某个或某些值时趋于
+$\infty$ 或 $-\infty$，这样的积分称为\emph{第二类无穷积分}
+\index{dierleiwuqiongjifen@第二类无穷积分}；而\emph{第一类}无穷积分
+\index{diyileiwuqiongjifen@第一类无穷积分}则是 §177 及以下各节
+讨论的那一类。§177 末尾所作的说明 (i)--(vii) 几乎全都
+既适用于第二类无穷积分，也适用于第一类。
+
+\hpar{181}{注}
+\begin{remark}
+现在我们可以把 §179 的等式 (4) 写成
+\[
+\int_{a}^{\infty}\phi(x)\,dx=\int_{b}^{c}\phi\{f(t)\}f'(t)\,dt.
+\qquad (1)
+\]
+右边的积分定义为当 $\tau\to c$ 时区间 $[b,\tau]$ 上
+相应积分的极限，即定义为第二类无穷积分。当
+$\phi\{f(t)\}f'(t)$ 在 $t=c$ 处为无穷大时，这个积分
+本质上就是一个无穷积分。例如，设 $\phi(x)=(1+x)^{-m}$，
+其中 $1<m<2$，$a=0$，并设 $f(t)=t/(1-t)$。则 $b=0$、
+$c=1$，等式 (1) 成为
+\[
+\int_{0}^{\infty}\frac{dx}{(1+x)^{m}}=\int_{0}^{1}(1-t)^{m-2}\,dt;
+\qquad (2)
+\]
+右边的积分是第二类无穷积分。
+
+另一方面，也可能出现 $\phi\{f(t)\}f'(t)$ 在 $t=c$ 处
+连续的情形。在这种情形下
+\[
+\int_{b}^{c}\phi\{f(t)\}f'(t)\,dt
+\]
+是有限积分，并且由 §160 定理 (10) 的推论，
+\[
+\lim_{\tau\to c}\int_{b}^{\tau}\phi\{f(t)\}f'(t)\,dt
+  =\int_{b}^{c}\phi\{f(t)\}f'(t)\,dt.
+\]
+在这种情形下，代换 $x=f(t)$ 把一个无穷积分化成了有限
+积分。刚才所举的例子中 $m\geq2$ 时，出现的正是这种情形。
+\end{remark}
+
+\exgroup{LXXVI}
+
+\textbf{1.} 若 $\phi(x)$ 除 $x=a$ 外处处连续，而当
+$x\to a$ 时 $\phi(x)\to\infty$，则
+$\displaystyle\int_{a}^{A}\phi(x)\,dx$ 收敛的充分必要条件是：
+存在常数 $K$，使得对一切 $\epsilon$ 值（无论多小）都有
+\[
+\int_{a+\epsilon}^{A}\phi(x)\,dx<K
+\]
+（参看 §178）。
+
+显然，我们可以在 $a$ 与 $A$ 之间选取一个数 $A'$，使得
+$\phi(x)$ 在整个 $[a,A']$ 上为正。若 $\phi(x)$ 在整个
+区间 $[a,A]$ 上为正，当然可以取 $A'$ 与 $A$ 相同。现在
+\[
+\int_{a-\epsilon}^{A}\phi(x)\,dx
+  =\int_{a-\epsilon}^{A'}\phi(x)\,dx+\int_{A'}^{A}\phi(x)\,dx.
+\]
+上式右边的第一个积分随 $\epsilon$ 减小而增大，因而趋于
+一个极限或趋于 $\infty$；于是所陈述结果的真实性便显而
+易见了。
+
+若上述条件不满足，则
+$\displaystyle\int_{a-\epsilon}^{A}\phi(x)\,dx\to\infty$。
+这时我们说积分 $\displaystyle\int_{a}^{A}\phi(x)\,dx$
+\emph{发散}\index{fasan@发散}到 $\infty$。显然，若当
+$x\to a+0$ 时 $\phi(x)\to\infty$，则对这个积分而言，
+收敛与发散到 $\infty$ 是仅有的两种可能。当
+$\phi(x)\to-\infty$ 时的情形可以类似地讨论。
+
+\textbf{2.} 证明：若 $s<1$，则
+\[
+\int_{a}^{A}(x-a)^{-s}\,dx=\frac{(A-a)^{1-s}}{1-s},
+\]
+而若 $s\geq1$，则该积分发散。
+
+\textbf{3.} 若当 $x\to a+0$ 时 $\phi(x)\to\infty$，且
+$\phi(x)<K(x-a)^{-s}$，其中 $s<1$，则
+$\displaystyle\int_{a}^{A}\phi(x)\,dx$ 收敛；若
+$\phi(x)>K(x-a)^{-s}$，其中 $s\geq1$，则该积分发散。
+[这只是一个与 §178 所述定理类似的一般比较定理的
+特殊情形。]
+
+\textbf{4.} 下列积分是收敛还是发散？
+\begin{gather*}
+\int_{a}^{A}\frac{dx}{\sqrt{(x-a)(A-x)}},\quad
+\int_{a}^{A}\frac{dx}{(A-x)\sqrt[3]{x-a}},\quad
+\int_{a}^{A}\frac{dx}{(A-x)\sqrt[3]{A-x}},\\
+\int_{a}^{A}\frac{dx}{\sqrt{x^{2}-a^{2}}},\quad
+\int_{a}^{A}\frac{dx}{\sqrt[3]{A^{3}-x^{3}}},\quad
+\int_{a}^{A}\frac{dx}{x^{2}-a^{2}},\quad
+\int_{a}^{A}\frac{dx}{A^{3}-x^{3}}
+\end{gather*}
+
+\textbf{5.} 积分
+\[
+\int_{-1}^{1}\frac{dx}{\sqrt[3]{x}},\quad
+\int_{a-1}^{a+1}\frac{dx}{\sqrt[3]{x-a}}
+\]
+收敛，且每个积分的值都是零。
+
+\textbf{6.} 积分
+\[
+\int_{0}^{\pi}\frac{dx}{\sqrt{\sin x}}
+\]
+收敛。[被积函数在 $x$ 趋于任一端点时都趋于 $\infty$。]
+
+\textbf{7.} 积分
+\[
+\int_{0}^{\pi}\frac{dx}{(\sin x)^{s}}
+\]
+收敛，当且仅当 $s<1$。
+
+\textbf{8.} 积分
+\[
+\int_{0}^{\frac{1}{2}\pi}\frac{x^{s}}{(\sin x)^{t}}\,dx
+\]
+在 $t<s+1$ 时收敛。
+
+\textbf{9.} 证明：当 $h>0$ 时，
+\[
+\int_{0}^{h}\frac{\sin x}{x^{p}}\,dx
+\]
+在 $p<2$ 时收敛。再证明：若 $0<p<2$，则积分
+\[
+\int_{0}^{\pi}\frac{\sin x}{x^{p}}\,dx,\quad
+\int_{\pi}^{2\pi}\frac{\sin x}{x^{p}}\,dx,\quad
+\int_{2\pi}^{3\pi}\frac{\sin x}{x^{p}}\,dx,\ \dots
+\]
+符号交替，且绝对值稳步减小。[用代换 $x=k\pi+y$ 变换
+上下限为 $k\pi$ 与 $(k+1)\pi$ 的那个积分。]
+
+\textbf{10.} 证明：当 $0<p<2$ 时，
+\[
+\int_{0}^{h}\frac{\sin x}{x^{p}}\,dx
+\]
+在 $h=\pi$ 时取得最大值。（剑桥数学荣誉学位考试，1911年。）
+
+\textbf{11.} 积分
+\[
+\int_{0}^{\frac{1}{2}\pi}(\cos x)^{l}(\sin x)^{m}\,dx
+\]
+收敛，当且仅当 $l>-1$、$m>-1$。
+
+\textbf{12.} 像
+\[
+\int_{0}^{\infty}\frac{x^{s-1}\,dx}{1+x}
+\]
+这样的积分（其中 $s<1$），并不直接落入我们先前任何
+定义的范围。因为积分区间是无穷的，而被积函数在
+$x\to+0$ 时又趋于 $\infty$。很自然，我们把这个积分
+定义为和
+\[
+\int_{0}^{1}\frac{x^{s-1}\,dx}{1+x}
+  +\int_{1}^{\infty}\frac{x^{s-1}\,dx}{1+x},
+\]
+前提是这两个积分都收敛。
+
+第一个积分在 $0<s<1$ 时是收敛的第二类无穷积分。
+第二个积分在 $s<1$ 时是收敛的第一类无穷积分。应当
+注意，当 $s>1$ 时第一个积分是普通的有限积分；但这时
+第二个积分发散。于是，从 $0$ 到 $\infty$ 的积分收敛，
+当且仅当 $0<s<1$。
+
+\textbf{13.} 证明
+\[
+\int_{0}^{\infty}\frac{x^{s-1}}{1+x^{t}}\,dx
+\]
+收敛，当且仅当 $0<s<t$。
+
+\textbf{14.} 积分
+\[
+\int_{0}^{\infty}\frac{x^{s-1}-x^{t-1}}{1-x}\,dx
+\]
+收敛，当且仅当 $0<s<1$、$0<t<1$。[应当注意，被积函数
+在 $x=1$ 时没有定义；但当 $x$ 从任一侧趋于 $1$ 时，
+$(x^{s-1}-x^{t-1})/(1-x)\to t-s$；所以若赋予被积函数
+在 $x=1$ 处的值 $t-s$，它便成为 $x$ 的连续函数。
+
+被积函数常常有一个间断点，而这仅仅是由于它在积分
+区间内某一点处没有定义造成的，并且可以通过在该点
+赋予它一个特定的值而消除。在这种情形下，通常假定
+被积函数的定义以这种方式补全。这样，积分
+\[
+\int_{0}^{\frac{1}{2}\pi}\frac{\sin mx}{x}\,dx,\quad
+\int_{0}^{\frac{1}{2}\pi}\frac{\sin mx}{\sin x}\,dx
+\]
+都是普通的有限积分，只要把被积函数在 $x=0$ 处的值
+看作 $m$。]
+
+\textbf{15.} \emph{代换与分部积分。}当然，代换变换与
+分部积分的公式都可以推广到第二类无穷积分，正如推广到
+第一类一样。读者应仿照 §179，自行陈述一般的定理。
+
+\textbf{16.} 用分部积分证明：若 $s>0$、$t>1$，则
+\[
+\int_{0}^{1}x^{s-1}(1-x)^{t-1}\,dx
+  =\frac{t-1}{s}\int_{0}^{1}x^{s}(1-x)^{t-2}\,dx.
+\]
+
+\textbf{17.} 若 $s>0$，则
+\[
+\int_{0}^{1}\frac{x^{s-1}\,dx}{1+x}
+  =\int_{1}^{\infty}\frac{t^{-s}\,dt}{1+t}.
+\]
+[令 $x=1/t$。]
+
+\textbf{18.} 若 $0<s<1$，则
+\[
+\int_{0}^{1}\frac{x^{s-1}+x^{-s}}{1+x}\,dx
+  =\int_{0}^{\infty}\frac{t^{-s}\,dt}{1+t}
+  =\int_{0}^{\infty}\frac{t^{s-1}\,dt}{1+t}.
+\]
+
+\textbf{19.} 若 $a+b>0$，则
+\[
+\int_{b}^{\infty}\frac{dx}{(x+a)\sqrt{x-b}}
+  =\frac{\pi}{\sqrt{a+b}}.
+\]
+（剑桥数学荣誉学位考试，1909年。）
+
+\textbf{20.} 用代换 $x=t/(1-t)$ 证明：若 $l$ 与 $m$
+都是正数，则
+\[
+\int_{0}^{\infty}\frac{x^{l-1}}{(1+x)^{l+m}}\,dx
+  =\int_{0}^{1}t^{l-1}(1-t)^{m-1}\,dt.
+\]
+
+\textbf{21.} 用代换 $x=pt/(p+1-t)$ 证明：若 $l$、$m$
+与 $p$ 都是正数，则
+\[
+\int_{0}^{1}x^{l-1}(1-x)^{m-1}\,\frac{dx}{(x+p)^{l+m}}
+  =\frac{1}{(1+p)^{l}p^{m}}\int_{0}^{1}t^{l-1}(1-t)^{m-1}\,dt.
+\]
+
+\textbf{22.} 证明
+\[
+\int_{a}^{b}\frac{dx}{\sqrt{(x-a)(b-x)}}=\pi\quad\text{以及}\quad
+\int_{a}^{b}\frac{x\,dx}{\sqrt{(x-a)(b-x)}}
+  =\frac{1}{2}\pi(a+b),
+\]
+(i) 用代换 $x=a+(b-a)t^{2}$；(ii) 用代换
+$(b-x)/(x-a)=t$；(iii) 用代换 $x=a\cos^{2}t+b\sin^{2}t$。
+
+\textbf{23.} 若 $s>-1$，则
+\[
+\int_{0}^{\frac{1}{2}\pi}(\sin\theta)^{s}\,d\theta
+  =\int_{0}^{1}\frac{x^{s}\,dx}{\sqrt{1-x^{2}}}
+  =\frac{1}{2}\int_{0}^{1}\frac{x^{\frac{1}{2}(s-1)}\,dx}{\sqrt{1-x}}
+  =\frac{1}{2}\int_{0}^{1}(1-x)^{\frac{1}{2}(s-1)}\frac{dx}{\sqrt{x}}.
+\]
+
+\textbf{24.} 建立下列公式：
+\begin{align*}
+&\int_{0}^{1}\frac{f(x)\,dx}{\sqrt{1-x^{2}}}
+  =\int_{0}^{\frac{1}{2}\pi}f(\sin\theta)\,d\theta,\\
+&\int_{a}^{b}\frac{f(x)\,dx}{\sqrt{(x-a)(b-x)}}
+  =2\int_{0}^{\frac{1}{2}\pi}
+    f(a\cos^{2}\theta+b\sin^{2}\theta)\,d\theta,\\
+&\int_{-a}^{a}f\left\{\sqrt{\frac{a-x}{a+x}}\right\}dx
+  =4a\int_{0}^{\frac{1}{2}\pi}
+    f(\tan\theta)\cos\theta\sin\theta\,d\theta.
+\end{align*}
+
+\textbf{25.} 证明
+\[
+\int_{0}^{1}\frac{dx}{(1+x)(2+x)\sqrt{x(1-x)}}
+  =\pi\left(\frac{1}{\sqrt{2}}-\frac{1}{\sqrt{6}}\right).
+\]
+[令 $x=\sin^{2}\theta$，并用习题 LXIII 第 8 题。]
+（剑桥数学荣誉学位考试，1912年。）
+
+\hpar{182}{注}
+\begin{remark}
+在应用代换变换的规则时，有时必须格外小心。下面的例子
+很好地说明了这一点。
+
+设
+\[
+J=\int_{1}^{7}(x^{2}-6x+13)\,dx.
+\]
+直接积分可得 $J=48$。现在我们应用代换
+\[
+y=x^{2}-6x+13,
+\]
+它给出 $x=3\pm\sqrt{y-4}$。由于 $x=1$ 时 $y=8$，
+$x=7$ 时 $y=20$，我们似乎被引向结果
+\[
+J=\int_{8}^{20}y\frac{dx}{dy}\,dy
+  =\pm\frac{1}{2}\int_{8}^{20}\frac{y\,dy}{\sqrt{y-4}}.
+\]
+不定积分是
+\[
+\frac{1}{3}(y-4)^{3/2}+4(y-4)^{1/2},
+\]
+于是我们得到值 $\pm\frac{80}{3}$，无论取哪一个符号，
+这显然都是错的。
+
+解释要到更仔细地考察 $x$ 与 $y$ 之间的关系中去寻找。
+函数 $x^{2}-6x+13$ 在 $x=3$ 处取得极小值，此时
+$y=4$。当 $x$ 从 $1$ 增大到 $3$ 时，$y$ 从 $8$ 减小到
+$4$，而 $dx/dy$ 为负，所以
+\[
+\frac{dx}{dy}=-\frac{1}{2\sqrt{y-4}}.
+\]
+当 $x$ 从 $3$ 增大到 $7$ 时，$y$ 从 $4$ 增大到 $20$，
+必须选取另一个符号。于是
+\[
+J=\int_{1}^{7}y\,dx
+  =\int_{8}^{4}\left\{-\frac{y}{2\sqrt{y-4}}\right\}dy
+  +\int_{4}^{20}\frac{y}{2\sqrt{y-4}}\,dy,
+\]
+可以验证，这个公式给出正确的结果。
+
+类似地，若我们用代换 $x=\arcsin y$ 变换积分
+$\displaystyle\int_{0}^{\pi}dx=\pi$，必须注意：
+当 $0\leq x<\frac{1}{2}\pi$ 时
+$dx/dy=1/\sqrt{1-y^{2}}$，而当
+$\frac{1}{2}\pi<x\leq\pi$ 时
+$dx/dy=-1/\sqrt{1-y^{2}}$。
+
+\textbf{例.} 分别用代换 $4x^{2}-x+\frac{1}{16}=y$、
+$x=\arcsin y$ 变换下列积分，验证其结果：
+\[
+\int_{0}^{1}\left(4x^{2}-x+\frac{1}{16}\right)dx,\quad
+\int_{0}^{\pi}\cos^{2}x\,dx.
+\]
+\end{remark}
+
+% ERRATA: 习题 LXXVI 第 1 题原书两处作 \int_{a-\epsilon}^{A}（"a-\epsilon"），
+% 应为 a+\epsilon（下限须在 a 的右侧）；译文照原书保留，解答册中按 a+\epsilon 处理。
+% ERRATA: Ex. LXXVI.1 has a-\epsilon twice for a+\epsilon; kept in translation, corrected in solutions.
+% ERRATA: 习题 LXXVI 第 13 题结论"当且仅当 0<s<t"须假定 t>0；t<0 时收敛条件为 t<s<0。
+% ERRATA: Ex. LXXVI.13 needs t>0; for t<0 convergence holds iff t<s<0.
+% ERRATA: 习题 LXXVI 第 14 题结论须假定 s\ne t；s=t 时被积函数恒为 0（x=1 处可去），对一切 s 收敛。
+% ERRATA: Ex. LXXVI.14 needs s\ne t; if s=t the integrand is identically 0 and converges for all s.

@@ -1,0 +1,492 @@
+% Hardy《纯数学教程》第四章（末）：§86--§88，习题 XXXIII，第四章杂题
+\hpar{86}{复函数与复级数的基本定理}
+读者不难证明下面这类定理；它们是已经对实函数与实级数证明过的定理的明显推广。
+
+\textbf{(1)} 若 $\lim\phi(n)=l$，则对 $p$ 的任一固定值，$\lim\phi(n+p)=l$。
+
+\textbf{(2)} 若 $u_1+u_2+\dots$ 收敛且和为 $l$，则
+$a+b+c+\dots+k+u_1+u_2+\dots$ 收敛且和为 $a+b+c+\dots+k+l$，
+而 $u_{p+1}+u_{p+2}+\dots$ 收敛且和为 $l-u_1-u_2-\dots-u_p$。
+
+\textbf{(3)} 若 $\lim\phi(n)=l$ 且 $\lim\psi(n)=m$，则
+\[
+\lim\{\phi(n)+\psi(n)\}=l+m.
+\]
+
+\textbf{(4)} 若 $\lim\phi(n)=l$，则 $\lim k\phi(n)=kl$。
+
+\textbf{(5)} 若 $\lim\phi(n)=l$ 且 $\lim\psi(n)=m$，则 $\lim\phi(n)\psi(n)=lm$。
+
+\textbf{(6)} 若 $u_1+u_2+\dots$ 收敛于和 $l$，$v_1+v_2+\dots$ 收敛于和 $m$，
+则 $(u_1+v_1)+(u_2+v_2)+\dots$ 收敛于和 $l+m$。
+
+\textbf{(7)} 若 $u_1+u_2+\dots$ 收敛于和 $l$，则 $ku_1+ku_2+\dots$ 收敛于和 $kl$。
+
+\textbf{(8)} 若 $u_1+u_2+u_3+\dots$ 收敛，则 $\lim u_n=0$。
+
+\textbf{(9)} 若 $u_1+u_2+u_3+\dots$ 收敛，则把各项用括号分组而成的任一级数也收敛，
+且两级数的和相同。
+
+\begin{remark}
+作为例子，我们来证明定理 (5)。设
+\[
+\phi(n)=\rho(n)+i\sigma(n),\quad
+\psi(n)=\rho'(n)+i\sigma'(n),\quad
+l=r+is,\quad m=r'+is'.
+\]
+则
+\[
+\rho(n)\to r,\quad \sigma(n)\to s,\quad
+\rho'(n)\to r',\quad \sigma'(n)\to s'.
+\]
+但
+\[
+\phi(n)\psi(n)=\rho\rho'-\sigma\sigma'+i(\rho\sigma'+\rho'\sigma),
+\]
+且
+\[
+\rho\rho'-\sigma\sigma'\to rr'-ss',\quad
+\rho\sigma'+\rho'\sigma\to rs'+r's;
+\]
+于是
+\[
+\phi(n)\psi(n)\to rr'-ss'+i(rs'+r's),
+\]
+即
+\[
+\phi(n)\psi(n)\to (r+is)(r'+is')=lm.
+\]
+\end{remark}
+
+下面几个定理的性质略有不同。
+
+\begin{theorem}
+\textbf{(10)} 为使 $\phi(n)=\rho(n)+i\sigma(n)$ 当 $n\to\infty$ 时收敛于零，
+必要且充分的是
+\[
+|\phi(n)|=\sqrt{\{\rho(n)\}^2+\{\sigma(n)\}^2}
+\]
+收敛于零。
+\end{theorem}
+
+\begin{remark}
+若 $\rho(n)$ 与 $\sigma(n)$ 都收敛于零，则 $\sqrt{\rho^2+\sigma^2}$ 显然也如此。
+逆命题由下述事实推出：$\rho$ 或 $\sigma$ 的绝对值不能大于 $\sqrt{\rho^2+\sigma^2}$。
+\end{remark}
+
+\begin{theorem}
+\textbf{(11)} 更一般地，为使 $\phi(n)$ 收敛于极限 $l$，必要且充分的是
+\[
+|\phi(n)-l|
+\]
+收敛于零。
+\end{theorem}
+
+\begin{remark}
+因为 $\phi(n)-l$ 收敛于零，我们可以应用 (10)。
+\end{remark}
+
+\begin{theorem}
+\textbf{(12)} §83--§84 的定理 1 与定理 2 在 $\phi(n)$ 与 $u_n$ 为复数时仍然成立。
+\end{theorem}
+
+\begin{remark}
+我们要证明：$\phi(n)$ 趋于 $l$ 的必要充分条件是
+\[
+|\phi(n_2)-\phi(n_1)|<\Delta \qquad (1)
+\]
+当 $n_2>n_1\geq n_0$ 时成立。
+
+若 $\phi(n)\to l$，则 $\rho(n)\to r$ 且 $\sigma(n)\to s$，于是我们可以找到依赖于
+$\Delta$ 的数 $n_0'$ 与 $n_0''$，使得
+\[
+|\rho(n_2)-\rho(n_1)|<\frac12\Delta,\quad
+|\sigma(n_2)-\sigma(n_1)|<\frac12\Delta,
+\]
+前一不等式在 $n_2>n_1\geq n_0'$ 时成立，后一不等式在 $n_2>n_1\geq n_0''$ 时成立。
+于是
+\[
+|\phi(n_2)-\phi(n_1)|
+\leq |\rho(n_2)-\rho(n_1)|+|\sigma(n_2)-\sigma(n_1)|
+<\Delta
+\]
+当 $n_2>n_1\geq n_0$ 时成立，其中 $n_0$ 是 $n_0'$ 与 $n_0''$ 中较大者。
+这样条件 (1) 是\emph{必要}的。要证明它是\emph{充分}的，只须注意
+\[
+|\rho(n_2)-\rho(n_1)|\leq |\phi(n_2)-\phi(n_1)|<\Delta
+\]
+当 $n_2>n_1\geq n_0$ 时成立。于是 $\rho(n)$ 趋于一个极限 $r$，
+同样可以证明 $\sigma(n)$ 趋于一个极限 $s$。
+\end{remark}
+
+\hpar{87}{$z$ 为任意复数时 $z^n$ 当 $n\to\infty$ 的极限}
+我们来考虑 $\phi(n)=z^n$ 这一重要情形。这个问题对 $z$ 的实数值已在 §72 中讨论过。
+
+若 $z^n\to l$，则由 §86 的 (1)，$z^{n+1}\to l$。但由 §86 的 (4)，
+\[
+z^{n+1}=zz^n\to zl,
+\]
+因此 $l=zl$，这只有在 (i) $l=0$ 或 (ii) $z=1$ 时才可能。
+若 $z=1$，则 $\lim z^n=1$。除这一特殊情形外，极限若存在，只能是零。
+
+现在若 $z=r(\cos\theta+i\sin\theta)$，其中 $r$ 为正数，则
+\[
+z^n=r^n(\cos n\theta+i\sin n\theta),
+\]
+于是 $|z^n|=r^n$。因此 $|z^n|$ 趋于零当且仅当 $r<1$；
+由 §86 的 (10) 推出，
+\[
+\lim z^n=0
+\]
+当且仅当 $r<1$。在其他任何情形下 $z^n$ 都不收敛于一个极限，
+唯有 $z=1$ 时 $z^n\to 1$ 除外。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \draw[deepblue,thick,->] (-2.6,0) -- (2.8,0) node[right] {实轴};
+  \draw[deepblue,thick,->] (0,-2.2) -- (0,2.4) node[above] {虚轴};
+  \draw[softgreen,thick,dashed] (0,0) circle (1.9);
+  \node[softgreen] at (1.45,1.55) {$|z|=1$};
+  \foreach \k in {0,...,11}{
+    \pgfmathsetmacro{\rr}{1.9*pow(0.82,\k)}
+    \pgfmathsetmacro{\aa}{\k*42}
+    \fill[softorange] ({\rr*cos(\aa)},{\rr*sin(\aa)}) circle (2.4pt);
+  }
+  \draw[softorange,thick,->] (1.9,0) arc[start angle=0,end angle=42,radius=1.9];
+  \fill[softred] (0,0) circle (2.6pt) node[below right] {$0$};
+  \node[softorange] at (2.15,-0.55) {$z^n\ (|z|<1)$ 螺旋趋于 $0$};
+\end{tikzpicture}
+\caption{图：$|z|<1$ 时 $z^n$ 螺旋式趋于 $0$；$|z|=1$ 且 $z\neq1$ 时 $z^n$ 在单位圆上转动而不收敛（示意图）}
+\end{figure}
+
+\hpar{88}{$z$ 为复数时的几何级数 $1+z+z^2+\dots$}
+由于
+\[
+s_n=1+z+z^2+\dots+z^{n-1}=(1-z^n)/(1-z),
+\]
+除非 $z=1$（此时 $s_n$ 的值是 $n$），由此推出：\emph{级数
+$1+z+z^2+\dots$\index{jihejishu@几何级数}收敛当且仅当 $r=|z|<1$；
+收敛时其和为 $1/(1-z)$}。
+
+于是若 $z=r(\cos\theta+i\sin\theta)=r\operatorname{cis}\theta$ 且 $r<1$，我们有
+\begin{align*}
+1+z+z^2+\dots &=1/(1-r\operatorname{cis}\theta),\\
+\text{即}\qquad
+1+r\operatorname{cis}\theta+r^2\operatorname{cis}2\theta+\dots
+&=1/(1-r\operatorname{cis}\theta)\\
+&=(1-r\cos\theta+ir\sin\theta)/(1-2r\cos\theta+r^2).
+\end{align*}
+分离实部与虚部，得到
+\begin{align*}
+1+r\cos\theta+r^2\cos2\theta+\dots
+&=(1-r\cos\theta)/(1-2r\cos\theta+r^2),\\
+r\sin\theta+r^2\sin2\theta+\dots
+&=r\sin\theta/(1-2r\cos\theta+r^2),
+\end{align*}
+只要 $r<1$。若把 $\theta$ 换成 $\theta+\pi$，可见这些结果对绝对值小于 $1$ 的
+负数 $r$ 也成立。于是它们在 $-1<r<1$ 时成立。
+
+\exgroup{XXXIII}
+\textbf{1.} 直接证明：$\phi(n)=r^n\cos n\theta$ 在 $r<1$ 时收敛于 $0$，
+在 $r=1$ 且 $\theta$ 是 $2\pi$ 的倍数时收敛于 $1$。进一步证明：
+若 $r=1$ 且 $\theta$ 不是 $2\pi$ 的倍数，则 $\phi(n)$ 有限振荡；
+若 $r>1$ 且 $\theta$ 是 $2\pi$ 的倍数，则 $\phi(n)\to+\infty$；
+若 $r>1$ 且 $\theta$ 不是 $2\pi$ 的倍数，则 $\phi(n)$ 无限振荡。
+
+\textbf{2.} 对 $\phi(n)=r^n\sin n\theta$ 建立类似的一系列结果。
+
+\textbf{3.} 证明
+\begin{gather*}
+z^m+z^{m+1}+\dots=z^m/(1-z),\\
+z^m+2z^{m+1}+2z^{m+2}+\dots=z^m(1+z)/(1-z),
+\end{gather*}
+当且仅当 $|z|<1$ 时成立。你用到了 §86 的哪些定理？
+
+\textbf{4.} 证明：若 $-1<r<1$，则
+\[
+1+2r\cos\theta+2r^2\cos2\theta+\dots
+=(1-r^2)/(1-2r\cos\theta+r^2).
+\]
+
+\textbf{5.} 级数
+\[
+1+\frac{z}{1+z}+\left(\frac{z}{1+z}\right)^2+\dots
+\]
+在 $|z/(1+z)|<1$ 时收敛于和 $1\big/\left(1-\dfrac{z}{1+z}\right)=1+z$。
+证明：这一条件等价于 $z$ 的实部大于 $-\frac12$。
+
+\subsection*{第四章杂题}
+
+\textbf{1.} 函数 $\phi(n)$ 当 $n=0,1,2,\dots$ 时依次取值为
+$1,0,0,0,1,0,0,0,1,\dots$。用一个不涉及三角函数的公式把 $\phi(n)$ 用 $n$ 表示出来。
+[$\phi(n)=\frac14\{1+(-1)^n+i^n+(-i)^n\}$。]
+
+\textbf{2.} 若 $\phi(n)$ 当 $n$ 趋于 $\infty$ 时单调递增，$\psi(n)$ 单调递减，
+且对 $n$ 的一切值都有 $\psi(n)>\phi(n)$，则 $\phi(n)$ 与 $\psi(n)$ 都趋于极限，
+且 $\lim\phi(n)\leq\lim\psi(n)$。[这是 §69 的一个直接推论。]
+
+\textbf{3.} 证明：若
+\[
+\phi(n)=\left(1+\frac1n\right)^n,\quad
+\psi(n)=\left(1-\frac1n\right)^{-n},
+\]
+则 $\phi(n+1)>\phi(n)$ 且 $\psi(n+1)<\psi(n)$。
+[第一个结果已在 §73 中证明。]
+
+\textbf{4.} 再证明：对 $n$ 的一切值都有 $\psi(n)>\phi(n)$；
+并由此（借助于前面几题）推出 $\phi(n)$ 与 $\psi(n)$ 当 $n$ 趋于 $\infty$ 时都趋于极限。\footnote{$\lim\{\psi(n)-\phi(n)\}=0$、从而每个函数都趋于极限 $e$ 的一个证明，
+见克里斯托（Chrystal）的《代数》（\textit{Algebra}）第 ii 卷第 78 页。
+不过我们将在第 IX 章用另一种方法证明这一点。}
+
+\textbf{5.} 和为 $n$ 的一切不同的正整数对的乘积的算术平均数记作 $S_n$。
+证明 $\lim(S_n/n^2)=1/6$。（数学荣誉学位考试，1903 年。）
+
+\textbf{6.} 证明：若 $x_1=\frac12\{x+(A/x)\}$，$x_2=\frac12\{x_1+(A/x_1)\}$，依此类推，
+$x$ 与 $A$ 均为正数，则 $\lim x_n=\sqrt{A}$。
+
+[先证明 $\dfrac{x_n-\sqrt{A}}{x_n+\sqrt{A}}
+=\biggl(\dfrac{x-\sqrt{A}}{x+\sqrt{A}}\biggr)^{2^n}$。]
+
+\textbf{7.} 若 $\phi(n)$ 对 $n$ 的一切值都是正整数，且随 $n$ 趋于 $\infty$，
+则 $x^{\phi(n)}$ 在 $0<x<1$ 时趋于 $0$，在 $x>1$ 时趋于 $+\infty$。
+讨论 $x^{\phi(n)}$ 当 $n\to\infty$ 时对 $x$ 的其他值的性态。
+
+\textbf{8.}\footnote{第 8--12 题取自布罗姆维奇（Bromwich）的《无穷级数》（\textit{Infinite Series}）。}
+若 $a_n$ 随 $n$ 增大而单调递增或单调递减，则
+$(a_1+a_2+\dots+a_n)/n$ 也是如此。
+
+\textbf{9.} 若 $x_{n+1}=\sqrt{k+x_n}$，且 $k$ 与 $x_1$ 均为正数，
+则序列 $x_1,x_2,x_3,\dots$ 随 $x_1$ 小于或大于 $\alpha$
+（方程 $x^2=x+k$ 的正根）而分别是递增序列或递减序列；
+在两种情形下都有 $x_n\to\alpha$（当 $n\to\infty$）。
+
+\textbf{10.} 若 $x_{n+1}=k/(1+x_n)$，且 $k$ 与 $x_1$ 均为正数，
+则序列 $x_1,x_3,x_5,\dots$ 与 $x_2,x_4,x_6,\dots$ 一个递增、一个递减，
+且每个序列都趋于极限 $\alpha$，即方程 $x^2+x=k$ 的正根。
+
+\textbf{11.} 函数 $f(x)$ 对 $x$ 的一切值递增且连续（见第 V 章），
+序列 $x_1,x_2,x_3,\dots$ 由方程 $x_{n+1}=f(x_n)$ 定义。
+从一般的图形观点讨论 $x_n$ 是否趋于方程 $x=f(x)$ 的一个根。
+特别考虑该方程只有一个根的情形，区分曲线 $y=f(x)$ 自上而下穿过直线 $y=x$
+与自下而上穿过这两种情形。
+
+\textbf{12.} 若 $x_1,x_2$ 为正数且 $x_{n+1}=\frac12(x_n+x_{n-1})$，
+则序列 $x_1,x_3,x_5,\dots$ 与 $x_2,x_4,x_6,\dots$ 一个递减、一个递增，
+且它们有共同极限 $\frac13(x_1+2x_2)$。
+
+\textbf{13.} 画出由方程
+\[
+y=\lim_{n\to\infty}\frac{x^{2n}\sin\frac12\pi x+x^2}{x^{2n}+1}
+\]
+定义的函数 $y$ 的图形。（数学荣誉学位考试，1901 年。）
+
+\textbf{14.} 函数
+\[
+y=\lim_{n\to\infty}\frac{1}{1+n\sin^2\pi x}
+\]
+除 $x$ 为整数时等于 $1$ 外，处处等于 $0$。函数
+\[
+y=\lim_{n\to\infty}\frac{\psi(x)+n\phi(x)\sin^2\pi x}{1+n\sin^2\pi x}
+\]
+除 $x$ 为整数时等于 $\psi(x)$ 外，处处等于 $\phi(x)$。
+
+\textbf{15.} 证明：函数
+\[
+y=\lim_{n\to\infty}\frac{x^n\phi(x)+x^{-n}\psi(x)}{x^n+x^{-n}}
+\]
+的图形由 $\phi(x)$ 与 $\psi(x)$ 的图形的若干部分连同（通常）两个孤立点组成。
+当 (i) $x=1$，(ii) $x=-1$，(iii) $x=0$ 时，$y$ 有定义吗？
+
+\textbf{16.} 证明：当 $x$ 为有理数时等于 $0$、当 $x$ 为无理数时等于 $1$ 的函数 $y$
+可以表示成
+\[
+y=\lim_{m\to\infty}\operatorname{sgn}\{\sin^2(m!\,\pi x)\}
+\]
+的形式，其中
+\[
+\operatorname{sgn}x=\lim_{n\to\infty}(2/\pi)\arctan(nx),
+\]
+如习题 XXXI 第 14 题那样。[若 $x$ 为有理数，则 $\sin^2(m!\,\pi x)$、
+从而 $\operatorname{sgn}\{\sin^2(m!\,\pi x)\}$，从 $m$ 的某个值起等于零；
+若 $x$ 为无理数，则 $\sin^2(m!\,\pi x)$ 恒为正，
+于是 $\operatorname{sgn}\{\sin^2(m!\,\pi x)\}$ 恒等于 $1$。]
+
+证明 $y$ 也可以表示成
+\[
+1-\lim_{m\to\infty}\bigl[\lim_{n\to\infty}\{\cos(m!\,\pi x)\}^{2n}\bigr]
+\]
+的形式。
+
+\textbf{17.} 求级数
+\[
+\sum_1^\infty\frac{1}{\nu(\nu+1)},\quad
+\sum_1^\infty\frac{1}{\nu(\nu+1)\dots(\nu+k)}
+\]
+的和。
+
+[由于
+\[
+\frac{1}{\nu(\nu+1)\dots(\nu+k)}
+=\frac1k\biggl\{\frac{1}{\nu(\nu+1)\dots(\nu+k-1)}
+-\frac{1}{(\nu+1)(\nu+2)\dots(\nu+k)}\biggr\},
+\]
+我们有
+\[
+\sum_1^n\frac{1}{\nu(\nu+1)\dots(\nu+k)}
+=\frac1k\left\{\frac{1}{1\cdot2\dots k}
+-\frac{1}{(n+1)(n+2)\dots(n+k)}\right\},
+\]
+于是
+\[
+\sum_1^\infty\frac{1}{\nu(\nu+1)\dots(\nu+k)}=\frac{1}{k(k!)}.
+\]]
+
+\textbf{18.} 若 $|z|<|\alpha|$，则
+\begin{align*}
+\frac{L}{z-\alpha}
+&=-\frac{L}{\alpha}\left(1+\frac{z}{\alpha}+\frac{z^2}{\alpha^2}+\dots\right);\\
+\text{若 }|z|>|\alpha|\text{，则}\qquad
+\frac{L}{z-\alpha}
+&=\frac{L}{z}\left(1+\frac{\alpha}{z}+\frac{\alpha^2}{z^2}+\dots\right).
+\end{align*}
+
+\textbf{19.} \emph{$(Az+B)/(az^2+2bz+c)$ 按 $z$ 的幂的展开。}
+设 $\alpha,\beta$ 是 $az^2+2bz+c=0$ 的根，于是 $az^2+2bz+c=a(z-\alpha)(z-\beta)$。
+我们假定 $A,B,a,b,c$ 都是实数，且 $\alpha$ 与 $\beta$ 不相等。则容易验证
+\[
+\frac{Az+B}{az^2+2bz+c}
+=\frac{1}{a(\alpha-\beta)}
+\left(\frac{A\alpha+B}{z-\alpha}-\frac{A\beta+B}{z-\beta}\right).
+\]
+按 $b^2>ac$ 或 $b^2<ac$ 分为两种情形。
+
+\textbf{(1)} 若 $b^2>ac$，则根 $\alpha,\beta$ 为实数且互不相等。
+若 $|z|$ 小于 $|\alpha|$ 与 $|\beta|$ 中的每一个，我们可以把 $1/(z-\alpha)$ 与
+$1/(z-\beta)$ 展开成 $z$ 的升幂（第 18 题）。若 $|z|$ 大于 $|\alpha|$ 与 $|\beta|$
+中的每一个，我们必须展开成 $z$ 的降幂；而若 $|z|$ 介于 $|\alpha|$ 与 $|\beta|$ 之间，
+则一个分式必须按升幂展开，另一个按降幂展开。读者应当把实际结果写出来。
+若 $|z|$ 等于 $|\alpha|$ 或 $|\beta|$，则这样的展开不可能。
+
+\textbf{(2)} 若 $b^2<ac$，则根为共轭复数（第 III 章 §43），我们可以写
+\[
+\alpha=\rho\operatorname{cis}\phi,\quad
+\beta=\rho\operatorname{cis}(-\phi),
+\]
+其中 $\rho^2=\alpha\beta=c/a$，$\rho\cos\phi=\frac12(\alpha+\beta)=-b/a$，
+于是 $\cos\phi=-\sqrt{b^2/ac}$，$\sin\phi=\sqrt{1-(b^2/ac)}$。
+
+若 $|z|<\rho$，则每个分式都可以展开成 $z$ 的升幂。
+$z^n$ 的系数将求得为
+\[
+\frac{A\rho\sin n\phi+B\sin\{(n+1)\phi\}}{a\rho^{n+1}\sin\phi}.
+\]
+若 $|z|>\rho$，我们得到类似的降幂展开，而若 $|z|=\rho$，
+则这样的展开不可能。
+
+\textbf{20.} 证明：若 $|z|<1$，则
+\[
+1+2z+3z^2+\dots+(n+1)z^n+\dots=1/(1-z)^2.
+\]
+[前 $n$ 项之和是 $\dfrac{1-z^n}{(1-z)^2}-\dfrac{nz^n}{1-z}$。]
+
+\textbf{21.} 把 $L/(z-\alpha)^2$ 按 $z$ 的幂展开，
+按 $|z|<|\alpha|$ 或 $|z|>|\alpha|$ 分别展开成升幂或降幂。
+
+\textbf{22.} 证明：若 $b^2=ac$ 且 $|az|<|b|$，则
+\[
+\frac{Az+B}{az^2+2bz+c}=\sum_0^\infty p_nz^n,
+\]
+其中 $p_n=\{(-a)^n/b^{n+2}\}\{(n+1)aB-nbA\}$；
+并求出当 $|az|>|b|$ 时成立的相应的 $z$ 的降幂展开。
+
+\textbf{23.} 在分式 $1/(1+z^2)$ 的情形验证第 19 题的结果。
+[我们有 $1/(1+z^2)=\sum z^n\sin\{\frac12(n+1)\pi\}=1-z^2+z^4-\dots$。]
+
+\textbf{24.} 证明：若 $|z|<1$，则
+\[
+\frac{1}{1+z+z^2}
+=\frac{2}{\sqrt3}\sum_0^\infty z^n\sin\{\frac23(n+1)\pi\}.
+\]
+
+\textbf{25.} 把 $(1+z)/(1+z^2)$、$(1+z^2)/(1+z^3)$ 与 $(1+z+z^2)/(1+z^4)$
+展开成 $z$ 的升幂。你的结果对 $z$ 的哪些值成立？
+
+\textbf{26.} 若 $a/(a+bz+cz^2)=1+p_1z+p_2z^2+\dots$，则
+\[
+1+p_1^2z+p_2^2z^2+\dots
+=\frac{a+cz}{a-cz}\cdot\frac{a^2}{a^2-(b^2-2ac)z+c^2z^2}.
+\]
+（数学荣誉学位考试，1900 年。）
+
+\textbf{27.} 若 $\lim\limits_{n\to\infty}s_n=l$，则
+\[
+\lim_{n\to\infty}\frac{s_1+s_2+\dots+s_n}{n}=l.
+\]
+
+[设 $s_n=l+t_n$。则我们要证明：若 $t_n$ 趋于零，
+则 $(t_1+t_2+\dots+t_n)/n$ 也趋于零。
+
+我们把数 $t_1,t_2,\dots,t_n$ 分成两组 $t_1,t_2,\dots,t_p$ 与
+$t_{p+1},t_{p+2},\dots,t_n$。这里我们假定 $p$ 是 $n$ 的一个函数，
+当 $n\to\infty$ 时趋于 $\infty$，但\emph{比 $n$ 慢}，
+使得 $p\to\infty$ 且 $p/n\to0$：例如我们可以假定 $p$ 是 $\sqrt n$ 的整数部分。
+
+设 $\Delta$ 是任一正数。无论 $\Delta$ 多么小，我们都可以选取 $n_0$，
+使得当 $n\geq n_0$ 时 $t_{p+1},t_{p+2},\dots,t_n$ 的绝对值都小于 $\frac12\Delta$，
+于是
+\[
+|(t_{p+1}+t_{p+2}+\dots+t_n)/n|
+<\frac12\Delta(n-p)/n<\frac12\Delta.
+\]
+但若 $A$ 是所有数 $t_1,t_2,\dots$ 的模中最大者，我们有
+\[
+|(t_1+t_2+\dots+t_p)/n|<pA/n,
+\]
+而由于 $p/n\to0$（当 $n\to\infty$），只要 $n_0$ 足够大，
+这一量在 $n\geq n_0$ 时也将小于 $\frac12\Delta$。于是
+\[
+|(t_1+t_2+\dots+t_n)/n|
+\leq |(t_1+t_2+\dots+t_p)/n|+|(t_{p+1}+\dots+t_n)/n|<\Delta
+\]
+当 $n\geq n_0$ 时成立；这就证明了定理。
+
+读者若想熟练处理关于极限的问题，应当非常仔细地研究上面的论证。
+在证明某个给定表达式的极限为零时，常常有必要把它分成两部分，
+这两部分须用略有不同的方法证明极限为零。遇到这种情形时，证明从来都不很容易。
+
+证明的要点是这样：我们要证明 $(t_1+t_2+\dots+t_n)/n$ 当 $n$ 大时很小，
+而 $t$ 们当下标大时很小。我们把括号中的项分成两组。
+第一组中的项并非全都小，但它们的个数与 $n$ 相比很小。
+第二组中项的个数与 $n$ 相比\emph{不}小，但各项全都小，
+且其个数无论如何小于 $n$，所以它们的和与 $n$ 相比很小。
+因此 $(t_1+t_2+\dots+t_n)/n$ 分成的每一部分当 $n$ 大时都很小。]
+
+\textbf{28.} 若 $\phi(n)-\phi(n-1)\to l$（当 $n\to\infty$），则 $\phi(n)/n\to l$。
+
+[若 $\phi(n)=s_1+s_2+\dots+s_n$，则 $\phi(n)-\phi(n-1)=s_n$，
+定理化为上一题所证明的定理。]
+
+\textbf{29.} 若 $s_n=\frac12\{1-(-1)^n\}$，即 $s_n$ 随 $n$ 为奇数或偶数而等于 $1$ 或 $0$，
+则 $(s_1+s_2+\dots+s_n)/n\to\frac12$（当 $n\to\infty$）。
+
+[此例证明第 27 题的逆命题不成立：因为 $s_n$ 当 $n\to\infty$ 时振荡。]
+
+\textbf{30.} 若 $c_n,s_n$ 表示级数
+\[
+\frac12+\cos\theta+\cos2\theta+\dots,\quad
+\sin\theta+\sin2\theta+\dots
+\]
+前 $n$ 项之和，则
+\[
+\lim(c_1+c_2+\dots+c_n)/n=0,\quad
+\lim(s_1+s_2+\dots+s_n)/n=\frac12\cot\frac12\theta.
+\]
+
+% ERRATA: 杂题3--4中 psi(n)=(1-1/n)^{-n} 在 n=1 时无定义，应理解为 n>=2（phi 从 n=1 起）。
+% ERRATA: 杂题19(2) 原书 cos(phi)=-sqrt{b^2/(ac)} 应为 cos(phi)=-b/sqrt(ac)（b<0 时符号有误）；
+%        且 z^n 的系数分母应为 a*rho^{n+2}*sin(phi)，原书作 a*rho^{n+1}*sin(phi)，少一因子 rho
+%        （取 n=0 检验：系数应为 B/c，原书公式给出 B/(a*rho)）。译文照原书，解答册中更正。
+% ERRATA: 杂题30 未注明 theta 不是 2pi 的倍数；theta=2k*pi 时 c_n=n+1/2，平均趋于 +infty，
+%        cot(theta/2) 亦无意义。解答册中补明条件。
+% ERRATA: 习题XXXIII第1--2题默认 r>=0（r 为模）；r<0 时结论须以 |r| 与 theta+pi 改述。

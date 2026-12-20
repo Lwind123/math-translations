@@ -1,0 +1,344 @@
+% Hardy《纯数学教程》第四章 §63--§68 译文（分块 ch04-03）
+\hpar{63}{关于极限的一些一般定理}
+\textbf{A. 两个已知其性态的函数之和的性态。}
+
+\begin{theorem}
+（原书定理 I）若 $\phi(n)$ 与 $\psi(n)$ 分别趋于极限\index{jixian@极限} $a$、$b$，则
+$\phi(n)+\psi(n)$ 趋于极限 $a+b$。
+\end{theorem}
+
+这几乎是显然的。\footnote{这句话有某种歧义，读者最好留意。当人们说
+``某某定理几乎是显然的''时，可能指的是两种意思中的一种。一种意思是
+``很难怀疑这条定理的真实性''、``这条定理是常识本能地接受的''，正如常识接受
+``$2+2=4$''或``等腰三角形的两底角相等''这类命题的真实性一样。定理在这种
+意义下``显然''，并不能证明它为真，因为常识最自信的直觉判断也常常被发现是
+错误的；即便定理为真，它同时``显然''这一事实也不是不去证明它的理由，
+只要能够找到证明。数学的目的在于证明某些前提蕴涵某些结论；结论可能和
+前提一样``显然''，这丝毫不减损证明的必要性，而且往往也不减损证明的
+趣味。
+
+但有时（例如这里）我们说``这几乎是显然的''，意思却与此完全不同。我们是说：
+``稍加思索，读者不仅应当确信所述结论为真，而且应当能由此看出严格证明的
+大体思路。''当一个命题在这种意义下``显然''时，人们常常可以省略证明；
+这不是因为证明在任何意义下没有必要，而是因为把读者自己很容易补出的
+内容详细写出来，徒然浪费时间和篇幅。}
+读者心中立刻会形成的论证大体是这样的：``当 $n$ 很大时，$\phi(n)$ 近似等于
+$a$，$\psi(n)$ 近似等于 $b$，所以它们的和近似等于 $a+b$。''不过，把这个
+论证完全形式地写出来还是有益的。
+
+设 $\Delta$ 是任一给定的正数（例如 $0.001$、$0.0000001$ 等等）。我们需要
+证明：可以找到一个数 $n_{0}$，使得当 $n\geq n_{0}$ 时
+\[
+|\phi(n)+\psi(n)-a-b|<\Delta. \qquad\text{(1)}
+\]
+现在，由第 III 章中证明过的一个命题（其实该命题比我们这里所需要的更
+一般），两个数之和的模\index{mo@模}小于或等于它们模的和。因此
+\[
+|\phi(n)+\psi(n)-a-b|\leq |\phi(n)-a|+|\psi(n)-b|.
+\]
+由此可见，只要能选取 $n_{0}$，使得当 $n\geq n_{0}$ 时
+\[
+|\phi(n)-a|+|\psi(n)-b|<\Delta, \qquad\text{(2)}
+\]
+所要的条件就一定满足。而这确实可以做到。因为 $\lim\phi(n)=a$，由极限的
+定义，无论 $\Delta'$ 多么小，我们都能找到 $n_{1}$，使得当 $n\geq n_{1}$ 时
+$|\phi(n)-a|<\Delta'$。没有什么妨碍我们取 $\Delta'=\frac{1}{2}\Delta$，
+于是当 $n\geq n_{1}$ 时 $|\phi(n)-a|<\frac{1}{2}\Delta$。同样地，我们能
+找到 $n_{2}$，使得当 $n\geq n_{2}$ 时 $|\psi(n)-b|<\frac{1}{2}\Delta$。
+现在取 $n_{0}$ 为\emph{$n_{1}$、$n_{2}$ 两数中较大的一个}。则当
+$n\geq n_{0}$ 时 $|\phi(n)-a|<\frac{1}{2}\Delta$ 且
+$|\psi(n)-b|<\frac{1}{2}\Delta$，因而式 (2) 成立，定理得证。
+
+\textbf{注记。}这个论证可以简洁地表述如下：由于 $\lim\phi(n)=a$、
+$\lim\psi(n)=b$，我们可以选取 $n_{1}$、$n_{2}$，使得
+\[
+|\phi(n)-a|<\frac{1}{2}\Delta\quad (n\geq n_{1}),\qquad
+|\psi(n)-b|<\frac{1}{2}\Delta\quad (n\geq n_{2});
+\]
+于是，若 $n$ 既不小于 $n_{1}$ 也不小于 $n_{2}$，便有
+\[
+|\phi(n)+\psi(n)-a-b|
+  \leq |\phi(n)-a|+|\psi(n)-b|<\Delta;
+\]
+因此
+\[
+\lim\{\phi(n)+\psi(n)\}=a+b.
+\]
+
+\hpar{64}{定理 I 的附属结果}
+读者验证下列附属结果应当没有困难。
+
+\textbf{1.} \textit{若 $\phi(n)$ 趋于一个极限，而 $\psi(n)$ 趋于
+$+\infty$ 或 $-\infty$，或有限振荡\index{zhendang@振荡}或无限振荡，
+则 $\phi(n)+\psi(n)$ 的性态与 $\psi(n)$ 相同。}
+
+\textbf{2.} \textit{若 $\phi(n)\to+\infty$，且 $\psi(n)\to+\infty$ 或
+有限振荡，则 $\phi(n)+\psi(n)\to+\infty$。}
+
+在这个命题中，我们显然可以把各处的 $+\infty$ 都换成 $-\infty$。
+
+\textbf{3.} \textit{若 $\phi(n)\to+\infty$ 且 $\psi(n)\to-\infty$，则
+$\phi(n)+\psi(n)$ 可能趋于一个极限，可能趋于 $+\infty$，可能趋于
+$-\infty$，也可能有限振荡或无限振荡。}
+
+\textbf{注记。}这五种可能性依次由下列例子说明：(i) $\phi(n)=n$，
+$\psi(n)=-n$；(ii) $\phi(n)=n^{2}$，$\psi(n)=-n$；(iii) $\phi(n)=n$，
+$\psi(n)=-n^{2}$；(iv) $\phi(n)=n+(-1)^{n}$，$\psi(n)=-n$；
+(v) $\phi(n)=n^{2}+(-1)^{n}n$，$\psi(n)=-n^{2}$。读者应当自己再构造
+每种情形的例子。
+
+\textbf{4.} \textit{若 $\phi(n)\to+\infty$ 且 $\psi(n)$ 无限振荡，则
+$\phi(n)+\psi(n)$ 可能趋于 $+\infty$ 或无限振荡，但不可能趋于一个极限、
+趋于 $-\infty$ 或有限振荡。}
+
+\textbf{注记。}因为 $\psi(n)=\{\phi(n)+\psi(n)\}-\phi(n)$；而如果
+$\phi(n)+\psi(n)$ 表现出后三种性态中的任何一种，由前面的结果便可推出
+$\psi(n)\to-\infty$，与假设不符。至于两种可能的情形，可看例子：
+(i) $\phi(n)=n^{2}$，$\psi(n)=(-1)^{n}n$；(ii) $\phi(n)=n$，
+$\psi(n)=(-1)^{n}n^{2}$。这里同样可以把各处 $+\infty$ 与 $-\infty$
+的符号互换。
+
+\textbf{5.} \textit{若 $\phi(n)$ 与 $\psi(n)$ 都有限振荡，则
+$\phi(n)+\psi(n)$ 必趋于一个极限或有限振荡。}
+
+\textbf{注记。}例如可取
+\[
+\text{(i)}\quad \phi(n)=(-1)^{n},\quad \psi(n)=(-1)^{n+1};\qquad
+\text{(ii)}\quad \phi(n)=\psi(n)=(-1)^{n}.
+\]
+
+\textbf{6.} \textit{若 $\phi(n)$ 有限振荡而 $\psi(n)$ 无限振荡，则
+$\phi(n)+\psi(n)$ 无限振荡。}
+
+\textbf{注记。}因为 $\phi(n)$ 的绝对值恒小于某个常数，设为 $K$。另一方面，
+$\psi(n)$ 既然无限振荡，必取到数值上大于任一给定数（例如 $10K$、$100K$
+等等）的值。因此 $\phi(n)+\psi(n)$ 必取到数值上大于任一给定数（例如
+$9K$、$99K$ 等等）的值。于是 $\phi(n)+\psi(n)$ 必或趋于 $+\infty$，
+或趋于 $-\infty$，或无限振荡。但如果它趋于 $+\infty$，那么由前面的
+结果，
+\[
+\psi(n)=\{\phi(n)+\psi(n)\}-\phi(n)
+\]
+也将趋于 $+\infty$。所以 $\phi(n)+\psi(n)$ 不可能趋于 $+\infty$；
+同理也不可能趋于 $-\infty$；因此它无限振荡。
+
+\textbf{7.} \textit{若 $\phi(n)$ 与 $\psi(n)$ 都无限振荡，则
+$\phi(n)+\psi(n)$ 可能趋于一个极限，可能趋于 $+\infty$，可能趋于
+$-\infty$，也可能有限振荡或无限振荡。}
+
+\textbf{注记。}例如设 $\phi(n)=(-1)^{n}n$，而 $\psi(n)$ 依次取函数
+$(-1)^{n+1}n$、$\{1+(-1)^{n+1}\}n$、$-\{1+(-1)^{n}\}n$、
+$(-1)^{n+1}(n+1)$、$(-1)^{n}n$。这样我们便得到全部五种可能性的例子。
+
+结果 1--7 涵盖了一切真正不同的情形。在转而讨论两个函数的乘积之前，
+我们可以指出：定理 I 的结果可以立刻推广到三个或更多个当 $n\to\infty$
+时趋于极限的函数之和。
+
+\hpar{65}{}
+\textbf{B. 两个已知其性态的函数之积的性态。}现在我们可以证明一组关于
+两个函数之积的类似定理。主要的结论如下。
+
+\begin{theorem}
+（原书定理 II）若 $\lim\phi(n)=a$ 且 $\lim\psi(n)=b$，则
+\[
+\lim\phi(n)\psi(n)=ab.
+\]
+\end{theorem}
+
+设
+\[
+\phi(n)=a+\phi_{1}(n),\qquad \psi(n)=b+\psi_{1}(n),
+\]
+于是 $\lim\phi_{1}(n)=0$、$\lim\psi_{1}(n)=0$。则
+\[
+\phi(n)\psi(n)=ab+a\psi_{1}(n)+b\phi_{1}(n)+\phi_{1}(n)\psi_{1}(n).
+\]
+因此，差 $\phi(n)\psi(n)-ab$ 的数值肯定不大于 $a\psi_{1}(n)$、
+$b\phi_{1}(n)$、$\phi_{1}(n)\psi_{1}(n)$ 三者数值之和。由此推出
+\[
+\lim\{\phi(n)\psi(n)-ab\}=0,
+\]
+这就证明了定理。
+
+\textbf{注记。}下面是一个严格形式的证明。我们有
+\[
+|\phi(n)\psi(n)-ab|
+  \leq |a\psi_{1}(n)|+|b\phi_{1}(n)|+|\phi_{1}(n)|\,|\psi_{1}(n)|.
+\]
+假设 $a$、$b$ 都不为零，我们可以选取 $n_{0}$，使得当 $n\geq n_{0}$ 时
+\[
+|\phi_{1}(n)|<\frac{1}{3}\Delta/|b|,\qquad
+|\psi_{1}(n)|<\frac{1}{3}\Delta/|a|.
+\]
+则
+\[
+|\phi(n)\psi(n)-ab|
+  <\frac{1}{3}\Delta+\frac{1}{3}\Delta
+  +\left\{\frac{1}{9}\Delta^{2}/(|a||b|)\right\},
+\]
+只要 $\Delta<\frac{1}{3}|a||b|$，右边肯定小于 $\Delta$。也就是说，
+我们可以选取 $n_{0}$，使得当 $n\geq n_{0}$ 时
+$|\phi(n)\psi(n)-ab|<\Delta$，于是定理成立。$a$、$b$ 中至少一个为零的
+情形的证明，留给读者补出。
+
+我们几乎无须指出：这条定理和定理 I 一样，可以立刻推广到任意多个 $n$
+的函数之积。关于乘积，还有一系列与 §64 中关于和的附属定理类似的附属
+定理。现在我们必须区分 $\phi(n)$ 当 $n$ 趋于 $\infty$ 时可能表现出的
+\emph{六种}不同性态。它可能 (1) 趋于一个\emph{非零}极限，
+(2) 趋于零，(3a) 趋于 $+\infty$，(3b) 趋于 $-\infty$，
+(4) 有限振荡，(5) 无限振荡。一般说来，没有必要把 (3a) 与 (3b) 分开
+考虑，因为一种情形的结果可以通过改变符号从另一种情形推出。
+
+\textbf{注记。}把这些附属定理一一详细陈述，会占去我们负担不起的篇幅。
+我们选出下面两条作为例子，其验证留给读者。他会发现，自己把其余的定理
+表述出一些来，是一项很有启发的练习。
+
+\textbf{(i)} \textit{若 $\phi(n)\to+\infty$ 且 $\psi(n)$ 有限振荡，则
+$\phi(n)\psi(n)$ 必趋于 $+\infty$ 或 $-\infty$，或无限振荡。}
+
+这三种可能性的例子可以这样得到：取 $\phi(n)=n$，而 $\psi(n)$ 取
+$2+(-1)^{n}$、$-2-(-1)^{n}$、$(-1)^{n}$ 三个函数之一。
+
+\textbf{(ii)} \textit{若 $\phi(n)$ 与 $\psi(n)$ 都有限振荡，则
+$\phi(n)\psi(n)$ 必趋于一个极限（该极限可以为零）或有限振荡。}
+
+例如可取 (a) $\phi(n)=\psi(n)=(-1)^{n}$；
+(b) $\phi(n)=1+(-1)^{n}$，$\psi(n)=1-(-1)^{n}$；
+(c) $\phi(n)=\cos\frac{1}{3}n\pi$，$\psi(n)=\sin\frac{1}{3}n\pi$。
+
+定理 II 的一个重要特例是 $\psi(n)$ 为常数的情形。此时定理断言的不过是：
+若 $\lim\phi(n)=a$，则 $\lim k\phi(n)=ka$。与此还可以并列一条附属定理：
+若 $\phi(n)\to+\infty$，则依 $k$ 为正或为负，$k\phi(n)\to+\infty$ 或
+$k\phi(n)\to-\infty$，除非 $k=0$，那时当然对一切 $n$ 都有
+$k\phi(n)=0$，且 $\lim k\phi(n)=0$。而若 $\phi(n)$ 有限振荡或无限振荡，
+则 $k\phi(n)$ 亦然，除非 $k=0$。
+
+\hpar{66}{}
+\textbf{C. 两个已知其性态的函数之差或商的性态。}关于两个给定函数之差，
+当然有一组类似的定理，它们是前面结果的显然推论。为了处理商
+\[
+\frac{\phi(n)}{\psi(n)},
+\]
+我们先从下面这条定理开始。
+
+\begin{theorem}
+（原书定理 III）若 $\lim\phi(n)=a$ 且 $a$ 不为零，则
+\[
+\lim\frac{1}{\phi(n)}=\frac{1}{a}.
+\]
+\end{theorem}
+
+设
+\[
+\phi(n)=a+\phi_{1}(n),
+\]
+于是 $\lim\phi_{1}(n)=0$。则
+\[
+\left|\frac{1}{\phi(n)}-\frac{1}{a}\right|
+  =\frac{|\phi_{1}(n)|}{|a|\,|a+\phi_{1}(n)|},
+\]
+而由于 $\lim\phi_{1}(n)=0$，显然我们可以选取 $n_{0}$，使得当
+$n\geq n_{0}$ 时上式小于任一给定的数 $\Delta$。
+
+由定理 II 与定理 III，我们立刻可以推出关于商的主要定理，即：
+
+\begin{theorem}
+（原书定理 IV）若 $\lim\phi(n)=a$、$\lim\psi(n)=b$，且 $b$ 不为零，则
+\[
+\lim\frac{\phi(n)}{\psi(n)}=\frac{a}{b}.
+\]
+\end{theorem}
+
+读者将再次发现：把与定理 III、定理 IV 相应的``附属定理''表述出来、
+加以证明并用例子说明，是一项很有启发的练习。
+
+\hpar{67}{}
+\begin{theorem}
+（原书定理 V）若 $R\{\phi(n),\psi(n),\chi(n),\dots\}$ 是
+$\phi(n)$、$\psi(n)$、$\chi(n)$、$\dots$ 的任一有理函数\index{youlihanshu@有理函数}，
+即形如
+\[
+P\{\phi(n),\psi(n),\chi(n),\dots\}/Q\{\phi(n),\psi(n),\chi(n),\dots\}
+\]
+的任一函数，其中 $P$、$Q$ 表示 $\phi(n)$、$\psi(n)$、$\chi(n)$、$\dots$
+的多项式\index{duoxiangshi@多项式}；并且若
+\[
+\lim\phi(n)=a,\qquad \lim\psi(n)=b,\qquad \lim\chi(n)=c,\ \dots,
+\]
+且
+\[
+Q(a,b,c,\dots)\neq 0,
+\]
+则
+\[
+\lim R\{\phi(n),\psi(n),\chi(n),\dots\}=R(a,b,c,\dots).
+\]
+\end{theorem}
+
+因为 $P$ 是有限个形如
+\[
+A\{\phi(n)\}^{p}\{\psi(n)\}^{q}\cdots
+\]
+的项之和，其中 $A$ 是常数，$p$、$q$、$\dots$ 是正整数。由定理 II
+（或者更确切地说，由它向任意多个函数之积的显然推广），这一项趋于极限
+$Aa^{p}b^{q}\cdots$，于是由定理 I 的类似推广，$P$ 趋于极限
+$P(a,b,c,\dots)$。同样地，$Q$ 趋于 $Q(a,b,c,\dots)$；然后结果由
+定理 IV 推出。
+
+\hpar{68}{}
+前面的一般定理可以应用于下面这个非常重要的特殊问题：\emph{$n$ 的最一般
+的有理函数，即
+\[
+S(n)=\frac{a_{0}n^{p}+a_{1}n^{p-1}+\dots+a_{p}}
+           {b_{0}n^{q}+b_{1}n^{q-1}+\dots+b_{q}},
+\]
+当 $n$ 趋于 $\infty$ 时性态如何？}\footnote{我们自然假定 $a_{0}$ 与
+$b_{0}$ 都不为零。}
+
+为了应用这条定理，我们把 $S(n)$ 改写成
+\[
+n^{p-q}\left\{
+  \biggl(a_{0}+\frac{a_{1}}{n}+\dots+\frac{a_{p}}{n^{p}}\biggr)\bigg/
+  \biggl(b_{0}+\frac{b_{1}}{n}+\dots+\frac{b_{q}}{n^{q}}\biggr)
+\right\}.
+\]
+花括号中的函数形如 $R\{\phi(n)\}$，其中 $\phi(n)=1/n$，因此当 $n$ 趋于
+$\infty$ 时，它趋于极限 $R(0)=a_{0}/b_{0}$。现在，若 $p<q$，则
+$n^{p-q}\to 0$；若 $p=q$，则 $n^{p-q}=1$ 且 $n^{p-q}\to 1$；若 $p>q$，
+则 $n^{p-q}\to+\infty$。因此，由定理 II，
+\begin{gather*}
+\lim S(n)=0\quad (p<q),\\
+\lim S(n)=a_{0}/b_{0}\quad (p=q),\\
+S(n)\to+\infty\quad (p>q,\ a_{0}/b_{0}\text{ 为正}),\\
+S(n)\to-\infty\quad (p>q,\ a_{0}/b_{0}\text{ 为负}).
+\end{gather*}
+
+\exgroup{XXVI}
+\textbf{1.} 当 $n\to\infty$ 时，函数
+\[
+\left(\frac{n-1}{n+1}\right)^{2},\qquad
+(-1)^{n}\left(\frac{n-1}{n+1}\right)^{2},\qquad
+\frac{n^{2}+1}{n},\qquad
+(-1)^{n}\frac{n^{2}+1}{n}
+\]
+的性态如何？
+
+\textbf{2.} 函数
+\begin{gather*}
+1/(\cos^{2}\frac{1}{2}n\pi+n\sin^{2}\frac{1}{2}n\pi),\qquad
+1/\{n(\cos^{2}\frac{1}{2}n\pi+n\sin^{2}\frac{1}{2}n\pi)\},\\
+(n\cos^{2}\frac{1}{2}n\pi+\sin^{2}\frac{1}{2}n\pi)/
+\{n(\cos^{2}\frac{1}{2}n\pi+n\sin^{2}\frac{1}{2}n\pi)\}
+\end{gather*}
+中哪些（如果有的话）当 $n\to\infty$ 时趋于一个极限？
+
+\textbf{3.} 用 $S(n)$ 表示上面所考虑的 $n$ 的一般有理函数。证明在一切
+情形下都有
+\[
+\lim\frac{S(n+1)}{S(n)}=1,\qquad
+\lim\frac{S\{n+(1/n)\}}{S(n)}=1.
+\]
+
+% ERRATA: §63 注记公式中底本转录宏 \DPtypo{\phi}{\psi} 表示原印 \phi(n) 应作 \psi(n)，译文已按更正后的 \psi(n) 译出。
+% ERRATA: §64 结果 3 中底本转录宏 \DPchg{\infty}{+\infty} 表示 \infty 已改为 +\infty，译文按 +\infty 译出。
+% ERRATA: §65 中 (3\ia)/(3\ib) 及例 (a)(b)(c) 的原书字母编号，译文写作 (3a)/(3b) 与 (a)(b)(c)。

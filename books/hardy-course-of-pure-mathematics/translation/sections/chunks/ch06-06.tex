@@ -1,0 +1,425 @@
+\hpar{131}{有理函数实际积分的注记}
+§130 的分析给出了求任一实有理函数 $R(x)$ 积分的一般方法，\emph{前提是我们能解方程 $Q(x)=0$}。在简单情形（如上面的习题 5），这一方法的应用相当简便。在更复杂的情形，所需的劳动有时大得难以承受，必须使用其他技巧。详细讨论积分的实际问题不在本书的目的之内。希望得到更充分资料的读者，可参阅古尔萨（Goursat）的 \textit{Cours d'Analyse}（《分析教程》）第 2 版第 1 卷第 246 页及以后，贝特朗（Bertrand）的 \textit{Calcul Intégral}（《积分学》），以及布罗姆维奇（Bromwich）博士的小册子 \textit{Elementary Integrals}（《初等积分》，Bowes and Bowes，1911）。
+
+如果方程 $Q(x)=0$ 不能用代数方法求解，那么部分分式方法自然失效，必须诉诸其他方法。\footnote{见作者的小册子《单变量函数的积分》（\textit{The integration of functions of a single variable}，\textit{Cambridge Tracts in Mathematics} 第 2 号，第 2 版，1915）。这种情况在实际中并不常发生。}
+
+\hpar{132}{代数函数}
+接下来我们自然要讨论\emph{代数}函数\index{dai shu han shu@代数函数}的积分。我们要考虑积分 $y$ 的问题，其中 $y$ 是 $x$ 的代数函数。不过，考虑一个表面上更一般的积分更为方便，即
+\[
+\int R(x,y)\,dx,
+\]
+其中 $R(x,y)$ 是 $x$ 与 $y$ 的任一有理函数。这种形式的更大普遍性只是表面上的，因为（习题 XIV 第 6 题）函数 $R(x,y)$ 本身就是 $x$ 的代数函数。事实上，选择这种形式纯粹是出于方便：像
+\[
+\frac{px+q+\sqrt{ax^{2}+2bx+c}}{px+q-\sqrt{ax^{2}+2bx+c}}
+\]
+这样的函数，把它看作 $x$ 与简单代数函数 $\sqrt{ax^{2}+2bx+c}$ 的有理函数，要比直接把它看作 $x$ 本身的代数函数方便得多。
+
+\hpar{133}{换元积分法与有理化}
+由 §130 的方程 (3) 可知，若 $\int \psi(x)\,dx=\phi(x)$，则
+\begin{equation*}
+\int \psi\{f(t)\}\,f'(t)\,dt=\phi\{f(t)\}. \tag{1}
+\end{equation*}
+
+这一方程为我们在许多情形下求 $\psi(x)$ 的积分提供了一种方法，在这些情形中积分的形式并不直接明显。它可以表述为如下规则：\emph{令 $x=f(t)$，其中 $f(t)$ 是新变量 $t$ 的任一函数，可按方便选取；乘以 $f'(t)$，并（若可能）求出 $\psi\{f(t)\}\,f'(t)$ 的积分；再把结果用 $x$ 表示}。常常会发现，应用这一规则所得到的 $t$ 的函数，其积分很容易计算。例如，当它是有理函数时总是如此，而且往往可以选取 $x$ 与 $t$ 之间的关系，使之成为有理函数。于是，$R(\sqrt{x})$ 的积分（其中 $R$ 表示有理函数）经代换 $x=t^{2}$ 化为 $2tR(t^{2})$ 的积分，即化为 $t$ 的有理函数的积分。这种积分方法称为\emph{有理化积分法}\index{you li hua ji fen fa@有理化积分法}，应用极其广泛。
+
+它对当前所考虑问题的应用是显而易见的。若能找到一个变量 $t$，使 $x$ 与 $y$ 都是 $t$ 的有理函数，设 $x=R_{1}(t)$，$y=R_{2}(t)$，则
+\[
+\int R(x,y)\,dx=\int R\{R_{1}(t),R_{2}(t)\}\,R_{1}'(t)\,dt,
+\]
+而后一个积分是 $t$ 的有理函数的积分，可用 §130 的方法计算。
+
+一般地讨论何时可能、何时不可能找到与 $x$、$y$ 按上述方式相联系的辅助变量 $t$，将超出我们目前的范围。我们只考虑几个简单而有趣的特殊情形。
+
+\hpar{134}{与圆锥曲线有关的积分}
+设 $x$ 与 $y$ 由形如
+\[
+ax^{2}+2hxy+by^{2}+2gx+2fy+c=0
+\]
+的方程相联系；换言之，$y$ 作为 $x$ 的函数的图像是一条圆锥曲线\index{yuan zhui qu xian@圆锥曲线}。设 $(\xi,\eta)$ 是圆锥曲线上的任一点，并令 $x-\xi=X$，$y-\eta=Y$。若把 $x$ 与 $y$ 的关系用 $X$ 与 $Y$ 表示，它取形式
+\[
+aX^{2}+2hXY+bY^{2}+2GX+2FY=0,
+\]
+其中 $F=h\xi+b\eta+f$，$G=a\xi+h\eta+g$。在此方程中令 $Y=tX$。便会发现 $X$ 与 $Y$ 都可表示为 $t$ 的有理函数，因而 $x$ 与 $y$ 也可如此表示，实际公式为
+\[
+x-\xi=-\frac{2(G+Ft)}{a+2ht+bt^{2}},\qquad
+y-\eta=-\frac{2t(G+Ft)}{a+2ht+bt^{2}}.
+\]
+因此，上一节所述的有理化过程可以实行。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[->,deepblue,thick] (-3.2,0)--(3.4,0) node[right]{$x$};
+\draw[->,deepblue,thick] (0,-2.4)--(0,2.6) node[above]{$y$};
+\draw[deepblue,very thick,domain=-2.7:2.7,samples=100] plot (\x,{sqrt(max(0,4-\x*\x))*0.62});
+\draw[deepblue,very thick,domain=-2.7:2.7,samples=100] plot (\x,{-sqrt(max(0,4-\x*\x))*0.62});
+\coordinate (P) at (-1.8,0.83);
+\coordinate (Q) at (1.55,-0.79);
+\draw[softorange,very thick] (-2.7,1.62)--(2.5,-1.62);
+\fill[softred] (P) circle (2.6pt) node[above left]{$(\xi,\eta)$};
+\fill[softgreen] (Q) circle (2.6pt) node[below right]{另一交点};
+\node[softorange] at (1.15,0.45) {斜率为 $t$ 的直线};
+\node[deepblue] at (0,-1.75) {圆锥曲线};
+\end{tikzpicture}
+\caption{示意图：过圆锥曲线上定点作斜率为 $t$ 的直线，另一交点的坐标是有理参数 $t$ 的有理函数。}
+\end{figure}
+
+读者应验证
+\[
+hx+by+f=-\frac12(a+2ht+bt^{2})\frac{dx}{dt},
+\]
+从而
+\[
+\int\frac{dx}{hx+by+f}=-2\int\frac{dt}{a+2ht+bt^{2}}.
+\]
+
+当 $h^{2}>ab$ 时，采用下述做法在某些方面更有利。圆锥曲线是双曲线，其渐近线平行于直线
+\[
+ax^{2}+2hxy+by^{2}=0,
+\]
+即
+\[
+b(y-\mu x)(y-\mu'x)=0.
+\]
+若令 $y-\mu x=t$，便得到
+\[
+y-\mu x=t,\qquad
+y-\mu'x=-\frac{2gx+2fy+c}{bt},
+\]
+显然可由这些方程把 $x$ 与 $y$ 算作 $t$ 的有理函数。我们将用一个重要的特殊情形来说明这一过程。
+
+\hpar{135}{积分 $\int \dfrac{dx}{\sqrt{ax^{2}+2bx+c}}$}
+特别设 $y^{2}=ax^{2}+2bx+c$，其中 $a>0$。若令 $y+x\sqrt{a}=t$，便会得到
+\[
+2\frac{dx}{dt}=\frac{(t^{2}+c)\sqrt{a}+2bt}{(t\sqrt{a}+b)^{2}},\qquad
+2y=\frac{(t^{2}+c)\sqrt{a}+2bt}{t\sqrt{a}+b},
+\]
+从而
+\begin{equation*}
+\int\frac{dx}{y}
+=\int\frac{dt}{t\sqrt{a}+b}
+=\frac{1}{\sqrt{a}}\log\left|x\sqrt{a}+y+\frac{b}{\sqrt{a}}\right|.
+\tag{1}
+\end{equation*}
+特别地，若 $a=1$，$b=0$，$c=a^{2}$，或 $a=1$，$b=0$，$c=-a^{2}$，便得到
+\begin{equation*}
+\int\frac{dx}{\sqrt{x^{2}+a^{2}}}=\log\{x+\sqrt{x^{2}+a^{2}}\},\qquad
+\int\frac{dx}{\sqrt{x^{2}-a^{2}}}=\log|x+\sqrt{x^{2}-a^{2}}|,
+\tag{2}
+\end{equation*}
+这些等式的正确性可立即用求导验证。与这些公式相联系的还有第三个公式
+\begin{equation*}
+\int\frac{dx}{\sqrt{a^{2}-x^{2}}}=\arcsin(x/a),
+\tag{3}
+\end{equation*}
+它对应于本节一般积分中 $a<0$ 的情形。在 (3) 中假定 $a>0$；若 $a<0$，则积分是 $\arcsin(x/|a|)$（参看 §119）。在实际计算中，我们应把一般积分化为（如下一节那样）这些标准形式之一或另一来求值。
+
+公式 (3) 看起来与公式 (2) 很不相同：在读过第 X 章之前，读者还难以理解它们之间的联系。
+
+\hpar{136}{积分 $\int \dfrac{\lambda x+\mu}{\sqrt{ax^{2}+2bx+c}}\,dx$}
+这一积分在一切情形下都可借助前几节的结果求出。最方便的做法如下。由于
+\begin{gather*}
+\lambda x+\mu=(\lambda/a)(ax+b)+\mu-(\lambda b/a),\\
+\int\frac{ax+b}{\sqrt{ax^{2}+2bx+c}}\,dx=\sqrt{ax^{2}+2bx+c},
+\end{gather*}
+我们有
+\[
+\int\frac{(\lambda x+\mu)\,dx}{\sqrt{ax^{2}+2bx+c}}
+=\frac{\lambda}{a}\sqrt{ax^{2}+2bx+c}
++\left(\mu-\frac{\lambda b}{a}\right)
+\int\frac{dx}{\sqrt{ax^{2}+2bx+c}}.
+\]
+
+在最后一个积分中，$a$ 可正可负。若 $a$ 为正，令 $x\sqrt{a}+(b/\sqrt{a})=t$，便得到
+\[
+\frac{1}{\sqrt{a}}\int\frac{dt}{\sqrt{t^{2}+\kappa}},
+\]
+其中 $\kappa=(ac-b^{2})/a$。若 $a$ 为负，记 $A=-a$，并令 $x\sqrt{A}-(b/\sqrt{A})=t$，便得到
+\[
+\frac{1}{\sqrt{-a}}\int\frac{dt}{\sqrt{-\kappa-t^{2}}}.
+\]
+
+由此可见，在任何情形下，这一积分的计算都可归结为 §135 所考虑的积分的计算，而后一积分又可化为下列三种形式之一：
+\[
+\int\frac{dt}{\sqrt{t^{2}+a^{2}}},\qquad
+\int\frac{dt}{\sqrt{t^{2}-a^{2}}},\qquad
+\int\frac{dt}{\sqrt{a^{2}-t^{2}}}.
+\]
+
+\hpar{137}{积分 $\int(\lambda x+\mu)\sqrt{ax^{2}+2bx+c}\,dx$}
+用完全相同的方法，我们得到
+\[
+\begin{aligned}
+&\int(\lambda x+\mu)\sqrt{ax^{2}+2bx+c}\,dx\\
+&\qquad=\left(\frac{\lambda}{3a}\right)(ax^{2}+2bx+c)^{3/2}
++\left(\mu-\frac{\lambda b}{a}\right)\int\sqrt{ax^{2}+2bx+c}\,dx;
+\end{aligned}
+\]
+而最后一个积分可化为下列三种形式之一：
+\[
+\int\sqrt{t^{2}+a^{2}}\,dt,\qquad
+\int\sqrt{t^{2}-a^{2}}\,dt,\qquad
+\int\sqrt{a^{2}-t^{2}}\,dt.
+\]
+为了求出这些积分，此时引入积分学中的另一个一般定理是方便的。
+
+\hpar{138}{分部积分法}
+\emph{分部积分法}\index{fen bu ji fen fa@分部积分法}定理不过是 §113 所证明的乘积求导法则的另一种表述。由 §113 的定理 (3) 立即得到
+\[
+\int f'(x)F(x)\,dx=f(x)F(x)-\int f(x)F'(x)\,dx.
+\]
+我们想积分的函数可能可以表示为 $f'(x)F(x)$ 的形式，而 $f(x)F'(x)$ 又可以积分。例如，设 $\phi(x)=x\psi(x)$，其中 $\psi(x)$ 是已知函数 $\chi(x)$ 的二阶导数。则
+\[
+\int\phi(x)\,dx
+=\int x\chi''(x)\,dx
+=x\chi'(x)-\int\chi'(x)\,dx
+=x\chi'(x)-\chi(x).
+\]
+
+我们可用这一方法来计算上一节的积分，以说明它的用法。取
+\[
+f(x)=ax+b,\qquad
+F(x)=\sqrt{ax^{2}+2bx+c}=y,
+\]
+便得到
+\begin{align*}
+a\int y\,dx
+&=(ax+b)y-\int\frac{(ax+b)^{2}}{y}\,dx\\
+&=(ax+b)y-a\int y\,dx+(ac-b^{2})\int\frac{dx}{y},
+\end{align*}
+从而
+\[
+\int y\,dx=\frac{(ax+b)y}{2a}+\frac{ac-b^{2}}{2a}\int\frac{dx}{y};
+\]
+而我们已经知道（§135）如何求最后一个积分。
+
+\exgroup{XLIX}
+\textbf{1.} 证明：若 $a>0$，则
+\begin{align*}
+\int\sqrt{x^{2}+a^{2}}\,dx
+&=\frac12x\sqrt{x^{2}+a^{2}}
++\frac12a^{2}\log\{x+\sqrt{x^{2}+a^{2}}\},\\
+\int\sqrt{x^{2}-a^{2}}\,dx
+&=\frac12x\sqrt{x^{2}-a^{2}}
+-\frac12a^{2}\log|x+\sqrt{x^{2}-a^{2}}|,\\
+\int\sqrt{a^{2}-x^{2}}\,dx
+&=\frac12x\sqrt{a^{2}-x^{2}}
++\frac12a^{2}\arcsin(x/a).
+\end{align*}
+
+\textbf{2.} 用代换 $x=a\sin\theta$ 计算积分 $\int\dfrac{dx}{\sqrt{a^{2}-x^{2}}}$、$\int\sqrt{a^{2}-x^{2}}\,dx$，并验证结果与 §135 和习题 1 所得结果一致。
+
+\textbf{3.} 用三种方法计算 $\int x(x+a)^{m}\,dx$，其中 $m$ 是任一有理数，即 (i) 用分部积分法，(ii) 用代换 $(x+a)^{m}=t$，(iii) 把 $x$ 写成 $(x+a)-a$；并验证结果一致。
+
+\textbf{4.} 用代换 $ax+b=1/t$ 与 $x=1/u$ 证明（采用 §130 与 §138 的记号）
+\[
+\int\frac{dx}{y^{3}}=\frac{ax+b}{\Delta y},\qquad
+\int\frac{x\,dx}{y^{3}}=-\frac{bx+c}{\Delta y}.
+\]
+
+\textbf{5.} 用三种方法计算 $\int\dfrac{dx}{\sqrt{(x-a)(b-x)}}$，其中 $b>a$，即 (i) 用前几节的方法，(ii) 用代换 $(b-x)/(x-a)=t^{2}$，(iii) 用代换 $x=a\cos^{2}\theta+b\sin^{2}\theta$；并验证结果一致。
+
+\textbf{6.} 求 $\sqrt{(x-a)(b-x)}$ 与 $\sqrt{(b-x)/(x-a)}$ 的积分。
+
+\textbf{7.} 用代换 $2x+a+b=\frac12(a-b)\{t^{2}+(1/t)^{2}\}$，或把分子分母同乘 $\sqrt{x+a}-\sqrt{x+b}$，证明：若 $a>b$，则
+\[
+\int\frac{dx}{\sqrt{x+a}+\sqrt{x+b}}
+=\frac12\sqrt{a-b}\left(t+\frac{1}{3t^{3}}\right).
+\]
+
+\textbf{8.} 找一个代换，把 $\int\dfrac{dx}{(x+a)^{3/2}+(x-a)^{3/2}}$ 化为有理函数的积分。（数学荣誉考试，1899。）
+
+\textbf{9.} 证明 $\int R\{x,\sqrt[n]{ax+b}\}\,dx$ 经代换 $ax+b=y^{n}$ 化为有理函数的积分。
+
+\textbf{10.} 证明
+\[
+\int f''(x)F(x)\,dx=f'(x)F(x)-f(x)F'(x)+\int f(x)F''(x)\,dx,
+\]
+一般地，
+\[
+\begin{aligned}
+&\int f^{(n)}(x)F(x)\,dx\\
+&\qquad=f^{(n-1)}(x)F(x)-f^{(n-2)}(x)F'(x)+\dots
++(-1)^{n}\int f(x)F^{(n)}(x)\,dx.
+\end{aligned}
+\]
+
+\textbf{11.} 积分 $\int(1+x)^{p}x^{q}\,dx$（其中 $p$ 与 $q$ 是有理数）可在三种情形下求出，即 (i) 若 $p$ 是整数，(ii) 若 $q$ 是整数，(iii) 若 $p+q$ 是整数。[在情形 (i) 令 $x=u^{s}$，其中 $s$ 是 $q$ 的分母；在情形 (ii) 令 $1+x=t^{s}$，其中 $s$ 是 $p$ 的分母；在情形 (iii) 令 $1+x=xt^{s}$，其中 $s$ 是 $p$ 的分母。]
+
+\textbf{12.} 积分 $\int x^{m}(ax^{n}+b)^{q}\,dx$ 可经代换 $ax^{n}=bt$ 化为前一积分。[在实际计算中，这类具体积分往往最方便用“递推公式”计算（参看杂题 VI 第 39 题）。]
+
+\textbf{13.} 积分 $\int R\{x,\sqrt{ax+b},\sqrt{cx+d}\}\,dx$ 可经代换
+\[
+4x=-(b/a)\{t+(1/t)\}^{2}-(d/c)\{t-(1/t)\}^{2}
+\]
+化为有理函数的积分。
+
+\textbf{14.} 把 $\int R(x,y)\,dx$（其中 $y^{2}(x-y)=x^{2}$）化为有理函数的积分。[令 $y=tx$，得到 $x=1/\{t^{2}(1-t)\}$，$y=1/\{t(1-t)\}$。]
+
+\textbf{15.} 用同样的方法化简积分，其中 (a) $y(x-y)^{2}=x$，(b) $(x^{2}+y^{2})^{2}=a^{2}(x^{2}-y^{2})$。[在情形 (a) 令 $x-y=t$；在情形 (b) 令 $x^{2}+y^{2}=t(x-y)$，便得到
+\[
+x=a^{2}t(t^{2}+a^{2})/(t^{4}+a^{4}),\qquad
+y=a^{2}t(t^{2}-a^{2})/(t^{4}+a^{4}).]
+\]
+
+\textbf{16.} 若 $y(x-y)^{2}=x$，则
+\[
+\int\frac{dx}{x-3y}=\frac12\log\{(x-y)^{2}-1\}.
+\]
+
+\textbf{17.} 若 $(x^{2}+y^{2})^{2}=2c^{2}(x^{2}-y^{2})$，则
+\[
+\int\frac{dx}{y(x^{2}+y^{2}+c^{2})}
+=-\frac{1}{c^{2}}\log\left(\frac{x^{2}+y^{2}}{x-y}\right).
+\]
+
+\hpar{139}{一般积分 $\int R(x,y)\,dx$，其中 $y^{2}=ax^{2}+2bx+c$}
+与 §134 所考虑的类型相同、并与特殊圆锥曲线 $y^{2}=ax^{2}+2bx+c$ 相联系的最一般积分是
+\begin{equation*}
+\int R(x,\sqrt{X})\,dx, \tag{1}
+\end{equation*}
+其中 $X=y^{2}=ax^{2}+2bx+c$。我们假定 $R$ 是\emph{实}函数。
+
+被积函数是 $P/Q$ 的形式，其中 $P$ 与 $Q$ 是 $x$ 与 $\sqrt{X}$ 的多项式。因此它可化为
+\[
+\frac{A+B\sqrt{X}}{C+D\sqrt{X}}
+=\frac{(A+B\sqrt{X})(C-D\sqrt{X})}{C^{2}-D^{2}X}
+=E+F\sqrt{X}
+\]
+的形式，其中 $A$、$B$、$\dots$ 是 $x$ 的有理函数。出现的新问题只是求形如 $F\sqrt{X}$ 的函数的积分，或者等价地，求 $G/\sqrt{X}$ 的积分，其中 $G$ 是 $x$ 的有理函数。而积分
+\begin{equation*}
+\int\frac{G}{\sqrt{X}}\,dx \tag{2}
+\end{equation*}
+总可通过把 $G$ 分解为部分分式来求值。这样做时，可能出现三种不同类型的积分。
+
+(i) 首先，可能有形如
+\begin{equation*}
+\int\frac{x^{m}}{\sqrt{X}}\,dx \tag{3}
+\end{equation*}
+的积分，其中 $m$ 是正整数。$m=0$ 或 $m=1$ 的情形已在 §136 中处理。为了计算对应于更大 $m$ 值的积分，我们注意到
+\[
+\frac{d}{dx}(x^{m-1}\sqrt{X})
+=(m-1)x^{m-2}\sqrt{X}+\frac{(ax+b)x^{m-1}}{\sqrt{X}}
+=\frac{\alpha x^{m}+\beta x^{m-1}+\gamma x^{m-2}}{\sqrt{X}},
+\]
+其中 $\alpha$、$\beta$、$\gamma$ 是常数，其值很容易算出。显然，对这一等式积分，便得到 (3) 型三个相继积分之间的关系。由于我们知道 $m=0$ 与 $m=1$ 时积分的值，便可依次算出它对一切其他 $m$ 值的值。
+
+(ii) 其次，可能有形如
+\begin{equation*}
+\int\frac{dx}{(x-p)^{m}\sqrt{X}} \tag{4}
+\end{equation*}
+的积分，其中 $p$ 是实数。若作代换 $x-p=1/t$，则这一积分化为关于 $t$ 的 (3) 型积分。
+
+(iii) 最后，可能有对应于 $G$ 的分母的复根的积分。我们只限于最简单的情形，即所有这样的根都是单根。在这种情形（参看 §130），$G$ 的一对共轭复根给出形如
+\begin{equation*}
+\int\frac{Lx+M}{(Ax^{2}+2Bx+C)\sqrt{ax^{2}+2bx+c}}\,dx \tag{5}
+\end{equation*}
+的积分。
+
+为了求这一积分的值，令
+\[
+x=\frac{\mu t+\nu}{t+1},
+\]
+其中 $\mu$ 与 $\nu$ 的选取使
+\[
+a\mu\nu+b(\mu+\nu)+c=0,\qquad
+A\mu\nu+B(\mu+\nu)+C=0;
+\]
+于是 $\mu$ 与 $\nu$ 是方程
+\[
+(aB-bA)\xi^{2}-(cA-aC)\xi+(bC-cB)=0
+\]
+的根。这一方程必有实根，因为它与习题 XLVI 第 12 题的方程 (1) 相同；因此必能找到满足我们要求的 $\mu$ 与 $\nu$ 的实数值。
+
+实行这一代换后便会发现，积分 (5) 取形式
+\begin{equation*}
+H\int\frac{t\,dt}{(\alpha t^{2}+\beta)\sqrt{\gamma t^{2}+\delta}}
++K\int\frac{dt}{(\alpha t^{2}+\beta)\sqrt{\gamma t^{2}+\delta}}.
+\tag{6}
+\end{equation*}
+其中第二个积分可经代换
+\[
+\frac{t}{\sqrt{\gamma t^{2}+\delta}}=u
+\]
+有理化，它给出
+\[
+\int\frac{dt}{(\alpha t^{2}+\beta)\sqrt{\gamma t^{2}+\delta}}
+=\int\frac{du}{\beta+(\alpha\delta-\beta\gamma)u^{2}}.
+\]
+最后，若在 (6) 的第一个积分中令 $t=1/u$，它便化为第二种类型的积分，因而可用刚刚说明的方法计算，即令 $u/\sqrt{\gamma+\delta u^{2}}=v$，也就是 $1/\sqrt{\gamma t^{2}+\delta}=v$。\footnote{这里说明的积分方法在 $a/A=b/B$ 时失效；但那时积分可经代换 $ax+b=t$ 化简。关于代数函数积分的进一步资料，见施托尔茨（Stolz）《微分与积分学纲要》（\textit{Grundzüge der Differential-und-integralrechnung}）第 1 卷第 331 页及以后；布罗姆维奇《初等积分》（Bowes and Bowes，1911）。格林希尔（G. Greenhill）爵士给出了另一种化简方法：见其《积分学一章》（\textit{A Chapter in the Integral Calculus}）第 12 页及以后，以及第 236 页所引作者的小册子。}
+
+\exgroup{L}
+\textbf{1.} 求下列积分的值：
+\[
+\int\frac{dx}{x\sqrt{x^{2}+2x+3}},\qquad
+\int\frac{dx}{(x-1)\sqrt{x^{2}+1}},\qquad
+\int\frac{dx}{(x+1)\sqrt{1+2x-x^{2}}}.
+\]
+
+\textbf{2.} 证明
+\[
+\int\frac{dx}{(x-p)\sqrt{(x-p)(x-q)}}
+=\frac{2}{q-p}\sqrt{\frac{x-q}{x-p}}.
+\]
+
+\textbf{3.} 若 $ag^{2}+ch^{2}=-\nu<0$，则
+\[
+\int\frac{dx}{(hx+g)\sqrt{ax^{2}+c}}
+=-\frac{1}{\sqrt{\nu}}\arctan\left[
+\frac{\sqrt{\nu(ax^{2}+c)}}{ch-agx}
+\right].
+\]
+
+\textbf{4.} 证明 $\int\dfrac{dx}{(x-x_{0})y}$（其中 $y^{2}=ax^{2}+2bx+c$）可表示为下列两种形式之一：
+\[
+-\frac{1}{y_{0}}\log\left|
+\frac{axx_{0}+b(x+x_{0})+c+yy_{0}}{x-x_{0}}
+\right|,\qquad
+\frac{1}{z_{0}}\arctan\left\{
+\frac{axx_{0}+b(x+x_{0})+c}{yz_{0}}
+\right\},
+\]
+视 $ax_{0}^{2}+2bx_{0}+c$ 为正且等于 $y_{0}^{2}$，或为负且等于 $-z_{0}^{2}$ 而定。
+
+\textbf{5.} 用代换 $y=\sqrt{ax^{2}+2bx+c}/(x-p)$ 证明
+\[
+\int\frac{dx}{(x-p)\sqrt{ax^{2}+2bx+c}}
+=\int\frac{dy}{\sqrt{\lambda y^{2}-\mu}},
+\]
+其中 $\lambda=ap^{2}+2bp+c$，$\mu=ac-b^{2}$。[这种化简方法很巧妙，但不如 §139 所说明的方法直接。]
+
+\textbf{6.} 证明积分
+\[
+\int\frac{dx}{x\sqrt{3x^{2}+2x+1}}
+\]
+可经代换 $x=(1+y^{2})/(3-y^{2})$ 有理化。（数学荣誉考试，1911。）
+
+\textbf{7.} 计算
+\[
+\int\frac{(x+1)\,dx}{(x^{2}+4)\sqrt{x^{2}+9}}.
+\]
+
+\textbf{8.} 计算
+\[
+\int\frac{dx}{(5x^{2}+12x+8)\sqrt{5x^{2}+2x-7}}.
+\]
+[应用 §139 的方法。$\mu$ 与 $\nu$ 满足的方程是 $\xi^{2}+3\xi+2=0$，于是 $\mu=-2$，$\nu=-1$，适当的代换是 $x=-(2t+1)/(t+1)$。这把积分化为
+\[
+-\int\frac{dt}{(4t^{2}+1)\sqrt{9t^{2}-4}}
+-\int\frac{t\,dt}{(4t^{2}+1)\sqrt{9t^{2}-4}}.
+\]
+其中第一个积分可令 $t/\sqrt{9t^{2}-4}=u$ 有理化，第二个可令 $1/\sqrt{9t^{2}-4}=v$ 有理化。]
+
+\textbf{9.} 计算
+\[
+\int\frac{(x+1)\,dx}{(2x^{2}-2x+1)\sqrt{3x^{2}-2x+1}},\qquad
+\int\frac{(x-1)\,dx}{(2x^{2}-6x+5)\sqrt{7x^{2}-22x+19}}.
+\]
+（数学荣誉考试，1911。）
+
+\textbf{10.} 证明积分 $\int R(x,y)\,dx$（其中 $y^{2}=ax^{2}+2bx+c$）可经代换 $t=(x-p)/(y+q)$ 有理化，其中 $(p,q)$ 是圆锥曲线 $y^{2}=ax^{2}+2bx+c$ 上的任一点。[当然，这一积分也可经代换 $t=(x-p)/(y-q)$ 有理化：参看 §134。]
+
+% ERRATA: §139 footnote text in source reads "putting $u/\sqrt{\gamma+\delta u^2}=u$, i.e. $1/\sqrt{\gamma t^2+\delta}=v$"; the first $=u$ should be $=v$. Translated with the correction.
+% ERRATA: §135 (2) reuses $a$ both as the coefficient in $y^2=ax^2+2bx+c$ and as the positive constant in $x^2\pm a^2$; translated as in the original.
+% ERRATA: Examples XLIX.13 as printed, $4x=-(b/a)\{t+(1/t)\}^2-(d/c)\{t-(1/t)\}^2$, does not rationalise both roots (e.g. $a=c=d=1$, $b=0$ gives $cx+d=1-\{t-(1/t)\}^2/4$, not a square of a rational function); the second sign should be $+$. Translated as printed; see exercises.
+% ERRATA: Examples L.6 as printed, $x=(1+y^2)/(3-y^2)$ does not rationalise $\int dx/(x\sqrt{3x^2+2x+1})$ (it gives $3x^2+2x+1=2(y^4+2y^2+9)/(3-y^2)^2$); a correct Euler substitution is $x=2(y-1)/(3-y^2)$. Translated as printed; see exercises.

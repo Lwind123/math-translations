@@ -1,0 +1,510 @@
+% Hardy《纯数学教程》第四章分块 ch04-04：§69--§74，习题 XXVII、XXVIII
+\hpar{69}{随 $n$ 稳定递增的 $n$ 的函数}
+$n$ 的函数中有一类特殊而特别重要的函数：当 $n$ 趋于 $\infty$ 时，
+它们的变化始终朝着同一方向，也就是说，随着 $n$ 增大，它们始终递增
+（或始终递减）。由于 $\phi(n)$ 始终递减时 $-\phi(n)$ 始终递增，
+没有必要把这两类函数分开讨论；因为对一类证明了的定理，
+立刻可以推广到另一类。
+
+\begin{definition}
+若对一切 $n$ 的值都有 $\phi(n+1)\geq\phi(n)$，
+则称函数 $\phi(n)$ 随 $n$ \emph{稳定递增}\index{wendingdizeng@稳定递增}。
+\end{definition}
+
+应当注意，我们并不排除 $\phi(n)$ 对几个 $n$ 的值取\emph{相同}值的情形；
+我们排除的只是可能发生的\emph{递减}。例如函数
+\[
+\phi(n)=2n+(-1)^{n},
+\]
+它当 $n=0,1,2,3,4,\dots$ 时的值为
+\[
+1,\ 1,\ 5,\ 5,\ 9,\ 9,\ \dots,
+\]
+便称它随 $n$ 稳定递增。我们的定义甚至包括从某个 $n$ 的值起保持常数的函数；
+例如按我们的定义，$\phi(n)=1$ 是稳定递增的。不过这类函数极其特殊，
+它们当 $n$ 趋于 $\infty$ 时的表现毫无疑问，
+所以定义中这一表面上的不协调并不是严重的缺陷。
+
+关于这一类函数，有一个极其重要的定理。
+
+\begin{theorem}
+若 $\phi(n)$ 随 $n$ 稳定递增，则或者 (i) 当 $n$ 趋于 $\infty$ 时
+$\phi(n)$ 趋于一个极限，或者 (ii) $\phi(n)\to+\infty$。
+\end{theorem}
+
+也就是说，一般函数的变化有\emph{五}种可能，
+而对这一特殊种类的函数却只有\emph{两}种。
+
+这个定理是戴德金（Dedekind）定理（§17）的一个简单推论。
+我们把实数 $\xi$ 分成两类 $L$ 与 $R$：若对某个 $n$ 的值有
+$\phi(n)\geq\xi$（于是当然对一切更大的 $n$ 也成立），就把 $\xi$ 放入 $L$；
+若对一切 $n$ 的值都有 $\phi(n)<\xi$，就把 $\xi$ 放入 $R$。
+
+类 $L$ 一定存在；类 $R$ 可能存在，也可能不存在。
+若它不存在，则任给一个数 $\Delta$，不论多大，
+当 $n$ 充分大时都有 $\phi(n)>\Delta$，于是
+\[
+\phi(n)\to+\infty.
+\]
+
+反之，若 $R$ 存在，则类 $L$ 与 $R$ 构成 §17 意义下实数的一个分割。
+设 $a$ 是与此分割对应的数，$\Delta$ 是任一正数。
+则对一切 $n$ 的值都有 $\phi(n)<a+\Delta$，而 $\Delta$ 是任意的，
+故 $\phi(n)\leq a$。另一方面，对某个 $n$ 的值有 $\phi(n)>a-\Delta$，
+因而对一切充分大的 $n$ 也如此。于是当 $n$ 充分大时
+\[
+a-\Delta<\phi(n)\leq a,
+\]
+即
+\[
+\phi(n)\to a.
+\]
+
+\begin{remark}
+应当注意，一般说来对一切 $n$ 的值都有 $\phi(n)<a$；
+因为若 $\phi(n)$ 对某个 $n$ 的值等于 $a$，
+则对一切更大的 $n$ 的值它也必须等于 $a$。
+因此，$\phi(n)$ 永远不能等于 $a$，
+除非 $\phi(n)$ 的值最终全部相同。若是后一种情形，
+$a$ 是 $L$ 的最大元；否则 $L$ 没有最大元。
+\end{remark}
+
+\begin{corollary}[1]
+若 $\phi(n)$ 随 $n$ 稳定递增，则它趋于一个极限还是趋于 $+\infty$，
+取决于能否找到一个数 $K$，使得对一切 $n$ 的值都有 $\phi(n)<K$。
+\end{corollary}
+
+后面我们将看到，这个推论极其有用。
+
+\begin{corollary}[2]
+若 $\phi(n)$ 随 $n$ 稳定递增，且对一切 $n$ 的值都有 $\phi(n)<K$，
+则 $\phi(n)$ 趋于一个极限，并且这个极限小于或等于 $K$。
+\end{corollary}
+
+应当注意，极限可能等于 $K$：例如若 $\phi(n)=3-(1/n)$，
+则 $\phi(n)$ 的每一个值都小于 $3$，但极限等于 $3$。
+
+\begin{corollary}[3]
+若 $\phi(n)$ 随 $n$ 稳定递增并趋于一个极限，则对一切 $n$ 的值都有
+\[
+\phi(n)\leq\lim\phi(n).
+\]
+\end{corollary}
+
+读者应当自己写出 $\phi(n)$ 随 $n$ 增大而\emph{递减}时相应的定理与推论。
+
+\hpar{70}{}
+这些定理的重大意义在于：它们给我们提供了一种方法
+（这是我们迄今所没有的），在许多情形下可以判定一个给定的 $n$ 的函数
+当 $n\to\infty$ 时是否趋于极限，
+\emph{而无须事先能够猜出或以其他方式推断出极限是什么}。
+若我们知道极限（如果存在的话）必须是什么，
+就可以使用判别式
+\[
+|\phi(n)-l|<\Delta\quad(n\geq n_{0}),
+\]
+例如在 $\phi(n)=1/n$ 的情形，极限显然只能是零。
+但设我们要判定
+\[
+\phi(n)=\left(1+\frac{1}{n}\right)^{n}
+\]
+是否趋于极限。在这种情形下，极限（如果存在的话）是什么并不明显；
+而且显然，上面那个涉及 $l$ 的判别式至少不能直接用来判定 $l$ 是否存在。
+
+\begin{remark}
+当然，这个判别式有时可以间接使用，
+用\emph{归谬法}证明 $l$ \emph{不可能}存在。
+例如若 $\phi(n)=(-1)^{n}$，则 $l$ 显然必须既等于 $1$ 又等于 $-1$，
+这是不可能的。
+\end{remark}
+
+\hpar{71}{§19 魏尔斯特拉斯定理的另一证明}
+§69 的结果使我们能够为 §19 中证明的那个重要定理给出另一个证明。
+
+把 $PQ$ 分成相等的两部分，其中至少有一部分必含有 $S$ 的无穷多个点。
+我们选取含有无穷多个点的那一半；若两半都含有，
+则选取左半边；并把所选的那一半记作 $P_{1}Q_{1}$（图 28）。
+若 $P_{1}Q_{1}$ 是左半边，则 $P_{1}$ 与 $P$ 是同一点。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % 区间 PQ, P1Q1, P2Q2, P3Q3 逐次二等分（示意）
+  \fill[lightblue] (0,3.0) rectangle (8,3.35);
+  \draw[deepblue,thick] (0,3.0) rectangle (8,3.35);
+  \node[left] at (0,3.18) {$P$};
+  \node[right] at (8,3.18) {$Q$};
+  \fill[lightorange] (0,2.2) rectangle (4,2.55);
+  \draw[softorange,thick] (0,2.2) rectangle (4,2.55);
+  \node[left] at (0,2.38) {$P_{1}$};
+  \node[right] at (4,2.38) {$Q_{1}$};
+  \fill[lightgreen] (2,1.4) rectangle (4,1.75);
+  \draw[softgreen,thick] (2,1.4) rectangle (4,1.75);
+  \node[left] at (2,1.58) {$P_{2}$};
+  \node[right] at (4,1.58) {$Q_{2}$};
+  \fill[lightpurple] (2,0.6) rectangle (3,0.95);
+  \draw[softpurple,thick] (2,0.6) rectangle (3,0.95);
+  \node[left] at (2,0.78) {$P_{3}$};
+  \node[right] at (3,0.78) {$Q_{3}$};
+  % S 的点
+  \foreach \x in {0.4,1.1,1.8,2.3,2.55,2.7,2.85,3.4,4.6,5.5,6.4,7.3}
+    \fill[softred] (\x,3.18) circle (1.6pt);
+  \foreach \x in {0.4,1.1,1.8,2.3,2.55,2.7,2.85,3.4}
+    \fill[softred] (\x,2.38) circle (1.6pt);
+  \foreach \x in {2.3,2.55,2.7,2.85,3.4}
+    \fill[softred] (\x,1.58) circle (1.6pt);
+  \foreach \x in {2.3,2.55,2.7,2.85}
+    \fill[softred] (\x,0.78) circle (1.6pt);
+  % 聚点 T
+  \draw[deepblue,thick,dashed] (2.65,0.25) -- (2.65,3.6);
+  \fill[deepblue] (2.65,0.25) circle (2.2pt);
+  \node[below] at (2.65,0.22) {$T$（聚点）};
+  \node[right] at (8.35,2.0) {每段为前段之半，};
+  \node[right] at (8.35,1.55) {且含 $S$ 的无穷多个点};
+\end{tikzpicture}
+\caption{图 28：逐次二等分区间 $PQ$，每段都含 $S$ 的无穷多个点，
+两端点共同趋于聚点 $T$（示意图）。}
+\end{figure}
+
+同样，把 $P_{1}Q_{1}$ 分成两半，其中至少有一半必含有 $S$ 的无穷多个点。
+我们选取这样的那一半 $P_{2}Q_{2}$；若两半都如此，则选取左半边。
+如此进行下去，我们可以定义一列区间
+\[
+PQ,\quad P_{1}Q_{1},\quad P_{2}Q_{2},\quad P_{3}Q_{3},\ \dots,
+\]
+其中每一段都是前一段的一半，并且每一段都含有 $S$ 的无穷多个点。
+
+点 $P,P_{1},P_{2},\dots$ 稳定地自左向右推进，
+因而 $P_{n}$ 趋于一个极限位置 $T$。同样 $Q_{n}$ 趋于一个极限位置 $T'$。
+但不论 $n$ 取何值，$TT'$ 显然小于 $P_{n}Q_{n}$；
+而 $P_{n}Q_{n}$ 等于 $PQ/2^{n}$，趋于零。
+因此 $T'$ 与 $T$ 重合，$P_{n}$ 与 $Q_{n}$ 都趋于 $T$。
+
+于是 $T$ 是 $S$ 的一个聚点\index{judian@聚点}。
+事实上，设 $\xi$ 是它的坐标，考虑形如 $(\xi-\Delta,\xi+\Delta)$ 的任一区间。
+若 $n$ 充分大，$P_{n}Q_{n}$ 将完全落在这个区间之内。\footnote
+{只要 $PQ/2^{n}<\Delta$，就必定如此。}
+因此 $(\xi-\Delta,\xi+\Delta)$ 含有 $S$ 的无穷多个点。
+
+\hpar{72}{$x^{n}$ 当 $n$ 趋于 $\infty$ 时的极限}
+让我们把 §69 的结果应用于特别重要的情形 $\phi(n)=x^{n}$。
+若 $x=1$，则 $\phi(n)=1$，$\lim\phi(n)=1$；
+若 $x=0$，则 $\phi(n)=0$，$\lim\phi(n)=0$，
+所以这两种特殊情形不必耽搁我们。
+
+先设 $x$ 为正数。则由于 $\phi(n+1)=x\phi(n)$，
+当 $x>1$ 时 $\phi(n)$ 随 $n$ 递增，
+当 $x<1$ 时 $\phi(n)$ 随 $n$ 增大而递减。
+
+若 $x>1$，则 $x^{n}$ 必或者趋于一个极限（显然必须大于 $1$），
+或者趋于 $+\infty$。设它趋于极限 $l$。
+则由习题 XXV 第 7 题，$\lim\phi(n+1)=\lim\phi(n)=l$；但
+\[
+\lim\phi(n+1)=\lim x\phi(n)=x\lim\phi(n)=xl,
+\]
+因而 $l=xl$；而 $x$ 与 $l$ 都大于 $1$，这是不可能的。因此
+\[
+x^{n}\to+\infty\quad(x>1).
+\]
+
+\begin{remark}
+\textbf{例。}读者可以给出另一个证明：用二项式定理证明，
+若 $\delta$ 为正数且 $x=1+\delta$，则 $x^{n}>1+n\delta$，
+从而
+\[
+x^{n}\to+\infty.
+\]
+\end{remark}
+
+另一方面，若 $x<1$，则 $x^{n}$ 是递减函数，
+因而必趋于一个极限或趋于 $-\infty$。
+由于 $x^{n}$ 为正数，第二种可能可以排除。
+于是设 $\lim x^{n}=l$，同上得 $l=xl$，故 $l$ 必须为零。因此
+\[
+\lim x^{n}=0\quad(0<x<1).
+\]
+
+\begin{remark}
+\textbf{例。}仿照前例证明：若 $0<x<1$，则 $(1/x)^{n}$ 趋于 $+\infty$，
+并由此推出 $x^{n}$ 趋于 $0$。
+\end{remark}
+
+最后还要考虑 $x$ 为负数的情形。
+若 $-1<x<0$ 且 $x=-y$，于是 $0<y<1$，
+则由前面的结果得 $\lim y^{n}=0$，因而 $\lim x^{n}=0$。
+若 $x=-1$，则 $x^{n}$ 显然振荡，交替取 $-1,1$ 两值。
+最后若 $x<-1$ 且 $x=-y$，于是 $y>1$，则 $y^{n}$ 趋于 $+\infty$，
+因而 $x^{n}$ 既取正值又取负值，
+其绝对值大于任一给定的数。因此 $x^{n}$ 无穷振荡。总结如下：
+\begin{alignat*}{2}
+&\phi(n)=x^{n}\to+\infty &&(x>1),\\
+&\lim\phi(n)=1 &&(x=1),\\
+&\lim\phi(n)=0 &&(-1<x<1),\\
+&\phi(n)\ \text{有限振荡} &&(x=-1),\\
+&\phi(n)\ \text{无穷振荡}\qquad &&(x<-1).
+\end{alignat*}
+
+\exgroup{XXVII}
+（注：这些习题特别重要，其中几道后面正文还要用到，
+因此应当非常仔细地研读。）
+
+\textbf{1.} 若 $\phi(n)$ 为正数，且对一切 $n$ 的值都有
+$\phi(n+1)>K\phi(n)$，其中 $K>1$，则 $\phi(n)\to+\infty$。
+
+[因为
+\[
+\phi(n)>K\phi(n-1)>K^{2}\phi(n-2)\dots>K^{\,n-1}\phi(1),
+\]
+而 $K^{n}\to\infty$，结论立刻由此得出。]
+
+\textbf{2.} 若上述条件只在 $n\geq n_{0}$ 时满足，结论仍然成立。
+
+\textbf{3.} 若 $\phi(n)$ 为正数，且 $\phi(n+1)<K\phi(n)$，
+其中 $0<K<1$，则 $\lim\phi(n)=0$。
+若条件只在 $n\geq n_{0}$ 时满足，结论也成立。
+
+\textbf{4.} 若当 $n\geq n_{0}$ 时 $|\phi(n+1)|<K|\phi(n)|$，
+且 $0<K<1$，则 $\lim\phi(n)=0$。
+
+\textbf{5.} 若 $\phi(n)$ 为正数，且
+$\lim\{\phi(n+1)\}/\{\phi(n)\}=l>1$，则 $\phi(n)\to+\infty$。
+
+[因为我们可以定出 $n_{0}$，使得当 $n\geq n_{0}$ 时
+$\{\phi(n+1)\}/\{\phi(n)\}>K>1$：例如可取 $K$ 为 $1$ 与 $l$ 的中点。
+然后应用习题 1。]
+
+\textbf{6.} 若 $\lim\{\phi(n+1)\}/\{\phi(n)\}=l$，
+其中 $l$ 的绝对值小于 $1$，则 $\lim\phi(n)=0$。
+[这由习题 4 推出，正如习题 5 由习题 1 推出一样。]
+
+\textbf{7.} 判定 $\phi(n)=n^{r}x^{n}$ 当 $n\to\infty$ 时的表现，
+其中 $r$ 是任一正整数。
+
+[若 $x=0$，则对一切 $n$ 的值都有 $\phi(n)=0$，且 $\phi(n)\to0$。
+在其他一切情形下
+\[
+\frac{\phi(n+1)}{\phi(n)}=\left(\frac{n+1}{n}\right)^{r}x\to x.
+\]
+先设 $x$ 为正数。则当 $x>1$ 时 $\phi(n)\to+\infty$（习题 5），
+当 $x<1$ 时 $\phi(n)\to0$（习题 6）。
+若 $x=1$，则 $\phi(n)=n^{r}\to+\infty$。
+再设 $x$ 为负数。则当 $|x|\geq1$ 时
+$|\phi(n)|=n^{r}|x|^{n}$ 趋于 $+\infty$，
+当 $|x|<1$ 时趋于 $0$。因此当 $x\leq-1$ 时 $\phi(n)$ 无穷振荡，
+当 $-1<x<0$ 时 $\phi(n)\to0$。]
+
+\textbf{8.} 用同样的方法讨论 $n^{-r}x^{n}$。
+[结果相同，只是当 $x=1$ 或 $-1$ 时 $\phi(n)\to0$。]
+
+\textbf{9.} 列一张表，说明对一切实数值 $x$ 以及一切正、负整数值 $k$，
+$n^{k}x^{n}$ 当 $n\to\infty$ 时如何表现。
+
+[读者将会注意到，除 $x=1$ 或 $-1$ 的特殊情形外，
+$k$ 的值无关紧要。由于不论 $k$ 为正为负都有
+$\lim\{(n+1)/n\}^{k}=1$，比值 $\phi(n+1)/\phi(n)$ 的极限只取决于 $x$，
+而 $\phi(n)$ 的表现一般由因子 $x^{n}$ 主导。
+因子 $n^{k}$ 只有当 $x$ 的绝对值等于 $1$ 时才起作用。]
+
+\textbf{10.} 证明：若 $x$ 为正数，则当 $n\to\infty$ 时 $\sqrt[n]{x}\to1$。
+[例如设 $x>1$。则 $x,\sqrt{x},\sqrt[3]{x},\dots$ 是递减序列，
+且对一切 $n$ 的值都有 $\sqrt[n]{x}>1$。
+于是 $\sqrt[n]{x}\to l$，其中 $l\geq1$。
+但若 $l>1$，我们可以找到任意大的 $n$ 的值，
+使得 $\sqrt[n]{x}>l$，即 $x>l^{n}$；
+而当 $n\to\infty$ 时 $l^{n}\to+\infty$，这是不可能的。]
+
+\textbf{11.} $\sqrt[n]{n}\to1$。
+[因为当 $(n+1)^{n}<n^{n+1}$，
+即 $\{1+(1/n)\}^{n}<n$ 时，
+$\sqrt[n+1]{n+1}<\sqrt[n]{n}$，
+而这在 $n\geq3$ 时肯定成立（证明见 §73）。
+于是 $\sqrt[n]{n}$ 从 $3$ 起随 $n$ 增大而递减，
+又始终大于 $1$，故趋于一个大于或等于 $1$ 的极限。
+但若 $\sqrt[n]{n}\to l$ 且 $l>1$，则 $n>l^{n}$，
+而当 $n$ 充分大时这肯定不成立，
+因为 $l^{n}/n$ 随 $n$ 趋于 $+\infty$（习题 7、8）。]
+
+\textbf{12.} $\sqrt[n]{n!}\to+\infty$。
+[不论 $\Delta$ 多大，只要 $n$ 充分大，就有 $n!>\Delta^{n}$。
+因为若 $u_{n}=\Delta^{n}/n!$，则 $u_{n+1}/u_{n}=\Delta/(n+1)$，
+当 $n\to\infty$ 时趋于零，所以 $u_{n}$ 也趋于零（习题 6）。]
+
+\textbf{13.} 证明：若 $-1<x<1$，则
+\[
+u_{n}=\frac{m(m-1)\dots(m-n+1)}{n!}x^{n}=\binom{m}{n}x^{n}
+\]
+当 $n\to\infty$ 时趋于零。
+
+[若 $m$ 是正整数，则当 $n>m$ 时 $u_{n}=0$。否则
+\[
+\frac{u_{n+1}}{u_{n}}=\frac{m-n}{n+1}x\to-x,
+\]
+除非 $x=0$。]
+
+\hpar{73}{$\left(1+\frac{1}{n}\right)^{n}$ 的极限}
+当 $\phi(n)=\{1+1/n\}^{n}$ 时，
+出现了一个较难的问题，可以借助 §69 解决。
+
+由二项式定理\footnote{这里用到的正整数指数的二项式定理，
+是初等代数的一个定理。定理的其他情形属于无穷级数理论，
+后面再讨论。}可得
+\begin{multline*}
+\left(1+\frac{1}{n}\right)^{n}
+=1+n\cdot\frac{1}{n}+\frac{n(n-1)}{1\cdot2}\,\frac{1}{n^{2}}+\dots\\
++\frac{n(n-1)\dots(n-n+1)}{1\cdot2\dots n}\,\frac{1}{n^{n}}\\
+=1+1+\frac{1}{1\cdot2}\left(1-\frac{1}{n}\right)
++\frac{1}{1\cdot2\cdot3}\left(1-\frac{1}{n}\right)
+\left(1-\frac{2}{n}\right)+\dots\\
++\frac{1}{1\cdot2\dots n}
+\left(1-\frac{1}{n}\right)
+\left(1-\frac{2}{n}\right)\dots
+\left(1-\frac{n-1}{n}\right).
+\end{multline*}
+
+这个表达式的第 $(p+1)$ 项，即
+\[
+\frac{1}{1\cdot2\dots p}
+\left(1-\frac{1}{n}\right)
+\left(1-\frac{2}{n}\right)\dots
+\left(1-\frac{p-1}{n}\right),
+\]
+是正的，并且是 $n$ 的递增函数，
+而项数也随 $n$ 增大而增加。
+因此 $\left(1+\frac{1}{n}\right)^{n}$ 随 $n$ 递增，
+从而当 $n\to\infty$ 时或者趋于一个极限，或者趋于 $+\infty$。
+
+但
+\begin{align*}
+\left(1+\frac{1}{n}\right)^{n}
+&<1+1+\frac{1}{1\cdot2}+\frac{1}{1\cdot2\cdot3}
++\dots+\frac{1}{1\cdot2\cdot3\dots n}\\
+&<1+1+\frac{1}{2}+\frac{1}{2^{2}}+\dots+\frac{1}{2^{\,n-1}}<3.
+\end{align*}
+
+因此 $\left(1+\frac{1}{n}\right)^{n}$ 不可能趋于 $+\infty$，于是
+\[
+\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^{n}=e,
+\]
+其中 $e$ 是一个满足 $2<e\leq3$ 的数。
+
+\hpar{74}{几个代数引理}
+现在证明一系列初等不等式是方便的，它们后面会对我们有用。
+
+\textbf{(i)} 显然，若 $\alpha>1$ 且 $r$ 是正整数，则
+\[
+r\alpha^{r}>\alpha^{r-1}+\alpha^{r-2}+\dots+1.
+\]
+把这个不等式两边乘以 $\alpha-1$，得
+\[
+r\alpha^{r}(\alpha-1)>\alpha^{r}-1;
+\]
+再在两边各加上 $r(\alpha^{r}-1)$，并除以 $r(r+1)$，得
+\[
+\frac{\alpha^{r+1}-1}{r+1}>\frac{\alpha^{r}-1}{r}\quad(\alpha>1).
+\qquad(1)
+\]
+类似地可以证明
+\[
+\frac{1-\beta^{r+1}}{r+1}<\frac{1-\beta^{r}}{r}\quad(0<\beta<1).
+\qquad(2)
+\]
+
+由此可知，若 $r$ 与 $s$ 是正整数且 $r>s$，则
+\[
+\frac{\alpha^{r}-1}{r}>\frac{a^{s}-1}{s},\quad
+\frac{1-\beta^{r}}{r}<\frac{1-\beta^{s}}{s}.
+\qquad(3)
+\]
+这里 $0<\beta<1<\alpha$。特别地，当 $s=1$ 时有
+\[
+\alpha^{r}-1>r(\alpha-1),\quad
+1-\beta^{r}<r(1-\beta).
+\qquad(4)
+\]
+
+\textbf{(ii)} 不等式 (3) 与 (4) 是在 $r$ 与 $s$ 为正整数的假设下证明的。
+但不难看出，它们在更一般的假设下也成立，
+即 $r$ 与 $s$ 是任意正有理数。
+例如考虑不等式 (3) 的第一个。设 $r=a/b$，$s=c/d$，
+其中 $a,b,c,d$ 是正整数；于是 $ad>bc$。
+若令 $\alpha=\gamma^{bd}$，该不等式化为
+\[
+(\gamma^{ad}-1)/ad>(\gamma^{bc}-1)/bc;
+\]
+而这我们已经证明了。同样的论证适用于其余不等式；
+并且显然可以用类似的方法证明：若 $s$ 是小于 $1$ 的正有理数，则
+\[
+\alpha^{s}-1<s(\alpha-1),\quad
+1-\beta^{s}>s(1-\beta).
+\qquad(5)
+\]
+
+\textbf{(iii)} 在下文中应当理解，
+\emph{所有字母都表示正数，$r$ 与 $s$ 是有理数，
+并且 $\alpha$ 与 $r$ 大于 $1$，$\beta$ 与 $s$ 小于 $1$}。
+在 (4) 中以 $1/\beta$ 代 $\alpha$、以 $1/\alpha$ 代 $\beta$，得
+\[
+\alpha^{r}-1<r\alpha^{r-1}(\alpha-1),\quad
+1-\beta^{r}>r\beta^{r-1}(1-\beta).
+\qquad(6)
+\]
+类似地，由 (5) 推出
+\[
+\alpha^{s}-1>s\alpha^{s-1}(\alpha-1),\quad
+1-\beta^{s}<s\beta^{s-1}(1-\beta).
+\qquad(7)
+\]
+
+合并 (4) 与 (6)，可见
+\[
+r\alpha^{r-1}(\alpha-1)>\alpha^{r}-1>r(\alpha-1).
+\qquad(8)
+\]
+以 $x/y$ 代 $\alpha$，得
+\[
+rx^{r-1}(x-y)>x^{r}-y^{r}>ry^{r-1}(x-y)
+\qquad(9)
+\]
+（若 $x>y>0$）。而同样的论证应用于 (5) 与 (7)，给出
+\[
+sx^{s-1}(x-y)<x^{s}-y^{s}<sy^{s-1}(x-y).
+\qquad(10)
+\]
+
+\exgroup{XXVIII}
+
+\textbf{1.} 对 $r=2,3$ 验证 (9)，对 $s=\frac{1}{2},\frac{1}{3}$ 验证 (10)。
+
+\textbf{2.} 证明当 $y>x>0$ 时 (9) 与 (10) 也成立。
+
+\textbf{3.} 证明 (9) 对 $r<0$ 也成立。
+[见 Chrystal 的 \textit{Algebra} 第 ii 卷，第 43--45 页。]
+
+\textbf{4.} 若当 $n\to\infty$ 时 $\phi(n)\to l$，其中 $l>0$，
+则 $\phi^{k}\to l^{k}$，$k$ 是任意有理数。
+
+[由 §66 定理 III，我们可以设 $k>0$；
+并且可以设 $\frac{1}{2}l<\phi<2l$，
+这从某个 $n$ 的值起肯定成立。若 $k>1$，则
+\[
+k\phi^{k-1}(\phi-l)>\phi^{k}-l^{k}>kl^{k-1}(\phi-l)
+\]
+或
+\[
+kl^{k-1}(l-\phi)>l^{k}-\phi^{k}>k\phi^{k-1}(l-\phi),
+\]
+视 $\phi>l$ 还是 $\phi<l$ 而定。
+由此可知，$|\phi^{k}-l^{k}|$ 与 $|\phi-l|$ 之比
+介于 $k(\frac{1}{2}l)^{k-1}$ 与 $k(2l)^{k-1}$ 之间。
+当 $0<k<1$ 时证明类似。
+当 $l=0$、$k>0$ 时结论仍然成立。]
+
+\textbf{5.} 把习题 XXVII 第 7、8、9 题的结果推广到
+$r$ 或 $k$ 为任意有理数的情形。
+
+% 原书小字注记自此开始（§75 在下一块 ch04-05 内，注记在该块内结束），
+% 本块不开启未闭合环境，以免分块拼接时环境跨块未闭合。
+% ERRATA: §74 式 (3) 原文作 (a^s-1)/s，其中 a 应为 \alpha
+%   （原文 "the inequality ... \frac{a^{s}-1}{s}"），照译保留并在此记录。
+% ERRATA: §70--§71 与 §73--§74 在原书中置于小字 Remark 环境内，
+%   译文按正文排版，内容无删减，仅字号与原书不同。

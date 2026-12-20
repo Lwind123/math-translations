@@ -1,0 +1,319 @@
+% Hardy《纯数学教程》第八章分块 ch08-03：§177--§179，习题 LXXIII--LXXV
+\hpar{177}{无穷积分}
+§174 的积分判别法\index{jifenpanbiefa@积分判别法}表明，若 $\phi(x)$ 是 $x$ 的一个正的递减函数，则级数 $\sum\phi(n)$ 收敛还是发散，取决于积分函数 $\Phi(x)$ 当 $x\to\infty$ 时是否趋于一个极限。设它确实趋于一个极限，并且
+\[
+\lim_{x\to\infty}\int_{1}^{x}\phi(t)\,dt=l.
+\]
+这时我们说\emph{积分
+\[
+\int_{1}^{\infty}\phi(t)\,dt
+\]
+\emph{收敛}，其值为 $l$}；并称这个积分为\emph{无穷积分}\index{wugongjifen@无穷积分}。
+
+到目前为止我们假定 $\phi(t)$ 为正且递减。但把定义推广到其他情形是很自然的。下限取为 $1$ 也没有什么特别之处。因此我们引出如下定义：
+
+\begin{definition}
+若 $\phi(t)$ 是 $t$ 的函数，当 $t\geq a$ 时连续，并且
+\[
+\lim_{x\to\infty}\int_{a}^{x}\phi(t)\,dt=l,
+\]
+则我们说无穷积分
+\[
+\int_{a}^{\infty}\phi(t)\,dt\qquad (1)
+\]
+收敛，其值为 $l$。
+\end{definition}
+
+第七章所定义的上下限为 $a$ 与 $A$ 的通常积分，我们有时与之对照，称为\emph{有限}积分。
+
+另一方面，当
+\[
+\int_{a}^{x}\phi(t)\,dt\to\infty
+\]
+时，我们说该积分\emph{发散}到 $\infty$；发散到 $-\infty$ 的定义类似。最后，当这些情形都不发生时，我们说该积分当 $x\to\infty$ 时\emph{振荡}，是\emph{有限振荡}还是\emph{无限振荡}，视情形而定。
+
+这些定义引出以下几点说明。
+
+\begin{remark}
+\textbf{(i)} 若记
+\[
+\int_{a}^{x}\phi(t)\,dt=\Phi(x),
+\]
+则该积分收敛、发散还是振荡，取决于 $\Phi(x)$ 当 $x\to\infty$ 时是趋于一个极限、趋于 $\infty$（或 $-\infty$），还是振荡。若 $\Phi(x)$ 趋于一个极限，我们可以把它记作 $\Phi(\infty)$，则该积分的值就是 $\Phi(\infty)$。更一般地，若 $\Phi(x)$ 是 $\phi(x)$ 的任一积分函数，则该积分的值为 $\Phi(\infty)-\Phi(a)$。
+
+\textbf{(ii)} 在 $\phi(t)$ 恒为正的特殊情形下，显然 $\Phi(x)$ 是 $x$ 的递增函数。因此只可能有两种情形：收敛，或者发散到 $\infty$。
+
+\textbf{(iii)} 积分 (1) 当然依赖于 $a$，但与 $t$ 完全无关；把 $t$ 换成任何其他字母，积分的值丝毫不变（参看 §157）。
+
+\textbf{(iv)} 读者当然不会因为用\emph{无穷积分}一词来表示像 $2$ 或 $\frac12\pi$ 这样有确定值的量而感到困惑。无穷积分与有限积分的区别，类似于无穷级数与有限级数的区别：没有人会以为无穷级数必然发散。
+
+\textbf{(v)} 积分 $\displaystyle\int_{a}^{x}\phi(t)\,dt$ 在 §156 与 §157 中定义为一个\emph{单重}极限，即某个有限和的极限。因此无穷积分是\emph{极限的极限}，也就是所谓\emph{叠极限}。事实上，无穷积分的概念本质上比有限积分更复杂，它是有限积分的一种发展。
+
+\textbf{(vi)} §174 的积分判别法现在可以表述为：若 $\phi(x)$ 为正且随 $x$ 增大而稳定递减，则无穷级数 $\sum\phi(n)$ 与无穷积分 $\displaystyle\int_{1}^{\infty}\phi(x)\,dx$ 同时收敛或同时发散。
+
+\textbf{(vii)} 读者不难仿照 §77 的 (1)--(6) 式，为无穷积分陈述并证明类似的定理。例如，与 (2) 式对应的结果是：若 $\displaystyle\int_{a}^{\infty}\phi(x)\,dx$ 收敛，且 $b>a$，则 $\displaystyle\int_{b}^{\infty}\phi(x)\,dx$ 也收敛，并且
+\[
+\int_{a}^{\infty}\phi(x)\,dx=\int_{a}^{b}\phi(x)\,dx+\int_{b}^{\infty}\phi(x)\,dx.
+\]
+\end{remark}
+
+\hpar{178}{$\phi(x)$ 为正的情形}
+很自然要问：关于 §177 的无穷积分 (1) 的收敛与发散，有哪些与 §167 的定理 A--D 类似的一般定理？定理 A 对积分也成立，我们已在 §177 的 (ii) 中看到。与定理 B 对应的是如下定理：积分 (1) 收敛的充要条件是，能够找到一个常数 $K$，使得对一切大于 $a$ 的 $x$ 都有
+\[
+\int_{a}^{x}\phi(t)\,dt<K.
+\]
+
+类似地，与定理 C 对应，我们有如下定理：若 $\displaystyle\int_{a}^{\infty}\phi(x)\,dx$ 收敛，且对一切大于 $a$ 的 $x$ 都有 $\psi(x)\leq K\phi(x)$，则 $\displaystyle\int_{a}^{\infty}\psi(x)\,dx$ 收敛，并且
+\[
+\int_{a}^{\infty}\psi(x)\,dx\leq K\int_{a}^{\infty}\phi(x)\,dx.
+\]
+相应的发散判别法留给读者自己陈述。
+
+我们可以注意，达朗贝尔（d'Alembert）判别法（§168）依赖于相继两项的概念，对积分没有类似的结果；而柯西判别法的类似结果也不太重要，无论如何，也要等我们更细致地研究函数 $\phi(x)=r^{x}$ 的理论之后（我们将在第九章这样做）才能陈述。最重要的特殊判别法，是通过与积分
+\[
+\int_{a}^{\infty}\frac{dx}{x^{s}}\quad(a>0)
+\]
+比较得到的；这个积分的收敛与发散我们已在 §175 中研究过。判别法如下：若当 $x\geq a$ 时 $\phi(x)<Kx^{-s}$，其中 $s>1$，则 $\displaystyle\int_{a}^{\infty}\phi(x)\,dx$ 收敛；若当 $x\geq a$ 时 $\phi(x)>Kx^{-s}$，其中 $s\leq1$，则该积分发散；特别地，若 $\lim x^{s}\phi(x)=l$，其中 $l>0$，则该积分收敛还是发散，取决于 $s>1$ 还是 $s\leq1$。
+
+\begin{remark}
+收敛无穷级数有一个基本性质，在这一点上无穷级数与无穷积分的类比失效了。若 $\sum\phi(n)$ 收敛，则 $\phi(n)\to0$；但即使 $\phi(x)$ 恒为正，由 $\displaystyle\int_{a}^{\infty}\phi(x)\,dx$ 收敛也\emph{并不}总能推出 $\phi(x)\to0$。
+
+例如考虑函数 $\phi(x)$，其图像如图中粗线所示。这里对应于点 $x=1,2,3,\dots$ 的各峰的高度都是 $1$，对应于 $x=n$ 的峰的宽度是 $2/(n+1)^{2}$。该峰的面积是 $1/(n+1)^{2}$，显然对 $\xi$ 的任何值都有
+\[
+\int_{0}^{\xi}\phi(x)\,dx<\sum_{0}^{\infty}\frac{1}{(n+1)^{2}},
+\]
+所以 $\displaystyle\int_{0}^{\infty}\phi(x)\,dx$ 收敛；但 $\phi(x)\to0$ 并不成立。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \draw[->,gray] (-0.3,0) -- (6.4,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.25) -- (0,3.1) node[above] {$y=\phi(x)$};
+  \draw[dashed,softred] (0,2.4) -- (6.1,2.4);
+  \node[softred,left] at (0,2.4) {$1$};
+  % peaks at n=1..5, widths exaggerated for visibility, decreasing
+  \foreach \n/\w/\col in {1/0.42/lightblue,2/0.28/lightorange,3/0.20/lightgreen,4/0.15/lightpurple,5/0.11/lightred}{
+    \fill[\col] (\n-\w,0) -- (\n,2.4) -- (\n+\w,0) -- cycle;
+    \draw[deepblue,very thick] (\n-\w,0) -- (\n,2.4) -- (\n+\w,0);
+    \node[below] at (\n,-0.08) {$\n$};
+  }
+  \draw[deepblue,very thick] (0,0) -- (0.58,0);
+  \draw[deepblue,very thick] (1.42,0) -- (1.72,0);
+  \draw[deepblue,very thick] (2.28,0) -- (2.80,0);
+  \draw[deepblue,very thick] (3.20,0) -- (3.85,0);
+  \draw[deepblue,very thick] (4.15,0) -- (4.89,0);
+  \draw[deepblue,very thick] (5.11,0) -- (6.1,0);
+  \node[softorange,above] at (3,2.55) {各峰高度均为 $1$};
+  \node[softgreen] at (3,-0.75) {$x=n$ 处峰宽 $2/(n+1)^{2}$，峰面积 $1/(n+1)^{2}$};
+\end{tikzpicture}
+\caption{图 50：积分收敛而 $\phi(x)\not\to0$ 的函数（峰宽已放大，示意图）}
+\end{figure}
+\end{remark}
+
+\exgroup{LXXIII}
+\textbf{1.} 积分
+\[
+\int_{a}^{\infty}\frac{\alpha x^{r}+\beta x^{r-1}+\dots+\lambda}{Ax^{s}+Bx^{s-1}+\dots+L}\,dx,
+\]
+其中 $\alpha$ 与 $A$ 为正，$a$ 大于分母的最大根；当 $s>r+1$ 时该积分收敛，否则发散。
+
+\textbf{2.} 下列积分中哪些收敛？
+$\displaystyle\int_{a}^{\infty}\frac{dx}{\sqrt{x}}$，
+$\displaystyle\int_{a}^{\infty}\frac{dx}{x^{4/3}}$，
+\[
+\int_{a}^{\infty}\frac{dx}{c^{2}+x^{2}},\quad
+\int_{a}^{\infty}\frac{x\,dx}{c^{2}+x^{2}},\quad
+\int_{a}^{\infty}\frac{x^{2}\,dx}{c^{2}+x^{2}},\quad
+\int_{a}^{\infty}\frac{x^{2}\,dx}{\alpha+2\beta x^{2}+\gamma x^{4}}.
+\]
+前两个积分中假定 $a>0$，最后一个积分中假定 $a$ 大于分母的最大根（如果有的话）。
+
+\textbf{3.} 积分
+\[
+\int_{a}^{\xi}\cos x\,dx,\quad
+\int_{a}^{\xi}\sin x\,dx,\quad
+\int_{a}^{\xi}\cos(\alpha x+\beta)\,dx
+\]
+当 $\xi\to\infty$ 时有限振荡。
+
+\textbf{4.} 积分
+\[
+\int_{a}^{\xi}x\cos x\,dx,\quad
+\int_{a}^{\xi}x^{2}\sin x\,dx,\quad
+\int_{a}^{\xi}x^{n}\cos(\alpha x+\beta)\,dx,
+\]
+其中 $n$ 是任意正整数，当 $\xi\to\infty$ 时无限振荡。
+
+\textbf{5.} \emph{积分到 $-\infty$。} 若 $\displaystyle\int_{\xi}^{a}\phi(x)\,dx$ 当 $\xi\to-\infty$ 时趋于极限 $l$，则我们说 $\displaystyle\int_{-\infty}^{a}\phi(x)\,dx$ 收敛且等于 $l$。这类积分的性质与前面几节所讨论的积分在各方面都类似：读者不难自己把它们陈述出来。
+
+\textbf{6.} \emph{从 $-\infty$ 到 $+\infty$ 的积分。} 若积分
+\[
+\int_{-\infty}^{a}\phi(x)\,dx,\quad
+\int_{a}^{\infty}\phi(x)\,dx
+\]
+都收敛，其值分别为 $k$、$l$，则我们说
+\[
+\int_{-\infty}^{\infty}\phi(x)\,dx
+\]
+收敛，其值为 $k+l$。
+
+\textbf{7.} 证明
+\[
+\int_{-\infty}^{0}\frac{dx}{1+x^{2}}=\int_{0}^{\infty}\frac{dx}{1+x^{2}}=\frac12\int_{-\infty}^{\infty}\frac{dx}{1+x^{2}}=\frac12\pi.
+\]
+
+\textbf{8.} 一般地证明
+\[
+\int_{-\infty}^{\infty}\phi(x^{2})\,dx=2\int_{0}^{\infty}\phi(x^{2})\,dx,
+\]
+只要积分 $\displaystyle\int_{0}^{\infty}\phi(x^{2})\,dx$ 收敛。
+
+\textbf{9.} 证明：若 $\displaystyle\int_{0}^{\infty}x\phi(x^{2})\,dx$ 收敛，则 $\displaystyle\int_{-\infty}^{\infty}x\phi(x^{2})\,dx=0$。
+
+\textbf{10.} \emph{§173 阿贝尔定理的类似结果。}\emph{若 $\phi(x)$ 为正且稳定递减，且 $\displaystyle\int_{a}^{\infty}\phi(x)\,dx$ 收敛，则 $x\phi(x)\to0$。}证明这一点：（a）借助阿贝尔定理与积分判别法；（b）直接证明，论证与 §173 类似。
+
+\textbf{11.} 若 $a=x_{0}<x_{1}<x_{2}<\dots$ 且 $x_{n}\to\infty$，并记 $\displaystyle u_{n}=\int_{x_{n}}^{x_{n+1}}\phi(x)\,dx$，则 $\displaystyle\int_{a}^{\infty}\phi(x)\,dx$ 的收敛蕴含 $\sum u_{n}$ 的收敛。若 $\phi(x)$ 恒为正，则逆命题也成立。[逆命题一般不成立，可由 $\phi(x)=\cos x$、$x_{n}=n\pi$ 的例子看出。]
+
+\hpar{179}{换元法与分部积分法对无穷积分的应用}
+§161 中讨论的定积分变换法则，可以推广到无穷积分。
+
+\textbf{(1)} \emph{换元变换。}设
+\[
+\int_{a}^{\infty}\phi(x)\,dx\qquad (1)
+\]
+收敛。再设对一切大于 $a$ 的 $\xi$，如 §161 中那样有
+\[
+\int_{a}^{\xi}\phi(x)\,dx=\int_{b}^{\tau}\phi\{f(t)\}f'(t)\,dt,\qquad (2)
+\]
+其中 $a=f(b)$，$\xi=f(\tau)$。最后设函数关系 $x=f(t)$ 使得当 $t\to\infty$ 时 $x\to\infty$。那么在 (2) 式中令 $\tau$（从而 $\xi$）趋于 $\infty$，便看到积分
+\[
+\int_{b}^{\infty}\phi\{f(t)\}f'(t)\,dt\qquad (3)
+\]
+收敛且等于积分 (1)。
+
+另一方面，也可能当 $\tau\to-\infty$ 或 $\tau\to c$ 时 $\xi\to\infty$。在第一种情形下得到
+\[
+\begin{aligned}
+\int_{a}^{\infty}\phi(x)\,dx
+&=\lim_{\tau\to-\infty}\int_{b}^{\tau}\phi\{f(t)\}f'(t)\,dt\\
+&=-\lim_{\tau\to-\infty}\int_{\tau}^{b}\phi\{f(t)\}f'(t)\,dt
+=-\int_{-\infty}^{b}\phi\{f(t)\}f'(t)\,dt.
+\end{aligned}
+\]
+在第二种情形下得到
+\[
+\int_{a}^{\infty}\phi(x)\,dx=\lim_{\tau\to c}\int_{b}^{\tau}\phi\{f(t)\}f'(t)\,dt.\qquad (4)
+\]
+我们将在 §181 回到这个等式。
+
+当然，对于积分
+\[
+\int_{-\infty}^{a}\phi(x)\,dx,\quad
+\int_{-\infty}^{\infty}\phi(x)\,dx
+\]
+也有相应的结果，不值得详细列出：读者可以自己陈述。
+
+\exgroup{LXXIV}
+\textbf{1.} 借助换元 $x=t^{\alpha}$ 证明：若 $s>1$ 且 $\alpha>0$，则
+\[
+\int_{1}^{\infty}x^{-s}\,dx=\alpha\int_{1}^{\infty}t^{\alpha(1-s)-1}\,dt;
+\]
+并直接计算每个积分的值来验证这一结果。
+
+\textbf{2.} 若 $\displaystyle\int_{a}^{\infty}\phi(x)\,dx$ 收敛，则它等于
+\[
+\alpha\int_{(a-\beta)/\alpha}^{\infty}\phi(\alpha t+\beta)\,dt,\quad
+-\alpha\int_{-\infty}^{(a-\beta)/\alpha}\phi(\alpha t+\beta)\,dt
+\]
+两者之一，视 $\alpha$ 为正还是为负而定。
+
+\textbf{3.} 若 $\phi(x)$ 是 $x$ 的一个正的稳定递减函数，$\alpha$ 与 $\beta$ 是任意正数，则级数 $\sum\phi(n)$ 的收敛蕴含级数 $\sum\phi(\alpha n+\beta)$ 的收敛，反之亦然。
+
+[作换元 $x=\alpha t+\beta$ 立即得到：积分
+\[
+\int_{a}^{\infty}\phi(x)\,dx,\quad
+\int_{(a-\beta)/\alpha}^{\infty}\phi(\alpha t+\beta)\,dt
+\]
+同时收敛或同时发散。再用积分判别法。]
+
+\textbf{4.} 证明
+\[
+\int_{1}^{\infty}\frac{dx}{(1+x)\sqrt{x}}=\frac12\pi.
+\]
+
+[令 $x=t^{2}$。]
+
+\textbf{5.} 证明
+\[
+\int_{0}^{\infty}\frac{\sqrt{x}}{(1+x)^{2}}\,dx=\frac12\pi.
+\]
+
+[令 $x=t^{2}$ 并分部积分。]
+
+\textbf{6.} 若当 $x\to\infty$ 时 $\phi(x)\to h$，当 $x\to-\infty$ 时 $\phi(x)\to k$，则
+\[
+\int_{-\infty}^{\infty}\{\phi(x-a)-\phi(x-b)\}\,dx=-(a-b)(h-k).
+\]
+
+[因为
+\[
+\begin{aligned}
+\int_{-\xi'}^{\xi}\{\phi(x-a)-\phi(x-b)\}\,dx
+&=\int_{-\xi'}^{\xi}\phi(x-a)\,dx-\int_{-\xi'}^{\xi}\phi(x-b)\,dx\\
+&=\int_{-\xi'-a}^{\xi-a}\phi(t)\,dt-\int_{-\xi'-b}^{\xi-b}\phi(t)\,dt\\
+&=\int_{-\xi'-a}^{-\xi'-b}\phi(t)\,dt-\int_{\xi-a}^{\xi-b}\phi(t)\,dt.
+\end{aligned}
+\]
+这两个积分中的第一个可以写成
+\[
+(a-b)k+\int_{-\xi'-a}^{-\xi'-b}\rho\,dt
+\]
+的形式，其中当 $\xi'\to\infty$ 时 $\rho\to0$，而最后一个积分的模小于或等于 $|a-b|\kappa$，其中 $\kappa$ 是 $\rho$ 在区间 $[-\xi'-a,-\xi'-b]$ 上的最大值。因此
+\[
+\int_{-\xi'-a}^{-\xi'-b}\phi(t)\,dt\to(a-b)k.
+\]
+第二个积分可以类似地讨论。]
+
+\textbf{(2)} \emph{分部积分。}分部积分公式（§161）是
+\[
+\int_{a}^{\xi}f(x)\phi'(x)\,dx=f(\xi)\phi(\xi)-f(a)\phi(a)-\int_{a}^{\xi}f'(x)\phi(x)\,dx.
+\]
+
+现在设 $\xi\to\infty$。那么若上式中涉及 $\xi$ 的三项中有任意两项趋于极限，第三项也趋于极限，于是得到
+\[
+\int_{a}^{\infty}f(x)\phi'(x)\,dx=\lim_{\xi\to\infty}f(\xi)\phi(\xi)-f(a)\phi(a)-\int_{a}^{\infty}f'(x)\phi(x)\,dx.
+\]
+当然，对积分到 $-\infty$ 或从 $-\infty$ 到 $\infty$ 的积分也有类似的结果。
+
+\exgroup{LXXV}
+\textbf{1.} 证明
+\[
+\int_{0}^{\infty}\frac{x}{(1+x)^{3}}\,dx=\frac12\int_{0}^{\infty}\frac{dx}{(1+x)^{2}}=\frac12.
+\]
+
+\textbf{2.} $\displaystyle\int_{0}^{\infty}\frac{x^{2}}{(1+x)^{4}}\,dx=\frac23\int_{0}^{\infty}\frac{x}{(1+x)^{3}}\,dx=\frac13$。
+
+\textbf{3.} 若 $m$ 与 $n$ 是正整数，且
+\[
+I_{m,n}=\int_{0}^{\infty}\frac{x^{m}\,dx}{(1+x)^{m+n}},
+\]
+则
+\[
+I_{m,n}=\{m/(m+n-1)\}I_{m-1,n}.
+\]
+由此证明 $I_{m,n}=m!\,(n-2)!/(m+n-1)!$。
+
+\textbf{4.} 类似地证明：若
+\[
+I_{m,n}=\int_{0}^{\infty}\frac{x^{2m+1}\,dx}{(1+x^{2})^{m+n}},
+\]
+则
+\[
+I_{m,n}=\{m/(m+n-1)\}I_{m-1,n},\quad
+2I_{m,n}=m!\,(n-2)!/(m+n-1)!.
+\]
+对第 3 题的结果作换元 $x=t^{2}$ 来验证这一结果。
+
+% ERRATA: LXXIII 第3、4题 cos(alpha x+beta) 型结论需 alpha ne 0；alpha=0 时积分一般发散到 +-infty（或恒为零），原书未明言，译文照译，解答中注明。
+% ERRATA: LXXIV 第6题提示中 kappa 应为 |rho| 在区间上的最大值（原文 "greatest value of rho"），且 rho 即 phi(t)-k 未明写；译文照译。
+% ERRATA: LXXV 第3、4题公式 m!(n-2)!/(m+n-1)! 需 n>=2；n=1 时积分发散、(n-2)! 无意义，原书未明言，译文照译，解答中注明。
