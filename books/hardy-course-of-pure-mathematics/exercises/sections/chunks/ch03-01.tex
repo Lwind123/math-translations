@@ -1,0 +1,188 @@
+\chapter{第三章（Chapter III）习题解答}
+
+\exgroup{XX}
+
+本组习题只用到 §34--§36 的定义：等价判据 (1)、数乘 (2)、加法 (3)、减法 (5)。凡写 $[x,y]$ 之处，都可按坐标逐分量验算；几何意义则随题说明。以下 $\overrightarrow{OP}$ 等记号中 $O$ 为任意取定的原点。
+
+\solhead{XX}{1}
+题意：验证位移的数乘与加法服从普通代数的结合律、交换律与分配律。逐条用定义 (2)、(3) 化为坐标等式即可；实数的相应规律保证两端相等。
+
+(i) 由 (2) 两次，
+\[
+\alpha[\beta x,\beta y]=[\alpha(\beta x),\alpha(\beta y)]
+=[\alpha\beta x,\alpha\beta y],
+\]
+同理 $\beta[\alpha x,\alpha y]=[\beta\alpha x,\beta\alpha y]$，而 $\alpha\beta=\beta\alpha$，故三者相等。几何上，先把位移放大 $\beta$ 倍再放大 $\alpha$ 倍，与次序无关，总倍数是 $\alpha\beta$（负号表示反向）。
+
+(ii) 由 (3)，
+\begin{align*}
+([x,y]+[x',y'])+[x'',y'']
+&=[x+x',y+y']+[x'',y'']\\
+&=[(x+x')+x'',(y+y')+y''],
+\end{align*}
+\[
+[x,y]+([x',y']+[x'',y''])=[x+(x'+x''),y+(y'+y'')],
+\]
+由实数加法的结合律两端相等。几何上，三次相继位移的合成结果与先合成哪两次无关。
+
+(iii) 这是 §36 已证的交换律：$[x,y]+[x',y']=[x+x',y+y']=[x'+x,y'+y]=[x',y']+[x,y]$。几何上即平行四边形的两条路线到达同一点。
+
+(iv) 由 (2) 与 (3)，
+\[
+(\alpha+\beta)[x,y]=[(\alpha+\beta)x,(\alpha+\beta)y],
+\]
+\[
+\alpha[x,y]+\beta[x,y]=[\alpha x,\alpha y]+[\beta x,\beta y]
+=[\alpha x+\beta x,\alpha y+\beta y],
+\]
+由实数的分配律相等。几何上，沿同一直线先走 $\alpha$ 倍、再走 $\beta$ 倍，合起来是 $\alpha+\beta$ 倍。
+
+(v) 由 (3) 再用 (2)，
+\[
+\alpha\{[x,y]+[x',y']\}=\alpha[x+x',y+y']
+=[\alpha(x+x'),\alpha(y+y')],
+\]
+而
+\[
+\alpha[x,y]+\alpha[x',y']=[\alpha x+\alpha x',\alpha y+\alpha y'],
+\]
+相等。几何上，把平行四边形整体放大 $\alpha$ 倍，合位移也放大 $\alpha$ 倍。证毕。
+
+\solhead{XX}{2}
+题意：用 $\overrightarrow{OP}$、$\overrightarrow{OQ}$ 表示分点 $M$ 的位置位移 $\overrightarrow{OM}$。思路是把 $M$ 的坐标写成 $P$、$Q$ 坐标的加权平均。
+
+设 $P=(\xi,\eta)$、$Q=(\xi',\eta')$。$M$ 分 $PQ$ 的比为 $\mu:\lambda$，即 $PM:MQ=\mu:\lambda$（带符号理解时可包含外分点；须 $\lambda+\mu\ne0$，否则 $M$ 为无穷远点）。于是 $M$ 自 $P$ 向 $Q$ 走了全程的 $\mu/(\lambda+\mu)$，坐标为
+\[
+\left(\xi+\frac{\mu}{\lambda+\mu}(\xi'-\xi),\
+\eta+\frac{\mu}{\lambda+\mu}(\eta'-\eta)\right)
+=\left(\frac{\lambda\xi+\mu\xi'}{\lambda+\mu},\
+\frac{\lambda\eta+\mu\eta'}{\lambda+\mu}\right).
+\]
+而 $\overrightarrow{OP}=[\xi,\eta]$、$\overrightarrow{OQ}=[\xi',\eta']$，由 (2)、(3)，
+\[
+\frac{\lambda}{\lambda+\mu}\overrightarrow{OP}
++\frac{\mu}{\lambda+\mu}\overrightarrow{OQ}
+=\left[\frac{\lambda\xi+\mu\xi'}{\lambda+\mu},\
+\frac{\lambda\eta+\mu\eta'}{\lambda+\mu}\right]
+=\overrightarrow{OM}.
+\]
+特别地，中点对应 $\mu=\lambda$，得 $\overrightarrow{OM}=\frac12(\overrightarrow{OP}+\overrightarrow{OQ})$。注意权重与距离成反比：$M$ 越靠近 $P$（$\mu$ 越小），$\overrightarrow{OP}$ 的权重越大。证毕。
+
+\solhead{XX}{3}
+题意：相等质点的质心 $G$ 的位置位移是各质点位置位移的平均。质心的定义是各坐标取平均，或等价地 $\sum_i\overrightarrow{GP_i}=0$（对 $G$ 的总力矩为零）。
+
+设 $P_i=(\xi_i,\eta_i)$。等质量质点的质心坐标为
+\[
+G=\left(\frac{\xi_1+\dots+\xi_n}{n},\
+\frac{\eta_1+\dots+\eta_n}{n}\right).
+\]
+由 (2)、(3) 逐分量计算，
+\[
+\frac1n\sum_{i=1}^n\overrightarrow{OP_i}
+=\frac1n\sum_{i=1}^n[\xi_i,\eta_i]
+=\left[\frac{\sum_i\xi_i}{n},\frac{\sum_i\eta_i}{n}\right]
+=\overrightarrow{OG}.
+\]
+验算：$\sum_i\overrightarrow{GP_i}=\sum_i(\overrightarrow{OP_i}-\overrightarrow{OG})
+=n\overrightarrow{OG}-n\overrightarrow{OG}=0$，与质心的力矩定义一致。$n=2$ 时即习题 2 的中点公式。证毕。
+
+\solhead{XX}{4}
+题意：共线三点的位置位移之间存在一个系数和为零的线性关系。\emph{注意原题漏写了条件 $\alpha+\beta+\gamma=0$}：没有这个条件，正命题仍成立，但逆命题不成立——平面内任意三个向量都线性相关。例如 $P=(1,0)$、$Q=(0,1)$、$R=(1,1)$ 并不共线，却有 $\overrightarrow{OP}+\overrightarrow{OQ}-\overrightarrow{OR}=0$。下面证明修正后的命题：$P$、$Q$、$R$ 共线，当且仅当存在不全为零的 $\alpha,\beta,\gamma$ 使 $\alpha+\beta+\gamma=0$ 且 $\alpha\overrightarrow{OP}+\beta\overrightarrow{OQ}+\gamma\overrightarrow{OR}=0$。
+
+正命题：若 $P=Q$，取 $\alpha=1,\beta=-1,\gamma=0$ 即可。若 $P\ne Q$，由 $R$ 在直线 $PQ$ 上，存在实数 $t$ 使 $R$ 分 $PQ$ 的比为 $t:(1-t)$，由习题 2，
+\[
+\overrightarrow{OR}=(1-t)\overrightarrow{OP}+t\overrightarrow{OQ},
+\]
+即 $(1-t)\overrightarrow{OP}+t\overrightarrow{OQ}-\overrightarrow{OR}=0$，系数和为 $(1-t)+t-1=0$，且不全为零。
+
+逆命题：设 $\alpha+\beta+\gamma=0$、$(\alpha,\beta,\gamma)\ne(0,0,0)$ 且 $\alpha\overrightarrow{OP}+\beta\overrightarrow{OQ}+\gamma\overrightarrow{OR}=0$。若 $\gamma\ne0$，则
+\[
+\overrightarrow{OR}
+=-\frac{\alpha}{\gamma}\overrightarrow{OP}
+-\frac{\beta}{\gamma}\overrightarrow{OQ},
+\qquad
+-\frac{\alpha}{\gamma}-\frac{\beta}{\gamma}
+=\frac{\gamma}{\gamma}=1,
+\]
+即 $\overrightarrow{OR}$ 是 $\overrightarrow{OP}$、$\overrightarrow{OQ}$ 的仿射组合，由习题 2 的公式（逆读）知 $R$ 在直线 $PQ$ 上（$P=Q$ 时则 $R=P$，三点当然共线）。若 $\gamma=0$，则 $\beta=-\alpha\ne0$，关系式给出 $\overrightarrow{OP}=\overrightarrow{OQ}$，即 $P=Q$，三点共线。证毕。
+
+这正是原书提示所说“习题 2 的另一种说法”：习题 2 中两权重之和为 $1$，移项后三系数之和为 $0$。
+% ERRATA: Ex. XX.4 as printed omits alpha+beta+gamma=0; the converse
+% is then false. 原题漏了 α+β+γ=0，无此条件逆命题不成立，见上反例。
+
+\solhead{XX}{5}
+题意：两个不共线方向上的分解唯一——这是以后把 $\overrightarrow{AB}$、$\overrightarrow{AD}$ 当作“基”使用的依据（习题 6、7 都靠它）。
+
+把等式移项，得
+\[
+(\alpha-\gamma)\overrightarrow{AB}+(\beta-\delta)\overrightarrow{AC}=0.
+\qquad (*)
+\]
+若 $\alpha\ne\gamma$，则可解出
+\[
+\overrightarrow{AB}
+=-\frac{\beta-\delta}{\alpha-\gamma}\,\overrightarrow{AC},
+\]
+即 $\overrightarrow{AB}$ 是 $\overrightarrow{AC}$ 的数值倍数，意味着 $AB$ 与 $AC$ 在同一直线上（倍数为零时 $\overrightarrow{AB}=0$，即 $A=B$，也与假设矛盾），与假设相悖。故 $\alpha=\gamma$；代回 $(*)$ 得 $(\beta-\delta)\overrightarrow{AC}=0$，而 $\overrightarrow{AC}\ne0$（否则 $A=C$，两“位移”无所谓不在同一直线上），故 $\beta=\delta$。证毕。
+
+这与原书提示一致：补全平行四边形 $AB_1P_1C_1$ 后，$\overrightarrow{AP_1}$ 沿两个不平行方向的分解由平行四边形的边唯一确定。
+
+\solhead{XX}{6}
+题意：平行四边形内过 $Q$ 作两边平行线，证明 $RU$ 与 $TS$ 交于对角线 $AC$ 上的同一点。思路：以 $\overrightarrow{AB}$、$\overrightarrow{AD}$ 为基（习题 5 保证分解唯一），把各点写出来再求交点。
+
+设 $\overrightarrow{AB}=\mathbf{u}$、$\overrightarrow{AD}=\mathbf{v}$，则 $\overrightarrow{AC}=\mathbf{u}+\mathbf{v}$。记 $\alpha=AT:AB$、$\beta=AR:AD$；$Q$ 在内部，故 $0<\alpha<1$、$0<\beta<1$。各点的位置位移（以 $A$ 为原点）为
+\begin{align*}
+\overrightarrow{AT}&=\alpha\mathbf{u},&
+\overrightarrow{AR}&=\beta\mathbf{v},\\
+\overrightarrow{AU}&=\alpha\mathbf{u}+\mathbf{v},&
+\overrightarrow{AS}&=\mathbf{u}+\beta\mathbf{v},&
+\overrightarrow{AQ}&=\alpha\mathbf{u}+\beta\mathbf{v}.
+\end{align*}
+
+先求 $RU$ 与 $AC$ 的交点。$RU$ 上的点形如
+\[
+(1-s)\overrightarrow{AR}+s\overrightarrow{AU}
+=s\alpha\,\mathbf{u}+\bigl(\beta+s(1-\beta)\bigr)\mathbf{v}
+\qquad(s\in\mathbb{R}),
+\]
+$AC$ 上的点形如 $k(\mathbf{u}+\mathbf{v})$。由习题 5，两系数须相等：
+\[
+s\alpha=\beta+s(1-\beta)=k.
+\]
+由第一式 $s(\alpha+\beta-1)=\beta$。
+
+情形一：$\alpha+\beta\ne1$。则 $s=\beta/(\alpha+\beta-1)$，交点为
+\[
+k=s\alpha=\frac{\alpha\beta}{\alpha+\beta-1},
+\qquad
+\overrightarrow{AP}=\frac{\alpha\beta}{\alpha+\beta-1}\overrightarrow{AC}.
+\]
+再看 $TS$：其上的点形如
+\[
+(1-t)\overrightarrow{AT}+t\overrightarrow{AS}
+=\bigl(\alpha+t(1-\alpha)\bigr)\mathbf{u}+t\beta\,\mathbf{v}.
+\]
+令两系数相等：$\alpha+t(1-\alpha)=t\beta$，即 $t(\alpha+\beta-1)=\alpha$，得 $t=\alpha/(\alpha+\beta-1)$，交点系数 $k'=t\beta=\alpha\beta/(\alpha+\beta-1)=k$。故 $TS$ 与 $AC$ 的交点 $P'$ 满足 $\overrightarrow{AP'}=k\overrightarrow{AC}=\overrightarrow{AP}$，即 $P'=P$：$RU$、$TS$、$AC$ 三线共点。
+
+情形二：$\alpha+\beta=1$（原书提示未提这一情形，它在 $Q$ 为内点时完全可能发生）。此时 $\overrightarrow{RU}=\alpha\mathbf{u}+(1-\beta)\mathbf{v}=\alpha(\mathbf{u}+\mathbf{v})$，$\overrightarrow{TS}=(1-\alpha)\mathbf{u}+\beta\mathbf{v}=\beta(\mathbf{u}+\mathbf{v})$，两线都平行于 $AC$，与 $AC$ 没有有限交点；在射影平面上三线交于 $AC$ 方向的无穷远点，结论仍成立。
+
+与原书提示核对：提示中用习题 2 的分点公式得到同一 $k=\alpha\beta/(\alpha+\beta-1)$，一致；只是它默认了 $\alpha+\beta\ne1$。证毕。
+% ERRATA: Ex. XX.6 hint divides by alpha+beta-1; the case
+% alpha+beta=1 (RU, TS parallel to AC) is not mentioned.
+% 提示中除以 α+β-1，未提 α+β=1 时两线平行于 AC 的情形。
+
+\solhead{XX}{7}
+题意：平行四边形 $ABCD$ 中，$M$ 为 $AB$ 中点，证明 $DM$ 与对角线 $AC$ 的交点把两者都三等分。仍以 $\overrightarrow{AB}$、$\overrightarrow{AD}$ 为基计算。
+
+设 $\overrightarrow{AB}=\mathbf{u}$、$\overrightarrow{AD}=\mathbf{v}$，以 $A$ 为原点，则
+\[
+\overrightarrow{AM}=\frac12\mathbf{u},\qquad
+\overrightarrow{AD}=\mathbf{v},\qquad
+\overrightarrow{AC}=\mathbf{u}+\mathbf{v}.
+\]
+$DM$ 上的点形如 $\mathbf{v}+s\bigl(\frac12\mathbf{u}-\mathbf{v}\bigr)
+=\frac{s}{2}\mathbf{u}+(1-s)\mathbf{v}$（$s=0$ 在 $D$，$s=1$ 在 $M$）；$AC$ 上的点形如 $t(\mathbf{u}+\mathbf{v})$。由习题 5，系数相等给出
+\[
+\frac{s}{2}=1-s=t.
+\]
+由 $\frac{s}{2}=1-s$ 得 $s=\frac23$，于是 $t=\frac13$。交点 $P$ 满足 $\overrightarrow{AP}=\frac13\overrightarrow{AC}$，即 $AP:PC=1:2$，$P$ 是 $AC$ 的一个三等分点；同时 $P$ 在 $DM$ 上且 $s=\frac23$，即 $DP:PM=2:1$，$P$ 也是 $DM$ 的一个三等分点。故 $DM$ 三等分 $AC$（交点在距 $A$ 三分之一处），且被 $AC$ 三等分（交点在距 $D$ 三分之二处）。证毕。

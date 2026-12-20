@@ -1,0 +1,723 @@
+% 第二章杂题解答（题 1--26）
+\subsubsection*{第二章杂题解答}
+
+\solhead{第二章杂题}{1}
+题意：分式线性函数 $f(x)=(ax+b)/(cx-a)$ 是自身的反函数。
+设 $y=(ax+b)/(cx-a)$（$cx\ne a$）。直接计算
+\[
+f(y)=\frac{ay+b}{cy-a}
+=\frac{a(ax+b)+b(cx-a)}{c(ax+b)-a(cx-a)}
+=\frac{(a^{2}+bc)x}{a^{2}+bc}=x,
+\]
+只要 $a^{2}+bc\ne0$（若 $a^{2}+bc=0$，则 $f$ 退化为常数或无定义，
+不在讨论之列）。故 $x=f(y)$，即 $f$ 与自身互逆，其图像关于直线 $y=x$ 对称。
+
+\solhead{第二章杂题}{2}
+题意：任意函数可分解为偶部与奇部之和。
+按提示写
+\[
+f(x)=\frac12\{f(x)+f(-x)\}+\frac12\{f(x)-f(-x)\}=g(x)+h(x).
+\]
+则 $g(-x)=\frac12\{f(-x)+f(x)\}=g(x)$，$g$ 为偶函数；
+$h(-x)=\frac12\{f(-x)-f(x)\}=-h(x)$，$h$ 为奇函数。于是 $f=g+h$。
+（分解还是唯一的：若 $f=g_{1}+h_{1}$，以 $-x$ 代 $x$ 并与原式加减，
+即得 $g_{1}=g$、$h_{1}=h$。）
+
+\solhead{第二章杂题}{3}
+题意：画两个三角函数的图像。
+（i）$3\sin x+4\cos x=5\sin(x+\varphi)$，其中 $\cos\varphi=3/5$、
+$\sin\varphi=4/5$，$\varphi=\arctan\frac43\approx0.927$。故它是以 $2\pi$ 为周期、
+振幅为 $5$ 的正弦曲线，最大值 $5$ 在 $x=\frac\pi2-\varphi+2k\pi$ 处取得，
+零点在 $x=-\varphi+k\pi$ 处。
+（ii）$y=\sin\bigl(\frac{\pi}{\sqrt2}\sin x\bigr)$ 是奇函数，以 $2\pi$ 为周期。
+内层 $\frac{\pi}{\sqrt2}\sin x$ 在 $[-\pi/\sqrt2,\,\pi/\sqrt2]\approx[-2.221,2.221]$
+上取值，越过 $\pm\pi/2$；故 $y$ 在 $\sin x=\sqrt2/2$（即 $x=\pi/4,\,3\pi/4$）
+处取得最大值 $1$，在 $x=\pi/2$ 处回落到 $\sin(\pi/\sqrt2)\approx0.796$，
+形成双峰；零点为 $x=k\pi$。下半周期与之中心对称。见图。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.72]
+\begin{scope}
+\draw[->] (-3.8,0)--(3.8,0) node[right]{$x$};
+\draw[->] (0,-2.7)--(0,2.7) node[above]{$y$};
+\draw[deepblue,very thick] plot[domain=-6.3:6.3,samples=200]
+  ({0.55*\x},{0.45*(3*sin(\x r)+4*cos(\x r))});
+\node[deepblue] at (2.6,2.5) {$3\sin x+4\cos x$};
+\node at (0,-3.2) {振幅 $5$，周期 $2\pi$};
+\end{scope}
+\begin{scope}[xshift=8.6cm]
+\draw[->] (-3.8,0)--(3.8,0) node[right]{$x$};
+\draw[->] (0,-2.7)--(0,2.7) node[above]{$y$};
+\draw[softorange,very thick] plot[domain=-6.3:6.3,samples=300]
+  ({0.55*\x},{2.2*sin(deg(2.2214*sin(\x r)))});
+\node[softorange] at (1.9,2.5) {$\sin\bigl(\frac{\pi}{\sqrt2}\sin x\bigr)$};
+\node at (0,-3.2) {双峰，最大值 $1$};
+\end{scope}
+\end{tikzpicture}
+\caption{第 3 题两函数的图像（示意图）}
+\end{figure}
+
+\solhead{第二章杂题}{4}
+题意：画三个含参数 $a,b$ 的函数的图像。以下设 $a,b>0$ 描述形状
+（符号不同时由公式直接读出）。
+（i）$y=\sin x\,(a\cos^{2}x+b\sin^{2}x)=\sin x\,\bigl(a+(b-a)\sin^{2}x\bigr)$：
+奇函数，$y(x+\pi)=-y(x)$，周期 $2\pi$，零点 $x=k\pi$，符号与 $\sin x$ 相同；
+在 $[0,\pi]$ 上为一单峰（或当 $b$ 远大于 $a$ 时峰顶变平、甚至双峰：
+$y'=\cos x\,\bigl(a+3(b-a)\sin^{2}x\bigr)$，当 $a+3(b-a)>0$ 且 $b<a$ 时
+$y'$ 在 $(0,\pi/2)$ 内还有零点）。$y(\pi/2)=b$。
+（ii）$y=\dfrac{\sin x}{x}(a\cos^{2}x+b\sin^{2}x)$：偶函数，
+$x\to0$ 时 $y\to a$，零点 $x=k\pi\ (k\ne0)$，振幅被因子 $1/|x|$ 压低，
+$|y|\le\max(a,b)/|x|$，故图像夹在两条双曲线 $\pm\max(a,b)/|x|$ 之间衰减振荡。
+（iii）$y=(\sin x/x)^{2}$：偶函数，$x=0$ 处（补充定义）取最大值 $1$，
+零点 $x=k\pi\ (k\ne0)$，次峰在 $\tan x=x$ 的根附近，峰高约 $1/(1+x^{2})$，
+迅速衰减。见图（左图取 $a=1,b=2$ 作示意）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.78]
+\begin{scope}
+\draw[->] (-3.6,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-2.6)--(0,2.6) node[above]{$y$};
+\draw[deepblue,very thick] plot[domain=-6.3:6.3,samples=250]
+  ({0.52*\x},{1.1*sin(\x r)*(cos(\x r)^2+2*sin(\x r)^2)});
+\draw[softorange,very thick] plot[domain=-9:-0.08,samples=200]
+  ({0.36*\x},{1.8*sin(\x r)/\x*(cos(\x r)^2+2*sin(\x r)^2)});
+\draw[softorange,very thick] plot[domain=0.08:9,samples=200]
+  ({0.36*\x},{1.8*sin(\x r)/\x*(cos(\x r)^2+2*sin(\x r)^2)});
+\node[deepblue] at (2.4,2.35) {(i)};
+\node[softorange] at (-2.4,2.35) {(ii)};
+\node at (0,-3.1) {取 $a=1,\ b=2$ 示意};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\draw[->] (-3.6,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-0.5)--(0,2.6) node[above]{$y$};
+\draw[softgreen,very thick] plot[domain=-12:-0.08,samples=300]
+  ({0.27*\x},{2.3*(sin(\x r)/\x)^2});
+\draw[softgreen,very thick] plot[domain=0.08:12,samples=300]
+  ({0.27*\x},{2.3*(sin(\x r)/\x)^2});
+\node[softgreen] at (1.8,2.35) {$(\sin x/x)^{2}$};
+\node at (0,-1.0) {主峰 $1$，次峰迅速衰减};
+\end{scope}
+\end{tikzpicture}
+\caption{第 4 题函数的图像（示意图）}
+\end{figure}
+
+\solhead{第二章杂题}{5}
+题意：画含取整记号 $[t]$（不超过 $t$ 的最大整数）的函数的图像。
+（i）$y=x[1/x]$（$x\ne0$）。当 $x>1$ 时 $[1/x]=0$，$y=0$；
+当 $\frac1{k+1}<x\le\frac1k$（$k=1,2,\dots$）时 $[1/x]=k$，$y=kx$，
+是斜率 $k$ 的线段，左端开、右端闭，右端点恒为 $y=1$；
+线段在 $x\to0^{+}$ 时无限加密，$y$ 在 $k/(k+1)$ 与 $1$ 之间锯齿式起伏。
+当 $x<0$ 时类似：$x\le-1$ 时 $[1/x]=-1$，$y=-x$；
+$-\frac1k<x\le-\frac1{k+1}$ 一类区间上 $y$ 为斜率取负整数的线段，
+$y>1$ 并在 $x\to0^{-}$ 时锯齿式趋近 $1$ 上方。
+（ii）$y=[x]/x$（$x\ne0$）。当 $n\le x<n+1$ 时 $y=n/x$，是双曲线的一段弧，
+左端闭、右端开；$0<x<1$ 时 $y=0$；$x\ge1$ 时弧段在 $y=1$ 上下锯齿，
+$x\to\infty$ 时 $y\to1$；$x\to0^{-}$ 时 $[x]=-1$，$y=-1/x\to+\infty$；
+$x\to-\infty$ 时 $y\to1$（自上方）。见图。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.78]
+\begin{scope}
+\draw[->] (-3.4,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-0.4)--(0,3.4) node[above]{$y$};
+\draw[deepblue,very thick] (3,0)--(3.5,0);
+\draw[deepblue,very thick] (1.5,0.75)--(3,1.5);
+\draw[deepblue,very thick] (1,1)--(1.5,1.5);
+\draw[deepblue,very thick] (0.75,1.125)--(1,1.5);
+\draw[deepblue,very thick] (0.6,1.2)--(0.75,1.5);
+\draw[deepblue,very thick] (-3.4,1.7)--(-3,1.5);
+\draw[deepblue,very thick] (-3,3)--(-1.5,1.5);
+\draw[deepblue,very thick] (-1.5,2.25)--(-1,1.5);
+\draw[deepblue,fill=white] (1.5,0.75) circle (2.2pt);
+\draw[deepblue,fill=deepblue] (3,1.5) circle (2.2pt);
+\node[deepblue] at (1.9,3.35) {$y=x[1/x]$};
+\node at (0,-0.9) {$x\to0$ 处线段加密};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\draw[->] (-3.4,0)--(3.8,0) node[right]{$x$};
+\draw[->] (0,-0.4)--(0,3.4) node[above]{$y$};
+\draw[softorange,very thick] (0,0)--(0.9,0);
+\draw[softorange,very thick] plot[domain=1:1.98,samples=60] ({\x},{2/\x});
+\draw[softorange,very thick] plot[domain=2:2.98,samples=60] ({\x},{4/\x});
+\draw[softorange,very thick] plot[domain=3:3.7,samples=60] ({\x},{6/\x});
+\draw[softorange,very thick] plot[domain=-3.2:-2.02,samples=60] ({\x},{-6/\x});
+\draw[softorange,very thick] plot[domain=-2:-1.02,samples=60] ({\x},{-4/\x});
+\draw[softorange,very thick] plot[domain=-1:-0.55,samples=60] ({\x},{-2/\x});
+\draw[softred,dashed] (-3.4,2)--(3.8,2);
+\node[softorange] at (2.2,3.35) {$y=[x]/x$};
+\node at (0,-0.9) {虚线为渐近线 $y=1$};
+\end{scope}
+\end{tikzpicture}
+\caption{第 5 题函数的图像（示意图，纵轴比例已调整）}
+\end{figure}
+
+\solhead{第二章杂题}{6}
+题意：注意此题 $\arccos$、$\arctan$ 取最小正角（或零），
+即 $\arccos a\in[0,\pi]$，而 $\arctan a\in[0,\pi)$：
+$a\ge0$ 时为通常主值，$a<0$ 时为 $\pi+$ 主值（主值在 $(-\pi/2,0)$ 内）。
+（i）定义域 $|x|\le1$。令 $\theta=\arccos x\in[0,\pi]$，则 $2x^{2}-1=\cos2\theta$，
+$\arccos(\cos2\theta)$ 当 $\theta\le\pi/2$ 时为 $2\theta$，当 $\theta\ge\pi/2$ 时为
+$2\pi-2\theta$。故
+\[
+\arccos(2x^{2}-1)-2\arccos x=
+\begin{cases}
+2\pi-4\arccos x, & -1\le x\le0,\\
+0, & 0\le x\le1,
+\end{cases}
+\]
+图像在 $[-1,0]$ 上由 $-2\pi$ 单调升到 $0$（是 $\arccos$ 曲线的仿射变换），
+在 $[0,1]$ 上与 $x$ 轴重合。
+（ii）记 $\alpha,\xi$ 为 $a,x$ 的正切主值角（在 $(-\pi/2,\pi/2)$ 内），
+则 $\arctan a=\alpha+\pi$ 或 $\alpha$，视 $a<0$ 或 $a\ge0$ 而定，$\arctan x$ 类似；
+而 $\frac{a+x}{1-ax}=\tan(\alpha+\xi)$（$ax=1$ 时表达式无定义）。
+$\arctan(\tan(\alpha+\xi))$ 是 $\alpha+\xi$ 模 $\pi$ 化到 $[0,\pi)$ 的值。
+逐一按 $a,x$ 的符号讨论得下表（$E$ 表示所求表达式）：
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+情形 & 条件 & $E$\\
+\hline
+$a\ge0,\ x\ge0$ & $ax\ne1$ & $0$\\
+$a<0,\ x<0$ & $ax\ne1$ & $-\pi$\\
+$a>0,\ x<0$ & $x<-a$ 时 $0$；$-a\le x<0$ 时 $-\pi$ & \\
+$a<0,\ x>0$ & $0<x<-a$ 时 $0$；$x\ge-a$ 时 $-\pi$ & \\
+$a=0$ 或 $x=0$ & & $0$\\
+\hline
+\end{tabular}
+\end{center}
+
+即图像是阶梯函数：固定 $a>0$，$E$ 在 $x<-a$ 与 $x\ge0\ (x\ne1/a)$ 处为 $0$，
+在 $-a\le x<0$ 处为 $-\pi$；固定 $a<0$，$E$ 在 $x<0\ (x\ne1/a)$ 与 $x\ge-a$ 处
+为 $-\pi$，在 $0\le x<-a$ 处为 $0$。跳跃来自 $\arctan$ 取最小正角这一约定。
+
+\solhead{第二章杂题}{7}
+题意：用坐标验证复合函数图像的作图法。
+设 $A=(x,0)$。$AB$ 竖直交 $y=\phi(x)$ 于 $B=(x,\phi(x))$；
+$BC$ 水平交 $y=x$ 于 $C=(\phi(x),\phi(x))$；
+$CD$ 竖直交 $y=f(x)$ 于 $D=(\phi(x),f(\phi(x)))$；
+$DP$ 水平交 $AB$（即竖直线 $X=x$）于 $P=(x,f(\phi(x)))$。
+故 $P$ 的纵坐标正是 $f\{\phi(x)\}$，$P$ 在所求图像上。$x$ 变动时 $P$ 描出全图。
+直线 $y=x$ 的作用是把 $\phi(x)$ 从纵坐标转成横坐标。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+\draw[->] (-0.4,0)--(4.4,0) node[right]{$x$};
+\draw[->] (0,-0.4)--(0,4.2) node[above]{$y$};
+\draw[softpurple,dashed,thick] (0,0)--(4,4) node[above left]{$y=x$};
+\draw[deepblue,very thick] plot[domain=0.2:4,samples=100]
+  ({\x},{0.28*\x*\x-0.5*\x+1.15});
+\node[deepblue] at (3.9,2.5) {$y=\phi(x)$};
+\draw[softorange,very thick] plot[domain=0.2:3.6,samples=100]
+  ({\x},{2.9-1.5*exp(-0.75*\x)});
+\node[softorange] at (3.3,3.35) {$y=f(x)$};
+\coordinate (A) at (3,0); \coordinate (B) at (3,1.17);
+\coordinate (C) at (1.17,1.17); \coordinate (D) at (1.17,2.28);
+\coordinate (P) at (3,2.28);
+\draw[softgreen,thick] (A)--(P) (B)--(C) (C)--(D) (D)--(P);
+\foreach \pt/\lab/\pos in {A/A/below,B/B/right,C/C/below left,D/D/left,P/P/right}
+  {\fill[softred] (\pt) circle (2pt); \node[\pos] at (\pt) {$\lab$};}
+\node at (1.6,-0.75) {$P=(x,\,f\{\phi(x)\})$};
+\end{tikzpicture}
+\caption{第 7 题：复合函数图像的作图法（示意图）}
+\end{figure}
+
+\solhead{第二章杂题}{8}
+题意：三次方程的根是抛物线与圆交点的横坐标。
+交点满足 $y=x^{2}$，代入圆方程：
+\[
+x^{2}+x^{4}+(p-1)x^{2}+qx=x^{4}+px^{2}+qx=x\,(x^{3}+px+q)=0.
+\]
+$x=0$ 给出原点（两曲线恒交于原点）；其余交点的横坐标恰满足
+$x^{3}+px+q=0$。反之该三次方程的每个（实）根 $x$ 给出交点 $(x,x^{2})$。
+（若 $q=0$，根 $x=0$ 与原点重合，须按重数理解。）
+
+\solhead{第二章杂题}{9}
+题意：四次方程的根是抛物线与圆交点的横坐标。
+抛物线为 $y=x^{2}+\frac12nx$。代入圆方程并整理，$x^{2}$ 项系数恰为 $p$，
+但多出余项，代入后得到
+\[
+x^{4}+nx^{3}+px^{2}+qx+r+\frac{n^{2}(1-n)}{8}x=0,
+\]
+与题面方程差一项 $\frac{n^{2}(1-n)}8x$。故题面圆方程中 $x$ 的系数
+$\frac18n^{2}$ 应为 $\frac18n^{3}$（见译文末勘误）。改正后：
+$y=x^{2}+\frac12nx$ 代入
+$x^{2}+y^{2}+\bigl(\frac18n^{3}-\frac12pn+\frac12n+q\bigr)x
++\bigl(p-1-\frac14n^{2}\bigr)y+r=0$，
+展开得 $x^{4}+nx^{3}+px^{2}+qx+r=0$，于是交点横坐标正是四次方程的根，
+反之亦然。
+% ERRATA: 原题圆方程 x 的系数 (1/8)n^2 应为 (1/8)n^3。
+
+\solhead{第二章杂题}{10}
+题意：图解 $x^{m}+ax^{2}+bx+c=0$（设 $m$ 为正整数），讨论实根个数。
+根即曲线 $y=x^{m}$ 与抛物线 $y=-ax^{2}-bx-c$ 交点的横坐标；
+两曲线相切处对应重根（切线条件 $mx^{m-1}=-2ax-b$）。
+记 $f(x)=x^{m}+ax^{2}+bx+c$，则
+$f'(x)=mx^{m-1}+2ax+b$，$f''(x)=m(m-1)x^{m-2}+2a$。
+当 $m\ge3$ 时 $f''$ 至多两个实根（$m$ 为奇数时恰一个），
+故 $f'$ 至多三个（$m$ 奇数时至多两个）实根，$f$ 至多四个
+（$m$ 奇数时至多三个）相异实根——尽管方程次数为 $m$，
+缺项使根数大为受限。下表列出相异实根个数的各种可能，
+例子表明每种都能实现：
+
+\begin{center}
+{\small
+\begin{tabular}{p{2.8cm}p{2.0cm}p{6.8cm}}
+\hline
+$m$ & 相异实根个数 & 例子\\
+\hline
+$1$（$a\ne0$ 时为二次） & $0,1,2$ & 二次方程的通常讨论\\
+$2$ & $0,1,2$ & $(1+a)x^{2}+bx+c=0$\\
+奇数 $\ge3$ & $1,2,3$ & $x^{m}+x$；$x^{m}-mx+m-1$（$x=1$ 为二重根）；$x^{m}-x$\\
+偶数 $\ge4$ & $0,1,2,3,4$ & 见下\\
+\hline
+\end{tabular}}
+\end{center}
+
+$m$ 为偶数时：$0$ 个根如 $x^{m}+1$；$1$ 个如 $x^{m}-mx+m-1$
+（$f'=mx^{m-1}-m$ 仅在 $x=1$ 为零，$f$ 在该处取最小值 $0$）；
+$2$ 个如 $x^{m}-1$（根 $\pm1$）；$4$ 个如 $m=4$ 时 $x^{4}-5x^{2}+4$（根 $\pm1,\pm2$）、$m\ge6$ 时 $x^{m}-3x^{2}+2x
+=x\,(x^{m-1}-3x+2)$，括号内函数有三个根（分别在 $(-\infty,-1)$、
+$(0,1)$ 内及 $x=1$，因其导数至多两根故恰三个），连同 $x=0$ 共四个；
+$3$ 个可由 $x^{m}-3x^{2}+bx$ 取 $b$ 使 $x^{m-1}-3x+b$ 有正二重根得到
+（取 $r>0$ 使 $(m-1)r^{m-2}=3$，$b=3r-r^{m-1}$），根为 $0$、二重根 $r$
+与一个负根。退化情形：$m=2$ 且 $a=-1$ 时方程降为一次或常数；
+$m=1$ 且 $a=0,b=-1$ 时或无根或恒成立，须单独指出。
+$m$ 为奇数时 $f$ 两端异号，至少一根，与表中下限一致。
+
+\solhead{第二章杂题}{11}
+题意：解 $\sec\theta+\csc\theta=c$ 并按 $c$ 的大小数根。
+令 $s=\sin\theta+\cos\theta=\sqrt2\sin(\theta+\pi/4)\in[-\sqrt2,\sqrt2]$，
+则 $\sin\theta\cos\theta=(s^{2}-1)/2$，
+\[
+\sec\theta+\csc\theta=\frac{\sin\theta+\cos\theta}{\sin\theta\cos\theta}
+=\frac{2s}{s^{2}-1}=c.
+\]
+$c=0$ 时 $s=0$，得 $\theta=3\pi/4,\,7\pi/4$ 两根。
+$c\ne0$ 时 $cs^{2}-2s-c=0$，$s=\dfrac{1\pm\sqrt{1+c^{2}}}{c}$，两根之积为 $-1$。
+其中 $s_{-}=\dfrac{1-\sqrt{1+c^{2}}}{c}$ 恒满足 $|s_{-}|<1$，
+对应 $(0,2\pi)$ 内两个 $\theta$（且自动避开 $\sin\theta\cos\theta=0$）。
+另一根 $|s_{+}|=\dfrac{1+\sqrt{1+c^{2}}}{|c|}$ 与 $\sqrt2$ 比较：
+$|s_{+}|=\sqrt2\iff|c|=2\sqrt2$；$|c|>2\sqrt2$ 时 $|s_{+}|<\sqrt2$，
+再给出两个 $\theta$；$|c|<2\sqrt2$ 时 $|s_{+}|>\sqrt2$，无对应 $\theta$。
+故 $c^{2}<8$ 时两根，$c^{2}>8$ 时四根（$c^{2}=8$ 时三根）。
+特别地 $c=2\sqrt2$：$s_{+}=\sqrt2$ 给出 $\theta=\pi/4$；
+$s_{-}=-1/\sqrt2$ 给出 $\sin(\theta+\pi/4)=-1/2$，
+$\theta=11\pi/12,\,19\pi/12$。共三根：
+$\theta=\pi/4,\ 11\pi/12,\ 19\pi/12$（在 $0$ 与 $2\pi$ 之间）。
+
+\solhead{第二章杂题}{12}
+题意：数方程 $2x=(2n+1)\pi(1-\cos x)$ 的根。
+记 $k=2n+1$。右端非负，故 $x\ge0$；又右端 $\le2k\pi$，
+$x>k\pi$ 时左端 $2x>2k\pi$，故根都在 $[0,k\pi]$ 内。
+方程改写为 $\cos x=1-\dfrac{2x}{k\pi}$：余弦曲线与从 $(0,1)$ 到
+$(k\pi,-1)$ 的下降直线求交。记 $g(x)=\cos x-1+\dfrac{2x}{k\pi}$，
+$g'(x)=-\sin x+\dfrac{2}{k\pi}$。
+在每个余弦单调支 $[j\pi,(j+1)\pi]$ 上分析：
+上升支（$j$ 为奇数，$j<2n$）上 $-\sin x\ge0$，$g'>0$，
+$g$ 由负变正，恰一根；
+下降支 $[2m\pi,(2m+1)\pi]$（$1\le m\le n-1$）上 $g$ 先微升、再降、再微升
+（$g'=0$ 即 $\sin x=2/(k\pi)$ 有两解），左端 $g=4m/k>0$，
+右端 $g=-2+2(2m+1)/k<0$，故恰一根，且在下降段；
+首支 $[0,\pi]$ 上 $g(0)=0$，$g$ 先升后降（末段微升但终值
+$g(\pi)=-2+2/k<0$），恰两根：一为 $x=0$，一在 $(0,\pi)$ 内；
+末支 $[2n\pi,k\pi]$ 上 $g(2n\pi)=4n/k>0$，$g(k\pi)=0$，
+$g$ 先升、再降穿过零、末段升回 $0$，恰两根：一在 $(2n\pi,k\pi)$ 内，
+一为端点 $x=k\pi=(2n+1)\pi$。
+合计：首支 $2$ 根，中间 $2n-1$ 支各 $1$ 根，末支 $2$ 根，
+共 $2n+3$ 根。位置粗略说：$x=0$ 与一个小正根，$(0,(2n+1)\pi)$ 内
+每个长度 $\pi$ 的区间中约一根，最后在 $(2n+1)\pi$ 附近有两根
+（一内一为端点本身）。
+
+\solhead{第二章杂题}{13}
+题意：证 $\frac23x\sin x=1$ 在 $(-\pi,\pi)$ 内有四根。
+左端是偶函数，只需看 $[0,\pi]$。记 $h(x)=\frac23x\sin x$，
+$h(0)=h(\pi)=0$，$h(\pi/2)=\pi/3>1$。
+$h'(x)=\frac23(\sin x+x\cos x)$ 在 $(0,\pi/2)$ 内为正；
+在 $(\pi/2,\pi)$ 内 $\sin x+x\cos x$ 的导数 $2\cos x-x\sin x<0$，
+它由正变负恰一次。故 $h$ 先单调升后单调降，峰值 $>1$，
+方程 $h(x)=1$ 在 $(0,\pi)$ 内恰两根（约 $1.503$ 与 $2.497$）。
+由偶性，$(-\pi,0)$ 内也有两根（约 $-1.503$ 与 $-2.497$），共四根。
+
+\solhead{第二章杂题}{14}
+题意：逐个讨论五条方程的根。
+（1）$\cot x+x-\frac32\pi=0$。在每支 $(k\pi,(k+1)\pi)$（$k$ 为整数）上，
+左端导数为 $-\csc^{2}x+1=-\cot^{2}x\le0$ 且只在孤立点为零，
+故严格递减，由 $+\infty$ 到 $-\infty$，恰一根；共无穷多根，每支一个。
+$k=1$ 支根为 $x=3\pi/2$；$k=0$ 支根约 $0.219$；$k=-1$ 支根约 $-3.013$
+（紧靠 $-\pi$ 右侧）。$k\to+\infty$ 时根 $x=(k+1)\pi-\varepsilon$，
+$\varepsilon\approx1/\bigl((k-\frac12)\pi\bigr)$；
+$k\to-\infty$ 时根 $x=k\pi+\varepsilon$，
+$\varepsilon\approx1/\bigl(\frac32\pi-k\pi\bigr)$。
+（2）$x^{2}+\sin^{2}x=1$。左端偶函数；$|x|>1$ 时左端 $>1$ 无根。
+在 $[0,1]$ 上导数 $2x+\sin2x>0$（$x>0$），左端由 $0$ 升到 $1+\sin^{2}1>1$，
+恰一根。方程可写为 $x^{2}=\cos^{2}x$，正根满足 $x=\cos x$，
+约 $0.7391$。共两根 $\pm0.7391$。
+（3）$\tan x=\dfrac{2x}{1+x^{2}}$。两端皆奇函数，右端在 $[-1,1]$ 内。
+在支 $(-\pi/2+k\pi,\ \pi/2+k\pi)$ 上看 $f(x)=\tan x-\frac{2x}{1+x^{2}}$。
+$|k|\ge1$ 时 $|x|>1$，右端导数 $\frac{2(1-x^{2})}{(1+x^{2})^{2}}<0$，
+$f'=\sec^{2}x-\frac{2(1-x^{2})}{(1+x^{2})^{2}}>0$，$f$ 严格递增，
+由 $-\infty$ 到 $+\infty$，恰一根，位于 $k\pi$ 附近：
+$k\ge1$ 时在 $(k\pi,k\pi+\pi/2)$ 内，$x\approx k\pi+\frac{2}{k\pi}$；
+$k\le-1$ 时对称地在 $k\pi$ 左侧。
+$k=0$ 支：$f(0)=0$，$f'(0)=-1<0$，$f$ 在 $[0,\pi/2)$ 上先降后升
+（$f'$ 严格递增，因 $\sec^{2}x$ 递增而右端导数递减），
+$x\to\pi/2^{-}$ 时 $f\to+\infty$，故 $(0,\pi/2)$ 内恰一根（约 $0.768$）；
+由奇性 $(-\pi/2,0)$ 内一根（约 $-0.768$），连同 $x=0$ 共三根。
+总计无穷多根：中央支三根，其余每支一根。
+（4）$\sin x-x+\frac16x^{3}=0$。左端导数为 $\cos x-1+\frac12x^{2}>0$
+（$x\ne0$ 时 $\cos x>1-x^{2}/2$），故严格递增，只有一根 $x=0$。
+（5）$(1-\cos x)\tan\alpha-x+\sin x=0$。记 $t=\tan\alpha$
+（$\alpha\ne\pi/2+k\pi$）。$x=0$ 恒为根。$t=0$ 时方程为 $\sin x=x$，仅根 $0$。
+设 $t>0$：方程即 $t(1-\cos x)=x-\sin x$，左端非负、右端与 $x$ 同号，
+故除 $0$ 外的根必为正。对 $x>0$、$x\ne2k\pi$ 写
+$t=\varphi(x):=\dfrac{x-\sin x}{1-\cos x}$。
+$\varphi'(x)$ 的分子为 $(1-\cos x)^{2}-(x-\sin x)\sin x
+=4\sin\frac{x}{2}\Bigl(\sin\frac{x}{2}-\frac{x}{2}\cos\frac{x}{2}\Bigr)$。
+在 $(0,2\pi)$ 内 $\varphi'>0$，$\varphi$ 由 $0$ 严格升到 $+\infty$，
+故恰一根在 $(0,2\pi)$ 内（$t$ 小时约 $3t$，$t$ 大时趋近 $2\pi$）。
+在每个区间 $(2k\pi,2(k+1)\pi)$（$k\ge1$）内 $\varphi$ 两端趋于 $+\infty$，
+只有一个极小点，由 $\tan\frac{x}{2}=\frac{x}{2}$ 给出；
+极小值等于 $\xi_{k}$，其中 $\xi_{k}$ 是 $\tan\xi=\xi$ 在
+$(k\pi,k\pi+\pi/2)$ 内的唯一根。于是该区间内当 $t>\xi_{k}$ 时两根、
+$t=\xi_{k}$ 时一根（二重）、$t<\xi_{k}$ 时无根。
+因 $\xi_{k}\to\infty$，根的总数有限：
+$2+2\#\{k\ge1:\xi_{k}<t\}+\#\{k\ge1:\xi_{k}=t\}$
+（首项 $2$ 计 $x=0$ 与 $(0,2\pi)$ 内一根）。
+$t<0$ 时由 $f_{t}(-x)=-f_{-t}(x)$，根为 $t$ 换成 $-t$ 时各根的相反数。
+
+\solhead{第二章杂题}{15}
+题意：写出 $n$ 点插值的拉格朗日公式。
+设 $a_{1},\dots,a_{n}$ 互不相同。所求 $n-1$ 次多项式为
+\[
+P(x)=\sum_{i=1}^{n}\alpha_{i}
+\prod_{\substack{j=1\\ j\ne i}}^{n}\frac{x-a_{j}}{a_{i}-a_{j}}.
+\]
+验证：第 $i$ 项是 $n-1$ 次多项式，在 $x=a_{i}$ 处因子全为 $1$、取值为
+$\alpha_{i}$，在 $x=a_{j}$（$j\ne i$）处含因子 $x-a_{j}=0$、取值为 $0$；
+故 $P(a_{i})=\alpha_{i}$ 对一切 $i$ 成立。唯一性：两个这样的多项式之差
+次数 $\le n-1$ 却有 $n$ 个根 $a_{1},\dots,a_{n}$，故恒为零。
+
+\solhead{第二章杂题}{16}
+题意：求在 $0,1,2$ 处取 $1/c,1/(c+1),1/(c+2)$ 的二次多项式
+（设 $c\ne0,-1,-2$），并求它在 $c+2$ 处的值。
+由第 15 题公式化简得
+\[
+P(x)=\frac{x^{2}-(c+3)x+(c+1)(c+2)}{c(c+1)(c+2)},
+\]
+直接代入 $x=0,1,2$ 可验算三值无误。代入 $x=c+2$：
+分子 $=(c+2)^{2}-(c+3)(c+2)+(c+1)(c+2)=c(c+2)$，
+故 $P(c+2)=\dfrac{c(c+2)}{c(c+1)(c+2)}=\dfrac1{c+1}$。
+（巧法：$(c+x)P(x)-1$ 是三次多项式，在 $x=0,1,2$ 处为零，
+故 $=Ax(x-1)(x-2)$；令 $x=-c$ 得 $-1=A(-c)(-c-1)(-c-2)$，
+$A=1/[c(c+1)(c+2)]$；再令 $x=c+2$ 得 $(2c+2)P(c+2)-1=1$，
+同样得到 $P(c+2)=1/(c+1)$。）
+
+\solhead{第二章杂题}{17}
+题意：互为有理函数的 $x,y$ 满足双线性关系。
+设 $y=f(x)=P(x)/Q(x)$（$P,Q$ 互素多项式），$x=g(y)$ 为有理函数，
+$g\circ f$ 为恒等。$f$ 的次数定义为 $d=\max(\deg P,\deg Q)$。
+对一般的 $y$，方程 $f(x)=y$ 即 $P(x)-yQ(x)=0$ 是 $d$ 次方程，
+且（除有限多个 $y$ 外）有 $d$ 个相异的（复）根：重根须满足
+$f'(x)=0$，而 $f'$ 不恒为零、只有有限多个零点。
+但 $f(x_{1})=f(x_{2})$ 蕴含 $x_{1}=g(f(x_{1}))=g(f(x_{2}))=x_{2}$，
+即每个 $y$ 至多一个原像，故 $d\le1$；$f$非常数（否则 $x=g(\text{常数})$
+为常数，矛盾），故 $d=1$：
+$y=\dfrac{ax+b}{cx+d}$（$ad-bc\ne0$）。去分母得
+$cxy-ax+dy-b=0$，即 $Axy+Bx+Cy+D=0$ 的形式。
+
+\solhead{第二章杂题}{18}
+题意：代数函数的反函数仍是代数函数。
+$y$ 是 $x$ 的代数函数，意即存在非零多项式 $F$ 使 $F(x,y)=0$。
+把同一方程看作以 $y$ 为自变量、$x$ 为未知量的方程：
+$F(x,y)=\sum_{i}a_{i}(y)x^{i}$，其中 $a_{i}$ 是多项式且不全为零，
+这正是 $x$ 是 $y$ 的代数函数的定义。故结论成立
+（分支的选取不影响代数关系本身）。
+
+\solhead{第二章杂题}{19}
+题意：验证余弦的近似公式。先指出：题面公式分母中的符号有误
+（见译文末勘误）。按题面原式，$x=\frac12$ 时右端为
+$1-\frac{1/4}{\frac12-\frac12\sqrt{1/2}}=-\frac{\sqrt2}{2}$，
+而左端为 $\cos\frac\pi4=\frac{\sqrt2}{2}$，并不近似。
+改正为分母 $x-(x-1)\sqrt{(2-x)/3}=x+(1-x)\sqrt{(2-x)/3}$ 后，
+逐点计算如下：
+
+\begin{center}
+\begin{tabular}{llll}
+\hline
+$x$ & $\cos\frac12\pi x$ & 公式右端（改正后） & 误差\\
+\hline
+$0$ & $1$ & $1$ & $0$（精确）\\
+$1/6$ & $0.965926$ & $0.966047$ & $+0.000121$\\
+$1/3$ & $0.866025$ & $0.866169$ & $+0.000144$\\
+$1/2$ & $0.707107$ & $0.707107$ & $0$（精确）\\
+$2/3$ & $0.500000$ & $0.500000$ & $0$（精确）\\
+$5/6$ & $0.258819$ & $0.259076$ & $+0.000257$\\
+$1$ & $0$ & $0$ & $0$（精确）\\
+\hline
+\end{tabular}
+\end{center}
+
+精确性的验证：$x=0$ 时右端 $=1-0=1$；$x=1$ 时右端 $=1-1=0$；
+$x=\frac12$ 时分母 $=\frac12+\frac12\sqrt{\frac12}$，
+右端 $=1-\dfrac{1}{2+\sqrt2}=\dfrac{1+\sqrt2}{2+\sqrt2}=\dfrac1{\sqrt2}
+=\cos\frac\pi4$；$x=\frac23$ 时分母 $=\frac23+\frac13\cdot\frac23=\frac89$，
+右端 $=1-\frac{4/9}{8/9}=\frac12=\cos\frac\pi3$。
+其余三点误差均小于 $0.0003$，公式在 $[0,1]$ 上确实近似成立，
+且在 $x=0,\frac12,\frac23,1$ 处精确。
+% ERRATA: 原题分母 x+(x-1)sqrt((2-x)/3) 应为 x-(x-1)sqrt((2-x)/3)。
+
+\solhead{第二章杂题}{20}
+题意：描述两个二元取整函数的曲面形状。
+（i）$z=[x]+[y]$：在每个单位方格 $[m,m+1)\times[n,n+1)$ 上
+$z\equiv m+n$ 为常数，图像是无穷的阶梯面：每块水平踏板高度为 $m+n$，
+沿 $x$ 或 $y$ 方向跨过整数线时跳升 $1$；等高线是方格的并。
+（ii）$z=x+y-[x]-[y]=\{x\}+\{y\}$（小数部分之和）：
+在每个单位方格上 $z=(x-m)+(y-n)$，是斜平面的一块，
+从左下角的 $0$ 升到右上角附近的近 $2$；跨过整数线时 $z$ 跌回，
+整体是双向锯齿的屋顶面，$0\le z<2$，以 $1$ 为双周期。见图（俯视图）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+\begin{scope}
+\foreach \i in {0,1,2} \foreach \j in {0,1,2} {
+  \pgfmathsetmacro{\sh}{12+14*(\i+\j)}
+  \fill[deepblue!\sh] (\i*1.15,\j*1.15) rectangle (\i*1.15+1.15,\j*1.15+1.15);
+  \draw[deepblue] (\i*1.15,\j*1.15) rectangle (\i*1.15+1.15,\j*1.15+1.15);
+  \pgfmathtruncatemacro{\v}{\i+\j}
+  \node at (\i*1.15+0.575,\j*1.15+0.575) {$\v$};}
+\draw[->] (-0.3,0)--(4.0,0) node[right]{$x$};
+\draw[->] (0,-0.3)--(0,4.0) node[above]{$y$};
+\node at (1.7,-0.85) {$z=[x]+[y]$：方格内为常数};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\foreach \i in {0,1,2} \foreach \j in {0,1,2} {
+  \fill[lightorange] (\i*1.15,\j*1.15) rectangle (\i*1.15+1.15,\j*1.15+1.15);
+  \draw[softorange] (\i*1.15,\j*1.15) rectangle (\i*1.15+1.15,\j*1.15+1.15);
+  \draw[softorange,->] (\i*1.15+0.25,\j*1.15+0.25)--(\i*1.15+0.9,\j*1.15+0.9);}
+\draw[->] (-0.3,0)--(4.0,0) node[right]{$x$};
+\draw[->] (0,-0.3)--(0,4.0) node[above]{$y$};
+\node at (1.7,-0.85) {$z=\{x\}+\{y\}$：箭头为升高方向};
+\end{scope}
+\end{tikzpicture}
+\caption{第 20 题两曲面的俯视图（示意图，数字为 $z$ 值）}
+\end{figure}
+
+\solhead{第二章杂题}{21}
+题意：描述四个二元三角函数的曲面形状。
+（i）$z=\sin x+\sin y$：双周期 $2\pi$ 的蛋格面。最大值 $2$ 在
+$(\pi/2+2k\pi,\ \pi/2+2l\pi)$，最小值 $-2$ 在 $(-\pi/2+2k\pi,\ -\pi/2+2l\pi)$，
+鞍点在 $(\pi/2+k\pi,\ -\pi/2+l\pi)$ 一类点（$z=0$）；
+峰顶附近等高线为近椭圆的闭曲线。
+（ii）$z=\sin x\sin y$：棋盘格面。零线是网格 $x=k\pi$ 或 $y=l\pi$，
+每个方格内一峰或一谷，峰值 $\pm1$ 在方格中心
+$(\pi/2+k\pi,\ \pi/2+l\pi)$，符号交替。
+（iii）$z=\sin xy$：等高线 $xy=\text{常数}$ 为双曲线族；
+$z=0$ 在坐标轴及双曲线 $xy=k\pi$ 上，峰脊沿 $xy=\pi/2+2k\pi$、
+谷脊沿 $xy=-\pi/2+2k\pi$；离轴越远振荡越密，沿任一非轴直线
+振幅恒为 $1$ 而频率随距离增大。
+（iv）$z=\sin(x^{2}+y^{2})$：旋转对称的环形波纹面，
+只依赖于 $r=\sqrt{x^{2}+y^{2}}$；峰环 $r=\sqrt{\pi/2+2k\pi}$（$z=1$），
+谷环 $r=\sqrt{3\pi/2+2k\pi}$（$z=-1$），环间距随 $r$ 增大而变窄
+（相邻峰环半径差约 $\pi/r$）。见图（俯视等高线示意）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.62]
+\begin{scope}
+\draw[->] (-1.9,0)--(1.9,0); \draw[->] (0,-1.9)--(0,1.9);
+\foreach \r in {0.45,0.9,1.35}
+  \draw[deepblue] (0.9,0.9) ellipse ({\r} and {\r});
+\foreach \r in {0.45,0.9}
+  \draw[softred] (-0.9,-0.9) ellipse ({\r} and {\r});
+\node[deepblue] at (0.9,0.9) {$2$};
+\node[softred] at (-0.9,-0.9) {$-2$};
+\node at (0,-2.35) {$\sin x+\sin y$};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\foreach \i in {-1,0} \foreach \j in {-1,0} {
+  \pgfmathtruncatemacro{\s}{mod(\i+\j,2)}
+  \ifnum\s=0 \fill[lightblue] (\i*1.7,\j*1.7) rectangle (\i*1.7+1.7,\j*1.7+1.7);
+  \else \fill[lightred] (\i*1.7,\j*1.7) rectangle (\i*1.7+1.7,\j*1.7+1.7); \fi
+  \draw[softpurple] (\i*1.7,\j*1.7) rectangle (\i*1.7+1.7,\j*1.7+1.7);}
+\node[deepblue] at (-0.85,0.85) {$+1$};
+\node[softred] at (0.85,0.85) {$-1$};
+\node[softred] at (-0.85,-0.85) {$-1$};
+\node[deepblue] at (0.85,-0.85) {$+1$};
+\node at (0,-2.35) {$\sin x\sin y$};
+\end{scope}
+\begin{scope}[xshift=9.2cm]
+\draw[->] (-1.9,0)--(1.9,0); \draw[->] (0,-1.9)--(0,1.9);
+\foreach \c in {0.5,1.4,2.8} {
+  \draw[softgreen,thick] plot[domain=0.28:1.8,samples=60] ({\x},{\c/\x});
+  \draw[softgreen,thick] plot[domain=-1.8:-0.28,samples=60] ({\x},{\c/\x});
+  \draw[softorange,thick] plot[domain=0.28:1.8,samples=60] ({\x},{-\c/\x});
+  \draw[softorange,thick] plot[domain=-1.8:-0.28,samples=60] ({\x},{-\c/\x});}
+\node at (0,-2.35) {$\sin xy$（双曲线等高线）};
+\end{scope}
+\begin{scope}[xshift=13.8cm]
+\foreach \r in {0.4,0.75,1.05,1.3,1.52,1.72}
+  \draw[softpurple,thick] (0,0) circle ({\r});
+\node[softpurple] at (0,0) {$0$};
+\node at (0,-2.35) {$\sin(x^{2}+y^{2})$（环形波纹）};
+\end{scope}
+\end{tikzpicture}
+\caption{第 21 题四曲面的俯视图（示意图）}
+\end{figure}
+
+\solhead{第二章杂题}{22}
+题意：本条是论述性文字，说明欧几里得作图能作与不能作的长度；
+以下把论证整理成条理。
+（甲）能作的：有理长度可作；若长度 $u,v$ 可作，则 $u\pm v$、$uv$、$u/v$
+（相似三角形）与 $\sqrt{u}$（比例中项：以 $u+1$ 为直径作半圆，
+垂线长为 $\sqrt{u}$）可作。故凡由有理数经有限次四则运算与开平方
+得到的根式表达式，如题中那个四次根式，都可作；二次方程
+$ax^{2}+2bx+c=0$（系数比为有理数）的根
+$x=(-b\pm\sqrt{b^{2}-ac})/a$ 亦然。
+（乙）不能超出此范围：取单位长度为坐标单位，初始点坐标有理。
+新点是已作直线与圆的交点：直线、圆的方程系数若属于某个数域 $K$
+（起初 $K=\mathbb{Q}$），交点坐标满足 $K$ 上的至多二次方程，
+故落在 $K(\sqrt d)$（$d\in K$）之中。有限步作图后，
+一切点坐标与一切可作长度都属于由 $\mathbb{Q}$ 逐次添加平方根得到的
+塔 $\mathbb{Q}=K_{0}\subset K_{1}\subset\cdots\subset K_{r}$，
+$K_{i+1}=K_{i}(\sqrt{d_{i}})$。题中先用有理系数的直线与圆得到
+$m+n\sqrt p$ 形式，再迭代，正是这一论证的初等说法。
+（丙）倍立方：$\sqrt[3]{2}$ 满足 $x^{3}-2=0$，在 $\mathbb{Q}$ 上不可约
+（无有理根），次数为 $3$；而塔中元素的次数是 $2$ 的幂，
+故 $\sqrt[3]{2}$ 不在任何这样的塔中，倍立方不可能。
+其中第一步——$\sqrt[3]{2}$ 不是有理系数二次方程的根——已在
+第一章杂题第 24 题证明；完整证明见霍布森《化圆为方》第 47 页起。
+
+\solhead{第二章杂题}{23}
+题意：验证圆的近似求积作图并估计误差。
+取 $O$ 为原点、$OA$ 为 $x$ 轴，$A=(R,0)$，切线为 $x=R$，
+$P=(R,\frac{11}{5}R)$，$Q=(R,\frac{13}{5}R)$。则
+$OP=R\sqrt{1+\frac{121}{25}}=\frac{\sqrt{146}}{5}R$。
+$N$ 在 $AO$ 上且 $AN=OP$，故 $N=(R-OP,0)$。
+过 $N$ 作平行于 $OQ$ 的直线：$OQ$ 方向向量为 $(5,13)$（比例），
+$N$ 到切线 $x=R$ 的水平距离为 $OP$，故交点 $M$ 的纵坐标
+$AM=\frac{13}{5}OP=\frac{13}{25}\sqrt{146}\,R$，即
+$AM/R=\frac{13}{25}\sqrt{146}\approx6.2831839$。
+若以 $AM$ 为周长，则 $\pi\approx AM/(2R)=\frac{13\sqrt{146}}{50}
+\approx3.1415920$，与 $\pi=3.1415927$ 相差约 $7\times10^{-7}$，
+五位小数皆为 $3.14159$，即五位小数正确。
+误差方面，$|AM-2\pi R|=2R\,|\frac{13\sqrt{146}}{50}-\pi|
+\approx1.4\times10^{-6}R$；取地球半径 $R\approx3959$ 英里
+$=3959\times1760$ 码，误差约 $9.8$ 码，小于 $11$ 码。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[deepblue,thick] (0,0) circle (2.5);
+\coordinate (O) at (0,0); \coordinate (A) at (2.5,0);
+\coordinate (P) at (2.5,1.6); \coordinate (Q) at (2.5,2.1);
+\coordinate (N) at (-0.8,0); \coordinate (M) at (2.5,3.4);
+\draw[softorange,thick] (2.5,-0.6)--(M);
+\draw[softgreen,thick] (O)--(Q) (N)--(M);
+\draw[softpurple,thick] (O)--(P);
+\draw[deepblue] (N)--(A);
+\foreach \pt/\lab/\pos in {O/O/below left,A/A/below right,P/P/right,
+  Q/Q/right,N/N/below,M/M/right}
+  {\fill[softred] (\pt) circle (2pt); \node[\pos] at (\pt) {$\lab$};}
+\node at (0.4,-1.15) {$AN=OP$，$NM\parallel OQ$，$AM\approx2\pi R$};
+\end{tikzpicture}
+\caption{第 23 题：圆的近似求积作图（示意图，未按比例）}
+\end{figure}
+
+\solhead{第二章杂题}{24}
+题意：只用直尺（无圆规）从单位长度出发只能作出有理长度。
+把单位线段放在 $x$ 轴上，端点为 $(0,0)$、$(1,0)$，所作长度理解为
+该直线上作出的点与原点的距离。直尺作图每一步是过已有两点作直线、
+取两直线交点；作图中可能引入任意辅助点，但最终结果必须与辅助点的
+选取无关，因此可把辅助点取为有理坐标的点（取一般位置即可）。
+初始点坐标有理；过有理坐标两点的直线方程系数有理；
+两条有理系数直线的交点坐标有理（解线性方程组）。
+归纳地，一切作出的点坐标皆有理，特别地 $x$ 轴上作出的点横坐标有理，
+故所得长度为有理数。反之任一有理长度可用直尺配合平行线一类的
+射影作图得到（等分线段的作图只用直尺与任意辅助点），
+故能作出的恰是有理长度。
+
+\solhead{第二章杂题}{25}
+题意：两条抛物线交点给出 $\sqrt[3]{2}$ 的作图。
+$y^{2}=4x$ 的焦点为 $S=(1,0)$，通径为直线 $x=1$。
+与 $x^{2}=2y$ 联立：$y=x^{2}/2$ 代入得 $x^{4}/4=4x$，
+$x(x^{3}-16)=0$。异于原点的交点 $P$ 满足 $x^{3}=16$，
+$x_{P}=2\sqrt[3]{2}$，$y_{P}=x_{P}^{2}/2=2\sqrt[3]{4}$。
+直线 $OP$ 的斜率为 $y_{P}/x_{P}=x_{P}/2=\sqrt[3]{2}$，
+交通径 $x=1$ 于 $Q=(1,\sqrt[3]{2})$。
+于是 $SQ$ 是竖直距离 $\sqrt[3]{2}-0=\sqrt[3]{2}$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-0.6,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-0.6)--(0,3.6) node[above]{$y$};
+\draw[deepblue,very thick] plot[domain=-2.6:2.6,samples=100]
+  ({0.22*\x*\x},{1.15*\x});
+\node[deepblue] at (2.2,3.3) {$y^{2}=4x$};
+\draw[softorange,very thick] plot[domain=-2.4:2.6,samples=100]
+  ({1.05*\x},{0.42*\x*\x});
+\node[softorange] at (3.15,1.5) {$x^{2}=2y$};
+\draw[softpurple,dashed] (0.84,-0.4)--(0.84,3.2);
+\node[softpurple] at (0.84,3.45) {通径 $x=1$};
+\coordinate (O) at (0,0); \coordinate (S) at (0.84,0);
+\coordinate (Q) at (0.84,1.45); \coordinate (P) at (2.12,2.9);
+\draw[softgreen,thick] (O)--(P);
+\draw[softred,thick] (S)--(Q);
+\foreach \pt/\lab/\pos in {O/O/below left,S/S/below,Q/Q/left,P/P/right}
+  {\fill[softred] (\pt) circle (2pt); \node[\pos] at (\pt) {$\lab$};}
+\node at (1.7,-1.05) {$SQ=\sqrt[3]{2}$};
+\end{tikzpicture}
+\caption{第 25 题：用两条抛物线作 $\sqrt[3]{2}$（示意图）}
+\end{figure}
+
+\solhead{第二章杂题}{26}
+题意：求蔓叶线方程并用它作 $\sqrt[3]{2}$。
+圆直径 $OA=1$，$O$ 为原点、$A=(1,0)$，圆方程 $x^{2}+y^{2}=x$，
+$A$ 处切线为 $x=1$。设射线 $OC$ 与 $OA$ 夹角为 $\theta$，
+则 $OB=\cos\theta$，$OC=\sec\theta$，
+$BC=\sec\theta-\cos\theta=\dfrac{\sin^{2}\theta}{\cos\theta}$。
+$M$ 在射线上且 $OM=BC$，故
+$M=BC(\cos\theta,\sin\theta)
+=\left(\sin^{2}\theta,\ \dfrac{\sin^{3}\theta}{\cos\theta}\right)$。
+于是 $x=\sin^{2}\theta$，$y^{2}=\dfrac{\sin^{6}\theta}{\cos^{2}\theta}$，
+而 $(x^{2}+y^{2})x
+=\left(\sin^{4}\theta+\dfrac{\sin^{6}\theta}{\cos^{2}\theta}\right)\sin^{2}\theta
+=\dfrac{\sin^{6}\theta}{\cos^{2}\theta}=y^{2}$，
+即轨迹满足 $(x^{2}+y^{2})x-y^{2}=0$，亦即 $y^{2}=\dfrac{x^{3}}{1-x}$
+（$0\le x<1$）。曲线关于 $x$ 轴对称，在原点有尖点，
+以 $x=1$ 为渐近线——狄奥克勒斯蔓叶线。
+再取 $D=(0,2)$，直线 $AD$ 方程为 $x+\frac{y}{2}=1$。
+设 $Q=(1,q)$ 在切线上，$P$ 在 $OQ$ 上，$P=t(1,q)$；
+$P$ 在 $AD$ 上给出 $t+\frac{tq}{2}=1$，$t=\frac{2}{2+q}$；
+$P$ 在蔓叶线上给出 $t^{2}q^{2}=\frac{t^{3}}{1-t}$，
+即 $q^{2}=\frac{t}{1-t}=\frac{2}{q}$。故 $q^{3}=2$，
+$AQ=q=\sqrt[3]{2}$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-0.7,0)--(4.1,0) node[right]{$x$};
+\draw[->] (0,-2.6)--(0,3.9) node[above]{$y$};
+\draw[softpurple,thick] (1.5,0) circle (1.5);
+\draw[softorange,dashed,thick] (3,-2.5)--(3,3.6);
+\node[softorange] at (3.45,3.35) {切线 $x=1$};
+\draw[deepblue,very thick] plot[domain=-1.15:1.15,samples=120]
+  ({3*sin(\x r)^2},{1.6*sin(\x r)^3/cos(\x r)});
+\node[deepblue] at (1.15,2.75) {蔓叶线};
+\coordinate (O) at (0,0); \coordinate (A) at (3,0);
+\coordinate (D) at (0,3.2); \coordinate (Q) at (3,2.02);
+\coordinate (P) at (1.84,1.24);
+\draw[softgreen,thick] (A)--(D) (O)--(Q);
+\foreach \pt/\lab/\pos in {O/O/below left,A/A/below right,D/D/left,
+  Q/Q/right,P/P/above right}
+  {\fill[softred] (\pt) circle (2pt); \node[\pos] at (\pt) {$\lab$};}
+\node at (1.5,-3.15) {$OD=2$，$AQ=\sqrt[3]{2}$};
+\end{tikzpicture}
+\caption{第 26 题：狄奥克勒斯蔓叶线与倍立方作图（示意图）}
+\end{figure}

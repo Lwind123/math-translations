@@ -1,0 +1,259 @@
+% Hardy《纯数学教程》第三章分块 ch03-03a 习题解答（习题 XXI）
+\exgroup{XXI}
+
+\solhead{XXI}{1}
+题意：不用几何，直接由定义证明三角不等式 $|z+z'+\cdots|\leq|z|+|z'|+\cdots$（§45 定理 (6)）。
+
+先证两个数的情形。设 $z=x+yi$，$z'=x'+y'i$。两边非负，平方后要证
+\[
+(x+x')^2+(y+y')^2\leq\bigl(\sqrt{x^2+y^2}+\sqrt{x'^2+y'^2}\bigr)^2,
+\]
+展开并消去 $x^2+y^2+x'^2+y'^2$，等价于
+\[
+xx'+yy'\leq\sqrt{x^2+y^2}\,\sqrt{x'^2+y'^2}.
+\]
+若左端 $\leq0$ 显然成立；若左端 $>0$，再平方，等价于
+$(xx'+yy')^2\leq(x^2+y^2)(x'^2+y'^2)$，而两边之差为
+\[
+(x^2+y^2)(x'^2+y'^2)-(xx'+yy')^2=(xy'-x'y)^2\geq0,
+\]
+故成立。这正是柯西不等式在二维的情形。
+
+对 $n$ 个数用归纳法：$n=2$ 已证；设对 $n$ 个成立，则
+\[
+|z_1+\cdots+z_{n+1}|\leq|z_1+\cdots+z_n|+|z_{n+1}|
+\leq|z_1|+\cdots+|z_n|+|z_{n+1}|.
+\]
+证毕。
+
+\solhead{XXI}{2}
+题意：三角不等式取等号的唯一情形是各数辐角相同（零数辐角无定义，以下设各数非零；零数可任意指定辐角，不影响结论）。
+
+\emph{几何证明。} 如图 25，把各数看作位移首尾相接成折线 $OPQR\cdots U$，$OU$ 是和的模，折线总长是模之和。折线长等于直线段 $OU$ 长，当且仅当折线不拐弯，即每一段都与 $OU$ 同方向，也就是各数辐角都等于和的辐角（和为零时则须每段长为零，与非零假设矛盾，故和非零）。于是各数辐角彼此相同。反之辐角相同时各段同向，长度直接相加，等号成立。
+
+\emph{解析证明。} 设 $S=z_1+\cdots+z_n$。若 $S=0$ 而各 $z_j\neq0$，则 $|S|=0<\sum|z_j|$，等号不成立。设 $S\neq0$，把全体乘以模为 $1$ 的数 $e^{-i\arg S}$（即旋转坐标系），可设 $S$ 为正实数，此时 $|S|=\Re S=\sum\Re z_j$。而 $\Re z_j\leq|z_j|$，等号成立当且仅当 $z_j$ 为非负实数。由 $\sum\Re z_j=\sum|z_j|$ 且逐项 $\Re z_j\leq|z_j|$，得每项都取等号，即每个 $z_j$（旋转后）都是正实数，辐角为 $0$；旋转回去，各 $z_j$ 辐角都等于 $\arg S$，彼此相同。反之显然。
+
+\solhead{XXI}{3}
+题意：$|z_1+\cdots+z_n|$ 不小于各数实部之和，也不小于虚部之和。
+
+设 $w=z_1+\cdots+z_n=X+Yi$。由 §45 定理 (1)，$X$ 是各实部之和，$Y$ 是各虚部之和。而
+\[
+|w|=\sqrt{X^2+Y^2}\geq X,\qquad |w|=\sqrt{X^2+Y^2}\geq Y,
+\]
+即得结论。其实还有更强的 $|w|\geq|X|$、$|w|\geq|Y|$。
+
+\solhead{XXI}{4}
+题意：两复数 $z,w$ 若 $z+w$ 与 $zw$ 都是实数，则 $z,w$ 或都是实数，或互为共轭。
+
+$z,w$ 是方程 $t^2-(z+w)t+zw=0$ 的两根，而此方程系数都是实数。由 §46 定理 3（或 §43 二次方程的情形），两根或都是实数，或互为共轭复数。证毕。
+
+\solhead{XXI}{5}
+题意：由 $a+b\sqrt2+(c+d\sqrt2)i=A+B\sqrt2+(C+D\sqrt2)i$（各系数为有理数）推出对应系数相等。
+
+比较实部与虚部，得 $a+b\sqrt2=A+B\sqrt2$ 与 $c+d\sqrt2=C+D\sqrt2$。只须证前者蕴含 $a=A$、$b=B$，后者同理。若 $b\neq B$，则 $\sqrt2=(A-a)/(b-B)$ 为有理数，与 $\sqrt2$ 无理矛盾。故 $b=B$，进而 $a=A$。同理 $c=C$、$d=D$。
+
+\solhead{XXI}{6}
+题意：把所给五个数化为 $A+Bi$（$A,B$ 实数；含 $\lambda,\mu$ 者设 $(\lambda,\mu)\neq(0,0)$）。
+
+逐个计算：
+\[
+(1+i)^2=1+2i+i^2=2i,\qquad A=0,\ B=2.
+\]
+\[
+\frac{1+i}{1-i}=\frac{(1+i)^2}{(1-i)(1+i)}=\frac{2i}{2}=i,
+\qquad\left(\frac{1+i}{1-i}\right)^2=i^2=-1.
+\]
+\[
+\frac{1-i}{1+i}=\frac{(1-i)^2}{2}=-i,
+\qquad\left(\frac{1-i}{1+i}\right)^2=(-i)^2=-1.
+\]
+\[
+\frac{\lambda+\mu i}{\lambda-\mu i}
+=\frac{(\lambda+\mu i)^2}{\lambda^2+\mu^2}
+=\frac{\lambda^2-\mu^2}{\lambda^2+\mu^2}
++\frac{2\lambda\mu}{\lambda^2+\mu^2}i.
+\]
+记上式为 $w=U+Vi$，则 $(\lambda-\mu i)/(\lambda+\mu i)=1/w=\bar w$（因 $|w|=1$），故所求差为 $w^2-\bar w^2=4UVi$，即
+\[
+\left(\frac{\lambda+\mu i}{\lambda-\mu i}\right)^2
+-\left(\frac{\lambda-\mu i}{\lambda+\mu i}\right)^2
+=\frac{8\lambda\mu(\lambda^2-\mu^2)}{(\lambda^2+\mu^2)^2}\,i,
+\]
+实部为 $0$。
+
+\solhead{XXI}{7}
+题意：$z=x+yi$（$\alpha,\beta,\gamma,\delta$ 实数），把六个函数写成 $X+Yi$。
+
+直接展开：
+\[
+z^2=(x^2-y^2)+2xy\,i;
+\]
+\[
+z^3=(x^3-3xy^2)+(3x^2y-y^3)i.
+\]
+对 $z^n$，用二项式定理（或棣莫弗定理）：写 $z=r(\cos\theta+i\sin\theta)$，则
+\[
+z^n=r^n\cos n\theta+i\,r^n\sin n\theta,
+\]
+即 $X=r^n\cos n\theta$、$Y=r^n\sin n\theta$（$r=\sqrt{x^2+y^2}$）。也可写成 $x,y$ 的多项式：
+\[
+X=\sum_{k\ \text{偶}}\binom nk x^{n-k}(-1)^{k/2}y^k,\qquad
+Y=\sum_{k\ \text{奇}}\binom nk x^{n-k}(-1)^{(k-1)/2}y^k.
+\]
+\[
+\frac1z=\frac{x-yi}{x^2+y^2}
+=\frac{x}{x^2+y^2}-\frac{y}{x^2+y^2}i\qquad(z\neq0).
+\]
+\[
+z+\frac1z=x\Bigl(1+\frac1{x^2+y^2}\Bigr)
++y\Bigl(1-\frac1{x^2+y^2}\Bigr)i.
+\]
+最后，
+\[
+\frac{\alpha+\beta z}{\gamma+\delta z}
+=\frac{(\alpha+\beta x)+\beta y i}{(\gamma+\delta x)+\delta y i},
+\]
+分子分母同乘分母的共轭，得
+\[
+X=\frac{(\alpha+\beta x)(\gamma+\delta x)+\beta\delta y^2}
+{(\gamma+\delta x)^2+\delta^2y^2},\qquad
+Y=\frac{(\beta\gamma-\alpha\delta)y}
+{(\gamma+\delta x)^2+\delta^2y^2},
+\]
+（分母不为零，即 $\gamma+\delta z\neq0$）。
+
+\solhead{XXI}{8}
+题意：求第 6、7 题各数与各函数的模。
+
+第 6 题：$|2i|=2$；$|-1|=1$（两个）；$\bigl|\frac{\lambda+\mu i}{\lambda-\mu i}\bigr|=\frac{\sqrt{\lambda^2+\mu^2}}{\sqrt{\lambda^2+\mu^2}}=1$；最后一数是纯虚数，模为
+\[
+\frac{|8\lambda\mu(\lambda^2-\mu^2)|}{(\lambda^2+\mu^2)^2}.
+\]
+
+第 7 题：记 $r=|z|=\sqrt{x^2+y^2}$，则
+\[
+|z^2|=r^2=x^2+y^2,\quad |z^3|=r^3=(x^2+y^2)^{3/2},\quad
+|z^n|=r^n=(x^2+y^2)^{n/2},\quad \Bigl|\frac1z\Bigr|=\frac1r.
+\]
+\begin{align*}
+\Bigl|z+\frac1z\Bigr|^2&=r^2+\frac1{r^2}+2\cos2\theta
+=\frac{(r^2+1)^2-4y^2}{r^2},\\
+\text{即}\quad
+\Bigl|z+\frac1z\Bigr|&=\frac{\sqrt{(x^2+y^2+1)^2-4y^2}}{\sqrt{x^2+y^2}}.
+\end{align*}
+\[
+\left|\frac{\alpha+\beta z}{\gamma+\delta z}\right|
+=\frac{\sqrt{(\alpha+\beta x)^2+\beta^2y^2}}
+{\sqrt{(\gamma+\delta x)^2+\delta^2y^2}}.
+\]
+
+\solhead{XXI}{9}
+题意：两直线 $ab$ 与 $cd$ 垂直的条件已给出，求平行的条件（设 $a\neq b$、$c\neq d$）。
+
+方向向量之比 $(a-b)/(c-d)$ 的辐角是两直线方向的夹角。垂直即夹角为 $\pm\frac12\pi$，比值为纯虚数。平行即夹角为 $0$ 或 $\pi$（模 $\pi$ 为 $0$），即
+\[
+\operatorname{am}\frac{a-b}{c-d}=0\ \text{或}\ \pi\pmod{2\pi},
+\]
+也就是 $(a-b)/(c-d)$ 为（非零）实数。等价地，$\Im\bigl((a-b)/(c-d)\bigr)=0$，或 $(a-b)/(\bar a-\bar b)=(c-d)/(\bar c-\bar d)$。
+
+\solhead{XXI}{10}
+题意：三角形顶点为 $\alpha,\beta,\gamma$（对应点 $A,B,C$，按逆时针次序），证明重心、外心、垂心与布罗卡点（Brocard point）的复数表示。
+
+\textbf{(i)} 重心是三顶点位置向量的平均：中线 $A$ 到 $BC$ 中点 $\frac12(\beta+\gamma)$ 的点 $\frac13\alpha+\frac23\cdot\frac12(\beta+\gamma)=\frac13(\alpha+\beta+\gamma)$ 在中线上，且对称地也在另两条中线上，故三中线交于此点，即重心 $z=\frac13(\alpha+\beta+\gamma)$。
+
+\textbf{(ii)} 外心定义为到三顶点等距的点，故由 $|z-\alpha|=|z-\beta|=|z-\gamma|$ 给出；三点不共线时，两条垂直平分线交于唯一一点，即外心存在唯一。
+
+\textbf{(iii)} 垂心：$AP\perp BC$ 当且仅当 $(z-\alpha)/(\beta-\gamma)$ 为纯虚数（第 9 题），即其实部为零，这正是第一个等式；其余两个同理。要证三条高线共点，只须证前两个方程的解自动满足第三个。把第一个方程写成
+\[
+\Re(z-\alpha)\Re(\beta-\gamma)+\Im(z-\alpha)\Im(\beta-\gamma)=0,
+\]
+即 $\Re\bigl[(z-\alpha)(\bar\beta-\bar\gamma)\bigr]=0$。三个这样的左端循环相加：含 $z$ 的部分系数 $(\bar\beta-\bar\gamma)+(\bar\gamma-\bar\alpha)+(\bar\alpha-\bar\beta)=0$；其余部分
+$-\bigl[\alpha(\bar\beta-\bar\gamma)+\beta(\bar\gamma-\bar\alpha)+\gamma(\bar\alpha-\bar\beta)\bigr]$
+的共轭恰为它的负数，故它纯虚、实部为零。于是三式左端之和恒为零，前两式成立则第三式成立。前两条高线不平行（方向分别垂直于 $BC$、$CA$），交于唯一点 $z$，它满足三式，即三高线共点（垂心）。
+
+\textbf{(iv)} 布罗卡点：要找内点 $P$ 使 $\angle BAP=\angle CBP=\angle ACP=\omega$ 且 $\cot\omega=\cot A+\cot B+\cot C$。思路是先由余切公式定义 $\omega$，再作两条射线定出 $P$，用三角形式的塞瓦定理验证第三个角。
+
+由 $\cot A=\frac{b^2+c^2-a^2}{4\Delta}$ 等（$\Delta$ 为面积），
+\[
+\cot A+\cot B+\cot C=\frac{a^2+b^2+c^2}{4\Delta}>0,
+\]
+故由 $\cot\omega=\cot A+\cot B+\cot C$ 定义的 $\omega\in(0,\frac\pi2)$。又 $\cot B+\cot C=\frac{\sin A}{\sin B\sin C}>0$，故 $\cot\omega>\cot A$，得 $\omega<A$（$A$ 为钝角时更显然）；同理 $\omega<B$、$\omega<C$。
+
+在角 $A$ 内作射线使 $\angle BAP=\omega$，在角 $B$ 内作射线使 $\angle CBP=\omega$；两射线都是三角形内的塞瓦线，交于内点 $P$。记 $\omega'=\angle ACP$。对三条共点线 $AP,BP,CP$ 用三角塞瓦定理：
+\[
+\frac{\sin\omega}{\sin(A-\omega)}\cdot
+\frac{\sin\omega'}{\sin(C-\omega')}\cdot
+\frac{\sin\omega}{\sin(B-\omega)}=1.
+\qquad (*)
+\]
+另一方面，由 $\cot\omega$ 的定义，
+\[
+\sin A\cot\omega-\cos A=\sin A(\cot B+\cot C)
+=\frac{\sin^2A}{\sin B\sin C},
+\]
+循环相乘得 $\prod(\sin A\cot\omega-\cos A)=1$，即
+$\sin^3\omega=\sin(A-\omega)\sin(B-\omega)\sin(C-\omega)$。
+与 (*) 比较，得 $\frac{\sin\omega'}{\sin(C-\omega')}=\frac{\sin\omega}{\sin(C-\omega)}$。
+函数 $t\mapsto\frac{\sin t}{\sin(C-t)}$ 在 $(0,C)$ 上严格递增（其倒数 $\sin C\cot t-\cos C$ 严格递减），故 $\omega'=\omega$。于是 $P$ 满足三式，$\cot\omega$ 公式由定义成立。证毕。（原书提示用共轭数解析地求出 $\cot\omega=(a^2+b^2+c^2)/4\Delta$ 与 $z=\frac{a\alpha\operatorname{cis}A+b\beta\operatorname{cis}B+c\gamma\operatorname{cis}C}{a\operatorname{cis}A+b\operatorname{cis}B+c\operatorname{cis}C}$，与此等价。）
+
+\solhead{XXI}{11}
+题意：顶点为 $a,b,c$ 与 $x,y,z$ 的两三角形（按此次序对应、同向）相似，当且仅当所给行列式为零。
+
+同向相似（直接相似）即 $\frac{b-a}{c-a}=\frac{y-x}{z-x}$（两边模与辐角都相等：对应边成比例且夹角相等、转向相同）。交叉相乘，条件是 $(b-a)(z-x)=(c-a)(y-x)$。而展开行列式，
+\[
+\begin{vmatrix}1&1&1\\ a&b&c\\ x&y&z\end{vmatrix}
+=bz-cy-az+cx+ay-bx=(b-a)(z-x)-(c-a)(y-x),
+\]
+故行列式为零当且仅当上式成立，即两三角形同向相似（设三角形非退化、$a\neq c$、$x\neq z$）。注：若允许镜像相似，还须把一边的量取共轭，原书的「相似」在此指同向相似。
+
+\solhead{XXI}{12}
+题意：$x,y,z$ 共线当且仅当存在不全为零的实数 $\alpha,\beta,\gamma$ 使 $\alpha+\beta+\gamma=0$ 且 $\alpha x+\beta y+\gamma z=0$。（原书未明说「不全为零」，否则取零平凡成立。）
+
+设三点共线。在该直线上取有向坐标 $s_x,s_y,s_z$（实数），即三点可写成 $p+s_x d$、$p+s_y d$、$p+s_z d$（$d\neq0$ 为方向）。取
+\[
+\alpha=s_z-s_y,\quad \beta=s_x-s_z,\quad \gamma=s_y-s_x,
+\]
+则 $\alpha+\beta+\gamma=0$，且
+$\alpha x+\beta y+\gamma z=p(\alpha+\beta+\gamma)+d\bigl[(s_z-s_y)s_x+(s_x-s_z)s_y+(s_y-s_x)s_z\bigr]=0$
+（方括号内逐项相消）。三点不全重合时 $\alpha,\beta,\gamma$ 不全为零；全重合时取 $(\alpha,\beta,\gamma)=(1,-1,0)$ 即可。这与上一题的联系是：共线即「三角形」$xyz$ 与实轴上的直线三角形同向相似，行列式条件化为上述实系数的线性关系。
+
+反之，设不全为零的实数 $\alpha,\beta,\gamma$ 满足两式。不妨 $\alpha\neq0$，则 $\beta+\gamma=-\alpha$，且
+\[
+x=-\frac{\beta y+\gamma z}{\alpha}
+=\frac{\beta}{\beta+\gamma}y+\frac{\gamma}{\beta+\gamma}z,
+\]
+右端是 $y,z$ 的实系数仿射组合（系数和为 $1$），故 $x$ 在直线 $yz$ 上（$y=z$ 时 $x=y=z$），三点共线。
+
+\solhead{XXI}{13}
+题意：复系数一次方程 $\alpha z+\beta=0$ 的解与有实根的条件。
+
+$\alpha\neq0$ 时唯一解 $z=-\beta/\alpha$；$\alpha=0$ 时，若 $\beta\neq0$ 无解，若 $\beta=0$ 任一 $z$ 都是解。写 $\alpha=a+Ai$、$\beta=b+Bi$、$z=x+yi$，方程等价于实方程组
+\[
+ax-Ay+b=0,\qquad Ax+ay+B=0,
+\]
+系数行列式 $a^2+A^2=|\alpha|^2$，$\alpha\neq0$ 时唯一确定 $x,y$，与 $z=-\beta/\alpha$ 一致。有实根即 $y=0$ 有解：须 $ax+b=0$ 与 $Ax+B=0$ 有公共实数解 $x$。两式相容的条件是 $aB-bA=0$（例如 $a\neq0$ 时 $x=-b/a$ 代入第二式得 $aB-bA=0$；$a=0,A\neq0$ 时须 $b=0$，即 $aB-bA=-bA=0$）。注意 $\alpha=0$ 的退化情形须单独看：此时 $aB-bA=0$ 自动成立，但有无（实）根取决于 $\beta$ 是否为零。
+
+\solhead{XXI}{14}
+题意：复系数二次方程的求解与重根、实根、纯虚根、共轭根对的条件。
+
+方程 $(a+Ai)z^2+2(b+Bi)z+(c+Ci)=0$ 在 $a+Ai\neq0$ 时除以首项系数，化为标准形
+\[
+z^2+2(b+Bi)z+(c+Ci)=0.\qquad (1)
+\]
+配方：$\bigl(z+(b+Bi)\bigr)^2=(b+Bi)^2-(c+Ci)=h+ki$，其中 $h=b^2-B^2-c$、$k=2bB-C$。令 $z+(b+Bi)=\xi+\eta i$（即 $\xi=x+b$、$\eta=y+B$），得 $\xi^2-\eta^2=h$、$2\xi\eta=k$，与原书由实部虚部得到的方程组一致。平方相加得 $\xi^2+\eta^2=\sqrt{h^2+k^2}$，解出
+\[
+\xi=\pm\sqrt{\tfrac12\bigl(\sqrt{h^2+k^2}+h\bigr)},\qquad
+\eta=\pm\sqrt{\tfrac12\bigl(\sqrt{h^2+k^2}-h\bigr)},
+\]
+符号取法须使 $\xi\eta$ 与 $k$ 同号（$k>0$ 同号，$k<0$ 异号；$k=0$ 时 $\xi,\eta$ 之一为零）。两组符号给出互为相反数的 $\xi+\eta i$，故两根为 $z=-(b+Bi)\pm(\xi+\eta i)$，即判别式 $h+ki$ 的两个平方根。
+
+\emph{重根}当且仅当 $\xi=\eta=0$，即 $h=k=0$，即 $c+Ci=(b+Bi)^2$，此时 (1) 左端为完全平方 $\bigl(z+(b+Bi)\bigr)^2$。
+
+\emph{实根}：$x$ 实数满足 (1) 当且仅当 $x^2+2bx+c=0$ 且 $2Bx+C=0$。消去 $x$ 得必要条件 $C^2-4bBC+4cB^2=0$（$B\neq0$ 时 $x=-C/(2B)$ 代入即得，且此时它也充分）。但 $B=0$ 时该条件化为 $C=0$，还须 $x^2+2bx+c=0$ 有实解，即 $b^2\geq c$；原书未提这一附加条件（见勘误）。
+
+\emph{纯虚根}：$z=yi$（$y$ 实数）满足 (1) 当且仅当 $y^2+2By-c=0$ 且 $2by+C=0$。消去 $y$ 得必要条件 $C^2-4bBC-4b^2c=0$（$b\neq0$ 时也充分，$y=-C/(2b)$）。$b=0$ 时化为 $C=0$，还须 $B^2+c\geq0$ 才有实数 $y$。
+
+\emph{共轭根对}：若两根互为共轭，其和 $-2(b+Bi)$ 与积 $c+Ci$ 都是实数，故 $B=C=0$，系数为实数；此时根为 $-b\pm\sqrt{b^2-c}$，为非实共轭对当且仅当 $b^2<c$。故条件为 $B=0$、$C=0$、$b^2<c$，与原书一致。
+
+% ERRATA: Ex. XXI.14 原书有实根/纯虚根条件在 B=0（resp. b=0）时仅为必要条件，须另加判别式条件 b^2>=c（resp. B^2+c>=0）；已在解答中补正。
+% ERRATA: Ex. XXI.2 零复数辐角无定义；Ex. XXI.11 相似指同向相似；Ex. XXI.12 须 alpha,beta,gamma 不全为零。均已在解答中注明。

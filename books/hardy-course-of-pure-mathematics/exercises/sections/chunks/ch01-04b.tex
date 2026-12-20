@@ -1,0 +1,392 @@
+% 第一章杂题解答（接续上一分块，题号自第 3 题起）
+\exgroup{杂题}
+
+\solhead{杂题}{3}
+正有理数的简单连分数表示：存在性由欧几里得算法给出，唯一性须加一个约定（见下）。
+
+设正有理数为 $x$。若 $x$ 是整数，取 $n=1$，$a_1=x$ 即可。若 $x$ 不是整数，令 $a_1$ 为不超过 $x$ 的最大整数（$x<1$ 时 $a_1=0$），则 $0<x-a_1<1$，而 $1/(x-a_1)>1$ 是有理数。对它重复这一步：每一步相当于对分子分母做一次带余除法，余数严格减小，故有限步后终止，得到
+\[
+x=a_1+\cfrac{1}{a_2+\cfrac{1}{\ddots+\cfrac{1}{a_n}}},\qquad a_2,\dots,a_n\ge 1.
+\]
+
+唯一性方面须注意：若末项 $a_n=1$（且 $n>1$），则末尾的 $\dots+\dfrac{1}{a_{n-1}+1}$ 与把 $a_{n-1}$ 换成 $a_{n-1}+1$ 后终止的写法给出同一个数，例如 $\dfrac32=[1;2]=[1;1,1]$。所以原题的唯一性断言须补充约定：当 $n>1$ 时末项 $a_n>1$（欧几里得算法给出的正是这种写法，因为最后一步的商大于 $1$，除非一开始就是整数）。在此约定下唯一性由归纳法得到：若 $x$ 不是整数且表示式不止一项，则 $a_1<x<a_1+1$，故 $a_1$ 是 $x$ 的整数部分，被 $x$ 唯一决定；再对 $1/(x-a_1)$ 用归纳假设，其余各项也唯一决定。若 $x$ 是整数，则 $n>1$ 时 $a_1<x<a_1+1$ 不可能，故只能 $n=1$，$a_1=x$。
+% ERRATA: Ex.3 uniqueness needs last partial quotient >1 when n>1; counterexample 3/2=[1;2]=[1;1,1].
+
+\solhead{杂题}{4}
+求三次方程的有理根。分组分解：
+\[
+9x^3-6x^2+15x-10=3x^2(3x-2)+5(3x-2)=(3x-2)(3x^2+5).
+\]
+$3x^2+5>0$ 对一切实数 $x$ 成立（其根为虚数 $\pm i\sqrt{5/3}$），故唯一实根、也是唯一有理根为 $x=\dfrac23$。验算：$9\cdot\dfrac{8}{27}-6\cdot\dfrac49+15\cdot\dfrac23-10=\dfrac83-\dfrac83+10-10=0$。
+
+\solhead{杂题}{5}
+黄金分割比的无理性。设 $t=AC/AB$。$C$ 在线段 $AB$ 上，故 $BC=AB-AC$，$BC/AB=1-t$。由 $AB\cdot AC=BC^2$ 两边除以 $AB^2$ 得
+\[
+t=(1-t)^2,\qquad\text{即}\qquad t^2-3t+1=0.
+\]
+此方程的判别式为 $9-4=5$，根为 $t=\dfrac{3\pm\sqrt5}{2}$；$\sqrt5$ 是无理数，故 $t$ 是无理数（具体地，$0<t<1$ 给出 $t=\dfrac{3-\sqrt5}{2}$）。也可以用有理根定理：整系数方程 $t^2-3t+1=0$ 的有理根只能是 $\pm1$，代入均不成立。
+
+\solhead{杂题}{6}
+$A$ 无理，问分式何时为有理数（分母不为零是题中隐含的）。设
+\[
+r=\frac{aA+b}{cA+d}\in\mathbb{Q}.
+\]
+则 $aA+b=r(cA+d)$，即 $(a-rc)A=rd-b$。若 $a-rc\ne0$，则 $A=(rd-b)/(a-rc)$ 为有理数，矛盾。故 $a=rc$，$b=rd$，即 $(a,b)$ 是 $(c,d)$ 的有理倍数，特别地 $ad-bc=0$。
+
+反之，若 $ad-bc=0$ 且 $(c,d)\ne(0,0)$，则存在有理数 $r$ 使 $(a,b)=r(c,d)$（$c\ne0$ 时取 $r=a/c$ 并由 $ad=bc$ 得 $b=rd$；$c=0$ 时由 $ad=0$ 及分母不为零知 $d\ne0$、$a=0$，取 $r=b/d$）。此时分式恒等于 $r$，是有理数。注意分母确不为零：$c\ne0$ 时 $cA+d=0$ 会给出 $A=-d/c\in\mathbb{Q}$，不可能。
+
+结论：分式为有理数当且仅当 $ad-bc=0$（且分母有意义）。例如 $c=0$ 时须 $a=0$；$a=b=0$ 时分式为 $0$。
+
+\solhead{杂题}{7}
+初等不等式 (1)--(4) 的证明与推导。$a_1,a_2\ge0$，$p,q$ 为正整数。函数 $t\mapsto t^p$ 在 $t\ge0$ 时单调，故 $a_1^p-a_2^p$ 与 $a_1^q-a_2^q$ 同号或同时为零，乘积非负：
+\[
+0\le(a_1^p-a_2^p)(a_1^q-a_2^q)=a_1^{p+q}+a_2^{p+q}-a_1^pa_2^q-a_1^qa_2^p,
+\]
+这就是 (1)。由 (1)，
+\[
+\left(\frac{a_1^p+a_2^p}{2}\right)\left(\frac{a_1^q+a_2^q}{2}\right)
+=\frac14\bigl[a_1^{p+q}+a_2^{p+q}+a_1^pa_2^q+a_1^qa_2^p\bigr]
+\le\frac14\cdot2\bigl(a_1^{p+q}+a_2^{p+q}\bigr),
+\]
+即 (2)。把 (2) 中的指数逐步合并：先对指数 $p+q$ 与 $r$ 用 (2)，再对右端第一个因子用 (2)，如此归纳即得 (3)（对因子个数归纳）。在 (3) 中取全部指数为 $1$、共 $p$ 个因子，左端为 $(a_1^p+a_2^p)/2$，右端为 $\bigl((a_1+a_2)/2\bigr)^p$，即 (4)；这也说明 $t\mapsto t^p$ 是凸函数。$p=q=1$ 时 (1) 化为 $a_1^2+a_2^2\ge2a_1a_2$，即 $\dfrac{a_1+a_2}{2}\ge\sqrt{a_1a_2}$，算术平均数不小于几何平均数。等号在 $a_1=a_2$ 时成立（(1) 中若 $p\ne q$ 且 $a_1\ne a_2$ 则为严格不等式，除非有一数为零等退化情形）。
+
+\solhead{杂题}{8}
+把第 7 题的不等式推广到 $n$ 个数。记 $\sum a^p=a_1^p+\dots+a_n^p$。对每一对 $i<j$ 写出 (1)：
+\[
+a_i^{p+q}+a_j^{p+q}\ge a_i^pa_j^q+a_i^qa_j^p.
+\]
+对全部 $\frac12n(n-1)$ 对求和：左端每个 $a_i^{p+q}$ 出现 $n-1$ 次，得 $(n-1)\sum a^{p+q}$；右端
+\[
+\sum_{i<j}\bigl(a_i^pa_j^q+a_i^qa_j^p\bigr)=\Bigl(\sum a^p\Bigr)\Bigl(\sum a^q\Bigr)-\sum a^{p+q},
+\]
+因为乘积 $\bigl(\sum a^p\bigr)\bigl(\sum a^q\bigr)$ 展开后对角项为 $\sum a^{p+q}$，非对角项恰为上式。于是 $(n-1)\sum a^{p+q}\ge\sum a^p\sum a^q-\sum a^{p+q}$，即 (5)；两边除以 $n^2$ 得 (6)。与第 7 题一样反复应用 (6) 得 (3) 的 $n$ 个数版本
+\[
+\frac{\sum a^{p+q+r+\dots}}{n}\ge
+\frac{\sum a^p}{n}\cdot\frac{\sum a^q}{n}\cdot\frac{\sum a^r}{n}\cdots,
+\]
+取全部指数为 $1$、共 $p$ 个因子得 (7)：$\dfrac{\sum a^p}{n}\ge\Bigl(\dfrac{\sum a}{n}\Bigr)^p$，即 $p$ 次幂平均不小于算术平均数的 $p$ 次幂。
+
+\solhead{杂题}{9}
+$n$ 个非负数的算术--几何平均不等式。设 $G=(a_1\cdots a_n)^{1/n}$。$G=0$ 时几何平均为 $0$，不超过算术平均，结论成立。设 $G>0$，于是每个 $a_i>0$。取最大者 $a_r$ 与最小者 $a_s$，则 $a_r\ge G\ge a_s$。把它们换成 $a_r'=G$，$a_s'=a_ra_s/G$：乘积 $a_r'a_s'=a_ra_s$ 不变，故几何平均仍为 $G$；而
+\[
+a_r'+a_s'-a_r-a_s=G+\frac{a_ra_s}{G}-a_r-a_s=\frac{(a_r-G)(a_s-G)}{G}\le0,
+\]
+故总和（从而算术平均）不增。若尚未全部相等，则 $a_r>G>a_s$（若最大者或最小者等于 $G$，由乘积为 $G^n$ 可知全部等于 $G$），于是这一步新产生至少一个等于 $G$ 的数，且原先等于 $G$ 的数不是最大者也不是最小者，不会被动到。因此至多 $n-1$ 步后全部变为 $G$，算术平均变为 $G$；它在过程中只减不增，故初始算术平均 $\ge G$。等号成立当且仅当一开始全部相等（否则第一步总和严格减小，最终值 $G$ 小于初始算术平均）。
+
+\solhead{杂题}{10}
+施瓦茨（柯西）不等式。原题恒等式右端第二个因子应为 $\sum b_s^2$，且末项求和应限于 $r<s$；正确的拉格朗日恒等式是
+\[
+\left(\sum a_rb_r\right)^2
+=\left(\sum a_r^2\right)\left(\sum b_r^2\right)
+-\sum_{r<s}(a_rb_s-a_sb_r)^2.
+\]
+证明：展开末项，
+\begin{align*}
+\sum_{r<s}(a_rb_s-a_sb_r)^2
+&=\sum_{r<s}\bigl(a_r^2b_s^2+a_s^2b_r^2\bigr)-2\sum_{r<s}a_rb_ra_sb_s\\
+&=\left[\left(\sum a_r^2\right)\left(\sum b_r^2\right)-\sum a_r^2b_r^2\right]
+-\left[\left(\sum a_rb_r\right)^2-\sum a_r^2b_r^2\right],
+\end{align*}
+移项即得恒等式。末项是非负数之和，故
+\[
+\left(\sum a_rb_r\right)^2\le\left(\sum a_r^2\right)\left(\sum b_r^2\right),
+\]
+等号成立当且仅当一切 $a_rb_s-a_sb_r=0$，即两组数成比例。
+% ERRATA: Ex.10 identity as printed: sum a_s^2 should be sum b_s^2; last sum over r<s.
+
+\solhead{杂题}{11}
+估计 $\prod(1+a_i)$（$a_i>0$）。展开左端得 $1+e_1+e_2+\dots+e_n$，其中 $e_k$ 是 $a_1,\dots,a_n$ 的 $k$ 次初等对称和（一切 $k$ 个不同 $a_i$ 的乘积之和），且 $e_1=s_n$。而
+\[
+s_n^k=(a_1+\dots+a_n)^k
+\]
+展开后，$k$ 个下标互不相同的项恰好把 $e_k$ 的每一项重复 $k!$ 次（$k!$ 种排列），其余项（有重复下标者）也都是正数。故 $s_n^k\ge k!\,e_k$，即 $e_k\le s_n^k/k!$。逐项相加：
+\[
+\prod_{i=1}^n(1+a_i)=\sum_{k=0}^n e_k\le\sum_{k=0}^n\frac{s_n^k}{k!},
+\]
+其中 $e_0=1$。这正是要证的不等式（右端是 $e^{s_n}$ 的级数前 $n+1$ 项）。
+
+\solhead{杂题}{12}
+同序排列的切比雪夫求和不等式。$a_i$ 与 $b_i$ 都递减，故对任意 $i,j$，$a_i-a_j$ 与 $b_i-b_j$ 同号或为零，$(a_i-a_j)(b_i-b_j)\ge0$。对一切 $i,j$ 求和并展开：
+\[
+0\le\sum_{i,j}(a_i-a_j)(b_i-b_j)
+=2n\sum_i a_ib_i-2\left(\sum_i a_i\right)\left(\sum_i b_i\right),
+\]
+因为 $\sum_{i,j}a_ib_i=n\sum a_ib_i$，$\sum_{i,j}a_ib_j=\bigl(\sum a_i\bigr)\bigl(\sum b_j\bigr)$，其余两项与之对应相等。两边除以 $2$ 并移项即得
+\[
+\left(\sum a_i\right)\left(\sum b_i\right)\le n\sum a_ib_i.
+\]
+正数条件其实不需要，只需两组数同序（同为递增或同为递减）。
+
+\solhead{杂题}{13}
+加权平均介于最小值与最大值之间。设 $m$ 与 $M$ 分别是 $A,B,\dots,K$ 中最小与最大者。权重 $a,b,\dots,k$ 全为正，故
+\[
+m(a+b+\dots+k)\le aA+bB+\dots+kK\le M(a+b+\dots+k).
+\]
+除以正数 $a+b+\dots+k$，得 $m\le\dfrac{aA+bB+\dots+kK}{a+b+\dots+k}\le M$，即加权平均介于 $m$ 与 $M$ 之间（含端点；取端点当且仅当一切权重对应的值都等于该端点）。
+
+\solhead{杂题}{14}
+不同类根式 $\sqrt p,\sqrt q$（$p,q$ 为正有理数，$\sqrt p,\sqrt q$ 无理且互不为有理倍数）下 $1,\sqrt p,\sqrt q,\sqrt{pq}$ 的线性无关性。把方程分组：
+\[
+(a+b\sqrt p)+(c+d\sqrt p)\sqrt q=0.
+\]
+若 $c+d\sqrt p\ne0$，则 $\sqrt q=-\dfrac{a+b\sqrt p}{c+d\sqrt p}$；分子分母同乘以 $c-d\sqrt p$ 有理化，得 $\sqrt q=M+N\sqrt p$，$M,N$ 为有理数。平方：$q=M^2+N^2p+2MN\sqrt p$。$\sqrt p$ 无理，故 $MN=0$。若 $N=0$，则 $\sqrt q=M$ 为有理数，矛盾；若 $M=0$，则 $\sqrt q=N\sqrt p$，即 $\sqrt p,\sqrt q$ 同类，矛盾。因此 $c+d\sqrt p=0$，进而 $a+b\sqrt p=0$；由 $\sqrt p$ 无理（§14 的定理），$a=b=0$ 且 $c=d=0$。
+% ERRATA: Ex.14 printed hint cannot hold literally for dissimilar surds; grouping proof used instead.
+
+\solhead{杂题}{15}
+$a\sqrt2+b\sqrt3+c\sqrt5=0$（$a,b,c$ 有理）推出 $a=b=c=0$。把一项移到一边再平方：
+\[
+a\sqrt2+b\sqrt3=-c\sqrt5\ \Longrightarrow\ 2a^2+3b^2+2ab\sqrt6=5c^2.
+\]
+$\sqrt6$ 无理，故 $ab=0$。轮换地同样得到 $bc=0$，$ca=0$。若某个系数不为零，例如 $a\ne0$，则由 $ab=ca=0$ 得 $b=c=0$，原式化为 $a\sqrt2=0$，矛盾。故 $a=b=c=0$。
+
+\solhead{杂题}{16}
+化简 $\sqrt p,\sqrt q$ 的多项式。每一项 $A(\sqrt p)^m(\sqrt q)^n$ 中，$(\sqrt p)^m$ 当 $m$ 为偶数时是有理数 $p^{m/2}$，当 $m$ 为奇数时是 $p^{(m-1)/2}\sqrt p$；对 $(\sqrt q)^n$ 同理。于是每一项都是有理数乘以 $1,\sqrt p,\sqrt q,\sqrt{pq}$ 之一（$\sqrt p\cdot\sqrt q=\sqrt{pq}$，$p,q>0$）。把同类项合并，整个多项式化为 $a+b\sqrt p+c\sqrt q+d\sqrt{pq}$，$a,b,c,d$ 为有理数。
+
+\solhead{杂题}{17}
+把分式化为 $A+B\sqrt p+C\sqrt q+D\sqrt{pq}$ 的形式（分母不为零）。按题中提示，先把分子分母同乘以 $d+e\sqrt p-f\sqrt q$：
+\[
+\frac{a+b\sqrt p+c\sqrt q}{d+e\sqrt p+f\sqrt q}
+=\frac{\alpha+\beta\sqrt p+\gamma\sqrt q+\delta\sqrt{pq}}{\epsilon+\zeta\sqrt p},
+\]
+其中 $\alpha,\beta,\gamma,\delta,\epsilon,\zeta$ 都是有理数（分子用第 16 题化简，分母 $(d+e\sqrt p)^2-f^2q=\epsilon+\zeta\sqrt p$）。再把分子分母同乘以 $\epsilon-\zeta\sqrt p$，分母化为有理数 $\epsilon^2-\zeta^2p$，分子由第 16 题仍是所要求的形式，除以该有理数即得结果。（若某一步的共轭因子为零，改换先消去 $\sqrt p$ 或用下述看法：形如 $a+b\sqrt p+c\sqrt q+d\sqrt{pq}$ 的数全体构成 $\mathbb{Q}$ 上的有限维向量空间且对乘法封闭，乘以一个非零元是单射线性映射、从而是满射，故其逆元仍在该集合中。）
+
+例：$\dfrac{1}{1+\sqrt2+\sqrt3}$。分子分母同乘以 $1+\sqrt2-\sqrt3$，分母为 $(1+\sqrt2)^2-3=2\sqrt2$；再同乘以 $\sqrt2$：
+\[
+\frac{1+\sqrt2-\sqrt3}{2\sqrt2}=\frac{\sqrt2+2-\sqrt6}{4}
+=\frac12+\frac14\sqrt2-\frac14\sqrt6,
+\]
+与题中给出的结果一致。
+
+\solhead{杂题}{18}
+由 $(ay-bx)^2+4(a-x)(b-y)=0$（$a,b,x,y$ 有理）推出结论。设 $X=a-x$，$Y=b-y$。则 $ay-bx=bX-aY$（因为 $ay-bx=a(b-Y)-b(a-X)$），方程化为
+\[
+(bX-aY)^2+4XY=b^2X^2+(4-2ab)XY+a^2Y^2=0.\qquad (*)
+\]
+若 $X=Y=0$，即情形 (i) $x=a$，$y=b$。以下设 $(X,Y)\ne(0,0)$，证 (ii)。
+
+若 $Y=0$，$X\ne0$，由 (*) 得 $b=0$；此时 $y=b=0$，故 $1-ab=1$，$1-xy=1$，都是有理数的平方。若 $X=0$，$Y\ne0$，由 (*) 得 $a=0$；此时 $x=a=0$，同样 $1-ab=1-xy=1$。
+
+若 $X,Y$ 都不为零，令 $t=X/Y\in\mathbb{Q}$，(*) 除以 $Y^2$ 得 $b^2t^2+(4-2ab)t+a^2=0$。对二次式 $At^2+Bt+C=0$ 有 $(2At+B)^2=B^2-4AC$，故判别式
+\[
+(4-2ab)^2-4a^2b^2=16(1-ab)
+\]
+是有理数的平方，于是 $1-ab$ 是有理数的平方。原方程在交换 $(a,b)$ 与 $(x,y)$ 后不变（$ay-bx$ 变号、平方不变，$(a-x)(b-y)$ 不变），同一论证给出 $1-xy$ 是有理数的平方。这就是情形 (ii)。
+
+\solhead{杂题}{19}
+两条二次曲线交点的有理性推出两个判别式型表达式为有理数的平方。须按原意理解：方程组确有解，且“所有值”指全部代数解（包括复解）都是有理数；只要求实解有理、或无解时结论可以不成立。记两式为 $Q_1(x,y)=1$，$Q_2(x,y)=1$。相减得齐次方程
+\[
+D(x,y):=(a-a')x^2+2(h-h')xy+(b-b')y^2=0.\qquad (1)
+\]
+若 $a=a'$，$h=h'$，$b=b'$，两个表达式都为 $0$，结论成立。以下设 $D$ 不恒为零。解 $(x,y)\ne(0,0)$（因 $Q_1=1$），且为有理数。
+
+第一个表达式 $E_1=(h-h')^2-(a-a')(b-b')$。若有解满足 $x=0$，$y\ne0$，由 (1) 得 $b=b'$，于是 $E_1=(h-h')^2$；若 $y=0$，$x\ne0$，得 $a=a'$，$E_1=(h-h')^2$。若 $x,y$ 都不为零，令 $t=y/x\in\mathbb{Q}$，(1) 化为 $(b-b')t^2+2(h-h')t+(a-a')=0$，其判别式 $4E_1$ 等于 $\bigl(2(b-b')t+2(h-h')\bigr)^2$（同第 18 题），故 $E_1$ 是有理数的平方。
+
+第二个表达式 $E_2=(ab'-a'b)^2+4(ah'-a'h)(bh'-b'h)$。先设 $b\ne b'$。记 $D_1(t)=(b-b')t^2+2(h-h')t+(a-a')$，$Q(t)=a+2ht+bt^2$（即 $Q_1(1,t)$）。直接展开可验证结式恒等式
+\[
+E_2=(b-b')^2\,Q(t_1)Q(t_2),
+\]
+其中 $t_1,t_2$ 是 $D_1(t)=0$ 的两根（重根时照算）。对每个 $t_i$：若 $Q(t_i)=0$，则 $E_2=0$，结论成立；若 $Q(t_i)\ne0$，直线 $y=t_ix$ 上满足 $Q_1=1$ 的点由 $x^2Q(t_i)=1$ 给出，确有（复）解，按假设 $x$ 为有理数且 $x\ne0$，故 $Q(t_i)=1/x^2$ 是有理数的平方。于是 $E_2$ 是有理数的平方。
+
+再设 $b=b'$。若还有 $h=h'$，则 $E_2=b^2(a-a')^2$，结论成立。设 $h\ne h'$。此时 (1) 为 $x\bigl[(a-a')x+2(h-h')y\bigr]=0$。若 $b=0$，直接算得 $E_2=0$。设 $b\ne0$：方向 $x=0$ 给出 $by^2=1$，按假设 $y$ 有理，故 $b=1/y^2$ 是有理数的平方；另一方向 $y=t_0x$，$t_0=-\dfrac{a-a'}{2(h-h')}$，同上 $Q(t_0)$ 或为 $0$ 或为有理数的平方。恒等式 $E_2=4(h-h')^2\,b\,Q(t_0)$（直接展开验证）给出 $E_2$ 是有理数的平方。证毕。
+% ERRATA: Ex.19 needs existence of solutions and all (complex) solutions rational.
+
+\solhead{杂题}{20}
+用 $t=\sqrt2+\sqrt3$ 表示 $\sqrt2,\sqrt3$。$t^3=(\sqrt2+\sqrt3)^3=2\sqrt2+6\sqrt3+9\sqrt2+3\sqrt3=11\sqrt2+9\sqrt3$。与 $t=\sqrt2+\sqrt3$ 联立解出
+\[
+\sqrt2=\frac{t^3-9t}{2},\qquad \sqrt3=\frac{11t-t^3}{2},
+\]
+都是 $t$ 的有理系数三次多项式。又
+\[
+(3+\sqrt2-\sqrt6)(1+\sqrt2+\sqrt3)
+=3+3\sqrt2+3\sqrt3+\sqrt2+2+\sqrt6-\sqrt6-2\sqrt3-3\sqrt2
+=5+\sqrt2+\sqrt3,
+\]
+故 $\sqrt2-\sqrt6+3=\dfrac{t+5}{t+1}$，是 $t$ 的两个一次函数之比。
+
+\solhead{杂题}{21}
+化简根式和。设 $u=\sqrt{a-m^2}\ge0$（题设 $a>m^2$）。则
+\[
+a\pm2mu=m^2+u^2\pm2mu=(m\pm u)^2,
+\]
+故所求表达式等于 $|m+u|+|m-u|=2\max(|m|,u)$。若 $m^2>u^2=a-m^2$，即 $m^2<a<2m^2$，它等于 $2|m|$；若 $a>2m^2$，即 $u>|m|$，它等于 $2u=2\sqrt{a-m^2}$。题中写 $2m$ 是假定了 $m>0$；一般情形第一种情况应为 $2|m|$。
+% ERRATA: Ex.21 value 2m assumes m>0; generally 2|m|.
+
+\solhead{杂题}{22}
+化简 $\sqrt[3]{2}$ 及 $\sqrt[m]{p}$ 的多项式。对 $\alpha=\sqrt[3]{2}$，$\alpha^3=2$，故 $\alpha^{3k+r}=2^k\alpha^r$（$r=0,1,2$），多项式中一切高于二次的幂都可降下来，合并同类项得 $a+b\sqrt[3]{2}+c\sqrt[3]{4}$，$a,b,c$ 有理。
+
+一般情形即题中给出的证明：$\alpha=\sqrt[m]{p}$ 的多项式形如 $b_0+b_1\alpha+\dots+b_k\alpha^k$，$b_i$ 有理。$k\le m-1$ 时已是所要求的形式；$k>m-1$ 时，对任一 $r>m-1$ 写 $r=\lambda m+s$，$0\le s\le m-1$，则 $\alpha^r=\alpha^{\lambda m+s}=p^\lambda\alpha^s$（$p$ 有理），于是高于 $m-1$ 次的幂全部消去，得到 $a_0+a_1\alpha+\dots+a_{m-1}\alpha^{m-1}$，诸 $a_i$ 有理。
+
+\solhead{杂题}{23}
+把两式化为 $a+b\sqrt[3]{2}+c\sqrt[3]{4}$。记 $u=\sqrt[3]{2}$，$u^3=2$，$u^4=2u$，$u^5=2u^2$。由二项式定理，
+\[
+(u-1)^5=u^5-5u^4+10u^3-10u^2+5u-1
+=2u^2-10u+20-10u^2+5u-1=19-5u-8u^2,
+\]
+即 $(\sqrt[3]{2}-1)^5=19-5\sqrt[3]{2}-8\sqrt[3]{4}$。
+
+第二个式子分子分母同乘以 $u^2-u+1$（注意 $(u+1)(u^2-u+1)=u^3+1=3$）：
+\[
+\frac{u-1}{u+1}=\frac{(u-1)(u^2-u+1)}{3}
+=\frac{u^3-2u^2+2u-1}{3}=\frac{1+2u-2u^2}{3},
+\]
+即 $\dfrac{\sqrt[3]{2}-1}{\sqrt[3]{2}+1}=\dfrac13+\dfrac23\sqrt[3]{2}-\dfrac23\sqrt[3]{4}$。
+
+\solhead{杂题}{24}
+$1,\sqrt[3]{2},\sqrt[3]{4}$ 在 $\mathbb{Q}$ 上线性无关。按题中提示：设 $y=\sqrt[3]{2}$，$cy^2+by+a=0$。乘以 $y$ 并用 $y^3=2$ 得 $ay^2+2cy+2b=0$。前式乘以 $a$、后式乘以 $c$ 再相减，消去 $y^2$ 项：
+\[
+(ab-2c^2)y+(a^2-2bc)=0.
+\]
+若 $ab-2c^2\ne0$，则 $y$ 为有理数，矛盾；故 $ab-2c^2=0$ 且 $a^2-2bc=0$，即 $ab=2c^2$，$a^4=4b^2c^2$。若 $a,b$ 都不为零，则 $c\ne0$（否则 $ab=0$），两式相除得 $a^3=2b^3$，即 $(a/b)^3=2$，与 $\sqrt[3]{2}$ 无理矛盾。故 $ab=0$，从而 $c=0$，原式化为 $a+by=0$，由 $y$ 无理得 $a=b=0$。于是 $a=b=c=0$。推论（表示的唯一性）由两式相减即得。
+
+须指出：题中方括号里“$p$ 不是完全 $m$ 次幂则 $a_0=\dots=a_{m-1}=0$”的一般断言按字面不成立。例如 $m=4$，$p=4$ 不是完全四次幂，但 $\alpha=\sqrt[4]{4}=\sqrt2$，$-2+\alpha^2=0$ 是非平凡关系。需要更强的条件（如 $p$ 无平方因子等）才有此结论。
+% ERRATA: Ex.24 bracketed generalisation false as stated (m=4,p=4).
+
+\solhead{杂题}{25}
+$A+\sqrt[3]{B}=C+\sqrt[3]{D}$（$A,B,C,D$ 为有理数，题中隐含）时的两种可能。记 $u=\sqrt[3]{B}$，$v=\sqrt[3]{D}$，$r=C-A\in\mathbb{Q}$，则 $u-v=r$。若 $r=0$，则 $u=v$，即 $B=D$，且 $A=C$，为第一种情形。设 $r\ne0$，则 $u=v+r$，立方得
+\[
+B=D+3rv^2+3r^2v+r^3,\qquad\text{即}\qquad
+v^2+rv+k=0,\quad k=\frac{D+r^3-B}{3r}\in\mathbb{Q}.
+\]
+再乘以 $v$ 并用 $v^3=D$ 与 $v^2=-rv-k$ 代入：
+\[
+0=v^3+rv^2+kv=D+r(-rv-k)+kv=(D-rk)+(k-r^2)v.
+\]
+若 $k\ne r^2$，则 $v=-(D-rk)/(k-r^2)$ 为有理数，于是 $u=v+r$ 也有理，$B=u^3$，$D=v^3$ 都是有理数的立方，为第二种情形。若 $k=r^2$，则 $v$ 满足 $v^2+rv+r^2=0$，判别式 $-3r^2<0$，与 $v$ 为实数矛盾。故只能是前两种情形之一。
+
+\solhead{杂题}{26}
+$\sqrt[3]{A}+\sqrt[3]{B}+\sqrt[3]{C}=0$（$A,B,C$ 为有理数，题中隐含）时的两种可能。记 $x=\sqrt[3]{A}$，$y=\sqrt[3]{B}$，$z=\sqrt[3]{C}$。若 $A,B,C$ 中有一个为零，例如 $C=0$，则 $x+y=0$，即 $A=-B$，为第一种情形。以下设三者都不为零，则 $x,y,z$ 都不为零。令 $u=x/z$，$v=y/z$，则 $u+v=-1$，$u^3=A/C$，$v^3=B/C$ 为有理数。由 $(u+v)^3=u^3+v^3+3uv(u+v)$ 得 $-1=u^3+v^3-3uv$，故 $uv=(u^3+v^3+1)/3$ 为有理数，记作 $k$。于是 $u$ 满足 $u^2+u+k=0$（因为 $u,v$ 是 $t^2-(u+v)t+uv=t^2+t+k$ 的两根），即 $u^2=-u-k$；再乘以 $u$：$u^3=-u^2-ku=(1-k)u+k$。若 $k\ne1$，则 $u=(u^3-k)/(1-k)$ 为有理数（$u^3=A/C$ 有理），$v=-1-u$ 也有理。若 $k=1$，则 $u$ 满足 $u^2+u+1=0$，无实根，与 $u$ 为实数矛盾。故 $x=uz$，$y=vz$，$z=1\cdot z$ 都是同一个根式 $\sqrt[3]{C}$ 的有理倍数，为第二种情形。
+
+\solhead{杂题}{27}
+求 $\sqrt[3]{7+5\sqrt2}=\alpha+\beta\sqrt2$（$\alpha,\beta$ 有理）。试 $\alpha=\beta=1$：
+\[
+(1+\sqrt2)^3=1+3\sqrt2+3\cdot2+2\sqrt2=7+5\sqrt2.
+\]
+实立方根唯一，故 $\sqrt[3]{7+5\sqrt2}=1+\sqrt2$，即 $\alpha=1$，$\beta=1$；由 $\sqrt2$ 无理，表示唯一。
+
+\solhead{杂题}{28}
+本题按原书印作系数 $\dfrac{9b^3+a}{3b}$ 是错误的，正确系数应为 $\dfrac{8b^3+a}{3b}$，且须假定 $a,b$ 为有理数。先证改正后的命题。条件 $(a-b^3)b>0$ 给出 $\dfrac{a-b^3}{3b}>0$，记 $t=\sqrt{\dfrac{a-b^3}{3b}}$。则
+\[
+(b+t)^3=b^3+3bt^2+(3b^2+t^2)t
+=b^3+(a-b^3)+\left(3b^2+\frac{a-b^3}{3b}\right)t
+=a+\frac{8b^3+a}{3b}\,t,
+\]
+同理 $(b-t)^3=a-\dfrac{8b^3+a}{3b}t$。取实立方根，两式分别给出 $b+t$ 与 $b-t$，其和为 $2b$，是有理数。这正是提示所说的形式（$\alpha=b$，$\beta=\pm1$）。
+
+原印的 $9b^3+a$ 给出反例：取 $a=4$，$b=1$（满足 $(a-b^3)b=3>0$），表达式为 $s=\sqrt[3]{4+\frac{13}{3}}+\sqrt[3]{4-\frac{13}{3}}$。记两立方根为 $U,V$，则 $U^3+V^3=8$，$U^3V^3=16-\left(\dfrac{13}{3}\right)^2=-\dfrac{25}{9}$，故 $s^3=8+3s\sqrt[3]{-25/9}$。若 $s$ 有理，则 $s\ne0$（否则 $s^3=0\ne8$），于是 $\sqrt[3]{-25/9}=(s^3-8)/(3s)$ 为有理数；但 $-25/9$ 不是有理数的立方，矛盾。故原印命题不成立，$9$ 应为 $8$。
+% ERRATA: Ex.28 coefficient 9b^3+a should be 8b^3+a; a,b rational assumed.
+
+\solhead{杂题}{29}
+$\alpha=\sqrt[n]{p}$ 的多项式满足有理系数 $n$ 次方程。设该多项式的值为 $x$。由第 22 题，$1,x,x^2,\dots,x^n$ 中的每一个都可表示成 $c_0+c_1\alpha+\dots+c_{n-1}\alpha^{n-1}$ 的形式，诸 $c_i$ 为有理数，即对应于 $\mathbb{Q}^n$ 中的一个向量。$n+1$ 个向量必线性相关，故存在不全为零的有理数 $d_0,d_1,\dots,d_n$ 使 $d_0+d_1x+\dots+d_nx^n=0$；这是一个次数至多为 $n$ 的非零有理系数方程，$x$ 是它的根。若其次数 $d<n$，两边乘以 $x^{\,n-d}$ 即得 $x$ 满足的 $n$ 次方程。
+
+题中提示的行列式方法与此相同：把 $x,x^2,\dots,x^n$ 按 $1,\alpha,\dots,\alpha^{n-1}$ 展开（提示中 $x^2,\dots,x^n$ 的展开式里印作 $a$ 处应为 $\alpha$），取第一列的余子式 $L_1,\dots,L_n$ 作系数，则 $L_1x+\dots+L_nx^n$ 中 $\alpha,\dots,\alpha^{n-1}$ 的系数都是有两列相同的行列式、为零，常数项为行列式 $\Delta$，得 $L_nx^n+\dots+L_1x-\Delta=0$。退化情形（诸 $L_i$ 与 $\Delta$ 全为零）由上面 $n+1$ 个数线性相关的论证一并处理。
+% ERRATA: Ex.29 hint prints a for alpha; degenerate case needs supplement.
+
+\solhead{杂题}{30}
+把第 29 题的方法用于 $x=p+\sqrt q$（$p,q$ 有理），推出 §14 的定理。$x$ 是 $\sqrt q$ 的多项式，由第 29 题（$n=2$）满足有理系数二次方程；具体地 $(x-p)^2=q$，即
+\[
+x^2-2px+p^2-q=0.
+\]
+现设 $A+\sqrt B=C+\sqrt D$（$A,B,C,D$ 有理，$B,D\ge0$），记共同值为 $x$。则 $x$ 同时满足
+\[
+x^2-2Ax+A^2-B=0,\qquad x^2-2Cx+C^2-D=0.
+\]
+两式相减：$2(C-A)x+(A^2-B-C^2+D)=0$。若 $A\ne C$，则 $x$ 为有理数，于是 $\sqrt B=x-A$，$\sqrt D=x-C$ 都是有理数，即 $B,D$ 都是有理数的平方。若 $A=C$，由 $A+\sqrt B=C+\sqrt D$ 得 $\sqrt B=\sqrt D$，即 $B=D$。这正是 §14 的定理：或者 $A=C$ 且 $B=D$，或者 $B,D$ 都是有理数的平方。
+
+\solhead{杂题}{31}
+验证 $y=a+bp^{1/3}+cp^{2/3}$ 满足所给三次方程。记 $u=bp^{1/3}$，$v=cp^{2/3}$，则 $u^3=b^3p$，$v^3=c^3p^2$，$uv=bcp$。令 $z=y-a=u+v$，则
+\[
+z^3=u^3+v^3+3uv(u+v)=b^3p+c^3p^2+3bcp\,z.
+\]
+即 $(y-a)^3-3bcp(y-a)-b^3p-c^3p^2=0$。展开：
+\[
+y^3-3ay^2+3a^2y-a^3-3bcpy+3abcp-b^3p-c^3p^2=0,
+\]
+整理即
+\[
+y^{3} - 3ay^{2} + 3y(a^{2} - bcp) - a^{3} - b^{3}p - c^{3}p^{2} + 3abcp = 0,
+\]
+正是所要的方程。
+
+\solhead{杂题}{32}
+代数数在乘以有理数、取有理次幂下封闭。设 $x$ 满足整系数方程 $a_0x^n+a_1x^{n-1}+\dots+a_n=0$（$a_0\ne0$）。（按现代用法，有理数本身也算代数数；原题把代数数定义为满足此类方程的无理数，下面的结论在 $kx$ 或 $x^{m/n}$ 为有理数时应理解为它们满足整系数方程。）
+
+$kx$：$k=0$ 时 $kx=0$ 满足方程 $x=0$。$k\ne0$ 时令 $y=kx$，把 $x=y/k$ 代入并乘以 $k^n$，得 $a_0y^n+a_1ky^{n-1}+\dots+a_nk^n=0$，系数为有理数；再乘以系数的公分母即得整系数方程，$y=kx$ 是它的根。
+
+$x^{m/n}$：设 $y=x^{m/n}$（取实根，并假定它有意义；$m<0$ 时须 $x\ne0$），即 $y^n=x^m$（$n>0$，$m$ 的符号可吸收到指数中讨论；$m=0$ 时 $y=1$）。先看 $x^m$：它是对 $x$ 的方程与 $t^m-z=0$ 消去 $t$ 的结式（关于 $z$ 的非零有理系数多项式，其根为 $x$ 的各共轭的 $m$ 次幂）的根，故 $x^m$ 是代数数，设它满足 $Q(z)=0$；则 $y$ 满足 $Q(y^n)=0$，仍是整系数（清分母后）方程。故 $x^{m/n}$ 是代数数。等价地，$\mathbb{Q}(x,y)$ 是 $\mathbb{Q}$ 的有限维扩域，$1,y,y^2,\dots$ 必线性相关。
+
+\solhead{杂题}{33}
+代数数对四则运算封闭。设 $x,y$ 分别满足 $m$ 次、$n$ 次整系数方程。考虑由一切 $x^iy^j$（$0\le i<m$，$0\le j<n$）张成的 $\mathbb{Q}$ 向量空间 $V$：用 $x,y$ 的方程可把 $x$ 的 $m$ 次及更高次幂、$y$ 的 $n$ 次及更高次幂降下来，故 $V$ 对乘以 $x$ 或 $y$ 封闭，从而对乘以 $x+y$，$x-y$，$xy$ 也封闭；$V$ 是有限维的（维数至多 $mn$）。对 $z=x+y$（或 $x-y$，$xy$），$1,z,z^2,\dots$ 都在 $V$ 中，必在 $\mathbb{Q}$ 上线性相关，即 $z$ 满足非零有理系数方程，清分母得整系数方程，故 $z$ 是代数数。这正是题中提示的消元法的内容：例如 $z=x+y$ 时在 $y$ 的方程中代入 $y=z-x$ 再与 $x$ 的方程消去 $x$（结式），所得关于 $z$ 的多项式不恒为零。
+
+$x/y$（须 $y\ne0$）：先看 $1/y$。$y$ 的方程 $b_0y^n+b_1y^{n-1}+\dots+b_n=0$ 两边除以 $y^n$，得 $b_n(1/y)^n+\dots+b_1(1/y)+b_0=0$；若 $b_n=0$，先从原方程中约去 $y$ 的幂（$y\ne0$）使常数项不为零再做此事。于是 $1/y$ 是代数数，$x/y=x\cdot(1/y)$ 由乘法封闭性也是代数数。
+
+\solhead{杂题}{34}
+系数为代数数的方程的根是代数数。须假定多项式不恒为零（例如 $a_0\ne0$）；否则 $x$ 不受任何限制，可以是超越数。设 $a_0x^n+\dots+a_n=0$，诸 $a_i$ 为代数数且不全为零。把诸 $a_i$ 逐个添入 $\mathbb{Q}$：每个 $a_i$ 满足整系数方程，故每一步都是有限维扩域；再添入 $x$，它满足以已添入元素为系数的 $n$ 次（或更低次）方程，故 $\mathbb{Q}(a_0,\dots,a_n,x)$ 在 $\mathbb{Q}$ 上有限维。于是 $1,x,x^2,\dots$ 在 $\mathbb{Q}$ 上线性相关，$x$ 满足非零有理系数方程，清分母后为整系数方程，即 $x$ 是代数数。题中提示的消元法（在 $x$ 的方程与诸 $a_r$ 的整系数方程之间逐个消去 $a_0,\dots,a_n$）得到的是同一个结论，结式不恒为零保证消元后确有非平凡方程。
+% ERRATA: Ex.34 needs polynomial not identically zero.
+
+\solhead{杂题}{35}
+消去 $\sqrt2,\sqrt3$，求 $x$ 满足的有理系数方程，其中 $x^2-2\sqrt2\,x+\sqrt3=0$。把 $\sqrt2,\sqrt3$ 的符号各取正负，作四个共轭式之积：
+\[
+\prod_{\varepsilon=\pm1}\prod_{\delta=\pm1}\bigl(x^2-2\varepsilon\sqrt2\,x+\delta\sqrt3\bigr).
+\]
+先对 $\delta$ 取积：$(x^2-2\varepsilon\sqrt2\,x)^2-3=x^4-4\varepsilon\sqrt2\,x^3+8x^2-3$。再对 $\varepsilon$ 取积：
+\[
+\bigl(x^4+8x^2-3\bigr)^2-\bigl(4\sqrt2\,x^3\bigr)^2
+=x^8-16x^6+58x^4-48x^2+9.
+\]
+$x$ 使四个因子之一为零，故满足
+\[
+x^{8} - 16x^{6} + 58x^{4} - 48x^{2} + 9 = 0,
+\]
+与题中给出的结果一致。也可以直接消元：由 $(x^2+\sqrt3)=2\sqrt2\,x$ 平方得 $x^4-8x^2+3=-2\sqrt3\,x^2$，再平方得 $(x^4-8x^2+3)^2=12x^4$，展开即同一方程。
+
+\solhead{杂题}{36}
+求四个数满足的有理系数方程，逐个消去根式。
+
+(1) $z=1+\sqrt2+\sqrt3$。$z-1=\sqrt2+\sqrt3$，平方得 $(z-1)^2=5+2\sqrt6$，再平方：$\bigl((z-1)^2-5\bigr)^2=24$。展开：
+\[
+z^4-4z^3-4z^2+16z-8=0.
+\]
+
+(2) $z=\dfrac{\sqrt3+\sqrt2}{\sqrt3-\sqrt2}$。分子分母同乘以 $\sqrt3+\sqrt2$，分母为 $3-2=1$，得 $z=(\sqrt3+\sqrt2)^2=5+2\sqrt6$。故 $(z-5)^2=24$，即
+\[
+z^2-10z+1=0.
+\]
+
+(3) $z=\sqrt{\sqrt3+\sqrt2}+\sqrt{\sqrt3-\sqrt2}$。平方：
+\[
+z^2=2\sqrt3+2\sqrt{(\sqrt3)^2-(\sqrt2)^2}=2\sqrt3+2.
+\]
+故 $(z^2-2)^2=12$，即
+\[
+z^4-4z^2-8=0.
+\]
+
+(4) $z=\sqrt[3]{2}+\sqrt[3]{3}$。记 $u=\sqrt[3]{2}$，$v=\sqrt[3]{3}$，则 $uv=\sqrt[3]{6}$，
+\[
+z^3=u^3+v^3+3uv(u+v)=5+3\sqrt[3]{6}\,z.
+\]
+于是 $z^3-5=3\sqrt[3]{6}\,z$，立方得 $(z^3-5)^3=27\cdot6\,z^3=162z^3$，展开：
+\[
+z^9-15z^6-87z^3-125=0.
+\]
+
+\solhead{杂题}{37}
+由 $x^3=x+1$ 推出 $x^{3n}$ 的表示与递推式。先注意 $x\ne0$（否则 $0=1$），且由 $x^3=x+1$ 除以 $x$ 得 $x^2=1+\dfrac1x$。对 $n$ 归纳：$n=0$ 时 $x^0=1$，取 $a_0=0$，$b_0=1$，$c_0=0$。设 $x^{3n}=a_nx+b_n+c_n/x$，则
+\begin{align*}
+x^{3n+3}&=(x+1)\left(a_nx+b_n+\frac{c_n}{x}\right)
+=a_nx^2+(a_n+b_n)x+(b_n+c_n)+\frac{c_n}{x}\\
+&=a_n\left(1+\frac1x\right)+(a_n+b_n)x+(b_n+c_n)+\frac{c_n}{x}\\
+&=(a_n+b_n)x+(a_n+b_n+c_n)+\frac{a_n+c_n}{x}.
+\end{align*}
+故 $x^{3(n+1)}=a_{n+1}x+b_{n+1}+c_{n+1}/x$，其中
+\[
+a_{n+1}=a_n+b_n,\qquad b_{n+1}=a_n+b_n+c_n,\qquad c_{n+1}=a_n+c_n,
+\]
+正是所要的递推式。
+
+\solhead{杂题}{38}
+由六次方程推出 $y=x^4-x^2+x-1$ 满足二次方程。直接展开可验证恒等式
+\[
+y^2+y+1=(x^2-x+1)\bigl(x^6+x^5-2x^4-x^3+x^2+1\bigr),
+\]
+其中 $y=x^4-x^2+x-1$（把左端展开为 $x$ 的多项式，或用右端因子做多项式除法，即可核对）。由假设，右端第二个因子为零，故 $y^2+y+1=0$，即 $y$ 满足有理系数二次方程 $y^2+y+1=0$，与题中给出的结果一致。

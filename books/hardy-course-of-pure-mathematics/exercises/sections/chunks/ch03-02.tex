@@ -1,0 +1,165 @@
+% Hardy《纯数学教程》第三章分块 ch03-02 习题解答（§39--§44）
+% 说明：本块源文没有编号的习题组（Examples 组）；
+% 以下逐题完整求解正文中要求验证/证明的 §39 两例与 §43 三条断言。
+
+\subsubsection*{§39 例}
+
+\paragraph{§39 例 (1)}\mbox{}\\
+\textbf{题意。}从几何观点看，用位移 $\overrightarrow{OC}$ 去除位移
+$\overrightarrow{OB}$，就是求 $D$，使三角形 $COB$ 与 $AOD$ 相似
+（其中 $A=(1,0)$，即 $\overrightarrow{OA}$ 是沿 $OX$ 的单位位移）；
+说明这总是可以做到的、且解唯一，除非 $C$ 与 $O$ 重合，
+即 $\overrightarrow{OC}=0$。
+
+\textbf{求解。}设商为位移 $\overrightarrow{OD}$。
+按位移乘法的定义（§37--§38），
+$\overrightarrow{OC}\cdot\overrightarrow{OD}$ 是这样一个位移：
+它的长度等于 $OC\cdot OD$（因 $OA=1$，比例因子即如此），
+它的方向由 $\overrightarrow{OC}$ 的方向再转过
+$\overrightarrow{OD}$ 相对 $\overrightarrow{OA}$ 的转角得到。
+因此 $\overrightarrow{OC}\cdot\overrightarrow{OD}
+=\overrightarrow{OB}$ 当且仅当
+\[
+OC\cdot OD=OB,\qquad
+\angle AOD=\angle COB
+\]
+（角取有向角，即转向相同）。第二式说
+$\angle AOD$ 与 $\angle COB$ 相等，第一式可改写为
+\[
+\frac{OC}{OA}=\frac{OB}{OD}\qquad(OA=1),
+\]
+即夹着相等角的两边成比例。这正是
+$\triangle COB$ 与 $\triangle AOD$ 同向相似
+（对应顺序 $C\leftrightarrow A$、$O\leftrightarrow O$、
+$B\leftrightarrow D$）的条件。
+
+作图上：自 $O$ 引射线，使它与 $OA$ 的有向角等于
+$\angle COB$；再在这条射线上取 $D$，使
+$OD=OB/OC$。只要 $OC\ne0$，这样的 $D$ 存在且唯一：
+射线的方向由角唯一确定，$D$ 在射线上的位置由长度唯一确定。
+于是商 $\overrightarrow{OB}/\overrightarrow{OC}
+=\overrightarrow{OD}$ 存在且唯一。
+
+若 $C$ 与 $O$ 重合，即除数 $\overrightarrow{OC}=0$，
+则对任何 $\overrightarrow{OD}$ 都有
+$\overrightarrow{OC}\cdot\overrightarrow{OD}=0$：
+当 $\overrightarrow{OB}\ne0$ 时无解，
+当 $\overrightarrow{OB}=0$ 时任何 $D$ 都是解、解不唯一。
+这正是正文所说``除非 $\overrightarrow{OC}=0$''的含义，
+也与 §39 中除法公式在 $x'=y'=0$ 时失效一致。$\square$
+
+\paragraph{§39 例 (2)}\mbox{}\\
+\textbf{题意。}数 $x+yi$ 与 $x-yi$ 称为互为共轭。验证
+$(x+yi)(x-yi)=x^{2}+y^{2}$，因而两个共轭数的乘积是实数；
+并验证
+\[
+\frac{x+yi}{x'+y'i}
+=\frac{(x+yi)(x'-y'i)}{(x'+y'i)(x'-y'i)}
+=\frac{xx'+yy'+(x'y-xy')i}{x'^{2}+y'^{2}}.
+\]
+
+\textbf{求解。}用 §39 式 (3) 的乘法规则（或 §41 的规则：
+照实数那样运算、把 $i^{2}$ 换成 $-1$）：
+\[
+(x+yi)(x-yi)=x^{2}-xyi+yxi-y^{2}i^{2}
+=x^{2}+y^{2},
+\]
+其中交叉项 $-xyi+yxi$ 抵消，$-y^{2}i^{2}=+y^{2}$。
+右端 $x^{2}+y^{2}$ 是实数，故两个共轭数的乘积是实数；
+事实上它等于模的平方 $|x+yi|^{2}$（见 §44）。
+
+再看商。设 $x'+y'i\ne0$。把分子分母同乘分母的共轭数
+$x'-y'i$，商不变；分母由上式变为实数 $x'^{2}+y'^{2}$，
+分子为
+\begin{align*}
+(x+yi)(x'-y'i)
+&=xx'-xy'i+yx'i-yy'i^{2}\\
+&=(xx'+yy')+(yx'-xy')i\\
+&=(xx'+yy')+(x'y-xy')i.
+\end{align*}
+于是
+\[
+\frac{x+yi}{x'+y'i}
+=\frac{xx'+yy'+(x'y-xy')i}{x'^{2}+y'^{2}},
+\]
+与正文一致。这也与 §39 中解方程组 (4) 得到的
+$\xi=(xx'+yy')/(x'^{2}+y'^{2})$、
+$\eta=(yx'-xy')/(x'^{2}+y'^{2})$ 完全吻合：
+实部、虚部分别对应。这就是``分母实数化''的方法。$\square$
+
+\subsubsection*{§43 三条断言}
+
+以下 $f(z)$ 是 $z$ 的任一多项式，系数为实数或复数，
+$a$ 为任一实数或复数。运算只用到加法与乘法规则，
+故对实、复系数同样成立。
+
+\paragraph{§43 (1) 余式定理}\mbox{}\\
+\textbf{题意。}$f(z)$ 除以 $z-a$ 时的余式是 $f(a)$。
+
+\textbf{求解。}思路：只需对单项式验证，
+因为多项式是单项式的线性组合。
+对任何非负整数 $k$，
+\[
+z^{k}-a^{k}=(z-a)\bigl(z^{k-1}+az^{k-2}+\dots+a^{k-1}\bigr),
+\]
+右端展开后中间项两两抵消，只剩 $z^{k}-a^{k}$
+（$k=0$ 时两边为 $0$）。故 $z^{k}-a^{k}$ 能被 $z-a$ 整除。
+写 $f(z)=c_{n}z^{n}+\dots+c_{1}z+c_{0}$，则
+\[
+f(z)-f(a)=\sum_{k=0}^{n}c_{k}\bigl(z^{k}-a^{k}\bigr)
+\]
+是若干个能被 $z-a$ 整除的式子之和，故也能被 $z-a$ 整除。
+即存在多项式 $q(z)$ 使
+\[
+f(z)=(z-a)q(z)+f(a).
+\]
+右端的 $f(a)$ 是常数（次数小于除式 $z-a$ 的次数 $1$），
+故它就是 $f(z)$ 除以 $z-a$ 的余式。$\square$
+
+\paragraph{§43 (2) 因式定理（多项式版）}\mbox{}\\
+\textbf{题意。}若 $a$ 是方程 $f(z)=0$ 的一个根，
+则 $f(z)$ 能被 $z-a$ 整除。
+
+\textbf{求解。}由 (1)，$f(z)=(z-a)q(z)+f(a)$。
+$a$ 是根即 $f(a)=0$，代入得 $f(z)=(z-a)q(z)$，
+即 $z-a$ 是 $f(z)$ 的一个因式。$\square$
+
+\paragraph{§43 (3) $n$ 次多项式的因式分解与根的个数}\mbox{}\\
+\textbf{题意。}若 $f(z)$ 是 $n$ 次的，而 $f(z)=0$ 有 $n$ 个根
+$a_{1},a_{2},\dots,a_{n}$，则
+\[
+f(z)=A(z-a_{1})(z-a_{2})\dots(z-a_{n}),
+\]
+其中 $A$ 是常数，事实上是 $f(z)$ 中 $z^{n}$ 的系数；
+由此 $f(z)$ 不可能有多于 $n$ 个根。
+
+\textbf{求解。}对根逐个使用 (2) 并降次。
+$a_{1}$ 是根，故 $f(z)=(z-a_{1})f_{1}(z)$，
+其中 $f_{1}$ 是 $n-1$ 次多项式，首项系数与 $f$ 相同
+（因为 $z-a_{1}$ 的首项系数是 $1$）。
+若 $a_{2}\ne a_{1}$ 且 $f(a_{2})=0$，则
+$0=f(a_{2})=(a_{2}-a_{1})f_{1}(a_{2})$，
+由 §40 的因式定理（乘积为零则必有一因子为零）
+且 $a_{2}-a_{1}\ne0$，得 $f_{1}(a_{2})=0$；
+于是再由 (2)，$f_{1}(z)=(z-a_{2})f_{2}(z)$，
+$f_{2}$ 为 $n-2$ 次、首项系数不变。
+如此继续（若根有重根，则按重数逐次提出同一因子，
+道理相同），提出 $n$ 个一次因子后，
+剩下的 $f_{n}$ 是 $0$ 次多项式，即常数，
+且等于 $f$ 的首项系数 $A$。于是
+\[
+f(z)=A(z-a_{1})(z-a_{2})\dots(z-a_{n}).
+\]
+
+最后，若 $b$ 是 $f(z)=0$ 的任一根，则
+$A(b-a_{1})(b-a_{2})\dots(b-a_{n})=0$。
+$A\ne0$（$f$ 是 $n$ 次的），由 §40 的因式定理反复应用，
+必有某个因子 $b-a_{k}=0$，即 $b$ 等于
+$a_{1},\dots,a_{n}$ 之一。故 $f$ 不可能有第 $n+1$ 个
+（不同于已列各根的）根，即至多有 $n$ 个根。
+特别地，二次方程至多有两个根；结合 §43 正文给出的
+两个根（实根、等根或共轭复根），它恰有两个根。$\square$
+
+% ERRATA: 本块无编号习题组；§39 例 (1) 原文只说解存在唯一
+%   “unless C coincides with O”，未区分被除数为零时解不唯一的情形，
+%   解答中已补明。§43 (3) 原文未明言重根按重数计，解答中已注明。

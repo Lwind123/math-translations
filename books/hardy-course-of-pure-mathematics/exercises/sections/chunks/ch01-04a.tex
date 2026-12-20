@@ -1,0 +1,130 @@
+% Hardy《纯数学教程》第一章习题解答（本块：习题 IX 第 1--4 题、第一章杂题第 1--2 题）
+\exgroup{IX}
+
+以下各题均用 §18 中聚点的定义：$\xi$ 是 $S$ 的聚点，当且仅当对每个 $\delta>0$，区间 $[\xi-\delta,\xi+\delta]$ 都含有 $S$ 中异于 $\xi$ 的点；等价地，$\xi$ 不是聚点，当且仅当存在 $\delta>0$，使该区间不含 $S$ 中异于 $\xi$ 的点。
+
+\solhead{IX}{1}
+题意：$S$ 为正整数（或全体整数）对应的点集，证明 $S$ 没有聚点。
+
+任取 $\xi$。若 $\xi$ 是整数，取 $\delta=\frac12$，则 $[\xi-\delta,\xi+\delta]$ 中除 $\xi$ 本身外没有其他整数。若 $\xi$ 不是整数，设 $d>0$ 为 $\xi$ 到最近的整数的距离，取 $0<\delta<d$（例如 $\delta=d/2$），则 $[\xi-\delta,\xi+\delta]$ 中没有任何整数。两种情形下都存在 $\delta>0$ 使区间内无 $S$ 中异于 $\xi$ 的点，故 $\xi$ 不是聚点。$\xi$ 是任意的，所以 $S$ 没有聚点。正整数的情形是全体整数情形的一部分，同一论证适用。$\square$
+
+\solhead{IX}{2}
+题意：$S$ 为全体有理点，证明直线上的每一点都是聚点。
+
+任取 $\xi$ 与任意 $\delta>0$。开区间 $(\xi,\xi+\delta)$ 中必有有理数（有理数的稠密性，见第一章前面关于有理数在任意两数之间存在的讨论）；取这样一个有理数 $\xi_{1}$，则 $\xi_{1}\in S$、$\xi_{1}\neq\xi$，且 $\xi_{1}\in[\xi-\delta,\xi+\delta]$。$\delta$ 是任意小的正数，故 $\xi$ 是 $S$ 的聚点。$\xi$ 任意，即直线上每一点都是聚点。$\square$
+
+\solhead{IX}{3}
+题意：$S=\{1,\frac12,\frac13,\dots\}$，证明它恰有一个聚点，即原点。
+
+先证原点是聚点：任给 $\delta>0$，取正整数 $n>1/\delta$，则 $0<1/n<\delta$，即 $1/n\in[-\delta,\delta]$ 且 $1/n\neq 0$。故 $0$ 是聚点。
+
+再证 $\xi\neq 0$ 不是聚点。若 $\xi<0$，取 $\delta=|\xi|/2$，则 $[\xi-\delta,\xi+\delta]$ 完全位于负半轴上，不含 $S$ 的任何点。若 $\xi>0$，落在 $[\xi/2,3\xi/2]$ 中的 $S$ 的点只有有限多个，因为 $1/n\geq\xi/2$ 蕴含 $n\leq 2/\xi$。在这些有限多个点中，考虑异于 $\xi$ 的那些点到 $\xi$ 的距离；若这样的点存在，其距离的最小值 $d$ 是正数（有限个正数的最小值），取 $0<\delta<\min\{\xi/2,d\}$；若不存在这样的点，取 $\delta=\xi/2$。则 $[\xi-\delta,\xi+\delta]$ 中除至多 $\xi$ 本身外没有 $S$ 的点，故 $\xi$ 不是聚点。
+
+于是 $S$ 恰有一个聚点，即原点。$\square$
+
+\solhead{IX}{4}
+题意：$S$ 为全体正有理点，证明聚点恰为原点与所有正点。
+
+设 $\xi>0$。任给 $\delta>0$，区间 $(\xi,\xi+\delta)$ 中有有理数 $\xi_{1}$；$\xi_{1}>\xi>0$，故 $\xi_{1}\in S$、$\xi_{1}\neq\xi$，且在 $[\xi-\delta,\xi+\delta]$ 内。于是每个正点 $\xi$ 都是聚点。
+
+设 $\xi=0$。任给 $\delta>0$，区间 $(0,\delta)$ 中有（正）有理数，它属于 $S$、异于 $0$，且在 $[-\delta,\delta]$ 内。故原点也是聚点。
+
+设 $\xi<0$。取 $\delta=|\xi|/2$，则 $[\xi-\delta,\xi+\delta]$ 完全位于负半轴上，不含 $S$ 的任何点，故 $\xi$ 不是聚点。
+
+因此聚点恰为原点和所有正点。$\square$
+
+\exgroup{第一章杂题}
+
+\solhead{杂题}{1}
+题意：求 $ax+by+cz=0$ 在三种情形下对一切（满足相应约束的）$x,y,z$ 成立时，系数 $a,b,c$ 应满足的条件。思路是：分别代入特殊的 $x,y,z$ 逼出必要条件，再验证充分性。
+
+(1) 条件是 $a=b=c=0$。事实上，分别取 $(x,y,z)=(1,0,0)$、$(0,1,0)$、$(0,0,1)$，即得 $a=0$、$b=0$、$c=0$；反之若 $a=b=c=0$，则 $ax+by+cz=0$ 对一切 $x,y,z$ 显然成立。
+
+(2) 条件是：存在数 $\lambda$ 使
+\[
+a=\lambda\alpha,\qquad b=\lambda\beta,\qquad c=\lambda\gamma,
+\]
+即 $(a,b,c)$ 与 $(\alpha,\beta,\gamma)$ 成比例。
+
+充分性显然：若此式成立，则 $ax+by+cz=\lambda(\alpha x+\beta y+\gamma z)=0$ 对一切满足 $\alpha x+\beta y+\gamma z=0$ 的 $x,y,z$ 成立。
+
+必要性：若 $\alpha=\beta=\gamma=0$，约束不加任何限制，由 (1) 得 $a=b=c=0$，此时取任意 $\lambda$（例如 $\lambda=0$）即有 $a=\lambda\alpha$ 等式成立。若 $\alpha,\beta,\gamma$ 不全为零，不妨设 $\alpha\neq 0$（其余情形交换变量的角色即可）。点 $(x,y,z)=(-\beta,\alpha,0)$ 与 $(-\gamma,0,\alpha)$ 都满足 $\alpha x+\beta y+\gamma z=0$，代入 $ax+by+cz=0$ 得
+\[
+-a\beta+b\alpha=0,\qquad -a\gamma+c\alpha=0.
+\]
+取 $\lambda=a/\alpha$，则 $a=\lambda\alpha$，且由上两式 $b=a\beta/\alpha=\lambda\beta$、$c=a\gamma/\alpha=\lambda\gamma$。证毕。
+
+(3) 条件是：存在数 $\lambda,\mu$ 使
+\[
+a=\lambda\alpha+\mu A,\qquad
+b=\lambda\beta+\mu B,\qquad
+c=\lambda\gamma+\mu C,
+\]
+即 $(a,b,c)$ 是 $(\alpha,\beta,\gamma)$ 与 $(A,B,C)$ 的线性组合。
+
+充分性显然：若此式成立，则
+\[
+ax+by+cz=\lambda(\alpha x+\beta y+\gamma z)+\mu(Ax+By+Cz)=0
+\]
+对一切同时满足两个约束的 $x,y,z$ 成立。
+
+必要性：记 $\mathbf{u}=(\alpha,\beta,\gamma)$、$\mathbf{v}=(A,B,C)$、$\mathbf{w}=(a,b,c)$。若 $\mathbf{u}$ 与 $\mathbf{v}$ 线性相关，则或者两者都是零向量，此时两个约束都不加限制，由 (1) 得 $\mathbf{w}=\mathbf{0}$，取 $\lambda=\mu=0$ 即可；或者其中一个非零，例如 $\mathbf{u}\neq\mathbf{0}$ 且 $\mathbf{v}$ 是 $\mathbf{u}$ 的倍数，此时两个约束等价于单个约束 $\alpha x+\beta y+\gamma z=0$，由 (2) 得 $\mathbf{w}=\lambda\mathbf{u}$，取 $\mu=0$ 即可（$\mathbf{v}\neq\mathbf{0}$ 的情形类似）。
+
+剩下 $\mathbf{u}$ 与 $\mathbf{v}$ 线性无关的情形。此时 $\mathbf{u},\mathbf{v}$ 的三个二阶子式
+\[
+\beta C-\gamma B,\qquad \gamma A-\alpha C,\qquad \alpha B-\beta A
+\]
+不全为零；不妨设 $\alpha B-\beta A\neq 0$（其余情形交换坐标的角色即可）。我们先用前两个坐标定出 $\lambda,\mu$：方程组
+\[
+\lambda\alpha+\mu A=a,\qquad \lambda\beta+\mu B=b
+\]
+的系数行列式 $\alpha B-\beta A\neq 0$，故有唯一解 $\lambda,\mu$。只需再验证第三个坐标也满足 $\lambda\gamma+\mu C=c$。
+
+为此注意：点
+\[
+\mathbf{p}=(\beta C-\gamma B,\ \gamma A-\alpha C,\ \alpha B-\beta A)
+\]
+同时满足两个约束（直接代入可验证 $\alpha x+\beta y+\gamma z=0$ 与 $Ax+By+Cz=0$，各项两两抵消），故由假设
+\[
+a(\beta C-\gamma B)+b(\gamma A-\alpha C)+c(\alpha B-\beta A)=0. \qquad (*)
+\]
+另一方面，把 $a=\lambda\alpha+\mu A$、$b=\lambda\beta+\mu B$ 代入 $(*)$ 的前两项并整理（$\lambda$ 与 $\mu$ 的系数分别化简），可得
+\[
+(\lambda\gamma+\mu C)(\alpha B-\beta A)=c(\alpha B-\beta A).
+\]
+由于 $\alpha B-\beta A\neq 0$，约去它即得 $\lambda\gamma+\mu C=c$。于是 $\mathbf{w}=\lambda\mathbf{u}+\mu\mathbf{v}$，必要性得证。$\square$
+
+\solhead{杂题}{2}
+题意：证明任何正有理数都有唯一的“阶乘进制”展开
+\begin{align*}
+r&=a_{1}+\frac{a_{2}}{1\cdot 2}+\frac{a_{3}}{1\cdot 2\cdot 3}+\dots+\frac{a_{k}}{1\cdot 2\cdot 3\dots k},\\
+&0\leq a_{1},\ 0\leq a_{2}<2,\ 0\leq a_{3}<3,\ \dots,\ 0<a_{k}<k,
+\end{align*}
+其中 $a_{1},\dots,a_{k}$ 为整数。先说明一处题面的理解：末尾条件 $0<a_{k}<k$ 须理解为适用于 $k\geq 2$；当 $k=1$ 时展开式就是单个正整数 $a_{1}$（字面上的 $0<a_{1}<1$ 无整数解，正整数将无此种表示，见译文末尾的勘误注）。
+
+记 $i!=1\cdot 2\dots i$，展开式即 $r=\sum_{i=1}^{k}a_{i}/i!$。
+
+\emph{存在性。}用贪心算法逐位定出 $a_{i}$：取 $a_{1}$ 为不超过 $r$ 的最大整数（$r>0$ 故 $a_{1}\geq 0$），记余项 $R_{1}=r-a_{1}$，则 $0\leq R_{1}<1=1/1!$。一般地，已定出 $a_{1},\dots,a_{i}$ 且余项 $R_{i}=r-\sum_{j=1}^{i}a_{j}/j!$ 满足 $0\leq R_{i}<1/i!$ 时，取
+\[
+a_{i+1}=\text{不超过 }(i+1)!\,R_{i}\text{ 的最大整数}.
+\]
+由 $R_{i}<1/i!$ 得 $(i+1)!\,R_{i}<i+1$，故 $0\leq a_{i+1}\leq i<i+1$；新余项 $R_{i+1}=R_{i}-a_{i+1}/(i+1)!$ 满足 $0\leq R_{i+1}<1/(i+1)!$。如此继续。
+
+此过程必在有限步内终止：写 $r=p/q$（$p,q$ 为正整数），取 $K\geq q$，则 $q\mid K!$，故 $K!\,r$ 是整数；又 $K!/j!$（$j\leq K$）都是整数，故 $K!\,R_{K}=K!\,r-\sum_{j=1}^{K}(K!/j!)\,a_{j}$ 是整数。但 $0\leq R_{K}<1/K!$ 给出 $0\leq K!\,R_{K}<1$，故 $K!\,R_{K}=0$，即 $R_{K}=0$，展开在第 $K$ 项或更早处已经精确。
+
+取 $k$ 为使 $a_{k}\neq 0$ 的最大下标（这样的下标存在，因为 $r>0$ 且 $r=\sum_{j=1}^{K}a_{j}/j!$、各项非负）。截断到第 $k$ 项即得所求展开：$a_{1}\geq 0$；$i\geq 2$ 时 $0\leq a_{i}<i$；$a_{k}>0$，且 $k\geq 2$ 时 $a_{k}<k$；$k=1$ 时 $r=a_{1}$ 为正整数。例如 $\frac56=0+\frac12+\frac26$，$\frac73=2+\frac02+\frac26$。
+
+\emph{唯一性。}设同一 $r$ 有两种这样的展开。把较短的一种在末尾补上零，使两者项数同为 $K$（补零不改变和；$k=1$ 的正整数情形也如此处理）。若两种展开不同，设 $m$ 为第一个不同的下标，不妨设 $a_{m}<a'_{m}$，于是 $a'_{m}-a_{m}\geq 1$。两式相减得
+\[
+0=\sum_{i=m}^{K}\frac{a'_{i}-a_{i}}{i!}
+\geq\frac{1}{m!}-\sum_{i=m+1}^{K}\frac{i-1}{i!},
+\]
+这里用了 $i\geq 2$ 时 $|a'_{i}-a_{i}|\leq i-1$（两展开的第 $i$ 位都在 $0$ 与 $i-1$ 之间；补的零也满足），而尾部求和中 $i\geq m+1\geq 2$。但
+\[
+\sum_{i=m+1}^{K}\frac{i-1}{i!}
+=\sum_{i=m+1}^{K}\left(\frac{1}{(i-1)!}-\frac{1}{i!}\right)
+=\frac{1}{m!}-\frac{1}{K!}<\frac{1}{m!},
+\]
+故上式右端大于 $0$，与左端为 $0$ 矛盾。因此两种展开完全相同，包括项数 $k$（末项 $a_{k}>0$ 保证补零处不会与真正的末项混淆）。唯一性得证。$\square$
+
+% ERRATA: 第一章杂题第 2 题题面末尾条件 $0<a_k<k$ 字面上排除了 $k=1$，正整数无此种表示；本解答按“该条件适用于 $k\geq 2$，$k=1$ 时 $a_1$ 为正整数”理解，存在性与唯一性在此理解下成立。

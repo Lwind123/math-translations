@@ -1,0 +1,191 @@
+% ch01-03 习题解答：习题 V--VIII。记号沿用正文：$\alpha$ 的下类、上类分别记作 $(a)$、$(A)$，余类推；
+% 并用正文已证的逼近事实：$a$ 可任意接近 $\alpha$（自下方），$A-a$ 可任意小。
+
+\exgroup{V}
+
+\solhead{V}{1}
+证明 $\alpha+(-\alpha)=0$。$-\alpha$ 的下类是 $(-A)$、上类是 $(-a)$，故和的下类由 $a-A$ 组成，上类由 $A-a$ 组成。恒有 $a-A<0<A-a$，且取 $A-a$ 任意小可知：任一负有理数都小于某个 $a-A$，任一正有理数都大于某个 $A-a$。于是下类恰为全体负有理数、上类恰为全体正有理数（$0$ 添入上类），这正是 $0$ 的分割。故 $\alpha+(-\alpha)=0$。
+
+\solhead{V}{2}
+证明 $\alpha+0=0+\alpha=\alpha$。$0$ 的下类是全体负有理数、上类含 $0$ 及全体正有理数。$\alpha+0$ 的下类成员形如 $a+b$（$b<0$），都小于 $\alpha$；反之任一有理数 $r<\alpha$，取 $a$ 介于 $r$ 与 $\alpha$ 之间、$b<0$ 且 $|b|$ 足够小，则 $r<a+b$，故 $r$ 在下类中。上类成员形如 $A+B$（$B\ge 0$），都不小于 $\alpha$，且可任意接近 $\alpha$。于是所得分割就是 $\alpha$。$0+\alpha$ 的两类与此相同（有理数加法可交换），故也等于 $\alpha$。
+
+\solhead{V}{3}
+证明加法交换律。$\alpha+\beta$ 的下类、上类分别由 $a+b$、$A+B$ 组成，$\beta+\alpha$ 的则由 $b+a$、$B+A$ 组成；$a,b,A,B$ 为有理数时 $a+b=b+a$、$A+B=B+A$，故两组类完全相同，分割相同，即 $\alpha+\beta=\beta+\alpha$。
+
+\solhead{V}{4}
+证明加法结合律。由 §10 的定义，$\xi+\eta$ 的下类是 $\{\,r\in\mathbb{Q}:r<s+t\text{ 对某 }s<\xi,\ t<\eta\,\}$（$s,t$ 为有理数）。于是 $r$ 在 $(\alpha+\beta)+\gamma$ 的下类中，当且仅当存在有理数 $s<\alpha+\beta$、$c<\gamma$ 使 $r<s+c$；而 $s<\alpha+\beta$ 当且仅当存在 $a<\alpha$、$b<\beta$ 使 $s<a+b$。故该下类等于 $\{\,r:r<a+b+c\text{ 对某 }a<\alpha,b<\beta,c<\gamma\,\}$。同理 $\alpha+(\beta+\gamma)$ 的下类也等于这个集合。下类决定分割，故 $\alpha+(\beta+\gamma)=(\alpha+\beta)+\gamma$。
+
+\solhead{V}{5}
+证明 $\alpha-\alpha=0$。由减法定义 $\alpha-\alpha=\alpha+(-\alpha)$，由第 1 题等于 $0$。
+
+\solhead{V}{6}
+证明 $\alpha-\beta=-(\beta-\alpha)$。先注意逆元唯一：若 $\xi+\zeta=0$，两边加 $-\xi$ 并用结合律与第 1、2 题得 $\zeta=-\xi$。而
+\[
+(\beta-\alpha)+(\alpha-\beta)
+ =\bigl(\beta+(-\alpha)\bigr)+\bigl(\alpha+(-\beta)\bigr)=0
+\]
+（用交换律、结合律重新组合），故 $\alpha-\beta$ 是 $\beta-\alpha$ 的逆元，即 $\alpha-\beta=-(\beta-\alpha)$。
+
+\solhead{V}{7}
+由减法定义与第 4、1、2 题，
+\[
+(\alpha-\beta)+\beta
+  =\{\alpha+(-\beta)\}+\beta
+  =\alpha+\{(-\beta)+\beta\}
+  =\alpha+0=\alpha.
+\]
+故差 $\gamma=\alpha-\beta$ 满足 $\gamma+\beta=\alpha$；反之满足此式的 $\gamma$ 两边加 $-\beta$ 即得 $\gamma=\alpha-\beta$，所以也可以用方程 $\gamma+\beta=\alpha$ 定义差。
+
+\solhead{V}{8}
+证明 $\alpha-(\beta-\gamma)=\alpha-\beta+\gamma$。由第 6 题，$-(\beta-\gamma)=\gamma-\beta$，故
+\[
+\alpha-(\beta-\gamma)=\alpha+(\gamma-\beta)
+ =\alpha+\bigl(\gamma+(-\beta)\bigr)
+ =\bigl(\alpha+(-\beta)\bigr)+\gamma=\alpha-\beta+\gamma,
+\]
+其中用了交换律与结合律。
+
+\solhead{V}{9}
+不依赖加法定义减法：令下类 $(c)$ 由 $c=a-B$ 组成、上类 $(C)$ 由 $C=A-b$ 组成。恒有 $c<C$，且 $C-c=(A-a)+(B-b)$ 可任意小，故至多一个有理数不在两类中；如有则添入 $(C)$，得一分割 $\gamma$。而 $-B$（$B$ 在 $\beta$ 的上类中）恰跑遍 $-\beta$ 的下类，$-b$ 恰跑遍 $-\beta$ 的上类，所以 $(c)$、$(C)$ 正是定义 $\alpha+(-\beta)$ 的两类。于是 $\gamma=\alpha+(-\beta)=\alpha-\beta$，与正文定义等价。
+
+\solhead{V}{10}
+证明 $\big||\alpha|-|\beta|\big|\le|\alpha\pm\beta|\le|\alpha|+|\beta|$。由定义 $-|\alpha|\le\alpha\le|\alpha|$、$-|\beta|\le\beta\le|\beta|$；加法保持不等式（差为非负数时同加一数差不变），相加得
+\[
+-(|\alpha|+|\beta|)\le\alpha+\beta\le|\alpha|+|\beta|,
+\]
+即 $|\alpha+\beta|\le|\alpha|+|\beta|$。把 $\beta$ 换成 $-\beta$（$|-\beta|=|\beta|$）得 $|\alpha-\beta|$ 的情形。再由 $|\alpha|=|(\alpha\pm\beta)\mp\beta|\le|\alpha\pm\beta|+|\beta|$ 得 $|\alpha|-|\beta|\le|\alpha\pm\beta|$；交换 $\alpha,\beta$（注意 $|\beta\pm\alpha|=|\alpha\pm\beta|$）得 $|\beta|-|\alpha|\le|\alpha\pm\beta|$。两式合并即左端不等式。
+
+\exgroup{VI}
+
+\solhead{VI}{1}
+证明 $\alpha\times 0=0\times\alpha=0$。先设 $\alpha\ge 0$：$0$ 的上类是全体正有理数，故乘积的上类由 $AB$ 组成，其中 $B$ 可任意小正数，于是上类是全体正有理数，下类无正有理数，乘积为 $0$。若 $\alpha<0$，由符号规则 $\alpha\times 0=-(|\alpha|\times 0)=0$。$0\times\alpha$ 同理（或由下题的交换律论证中两类相同看出）。
+
+\solhead{VI}{2}
+证明 $\alpha\times 1=1\times\alpha=\alpha$。设 $\alpha>0$：下类乘积 $ab$（$a<\alpha$，$0<b<1$）都小于 $\alpha$，且任一有理数 $r<\alpha$ 都小于某个这样的乘积（取 $a$ 接近 $\alpha$、$b$ 接近 $1$）；上类乘积 $AB$（$A\ge\alpha$，$B\ge1$）都不小于 $\alpha$ 且可任意接近 $\alpha$。故乘积的分割就是 $\alpha$。$\alpha=0$ 时由第 1 题；$\alpha<0$ 时 $\alpha\times1=-(|\alpha|\times1)=-|\alpha|=\alpha$。$1\times\alpha$ 的两类与之相同。
+
+\solhead{VI}{3}
+证明 $\alpha\times(1/\alpha)=1$（须 $\alpha\ne0$，原文未注明）。设 $\alpha>0$：$1/\alpha$ 的下类是 $(1/A)$、上类是 $(1/a)$。乘积的下类成员形如 $a/A_{1}$（$a<\alpha\le A_{1}$），都小于 $1$ 且可任意接近 $1$；上类成员形如 $A/a_{1}$，都大于 $1$ 且可任意接近 $1$。故乘积为 $1$。若 $\alpha<0$，写 $\alpha=-\mu$（$\mu>0$），则 $1/\alpha=-(1/\mu)$，由符号规则 $\alpha\times(1/\alpha)=\mu\times(1/\mu)=1$。
+
+\solhead{VI}{4}
+证明乘法交换律。$\alpha,\beta\ge0$ 时两边的下类、上类分别由 $ab$ 与 $ba$、$AB$ 与 $BA$ 组成，有理数乘法可交换，故相等。一般情形：若有一数为 $0$，由第 1 题两边为 $0$；否则写 $\alpha=\varepsilon|\alpha|$、$\beta=\delta|\beta|$（$\varepsilon,\delta=\pm1$），由符号规则 $\alpha\beta=\varepsilon\delta|\alpha||\beta|$，右端关于 $\alpha,\beta$ 对称，故 $\alpha\beta=\beta\alpha$。
+
+\solhead{VI}{5}
+证明乘法结合律。$\alpha,\beta,\gamma>0$ 时，与习题 V 第 4 题同样的论证表明 $(\alpha\beta)\gamma$ 与 $\alpha(\beta\gamma)$ 的下类都等于 $\{\,r:r<abc\text{ 对某 }a<\alpha,b<\beta,c<\gamma\,\}$（正有理数），故相等。若有一数为 $0$，两边为 $0$。一般情形由符号规则，两边的绝对值都是 $|\alpha||\beta||\gamma|$（正数结合律），符号都是三个符号之积，与结合方式无关。
+
+\solhead{VI}{6}
+证明 $\alpha(\beta+\gamma)=\alpha\beta+\alpha\gamma$。先设 $\alpha,\beta,\gamma>0$：左边的下类由 $r<as$（$a<\alpha$，$s<\beta+\gamma$）刻画，而 $s<\beta+\gamma$ 当且仅当 $s<b+c$ 对某 $b<\beta$、$c<\gamma$，于是 $as<a(b+c)=ab+ac$；反之 $ab+ac=a(b+c)$ 且 $b+c<\beta+\gamma$。故左边的下类与 $\alpha\beta+\alpha\gamma$ 的下类（由 $r<ab+ac$ 刻画）相同，等式成立；含 $0$ 的情形由第 1 题补上。
+
+再化一般情形。若 $\alpha<0$，则 $\alpha(\beta+\gamma)=-|\alpha|(\beta+\gamma)$，而 $\alpha\beta+\alpha\gamma=-(|\alpha|\beta)- (|\alpha|\gamma)=-(|\alpha|\beta+|\alpha|\gamma)$（用习题 V 第 6 题的逆元唯一性），故只需证 $\alpha>0$。此时若 $\beta,\gamma\ge0$ 已证；若 $\beta,\gamma\le0$，两边取负化为前一情形；若 $\beta\ge0$、$\gamma=-\delta<0$：当 $\beta\ge\delta$ 时 $\beta=(\beta-\delta)+\delta$，由非负情形 $\alpha\beta=\alpha(\beta-\delta)+\alpha\delta$，移项得 $\alpha(\beta+\gamma)=\alpha\beta-\alpha\delta=\alpha\beta+\alpha\gamma$；当 $\beta<\delta$ 时 $\beta+\gamma=-(\delta-\beta)$，$\alpha(\beta+\gamma)=-\alpha(\delta-\beta)=-(\alpha\delta-\alpha\beta)=\alpha\beta+\alpha\gamma$。$\beta<0\le\gamma$ 的情形对称。
+
+\solhead{VI}{7}
+证明 $(\alpha+\beta)\gamma=\alpha\gamma+\beta\gamma$。由交换律与第 6 题，
+$(\alpha+\beta)\gamma=\gamma(\alpha+\beta)=\gamma\alpha+\gamma\beta=\alpha\gamma+\beta\gamma$。
+
+\solhead{VI}{8}
+证明 $|\alpha\beta|=|\alpha|\,|\beta|$。有一数为 $0$ 时两边为 $0$。否则 $\alpha\beta=\varepsilon\delta|\alpha||\beta|$（记号同第 4 题），而 $|\alpha||\beta|\ge0$，取绝对值即得 $|\alpha\beta|=|\alpha||\beta|$。
+
+\exgroup{VII}
+
+\solhead{VII}{1}
+作 $\sqrt2$、$\sqrt{2+\sqrt2}$、$\sqrt{2+\sqrt{2+\sqrt2}}$。$\sqrt2$ 是两直角边为 $1$ 的等腰直角三角形的斜边（勾股定理：$1^{2}+1^{2}=2$）。
+
+后两个用几何平均作图：任给长度 $t>0$，在直线上取 $P,D,Q$ 共线，使 $PD=t$、$DQ=1$；以 $PQ$ 为直径作半圆，过 $D$ 作 $PQ$ 的垂线交半圆于 $H$。则 $\angle PHQ$ 是直角（半圆上的圆周角），$\triangle PDH\sim\triangle HDQ$，故 $DH^{2}=PD\cdot DQ=t$，即 $DH=\sqrt t$。取 $t=2+\sqrt2$（先作 $\sqrt2$ 再接上长度 $2$）得 $\sqrt{2+\sqrt2}$；再取 $t=2+\sqrt{2+\sqrt2}$ 同法得 $\sqrt{2+\sqrt{2+\sqrt2}}$。
+
+\solhead{VII}{2}
+验证正文两个作图确实给出 $ax^{2}+2bx+c=0$ 的根（设 $a\ne0$、$b\ne0$；$b=0$ 时第一个作图中的除法无意义，方程化为 $ax^{2}+c=0$ 须另行处理）。
+
+第一个作图：取坐标 $Q=(0,0)$、$P=(0,2)$，圆为 $x^{2}+(y-1)^{2}=1$，两切线为 $y=0$ 与 $y=2$。按带符号长度 $P'=(p,2)$、$Q'=(q,0)$，其中 $p=PP'=-2a/b$、$q=QQ'=-c/(2b)$。设 $X=(x,0)$，直线 $PX$ 的参数式为 $(tx,\,2-2t)$，与圆的另一交点 $M$ 对应 $t=4/(x^{2}+4)$，即 $M=\bigl(\frac{4x}{x^{2}+4},\,\frac{2x^{2}}{x^{2}+4}\bigr)$。$M$ 在直线 $P'Q'$ 上当且仅当 $(p-q)\cdot\frac{2x^{2}}{x^{2}+4}-2\bigl(\frac{4x}{x^{2}+4}-q\bigr)=0$，化简得 $px^{2}-4x+4q=0$。代入 $p,q$ 并乘以 $-b/2$，得 $ax^{2}+2bx+c=0$。故 $M,N$ 对应的 $QX,QY$（带符号）正是两根。
+
+第二个作图：取 $B=(0,0)$、$A=(0,1)$、$C=(d,0)$、$D=(d,e)$，其中 $d=BC=-2b/a$、$e=CD=c/a$（方向与 $BA$ 相同）。$X=(x,0)$ 在以 $AD$ 为直径的圆上当且仅当 $\angle AXD$ 为直角，即 $(A-X)\cdot(D-X)=0$，亦即 $-x(d-x)+e=0$，$x^{2}-dx+e=0$。代入 $d,e$ 并乘以 $a$ 得 $ax^{2}+2bx+c=0$。故带符号的 $BX,BY$ 是两根。
+
+\solhead{VII}{3}
+设 $ac>0$。$PP'\cdot QQ'=(-2a/b)(-c/2b)=ac/b^{2}>0$，故 $PP'$ 与 $QQ'$ 同向。由第 2 题，$P'Q'$ 与圆的交点对应方程 $px^{2}-4x+4q=0$ 的实根，其判别式为 $16-16pq=16\bigl(1-ac/b^{2}\bigr)$。若 $b^{2}<ac$，判别式为负，无实根，$P'Q'$ 不与圆相交；若 $b^{2}=ac$，判别式为零，只有一个（二重）交点，故 $P'Q'$ 与圆相切。第二个作图中圆与 $BC$ 的交点满足 $x^{2}-dx+e=0$，判别式 $d^{2}-4e=4(b^{2}-ac)/a^{2}$；$b^{2}=ac$ 时为零，交点唯一（二重），圆与 $BC$ 相切。
+
+\solhead{VII}{4}
+证明 $\sqrt{pq}=\sqrt p\times\sqrt q$ 与 $\sqrt{p^{2}q}=p\sqrt q$（实数范围内须 $p,q\ge0$；第二式在 $p<0$ 时应为 $\sqrt{p^{2}q}=|p|\sqrt q$）。非负数的平方根唯一：$u,v\ge0$ 且 $u^{2}=v^{2}$ 蕴于 $u=v$。$\sqrt p\sqrt q\ge0$ 且 $(\sqrt p\sqrt q)^{2}=pq$，故等于 $\sqrt{pq}$；$p\sqrt q\ge0$（$p\ge0$）且 $(p\sqrt q)^{2}=p^{2}q$，故等于 $\sqrt{p^{2}q}$。
+
+\exgroup{VIII}
+
+\solhead{VIII}{1}
+从头证明 $\sqrt2$ 与 $\sqrt3$ 不同类。若同类，则两者是同一无理数的有理倍数，其比 $\sqrt3/\sqrt2$ 为有理数，记为 $r>0$；平方得 $3=2r^{2}$。写 $r=u/v$（$u,v$ 为互素正整数），得 $3v^{2}=2u^{2}$。左端素因数 $3$ 的指数为奇数（$1$ 加 $v^{2}$ 中的偶数次），右端为偶数，矛盾。故 $\sqrt2$ 与 $\sqrt3$ 不同类。
+
+\solhead{VIII}{2}
+证明 $\sqrt a$ 与 $\sqrt{1/a}$ 同类（$a>0$ 为有理数；除非两者皆有理数）。$\frac1a\sqrt a>0$ 且 $\bigl(\frac1a\sqrt a\bigr)^{2}=\frac1{a^{2}}\cdot a=\frac1a$，故 $\sqrt{1/a}=\frac1a\sqrt a$。于是 $\sqrt a=1\cdot\sqrt a$ 与 $\sqrt{1/a}=\frac1a\sqrt a$ 是同一无理数 $\sqrt a$ 的有理倍数，即同类（若 $\sqrt a$ 为有理数，则两者皆有理数，不在纯二次无理数之列）。
+
+\solhead{VIII}{3}
+设 $a,b\ge0$ 为有理数。先看和：设 $s=\sqrt a+\sqrt b$ 为有理数。若 $s=0$，则 $a=b=0$，$\sqrt a,\sqrt b$ 皆有理数。若 $s\ne0$，则 $\sqrt a-\sqrt b=(a-b)/s$ 也是有理数；与 $s$ 相加、相减得 $2\sqrt a$、$2\sqrt b$ 为有理数。再看差：设 $d=\sqrt a-\sqrt b$ 为有理数。若 $d=0$，则 $a=b$，这是题中除外的情形；若 $d\ne0$，则 $\sqrt a+\sqrt b=(a-b)/d$ 为有理数，由前半结论 $\sqrt a,\sqrt b$ 皆有理数。
+
+\solhead{VIII}{4}
+设 $A,B,C,D\ge0$ 为有理数且 $\sqrt A+\sqrt B=\sqrt C+\sqrt D$。平方得
+\[
+(A+B)+\sqrt{4AB}=(C+D)+\sqrt{4CD}.
+\]
+由 §14 定理，或者（I）$A+B=C+D$ 且 $AB=CD$，或者（II）$4AB$ 与 $4CD$ 都是有理数的平方，即 $\sqrt{AB}$、$\sqrt{CD}$ 为有理数。
+
+情形（I）：$\{A,B\}$ 与 $\{C,D\}$ 都是方程 $t^{2}-(A+B)t+AB=0$ 的两根，故或者 $A=C,B=D$，或者 $A=D,B=C$。
+
+情形（II）：若 $A,B,C,D$ 中有一个为 $0$，不妨 $A=0$，则 $\sqrt B=\sqrt C+\sqrt D$；若 $C,D$ 之一为 $0$ 则归入配对情形，否则 $\sqrt{CD}$ 为有理数给出 $\sqrt D=\frac{\sqrt{CD}}{C}\sqrt C$，$\sqrt B$ 也是 $\sqrt C$ 的有理倍数，$\sqrt A=0$ 亦然，四者同类（或皆有理数）。若 $A,B,C,D>0$ 且某个根号为有理数，譬如 $\sqrt A$ 有理，则由 $\sqrt{AB}$ 有理得 $\sqrt B$ 有理，于是 $\sqrt C+\sqrt D$ 有理，由第 3 题 $\sqrt C,\sqrt D$ 皆有理数。若四者皆无理数，则 $\sqrt B=\frac{\sqrt{AB}}{A}\sqrt A$、$\sqrt D=\frac{\sqrt{CD}}{C}\sqrt C$ 表明 $\sqrt B$ 与 $\sqrt A$ 同类、$\sqrt D$ 与 $\sqrt C$ 同类；而等式 $\sqrt A+\sqrt B=\sqrt C+\sqrt D$ 两边分别是 $\sqrt A$、$\sqrt C$ 的正有理倍数，故 $\sqrt C$ 是 $\sqrt A$ 的有理倍数，四者全同类。
+
+\solhead{VIII}{5}
+设 $a,b$ 为有理数、$b\ge0$。展开得
+\[
+(a\pm\sqrt b)^{3}=(a^{3}+3ab)\pm(3a^{2}+b)\sqrt b.
+\]
+若此数为有理数而 $\sqrt b$ 为无理数，则系数 $3a^{2}+b$ 必须为 $0$（否则 $\sqrt b$ 等于两个有理数之商）。但 $b\ge0$ 时 $3a^{2}+b=0$ 蕴于 $a=b=0$，此时 $\sqrt b=0$ 为有理数，矛盾。故 $(a\pm\sqrt b)^{3}$ 为有理数时 $\sqrt b$ 必为有理数。
+
+\solhead{VIII}{6}
+设 $x=p+\sqrt q$（$p,q$ 有理数，$q\ge0$）。$m\ge0$ 时对 $m$ 归纳：$m=0$ 时 $x^{0}=1$；若 $x^{m}=P+Q\sqrt q$，则
+\[
+x^{m+1}=(P+Q\sqrt q)(p+\sqrt q)=(Pp+Qq)+(P+Qp)\sqrt q,
+\]
+仍为所求形式（题中 $m=2,3$ 的例子与此一致）。$m<0$ 时须 $x\ne0$：若 $\sqrt q$ 为有理数则 $x$ 为有理数，结论平凡；否则 $x^{-m}=P+Q\sqrt q\ne0$ 且 $P^{2}-Q^{2}q\ne0$（否则 $q=(P/Q)^{2}$ 为有理数的平方），于是
+\[
+x^{m}=\frac{1}{P+Q\sqrt q}=\frac{P-Q\sqrt q}{P^{2}-Q^{2}q},
+\]
+仍为 $P'+Q'\sqrt q$ 的形式。最后，$x$ 的有理系数多项式是诸 $a_{k}x^{k}$ 之和，每一项都是 $P_{k}+Q_{k}\sqrt q$ 的形式，求和仍为此形式。
+
+\solhead{VIII}{7}
+设 $a,b$ 为有理数，$b\ge0$ 且不是有理数的平方（故 $\sqrt b$ 为无理数），$f$ 为有理系数多项式且 $f(a+\sqrt b)=0$。由第 6 题 $f(a+\sqrt b)=P+Q\sqrt b$；它等于 $0$ 且 $\sqrt b$ 无理，故 $P=Q=0$。另一方面，由二项展开，$(a-\sqrt b)^{m}=P_{m}-Q_{m}\sqrt b$，其中 $P_{m},Q_{m}$ 与 $(a+\sqrt b)^{m}=P_{m}+Q_{m}\sqrt b$ 中的相同（奇次项变号）；对 $f$ 的各项求和得 $f(a-\sqrt b)=P-Q\sqrt b=0$。故 $a-\sqrt b$ 也是 $f$ 的根。
+
+\solhead{VIII}{8}
+把 $1/(p+\sqrt q)$ 化为 $P+Q\sqrt q$ 的形式（设分母不为 $0$）。若 $p^{2}\ne q$，分子分母同乘 $p-\sqrt q$：
+\[
+\frac{1}{p+\sqrt q}=\frac{p-\sqrt q}{p^{2}-q}
+ =\frac{p}{p^{2}-q}-\frac{1}{p^{2}-q}\sqrt q.
+\]
+若 $p^{2}=q$，则 $\sqrt q=|p|$ 为有理数，$1/(p+\sqrt q)$ 本身为有理数，即 $P+0\cdot\sqrt q$ 的形式。
+
+\solhead{VIII}{9}
+设 $x=p+\sqrt q$，$G,H$ 为有理系数多项式且 $H(x)\ne0$。由第 6 题 $G(x)=P_{1}+Q_{1}\sqrt q$、$H(x)=P_{2}+Q_{2}\sqrt q$。若 $\sqrt q$ 为有理数，则 $x$ 与 $G(x)/H(x)$ 皆为有理数。否则 $P_{2}^{2}-Q_{2}^{2}q\ne0$（同第 6 题的理由），分子分母同乘 $P_{2}-Q_{2}\sqrt q$：
+\[
+\frac{G(x)}{H(x)}
+ =\frac{(P_{1}+Q_{1}\sqrt q)(P_{2}-Q_{2}\sqrt q)}{P_{2}^{2}-Q_{2}^{2}q},
+\]
+分子展开仍为 $P+Q\sqrt q$ 的形式，分母为有理数，故商为所求形式。
+
+\solhead{VIII}{10}
+设 $p,q,p^{2}-q>0$，$x=\frac12\{p+\sqrt{p^{2}-q}\}$、$y=\frac12\{p-\sqrt{p^{2}-q}\}$。因 $\sqrt{p^{2}-q}<p$，有 $x>y>0$。并且 $x+y=p$，$xy=\frac14\{p^{2}-(p^{2}-q)\}=q/4$，故
+\[
+(\sqrt x+\sqrt y)^{2}=x+y+2\sqrt{xy}=p+2\cdot\frac{\sqrt q}{2}=p+\sqrt q.
+\]
+两边 $\sqrt x+\sqrt y$ 与 $\sqrt{p+\sqrt q}$ 皆非负、平方相等，故相等。
+
+\solhead{VIII}{11}
+设 $p,q$ 为有理数，求 $\sqrt{p+\sqrt q}=\sqrt x+\sqrt y$（$x,y$ 有理数）可成立的条件。实数范围内须 $q\ge0$、$p+\sqrt q\ge0$、$x,y\ge0$。平方得 $p+\sqrt q=(x+y)+\sqrt{4xy}$。由 §14 定理，或者 $p=x+y$ 且 $q=4xy$，或者 $q$ 与 $4xy$ 都是有理数的平方。
+
+若 $\sqrt q$ 为无理数，第二种不可能，故 $p=x+y\ge0$、$q=4xy$，且 $p^{2}-q=(x-y)^{2}$ 是有理数的平方。反之，若 $p\ge0$、$q\ge0$ 且 $p^{2}-q=d^{2}$（$d\ge0$ 为有理数），取 $x=\frac12(p+d)$、$y=\frac12(p-d)\ge0$（因 $d\le p$），同第 10 题的计算给出 $\sqrt{p+\sqrt q}=\sqrt x+\sqrt y$。
+
+若 $\sqrt q$ 为有理数，则只要 $p+\sqrt q\ge0$，取 $x=p+\sqrt q$、$y=0$ 即可，此时 $p^{2}-q$ 不必是有理数的平方（例如 $p=0,q=1$）。
+
+综上，条件是：$q\ge0$、$p+\sqrt q\ge0$，且或者 $\sqrt q$ 为有理数，或者 $p\ge0$ 且 $p^{2}-q$ 为有理数的平方。
+
+\solhead{VIII}{12}
+设 $a,b$ 为有理数，$b\ge0$、$a-\sqrt b\ge0$（实数范围内），且 $a^{2}-b>0$。记 $S=\sqrt{a+\sqrt b}+\sqrt{a-\sqrt b}$、$d=\sqrt{a^{2}-b}>0$。平方得
+\[
+S^{2}=2a+2\sqrt{a^{2}-b}=2a+2d.
+\]
+必要性：若 $S$ 为有理数，则由 $S^{2}=2a+2d$ 得 $d=S^{2}/2-a$ 为有理数，即 $a^{2}-b=d^{2}$ 是有理数的平方。再由第 10 题，$\sqrt{a+\sqrt b}=\sqrt x+\sqrt y$、$\sqrt{a-\sqrt b}=\sqrt x-\sqrt y$，其中 $x=\frac12(a+d)$、$y=\frac12(a-d)$（$x\ge y\ge0$），故 $S=2\sqrt x$，$x=(S/2)^{2}$ 是有理数的平方。
+
+充分性：若 $a^{2}-b$ 是有理数的平方（即 $d$ 为有理数），且 $\frac12(a+d)=u^{2}$（$u\ge0$ 为有理数），则 $S^{2}=2a+2d=4u^{2}$，而 $S\ge0$，故 $S=2u$ 为有理数。
+
+于是 $S$ 为有理数，当且仅当 $a^{2}-b$ 与 $\frac12\{a+\sqrt{a^{2}-b}\}$ 都是有理数的平方。
