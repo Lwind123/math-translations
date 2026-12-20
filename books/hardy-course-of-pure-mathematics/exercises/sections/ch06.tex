@@ -1,0 +1,3517 @@
+% Assembled by assemble.py from sections/chunks/ch06-*.tex
+% Edit the chunk files, then re-run assemble.py.
+
+% ===== ch06-01.tex =====
+\chapter{第六章（Chapter VI）习题解答}
+
+\exgroup{XXXIX}
+
+\solhead{XXXIX}{1}
+题意：常数函数的导数为零，并作几何解释。
+
+设 $\phi(x)=c$，其中 $c$ 是与 $x$ 无关的常数。对任意 $x$ 与任意 $h\ne 0$，
+\[
+\frac{\phi(x+h)-\phi(x)}{h}=\frac{c-c}{h}=0.
+\]
+这个差商恒等于零，故当 $h\to 0$ 时它的极限也是零，即
+\[
+\phi'(x)=0.
+\]
+
+几何解释：图像 $y=c$ 是一条平行于 $x$ 轴的水平直线。曲线上任意两点连成的弦都与这条直线本身重合，弦的方向恒为水平方向，倾角 $\psi=0$，于是切线斜率 $\tan\psi=0$，这正是 $\phi'(x)=0$。
+
+\solhead{XXXIX}{2}
+题意：一次函数 $\phi(x)=ax+b$ 的导数是 $a$，分别用形式定义和几何方法证明。
+
+(i) 由形式定义：对 $h\ne 0$，
+\[
+\frac{\phi(x+h)-\phi(x)}{h}
+=\frac{\{a(x+h)+b\}-(ax+b)}{h}
+=\frac{ah}{h}=a.
+\]
+差商恒等于 $a$，取极限 $h\to 0$ 得
+\[
+\phi'(x)=a.
+\]
+注意结果与 $x$ 及截距 $b$ 都无关：$b$ 只使图像上下平移，不改变斜率。
+
+(ii) 几何方法：图像 $y=ax+b$ 是一条直线。曲线上任意两点 $P$、$Q$ 连成的弦就是这条直线本身，它与 $OX$ 的夹角 $\psi$ 恒满足 $\tan\psi=a$（$a$ 正是直线的斜率：$x$ 每增加 $1$，$y$ 增加 $a$）。弦的极限位置仍是这条直线，故每一点处的切线就是直线本身，$\phi'(x)=\tan\psi=a$，与 (i) 一致。
+
+\solhead{XXXIX}{3}
+题意：$m$ 为正整数时，$\phi(x)=x^{m}$ 的导数是 $mx^{m-1}$；并按原书提示，用特殊技巧求 $m=\frac{1}{2}$ 的情形。
+
+由二项式定理，$(x+h)^{m}$ 展开为 $h$ 的有限多项式：
+\[
+(x+h)^{m}=x^{m}+mx^{m-1}h+\frac{m(m-1)}{1\cdot 2}x^{m-2}h^{2}
++\dots+mxh^{m-1}+h^{m}.
+\]
+于是对 $h\ne 0$，
+\begin{align*}
+\frac{\phi(x+h)-\phi(x)}{h}
+&=\frac{(x+h)^{m}-x^{m}}{h}\\
+&=mx^{m-1}+\frac{m(m-1)}{1\cdot 2}x^{m-2}h+\dots\\
+&\qquad+mxh^{m-2}+h^{m-1}.
+\end{align*}
+右端除第一项外，每一项都含有 $h$ 的正幂次因子；当 $h\to 0$ 时它们全部趋于零（项数有限，可以逐项取极限）。因此
+\[
+\phi'(x)=mx^{m-1},
+\]
+对一切实数 $x$ 成立（$m=1$ 时即第 2 题中 $a=1$、$b=0$ 的情形）。
+
+附带按原书方括号的提示求 $m=\frac{1}{2}$ 的情形。此时二项展开不再是有限的，须用有理化技巧：设 $x>0$，$\phi(x)=\sqrt{x}$，则对 $h\ne 0$ 且 $x+h>0$，
+\begin{align*}
+\frac{\sqrt{x+h}-\sqrt{x}}{h}
+&=\frac{(\sqrt{x+h}-\sqrt{x})(\sqrt{x+h}+\sqrt{x})}
+{h(\sqrt{x+h}+\sqrt{x})}\\
+&=\frac{1}{\sqrt{x+h}+\sqrt{x}}.
+\end{align*}
+当 $h\to 0$ 时分母趋于 $2\sqrt{x}$，故
+\[
+\phi'(x)=\frac{1}{2\sqrt{x}}=\frac{1}{2}x^{-1/2},
+\]
+这正是公式 $mx^{m-1}$ 在 $m=\frac{1}{2}$ 时给出的结果。一般有理数 $m$ 的情形原书在 §118 处理。
+
+\solhead{XXXIX}{4}
+题意：$\sin x$ 的导数是 $\cos x$，$\cos x$ 的导数是 $-\sin x$。
+
+先求 $\phi(x)=\sin x$。用和差化积公式
+$\sin A-\sin B=2\cos\frac{A+B}{2}\sin\frac{A-B}{2}$，得对 $h\ne 0$，
+\begin{align*}
+\frac{\phi(x+h)-\phi(x)}{h}
+&=\frac{\sin(x+h)-\sin x}{h}
+=\frac{2\sin\frac{1}{2}h\cos(x+\frac{1}{2}h)}{h}\\
+&=\frac{\sin\frac{1}{2}h}{\frac{1}{2}h}\cos\!\left(x+\frac{1}{2}h\right).
+\end{align*}
+当 $h\to 0$ 时，$\frac{1}{2}h\to 0$，由基本极限
+$\lim_{t\to 0}\frac{\sin t}{t}=1$（习题 XXXVI 第 13 题）知第一个因子趋于 $1$；余弦函数连续，故 $\cos(x+\frac{1}{2}h)\to\cos x$。于是
+\[
+\phi'(x)=\cos x.
+\]
+
+再求 $\phi(x)=\cos x$。用公式
+$\cos A-\cos B=-2\sin\frac{A+B}{2}\sin\frac{A-B}{2}$，得
+\begin{align*}
+\frac{\cos(x+h)-\cos x}{h}
+&=\frac{-2\sin\frac{1}{2}h\sin(x+\frac{1}{2}h)}{h}\\
+&=-\frac{\sin\frac{1}{2}h}{\frac{1}{2}h}\sin\!\left(x+\frac{1}{2}h\right).
+\end{align*}
+当 $h\to 0$ 时，第一个因子仍趋于 $1$，正弦函数连续给出 $\sin(x+\frac{1}{2}h)\to\sin x$，故
+\[
+\phi'(x)=-\sin x.
+\]
+两式对一切实数 $x$ 成立，与原书所给结果一致。
+
+\solhead{XXXIX}{5}
+题意：写出曲线 $y=\phi(x)$ 在点 $(x_{0},y_{0})$ 处的切线与法线方程（原书题面已给出方程，此处补齐推导与特殊情形的说明）。
+
+设切线不平行于 $y$ 轴。由 §110，切线是通过 $(x_{0},y_{0})$、与 $OX$ 的夹角为 $\psi$ 的直线，其中斜率
+\[
+\tan\psi=\phi'(x_{0}).
+\]
+过定点 $(x_{0},y_{0})$、斜率为 $\phi'(x_{0})$ 的直线方程为
+\[
+y-y_{0}=(x-x_{0})\phi'(x_{0}),
+\]
+这就是切线方程。
+
+法线是在切点处与切线垂直的直线。若 $\phi'(x_{0})\ne 0$，法线斜率是切线斜率的负倒数 $-1/\phi'(x_{0})$，方程为
+\[
+y-y_{0}=-\frac{x-x_{0}}{\phi'(x_{0})},
+\qquad\text{即}\qquad
+(y-y_{0})\phi'(x_{0})+x-x_{0}=0.
+\]
+若 $\phi'(x_{0})=0$，切线水平（$y=y_{0}$），法线竖直（$x=x_{0}$）；代入上式得 $x-x_{0}=0$，同样成立。因此法线方程 $(y-y_{0})\phi'(x_{0})+x-x_{0}=0$ 对一切有限的 $\phi'(x_{0})$ 都适用，无须分情形书写。
+
+最后，若切线平行于 $y$ 轴（即 §112 中差商趋于 $\pm\infty$ 的情形，此时有限导数 $\phi'(x_{0})$ 不存在），切线显然是竖直线 $x=x_{0}$，法线是水平线 $y=y_{0}$，与原书所述一致。
+
+\solhead{XXXIX}{6}
+题意：写出抛物线 $x^{2}=4ay$ 在任一点处的切线与法线方程，并验证参数形式 $x_{0}=2a/m$、$y_{0}=a/m^{2}$ 下的切线方程。
+
+设 $a\ne 0$。抛物线可写成函数形式
+\[
+y=\phi(x)=\frac{x^{2}}{4a}.
+\]
+由第 3 题（$m=2$）及 §113 (2)（常数因子法则），
+\[
+\phi'(x)=\frac{1}{4a}\cdot 2x=\frac{x}{2a}.
+\]
+在抛物线上任一点 $(x_{0},y_{0})$（满足 $x_{0}^{2}=4ay_{0}$）处，$\phi'(x_{0})=x_{0}/(2a)$。由第 5 题，切线方程为
+\[
+y-y_{0}=\frac{x_{0}}{2a}(x-x_{0}),
+\]
+法线方程为
+\[
+(y-y_{0})\frac{x_{0}}{2a}+x-x_{0}=0.
+\]
+（切线方程也可利用 $x_{0}^{2}=4ay_{0}$ 化简为 $x_{0}x=2a(y+y_{0})$：事实上
+$y-y_{0}=\frac{x_{0}}{2a}(x-x_{0})$ 两边乘 $2a$ 得 $2ay-2ay_{0}=x_{0}x-x_{0}^{2}=x_{0}x-4ay_{0}$，即 $x_{0}x=2a(y+y_{0})$。）
+
+现取 $x_{0}=2a/m$、$y_{0}=a/m^{2}$（$m\ne 0$；先验算该点确在抛物线上：$x_{0}^{2}=4a^{2}/m^{2}=4a\cdot(a/m^{2})=4ay_{0}$，成立）。此时切线斜率
+\[
+\phi'(x_{0})=\frac{x_{0}}{2a}=\frac{1}{m},
+\]
+切线方程为
+\[
+y-\frac{a}{m^{2}}=\frac{1}{m}\left(x-\frac{2a}{m}\right).
+\]
+两边乘 $m$ 并整理：
+\[
+my-\frac{a}{m}=x-\frac{2a}{m},
+\qquad\text{即}\qquad
+x=my+\frac{a}{m},
+\]
+正是要证的方程。顺带写出该点处的法线：由上面的法线公式，
+\[
+\left(y-\frac{a}{m^{2}}\right)\frac{1}{m}+x-\frac{2a}{m}=0,
+\qquad\text{即}\qquad
+x+\frac{y}{m}=\frac{2a}{m}+\frac{a}{m^{3}}.
+\]
+
+
+% ===== ch06-02.tex =====
+% Hardy《纯数学教程》第六章习题解答分块 ch06-02（习题 XL--XLIII，共 19 题；非章首，不写 \chapter）
+
+\exgroup{XL}
+
+\solhead{XL}{1}
+题意：把乘积求导法则推广到三个乃至 $n$ 个因子的乘积，并推出幂函数的导数。
+
+设 $y_i$ 都是 $x$ 的可微函数。先对三个因子：把 $y_1y_2$ 看作一个因子，用 §113 定理 (3)，
+\[
+\frac{d}{dx}(y_1y_2y_3)=(y_1y_2)\frac{dy_3}{dx}+y_3\frac{d}{dx}(y_1y_2)
+=(y_1y_2)\frac{dy_3}{dx}+y_3\Bigl(y_1\frac{dy_2}{dx}+y_2\frac{dy_1}{dx}\Bigr),
+\]
+即
+\[
+\frac{dy}{dx}=y_2y_3\frac{dy_1}{dx}+y_3y_1\frac{dy_2}{dx}+y_1y_2\frac{dy_3}{dx}.
+\]
+对 $n$ 个因子用归纳法：设公式对 $n-1$ 个因子成立，记 $Y=y_1\dots y_{n-1}$，则 $y=Yy_n$，
+\[
+\frac{dy}{dx}=Y\frac{dy_n}{dx}+y_n\frac{dY}{dx}
+=y_1\dots y_{n-1}\frac{dy_n}{dx}
++y_n\sum_{r=1}^{n-1}y_1\dots y_{r-1}y_{r+1}\dots y_{n-1}\frac{dy_r}{dx},
+\]
+正是
+\[
+\frac{dy}{dx}=\sum_{r=1}^{n}y_1y_2\dots y_{r-1}y_{r+1}\dots y_n\frac{dy_r}{dx},
+\]
+即每一项是「对其余因子不动、只对一个因子求导」的结果，$n$ 项相加。
+
+特别地，取 $y_1=\dots=y_n=z$，则 $y=z^n$，右边每一项都等于 $z^{n-1}dz/dx$，共 $n$ 项，故 $dy/dx=nz^{n-1}(dz/dx)$。再取 $z=x$（$dz/dx=1$），得 $y=x^n$ 时 $dy/dx=nx^{n-1}$，与习题 XXXIX 第 3 题的结果一致。
+
+\solhead{XL}{2}
+题意：求乘积的对数导数 $(1/y)dy/dx$，化为各因子对数导数之和。
+
+由第 1 题的公式两边除以 $y=y_1\dots y_n$（在 $y\ne 0$ 处；各 $y_r\ne 0$）：右边第 $r$ 项
+\[
+\frac{y_1\dots y_{r-1}y_{r+1}\dots y_n}{y_1\dots y_n}\frac{dy_r}{dx}
+=\frac{1}{y_r}\frac{dy_r}{dx},
+\]
+于是
+\[
+\frac1y\frac{dy}{dx}=\sum_{r=1}^{n}\frac1{y_r}\frac{dy_r}{dx}.
+\]
+特别地 $y=z^n$ 时右边是 $n$ 个相同的项 $(1/z)dz/dx$，故 $(1/y)dy/dx=(n/z)dz/dx$。（这正是以后对数求导法的根据。）
+
+\exgroup{XLI}
+
+\solhead{XLI}{1}
+题意：$\phi'(x)$ 是 $\phi(x+h)$ 按 $h$ 幂展开时 $h$ 的系数。
+
+设 $\phi(x)=a_0x^n+a_1x^{n-1}+\dots+a_n$。由二项式定理，
+\[
+(x+h)^k=x^k+kx^{k-1}h+\binom{k}{2}x^{k-2}h^2+\dots+h^k,
+\]
+其中 $h$ 的系数是 $kx^{k-1}$。于是
+\[
+\phi(x+h)=\sum_k a_{\,n-k}(x+h)^k
+=\phi(x)+\Bigl(\sum_k k a_{\,n-k}x^{k-1}\Bigr)h+O(h^2),
+\]
+$h$ 的系数正是 $na_0x^{n-1}+(n-1)a_1x^{n-2}+\dots+a_{n-1}=\phi'(x)$（§116）。换句话说 $\phi(x+h)=\phi(x)+h\phi'(x)+h^2(\text{多项式})$，这也直接给出 $[\phi(x+h)-\phi(x)]/h\to\phi'(x)$。
+
+\solhead{XLI}{2}
+题意：多项式有 $m$ 重因子 $(x-\alpha)^m$，则其导数至少有因子 $(x-\alpha)^{m-1}$。
+
+写 $\phi(x)=(x-\alpha)^m\psi(x)$，$\psi$ 为多项式。由乘积法则（§113 (3)，及 $(x-\alpha)^m$ 的导数为 $m(x-\alpha)^{m-1}$），
+\[
+\phi'(x)=m(x-\alpha)^{m-1}\psi(x)+(x-\alpha)^m\psi'(x)
+=(x-\alpha)^{m-1}\bigl[m\psi(x)+(x-\alpha)\psi'(x)\bigr].
+\]
+方括号内是多项式，故 $(x-\alpha)^{m-1}\mid\phi'(x)$。取 $m=2$ 即得前一断言。（若 $\psi(\alpha)\ne0$，即 $\alpha$ 恰为 $m$ 重根，则方括号在 $x=\alpha$ 处等于 $m\psi(\alpha)\ne0$，故 $\alpha$ 恰为 $\phi'$ 的 $m-1$ 重根。）
+
+\solhead{XLI}{3}
+题意：第 2 题的逆命题：由 $\phi$ 与 $\phi'$ 的公因子推出 $\phi$ 的重因子。
+
+设 $\phi(x)=(x-\alpha)\psi(x)$。则 $\phi'(x)=\psi(x)+(x-\alpha)\psi'(x)$。若 $x-\alpha\mid\phi'(x)$，则 $\phi'(\alpha)=0$，即 $\psi(\alpha)=0$，故 $x-\alpha\mid\psi(x)$，从而 $(x-\alpha)^2\mid\phi(x)$。
+
+一般地对 $m$ 归纳：设 $\phi(x)=(x-\alpha)\psi(x)$ 且 $(x-\alpha)^{m-1}\mid\phi'(x)$（$m\ge2$）。由 $\phi'=\psi+(x-\alpha)\psi'$，若 $(x-\alpha)^{m-1}\mid\phi'$，特别地 $\psi(\alpha)=\phi'(\alpha)=0$（当 $m\ge2$），写 $\psi(x)=(x-\alpha)\psi_1(x)$。则
+\[
+\phi'(x)=2(x-\alpha)\psi_1(x)+(x-\alpha)^2\psi_1'(x)
+=(x-\alpha)\bigl[2\psi_1(x)+(x-\alpha)\psi_1'(x)\bigr],
+\]
+而方括号正是 $\psi'(x)$。于是 $(x-\alpha)^{m-2}\mid\psi'(x)$，且 $x-\alpha\mid\psi(x)$；由归纳假设 $(x-\alpha)^{m-1}\mid\psi(x)$，故 $(x-\alpha)^m\mid\phi(x)$。归纳起点 $m=2$ 已证。等价地说：$\alpha$ 是 $\phi$ 的 $m$ 重根，当且仅当 $\phi(\alpha)=\phi'(\alpha)=\dots=\phi^{(m-1)}(\alpha)=0$ 而 $\phi^{(m)}(\alpha)\ne0$。
+
+\solhead{XLI}{4}
+题意：只用初等代数运算（求导、求最大公因式）分离多项式的各重根。
+
+思路：根的重数在求导时恰好减一（第 2、3 题），故最大公因式逐次「剥去」一层重数。
+
+设 $P$ 的根（复根计重数）为 $\alpha$，重数为 $m\ge1$。记 $H_0=P$，$H_1=\gcd(P,P')$，$H_2=\gcd(H_1,P'')$，$H_3=\gcd(H_2,P''')$，$\dots$，最大公因式用辗转相除法求得，只用到四则运算。由第 2、3 题，$\alpha$ 在 $P^{(k)}$ 中的重数是 $\max(m-k,0)$；而 $\alpha$ 在 $H_k$ 中的重数是它在 $H_{k-1}$ 与 $P^{(k)}$ 中重数的较小者，归纳得
+\[
+\text{$\alpha$ 在 $H_k$ 中的重数}=\max(m-k,0)\qquad(k=0,1,2,\dots).
+\]
+于是对固定的 $k\ge1$，$\alpha$ 在 $H_{k-1}H_{k+1}/H_k^2$ 中的重数（指数）为
+\[
+\max(m-k+1,0)+\max(m-k-1,0)-2\max(m-k,0)
+=\begin{cases}1,&m=k,\\0,&m\ne k,\end{cases}
+\]
+（分 $m<k$、$m=k$、$m>k$ 三种情形直接验算）。因此
+\[
+\frac{H_0H_2}{H_1^2},\ \frac{H_1H_3}{H_2^2},\ \frac{H_2H_4}{H_3^2},\ \dots
+\]
+的根（都只出现一次）恰好分别是 $P=0$ 的单根、二重根、三重根、$\dots$。过程在 $H_k$ 成为常数时终止，步数不超过 $P$ 的最高重数。这样，重根的\emph{分离}完全靠求导与辗转相除完成；但分离后每个方程本身未必能解出。例如原书的例子 $P(x)=(x-1)^3(x^5-x-7)^2$ 给出 $H_1H_3/H_2^2=x^5-x-7$（二重根满足的五次方程，一般不能用根式解）、$H_2H_4/H_3^2=x-1$（三重根 $x=1$）。这就是「尽可能完全」的含义。
+
+\solhead{XLI}{5}
+题意：求两个多项式方程的全部根及重数（可用第 4 题的方法，也可试根分解）。
+
+第一个：$P(x)=x^4+3x^3-3x^2-11x-6$。试根 $x=-1$：$1-3-3+11-6=0$；$P'(x)=4x^3+9x^2-6x-11$，$P'(-1)=-4+9+6-11=0$，故 $-1$ 至少是二重根。用 $(x+1)^2=x^2+2x+1$ 除 $P$：
+\[
+P(x)=(x+1)^2(x^2+x-6)=(x+1)^2(x+3)(x-2),
+\]
+（展开右边：$(x^2+2x+1)(x^2+x-6)=x^4+3x^3-3x^2-11x-6$，验算无误。）故根为 $x=2$（单根）、$x=-3$（单根）、$x=-1$（二重根）。
+
+第二个：$Q(x)=x^6+2x^5-8x^4-14x^3+11x^2+28x+12$。试根 $x=-1$：$1-2-8+14+11-28+12=0$；逐次求导验算 $Q'(-1)=Q''(-1)=0$、$Q'''(-1)\ne0$，故 $-1$ 是三重根。事实上
+\[
+Q(x)=(x+1)^3(x+3)(x-2)^2,
+\]
+验算：$(x+1)^3=x^3+3x^2+3x+1$，$(x+3)(x-2)^2=(x+3)(x^2-4x+4)=x^3-x^2-8x+12$，两式相乘得 $x^6+2x^5-8x^4-14x^3+11x^2+28x+12$，与原式一致。故根为 $x=-3$（单根）、$x=2$（二重根）、$x=-1$（三重根）。
+
+\solhead{XLI}{6}
+题意：二次多项式有二重根的条件。
+
+设 $ax^2+2bx+c=a(x-\alpha)^2$（$a\ne0$）。求导得 $2ax+2b=2a(x-\alpha)$，即 $2(ax+b)$ 能被 $x-\alpha$ 整除，比较常数项得 $\alpha=-b/a$。$\alpha$ 又须满足原方程：
+\[
+a\frac{b^2}{a^2}-2b\cdot\frac{b}{a}+c=c-\frac{b^2}{a}=0,
+\]
+即 $ac-b^2=0$。反之若 $ac=b^2$，则 $ax^2+2bx+c=a(x+b/a)^2$，确有二重根 $-b/a$。故条件 $ac-b^2=0$ 是充要的（这正是判别式 $4b^2-4ac=0$）。
+
+\solhead{XLI}{7}
+题意：$1/(x-a)+1/(x-b)+1/(x-c)=0$ 何时有等根（设 $a,b,c$ 为实数）。
+
+通分去分母（$x\ne a,b,c$），分子为
+\[
+(x-b)(x-c)+(x-c)(x-a)+(x-a)(x-b)
+=3x^2-2(a+b+c)x+(ab+bc+ca).
+\]
+这个二次方程的判别式为
+\begin{align*}
+4(a+b+c)^2-12(ab+bc+ca)&=4\bigl(a^2+b^2+c^2-ab-bc-ca\bigr)\\
+&=2\bigl[(a-b)^2+(b-c)^2+(c-a)^2\bigr]\ge0,
+\end{align*}
+它等于零当且仅当 $a=b=c$。故去分母后的二次方程只有在 $a=b=c$ 时才有等根，此时分子为 $3(x-a)^2$。
+
+注：严格说，当 $a=b=c$ 时原方程是 $3/(x-a)=0$，根本无根，$x=a$ 是去分母引入的增根；当 $a,b,c$ 中恰有两个相等时，原方程化为一次方程，只有一个（单）根。所以原方程实际上从不曾有等根，原书的说法应理解为关于去分母后二次方程的断言。另外结论需要 $a,b,c$ 为实数：若允许复数，判别式可以为零而 $a,b,c$ 不全相等。
+% ERRATA: XLI.7 须假定 a,b,c 实数；a=b=c 时原方程无根，等根只是去分母后二次方程的增根。 / XLI.7 needs a,b,c real; when a=b=c the original equation has no root, the equal root being extraneous.
+
+\solhead{XLI}{8}
+题意：三次方程 $ax^3+3bx^2+3cx+d=0$ 有二重根的条件 $G^2+4H^3=0$。
+
+令 $y=ax+b$（$a\ne0$），即 $x=(y-b)/a$。代入并乘以 $a^2$ 整理（用 $H=ac-b^2$、$G=a^2d-3abc+2b^3$），方程化为缺二次项的形式
+\[
+y^3+3Hy+G=0.
+\]
+（验算：$a^2\bigl[a x^3+3bx^2+3cx+d\bigr]$ 以 $ax=y-b$ 代入展开，$y^2$ 项系数为 $-3b+3b=0$，$y$ 项系数为 $3b^2-6b^2+3ac=3H$，常数项为 $-b^3+3b^3-3abc+a^2d=G$。）平移不改变根的重数，故只需对 $f(y)=y^3+3Hy+G$ 证明：它有二重根当且仅当 $G^2+4H^3=0$。
+
+$f'(y)=3y^2+3H=3(y^2+H)$。由第 2、3 题，$f$ 有二重根 $\beta$ 当且仅当 $\beta$ 是 $f$ 与 $f'$ 的公共根，即
+\[
+\beta^2=-H,\qquad \beta^3+3H\beta+G=\beta(\beta^2+3H)+G=2H\beta+G=0.
+\]
+若 $H\ne0$，则 $\beta=-G/(2H)$，代入 $\beta^2=-H$ 得 $G^2=4H^2\cdot(-H)$，即 $G^2+4H^3=0$；反之若此式成立，取 $\beta=-G/(2H)$，则 $\beta^2=G^2/(4H^2)=-H$ 且 $2H\beta+G=0$，故 $\beta$ 是公共根，从而是 $f$ 的二重根（若 $\beta$ 同时是三重根，则 $f=(y-\beta)^3$，比较系数得 $H=-\beta^2$、$G=-\beta^3$，仍满足 $G^2+4H^3=0$）。若 $H=0$，则 $f(y)=y^3+G$，有二重根当且仅当 $G=0$（此时 $0$ 是三重根），而条件 $G^2+4H^3=0$ 也化为 $G=0$。故条件是充要的。$\square$
+
+\solhead{XLI}{9}
+题意：四次方程的三个预解式 $\theta$ 满足三次方程 $4\theta^3-g_2\theta-g_3=0$，并由此推出二重根条件 $g_2^3-27g_3^2=0$。
+
+设 $\alpha,\beta,\gamma,\delta$ 是 $ax^4+4bx^3+6cx^2+4dx+e=0$ 的根（$a\ne0$）。记三组配对的乘积和
+\[
+p=\alpha\beta+\gamma\delta,\qquad q=\alpha\gamma+\beta\delta,\qquad r=\alpha\delta+\beta\gamma.
+\]
+把原书的表达式展开：
+\[
+(\alpha-\beta)(\gamma-\delta)-(\gamma-\alpha)(\beta-\delta)
+=p+q-2r,
+\]
+（左边展开为 $\alpha\beta+\gamma\delta+\alpha\gamma+\beta\delta-2\alpha\delta-2\beta\gamma$。）另外两个循环置换的表达式同理给出 $q+r-2p$ 与 $r+p-2q$。又 $p+q+r$ 是 $\alpha,\beta,\gamma,\delta$ 两两乘积之和，由根与系数关系等于 $6c/a$。故三个 $\theta$ 值是
+\[
+\theta=\frac{a}{12}(p+q-2r)=\frac{a}{12}\Bigl(\frac{6c}{a}-3r\Bigr)=\frac{c}{2}-\frac{a r}{4},
+\]
+以及 $\frac c2-\frac{a p}{4}$、$\frac c2-\frac{a q}{4}$。于是只需先求 $p,q,r$ 满足的方程。
+
+记初等对称式 $e_1=\alpha+\beta+\gamma+\delta=-4b/a$，$e_2=6c/a$，$e_3=\sum\alpha\beta\gamma=-4d/a$，$e_4=\alpha\beta\gamma\delta=e/a$。直接展开可验证（对称多项式的基本恒等式）
+\[
+p+q+r=e_2,\qquad pq+qr+rp=e_1e_3-4e_4,\qquad pqr=e_3^2+e_1^2e_4-4e_2e_4.
+\]
+代入 $e_i$ 的值：
+\[
+p+q+r=\frac{6c}{a},\quad
+pq+qr+rp=\frac{16bd-4ae}{a^2},\quad
+pqr=\frac{8\,(2b^2e-3ace+2ad^2)}{a^3}.
+\]
+故 $p,q,r$ 是三次方程 $t^3-(p+q+r)t^2+(pq+qr+rp)t-pqr=0$ 的三根。再作代换 $t=(2c-4\theta)/a$（即 $\theta=c/2-at/4$），代入并乘以适当的 $a$ 的幂整理，$ \theta^2$ 项恰好消去，得到
+\[
+4\theta^3-g_2\theta-g_3=0,\qquad
+g_2=ae-4bd+3c^2,\quad g_3=ace+2bcd-ad^2-eb^2-c^3,
+\]
+即原书的结论。（整理过程是纯代数展开，读者可逐项核对 $\theta^3$、$\theta$ 与常数项的系数。）
+
+最后，若 $\alpha,\beta,\gamma,\delta$ 中有两个相等，不妨 $\alpha=\beta$，则 $q=\alpha\gamma+\alpha\delta=r$，于是三个 $\theta$ 中有两个相等，即三次方程 $4\theta^3-g_2\theta-g_3=0$ 有二重根。对它应用第 8 题：写成 $A\theta^3+3B\theta^2+3C\theta+D$ 的形式，$A=4$、$B=0$、$C=-g_2/3$、$D=-g_3$，则
+\[
+H=AC-B^2=-\frac{4g_2}{3},\qquad G=A^2D-3ABC+2B^3=-16g_3,
+\]
+二重根条件 $G^2+4H^3=0$ 给出 $256g_3^2-\dfrac{256}{27}g_2^3=0$，即 $g_2^3-27g_3^2=0$。$\square$
+
+\solhead{XLI}{10}
+题意：多项式的罗尔定理——$\phi(x)=0$ 的任意两（实）根之间有 $\phi'(x)=0$ 的根。
+
+设 $\phi$ 为实系数多项式，$\alpha<\beta$ 是它的两个相继的实根，重数分别为 $m,n$（若所给两根不相继，取其间相继的一对即可）。写
+\[
+\phi(x)=(x-\alpha)^m(x-\beta)^n\theta(x),
+\]
+其中 $\theta$ 是多项式，在 $[\alpha,\beta]$ 上无根（否则与「相继」矛盾），故由连续性在 $[\alpha,\beta]$ 上保持同一符号，且 $\theta(\alpha),\theta(\beta)\ne0$。求导（乘积法则）：
+\begin{align*}
+\phi'(x)
+&=(x-\alpha)^{m-1}(x-\beta)^{n-1}F(x),\\
+F(x)&=(x-\alpha)(x-\beta)\theta'(x)+\{m(x-\beta)+n(x-\alpha)\}\theta(x).
+\end{align*}
+于是 $F(\alpha)=m(\alpha-\beta)\theta(\alpha)$，$F(\beta)=n(\beta-\alpha)\theta(\beta)$。因 $\alpha-\beta<0<\beta-\alpha$ 且 $\theta(\alpha),\theta(\beta)$ 同号，$F(\alpha)$ 与 $F(\beta)$ 异号。$F$ 是多项式从而连续，由介值定理，$F$ 在 $(\alpha,\beta)$ 内某点 $\xi$ 处为零，于是 $\phi'(\xi)=0$。$\square$
+（注：即使 $m>1$ 或 $n>1$ 使 $\alpha$ 或 $\beta$ 本身是 $\phi'$ 的根，上面仍给出严格位于两根之间的根 $\xi$。）
+
+\exgroup{XLII}
+
+\solhead{XLII}{1}
+题意：用商的求导法则验证两个有理函数的导数。
+
+由 §113 (5)（或 §117 的公式 $R'=(P'Q-PQ')/Q^2$）：
+\[
+\frac{d}{dx}\frac{x}{1+x^2}=\frac{1\cdot(1+x^2)-x\cdot2x}{(1+x^2)^2}=\frac{1-x^2}{(1+x^2)^2};
+\]
+\[
+\frac{d}{dx}\frac{1-x^2}{1+x^2}
+=\frac{-2x(1+x^2)-(1-x^2)\cdot2x}{(1+x^2)^2}
+=\frac{-2x-2x^3-2x+2x^3}{(1+x^2)^2}=-\frac{4x}{(1+x^2)^2}.
+\]
+两式均成立。
+
+\solhead{XLII}{2}
+题意：求两个二次多项式之商的导数。原书公式漏了因子 $2$，下面给出正确结果。
+
+记 $P=ax^2+2bx+c$，$Q=Ax^2+2Bx+C$，则 $P'=2(ax+b)$，$Q'=2(Ax+B)$。由商的法则，
+\[
+\frac{d}{dx}\frac{P}{Q}=\frac{P'Q-PQ'}{Q^2}
+=\frac{2\bigl[(ax+b)Q-(Ax+B)P\bigr]}{Q^2}.
+\]
+展开方括号：$(ax+b)(Ax^2+2Bx+C)-(Ax+B)(ax^2+2bx+c)$ 中 $x^3$ 项系数为 $aA-Aa=0$；$x^2$ 项系数为 $(2aB+bA)-(2Ab+Ba)=aB-Ab$；$x$ 项系数为 $(aC+2bB)-(Ac+2Bb)=aC-Ac$；常数项为 $bC-Bc$。故方括号等于
+\[
+(aB-Ab)x^2+(aC-Ac)x+(bC-Bc).
+\]
+另一方面
+\[
+(ax+b)(Bx+C)-(bx+c)(Ax+B)=(aB-bA)x^2+(aC-cA)x+(bC-cB),
+\]
+与方括号相同。于是正确结果是
+\[
+\boxed{\ \frac{d}{dx}\left(\frac{ax^2+2bx+c}{Ax^2+2Bx+C}\right)
+=\frac{2\bigl[(ax+b)(Bx+C)-(bx+c)(Ax+B)\bigr]}{(Ax^2+2Bx+C)^2}\ },
+\]
+即原书右端应乘以 $2$。（可用特殊值检验：取 $P=x^2$、$Q=1$，公式给出 $2x$，正确；原书公式给出 $x$，错误。）
+% ERRATA: XLII.2 原书公式右端漏因子 2，正确结果见上。 / XLII.2 as printed lacks a factor 2 on the right-hand side; correct result above.
+
+\solhead{XLII}{3}
+题意：$R=P/Q$（设已约成最简形式，$P,Q$ 互素），$Q$ 有 $m$ 重因子 $(x-\alpha)^m$，则 $R'$ 约简后的分母恰含 $(x-\alpha)^{m+1}$。
+
+写 $Q(x)=(x-\alpha)^mQ_1(x)$，其中 $Q_1(\alpha)\ne0$；由互素性 $P(\alpha)\ne0$。则
+\[
+Q'(x)=m(x-\alpha)^{m-1}Q_1(x)+(x-\alpha)^mQ_1'(x)
+=(x-\alpha)^{m-1}\bigl[mQ_1(x)+(x-\alpha)Q_1'(x)\bigr],
+\]
+方括号在 $x=\alpha$ 处等于 $mQ_1(\alpha)\ne0$，故 $Q'$ 恰含 $(x-\alpha)^{m-1}$。由 $R'=(P'Q-PQ')/Q^2$：分子中 $P'Q$ 含 $(x-\alpha)^m$，而 $PQ'$ 恰含 $(x-\alpha)^{m-1}$（因 $P(\alpha)\ne0$），故分子恰含 $(x-\alpha)^{m-1}$（低次项不能被高次项消去）；分母 $Q^2$ 恰含 $(x-\alpha)^{2m}$。约去公因子 $(x-\alpha)^{m-1}$ 后，$R'$ 的分母恰含 $(x-\alpha)^{2m-(m-1)}=(x-\alpha)^{m+1}$，不多不少。$\square$
+（若 $R$ 未约简，结论可不成立，如 $P=Q=(x-\alpha)^m$ 时 $R'=0$；原书默认 $R$ 已约成最简形式。）
+% ERRATA: XLII.3 须假定 P,Q 互素。 / XLII.3 requires P,Q coprime.
+
+\solhead{XLII}{4}
+题意：有理函数的导数，其分母不可能有单因子；故 $1/x$ 不是任何有理函数的导数。
+
+设 $S$ 是有理函数，$R=S'$。若 $S$ 约简后的分母含有因子 $(x-\alpha)^m$（$m\ge1$），由第 3 题，$R$ 约简后的分母恰含 $(x-\alpha)^{m+1}$，指数 $m+1\ge2$；若 $S$ 的分母不含 $x-\alpha$（即 $S$ 在 $\alpha$ 处无极点），则 $R=S'$ 在 $\alpha$ 处也无极点，分母不含 $x-\alpha$。两种情形下 $R$ 的分母都不可能恰含 $(x-\alpha)^1$ 这一单因子。特别地，$1/x$ 的分母含单因子 $x$，故不存在有理函数 $S$ 使 $S'=1/x$。（这正是以后必须引入对数函数的原因之一。）$\square$
+
+\exgroup{XLIII}
+
+\solhead{XLIII}{1}
+题意：求四个代数函数的导数（用链式法则 §113 (6) 与 $x^m$ 的导数公式）。
+
+以下在函数有定义且可微处计算；记号 $\sqrt{\ }$ 取定一支。
+
+(1) $y=\sqrt{(1+x)/(1-x)}=\bigl(\frac{1+x}{1-x}\bigr)^{1/2}$。由链式法则与商的法则，
+\begin{align*}
+\frac{dy}{dx}&=\frac12\Bigl(\frac{1+x}{1-x}\Bigr)^{-1/2}\cdot\frac{(1-x)+(1+x)}{(1-x)^2}\\
+&=\frac{1}{(1-x)^2}\sqrt{\frac{1-x}{1+x}}
+=\frac{1}{(1-x)\sqrt{1-x^2}}\quad(|x|<1).
+\end{align*}
+
+(2) $y=\sqrt{(ax+b)/(cx+d)}$。同理，$\frac{d}{dx}\frac{ax+b}{cx+d}=\frac{ad-bc}{(cx+d)^2}$，故
+\[
+\frac{dy}{dx}=\frac12\sqrt{\frac{cx+d}{ax+b}}\cdot\frac{ad-bc}{(cx+d)^2}
+=\frac{ad-bc}{2\sqrt{ax+b}\,(cx+d)^{3/2}}.
+\]
+
+(3) 记 $P=ax^2+2bx+c$，$Q=Ax^2+2Bx+C$，$y=\sqrt{P/Q}$。则
+\[
+\frac{dy}{dx}=\frac12\sqrt{\frac{Q}{P}}\cdot\frac{P'Q-PQ'}{Q^2}
+=\frac{y}{2}\left(\frac{P'}{P}-\frac{Q'}{Q}\right)
+=y\left(\frac{ax+b}{P}-\frac{Ax+B}{Q}\right),
+\]
+其中用了 $P'=2(ax+b)$、$Q'=2(Ax+B)$。也可写成 $\dfrac{(ax+b)Q-(Ax+B)P}{\sqrt{P}\,Q^{3/2}}$。
+
+(4) $y=(ax+b)^m(cx+d)^n$（$m,n$ 有理数）。由乘积法则与 §118 的公式 $\frac{d}{dx}(ax+b)^m=ma(ax+b)^{m-1}$，
+\begin{align*}
+\frac{dy}{dx}
+&=ma(ax+b)^{m-1}(cx+d)^n+nc(ax+b)^m(cx+d)^{n-1}\\
+&=(ax+b)^{m-1}(cx+d)^{n-1}\bigl[ma(cx+d)+nc(ax+b)\bigr]\\
+&=y\left(\frac{ma}{ax+b}+\frac{nc}{cx+d}\right).
+\end{align*}
+
+\solhead{XLIII}{2}
+题意：验证 $x/\sqrt{a^2\pm x^2}$ 的导数。
+
+用商的法则与链式法则：$\frac{d}{dx}\sqrt{a^2+x^2}=\frac{x}{\sqrt{a^2+x^2}}$，故
+\[
+\frac{d}{dx}\frac{x}{\sqrt{a^2+x^2}}
+=\frac{\sqrt{a^2+x^2}-x\cdot\frac{x}{\sqrt{a^2+x^2}}}{a^2+x^2}
+=\frac{(a^2+x^2)-x^2}{(a^2+x^2)^{3/2}}
+=\frac{a^2}{(a^2+x^2)^{3/2}}.
+\]
+同理 $\frac{d}{dx}\sqrt{a^2-x^2}=-\frac{x}{\sqrt{a^2-x^2}}$（$|x|<|a|$），故
+\[
+\frac{d}{dx}\frac{x}{\sqrt{a^2-x^2}}
+=\frac{\sqrt{a^2-x^2}+x\cdot\frac{x}{\sqrt{a^2-x^2}}}{a^2-x^2}
+=\frac{(a^2-x^2)+x^2}{(a^2-x^2)^{3/2}}
+=\frac{a^2}{(a^2-x^2)^{3/2}}.
+\]
+两式均成立。
+
+\solhead{XLIII}{3}
+题意：隐函数求导：由方程对 $x$ 求导，解出 $dy/dx$（在 $y$ 可微且分母不为零处）。
+
+(i) $ax^2+2hxy+by^2+2gx+2fy+c=0$。逐项对 $x$ 求导（$y$ 是 $x$ 的函数，用乘积与链式法则）：
+\[
+2ax+2h\Bigl(y+x\frac{dy}{dx}\Bigr)+2by\frac{dy}{dx}+2g+2f\frac{dy}{dx}=0,
+\]
+除以 $2$ 并收集 $dy/dx$ 的项：
+\[
+(hx+by+f)\frac{dy}{dx}=-(ax+hy+g),\qquad
+\frac{dy}{dx}=-\frac{ax+hy+g}{hx+by+f}.
+\]
+
+(ii) $x^5+y^5-5ax^2y^2=0$。对 $x$ 求导：
+\[
+5x^4+5y^4\frac{dy}{dx}-5a\Bigl(2xy^2+2x^2y\frac{dy}{dx}\Bigr)=0,
+\]
+除以 $5$ 并收集 $dy/dx$ 的项：
+\[
+\bigl(y^4-2ax^2y\bigr)\frac{dy}{dx}=2axy^2-x^4,\qquad
+\frac{dy}{dx}=\frac{2axy^2-x^4}{y^4-2ax^2y}
+=\frac{x\,(2ay^2-x^3)}{y\,(y^3-2ax^2)}.
+\]
+（分母为零处切线竖直，隐函数定理的条件不满足，须另行讨论。）
+
+
+% ===== ch06-03.tex =====
+% Hardy《纯数学教程》第六章分块 ch06-03 习题解答（习题 XLIV、XLV）
+% 说明：反三角函数取主值分支时，下文逐题注明符号成立的区间；原书公式常默认取使符号成立的分支。
+
+\exgroup{XLIV}
+
+\solhead{XLIV}{1}
+逐个用链式法则（§113 定理 (6)）及商法则。$m$ 为有理数，定义域取使函数为实值的区间。
+\[
+\begin{aligned}
+D_x\cos^m x&=-m\cos^{m-1}x\sin x, &
+D_x\sin^m x&=m\sin^{m-1}x\cos x,\\
+D_x\cos x^m&=-mx^{m-1}\sin x^m, &
+D_x\sin x^m&=mx^{m-1}\cos x^m,\\
+D_x\cos(\sin x)&=-\sin(\sin x)\cos x, &
+D_x\sin(\cos x)&=-\cos(\cos x)\sin x.
+\end{aligned}
+\]
+记 $Q=a^2\cos^2x+b^2\sin^2x$，则 $Q'=2(b^2-a^2)\sin x\cos x$，故
+\[
+D_x\sqrt{Q}=\frac{Q'}{2\sqrt{Q}}=\frac{(b^2-a^2)\sin x\cos x}{\sqrt{a^2\cos^2x+b^2\sin^2x}}.
+\]
+再记 $N=\sin x\cos x$，$N'=\cos^2x-\sin^2x$。由商法则，
+\[
+D_x\frac{N}{\sqrt{Q}}=\frac{N'Q-\frac12NQ'}{Q^{3/2}}.
+\]
+分子展开：$(\cos^2x-\sin^2x)(a^2\cos^2x+b^2\sin^2x)-(b^2-a^2)\sin^2x\cos^2x
+=a^2\cos^4x-b^2\sin^4x$（交叉项恰好消去），于是
+\[
+D_x\frac{\cos x\sin x}{\sqrt{a^2\cos^2x+b^2\sin^2x}}
+=\frac{a^2\cos^4x-b^2\sin^4x}{\bigl(a^2\cos^2x+b^2\sin^2x\bigr)^{3/2}}.
+\]
+最后两个函数的导数大幅化简：
+\[
+D_x\bigl[x\arcsin x+\sqrt{1-x^2}\bigr]
+=\arcsin x+\frac{x}{\sqrt{1-x^2}}-\frac{x}{\sqrt{1-x^2}}=\arcsin x
+\quad(|x|<1),
+\]
+\[
+D_x\bigl[(1+x)\arctan\sqrt{x}-\sqrt{x}\bigr]
+=\arctan\sqrt{x}+\frac{1+x}{1+x}\cdot\frac{1}{2\sqrt{x}}-\frac{1}{2\sqrt{x}}
+=\arctan\sqrt{x}\quad(x>0).
+\]
+
+\solhead{XLIV}{2}
+由 §119 的公式（取主值分支），当 $0<x<1$ 时
+\[
+D_x(\arcsin x+\arccos x)=\frac{1}{\sqrt{1-x^2}}-\frac{1}{\sqrt{1-x^2}}=0,
+\]
+故它在该区间上是常数（导数恒为零的函数是常数）；代入 $x\to0^+$ 知常数为 $\pi/2$。
+当 $x>0$ 时
+\[
+D_x\bigl(\arctan x+\operatorname{arccot}x\bigr)=\frac{1}{1+x^2}-\frac{1}{1+x^2}=0,
+\]
+故也是常数；代入 $x=1$ 知常数为 $\pi/2$。
+
+\solhead{XLIV}{3}
+取主值分支。第一式：令 $u=\sqrt{1-x^2}$，
+\[
+D_x\arcsin u=\frac{1}{\sqrt{1-u^2}}\cdot\frac{-x}{\sqrt{1-x^2}}
+=\frac{-x}{|x|\sqrt{1-x^2}}=-\frac{\operatorname{sgn}x}{\sqrt{1-x^2}}\quad(0<|x|<1),
+\]
+特别 $x>0$ 时为 $-1/\sqrt{1-x^2}$。
+第二式：令 $u=2x\sqrt{1-x^2}$，则 $u'=2(1-2x^2)/\sqrt{1-x^2}$，
+$1-u^2=(1-2x^2)^2$，故
+\[
+D_x\arcsin u=\frac{2(1-2x^2)}{\sqrt{1-x^2}\,|1-2x^2|}
+=\frac{2\operatorname{sgn}(1-2x^2)}{\sqrt{1-x^2}},
+\]
+特别 $|x|<1/\sqrt2$ 时为 $2/\sqrt{1-x^2}$。
+第三式：记 $u=(a+x)/(1-ax)$，则 $u'=(1+a^2)/(1-ax)^2$，
+$1+u^2=\bigl[(1-ax)^2+(a+x)^2\bigr]/(1-ax)^2=(1+a^2)(1+x^2)/(1-ax)^2$，故
+\[
+D_x\arctan u=\frac{u'}{1+u^2}=\frac{1}{1+x^2}.
+\]
+简单的原因是它们都是三角函数的加法/倍角公式的伪装：$x>0$ 时
+$\arcsin\sqrt{1-x^2}=\frac\pi2-\arcsin x$；令 $x=\sin\theta$（$|\theta|$ 小）则
+$\arcsin(2x\sqrt{1-x^2})=\arcsin(\sin2\theta)=2\theta=2\arcsin x$；
+而 $(a+x)/(1-ax)=\tan(\arctan a+\arctan x)$，故第三式等于
+$\arctan a+\arctan x$（模 $\pi$），求导后常数项消失。超出主值范围时只差符号或 $\pi$ 的整数倍，故导数只差符号。
+
+\solhead{XLIV}{4}
+记 $k=\sqrt{ac-b^2}>0$（于是 $a\ne0$）。第一式求导：
+\[
+\frac1k\cdot\frac{1}{1+(ax+b)^2/k^2}\cdot\frac{a}{k}
+=\frac{a}{k^2+(ax+b)^2}=\frac{a}{ac-b^2+a^2x^2+2abx+b^2}
+=\frac{1}{ax^2+2bx+c}.
+\]
+第二式记 $D=b^2-ac>0$，取主值分支求导：
+\[
+-\frac{1}{\sqrt{-a}}\cdot\frac{1}{\sqrt{1-(ax+b)^2/D}}\cdot\frac{a}{\sqrt{D}}
+=\frac{-a}{\sqrt{-a}\,\sqrt{D-(ax+b)^2}}.
+\]
+而 $D-(ax+b)^2=-a(ax^2+2bx+c)$，在使根式为实数的区间上
+$\sqrt{D-(ax+b)^2}=\sqrt{-a}\sqrt{ax^2+2bx+c}$，于是结果为
+\[
+\frac{-a}{(-a)\sqrt{ax^2+2bx+c}}=\frac{1}{\sqrt{ax^2+2bx+c}}.
+\]
+两式正是二次式倒数与二次式平方根倒数的原函数（积分时常用）。
+
+\solhead{XLIV}{5}
+设 $\alpha>\beta$、$\beta<x<\alpha$（另一情形类似），作代换
+$x=\beta+(\alpha-\beta)\sin^2\theta$，$0<\theta<\pi/2$。则
+$\sqrt{(\alpha-x)(x-\beta)}=(\alpha-\beta)\sin\theta\cos\theta$，
+$dx/d\theta=2(\alpha-\beta)\sin\theta\cos\theta$，故
+\[
+\frac{d\theta}{dx}=\frac{1}{2\sqrt{(\alpha-x)(x-\beta)}}.
+\]
+三个函数在此代换下都化为 $2\theta$：第一个是
+$2\arcsin(\sin\theta)=2\theta$；第二个根式为 $\tan\theta$，
+$2\arctan(\tan\theta)=2\theta$；第三个的反正弦的宗量为
+$2\sin\theta\cos\theta=\sin2\theta$。
+前两个函数恒等于 $2\theta$，导数都是
+$2\,d\theta/dx=1/\sqrt{(\alpha-x)(x-\beta)}$。
+第三个函数按主值分支在 $2\theta\le\pi/2$（即 $x\le(\alpha+\beta)/2$）时等于
+$2\theta$、导数同上，在 $2\theta>\pi/2$ 时等于 $\pi-2\theta$、导数差一符号；
+原书的等式应理解为取连续分支 $\arcsin(\sin2\theta)=2\theta$（值域 $[0,\pi]$）。
+
+\solhead{XLIV}{6}
+在使各根式为实数且符号成立的区间（例如 $0<\theta<\pi/6$，此时
+$\sin\theta,\cos\theta,\cos3\theta>0$）上计算。记
+$u=\sqrt{\cos3\theta/\cos^3\theta}$，取对数求导：
+\[
+\frac{u'}{u}=\frac12\bigl(-3\tan3\theta+3\tan\theta\bigr)
+=\frac32\cdot\frac{\sin(\theta-3\theta)}{\cos\theta\cos3\theta}
+=-\frac{3\sin2\theta}{2\cos\theta\cos3\theta}.
+\]
+又由 $\cos3\theta=4\cos^3\theta-3\cos\theta$，
+\[
+1-u^2=\frac{\cos^3\theta-\cos3\theta}{\cos^3\theta}
+=\frac{3\sin^2\theta}{\cos^2\theta},\qquad
+\sqrt{1-u^2}=\frac{\sqrt3\sin\theta}{\cos\theta}.
+\]
+于是
+\[
+\frac{d}{d\theta}\arccos u=\frac{-u'}{\sqrt{1-u^2}}
+=\frac{3u\sin\theta}{\cos3\theta}\cdot\frac{\cos\theta}{\sqrt3\sin\theta}
+=\sqrt3\,u\,\frac{\cos\theta}{\cos3\theta}
+=\sqrt{\frac{3}{\cos\theta\cos3\theta}},
+\]
+末步用了 $u=\sqrt{\cos3\theta}/\cos^{3/2}\theta$。其他区间上符号随分支而定。
+
+\solhead{XLIV}{7}
+记 $u=\sqrt{C(ax^2+c)/\bigl(c(Ax^2+C)\bigr)}$，在使根式为实数、
+$Ac-aC$ 与 $C$ 同号等条件成立的区间上计算。先有
+\[
+1-u^2=\frac{c(Ax^2+C)-C(ax^2+c)}{c(Ax^2+C)}=\frac{x^2(Ac-aC)}{c(Ax^2+C)}.
+\]
+取对数求导：
+\[
+\frac{u'}{u}=\frac12\left(\frac{2ax}{ax^2+c}-\frac{2Ax}{Ax^2+C}\right)
+=\frac{x(aC-Ac)}{(ax^2+c)(Ax^2+C)}.
+\]
+于是（$x>0$ 时 $\sqrt{1-u^2}=x\sqrt{Ac-aC}/\sqrt{c(Ax^2+C)}$）
+\[
+\frac{d}{dx}\arccos u=\frac{-u'}{\sqrt{1-u^2}}
+=\frac{\sqrt{C}\,\sqrt{Ac-aC}}{(Ax^2+C)\sqrt{ax^2+c}},
+\]
+两边乘 $1/\sqrt{C(Ac-aC)}$ 即得所求。注意左端函数是 $x$ 的偶函数、
+其导数是奇函数，而右端是偶函数，故原式按主值分支只能在 $x>0$
+（或取定符号的区间）上成立，$x<0$ 时左端为右端的相反数。
+
+\solhead{XLIV}{8}
+设 $a>|b|$（于是 $a^2-b^2>0$、$a+b\cos x>0$），并先设 $\sin x>0$。
+第一式记 $u=(a\cos x+b)/(a+b\cos x)$。则
+\[
+1-u^2=\frac{(a+b\cos x)^2-(a\cos x+b)^2}{(a+b\cos x)^2}
+=\frac{(a^2-b^2)\sin^2x}{(a+b\cos x)^2},
+\]
+\[
+u'=\frac{-a\sin x\,(a+b\cos x)+b\sin x\,(a\cos x+b)}{(a+b\cos x)^2}
+=-\frac{(a^2-b^2)\sin x}{(a+b\cos x)^2}.
+\]
+故
+\[
+\frac{1}{\sqrt{a^2-b^2}}\cdot\frac{-u'}{\sqrt{1-u^2}}
+=\frac{1}{\sqrt{a^2-b^2}}\cdot
+\frac{(a^2-b^2)\sin x}{(a+b\cos x)^2}\cdot
+\frac{a+b\cos x}{\sqrt{a^2-b^2}\sin x}
+=\frac{1}{a+b\cos x}.
+\]
+第二式记 $k=\sqrt{(a-b)/(a+b)}$。求导得
+\[
+\frac{2}{\sqrt{a^2-b^2}}\cdot\frac{1}{1+k^2\tan^2\frac{x}{2}}
+\cdot k\cdot\frac12\sec^2\frac{x}{2}
+=\frac{k}{\sqrt{a^2-b^2}}\cdot
+\frac{1}{\cos^2\frac{x}{2}+k^2\sin^2\frac{x}{2}}.
+\]
+分母 $=\frac12\bigl[(1+\cos x)+k^2(1-\cos x)\bigr]=(a+b\cos x)/(a+b)$
+（代入 $k^2=(a-b)/(a+b)$ 化简），而 $k(a+b)=\sqrt{a^2-b^2}$，故结果为
+$1/(a+b\cos x)$。$\sin x<0$ 时第一式按主值分支差一符号，取原书分支则处处成立。
+
+\solhead{XLIV}{9}
+记 $R=\sqrt{b^2+c^2}$，设 $a^2>R^2$。写 $b\cos x+c\sin x=R\cos(x-\delta)$，
+则 $X=a+R\cos\varphi$（$\varphi=x-\delta$），$X'=-R\sin\varphi$，且
+$X^2+X'^2$ 的关系给出 $X'^2=R^2-(X-a)^2$。反余弦的宗量
+\[
+u=\frac{aX-a^2+R^2}{RX}=\frac{a}{R}+\frac{R^2-a^2}{RX},
+\qquad u'=\frac{(a^2-R^2)X'}{RX^2}.
+\]
+又 $aX-a^2+R^2=R(R+a\cos\varphi)$，故
+$u=(R+a\cos\varphi)/(a+R\cos\varphi)$，
+\[
+1-u^2=\frac{(a+R\cos\varphi)^2-(R+a\cos\varphi)^2}{X^2}
+=\frac{(a^2-R^2)\sin^2\varphi}{X^2}
+=\frac{(a^2-R^2)X'^2}{R^2X^2}.
+\]
+在 $X>0$、$X'<0$ 的区间上 $\sqrt{1-u^2}=\sqrt{a^2-R^2}\,(-X')/(RX)$，于是
+\[
+y'=\frac{1}{\sqrt{a^2-R^2}}\cdot\frac{-u'}{\sqrt{1-u^2}}
+=\frac{1}{\sqrt{a^2-R^2}}\cdot
+\frac{-(a^2-R^2)X'}{RX^2}\cdot\frac{RX}{\sqrt{a^2-R^2}\,(-X')}
+=\frac1X.
+\]
+符号说明：按主值分支一般有 $y'=-\operatorname{sgn}(X')/|X|$，
+原式在 $X$ 与 $X'$ 异号（特别 $X>0>X'$）的区间上成立，或理解为取定分支。
+
+\solhead{XLIV}{10}
+由链式法则，$D_x f\{\phi(x)\}=f'\{\phi(x)\}\phi'(x)$；再对
+$F$ 用一次链式法则：
+\[
+D_xF[f\{\phi(x)\}]=F'[f\{\phi(x)\}]\cdot D_x f\{\phi(x)\}
+=F'[f\{\phi(x)\}]\,f'\{\phi(x)\}\phi'(x).
+\]
+推广：$n$ 重复合 $F_n\circ F_{n-1}\circ\cdots\circ F_1$ 的导数是各层导数之积，
+\[
+D_x\bigl(F_n(F_{n-1}(\cdots F_1(x)\cdots))\bigr)
+=F_n'(\cdots)F_{n-1}'(\cdots)\cdots F_1'(x),
+\]
+对层数归纳即得，每一步都是两层情形。
+
+\solhead{XLIV}{11}
+由链式法则与商法则（$v\ne0$）：
+\[
+D_x\arctan\frac{u}{v}
+=\frac{1}{1+(u/v)^2}\cdot\frac{vD_xu-uD_xv}{v^2}
+=\frac{vD_xu-uD_xv}{u^2+v^2}.
+\]
+
+\solhead{XLIV}{12}
+记 $w=\tan x+\sec x$，则 $w'=\sec^2x+\sec x\tan x=\sec x\,w$。
+由幂函数链式法则 $y=w^m$ 给出
+$y'=mw^{m-1}w'=mw^{m-1}\cdot\sec x\cdot w=my\sec x$。
+
+\solhead{XLIV}{13}
+复值函数逐分量求导：
+$y'=-\sin x+i\cos x=i(\cos x+i\sin x)=iy$。
+
+\solhead{XLIV}{14}
+\[
+D_x(x\cos x)=\cos x-x\sin x,\qquad
+D_x\frac{\sin x}{x}=\frac{x\cos x-\sin x}{x^2}\quad(x\ne0).
+\]
+切线平行于 $x$ 轴即导数为零。第一式为零时 $\cos x=x\sin x$；
+此时 $\sin x\ne0$（否则左端 $\cos x=\pm1\ne0$），两边除以 $\sin x$ 得
+$\cot x=x$，反之亦然。第二式为零时 $x\cos x=\sin x$；此时
+$\cos x\ne0$（否则 $\sin x=\pm1\ne0$），两边除以 $\cos x$ 得
+$\tan x=x$，反之亦然。
+
+\solhead{XLIV}{15}
+$x=0$ 恒为根，根关于原点对称，只看 $x>0$。非零根满足
+$a=\sin x/x=:f(x)$，且 $|x|\le1/a$，故根有限个。
+当 $a>0$ 时只需看 $\sin x>0$ 的「波包」区间
+$I_k=(2k\pi,(2k+1)\pi)$（$k=0,1,2,\dots$）：$f$ 在端点为 $0$、内部为正，
+\[
+f'(x)=\frac{x\cos x-\sin x}{x^2},
+\]
+$f'(x)=0$ 当且仅当 $\tan x=x$（$\cos x=0$ 时 $f'=-\sin x/x^2\ne0$）。
+在 $I_0=(0,\pi)$ 上 $\tan x-x$ 在 $(0,\pi/2)$ 内导数为 $\tan^2x>0$ 且在 $0$ 处为 $0$，
+故 $\tan x>x$；在 $(\pi/2,\pi)$ 内 $\tan x<0<x$。于是 $f'$ 在 $I_0$ 内不变号，
+$f$ 由 $\lim_{x\to0^+}f(x)=1$ 单调降到 $0$：$a<1$ 时恰一个正根，$a\ge1$ 时无正根。
+在 $I_k$（$k\ge1$）的前半段 $(2k\pi,2k\pi+\pi/2)$ 上 $\tan x-x$ 严格递增、
+由 $-2k\pi$ 增至 $+\infty$，恰有一根 $\xi$；后半段 $\tan x<0<x$ 无根。
+故 $f$ 在 $I_k$ 内恰有一个临界点 $\xi$，是最大值点。于是该波包对根数的贡献为：
+$a>f(\xi)$ 时 $0$ 个，$a=f(\xi)$ 时 $1$ 个（相切），$a<f(\xi)$ 时 $2$ 个。
+因此正根个数发生变化的 $a$ 值恰是各 $f(\xi)$（以及 $a=1$ 这一 $I_0$ 的端点情形），
+而在 $\tan\xi=\xi$ 处 $\sin\xi=\xi\cos\xi$，故
+$f(\xi)=\sin\xi/\xi=\cos\xi$。这正是直线 $y=ax$ 与 $y=\sin x$ 相切
+（$\sin\xi=a\xi$ 且 $\cos\xi=a$）的情形。负根由对称性同时增减。
+注：$a=1$ 也是根数变化处（由 $1$ 个变为 $3$ 个），它对应 $\xi=0$ 的极限情形，
+原书只说 $\xi$ 为正根，严格说应补上这一端点值。
+% ERRATA: XLIV.15 omits threshold a=1 (xi=0 limiting case).
+
+\solhead{XLIV}{16}
+$x\ne0$ 时由乘积法则
+$\phi'(x)=2x\sin(1/x)+x^2\cos(1/x)\cdot(-1/x^2)=2x\sin(1/x)-\cos(1/x)$。
+在 $0$ 处差商为 $\phi(h)/h=h\sin(1/h)$，$|h\sin(1/h)|\le|h|\to0$，故
+$\phi'(0)=0$。但取 $x_n=1/(2n\pi)$ 得 $\phi'(x_n)=-1$，
+取 $x_n'=1/((2n+1)\pi)$ 得 $\phi'(x_n')=+1$，两者都趋于 $0$，
+故 $\phi'(x)$ 当 $x\to0$ 时无极限，在 $0$ 处不连续，尽管 $\phi$ 处处可导。
+
+\solhead{XLIV}{17}
+对 $x^2+y^2=a^2$ 隐函数求导：$2x+2yy'=0$，$y_0\ne0$ 时
+$y_0'=-x_0/y_0$（上半圆 $y=\sqrt{a^2-x^2}$ 时即原书提示的
+$-x_0/\sqrt{a^2-x_0^2}$）。切线
+$y-y_0=-\dfrac{x_0}{y_0}(x-x_0)$，即 $xx_0+yy_0=x_0^2+y_0^2=a^2$；
+$y_0=0$ 时切线竖直 $x=x_0=\pm a$，公式 $xx_0+yy_0=a^2$ 仍成立。
+法线方向是半径方向 $(x_0,y_0)$，方程为
+$(x,y)$ 与 $(x_0,y_0)$ 共线，即 $xy_0-yx_0=0$，通过原点与 $(x_0,y_0)$。
+
+\solhead{XLIV}{18}
+椭圆 $x^2/a^2+y^2/b^2=1$：隐函数求导得
+$2x/a^2+2yy'/b^2=0$，$y_0\ne0$ 时 $y_0'=-b^2x_0/(a^2y_0)$。切线化简为
+\[
+\frac{xx_0}{a^2}+\frac{yy_0}{b^2}=1,
+\]
+顶点处亦成立（如 $y_0=0$ 时给出 $x=\pm a$）。法线方向为梯度
+$(x_0/a^2,\,y_0/b^2)$，方程
+\[
+\frac{y_0}{b^2}(x-x_0)-\frac{x_0}{a^2}(y-y_0)=0,
+\qquad\text{即}\quad
+\frac{a^2(x-x_0)}{x_0}=\frac{b^2(y-y_0)}{y_0}\ (x_0y_0\ne0).
+\]
+双曲线 $x^2/a^2-y^2/b^2=1$：隐函数求导得
+$2x/a^2-2yy'/b^2=0$，$y_0\ne0$ 时 $y_0'=b^2x_0/(a^2y_0)$。切线为
+\[
+\frac{xx_0}{a^2}-\frac{yy_0}{b^2}=1,
+\]
+法线方向为梯度 $(x_0/a^2,\,-y_0/b^2)$，方程
+\[
+\frac{y_0}{b^2}(x-x_0)+\frac{x_0}{a^2}(y-y_0)=0,
+\qquad\text{即}\quad
+\frac{a^2(x-x_0)}{x_0}=-\frac{b^2(y-y_0)}{y_0}\ (x_0y_0\ne0).
+\]
+
+\solhead{XLIV}{19}
+参数曲线在参数 $t$ 处的切向量是 $(\phi'(t),\psi'(t))$
+（不全为零时）。切线是过 $(\phi(t),\psi(t))$、方向为该向量的直线：
+\[
+(x,y)=(\phi(t),\psi(t))+s(\phi'(t),\psi'(t)),
+\]
+消去 $s$ 即
+$\dfrac{x-\phi(t)}{\phi'(t)}=\dfrac{y-\psi(t)}{\psi'(t)}$
+（某分量为零时理解为相应坐标恒定）。法线与切向量垂直：
+$\bigl(x-\phi(t),\,y-\psi(t)\bigr)\cdot(\phi'(t),\psi'(t))=0$，即所求第二式。
+若 $\phi'(t)=\psi'(t)=0$ 则该点为奇点，两式退化，需另行讨论。
+
+\exgroup{XLV}
+
+\solhead{XLV}{1}
+逐次求导：$D_xx^m=mx^{m-1}$，$D_x^2x^m=m(m-1)x^{m-2}$，每求导一次
+系数多乘一个递减因子、指数减 $1$。对 $n$ 归纳即得
+$\phi^{(n)}(x)=m(m-1)\cdots(m-n+1)x^{m-n}$。
+多项式是幂的线性组合，逐项用此式即得其 $n$ 阶导数。
+
+\solhead{XLV}{2}
+每次求导除多出递减因子外，还由链式法则多乘内层导数 $a$：
+$D_x(ax+b)^m=ma(ax+b)^{m-1}$，归纳得
+$\phi^{(n)}(x)=m(m-1)\cdots(m-n+1)a^n(ax+b)^{m-n}$。
+$m$ 为正整数且 $n>m$ 时乘积中出现因子 $0$，导数为零，与多项式次数的直观一致。
+
+\solhead{XLV}{3}
+$A(x-\alpha)^{-p}$ 每求导一次，系数乘以 $-(p)$、$-(p+1)$、$\dots$，
+指数减 $1$，归纳得
+\[
+D_x^n\frac{A}{(x-\alpha)^p}
+=(-1)^n p(p+1)\cdots(p+n-1)A(x-\alpha)^{-p-n}.
+\]
+有理函数表成多项式加部分分式之和后逐项求导：多项式部分用第 1 题，
+每个部分分式 $A/(x-\alpha)^p$ 用本式，即得 $n$ 阶导数。
+
+\solhead{XLV}{4}
+部分分式 $\dfrac{1}{1-x^2}=\dfrac12\left(\dfrac{1}{1-x}+\dfrac{1}{1+x}\right)$。
+由第 3 题（或直接归纳），
+$D_x^n(1-x)^{-1}=n!(1-x)^{-n-1}$，
+$D_x^n(1+x)^{-1}=(-1)^nn!(1+x)^{-n-1}$，相加取半即得所求。
+
+\solhead{XLV}{5}
+莱布尼茨定理：先由乘积法则
+$(uv)_1=u_1v+uv_1$，$(uv)_2=u_2v+2u_1v_1+uv_2$。
+一般地，重复求导可知 $(uv)_n$ 必为
+$\sum_{r=0}^{n}a_{n,r}u_{n-r}v_r$ 的形式（每项共求导 $n$ 次，
+$a_{n,0}=a_{n,n}=1$）。对它再求导，$u_{n+1-r}v_r$ 的系数来自两处：
+对 $a_{n,r}u_{n-r}v_r$ 求导的第一部分与对 $a_{n,r-1}u_{n-r+1}v_{r-1}$
+求导的第二部分，故 $a_{n+1,r}=a_{n,r}+a_{n,r-1}$。
+若 $a_{n,r}=\binom{n}{r}$，则由帕斯卡恒等式
+$a_{n+1,r}=\binom{n}{r}+\binom{n}{r-1}=\binom{n+1}{r}$。
+$n=1$ 时成立，归纳得一切 $n$ 成立，即
+$(uv)_n=\sum_{r=0}^{n}\binom{n}{r}u_{n-r}v_r$。
+
+\solhead{XLV}{6}
+对 $u=x^m$、$v=f(x)$ 用莱布尼茨定理，并用第 1 题
+$u_{n-k}=\dfrac{m!}{(m-n+k)!}x^{m-n+k}$（$m$ 为非负整数时，
+阶乘比理解为下降阶乘 $m(m-1)\cdots(m-n+k+1)$，求导次数超过 $m$ 时为零）：
+\[
+D_x^n\bigl[x^mf(x)\bigr]
+=\sum_{k=0}^{n}\binom{n}{k}\frac{m!}{(m-n+k)!}x^{m-n+k}f^{(k)}(x).
+\]
+展开前三项正是原书的式子；共 $n+1$ 项，$m<n$ 时前面使 $x^m$ 求导次数
+超过 $m$ 的项自动为零，即「直至终止」。
+
+\solhead{XLV}{7}
+$D_x\cos x=-\sin x=\cos(x+\pi/2)$，
+$D_x\sin x=\cos x=\sin(x+\pi/2)$，即每求导一次相位增加 $\pi/2$。
+对 $n$ 归纳：
+$D_x^n\cos x=\cos(x+n\pi/2)$，$D_x^n\sin x=\sin(x+n\pi/2)$。
+
+\solhead{XLV}{8}
+$y=A\cos mx+B\sin mx$ 时
+$y'=-Am\sin mx+Bm\cos mx$，$y''=-m^2y$，即 $D_x^2y+m^2y=0$。
+若 $y=z+P_n(x)$，其中 $z$ 为上述三角部分，则
+$D_x^{n+1}P_n=0$、$D_x^{n+3}P_n=0$，故
+$D_x^{n+3}y+m^2D_x^{n+1}y
+=D_x^{n+1}\bigl(D_x^2z+m^2z\bigr)=0$。
+
+\solhead{XLV}{9}
+对方程 $x^2y''+xy'+y=0$ 求导 $n$ 次，用莱布尼茨定理：
+\[
+\begin{aligned}
+D_x^n(x^2y'')&=x^2y^{(n+2)}+2nx\,y^{(n+1)}+n(n-1)y^{(n)},\\
+D_x^n(xy')&=xy^{(n+1)}+ny^{(n)},\qquad D_x^n y=y^{(n)}.
+\end{aligned}
+\]
+三式相加为零，$y^{(n)}$ 的系数是 $n(n-1)+n+1=n^2+1$，即
+$x^2D_x^{n+2}y+(2n+1)xD_x^{n+1}y+(n^2+1)D_x^ny=0$。
+
+\solhead{XLV}{10}
+记 $Q=x^2-2Bx+C$，$y=(Lx+M)/Q$，即 $Qy=Lx+M$，$U_n=y^{(n)}$。
+求导两次：$Qy'+Q'y=L$，$Qy''+2Q'y'+2y=0$（因 $Q''=2$）。
+$Q'=2(x-B)$，除以 $2$ 得 $n=0$ 的情形：
+$\frac12QU_2+2(x-B)U_1+U_0=0$。
+再对此式求导 $n$ 次，用莱布尼茨定理：
+\[
+D_x^n\!\left(\frac12QU_2\right)
+=\frac12QU_{n+2}+n(x-B)U_{n+1}+\frac{n(n-1)}2U_n,
+\]
+\[
+D_x^n\bigl[2(x-B)U_1\bigr]=2(x-B)U_{n+1}+2nU_n,\qquad D_x^nU_0=U_n.
+\]
+相加为零：
+$\frac12QU_{n+2}+(n+2)(x-B)U_{n+1}+\frac{(n+1)(n+2)}2U_n=0$，
+除以 $(n+1)(n+2)/2$ 即得所求递推式。
+
+\solhead{XLV}{11}
+由
+$\dfrac{a}{a^2+x^2}=\dfrac1{2i}\left(\dfrac1{x-ai}-\dfrac1{x+ai}\right)$、
+$\dfrac{x}{a^2+x^2}=\dfrac12\left(\dfrac1{x-ai}+\dfrac1{x+ai}\right)$
+及第 3 题 $D_x^n(x-\alpha)^{-1}=(-1)^nn!(x-\alpha)^{-n-1}$，得
+\[
+D_x^n\frac{a}{a^2+x^2}
+=\frac{(-1)^nn!}{2i}\left\{\frac1{(x-ai)^{n+1}}-\frac1{(x+ai)^{n+1}}\right\},
+\]
+\[
+D_x^n\frac{x}{a^2+x^2}
+=\frac{(-1)^nn!}{2}\left\{\frac1{(x-ai)^{n+1}}+\frac1{(x+ai)^{n+1}}\right\}.
+\]
+记 $\rho=\sqrt{x^2+a^2}$，$\theta$ 为满足 $\cos\theta=x/\rho$、
+$\sin\theta=a/\rho$ 的角（即 $x+ai=\rho\operatorname{cis}\theta$，
+$\operatorname{cis}\theta=\cos\theta+i\sin\theta$）。则
+$(x\pm ai)^{-n-1}=\rho^{-n-1}\operatorname{cis}(\mp(n+1)\theta)$，代入得
+\begin{align*}
+D_x^n\frac{a}{a^2+x^2}
+&=(-1)^nn!\rho^{-n-1}\sin\bigl((n+1)\theta\bigr),\\
+D_x^n\frac{x}{a^2+x^2}
+&=(-1)^nn!\rho^{-n-1}\cos\bigl((n+1)\theta\bigr).
+\end{align*}
+当 $x>0$ 时 $\theta=\arctan(a/x)$（主值），即原书公式；
+$x<0$ 时 $\theta$ 与主值 $\arctan(a/x)$ 差 $\pi$，须用上述 $\theta$ 的定义，
+原书写法默认 $x>0$。
+
+\solhead{XLV}{12}
+对 $(\cos x)\cdot x^{-1}$ 用莱布尼茨定理，并用第 7 题与
+$D_x^rx^{-1}=(-1)^rr!x^{-1-r}$：
+\[
+D_x^n\frac{\cos x}{x}
+=\sum_{r=0}^{n}\binom{n}{r}\cos\!\left(x+\frac{(n-r)\pi}{2}\right)(-1)^rr!x^{-1-r}.
+\]
+写 $A=x+n\pi/2$，则
+$\cos(A-r\pi/2)=\cos A\cos\frac{r\pi}{2}+\sin A\sin\frac{r\pi}{2}$。
+两边乘 $x^{n+1}$ 并按 $\cos A$、$\sin A$ 收集系数：
+\[
+P_n=\sum_{r=0}^{n}\binom{n}{r}(-1)^rr!\cos\frac{r\pi}{2}\,x^{\,n-r},\qquad
+Q_n=\sum_{r=0}^{n}\binom{n}{r}(-1)^rr!\sin\frac{r\pi}{2}\,x^{\,n-r}.
+\]
+$P_n$ 中 $r=0$ 项为 $x^n$，故为 $n$ 次多项式；$Q_n$ 中 $r=0$ 项为零，
+其余项次数 $\le n-1$，故为至多 $n-1$ 次多项式（原书称 $n-1$ 次）。
+同理 $\sin(A-r\pi/2)=\sin A\cos\frac{r\pi}{2}-\cos A\sin\frac{r\pi}{2}$，
+对 $(\sin x)/x$ 用同一计算，得到同一对 $P_n,Q_n$ 的第二式。
+
+\solhead{XLV}{13}
+设 $y$ 为 $x$ 的函数、$x$ 为 $y$ 的反函数，$dy/dx\ne0$。
+由恒等式 $\dfrac{dx}{dy}\cdot\dfrac{dy}{dx}=1$ 得第一式。
+第二式：对 $dx/dy=(dy/dx)^{-1}$ 关于 $y$ 求导，
+$\dfrac{d}{dy}=\dfrac{dx}{dy}\dfrac{d}{dx}=\dfrac{1}{y'}\dfrac{d}{dx}$
+（撇号表示对 $x$ 求导），故
+\[
+\frac{d^2x}{dy^2}=\frac1{y'}\cdot\frac{d}{dx}(y'^{-1})
+=-\frac{y''}{y'^3}.
+\]
+第三式：再求导一次，
+\[
+\frac{d^3x}{dy^3}=\frac1{y'}\frac{d}{dx}\left(-\frac{y''}{y'^3}\right)
+=\frac1{y'}\left(-\frac{y'''}{y'^3}+\frac{3y''^2}{y'^4}\right)
+=-\frac{y'''y'-3y''^2}{y'^5},
+\]
+即
+\[
+\frac{d^3x}{dy^3}
+=-\left\{\frac{d^3y}{dx^3}\frac{dy}{dx}
+-3\left(\frac{d^2y}{dx^2}\right)^2\right\}\bigg/\left(\frac{dy}{dx}\right)^5.
+\]
+注：原书（及底本源码）此处印作 $-3(d^2y/dx^2)$，漏了平方，正确形式如上。
+% ERRATA: XLV.13 printed form lacks square on d2y/dx2; correct form derived above.
+
+\solhead{XLV}{14}
+$yz=1$ 求导 $n$ 次并除以 $n!$，由莱布尼茨定理得
+$\sum_{k=0}^{n}y_kz_{\,n-k}=0$（$n\ge1$），且 $y_0z_0=1$，其中
+$y_0=y$、$z_0=z$。考虑矩阵乘积
+\[
+\begin{pmatrix}
+y_0&0&0\\ y_1&y_0&0\\ y_2&y_1&y_0
+\end{pmatrix}
+\begin{pmatrix}
+z&z_1&z_2\\ z_1&z_2&z_3\\ z_2&z_3&z_4
+\end{pmatrix}.
+\]
+用上述关系化简：第一行是 $(1,\ y_0z_1,\ y_0z_2)$；第二行第一元
+$y_1z+y_0z_1=0$，其余为 $(-y_2z,\ -(y_2z_1+y_3z))$；第三行第一元
+$y_2z+y_1z_1+y_0z_2=0$，其余为 $(-y_3z,\ -(y_3z_1+y_4z))$。
+取行列式，左端为 $y_0^3$ 乘以 $z$ 的行列式，右端按第一列展开为
+\[
+(-y_2z)\bigl(-(y_3z_1+y_4z)\bigr)-\bigl(-(y_2z_1+y_3z)\bigr)(-y_3z)
+=z^2(y_2y_4-y_3^2).
+\]
+故 $y^3\det(z\text{ 阵})=z^2\det\begin{pmatrix}y_2&y_3\\y_3&y_4\end{pmatrix}$。
+因 $yz=1$，$y^3=1/z^3$、$z^2=1/y^2$，即得所求等式。
+
+\solhead{XLV}{15}
+记 $Z=z/y$、$U=u/y$（$y\ne0$）。则
+$z=yZ$，$z'=y'Z+yZ'$，$z''=y''Z+2y'Z'+yZ''$，对 $u$ 类似。
+在 $W(y,z,u)$ 的行列式中作列变换：第二列减 $Z$ 倍第一列，
+第三列减 $U$ 倍第一列，得
+\[
+\begin{vmatrix}
+y&0&0\\
+y'&yZ'&yU'\\
+y''&2y'Z'+yZ''&2y'U'+yU''
+\end{vmatrix}.
+\]
+再作行变换：第三行减 $(2y'/y)$ 倍第二行，行列式不变，
+按第一行展开得
+$y\cdot\det\begin{pmatrix}yZ'&yU'\\yZ''&yU''\end{pmatrix}
+=y^3\det\begin{pmatrix}Z'&U'\\Z''&U''\end{pmatrix}$。
+而 $W(1,Z,U)=\det\begin{pmatrix}1&Z&U\\0&Z'&U'\\0&Z''&U''\end{pmatrix}$
+按第一列展开正是同一二阶行列式，故
+$W(y,z,u)=y^3W(1,z/y,u/y)$。
+
+\solhead{XLV}{16}
+记 $P=ax+hy+g$、$Q=hx+by+f$。对
+$ax^2+2hxy+by^2+2gx+2fy+c=0$ 隐函数求导并除以 $2$：
+\[
+P+Qy'=0,\qquad\text{即}\quad y'=-\frac{P}{Q}=-\frac{ax+hy+g}{hx+by+f}
+\quad(Q\ne0).
+\]
+再求导：$P'=a+hy'$，$Q'=h+by'$，故
+$Qy''+Q'y'+P'=0$，即 $Qy''=-(a+2hy'+by'^2)$。代入 $y'=-P/Q$：
+\[
+y''=-\frac{aQ^2-2hPQ+bP^2}{Q^3}.
+\]
+只需证分子 $E:=bP^2-2hPQ+aQ^2$ 在曲线上等于
+$-\Delta$，其中 $\Delta=abc+2fgh-af^2-bg^2-ch^2$。
+事实上直接展开可验恒等式
+\[
+E+\Delta=(ab-h^2)\bigl(ax^2+2hxy+by^2+2gx+2fy+c\bigr),
+\]
+右端在曲线上为零，故 $E=-\Delta$，于是
+\[
+\frac{d^2y}{dx^2}=\frac{abc+2fgh-af^2-bg^2-ch^2}{(hx+by+f)^3},
+\]
+与原书一致。$\Delta$ 即二次曲线系数矩阵的行列式。
+
+
+% ===== ch06-04.tex =====
+% Hardy《纯数学教程》第六章分块 ch06-04 习题解答：习题 XLVI 第 1--34 题
+\exgroup{XLVI}
+
+\solhead{XLVI}{1}
+验证罗尔定理（§121 定理 B）对两个多项式的结论。设 $a<b<c$，$m,n,p$ 为正整数。
+
+第一种情形 $\phi(x)=(x-a)^{m}(x-b)^{n}$ 在 $x=a,b$ 处为零，而
+\[
+\phi'(x)=(x-a)^{m-1}(x-b)^{n-1}\{(m+n)x-mb-na\},
+\]
+故 $\phi'$ 在 $x=(mb+na)/(m+n)$ 处为零；这是 $a$ 与 $b$ 的加权平均，严格介于 $a$ 与 $b$ 之间。
+
+第二种情形 $\phi(x)=(x-a)^{m}(x-b)^{n}(x-c)^{p}$。求导得
+\[
+\phi'(x)=(x-a)^{m-1}(x-b)^{n-1}(x-c)^{p-1}Q(x),
+\]
+其中
+\[
+Q(x)=(m+n+p)x^{2}-\{m(b+c)+n(c+a)+p(a+b)\}x+mbc+nca+pab.
+\]
+直接代入可得
+\[
+Q(a)=m(a-b)(a-c)>0,\quad Q(b)=n(b-a)(b-c)<0,\quad Q(c)=p(c-a)(c-b)>0.
+\]
+（例如 $Q(a)$ 中含 $n,p$ 的项互相抵消，只剩 $m(a-b)(a-c)$，其余类推。）
+由连续性，$Q$ 在 $(a,b)$ 内有一根、在 $(b,c)$ 内有一根；在这两点 $\phi'=0$。
+特别地，在 $a$ 与 $b$ 之间、$b$ 与 $c$ 之间（从而也在 $a$ 与 $c$ 之间）都有使 $\phi'=0$ 的点，正是定理 B 的结论。
+
+\solhead{XLVI}{2}
+证明两个多项式在 $x>1$ 时为正。记第一个为 $\phi$、第二个为 $\psi$。则
+$\phi(1)=2+3-12+7=0$，且
+\[
+\phi'(x)=6x^{2}+6x-12=6(x-1)(x+2)>0\qquad(x>1),
+\]
+故由 §121 推论 2，$\phi$ 在 $[1,\infty)$ 上严格递增，于是 $x>1$ 时 $\phi(x)>\phi(1)=0$。
+同样 $\psi(1)=3+8-6-24+19=0$，且
+\[
+\psi'(x)=12x^{3}+24x^{2}-12x-24=12(x+2)(x-1)(x+1)>0\qquad(x>1),
+\]
+故 $x>1$ 时 $\psi(x)>\psi(1)=0$。
+
+\solhead{XLVI}{3}
+讨论 $x-\sin x$、$\tan x-x$ 与 $ax-\sin x$ 的单调性。
+$(x-\sin x)'=1-\cos x\geq 0$，且只在孤立点 $x=2k\pi$ 处为零。在任一有界区间上这样的例外点只有有限个，故由 §121 推论 3，$x-\sin x$ 在任意区间上严格递增。
+$(\tan x-x)'=\sec^{2}x-1=\tan^{2}x\geq 0$，在 $(-\frac{\pi}{2},\frac{\pi}{2})$ 内只在 $x=0$ 处为零，故 $\tan x-x$ 在该区间上严格递增（端点处 $\tan x$ 无定义，理解为开区间上的递增）。
+对 $ax-\sin x$，导数为 $a-\cos x$。
+若 $a\geq 1$，导数 $\geq 0$ 且至多在孤立点为零，函数严格递增；若 $a\leq -1$，导数 $\leq 0$ 且至多在孤立点为零，函数严格递减。
+若 $|a|<1$，则在 $\cos x=1$ 的点导数 $a-1<0$，由定理 A 函数在该点附近局部递减，故不可能整体递增；在 $\cos x=-1$ 的点导数 $a+1>0$，函数局部递增，故不可能整体递减。于是 $|a|<1$ 时既不稳定递增也不稳定递减。
+
+\solhead{XLVI}{4}
+在每个区间 $\bigl(\frac{(2k-1)\pi}{2},\frac{(2k+1)\pi}{2}\bigr)$（$k$ 为整数）上，
+$(\tan x-x)'=\tan^{2}x\geq 0$，只在中心点 $x=k\pi$ 处为零，故 $\tan x-x$ 在每个这样的区间上严格递增，特别在 $\bigl(\frac{\pi}{2},\frac{3\pi}{2}\bigr)$、$\bigl(\frac{3\pi}{2},\frac{5\pi}{2}\bigr)$ 等区间上递增。
+在每个区间两端，$\tan x$ 分别趋于 $-\infty$ 与 $+\infty$，故 $\tan x-x$ 也分别趋于 $-\infty$ 与 $+\infty$；它连续且严格递增，于是方程 $\tan x=x$ 在每个这样的区间中恰有一根。
+
+\solhead{XLVI}{5}
+由第 3 题，$x-\sin x$ 严格递增且在 $x=0$ 处为零，故 $x>0$ 时 $\sin x-x<0$。
+记
+\begin{align*}
+C_{2m}&=\cos x-1+\frac{x^{2}}{2!}-\dots-(-1)^{m}\frac{x^{2m}}{(2m)!},\\
+S_{2m+1}&=\sin x-x+\frac{x^{3}}{3!}-\dots-(-1)^{m}\frac{x^{2m+1}}{(2m+1)!}.
+\end{align*}
+逐项求导得递推关系
+\[
+C_{2m}'=-S_{2m-1},\qquad S_{2m+1}'=C_{2m}\qquad(m\geq 1),
+\]
+且 $C_{2m}(0)=S_{2m+1}(0)=0$。
+起点是 $S_{1}=\sin x-x<0$（$x>0$）。于是 $C_{2}'=-S_{1}>0$，得 $C_{2}=\cos x-1+\frac{x^{2}}{2}>0$；再由 $S_{3}'=C_{2}>0$ 得 $S_{3}=\sin x-x+\frac{x^{3}}{6}>0$。
+一般地，若 $S_{2m-1}$ 在 $x>0$ 时恒有符号 $\sigma$，则 $C_{2m}'=-S_{2m-1}$ 恒有符号 $-\sigma$，而 $C_{2m}(0)=0$，故 $C_{2m}$ 在 $x>0$ 时恒有符号 $-\sigma$；再由 $S_{2m+1}'=C_{2m}$ 得 $S_{2m+1}$ 与 $C_{2m}$ 同号。
+从 $m=1$ 时 $C_{2},S_{3}$ 为正出发，每增大一次 $m$ 符号翻转一次。于是 $x>0$ 时，$C_{2m}$ 与 $S_{2m+1}$ 在 $m$ 为奇数时为正、在 $m$ 为偶数时为负（$m\geq 1$）。
+
+\solhead{XLVI}{6}
+设 $f,f''$ 连续且处处同号，即 $f(x)f''(x)\geq 0$。考虑 $g=ff'$，则
+\[
+g'=(f')^{2}+ff''\geq 0,
+\]
+故 $g$ 单调不减。
+若 $f(\alpha)=f(\beta)=0$（$\alpha<\beta$），则 $g(\alpha)=g(\beta)=0$，由单调性 $g\equiv 0$ 于 $[\alpha,\beta]$，于是 $(f^{2})'=2g\equiv 0$，$f$ 在 $[\alpha,\beta]$ 上为常数，从而恒为零。
+若 $f'(\alpha)=f'(\beta)=0$，同样 $g(\alpha)=g(\beta)=0$，得 $f$ 在 $[\alpha,\beta]$ 上为常数、$f'\equiv 0$ 于该区间；若此常数非零，则其上 $f''=0$ 而 $f\neq 0$，与处处同号（零与非零不同号）矛盾，故该常数只能为零。
+因此，除退化情形``$f$ 在一段区间上恒为零''（特别 $f\equiv 0$）外，$f(x)=0$ 与 $f'(x)=0$ 在该区间内各自至多有一个根。这正是题意；在非退化情形下结论如题所述。
+
+\solhead{XLVI}{7}
+设 $u,v,u',v'$ 连续且 $uv'-u'v$ 处处不为零。设 $\alpha<\beta$ 是 $u=0$ 的两个根。
+若 $v$ 在 $[\alpha,\beta]$ 上处处不为零，则 $u/v$ 在 $[\alpha,\beta]$ 上连续、可微，且在两端为零。由罗尔定理，$(u/v)'=(u'v-uv')/v^{2}$ 在 $(\alpha,\beta)$ 内某点为零，即 $uv'-u'v$ 在该点为零，与假设矛盾。故 $v=0$ 在 $\alpha$ 与 $\beta$ 之间必有根。交换 $u,v$ 的角色（条件 $uv'-u'v\neq 0$ 对称），得 $v=0$ 的任意两个根之间必有 $u=0$ 的根。
+验证：$u=\cos x$、$v=\sin x$ 时 $uv'-u'v=\cos^{2}x+\sin^{2}x=1\neq 0$；$\cos x$ 的根 $\frac{\pi}{2}+k\pi$ 与 $\sin x$ 的根 $k\pi$ 果然交错出现。
+
+\solhead{XLVI}{8}
+逐个求导、看导数符号（$x\to\pm\infty$ 时多项式的走向由首项决定），得下表；图象形状随之确定（极大、极小点之间单调，端点行为如首项所示）。
+
+(1) $\phi=(x-1)^{2}(x+2)$，$\phi'=3(x-1)(x+1)$。$\phi'$ 符号为 $+,-,+$（分界点 $-1,1$），故 $x=-1$ 给出极大值 $\phi(-1)=4$，$x=1$ 给出极小值 $\phi(1)=0$。图象自 $-\infty$ 上升到 $(-1,4)$，下降到 $(1,0)$（与 $x$ 轴相切），再上升到 $+\infty$；零点为 $x=-2$ 与 $x=1$（二重）。
+
+(2) $\phi=x^{3}-3x$，$\phi'=3(x-1)(x+1)$。$x=-1$ 给出极大值 $2$，$x=1$ 给出极小值 $-2$；奇函数，零点 $0,\pm\sqrt{3}$。
+
+(3) $\phi=2x^{3}-3x^{2}-36x+10$，$\phi'=6(x-3)(x+2)$。$x=-2$ 给出极大值 $\phi(-2)=54$，$x=3$ 给出极小值 $\phi(3)=-71$。
+
+(4) $\phi=4x^{3}-18x^{2}+27x-7$，$\phi'=3(2x-3)^{2}\geq 0$，只在 $x=\frac{3}{2}$ 处为零且不变号。故无极大值也无极小值，函数严格递增，在 $x=\frac{3}{2}$ 处有水平切线的拐点，$\phi(\frac{3}{2})=\frac{13}{2}$。
+
+(5) $\phi=3x^{4}-4x^{3}+1$，$\phi'=12x^{2}(x-1)$。$x<1$（$x\neq 0$）时 $\phi'<0$，$x>1$ 时 $\phi'>0$。故 $x=1$ 给出极小值 $\phi(1)=0$（也是全局最小值，因两端 $\to+\infty$）；$x=0$ 处导数为零但不变号，既非极大也非极小，$\phi(0)=1$。
+
+(6) $\phi=x^{5}-15x^{3}+3$，$\phi'=5x^{2}(x-3)(x+3)$。$x<-3$ 时 $\phi'>0$，$-3<x<3$（$x\neq 0$）时 $\phi'<0$，$x>3$ 时 $\phi'>0$。故 $x=-3$ 给出极大值 $\phi(-3)=165$，$x=3$ 给出极小值 $\phi(3)=-159$，$x=0$ 既非极大也非极小（$\phi'$ 在其两侧都为负），$\phi(0)=3$，与原书提示一致。
+
+\solhead{XLVI}{9}
+讨论 $\phi(x)=(x-a)^{m}(x-b)^{n}$（$m,n$ 为正整数）。不妨设 $a<b$（否则交换记号）。
+\[
+\phi'(x)=(x-a)^{m-1}(x-b)^{n-1}\{(m+n)x-mb-na\},
+\]
+记 $\xi=(mb+na)/(m+n)$，则 $a<\xi<b$，且
+$\phi(\xi)=(-1)^{n}\dfrac{m^{m}n^{n}}{(m+n)^{m+n}}(b-a)^{m+n}$。
+$\phi'$ 在四个区间 $(-\infty,a)$、$(a,\xi)$、$(\xi,b)$、$(b,\infty)$ 上的符号依次为
+$(-1)^{m+n+1}$、$(-1)^{n}$、$(-1)^{n-1}$、$+$。分四种情形：
+
+$m,n$ 皆奇：符号 $-\,-\,+\,+$。$x=a$ 与 $x=b$ 都不是极值点（$\phi$ 分别递减、递增地穿过零点），$\xi$ 给出极小值（为负）；$\phi\geq 0$ 于 $(-\infty,a]$ 与 $[b,\infty)$，$\phi\leq 0$ 于 $[a,b]$，两端 $\to+\infty$。
+
+$m$ 奇 $n$ 偶：符号 $+\,+\,-\,+$。$x=a$ 不是极值点，$\xi$ 给出极大值（为正），$x=b$ 给出极小值 $0$；$\phi$ 自 $-\infty$ 递增穿过 $a$，升至极大值后降到 $(b,0)$，再升至 $+\infty$。
+
+$m$ 偶 $n$ 奇：符号 $+\,-\,+\,+$。$x=a$ 给出极大值 $0$，$\xi$ 给出极小值（为负），$x=b$ 不是极值点；$\phi$ 自 $-\infty$ 升到 $(a,0)$，降至极小值后递增穿过 $b$ 至 $+\infty$。
+
+$m,n$ 皆偶：符号 $-\,+\,-\,+$。$x=a$ 与 $x=b$ 都给出极小值 $0$，$\xi$ 给出极大值（为正）；$\phi\geq 0$ 处处成立，两端 $\to+\infty$。
+
+注：当 $m=1$（或 $n=1$）时 $x=a$（或 $x=b$）不是驻点，但上面的符号分析与极值结论照样成立。图象草图即由上述单调区间、零点 $a,b$ 与两端走向确定。
+
+\solhead{XLVI}{10}
+讨论 $\phi(x)=(x-a)(x-b)^{2}(x-c)^{3}$。先设 $a,b,c$ 两两不同。
+$\phi$ 的符号由 $(x-a)(x-c)$ 决定：$a,c$ 之间为负，外侧为正；两端 $\to+\infty$（六次多项式）。
+\[
+\phi'(x)=(x-b)(x-c)^{2}Q(x),\qquad
+Q(x)=6x^{2}-(5a+4b+3c)x+(bc+2ca+3ab).
+\]
+$Q$ 的判别式为 $16(b-a)^{2}+9(c-a)^{2}>0$，故 $Q$ 有两个不同实根 $\xi_{1}<\xi_{2}$。
+驻点为 $x=b$、$x=c$、$x=\xi_{1}$、$x=\xi_{2}$（$x=a$ 不是驻点）。$\phi'$ 在 $x=c$ 两侧不变号（因子 $(x-c)^{2}$），且 $\phi$ 在 $c$ 处变号，故 $c$ 既非极大也非极小（水平切线拐点）；$b$ 处 $\phi=0$，当 $b$ 在 $a,c$ 之间时 $\phi\leq 0$ 于其附近，$b$ 给出极大值 $0$，当 $b$ 在 $a,c$ 之外时给出极小值 $0$；$\xi_{1},\xi_{2}$ 处 $\phi'$ 都变号，都是极值点。
+由 $Q(a)=(a-b)(a-c)$、$Q(b)=2(b-a)(b-c)$、$Q(c)=3(c-a)(c-b)$ 的符号可定位 $\xi_{1},\xi_{2}$，再由 $\phi'$ 符号表（最左端为负）得六种次序下的结论：
+
+$a<b<c$：$\xi_{1}\in(a,b)$ 极小，$b$ 极大（$0$），$\xi_{2}\in(b,c)$ 极小，$c$ 非极值。
+
+$a<c<b$：$\xi_{1}\in(a,c)$ 极小，$c$ 非极值，$\xi_{2}\in(c,b)$ 极大，$b$ 极小（$0$）。
+
+$b<a<c$：$b$ 极小（$0$），$\xi_{1}\in(b,a)$ 极大，$\xi_{2}\in(a,c)$ 极小，$c$ 非极值。
+
+$c<a<b$：$c$ 非极值，$\xi_{1}\in(c,a)$ 极小，$\xi_{2}\in(a,b)$ 极大，$b$ 极小（$0$）。
+
+$b<c<a$：$b$ 极小（$0$），$\xi_{1}\in(b,c)$ 极大，$c$ 非极值，$\xi_{2}\in(c,a)$ 极小。
+
+$c<b<a$：$c$ 非极值，$\xi_{1}\in(c,b)$ 极小，$b$ 极大（$0$），$\xi_{2}\in(b,a)$ 极小。
+
+图象草图由两端 $\to+\infty$、零点 $a$（穿过）、$b$（相切）、$c$（穿过且切线水平）与上述极值次序确定。
+若有相等情形：$a=b\neq c$ 时 $\phi=[(x-a)(x-c)]^{3}$，只在中点 $\frac{a+c}{2}$ 处取极小值，$a,c$ 非极值；$b=c\neq a$ 时 $\phi=(x-a)(x-b)^{5}$，只在 $x=\frac{5a+b}{6}$ 处取极小值，$b$ 非极值；$a=c\neq b$ 时 $\phi=(x-a)^{4}(x-b)^{2}\geq 0$，$a,b$ 给出极小值 $0$，$x=\frac{a+2b}{3}$ 给出极大值；$a=b=c$ 时 $\phi=(x-a)^{6}$，在 $a$ 处取极小值 $0$。
+
+\solhead{XLVI}{11}
+$y=(ax+b)/(cx+d)$ 在定义域内
+\[
+y'=\frac{ad-bc}{(cx+d)^{2}},
+\]
+符号恒定。若 $ad-bc\neq 0$，$y'$ 处处不为零，故没有极大值也没有极小值；每支单调。
+若 $ad-bc=0$，$y$ 在定义域内为常数（$c\neq 0$ 时等于 $a/c$，在 $x=-d/c$ 处有一空点），按严格极值的定义也没有极大、极小值。
+图象：$c\neq 0$ 且 $ad\neq bc$ 时为双曲线，渐近线 $x=-d/c$ 与 $y=a/c$；$c=0$、$d\neq 0$ 时为直线 $y=(ax+b)/d$。
+
+\solhead{XLVI}{12}
+讨论 $y=N/D$，$N=ax^{2}+2bx+c$，$D=Ax^{2}+2Bx+C$，$D$ 有复根。
+于是 $A\neq 0$ 且 $D$ 处处不变号；分子分母同乘 $-1$ 可设 $A>0$，从而 $D>0$ 处处成立，$y$ 在全直线连续，且 $x\to\pm\infty$ 时 $y\to a/A$。
+\[
+y'=\frac{2E(x)}{D^{2}},\qquad
+E(x)=(ax+b)(Bx+C)-(Ax+B)(bx+c)
+\]
+\[
+\phantom{y'}=(aB-Ab)x^{2}+(aC-Ac)x+(bC-Bc).
+\]
+若 $y$ 为常数（即 $N$ 是 $D$ 的常数倍），则 $E\equiv 0$，无严格极值。以下设 $y$非常数。
+记 $\lambda=bA-aB$。若 $\lambda\neq 0$，$E$ 是二次多项式（首项系数 $-\lambda$）。
+$E$ 必有实根：否则 $y'$ 恒定号、$y$ 在全直线严格单调，与两端极限同为 $a/A$ 矛盾；
+$E$ 也不能有重根，否则 $y'$ 不变号，同样与两端极限相等矛盾（除非 $y$ 为常数）。
+故 $E$ 有两个不同实根 $\xi_{1}<\xi_{2}$，$y'$ 符号即 $E$ 的符号。
+若 $\lambda>0$，$E$ 首项系数为负，$y'$ 符号为 $-,+,-$，故 $\xi_{1}$ 给出极小值、$\xi_{2}$（代数上较大的根）给出极大值；
+若 $\lambda<0$，符号为 $+,-,+$，$\xi_{1}$ 给出极大值、$\xi_{2}$ 给出极小值。
+特别当 $a>0$（原书提示所设）时，$\lambda>0$ 等价于 $b/a>B/A$，这正是原书的结论：较大的根在 $b/a>B/A$ 时给出极大值，反之给出极小值。
+若 $\lambda=0$，记 $\mu=cA-aC$，则 $E(x)=-\mu(x+B/A)$。
+$\mu\neq 0$ 时只有一个驻点 $x=-B/A$，$\mu>0$ 时为极大值点、$\mu<0$ 时为极小值点；$\mu=0$ 时 $y\equiv a/A$ 为常数。
+极值的数值见下题。
+
+\solhead{XLVI}{13}
+设 $\xi$ 是极值点，$\lambda=y(\xi)$。则 $N-\lambda D$ 在 $x=\xi$ 处为零，且
+$(N-\lambda D)'=N'-\lambda D'=Dy'$ 在 $\xi$ 处也为零，故 $\xi$ 是二次式
+$(a-\lambda A)x^{2}+2(b-\lambda B)x+(c-\lambda C)$ 的二重根，即该二次式是完全平方
+（形如 $k(x-\xi)^{2}$；若首项与一次项系数同为零，则它是常数，此时 $N-\lambda D$ 恒为该常数，属 $y$ 为常数的退化情形）。
+反之，若某 $\lambda$ 使该二次式有二重根 $\xi$ 且 $D(\xi)\neq 0$（第 12 题中 $D$ 处处不为零），则 $y(\xi)=\lambda$ 且 $y'(\xi)=0$。
+二重根条件是判别式为零：
+\[
+(b-\lambda B)^{2}-(a-\lambda A)(c-\lambda C)=0,
+\]
+即 $(B^{2}-AC)\lambda^{2}+(aC+Ac-2bB)\lambda+(b^{2}-ac)=0$，其根即极大值与极小值本身。
+
+\solhead{XLVI}{14}
+一般地，设 $R(x)=P(x)/Q(x)$，$\xi$ 为极值点，$\lambda=R(\xi)$，且 $Q(\xi)\neq 0$。
+则 $P-\lambda Q$ 在 $\xi$ 处为零，其导数 $P'-\lambda Q'=QR'$ 在 $\xi$ 处也为零，
+故 $\xi$ 是方程 $P(x)-\lambda Q(x)=0$ 的（至少）二重根，即该方程有一对等根。
+于是极大值与极小值（原书第二个``maxima''疑为``minima''之误）都在使 $P-\lambda Q=0$ 有等根的那些 $\lambda$ 之中。
+反过来，这样得到的 $\lambda$ 只是候选值：还须检查对应的二重根 $\xi$ 满足 $Q(\xi)\neq 0$，且 $R'$ 在 $\xi$ 两侧确实变号。
+
+\solhead{XLVI}{15}
+设 $D=Ax^{2}+2Bx+C$ 有实根，$A\neq 0$。先纠正原书公式的一个因子：
+\[
+y-\frac{a}{A}=\frac{AN-aD}{AD}=\frac{2\lambda x+\mu}{AD},\qquad
+\lambda=bA-aB,\ \mu=cA-aC
+\]
+（原书分子写作 $\lambda x+\mu$，应为 $2\lambda x+\mu$；下面的仿射变换按改正后的式子进行，结论不变）。
+设 $\lambda\neq 0$。令 $\xi=2\lambda x+\mu$。$D$ 作为 $\xi$ 的二次式可写成
+$D=\dfrac{A}{4\lambda^{2}}(\xi-p)(\xi-q)$，其中 $p,q$ 是 $D$ 的两根 $x_{1},x_{2}$ 对应的 $\xi$ 值（$p=2\lambda x_{1}+\mu$，$q=2\lambda x_{2}+\mu$），为实数。
+再令 $\eta=\dfrac{A^{2}}{4\lambda^{2}}\bigl(y-\frac{a}{A}\bigr)$（正的常数倍），得
+\[
+\eta=\frac{\xi}{(\xi-p)(\xi-q)}.
+\]
+从 $(x,y)$ 到 $(\xi,\eta)$ 只是平移原点、沿两轴改变尺度，以及（$\lambda<0$ 时）横轴方向反转，故 $y$ 的极大、极小与 $\eta$ 的极大、极小一一对应、类型相同。
+\[
+\eta'=\frac{pq-\xi^{2}}{(\xi-p)^{2}(\xi-q)^{2}}.
+\]
+若 $pq<0$（$p,q$ 异号），$\eta'<0$ 处处成立，无驻点、无极值；图象有竖直渐近线 $\xi=p,q$，在 $\xi=0$ 处穿过横轴，每支严格递减，如图 41a。
+若 $pq>0$ 且 $p\neq q$，驻点为 $\xi=\pm\sqrt{pq}$；$\eta'$ 在 $-\sqrt{pq}$ 处由负变正、故给出极小值，在 $\sqrt{pq}$ 处由正变负、故给出极大值。
+当 $p,q>0$ 时图象如图 41b：极大值在 $\xi=\sqrt{pq}$（位于两条渐近线之间）取得，值为 $-1/(\sqrt{p}-\sqrt{q})^{2}$；极小值在 $\xi=-\sqrt{pq}$ 取得，值为 $-1/(\sqrt{p}+\sqrt{q})^{2}$，后者较大（直接代入 $\eta$ 验算即得）。
+若 $p=q\neq 0$，$\eta=\xi/(\xi-p)^{2}$：$p>0$ 时在 $\xi=-p$ 处取极小值 $-1/(4p)$，$\xi=p$ 是渐近线而非极值点，图象如图 41c；$p<0$ 时在 $\xi=-p$ 处取极大值 $-1/(4p)$。
+若 $pq=0$（如 $p=0\neq q$），$\eta=1/(\xi-q)$（$\xi\neq 0$），无极值。
+最后设 $\lambda=0$。则
+\[
+y-\frac{a}{A}=\frac{\mu}{AD}=\frac{\mu}{A^{2}(x-x_{1})(x-x_{2})}.
+\]
+$\mu=0$ 时 $y$ 为常数。$\mu\neq 0$ 且 $x_{1}\neq x_{2}$ 时，$y'=0$ 只在中点 $x=\frac{1}{2}(x_{1}+x_{2})$ 处成立：$\mu>0$ 时它给出极大值（中间一支为负、在中点最接近零，图 42），$\mu<0$ 时给出极小值；外侧两支无极值。若 $x_{1}=x_{2}$，中点即极点，无极值。
+
+\solhead{XLVI}{16}
+$f(x)=(x-\alpha)(x-\beta)/(x-\gamma)$ 的导数为
+\[
+f'(x)=\frac{(x-\gamma)^{2}-(\alpha-\gamma)(\beta-\gamma)}{(x-\gamma)^{2}}.
+\]
+若 $\gamma$ 严格介于 $\alpha$ 与 $\beta$ 之间，则 $(\alpha-\gamma)(\beta-\gamma)<0$，$f'>0$ 在两支上处处成立；
+$x\to-\infty$ 时 $f\to-\infty$，$x\to\gamma^{-}$ 时 $f\to+\infty$（分子在 $\gamma$ 处为负），
+$x\to\gamma^{+}$ 时 $f\to-\infty$，$x\to+\infty$ 时 $f\to+\infty$。故每支的值域都是全体实数，$f$ 取一切实数值。
+若 $\gamma$ 在 $\alpha,\beta$ 之外，则 $(\alpha-\gamma)(\beta-\gamma)>0$，记 $\delta=\sqrt{|\alpha-\gamma||\beta-\gamma|}$，驻点为 $x=\gamma\pm\delta$。
+写 $t=x-\gamma$，则 $f=t+(2\gamma-\alpha-\beta)+(\gamma-\alpha)(\gamma-\beta)/t$，故
+$f(\gamma-\delta)=2\gamma-\alpha-\beta-2\delta$（极大值），
+$f(\gamma+\delta)=2\gamma-\alpha-\beta+2\delta$（极小值）。
+由两支的单调性与端点极限，值域为 $(-\infty,\,2\gamma-\alpha-\beta-2\delta]\cup[2\gamma-\alpha-\beta+2\delta,\,\infty)$，
+即取除开区间 $(2\gamma-\alpha-\beta-2\delta,\;2\gamma-\alpha-\beta+2\delta)$ 外的全部值，该区间长度为 $4\delta=4\sqrt{|\alpha-\gamma||\beta-\gamma|}$。
+（$\gamma$ 与 $\alpha$ 或 $\beta$ 重合时 $f$ 退化为一次函数加一个空点，区间长度公式给出 $0$。）
+
+\solhead{XLVI}{17}
+设 $0<c<1$，$y=(x^{2}+2x+c)/(x^{2}+4x+3c)$。分子分母无公共根：两式之差为 $2x+2c$，公共根只能是 $x=-c$，而分子在 $-c$ 处的值为 $c^{2}-c\neq 0$。
+$y=\lambda$ 等价于 $(1-\lambda)x^{2}+(2-4\lambda)x+(c-3c\lambda)=0$。
+$\lambda=1$ 时方程为 $-2x-2c=0$，$x=-c$ 是解且不是极点，故 $1$ 被取到。
+$\lambda\neq 1$ 时判别式的四分之一为
+\[
+(1-2\lambda)^{2}-(1-\lambda)(c-3c\lambda)
+=(4-3c)\lambda^{2}-4(1-c)\lambda+(1-c),
+\]
+这是 $\lambda$ 的二次式，首项系数 $4-3c>0$，其判别式为
+$16(1-c)^{2}-4(4-3c)(1-c)=-4c(1-c)<0$，故它恒为正。
+于是对每个实数 $\lambda$ 方程都有实根 $x$，且 $x$ 不是极点（无公共根），即 $y$ 取一切实数值。
+图象：竖直渐近线 $x=-2\pm\sqrt{4-3c}$，水平渐近线 $y=1$（在 $x=-c$ 处穿过），零点 $x=-1\pm\sqrt{1-c}$，$y(0)=\frac{1}{3}$；
+导数分子为 $2(x^{2}+2cx+c)=2[(x+c)^{2}+c-c^{2}]>0$，故三支都严格递增：左支自 $y=1$ 上方升至 $+\infty$，中支自 $-\infty$ 升至 $+\infty$，右支自 $-\infty$ 升至 $y=1$ 下方。
+
+\solhead{XLVI}{18}
+设所求函数为 $y=N/D$（$N,D$ 为二次式）。在 $x=1$ 处转折值为 $2$，意味着 $N-2D$ 以 $x=1$ 为二重根，即 $N-2D=k(x-1)^{2}$；
+在 $x=-1$ 处转折值为 $3$，意味着 $N-3D=\ell(x+1)^{2}$。
+两式相减得 $D=k(x-1)^{2}-\ell(x+1)^{2}$，且 $N=2D+k(x-1)^{2}$。
+$y(0)=\frac{5}{2}$ 给出 $N(0)=\frac{5}{2}D(0)$，即 $3k-2\ell=\frac{5}{2}(k-\ell)$，化简得 $\ell=-k$。
+于是 $D=2k(x^{2}+1)$，$N=k(5x^{2}-2x+5)$，$k\neq 0$ 约去，得
+\[
+y=\frac{5x^{2}-2x+5}{2(x^{2}+1)}.
+\]
+验算：$y'=(x^{2}-1)/(x^{2}+1)^{2}$，故 $x=-1$ 给出极大值 $y(-1)=3$，$x=1$ 给出极小值 $y(1)=2$，且 $y(0)=\frac{5}{2}$，符合要求；由上面的推导它（在分子分母同乘常数的意义下）唯一。
+
+\solhead{XLVI}{19}
+设 $a,b>0$，$a\neq b$（$a=b$ 的退化情形见末），
+$f(x)=\dfrac{(x+a)(x+b)}{(x-a)(x-b)}$。求导得
+\[
+f'(x)=\frac{-2(a+b)(x^{2}-ab)}{(x-a)^{2}(x-b)^{2}}.
+\]
+驻点为 $x=\pm\sqrt{ab}$。$f'$ 的符号为 $-(x^{2}-ab)$ 的符号：$x<-\sqrt{ab}$ 时为负，$-\sqrt{ab}<x<\sqrt{ab}$（除极点外）时为正，$x>\sqrt{ab}$ 时为负。
+故 $x=-\sqrt{ab}$ 给出极小值，$x=\sqrt{ab}$ 给出极大值。代入并因式分解
+（例如 $\sqrt{ab}+a=\sqrt{a}(\sqrt{a}+\sqrt{b})$ 等），得
+\[
+f(\sqrt{ab})=-\left(\frac{\sqrt{a}+\sqrt{b}}{\sqrt{a}-\sqrt{b}}\right)^{2},\qquad
+f(-\sqrt{ab})=-\left(\frac{\sqrt{a}-\sqrt{b}}{\sqrt{a}+\sqrt{b}}\right)^{2},
+\]
+即极大值与极小值正是题中所给两式（注意极大值小于极小值，这是因为两点之间隔着极点）。
+若 $a=b$，$f=[(x+a)/(x-a)]^{2}\geq 0$，只在 $x=-a$ 处取极小值 $0$，无极大值，题中公式分母为零，不适用。
+
+\solhead{XLVI}{20}
+$f(x)=(x-1)^{2}/(x+1)^{3}$，
+\[
+f'(x)=-\frac{(x-1)(x-5)}{(x+1)^{4}}.
+\]
+驻点为 $x=1,5$；$f'$ 符号在 $(-\infty,-1)$、$(-1,1)$ 上为负，$(1,5)$ 上为正，$(5,\infty)$ 上为负。
+故 $x=1$ 给出极小值 $f(1)=0$，$x=5$ 给出极大值 $f(5)=16/216=2/27$。
+注：这是局部极大值；$x\to-1^{+}$ 时 $f\to+\infty$，故 $f$ 没有全局最大值。
+
+\solhead{XLVI}{21}
+(1) $f=x(x-1)/(x^{2}+3x+3)$，分母恒正，
+$f'=(4x^{2}+6x-3)/(x^{2}+3x+3)^{2}$。驻点为 $x=\frac{-3\pm\sqrt{21}}{4}$；
+$f'$ 符号为 $+,-,+$，故 $x=\frac{-3-\sqrt{21}}{4}$ 给出极大值，
+$x=\frac{-3+\sqrt{21}}{4}$ 给出极小值。利用驻点处 $4x^{2}+6x-3=0$ 化简，得极大值 $3+\frac{2\sqrt{21}}{3}$、极小值 $3-\frac{2\sqrt{21}}{3}$。
+
+(2) $f=x^{4}/\{(x-1)(x-3)^{3}\}$，
+\[
+f'=-\frac{2x^{3}(5x-6)}{(x-1)^{2}(x-3)^{4}},
+\]
+符号为 $-x(5x-6)$ 的符号（$x\neq 0$）。驻点 $x=0$ 与 $x=\frac{6}{5}$，极点 $x=1,3$。
+符号表：$x<0$ 时 $f'<0$，$0<x<1$ 与 $1<x<\frac{6}{5}$ 时 $f'>0$，$\frac{6}{5}<x<3$ 与 $x>3$ 时 $f'<0$。
+故 $x=0$ 给出极小值 $f(0)=0$，$x=\frac{6}{5}$ 给出极大值
+$f(\frac{6}{5})=\dfrac{(6/5)^{4}}{(1/5)(-9/5)^{3}}=-\dfrac{16}{9}$；极点 $x=3$ 两侧 $f'$ 不变号，不是极值点。
+
+(3) $f=P/Q$，$P=(x-1)^{2}(3x^{2}-2x-37)$，$Q=(x+5)^{2}(3x^{2}-14x-1)$。
+如原书提示，
+\[
+P'Q-PQ'=72(x-7)(x-3)(x-1)(x+1)(x+2)(x+5),
+\]
+故 $f'$ 的符号即右端乘积的符号（分母 $Q^{2}\geq 0$）。
+极点为 $x=-5$ 与 $x=\frac{7\pm2\sqrt{13}}{3}$（约 $-0.07$ 与 $4.74$）；定义域内的驻点为 $-2,-1,1,3,7$。
+自右向左，$f'$ 符号依次在区间 $(7,\infty)$、$(3,7)$、$(1,3)$、$(-1,1)$、$(-2,-1)$、$(-5,-2)$、$(-\infty,-5)$ 上为
+$+,-,+,-,+,-,+$（每过一个单因子变号一次，包括极点 $x=-5$，但那里 $f$ 无定义，不是极值点）。
+于是 $x=-2$ 给出极小值 $f(-2)=-\frac{7}{13}$，$x=-1$ 给出极大值 $f(-1)=-\frac{1}{2}$，
+$x=1$ 给出极小值 $f(1)=0$，$x=3$ 给出极大值 $f(3)=\frac{1}{16}$，$x=7$ 给出极小值 $f(7)=\frac{1}{2}$。
+极大值小于相邻极小值，是因为其间有极点隔开。
+
+\solhead{XLVI}{22}
+$f(x)=a\cos x+b\sin x$，$f'(x)=-a\sin x+b\cos x$。
+记 $R=\sqrt{a^{2}+b^{2}}$（$a=b=0$ 时 $f\equiv 0$，以下设 $R>0$），取 $\alpha$ 使
+$\cos\alpha=a/R$、$\sin\alpha=b/R$，则
+\[
+f(x)=R\cos(x-\alpha)
+\]
+（原书把相位也写作 $a$，这里改记 $\alpha$ 以免混淆）。
+于是极大值为 $R$，在 $x=\alpha+2k\pi$ 处取得；极小值为 $-R$，在 $x=\alpha+(2k+1)\pi$ 处取得。
+这也与 $f'=0$ 即 $\tan x=b/a$（$a\neq 0$）的解一致。
+
+\solhead{XLVI}{23}
+(1) $a^{2}\cos^{2}x+b^{2}\sin^{2}x=a^{2}+(b^{2}-a^{2})\sin^{2}x$。
+$\sin^{2}x$ 在 $[0,1]$ 中取值，故极大值为 $\max(a^{2},b^{2})$、极小值为 $\min(a^{2},b^{2})$，
+分别在 $x=k\pi$ 与 $x=\frac{\pi}{2}+k\pi$ 处取得（哪一个给出极大取决于 $a^{2}$ 与 $b^{2}$ 的大小；$a^{2}=b^{2}$ 时函数为常数）。
+
+(2) $A\cos^{2}x+2H\cos x\sin x+B\sin^{2}x
+=\dfrac{A+B}{2}+\dfrac{A-B}{2}\cos 2x+H\sin 2x$。
+记 $M=\frac{A+B}{2}$，$R=\sqrt{\bigl(\frac{A-B}{2}\bigr)^{2}+H^{2}}$，则它等于 $M+R\cos(2x-\delta)$，
+其中 $\cos\delta=\frac{A-B}{2R}$、$\sin\delta=\frac{H}{R}$（$R=0$ 时为常数 $M$）。
+故极大值为 $M+R$、极小值为 $M-R$，分别在 $2x=\delta+2k\pi$ 与 $2x=\delta+(2k+1)\pi$ 处取得；
+驻点条件也可写作 $\tan 2x=2H/(A-B)$（$A\neq B$），象限由 $\delta$ 的定义确定。
+
+\solhead{XLVI}{24}
+$f(x)=\sin(x+a)/\sin(x+b)$ 在定义域内
+\[
+f'(x)=\frac{\cos(x+a)\sin(x+b)-\sin(x+a)\cos(x+b)}{\sin^{2}(x+b)}
+=\frac{\sin(b-a)}{\sin^{2}(x+b)}.
+\]
+若 $\sin(b-a)\neq 0$，$f'$ 处处不为零且恒定号，故没有极大值也没有极小值；
+每支（相邻两条渐近线 $x=-b+k\pi$ 之间）严格单调，$\sin(b-a)>0$ 时递增、$<0$ 时递减，
+值域为全体实数，零点为 $x=-a+k\pi$，周期为 $\pi$。
+若 $\sin(b-a)=0$，则 $f\equiv\pm 1$（在定义域内为常数），按严格极值的定义也没有极大、极小值。
+
+\solhead{XLVI}{25}
+设 $0<a<b<\pi$，$f(x)=\sin^{2}x/\{\sin(x+a)\sin(x+b)\}$，周期为 $\pi$。
+在 $x=k\pi$ 处 $f=0$，而分母在该点为 $\sin a\sin b>0$，故 $f\geq 0$ 于其附近，
+$x=k\pi$ 给出极小值 $0$；这样的极小值有无穷多个。
+当 $\sin x\neq 0$ 时，
+\[
+\frac{1}{f(x)}=(\cos a+t\sin a)(\cos b+t\sin b),\qquad t=\cot x,
+\]
+右端是 $t$ 的二次式 $g(t)$，首项系数 $\sin a\sin b>0$。
+$g$ 的最小值在 $t_{0}=-\sin(a+b)/(2\sin a\sin b)$ 处取得，最小值为
+\[
+g(t_{0})=\frac{4\sin a\sin b\cos a\cos b-\sin^{2}(a+b)}{4\sin a\sin b}
+=\frac{-\sin^{2}(a-b)}{4\sin a\sin b}<0.
+\]
+取 $x_{0}$ 使 $\cot x_{0}=t_{0}$（每个长度为 $\pi$ 的区间内恰有一个）。
+在 $x_{0}$ 附近 $g(t)\in[g(t_{0}),0)$，故 $f(x)=1/g(\cot x)\leq 1/g(t_{0})=f(x_{0})$，
+即 $x_{0}$ 给出极大值
+\[
+f(x_{0})=-\frac{4\sin a\sin b}{\sin^{2}(a-b)}.
+\]
+由周期性，这样的极大值也有无穷多个，与题中所给一致。
+
+\solhead{XLVI}{26}
+设 $a,b>0$（一般实数时结论中的 $a+b$ 应改为 $|a|+|b|$）。
+令 $u=\sin^{2}x\in(0,1)$，则
+\[
+a^{2}\sec^{2}x+b^{2}\csc^{2}x=\frac{a^{2}}{1-u}+\frac{b^{2}}{u}\equiv F(u).
+\]
+$F'(u)=\dfrac{a^{2}}{(1-u)^{2}}-\dfrac{b^{2}}{u^{2}}$，$F'=0$ 给出
+$\dfrac{a}{1-u}=\dfrac{b}{u}$，即 $u=\dfrac{b}{a+b}$（另一符号的解不在 $(0,1)$ 内）。
+$u\to 0^{+}$ 或 $u\to 1^{-}$ 时 $F\to+\infty$，故这是全局最小点，最小值为
+\[
+\frac{a^{2}}{a/(a+b)}+\frac{b^{2}}{b/(a+b)}=a(a+b)+b(a+b)=(a+b)^{2}.
+\]
+
+\solhead{XLVI}{27}
+$f(x)=\tan 3x\cot 2x$ 的定义域要求 $\cos 3x\neq 0$、$\sin 2x\neq 0$；
+此时 $\cos x\neq 0$（否则 $\cos 3x=0$），可令 $t=\tan x\neq 0$。由
+$\tan 3x=\dfrac{3t-t^{3}}{1-3t^{2}}$、$\cot 2x=\dfrac{1-t^{2}}{2t}$，得
+\[
+f=\frac{(3-t^{2})(1-t^{2})}{2(1-3t^{2})}.
+\]
+记 $u=t^{2}>0$（$u\neq\frac{1}{3}$，否则 $\cos 3x=0$），
+$F(u)=-\dfrac{u^{2}-4u+3}{6u-2}$，则
+\[
+F'(u)=-\frac{2(3u-5)(u+1)}{(6u-2)^{2}}.
+\]
+在 $0<u<\frac{1}{3}$ 上 $F'>0$，$F$ 自 $\lim_{u\to0^{+}}F(u)=\frac{3}{2}$ 递增至 $+\infty$，故 $f>\frac{3}{2}$；
+在 $u>\frac{1}{3}$ 上，$F$ 自 $-\infty$ 递增至 $u=\frac{5}{3}$ 处的极大值
+$F(\frac{5}{3})=\frac{1}{9}$，再递减至 $-\infty$，故 $f\leq\frac{1}{9}$。
+于是 $f$ 永远不能介于 $\frac{1}{9}$ 与 $\frac{3}{2}$ 之间（实际上 $\frac{1}{9}$ 可以取到，$\frac{3}{2}$ 取不到）。
+
+\solhead{XLVI}{28}
+设斜边长为 $h$，与之相邻的一边长为 $s$，$h+s=L$ 为常数，两边夹角为 $\theta\in(0,\frac{\pi}{2})$。
+则 $s=h\cos\theta$，另一边为 $h\sin\theta$，面积
+\[
+\Delta=\frac{1}{2}h^{2}\sin\theta\cos\theta,\qquad
+h=\frac{L}{1+\cos\theta},\qquad
+\Delta=\frac{L^{2}}{2}\cdot\frac{\sin\theta\cos\theta}{(1+\cos\theta)^{2}}.
+\]
+$\Delta^{2}$ 与 $g(c)=\dfrac{(1-c)c^{2}}{(1+c)^{3}}$ 成正比，其中 $c=\cos\theta\in(0,1)$。
+\[
+\frac{g'(c)}{g(c)}=-\frac{1}{1-c}+\frac{2}{c}-\frac{3}{1+c}
+=\frac{2-4c}{c(1-c)(1+c)},
+\]
+故 $g$ 在 $c<\frac{1}{2}$ 时递增、$c>\frac{1}{2}$ 时递减，在 $c=\frac{1}{2}$ 处最大；
+两端 $\theta\to0$、$\theta\to\frac{\pi}{2}$ 时 $\Delta\to0$。
+于是面积在 $\cos\theta=\frac{1}{2}$、即 $\theta=60^{\circ}$ 时最大。
+
+\solhead{XLVI}{29}
+设 $a,b>0$，直线交正半轴于 $P=(p,0)$、$Q=(0,q)$，过 $(a,b)$ 给出截距式
+$\dfrac{a}{p}+\dfrac{b}{q}=1$（$p>a$，$q>b$）。
+记 $u=a/p$，则 $b/q=1-u$，$p=a/u$，$q=b/(1-u)$，$u\in(0,1)$。
+
+$OP+OQ=p+q=\dfrac{a}{u}+\dfrac{b}{1-u}$，导数为 $-\dfrac{a}{u^{2}}+\dfrac{b}{(1-u)^{2}}$，
+在 $\dfrac{\sqrt{a}}{u}=\dfrac{\sqrt{b}}{1-u}$ 时为零；两端 $\to+\infty$，故最小值在
+$u=\dfrac{\sqrt{a}}{\sqrt{a}+\sqrt{b}}$ 处取得，值为
+$p+q=(a+\sqrt{ab})+(b+\sqrt{ab})=(\sqrt{a}+\sqrt{b})^{2}$。
+
+$OP\cdot OQ=pq=\dfrac{ab}{u(1-u)}$，$u(1-u)$ 在 $u=\frac{1}{2}$ 处最大（为 $\frac{1}{4}$），
+故最小值为 $4ab$（此时 $p=2a$，$q=2b$）。
+
+$PQ$：设直线与 $x$ 轴的锐夹角为 $\theta\in(0,\frac{\pi}{2})$，则
+$p=a+b\cot\theta$，$PQ=p/\cos\theta=a\sec\theta+b\csc\theta$。
+求导得 $a\sec\theta\tan\theta-b\csc\theta\cot\theta=0$，即
+$\dfrac{a\sin\theta}{\cos^{2}\theta}=\dfrac{b\cos\theta}{\sin^{2}\theta}$，$\tan^{3}\theta=\dfrac{b}{a}$；
+两端 $PQ\to+\infty$，驻点唯一，故为最小点。
+此时 $\sec\theta=\dfrac{(a^{2/3}+b^{2/3})^{1/2}}{a^{1/3}}$，
+$\csc\theta=\dfrac{(a^{2/3}+b^{2/3})^{1/2}}{b^{1/3}}$，于是最小值
+$PQ=a\sec\theta+b\csc\theta=(a^{2/3}+b^{2/3})^{3/2}$。
+
+\solhead{XLVI}{30}
+设椭圆半轴为 $A,B$：$x^{2}/A^{2}+y^{2}/B^{2}=1$。
+第一象限内切点 $(A\cos t,B\sin t)$（$0<t<\frac{\pi}{2}$）处的切线为
+$\dfrac{x\cos t}{A}+\dfrac{y\sin t}{B}=1$，截距为 $p=A\sec t$、$q=B\csc t$，
+\[
+PQ^{2}=A^{2}\sec^{2}t+B^{2}\csc^{2}t.
+\]
+求导：$2A^{2}\sec^{2}t\tan t-2B^{2}\csc^{2}t\cot t=0$ 给出
+$\dfrac{A^{2}\sin t}{\cos^{3}t}=\dfrac{B^{2}\cos t}{\sin^{3}t}$，即 $\tan^{4}t=B^{2}/A^{2}$，$\tan^{2}t=B/A$；
+两端 $PQ\to+\infty$，故为最小点。此时
+$\sec^{2}t=1+B/A=(A+B)/A$，$\csc^{2}t=1+A/B=(A+B)/B$，于是
+\[
+PQ^{2}=A^{2}\cdot\frac{A+B}{A}+B^{2}\cdot\frac{A+B}{B}=(A+B)^{2},
+\]
+即 $PQ$ 的最小值等于半轴之和 $A+B$。其他象限取绝对值，结论相同。
+
+\solhead{XLVI}{31}
+求圆锥曲线 $ax^{2}+2hxy+by^{2}=1$ 的轴。以下设它是椭圆（$a>0$，$ab-h^{2}>0$）；
+与 $x$ 轴成 $\theta$ 角的半直径长 $r$ 满足
+\[
+\frac{1}{r^{2}}=a\cos^{2}\theta+2h\cos\theta\sin\theta+b\sin^{2}\theta
+=\frac{a+b}{2}+\frac{a-b}{2}\cos2\theta+h\sin2\theta.
+\]
+$r$ 取极值当且仅当右端取极值，求导得
+$-(a-b)\sin2\theta+2h\cos2\theta=0$，即
+\[
+\tan2\theta=\frac{2h}{a-b}\qquad(a\neq b)
+\]
+（$a=b$、$h\neq0$ 时 $2\theta=\frac{\pi}{2}$ 或 $\frac{3\pi}{2}$；$a=b$、$h=0$ 时为圆，任意方向都是轴）。
+这给出两条互相垂直的轴方向；更确切地，$1/r^{2}$ 最大（半短轴）时
+$(\cos2\theta,\sin2\theta)$ 与 $\bigl(\frac{a-b}{2},h\bigr)$ 同方向，最小（半长轴）时反方向。
+极值为
+\[
+\frac{1}{r^{2}}=\frac{a+b}{2}\pm\sqrt{\left(\frac{a-b}{2}\right)^{2}+h^{2}}\equiv\lambda_{\pm},
+\]
+即半轴长为 $1/\sqrt{\lambda_{-}}$（半长轴）与 $1/\sqrt{\lambda_{+}}$（半短轴），全轴长为其二倍。
+$\lambda=1/r^{2}$ 满足 $\lambda^{2}-(a+b)\lambda+(ab-h^{2})=0$，即
+$\{a-(1/r^{2})\}\{b-(1/r^{2})\}=h^{2}$，与原书提示一致。
+（若 $ab-h^{2}<0$ 为双曲线，$\lambda_{+}>0>\lambda_{-}$，实半轴长为 $1/\sqrt{\lambda_{+}}$，方向同上。）
+
+\solhead{XLVI}{32}
+设 $m,n>0$，$x,y>0$，$x+y=k>0$。最大化 $x^{m}y^{n}$ 等价于最大化
+$m\ln x+n\ln(k-x)$（$0<x<k$），导数为 $\dfrac{m}{x}-\dfrac{n}{k-x}$，
+在 $x=\dfrac{mk}{m+n}$（从而 $y=\dfrac{nk}{m+n}$）处为零；
+两端函数值 $\to0$，故这是最大值点，最大值为
+\[
+\left(\frac{mk}{m+n}\right)^{m}\left(\frac{nk}{m+n}\right)^{n}
+=\frac{m^{m}n^{n}k^{m+n}}{(m+n)^{m+n}}.
+\]
+
+\solhead{XLVI}{33}
+在约束 $x^{2}+xy+y^{2}=3\kappa^{2}$（$\kappa>0$）下最大化 $ax+by$。
+按原书提示，极值处 $a+b\dfrac{dy}{dx}=0$，而约束求导给出
+$(2x+y)+(x+2y)\dfrac{dy}{dx}=0$。消去 $dy/dx$ 得
+$\dfrac{a}{b}=\dfrac{2x+y}{x+2y}$，解得 $x:y=(2a-b):(2b-a)$。
+代回约束（或用二次型 $x^{2}+xy+y^{2}$ 的逆矩阵计算）得极值点
+\[
+x=\frac{\kappa(2a-b)}{\sqrt{a^{2}-ab+b^{2}}},\qquad
+y=\frac{\kappa(2b-a)}{\sqrt{a^{2}-ab+b^{2}}},
+\]
+极值为
+\[
+ax+by=\frac{\kappa\bigl(a(2a-b)+b(2b-a)\bigr)}{\sqrt{a^{2}-ab+b^{2}}}
+=2\kappa\sqrt{a^{2}-ab+b^{2}}.
+\]
+这是整个椭圆 $x^{2}+xy+y^{2}=3\kappa^{2}$ 上的最大值（线性函数在紧集上取得最大值，驻点唯一）。
+注：要求 $x,y>0$ 时，还需极值点落在正象限，即 $2a>b$ 且 $2b>a$（设 $a,b>0$）；
+否则正象限内的上确界在边界 $x=0$ 或 $y=0$ 处逼近，题中公式给出的是整条椭圆上的最大值。
+
+\solhead{XLVI}{34}
+设 $\theta,\phi$ 为锐角，$a\sec\theta+b\sec\phi=c$，$a,b,c>0$
+（可行性要求 $c>a+b$；$c=a+b$ 时 $\theta=\phi=0$ 为边界情形）。
+把 $\phi$ 看作 $\theta$ 的函数：$\theta$ 增大时 $\sec\theta$ 增大，故 $\sec\phi$ 减小、$\phi$ 减小。
+约束求导：
+\[
+a\sec\theta\tan\theta+b\sec\phi\tan\phi\,\phi'=0.
+\]
+记 $S=a\cos\theta+b\cos\phi$，则
+\[
+S'=-a\sin\theta-b\sin\phi\,\phi'
+=-a\sin\theta+a\sin\phi\,\frac{\sec\theta\tan\theta}{\sec\phi\tan\phi}
+=a\sin\theta\,\frac{\cos^{2}\phi-\cos^{2}\theta}{\cos^{2}\theta}.
+\]
+若 $\theta<\phi$，则 $\cos\phi<\cos\theta$，$S'<0$；若 $\theta>\phi$，则 $S'>0$。
+故 $S$ 在 $\theta$ 增至与 $\phi$ 相等之前递减、之后递增，在 $\theta=\phi$ 处最小。
+此时 $\cos\theta=(a+b)/c$，最小值 $S=(a+b)^{2}/c$。
+
+% ERRATA: 习题 XLVI 第 14 题原书 "the maxima and maxima" 第二个 maxima 疑为 minima 之误，解答按极大值与极小值处理。
+% ERRATA: 习题 XLVI 第 15 题原书公式分子 lambda x 应为 2 lambda x，解答中已改正并说明。
+% ERRATA: 习题 XLVI 第 20 题 "maximum value" 为局部极大值 2/27；x->-1+ 时函数 ->+infty，无全局最大值。
+
+
+% ===== ch06-05.tex =====
+\exgroup{XLVII}
+
+\solhead{XLVII}{1}
+题意：指出 §125 证明中所用辅助函数是曲线与弦在同一横坐标处的纵坐标之差。
+
+弦 $AB$ 通过 $A(a,\phi(a))$ 与 $B(b,\phi(b))$，故弦上横坐标为 $x$ 的点的纵坐标是
+\[
+y_{\text{弦}}=\phi(a)+\frac{x-a}{b-a}\{\phi(b)-\phi(a)\}
+=\phi(b)-\frac{b-x}{b-a}\{\phi(b)-\phi(a)\},
+\]
+后一式由 $\phi(a)=\phi(b)-\{\phi(b)-\phi(a)\}$ 及 $1-\frac{x-a}{b-a}=\frac{b-x}{b-a}$ 得出。曲线上对应点的纵坐标是 $\phi(x)$，于是
+\[
+y_{\text{弦}}-\phi(x)
+=\phi(b)-\phi(x)-\frac{b-x}{b-a}\{\phi(b)-\phi(a)\},
+\]
+正是所给的表达式。它在 $x=a$ 与 $x=b$ 处为零，因为在端点处弦与曲线相遇。附带指出：该式是“弦的纵坐标减去曲线的纵坐标”；若按相反次序作差，则差一个负号。
+
+\solhead{XLVII}{2}
+题意：对 $\phi(x)=x^{2}$ 与 $\phi(x)=x^{3}$ 直接验证中值定理，即找出介于 $a$ 与 $b$ 之间的 $\xi$ 使等式成立。设 $a<b$。
+
+若 $\phi(x)=x^{2}$，则须
+\[
+b^{2}-a^{2}=(b-a)\cdot2\xi,\qquad\text{即}\qquad \xi=\frac{a+b}{2},
+\]
+而 $a<\frac{a+b}{2}<b$，验证完毕。
+
+若 $\phi(x)=x^{3}$，则须
+\[
+\frac{b^{3}-a^{3}}{b-a}=3\xi^{2},\qquad\text{即}\qquad
+\xi^{2}=\frac{a^{2}+ab+b^{2}}{3}:=s.
+\]
+注意 $s=\frac14(a-b)^{2}+\frac1{12}(a+b)^{2}\cdot3$ 一类配方表明 $s\ge0$（事实上 $a^{2}+ab+b^{2}=\frac34(a+b)^{2}+\frac14(a-b)^{2}\ge0$），故 $\xi=\pm\sqrt{s}$ 有实数解；剩下的是说明两个符号中至少一个给出 $a<\xi<b$。分两种情形。
+
+若 $0\notin[a,b]$，则 $a,b$ 同号，$t\mapsto t^{2}$ 在 $[a,b]$ 上单调。此时 $s$ 介于 $a^{2}$ 与 $b^{2}$ 之间：例如 $0<a<b$ 时 $3a^{2}<a^{2}+ab+b^{2}<3b^{2}$，$a<b<0$ 时同理。由连续函数的介值性，$[a,b]$ 中有一点 $\xi$ 使 $\xi^{2}=s$。
+
+若 $0\in[a,b]$，则 $ab\le0$，故 $a^{2}+ab+b^{2}\le a^{2}+b^{2}\le2\max(a^{2},b^{2})$，从而 $\sqrt{s}\le\max(|a|,|b|)$。取与绝对值较大的那个端点同号的 $\xi=\pm\sqrt{s}$，则 $\xi$ 位于 $0$ 与该端点之间，因而位于 $[a,b]$ 之中（除非 $a=b$ 的平凡情形，此时无从谈起 $a<\xi<b$）。
+
+两种情形都得到 $a<\xi<b$ 且 $b^{3}-a^{3}=3(b-a)\xi^{2}$，即中值定理对 $x^{3}$ 成立。
+
+\solhead{XLVII}{3}
+题意：用中值定理证明 §124 末尾的定理：若 $\phi$ 在 $0$ 附近有导数，$\phi'(0)=c$，且 $\lim_{x\to+0}\phi'(x)=a$、$\lim_{x\to-0}\phi'(x)=b$ 都存在，则 $a=b=c$。（这正是 §127 中断言“阶梯函数不是任何函数的导数”的依据。）
+
+先看右侧。任给 $\varepsilon>0$。由 $\phi'(0)=c$ 的定义，存在 $\delta>0$，使当 $0<x<\delta$ 时
+\[
+\left|\frac{\phi(x)-\phi(0)}{x}-c\right|<\varepsilon.
+\]
+对区间 $[0,x]$ 用中值定理，存在 $\xi$，$0<\xi<x<\delta$，使
+\[
+\phi'(\xi)=\frac{\phi(x)-\phi(0)}{x},
+\]
+故 $|\phi'(\xi)-c|<\varepsilon$。另一方面，$\xi$ 可以任意小（取 $x$ 任意小即可），而 $\phi'(\xi)\to a$（当 $\xi\to+0$），于是 $|a-c|\le\varepsilon$。$\varepsilon$ 是任意的，故 $a=c$。
+
+左侧同理：对 $x<0$ 在区间 $[x,0]$ 上用中值定理，得到介于 $x$ 与 $0$ 之间的 $\xi$ 使 $\phi'(\xi)=\{\phi(0)-\phi(x)\}/(0-x)=\{\phi(x)-\phi(0)\}/x$，当 $x\to-0$ 时右端趋于 $c$、左端趋于 $b$，故 $b=c$。于是 $a=b=c$。证毕。
+
+\solhead{XLVII}{4}
+题意：假设所出现的导数都连续，用中值定理证明 §113 定理 (6)，即复合函数的求导法则 $\frac{d}{dx}F\{f(x)\}=F'\{f(x)\}f'(x)$。
+
+按定义，
+\[
+\frac{d}{dx}F\{f(x)\}=\lim_{h\to0}\frac{F\{f(x+h)\}-F\{f(x)\}}{h}.
+\]
+由中值定理，$f(x+h)=f(x)+hf'(\xi)$，其中 $\xi$ 介于 $x$ 与 $x+h$ 之间。再对 $F$ 用一次中值定理（在自变量从 $f(x)$ 变到 $f(x)+hf'(\xi)$ 的区间上），得
+\[
+F\{f(x)+hf'(\xi)\}=F\{f(x)\}+hf'(\xi)\,F'(\xi_{1}),
+\]
+其中 $\xi_{1}$ 介于 $f(x)$ 与 $f(x)+hf'(\xi)$ 之间。于是差商等于 $f'(\xi)F'(\xi_{1})$。当 $h\to0$ 时 $\xi\to x$，且 $hf'(\xi)\to0$（$f'$ 连续从而在 $x$ 附近有界），故 $\xi_{1}\to f(x)$。由 $f'$ 与 $F'$ 的连续性，
+\[
+\lim_{h\to0}f'(\xi)F'(\xi_{1})=f'(x)F'\{f(x)\},
+\]
+这正是要证的求导法则。注意这里用到了导数的连续性；一般的链式法则并不需要这一假设，但那需要 §113 中的直接论证。
+
+\exgroup{XLVIII}
+
+以下各题中，积分常数 $C$ 一律略去不写（或在最后统一加上）；$\log$ 指 §128 所定义的对数函数。
+
+\solhead{XLVIII}{1}
+题意：积分 $\dfrac{Ax+B}{ax^{2}+2bx+c}$，其中 $\Delta=ac-b^{2}$，$D=aB-bA$（设 $a\ne0$）。思路是把分子拆成分母导数的倍数加上常数。
+
+记 $X=ax^{2}+2bx+c$，则 $X'=2ax+2b$，而
+\[
+Ax+B=\frac{A}{2a}(2ax+2b)+\left(B-\frac{Ab}{a}\right)
+=\frac{A}{2a}X'+\frac{D}{a}.
+\]
+由 §130 的公式 (5)，$\int\frac{X'}{X}dx=\log|X|$，故只需再算 $\frac{D}{a}\int\frac{dx}{X}$。配方得
+\[
+X=\frac{(ax+b)^{2}+\Delta}{a},
+\]
+于是令 $u=ax+b$（$du=a\,dx$），
+\[
+\frac{D}{a}\int\frac{dx}{X}
+=D\int\frac{dx}{(ax+b)^{2}+\Delta}
+=\frac{D}{a}\int\frac{du}{u^{2}+\Delta}.
+\]
+
+若 $\Delta<0$，记 $\Delta=-\kappa^{2}$，$\kappa=\sqrt{-\Delta}>0$。由部分分式
+$\frac1{u^{2}-\kappa^{2}}=\frac1{2\kappa}\left(\frac1{u-\kappa}-\frac1{u+\kappa}\right)$ 得
+\[
+\frac{D}{a}\int\frac{du}{u^{2}-\kappa^{2}}
+=\frac{D}{2a\kappa}\log\left|\frac{u-\kappa}{u+\kappa}\right|
+=\frac{D}{2a\sqrt{-\Delta}}
+\log\left|\frac{ax+b-\sqrt{-\Delta}}{ax+b+\sqrt{-\Delta}}\right|,
+\]
+与原书公式一致。
+
+若 $\Delta>0$，由 §128 公式 (6) 及 §130 公式 (4)，
+\[
+\frac{D}{a}\int\frac{du}{u^{2}+\Delta}
+=\frac{D}{a\sqrt{\Delta}}\arctan\frac{u}{\sqrt{\Delta}}
+=\frac{D}{a\sqrt{\Delta}}\arctan\left(\frac{ax+b}{\sqrt{\Delta}}\right).
+\]
+合起来，
+\[
+\int\frac{Ax+B}{ax^{2}+2bx+c}\,dx
+=\frac{A}{2a}\log|X|+\frac{D}{a\sqrt{\Delta}}
+\arctan\left(\frac{ax+b}{\sqrt{\Delta}}\right)\qquad(\Delta>0).
+\]
+注意：原书此式中反正切项的系数写作 $D/(2a\sqrt{\Delta})$，少了因子 $2$；求导验算即可看出应为 $D/(a\sqrt{\Delta})$。另外原书把 $X$ 写作 $ax^{2}+bx+c$，应为 $ax^{2}+2bx+c$。
+% ERRATA: XLVIII.1 原书 X=ax^2+bx+c 应为 ax^2+2bx+c；Delta>0 时系数 D/(2a sqrt(Delta)) 应为 D/(a sqrt(Delta))。
+
+\solhead{XLVIII}{2}
+题意：在 $ac=b^{2}$（即 $\Delta=0$）的特殊情形求同一积分。
+
+此时 $X=ax^{2}+2bx+c=\dfrac{(ax+b)^{2}}{a}$。沿用上一题的拆分，
+\[
+\int\frac{Ax+B}{X}dx=\frac{A}{2a}\log|X|+\frac{D}{a}\int\frac{dx}{X}.
+\]
+而 $\frac{A}{2a}\log|X|=\frac{A}{2a}\log\frac{(ax+b)^{2}}{|a|}
+=\frac{A}{a}\log|ax+b|+\text{常数}$，并且
+\[
+\frac{D}{a}\int\frac{dx}{X}=D\int\frac{dx}{(ax+b)^{2}}
+=-\frac{D}{a(ax+b)}.
+\]
+于是积分等于 $-\dfrac{D}{a(ax+b)}+\dfrac{A}{a}\log|ax+b|$（差一个常数），与原书一致。
+
+\solhead{XLVIII}{3}
+题意：$R(x)=P(x)/Q(x)$，$Q$ 的根 $\alpha$ 都是实数且互不相同，$\deg P<\deg Q$；证明积分是 $\sum\frac{P(\alpha)}{Q'(\alpha)}\log|x-\alpha|$，求和遍及一切根。
+
+由 §117 的部分分式分解，$R(x)=\sum_{\alpha}\frac{A_{\alpha}}{x-\alpha}$（无多项式部分，因为 $\deg P<\deg Q$；每个根都是单根，故只有一次项）。固定一个根 $\alpha$，把等式两边乘以 $x-\alpha$ 再令 $x\to\alpha$：右边趋于 $A_{\alpha}$（其余各项都含因子 $x-\alpha$ 而趋于零），左边是
+\[
+(x-\alpha)\frac{P(x)}{Q(x)}=\frac{P(x)}{Q(x)/(x-\alpha)}
+\longrightarrow\frac{P(\alpha)}{Q'(\alpha)},
+\]
+因为 $\frac{Q(x)}{x-\alpha}=\frac{Q(x)-Q(\alpha)}{x-\alpha}\to Q'(\alpha)$（这里用了 $Q(\alpha)=0$）。故 $A_{\alpha}=P(\alpha)/Q'(\alpha)$。逐项积分并用 §130 的 $\int\frac{dx}{x-\alpha}=\log|x-\alpha|$，即得
+\[
+\int R(x)\,dx=\sum_{\alpha}\frac{P(\alpha)}{Q'(\alpha)}\log|x-\alpha|.
+\]
+证毕。
+
+\solhead{XLVIII}{4}
+题意：$Q$ 的根都是实数，$\alpha$ 是二重根、其余根 $\beta$ 都是单根，$\deg P<\deg Q$；求积分中 $1/(x-\alpha)$、$\log|x-\alpha|$、$\log|x-\beta|$ 的系数。
+
+部分分式形如
+\[
+R(x)=\frac{A_{2}}{(x-\alpha)^{2}}+\frac{A_{1}}{x-\alpha}
++\sum_{\beta}\frac{B_{\beta}}{x-\beta},
+\]
+积分后 $1/(x-\alpha)$ 的系数是 $-A_{2}$，$\log|x-\alpha|$ 的系数是 $A_{1}$，$\log|x-\beta|$ 的系数是 $B_{\beta}$。单根处与上一题同理，$B_{\beta}=P(\beta)/Q'(\beta)$。
+
+为求 $A_{2},A_{1}$，写 $Q(x)=(x-\alpha)^{2}S(x)$，其中 $S(\alpha)\ne0$。则
+\[
+Q''(\alpha)=2S(\alpha),\qquad Q'''(\alpha)=6S'(\alpha)
+\]
+（对 $Q=(x-\alpha)^{2}S$ 求导两次、三次后令 $x=\alpha$ 即得）。另一方面，
+\[
+(x-\alpha)^{2}R(x)=\frac{P(x)}{S(x)}=:g(x),
+\]
+而部分分式给出 $g(x)=A_{2}+A_{1}(x-\alpha)+O((x-\alpha)^{2})$，故 $A_{2}=g(\alpha)$，$A_{1}=g'(\alpha)$。于是
+\[
+A_{2}=\frac{P(\alpha)}{S(\alpha)}=\frac{2P(\alpha)}{Q''(\alpha)},
+\qquad\text{故}\qquad
+A=-A_{2}=-\frac{2P(\alpha)}{Q''(\alpha)};
+\]
+\begin{align*}
+A_{1}=g'(\alpha)
+&=\frac{P'(\alpha)S(\alpha)-P(\alpha)S'(\alpha)}{S(\alpha)^{2}}\\
+&=\frac{P'(\alpha)\frac{Q''(\alpha)}2-P(\alpha)\frac{Q'''(\alpha)}6}
+{\left(\frac{Q''(\alpha)}2\right)^{2}}\\
+&=\frac{2\{3P'(\alpha)Q''(\alpha)-P(\alpha)Q'''(\alpha)\}}
+{3\{Q''(\alpha)\}^{2}}=A'.
+\end{align*}
+因此
+\[
+\int R(x)\,dx=\frac{A}{x-\alpha}+A'\log|x-\alpha|
++\sum_{\beta}B_{\beta}\log|x-\beta|,
+\]
+其中 $A,A',B_{\beta}$ 如上。注意原书 $A'$ 的公式中写作 $P(a)$，应为 $P(\alpha)$。
+% ERRATA: XLVIII.4 原书 A' 公式中 P(a) 应为 P(alpha)。
+
+\solhead{XLVIII}{5}
+题意：计算 $\displaystyle\int\frac{dx}{\{(x-1)(x^{2}+1)\}^{2}}$。原书已给出复部分分式与答案，这里用实部分分式求解并核对。
+
+被积函数是实有理函数，分母为 $(x-1)^{2}(x^{2}+1)^{2}$。按 §130 的实形式设
+\[
+\frac{1}{(x-1)^{2}(x^{2}+1)^{2}}
+=\frac{u}{x-1}+\frac{v}{(x-1)^{2}}
++\frac{px+q}{x^{2}+1}+\frac{rx+s}{(x^{2}+1)^{2}}.
+\]
+通分后分子恒等于 $1$：
+\[
+1=\bigl[u(x-1)+v\bigr](x^{2}+1)^{2}
++\bigl[(px+q)(x^{2}+1)+(rx+s)\bigr](x-1)^{2}.
+\]
+令 $x=1$ 得 $1=4v$，即 $v=\frac14$；对恒等式求导后再令 $x=1$ 得
+$0=4u+8v$，即 $u=-\frac12$（这也正是第 4 题的方法：
+$u$ 是 $(x^{2}+1)^{-2}$ 在 $x=1$ 处的导数 $-4/2^{3}=-\frac12$）。
+再比较系数：$x^{5}$ 的系数给 $u+p=0$，即 $p=\frac12$；
+$x^{4}$ 的系数给 $(v-u)+(q-2p)=0$，即 $q=\frac14$；
+$x^{3}$ 的系数给 $2u+(2p+r-2q)=0$，即 $r=\frac12$；
+令 $x=0$ 给 $(v-u)+(q+s)=1$，即 $s=0$。于是
+\[
+\frac{1}{(x-1)^{2}(x^{2}+1)^{2}}
+=-\frac{1}{2(x-1)}+\frac{1}{4(x-1)^{2}}
++\frac{2x+1}{4(x^{2}+1)}+\frac{x}{2(x^{2}+1)^{2}}.
+\]
+这与原书的复部分分式一致：把
+$-\frac{i}{8(x-i)^{2}}+\frac{i}{8(x+i)^{2}}
++\frac{2-i}{8(x-i)}+\frac{2+i}{8(x+i)}$ 的共轭项合并，
+正好得到后两项。逐项积分：
+$\int-\frac{dx}{2(x-1)}=-\frac12\log|x-1|$，
+$\int\frac{dx}{4(x-1)^{2}}=-\frac1{4(x-1)}$，
+$\int\frac{2x+1}{4(x^{2}+1)}dx
+=\frac14\log(x^{2}+1)+\frac14\arctan x$
+（前一部分用 §130 公式 (5)，后一部分用 §128 公式 (6)），
+$\int\frac{x\,dx}{2(x^{2}+1)^{2}}=-\frac1{4(x^{2}+1)}$
+（令 $u=x^{2}+1$）。合起来，
+\[
+\int\frac{dx}{\{(x-1)(x^{2}+1)\}^{2}}
+=-\frac{1}{4(x-1)}-\frac{1}{4(x^{2}+1)}
+-\frac12\log|x-1|+\frac14\log(x^{2}+1)+\frac14\arctan x,
+\]
+与原书答案完全一致。求导验算：右端导数通分后分子为 $1$、
+分母为 $(x-1)^{2}(x^{2}+1)^{2}$，故答案正确。
+
+\solhead{XLVIII}{6}
+题意：积分所列八个有理函数。以下设参数处于一般位置（分母的根互不相同、有关常数非零），退化情形在注中说明；每个结果都可用求导验算。
+
+(1) $\dfrac{x}{(x-a)(x-b)(x-c)}$（$a,b,c$ 互不相同）。由第 3 题的公式（$P(x)=x$，$Q(x)=(x-a)(x-b)(x-c)$，$Q'(a)=(a-b)(a-c)$ 等），
+\begin{align*}
+\int\frac{x\,dx}{(x-a)(x-b)(x-c)}
+&=\frac{a}{(a-b)(a-c)}\log|x-a|\\
+&\quad+\frac{b}{(b-a)(b-c)}\log|x-b|\\
+&\quad+\frac{c}{(c-a)(c-b)}\log|x-c|.
+\end{align*}
+
+(2) $\dfrac{x}{(x-a)^{2}(x-b)}$（$a\ne b$）。设部分分式为
+$\frac{A}{(x-a)^{2}}+\frac{B}{x-a}+\frac{C}{x-b}$。令 $x=a$ 得
+$A=\frac{a}{a-b}$；令 $x=b$ 得 $C=\frac{b}{(b-a)^{2}}$；比较 $x^{2}$ 的系数得
+$B+C=0$，即 $B=-\frac{b}{(a-b)^{2}}$。积分得
+\[
+-\frac{a}{(a-b)(x-a)}+\frac{b}{(a-b)^{2}}\log\left|\frac{x-b}{x-a}\right|.
+\]
+
+(3) $\dfrac{x}{(x-a)^{2}(x-b)^{2}}$（$a\ne b$）。设部分分式为
+$\frac{A}{(x-a)^{2}}+\frac{B}{x-a}+\frac{C}{(x-b)^{2}}+\frac{D}{x-b}$。
+由第 4 题的方法，$A=\frac{a}{(a-b)^{2}}$，$C=\frac{b}{(a-b)^{2}}$，
+$B=\left.\frac{d}{dx}\frac{x}{(x-b)^{2}}\right|_{x=a}
+=\frac{-a-b}{(a-b)^{3}}$，$D=-B=\frac{a+b}{(a-b)^{3}}$。积分得
+\[
+-\frac{1}{(a-b)^{2}}\left(\frac{a}{x-a}+\frac{b}{x-b}\right)
++\frac{a+b}{(a-b)^{3}}\log\left|\frac{x-b}{x-a}\right|.
+\]
+
+(4) $\dfrac{x}{(x-a)^{3}}=\dfrac{1}{(x-a)^{2}}+\dfrac{a}{(x-a)^{3}}$，积分得
+\[
+-\frac{1}{x-a}-\frac{a}{2(x-a)^{2}}.
+\]
+
+(5) $\dfrac{x}{(x^{2}+a^{2})(x^{2}+b^{2})}$（$a^{2}\ne b^{2}$）。令 $u=x^{2}$，$du=2x\,dx$：
+\[
+\int\frac{x\,dx}{(x^{2}+a^{2})(x^{2}+b^{2})}
+=\frac12\int\frac{du}{(u+a^{2})(u+b^{2})}
+=\frac{1}{2(b^{2}-a^{2})}\log\frac{x^{2}+a^{2}}{x^{2}+b^{2}}.
+\]
+（若 $a^{2}=b^{2}$，则积分是 $-\frac1{2(x^{2}+a^{2})}$。）
+
+(6) $\dfrac{x^{2}}{(x^{2}+a^{2})(x^{2}+b)^{2}}$（按原书印刷；设 $a\ne0$，$b>0$，$a^{2}\ne b$）。
+以 $u=x^{2}$ 作部分分式：
+\[
+\frac{u}{(u+a^{2})(u+b)^{2}}
+=\frac{\alpha}{u+a^{2}}+\frac{\beta}{u+b}+\frac{\gamma}{(u+b)^{2}},
+\]
+其中 $\alpha=-\dfrac{a^{2}}{(a^{2}-b)^{2}}$，
+$\beta=\dfrac{a^{2}}{(a^{2}-b)^{2}}$，
+$\gamma=-\dfrac{b}{a^{2}-b}$
+（分别令 $u=-a^{2}$、比较 $u^{2}$ 系数、令 $u=-b$ 得出）。
+再用 $\int\frac{dx}{x^{2}+a^{2}}=\frac1a\arctan\frac{x}{a}$、
+$\int\frac{dx}{x^{2}+b}=\frac1{\sqrt b}\arctan\frac{x}{\sqrt b}$ 与
+$\int\frac{dx}{(x^{2}+b)^{2}}=\frac{x}{2b(x^{2}+b)}+\frac1{2b\sqrt b}\arctan\frac{x}{\sqrt b}$，
+合并反正切项后得
+\[
+-\frac{a}{(a^{2}-b)^{2}}\arctan\frac{x}{a}
++\frac{a^{2}+b}{2\sqrt b\,(a^{2}-b)^{2}}\arctan\frac{x}{\sqrt b}
+-\frac{x}{2(a^{2}-b)(x^{2}+b)}.
+\]
+注：此式中 $(x^{2}+b)^{2}$ 与前后各式的记号不一致，疑为 $(x^{2}+b^{2})^{2}$ 之误；
+若按后者读（$a^{2}\ne b^{2}$），同样的方法给出
+\[
+-\frac{a}{(a^{2}-b^{2})^{2}}\arctan\frac{x}{a}
++\frac{a^{2}+b^{2}}{2b(a^{2}-b^{2})^{2}}\arctan\frac{x}{b}
+-\frac{x}{2(a^{2}-b^{2})(x^{2}+b^{2})}.
+\]
+% ERRATA: XLVIII.6 第六式 (x^2+b)^2 疑为 (x^2+b^2)^2；解答按原文求解并附改读结果。
+
+(7) $\dfrac{x^{2}-a^{2}}{x^{2}(x^{2}+a^{2})}$（$a\ne0$）。部分分式：
+$\dfrac{x^{2}-a^{2}}{x^{2}(x^{2}+a^{2})}=-\dfrac1{x^{2}}+\dfrac{2}{x^{2}+a^{2}}$
+（比较分子：$-(x^{2}+a^{2})+2x^{2}=x^{2}-a^{2}$）。积分得
+\[
+\frac1x+\frac{2}{a}\arctan\frac{x}{a}.
+\]
+
+(8) $\dfrac{x^{2}-a^{2}}{x(x^{2}+a^{2})^{2}}$（$a\ne0$）。设部分分式为
+$\frac{A}{x}+\frac{Bx}{x^{2}+a^{2}}+\frac{Dx}{(x^{2}+a^{2})^{2}}$
+（被积函数是奇函数，故只需这些项）。比较
+$x^{2}-a^{2}=A(x^{2}+a^{2})^{2}+Bx^{2}(x^{2}+a^{2})+Dx^{2}$ 的系数：
+常数项给 $A=-\frac1{a^{2}}$，$x^{4}$ 项给 $B=\frac1{a^{2}}$，
+$x^{2}$ 项给 $D=2$。积分得
+\[
+-\frac1{a^{2}}\log|x|+\frac1{2a^{2}}\log(x^{2}+a^{2})-\frac1{x^{2}+a^{2}}
+=\frac1{2a^{2}}\log\frac{x^{2}+a^{2}}{x^{2}}-\frac1{x^{2}+a^{2}}.
+\]
+
+\solhead{XLVIII}{7}
+题意：证明三个四次分母的积分公式。思路是把被积函数拆成
+$\frac{1+x^{2}}{1+x^{4}}$ 与 $\frac{1-x^{2}}{1+x^{4}}$ 的组合，分子分母同除以 $x^{2}$
+后分别作代换 $t=x-\frac1x$ 与 $t=x+\frac1x$。
+
+记 $I=\int\frac{dx}{1+x^{4}}$，$J=\int\frac{x^{2}dx}{1+x^{4}}$。则
+\[
+I+J=\int\frac{1+x^{2}}{1+x^{4}}dx
+=\int\frac{1+\frac1{x^{2}}}{x^{2}+\frac1{x^{2}}}dx
+=\int\frac{1+\frac1{x^{2}}}{\left(x-\frac1x\right)^{2}+2}dx.
+\]
+令 $t=x-\frac1x$，$dt=\left(1+\frac1{x^{2}}\right)dx$，得
+$I+J=\int\frac{dt}{t^{2}+2}=\frac1{\sqrt2}\arctan\frac{t}{\sqrt2}
+=\frac1{\sqrt2}\arctan\frac{x^{2}-1}{\sqrt2\,x}$。
+又
+\[
+I-J=\int\frac{1-x^{2}}{1+x^{4}}dx
+=-\int\frac{1-\frac1{x^{2}}}{x^{2}+\frac1{x^{2}}}dx
+=-\int\frac{1-\frac1{x^{2}}}{\left(x+\frac1x\right)^{2}-2}dx.
+\]
+令 $t=x+\frac1x$，$dt=\left(1-\frac1{x^{2}}\right)dx$，得
+$I-J=-\int\frac{dt}{t^{2}-2}
+=-\frac1{2\sqrt2}\log\left|\frac{t-\sqrt2}{t+\sqrt2}\right|
+=\frac1{2\sqrt2}\log\frac{x^{2}+\sqrt2\,x+1}{x^{2}-\sqrt2\,x+1}$。
+两式相加、相减再除以 $2$，并注意
+$\arctan\frac{x^{2}-1}{\sqrt2\,x}$ 与 $\arctan\frac{\sqrt2\,x}{1-x^{2}}$
+的宗量互为负倒数，故两者相差一个常数（在 $x\ne\pm1$ 的每个区间上），便得到
+\[
+I=\frac1{4\sqrt2}\left\{
+\log\frac{1+\sqrt2\,x+x^{2}}{1-\sqrt2\,x+x^{2}}
++2\arctan\frac{\sqrt2\,x}{1-x^{2}}\right\},
+\]
+\[
+J=\frac1{4\sqrt2}\left\{
+-\log\frac{1+\sqrt2\,x+x^{2}}{1-\sqrt2\,x+x^{2}}
++2\arctan\frac{\sqrt2\,x}{1-x^{2}}\right\},
+\]
+即前两个公式。第三个公式同理：记 $K=\int\frac{dx}{1+x^{2}+x^{4}}$，把
+$\frac{2}{1+x^{2}+x^{4}}=\frac{1+x^{2}}{1+x^{2}+x^{4}}+\frac{1-x^{2}}{1+x^{2}+x^{4}}$，
+分子分母同除以 $x^{2}$：
+\[
+\int\frac{1+x^{2}}{1+x^{2}+x^{4}}dx
+=\int\frac{1+\frac1{x^{2}}}{\left(x-\frac1x\right)^{2}+3}dx
+=\frac1{\sqrt3}\arctan\frac{x^{2}-1}{\sqrt3\,x},
+\]
+\[
+\int\frac{1-x^{2}}{1+x^{2}+x^{4}}dx
+=-\int\frac{1-\frac1{x^{2}}}{\left(x+\frac1x\right)^{2}-1}dx
+=\frac12\log\frac{x^{2}+x+1}{x^{2}-x+1}.
+\]
+两式相加再除以 $2$，并同样把反正切的宗量换成负倒数（差一个常数），得
+\[
+K=\frac1{4\sqrt3}\left\{
+\sqrt3\log\frac{1+x+x^{2}}{1-x+x^{2}}
++2\arctan\frac{\sqrt3\,x}{1-x^{2}}\right\},
+\]
+即第三个公式。附带说明：三个公式右端的反正切项在 $x=\pm1$ 处有跳跃，
+故它们是在不含 $\pm1$ 的区间上成立的原函数；被积函数本身处处光滑，
+在跨过 $\pm1$ 时须在不同区间上取不同的积分常数。证毕。
+
+
+% ===== ch06-06.tex =====
+\exgroup{XLIX}
+\solhead{XLIX}{1}
+三个形如 $\int\sqrt{\pm x^{2}\pm a^{2}}\,dx$ 的积分（$a>0$）。用分部积分法（§138）并利用 §135 的标准积分。记所求积分为 $I$。对第一个，取 $u=\sqrt{x^{2}+a^{2}}$、$dv=dx$：
+\[
+I=x\sqrt{x^{2}+a^{2}}-\int\frac{x^{2}\,dx}{\sqrt{x^{2}+a^{2}}}
+=x\sqrt{x^{2}+a^{2}}-I+a^{2}\int\frac{dx}{\sqrt{x^{2}+a^{2}}},
+\]
+故 $2I=x\sqrt{x^{2}+a^{2}}+a^{2}\log\{x+\sqrt{x^{2}+a^{2}}\}$（§135 (2)），得第一式。对第二个同样地，
+\[
+I=x\sqrt{x^{2}-a^{2}}-\int\frac{x^{2}\,dx}{\sqrt{x^{2}-a^{2}}}
+=x\sqrt{x^{2}-a^{2}}-I-a^{2}\int\frac{dx}{\sqrt{x^{2}-a^{2}}},
+\]
+得第二式。对第三个，$\frac{d}{dx}\sqrt{a^{2}-x^{2}}=-x/\sqrt{a^{2}-x^{2}}$，故
+\[
+I=x\sqrt{a^{2}-x^{2}}+\int\frac{x^{2}\,dx}{\sqrt{a^{2}-x^{2}}}
+=x\sqrt{a^{2}-x^{2}}-I+a^{2}\arcsin(x/a),
+\]
+得第三式。三式均可直接求导验算。
+
+\solhead{XLIX}{2}
+用 $x=a\sin\theta$（$a>0$，$-\pi/2<\theta<\pi/2$）计算 §135 (3) 与习题 1 第三式。此时 $\sqrt{a^{2}-x^{2}}=a\cos\theta$，$dx=a\cos\theta\,d\theta$，于是
+\[
+\int\frac{dx}{\sqrt{a^{2}-x^{2}}}=\int d\theta=\theta=\arcsin(x/a),
+\]
+与 §135 (3) 一致。又
+\[
+\int\sqrt{a^{2}-x^{2}}\,dx=a^{2}\int\cos^{2}\theta\,d\theta
+=\frac{a^{2}}{2}\bigl(\theta+\sin\theta\cos\theta\bigr)
+=\frac12x\sqrt{a^{2}-x^{2}}+\frac12a^{2}\arcsin(x/a),
+\]
+与习题 1 一致。
+
+\solhead{XLIX}{3}
+用三种方法计算 $\int x(x+a)^{m}\,dx$（$m$ 有理）。先设 $m\ne-1,-2$。
+(i) 分部积分：取 $u=x$，$dv=(x+a)^{m}dx$，得
+\[
+\int x(x+a)^{m}dx=\frac{x(x+a)^{m+1}}{m+1}-\frac{(x+a)^{m+2}}{(m+1)(m+2)}.
+\]
+(ii) 代换 $(x+a)^{m}=t$（$m\ne0$）：$x=t^{1/m}-a$，$dx=\frac1m t^{1/m-1}dt$，积分化为
+\[
+\frac1m\int\bigl(t^{1/m}-a\bigr)t^{1/m}dt
+=\frac1m\left[\frac{t^{2/m+1}}{2/m+1}-a\frac{t^{1/m+1}}{1/m+1}\right]
+=\frac{(x+a)^{m+2}}{m+2}-\frac{a(x+a)^{m+1}}{m+1}.
+\]
+(iii) 写 $x=(x+a)-a$：
+\[
+\int\bigl[(x+a)^{m+1}-a(x+a)^{m}\bigr]dx
+=\frac{(x+a)^{m+2}}{m+2}-\frac{a(x+a)^{m+1}}{m+1}.
+\]
+(ii)、(iii) 相同；把 (i) 中的 $x$ 写成 $(x+a)-a$，$(x+a)^{m+2}$ 的系数成为 $\frac1{m+1}-\frac1{(m+1)(m+2)}=\frac1{m+2}$，(i) 也化为同一表达式。三者完全一致。特殊情形：$m=0$ 时积分为 $x^{2}/2$；$m=-1$ 时 $\int\frac{x}{x+a}dx=x-a\log|x+a|$；$m=-2$ 时 $\int\frac{x}{(x+a)^{2}}dx=\log|x+a|+\frac{a}{x+a}$，三法同样一致（(ii) 在 $m=0$ 不适用）。
+
+\solhead{XLIX}{4}
+证明 $\int dx/y^{3}=(ax+b)/(\Delta y)$ 与 $\int x\,dx/y^{3}=-(bx+c)/(\Delta y)$，其中 $y^{2}=ax^{2}+2bx+c$，$\Delta=ac-b^{2}$（§130 的记号）。注意 $y^{2}=\bigl[(ax+b)^{2}+\Delta\bigr]/a$。
+第一式：令 $ax+b=1/t$（$a\ne0$），$dx=-dt/(at^{2})$。在 $a>0$、$t>0$ 的分支上 $y=\sqrt{1+\Delta t^{2}}/(\sqrt{a}\,t)$，于是
+\[
+\int\frac{dx}{y^{3}}=-\sqrt{a}\int\frac{t\,dt}{(1+\Delta t^{2})^{3/2}}
+=\frac{\sqrt{a}}{\Delta\sqrt{1+\Delta t^{2}}}
+=\frac{ax+b}{\Delta y},
+\]
+因为 $\int t(1+\Delta t^{2})^{-3/2}dt=-1/(\Delta\sqrt{1+\Delta t^{2}})$。
+第二式：令 $x=1/u$，$dx=-du/u^{2}$，$y^{2}=(cu^{2}+2bu+a)/u^{2}$，在相应分支上
+\[
+\int\frac{x\,dx}{y^{3}}=-\int\frac{du}{(cu^{2}+2bu+a)^{3/2}}
+=-\frac{cu+b}{\Delta\sqrt{cu^{2}+2bu+a}}
+=-\frac{bx+c}{\Delta y},
+\]
+因为 $\frac{d}{du}\frac{cu+b}{\Delta\sqrt{cu^{2}+2bu+a}}=\frac{1}{(cu^{2}+2bu+a)^{3/2}}$（分子化简用 $\Delta=ac-b^{2}$）。
+两式在一切分支上均可直接求导验证：$\frac{d}{dx}\frac{ax+b}{\Delta y}=\frac{ay^{2}-(ax+b)^{2}}{\Delta y^{3}}=\frac1{y^{3}}$，$\frac{d}{dx}\bigl(-\frac{bx+c}{\Delta y}\bigr)=-\frac{by^{2}-(bx+c)(ax+b)}{\Delta y^{3}}=\frac{x}{y^{3}}$，因 $by^{2}-(bx+c)(ax+b)=-\Delta x$。
+
+\solhead{XLIX}{5}
+用三种方法计算 $\int dx/\sqrt{(x-a)(b-x)}$（$b>a$，$a<x<b$）。
+(i) 配方：$(x-a)(b-x)=r^{2}-(x-m)^{2}$，其中 $m=(a+b)/2$，$r=(b-a)/2$。由 §135 (3)，
+\[
+\int\frac{dx}{\sqrt{(x-a)(b-x)}}=\arcsin\frac{x-m}{r}
+=\arcsin\frac{2x-a-b}{b-a}+C.
+\]
+(ii) 令 $(b-x)/(x-a)=t^{2}$（$t>0$）：$x=(b+at^{2})/(1+t^{2})$，$dx=-2(b-a)t\,dt/(1+t^{2})^{2}$，$\sqrt{(x-a)(b-x)}=(b-a)t/(1+t^{2})$，故被积式化为 $-2\,dt/(1+t^{2})$，积分 $=-2\arctan t+C=-2\arctan\sqrt{(b-x)/(x-a)}+C$。
+(iii) 令 $x=a\cos^{2}\theta+b\sin^{2}\theta$（$0<\theta<\pi/2$）：$dx=2(b-a)\sin\theta\cos\theta\,d\theta$，$\sqrt{(x-a)(b-x)}=(b-a)\sin\theta\cos\theta$，被积式化为 $2\,d\theta$，积分 $=2\theta+C=2\arcsin\sqrt{(x-a)/(b-a)}+C$。
+三者只差常数：由 $\sin^{2}\theta=(x-a)/(b-a)$ 得 $(2x-a-b)/(b-a)=-\cos2\theta=\sin(2\theta-\pi/2)$，故 (i) $=2\theta-\pi/2$；又 $t=\cot\theta$，故 (ii) $=-2(\pi/2-\theta)=2\theta-\pi$。
+
+\solhead{XLIX}{6}
+求 $\sqrt{(x-a)(b-x)}$ 与 $\sqrt{(b-x)/(x-a)}$ 的积分（$b>a$）。
+前者用习题 5 的 $m,r$ 与 $u=x-m$，由习题 1 第三式：
+\[
+\int\sqrt{(x-a)(b-x)}\,dx
+=\frac{x-m}{2}\sqrt{(x-a)(b-x)}+\frac{r^{2}}{2}\arcsin\frac{x-m}{r}+C,
+\]
+即 $\frac{2x-a-b}{4}\sqrt{(x-a)(b-x)}+\frac{(b-a)^{2}}{8}\arcsin\frac{2x-a-b}{b-a}+C$。
+后者令 $t=\sqrt{(b-x)/(x-a)}$（如习题 5 (ii)）：$dx=-2(b-a)t\,dt/(1+t^{2})^{2}$，积分化为
+\[
+-2(b-a)\int\frac{t^{2}\,dt}{(1+t^{2})^{2}}
+=-(b-a)\left[\arctan t-\frac{t}{1+t^{2}}\right]+C,
+\]
+因 $\int t^{2}(1+t^{2})^{-2}dt=\frac12\bigl[\arctan t-t/(1+t^{2})\bigr]$。而 $(b-a)t/(1+t^{2})=\sqrt{(x-a)(b-x)}$，故
+\[
+\int\sqrt{\frac{b-x}{x-a}}\,dx
+=\sqrt{(x-a)(b-x)}-(b-a)\arctan\sqrt{\frac{b-x}{x-a}}+C,
+\]
+可求导验算。
+
+\solhead{XLIX}{7}
+证明 $\int dx/(\sqrt{x+a}+\sqrt{x+b})=\frac12\sqrt{a-b}\,\bigl(t+1/(3t^{3})\bigr)$（$a>b$），其中 $2x+a+b=\frac12(a-b)\{t^{2}+(1/t)^{2}\}$。由该关系，
+\[
+x+a=\frac{a-b}{4}\Bigl(t+\frac1t\Bigr)^{2},\qquad
+x+b=\frac{a-b}{4}\Bigl(t-\frac1t\Bigr)^{2}.
+\]
+在 $t>1$ 分支上 $\sqrt{x+a}+\sqrt{x+b}=\sqrt{a-b}\,t$，而 $2dx=\frac12(a-b)(2t-2t^{-3})dt$，即 $dx=\frac{a-b}{2}(t-t^{-3})dt$。于是被积式化为 $\frac{\sqrt{a-b}}{2}(1-t^{-4})dt$，积分即 $\frac12\sqrt{a-b}\,(t+1/(3t^{3}))+C$。
+另一法：分子分母同乘 $\sqrt{x+a}-\sqrt{x+b}$，积分化为
+$\frac{2}{3(a-b)}\bigl[(x+a)^{3/2}-(x+b)^{3/2}\bigr]$；代入上面 $x\pm$ 的表达式，$(t+1/t)^{3}-(t-1/t)^{3}=6t+2/t^{3}$，即得同一结果。
+
+\solhead{XLIX}{8}
+找代换把 $\int dx/\bigl[(x+a)^{3/2}+(x-a)^{3/2}\bigr]$ 化为有理函数的积分。令
+\[
+t=\sqrt{x+a}+\sqrt{x-a}\qquad(x>a).
+\]
+则 $\sqrt{x+a}-\sqrt{x-a}=2a/t$，故 $\sqrt{x+a}=(t+2a/t)/2$，$x=t^{2}/4+a^{2}/t^{2}$，$dx=\bigl(t/2-2a^{2}/t^{3}\bigr)dt$。又记 $s=\sqrt{x+a}$、$r=\sqrt{x-a}$，
+\[
+s^{3}+r^{3}=(s+r)(s^{2}-sr+r^{2})=t\,(2x-sr)
+=t\left(\frac{t^{2}}{4}+\frac{3a^{2}}{t^{2}}\right)=\frac{t^{4}+12a^{2}}{4t},
+\]
+因为 $sr=(t^{2}-2x)/2$。于是
+\[
+\int\frac{dx}{(x+a)^{3/2}+(x-a)^{3/2}}
+=\int\frac{2(t^{4}-4a^{2})}{t^{2}(t^{4}+12a^{2})}\,dt,
+\]
+右端是有理函数的积分，可用部分分式（§130）求出。
+
+\solhead{XLIX}{9}
+证明 $\int R\{x,\sqrt[n]{ax+b}\}\,dx$ 经 $ax+b=y^{n}$ 有理化（$a\ne0$）。此时 $x=(y^{n}-b)/a$，$\sqrt[n]{ax+b}=y$，$dx=ny^{n-1}dy/a$，三者都是 $y$ 的有理函数（$x$ 与 $dx/dy$ 甚至是多项式），故 $R\{x,y\}\,dx/dy$ 是 $y$ 的有理函数，积分化为有理函数的积分。
+
+\solhead{XLIX}{10}
+反复分部积分的公式。由 §138，
+\[
+\int f''F\,dx=f'F-\int f'F'\,dx=f'F-fF'+\int fF''\,dx.
+\]
+一般地断言
+\[
+\int f^{(n)}F\,dx=\sum_{k=0}^{n-1}(-1)^{k}f^{(n-1-k)}F^{(k)}+(-1)^{n}\int fF^{(n)}\,dx,
+\]
+即题中公式。对 $n$ 归纳：$n=1$ 是 §138。设对 $n$ 成立，对余项 $(-1)^{n}\int fF^{(n)}dx$ 再分部积分（或把公式用于 $f'$ 与 $F$ 并整理），即得 $n+1$ 的公式；等价地，对右端求导，相邻项两两抵消，只剩 $f^{(n)}F$，这也直接验证了公式。
+
+\solhead{XLIX}{11}
+二项微分式 $\int(1+x)^{p}x^{q}\,dx$（$p,q$ 有理）在三种情形可有理化。
+(i) $p$ 为整数：设 $s$ 为 $q$ 的分母，令 $x=u^{s}$。则 $x^{q}=u^{qs}$（$qs$ 为整数），$dx=su^{s-1}du$，被积式化为 $s(1+u^{s})^{p}u^{qs+s-1}du$，是 $u$ 的有理函数（$p$ 为负整数时仍为有理函数）。
+(ii) $q$ 为整数：设 $s$ 为 $p$ 的分母，令 $1+x=t^{s}$。则 $(1+x)^{p}=t^{ps}$，$x^{q}=(t^{s}-1)^{q}$，$dx=st^{s-1}dt$，被积式是有理函数。
+(iii) $p+q$ 为整数：设 $s$ 为 $p$ 的分母，令 $1+x=xt^{s}$，即 $x=1/(t^{s}-1)$，$1+x=t^{s}/(t^{s}-1)$。则
+\[
+(1+x)^{p}x^{q}=t^{ps}(t^{s}-1)^{-(p+q)},\qquad
+dx=-\frac{st^{s-1}}{(t^{s}-1)^{2}}dt,
+\]
+因 $ps$ 与 $p+q$ 都是整数，被积式是 $t$ 的有理函数。三情形都化为 §130 的有理函数积分。（这正是切比雪夫关于二项微分式初等可积的三种情形。）
+
+\solhead{XLIX}{12}
+把 $\int x^{m}(ax^{n}+b)^{q}\,dx$ 化为习题 11 的积分。令 $ax^{n}=bt$，则 $ax^{n}+b=b(t+1)$，$x=(bt/a)^{1/n}$，
+\[
+x^{m}dx=\Bigl(\frac{b}{a}\Bigr)^{(m+1)/n}\frac1n\,t^{(m+1)/n-1}dt.
+\]
+于是积分等于常数倍的 $\int t^{(m+1)/n-1}(1+t)^{q}\,dt$，即习题 11 中指数 $p=q$、$q$ 换成 $(m+1)/n-1$ 的形式。故当 $q$、$(m+1)/n$ 或 $q+(m+1)/n$ 为整数时可有理化。题中提示说实际计算常用递推公式（杂题 VI 第 39 题），与此并不矛盾。
+
+\solhead{XLIX}{13}
+把 $\int R\{x,\sqrt{ax+b},\sqrt{cx+d}\}\,dx$ 有理化。题面所给代换第二项符号有误（见下），正确代换为
+\[
+4x=-\frac{b}{a}\Bigl\{t+\frac1t\Bigr\}^{2}+\frac{d}{c}\Bigl\{t-\frac1t\Bigr\}^{2}
+\qquad(a,c\ne0).
+\]
+直接验算：
+\[
+ax+b=\frac{ad-bc}{4c}\Bigl(t-\frac1t\Bigr)^{2},\qquad
+cx+d=\frac{ad-bc}{4a}\Bigl(t+\frac1t\Bigr)^{2}.
+\]
+例如第一式：$ax+b=-\frac{b}{4}(t+1/t)^{2}+\frac{ad}{4c}(t-1/t)^{2}+b
+=\bigl[(ad-bc)(t^{2}+1/t^{2})-2(ad-bc)\bigr]/(4c)$。于是 $\sqrt{ax+b}$、$\sqrt{cx+d}$ 都是 $t$ 的有理函数乘以常数 $\sqrt{ad-bc}$（在相应分支上），$x$ 与 $dx/dt$ 也是 $t$ 的有理函数，故积分化为有理函数的积分。
+% ERRATA: XLIX.13 printed substitution has $-(d/c)\{t-(1/t)\}^2$; with the minus sign, e.g. $a=c=d=1$, $b=0$, $cx+d=1-\{t-(1/t)\}^2/4$ is not the square of a rational function. The sign should be $+$.
+
+\solhead{XLIX}{14}
+把 $\int R(x,y)\,dx$（$y^{2}(x-y)=x^{2}$）有理化。令 $y=tx$（过原点的直线与曲线相交），则 $t^{2}x^{2}\cdot x(1-t)=x^{2}$，当 $x\ne0$ 时
+\[
+x=\frac{1}{t^{2}(1-t)},\qquad y=\frac{1}{t(1-t)},
+\]
+都是 $t$ 的有理函数，$dx/dt$ 亦然，故 $R(x,y)dx$ 化为 $t$ 的有理函数的积分。
+
+\solhead{XLIX}{15}
+同样化简 (a) $y(x-y)^{2}=x$ 与 (b) $(x^{2}+y^{2})^{2}=a^{2}(x^{2}-y^{2})$。
+(a) 令 $x-y=t$，则 $yt^{2}=x=y+t$，故 $y(t^{2}-1)=t$，
+\[
+y=\frac{t}{t^{2}-1},\qquad x=\frac{t^{3}}{t^{2}-1},
+\]
+为 $t$ 的有理函数，积分有理化。
+(b) 令 $x^{2}+y^{2}=t(x-y)$。记 $d=x-y$，则由曲线方程 $t^{2}d^{2}=a^{2}d(x+y)$，得 $x+y=t^{2}d/a^{2}$；又 $x^{2}+y^{2}=\bigl[(x+y)^{2}+d^{2}\bigr]/2=td$，代入得 $d\,(t^{4}/a^{4}+1)/2=t$，即 $d=2a^{4}t/(t^{4}+a^{4})$。于是
+\[
+x=\frac{(x+y)+d}{2}=\frac{a^{2}t(t^{2}+a^{2})}{t^{4}+a^{4}},\qquad
+y=\frac{(x+y)-d}{2}=\frac{a^{2}t(t^{2}-a^{2})}{t^{4}+a^{4}},
+\]
+与题中提示一致，$x,y,dx/dt$ 都是 $t$ 的有理函数，积分有理化。
+
+\solhead{XLIX}{16}
+若 $y(x-y)^{2}=x$，证明 $\int dx/(x-3y)=\frac12\log\{(x-y)^{2}-1\}$。用习题 15 (a) 的参数 $t=x-y$：$x=t^{3}/(t^{2}-1)$，$y=t/(t^{2}-1)$，
+\[
+\frac{dx}{dt}=\frac{t^{4}-3t^{2}}{(t^{2}-1)^{2}},\qquad
+x-3y=\frac{t^{3}-3t}{t^{2}-1},
+\]
+故 $\dfrac{dx}{x-3y}=\dfrac{t\,dt}{t^{2}-1}$，积分 $=\frac12\log|t^{2}-1|+C=\frac12\log|(x-y)^{2}-1|+C$，即题中公式（差一常数，绝对值按分支取）。
+
+\solhead{XLIX}{17}
+若 $(x^{2}+y^{2})^{2}=2c^{2}(x^{2}-y^{2})$，证明 $\int\dfrac{dx}{y(x^{2}+y^{2}+c^{2})}=-\dfrac1{c^{2}}\log\dfrac{x^{2}+y^{2}}{x-y}$。用习题 15 (b) 的参数（其中 $a^{2}$ 换成 $2c^{2}$）：记 $A=2c^{2}$，
+\[
+x=\frac{At(t^{2}+A)}{t^{4}+A^{2}},\qquad
+y=\frac{At(t^{2}-A)}{t^{4}+A^{2}},\qquad x^{2}+y^{2}=t(x-y).
+\]
+于是 $(x^{2}+y^{2})/(x-y)=t$，右端即 $-\frac1{c^{2}}\log t$。记 $D=t^{4}+A^{2}$，则 $x^{2}+y^{2}=2A^{2}t^{2}/D$，
+\[
+x^{2}+y^{2}+c^{2}=\frac{A(t^{4}+4At^{2}+A^{2})}{2D},\qquad
+\frac{dx}{dt}=-\frac{A(t^{2}-A)(t^{4}+4At^{2}+A^{2})}{D^{2}},
+\]
+后一式由对 $x=At(t^{2}+A)/D$ 求导、分子因式分解 $-t^{6}-3At^{4}+3A^{2}t^{2}+A^{3}=-(t^{2}-A)(t^{4}+4At^{2}+A^{2})$ 得到。于是
+\[
+\frac{1}{y(x^{2}+y^{2}+c^{2})}\frac{dx}{dt}
+=\frac{-A(t^{2}-A)(t^{4}+4At^{2}+A^{2})/D^{2}}
+{A^{2}t(t^{2}-A)(t^{4}+4At^{2}+A^{2})/(2D^{2})}
+=-\frac{2}{At}=-\frac{1}{c^{2}t},
+\]
+积分即 $-\frac1{c^{2}}\log|t|+C$，与题中公式一致（差一常数）。
+
+\exgroup{L}
+\solhead{L}{1}
+求三个 $\int dx/\bigl[(x-p)\sqrt{ax^{2}+2bx+c}\bigr]$ 型积分。用 §139 (ii) 的代换 $x-p=1/t$。
+其一：$t=1/x$，$dx=-dt/t^{2}$，在 $x>0$ 分支上被积式化为 $-dt/\sqrt{3t^{2}+2t+1}$。由 §135，
+$\int dt/\sqrt{3t^{2}+2t+1}=\frac1{\sqrt3}\log\bigl|3t+1+\sqrt{9t^{2}+6t+3}\bigr|+C$，故
+\[
+\int\frac{dx}{x\sqrt{x^{2}+2x+3}}
+=-\frac1{\sqrt3}\log\left|\frac{x+3+\sqrt3\sqrt{x^{2}+2x+3}}{x}\right|+C.
+\]
+其二：$t=1/(x-1)$，被积式化为 $-dt/\sqrt{2t^{2}+2t+1}$，
+$\int dt/\sqrt{2t^{2}+2t+1}=\frac1{\sqrt2}\log\bigl|2t+1+\sqrt{4t^{2}+4t+2}\bigr|+C$，故
+\[
+\int\frac{dx}{(x-1)\sqrt{x^{2}+1}}
+=-\frac1{\sqrt2}\log\left|\frac{x+1+\sqrt2\sqrt{x^{2}+1}}{x-1}\right|+C.
+\]
+其三：$t=1/(x+1)$，$1+2x-x^{2}=(-2t^{2}+4t-1)/t^{2}$，被积式化为 $-dt/\sqrt{-2t^{2}+4t-1}$。配方 $-2t^{2}+4t-1=1-2(t-1)^{2}$，
+$\int dt/\sqrt{1-2(t-1)^{2}}=\frac1{\sqrt2}\arcsin\bigl(\sqrt2(t-1)\bigr)$，故
+\[
+\int\frac{dx}{(x+1)\sqrt{1+2x-x^{2}}}
+=\frac1{\sqrt2}\arcsin\frac{\sqrt2\,x}{x+1}+C.
+\]
+三式均可求导验算（其他分支差常数或符号）。
+
+\solhead{L}{2}
+证明 $\int\dfrac{dx}{(x-p)\sqrt{(x-p)(x-q)}}=\dfrac{2}{q-p}\sqrt{\dfrac{x-q}{x-p}}$。令 $u=\sqrt{(x-q)/(x-p)}$，则 $u^{2}=1+(p-q)/(x-p)$，$2u\,du=(q-p)dx/(x-p)^{2}$。在取带符号根号 $\sqrt{(x-p)(x-q)}=(x-p)u$ 的分支上，被积式 $=dx/\bigl[(x-p)^{2}u\bigr]=2\,du/(q-p)$，积分 $=2u/(q-p)+C$，即题中公式。
+
+\solhead{L}{3}
+若 $ag^{2}+ch^{2}=-\nu<0$，证明 $\int\dfrac{dx}{(hx+g)\sqrt{ax^{2}+c}}=-\dfrac1{\sqrt\nu}\arctan\dfrac{\sqrt{\nu(ax^{2}+c)}}{ch-agx}$。记 $S=\sqrt{ax^{2}+c}$，$D=ch-agx$，$u=\sqrt\nu\,S/D$。则
+\[
+\frac{du}{dx}=\sqrt\nu\,\frac{axD+agS^{2}}{SD^{2}}
+=\sqrt\nu\,\frac{ac(hx+g)}{SD^{2}},
+\]
+因 $ax(ch-agx)+ag(ax^{2}+c)=ac(hx+g)$。又
+\[
+D^{2}+\nu S^{2}=-ac(hx+g)^{2},
+\]
+因为展开后 $x^{2}$、$x$、常数项系数分别为 $a(ag^{2}+\nu)=-ach^{2}$、$-2acgh$、$c(ch^{2}+\nu)=-acg^{2}$（用 $\nu=-(ag^{2}+ch^{2})$）。于是 $1+u^{2}=-ac(hx+g)^{2}/D^{2}$，
+\[
+\frac{d}{dx}\arctan u=\frac{du/dx}{1+u^{2}}=-\frac{\sqrt\nu}{(hx+g)S},
+\]
+乘以 $-1/\sqrt\nu$ 即得被积函数，公式成立（$ac=0$ 的退化情形可直接验算或由连续性得到）。
+
+\solhead{L}{4}
+证明 $\int dx/\bigl[(x-x_{0})y\bigr]$（$y^{2}=ax^{2}+2bx+c$）的对数式与反正切式。记
+\[
+B=axx_{0}+b(x+x_{0})+c,\qquad X=y^{2},\quad X_{0}=ax_{0}^{2}+2bx_{0}+c,\quad \mu=ac-b^{2}.
+\]
+基本恒等式为 $B^{2}-XX_{0}=-\mu(x-x_{0})^{2}$（展开即得），且
+\[
+(x-x_{0})(ax_{0}+b)=B-X_{0},\qquad (x-x_{0})(ax+b)=X-B.
+\]
+情形一 $X_{0}=y_{0}^{2}>0$：令 $N=B+yy_{0}$，$u=N/(x-x_{0})$。由上面两式，
+$y(x-x_{0})N'=y(B-X_{0})+y_{0}(X-B)=(B+yy_{0})(y-y_{0})=N(y-y_{0})$，
+其中 $N'=(ax_{0}+b)+y_{0}(ax+b)/y$。故
+$\frac{u'}{u}=\frac{N'}{N}-\frac1{x-x_{0}}=-\frac{y_{0}}{(x-x_{0})y}$，
+于是 $\int dx/\bigl[(x-x_{0})y\bigr]=-\frac1{y_{0}}\log|u|+C$，即题中第一式。
+情形二 $X_{0}=-z_{0}^{2}<0$：令 $u=B/(yz_{0})$。则 $1+u^{2}=(B^{2}+y^{2}z_{0}^{2})/(y^{2}z_{0}^{2})=-\mu(x-x_{0})^{2}/(y^{2}z_{0}^{2})$（用基本恒等式），且 $u'=\bigl[(ax_{0}+b)X-B(ax+b)\bigr]/(z_{0}y^{3})$，分子乘以 $(x-x_{0})$ 后等于 $X(B+z_{0}^{2})-B(X-B)=-\mu(x-x_{0})^{2}$，故分子 $=-\mu(x-x_{0})$。于是
+\[
+\frac{d}{dx}\left[\frac1{z_{0}}\arctan u\right]
+=\frac1{z_{0}}\cdot\frac{u'}{1+u^{2}}=\frac{1}{(x-x_{0})y},
+\]
+即题中第二式（$\mu=0$ 时为退化情形，另行直接处理）。
+
+\solhead{L}{5}
+用代换 $y=\sqrt{ax^{2}+2bx+c}/(x-p)$ 证明积分化为 $\int dy/\sqrt{\lambda y^{2}-\mu}$，其中 $\lambda=ap^{2}+2bp+c$，$\mu=ac-b^{2}$。记 $X=ax^{2}+2bx+c$，$B=axp+b(x+p)+c$。由习题 4 的恒等式 $B^{2}-X\lambda=-\mu(x-p)^{2}$，得
+\[
+\lambda y^{2}-\mu=\frac{\lambda X-\mu(x-p)^{2}}{(x-p)^{2}}=\frac{B^{2}}{(x-p)^{2}}.
+\]
+又 $y=\sqrt{X}/(x-p)$ 求导得 $y'=-B/\bigl[y(x-p)^{3}\bigr]$，因为 $(ax+b)(x-p)-X=-B$。取带符号的根号 $\sqrt{\lambda y^{2}-\mu}=-B/(x-p)$，便有
+\[
+\frac{y'}{\sqrt{\lambda y^{2}-\mu}}=\frac{1}{y(x-p)^{2}}=\frac{1}{(x-p)\sqrt{X}},
+\]
+即 $\int\dfrac{dx}{(x-p)\sqrt{X}}=\int\dfrac{dy}{\sqrt{\lambda y^{2}-\mu}}$。若根号取主值，则等式差一个符号 $-\operatorname{sgn}\bigl(B/(x-p)\bigr)$；这正是题中提示所说此法虽巧妙但不如 §139 直接之处。
+
+\solhead{L}{6}
+题面所给代换 $x=(1+y^{2})/(3-y^{2})$ 并不能有理化 $\int dx/\bigl[x\sqrt{3x^{2}+2x+1}\bigr]$：代入得
+\[
+3x^{2}+2x+1=\frac{2(y^{4}+2y^{2}+9)}{(3-y^{2})^{2}},
+\]
+分子不是有理函数的平方。正确的欧拉代换是令 $\sqrt{3x^{2}+2x+1}=1+yx$，即
+\[
+x=\frac{2(y-1)}{3-y^{2}},\qquad
+\sqrt{3x^{2}+2x+1}=\frac{y^{2}-2y+3}{3-y^{2}},\qquad
+dx=\frac{2(y^{2}-2y+3)}{(3-y^{2})^{2}}dy,
+\]
+于是被积式化为 $dy/(y-1)$，积分 $=\log|y-1|+C
+=\log\left|\dfrac{\sqrt{3x^{2}+2x+1}-1}{x}-1\right|+C$，可求导验算。
+% ERRATA: L.6 printed substitution $x=(1+y^2)/(3-y^2)$ does not rationalise the integral; see above. A correct substitution is $x=2(y-1)/(3-y^2)$.
+
+\solhead{L}{7}
+计算 $\int\dfrac{(x+1)\,dx}{(x^{2}+4)\sqrt{x^{2}+9}}$。拆成两部分。第一部分令 $s=\sqrt{x^{2}+9}$，$x\,dx=s\,ds$，$x^{2}+4=s^{2}-5$：
+\[
+\int\frac{x\,dx}{(x^{2}+4)\sqrt{x^{2}+9}}=\int\frac{ds}{s^{2}-5}
+=\frac{1}{2\sqrt5}\log\left|\frac{s-\sqrt5}{s+\sqrt5}\right|+C.
+\]
+第二部分令 $u=x/\sqrt{x^{2}+9}$。则 $du=(1-u^{2})dx/\sqrt{x^{2}+9}$，且 $x^{2}+4=(5u^{2}+4)/(1-u^{2})$，故
+\[
+\int\frac{dx}{(x^{2}+4)\sqrt{x^{2}+9}}=\int\frac{du}{5u^{2}+4}
+=\frac{1}{2\sqrt5}\arctan\frac{\sqrt5\,u}{2}+C.
+\]
+合计
+\[
+\int\frac{(x+1)\,dx}{(x^{2}+4)\sqrt{x^{2}+9}}
+=\frac{1}{2\sqrt5}\log\left|\frac{\sqrt{x^{2}+9}-\sqrt5}{\sqrt{x^{2}+9}+\sqrt5}\right|
++\frac{1}{2\sqrt5}\arctan\frac{\sqrt5\,x}{2\sqrt{x^{2}+9}}+C.
+\]
+
+\solhead{L}{8}
+计算 $\int\dfrac{dx}{(5x^{2}+12x+8)\sqrt{5x^{2}+2x-7}}$。按题中提示用 §139 的方法：$\mu,\nu$ 满足 $\xi^{2}+3\xi+2=0$，取 $\mu=-2$、$\nu=-1$，代换 $x=-(2t+1)/(t+1)$ 把积分化为
+\[
+-\int\frac{dt}{(4t^{2}+1)\sqrt{9t^{2}-4}}
+-\int\frac{t\,dt}{(4t^{2}+1)\sqrt{9t^{2}-4}}.
+\]
+第一个积分令 $u=t/\sqrt{9t^{2}-4}$，由 §139 (6) 后的公式（$\alpha=4,\beta=1,\gamma=9,\delta=-4$）化为 $\int du/(1-25u^{2})=\frac1{10}\log\bigl|\frac{1+5u}{1-5u}\bigr|$。第二个积分令 $v=1/\sqrt{9t^{2}-4}$：$t\,dt=-dv/(9v^{3})$，$4t^{2}+1=(4+25v^{2})/(9v^{2})$，故被积式化为 $-dv/(4+25v^{2})$，积分 $=-\frac1{10}\arctan\frac{5v}{2}$。于是
+\[
+\int\frac{dx}{(5x^{2}+12x+8)\sqrt{5x^{2}+2x-7}}
+=-\frac1{10}\log\left|\frac{1+5u}{1-5u}\right|
++\frac1{10}\arctan\frac{5v}{2}+C,
+\]
+其中 $t=-(x+1)/(x+2)$，$u=t/\sqrt{9t^{2}-4}$，$v=1/\sqrt{9t^{2}-4}$。
+
+\solhead{L}{9}
+计算两个 §139 型积分。
+其一 $\int\dfrac{(x+1)\,dx}{(2x^{2}-2x+1)\sqrt{3x^{2}-2x+1}}$：此处 $\mu,\nu$ 的方程为 $-\xi^{2}+\xi=0$，取 $\mu=1$、$\nu=0$，代换 $x=t/(t+1)$。则 $2x^{2}-2x+1=(t^{2}+1)/(t+1)^{2}$，$3x^{2}-2x+1=(2t^{2}+1)/(t+1)^{2}$，积分化为
+\[
+\int\frac{(2t+1)\,dt}{(t^{2}+1)\sqrt{2t^{2}+1}}
+=\int\frac{2t\,dt}{(t^{2}+1)\sqrt{2t^{2}+1}}
++\int\frac{dt}{(t^{2}+1)\sqrt{2t^{2}+1}}.
+\]
+前者令 $v=1/\sqrt{2t^{2}+1}$ 化为 $\int-2\,dv/(1+v^{2})=-2\arctan v$；后者令 $u=t/\sqrt{2t^{2}+1}$，由 §139 的公式化为 $\int du/(1-u^{2})=\frac12\log\bigl|\frac{1+u}{1-u}\bigr|$。以 $t=x/(1-x)$ 回代（取带符号根号），得
+\[
+-2\arctan\frac{1-x}{\sqrt{3x^{2}-2x+1}}
++\frac12\log\left|\frac{\sqrt{3x^{2}-2x+1}+x}{\sqrt{3x^{2}-2x+1}-x}\right|+C.
+\]
+其二 $\int\dfrac{(x-1)\,dx}{(2x^{2}-6x+5)\sqrt{7x^{2}-22x+19}}$：$\mu,\nu$ 的方程为 $\xi^{2}-3\xi+2=0$，取 $\mu=2$、$\nu=1$，代换 $x=(2t+1)/(t+1)$。则 $2x^{2}-6x+5=(t^{2}+1)/(t+1)^{2}$，$7x^{2}-22x+19=(3t^{2}+4)/(t+1)^{2}$，$x-1=t/(t+1)$，积分化为 $\int\dfrac{t\,dt}{(t^{2}+1)\sqrt{3t^{2}+4}}$。令 $v=1/\sqrt{3t^{2}+4}$，被积式化为 $-dv/(1-v^{2})$，积分 $=-\frac12\log\bigl|\frac{1+v}{1-v}\bigr|$。以 $t=(x-1)/(2-x)$ 回代，$v=(2-x)/\sqrt{7x^{2}-22x+19}$（带符号），得
+\[
+-\frac12\log\left|
+\frac{\sqrt{7x^{2}-22x+19}+2-x}{\sqrt{7x^{2}-22x+19}-2+x}
+\right|+C.
+\]
+两式均可求导验算。
+
+\solhead{L}{10}
+证明 $\int R(x,y)\,dx$（$y^{2}=ax^{2}+2bx+c$）经 $t=(x-p)/(y+q)$ 有理化，其中 $(p,q)$ 在圆锥曲线上。记 $X=x-p$，$Y=y-q$。由 $q^{2}=ap^{2}+2bp+c$，曲线方程化为
+\[
+Y^{2}+2qY=aX^{2}+2(ap+b)X.
+\]
+而 $t=X/(y+q)=X/(Y+2q)$，即 $X=t(Y+2q)$。代入上式并约去 $X$（$X\ne0$）得 $Y/t=aX+2(ap+b)$，即 $Y=atX+2(ap+b)t$；再代回 $X=t(Y+2q)$ 解出
+\[
+X=\frac{2t\bigl[(ap+b)t+q\bigr]}{1-at^{2}},\qquad
+x=p+X,\quad y=q+atX+2(ap+b)t,
+\]
+故 $x$、$y$、$dx/dt$ 都是 $t$ 的有理函数，$R(x,y)dx$ 化为有理函数的积分。这与 §134 中过定点作斜率 $t$ 直线的参数化本质相同（此处的 $t$ 是斜率的倒数一类量），题中提示的 $t=(x-p)/(y-q)$ 亦然。
+
+
+% ===== ch06-07a.tex =====
+% 本块为第六章续（§140--146），不写 \chapter。
+% 约定：不定积分一律略去任意常数 $+C$；对数积分在被积函数有定义的每个区间上理解，
+% 不同区间上的常数可以不同。
+
+\exgroup{LI}
+
+\solhead{LI}{1}
+题意：求 $\int\sin^{3}x\cos^{2}2x\,dx$，正文已给出两种算法，这里核对并说明两结果只差常数。
+
+由 $\sin^{3}x=\frac14(3\sin x-\sin3x)$ 与 $\cos^{2}2x=\frac12(1+\cos4x)$，
+再用积化和差 $\sin x\cos4x=\frac12(\sin5x-\sin3x)$、
+$\sin3x\cos4x=\frac12(\sin7x-\sin x)$，得
+\[
+\sin^{3}x\cos^{2}2x
+=\frac1{16}\bigl(7\sin x-5\sin3x+3\sin5x-\sin7x\bigr),
+\]
+逐项积分得
+\[
+\int\sin^{3}x\cos^{2}2x\,dx
+=-\frac7{16}\cos x+\frac5{48}\cos3x-\frac3{80}\cos5x+\frac1{112}\cos7x.
+\]
+另一算法：$\cos2x=2\cos^{2}x-1$，$\sin^{2}x=1-\cos^{2}x$，故被积函数等于
+$(4\cos^{4}x-4\cos^{2}x+1)(1-\cos^{2}x)\sin x$；令 $t=\cos x$，
+$dt=-\sin x\,dx$，而
+$(4t^{4}-4t^{2}+1)(1-t^{2})=-(4t^{6}-8t^{4}+5t^{2}-1)$，两个负号相消，得
+\[
+\int\sin^{3}x\cos^{2}2x\,dx
+=\int(4t^{6}-8t^{4}+5t^{2}-1)\,dt
+=\frac47\cos^{7}x-\frac85\cos^{5}x+\frac53\cos^{3}x-\cos x.
+\]
+把第一种结果中的 $\cos3x,\cos5x,\cos7x$ 用 $\cos x$ 的多项式展开，
+即得第二种结果（事实上两式恒等：导数相同，且在 $x=0$ 处同为
+$-\frac{38}{105}$）。
+
+\solhead{LI}{2}
+题意：积分九个三角函数的乘积。方法都是积化和差或降幂，
+把被积函数化为 $\cos kx$、$\sin kx$ 的有限和后逐项积分；
+$\cos^{5}x\sin^{7}x$ 则用代换 $t=\cos x$ 更快。
+
+(1) $\cos ax\cos bx=\frac12[\cos(a-b)x+\cos(a+b)x]$。若 $a\ne\pm b$，
+\[
+\int\cos ax\cos bx\,dx
+=\frac12\left\{\frac{\sin(a-b)x}{a-b}+\frac{\sin(a+b)x}{a+b}\right\}.
+\]
+若 $b=\pm a\ne0$，被积函数为 $\cos^{2}ax$，积分是
+$\frac{x}{2}+\frac{\sin2ax}{4a}$；若 $a=b=0$，积分是 $x$。
+
+(2) $\sin ax\sin bx=\frac12[\cos(a-b)x-\cos(a+b)x]$。若 $a\ne\pm b$，
+\[
+\int\sin ax\sin bx\,dx
+=\frac12\left\{\frac{\sin(a-b)x}{a-b}-\frac{\sin(a+b)x}{a+b}\right\}.
+\]
+若 $b=a\ne0$，得 $\frac{x}{2}-\frac{\sin2ax}{4a}$；
+若 $b=-a\ne0$，被积函数为 $-\sin^{2}ax$，得 $-\frac{x}{2}+\frac{\sin2ax}{4a}$；
+若 $a=b=0$，积分是 $0$。
+
+(3) $\cos ax\sin bx=\frac12[\sin(a+b)x+\sin(b-a)x]$。若 $a\ne\pm b$，
+\[
+\int\cos ax\sin bx\,dx
+=-\frac12\left\{\frac{\cos(a+b)x}{a+b}+\frac{\cos(b-a)x}{b-a}\right\}.
+\]
+若 $b=a\ne0$，得 $\frac{\sin^{2}ax}{2a}$；若 $b=-a\ne0$，得 $-\frac{\sin^{2}ax}{2a}$。
+
+(4) $\displaystyle\int\cos^{2}x\,dx=\int\frac{1+\cos2x}{2}\,dx
+=\frac{x}{2}+\frac{\sin2x}{4}$。
+
+(5) $\displaystyle\int\sin^{3}x\,dx
+=\int\frac{3\sin x-\sin3x}{4}\,dx
+=-\frac{3\cos x}{4}+\frac{\cos3x}{12}$
+（也可写成 $-\cos x+\frac13\cos^{3}x$，两者只差常数）。
+
+(6) $\cos^{4}x=\frac38+\frac12\cos2x+\frac18\cos4x$，故
+\[
+\int\cos^{4}x\,dx=\frac{3x}{8}+\frac{\sin2x}{4}+\frac{\sin4x}{32}.
+\]
+
+(7) $\cos x\cos2x=\frac12(\cos3x+\cos x)$，再乘 $\cos3x$ 并积化和差，
+\[
+\cos x\cos2x\cos3x
+=\frac14+\frac14\cos2x+\frac14\cos4x+\frac14\cos6x,
+\]
+故
+\[
+\int\cos x\cos2x\cos3x\,dx
+=\frac{x}{4}+\frac{\sin2x}{8}+\frac{\sin4x}{16}+\frac{\sin6x}{24}.
+\]
+
+(8) $\cos^{3}2x=\frac14(3\cos2x+\cos6x)$，$\sin^{2}3x=\frac12(1-\cos6x)$，
+相乘并积化和差得
+\[
+\cos^{3}2x\sin^{2}3x
+=-\frac1{16}+\frac38\cos2x-\frac3{16}\cos4x+\frac18\cos6x
+-\frac3{16}\cos8x-\frac1{16}\cos12x,
+\]
+故
+\[
+\int\cos^{3}2x\sin^{2}3x\,dx
+=-\frac{x}{16}+\frac{3\sin2x}{16}-\frac{3\sin4x}{64}
++\frac{\sin6x}{48}-\frac{3\sin8x}{128}-\frac{\sin12x}{192}.
+\]
+
+(9) 令 $t=\cos x$，则 $\sin^{7}x\,dx=-\sin^{6}x\,dt=-(1-t^{2})^{3}\,dt$，于是
+\[
+\int\cos^{5}x\sin^{7}x\,dx
+=-\int t^{5}(1-t^{2})^{3}\,dt
+=-\frac{\cos^{6}x}{6}+\frac{3\cos^{8}x}{8}
+-\frac{3\cos^{10}x}{10}+\frac{\cos^{12}x}{12}.
+\]
+
+\exgroup{LII}
+
+\solhead{LII}{1}
+题意：积分六个「多项式 $\times$ 三角函数」。先把三角部分化为
+$\cos kx$、$\sin kx$ 的有限和，再用分部积分的基本公式
+\begin{align*}
+\int x\cos kx\,dx
+&=\frac{x\sin kx}{k}+\frac{\cos kx}{k^{2}},\\
+\int x^{2}\cos kx\,dx
+&=\Bigl(\frac{x^{2}}{k}-\frac{2}{k^{3}}\Bigr)\sin kx
++\frac{2x}{k^{2}}\cos kx
+\quad(k\ne0),
+\end{align*}
+\[
+\int x^{3}\sin kx\,dx
+=-\frac{x^{3}\cos kx}{k}+\frac{3x^{2}\sin kx}{k^{2}}
++\frac{6x\cos kx}{k^{3}}-\frac{6\sin kx}{k^{4}}\quad(k\ne0),
+\]
+这些都由 §142 的递推反复分部积分得到。
+
+(1) $\displaystyle\int x\sin x\,dx=-x\cos x+\sin x$。
+
+(2) $\displaystyle\int x^{2}\cos x\,dx=x^{2}\sin x+2x\cos x-2\sin x$。
+
+(3) $x^{2}\cos^{2}x=\frac{x^{2}}2+\frac{x^{2}\cos2x}2$，故
+\[
+\int x^{2}\cos^{2}x\,dx
+=\frac{x^{3}}6+\frac{x^{2}\sin2x}{4}+\frac{x\cos2x}{4}-\frac{\sin2x}{8}.
+\]
+
+(4) $\sin^{2}x\sin^{2}2x
+=\frac14-\frac18\cos2x-\frac14\cos4x+\frac18\cos6x$
+（由 $\sin^{2}x=\frac{1-\cos2x}2$、$\sin^{2}2x=\frac{1-\cos4x}2$ 相乘积化和差），故
+\begin{align*}
+\int x^{2}\sin^{2}x\sin^{2}2x\,dx
+=\frac{x^{3}}{12}
+&-\frac18\Bigl[\Bigl(\frac{x^{2}}2-\frac14\Bigr)\sin2x+\frac{x}{2}\cos2x\Bigr]\\
+&-\frac14\Bigl[\Bigl(\frac{x^{2}}4-\frac1{32}\Bigr)\sin4x+\frac{x}{8}\cos4x\Bigr]\\
+&+\frac18\Bigl[\Bigl(\frac{x^{2}}6-\frac1{108}\Bigr)\sin6x+\frac{x}{18}\cos6x\Bigr].
+\end{align*}
+
+(5) $\sin^{2}x\cos^{4}x
+=\frac1{16}+\frac1{32}\cos2x-\frac1{16}\cos4x-\frac1{32}\cos6x$，故
+\[
+\int x\sin^{2}x\cos^{4}x\,dx
+=\frac{x^{2}}{32}+\frac{x\sin2x}{64}+\frac{\cos2x}{128}
+-\frac{x\sin4x}{64}-\frac{\cos4x}{256}
+-\frac{x\sin6x}{192}-\frac{\cos6x}{1152}.
+\]
+
+(6) $\sin^{3}\frac{x}{3}=\frac14\bigl(3\sin\frac{x}{3}-\sin x\bigr)$，用上面的
+$\int x^{3}\sin kx\,dx$ 公式分别取 $k=\frac13$ 与 $k=1$，得
+\begin{align*}
+\int x^{3}\sin^{3}\frac{x}{3}\,dx
+={}&\frac34\Bigl[-3x^{3}\cos\frac{x}{3}+27x^{2}\sin\frac{x}{3}
++162x\cos\frac{x}{3}-486\sin\frac{x}{3}\Bigr]\\
+&-\frac14\bigl[-x^{3}\cos x+3x^{2}\sin x+6x\cos x-6\sin x\bigr].
+\end{align*}
+
+\solhead{LII}{2}
+题意：求多项式 $P,Q$ 使 $\int\{(3x-1)\cos x+(1-2x)\sin x\}\,dx=P\cos x+Q\sin x$。
+
+对右端求导：
+$(P\cos x+Q\sin x)'=(P'+Q)\cos x+(Q'-P)\sin x$。
+于是须
+\[
+P'+Q=3x-1,\qquad Q'-P=1-2x.
+\]
+由第二式 $P$ 的一次项系数为 $2$，由第一式 $Q$ 的一次项系数为 $3$；
+设 $P=2x+p_{0}$，$Q=3x+q_{0}$，代入得
+$2+3x+q_{0}=3x-1$，$3-2x-p_{0}=1-2x$，故 $q_{0}=-3$，$p_{0}=2$。即
+\[
+P=2x+2,\qquad Q=3x-3,
+\]
+求导验算：$((2x+2)\cos x+(3x-3)\sin x)'
+=(3x-1)\cos x+(1-2x)\sin x$，正确。
+
+\solhead{LII}{3}
+题意：证明 $\int x^{n}\cos x\,dx=P_{n}\cos x+Q_{n}\sin x$，
+其中 $P_{n},Q_{n}$ 如题面所示（$n$ 为正整数）。
+
+把 $P_{n},Q_{n}$ 写成有限和（求和到指数不小于 $0$ 为止）：
+\[
+P_{n}=\sum_{2k+1\le n}(-1)^{k}\frac{n!}{(n-2k-1)!}\,x^{\,n-2k-1},
+\qquad
+Q_{n}=\sum_{2k\le n}(-1)^{k}\frac{n!}{(n-2k)!}\,x^{\,n-2k}.
+\]
+对 $P_{n}\cos x+Q_{n}\sin x$ 求导得
+$(P_{n}'+Q_{n})\cos x+(Q_{n}'-P_{n})\sin x$，只需证
+$P_{n}'+Q_{n}=x^{n}$ 与 $Q_{n}'-P_{n}=0$。
+事实上 $Q_{n}$ 中 $k=0$ 的项是 $x^{n}$，而 $k\ge1$ 的项
+$(-1)^{k}\frac{n!}{(n-2k)!}x^{n-2k}$ 恰与 $P_{n}'$ 中
+$j=k-1$ 的项
+$(-1)^{k-1}\frac{n!}{(n-2k+1)!}(n-2k+1)x^{n-2k}
+=(-1)^{k-1}\frac{n!}{(n-2k)!}x^{n-2k}$ 相消，
+故 $P_{n}'+Q_{n}=x^{n}$（末项若为常数，求导为 $0$，不影响相消）。
+同样，$Q_{n}'$ 的每一项
+$(-1)^{k}\frac{n!}{(n-2k-1)!}x^{n-2k-1}$ 正是 $P_{n}$ 的对应项，
+故 $Q_{n}'=P_{n}$。于是导数等于 $x^{n}\cos x$，证毕。
+这也正是 §142 反复分部积分的结果：每分部积分两次，
+$x$ 的幂降低 $2$，系数依次乘上 $n(n-1)$、$(n-2)(n-3)$、$\dots$
+
+\exgroup{LIII}
+
+\solhead{LIII}{1}
+题意：证明 $\int\sec x\,dx=\log|\sec x+\tan x|$ 与
+$\int\csc x\,dx=\log|\tan\frac{x}{2}|$。
+
+用 §143 的代换 $t=\tan\frac{x}{2}$：
+$\sec x=\frac{1+t^{2}}{1-t^{2}}$，$dx=\frac{2\,dt}{1+t^{2}}$，故
+\[
+\int\sec x\,dx=\int\frac{2\,dt}{1-t^{2}}
+=\log\left|\frac{1+t}{1-t}\right|.
+\]
+而 $\sec x+\tan x=\frac{1+\sin x}{\cos x}=\frac{1+t}{1-t}$
+（由 $\sin x=\frac{2t}{1+t^{2}}$、$\cos x=\frac{1-t^{2}}{1+t^{2}}$），
+故 $\int\sec x\,dx=\log|\sec x+\tan x|$。
+又 $\tan\bigl(\frac{\pi}{4}+\frac{x}{2}\bigr)=\frac{1+t}{1-t}$，
+且 $\frac{1+\sin x}{1-\sin x}=(\sec x+\tan x)^{2}$，
+这就给出题面括号中的另两种形式。
+对 $\csc x$：$\csc x=\frac{1+t^{2}}{2t}$，故
+$\int\csc x\,dx=\int\frac{dt}{t}=\log|t|=\log\bigl|\tan\frac{x}{2}\bigr|$。
+
+\solhead{LIII}{2}
+题意：核对六个基本积分。它们都由「分子是分母的导数」或直接求导得到：
+$\tan x=\frac{\sin x}{\cos x}$，分子 $\sin x$ 是 $-\cos x$ 的导数的负值，
+故 $\int\tan x\,dx=-\log|\cos x|$；同理
+$\int\cot x\,dx=\log|\sin x|$。
+$(\tan x)'=\sec^{2}x$，$(\cot x)'=-\csc^{2}x$，
+$(\sec x)'=\sec x\tan x$，$(\csc x)'=-\csc x\cot x$，
+故其余四式成立。
+
+\solhead{LIII}{3}
+题意：当 $a+b>0$ 时求 $\int\frac{dx}{a+b\cos x}$ 的两种形式，
+讨论 $a^{2}=b^{2}$ 的情形，并推出 $a+b<0$ 时的形式。
+
+令 $t=\tan\frac{x}{2}$，则
+\[
+\int\frac{dx}{a+b\cos x}
+=\int\frac{2\,dt}{(a+b)+(a-b)t^{2}}.
+\]
+若 $a^{2}>b^{2}$，由 $a+b>0$ 得 $a-b>0$（两因子乘积 $a^{2}-b^{2}>0$），
+分母是两个正系数之和，于是
+\[
+\int\frac{2\,dt}{(a+b)+(a-b)t^{2}}
+=\frac{2}{\sqrt{a^{2}-b^{2}}}
+\arctan\left\{t\sqrt{\frac{a-b}{a+b}}\right\},
+\]
+这正是第一种形式。若 $a^{2}<b^{2}$，则 $a-b<0$，写成部分分式或用
+$\int\frac{dt}{c^{2}-t^{2}}=\frac1{2c}\log\bigl|\frac{c+t}{c-t}\bigr|$，得
+\[
+\int\frac{2\,dt}{(a+b)-(b-a)t^{2}}
+=\frac{1}{\sqrt{b^{2}-a^{2}}}
+\log\left|\frac{\sqrt{b+a}+t\sqrt{b-a}}{\sqrt{b+a}-t\sqrt{b-a}}\right|,
+\]
+这正是第二种形式。两式求导都可验算回到被积函数。
+
+若 $a^{2}=b^{2}$：在 $a+b>0$ 之下只能 $b=a>0$，
+被积函数为 $\frac1{a(1+\cos x)}=\frac1{2a}\sec^{2}\frac{x}{2}$，
+积分是 $\frac1a\tan\frac{x}{2}=\frac{t}{a}$。
+（形式上的另一情形 $b=-a$ 给出 $a+b=0$，与假设不相容；
+若撇开假设，被积函数为 $\frac1{2a}\csc^{2}\frac{x}{2}$，
+积分是 $-\frac1a\cot\frac{x}{2}$。）
+% ERRATA: 原题在 a+b>0 下仍提 cosec^2(x/2) 的情形，该情形对应 b=-a、a+b=0，与假设矛盾。
+
+若 $a+b<0$，把 $(a,b)$ 换成 $(-a,-b)$ 后 $a+b$ 变号，
+积分变号，由上面结果推出：当 $a^{2}>b^{2}$（此时 $a<0$）时
+\[
+\int\frac{dx}{a+b\cos x}
+=-\frac{2}{\sqrt{a^{2}-b^{2}}}
+\arctan\left\{t\sqrt{\frac{a-b}{a+b}}\right\}
+\]
+（根号内 $\frac{a-b}{a+b}>0$）；当 $a^{2}<b^{2}$ 时
+\[
+\int\frac{dx}{a+b\cos x}
+=\frac{1}{\sqrt{b^{2}-a^{2}}}
+\log\left|\frac{\sqrt{a-b}\,t-\sqrt{-a-b}}{\sqrt{a-b}\,t+\sqrt{-a-b}}\right|;
+\]
+当 $a^{2}=b^{2}$ 时只能 $b=a<0$，积分仍是 $\frac{t}{a}$。
+注意 $t=\tan\frac{x}{2}$ 在 $x=\pi$ 处不连续，
+上述原函数只在不含 $\pi$ 的奇数倍的每个区间上成立，
+跨区间的常数须另行衔接。
+
+\solhead{LIII}{4}
+题意：由 $(a+b\cos x)(a-b\cos y)=a^{2}-b^{2}$（$a>0$，$a^{2}>b^{2}$）
+定义 $y$，证明 $x:0\to\pi$ 时可取 $y:0\to\pi$，并推出积分的反余弦形式。
+
+若 $b=0$ 则方程给出 $\cos y=\cos x$，取 $y=x$ 即可，以下设 $b\ne0$。
+由方程解出
+\[
+\cos y=\frac{a\cos x+b}{a+b\cos x},
+\]
+（验算：$a-b\cos y=\frac{a^{2}-b^{2}}{a+b\cos x}$。）
+因 $a>|b|$，分母 $a+b\cos x>0$ 恒成立。
+右端作为 $c=\cos x$ 的函数导数为 $\frac{a^{2}-b^{2}}{(a+bc)^{2}}>0$，
+故当 $x$ 从 $0$ 增到 $\pi$、$c$ 从 $1$ 减到 $-1$ 时，
+$\cos y$ 从 $1$ 单调减到 $-1$，于是 $[0,\pi]$ 中的 $y$ 从 $0$ 单调增到 $\pi$。
+
+再由 $1-\cos^{2}y=\frac{(a^{2}-b^{2})(1-\cos^{2}x)}{(a+b\cos x)^{2}}$
+且 $0\le x,y\le\pi$ 时正弦非负，得
+$\sin y=\frac{\sqrt{a^{2}-b^{2}}\sin x}{a+b\cos x}$；
+结合 $a-b\cos y=\frac{a^{2}-b^{2}}{a+b\cos x}$ 即得题面第一式
+$\sin x=\frac{\sqrt{a^{2}-b^{2}}\sin y}{a-b\cos y}$。
+对 $\cos y=\frac{a\cos x+b}{a+b\cos x}$ 求导：
+$-\sin y\,\frac{dy}{dx}=-\frac{(a^{2}-b^{2})\sin x}{(a+b\cos x)^{2}}$，
+用 $\sin y$ 的表达式化简得
+\[
+\frac{dy}{dx}=\frac{\sqrt{a^{2}-b^{2}}}{a+b\cos x},
+\qquad\text{即}\qquad
+\frac{dx}{a+b\cos x}=\frac{dy}{\sqrt{a^{2}-b^{2}}}.
+\]
+由此 $\frac{\sin x}{a+b\cos x}\frac{dx}{dy}
+=\frac{\sin x}{\sqrt{a^{2}-b^{2}}}
+=\frac{\sin y}{a-b\cos y}$（用第一式），这是题面第二式。
+积分 $\frac{dx}{a+b\cos x}=\frac{dy}{\sqrt{a^{2}-b^{2}}}$ 并注意 $x=0$ 时 $y=0$，得
+\[
+\int_{0}^{x}\frac{dx}{a+b\cos x}=\frac{y}{\sqrt{a^{2}-b^{2}}}
+=\frac{1}{\sqrt{a^{2}-b^{2}}}
+\arccos\left(\frac{a\cos x+b}{a+b\cos x}\right),
+\qquad 0<x<\pi,
+\]
+即题面公式（作为不定积分只差常数）。
+
+与第 3 题一致：由
+$1-\cos y=\frac{(a-b)(1-\cos x)}{a+b\cos x}$、
+$1+\cos y=\frac{(a+b)(1+\cos x)}{a+b\cos x}$，相除得
+$\tan^{2}\frac{y}{2}=\frac{a-b}{a+b}\tan^{2}\frac{x}{2}$，
+在 $(0,\pi)$ 上取正根，$y=2\arctan\bigl\{t\sqrt{\frac{a-b}{a+b}}\bigr\}$，
+除以 $\sqrt{a^{2}-b^{2}}$ 正是第 3 题第一种形式。
+
+\solhead{LIII}{5}
+题意：说明如何积分 $\frac1{a+b\cos x+c\sin x}$。
+
+若 $b=c=0$，积分是 $x/a$（$a\ne0$）。否则令
+$R=\sqrt{b^{2}+c^{2}}>0$，取 $\alpha$ 使 $\cos\alpha=b/R$、$\sin\alpha=c/R$，则
+$b\cos x+c\sin x=R\cos(x-\alpha)$，积分化为
+$\int\frac{d(x-\alpha)}{a+R\cos(x-\alpha)}$，
+由第 3 题（以 $x-\alpha$ 代 $x$、$R$ 代 $b$）即可写出：
+$a^{2}>R^{2}$ 时为反正切形式，$a^{2}<R^{2}$ 时为对数形式，
+$a^{2}=R^{2}$ 时为 $\frac1a\tan\frac{x-\alpha}{2}$ 型，
+符号规则与第 3 题相同。
+
+\solhead{LIII}{6}
+题意：积分 $\frac{a+b\cos x+c\sin x}{\alpha+\beta\cos x+\gamma\sin x}$。
+
+按提示设
+$a+b\cos x+c\sin x
+=\lambda+\mu(\alpha+\beta\cos x+\gamma\sin x)
++\nu(-\beta\sin x+\gamma\cos x)$，
+比较常数项、$\cos x$、$\sin x$ 的系数：
+\[
+a=\lambda+\mu\alpha,\qquad b=\mu\beta+\nu\gamma,\qquad c=\mu\gamma-\nu\beta.
+\]
+若 $\beta^{2}+\gamma^{2}>0$，由后两式解得
+$\mu=\frac{b\beta+c\gamma}{\beta^{2}+\gamma^{2}}$，
+$\nu=\frac{b\gamma-c\beta}{\beta^{2}+\gamma^{2}}$，
+再由第一式 $\lambda=a-\mu\alpha$。
+注意 $-\beta\sin x+\gamma\cos x$ 正是分母
+$\alpha+\beta\cos x+\gamma\sin x$ 的导数，于是被积函数分解为
+\[
+\mu+\nu\,\frac{(\alpha+\beta\cos x+\gamma\sin x)'}
+{\alpha+\beta\cos x+\gamma\sin x}
++\frac{\lambda}{\alpha+\beta\cos x+\gamma\sin x},
+\]
+积分得
+\[
+\mu x+\nu\log|\alpha+\beta\cos x+\gamma\sin x|
++\lambda\int\frac{dx}{\alpha+\beta\cos x+\gamma\sin x},
+\]
+最后一项由第 5 题求出。若 $\beta=\gamma=0$（$\alpha\ne0$），
+直接积分得 $\frac{ax+b\sin x-c\cos x}{\alpha}$。
+
+\solhead{LIII}{7}
+题意：积分 $\frac1{a\cos^{2}x+2b\cos x\sin x+c\sin^{2}x}$。
+
+分子分母同除以 $\cos^{2}x$ 并令 $t=\tan x$，$dt=\sec^{2}x\,dx$，得
+\[
+\int\frac{dx}{a\cos^{2}x+2b\cos x\sin x+c\sin^{2}x}
+=\int\frac{dt}{ct^{2}+2bt+a}.
+\]
+对右端配方，按判别式 $b^{2}-ac$ 的符号分情形（$c\ne0$ 时）：
+若 $ac-b^{2}>0$，
+\[
+\int\frac{dt}{ct^{2}+2bt+a}
+=\frac1{\sqrt{ac-b^{2}}}\arctan\frac{ct+b}{\sqrt{ac-b^{2}}};
+\]
+若 $ac-b^{2}<0$，
+\[
+\int\frac{dt}{ct^{2}+2bt+a}
+=\frac1{2\sqrt{b^{2}-ac}}
+\log\left|\frac{ct+b-\sqrt{b^{2}-ac}}{ct+b+\sqrt{b^{2}-ac}}\right|;
+\]
+若 $ac=b^{2}$，积分是 $-\frac1{ct+b}$。
+若 $c=0$、$b\ne0$，积分是 $\frac1{2b}\log|a+2bt|$；
+若 $c=b=0$，积分是 $t/a$。各式求导均可验算。
+注意 $t=\tan x$ 在 $x=\frac{\pi}{2}$ 的奇数倍处不连续，
+原函数在每个不含这类点的区间上成立。
+（提示中化为 $A+B\cos2x+C\sin2x$ 的路线同样可行，但 $\tan x$ 代换更直接。）
+
+\exgroup{LIV}
+
+\solhead{LIV}{1}
+题意：抛物线 $y=x^{2}/4a$ 由纵坐标 $x=\xi$ 截下的弓形（即曲线、$x$ 轴与
+$x=\xi$ 之间从原点起的那块区域）的面积与弧长。设 $a>0$、$\xi>0$
+（一般情形把 $a,\xi$ 换成 $|a|,|\xi|$ 即可）。
+
+由 §145，面积为
+\[
+\int_{0}^{\xi}\frac{x^{2}}{4a}\,dx=\frac{\xi^{3}}{12a}.
+\]
+由 §146，$y'=\frac{x}{2a}$，弧长为
+$\int_{0}^{\xi}\sqrt{1+\frac{x^{2}}{4a^{2}}}\,dx$。
+令 $u=\frac{x}{2a}$，用 $\int\sqrt{1+u^{2}}\,du
+=\frac12\bigl(u\sqrt{1+u^{2}}+\log\bigl(u+\sqrt{1+u^{2}}\bigr)\bigr)$，得弧长
+\[
+\frac{\xi}{2}\sqrt{1+\frac{\xi^{2}}{4a^{2}}}
++a\log\left(\frac{\xi+\sqrt{4a^{2}+\xi^{2}}}{2a}\right).
+\]
+
+\solhead{LIV}{2}
+题意：曲线 $ay^{2}=x^{3}$（设 $a>0$，取上半支 $y=x^{3/2}/\sqrt a$，
+$0\le x\le\xi$）的面积与弧长，并核对题面给出的弧长。
+
+面积为
+\[
+\int_{0}^{\xi}\frac{x^{3/2}}{\sqrt a}\,dx=\frac{2}{5\sqrt a}\,\xi^{5/2}.
+\]
+$y'=\frac{3\sqrt x}{2\sqrt a}$，故弧长为
+\[
+\int_{0}^{\xi}\sqrt{1+\frac{9x}{4a}}\,dx
+=\frac{4a}{9}\cdot\frac23\left[\left(1+\frac{9x}{4a}\right)^{3/2}\right]_{0}^{\xi}
+=\frac{8a}{27}\left\{\left(1+\frac{9\xi}{4a}\right)^{3/2}-1\right\},
+\]
+与题面一致。
+
+\solhead{LIV}{3}
+题意：用 §145--146 的公式求圆 $x^{2}+y^{2}=a^{2}$ 与 $x^{2}+y^{2}=2ax$
+的面积与周长（设 $a>0$）。
+
+对第一个圆，上半圆 $y=\sqrt{a^{2}-x^{2}}$。面积是第一象限面积的 $4$ 倍：
+\[
+4\int_{0}^{a}\sqrt{a^{2}-x^{2}}\,dx.
+\]
+令 $x=a\sin\theta$，积分化为
+$4a^{2}\int_{0}^{\pi/2}\cos^{2}\theta\,d\theta
+=4a^{2}\cdot\frac{\pi}{4}=\pi a^{2}$。
+弧长：$y'=-\frac{x}{\sqrt{a^{2}-x^{2}}}$，
+$\sqrt{1+y'^{2}}=\frac{a}{\sqrt{a^{2}-x^{2}}}$，第一象限弧长为
+$\int_{0}^{a}\frac{a\,dx}{\sqrt{a^{2}-x^{2}}}=a\bigl[\arcsin\frac{x}{a}\bigr]_{0}^{a}
+=\frac{\pi a}{2}$，故周长为 $2\pi a$。
+（在 $x=a$ 处 $y'$ 无穷大，积分是反常积分，但收敛，上述计算成立。）
+第二个圆 $x^{2}+y^{2}=2ax$ 即 $(x-a)^{2}+y^{2}=a^{2}$，
+是圆心在 $(a,0)$、半径为 $a$ 的圆，平移不改变面积与周长，
+故面积仍为 $\pi a^{2}$，周长仍为 $2\pi a$。
+
+\solhead{LIV}{4}
+题意：证明椭圆 $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1$ 的面积是 $\pi ab$
+（$a,b>0$）。
+
+上半椭圆 $y=b\sqrt{1-x^{2}/a^{2}}$，面积为第一象限的 $4$ 倍：
+\[
+4\int_{0}^{a}b\sqrt{1-\frac{x^{2}}{a^{2}}}\,dx.
+\]
+令 $x=a\sin\theta$，得
+$4ab\int_{0}^{\pi/2}\cos^{2}\theta\,d\theta
+=4ab\cdot\frac{\pi}{4}=\pi ab$。
+
+\solhead{LIV}{5}
+题意：求 $y=\sin x$ 与 $x$ 轴在 $0\le x\le2\pi$ 之间所围的面积。
+
+$\Phi(x)=-\cos x$ 是 $\sin x$ 的一个原函数。
+$0$ 到 $\pi$ 之间曲线在轴上方，面积为
+$\int_{0}^{\pi}\sin x\,dx=[-\cos x]_{0}^{\pi}=2$；
+$\pi$ 到 $2\pi$ 之间曲线在轴下方，
+$\int_{\pi}^{2\pi}\sin x\,dx=-2$，其绝对值也是 $2$。
+两块都按正数计，全部面积为 $4$。
+若不分段而直接用 $\Phi(2\pi)-\Phi(0)=0$，
+得到的是带符号的面积，正负相消，这正是题面提示所说明的。
+
+\solhead{LIV}{6}
+题意：参数曲线 $x=\phi(t)$、$y=\psi(t)$（导数连续），
+$x$ 随 $t$ 从 $t_{0}$ 到 $t_{1}$ 稳定增加时，
+证明曲线、$x$ 轴与两端纵坐标所围区域的面积除符号外是
+$A(t_{1})-A(t_{0})$，其中 $A(t)=\int\psi(t)\phi'(t)\,dt$。
+
+由 §145，该区域的带符号面积是 $\int_{x_{0}}^{x_{1}}y\,dx$，
+其中 $x_{0}=\phi(t_{0})$、$x_{1}=\phi(t_{1})$，$y$ 看作 $x$ 的函数
+（$x$ 稳定增加保证这有意义）。作代换 $x=\phi(t)$，
+$dx=\phi'(t)\,dt$，$y=\psi(t)$，得
+\[
+\int_{x_{0}}^{x_{1}}y\,dx
+=\int_{t_{0}}^{t_{1}}\psi(t)\phi'(t)\,dt
+=A(t_{1})-A(t_{0}).
+\]
+$y$ 为负或 $x$ 递减时右端带负号，故面积是其绝对值，即「除符号外」相等。
+
+\solhead{LIV}{7}
+题意：单一环路的闭曲线 $C$，任一平行于坐标轴的直线与它至多交于两点，
+参数表示下 $P$ 沿同一方向绕行一周；证明环路面积等于
+$-\int y\frac{dx}{dt}\,dt$、$\int x\frac{dy}{dt}\,dt$、
+$\frac12\int\bigl(x\frac{dy}{dt}-y\frac{dx}{dt}\bigr)\,dt$
+三者中任一个的终值减初值（取正值）。
+
+先设 $P$ 按逆时针方向绕行。由假设，环路可由横坐标最小、最大两点
+分成上下两支：下支 $y=Y_{-}(x)$ 从左向右描绘，
+上支 $y=Y_{+}(x)$ 从右向左描绘。由第 6 题（分段应用），
+\[
+-\oint y\,dx
+=-\left(\int_{x_{\min}}^{x_{\max}}Y_{-}(x)\,dx
++\int_{x_{\max}}^{x_{\min}}Y_{+}(x)\,dx\right)
+=\int_{x_{\min}}^{x_{\max}}\bigl(Y_{+}(x)-Y_{-}(x)\bigr)\,dx,
+\]
+右端正是上下两支之间的面积，即环路面积。
+同理，按纵坐标最小、最大两点把环路分成左右两支，
+$\oint x\,dy$ 等于左右两支之间的面积，也是环路面积。
+第三个积分是前两个的平均：
+$\frac12\oint(x\,dy-y\,dx)
+=\frac12\bigl(\oint x\,dy+(-\oint y\,dx)\bigr)$，
+故也等于环路面积。若绕行方向为顺时针，三者都变号，
+取绝对值即得面积。证毕。
+
+\solhead{LIV}{8}
+题意：用第 7 题求两条参数曲线的面积。
+
+(i) $\frac{x}{a}=\frac{1-t^{2}}{1+t^{2}}$，$\frac{y}{a}=\frac{2t}{1+t^{2}}$。
+这是圆 $x^{2}+y^{2}=a^{2}$（$t$ 从 $-\infty$ 到 $\infty$ 时描绘除点 $(-a,0)$ 外的整圆）。
+$\frac{dx}{dt}=-\frac{4at}{(1+t^{2})^{2}}$，
+$\frac{dy}{dt}=\frac{2a(1-t^{2})}{(1+t^{2})^{2}}$，于是
+\[
+x\frac{dy}{dt}-y\frac{dx}{dt}
+=\frac{2a^{2}(1-t^{2})^{2}+8a^{2}t^{2}}{(1+t^{2})^{3}}
+=\frac{2a^{2}}{1+t^{2}}.
+\]
+面积为
+$\frac12\int_{-\infty}^{\infty}\frac{2a^{2}}{1+t^{2}}\,dt
+=a^{2}\bigl[\arctan t\bigr]_{-\infty}^{\infty}=\pi a^{2}$，
+与第 3 题一致。
+
+(ii) $x=a\cos^{3}t$，$y=b\sin^{3}t$（星形线，$t$ 从 $0$ 到 $2\pi$ 绕行一周）。
+$\frac{dx}{dt}=-3a\cos^{2}t\sin t$，
+$\frac{dy}{dt}=3b\sin^{2}t\cos t$，于是
+$x\frac{dy}{dt}-y\frac{dx}{dt}
+=3ab\sin^{2}t\cos^{2}t$。面积为
+\[
+\frac12\int_{0}^{2\pi}3ab\sin^{2}t\cos^{2}t\,dt
+=\frac{3ab}{2}\cdot\frac{\pi}{4}=\frac{3\pi ab}{8},
+\]
+其中 $\int_{0}^{2\pi}\sin^{2}t\cos^{2}t\,dt
+=\frac14\int_{0}^{2\pi}\sin^{2}2t\,dt=\frac{\pi}{4}$。
+
+\solhead{LIV}{9}
+题意：求笛卡儿叶形线 $x^{3}+y^{3}=3axy$（$a>0$）环路的面积，
+核对提示。
+
+令 $y=tx$，代入得 $x^{3}(1+t^{3})=3atx^{2}$，环路上 $x\ne0$，故
+$x=\frac{3at}{1+t^{3}}$，$y=\frac{3at^{2}}{1+t^{3}}$。
+$t$ 从 $0$ 增到 $\infty$ 时，点从原点出发沿第一象限内的环路回到原点，
+环路恰描绘一次。由 $y=tx$ 得
+$x\frac{dy}{dt}-y\frac{dx}{dt}=x^{2}$，由第 7 题面积为
+\[
+\frac12\int_{0}^{\infty}x^{2}\,dt
+=\frac12\int_{0}^{\infty}\frac{9a^{2}t^{2}}{(1+t^{3})^{2}}\,dt.
+\]
+令 $u=1+t^{3}$，$du=3t^{2}\,dt$，积分化为
+$\frac{3a^{2}}2\int_{1}^{\infty}\frac{du}{u^{2}}=\frac32a^{2}$，
+与提示一致（提示中积分取相反的符号，绝对值相同）。
+
+\solhead{LIV}{10}
+题意：求曲线 $x^{5}+y^{5}=5ax^{2}y^{2}$（$a>0$）环路的面积。
+
+与第 9 题同样令 $y=tx$：$x^{5}(1+t^{5})=5at^{2}x^{4}$，
+环路上 $x\ne0$，故
+$x=\frac{5at^{2}}{1+t^{5}}$，$y=\frac{5at^{3}}{1+t^{5}}$，
+$t$ 从 $0$ 到 $\infty$ 时第一象限内的环路描绘一次。
+面积为
+\[
+\frac12\int_{0}^{\infty}x^{2}\,dt
+=\frac{25a^{2}}2\int_{0}^{\infty}\frac{t^{4}}{(1+t^{5})^{2}}\,dt.
+\]
+令 $u=1+t^{5}$，$du=5t^{4}\,dt$，得面积
+$=\frac{5a^{2}}2\int_{1}^{\infty}\frac{du}{u^{2}}=\frac52a^{2}$。
+
+\solhead{LIV}{11}
+题意：证明 $x=a\sin2t$、$y=a\sin t$ 的一个环路面积是 $\frac43a^{2}$。
+
+$t$ 从 $0$ 到 $\pi$ 时，点从原点出发，经 $(0,a)$（$t=\frac{\pi}{2}$）回到原点，
+描绘出一个环路（$y\ge0$）。$\frac{dx}{dt}=2a\cos2t$，
+$\frac{dy}{dt}=a\cos t$，于是
+\[
+x\frac{dy}{dt}-y\frac{dx}{dt}
+=a^{2}\sin2t\cos t-2a^{2}\sin t\cos2t
+=2a^{2}\sin^{3}t.
+\]
+由第 7 题面积为
+$\frac12\int_{0}^{\pi}2a^{2}\sin^{3}t\,dt
+=a^{2}\cdot\frac43=\frac43a^{2}$，
+其中 $\int_{0}^{\pi}\sin^{3}t\,dt=\frac43$。证毕。
+
+\solhead{LIV}{12}
+题意：椭圆 $x=a\cos t$、$y=b\sin t$ 在 $t_{1}$ 到 $t_{2}$ 之间的弧长
+是 $F(t_{2})-F(t_{1})$，$F(t)=a\int\sqrt{1-e^{2}\sin^{2}t}\,dt$，
+$e$ 为离心率。
+
+$\frac{dx}{dt}=-a\sin t$，$\frac{dy}{dt}=b\cos t$，
+弧长元为 $\sqrt{a^{2}\sin^{2}t+b^{2}\cos^{2}t}\,dt$。
+设 $a\ge b>0$（$a$ 为半长轴），离心率满足 $b^{2}=a^{2}(1-e^{2})$，于是
+$a^{2}\sin^{2}t+b^{2}\cos^{2}t
+=a^{2}\bigl(1-e^{2}\cos^{2}t\bigr)$，
+故 $t_{1}$ 到 $t_{2}$ 的弧长是
+\[
+a\int_{t_{1}}^{t_{2}}\sqrt{1-e^{2}\cos^{2}t}\,dt
+\]
+（取绝对值）。题面把根号内写成 $1-e^{2}\sin^{2}t$：
+这相当于把参数换成 $s=\frac{\pi}{2}-t$（从短轴端点量起）后
+$F$ 的形式，此时弧长是 $|F(s_{2})-F(s_{1})|$，
+其中 $s_{i}=\frac{\pi}{2}-t_{i}$；若 $t$ 仍按题面
+$x=a\cos t$、$y=b\sin t$ 理解，则根号内应为 $\cos^{2}t$
+（在 $t=0$ 处弧长元应为 $b\,dt$，而题面公式给出 $a\,dt$）。
+% ERRATA: 原题 F(t)=a\int\sqrt{1-e^2\sin^2 t}\,dt 与 x=a\cos t,y=b\sin t
+% 不对应（t=0 处应为 b 而非 a）；应为 a\int\sqrt{1-e^2\cos^2 t}\,dt，
+% 或把参数原点移到短轴端点。
+这个积分是椭圆积分，不能用初等函数表出，正如题面括号所说。
+
+\solhead{LIV}{13}
+题意：极坐标 $r=f(\theta)$ 下证明面积与弧长公式，
+并求 (i)--(iv) 四个例子。
+
+先证公式。写 $x=r\cos\theta$，$y=r\sin\theta$，则
+$x\frac{dy}{d\theta}-y\frac{dx}{d\theta}=r^{2}$，
+$\bigl(\frac{dx}{d\theta}\bigr)^{2}+\bigl(\frac{dy}{d\theta}\bigr)^{2}
+=r^{2}+\bigl(\frac{dr}{d\theta}\bigr)^{2}$。
+由第 7 题（沿两条半径 $\theta=\theta_{1},\theta_{2}$ 的贡献为零，
+因为半径上 $x\,dy-y\,dx=0$），
+$\theta_{1}$ 与 $\theta_{2}$ 之间扇形区域的面积是
+$\frac12\int_{\theta_{1}}^{\theta_{2}}r^{2}\,d\theta
+=F(\theta_{2})-F(\theta_{1})$，
+$F(\theta)=\frac12\int r^{2}\,d\theta$；
+弧长是
+$\int_{\theta_{1}}^{\theta_{2}}\sqrt{r^{2}+(dr/d\theta)^{2}}\,d\theta
+=\Phi(\theta_{2})-\Phi(\theta_{1})$。
+
+(i) $r=2a\sin\theta$（$a>0$，$0\le\theta\le\pi$）是半径为 $a$ 的圆。
+面积 $=\frac12\int_{0}^{\pi}4a^{2}\sin^{2}\theta\,d\theta=\pi a^{2}$。
+$\frac{dr}{d\theta}=2a\cos\theta$，
+$\sqrt{r^{2}+(r')^{2}}=2a$，周长 $=\int_{0}^{\pi}2a\,d\theta=2\pi a$。
+
+(ii) $r=\frac12l\sec^{2}\frac{\theta}{2}=\frac{l}{1+\cos\theta}$（$l>0$），
+这是以原点为焦点、顶点在 $(\frac{l}{2},0)$ 的抛物线，
+通径是直线 $x=0$，其端点对应 $\theta=\pm\frac{\pi}{2}$。
+面积为
+\[
+\frac12\int_{-\pi/2}^{\pi/2}r^{2}\,d\theta
+=\frac{l^{2}}2\int_{-\pi/2}^{\pi/2}\frac{d\theta}{(1+\cos\theta)^{2}}.
+\]
+令 $t=\tan\frac{\theta}{2}$（$\theta=\pm\frac{\pi}{2}$ 对应 $t=\pm1$），
+$r=\frac{l}{2}(1+t^{2})$，$d\theta=\frac{2\,dt}{1+t^{2}}$，得面积
+$=\int_{-1}^{1}\frac{l^{2}(1+t^{2})}{4}\,dt
+=\frac{l^{2}}4\bigl(2+\frac23\bigr)=\frac23l^{2}$。
+弧长：$\frac{dr}{d\theta}=\frac{l}{2}\sec^{2}\frac{\theta}{2}\tan\frac{\theta}{2}$，
+$\sqrt{r^{2}+(r')^{2}}=\frac{l}{2}\sec^{3}\frac{\theta}{2}$，故通径两端之间的弧长为
+\[
+\int_{-\pi/2}^{\pi/2}\frac{l}{2}\sec^{3}\frac{\theta}{2}\,d\theta
+=2l\int_{0}^{\pi/4}\sec^{3}u\,du
+=l\Bigl[\sqrt2+\log\bigl(1+\sqrt2\bigr)\Bigr],
+\]
+其中用了 $\int\sec^{3}u\,du
+=\frac12\bigl(\sec u\tan u+\log|\sec u+\tan u|\bigr)$。
+
+(iii) 蚶线 $r=a+b\cos\theta$，设 $a,b>0$。
+形式地 $\frac12\int_{0}^{2\pi}r^{2}\,d\theta
+=\pi\bigl(a^{2}+\frac{b^{2}}2\bigr)$。
+若 $a>b$，$r$ 恒正，曲线是简单闭曲线，所围面积就是
+$\pi\bigl(a^{2}+\frac{b^{2}}2\bigr)$。
+若 $a=b$，曲线是心脏线，面积为 $\frac32\pi a^{2}$，公式仍成立。
+若 $a<b$，曲线在原点自交，有内环。
+$r=0$ 当 $\cos\theta=-a/b$，记 $\alpha=\arccos(-a/b)\in(\frac{\pi}{2},\pi)$；
+内环由 $\theta$ 从 $\alpha$ 到 $2\pi-\alpha$ 描绘，外环由其余部分描绘。
+由 $\frac12\int r^{2}\,d\theta
+=\frac12\Bigl[\bigl(a^{2}+\frac{b^{2}}2\bigr)\theta
++2ab\sin\theta+\frac{b^{2}}4\sin2\theta\Bigr]$，得内环面积
+\[
+A_{\text{内}}
+=\Bigl(a^{2}+\frac{b^{2}}2\Bigr)\arccos\frac{a}{b}
+-\frac{3a}{2}\sqrt{b^{2}-a^{2}},
+\]
+外环所围面积
+\[
+A_{\text{外}}
+=\pi\Bigl(a^{2}+\frac{b^{2}}2\Bigr)-A_{\text{内}}
+=\Bigl(a^{2}+\frac{b^{2}}2\Bigr)\arccos\Bigl(-\frac{a}{b}\Bigr)
++\frac{3a}{2}\sqrt{b^{2}-a^{2}}.
+\]
+（两环之间的区域面积是 $A_{\text{外}}-A_{\text{内}}$。）
+
+(iv) 第一个椭圆 $\frac1{r^{2}}=a\cos^{2}\theta+2h\cos\theta\sin\theta
++b\sin^{2}\theta$，设二次型正定，即 $a>0$、$ab>h^{2}$。面积为
+\[
+\frac12\int_{0}^{2\pi}
+\frac{d\theta}{a\cos^{2}\theta+2h\cos\theta\sin\theta+b\sin^{2}\theta}.
+\]
+被积函数以 $\pi$ 为周期；在一个周期内分子分母同除以 $\cos^{2}\theta$
+并令 $t=\tan\theta$，积分化为
+$\int_{-\infty}^{\infty}\frac{dt}{at^{2}+2ht+b}$ 的一半再乘以 $2$，
+即总面积 $=\int_{-\infty}^{\infty}\frac{dt}{at^{2}+2ht+b}
+=\frac{\pi}{\sqrt{ab-h^{2}}}$
+（配方后用 $\int_{-\infty}^{\infty}\frac{dt}{t^{2}+c^{2}}=\frac{\pi}{c}$）。
+第二个椭圆 $\frac{l}{r}=1+e\cos\theta$（$l>0$，$0\le e<1$），面积为
+$\frac{l^{2}}2\int_{0}^{2\pi}\frac{d\theta}{(1+e\cos\theta)^{2}}$。
+由习题 LIII 第 3、4 题的方法（或对参数求导：
+$\int_{0}^{2\pi}\frac{d\theta}{A+e\cos\theta}
+=\frac{2\pi}{\sqrt{A^{2}-e^{2}}}$（$A>e$），对 $A$ 求导并令 $A=1$），
+得 $\int_{0}^{2\pi}\frac{d\theta}{(1+e\cos\theta)^{2}}
+=\frac{2\pi}{(1-e^{2})^{3/2}}$，故面积为
+$\dfrac{\pi l^{2}}{(1-e^{2})^{3/2}}$。
+（$e\ge1$ 时曲线是抛物线或双曲线，不围成有限面积。）
+
+\solhead{LIV}{14}
+题意：描绘曲线 $2\theta=\frac{a}{r}+\frac{r}{a}$（$a>0$，取 $r>0$），
+并证明矢径 $\theta=\beta$ 与在 $r=a$、$\theta=1$ 处相切的两支所围面积是
+$\frac23a^{2}(\beta^{2}-1)^{3/2}$（$\beta>1$）。
+
+令 $u=r/a>0$，方程为 $2\theta=u+\frac1u\ge2$，故 $\theta\ge1$，
+等号在 $u=1$ 即 $r=a$、$\theta=1$ 时成立。
+对每个 $\theta>1$，$u$ 有两个互为倒数的值
+$u=\theta\pm\sqrt{\theta^{2}-1}$，即两支
+$r_{\pm}=a\bigl(\theta\pm\sqrt{\theta^{2}-1}\bigr)$，
+在 $\theta=1$ 处相遇。以 $u$ 为参数时 $\theta=\frac12(u+1/u)$，
+在 $u=1$ 处 $\frac{d\theta}{du}=0$ 而 $\frac{dr}{du}=a\ne0$，
+故两支在该点有公共切线（沿矢径方向），即相切。
+当 $\theta\to\infty$ 时，$r_{+}\sim2a\theta$，
+外支像阿基米德螺线一样向外盘旋；
+$r_{-}=a\bigl(\theta-\sqrt{\theta^{2}-1}\bigr)\sim\frac{a}{2\theta}\to0$，
+内支无限盘旋着趋于原点。$\theta<1$ 时（$r>0$）曲线无点。
+
+所求区域是 $1\le\theta\le\beta$ 时两支之间的部分，
+由第 13 题的面积公式，
+\[
+A=\frac12\int_{1}^{\beta}\bigl(r_{+}^{2}-r_{-}^{2}\bigr)\,d\theta.
+\]
+$r_{+}^{2}-r_{-}^{2}
+=a^{2}\bigl[(\theta+\sqrt{\theta^{2}-1})^{2}
+-(\theta-\sqrt{\theta^{2}-1})^{2}\bigr]
+=4a^{2}\theta\sqrt{\theta^{2}-1}$，故
+\[
+A=2a^{2}\int_{1}^{\beta}\theta\sqrt{\theta^{2}-1}\,d\theta
+=2a^{2}\cdot\frac13\bigl(\beta^{2}-1\bigr)^{3/2}
+=\frac23a^{2}\bigl(\beta^{2}-1\bigr)^{3/2},
+\]
+证毕。
+
+\solhead{LIV}{15}
+题意：曲线由 $p=f(r)$ 给出，$r$ 是矢径，
+$p$ 是原点到切线的垂线长；证明弧与两条矢径所围区域的面积
+归结为积分 $\frac12\int\frac{pr\,dr}{\sqrt{r^{2}-p^{2}}}$。
+
+由第 13 题，面积元是 $\frac12r^{2}\,d\theta$，只需把 $d\theta$ 用 $dr$ 表示。
+设 $\phi$ 是矢径与切线之间的夹角。原点到切线的垂线长
+$p=r\sin\phi$；而极坐标中 $\tan\phi=r\frac{d\theta}{dr}$
+（因为沿曲线移动时，径向增量为 $dr$，横向增量为 $r\,d\theta$，
+两者之比是 $\cot\phi$）。
+由 $\sin\phi=p/r$ 得 $\cos\phi=\frac{\sqrt{r^{2}-p^{2}}}{r}$，
+$\tan\phi=\frac{p}{\sqrt{r^{2}-p^{2}}}$，于是
+\[
+r\frac{d\theta}{dr}=\frac{p}{\sqrt{r^{2}-p^{2}}},
+\qquad
+\frac12r^{2}\,d\theta
+=\frac12\,\frac{pr}{\sqrt{r^{2}-p^{2}}}\,dr.
+\]
+把 $p=f(r)$ 代入，面积（除符号外，符号取决于 $r$ 增减的方向）就是
+$\frac12\int\frac{pr\,dr}{\sqrt{r^{2}-p^{2}}}$ 在两条矢径对应的
+$r$ 值之间的定积分。证毕。
+
+
+% ===== ch06-07b.tex =====
+% ch06-07b 习题解答：第六章杂题第 1--50 题（不写 chapter）
+\exgroup{杂题 VI}
+
+\solhead{杂题 VI}{1}
+分段函数在分界点的连续与可导性。$x=0$：左极限与函数值均为 $1$，右极限为 $0$，故不连续，从而不可导。$x=1$：左右极限与函数值均为 $1$，连续；左导数为 $1$、右导数为 $-1$，故 $f'(1)$ 不存在。$x=2$：左极限与函数值均为 $0$，右极限为 $6-4=2$，不连续、不可导。其余点 $f'$ 分别为 $1\ (x<0)$、$1\ (0<x<1)$、$-1\ (1<x<2)$、$3-2x\ (x>2)$；在三个分界点 $f'$ 本身无定义，故谈不上在该点连续（单侧极限分别为 $1,1$；$1,-1$；$-1,-1$）。
+
+\solhead{杂题 VI}{2}
+记 $u_{3}=ax^{3}+3bx^{2}+3cx+d$、$u_{4}=ax^{4}+4bx^{3}+6cx^{2}+4dx+e$，则 $u_{k}'=ku_{k-1}\ (k\ge1)$。对第一式求导：
+\[
+2u_{0}u_{0}'u_{3}+u_{0}^{2}\cdot3u_{2}-3u_{0}'u_{1}u_{2}-3u_{0}u_{0}u_{2}-3u_{0}u_{1}\cdot2u_{1}+6u_{1}^{2}u_{0}=0
+\]
+（用 $u_{0}'=0,u_{1}'=u_{0},u_{2}'=2u_{1}$，各项两两相消）；对第二式求导：
+\[
+u_{0}\cdot4u_{3}-4u_{0}u_{3}-4u_{1}\cdot3u_{2}+6u_{2}\cdot2u_{1}=0.
+\]
+故两式均为常数（展开即 $a^{2}d-3abc+2b^{3}$ 与 $ae-4bd+3c^{2}$）。
+
+\solhead{杂题 VI}{3}
+记 $S=\sum_{k=0}^{2n}(-1)^{k}\binom{2n}{k}U_{k}U_{2n-k}$。由 $U_{r}'=rU_{r-1}$，
+\[
+S'=\sum_{k}(-1)^{k}\binom{2n}{k}\bigl[kU_{k-1}U_{2n-k}+(2n-k)U_{k}U_{2n-k-1}\bigr].
+\]
+第二部分换指标 $k\mapsto k-1$ 后，$U_{k-1}U_{2n-k}$ 的系数为 $(-1)^{k-1}\binom{2n}{k-1}(2n-k+1)=-(-1)^{k}k\binom{2n}{k}$，与第一部分恰好相消。故 $S'=0$，$S$ 与 $x$ 无关。
+
+\solhead{杂题 VI}{4}
+先注意定义域：$\mu>1$ 时须 $\mu\sin x\le1$，即 $0\le x\le\arcsin(1/\mu)<\pi/2$（原题区间右端应如此理解）。在此区间上
+\begin{align*}
+\phi'&=\frac{\mu\cos x}{\sqrt{1-\mu^{2}\sin^{2}x}}-1,\\
+\phi''&=\frac{\mu(\mu^{2}-1)\sin x}{(1-\mu^{2}\sin^{2}x)^{3/2}},\\
+\frac{\phi'''}{\phi''}
+&=\cot x+\frac{3\mu^{2}\sin x\cos x}{1-\mu^{2}\sin^{2}x}\ (x>0).
+\end{align*}
+$\phi'(0)=\mu-1>0$ 且 $\phi''>0\ (x>0)$，故 $\phi'>0$；$\phi''>0\ (x>0)$（在 $0$ 处为 $0$）；由对数导数式 $\phi'''>0\ (x>0)$，且 $\phi'''(0)=\mu(\mu^{2}-1)>0$。
+% ERRATA: 原题称 0<=x<=pi/2 且三阶导数皆正；mu>1 时函数在 arcsin(1/mu) 以后无定义，且 phi''(0)=0。
+
+\solhead{杂题 VI}{5}
+行列式对每一行都是线性的。把第 $i$ 行元素记作 $a_{ij}(x)$，展开式是乘积 $\prod_i a_{i,\sigma(i)}$ 的带号和；对每个乘积用乘积求导法则，导数是 $n$ 项之和，第 $i$ 项只对第 $i$ 行元素求导。再按行列式定义重新合并，即得 $n$ 个行列式之和，第 $i$ 个只把第 $i$ 行求导、其余行不变。
+
+\solhead{杂题 VI}{6}
+记该行列式为 $D(x)$。由第 5 题反复求导，$D^{(5)}$ 是许多行列式之和，每项的四行分别是 $f_j$ 的某阶导数，阶数 $r_1,r_2,r_3,r_4$ 之和为 $(0+1+2+3)+5=11$。若两行阶数相同则两行相同、行列式为零，故非零项中 $r_i$ 两两不同；四个互不相同且都 $\le4$ 的非负整数之和至多 $1+2+3+4=10<11$，故必有某 $r_i\ge5$，该行因 $f_j$ 次数 $\le4$ 而恒为零。于是 $D^{(5)}\equiv0$，$D$ 次数 $\le4$。
+
+\solhead{杂题 VI}{7}
+对 $y^{3}+3xy+2x^{3}=0$ 求导两次：
+\[
+(y^{2}+x)y'+y+2x^{2}=0,\qquad (2yy'+1)y'+(y^{2}+x)y''+y'+4x=0.
+\]
+由第一式解出 $y'$、代入第二式解出 $y''$，通分后分子可分解为 $-(y^{3}+3xy+2x^{3})(\cdots)$ 与目标式左端之差（直接展开验算），利用原方程即得 $x^{2}(1+x^{3})y''-\frac32xy'+y=0$（在 $y^{2}+x\ne0$ 的点；由连续性延拓到其余可导点）。
+
+\solhead{杂题 VI}{8}
+记 $c=\psi(y_{1})$，即 $y_{1}=\phi'(c)$。若 $y=\phi(c_0)+\phi(x-c_0)$（$c_0$ 为常数），则 $y_{1}=\phi'(x-c_0)$，故 $\psi(y_{1})=x-c_0$（在 $\phi'$ 可逆的范围内），右端 $=\phi(x-c_0)+\phi(c_0)=y$。若 $y=2\phi(x/2)$，则 $y_{1}=\phi'(x/2)$，$\psi(y_{1})=x/2$，右端 $=\phi(x/2)+\phi(x/2)=y$。两族函数都满足方程（前者为通解型，后者为奇解型）。
+
+\solhead{杂题 VI}{9}
+若 $y=c\phi(x/c)$，则 $y_{1}=\phi'(x/c)$，$\psi(y_{1})=x/c$，右端 $=\{x/(x/c)\}\phi(x/c)=c\phi(x/c)=y$。若 $y=\beta x$，$y_{1}=\beta=\phi'(\alpha)$（因 $\phi(\alpha)=\alpha\phi'(\alpha)$ 且 $\beta=\phi(\alpha)/\alpha$），故 $\psi(y_{1})=\alpha$，右端 $=(x/\alpha)\phi(\alpha)=\beta x=y$。
+
+\solhead{杂题 VI}{10}
+逐族写一般方程、求导消常数（$y_k$ 为 $k$ 阶导数）：
+(i) $(x-a)^{2}+y^{2}=r^{2}$：求导得 $(x-a)+yy_{1}=0$，再求导得 $1+y_{1}^{2}+yy_{2}=0$。
+(ii) 轴为 $x$ 轴：$y^{2}=4a(x-h)$：$2yy_{1}=4a$，再求导 $y_{1}^{2}+yy_{2}=0$。
+(iii) $y=ax^{2}+bx+c$：$y_{3}=0$。
+(iv) $(x-a)^{2}+(y-b)^{2}=r^{2}$：依次得 $(x-a)+(y-b)y_{1}=0$、$1+y_{1}^{2}+(y-b)y_{2}=0$、$3y_{1}y_{2}+(y-b)y_{3}=0$；由后两式消去 $(y-b)$ 得 $(1+y_{1}^{2})y_{3}=3y_{1}y_{2}^{2}$。
+(v)(vi) 由第 11 题的表示：抛物线时 $y_{2}^{-2/3}$ 是一次函数、圆锥曲线时是二次函数。记 $w=y_{2}^{-2/3}$，则
+\[
+w''=-\frac{2\,(3y_{2}y_{4}-5y_{3}^{2})}{9y_{2}^{8/3}},\qquad
+w'''=-\frac{2\,(9y_{2}^{2}y_{5}-45y_{2}y_{3}y_{4}+40y_{3}^{3})}{27y_{2}^{11/3}},
+\]
+故 $w''=0$ 即 $5y_{3}^{2}=3y_{2}y_{4}$，$w'''=0$ 即 $9y_{2}^{2}y_{5}-45y_{2}y_{3}y_{4}+40y_{3}^{3}=0$，与原书所给一致。
+
+\solhead{杂题 VI}{11}
+圆锥曲线可写为 $y=ax+b\pm\sqrt{px^{2}+2qx+r}$。求导两次：
+\[
+y_{2}=\pm\frac{pr-q^{2}}{(px^{2}+2qx+r)^{3/2}},
+\]
+故 $y_{2}^{-2/3}$ 与 $px^{2}+2qx+r$ 成正比，是 $x$ 的二次多项式，三阶导数为零。抛物线时 $p=0$，$y_{2}^{-2/3}$ 是一次函数，二阶导数为零。反之积分回去即得相应曲线族（$y_{2}\ne0$ 处）。
+
+\solhead{杂题 VI}{12}
+由反函数求导（或级数反演：$y$ 关于 $x$ 的展开系数为 $t,a,b,c,d$，反演得 $x$ 关于 $y$ 的系数）：
+\begin{align*}
+\tau&=\frac1t, &
+\alpha&=-\frac{a}{t^{3}},\\
+\beta&=\frac{2a^{2}-bt}{t^{5}}, &
+\gamma&=\frac{-5a^{3}+5abt-ct^{2}}{t^{7}},\\
+\delta&=\frac{14a^{4}-21a^{2}bt+6act^{2}+3b^{2}t^{2}-dt^{3}}{t^{9}}.
+\end{align*}
+直接代入展开即得题中两式，以及类似公式
+\[
+2ct-5ab=-\frac{2\gamma\tau-5\alpha\beta}{\tau^{7}},\qquad
+(1+t^{2})b-2a^{2}t=-\frac{(1+\tau^{2})\beta-2\alpha^{2}\tau}{\tau^{6}},
+\]
+\[
+a^{2}d-3abc+2b^{3}=-\frac{\alpha^{2}\delta-3\alpha\beta\gamma+2\beta^{3}}{\tau^{12}}.
+\]
+注：最后一式左端 $b^{3}$ 前应为 $+$ 号；原书作 $-2b^{3}$，与验算不符（见译文末勘误）。
+
+\solhead{杂题 VI}{13}
+$k=0$：$y=\sin(n\arcsin x)$，$y'=n\cos(n\arcsin x)/\sqrt{1-x^{2}}$，再求导整理得 $(1-x^{2})y''-xy'+n^{2}y=0$。对此式用莱布尼茨定理求导 $k$ 次：$(1-x^{2})y_{k+2}-2kxy_{k+1}-k(k-1)y_{k}$ 与 $-xy_{k+1}-ky_{k}$ 及 $n^{2}y_{k}$ 相加，即得 $(1-x^{2})y_{k+2}-(2k+1)xy_{k+1}+(n^{2}-k^{2})y_{k}=0$。
+
+\solhead{杂题 VI}{14}
+右端记作 $\sum_{j=0}^{n}(-1)^{j}\binom{n}{j}D_{x}^{\,n-j}(uD_{x}^{j}v)$。用莱布尼茨定理展开 $D_{x}^{\,n-j}(uD_{x}^{j}v)=\sum_{m}\binom{n-j}{m-j}D_{x}^{\,n-m}u\,D_{x}^{m}v$（$m\ge j$）。$D_{x}^{\,n-m}u\,D_{x}^{m}v$（$m\ge1$）的系数为 $\binom{n}{m}\sum_{j=0}^{m}(-1)^{j}\binom{m}{j}=0$；$m=0$ 项系数为 $1$，即 $vD_{x}^{n}u$。证毕（归纳法亦可）。
+
+\solhead{杂题 VI}{15}
+$x'(t)=-4a\sin\frac{3t}{2}\cos\frac{t}{2}$，$y'(t)=4a\sin\frac{3t}{2}\sin\frac{t}{2}$，故切线方向为 $(-\cos\frac t2,\sin\frac t2)$、法线方向为 $(\sin\frac t2,\cos\frac t2)$（$\sin\frac{3t}{2}=0$ 的尖点处由连续性理解）。验证 $P$ 满足题中两直线方程且方向相符，即得 (i)（例如切线方程左端代入 $P$：$a[(2\cos t+\cos2t)\sin\frac t2+(2\sin t-\sin2t)\cos\frac t2]=a[2\sin\frac{3t}{2}-\sin\frac{3t}{2}]=a\sin\frac{3t}{2}$）。
+(ii) 参数为 $s$ 的点代入切线方程化为 $\sin(\frac t2-2s)+2\sin(s+\frac t2)=\sin\frac{3t}{2}$；令 $u=s+\frac t2$，左端减右端 $=2\sin u\,[1-\cos(u-\frac{3t}{2})]$，故 $\sin u=0$ 或 $u=\frac{3t}{2}$，即 $s=-\frac t2,\pi-\frac t2$ 或 $s=t$（二重，对应切点）。
+(iii) $Q,R$ 坐标差为 $(-4a\cos\frac t2,\,4a\sin\frac t2)$，故 $QR=4|a|$。
+(iv) $Q,R$ 处切线法向量分别为 $(-\sin\frac t4,\cos\frac t4)$、$(\cos\frac t4,\sin\frac t4)$，点积为零；两切线方程平方相加得交点满足 $x^{2}+y^{2}=a^{2}$。
+(v) 点 $3a(\cos t,\sin t)$ 满足 $P,Q,R$ 三处法线方程（直接代入验证），且在圆 $x^{2}+y^{2}=9a^{2}$ 上。
+(vi) $2x+3a=a(2\cos t+1)^{2}$，而 $x^{2}+y^{2}=a^{2}(5+4\cos3t)$，故 $x^{2}+y^{2}+12ax+9a^{2}=2a^{2}(2\cos t+1)^{3}$，平方即得所求方程。曲线是三尖瓣曲线（内摆线），尖点在 $3a$、$3ae^{\pm2\pi i/3}$，形状见译文图。
+
+\solhead{杂题 VI}{16}
+$u=e^{it}$ 时 $\xi=x+iy=a(2u+u^{-2})$、$\eta=x-iy=a(2u^{-1}+u^{2})$。切线、法线方程由第 15 题 (i) 两式分别作线性组合得到（把 $x=(\xi+\eta)/2$、$y=(\xi-\eta)/(2i)$ 代入整理）。参数为 $v$ 的点代入切线方程，乘以 $v^{2}$ 后分解为 $(v-u)^{2}(v^{2}-1/u)=0$，故除切点外 $v=\pm u^{-1/2}$，即 $Q,R$，得 (ii)；$\xi_Q-\xi_R=4au^{-1/2}$，模为 $4|a|$，得 (iii)；$Q,R$ 处切线方程联立解得 $\xi=-au$、$\eta=-a/u$，故 $x^{2}+y^{2}=\xi\eta=a^{2}$，且方向向量之比为纯虚数（$\frac{w-w^{-2}}{-w-w^{-2}}=-\frac{w^{3}-1}{w^{3}+1}$，$w=u^{-1/2}$，$|w|=1$），得 (iv)；点 $\xi=3au$、$\eta=3a/u$ 满足三处法线方程，得 (v)。
+
+\solhead{杂题 VI}{17}
+等根 $\alpha\ne0$（因 $f(0)=-1$）满足 $f(\alpha)=f'(\alpha)=0$，即关于 $p,q$ 的线性方程组，解得
+\[
+p=-\frac{1+3\alpha^{4}}{8\alpha^{3}},\qquad q=-\frac{3+\alpha^{4}}{8\alpha}.
+\]
+于是 $p+q=-(\alpha^{2}+1)^{3}/(8\alpha^{3})$、$p-q=(\alpha^{2}-1)^{3}/(8\alpha^{3})$。取实立方根再平方：
+\[
+(p+q)^{2/3}=\frac{(\alpha^{2}+1)^{2}}{4\alpha^{2}},\qquad
+(p-q)^{2/3}=\frac{(\alpha^{2}-1)^{2}}{4\alpha^{2}},
+\]
+相减得 $1$。反之若此式成立，取 $\alpha$ 使上两式成立（由两式可解出 $\alpha^{2}$）即得等根。
+
+\solhead{杂题 VI}{18}
+平移使 $\beta=0$，另两根为 $-u<0<v$（$u=\beta-\alpha$，$v=\gamma-\beta$）。$f=x(x+u)(x-v)$，$f'=3x^{2}+2(u-v)x-uv$，负根为 $x_1=-\frac{(u-v)+\sqrt{u^{2}+uv+v^{2}}}{3}$。因 $\frac u2+v<\sqrt{u^{2}+uv+v^{2}}<u+v$，得 $\frac u2<|x_1|<\frac{2u}{3}$，即落在从 $\beta$ 向左数第四个小区间 $(\frac u2,\frac{2u}{3})$ 内；右根同理落在 $(\frac v2,\frac{2v}{3})$ 内。等号只能在极限情形取得：$|x_1|=\frac{2u}{3}$ 要求 $v=0$，即 $\beta=\gamma$ 为二重根；$|x_1|\to\frac u2$ 要求 $v/u\to\infty$。故分点情形对应三次方程有二重根（$\alpha=\beta$ 或 $\beta=\gamma$），此时 $f'$ 的一个根与二重根重合。
+
+\solhead{杂题 VI}{19}
+第一函数（$\alpha\ne\pi/2$；$\alpha=\pi/2$ 时 $\tan\alpha$ 无意义）：$f'=1-\cos x-\tan\alpha\sin x$，临界点为 $x=2k\pi$ 与 $x=2\alpha+2k\pi$；$f(2k\pi)=2k\pi$，$f(2\alpha+2k\pi)=2(\alpha-\tan\alpha+k\pi)$；$f''(2k\pi)=-\tan\alpha$，$f''(2\alpha+2k\pi)=\tan\alpha$。故 $\alpha<\pi/2$ 时前者为极大、后者为极小，$\alpha>\pi/2$ 时相反。$f$ 在相邻临界点间单调、$x\to\pm\infty$ 时 $f\to\pm\infty$，实根个数由上述极值符号决定：每个周期区间内，极大值与极小值异号时有两根（分居两单调段），同号时在该周期无根、根移到相邻周期；总根数为无穷可数、每 $2\pi$ 长区间平均一根。$x=0$ 恒为二重根（$f(0)=f'(0)=0$）；另一临界点处为二重根当且仅当 $\alpha-\tan\alpha+k\pi=0$，即 $\tan\alpha-\alpha$ 为 $\pi$ 的倍数。
+第二函数：$g'=1-\cos x-\tan\frac\alpha2\sin x$，临界点 $x=2k\pi$（极大，$g=2k\pi-\alpha+2\tan\frac\alpha2$）与 $x=\alpha+2k\pi$（极小，$g=2k\pi$）。特别 $x=\alpha$ 恒为二重根；其余实根由极值符号如上判定。
+
+\solhead{杂题 VI}{20}
+设两二次式为 $P,Q$（首项系数非零）。若 $P,Q$ 的实根不交错：取 $\lambda:\mu$ 使组合首项系数 $\lambda a+\mu a'\to0$ 而一次项系数不趋于零，则一根趋于无穷、另一根有界，差可任意大且根为实（首项系数充分小时判别式为正）；若 $(a',b')$ 与 $(a,b)$ 成比例，则组合化为 $A(x-h)^{2}+C$ 型，除非 $P,Q$ 成比例（根重合、弱交错），否则选比值使 $C/A<0$ 且 $|C/A|$ 任意大，根差任意大。
+若根严格交错 $\alpha_1<\beta_1<\alpha_2<\beta_2$：组合在 $\beta_1,\beta_2$ 处取值为 $\lambda P(\beta_i)$、异号，在 $\alpha_1,\alpha_2$ 处为 $\mu Q(\alpha_i)$、异号，故恒有两相异实根。根差平方 $=D(\lambda,\mu)/(\lambda a+\mu a')^{2}$，其中判别式 $D$ 是 $(\lambda,\mu)$ 的二次型且恒正（$D=0$ 将给出重根或组合退化为常数，与交错矛盾）；该比值在射影直线 $\lambda:\mu$ 上连续恒正，故有正的下限。
+
+\solhead{杂题 VI}{21}
+$f$ 关于 $x=\frac12$ 对称，$x\to0^{+}$ 与 $x\to1^{-}$ 时 $f\to\pi$，$f(\frac12)=4$。下界：令 $t=x-\frac12$，$\sin\pi x-\pi x(1-x)=\cos\pi t-\pi(\frac14-t^{2})=:h(t)$，$h(\frac12)=0$，$h'(t)=\pi(2t-\sin\pi t)<0\ (0<t<\frac12)$，故 $h>0$，$f>\pi$。上界：$1-4t^{2}-\cos\pi t$ 在 $t=0,\frac12$ 为零、二阶导数 $-8+\pi^{2}\cos\pi t$ 先正后负只变号一次，故在 $(0,\frac12)$ 内为正，即 $\sin\pi x\le4x(1-x)$，$f\le4$。单调性：$\frac{f'}f=\pi\cot\pi x-\frac1x+\frac1{1-x}=\frac1{1-x}-2x\sum_{n\ge1}\frac1{n^{2}-x^{2}}$（用 $\pi\cot$ 的部分分式展开）；$0<x<\frac12$ 时 $\sum\frac1{n^{2}-x^{2}}\le\sum\frac1{n^{2}-1/4}=2$，而 $4x\le\frac1{1-x}$，故 $f'>0$。图象见译文：自 $(0,\pi)$（空心）升至 $(\frac12,4)$ 再对称降至 $(1,\pi)$（空心）。
+
+\solhead{杂题 VI}{22}
+$g(x)=\pi\cot\pi x-\frac1x-\frac1{x-1}$。由 $\pi\cot\pi x=\sum_{n\in\mathbb Z}\frac1{x-n}$（主值），$g(x)=\sum_{n\ne0,1}\frac1{x-n}$，故 $g'(x)=-\sum_{n\ne0,1}\frac1{(x-n)^{2}}<0$，在每个区间上严格递减。$x=0,1$ 为可去奇点，极限分别为 $1,-1$；其余整数 $n$ 处为单极点、留数 $1$。$g(\frac12)=0$，$g(1-x)=-g(x)$。图象：在 $(0,1)$ 上由 $1$ 递减至 $-1$ 过 $(\frac12,0)$；在 $(1,2)$ 上由 $-1$ 递减至 $-\infty$；在 $(-1,0)$ 上由 $+\infty$ 递减至 $1$；余类推。见译文图。
+
+\solhead{杂题 VI}{23}
+$6x^{2}+x-1=(3x-1)(2x+1)$，故 $y'$ 零点为 $-1,-\frac12,\frac13,1$，$x=0$ 为极点。符号：$x<-1$ 时 $y'<0$；$(-1,-\frac12)$ 时 $y'>0$；$(-\frac12,0)$ 与 $(0,\frac13)$ 时 $y'<0$；$(\frac13,1)$ 与 $x>1$ 时 $y'>0$。故 $x=-1$ 极小、$x=-\frac12$ 极大、$x=\frac13$ 极小，$x=1$ 为水平拐点。$x\to0$ 时 $y'\sim-1/x^{2}$，$y\sim1/x$，左支趋于 $-\infty$、右支自 $+\infty$ 降下；$|x|\to\infty$ 时 $y\sim x^{6}\to+\infty$。图象结构见译文图。
+
+\solhead{杂题 VI}{24}
+原题未给出纸的尺寸；以边长为 $1$ 的正方形纸为例（一般矩形结论类似：极值在端点取得）。设折起的角落到对边上距该边一端 $p\in[0,1]$ 处，折痕为两点连线的垂直平分线，方程 $px+y=(p^{2}+1)/2$，与纸的两边交于 $(0,(1+p^{2})/2)$、$(1,(1-p^{2})/2)$，折痕长 $L=\sqrt{1+p^{4}}$，随 $p$ 递增。故 $p=1$ 时最长，即沿对角线对折、角落到对角顶点，折痕为另一条对角线，长 $\sqrt2$（若要求落点在对边内部，则此为上确界、不能达到）。
+
+\solhead{杂题 VI}{25}
+设 $a>b$，椭圆上点 $(a\cos t,b\sin t)$。椭圆法向量方向 $(b\cos t,a\sin t)$，同心圆法向量方向为径向 $(a\cos t,b\sin t)$。两法线夹角 $\phi$ 满足
+\[
+\tan\phi=\frac{|(a^{2}-b^{2})\sin t\cos t|}{ab},
+\]
+（分子为两向量叉积的模、分母为点积 $ab$）。$|\sin t\cos t|$ 在 $t=\pi/4$ 最大，故最大锐角为 $\arctan\frac{a^{2}-b^{2}}{2ab}$。
+
+\solhead{杂题 VI}{26}
+由原书提示：$a+b+c=2s$、$s(s-a)(s-b)(s-c)=\Delta^{2}$，把 $a$ 看作 $c$ 的函数求导，$da/dc=0$ 给出 $b=c$、$s-b=s-c=a/2$，代入海伦公式得 $s(a-s)a^{2}+4\Delta^{2}=0$。记 $g(x)=sx^{2}(x-s)+4\Delta^{2}$，$g$ 在 $x=2s/3$ 取极小值 $4\Delta^{2}-4s^{4}/27\le0$（等边三角形时 $s^{4}=27\Delta^{2}$，且这是给定面积下 $s$ 的最小情形，故 $s^{4}\ge27\Delta^{2}$）。于是 $g$ 有三实根：一负根与两正根 $0<x_1<2s/3<x_2<s$。可行边长 $a$ 的范围以两等腰构形为端点：$a=x_1$（$b=c$ 较大）为最小边长，$a=x_2$ 为最大边长。
+
+\solhead{杂题 VI}{27}
+设等边三角形三边外法线单位向量为 $n_1,n_2,n_3$（互成 $120^{\circ}$），边线方程 $n_k\cdot x=d_k$，$A,B,C$ 分别在三边上：$d_1=n_1\cdot A$ 等。三角形高 $h=d_1+d_2+d_3$，面积 $=h^{2}/\sqrt3$。固定 $ABC$、转动方向角 $\theta$，$S(\theta)=n_1\cdot A+n_2\cdot B+n_3\cdot C$ 是 $\theta$ 的正弦型函数，最大值等于复数 $|A+\omega B+\omega^{2}C|$（$\omega=e^{2\pi i/3}$，取向使面积项为正）。展开模平方并用重心坐标化简得
+\[
+|A+\omega B+\omega^{2}C|^{2}=\frac{a^{2}+b^{2}+c^{2}}2+2\sqrt3\,\Delta.
+\]
+故最大面积 $=S_{\max}^{2}/\sqrt3=2\Delta+\frac{a^{2}+b^{2}+c^{2}}{2\sqrt3}$。
+
+\solhead{杂题 VI}{28}
+顶点在原点、底角顶点在心脏线上的等腰三角形，两底角顶点极角必为 $\pm\phi$（因 $r$ 只依赖 $\cos\theta$，等腰要求两 $r$ 相等），面积
+\[
+\Delta(\phi)=\tfrac12a^{2}(1+\cos\phi)^{2}|\sin2\phi|
+=a^{2}|\cos\phi|(1+\cos\phi)^{2}\sqrt{1-\cos^{2}\phi}.
+\]
+记 $c=\cos\phi$，$\Delta^{2}\propto c^{2}(1+c)^{5}(1-c)$，对数求导得 $2+4c-8c^{2}=0$，即 $c=(1\pm\sqrt5)/4$，给出两个极大值 $\Delta,\Delta'$。由 $c_1c_2=-1/4$、$(1+c_1)(1+c_2)=5/4$、$(1-c_1)(1-c_2)=1/4$，
+\[
+\Delta\Delta'=a^{4}\cdot\tfrac14\cdot\bigl(\tfrac54\bigr)^{2}\cdot\tfrac{\sqrt5}{4}
+=\frac{25\sqrt5}{256}a^{4},
+\]
+即 $256\Delta\Delta'=25a^{4}\sqrt5$。
+
+\solhead{杂题 VI}{29}
+按原书提示平移原点至 $(2,3)$：曲线化为 $\xi^{2}\eta-\xi^{2}+\eta^{2}=0$，函数化为 $(\xi^{2}+4\xi-4\eta)/(\eta^{2}+6\eta-6\xi)$。令 $\eta=t\xi$ 得 $\xi=(1-t^{2})/t$、$\eta=1-t^{2}$；趋于原点对应 $t\to1$ 或 $t\to-1$（圈的两个分支）。函数用 $t$ 表示后取极限，$t\to1$ 得 $-2/3$，$t\to-1$ 得 $-3/2$。故两个极限值是 $-3/2$ 与 $-2/3$（沿不同分支）。
+
+\solhead{杂题 VI}{30}
+展开 $\sin x$ 于 $a$ 处（$h=x-a$）：
+\[
+\frac1{\sin x-\sin a}=\frac{\sec a}{h}+\tfrac12\sec a\tan a+O(h),
+\]
+故 $\lim_{x\to a}f(x)=\frac12\sec a\tan a$，对 $a$ 求导得 $\sec^{3}a-\frac12\sec a$。又
+\[
+f'(x)=-\frac{\cos x}{(\sin x-\sin a)^{2}}+\frac1{\cos a\,h^{2}}
+=\tfrac14\sec^{3}a-\tfrac1{12}\sec a+O(h)
+\]
+（展开至常数项）。相减得 $\frac34\sec^{3}a-\frac5{12}\sec a$。
+
+\solhead{杂题 VI}{31}
+(i) 对 $\phi^{(n)}=Q_n/(1+x^{2})^{n+1}$ 求导即得递推式，且 $Q_{n+1}$ 次数为 $n+1$。
+(ii) $\phi$ 满足 $(1+x^{2})\phi'+2x\phi=0$，求导 $n+1$ 次（莱布尼茨）得 $(1+x^{2})\phi^{(n+2)}+2(n+2)x\phi^{(n+1)}+(n+2)(n+1)\phi^{(n)}=0$，代入 $Q$ 的表示并约去分母即得。
+(iii) 由 (i) 求导并用 (ii) 消去 $Q_{n+1},Q_{n+2}$（或对 (ii) 中 $n$ 换 $n-2$ 与 (i) 联立）整理得 $(1+x^{2})Q_n''-2nxQ_n'+n(n+1)Q_n=0$。
+(iv) 由 (i) 归纳比较系数：设 $Q_n=(-1)^nn!\{(n+1)x^n+c_{n-2}x^{n-2}+\cdots\}$，递推给出 $c_{n-2}=-(n+1)n(n-1)/3!$，余类推。
+(v) 归纳：$\phi^{(n-1)}$ 有 $n-1$ 个相异实零点且在 $\pm\infty$ 处趋于 $0$；由罗尔定理 $\phi^{(n)}$ 在相邻零点间各有一零点，又在最左零点左侧、最右零点右侧各有一零点（否则 $\phi^{(n-1)}$ 在该区间单调、极限与端点值同为 $0$，只能恒为零，矛盾）。故 $Q_n$ 有 $n$ 个相异实根且被 $Q_{n-1}$ 的根分隔。
+
+\solhead{杂题 VI}{32}
+作行列式 $F(x)$，前两行同题中、第三行换为 $f(x),\phi(x),\psi(x)$。$F(a)=F(b)=0$（两行相同），由罗尔定理存在 $\xi\in(a,b)$ 使 $F'(\xi)=0$；由第 5 题 $F'$ 只需对第三行求导（前两行为常数行），即得所求行列式为零。
+
+\solhead{杂题 VI}{33}
+在第 32 题取 $\psi\equiv1$，展开行列式得
+\[
+-(f(b)-f(a))\phi'(\xi)+(\phi(b)-\phi(a))f'(\xi)=0.
+\]
+当 $\phi(b)\ne\phi(a)$ 且 $\phi'(\xi)\ne0$ 时即得柯西中值定理公式 $\frac{f(b)-f(a)}{\phi(b)-\phi(a)}=\frac{f'(\xi)}{\phi'(\xi)}$。
+
+\solhead{杂题 VI}{34}
+固定 $x_0$，$x>x_0$ 时由中值定理 $\phi(x)-\phi(x_0)=(x-x_0)\phi'(\xi)$，$x_0<\xi<x$。若 $\phi'\to a$，先取 $x_0$ 大使 $|\phi'-a|$ 小，再令 $x\to\infty$，得 $\phi(x)/x\to a$。若 $\phi'\to\infty$，取 $x_0$ 使 $x>x_0$ 时 $\phi'>1$，则 $\phi(x)\ge\phi(x_0)+(x-x_0)\to\infty$。
+
+\solhead{杂题 VI}{35}
+若 $\phi'(x)\to L\ne0$（或 $\pm\infty$），由第 34 题 $\phi(x)/x\to L$，于是 $|\phi(x)|\to\infty$，与 $\phi(x)\to a$ 矛盾。故 $\phi'$ 若有极限只能为零。
+
+\solhead{杂题 VI}{36}
+令 $\psi=\phi-a$，则 $\psi+\psi'=\varepsilon(x)\to0$。积分因子 $e^{x}$：$(e^{x}\psi)'=e^{x}\varepsilon(x)$，故
+\[
+\psi(x)=e^{-x}\Bigl[C+\int_{x_0}^{x}e^{t}\varepsilon(t)\,dt\Bigr].
+\]
+给定 $\delta>0$，取 $x_0$ 使 $t>x_0$ 时 $|\varepsilon(t)|<\delta$，则积分项绝对值 $\le\delta e^{x}$，得 $\limsup|\psi|\le\delta$；$\delta$ 任意，故 $\psi\to0$，即 $\phi\to a$，进而 $\phi'=\varepsilon-\psi\to0$。
+
+\solhead{杂题 VI}{37}
+设 $m\ne0$（$m=0$ 时根号内已是 $x$ 的一次式，属习题 XLIX 第 13 题情形）。令 $mx+n=1/t$，则 $x$ 是 $t$ 的有理函数、$dx$ 是 $t$ 的有理函数乘 $dt$，且
+\[
+\frac{ax+b}{mx+n}=\frac{a+(bm-an)t}{m},\qquad
+\frac{cx+d}{mx+n}=\frac{c+(dm-cn)t}{m},
+\]
+都是 $t$ 的一次式。于是被积函数化为 $R_1\{t,\sqrt{\alpha t+\beta},\sqrt{\gamma t+\delta}\}$ 型，再按习题 XLIX 第 13 题（令其中一个根号为新变量）化为有理函数的积分。
+
+\solhead{杂题 VI}{38}
+以下 $C$ 为任意常数，公式在被积函数有定义的区间上成立。
+(1) $x=\tan\theta$ 或递推：$\displaystyle\int\frac{dx}{(1+x^{2})^{3}}=\frac{x(5+3x^{2})}{8(1+x^{2})^{2}}+\frac38\arctan x+C$。
+(2) 令 $t=\sqrt{(x-1)/(x+1)}$：被积式化为 $\frac{4t^{2}}{1-t^{4}}dt=\bigl(\frac2{1-t^{2}}-\frac2{1+t^{2}}\bigr)dt$，积分 $=\log\bigl|\frac{1+t}{1-t}\bigr|-2\arctan t+C$。
+(3) 令 $t=(1+x)^{1/6}$：化为 $6\int t^{3}(t^{5}+t^{4}+t^{3}+t^{2}+t+1)dt=6\bigl(\frac{t^{9}}9+\frac{t^{8}}8+\frac{t^{7}}7+\frac{t^{6}}6+\frac{t^{5}}5+\frac{t^{4}}4\bigr)+C$。
+(4) 令 $t=\sqrt{a^{2}+\sqrt{b^{2}+c/x}}$，化为有理积分 $-4c\int\frac{t^{2}(t^{2}-a^{2})}{((t^{2}-a^{2})^{2}-b^{2})^{2}}dt$；记 $u=t^{2}-a^{2}$，部分分式
+\[
+\frac{u(u+a^{2})}{(u^{2}-b^{2})^{2}}=\frac1{4b(u-b)}-\frac1{4b(u+b)}+\frac{a^{2}+b}{4b(u-b)^{2}}-\frac{a^{2}-b}{4b(u+b)^{2}},
+\]
+再用 $\int\frac{dt}{t^{2}-k}$、$\int\frac{dt}{(t^{2}-k)^{2}}$ 的初等公式（对数/反正切）即得。
+(5) $\displaystyle\int\csc^{3}x\,dx=-\tfrac12\csc x\cot x+\tfrac12\log\bigl|\tan\tfrac x2\bigr|+C$。
+(6) 分子 $=2(2\cos x+\sin x+3)+(-2\sin x+\cos x)$，故积分 $=2x+\log|2\cos x+\sin x+3|+C$。
+(7) 以 $s=\sin x$ 作部分分式：$\frac1{(2-s^{2})(2+s-s^{2})}=-\frac{s}{2(s^{2}-2)}+\frac1{3(s+1)}+\frac1{6(s-2)}$，逐项积分得 $-\frac12\arctan(\cos x)-\frac13\frac{\cos x}{1+\sin x}-\frac2{3\sqrt3}\arctan\frac{2\tan\frac x2-1}{\sqrt3}+C$。
+(8) 令 $u=\sin^{2}x$：$\frac12\int\frac{du}{2u^{2}-2u+1}=\frac12\arctan(2\sin^{2}x-1)+C$。
+(9) 令 $t=\tan x$：化为 $\int\frac{dt}{t\sqrt{1-t^{2}}}=\log\bigl|\frac{t}{1+\sqrt{1-t^{2}}}\bigr|+C$（$\cos2x>0$ 处）。
+(10) 令 $u=\pi/4-x/2$、$t=\sin u$：化为 $-\sqrt2\int\frac{dt}{(1-t^{2})\sqrt{3-2t^{2}}}=-\sqrt2\,\operatorname{artanh}\frac{t}{\sqrt{3-2t^{2}}}+C$。
+(11) $\displaystyle\int\frac{x+\sin x}{1+\cos x}dx=x\tan\frac x2+C$（求导验证；分部积分中对数项相消）。
+(12) 分部积分：$x\operatorname{arcsec}x-\log|x+\sqrt{x^{2}-1}|+C\ (x>1)$。
+(13) $x(\arcsin x)^{2}+2\sqrt{1-x^{2}}\arcsin x-2x+C$。
+(14) $\frac{(2x^{2}-1)\arcsin x+x\sqrt{1-x^{2}}}4+C$。
+(15) 令 $t=\arcsin x$：$\int t\sin t\,dt=x-\sqrt{1-x^{2}}\arcsin x+C$。
+(16) 分部积分：$-\frac{\arcsin x}{2x^{2}}-\frac{\sqrt{1-x^{2}}}{2x}+C$。
+(17) 分部积分：$-\frac{\arcsin x}{1+x}-\sqrt{\frac{1-x}{1+x}}+C$。
+(18) $-\frac{\arctan x}{x}+\log|x|-\frac12\log(1+x^{2})+C$。
+(19) 令 $x=\tan t$：$\int t\cos t\,dt=\frac{x\arctan x+1}{\sqrt{1+x^{2}}}+C$。
+(20) 分部积分：$-\frac{\log(\alpha^{2}+\beta^{2}x^{2})}{x}+2\beta\arctan\frac{\beta x}{\alpha}+C\ (\alpha>0)$。
+(21) 分部积分并部分分式：$-\frac{\log(\alpha+\beta x)}{b(a+bx)}+\frac{\beta}{b(a\beta-b\alpha)}\log\bigl|\frac{\alpha+\beta x}{a+bx}\bigr|+C$（$a\beta\ne b\alpha$）。
+
+\solhead{杂题 VI}{39}
+递推公式均由分部积分或求导验证：
+(i) 见原书提示：平移后分部积分。
+(ii) 对 $I_{p,q}$ 分部积分（$u=(1+x)^{q}$）得第一式；对 $x^{p}(1+x)^{q+1}$ 求导得 $(q+1)I_{p,q}=x^{p}(1+x)^{q+1}-pI_{p-1,q+1}$；代换 $x=-y/(1+y)$ 给出 $1+x=1/(1+y)$、$dx=-dy/(1+y)^{2}$，代入即得第三式。
+(iii) 对右端求导验证（或令 $X=a+bx$ 化为 $\int (X-a)X^{-1/3}dX/b^{2}$ 等直接积分）。
+(iv) 对 $x^{m-1}(1+x^{2})^{-(n-1)}$ 求导：$=(m-1)x^{m-2}(1+x^{2})^{-(n-1)}-2(n-1)x^{m}(1+x^{2})^{-n}$，积分即得。
+(v) 分部积分：$I_n=\frac{x^{n}\sin\beta x}{\beta}-\frac{n}{\beta}J_{n-1}$，$J_n$ 类似。
+(vi) $\cos^{n}x=\cos^{n-2}x-\sin^{2}x\cos^{n-2}x$，对后项分部积分；$J_n$ 类似。
+(vii) $\tan^{n}x=\tan^{n-2}x(\sec^{2}x-1)$，积分得 $I_n=\frac{\tan^{n-1}x}{n-1}-I_{n-2}$。
+(viii) 见原书提示得第一式；交换 $\sin,\cos$ 得第二式。
+(ix) 两次分部积分（先对 $\sin nx$、再对 $\cos nx$）得
+\[
+(m^{2}-n^{2})I_{m,n}=n\sin^{m}x\cos nx-m\sin^{m-1}x\cos x\sin nx+m(m-1)I_{m-2,n}.
+\]
+(x) 记 $A=\int x^{m}\csc^{n-2}x\cot^{2}x\,dx$，则 $I_{m,n}=I_{m,n-2}+A$；由 $\frac{d}{dx}(\csc^{n-2}x\cot x)=-(n-2)\csc^{n-2}x\cot^{2}x-\csc^{n}x$ 分部积分，并用 $\int x^{m-1}\csc^{n-2}x\cot x\,dx=-\frac{x^{m-1}\csc^{n-2}x}{n-2}+\frac{m-1}{n-2}I_{m-2,n-2}$，消去 $A$ 即得所求式。
+(xi) 对 $-b\sin x(a+b\cos x)^{-(n-1)}$ 求导，用 $\cos x=\frac{(a+b\cos x)-a}{b}$、$\sin^{2}x=1-\cos^{2}x$ 展开，即得右端三项。
+(xii) 记 $Q=a\cos^{2}x+2h\cos x\sin x+b\sin^{2}x$，则 $Q''=2(a+b)-4Q$、$Q'^{2}=4(-Q^{2}+(a+b)Q-(ab-h^{2}))$。于是 $-\frac{d}{dx}I_n''$ 展开恰为左端被积式，故两边导数相等；适当选取积分常数即得等式。
+(xiii) 分部积分：$I_{m,n}=\frac{x^{m+1}(\log x)^{n}}{m+1}-\frac{n}{m+1}I_{m,n-1}$。
+
+\solhead{杂题 VI}{40}
+对 $n$ 归纳用第 39 题 (xiii)：$I_{m,n}=\frac{x^{m+1}(\log x)^{n}}{m+1}-\frac{n}{m+1}I_{m,n-1}$（$m\ne-1$），逐次展开得题中有限级数，末项为 $x^{m+1}(-1)^{n}n!/(m+1)^{n+1}$。
+
+\solhead{杂题 VI}{41}
+取 $A=\phi(0)$、$B=\phi'(0)/a$（$a\ne0$），$\psi=\phi-A\cos ax-B\sin ax$ 满足 $\psi''+a^{2}\psi=0$、$\psi(0)=\psi'(0)=0$。能量 $\psi'^{2}+a^{2}\psi^{2}$ 导数为零且初值为零，故 $\psi\equiv0$。写 $A=\rho\cos\epsilon$、$B=-\rho\sin\epsilon$ 即得 $\rho\cos(ax+\epsilon)$ 形式。$a=0$ 时 $\phi$ 为一次函数，是上式的极限情形。
+
+\solhead{杂题 VI}{42}
+$y''=-\omega z' =-\omega^{2}y$，由第 41 题 $y=A\cos\omega x+B\sin\omega x$（$\omega\ne0$），再由 $z=-y'/\omega$ 得 $z=A\sin\omega x-B\cos\omega x$。$\omega=0$ 时 $y,z$ 均为常数。
+
+\solhead{杂题 VI}{43}
+记 $s=\sin\alpha$、$c=\cos\alpha$、$\zeta=x+iy$。则 $\zeta=e^{i\phi}\bigl(1-\frac{is}{1-c^{2}\sin^{2}\phi}\bigr)$。记 $f(\phi)=s/(1-c^{2}\sin^{2}\phi)$，面积
+\[
+\frac12\int_0^{2\pi}\operatorname{Im}(\bar\zeta\zeta')\,d\phi
+=\frac12\int_0^{2\pi}(1+f^{2}-f')\,d\phi
+=\pi+\frac{s^{2}}2\int_0^{2\pi}\frac{d\phi}{(1-c^{2}\sin^{2}\phi)^{2}}.
+\]
+由 $\int_0^{2\pi}\frac{d\phi}{a-c^{2}\sin^{2}\phi}=\frac{2\pi}{\sqrt{a(a-c^{2})}}$ 对 $a$ 求导并令 $a=1$，得该积分 $=\pi(1+s^{2})/s^{3}$。代入：面积 $=\pi+\frac{\pi(1+s^{2})}{2s}=\frac{\pi(1+s)^{2}}{2s}$。
+
+\solhead{杂题 VI}{44}
+取直径为 $x$ 轴，弦端点极角为 $\theta\pm\delta$，中点极坐标为 $(a\cos\delta,\theta)$，弦在 $x$ 轴上投影长 $2a|\sin\theta\sin\delta|=2a\cos\beta$。上半圈：$\sin\theta\ge\cos\beta$，$r^{2}=a^{2}\bigl(1-\cos^{2}\beta\csc^{2}\theta\bigr)$，$\theta\in[\pi/2-\beta,\pi/2+\beta]$。面积
+\[
+\frac12\int r^{2}d\theta=\frac{a^{2}}2\Bigl[2\beta-\cos^{2}\beta\cdot2\tan\beta\Bigr]
+=a^{2}(\beta-\sin\beta\cos\beta).
+\]
+下半圈对称，轨迹为两圈。
+
+\solhead{杂题 VI}{45}
+参数化 $x=a\cos^{3}t$、$y=b\sin^{3}t$（$0\le t\le\pi/2$），弧长元 $ds=3\sin t\cos t\sqrt{a^{2}\cos^{2}t+b^{2}\sin^{2}t}\,dt$。令 $w=a^{2}\cos^{2}t+b^{2}\sin^{2}t$，$dw=2(b^{2}-a^{2})\sin t\cos t\,dt$，长度
+\[
+\frac3{2(b^{2}-a^{2})}\int_{a^{2}}^{b^{2}}\sqrt w\,dw=\frac{b^{3}-a^{3}}{b^{2}-a^{2}}=\frac{a^{2}+ab+b^{2}}{a+b}
+\]
+（$a=b$ 时取极限 $3a/2$，公式仍成立）。
+
+\solhead{杂题 VI}{46}
+设圆心为原点、$A=(b,0)$，切点方向单位向量 $n=(\cos\theta,\sin\theta)$，切线为 $n\cdot x=a$。垂足 $P=A+(a-b\cos\theta)n=an-b\sin\theta\,n^{\perp}$（$n^{\perp}=(-\sin\theta,\cos\theta)$）。求导得 $P'=b\sin\theta\,n+(a-b\cos\theta)n^{\perp}$，故
+\[
+x y'-y x'=P\times P'=a^{2}-ab\cos\theta+b^{2}\sin^{2}\theta.
+\]
+面积 $=\frac12\int_0^{2\pi}(a^{2}-ab\cos\theta+b^{2}\sin^{2}\theta)d\theta=\pi\bigl(a^{2}+\frac12b^{2}\bigr)$。
+
+\solhead{杂题 VI}{47}
+设圆锥曲线光滑、弦 $lx+my+n=0$ 与之交于 $T,T'$。微分形式 $\omega=\frac{dx}{(lx+my+n)(hx+by+f)}$ 中，$\frac{dx}{hx+by+f}=\frac{2dx}{F_y}=-\frac{2dy}{F_x}$ 是圆锥曲线上处处非零的全纯微分（$F$ 为圆锥曲线方程），故 $\omega$ 只在 $T,T'$ 处有单极点且留数互为相反数。另一方面 $PT$ 正比于 $T$ 处切线线性式在 $P$ 处的值，它作为圆锥曲线上的函数只在 $T$ 处为单零点；$PT'$ 类似。故 $\log(PT/PT')$ 的微分与 $\omega$ 有相同极点与留数（差一个常数倍 $\alpha$），两者之差为全纯微分、在有理参数化下只能为零。于是 $\int\omega=\alpha\log(PT/PT')+\beta$。
+
+\solhead{杂题 VI}{48}
+设 $A\ne0$（真二次式）。平移 $X=x+B/A$，$Q=Ax^{2}+2Bx+C=A(X^{2}+\Delta)$，$\Delta=(AC-B^{2})/A^{2}$；分子写为 $\alpha X^{2}+2\beta X+\gamma$（$\alpha=a$，$\gamma$ 为分子在 $x=-B/A$ 处的值）。被积函数
+\[
+\frac1{A^{2}}\Bigl[\frac{\alpha}{X^{2}+\Delta}+\frac{\gamma-\alpha\Delta}{(X^{2}+\Delta)^{2}}+\frac{2\beta X}{(X^{2}+\Delta)^{2}}\Bigr].
+\]
+$\Delta\ne0$ 时用 $\int\frac{dX}{(X^{2}+\Delta)^{2}}=\frac{X}{2\Delta(X^{2}+\Delta)}+\frac1{2\Delta}\int\frac{dX}{X^{2}+\Delta}$，非有理部分系数正比于 $\alpha\Delta+\gamma=\frac{aC+cA-2bB}{A}$；故积分有理当且仅当 $aC+cA-2bB=0$。$\Delta=0$ 即 $AC-B^{2}=0$ 时 $Q$ 为完全平方，积分恒有理。合并即得结论。
+
+\solhead{杂题 VI}{49}
+有理函数 $f/F^{2}$ 的原函数为有理函数，当且仅当它在每个有限极点处留数为零（部分分式中无 $1/(x-r)$ 项）。$F$ 无重因子，极点为 $F$ 的单根 $r$。在 $r$ 处展开：
+\[
+\operatorname{Res}_{x=r}\frac{f}{F^{2}}=\frac{f'(r)F'(r)-f(r)F''(r)}{F'(r)^{3}}.
+\]
+故全部留数为零当且仅当多项式 $f'F'-fF''$ 在 $F$ 的每个根处为零，即被 $F$ 整除（$F$ 无重因子）。
+
+\solhead{杂题 VI}{50}
+记 $D=1-e\cos x$。$\frac{d}{dx}\frac{\sin x}{D}=\frac{\cos x-e}{D^{2}}$，$\frac{d}{dx}\frac{-\cos x}{D}=\frac{\sin x}{D^{2}}$。分子 $\alpha\cos x+\beta\sin x+\gamma=\alpha(\cos x-e)+\beta\sin x+(\gamma+\alpha e)$，故积分 $=\frac{\alpha\sin x-\beta\cos x}{D}+(\gamma+\alpha e)\int\frac{dx}{D^{2}}$。当 $e^{2}\ne1$ 时 $\frac1{D^{2}}=\frac1{1-e^{2}}\bigl(\frac1D+e\frac{\cos x-e}{D^{2}}\bigr)$，而 $\int\frac{dx}{1-e\cos x}$ 不是 $\cos x,\sin x$ 的有理函数（$|e|<1$ 时其周期积分非零、而周期函数的导数周期积分为零；一般情形由 $t=e^{ix}$ 的留数同理）。故积分有理当且仅当 $\gamma+\alpha e=0$，此时积分 $=\frac{\alpha\sin x-\beta\cos x}{1-e\cos x}+C$。
+% ERRATA: e^2=1 时结论不成立（积分恒为 tan(x/2) 的有理函数）；原题应默认 e^2<1。
+
+

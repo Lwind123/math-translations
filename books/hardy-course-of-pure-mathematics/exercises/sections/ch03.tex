@@ -1,0 +1,2070 @@
+% Assembled by assemble.py from sections/chunks/ch03-*.tex
+% Edit the chunk files, then re-run assemble.py.
+
+% ===== ch03-01.tex =====
+\chapter{第三章（Chapter III）习题解答}
+
+\exgroup{XX}
+
+本组习题只用到 §34--§36 的定义：等价判据 (1)、数乘 (2)、加法 (3)、减法 (5)。凡写 $[x,y]$ 之处，都可按坐标逐分量验算；几何意义则随题说明。以下 $\overrightarrow{OP}$ 等记号中 $O$ 为任意取定的原点。
+
+\solhead{XX}{1}
+题意：验证位移的数乘与加法服从普通代数的结合律、交换律与分配律。逐条用定义 (2)、(3) 化为坐标等式即可；实数的相应规律保证两端相等。
+
+(i) 由 (2) 两次，
+\[
+\alpha[\beta x,\beta y]=[\alpha(\beta x),\alpha(\beta y)]
+=[\alpha\beta x,\alpha\beta y],
+\]
+同理 $\beta[\alpha x,\alpha y]=[\beta\alpha x,\beta\alpha y]$，而 $\alpha\beta=\beta\alpha$，故三者相等。几何上，先把位移放大 $\beta$ 倍再放大 $\alpha$ 倍，与次序无关，总倍数是 $\alpha\beta$（负号表示反向）。
+
+(ii) 由 (3)，
+\begin{align*}
+([x,y]+[x',y'])+[x'',y'']
+&=[x+x',y+y']+[x'',y'']\\
+&=[(x+x')+x'',(y+y')+y''],
+\end{align*}
+\[
+[x,y]+([x',y']+[x'',y''])=[x+(x'+x''),y+(y'+y'')],
+\]
+由实数加法的结合律两端相等。几何上，三次相继位移的合成结果与先合成哪两次无关。
+
+(iii) 这是 §36 已证的交换律：$[x,y]+[x',y']=[x+x',y+y']=[x'+x,y'+y]=[x',y']+[x,y]$。几何上即平行四边形的两条路线到达同一点。
+
+(iv) 由 (2) 与 (3)，
+\[
+(\alpha+\beta)[x,y]=[(\alpha+\beta)x,(\alpha+\beta)y],
+\]
+\[
+\alpha[x,y]+\beta[x,y]=[\alpha x,\alpha y]+[\beta x,\beta y]
+=[\alpha x+\beta x,\alpha y+\beta y],
+\]
+由实数的分配律相等。几何上，沿同一直线先走 $\alpha$ 倍、再走 $\beta$ 倍，合起来是 $\alpha+\beta$ 倍。
+
+(v) 由 (3) 再用 (2)，
+\[
+\alpha\{[x,y]+[x',y']\}=\alpha[x+x',y+y']
+=[\alpha(x+x'),\alpha(y+y')],
+\]
+而
+\[
+\alpha[x,y]+\alpha[x',y']=[\alpha x+\alpha x',\alpha y+\alpha y'],
+\]
+相等。几何上，把平行四边形整体放大 $\alpha$ 倍，合位移也放大 $\alpha$ 倍。证毕。
+
+\solhead{XX}{2}
+题意：用 $\overrightarrow{OP}$、$\overrightarrow{OQ}$ 表示分点 $M$ 的位置位移 $\overrightarrow{OM}$。思路是把 $M$ 的坐标写成 $P$、$Q$ 坐标的加权平均。
+
+设 $P=(\xi,\eta)$、$Q=(\xi',\eta')$。$M$ 分 $PQ$ 的比为 $\mu:\lambda$，即 $PM:MQ=\mu:\lambda$（带符号理解时可包含外分点；须 $\lambda+\mu\ne0$，否则 $M$ 为无穷远点）。于是 $M$ 自 $P$ 向 $Q$ 走了全程的 $\mu/(\lambda+\mu)$，坐标为
+\[
+\left(\xi+\frac{\mu}{\lambda+\mu}(\xi'-\xi),\
+\eta+\frac{\mu}{\lambda+\mu}(\eta'-\eta)\right)
+=\left(\frac{\lambda\xi+\mu\xi'}{\lambda+\mu},\
+\frac{\lambda\eta+\mu\eta'}{\lambda+\mu}\right).
+\]
+而 $\overrightarrow{OP}=[\xi,\eta]$、$\overrightarrow{OQ}=[\xi',\eta']$，由 (2)、(3)，
+\[
+\frac{\lambda}{\lambda+\mu}\overrightarrow{OP}
++\frac{\mu}{\lambda+\mu}\overrightarrow{OQ}
+=\left[\frac{\lambda\xi+\mu\xi'}{\lambda+\mu},\
+\frac{\lambda\eta+\mu\eta'}{\lambda+\mu}\right]
+=\overrightarrow{OM}.
+\]
+特别地，中点对应 $\mu=\lambda$，得 $\overrightarrow{OM}=\frac12(\overrightarrow{OP}+\overrightarrow{OQ})$。注意权重与距离成反比：$M$ 越靠近 $P$（$\mu$ 越小），$\overrightarrow{OP}$ 的权重越大。证毕。
+
+\solhead{XX}{3}
+题意：相等质点的质心 $G$ 的位置位移是各质点位置位移的平均。质心的定义是各坐标取平均，或等价地 $\sum_i\overrightarrow{GP_i}=0$（对 $G$ 的总力矩为零）。
+
+设 $P_i=(\xi_i,\eta_i)$。等质量质点的质心坐标为
+\[
+G=\left(\frac{\xi_1+\dots+\xi_n}{n},\
+\frac{\eta_1+\dots+\eta_n}{n}\right).
+\]
+由 (2)、(3) 逐分量计算，
+\[
+\frac1n\sum_{i=1}^n\overrightarrow{OP_i}
+=\frac1n\sum_{i=1}^n[\xi_i,\eta_i]
+=\left[\frac{\sum_i\xi_i}{n},\frac{\sum_i\eta_i}{n}\right]
+=\overrightarrow{OG}.
+\]
+验算：$\sum_i\overrightarrow{GP_i}=\sum_i(\overrightarrow{OP_i}-\overrightarrow{OG})
+=n\overrightarrow{OG}-n\overrightarrow{OG}=0$，与质心的力矩定义一致。$n=2$ 时即习题 2 的中点公式。证毕。
+
+\solhead{XX}{4}
+题意：共线三点的位置位移之间存在一个系数和为零的线性关系。\emph{注意原题漏写了条件 $\alpha+\beta+\gamma=0$}：没有这个条件，正命题仍成立，但逆命题不成立——平面内任意三个向量都线性相关。例如 $P=(1,0)$、$Q=(0,1)$、$R=(1,1)$ 并不共线，却有 $\overrightarrow{OP}+\overrightarrow{OQ}-\overrightarrow{OR}=0$。下面证明修正后的命题：$P$、$Q$、$R$ 共线，当且仅当存在不全为零的 $\alpha,\beta,\gamma$ 使 $\alpha+\beta+\gamma=0$ 且 $\alpha\overrightarrow{OP}+\beta\overrightarrow{OQ}+\gamma\overrightarrow{OR}=0$。
+
+正命题：若 $P=Q$，取 $\alpha=1,\beta=-1,\gamma=0$ 即可。若 $P\ne Q$，由 $R$ 在直线 $PQ$ 上，存在实数 $t$ 使 $R$ 分 $PQ$ 的比为 $t:(1-t)$，由习题 2，
+\[
+\overrightarrow{OR}=(1-t)\overrightarrow{OP}+t\overrightarrow{OQ},
+\]
+即 $(1-t)\overrightarrow{OP}+t\overrightarrow{OQ}-\overrightarrow{OR}=0$，系数和为 $(1-t)+t-1=0$，且不全为零。
+
+逆命题：设 $\alpha+\beta+\gamma=0$、$(\alpha,\beta,\gamma)\ne(0,0,0)$ 且 $\alpha\overrightarrow{OP}+\beta\overrightarrow{OQ}+\gamma\overrightarrow{OR}=0$。若 $\gamma\ne0$，则
+\[
+\overrightarrow{OR}
+=-\frac{\alpha}{\gamma}\overrightarrow{OP}
+-\frac{\beta}{\gamma}\overrightarrow{OQ},
+\qquad
+-\frac{\alpha}{\gamma}-\frac{\beta}{\gamma}
+=\frac{\gamma}{\gamma}=1,
+\]
+即 $\overrightarrow{OR}$ 是 $\overrightarrow{OP}$、$\overrightarrow{OQ}$ 的仿射组合，由习题 2 的公式（逆读）知 $R$ 在直线 $PQ$ 上（$P=Q$ 时则 $R=P$，三点当然共线）。若 $\gamma=0$，则 $\beta=-\alpha\ne0$，关系式给出 $\overrightarrow{OP}=\overrightarrow{OQ}$，即 $P=Q$，三点共线。证毕。
+
+这正是原书提示所说“习题 2 的另一种说法”：习题 2 中两权重之和为 $1$，移项后三系数之和为 $0$。
+% ERRATA: Ex. XX.4 as printed omits alpha+beta+gamma=0; the converse
+% is then false. 原题漏了 α+β+γ=0，无此条件逆命题不成立，见上反例。
+
+\solhead{XX}{5}
+题意：两个不共线方向上的分解唯一——这是以后把 $\overrightarrow{AB}$、$\overrightarrow{AD}$ 当作“基”使用的依据（习题 6、7 都靠它）。
+
+把等式移项，得
+\[
+(\alpha-\gamma)\overrightarrow{AB}+(\beta-\delta)\overrightarrow{AC}=0.
+\qquad (*)
+\]
+若 $\alpha\ne\gamma$，则可解出
+\[
+\overrightarrow{AB}
+=-\frac{\beta-\delta}{\alpha-\gamma}\,\overrightarrow{AC},
+\]
+即 $\overrightarrow{AB}$ 是 $\overrightarrow{AC}$ 的数值倍数，意味着 $AB$ 与 $AC$ 在同一直线上（倍数为零时 $\overrightarrow{AB}=0$，即 $A=B$，也与假设矛盾），与假设相悖。故 $\alpha=\gamma$；代回 $(*)$ 得 $(\beta-\delta)\overrightarrow{AC}=0$，而 $\overrightarrow{AC}\ne0$（否则 $A=C$，两“位移”无所谓不在同一直线上），故 $\beta=\delta$。证毕。
+
+这与原书提示一致：补全平行四边形 $AB_1P_1C_1$ 后，$\overrightarrow{AP_1}$ 沿两个不平行方向的分解由平行四边形的边唯一确定。
+
+\solhead{XX}{6}
+题意：平行四边形内过 $Q$ 作两边平行线，证明 $RU$ 与 $TS$ 交于对角线 $AC$ 上的同一点。思路：以 $\overrightarrow{AB}$、$\overrightarrow{AD}$ 为基（习题 5 保证分解唯一），把各点写出来再求交点。
+
+设 $\overrightarrow{AB}=\mathbf{u}$、$\overrightarrow{AD}=\mathbf{v}$，则 $\overrightarrow{AC}=\mathbf{u}+\mathbf{v}$。记 $\alpha=AT:AB$、$\beta=AR:AD$；$Q$ 在内部，故 $0<\alpha<1$、$0<\beta<1$。各点的位置位移（以 $A$ 为原点）为
+\begin{align*}
+\overrightarrow{AT}&=\alpha\mathbf{u},&
+\overrightarrow{AR}&=\beta\mathbf{v},\\
+\overrightarrow{AU}&=\alpha\mathbf{u}+\mathbf{v},&
+\overrightarrow{AS}&=\mathbf{u}+\beta\mathbf{v},&
+\overrightarrow{AQ}&=\alpha\mathbf{u}+\beta\mathbf{v}.
+\end{align*}
+
+先求 $RU$ 与 $AC$ 的交点。$RU$ 上的点形如
+\[
+(1-s)\overrightarrow{AR}+s\overrightarrow{AU}
+=s\alpha\,\mathbf{u}+\bigl(\beta+s(1-\beta)\bigr)\mathbf{v}
+\qquad(s\in\mathbb{R}),
+\]
+$AC$ 上的点形如 $k(\mathbf{u}+\mathbf{v})$。由习题 5，两系数须相等：
+\[
+s\alpha=\beta+s(1-\beta)=k.
+\]
+由第一式 $s(\alpha+\beta-1)=\beta$。
+
+情形一：$\alpha+\beta\ne1$。则 $s=\beta/(\alpha+\beta-1)$，交点为
+\[
+k=s\alpha=\frac{\alpha\beta}{\alpha+\beta-1},
+\qquad
+\overrightarrow{AP}=\frac{\alpha\beta}{\alpha+\beta-1}\overrightarrow{AC}.
+\]
+再看 $TS$：其上的点形如
+\[
+(1-t)\overrightarrow{AT}+t\overrightarrow{AS}
+=\bigl(\alpha+t(1-\alpha)\bigr)\mathbf{u}+t\beta\,\mathbf{v}.
+\]
+令两系数相等：$\alpha+t(1-\alpha)=t\beta$，即 $t(\alpha+\beta-1)=\alpha$，得 $t=\alpha/(\alpha+\beta-1)$，交点系数 $k'=t\beta=\alpha\beta/(\alpha+\beta-1)=k$。故 $TS$ 与 $AC$ 的交点 $P'$ 满足 $\overrightarrow{AP'}=k\overrightarrow{AC}=\overrightarrow{AP}$，即 $P'=P$：$RU$、$TS$、$AC$ 三线共点。
+
+情形二：$\alpha+\beta=1$（原书提示未提这一情形，它在 $Q$ 为内点时完全可能发生）。此时 $\overrightarrow{RU}=\alpha\mathbf{u}+(1-\beta)\mathbf{v}=\alpha(\mathbf{u}+\mathbf{v})$，$\overrightarrow{TS}=(1-\alpha)\mathbf{u}+\beta\mathbf{v}=\beta(\mathbf{u}+\mathbf{v})$，两线都平行于 $AC$，与 $AC$ 没有有限交点；在射影平面上三线交于 $AC$ 方向的无穷远点，结论仍成立。
+
+与原书提示核对：提示中用习题 2 的分点公式得到同一 $k=\alpha\beta/(\alpha+\beta-1)$，一致；只是它默认了 $\alpha+\beta\ne1$。证毕。
+% ERRATA: Ex. XX.6 hint divides by alpha+beta-1; the case
+% alpha+beta=1 (RU, TS parallel to AC) is not mentioned.
+% 提示中除以 α+β-1，未提 α+β=1 时两线平行于 AC 的情形。
+
+\solhead{XX}{7}
+题意：平行四边形 $ABCD$ 中，$M$ 为 $AB$ 中点，证明 $DM$ 与对角线 $AC$ 的交点把两者都三等分。仍以 $\overrightarrow{AB}$、$\overrightarrow{AD}$ 为基计算。
+
+设 $\overrightarrow{AB}=\mathbf{u}$、$\overrightarrow{AD}=\mathbf{v}$，以 $A$ 为原点，则
+\[
+\overrightarrow{AM}=\frac12\mathbf{u},\qquad
+\overrightarrow{AD}=\mathbf{v},\qquad
+\overrightarrow{AC}=\mathbf{u}+\mathbf{v}.
+\]
+$DM$ 上的点形如 $\mathbf{v}+s\bigl(\frac12\mathbf{u}-\mathbf{v}\bigr)
+=\frac{s}{2}\mathbf{u}+(1-s)\mathbf{v}$（$s=0$ 在 $D$，$s=1$ 在 $M$）；$AC$ 上的点形如 $t(\mathbf{u}+\mathbf{v})$。由习题 5，系数相等给出
+\[
+\frac{s}{2}=1-s=t.
+\]
+由 $\frac{s}{2}=1-s$ 得 $s=\frac23$，于是 $t=\frac13$。交点 $P$ 满足 $\overrightarrow{AP}=\frac13\overrightarrow{AC}$，即 $AP:PC=1:2$，$P$ 是 $AC$ 的一个三等分点；同时 $P$ 在 $DM$ 上且 $s=\frac23$，即 $DP:PM=2:1$，$P$ 也是 $DM$ 的一个三等分点。故 $DM$ 三等分 $AC$（交点在距 $A$ 三分之一处），且被 $AC$ 三等分（交点在距 $D$ 三分之二处）。证毕。
+
+
+% ===== ch03-02.tex =====
+% Hardy《纯数学教程》第三章分块 ch03-02 习题解答（§39--§44）
+% 说明：本块源文没有编号的习题组（Examples 组）；
+% 以下逐题完整求解正文中要求验证/证明的 §39 两例与 §43 三条断言。
+
+\subsubsection*{§39 例}
+
+\paragraph{§39 例 (1)}\mbox{}\\
+\textbf{题意。}从几何观点看，用位移 $\overrightarrow{OC}$ 去除位移
+$\overrightarrow{OB}$，就是求 $D$，使三角形 $COB$ 与 $AOD$ 相似
+（其中 $A=(1,0)$，即 $\overrightarrow{OA}$ 是沿 $OX$ 的单位位移）；
+说明这总是可以做到的、且解唯一，除非 $C$ 与 $O$ 重合，
+即 $\overrightarrow{OC}=0$。
+
+\textbf{求解。}设商为位移 $\overrightarrow{OD}$。
+按位移乘法的定义（§37--§38），
+$\overrightarrow{OC}\cdot\overrightarrow{OD}$ 是这样一个位移：
+它的长度等于 $OC\cdot OD$（因 $OA=1$，比例因子即如此），
+它的方向由 $\overrightarrow{OC}$ 的方向再转过
+$\overrightarrow{OD}$ 相对 $\overrightarrow{OA}$ 的转角得到。
+因此 $\overrightarrow{OC}\cdot\overrightarrow{OD}
+=\overrightarrow{OB}$ 当且仅当
+\[
+OC\cdot OD=OB,\qquad
+\angle AOD=\angle COB
+\]
+（角取有向角，即转向相同）。第二式说
+$\angle AOD$ 与 $\angle COB$ 相等，第一式可改写为
+\[
+\frac{OC}{OA}=\frac{OB}{OD}\qquad(OA=1),
+\]
+即夹着相等角的两边成比例。这正是
+$\triangle COB$ 与 $\triangle AOD$ 同向相似
+（对应顺序 $C\leftrightarrow A$、$O\leftrightarrow O$、
+$B\leftrightarrow D$）的条件。
+
+作图上：自 $O$ 引射线，使它与 $OA$ 的有向角等于
+$\angle COB$；再在这条射线上取 $D$，使
+$OD=OB/OC$。只要 $OC\ne0$，这样的 $D$ 存在且唯一：
+射线的方向由角唯一确定，$D$ 在射线上的位置由长度唯一确定。
+于是商 $\overrightarrow{OB}/\overrightarrow{OC}
+=\overrightarrow{OD}$ 存在且唯一。
+
+若 $C$ 与 $O$ 重合，即除数 $\overrightarrow{OC}=0$，
+则对任何 $\overrightarrow{OD}$ 都有
+$\overrightarrow{OC}\cdot\overrightarrow{OD}=0$：
+当 $\overrightarrow{OB}\ne0$ 时无解，
+当 $\overrightarrow{OB}=0$ 时任何 $D$ 都是解、解不唯一。
+这正是正文所说``除非 $\overrightarrow{OC}=0$''的含义，
+也与 §39 中除法公式在 $x'=y'=0$ 时失效一致。$\square$
+
+\paragraph{§39 例 (2)}\mbox{}\\
+\textbf{题意。}数 $x+yi$ 与 $x-yi$ 称为互为共轭。验证
+$(x+yi)(x-yi)=x^{2}+y^{2}$，因而两个共轭数的乘积是实数；
+并验证
+\[
+\frac{x+yi}{x'+y'i}
+=\frac{(x+yi)(x'-y'i)}{(x'+y'i)(x'-y'i)}
+=\frac{xx'+yy'+(x'y-xy')i}{x'^{2}+y'^{2}}.
+\]
+
+\textbf{求解。}用 §39 式 (3) 的乘法规则（或 §41 的规则：
+照实数那样运算、把 $i^{2}$ 换成 $-1$）：
+\[
+(x+yi)(x-yi)=x^{2}-xyi+yxi-y^{2}i^{2}
+=x^{2}+y^{2},
+\]
+其中交叉项 $-xyi+yxi$ 抵消，$-y^{2}i^{2}=+y^{2}$。
+右端 $x^{2}+y^{2}$ 是实数，故两个共轭数的乘积是实数；
+事实上它等于模的平方 $|x+yi|^{2}$（见 §44）。
+
+再看商。设 $x'+y'i\ne0$。把分子分母同乘分母的共轭数
+$x'-y'i$，商不变；分母由上式变为实数 $x'^{2}+y'^{2}$，
+分子为
+\begin{align*}
+(x+yi)(x'-y'i)
+&=xx'-xy'i+yx'i-yy'i^{2}\\
+&=(xx'+yy')+(yx'-xy')i\\
+&=(xx'+yy')+(x'y-xy')i.
+\end{align*}
+于是
+\[
+\frac{x+yi}{x'+y'i}
+=\frac{xx'+yy'+(x'y-xy')i}{x'^{2}+y'^{2}},
+\]
+与正文一致。这也与 §39 中解方程组 (4) 得到的
+$\xi=(xx'+yy')/(x'^{2}+y'^{2})$、
+$\eta=(yx'-xy')/(x'^{2}+y'^{2})$ 完全吻合：
+实部、虚部分别对应。这就是``分母实数化''的方法。$\square$
+
+\subsubsection*{§43 三条断言}
+
+以下 $f(z)$ 是 $z$ 的任一多项式，系数为实数或复数，
+$a$ 为任一实数或复数。运算只用到加法与乘法规则，
+故对实、复系数同样成立。
+
+\paragraph{§43 (1) 余式定理}\mbox{}\\
+\textbf{题意。}$f(z)$ 除以 $z-a$ 时的余式是 $f(a)$。
+
+\textbf{求解。}思路：只需对单项式验证，
+因为多项式是单项式的线性组合。
+对任何非负整数 $k$，
+\[
+z^{k}-a^{k}=(z-a)\bigl(z^{k-1}+az^{k-2}+\dots+a^{k-1}\bigr),
+\]
+右端展开后中间项两两抵消，只剩 $z^{k}-a^{k}$
+（$k=0$ 时两边为 $0$）。故 $z^{k}-a^{k}$ 能被 $z-a$ 整除。
+写 $f(z)=c_{n}z^{n}+\dots+c_{1}z+c_{0}$，则
+\[
+f(z)-f(a)=\sum_{k=0}^{n}c_{k}\bigl(z^{k}-a^{k}\bigr)
+\]
+是若干个能被 $z-a$ 整除的式子之和，故也能被 $z-a$ 整除。
+即存在多项式 $q(z)$ 使
+\[
+f(z)=(z-a)q(z)+f(a).
+\]
+右端的 $f(a)$ 是常数（次数小于除式 $z-a$ 的次数 $1$），
+故它就是 $f(z)$ 除以 $z-a$ 的余式。$\square$
+
+\paragraph{§43 (2) 因式定理（多项式版）}\mbox{}\\
+\textbf{题意。}若 $a$ 是方程 $f(z)=0$ 的一个根，
+则 $f(z)$ 能被 $z-a$ 整除。
+
+\textbf{求解。}由 (1)，$f(z)=(z-a)q(z)+f(a)$。
+$a$ 是根即 $f(a)=0$，代入得 $f(z)=(z-a)q(z)$，
+即 $z-a$ 是 $f(z)$ 的一个因式。$\square$
+
+\paragraph{§43 (3) $n$ 次多项式的因式分解与根的个数}\mbox{}\\
+\textbf{题意。}若 $f(z)$ 是 $n$ 次的，而 $f(z)=0$ 有 $n$ 个根
+$a_{1},a_{2},\dots,a_{n}$，则
+\[
+f(z)=A(z-a_{1})(z-a_{2})\dots(z-a_{n}),
+\]
+其中 $A$ 是常数，事实上是 $f(z)$ 中 $z^{n}$ 的系数；
+由此 $f(z)$ 不可能有多于 $n$ 个根。
+
+\textbf{求解。}对根逐个使用 (2) 并降次。
+$a_{1}$ 是根，故 $f(z)=(z-a_{1})f_{1}(z)$，
+其中 $f_{1}$ 是 $n-1$ 次多项式，首项系数与 $f$ 相同
+（因为 $z-a_{1}$ 的首项系数是 $1$）。
+若 $a_{2}\ne a_{1}$ 且 $f(a_{2})=0$，则
+$0=f(a_{2})=(a_{2}-a_{1})f_{1}(a_{2})$，
+由 §40 的因式定理（乘积为零则必有一因子为零）
+且 $a_{2}-a_{1}\ne0$，得 $f_{1}(a_{2})=0$；
+于是再由 (2)，$f_{1}(z)=(z-a_{2})f_{2}(z)$，
+$f_{2}$ 为 $n-2$ 次、首项系数不变。
+如此继续（若根有重根，则按重数逐次提出同一因子，
+道理相同），提出 $n$ 个一次因子后，
+剩下的 $f_{n}$ 是 $0$ 次多项式，即常数，
+且等于 $f$ 的首项系数 $A$。于是
+\[
+f(z)=A(z-a_{1})(z-a_{2})\dots(z-a_{n}).
+\]
+
+最后，若 $b$ 是 $f(z)=0$ 的任一根，则
+$A(b-a_{1})(b-a_{2})\dots(b-a_{n})=0$。
+$A\ne0$（$f$ 是 $n$ 次的），由 §40 的因式定理反复应用，
+必有某个因子 $b-a_{k}=0$，即 $b$ 等于
+$a_{1},\dots,a_{n}$ 之一。故 $f$ 不可能有第 $n+1$ 个
+（不同于已列各根的）根，即至多有 $n$ 个根。
+特别地，二次方程至多有两个根；结合 §43 正文给出的
+两个根（实根、等根或共轭复根），它恰有两个根。$\square$
+
+% ERRATA: 本块无编号习题组；§39 例 (1) 原文只说解存在唯一
+%   “unless C coincides with O”，未区分被除数为零时解不唯一的情形，
+%   解答中已补明。§43 (3) 原文未明言重根按重数计，解答中已注明。
+
+
+% ===== ch03-03a.tex =====
+% Hardy《纯数学教程》第三章分块 ch03-03a 习题解答（习题 XXI）
+\exgroup{XXI}
+
+\solhead{XXI}{1}
+题意：不用几何，直接由定义证明三角不等式 $|z+z'+\cdots|\leq|z|+|z'|+\cdots$（§45 定理 (6)）。
+
+先证两个数的情形。设 $z=x+yi$，$z'=x'+y'i$。两边非负，平方后要证
+\[
+(x+x')^2+(y+y')^2\leq\bigl(\sqrt{x^2+y^2}+\sqrt{x'^2+y'^2}\bigr)^2,
+\]
+展开并消去 $x^2+y^2+x'^2+y'^2$，等价于
+\[
+xx'+yy'\leq\sqrt{x^2+y^2}\,\sqrt{x'^2+y'^2}.
+\]
+若左端 $\leq0$ 显然成立；若左端 $>0$，再平方，等价于
+$(xx'+yy')^2\leq(x^2+y^2)(x'^2+y'^2)$，而两边之差为
+\[
+(x^2+y^2)(x'^2+y'^2)-(xx'+yy')^2=(xy'-x'y)^2\geq0,
+\]
+故成立。这正是柯西不等式在二维的情形。
+
+对 $n$ 个数用归纳法：$n=2$ 已证；设对 $n$ 个成立，则
+\[
+|z_1+\cdots+z_{n+1}|\leq|z_1+\cdots+z_n|+|z_{n+1}|
+\leq|z_1|+\cdots+|z_n|+|z_{n+1}|.
+\]
+证毕。
+
+\solhead{XXI}{2}
+题意：三角不等式取等号的唯一情形是各数辐角相同（零数辐角无定义，以下设各数非零；零数可任意指定辐角，不影响结论）。
+
+\emph{几何证明。} 如图 25，把各数看作位移首尾相接成折线 $OPQR\cdots U$，$OU$ 是和的模，折线总长是模之和。折线长等于直线段 $OU$ 长，当且仅当折线不拐弯，即每一段都与 $OU$ 同方向，也就是各数辐角都等于和的辐角（和为零时则须每段长为零，与非零假设矛盾，故和非零）。于是各数辐角彼此相同。反之辐角相同时各段同向，长度直接相加，等号成立。
+
+\emph{解析证明。} 设 $S=z_1+\cdots+z_n$。若 $S=0$ 而各 $z_j\neq0$，则 $|S|=0<\sum|z_j|$，等号不成立。设 $S\neq0$，把全体乘以模为 $1$ 的数 $e^{-i\arg S}$（即旋转坐标系），可设 $S$ 为正实数，此时 $|S|=\Re S=\sum\Re z_j$。而 $\Re z_j\leq|z_j|$，等号成立当且仅当 $z_j$ 为非负实数。由 $\sum\Re z_j=\sum|z_j|$ 且逐项 $\Re z_j\leq|z_j|$，得每项都取等号，即每个 $z_j$（旋转后）都是正实数，辐角为 $0$；旋转回去，各 $z_j$ 辐角都等于 $\arg S$，彼此相同。反之显然。
+
+\solhead{XXI}{3}
+题意：$|z_1+\cdots+z_n|$ 不小于各数实部之和，也不小于虚部之和。
+
+设 $w=z_1+\cdots+z_n=X+Yi$。由 §45 定理 (1)，$X$ 是各实部之和，$Y$ 是各虚部之和。而
+\[
+|w|=\sqrt{X^2+Y^2}\geq X,\qquad |w|=\sqrt{X^2+Y^2}\geq Y,
+\]
+即得结论。其实还有更强的 $|w|\geq|X|$、$|w|\geq|Y|$。
+
+\solhead{XXI}{4}
+题意：两复数 $z,w$ 若 $z+w$ 与 $zw$ 都是实数，则 $z,w$ 或都是实数，或互为共轭。
+
+$z,w$ 是方程 $t^2-(z+w)t+zw=0$ 的两根，而此方程系数都是实数。由 §46 定理 3（或 §43 二次方程的情形），两根或都是实数，或互为共轭复数。证毕。
+
+\solhead{XXI}{5}
+题意：由 $a+b\sqrt2+(c+d\sqrt2)i=A+B\sqrt2+(C+D\sqrt2)i$（各系数为有理数）推出对应系数相等。
+
+比较实部与虚部，得 $a+b\sqrt2=A+B\sqrt2$ 与 $c+d\sqrt2=C+D\sqrt2$。只须证前者蕴含 $a=A$、$b=B$，后者同理。若 $b\neq B$，则 $\sqrt2=(A-a)/(b-B)$ 为有理数，与 $\sqrt2$ 无理矛盾。故 $b=B$，进而 $a=A$。同理 $c=C$、$d=D$。
+
+\solhead{XXI}{6}
+题意：把所给五个数化为 $A+Bi$（$A,B$ 实数；含 $\lambda,\mu$ 者设 $(\lambda,\mu)\neq(0,0)$）。
+
+逐个计算：
+\[
+(1+i)^2=1+2i+i^2=2i,\qquad A=0,\ B=2.
+\]
+\[
+\frac{1+i}{1-i}=\frac{(1+i)^2}{(1-i)(1+i)}=\frac{2i}{2}=i,
+\qquad\left(\frac{1+i}{1-i}\right)^2=i^2=-1.
+\]
+\[
+\frac{1-i}{1+i}=\frac{(1-i)^2}{2}=-i,
+\qquad\left(\frac{1-i}{1+i}\right)^2=(-i)^2=-1.
+\]
+\[
+\frac{\lambda+\mu i}{\lambda-\mu i}
+=\frac{(\lambda+\mu i)^2}{\lambda^2+\mu^2}
+=\frac{\lambda^2-\mu^2}{\lambda^2+\mu^2}
++\frac{2\lambda\mu}{\lambda^2+\mu^2}i.
+\]
+记上式为 $w=U+Vi$，则 $(\lambda-\mu i)/(\lambda+\mu i)=1/w=\bar w$（因 $|w|=1$），故所求差为 $w^2-\bar w^2=4UVi$，即
+\[
+\left(\frac{\lambda+\mu i}{\lambda-\mu i}\right)^2
+-\left(\frac{\lambda-\mu i}{\lambda+\mu i}\right)^2
+=\frac{8\lambda\mu(\lambda^2-\mu^2)}{(\lambda^2+\mu^2)^2}\,i,
+\]
+实部为 $0$。
+
+\solhead{XXI}{7}
+题意：$z=x+yi$（$\alpha,\beta,\gamma,\delta$ 实数），把六个函数写成 $X+Yi$。
+
+直接展开：
+\[
+z^2=(x^2-y^2)+2xy\,i;
+\]
+\[
+z^3=(x^3-3xy^2)+(3x^2y-y^3)i.
+\]
+对 $z^n$，用二项式定理（或棣莫弗定理）：写 $z=r(\cos\theta+i\sin\theta)$，则
+\[
+z^n=r^n\cos n\theta+i\,r^n\sin n\theta,
+\]
+即 $X=r^n\cos n\theta$、$Y=r^n\sin n\theta$（$r=\sqrt{x^2+y^2}$）。也可写成 $x,y$ 的多项式：
+\[
+X=\sum_{k\ \text{偶}}\binom nk x^{n-k}(-1)^{k/2}y^k,\qquad
+Y=\sum_{k\ \text{奇}}\binom nk x^{n-k}(-1)^{(k-1)/2}y^k.
+\]
+\[
+\frac1z=\frac{x-yi}{x^2+y^2}
+=\frac{x}{x^2+y^2}-\frac{y}{x^2+y^2}i\qquad(z\neq0).
+\]
+\[
+z+\frac1z=x\Bigl(1+\frac1{x^2+y^2}\Bigr)
++y\Bigl(1-\frac1{x^2+y^2}\Bigr)i.
+\]
+最后，
+\[
+\frac{\alpha+\beta z}{\gamma+\delta z}
+=\frac{(\alpha+\beta x)+\beta y i}{(\gamma+\delta x)+\delta y i},
+\]
+分子分母同乘分母的共轭，得
+\[
+X=\frac{(\alpha+\beta x)(\gamma+\delta x)+\beta\delta y^2}
+{(\gamma+\delta x)^2+\delta^2y^2},\qquad
+Y=\frac{(\beta\gamma-\alpha\delta)y}
+{(\gamma+\delta x)^2+\delta^2y^2},
+\]
+（分母不为零，即 $\gamma+\delta z\neq0$）。
+
+\solhead{XXI}{8}
+题意：求第 6、7 题各数与各函数的模。
+
+第 6 题：$|2i|=2$；$|-1|=1$（两个）；$\bigl|\frac{\lambda+\mu i}{\lambda-\mu i}\bigr|=\frac{\sqrt{\lambda^2+\mu^2}}{\sqrt{\lambda^2+\mu^2}}=1$；最后一数是纯虚数，模为
+\[
+\frac{|8\lambda\mu(\lambda^2-\mu^2)|}{(\lambda^2+\mu^2)^2}.
+\]
+
+第 7 题：记 $r=|z|=\sqrt{x^2+y^2}$，则
+\[
+|z^2|=r^2=x^2+y^2,\quad |z^3|=r^3=(x^2+y^2)^{3/2},\quad
+|z^n|=r^n=(x^2+y^2)^{n/2},\quad \Bigl|\frac1z\Bigr|=\frac1r.
+\]
+\begin{align*}
+\Bigl|z+\frac1z\Bigr|^2&=r^2+\frac1{r^2}+2\cos2\theta
+=\frac{(r^2+1)^2-4y^2}{r^2},\\
+\text{即}\quad
+\Bigl|z+\frac1z\Bigr|&=\frac{\sqrt{(x^2+y^2+1)^2-4y^2}}{\sqrt{x^2+y^2}}.
+\end{align*}
+\[
+\left|\frac{\alpha+\beta z}{\gamma+\delta z}\right|
+=\frac{\sqrt{(\alpha+\beta x)^2+\beta^2y^2}}
+{\sqrt{(\gamma+\delta x)^2+\delta^2y^2}}.
+\]
+
+\solhead{XXI}{9}
+题意：两直线 $ab$ 与 $cd$ 垂直的条件已给出，求平行的条件（设 $a\neq b$、$c\neq d$）。
+
+方向向量之比 $(a-b)/(c-d)$ 的辐角是两直线方向的夹角。垂直即夹角为 $\pm\frac12\pi$，比值为纯虚数。平行即夹角为 $0$ 或 $\pi$（模 $\pi$ 为 $0$），即
+\[
+\operatorname{am}\frac{a-b}{c-d}=0\ \text{或}\ \pi\pmod{2\pi},
+\]
+也就是 $(a-b)/(c-d)$ 为（非零）实数。等价地，$\Im\bigl((a-b)/(c-d)\bigr)=0$，或 $(a-b)/(\bar a-\bar b)=(c-d)/(\bar c-\bar d)$。
+
+\solhead{XXI}{10}
+题意：三角形顶点为 $\alpha,\beta,\gamma$（对应点 $A,B,C$，按逆时针次序），证明重心、外心、垂心与布罗卡点（Brocard point）的复数表示。
+
+\textbf{(i)} 重心是三顶点位置向量的平均：中线 $A$ 到 $BC$ 中点 $\frac12(\beta+\gamma)$ 的点 $\frac13\alpha+\frac23\cdot\frac12(\beta+\gamma)=\frac13(\alpha+\beta+\gamma)$ 在中线上，且对称地也在另两条中线上，故三中线交于此点，即重心 $z=\frac13(\alpha+\beta+\gamma)$。
+
+\textbf{(ii)} 外心定义为到三顶点等距的点，故由 $|z-\alpha|=|z-\beta|=|z-\gamma|$ 给出；三点不共线时，两条垂直平分线交于唯一一点，即外心存在唯一。
+
+\textbf{(iii)} 垂心：$AP\perp BC$ 当且仅当 $(z-\alpha)/(\beta-\gamma)$ 为纯虚数（第 9 题），即其实部为零，这正是第一个等式；其余两个同理。要证三条高线共点，只须证前两个方程的解自动满足第三个。把第一个方程写成
+\[
+\Re(z-\alpha)\Re(\beta-\gamma)+\Im(z-\alpha)\Im(\beta-\gamma)=0,
+\]
+即 $\Re\bigl[(z-\alpha)(\bar\beta-\bar\gamma)\bigr]=0$。三个这样的左端循环相加：含 $z$ 的部分系数 $(\bar\beta-\bar\gamma)+(\bar\gamma-\bar\alpha)+(\bar\alpha-\bar\beta)=0$；其余部分
+$-\bigl[\alpha(\bar\beta-\bar\gamma)+\beta(\bar\gamma-\bar\alpha)+\gamma(\bar\alpha-\bar\beta)\bigr]$
+的共轭恰为它的负数，故它纯虚、实部为零。于是三式左端之和恒为零，前两式成立则第三式成立。前两条高线不平行（方向分别垂直于 $BC$、$CA$），交于唯一点 $z$，它满足三式，即三高线共点（垂心）。
+
+\textbf{(iv)} 布罗卡点：要找内点 $P$ 使 $\angle BAP=\angle CBP=\angle ACP=\omega$ 且 $\cot\omega=\cot A+\cot B+\cot C$。思路是先由余切公式定义 $\omega$，再作两条射线定出 $P$，用三角形式的塞瓦定理验证第三个角。
+
+由 $\cot A=\frac{b^2+c^2-a^2}{4\Delta}$ 等（$\Delta$ 为面积），
+\[
+\cot A+\cot B+\cot C=\frac{a^2+b^2+c^2}{4\Delta}>0,
+\]
+故由 $\cot\omega=\cot A+\cot B+\cot C$ 定义的 $\omega\in(0,\frac\pi2)$。又 $\cot B+\cot C=\frac{\sin A}{\sin B\sin C}>0$，故 $\cot\omega>\cot A$，得 $\omega<A$（$A$ 为钝角时更显然）；同理 $\omega<B$、$\omega<C$。
+
+在角 $A$ 内作射线使 $\angle BAP=\omega$，在角 $B$ 内作射线使 $\angle CBP=\omega$；两射线都是三角形内的塞瓦线，交于内点 $P$。记 $\omega'=\angle ACP$。对三条共点线 $AP,BP,CP$ 用三角塞瓦定理：
+\[
+\frac{\sin\omega}{\sin(A-\omega)}\cdot
+\frac{\sin\omega'}{\sin(C-\omega')}\cdot
+\frac{\sin\omega}{\sin(B-\omega)}=1.
+\qquad (*)
+\]
+另一方面，由 $\cot\omega$ 的定义，
+\[
+\sin A\cot\omega-\cos A=\sin A(\cot B+\cot C)
+=\frac{\sin^2A}{\sin B\sin C},
+\]
+循环相乘得 $\prod(\sin A\cot\omega-\cos A)=1$，即
+$\sin^3\omega=\sin(A-\omega)\sin(B-\omega)\sin(C-\omega)$。
+与 (*) 比较，得 $\frac{\sin\omega'}{\sin(C-\omega')}=\frac{\sin\omega}{\sin(C-\omega)}$。
+函数 $t\mapsto\frac{\sin t}{\sin(C-t)}$ 在 $(0,C)$ 上严格递增（其倒数 $\sin C\cot t-\cos C$ 严格递减），故 $\omega'=\omega$。于是 $P$ 满足三式，$\cot\omega$ 公式由定义成立。证毕。（原书提示用共轭数解析地求出 $\cot\omega=(a^2+b^2+c^2)/4\Delta$ 与 $z=\frac{a\alpha\operatorname{cis}A+b\beta\operatorname{cis}B+c\gamma\operatorname{cis}C}{a\operatorname{cis}A+b\operatorname{cis}B+c\operatorname{cis}C}$，与此等价。）
+
+\solhead{XXI}{11}
+题意：顶点为 $a,b,c$ 与 $x,y,z$ 的两三角形（按此次序对应、同向）相似，当且仅当所给行列式为零。
+
+同向相似（直接相似）即 $\frac{b-a}{c-a}=\frac{y-x}{z-x}$（两边模与辐角都相等：对应边成比例且夹角相等、转向相同）。交叉相乘，条件是 $(b-a)(z-x)=(c-a)(y-x)$。而展开行列式，
+\[
+\begin{vmatrix}1&1&1\\ a&b&c\\ x&y&z\end{vmatrix}
+=bz-cy-az+cx+ay-bx=(b-a)(z-x)-(c-a)(y-x),
+\]
+故行列式为零当且仅当上式成立，即两三角形同向相似（设三角形非退化、$a\neq c$、$x\neq z$）。注：若允许镜像相似，还须把一边的量取共轭，原书的「相似」在此指同向相似。
+
+\solhead{XXI}{12}
+题意：$x,y,z$ 共线当且仅当存在不全为零的实数 $\alpha,\beta,\gamma$ 使 $\alpha+\beta+\gamma=0$ 且 $\alpha x+\beta y+\gamma z=0$。（原书未明说「不全为零」，否则取零平凡成立。）
+
+设三点共线。在该直线上取有向坐标 $s_x,s_y,s_z$（实数），即三点可写成 $p+s_x d$、$p+s_y d$、$p+s_z d$（$d\neq0$ 为方向）。取
+\[
+\alpha=s_z-s_y,\quad \beta=s_x-s_z,\quad \gamma=s_y-s_x,
+\]
+则 $\alpha+\beta+\gamma=0$，且
+$\alpha x+\beta y+\gamma z=p(\alpha+\beta+\gamma)+d\bigl[(s_z-s_y)s_x+(s_x-s_z)s_y+(s_y-s_x)s_z\bigr]=0$
+（方括号内逐项相消）。三点不全重合时 $\alpha,\beta,\gamma$ 不全为零；全重合时取 $(\alpha,\beta,\gamma)=(1,-1,0)$ 即可。这与上一题的联系是：共线即「三角形」$xyz$ 与实轴上的直线三角形同向相似，行列式条件化为上述实系数的线性关系。
+
+反之，设不全为零的实数 $\alpha,\beta,\gamma$ 满足两式。不妨 $\alpha\neq0$，则 $\beta+\gamma=-\alpha$，且
+\[
+x=-\frac{\beta y+\gamma z}{\alpha}
+=\frac{\beta}{\beta+\gamma}y+\frac{\gamma}{\beta+\gamma}z,
+\]
+右端是 $y,z$ 的实系数仿射组合（系数和为 $1$），故 $x$ 在直线 $yz$ 上（$y=z$ 时 $x=y=z$），三点共线。
+
+\solhead{XXI}{13}
+题意：复系数一次方程 $\alpha z+\beta=0$ 的解与有实根的条件。
+
+$\alpha\neq0$ 时唯一解 $z=-\beta/\alpha$；$\alpha=0$ 时，若 $\beta\neq0$ 无解，若 $\beta=0$ 任一 $z$ 都是解。写 $\alpha=a+Ai$、$\beta=b+Bi$、$z=x+yi$，方程等价于实方程组
+\[
+ax-Ay+b=0,\qquad Ax+ay+B=0,
+\]
+系数行列式 $a^2+A^2=|\alpha|^2$，$\alpha\neq0$ 时唯一确定 $x,y$，与 $z=-\beta/\alpha$ 一致。有实根即 $y=0$ 有解：须 $ax+b=0$ 与 $Ax+B=0$ 有公共实数解 $x$。两式相容的条件是 $aB-bA=0$（例如 $a\neq0$ 时 $x=-b/a$ 代入第二式得 $aB-bA=0$；$a=0,A\neq0$ 时须 $b=0$，即 $aB-bA=-bA=0$）。注意 $\alpha=0$ 的退化情形须单独看：此时 $aB-bA=0$ 自动成立，但有无（实）根取决于 $\beta$ 是否为零。
+
+\solhead{XXI}{14}
+题意：复系数二次方程的求解与重根、实根、纯虚根、共轭根对的条件。
+
+方程 $(a+Ai)z^2+2(b+Bi)z+(c+Ci)=0$ 在 $a+Ai\neq0$ 时除以首项系数，化为标准形
+\[
+z^2+2(b+Bi)z+(c+Ci)=0.\qquad (1)
+\]
+配方：$\bigl(z+(b+Bi)\bigr)^2=(b+Bi)^2-(c+Ci)=h+ki$，其中 $h=b^2-B^2-c$、$k=2bB-C$。令 $z+(b+Bi)=\xi+\eta i$（即 $\xi=x+b$、$\eta=y+B$），得 $\xi^2-\eta^2=h$、$2\xi\eta=k$，与原书由实部虚部得到的方程组一致。平方相加得 $\xi^2+\eta^2=\sqrt{h^2+k^2}$，解出
+\[
+\xi=\pm\sqrt{\tfrac12\bigl(\sqrt{h^2+k^2}+h\bigr)},\qquad
+\eta=\pm\sqrt{\tfrac12\bigl(\sqrt{h^2+k^2}-h\bigr)},
+\]
+符号取法须使 $\xi\eta$ 与 $k$ 同号（$k>0$ 同号，$k<0$ 异号；$k=0$ 时 $\xi,\eta$ 之一为零）。两组符号给出互为相反数的 $\xi+\eta i$，故两根为 $z=-(b+Bi)\pm(\xi+\eta i)$，即判别式 $h+ki$ 的两个平方根。
+
+\emph{重根}当且仅当 $\xi=\eta=0$，即 $h=k=0$，即 $c+Ci=(b+Bi)^2$，此时 (1) 左端为完全平方 $\bigl(z+(b+Bi)\bigr)^2$。
+
+\emph{实根}：$x$ 实数满足 (1) 当且仅当 $x^2+2bx+c=0$ 且 $2Bx+C=0$。消去 $x$ 得必要条件 $C^2-4bBC+4cB^2=0$（$B\neq0$ 时 $x=-C/(2B)$ 代入即得，且此时它也充分）。但 $B=0$ 时该条件化为 $C=0$，还须 $x^2+2bx+c=0$ 有实解，即 $b^2\geq c$；原书未提这一附加条件（见勘误）。
+
+\emph{纯虚根}：$z=yi$（$y$ 实数）满足 (1) 当且仅当 $y^2+2By-c=0$ 且 $2by+C=0$。消去 $y$ 得必要条件 $C^2-4bBC-4b^2c=0$（$b\neq0$ 时也充分，$y=-C/(2b)$）。$b=0$ 时化为 $C=0$，还须 $B^2+c\geq0$ 才有实数 $y$。
+
+\emph{共轭根对}：若两根互为共轭，其和 $-2(b+Bi)$ 与积 $c+Ci$ 都是实数，故 $B=C=0$，系数为实数；此时根为 $-b\pm\sqrt{b^2-c}$，为非实共轭对当且仅当 $b^2<c$。故条件为 $B=0$、$C=0$、$b^2<c$，与原书一致。
+
+% ERRATA: Ex. XXI.14 原书有实根/纯虚根条件在 B=0（resp. b=0）时仅为必要条件，须另加判别式条件 b^2>=c（resp. B^2+c>=0）；已在解答中补正。
+% ERRATA: Ex. XXI.2 零复数辐角无定义；Ex. XXI.11 相似指同向相似；Ex. XXI.12 须 alpha,beta,gamma 不全为零。均已在解答中注明。
+
+
+% ===== ch03-03b.tex =====
+% 第三章习题 XXI（续）：第 15--31 题解答（源块自习题组中间开始，不写章标题）
+\solhead{XXI}{15}
+题意：三次方程 $z^{3}+3Hz+G=0$（$H=\lambda+\mu i$，$G=\rho+\sigma i$）在有实根、
+纯虚根或一对共轭根时，系数须满足什么条件。
+
+(a) 设实根为 $x$。代入并分开实部、虚部：
+\[
+x^{3}+3\lambda x+\rho=0,\qquad 3\mu x+\sigma=0.
+\]
+若 $\mu\ne0$，由虚部方程得 $x=-\sigma/(3\mu)$，代入实部方程：
+\[
+-\frac{\sigma^{3}}{27\mu^{3}}-\frac{\lambda\sigma}{\mu}+\rho=0,
+\]
+乘以 $-27\mu^{3}$ 得 $\sigma^{3}+27\lambda\mu^{2}\sigma-27\mu^{3}\rho=0$，
+与原书一致。反之，若此式成立，$x=-\sigma/(3\mu)$ 确为实根，故条件也是充分的。
+若 $\mu=0$，虚部方程给出 $\sigma=0$，即 $H,G$ 均为实数；此时是实系数三次方程，
+必有实根，且可能三根皆实。求出实根后，用一次因子去除即化为二次方程。
+
+(b) 设纯虚根为 $yi$（$y$ 实数）。代入：
+\[
+-y^{3}i+3(\lambda+\mu i)yi+\rho+\sigma i
+=(\rho-3\mu y)+i(-y^{3}+3\lambda y+\sigma)=0,
+\]
+故 $\rho-3\mu y=0$，$-y^{3}+3\lambda y+\sigma=0$。若 $\mu\ne0$，得
+$y=\rho/(3\mu)$，代入第二式并乘以 $-27\mu^{3}$ 得
+$\rho^{3}-27\lambda\mu^{2}\rho-27\mu^{3}\sigma=0$，与原书一致，且反之亦然。
+若 $\mu=0$，则 $\rho=0$，$y$ 满足实系数方程 $y^{3}-3\lambda y-\sigma=0$；
+令 $z=yi$ 即把原方程化为这个实三次方程，可能有三个纯虚根。
+
+(c) 设共轭根为 $x\pm yi$（$y\ne0$）。三根之和为 $0$（无 $z^{2}$ 项），故第三根为
+$-2x$。由韦达定理，两两乘积之和等于 $3H$，三根之积等于 $-G$：
+\[
+(x^{2}+y^{2})-2x(x+yi)-2x(x-yi)=y^{2}-3x^{2}=3H,
+\]
+\[
+-2x(x^{2}+y^{2})=-G,\qquad\text{即}\qquad 2x(x^{2}+y^{2})=G.
+\]
+左端均为实数，故 $H,G$ 必须都是实数。反过来，实系数三次方程或者三根皆实，
+或者一实根加一对共轭复根；所以「有一对（非实）共轭根」等价于「$H,G$ 实数且
+并非三根皆实」。这时第三根 $-2x$ 是实根，问题化为实系数三次方程。
+
+\solhead{XXI}{16}
+题意：一般三次方程有一对共轭根时，求第三根并讨论 $A_{3}'=0$。
+
+设共轭根为 $x\pm yi$（$y\ne0$），第三根为 $r$，记 $S=x^{2}+y^{2}>0$。
+由韦达定理 $rS=-a_{3}$，且 $r+2x=-a_{1}$，故 $\operatorname{Im}r=-A_{1}'$。
+取 $rS=-a_{3}$ 的虚部：$S\operatorname{Im}r=-A_{3}'$，即 $-SA_{1}'=-A_{3}'$。
+若 $A_{3}'\ne0$，则 $A_{1}'\ne0$ 且 $S=A_{3}'/A_{1}'$，于是
+\[
+r=-\frac{a_{3}}{S}=-\frac{A_{1}'a_{3}}{A_{3}'},
+\]
+即所求。注意此时 $r$ 被系数完全定出，求出后除以一次因子即得共轭对。
+
+若 $A_{3}'=0$，则由 $-SA_{1}'=0$ 及 $S>0$ 得 $A_{1}'=0$，故 $r$ 为实数，
+$r=-A_{1}-2x$；再由两两乘积之和 $a_{2}=S+2xr$ 为实数，知 $a_{1},a_{2},a_{3}$
+全为实数。此时公式成为 $0/0$ 型，不能定出 $r$：只知 $rS=-a_{3}$，
+$S$ 未知。特殊地，若还有 $a_{3}=0$，则 $r=0$。总之 $A_{3}'=0$ 对应实系数情形，
+第三根是那个实根，须解实三次方程才能得到。
+
+\solhead{XXI}{17}
+题意：$z^{3}+3Hz+G=0$ 有一对（非实）共轭根时，其共同实部满足一个实三次方程。
+
+设两复根为 $\alpha\pm\beta i$（$\beta\ne0$）。由第 15(c) 题，$H,G$ 为实数，
+第三根为 $-2\alpha$，且
+\[
+\beta^{2}-3\alpha^{2}=3H,\qquad 2\alpha(\alpha^{2}+\beta^{2})=G.
+\]
+由第一式 $\beta^{2}=3H+3\alpha^{2}$，代入第二式：
+\[
+G=2\alpha(4\alpha^{2}+3H)=8\alpha^{3}+6\alpha H,
+\]
+即 $8\alpha^{3}+6\alpha H-G=0$。$H,G$ 实数，故这是实系数方程，
+$\alpha$ 是它的一个实根。又 $\alpha^{2}+\beta^{2}>0$，由
+$2\alpha(\alpha^{2}+\beta^{2})=G$ 立得 $\alpha$ 与 $G$ 同号
+（$G=0$ 时 $\alpha=0$）。
+
+\solhead{XXI}{18}
+题意：复系数方程有实根或共轭根对时，系数须满足几个条件。
+
+用参数计数。设方程为 $n$ 次、首项系数固定为 $1$，则 $n$ 个复系数共
+$2n$ 个实参数，一般位置下无任何特殊根。
+
+(a) 指定一个实根 $x$ 只引入 $1$ 个实参数，而「$x$ 是根」是复方程，
+即 $2$ 个实方程。消去 $x$ 后净剩 $2-1=1$ 个实条件。事实上写
+$f(x)=u(x)+iv(x)$（$u,v$ 为实系数多项式），实根即 $u,v$ 的公共实根，
+消元给出一个实代数条件（如结式为零，再加上公共根为实数的要求）。
+第 15(a) 题中 $\sigma^{3}+27\lambda\mu^{2}\sigma-27\mu^{3}\rho=0$
+正是这一个条件。
+
+(b) 指定共轭对 $x\pm yi$ 引入 $2$ 个实参数；其余 $n-2$ 根为任意复数，
+共 $2(n-2)$ 个实参数。合计 $2n-2$ 个，比一般情形的 $2n$ 少 $2$ 个，
+故须满足 $2$ 个实条件（$n\ge2$）。第 15(c) 题中「$H$ 实、$G$ 实」
+正是这两个条件。结论与次数 $n$ 无关：(a) 一个条件，(b) 两个条件。
+这里的计数是一般位置下的维数计数；退化情形（如重根）条件数可能合并。
+
+\solhead{XXI}{19}
+题意：用 $\operatorname{am}\dfrac{z-b}{z-a}$ 描述过 $A,B$ 的圆系（共轴圆系）。
+
+$\dfrac{z-b}{z-a}$ 的辐角等于从 $P$ 看线段 $BA$ 的有向角：
+$\operatorname{am}(z-b)$ 是向量 $\overrightarrow{BP}$ 的方向角，
+$\operatorname{am}(z-a)$ 是 $\overrightarrow{AP}$ 的方向角，
+其差（取主值）即有向角 $\angle APB$。由圆周角定理，$P$ 在过 $A,B$ 的
+固定圆的一条弧上移动时 $\angle APB$ 不变；在同一圆的另一条弧上，
+圆周角互补，有向值变为 $\theta-\pi$（即主值意义下与 $\pi-\theta$ 相差符号约定）；
+关于直线 $AB$ 对称的等圆上则取负值。于是图 26 的四条弧分别对应
+$\theta$、$\pi-\theta$、$-\theta$、$-\pi+\theta$，与原书一致（$P,P'$ 在
+$AB$ 同侧的两条弧上，$P_{1},P_{1}'$ 在另一侧）。
+
+反之，固定 $\theta\in(-\pi,\pi)$，$\theta\ne0$，满足
+$\operatorname{am}\dfrac{z-b}{z-a}=\theta$ 的点 $P$ 对 $AB$ 张定角，
+轨迹是过 $A,B$ 的圆上的一条弧（不含端点 $A,B$ 本身，那里表达式无定义或为零）。
+$\theta$ 取遍 $(-\pi,\pi)$ 时，这些弧拼出过 $A,B$ 的全部圆；
+每个圆被 $A,B$ 分成两条弧，对应相差 $\pi$ 的两个 $\theta$ 值。
+$\theta=0$ 或 $\pm\pi$ 给出直线 $AB$（圆的极限情形）。这就是公共点型共轴圆系。
+
+\solhead{XXI}{20}
+题意：$\left|\dfrac{z-b}{z-a}\right|=\lambda$ 的轨迹是圆（阿波罗尼奥斯圆），
+且与第 19 题圆系正交。
+
+几何证法如原书：设圆 $ABP$ 在 $P$ 处的切线交直线 $AB$ 于 $K$。
+由弦切角定理 $\angle KPA=\angle KBP$，又 $\angle PKA$ 公共，
+故 $\triangle KPA\sim\triangle KBP$，得
+$AP/PB=PK/BK=KA/KP=\lambda$。于是 $KA/KB=\lambda^{2}$，
+$K$ 在直线 $AB$ 上位置固定（在线段 $AB$ 之外），且
+$KP^{2}=KA\cdot KB$ 为常数，故 $P$ 在以 $K$ 为圆心的圆上。
+
+解析验算：$|z-b|^{2}=\lambda^{2}|z-a|^{2}$ 展开得
+$(1-\lambda^{2})|z|^{2}-2\operatorname{Re}\bigl[(\bar b-\lambda^{2}\bar a)z\bigr]
++|b|^{2}-\lambda^{2}|a|^{2}=0$。$\lambda\ne1$ 时配方即得圆心在直线 $AB$ 上的圆；
+$\lambda=1$ 时退化为 $AB$ 的垂直平分线（原书未提这一退化情形）。
+$\lambda\to0$ 时圆收缩到 $B$ 附近，$\lambda\to\infty$ 时收缩到 $A$ 附近，
+$A,B$ 本身不在任何有限 $\lambda$ 的圆上，称为极限点。
+
+正交性：$KP$ 是圆 $ABP$ 在 $P$ 处的切线，故 $KP$ 垂直于圆 $ABP$ 过 $P$ 的半径；
+而 $KP$ 又是本圆系中过 $P$ 的圆的半径。两圆在交点 $P$ 处的两条半径互相垂直，
+即两圆正交。$\lambda$ 变化得极限点型共轴圆系，与公共点型圆系互为正交系。
+
+\solhead{XXI}{21}
+题意：平移、放大、旋转、反演复合出一般双线性变换。
+
+(1) $z=Z+a$：$x=X+\alpha$，$y=Y+\beta$，即 $(X,Y)$ 图形由 $(x,y)$ 图形
+向左移 $\alpha$、向下移 $\beta$ 得到（平移）。(2) $z=\rho Z$（$\rho$ 实数）：
+坐标同乘 $\rho$，图形相似放大 $\rho$ 倍；$\rho<0$ 时还附带绕原点转 $\pi$。
+(3) $z=(\cos\phi+i\sin\phi)Z$：模不变、辐角加 $\phi$，即绕原点旋转 $\phi$。
+一般线性变换 $z=aZ+b$ 写 $a=\rho(\cos\phi+i\sin\phi)$，分解为
+$Z\mapsto(\cos\phi+i\sin\phi)Z\mapsto\rho Z'\mapsto z'+b$，
+即旋转、放大、平移的复合。
+
+(5) $z=1/Z$：$|z|=1/|Z|$，$\operatorname{am}z=-\operatorname{am}Z$，
+即关于单位圆反演再关于实轴反射（或等价地，关于虚轴反射再反演）。
+(6) $z=\dfrac{aZ+b}{cZ+d}$：当 $c\ne0$ 时
+\[
+\frac{aZ+b}{cZ+d}=\frac{a}{c}+\frac{bc-ad}{c}\cdot\frac{1}{cZ+d},
+\]
+故分解为线性变换 $Z'=cZ+d$、反演 $z'=1/Z'$、线性变换
+$z=a/c+(bc-ad)z'/c$ 的复合；$c=0$ 时本身就是线性变换。
+逆变换为 $Z=\dfrac{b-dz}{cz-a}$（原书此处符号有误，见译文勘误）。
+一对一性要求 $ad-bc\ne0$；在扩充复平面（添上无穷远点）上，
+双线性变换是双射，把极点 $Z=-d/c$ 送到 $\infty$、把 $\infty$ 送到 $a/c$。
+原书称它为「最一般的」一对一变换，须理解为在解析（或保持圆与定向等）
+的变换类中；若不加任何正则性，集合论意义下的一对一变换远不止于此。
+
+\solhead{XXI}{22}
+题意：双线性变换把圆（及直线）变成圆（及直线）。
+
+圆可写成第 20 题的形式 $|(z-\sigma)/(z-\rho)|=\lambda$（$\sigma,\rho$ 为
+关于该圆互为反演的极限点对；直线是 $\lambda=1$ 的退化情形）。
+把 $z=\dfrac{aZ+b}{cZ+d}$ 代入：
+\[
+z-\sigma=\frac{(a-\sigma c)Z+(b-\sigma d)}{cZ+d}
+=\frac{(a-\sigma c)(Z-\sigma')}{cZ+d},\qquad
+\sigma'=-\frac{b-\sigma d}{a-\sigma c},
+\]
+对 $\rho$ 同理。两式相除，$cZ+d$ 约去，得
+\[
+\frac{z-\sigma}{z-\rho}
+=\frac{a-\sigma c}{a-\rho c}\cdot\frac{Z-\sigma'}{Z-\rho'},
+\]
+取模即 $|(Z-\sigma')/(Z-\rho')|=\lambda'$，
+$\lambda'=\left|\dfrac{a-\rho c}{a-\sigma c}\right|\lambda$，
+与原书公式一致。故像仍是同型轨迹，即圆或直线。例外情形
+$a-\sigma c=0$（即 $\sigma=a/c$ 为 $\infty$ 的像）时像为直线，
+正是「圆过无穷远点」的极限情形。也可以用反演保圆的几何定理加第 21 题的
+分解得到同一结论。
+
+\solhead{XXI}{23}
+题意：求 $z=1/Z$ 与 $z=(1+Z)/(1-Z)$ 下原点圆与过原点直线的对应曲线。
+
+变换 $z=1/Z$：$|Z|=R\iff|z|=1/R$，圆心在原点的圆仍变为同类圆（半径取倒数）；
+$\operatorname{am}Z=\Theta$ 的射线变为 $\operatorname{am}z=-\Theta$ 的射线，
+过原点的直线仍变为过原点的直线，只是关于实轴反射。故 (1)(2) 两类曲线互相对应，
+图形关于实轴翻转、半径互为倒数。
+
+变换 $z=\dfrac{1+Z}{1-Z}$，逆变换 $Z=\dfrac{z-1}{z+1}$。
+
+(1) $|z|=r$ 即 $|1+Z|=r|1-Z|$。$r=1$ 时得 $\operatorname{Re}Z=0$，即虚轴
+（直线）。$r\ne1$ 时展开配方：
+\[
+\left(X+\frac{1+r^{2}}{1-r^{2}}\right)^{2}+Y^{2}
+=\left(\frac{2r}{|1-r^{2}|}\right)^{2},
+\]
+是圆心在实轴上 $\left(-\dfrac{1+r^{2}}{1-r^{2}},0\right)$、半径
+$\dfrac{2r}{|1-r^{2}|}$ 的圆；$r<1$ 时圆心在 $Z=-1$ 左侧且圆包围 $-1$，
+$r>1$ 时圆包围 $Z=1$，$r\to0$ 收缩为点 $-1$，$r\to\infty$ 收缩为点 $1$。
+
+(2) 过原点的直线 $\operatorname{am}z=\theta$（含对径射线）。
+它过 $z=0,\infty$，像圆过 $Z=-1,1$；又 $z=e^{i\theta}$ 映为
+$Z=\dfrac{e^{i\theta}-1}{e^{i\theta}+1}=i\tan\dfrac{\theta}{2}$。
+故像是以 $(0,-\cot\theta)$ 为圆心、$|\csc\theta|$ 为半径的圆
+（$\theta=\pi/2$ 时为单位圆 $|Z|=1$）；$\theta=0$（实轴）映为实轴本身。
+这与第 22 题「圆变圆、直线是过无穷远点的圆」一致。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->] (-3.4,0) -- (2.2,0) node[right] {$X$};
+  \draw[->] (0,-2.2) -- (0,2.2) node[above] {$Y$};
+  % |z|=r 的像: r=1/2 圆心 -5/3 半径 4/3; r=2 圆心 5/3 半径 4/3
+  \draw[deepblue,thick] (-1.667,0) circle (1.333);
+  \draw[softorange,thick] (1.667,0) circle (1.333);
+  \draw[softgreen,thick] (0,-2.1) -- (0,2.1);
+  \draw[softpurple,thick,dashed] (0,0) circle (1);
+  \fill[softred] (-1,0) circle (2pt) node[below] {$-1$};
+  \fill[softred] (1,0) circle (2pt) node[below] {$1$};
+  \node[deepblue] at (-2.6,1.55) {$r=\frac12$};
+  \node[softorange] at (2.35,1.55) {$r=2$};
+  \node[softgreen] at (0.35,1.9) {$r=1$};
+  \node[softpurple] at (-0.85,-1.35) {$\theta=\frac{\pi}{2}$};
+\end{tikzpicture}
+\caption{变换 $z=(1+Z)/(1-Z)$ 下 $|z|=r$ 的像（实线）与过原点直线
+$\operatorname{am}z=\pi/2$ 的像（虚线单位圆）示意图}
+\end{figure}
+
+\solhead{XXI}{24}
+题意：单位圆 $|z|=1$ 映为直线的条件是 $|a|=|c|$。
+
+直线是扩充平面中过 $\infty$ 的圆。$|z|=1$ 的像（在 $Z$ 平面中）为直线，
+当且仅当它过 $Z=\infty$，当且仅当 $Z=\infty$ 的像 $z=a/c$ 落在 $|z|=1$ 上
+（设 $c\ne0$、$ad-bc\ne0$），即 $|a/c|=1$，$|a|=|c|$。
+
+代数验算：$|z|=1$ 即 $|aZ+b|=|cZ+d|$。两边平方，
+$|a|^{2}|Z|^{2}+2\operatorname{Re}(\bar a b\bar Z)+|b|^{2}
+=|c|^{2}|Z|^{2}+2\operatorname{Re}(\bar c d\bar Z)+|d|^{2}$。
+$|a|=|c|$ 时 $|Z|^{2}$ 项消去，剩下关于 $X,Y$ 的一次方程，即直线
+（非退化时一次项系数不全为零；若一次项也消失则 $ad-bc=0$，与双线性变换
+非退化矛盾）。$|a|\ne|c|$ 时是真正的圆。$c=0$ 时变换为线性变换，
+圆映为圆，此时 $|a|=|c|$ 意味着 $a=0$，变换退化为常数，应排除。
+
+\solhead{XXI}{25}
+题意：交比的六个值、调和点列与共圆判据。
+
+$24$ 个置换给出的交比两两相等成六组：固定四个点的无序划分
+$\{\{1,2\},\{3,4\}\}$ 等共 $3$ 种分法、每种又有互为倒数的两个值，
+共六个不同值。若一值为 $\lambda$，直接验算其余为
+$1-\lambda$、$1/\lambda$、$1/(1-\lambda)$、$(\lambda-1)/\lambda$、
+$\lambda/(\lambda-1)$。$\lambda=-1$ 时依次得 $-1,2,-1,\frac12,2,\frac12$，
+此即调和情形。
+
+若交比为实数，其辐角为 $0$ 或 $\pm\pi$，故
+$\operatorname{am}\dfrac{z_{1}-z_{3}}{z_{1}-z_{4}}$ 与
+$\operatorname{am}\dfrac{z_{2}-z_{3}}{z_{2}-z_{4}}$ 相等或相差 $\pi$：
+即 $A_{1},A_{2}$ 对线段 $A_{3}A_{4}$ 张等角或互补角。由第 19 题，
+$A_{1},A_{2}$ 在过 $A_{3},A_{4}$ 的同一圆（或同一直线）上，四点共圆
+（共线为极限情形）。反之四点共圆时两角相等或互补，交比为实数；
+故「交比为实数」是共圆的充要条件（四点互异时）。
+
+调和情形交比 $=-1$：取模得
+$\left|\dfrac{z_{1}-z_{3}}{z_{1}-z_{4}}\right|
+=\left|\dfrac{z_{2}-z_{3}}{z_{2}-z_{4}}\right|$，
+取辐角得两张角相差 $\pi$，故 $A_{1},A_{2}$ 被 $A_{3},A_{4}$ 在圆上隔开。
+代数上，交比 $=-1$ 等价于
+$(z_{1}-z_{3})(z_{2}-z_{4})+(z_{1}-z_{4})(z_{2}-z_{3})=0$，
+展开整理得 $(z_{1}+z_{2})(z_{3}+z_{4})=2(z_{1}z_{2}+z_{3}z_{4})$，
+再配方得
+\[
+\left(z_{1}-\frac{z_{3}+z_{4}}{2}\right)
+\left(z_{2}-\frac{z_{3}+z_{4}}{2}\right)
+=\left(\frac{z_{3}-z_{4}}{2}\right)^{2}.
+\]
+设 $O$ 为 $A_{3}A_{4}$ 中点，取模得 $OA_{1}\cdot OA_{2}=OA_{3}^{2}=OA_{4}^{2}$；
+取辐角得 $\arg\overrightarrow{OA_{1}}+\arg\overrightarrow{OA_{2}}
+=2\arg\overrightarrow{OA_{3}}$（模 $2\pi$），即 $OA_{1},OA_{2}$ 关于直线
+$A_{3}A_{4}$ 对称、所成角相等。方程对点对 $(A_{1},A_{2})$ 与 $(A_{3},A_{4})$
+对称，故对 $A_{1}A_{2}$ 的中点 $O'$ 也有
+$O'A_{3}\cdot O'A_{4}=O'A_{1}^{2}=O'A_{2}^{2}$ 且倾角相等。
+
+\solhead{XXI}{26}
+题意：两对点由两个二次方程给出时，调和条件化为系数条件
+$ac'+a'c-2bb'=0$。
+
+设 $A_{1},A_{2}$ 对应根 $z_{1},z_{2}$，$A_{3},A_{4}$ 对应根 $z_{3},z_{4}$
+（$a,a'\ne0$）。则 $z_{1}+z_{2}=-2b/a$，$z_{1}z_{2}=c/a$；
+$O$ 为 $A_{3}A_{4}$ 中点对应 $o=(z_{3}+z_{4})/2=-b'/a'$，
+且 $\left(\dfrac{z_{3}-z_{4}}{2}\right)^{2}=\dfrac{b'^{2}-a'c'}{a'^{2}}$。
+计算
+\[
+(z_{1}-o)(z_{2}-o)=z_{1}z_{2}-o(z_{1}+z_{2})+o^{2}
+=\frac{c}{a}-\frac{2bb'}{aa'}+\frac{b'^{2}}{a'^{2}}.
+\]
+它等于 $\left(\dfrac{z_{3}-z_{4}}{2}\right)^{2}$ 当且仅当
+$\dfrac{c}{a}-\dfrac{2bb'}{aa'}=-\dfrac{c'}{a'}$，
+即 $ac'+a'c-2bb'=0$。由第 25 题的结论，此时 $OA_{1},OA_{2}$ 对
+$A_{3}A_{4}$ 倾角相等且 $OA_{1}\cdot OA_{2}=OA_{3}^{2}=OA_{4}^{2}$
+（四点成调和关系）。
+
+\solhead{XXI}{27}
+题意：两条相交线段中点与角平分线、等幂关系的对称性。
+
+取 $P$ 为原点，$A,B$ 对应 $\pm a$，$C,D$ 对应 $c,d$，则 $Q$ 对应
+$q=(c+d)/2$。旋转坐标系使 $a=p>0$ 为实数（$AB$ 为实轴）。
+「$AB$ 平分 $\angle CPD$」即 $c,d$ 的辐角互为相反数，
+「$PC\cdot PD=p^{2}$」即 $|c||d|=p^{2}$；两条合起来等价于
+\[
+cd=p^{2}=a^{2}
+\]
+（非退化情形：$C,D$ 不在 $AB$ 上）。于是
+\[
+(a-q)(-a-q)=q^{2}-a^{2}
+=\left(\frac{c+d}{2}\right)^{2}-cd
+=\left(\frac{c-d}{2}\right)^{2}.
+\]
+左端是向量 $\overrightarrow{QA}$ 与 $\overrightarrow{QB}$ 对应复数之积，
+右端是 $\overrightarrow{QC}$（$=(c-d)/2$）对应复数的平方。
+取模得 $QA\cdot QB=QC^{2}$，而 $QC=QD$（$Q$ 为中点），故
+$QC^{2}=QD^{2}=QA\cdot QB$。取辐角得
+$\arg\overrightarrow{QA}+\arg\overrightarrow{QB}
+=2\arg\overrightarrow{QC}$（模 $2\pi$），即直线 $QCD$ 平分
+$\angle AQB$（内角平分线或外角平分线由构形决定；题设构形下为内平分线）。
+证毕。这正是第 25、26 题调和关系的几何形式。
+
+\solhead{XXI}{28}
+题意：四点共圆的行列式条件。
+
+先指出原书表述须补条件：若 $\alpha,\beta,\gamma$ 可任意取实数，
+取三者相等行列式恒为零，条件平凡。正确表述是：存在两两不同的实数
+$\alpha,\beta,\gamma$ 使行列式为零（见译文勘误）。记
+$w_{1}=z_{1}z_{4}+z_{2}z_{3}$，$w_{2}=z_{2}z_{4}+z_{3}z_{1}$，
+$w_{3}=z_{3}z_{4}+z_{1}z_{2}$。行列式为零且 $\alpha,\beta,\gamma$ 两两不同，
+等价于 $w_{1},w_{2},w_{3}$ 是 $\alpha,\beta,\gamma$ 的仿射函数，
+即 $w_{1},w_{2},w_{3}$ 三点共线（在复平面中）。而
+\[
+w_{1}-w_{2}=(z_{1}-z_{2})(z_{4}-z_{3}),\qquad
+w_{2}-w_{3}=(z_{2}-z_{3})(z_{4}-z_{1}),
+\]
+故 $(w_{1}-w_{2})/(w_{2}-w_{3})$ 为实数当且仅当交比
+$\dfrac{(z_{1}-z_{3})(z_{2}-z_{4})}{(z_{1}-z_{4})(z_{2}-z_{3})}$ 为实数
+（两式只差实数因子 $-1$ 与下标置换）。由第 25 题，这等价于四点共圆或共线。
+
+原书提示的证法：$Z=1/(z-z_{4})$ 把过 $z_{4}$ 的圆变为不经过原点的直线；
+$Z_{1},Z_{2},Z_{3}$ 共线由第 12 题等价于存在不全为零的实数
+$\alpha',\beta',\gamma'$ 使 $\alpha'+\beta'+\gamma'=0$ 且
+$\alpha'/(z_{1}-z_{4})+\beta'/(z_{2}-z_{4})+\gamma'/(z_{3}-z_{4})=0$，
+通分整理即得上述行列式条件。必要性与充分性由此同时得到
+（四点互异；共线视为过无穷远点的圆）。
+
+\solhead{XXI}{29}
+题意：由递推 $\tan\phi_{m+1}=\tan\phi_{m}\sec\phi_{1}
++\sec\phi_{m}\tan\phi_{1}$（$\phi_{m}$ 皆正锐角）推出加法公式与幂公式。
+
+思路：考察 $u_{m}=\tan\phi_{m}+\sec\phi_{m}>0$，证明它满足乘法递推。
+先由递推式及 $\sec^{2}-\tan^{2}=1$：
+\begin{align*}
+&(\sec\phi_{m}\sec\phi_{1}+\tan\phi_{m}\tan\phi_{1})^{2}\\
+&\quad-(\tan\phi_{m}\sec\phi_{1}+\sec\phi_{m}\tan\phi_{1})^{2}\\
+&\quad=(\sec^{2}\phi_{m}-\tan^{2}\phi_{m})
+(\sec^{2}\phi_{1}-\tan^{2}\phi_{1})=1.
+\end{align*}
+右端第二项即 $\tan^{2}\phi_{m+1}$，故括号内正数
+$\sec\phi_{m}\sec\phi_{1}+\tan\phi_{m}\tan\phi_{1}$ 的平方等于
+$1+\tan^{2}\phi_{m+1}=\sec^{2}\phi_{m+1}$；$\phi_{m+1}$ 为锐角，
+$\sec\phi_{m+1}>0$，于是
+$\sec\phi_{m+1}=\sec\phi_{m}\sec\phi_{1}+\tan\phi_{m}\tan\phi_{1}$。
+两式相加得 $u_{m+1}=u_{m}u_{1}$，归纳得
+$\tan\phi_{m}+\sec\phi_{m}=(\tan\phi_{1}+\sec\phi_{1})^{m}$，
+即第三式。又 $(\sec\phi_{m}+\tan\phi_{m})(\sec\phi_{m}-\tan\phi_{m})=1$，
+故 $\sec\phi_{m}-\tan\phi_{m}=u_{1}^{-m}$。于是
+$u_{m+n}=u_{m}u_{n}$ 与 $u_{m+n}^{-1}=u_{m}^{-1}u_{n}^{-1}$ 分别展开为
+\[
+(\sec\phi_{m}+\tan\phi_{m})(\sec\phi_{n}+\tan\phi_{n}),\qquad
+(\sec\phi_{m}-\tan\phi_{m})(\sec\phi_{n}-\tan\phi_{n}),
+\]
+两式相加、相减各除以 $2$，即得
+$\sec\phi_{m+n}=\sec\phi_{m}\sec\phi_{n}+\tan\phi_{m}\tan\phi_{n}$ 与
+$\tan\phi_{m+n}=\tan\phi_{m}\sec\phi_{n}+\sec\phi_{m}\tan\phi_{n}$。
+这正是棣莫弗定理对 $(\sec\phi+\tan\phi)$ 这一实数形式的类似命题
+（对应 $\tanh$ 的加法公式的双曲形式）。
+
+\solhead{XXI}{30}
+题意：变换 $z=Z^{m}$（$m$ 为正整数）的几何意义。
+
+写 $Z=R(\cos\Theta+i\sin\Theta)$，$z=r(\cos\theta+i\sin\theta)$，
+由棣莫弗定理 $r=R^{m}$，$\theta\equiv m\Theta\pmod{2\pi}$。
+$Z$ 绕原点一周（$\Theta$ 增加 $2\pi$）时 $\theta$ 增加 $2\pi m$，
+$z$ 绕原点 $m$ 周；圆 $|Z|=R$ 映为圆 $|z|=R^{m}$ 并绕行 $m$ 次。
+反之，给定 $z\ne0$，$R=r^{1/m}$ 唯一，$\Theta=(\theta+2k\pi)/m$
+（$k=0,1,\dots,m-1$）给出 $m$ 个不同的 $Z$，均匀分布在圆周上；
+$z=0$ 只对应 $Z=0$。$(X,Y)$ 平面被射线 $\Theta=2k\pi/m$ 分成 $m$ 个
+张角 $2\pi/m$ 的扇形，每个扇形（边界按辐角主值约定粘合）都一一映满
+整个 $(x,y)$ 平面（原点除外时严格一一）。
+
+\solhead{XXI}{31}
+题意：实参数 $t$ 的复函数 $z=f(t)+i\phi(t)$ 所描出的曲线。
+
+(i) $z=a+(b-a)t$：$t\in[0,1]$ 给出线段 $ab$；$t<0$ 给出自 $a$ 背离 $b$
+方向的延长射线，$t>1$ 给出自 $b$ 沿 $a\to b$ 方向的延长射线；
+$a=b$ 时退化为一点。
+
+(ii) $\dfrac{1+ti}{1-ti}$ 模为 $1$，辐角为 $2\arctan t\in(-\pi,\pi)$。
+$t$ 取遍实数时它描出单位圆一次（逆时针），但漏掉一点 $-1$
+（对应 $t=\infty$）；故 $z$ 描出圆心 $c$、半径 $\rho$ 的圆，漏掉点 $c-\rho$
+（原书「描出圆一次」应作此理解，见译文勘误）。
+
+(iii) $z=(a+bt)/(c+dt)$ 是双线性变换 $z=(a+bZ)/(c+dZ)$ 在 $Z=t$（实轴）上的
+限制。实轴是过无穷远点的「圆」，由第 22 题像为圆或直线：当极点
+$t=-d/c$ 为实数（或 $c=0$）时像为直线，否则为真正的圆；
+$ad-bc=0$ 时退化为一点。$t$ 取遍实数时至多漏掉像圆上一点（对应 $t=\infty$）。
+
+(iv) $z=a+2bt+ct^{2}$。$c=0$ 时是直线（$b=0$ 时为点）。设 $c\ne0$，配方
+$z-\left(a-\dfrac{b^{2}}{c}\right)=c\left(t+\dfrac{b}{c}\right)^{2}$。
+把 $b/c=u+iv$（$u,v$ 实数）：在以 $c$ 方向为一轴的坐标系中，
+沿 $c$ 方向的坐标是 $|c|\bigl[(t+u)^{2}-v^{2}\bigr]$（$t$ 的二次式），
+垂直方向坐标是 $2|c|v(t+u)$（$t$ 的一次式）。$v\ne0$（即 $b/c$ 非实数）时
+消去 $t$ 得抛物线，轴线方向为 $c$。$v=0$（$b/c$ 为实数）时垂直坐标恒定，
+轨迹落在一条直线上，但只是自顶点 $a-b^{2}/c$ 沿 $c$ 方向的一条射线
+（原书称「直线」，应作此理解，见译文勘误）。
+
+(v) 记 $D(t)=\alpha+2\beta t+\gamma t^{2}$，
+$xD(t)=A+2Bt+Ct^{2}$，$yD(t)=A'+2B't+C't^{2}$，而 $D(t)=\alpha+2\beta t+\gamma t^{2}$。
+三式是关于 $1,t,t^{2}$ 的线性方程组，非平凡解 $(1,t,t^{2})$ 存在，
+故系数行列式为零：
+\[
+\begin{vmatrix}
+A-\alpha x & 2(B-\beta x) & C-\gamma x\\
+A'-\alpha y & 2(B'-\beta y) & C'-\gamma y\\
+\alpha & 2\beta & \gamma
+\end{vmatrix}=0,
+\]
+这是关于 $x,y$ 的二次方程，即一条圆锥曲线（可能退化为直线、点或两条直线；
+行列式恒为零的退化情形除外）。$t$ 取遍实数时轨迹是这条圆锥曲线的一部分，
+至多漏掉有限个点（如对应 $t=\infty$ 或分母为零的点）。
+
+% ERRATA: 第20题 lambda=1 时轨迹为垂直平分线（退化），原书未提。
+% ERRATA: 第21题逆变换符号、 第28题 alpha,beta,gamma 须两两不同、
+%         第31(ii)(iv)题漏点与射线问题，见译文文件末尾勘误，解答中已按修正版处理。
+
+
+% ===== ch03-04.tex =====
+% Hardy《纯数学教程》第三章习题解答（本块：习题 XXII 第 1--10 题、第三章杂题第 1--32 题）
+% §47--49 正文不在本文件内（由另一分块翻译）；本文件只含习题解答。
+\exgroup{XXII}
+
+\solhead{XXII}{1}
+题意：写出 $1$ 的 $2,3,4,5$ 次根（即单位根）的显式值。
+
+由 §48，$x^{n}=1$ 的根为 $\cos\frac{2q\pi}{n}+i\sin\frac{2q\pi}{n}$
+（$q=0,1,\dots,n-1$）。$n=2$ 得 $1,-1$；$n=3$ 得
+$1,\cos\frac{2\pi}{3}\pm i\sin\frac{2\pi}{3}
+=1,\frac12(-1+i\sqrt3),\frac12(-1-i\sqrt3)$；$n=4$ 得 $1,i,-1,-i$。
+
+$n=5$ 需算 $\cos\frac{2\pi}{5},\cos\frac{4\pi}{5}$。记
+$\zeta=\cos\frac{2\pi}{5}+i\sin\frac{2\pi}{5}$，则
+$1+\zeta+\zeta^{2}+\zeta^{3}+\zeta^{4}=0$（下题）。两边除以 $\zeta^{2}$，并用
+$\zeta^{-1}=\bar\zeta$，得
+$(\zeta+\zeta^{-1})+(\zeta^{2}+\zeta^{-2})+1=0$。
+记 $t=\zeta+\zeta^{-1}=2\cos\frac{2\pi}{5}$，则
+$\zeta^{2}+\zeta^{-2}=t^{2}-2$，故 $t^{2}+t-1=0$，
+$t=\frac{-1\pm\sqrt5}{2}$。因 $\cos\frac{2\pi}{5}>0$，取正号：
+$\cos\frac{2\pi}{5}=\frac{\sqrt5-1}{4}$。
+又 $2\cos\frac{4\pi}{5}=\zeta^{2}+\zeta^{-2}=t^{2}-2=-\frac{1+\sqrt5}{2}$，即
+$\cos\frac{4\pi}{5}=-\frac{\sqrt5+1}{4}$。
+再由 $\sin^{2}=1-\cos^{2}$ 及 $\sin\frac{2\pi}{5},\sin\frac{4\pi}{5}>0$：
+\[
+\sin\frac{2\pi}{5}=\frac14\sqrt{10+2\sqrt5},\qquad
+\sin\frac{4\pi}{5}=\frac14\sqrt{10-2\sqrt5}.
+\]
+于是五个五次根依次（$q=0,1,2,3,4$，后两个为前两个的共轭）为
+\[
+1,\quad
+\frac14\bigl[\sqrt5-1+i\sqrt{10+2\sqrt5}\bigr],\quad
+\frac14\bigl[-\sqrt5-1+i\sqrt{10-2\sqrt5}\bigr],
+\]
+\[
+\frac14\bigl[-\sqrt5-1-i\sqrt{10-2\sqrt5}\bigr],\quad
+\frac14\bigl[\sqrt5-1-i\sqrt{10+2\sqrt5}\bigr],
+\]
+与原书一致。
+
+\solhead{XXII}{2}
+题意：证明 $n$ 次单位根之和为零。
+
+$\omega_{n}=\cos\frac{2\pi}{n}+i\sin\frac{2\pi}{n}$。当 $n>1$ 时
+$\omega_{n}\ne1$ 而 $\omega_{n}^{n}=1$，故由等比级数求和公式
+\[
+1+\omega_{n}+\dots+\omega_{n}^{\,n-1}
+=\frac{\omega_{n}^{n}-1}{\omega_{n}-1}=0.
+\]
+% ERRATA: XXII 第 2 题须设 $n>1$；$n=1$ 时左端为 $1$，不为 $0$。原书未注明。
+
+\solhead{XXII}{3}
+题意：证明
+$(x+y\omega_{3}+z\omega_{3}^{2})(x+y\omega_{3}^{2}+z\omega_{3})
+=x^{2}+y^{2}+z^{2}-yz-zx-xy$。
+
+记 $\omega=\omega_{3}$，则 $\omega^{3}=1$，$1+\omega+\omega^{2}=0$（第 2 题）。
+展开左端：
+\[
+x^{2}+y^{2}\omega^{3}+z^{2}\omega^{3}
++xy(\omega+\omega^{2})+yz(\omega^{2}+\omega^{4})+zx(\omega^{2}+\omega).
+\]
+由 $\omega^{3}=1$、$\omega^{4}=\omega$ 及 $\omega+\omega^{2}=-1$，即得
+$x^{2}+y^{2}+z^{2}-xy-yz-zx$。
+
+\solhead{XXII}{4}
+题意：$a$ 的 $n$ 个 $n$ 次根等于 $\sqrt[n]{a}$ 的主值乘以 $n$ 个单位根。
+
+设 $z_{0}$ 为 $\sqrt[n]{a}$ 的主值（§48），$z_{0}^{n}=a$。
+对每个 $k=0,\dots,n-1$，
+$(z_{0}\omega_{n}^{k})^{n}=z_{0}^{n}(\omega_{n}^{n})^{k}=a$，
+故 $z_{0}\omega_{n}^{k}$ 都是 $a$ 的 $n$ 次根；它们互不相同
+（$a\ne0$ 时 $z_{0}\ne0$，而 $\omega_{n}^{k}$ 互不相同）。
+由 §48 方程 $z^{n}=a$ 恰有 $n$ 个根，故这就是全部的根。
+（$a=0$ 时 $n$ 个根重合为 $0$，结论平凡成立。）
+
+\solhead{XXII}{5}
+题意：由习题 XXI 第 14 题得到的 $z^{2}=\alpha+\beta i$ 的根的实部、虚部公式，
+与 §48 的极形式结果一致。
+
+设 $\alpha+\beta i=\rho(\cos\phi+i\sin\phi)$，其中
+$\rho=\sqrt{\alpha^{2}+\beta^{2}}$，$\cos\phi=\alpha/\rho$，
+$\sin\phi=\beta/\rho$，$-\pi<\phi\le\pi$。§48 给出两根
+$\pm\sqrt\rho\,\bigl(\cos\frac\phi2+i\sin\frac\phi2\bigr)$。
+由半角公式
+\[
+\cos^{2}\frac\phi2=\frac{1+\cos\phi}{2}=\frac{\rho+\alpha}{2\rho},
+\qquad
+\sin^{2}\frac\phi2=\frac{1-\cos\phi}{2}=\frac{\rho-\alpha}{2\rho},
+\]
+故
+$\bigl|\sqrt\rho\cos\frac\phi2\bigr|
+=\sqrt{\frac12(\rho+\alpha)}$，
+$\bigl|\sqrt\rho\sin\frac\phi2\bigr|
+=\sqrt{\frac12(\rho-\alpha)}$，
+正是 XXI.14 公式中两个根号内的量。
+符号方面：$\cos\frac\phi2\ge0$（因 $|\phi|\le\pi$），
+而 $\sin\frac\phi2$ 与 $\phi$、从而与 $\beta=\rho\sin\phi$ 同号。
+故主值根的实部取正号，虚部的符号与 $\beta$ 相同；
+另一根为其相反数。于是两根为
+\[
+\pm\sqrt{\frac12\bigl\{\sqrt{\alpha^{2}+\beta^{2}}+\alpha\bigr\}}
+\pm i\sqrt{\frac12\bigl\{\sqrt{\alpha^{2}+\beta^{2}}-\alpha\bigr\}},
+\]
+$\beta>0$ 时两处同号，$\beta<0$ 时异号，与 XXI.14 一致。
+（$\beta=0$ 时一根号为零，符号问题消失。）
+
+\solhead{XXII}{6}
+题意：把 $(x^{2m}-a^{2m})/(x^{2}-a^{2})$ 分解为 $m-1$ 个实二次因子的乘积。
+
+$x^{2m}-a^{2m}$ 的根为 $a\omega_{2m}^{s}$（$s=0,1,\dots,2m-1$），故
+\[
+x^{2m}-a^{2m}=\prod_{s=0}^{2m-1}(x-a\omega_{2m}^{s}).
+\]
+$s=0$ 与 $s=m$ 的因子为 $x-a$ 与 $x+a$，乘积为 $x^{2}-a^{2}$。
+其余因子两两配对：$s$ 与 $2m-s$（$1\le s\le m-1$）给出共轭根
+$a e^{\pm is\pi/m}$，相应二次因子为
+\[
+\bigl(x-ae^{is\pi/m}\bigr)\bigl(x-ae^{-is\pi/m}\bigr)
+=x^{2}-2ax\cos\frac{s\pi}{m}+a^{2}.
+\]
+两边除以 $x^{2}-a^{2}$ 即得
+\[
+\frac{x^{2m}-a^{2m}}{x^{2}-a^{2}}
+=\prod_{s=1}^{m-1}\Bigl(x^{2}-2ax\cos\frac{s\pi}{m}+a^{2}\Bigr),
+\]
+即原书公式（$m=1$ 时右端为空乘积 $1$，左端亦为 $1$）。
+
+\solhead{XXII}{7}
+题意：仿上题分解 $x^{2m+1}-a^{2m+1}$、$x^{2m}+a^{2m}$、$x^{2m+1}+a^{2m+1}$。
+
+方法相同：写出全部根，把共轭根配成实二次因子
+$x^{2}-2ax\cos\theta+a^{2}$（$\theta$ 为根的辐角）。
+
+(1) $x^{2m+1}-a^{2m+1}$ 的根为 $a e^{2is\pi/(2m+1)}$（$s=0,\dots,2m$）。
+$s=0$ 给出因子 $x-a$，其余按 $\pm$ 配对：
+\[
+x^{2m+1}-a^{2m+1}
+=(x-a)\prod_{s=1}^{m}
+\Bigl(x^{2}-2ax\cos\frac{2s\pi}{2m+1}+a^{2}\Bigr).
+\]
+
+(2) $x^{2m}+a^{2m}$ 的根为 $a e^{i(2s+1)\pi/(2m)}$（$s=0,\dots,2m-1$），
+无实根，全部配对：
+\[
+x^{2m}+a^{2m}
+=\prod_{s=0}^{m-1}
+\Bigl(x^{2}-2ax\cos\frac{(2s+1)\pi}{2m}+a^{2}\Bigr).
+\]
+
+(3) $x^{2m+1}+a^{2m+1}$ 的根为 $a e^{i(2s+1)\pi/(2m+1)}$（$s=0,\dots,2m$）。
+$s=m$ 给出实根 $-a$，因子 $x+a$；其余配对：
+\[
+x^{2m+1}+a^{2m+1}
+=(x+a)\prod_{s=0}^{m-1}
+\Bigl(x^{2}-2ax\cos\frac{(2s+1)\pi}{2m+1}+a^{2}\Bigr).
+\]
+
+\solhead{XXII}{8}
+题意：证明
+$x^{2n}-2x^{n}a^{n}\cos\theta+a^{2n}
+=\prod_{k=0}^{n-1}\bigl(x^{2}-2xa\cos\frac{\theta+2k\pi}{n}+a^{2}\bigr)$。
+
+按原书提示，
+\[
+x^{2n}-2x^{n}a^{n}\cos\theta+a^{2n}
+=\bigl\{x^{n}-a^{n}e^{i\theta}\bigr\}\bigl\{x^{n}-a^{n}e^{-i\theta}\bigr\}.
+\]
+由 §48，$x^{n}=a^{n}e^{i\theta}$ 的 $n$ 个根为
+$a e^{i(\theta+2k\pi)/n}$（$k=0,\dots,n-1$），
+$x^{n}=a^{n}e^{-i\theta}$ 的根为其共轭 $a e^{-i(\theta+2k\pi)/n}$。
+把共轭的一对根对应的线性因子相乘：
+\[
+\bigl(x-ae^{i(\theta+2k\pi)/n}\bigr)
+\bigl(x-ae^{-i(\theta+2k\pi)/n}\bigr)
+=x^{2}-2xa\cos\frac{\theta+2k\pi}{n}+a^{2}.
+\]
+对 $k=0,\dots,n-1$ 连乘即得所求。（$\sin\theta=0$ 时两组根重合、
+因子出现重根，公式仍成立。）
+
+\solhead{XXII}{9}
+题意：求方程 $x^{6}-2x^{3}+2=0$ 的全部根。
+
+令 $y=x^{3}$，得 $y^{2}-2y+2=0$，$y=1\pm i=\sqrt2\,e^{\pm i\pi/4}$。
+由 §48，$x^{3}=\sqrt2\,e^{i\pi/4}$ 的三根为
+$2^{1/6}e^{i(\pi/12+2k\pi/3)}$（$k=0,1,2$），
+$x^{3}=\sqrt2\,e^{-i\pi/4}$ 的三根为其共轭
+$2^{1/6}e^{i(-\pi/12+2k\pi/3)}$。
+即六根的模都是 $2^{1/6}$，辐角依次为
+\[
+\pm\frac{\pi}{12},\qquad \pm\frac{7\pi}{12},\qquad
+\frac{3\pi}{4},\qquad \frac{5\pi}{4}
+\]
+（即 $\pi/12,\ 3\pi/4,\ 17\pi/12$ 与 $-\pi/12,\ 7\pi/12,\ 5\pi/4$）。
+
+\solhead{XXII}{10}
+题意：说明 $\omega_{n}$ 能否只用平方根表示，与正 $n$ 边形能否用尺规作图等价，
+并列举欧几里得已作出的情形。
+
+正 $n$ 边形内接于单位圆时，顶点为 $n$ 次单位根；尺规作图作出该多边形，
+当且仅当能作出长度 $\cos\frac{2\pi}{n}$ 与 $\sin\frac{2\pi}{n}$。
+由第二章杂题第 22 题（原书引用），一个长度能用尺规作出，当且仅当它能由
+有理数出发经四则运算与开平方（迭代地）得到。故 $\omega_{n}$ 能写成只含
+平方根的式子（如 $\omega_{3}=\frac12(-1+i\sqrt3)$，
+$\omega_{5}$ 见第 1 题），当且仅当正 $n$ 边形可尺规作图。
+
+欧几里得给出了 $n=3,4,5,6,8,10,12,15$ 的作法。
+把 $n$ 乘以 $2$ 的幂相当于反复二等分圆心角：代数上
+$\cos\frac\theta2=\sqrt{(1+\cos\theta)/2}$ 只多一层平方根，
+故这些 $n$ 乘以任意 $2$ 的幂仍可作。
+此外还有别的 $n$ 可作，最著名的是 $n=17$（高斯，1796 年）：
+$\cos\frac{2\pi}{17}$ 确能用嵌套平方根表示。
+（完整的判别准则是高斯--旺策尔定理：$n=2^{k}p_{1}\cdots p_{r}$，
+其中 $p_{i}$ 为互不相同的费马素数；原书此处只作说明，不予证明。）
+
+\exgroup{第三章杂题}
+
+\solhead{杂题}{1}
+题意：三角形 $(xyz)$ 为等边三角形的条件是
+$x^{2}+y^{2}+z^{2}-yz-zx-xy=0$。
+
+由 XXII 第 3 题，左端
+$=(x+y\omega_{3}+z\omega_{3}^{2})(x+y\omega_{3}^{2}+z\omega_{3})$，
+故条件等价于两因子之一为零。利用 $1+\omega_{3}+\omega_{3}^{2}=0$ 改写：
+\[
+x+y\omega_{3}+z\omega_{3}^{2}=(x-z)+(y-z)\omega_{3},
+\]
+它为零当且仅当 $x-z=(z-y)\omega_{3}$；同理另一因子为零当且仅当
+$x-z=(z-y)\omega_{3}^{2}$。注意 $\omega_{3}=e^{2\pi i/3}$，
+$\omega_{3}^{2}=e^{-2\pi i/3}$：这正是说向量 $\overrightarrow{ZX}$ 由
+$\overrightarrow{YZ}$ 旋转 $\pm\frac{2\pi}{3}$ 得到，从而
+$|ZX|=|YZ|$ 且夹角为 $\pi/3$，即 $XYZ$ 等边。
+反之等边三角形必满足这种旋转关系（两种定向对应两个因子）。
+% ERRATA: 杂题第 1 题的等式在退化情形 $x=y=z$（三点重合）也成立；严格说应设三点不全重合，或把重合情形视为退化的等边三角形。
+
+\solhead{杂题}{2}
+题意：两三角形 $XYZ$、$X'Y'Z'$ 若满足
+$\overrightarrow{YZ}\cdot\overrightarrow{Y'Z'}
+=\overrightarrow{ZX}\cdot\overrightarrow{Z'X'}
+=\overrightarrow{XY}\cdot\overrightarrow{X'Y'}$
+（位移看作复数相乘），则两三角形都是等边的。
+
+设共同值为 $\kappa^{2}$，即
+$(y-z)(y'-z')=(z-x)(z'-x')=(x-y)(x'-y')=\kappa^{2}$。
+设两三角形都是真正的三角形（顶点互不相同），则 $\kappa\ne0$，且
+\[
+\frac1{y'-z'}=\frac{y-z}{\kappa^{2}},\quad
+\frac1{z'-x'}=\frac{z-x}{\kappa^{2}},\quad
+\frac1{x'-y'}=\frac{x-y}{\kappa^{2}}.
+\]
+三式相加，右端分子 $(y-z)+(z-x)+(x-y)=0$，故
+$\sum\frac1{y'-z'}=0$。通分，分子为
+$-(x'^{2}+y'^{2}+z'^{2}-y'z'-z'x'-x'y')$，故
+$x'^{2}+y'^{2}+z'^{2}-y'z'-z'x'-x'y'=0$，
+由第 1 题 $X'Y'Z'$ 等边。对称地交换两三角形（或同样地由
+$\frac1{y-z}=\frac{y'-z'}{\kappa^{2}}$ 等相加）得 $XYZ$ 也等边。
+
+\solhead{杂题}{3}
+题意：在三角形 $ABC$ 的边上作相似三角形 $BCX$、$CAY$、$ABZ$，
+证明 $ABC$ 与 $XYZ$ 的重心重合。
+
+设三小三角形同定向相似（原书默认），则
+$\frac{x-c}{b-c}=\frac{y-a}{c-a}=\frac{z-b}{a-b}=\lambda$（同一复数）。
+于是 $x=c+\lambda(b-c)$，$y=a+\lambda(c-a)$，$z=b+\lambda(a-b)$，相加：
+\[
+x+y+z=(a+b+c)+\lambda\bigl[(b-c)+(c-a)+(a-b)\bigr]=a+b+c.
+\]
+两边除以 $3$，即两重心 $\frac13(x+y+z)$ 与 $\frac13(a+b+c)$ 重合。
+% ERRATA: 杂题第 3 题须设三个小三角形同定向相似；若定向不一致（$\lambda$ 取共轭等），结论一般不成立。原书未明说。
+
+\solhead{杂题}{4}
+题意：$X,Y,Z$ 分别在 $BC,CA,AB$ 上，
+$BX/XC=CY/YA=AZ/ZB=r$；若 $ABC$ 与 $XYZ$ 相似，则 $r=1$ 或两三角形等边。
+
+由分点公式
+$x=\frac{b+rc}{1+r}$，$y=\frac{c+ra}{1+r}$，$z=\frac{a+rb}{1+r}$
+（$r>0$）。两三角形重心相同（分子相加为 $(1+r)(a+b+c)$），
+故可设重心为原点，$a+b+c=0$。
+记 $\omega=e^{2\pi i/3}$。任一满足 $a+b+c=0$ 的三元组可唯一写成
+\[
+a=\alpha+\beta,\qquad b=\alpha\omega^{2}+\beta\omega,\qquad
+c=\alpha\omega+\beta\omega^{2},
+\]
+即两个反向等边三角形分量之和；$ABC$ 等边当且仅当 $\alpha,\beta$ 之一为零，
+$ABC$ 为真正的三角形时 $|\alpha|\ne|\beta|$（面积正比于
+$|\alpha|^{2}-|\beta|^{2}$）。
+直接代入分点公式得 $XYZ$ 的对应分量为
+\[
+\alpha'=\alpha\,\frac{\omega^{2}+r\omega}{1+r},\qquad
+\beta'=\beta\,\frac{\omega+r\omega^{2}}{1+r}.
+\]
+注意两个乘子的模相等：
+$|\omega^{2}+r\omega|^{2}=|\omega+r\omega^{2}|^{2}=1-r+r^{2}$。
+
+若 $XYZ$ 与 $ABC$ 同向相似（对应 $A\leftrightarrow X$ 等），
+则存在 $k$ 使 $(\alpha',\beta')=k(\alpha,\beta)$。
+若 $\alpha\beta\ne0$（非等边），两乘子须相等：
+$(\omega^{2}-\omega)(1-r)=0$，故 $r=1$。
+若 $XYZ$ 与 $ABC$ 反向相似，则分量模长互换：
+$|\alpha'|/|\beta'|=|\beta|/|\alpha|$；但上式给出
+$|\alpha'|/|\beta'|=|\alpha|/|\beta|$，故 $|\alpha|=|\beta|$，
+与真正的三角形矛盾，除非 $\alpha,\beta$ 之一为零，即等边。
+综上：或 $r=1$（此时 $X,Y,Z$ 为中点，$XYZ$ 与 $ABC$ 位似），
+或 $ABC$（从而 $XYZ$）等边。
+
+\solhead{杂题}{5}
+题意：平面上四点 $A,B,C,D$ 满足 $AD\cdot BC\le BD\cdot CA+CD\cdot AB$
+（托勒密不等式）。
+
+设四点对应复数 $z_{1},z_{2},z_{3},z_{4}$。恒等式
+\[
+(z_{1}-z_{4})(z_{2}-z_{3})+(z_{2}-z_{4})(z_{3}-z_{1})
++(z_{3}-z_{4})(z_{1}-z_{2})=0
+\]
+展开即知成立。于是由三角不等式
+\[
+\begin{aligned}
+|(z_{1}-z_{4})(z_{2}-z_{3})|
+&=|(z_{2}-z_{4})(z_{3}-z_{1})+(z_{3}-z_{4})(z_{1}-z_{2})|\\
+&\le|(z_{2}-z_{4})(z_{3}-z_{1})|+|(z_{3}-z_{4})(z_{1}-z_{2})|,
+\end{aligned}
+\]
+即 $AD\cdot BC\le BD\cdot CA+CD\cdot AB$。
+% ERRATA: 杂题第 5 题原书提示中恒等式用 $x_1,\dots,x_4$，而前文定义的是 $z_1,\dots,z_4$，系记号不一致（疑为排印错误）；本解答统一用 $z_i$。
+
+\solhead{杂题}{6}
+题意：由四共圆点的交比为实数，推出托勒密定理（圆内接四边形对边乘积之和
+等于对角线乘积）。
+
+设 $A,B,C,D$ 按此顺序共圆，对应复数 $a,b,c,d$。第 5 题的恒等式可写为
+\[
+(a-c)(b-d)=(a-b)(c-d)+(b-c)(a-d).
+\]
+记 $U=(a-b)(c-d)$，$V=(b-c)(a-d)$，$W=(a-c)(b-d)$，则 $W=U+V$。
+比值 $U/W$ 与 $V/W$ 都是四点的交比（差之比），由共圆性为实数；
+进一步，由 $A,B,C,D$ 在圆上的顺序，用圆周角计算辐角可知
+$U/W>0$ 且 $V/W>0$（例如
+$\arg\frac{U}{W}=\arg\frac{a-b}{a-c}+\arg\frac{c-d}{b-d}$，
+两项为同弧所对圆周角之差，依顺序恰好抵消而非相差 $\pi$；
+$V/W=1-U/W$ 同理）。
+于是 $U,V$ 与 $W$ 同辐角，$|W|=|U|+|V|$，即
+\[
+AC\cdot BD=AB\cdot CD+BC\cdot DA,
+\]
+这正是托勒密定理。（与第 5 题比较：一般四点只有不等式，
+共圆且顺序正确时三角不等式取等号。）
+
+\solhead{杂题}{7}
+题意：若 $z^{2}+z'^{2}=1$，则点 $z,z'$ 是以 $\pm1$ 为焦点的某椭圆的
+一对共轭直径的端点。
+
+记 $P$ 为点 $z$，$D$ 为点 $z'$，焦点 $S=1$，$H=-1$，中心 $C=0$。
+由 $z'^{2}=1-z^{2}=(1-z)(1+z)$ 得
+\[
+|z'|^{2}=|1-z|\cdot|1+z|=SP\cdot HP,
+\]
+且 $\arg z'=\frac12\bigl[\arg(1-z)+\arg(1+z)\bigr]$（模 $\pi$）。
+$1-z$ 是向量 $\overrightarrow{PS}$，$1+z$ 是 $\overrightarrow{HP}$ 的方向，
+即 $HP$ 越过 $P$ 的延长线方向；故直线 $CD$ 平分 $P$ 处的外角。
+按原书提示所引的椭圆性质：若 $CP,CD$ 为共轭半直径、$S,H$ 为焦点，
+则 $CD$ 平行于角 $SPH$ 的外角平分线且 $SP\cdot HP=CD^{2}$；
+反过来，取以 $\pm1$ 为焦点、过 $P$ 的椭圆
+（半长轴为 $\frac12(SP+HP)$），其与 $CP$ 共轭的半直径端点
+由这两条性质唯一确定（至多差符号），故 $D$ 正是该端点，
+$z,z'$ 为一对共轭直径的端点。
+% ERRATA: 杂题第 7 题在退化情形 $z'=0$（$z=\pm1$）或 $z=0$（$z'=\pm1$）时椭圆退化为线段；应设 $z,z'$ 均非零。
+
+\solhead{杂题}{8}
+题意：证明 $|a+b|^{2}+|a-b|^{2}=2\{|a|^{2}+|b|^{2}\}$（平行四边形法则）。
+
+由 $|w|^{2}=w\bar w$ 展开：
+$|a\pm b|^{2}=(a\pm b)(\bar a\pm\bar b)
+=|a|^{2}+|b|^{2}\pm(a\bar b+\bar a b)$。
+两式相加，交叉项抵消，即得结论。
+几何上即原书提示的中线公式：$M$ 为 $PQ$ 中点时
+$OP^{2}+OQ^{2}=2OM^{2}+2MP^{2}$。
+
+\solhead{杂题}{9}
+题意：由第 8 题推出
+$|a+\sqrt{a^{2}-b^{2}}|+|a-\sqrt{a^{2}-b^{2}}|=|a+b|+|a-b|$。
+
+记 $z_{1}=a+\sqrt{a^{2}-b^{2}}$，$z_{2}=a-\sqrt{a^{2}-b^{2}}$
+（根号任取一支）。则 $z_{1}+z_{2}=2a$，$z_{1}-z_{2}=2\sqrt{a^{2}-b^{2}}$，
+$z_{1}z_{2}=b^{2}$。由第 8 题（对 $z_{1},z_{2}$ 用并除以 $2$）：
+\[
+|z_{1}|^{2}+|z_{2}|^{2}
+=\frac12|z_{1}+z_{2}|^{2}+\frac12|z_{1}-z_{2}|^{2}
+=2|a|^{2}+2|a^{2}-b^{2}|.
+\]
+于是
+\[
+(|z_{1}|+|z_{2}|)^{2}
+=|z_{1}|^{2}+|z_{2}|^{2}+2|z_{1}z_{2}|
+=2\bigl\{|a|^{2}+|b|^{2}+|a^{2}-b^{2}|\bigr\}.
+\]
+另一方面由第 8 题
+$(|a+b|+|a-b|)^{2}
+=|a+b|^{2}+|a-b|^{2}+2|a^{2}-b^{2}|
+=2|a|^{2}+2|b|^{2}+2|a^{2}-b^{2}|$，与上式相同。
+两边非负，开方即得结论。
+原书的另一表述：若 $z_{1},z_{2}$ 为 $\alpha z^{2}+2\beta z+\gamma=0$ 的根，
+则 $z_{1,2}=\bigl(-\beta\pm\sqrt{\beta^{2}-\alpha\gamma}\bigr)/\alpha$，
+对 $a$ 换成 $-\beta$、$b$ 换成 $\sqrt{\alpha\gamma}$ 用上式即得
+$|z_{1}|+|z_{2}|=\frac1{|\alpha|}
+\bigl(|-\beta+\sqrt{\alpha\gamma}|+|-\beta-\sqrt{\alpha\gamma}|\bigr)$。
+
+\solhead{杂题}{10}
+题意：方程 $z^{2}+az+b=0$ 的两根模长均为 $1$ 的充要条件是
+$|a|\le2$，$|b|=1$，$\arg b=2\arg a$。
+
+设两根为 $z_{1}=e^{i\theta_{1}}$，$z_{2}=e^{i\theta_{2}}$。
+则 $b=z_{1}z_{2}$，$|b|=1$，$\arg b=\theta_{1}+\theta_{2}$（模 $2\pi$）；
+$a=-(z_{1}+z_{2})=-2\cos\frac{\theta_{1}-\theta_{2}}2\,
+e^{i(\theta_{1}+\theta_{2})/2}$，故 $|a|\le2$，且 $a\ne0$ 时
+$2\arg a=\theta_{1}+\theta_{2}=\arg b$（模 $2\pi$；
+$\cos$ 的符号只使 $\arg a$ 差 $\pi$，两倍后模 $2\pi$ 不变，
+这正是原书提示「辐角不必取主值」之意）。
+
+反之设三条件成立。写 $b=e^{i\beta}$，由 $\arg$ 条件
+$a=|a|e^{i\beta/2}$ 或 $a=-|a|e^{i\beta/2}$。
+作代换 $z=e^{i\beta/2}w$，方程化为 $w^{2}+Aw+1=0$，
+其中 $A=\pm|a|$ 为实数且 $|A|\le2$。
+其两根共轭（或相等）且乘积为 $1$，故模长均为 $1$，
+从而 $|z|=|w|=1$。
+% ERRATA: 杂题第 10 题在 $a=0$ 时 $\arg a$ 无定义；此时两根互为相反数、$|b|=1$ 即可，结论仍成立，题面条件应把 $a=0$ 单列或改述为 $a^{2}/b$ 为非负实数。
+
+\solhead{杂题}{11}
+题意：实系数四次方程
+$x^{4}+4a_{1}x^{3}+6a_{2}x^{2}+4a_{3}x+a_{4}=0$
+有两实根、两复根且四根在阿尔冈图中共圆，则
+$a_{3}^{2}+a_{1}^{2}a_{4}+a_{2}^{3}-a_{2}a_{4}-2a_{1}a_{2}a_{3}=0$。
+
+作平移 $x=y-a_{1}$ 消去三次项，得
+$y^{4}+6A_{2}y^{2}+4A_{3}y+A_{4}=0$，其中
+$A_{2}=a_{2}-a_{1}^{2}$，$A_{3}=a_{3}-3a_{1}a_{2}+2a_{1}^{3}$，
+$A_{4}=a_{4}-4a_{1}a_{3}+6a_{1}^{2}a_{2}-3a_{1}^{4}$。
+直接展开可验（已用 SymPy 核对）
+\[
+A_{3}^{2}+A_{2}^{3}-A_{2}A_{4}
+=a_{3}^{2}+a_{1}^{2}a_{4}+a_{2}^{3}-a_{2}a_{4}-2a_{1}a_{2}a_{3},
+\]
+即所求式在平移下不变，故只需对 $a_{1}=0$ 证明。
+设四根为 $p,q$（实）与 $m\pm iv$（$v\ne0$），和为零给出
+$p+q+2m=0$。写 $p=-m+d$，$q=-m-d$。
+共圆条件：过 $m\pm iv$ 的圆的圆心在实轴上；
+$p\ne q$ 时圆心又是 $pq$ 的中点 $-m$，半径平方两算：
+$d^{2}=(2m)^{2}+v^{2}$，即 $d^{2}=4m^{2}+v^{2}$。
+由韦达定理，
+\[
+6A_{2}=-2m^{2}-d^{2}+v^{2},\qquad
+A_{3}=\frac12m(d^{2}+v^{2}),\qquad
+A_{4}=(m^{2}-d^{2})(m^{2}+v^{2}).
+\]
+代入并因式分解（SymPy 验算）：
+\[
+A_{3}^{2}+A_{2}^{3}-A_{2}A_{4}
+=\frac{1}{216}\bigl(-d^{2}+4m^{2}+v^{2}\bigr)
+\bigl(d^{4}-8d^{2}m^{2}+34d^{2}v^{2}+16m^{4}+8m^{2}v^{2}+v^{4}\bigr)=0,
+\]
+因第一因子由共圆条件为零。证毕。
+% ERRATA: 杂题第 11 题须设两实根互不相同；若 $p=q$（重实根），三点恒共圆，但所给等式一般不成立。原书未注明。
+
+\solhead{杂题}{12}
+题意：$a_{0}x^{4}+4a_{1}x^{3}+6a_{2}x^{2}+4a_{3}x+a_{4}=0$ 的四根
+成调和关系（交比为 $-1$）时，
+$a_{0}a_{3}^{2}+a_{1}^{2}a_{4}+a_{2}^{3}
+-a_{0}a_{2}a_{4}-2a_{1}a_{2}a_{3}=0$。
+
+设四根为 $z_{1},z_{2},z_{3},z_{4}$（互不相同），记
+$p=(z_{1}-z_{2})(z_{3}-z_{4})$，$q=(z_{1}-z_{3})(z_{2}-z_{4})$，
+$r=(z_{1}-z_{4})(z_{2}-z_{3})$；直接展开得 $q=p+r$。
+四点的交比的六个值由 $p,q,r$ 之比给出；成调和关系当且仅当
+$p,q,r$ 中两数之比为 $-1,2$ 或 $\frac12$，结合 $q=p+r$，
+当且仅当 $(p+q)(r-p)(q+r)=0$（三因子分别对应
+$q=-p$、$r=p$、$q=-r$；其余情形给出重根，已排除）。
+这正是原书提示中三个 $Z$ 量之积为零。
+
+下算此积。$Z$ 的三个因子可写为 $e_{2}-3s_{i}$，其中
+$e_{2}=\sum z_{i}z_{j}$，
+$s_{1}=z_{1}z_{4}+z_{2}z_{3}$，$s_{2}=z_{1}z_{3}+z_{2}z_{4}$，
+$s_{3}=z_{1}z_{2}+z_{3}z_{4}$（例如
+$p+q=e_{2}-3s_{1}$，余类推，展开可验）。
+$s_{i}$ 的初等对称函数为
+$\sum s_{i}=e_{2}$，$\sum s_{i}s_{j}=e_{1}e_{3}-4e_{4}$，
+$s_{1}s_{2}s_{3}=e_{3}^{2}+e_{1}^{2}e_{4}-4e_{2}e_{4}$
+（$e_{1},e_{3},e_{4}$ 为根的其余初等对称函数；展开可验，已用 SymPy 核对）。
+先设方程已化为首一缺三次项的
+$y^{4}+6A_{2}y^{2}+4A_{3}y+A_{4}=0$
+（平移不改变根的差与调和性），则 $e_{1}=0$，$e_{2}=6A_{2}$，
+$e_{3}=-4A_{3}$，$e_{4}=A_{4}$，于是
+\[
+\prod(e_{2}-3s_{i})
+=-2e_{2}^{3}+72e_{2}A_{4}-27e_{3}^{2}
+=-432\bigl(A_{3}^{2}+A_{2}^{3}-A_{2}A_{4}\bigr).
+\]
+故调和当且仅当 $A_{3}^{2}+A_{2}^{3}-A_{2}A_{4}=0$。
+最后把一般方程除以 $a_{0}$ 并平移消三次项：
+由第 11 题的平移不变性及齐次性（式子对系数为三次齐次），
+$A_{3}^{2}+A_{2}^{3}-A_{2}A_{4}$ 乘以 $a_{0}^{3}$ 后恰为
+$a_{0}a_{3}^{2}+a_{1}^{2}a_{4}+a_{2}^{3}
+-a_{0}a_{2}a_{4}-2a_{1}a_{2}a_{3}$ 的相反数
+（即四次式的不变量 $J$ 的相反数），故结论成立，
+且实际上是充要条件。
+
+\solhead{杂题}{13}
+题意：虚点与虚直线：验证关于实直线、虚直线的三条断言，
+并求两虚点连线为实直线、两虚直线交点为实点的条件。
+
+直线 $ax+by+c=0$（$a,b$ 不全为零）；系数成比例于实数时为实直线。
+点 $(x,y)$ 的共轭点为 $(\bar x,\bar y)$，直线的共轭直线为
+$\bar ax+\bar by+\bar c=0$。
+
+(1) 实直线含无穷多对共轭虚点：系数可设为实数。若 $b\ne0$，
+任取虚数 $x=t$，$y=-(at+c)/b$ 在直线上，其共轭点
+$(\bar t,-(a\bar t+c)/b)$ 也在直线上；$t$ 有无穷多选择。
+$b=0$ 时类似（$x$ 为实常数，$y$ 任取虚数）。
+
+(2) 虚直线一般恰含一个实点：写 $a=a_{1}+ia_{2}$ 等，
+实点 $(x,y)$ 须同时满足实、虚部两方程
+$a_{1}x+b_{1}y+c_{1}=0$，$a_{2}x+b_{2}y+c_{2}=0$。
+行列式 $a_{1}b_{2}-a_{2}b_{1}\ne0$（一般情形）时有唯一实解。
+（行列式为零时：或直线为实直线、有无穷多实点，
+或如 $x+i=0$ 无实点；故须加「一般」。）
+
+(3) 非实直线不能含一对（非实的）共轭虚点：
+若 $P,\bar P$ 都在 $L$ 上，取共轭得 $\bar P,P$ 都在共轭直线
+$\bar L$ 上。$L$ 非实时 $L\ne\bar L$，两直线至多交于一点，
+故 $P=\bar P$，与 $P$ 非实矛盾。
+
+(i) 两虚点 $P=(x_{1},y_{1})$、$Q=(x_{2},y_{2})$（$P\ne Q$）的连线
+方程为行列式
+$\begin{vmatrix}x&y&1\\x_{1}&y_{1}&1\\x_{2}&y_{2}&1\end{vmatrix}=0$，
+系数为 $a=y_{1}-y_{2}$，$b=x_{2}-x_{1}$，$c=x_{1}y_{2}-x_{2}y_{1}$。
+连线为实直线，当且仅当 $(a,b,c)$ 成比例于实三元组，
+即 $a\bar b-\bar ab=a\bar c-\bar ac=b\bar c-\bar bc=0$；
+等价地，当且仅当共轭点 $\bar P,\bar Q$ 也落在连线 $PQ$ 上
+（连线与它的共轭直线重合）。
+
+(ii) 两虚直线 $L_{1},L_{2}$（不平行）交点为实点，
+当且仅当交点等于其共轭点，即四条直线
+$L_{1},L_{2},\bar L_{1},\bar L_{2}$ 共点；
+用系数写，交点
+$x=\frac{b_{1}c_{2}-b_{2}c_{1}}{a_{1}b_{2}-a_{2}b_{1}}$，
+$y=\frac{c_{1}a_{2}-c_{2}a_{1}}{a_{1}b_{2}-a_{2}b_{1}}$
+为实数的条件即分子与分母之比为实数。
+
+\solhead{杂题}{14}
+题意：证明两个恒等式
+$(x+y+z)(x+y\omega_{3}+z\omega_{3}^{2})(x+y\omega_{3}^{2}+z\omega_{3})
+=x^{3}+y^{3}+z^{3}-3xyz$ 及五次的类似式。
+
+第一式：记 $\omega=\omega_{3}$。左端三因子为
+$x+y\omega^{k}+z\omega^{-k}$（$k=0,1,2$）。
+把它看作 $x$ 的多项式，或直接展开并用
+$1+\omega+\omega^{2}=0$、$\omega^{3}=1$：
+$x^{3}$、$y^{3}$、$z^{3}$ 的系数为 $1$；
+$x^{2}y$ 等项系数含 $1+\omega+\omega^{2}=0$ 而消失；
+$xyz$ 项系数为 $-3$。即得第一式
+（这也是熟知的 $x^{3}+y^{3}+z^{3}-3xyz$ 的分解）。
+
+第二式：记 $\omega=\omega_{5}$，五因子为
+$x+y\omega^{k}+z\omega^{-k}$（$k=0,\dots,4$）。
+设 $y\ne0$（$y=0$ 时两边均为 $x^{5}+z^{5}$，且恒等式对 $y$ 连续，
+故只需证 $y\ne0$）。记 $t=\omega^{k}$，则
+$x+yt+z/t=(yt^{2}+xt+z)/t$，而 $\prod t=1$，故左端
+$=\prod_{t^{5}=1}(yt^{2}+xt+z)$。
+设 $\alpha,\beta$ 为 $yt^{2}+xt+z=0$ 的两根，
+$\alpha+\beta=-x/y$，$\alpha\beta=z/y$。因
+$\prod_{t^{5}=1}(t-\alpha)=1-\alpha^{5}$（由 $T^{5}-1=\prod(T-t)$），
+左端 $=y^{5}(1-\alpha^{5})(1-\beta^{5})
+=y^{5}\bigl[1-(\alpha^{5}+\beta^{5})+(\alpha\beta)^{5}\bigr]$。
+由递推 $S_{n}=(\alpha+\beta)S_{n-1}-\alpha\beta S_{n-2}$
+（$S_{n}=\alpha^{n}+\beta^{n}$）得
+$S_{5}=s^{5}-5ps^{3}+5p^{2}s$，其中 $s=-x/y$，$p=z/y$，即
+$\alpha^{5}+\beta^{5}=(-x^{5}+5x^{3}yz-5xy^{2}z^{2})/y^{5}$。
+代回得左端 $=x^{5}+y^{5}+z^{5}-5x^{3}yz+5xy^{2}z^{2}$，证毕。
+
+\solhead{杂题}{15}
+题意：解方程 $x^{3}-3ax+(a^{3}+1)=0$ 与
+$x^{5}-5ax^{3}+5a^{2}x+(a^{5}+1)=0$。
+
+在第 14 题第一式中取 $y=a$，$z=1$：
+$x^{3}+a^{3}+1-3ax=(x+a+1)(x+a\omega_{3}+\omega_{3}^{2})
+(x+a\omega_{3}^{2}+\omega_{3})$。
+故第一方程三根为
+\[
+x=-(a+1),\qquad x=-(a\omega_{3}+\omega_{3}^{2}),\qquad
+x=-(a\omega_{3}^{2}+\omega_{3}).
+\]
+在第二式中取 $y=a$，$z=1$：
+$x^{5}+a^{5}+1-5ax^{3}+5a^{2}x
+=\prod_{k=0}^{4}(x+a\omega_{5}^{k}+\omega_{5}^{-k})$。
+故第二方程五根为 $x=-(a\omega_{5}^{k}+\omega_{5}^{-k})$
+（$k=0,1,2,3,4$），即
+$-(a+1)$、$-(a\omega_{5}+\omega_{5}^{4})$、
+$-(a\omega_{5}^{2}+\omega_{5}^{3})$、
+$-(a\omega_{5}^{3}+\omega_{5}^{2})$、
+$-(a\omega_{5}^{4}+\omega_{5})$。
+
+\solhead{杂题}{16}
+题意：$f(x)=a_{0}+a_{1}x+\dots+a_{k}x^{k}$，$\omega$ 为 $x^{n}=1$ 的根
+（$\omega\ne1$），证明
+$\frac1n\bigl[f(x)+f(\omega x)+\dots+f(\omega^{n-1}x)\bigr]
+=a_{0}+a_{n}x^{n}+a_{2n}x^{2n}+\dots$，
+并给出 $a_{\mu}+a_{\mu+n}x^{n}+\dots$ 的类似公式。
+
+关键是单位根滤波：对整数 $m$，
+$\sum_{j=0}^{n-1}\omega^{jm}=n$ 若 $n\mid m$，否则为 $0$，
+后者要求 $\omega^{m}\ne1$，即 $\omega$ 为本原 $n$ 次单位根。
+于是
+\[
+\frac1n\sum_{j=0}^{n-1}f(\omega^{j}x)
+=\sum_{m=0}^{k}a_{m}x^{m}\cdot\frac1n\sum_{j=0}^{n-1}\omega^{jm}
+=\sum_{n\mid m}a_{m}x^{m}
+=a_{0}+a_{n}x^{n}+\dots+a_{\lambda n}x^{\lambda n},
+\]
+$\lambda n$ 为不超过 $k$ 的最大 $n$ 的倍数。
+类似地，对 $0\le\mu<n$，
+\[
+\frac1n\sum_{j=0}^{n-1}\omega^{-j\mu}f(\omega^{j}x)
+=a_{\mu}+a_{\mu+n}x^{n}+a_{\mu+2n}x^{2n}+\dots,
+\]
+因为内层和 $\frac1n\sum_{j}\omega^{j(m-\mu)}$ 当且仅当
+$m\equiv\mu\pmod n$ 时为 $1$，否则为 $0$。
+% ERRATA: 杂题第 16 题须设 $\omega$ 为本原 $n$ 次单位根；仅设 $\omega\ne1$ 不够（如 $n=4$、$\omega=-1$ 时左端保留全部偶次项）。原书条件缺失。
+
+\solhead{杂题}{17}
+题意：$(1+x)^{n}=p_{0}+p_{1}x+p_{2}x^{2}+\dots$（$n$ 为正整数），证明
+$p_{0}-p_{2}+p_{4}-\dots=2^{n/2}\cos\frac{n\pi}{4}$，
+$p_{1}-p_{3}+p_{5}-\dots=2^{n/2}\sin\frac{n\pi}{4}$。
+
+在展开式中取 $x=i$：
+$(1+i)^{n}=\sum p_{k}i^{k}
+=(p_{0}-p_{2}+p_{4}-\dots)+i(p_{1}-p_{3}+p_{5}-\dots)$。
+另一方面 $1+i=\sqrt2\,e^{i\pi/4}$，由棣莫弗定理
+$(1+i)^{n}=2^{n/2}\bigl(\cos\frac{n\pi}{4}+i\sin\frac{n\pi}{4}\bigr)$。
+比较实部、虚部即得两式。
+
+\solhead{杂题}{18}
+题意：$n$ 为 $3$ 的倍数，求级数
+$\frac{x}{2!(n-2)!}+\frac{x^{2}}{5!(n-5)!}+\dots
++\frac{x^{n/3}}{(n-1)!}$ 的和。
+
+记 $n=3m$，所求和为
+$S=\sum_{k=1}^{m}\frac{x^{k}}{(3k-1)!(n-3k+1)!}
+=\frac1{n!}\sum_{k=1}^{m}\binom{n}{3k-1}x^{k}$，
+即二项展开中指数 $j\equiv2\pmod3$ 的项（$j=3k-1$）的加权和。
+用第 16 题的单位根滤波：记 $\omega=e^{2\pi i/3}$，对任意 $t$，
+\[
+\frac13\Bigl[(1+t)^{n}+\omega(1+\omega t)^{n}
++\omega^{2}(1+\omega^{2}t)^{n}\Bigr]
+=\sum_{j\equiv2\;(3)}\binom{n}{j}t^{j}.
+\]
+取 $t$ 为 $x$ 的任一立方根，$t^{3}=x$，则
+$t^{3k-1}=x^{k}/t$，右端 $=n!S/t$。故
+\[
+S=\frac{t}{3\,n!}
+\Bigl[(1+t)^{n}+\omega(1+\omega t)^{n}+\omega^{2}(1+\omega^{2}t)^{n}\Bigr],
+\qquad t^{3}=x,
+\]
+右端与 $t$ 的选取无关（换 $t$ 为 $\omega t$ 时三项轮换）。
+（已用 $n=6$、$x=2$ 数值核对。）
+
+\solhead{杂题}{19}
+题意：$|t|=1$ 时 $x=\frac{at+b}{t-c}$ 描出一个圆，
+除非 $|c|=1$ 时描出一条直线。
+
+这是 $t$ 的分式线性变换，单位圆的像为圆或直线，
+为直线当且仅当像过无穷远点，即极点 $t=c$ 在单位圆上。
+代数验证：解出 $t=\frac{b+cx}{x-a}$，$|t|=1$ 即 $|b+cx|=|x-a|$，平方得
+\[
+(1-|c|^{2})|x|^{2}-(\bar a+c\bar b)x-(a+\bar cb)\bar x
++|a|^{2}-|b|^{2}=0.
+\]
+$|c|\ne1$ 时这是圆的方程，圆心为 $\frac{a+\bar cb}{1-|c|^{2}}$，
+半径为 $\frac{|b+ac|}{|1-|c|^{2}|}$；
+$|c|=1$ 时 $|x|^{2}$ 项消失，得直线方程
+（$|b+cx|=|x-a|$ 表示到两点的距离成比例、比例为 $1$ 的点的轨迹）。
+% ERRATA: 杂题第 19 题须设变换非退化，即 $b+ac\ne0$；若 $b=-ac$，则 $x\equiv a$ 为常点。原书未注明。
+
+\solhead{杂题}{20}
+题意：$|t|=1$ 时 $x=\frac12\bigl(at+\frac{b}{t}\bigr)$ 一般描出以
+$x^{2}=ab$ 的两根为焦点、轴长为 $|a|+|b|$ 与 $|a|-|b|$ 的椭圆；
+$|a|=|b|$ 时描出连接 $-\sqrt{ab}$ 与 $\sqrt{ab}$ 的有限直线段。
+
+写 $a=|a|e^{i\alpha}$，$b=|b|e^{i\beta}$，$t=e^{i\theta}$。
+把坐标系旋转 $-\frac{\alpha+\beta}{2}$：
+\[
+xe^{-i(\alpha+\beta)/2}
+=\frac12\Bigl[|a|e^{i\psi}+|b|e^{-i\psi}\Bigr]
+=\frac12\bigl[(|a|+|b|)\cos\psi+i(|a|-|b|)\sin\psi\bigr],
+\]
+其中 $\psi=\theta+\frac{\alpha-\beta}{2}$。
+这是半轴长为 $\frac{|a|+|b|}{2}$ 与 $\frac{\bigl||a|-|b|\bigr|}{2}$
+的椭圆的参数方程（全轴长即原书所说的 $|a|+|b|$ 与
+$\bigl||a|-|b|\bigr|$）。焦距之半的平方为
+$\frac{(|a|+|b|)^{2}-(|a|-|b|)^{2}}{4}=|a||b|$，
+焦点方向为 $e^{i(\alpha+\beta)/2}$，故焦点为
+$\pm\sqrt{|a||b|}\,e^{i(\alpha+\beta)/2}=\pm\sqrt{ab}$。
+若 $|a|=|b|$，虚部消失，
+$x=\sqrt{ab}\cos\psi$（取 $\sqrt{ab}$ 的适当一支），
+描出连接 $-\sqrt{ab}$ 与 $\sqrt{ab}$ 的线段（来回描两次）。
+
+\solhead{杂题}{21}
+题意：$t$ 为实数，$z=t^{2}-1+\sqrt{t^{4}-t^{2}}$。
+$t^{2}<1$ 时 $z$ 在圆 $x^{2}+y^{2}+x=0$ 上；
+$t^{2}>1$ 时根号取正值，讨论 $t$ 由大正数减小到大负数时 $z$ 的运动。
+
+$t^{2}<1$ 时 $t^{4}-t^{2}<0$，取
+$\sqrt{t^{4}-t^{2}}=i\sqrt{t^{2}-t^{4}}$，则
+$z=(t^{2}-1)+i|t|\sqrt{1-t^{2}}$。
+记 $x=t^{2}-1$，$y=|t|\sqrt{1-t^{2}}$，则
+$y^{2}=t^{2}(1-t^{2})=(x+1)(-x)$，即 $x^{2}+y^{2}+x=0$：
+圆心 $(-\frac12,0)$、半径 $\frac12$ 的圆，且 $y\ge0$，为上半圆。
+
+$t^{2}>1$ 时 $z=t^{2}-1+|t|\sqrt{t^{2}-1}$ 为正实数。
+$t$ 由 $+\infty$ 减小：$z$ 沿正实轴由 $+\infty$ 减小，
+$t\to1^{+}$ 时 $z\to0^{+}$，$t=1$ 时 $z=0$。
+$t$ 由 $1$ 减小到 $0$：$z$ 沿上半圆由 $(0,0)$ 经最高点
+$(-\frac12,\frac12)$（$t=\frac1{\sqrt2}$）到 $(-1,0)$（$t=0$）。
+$t$ 由 $0$ 减小到 $-1$：$x=t^{2}-1$ 由 $-1$ 回到 $0$，
+$y=|t|\sqrt{1-t^{2}}$ 再次升到 $\frac12$（$t=-\frac1{\sqrt2}$）后降回 $0$，
+即沿同一上半圆反向重描回 $(0,0)$（$t=-1$）。
+$t$ 继续减小到 $-\infty$：$z=t^{2}-1+|t|\sqrt{t^{2}-1}$
+沿正实轴由 $0$ 增大到 $+\infty$，重描先前走过的正实轴。
+% ERRATA: 杂题第 21 题中 $t^2<1$ 时 $\sqrt{t^4-t^2}$ 的符号（支）未指定；本解答取 $+i\sqrt{t^2-t^4}$，取另一支则轨迹为下半圆，运动关于实轴镜像。
+
+\solhead{杂题}{22}
+题意：变换 $z=\frac{aZ+b}{cZ+d}$，$ad-bc=1$。讨论不动点个数与变换的
+标准形式；并在 $a,b,c,d$ 为非负整数时求不动点少于两个的变换。
+
+不动点满足 $cZ^{2}+(d-a)Z-b=0$。
+
+$c\ne0$ 时这是二次方程，判别式
+$(d-a)^{2}+4bc=(a+d)^{2}-4(ad-bc)=(a+d)^{2}-4$。
+故一般有两个不动点 $\alpha,\beta$，当且仅当 $(a+d)^{2}=4$ 时
+两根重合、只有一个不动点 $\alpha$。
+$\alpha\ne\beta$ 时，$w=\frac{z-\alpha}{z-\beta}$ 作为
+$W=\frac{Z-\alpha}{Z-\beta}$ 的分式线性变换固定 $0$ 与 $\infty$，
+故 $w=KW$（$K\ne0$），即
+$\frac{z-\alpha}{z-\beta}=K\frac{Z-\alpha}{Z-\beta}$。
+重根情形 $w=\frac1{z-\alpha}$ 作为 $W=\frac1{Z-\alpha}$ 的变换
+固定 $\infty$，故 $w=W+K$（$c\ne0$ 保证变换非恒等，$K\ne0$），即
+$\frac1{z-\alpha}=\frac1{Z-\alpha}+K$。
+
+$c=0$ 时 $ad=1$，$z=a^{2}Z+ab$。不动点方程为 $(a^{2}-1)Z+ab=0$。
+$a\ne d$（即 $a^{2}\ne1$）时有唯一不动点 $\alpha$，
+$z-\alpha=a^{2}(Z-\alpha)$，即 $z-\alpha=K(Z-\alpha)$，$K=a^{2}$。
+$a=d$ 时 $a^{2}=1$，$z=Z+ab$，即 $z=Z+K$，$K=ab$
+（$b=0$ 时为恒等变换，每点都是不动点）。
+
+最后设 $a,b,c,d$ 为非负整数（含零），$ad-bc=1$，
+且不动点少于两个。若 $c=0$，则 $ad=1$ 迫使 $a=d=1$，
+变换为 $z=Z+b$，属第二种形式。
+若 $c\ne0$，须 $(a+d)^{2}=4$，即 $a+d=2$。
+$(a,d)=(0,2)$ 或 $(2,0)$ 时 $ad=0$，$ad-bc=1$ 不可能（$bc\ge0$）；
+故 $a=d=1$，且 $bc=0$，由 $c\ne0$ 得 $b=0$。
+变换为 $z=\frac{Z}{cZ+1}$，不动点方程 $cZ^{2}=0$，$\alpha=0$，
+形式为 $\frac1z=\frac1Z+c$。
+故不动点少于两个的变换只有
+$\frac1z=\frac1Z+K$ 与 $z=Z+K$ 两种形式
+（此处 $K$ 为非负整数）。
+
+\solhead{杂题}{23}
+题意：关系 $z=\frac{1+Zi}{Z+i}$ 把 $x$ 轴上 $z=1$ 与 $z=-1$ 之间的部分
+变成过 $Z=1$、$Z=-1$ 的半圆；求反复施行变换得到的全部图形。
+
+解出逆关系 $Z=\frac{1-iz}{z-i}$。$z=x$ 为实数、$-1\le x\le1$ 时
+$|Z|=\frac{|1-ix|}{|x-i|}=1$，且 $x=1$ 时 $Z=1$，$x=-1$ 时 $Z=-1$，
+$x=0$ 时 $Z=i$：故线段 $[-1,1]$ 对应单位圆的上半圆。
+记此逆变换为 $g$。直接验算 $g$ 的平方为反演 $g^{2}(w)=1/w$
+（原变换 $f$ 亦然，$f^{2}(w)=1/w$），故 $g$ 的阶为 $4$。
+反复施行 $g$，线段 $S_{0}=[-1,1]$ 依次变为：
+$S_{1}=g(S_{0})$ 为上半圆；
+$S_{2}=g^{2}(S_{0})=\{1/x:-1\le x\le1,\ x\ne0\}$
+为两条射线 $(-\infty,-1]\cup[1,\infty)$（加无穷远点）；
+$S_{3}=g^{3}(S_{0})=g^{-1}(S_{0})=f(S_{0})$ 为下半圆
+（$f(0)=-i$）；$S_{4}=S_{0}$。
+故共得到四个图形：直径线段、上半圆、两条外射线、下半圆，循环往复。
+% ERRATA: 杂题第 23 题方向易混：线段在 $z$ 平面、半圆在 $Z$ 平面，用的是逆关系 $Z=(1-iz)/(z-i)$，得上半圆；若把 $f(Z)=(1+iZ)/(Z+i)$ 直接作用于线段则得下半圆，循环顺序反向。原书未明说方向。
+
+\solhead{杂题}{24}
+题意：$z=2Z+Z^{2}$ 把圆 $|Z|=1$ 变成 $z$ 平面上的心脏线。
+
+$z+1=(Z+1)^{2}$。$Z=e^{i\theta}$ 时
+$Z+1=2\cos\frac\theta2\,e^{i\theta/2}$，故
+\[
+z+1=4\cos^{2}\frac\theta2\,e^{i\theta}=2(1+\cos\theta)e^{i\theta}.
+\]
+即以点 $-1$ 为极点，$z$ 的极坐标为 $R=2(1+\cos\theta)$，
+这是心脏线：尖点在 $z=-1$（$\theta=\pi$，即 $Z=-1$），
+最右点 $z=3$（$\theta=0$，即 $Z=1$），关于实轴对称。
+
+\solhead{杂题}{25}
+题意：讨论变换 $z=\frac12\bigl(Z+\frac1Z\bigr)$（茹科夫斯基变换），
+特别地圆 $X^{2}+Y^{2}=\alpha^{2}$ 对应共焦椭圆。
+
+$Z=\alpha e^{i\theta}$（$\alpha>0$）时
+\[
+z=\frac12\Bigl[\Bigl(\alpha+\frac1\alpha\Bigr)\cos\theta
++i\Bigl(\alpha-\frac1\alpha\Bigr)\sin\theta\Bigr],
+\]
+故像为椭圆
+$\frac{x^{2}}{\{\frac12(\alpha+1/\alpha)\}^{2}}
++\frac{y^{2}}{\{\frac12(\alpha-1/\alpha)\}^{2}}=1$，
+半轴长为 $\frac12(\alpha+1/\alpha)$ 与
+$\frac12\bigl|\alpha-1/\alpha\bigr|$，
+焦距之半的平方为两者平方差 $=1$，故一切 $\alpha$ 给出的椭圆
+共焦于 $\pm1$。$\alpha$ 与 $1/\alpha$ 给出同一椭圆（描绘方向相反），
+这源于 $Z$ 与 $1/Z$ 给出同一 $z$，变换是二对一的。
+$\alpha=1$ 时椭圆退化为线段 $[-1,1]$（单位圆上下两半圆都映到该线段）；
+$\alpha>1$（或 $\alpha<1$）时单位圆外（或内）的区域映到
+割去线段 $[-1,1]$ 的全平面。射线 $\arg Z=\theta$（$\theta$ 固定）
+映为共焦双曲线
+$\frac{x^{2}}{\cos^{2}\theta}-\frac{y^{2}}{\sin^{2}\theta}=1$
+（由 $x=\frac12(r+1/r)\cos\theta$，$y=\frac12(r-1/r)\sin\theta$ 消去 $r$），
+与椭圆族正交。
+
+\solhead{杂题}{26}
+题意：$(z+1)^{2}=4/Z$ 把 $z$ 平面单位圆变成 $Z$ 平面抛物线
+$R\cos^{2}\frac\Theta2=1$，圆内变成抛物线外。
+
+$Z=\frac{4}{(z+1)^{2}}$。$z=e^{i\theta}$ 时
+$z+1=2\cos\frac\theta2 e^{i\theta/2}$，故
+$Z=\sec^{2}\frac\theta2\,e^{-i\theta}$。
+写 $Z=Re^{i\Theta}$，则 $\Theta=-\theta$，
+$R=\sec^{2}\frac\Theta2$，即 $R\cos^{2}\frac\Theta2=1$。
+化为直角坐标：$\frac{R(1+\cos\Theta)}2=1$，即 $R+X=2$，
+$Y^{2}=4(1-X)$，是以原点为焦点、顶点 $(1,0)$、向左开口的抛物线。
+圆内 $|z|<1$ 的像：取 $w=\frac{\sqrt Z}{2}$ 中实部为正的一支，
+$w=\frac1{z+1}$，而 $|z|<1$ 当且仅当 $\operatorname{Re}w>\frac12$
+（圆盘 $|z|<1$ 在 $w=1/(z+1)$ 下映为半平面）。
+$Z=Re^{i\Theta}$（$-\pi<\Theta<\pi$）时
+$\operatorname{Re}w=\frac{\sqrt R}{2}\cos\frac\Theta2$，
+条件 $\operatorname{Re}w>\frac12$ 即
+$R\cos^{2}\frac\Theta2>1$，正是抛物线的外部
+（不含焦点的那一侧；例如 $z=0$ 映为 $Z=4$）。
+
+\solhead{杂题}{27}
+题意：用变换 $z=\bigl\{\frac{Z-ci}{Z+ci}\bigr\}^{2}$，
+使 $z$ 平面的上半平面与 $Z$ 平面某个半圆的内部对应。
+
+设 $c>0$ 为实数（见下注）。记 $w=\frac{Z-ci}{Z+ci}$，$Z=x+iy$，则
+\[
+w=\frac{x^{2}+y^{2}-c^{2}-2icx}{|Z+ci|^{2}},
+\]
+故 $\operatorname{Re}w<0$ 当且仅当 $|Z|<c$，
+$\operatorname{Im}w<0$ 当且仅当 $x>0$。
+于是右半圆盘 $\{x>0,\ |Z|<c\}$（以 $-ci$ 到 $ci$ 的线段为直径的半圆内部）
+恰对应 $w$ 的第三象限；$z=w^{2}$ 把第三象限一一映到上半平面
+（$w$ 与 $-w$ 中只有一个在第三象限，故无二义）。
+即该半圆内部与 $z$ 的上半平面一一对应。
+% ERRATA: 杂题第 27 题未说明 $c$ 的性质；本解答设 $c$ 为正实数，此时半圆为右半圆盘。$c<0$ 时为左半圆盘，$c$ 非实数时结论须相应修改。
+
+\solhead{杂题}{28}
+题意：$z=Z^{2}-1$，$z$ 描圆 $|z|=\kappa$ 时，$Z$ 的两个对应位置各描
+卡西尼卵形线 $\rho_{1}\rho_{2}=\kappa$
+（$\rho_{1},\rho_{2}$ 为 $Z$ 到 $-1,1$ 的距离）；描绘不同 $\kappa$ 的卵形线。
+
+$|z|=|Z^{2}-1|=|Z-1|\cdot|Z+1|=\rho_{1}\rho_{2}$，
+故 $|z|=\kappa$ 当且仅当 $\rho_{1}\rho_{2}=\kappa$，
+即 $Z$ 在以 $\pm1$ 为焦点、距离之积为 $\kappa$ 的卡西尼卵形线上；
+两个 $Z$ 值为 $\pm\sqrt{z+1}$，互为相反数。
+形状随 $\kappa$ 变化：
+$\kappa<1$ 时卵形线为两条互不相交的闭曲线，分别围住焦点 $1$ 与 $-1$
+（$\kappa$ 很小时近似为半径 $\kappa/2$ 的小圆）；
+此时 $z$ 的圆不围住 $z=-1$，$\sqrt{z+1}$ 的一支回到自身，
+两个 $Z$ 各描其中一条闭曲线。
+$\kappa=1$ 时为伯努利双纽线 $(x^{2}+y^{2})^{2}=2(x^{2}-y^{2})$，
+在原点自交（对应 $z=-1$，两 $Z$ 值在原点相遇），呈横置的 8 字形。
+$\kappa>1$ 时为一条围住两焦点的闭曲线；
+$1<\kappa<\sqrt2$ 时上下两边向内凹陷（腰形），
+$\kappa\ge\sqrt2$ 时为凸卵形，$\kappa$ 大时近似半径 $\sqrt\kappa$ 的圆。
+此时 $z$ 的圆围住 $z=-1$，$z$ 绕行一周后 $\sqrt{z+1}$ 变号，
+两个 $Z$ 位置互换，各自绕行两周才描完整条卵形线。
+
+\solhead{杂题}{29}
+题意：关系 $az^{2}+2hzZ+bZ^{2}+2gz+2fZ+c=0$ 中，
+使对应 $z$ 值相等的 $Z$ 值有两个，反之亦然（分支点）；
+若 $z$ 描以分支点为焦点的椭圆，则 $Z$ 也如此。
+
+固定 $Z$，关系是 $z$ 的二次方程
+$az^{2}+2(hZ+g)z+(bZ^{2}+2fZ+c)=0$，
+两 $z$ 值相等当且仅当判别式
+$(hZ+g)^{2}-a(bZ^{2}+2fZ+c)=0$，这是 $Z$ 的二次方程，
+一般给出两个 $Z$ 值（$Z$ 平面的分支点）；对称地，
+使两 $Z$ 值相等的 $z$ 值也有两个（$z$ 平面的分支点）。
+
+按原书提示化为标准形：设系数一般（$a,b\ne0$，
+$ab-h^{2}\ne0$，平移后常数项非零）。
+对 $z,Z$ 分别作仿射变换：先平移消去一次项
+（解线性方程组，行列式 $ab-h^{2}\ne0$），
+再分别缩放使 $z^{2}$、$Z^{2}$ 系数相等并把常数项化为 $-1$，
+交叉项系数写为 $2\cos\omega$（$\omega$ 一般为复数），得
+\[
+z^{2}+2zZ\cos\omega+Z^{2}=1.
+\]
+此时把关系看作 $z$ 的二次方程：
+$z=-Z\cos\omega\pm\sqrt{1-Z^{2}\sin^{2}\omega}$，
+两值相等当且仅当 $Z=\pm\csc\omega$；
+同理 $z$ 平面的分支点为 $z=\pm\csc\omega$。
+
+设 $s=\csc\omega$，$z$ 描以 $\pm s$ 为焦点的椭圆
+$|z+s|+|z-s|=C$。由第 9 题，这等价于
+$|z+\delta|+|z-\delta|=C$，其中 $\delta=\sqrt{z^{2}-s^{2}}$；
+因 $(z+\delta)(z-\delta)=s^{2}$，记 $u=z+\delta$，
+条件化为 $|u|+s^{2}/|u|=C$，即 $|u|$ 为常数。
+下把 $u$ 用 $Z$ 表示。由关系式
+$1=z^{2}+2zZ\cos\omega+Z^{2}$ 乘以 $\csc^{2}\omega$ 可算得
+$z^{2}-s^{2}=-(z\cot\omega+Z\csc\omega)^{2}$，故可取
+$\delta=i(z\cot\omega+Z\csc\omega)$，于是
+$u=z+i(z\cot\omega+Z\csc\omega)
+=i\csc\omega\,\bigl(Z+ze^{-i\omega}\bigr)$。
+对称地定义 $v=Z+\sqrt{Z^{2}-s^{2}}
+=i\csc\omega\,\bigl(z+Ze^{-i\omega}\bigr)$。
+而
+\[
+\bigl(Z+ze^{-i\omega}\bigr)\bigl(z+Ze^{-i\omega}\bigr)
+=e^{-i\omega}\bigl(z^{2}+2zZ\cos\omega+Z^{2}\bigr)=e^{-i\omega},
+\]
+故 $uv=-\csc^{2}\omega\,e^{-i\omega}$ 为常数。
+于是 $|u|$ 为常数当且仅当 $|v|$ 为常数，
+即 $z$ 描以 $\pm\csc\omega$ 为焦点的椭圆，
+当且仅当 $Z$ 描以同两点为焦点的椭圆。证毕。
+% ERRATA: 杂题第 29 题须设系数为一般情形（如 $a,b\ne0$、$ab-h^2\ne0$、平移后常数项非零）；退化情形下分支点可能重合或在无穷远，标准形与 $\csc\omega$ 的说法须另行处理。原书未注明。
+
+\solhead{杂题}{30}
+题意：$z=aZ^{m}+bZ^{n}$（$m,n$ 为正整数，$a,b$ 为实数），
+$Z$ 描单位圆时 $z$ 描内摆线或外摆线。
+
+设 $Z=e^{i\theta}$，$z=ae^{im\theta}+be^{in\theta}$。
+这是两个匀速圆周运动的叠加：一点绕半径 $|a|$ 的圆以角速度 $m$ 运动，
+同时再叠加半径 $|b|$、角速度 $n$ 的圆周运动，
+正是圆在圆上滚动时圆周上（或与圆固连的）一点的轨迹，
+即外摆线型曲线（外旋轮线）；把 $\theta$ 反向即得镜像。
+设 $d=\gcd(m,n)$，$m=dm'$，$n=dn'$，则 $z(\theta+2\pi/d)=z(\theta)$，
+曲线被描 $d$ 次，本质由互素的 $m',n'$ 决定；
+例如 $m'=1,n'=2$、$|a|=2|b|$ 时即第 24 题的心脏线。
+导数 $\frac{dz}{d\theta}=i\bigl(ame^{im\theta}+bne^{in\theta}\bigr)$
+为零当且仅当 $|a|m=|b|n$ 且相位相反，此时曲线出现尖点，
+尖点个数为 $|n'-m'|$，是真正的摆线；
+一般情形为无尖点的旋轮线（可能自交成环）。
+% ERRATA: 杂题第 30 题说法不确切：$m,n$ 同号时轨迹为外摆线型旋轮线，且仅当 $|a|m=|b|n$ 时才是带尖点的真正摆线；内摆线对应两指数异号（如 $z=aZ^{m}+b\bar Z^{\,n}$）。原书未注明这些条件。
+
+\solhead{杂题}{31}
+题意：变换
+$z=\frac{(a+di)Z_{0}+b}{cZ_{0}-(a-di)}$
+（$a,b,c,d$ 为实数，$a^{2}+d^{2}+bc>0$，$Z_{0}=\bar Z$）
+等价于关于圆 $c(x^{2}+y^{2})-2ax-2dy-b=0$ 的反演；
+$a^{2}+d^{2}+bc<0$ 时作何几何解释？
+
+$c\ne0$ 时圆的圆心为 $p=\frac{a+di}{c}$，半径平方为
+$R^{2}=\frac{a^{2}+d^{2}+bc}{c^{2}}>0$。
+关于圆心 $p$、半径 $R$ 的反演为
+$Z\mapsto p+\frac{R^{2}}{\bar Z-\bar p}$。代入 $p,R$：
+\[
+p+\frac{R^{2}}{\bar Z-\bar p}
+=\frac{(a+di)(c\bar Z-a+di)+a^{2}+d^{2}+bc}{c\,(c\bar Z-a+di)}
+=\frac{(a+di)\bar Z+b}{c\bar Z-(a-di)},
+\]
+正是所给变换。$c=0$ 时「圆」退化为直线 $ax+dy+\frac b2=0$
+（此时条件给出 $a^{2}+d^{2}>0$），变换化为
+$z=-\frac{a+di}{a-di}\bar Z-\frac{b}{a-di}$，
+即关于该直线的反射——广义反演的极限情形。
+
+若 $a^{2}+d^{2}+bc<0$，则必 $c\ne0$，形式上的半径平方 $R^{2}<0$，
+圆为虚圆。变换可写为
+$z=p-\frac{|R|^{2}}{\bar Z-\bar p}$，
+即先关于与虚圆同心、半径 $|R|$ 的实圆反演，
+再关于圆心 $p$ 作半周转动（点反射）；
+它是反共形变换，无不动点（不动点方程正是虚圆方程，无实解），
+可称为关于虚圆的反演。
+
+\solhead{杂题}{32}
+题意：变换 $\frac{1-z}{1+z}=\bigl(\frac{1-Z}{1+Z}\bigr)^{c}$
+（$c$ 为有理数，$0<c<1$）把圆 $|z|=1$ 变成圆月形（lune）的边界，
+月形角为 $\pi/c$。
+
+记 $w=\frac{1-z}{1+z}$，$W=\frac{1-Z}{1+Z}$，则 $w=W^{c}$
+（取定一支）。分式线性变换 $z\mapsto w$ 把单位圆 $|z|=1$
+（$z\ne-1$）映为虚轴 $\operatorname{Re}w=0$
+（$z=e^{i\theta}$ 时 $w=-i\tan\frac\theta2$），
+把圆内映为右半平面 $\operatorname{Re}w>0$，
+即扇形 $|\arg w|<\frac\pi2$。
+由 $w=W^{c}$，$W$ 描扇形 $|\arg W|<\frac{\pi}{2c}$，
+其边界为两条射线 $\arg W=\pm\frac{\pi}{2c}$。
+再经 $Z=\frac{1-W}{1+W}$：过原点的射线映为过 $Z=1$（$W=0$）
+与 $Z=-1$（$W=\infty$）的圆弧，两条射线给出关于实轴对称的
+两条圆弧，围成以 $\pm1$ 为顶点、角为 $\pi/c$ 的圆月形；
+角度在 $W=0$ 处由共形性保持为扇形角 $\pi/c$，
+在 $W=\infty$（即 $Z=-1$）处亦然。
+$c$ 为有理数保证幂函数 $W^{c}$ 的支可以一致地选取、
+曲线为代数曲线。
+注：$0<c<1$ 时 $\pi/c>\pi$，月形为优月形（反射角）；
+如 $c=\frac12$ 时边界退化为实轴上 $[-1,1]$ 之外的两条射线，
+月形为割去该两射线的平面，顶点角为 $2\pi$。
+
+

@@ -1,0 +1,86 @@
+%!TEX TS-program = xelatex
+% Hardy《纯数学教程》中文译本 / 习题解答
+% 底本：G. H. Hardy, A Course of Pure Mathematics, 3rd ed. 1921,
+% Project Gutenberg #38769（美国公有领域），LaTeX 源码版。
+% 排版：李文威 AJbook 模板（wenweili/AlJabr-1，CC BY 4.0，署名见封面说明页）。
+% 编译：export PATH=$HOME/workspace/tools/TinyTeX/bin/x86_64-linux:$PATH
+%   xelatex -shell-escape -interaction=nonstopmode main.tex （跑两遍以上）
+\documentclass[draftmark=false,colors=true,geometry=a4,coverpage=coverpage.tex,fontsetup=font-setup-open.tex,titlesetup=titles-setup.tex]{AJbook}
+
+\usepackage{myarrows}
+\usepackage{mycommand}
+\setCJKfamilyfont{sectionfont}[BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+\setCJKfamilyfont{pffont}[BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelsep=quad}
+\usepackage{enumitem}
+\definecolor{deepblue}{RGB}{20,70,160}
+\definecolor{lightblue}{RGB}{180,215,245}
+\definecolor{softorange}{RGB}{245,150,60}
+\definecolor{lightorange}{RGB}{253,230,205}
+\definecolor{softgreen}{RGB}{40,150,90}
+\definecolor{lightgreen}{RGB}{205,240,220}
+\definecolor{softred}{RGB}{200,60,60}
+\definecolor{lightred}{RGB}{250,215,215}
+\definecolor{softpurple}{RGB}{120,80,180}
+\definecolor{lightpurple}{RGB}{230,220,250}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,positioning}
+% 正文字号约16pt（三号量级，用户要求放大），行距放宽
+\makeatletter
+\renewcommand\tiny{\@setfontsize\tiny{9.5}{11.5}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{10.5}{13}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{12}{15}}
+\renewcommand\small{\@setfontsize\small{13.5}{17}}
+\renewcommand\normalsize{\@setfontsize\normalsize{16}{20}}
+\renewcommand\large{\@setfontsize\large{18}{22}}
+\renewcommand\Large{\@setfontsize\Large{21}{26}}
+\renewcommand\LARGE{\@setfontsize\LARGE{24}{30}}
+\renewcommand\huge{\@setfontsize\huge{28}{34}}
+\renewcommand\Huge{\@setfontsize\Huge{33}{40}}
+\makeatother
+\setstretch{1.25}
+\normalsize
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+
+% 版心放宽（正文16pt下减少公式溢出）；数学字号略小于正文
+\AtEndPreamble{\geometry{inner=1.9cm,outer=1.9cm,top=2.6cm,bottom=2.6cm}}
+\setlength{\emergencystretch}{5em}
+\allowdisplaybreaks[2]
+\DeclareMathSizes{16}{14.5}{11.5}{8.5}
+\DeclareMathSizes{13.5}{12.5}{9.5}{7.5}
+\DeclareMathSizes{12}{11}{8.5}{7}
+\DeclareMathSizes{18}{16}{12}{9}
+\DeclareMathSizes{21}{18}{13.5}{10}
+\usepackage[xindy]{imakeidx}
+\makeindex[columns=2,program=texindy,intoc=true,options=-C utf8,title={名词索引}]
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+% Hardy 原书小节号 §n：用 \hpar{n}{标题}，定理/定义环境
+\newcommand{\hpar}[2]{\subsection*{§#1\quad #2}\addcontentsline{toc}{section}{§#1 #2}}
+% theorem/corollary/definition/example 环境由 AJbook 提供
+\newcommand{\exgroup}[1]{\subsubsection*{习题 #1}}
+\newcommand{\solhead}[2]{\paragraph{习题 #1 第 #2 题}\mbox{}\\}
+
+\hypersetup{pdfauthor={G. H. Hardy（哈代）},pdftitle={纯数学教程习题解答},CJKbookmarks=true}
+\begin{document}
+\frontmatter
+\mainmatter
+\IfFileExists{sections/ch01.tex}{\include{sections/ch01}}{}
+\IfFileExists{sections/ch02.tex}{\include{sections/ch02}}{}
+\IfFileExists{sections/ch03.tex}{\include{sections/ch03}}{}
+\IfFileExists{sections/ch04.tex}{\include{sections/ch04}}{}
+\IfFileExists{sections/ch05.tex}{\include{sections/ch05}}{}
+\IfFileExists{sections/ch06.tex}{\include{sections/ch06}}{}
+\IfFileExists{sections/ch07.tex}{\include{sections/ch07}}{}
+\IfFileExists{sections/ch08.tex}{\include{sections/ch08}}{}
+\IfFileExists{sections/ch09.tex}{\include{sections/ch09}}{}
+\IfFileExists{sections/ch10.tex}{\include{sections/ch10}}{}
+\IfFileExists{sections/appendix.tex}{\include{sections/appendix}}{}
+
+\backmatter
+{\footnotesize
+\indexprologue{中文术语按汉语拼音排序（条目须带拼音排序键）。}
+\printindex}
+\end{document}

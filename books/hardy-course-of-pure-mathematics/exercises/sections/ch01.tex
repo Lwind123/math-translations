@@ -1,0 +1,1133 @@
+% Assembled by assemble.py from sections/chunks/ch01-*.tex
+% Edit the chunk files, then re-run assemble.py.
+
+% ===== ch01-01.tex =====
+\chapter{第一章（Chapter I）习题解答}
+
+\exgroup{I}
+
+\solhead{I}{1}
+题意：两个有理数经加、减、乘、除（除数非零）后仍是有理数，即有理数对四则运算封闭。
+
+设 $r=a/b$、$s=c/d$，其中 $a,b,c,d$ 是整数，$b\ne0$、$d\ne0$（按 §1 的约定可取 $b>0$、$d>0$）。则
+\[
+r+s=\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd},\qquad
+r-s=\frac{ad-bc}{bd},\qquad
+rs=\frac{ac}{bd}.
+\]
+三式右端的分子、分母都是整数，且分母 $bd\ne0$，故 $r+s$、$r-s$、$rs$ 都是有理数。
+
+再看除法：
+\[
+\frac{r}{s}=\frac{a/b}{c/d}=\frac{ad}{bc}.
+\]
+这要求分母 $bc\ne0$；因 $b\ne0$，这等价于 $c\ne0$，即 $s=c/d\ne0$。当 $s\ne0$ 时，$ad$ 与 $bc$ 是整数且 $bc\ne0$，故 $r/s$ 是有理数；当 $s=0$ 时 $r/s$ 无意义，与题面所述一致。证毕。
+
+\solhead{I}{2}
+题意：由正有理数 $\lambda,m,n$（$m>n$）造出的三个数都是正有理数，并由此得到任意多个三边皆为有理数的直角三角形。
+
+先看正性与有理性。由 $m>n>0$ 得 $m^{2}>n^{2}$，故 $m^{2}-n^{2}>0$；又 $2mn>0$、$m^{2}+n^{2}>0$。乘以 $\lambda>0$ 后三者仍为正数。由习题 I 第 1 题，有理数对加、减、乘封闭，故 $\lambda(m^{2}-n^{2})$、$2\lambda mn$、$\lambda(m^{2}+n^{2})$ 都是（正）有理数。
+
+再验证勾股关系。记
+\[
+u=\lambda(m^{2}-n^{2}),\qquad v=2\lambda mn,\qquad w=\lambda(m^{2}+n^{2}).
+\]
+则
+\begin{align*}
+u^{2}+v^{2}
+&=\lambda^{2}\bigl[(m^{2}-n^{2})^{2}+4m^{2}n^{2}\bigr]\\
+&=\lambda^{2}\bigl[m^{4}-2m^{2}n^{2}+n^{4}+4m^{2}n^{2}\bigr]\\
+&=\lambda^{2}(m^{2}+n^{2})^{2}=w^{2}.
+\end{align*}
+于是以 $u$、$v$ 为两条直角边、$w$ 为斜边的三角形是直角三角形（勾股定理的逆定理），且三边都是正有理数。
+
+最后说明可以得到任意多个这样的三角形：$\lambda,m,n$ 可任取满足 $\lambda>0$、$m>n>0$ 的有理数。例如取 $\lambda=1$、$n=1$、$m=2,3,4,\dots$，便得到三边分别为 $(3,4,5)$、$(8,6,10)$、$(15,8,17)$、$\dots$ 的直角三角形；$m$ 取遍大于 $1$ 的整数即得无限多个互不全等的有理边直角三角形。证毕。
+
+\solhead{I}{3}
+题意：有限小数恰好对应于（化为最简形式后）分母只含素因数 $2$、$5$ 的有理数，且表示方式唯一。
+
+先设 $r$ 是有限小数，即小数点后只有有限位。设它有 $k$ 位小数，则 $10^{k}r$ 是整数，记为 $N$，于是
+\[
+r=\frac{N}{10^{k}}=\frac{N}{2^{k}5^{k}}.
+\]
+把这个分数约分（分子分母同除以公因数）后，分母是 $2^{k}5^{k}$ 的因数，故只可能含有素因数 $2$ 与 $5$。这证明了前半句。
+
+反过来，设 $r=p/q$ 已化为最简形式，且 $q=2^{a}5^{b}$，其中 $a,b$ 是非负整数。取 $k=\max(a,b)$，把分子分母同乘以 $2^{\,k-a}5^{\,k-b}$，得
+\[
+r=\frac{p\cdot 2^{\,k-a}5^{\,k-b}}{2^{k}5^{k}}
+ =\frac{p\cdot 2^{\,k-a}5^{\,k-b}}{10^{k}}.
+\]
+分子是整数，分母是 $10^{k}$，故 $r$ 是至多有 $k$ 位小数的有限小数。
+
+最后看唯一性。设 $r$ 有一个有限小数表示，取最小的非负整数 $k$ 使得 $10^{k}r$ 是整数（这样的 $k$ 存在，因为任一有限小数表示给出某个这样的指数，取其中最小者）。则整数 $N=10^{k}r$ 由 $r$ 与 $k$ 唯一确定，把 $N$ 的十进制数字串的小数点左移 $k$ 位便得到 $r$ 的小数表示；若 $k>0$，由 $k$ 的最小性，$N$ 不被 $10$ 整除，即末位数字非零。反之，任何末位数字非零（或 $k=0$）的有限小数表示都对应于这个最小的 $k$ 与这个 $N$，故表示唯一。证毕。
+
+（说明：若允许在末尾添写零，如 $1.5=1.50$，则它们是同一个数的不同写法；原书所说的``表示方式只有一种''应理解为在不添末尾零的约定下唯一。）
+
+\solhead{I}{4}
+题意：正有理数按 $\frac11,\frac21,\frac12,\frac31,\frac22,\frac13,\dots$ 排列，求 $p/q$ 在序列中的位置。
+
+观察排列规律：先按分子与分母之和 $s=p+q$ 分组，$s=2,3,4,\dots$；在和为 $s$ 的一组内，分子从 $s-1$ 递减到 $1$、分母从 $1$ 递增到 $s-1$，即依次为
+\[
+\frac{s-1}{1},\ \frac{s-2}{2},\ \dots,\ \frac{1}{s-1},
+\]
+共 $s-1$ 项。例如 $s=2$ 时只有 $\frac11$；$s=3$ 时为 $\frac21,\frac12$；$s=4$ 时为 $\frac31,\frac22,\frac13$，与题面一致。
+
+现在设给定的 $p/q$ 满足 $p+q=s$。排在它前面的有两部分：
+
+(i) 和小于 $s$ 的各组，即 $s'=2,3,\dots,s-1$ 各组，项数依次为 $1,2,\dots,s-2$，合计
+\[
+1+2+\dots+(s-2)=\frac{(s-2)(s-1)}{2}.
+\]
+
+(ii) 在和为 $s$ 的组内，$p/q$ 之前各项的分母依次为 $1,2,\dots,q-1$（因为组内按分母递增排列），共 $q-1$ 项；$p/q$ 是组内第 $q$ 项。
+
+于是 $p/q$ 在整个序列中的位置（从 $1$ 数起）为
+\[
+\frac{(s-2)(s-1)}{2}+q
+=\frac12(p+q-1)(p+q-2)+q,
+\]
+正是题面所要证明的公式。证毕。
+
+（附注：如原书方括号中所说，此序列中每个有理数重复出现无限多次，例如 $1=\frac11=\frac22=\frac33=\dots$，分别出现在 $s=2,4,6,\dots$ 各组中；上面的公式给出的是 $p/q$ 这一特定写法出现的位置。）
+
+\exgroup{II}
+
+\solhead{II}{1}
+题意：证明没有有理数的立方等于 $2$（与 §3 中平方等于 $2$ 的情形平行）。
+
+思路：看素数 $2$ 在等式两边出现的次数，左边是 $3$ 的倍数，右边比 $3$ 的倍数多 $1$，不可能相等。
+
+设若不然，有有理数 $p/q$（$p,q$ 为正整数，已化为最简形式）使得
+\[
+\left(\frac{p}{q}\right)^{3}=2,\qquad\text{即}\qquad p^{3}=2q^{3}.
+\]
+在整数的素因数分解中，记 $v_{2}(m)$ 为素数 $2$ 在 $m$ 的分解中出现的指数。由 $p^{3}=2q^{3}$ 得
+\[
+3v_{2}(p)=v_{2}(p^{3})=v_{2}(2q^{3})=1+3v_{2}(q).
+\]
+左边是 $3$ 的倍数，右边除以 $3$ 余 $1$，不可能相等，矛盾。故没有有理数的立方等于 $2$。证毕。
+
+\solhead{II}{2}
+题意：最简分数 $p/q$ 若是有理数的立方，则分子分母各自都是完全立方数。
+
+设 $p/q$ 已化为最简形式（$q>0$，$p$ 与 $q$ 无公因数），且存在有理数 $a/b$（$b>0$，$a$ 与 $b$ 无公因数）使得
+\[
+\frac{p}{q}=\left(\frac{a}{b}\right)^{3}=\frac{a^{3}}{b^{3}}.
+\]
+因为 $a$ 与 $b$ 无公因数，所以 $a^{3}$ 与 $b^{3}$ 也无公因数：事实上，若素数 $\ell$ 同时整除 $a^{3}$ 与 $b^{3}$，则 $\ell$ 整除 $a$ 且整除 $b$，与假设矛盾。于是 $a^{3}/b^{3}$ 也是最简形式。最简形式的表示是唯一的（分母取正时），故
+\[
+p=a^{3},\qquad q=b^{3},
+\]
+即 $p$ 与 $q$ 都是完全立方数（$p$ 的符号由 $a$ 的符号决定）。证毕。
+
+（附注：习题 II 第 1 题是本題取 $p=2$、$q=1$ 的特例，因为 $2$ 不是完全立方数；第 1 题已用指数论证独立证明，此处也可由此题直接推出。§3 中关于平方的命题——最简分数 $m/n$ 是有理数的平方仅当 $m$、$n$ 都是完全平方数——可用完全相同的方法证明。）
+
+\solhead{II}{3}
+题意：高斯命题——首项系数为 $1$ 的整系数多项式方程不可能有非整数的有理根；并指出整数根必整除常数项。
+
+设方程
+\[
+x^{n}+p_{1}x^{n-1}+p_{2}x^{n-2}+\dots+p_{n}=0,
+\qquad p_{1},p_{2},\dots,p_{n}\in\mathbb{Z},
+\]
+有一个有理根 $a/b$，其中 $a,b$ 是整数，$b>0$，且 $a$ 与 $b$ 无公因数。要证 $b=1$。
+
+把 $x=a/b$ 代入，并把方程两边乘以 $b^{\,n-1}$：第一项变为
+\[
+\left(\frac{a}{b}\right)^{n}b^{\,n-1}=\frac{a^{n}}{b},
+\]
+其余各项依次变为 $p_{1}a^{n-1}$、$p_{2}a^{n-2}b$、$\dots$、$p_{n}b^{\,n-1}$，都是整数。于是
+\[
+-\frac{a^{n}}{b}=p_{1}a^{n-1}+p_{2}a^{n-2}b+\dots+p_{n}b^{\,n-1},
+\]
+右端是整数。由于 $a$ 与 $b$ 无公因数，$a^{n}$ 与 $b$ 也无公因数（任一同时整除 $a^{n}$ 与 $b$ 的素数必整除 $a$ 与 $b$），故分数 $a^{n}/b$ 已是最简形式。最简分数若等于整数，分母只能为 $1$；即 $b=1$，根 $a/b=a$ 是整数。这就证明了方程不可能有有理而非整数的根，与原书方括号中的证明一致。
+
+最后，若整数 $a$ 是根，则由
+\[
+a^{n}+p_{1}a^{n-1}+\dots+p_{n-1}a+p_{n}=0
+\]
+得
+\[
+p_{n}=-a\bigl(a^{n-1}+p_{1}a^{n-2}+\dots+p_{n-1}\bigr),
+\]
+右端括号内是整数，故 $a$ 整除 $p_{n}$（当 $p_{n}\ne0$ 时，$a$ 是 $p_{n}$ 的一个因数）。证毕。
+
+\solhead{II}{4}
+题意：当 $p_{n}=1$ 且 $x=\pm1$ 都不是根时，方程没有有理根。
+
+由习题 II 第 3 题（高斯命题），方程若有有理根，则该根必是整数 $a$，且 $a$ 整除常数项 $p_{n}$。现在 $p_{n}=1$，其整数因数只有 $\pm1$，故有理根只可能是 $1$ 或 $-1$。
+
+把 $x=1$ 代入方程左端，得
+\[
+1+p_{1}+p_{2}+p_{3}+\dots+p_{n},
+\]
+按假设它不为零，故 $1$ 不是根。把 $x=-1$ 代入，得
+\[
+(-1)^{n}+p_{1}(-1)^{n-1}+\dots+p_{n};
+\]
+两边乘以 $(-1)^{n}$（不改变是否为零），化为
+\[
+1-p_{1}+p_{2}-p_{3}+\dots+(-1)^{n}p_{n},
+\]
+按假设它也不为零，故 $-1$ 也不是根。两个候选都被排除，因此方程没有有理根。证毕。
+
+\solhead{II}{5}
+题意：求四次方程 $x^{4}-4x^{3}-8x^{2}+13x+10=0$ 的有理根。
+
+由习题 II 第 3 题，有理根必是整数且整除常数项 $10$，故只可能是
+\[
+\pm1,\quad \pm2,\quad \pm5,\quad \pm10,
+\]
+与原书方括号中的提示一致。逐一试算，记 $f(x)=x^{4}-4x^{3}-8x^{2}+13x+10$：
+\begin{align*}
+f(1)&=1-4-8+13+10=12\ne0,\\
+f(-1)&=1+4-8-13+10=-6\ne0,\\
+f(2)&=16-32-32+26+10=-12\ne0,\\
+f(-2)&=16+32-32-26+10=0,\\
+f(5)&=625-500-200+65+10=0,\\
+f(-5)&=625+500-200-65+10=870\ne0,\\
+f(10)&=10000-4000-800+130+10=5340\ne0,\\
+f(-10)&=10000+4000-800-130+10=13080\ne0.
+\end{align*}
+故有理根恰为 $x=-2$ 与 $x=5$。
+
+验算：用 $(x+2)(x-5)=x^{2}-3x-10$ 作多项式除法，得
+\[
+x^{4}-4x^{3}-8x^{2}+13x+10=(x+2)(x-5)(x^{2}-x-1),
+\]
+展开右端：$(x^{2}-3x-10)(x^{2}-x-1)=x^{4}-4x^{3}-8x^{2}+13x+10$，无误。余下的二次因式 $x^{2}-x-1=0$ 的根为 $x=\frac{1\pm\sqrt5}{2}$，不是有理数（由 §3 的结果，$\sqrt5$ 不是有理数）。因此方程的有理根恰为 $-2$ 与 $5$，与原书提示的方法所得结论一致。证毕。
+
+% ERRATA: 无。本块原书自带答案/提示（习题 II 第 3、5 题方括号）经核对均正确；
+% 仅习题 I 第 3 题“表示方式只有一种”需理解为不添末尾零的约定下唯一，已在解答中说明。
+
+
+% ===== ch01-02.tex =====
+% Hardy《纯数学教程》第一章习题解答（续）：习题 III、IV（§5--§9）
+% 本块不是每章第一块，故不写 \chapter。
+
+\exgroup{III}
+
+\solhead{III}{1}
+题意：对 §4 中由开平方过程得到的 $\sqrt2$ 的不足近似小数与过剩近似小数，分别求其平方与 $2$ 之差。
+
+§4 给出的不足近似值及其平方是
+\[
+\begin{aligned}
+&1,\ 1.4,\ 1.41,\ 1.414,\ 1.4142,\ \dots;\\
+&1,\ 1.96,\ 1.9881,\ 1.999396,\ 1.99996164,\ \dots
+\end{aligned}
+\]
+故 $2$ 减去其平方依次为
+\[
+1,\quad 0.04,\quad 0.0119,\quad 0.000604,\quad 0.00003836,\ \dots
+\]
+例如 $1.414^{2}=1.999396$，$2-1.999396=0.000604$；$1.4142^{2}=1.99996164$，$2-1.99996164=0.00003836$。
+
+§4 给出的过剩近似值（把不足近似值的末位数字加 $1$）及其平方是
+\[
+\begin{aligned}
+&2,\ 1.5,\ 1.42,\ 1.415,\ 1.4143,\ \dots;\\
+&4,\ 2.25,\ 2.0164,\ 2.002225,\ 2.00024449,\ \dots
+\end{aligned}
+\]
+故其平方减去 $2$ 依次为
+\[
+2,\quad 0.25,\quad 0.0164,\quad 0.002225,\quad 0.00024449,\ \dots
+\]
+若统一写成 $2$ 减去平方，则这列差为 $-2$、$-0.25$、$-0.0164$、$-0.002225$、$-0.00024449$、$\dots$。可见两列差都迅速趋于 $0$，这正是 §4 所说「平方与 $2$ 之差可以任意小」的具体数值表现。
+
+\solhead{III}{2}
+题意：求 $2$ 与 $\frac11,\frac32,\frac75,\frac{17}{12},\frac{41}{29},\frac{99}{70}$ 的平方之差。
+
+逐个计算平方：
+\[
+\begin{aligned}
+&\left(\frac11\right)^{2}=1,\quad
+\left(\frac32\right)^{2}=\frac94,\quad
+\left(\frac75\right)^{2}=\frac{49}{25},\\
+&\left(\frac{17}{12}\right)^{2}=\frac{289}{144},\quad
+\left(\frac{41}{29}\right)^{2}=\frac{1681}{841},\quad
+\left(\frac{99}{70}\right)^{2}=\frac{9801}{4900}.
+\end{aligned}
+\]
+于是 $2$ 减去平方依次为
+\[
+1,\quad -\frac14,\quad \frac1{25},\quad -\frac1{144},\quad
+\frac1{841},\quad -\frac1{4900},
+\]
+即绝对值依次为 $1,\frac14,\frac1{25},\frac1{144},\frac1{841},\frac1{4900}$。注意符号交替：$\frac11,\frac75,\frac{41}{29}$ 是不足近似值，$\frac32,\frac{17}{12},\frac{99}{70}$ 是过剩近似值；并且分子都是 $\pm1$，即 $m^{2}-2n^{2}=\mp1$。这列分数比上一题的小数逼近得快得多，例如 $\frac{99}{70}=1.414285\ldots$，其平方与 $2$ 只差 $\frac1{4900}\approx0.000204$。
+
+\solhead{III}{3}
+题意：证明变换 $m/n\mapsto (m+2n)/(m+n)$ 给出 $\sqrt2$ 的更好近似值且误差反号，并用它续写上一题的序列。
+
+设 $x=m/n>0$，$y=(m+2n)/(m+n)=(x+2)/(x+1)$。先看平方误差：
+\[
+\begin{aligned}
+y^{2}-2&=\frac{(m+2n)^{2}-2(m+n)^{2}}{(m+n)^{2}}
+=\frac{-m^{2}+2n^{2}}{(m+n)^{2}}\\
+&=-\frac{m^{2}-2n^{2}}{(m+n)^{2}}
+=-\frac{n^{2}}{(m+n)^{2}}\,(x^{2}-2).
+\end{aligned}
+\]
+所以 $y^{2}-2$ 与 $x^{2}-2$ 符号相反，即误差方向相反：$x$ 不足则 $y$ 过剩，$x$ 过剩则 $y$ 不足；并且
+\[
+|y^{2}-2|=\frac{n^{2}}{(m+n)^{2}}|x^{2}-2|<|x^{2}-2|.
+\]
+再看数值本身的误差。直接验算
+\[
+\begin{aligned}
+y-\sqrt2&=\frac{x+2}{x+1}-\sqrt2
+=\frac{(1-\sqrt2)x+(2-\sqrt2)}{x+1}\\
+&=-\frac{\sqrt2-1}{x+1}\,(x-\sqrt2),
+\end{aligned}
+\]
+故 $y-\sqrt2$ 与 $x-\sqrt2$ 反号，且
+\[
+|y-\sqrt2|=\frac{\sqrt2-1}{x+1}|x-\sqrt2|
+<(\sqrt2-1)|x-\sqrt2|<|x-\sqrt2|;
+\]
+当 $x$ 已接近 $\sqrt2$ 时因子 $\frac{\sqrt2-1}{x+1}\approx\frac{0.414}{2.414}\approx0.172$，即每迭代一次误差约缩小到原来的六分之一。所以 $y$ 确实是更好的近似值。
+
+用它续写上一题的序列：由 $\frac{99}{70}$ 得
+\[
+\begin{aligned}
+&\frac{99+140}{99+70}=\frac{239}{169},\quad
+\frac{239+338}{239+169}=\frac{577}{408},\\
+&\frac{577+816}{577+408}=\frac{1393}{985},\quad
+\frac{1393+1970}{1393+985}=\frac{3363}{2378},\ \dots
+\end{aligned}
+\]
+由于 $99^{2}-2\cdot70^{2}=1$，由上面的公式每一步 $m^{2}-2n^{2}$ 只改变符号，故始终为 $\pm1$；于是这些分数的平方与 $2$ 之差依次为 $-\frac1{169^{2}},\frac1{408^{2}},-\frac1{985^{2}},\frac1{2378^{2}},\dots$（写成 $2$ 减平方），不足与过剩交替出现，迅速逼近 $\sqrt2$。事实上上一题的整列分数正是从 $\frac11$ 出发反复用这一变换得到的。
+
+\solhead{III}{4}
+题意：$x,y$ 为正有理数，$x$ 是 $\sqrt2$ 的不足近似值、$y$ 是过剩近似值，若 $2-x^{2}<\delta$ 且 $y^{2}-2<\delta$，则 $y-x<\delta$。
+
+思路：按 $x+y$ 是否达到 $2$ 分两种情形。
+
+情形一：$x+y\geq2$。此时
+\[
+y-x=\frac{y^{2}-x^{2}}{y+x}
+=\frac{(y^{2}-2)+(2-x^{2})}{y+x}
+<\frac{2\delta}{y+x}\leq\delta.
+\]
+
+情形二：$x+y<2$。此时 $y-x<2-2x$。又因 $0<x<2$（$x^{2}<2$ 蕴含 $x<2$），有 $x^{2}\leq2x$，即 $2-2x\leq2-x^{2}$，故
+\[
+y-x<2-2x\leq2-x^{2}<\delta.
+\]
+两种情形都得到 $y-x<\delta$。这说明：只要不足、过剩近似值的平方都与 $2$ 相差不到 $\delta$，这两个近似值本身相差也不到 $\delta$；这正是 §4、§5 中「$L$ 与 $R$ 的成员之差可以任意小」的一个定量版本。
+
+\solhead{III}{5}
+题意：把 §4、§5 关于 $x^{2}=2$ 的论证逐字搬到 $x^{2}=4$（用 $4$ 代替 $2$），考察它在多大程度上成立。
+
+按原样定义正有理数的两类
+\[
+L=\{x>0:\ x^{2}<4\},\qquad R=\{x>0:\ x^{2}>4\}.
+\]
+与 $x^{2}=2$ 的情形相同：$R$ 的每个成员大于 $L$ 的每个成员；$L$ 没有最大成员、$R$ 没有最小成员（例如取 $1.9,1.99,1.999,\dots\in L$ 与 $2.1,2.01,2.001,\dots\in R$，可使两类成员之差任意小）。§5 的论证也照样成立：若有数 $x$ 大于 $L$ 的一切成员、小于 $R$ 的一切成员且可按代数法则运算，则 $x^{2}$ 不能小于 $4$（否则可找到 $\xi\in L$ 使 $\xi^{2}$ 介于 $x^{2}$ 与 $4$ 之间，从而 $\xi>x$，矛盾），同样不能大于 $4$，故 $x^{2}=4$。
+
+区别在于：这一次 $x=2$ 是有理数，论证并不产生新的无理数。更关键的是，如题面提示所说，$L,R$ 并不包含全部正有理数：$2$ 本身既不属于 $L$ 也不属于 $R$，因为 $2^{2}$ 既不小于也不大于 $4$。所以按 §6 的定义，这样得到的并不是一个分割——分割要求每个数恰属于两类之一。要得到分割，必须把 $2$ 补进某一类：补进上类得到 $L=\{x<2\}$、$R=\{x\geq2\}$，补进下类得到 $L=\{x\leq2\}$、$R=\{x>2\}$；这正是 §7 所说与有理数 $2$ 对应的两个分割，而按 §7 的约定我们取前者（下类无最大成员、数本身属于上类）。结论：论证的「逼近」部分完全适用，只是它确定的数是有理数 $2$，且分类必须补上 $2$ 本身才成为分割。
+
+\exgroup{IV}
+
+以下沿用 §9 的记号：实数 $\alpha,\beta,\gamma$ 的下类、上类分别记作 $(a),(A)$；$(b),(B)$；$(c),(C)$。先注意两个常用事实：下类是「向下封闭」的——若 $x$ 在下类中且有理数 $y<x$，则 $y$ 也在下类中（否则 $y$ 在上类中，便有下类成员 $x$ 大于上类成员 $y$，与分割的定义矛盾）；同理上类是「向上封闭」的。并且按 §8 的定义，下类没有最大成员。
+
+\solhead{IV}{1}
+题意：证明 $0=-0$。
+
+实数零的分割（§8）是：下类为一切负有理数，上类为零与一切正有理数。按 §9 的构造，$-0$ 的下类由一切 $-A$ 组成、上类由一切 $-a$ 组成，其中 $A$ 跑遍零与正有理数、$a$ 跑遍负有理数；于是 $-A$ 跑遍零与负有理数，$-a$ 跑遍正有理数。也就是说，构造直接给出的是与有理数 $0$ 对应的两个分割中的另一个（$0$ 落在下类）。按 §7 的约定，我们只保留下类没有最大成员、数本身属于上类的那一个分割作为该有理数对应的实数；对 $-0$ 作此约定后，下类为一切负有理数、上类为零与一切正有理数，与 $0$ 的分割完全相同。故按 §9 情形（i）的定义，$-0=0$。
+% ERRATA: §9 中 -alpha 的构造对有理数 alpha 给出的是端点落在下类的分割，与 §7「下类无最大成员」的约定不一致；须按 §7 约定取代表元后，0=-0 才按 §9(i) 成立。英文原文：putting all numbers -A in the lower class and all numbers -a in the upper.
+
+\solhead{IV}{2}
+题意：证明大小关系是对称的：$\beta=\alpha$、$\beta<\alpha$、$\beta>\alpha$ 分别对应 $\alpha=\beta$、$\alpha>\beta$、$\alpha<\beta$。
+
+先确认 §9 的三种情形穷尽一切可能。若某个 $a$ 不是 $b$，则 $a\in(B)$；此时每个 $A$ 都是 $B$：因为若某个 $A$ 是 $b$，则由 $b$ 小于 $B$ 的一切成员得 $A<a$，但 $a$ 在 $\alpha$ 的下类、$A$ 在 $\alpha$ 的上类，应有 $a<A$，矛盾。于是这是情形（iii）。若每个 $a$ 都是 $b$，则或者每个 $A$ 都是 $B$（情形（i）），或者并非如此（情形（ii））。三种情形互斥且穷尽。
+
+交换 $\alpha$ 与 $\beta$ 的角色：情形（i）中 $(a)=(b)$、$(A)=(B)$，交换后仍是情形（i），即 $\alpha=\beta$ 当且仅当 $\beta=\alpha$；情形（ii）中 $(a)$ 是 $(b)$ 的真部分、$(B)$ 是 $(A)$ 的真部分，从 $\beta$ 的角度看这正是情形（iii），即 $\alpha<\beta$ 当且仅当 $\beta>\alpha$；同理情形（iii）与（ii）互换，即 $\alpha>\beta$ 当且仅当 $\beta<\alpha$。这就证明了所要的对应关系。特别地，任意两个实数之间恰有 $=$、$<$、$>$ 三者之一成立（三歧性）。
+
+\solhead{IV}{3}
+题意：证明相等关系是传递的：$\alpha=\beta$ 且 $\beta=\gamma$ 蕴含 $\alpha=\gamma$。
+
+$\alpha=\beta$ 按 §9 情形（i）意味着 $(a)=(b)$ 且 $(A)=(B)$；$\beta=\gamma$ 意味着 $(b)=(c)$ 且 $(B)=(C)$。于是 $(a)=(c)$ 且 $(A)=(C)$，即 $\alpha$ 与 $\gamma$ 处于情形（i），故 $\alpha=\gamma$。
+
+\solhead{IV}{4}
+题意：证明不等关系的传递性：$\alpha\leq\beta$、$\beta<\gamma$，或 $\alpha<\beta$、$\beta\leq\gamma$，都蕴含 $\alpha<\gamma$。
+
+注意 $\alpha\leq\beta$（即 $\alpha=\beta$ 或 $\alpha<\beta$）等价于 $(a)\subseteq(b)$，而 $\alpha<\beta$ 等价于 $(a)$ 是 $(b)$ 的真部分。
+
+第一种情形：$(a)\subseteq(b)$ 且 $(b)$ 是 $(c)$ 的真部分。于是 $(a)\subseteq(c)$；又存在 $c_{0}\in(c)$ 而 $c_{0}\notin(b)$，从而 $c_{0}\notin(a)$，故 $(a)$ 是 $(c)$ 的真部分，即 $\alpha<\gamma$。
+
+第二种情形：$(a)$ 是 $(b)$ 的真部分且 $(b)\subseteq(c)$。于是 $(a)\subseteq(c)$；又存在 $b_{0}\in(b)$ 而 $b_{0}\notin(a)$，且 $b_{0}\in(c)$，故 $(a)$ 是 $(c)$ 的真部分，即 $\alpha<\gamma$。证毕。
+
+\solhead{IV}{5}
+题意：证明取负号使大小关系反转：$-\beta=-\alpha$、$-\beta<-\alpha$、$-\beta>-\alpha$ 分别对应 $\alpha=\beta$、$\alpha<\beta$、$\alpha>\beta$。
+
+按 §9，$-\alpha$ 的下类、上类分别是 $\{-A\}$、$\{-a\}$，$-\beta$ 的下类、上类分别是 $\{-B\}$、$\{-b\}$。
+
+若 $\alpha=\beta$，则 $(a)=(b)$、$(A)=(B)$，故 $\{-A\}=\{-B\}$、$\{-a\}=\{-b\}$，即 $-\alpha$ 与 $-\beta$ 的分割相同，$-\beta=-\alpha$。
+
+若 $\alpha<\beta$，则 $(a)$ 是 $(b)$ 的真部分、$(B)$ 是 $(A)$ 的真部分。于是 $\{-B\}\subseteq\{-A\}$；又存在 $A_{0}\in(A)$ 而 $A_{0}\notin(B)$，则 $-A_{0}\in\{-A\}$ 而 $-A_{0}\notin\{-B\}$（否则 $A_{0}\in(B)$），故 $\{-B\}$ 是 $\{-A\}$ 的真部分。按 §9 情形（ii），这正是 $-\beta<-\alpha$。
+
+若 $\alpha>\beta$，由上一段交换 $\alpha,\beta$ 的角色得 $-\alpha<-\beta$，即 $-\beta>-\alpha$。证毕。（端点落在下类的有理情形按 §7 约定取代表元，不影响这里的包含关系结论。）
+
+\solhead{IV}{6}
+题意：证明 $\alpha$ 为正数时 $\alpha>0$，$\alpha$ 为负数时 $\alpha<0$。
+
+设 $\alpha$ 为正数。按 §8 的定义，$(a)$ 包含某个正有理数 $p$。零的下类是一切负有理数；每个负有理数都小于 $p$，由下类的向下封闭性，它属于 $(a)$。故零的下类包含于 $(a)$；又 $p\in(a)$ 而 $p$ 不是负数，故包含是真的。按 §9，这就是 $0<\alpha$，即 $\alpha>0$。
+
+设 $\alpha$ 为负数。按 §8 的定义，$(A)$ 包含某个负有理数 $A_{0}$。$(a)$ 的每个成员都小于 $A_{0}$，因而是负数，即 $(a)$ 包含于零的下类；又 $\frac{A_{0}}{2}$ 是负有理数且大于 $A_{0}$，由上类的向上封闭性 $\frac{A_{0}}{2}\in(A)$，故 $\frac{A_{0}}{2}\notin(a)$，包含是真的。按 §9，这就是 $\alpha<0$。证毕。
+
+\solhead{IV}{7}
+题意：证明 $\alpha\leq|\alpha|$，其中 $|\alpha|$ 是 $\alpha$ 与 $-\alpha$ 中为正的那个（$\alpha=0$ 时 $|\alpha|=0$）。
+
+若 $\alpha>0$，则 $|\alpha|=\alpha$，等号成立。若 $\alpha=0$，则 $|\alpha|=0=\alpha$。若 $\alpha<0$，则 $|\alpha|=-\alpha$；由第 5 题，$\alpha<0$ 蕴含 $-\alpha>-0=0$（用了第 1 题），再由第 4 题的传递性 $\alpha<0<-\alpha=|\alpha|$。三种情形都有 $\alpha\leq|\alpha|$。证毕。
+
+\solhead{IV}{8}
+题意：证明 $1<\sqrt2<\sqrt3<2$，其中 $\sqrt2$、$\sqrt3$ 是由分割 $x^{2}<2$ 与 $x^{2}>2$（相应地 $x^{2}<3$ 与 $x^{2}>3$）定义的正实数，负有理数与零都归入下类。
+
+比较下类的包含关系。对正有理数，平方保持大小顺序：$0<x<y$ 蕴含 $x^{2}<y^{2}$。
+
+$1<\sqrt2$：$1$ 的下类是 $\{x<1\}$。若 $x<1$，则或 $x\leq0$，或 $0<x<1$ 从而 $x^{2}<1<2$，两种情形 $x$ 都在 $\sqrt2$ 的下类中，故 $\{x<1\}$ 包含于 $\sqrt2$ 的下类；又 $\frac54$ 满足 $(\frac54)^{2}=\frac{25}{16}<2$，在 $\sqrt2$ 的下类中，但 $\frac54\not<1$，故包含是真的，即 $1<\sqrt2$。
+
+$\sqrt2<\sqrt3$：若 $x$ 在 $\sqrt2$ 的下类中，则或 $x\leq0$，或 $x^{2}<2<3$，故 $x$ 在 $\sqrt3$ 的下类中；又 $\frac32$ 满足 $(\frac32)^{2}=\frac94$，介于 $2$ 与 $3$ 之间，故 $\frac32$ 在 $\sqrt3$ 的下类中、却在 $\sqrt2$ 的上类中，包含是真的，即 $\sqrt2<\sqrt3$。
+
+$\sqrt3<2$：若 $x$ 在 $\sqrt3$ 的下类中且 $x>0$，则 $x^{2}<3$；若还有 $x\geq2$，则 $x^{2}\geq4$，矛盾，故 $x<2$，即 $\sqrt3$ 的下类包含于 $2$ 的下类 $\{x<2\}$；又 $\frac74<2$ 而 $(\frac74)^{2}=\frac{49}{16}>3$，故 $\frac74$ 在 $2$ 的下类中、却在 $\sqrt3$ 的上类中，包含是真的，即 $\sqrt3<2$。
+
+合起来 $1<\sqrt2<\sqrt3<2$。证毕。
+
+\solhead{IV}{9}
+题意：证明任意两个不同的实数之间都有无穷多个有理数。
+
+由第 2 题的三歧性，不妨设 $\alpha<\beta$（另一情形交换 $\alpha,\beta$ 即可）。此时 $(a)$ 是 $(b)$ 的真部分，故存在有理数 $r\in(b)$ 而 $r\notin(a)$，即 $r$ 在 $\beta$ 的下类中、在 $\alpha$ 的上类中。由于下类 $(b)$ 没有最大成员，存在 $r_{2}\in(b)$ 使 $r_{2}>r$；由上类的向上封闭性，$r_{2}$ 也在 $\alpha$ 的上类中。
+
+我们断言：凡满足 $r<s<r_{2}$ 的有理数 $s$（把 $s$ 看作实数），都有 $\alpha<s<\beta$。事实上，$s$ 的下类是 $\{x<s\}$。一方面，$(a)$ 的每个成员都小于上类成员 $r$，更小于 $s$，故 $(a)\subseteq\{x<s\}$；又 $r<s$ 而 $r\notin(a)$，故包含是真的，即 $\alpha<s$。另一方面，$s<r_{2}\in(b)$，由向下封闭性 $s\in(b)$，从而 $\{x<s\}\subseteq(b)$；又 $s\in(b)$ 而 $s\notin\{x<s\}$，故包含是真的，即 $s<\beta$。
+
+而介于 $r$ 与 $r_{2}$ 之间的有理数有无穷多个，例如
+\[
+r+\frac{r_{2}-r}{n}\qquad(n=2,3,4,\dots)
+\]
+互不相同且都满足 $r<s<r_{2}$。于是 $\alpha$ 与 $\beta$ 之间有无穷多个有理数。证毕。
+
+
+% ===== ch01-03.tex =====
+% ch01-03 习题解答：习题 V--VIII。记号沿用正文：$\alpha$ 的下类、上类分别记作 $(a)$、$(A)$，余类推；
+% 并用正文已证的逼近事实：$a$ 可任意接近 $\alpha$（自下方），$A-a$ 可任意小。
+
+\exgroup{V}
+
+\solhead{V}{1}
+证明 $\alpha+(-\alpha)=0$。$-\alpha$ 的下类是 $(-A)$、上类是 $(-a)$，故和的下类由 $a-A$ 组成，上类由 $A-a$ 组成。恒有 $a-A<0<A-a$，且取 $A-a$ 任意小可知：任一负有理数都小于某个 $a-A$，任一正有理数都大于某个 $A-a$。于是下类恰为全体负有理数、上类恰为全体正有理数（$0$ 添入上类），这正是 $0$ 的分割。故 $\alpha+(-\alpha)=0$。
+
+\solhead{V}{2}
+证明 $\alpha+0=0+\alpha=\alpha$。$0$ 的下类是全体负有理数、上类含 $0$ 及全体正有理数。$\alpha+0$ 的下类成员形如 $a+b$（$b<0$），都小于 $\alpha$；反之任一有理数 $r<\alpha$，取 $a$ 介于 $r$ 与 $\alpha$ 之间、$b<0$ 且 $|b|$ 足够小，则 $r<a+b$，故 $r$ 在下类中。上类成员形如 $A+B$（$B\ge 0$），都不小于 $\alpha$，且可任意接近 $\alpha$。于是所得分割就是 $\alpha$。$0+\alpha$ 的两类与此相同（有理数加法可交换），故也等于 $\alpha$。
+
+\solhead{V}{3}
+证明加法交换律。$\alpha+\beta$ 的下类、上类分别由 $a+b$、$A+B$ 组成，$\beta+\alpha$ 的则由 $b+a$、$B+A$ 组成；$a,b,A,B$ 为有理数时 $a+b=b+a$、$A+B=B+A$，故两组类完全相同，分割相同，即 $\alpha+\beta=\beta+\alpha$。
+
+\solhead{V}{4}
+证明加法结合律。由 §10 的定义，$\xi+\eta$ 的下类是 $\{\,r\in\mathbb{Q}:r<s+t\text{ 对某 }s<\xi,\ t<\eta\,\}$（$s,t$ 为有理数）。于是 $r$ 在 $(\alpha+\beta)+\gamma$ 的下类中，当且仅当存在有理数 $s<\alpha+\beta$、$c<\gamma$ 使 $r<s+c$；而 $s<\alpha+\beta$ 当且仅当存在 $a<\alpha$、$b<\beta$ 使 $s<a+b$。故该下类等于 $\{\,r:r<a+b+c\text{ 对某 }a<\alpha,b<\beta,c<\gamma\,\}$。同理 $\alpha+(\beta+\gamma)$ 的下类也等于这个集合。下类决定分割，故 $\alpha+(\beta+\gamma)=(\alpha+\beta)+\gamma$。
+
+\solhead{V}{5}
+证明 $\alpha-\alpha=0$。由减法定义 $\alpha-\alpha=\alpha+(-\alpha)$，由第 1 题等于 $0$。
+
+\solhead{V}{6}
+证明 $\alpha-\beta=-(\beta-\alpha)$。先注意逆元唯一：若 $\xi+\zeta=0$，两边加 $-\xi$ 并用结合律与第 1、2 题得 $\zeta=-\xi$。而
+\[
+(\beta-\alpha)+(\alpha-\beta)
+ =\bigl(\beta+(-\alpha)\bigr)+\bigl(\alpha+(-\beta)\bigr)=0
+\]
+（用交换律、结合律重新组合），故 $\alpha-\beta$ 是 $\beta-\alpha$ 的逆元，即 $\alpha-\beta=-(\beta-\alpha)$。
+
+\solhead{V}{7}
+由减法定义与第 4、1、2 题，
+\[
+(\alpha-\beta)+\beta
+  =\{\alpha+(-\beta)\}+\beta
+  =\alpha+\{(-\beta)+\beta\}
+  =\alpha+0=\alpha.
+\]
+故差 $\gamma=\alpha-\beta$ 满足 $\gamma+\beta=\alpha$；反之满足此式的 $\gamma$ 两边加 $-\beta$ 即得 $\gamma=\alpha-\beta$，所以也可以用方程 $\gamma+\beta=\alpha$ 定义差。
+
+\solhead{V}{8}
+证明 $\alpha-(\beta-\gamma)=\alpha-\beta+\gamma$。由第 6 题，$-(\beta-\gamma)=\gamma-\beta$，故
+\[
+\alpha-(\beta-\gamma)=\alpha+(\gamma-\beta)
+ =\alpha+\bigl(\gamma+(-\beta)\bigr)
+ =\bigl(\alpha+(-\beta)\bigr)+\gamma=\alpha-\beta+\gamma,
+\]
+其中用了交换律与结合律。
+
+\solhead{V}{9}
+不依赖加法定义减法：令下类 $(c)$ 由 $c=a-B$ 组成、上类 $(C)$ 由 $C=A-b$ 组成。恒有 $c<C$，且 $C-c=(A-a)+(B-b)$ 可任意小，故至多一个有理数不在两类中；如有则添入 $(C)$，得一分割 $\gamma$。而 $-B$（$B$ 在 $\beta$ 的上类中）恰跑遍 $-\beta$ 的下类，$-b$ 恰跑遍 $-\beta$ 的上类，所以 $(c)$、$(C)$ 正是定义 $\alpha+(-\beta)$ 的两类。于是 $\gamma=\alpha+(-\beta)=\alpha-\beta$，与正文定义等价。
+
+\solhead{V}{10}
+证明 $\big||\alpha|-|\beta|\big|\le|\alpha\pm\beta|\le|\alpha|+|\beta|$。由定义 $-|\alpha|\le\alpha\le|\alpha|$、$-|\beta|\le\beta\le|\beta|$；加法保持不等式（差为非负数时同加一数差不变），相加得
+\[
+-(|\alpha|+|\beta|)\le\alpha+\beta\le|\alpha|+|\beta|,
+\]
+即 $|\alpha+\beta|\le|\alpha|+|\beta|$。把 $\beta$ 换成 $-\beta$（$|-\beta|=|\beta|$）得 $|\alpha-\beta|$ 的情形。再由 $|\alpha|=|(\alpha\pm\beta)\mp\beta|\le|\alpha\pm\beta|+|\beta|$ 得 $|\alpha|-|\beta|\le|\alpha\pm\beta|$；交换 $\alpha,\beta$（注意 $|\beta\pm\alpha|=|\alpha\pm\beta|$）得 $|\beta|-|\alpha|\le|\alpha\pm\beta|$。两式合并即左端不等式。
+
+\exgroup{VI}
+
+\solhead{VI}{1}
+证明 $\alpha\times 0=0\times\alpha=0$。先设 $\alpha\ge 0$：$0$ 的上类是全体正有理数，故乘积的上类由 $AB$ 组成，其中 $B$ 可任意小正数，于是上类是全体正有理数，下类无正有理数，乘积为 $0$。若 $\alpha<0$，由符号规则 $\alpha\times 0=-(|\alpha|\times 0)=0$。$0\times\alpha$ 同理（或由下题的交换律论证中两类相同看出）。
+
+\solhead{VI}{2}
+证明 $\alpha\times 1=1\times\alpha=\alpha$。设 $\alpha>0$：下类乘积 $ab$（$a<\alpha$，$0<b<1$）都小于 $\alpha$，且任一有理数 $r<\alpha$ 都小于某个这样的乘积（取 $a$ 接近 $\alpha$、$b$ 接近 $1$）；上类乘积 $AB$（$A\ge\alpha$，$B\ge1$）都不小于 $\alpha$ 且可任意接近 $\alpha$。故乘积的分割就是 $\alpha$。$\alpha=0$ 时由第 1 题；$\alpha<0$ 时 $\alpha\times1=-(|\alpha|\times1)=-|\alpha|=\alpha$。$1\times\alpha$ 的两类与之相同。
+
+\solhead{VI}{3}
+证明 $\alpha\times(1/\alpha)=1$（须 $\alpha\ne0$，原文未注明）。设 $\alpha>0$：$1/\alpha$ 的下类是 $(1/A)$、上类是 $(1/a)$。乘积的下类成员形如 $a/A_{1}$（$a<\alpha\le A_{1}$），都小于 $1$ 且可任意接近 $1$；上类成员形如 $A/a_{1}$，都大于 $1$ 且可任意接近 $1$。故乘积为 $1$。若 $\alpha<0$，写 $\alpha=-\mu$（$\mu>0$），则 $1/\alpha=-(1/\mu)$，由符号规则 $\alpha\times(1/\alpha)=\mu\times(1/\mu)=1$。
+
+\solhead{VI}{4}
+证明乘法交换律。$\alpha,\beta\ge0$ 时两边的下类、上类分别由 $ab$ 与 $ba$、$AB$ 与 $BA$ 组成，有理数乘法可交换，故相等。一般情形：若有一数为 $0$，由第 1 题两边为 $0$；否则写 $\alpha=\varepsilon|\alpha|$、$\beta=\delta|\beta|$（$\varepsilon,\delta=\pm1$），由符号规则 $\alpha\beta=\varepsilon\delta|\alpha||\beta|$，右端关于 $\alpha,\beta$ 对称，故 $\alpha\beta=\beta\alpha$。
+
+\solhead{VI}{5}
+证明乘法结合律。$\alpha,\beta,\gamma>0$ 时，与习题 V 第 4 题同样的论证表明 $(\alpha\beta)\gamma$ 与 $\alpha(\beta\gamma)$ 的下类都等于 $\{\,r:r<abc\text{ 对某 }a<\alpha,b<\beta,c<\gamma\,\}$（正有理数），故相等。若有一数为 $0$，两边为 $0$。一般情形由符号规则，两边的绝对值都是 $|\alpha||\beta||\gamma|$（正数结合律），符号都是三个符号之积，与结合方式无关。
+
+\solhead{VI}{6}
+证明 $\alpha(\beta+\gamma)=\alpha\beta+\alpha\gamma$。先设 $\alpha,\beta,\gamma>0$：左边的下类由 $r<as$（$a<\alpha$，$s<\beta+\gamma$）刻画，而 $s<\beta+\gamma$ 当且仅当 $s<b+c$ 对某 $b<\beta$、$c<\gamma$，于是 $as<a(b+c)=ab+ac$；反之 $ab+ac=a(b+c)$ 且 $b+c<\beta+\gamma$。故左边的下类与 $\alpha\beta+\alpha\gamma$ 的下类（由 $r<ab+ac$ 刻画）相同，等式成立；含 $0$ 的情形由第 1 题补上。
+
+再化一般情形。若 $\alpha<0$，则 $\alpha(\beta+\gamma)=-|\alpha|(\beta+\gamma)$，而 $\alpha\beta+\alpha\gamma=-(|\alpha|\beta)- (|\alpha|\gamma)=-(|\alpha|\beta+|\alpha|\gamma)$（用习题 V 第 6 题的逆元唯一性），故只需证 $\alpha>0$。此时若 $\beta,\gamma\ge0$ 已证；若 $\beta,\gamma\le0$，两边取负化为前一情形；若 $\beta\ge0$、$\gamma=-\delta<0$：当 $\beta\ge\delta$ 时 $\beta=(\beta-\delta)+\delta$，由非负情形 $\alpha\beta=\alpha(\beta-\delta)+\alpha\delta$，移项得 $\alpha(\beta+\gamma)=\alpha\beta-\alpha\delta=\alpha\beta+\alpha\gamma$；当 $\beta<\delta$ 时 $\beta+\gamma=-(\delta-\beta)$，$\alpha(\beta+\gamma)=-\alpha(\delta-\beta)=-(\alpha\delta-\alpha\beta)=\alpha\beta+\alpha\gamma$。$\beta<0\le\gamma$ 的情形对称。
+
+\solhead{VI}{7}
+证明 $(\alpha+\beta)\gamma=\alpha\gamma+\beta\gamma$。由交换律与第 6 题，
+$(\alpha+\beta)\gamma=\gamma(\alpha+\beta)=\gamma\alpha+\gamma\beta=\alpha\gamma+\beta\gamma$。
+
+\solhead{VI}{8}
+证明 $|\alpha\beta|=|\alpha|\,|\beta|$。有一数为 $0$ 时两边为 $0$。否则 $\alpha\beta=\varepsilon\delta|\alpha||\beta|$（记号同第 4 题），而 $|\alpha||\beta|\ge0$，取绝对值即得 $|\alpha\beta|=|\alpha||\beta|$。
+
+\exgroup{VII}
+
+\solhead{VII}{1}
+作 $\sqrt2$、$\sqrt{2+\sqrt2}$、$\sqrt{2+\sqrt{2+\sqrt2}}$。$\sqrt2$ 是两直角边为 $1$ 的等腰直角三角形的斜边（勾股定理：$1^{2}+1^{2}=2$）。
+
+后两个用几何平均作图：任给长度 $t>0$，在直线上取 $P,D,Q$ 共线，使 $PD=t$、$DQ=1$；以 $PQ$ 为直径作半圆，过 $D$ 作 $PQ$ 的垂线交半圆于 $H$。则 $\angle PHQ$ 是直角（半圆上的圆周角），$\triangle PDH\sim\triangle HDQ$，故 $DH^{2}=PD\cdot DQ=t$，即 $DH=\sqrt t$。取 $t=2+\sqrt2$（先作 $\sqrt2$ 再接上长度 $2$）得 $\sqrt{2+\sqrt2}$；再取 $t=2+\sqrt{2+\sqrt2}$ 同法得 $\sqrt{2+\sqrt{2+\sqrt2}}$。
+
+\solhead{VII}{2}
+验证正文两个作图确实给出 $ax^{2}+2bx+c=0$ 的根（设 $a\ne0$、$b\ne0$；$b=0$ 时第一个作图中的除法无意义，方程化为 $ax^{2}+c=0$ 须另行处理）。
+
+第一个作图：取坐标 $Q=(0,0)$、$P=(0,2)$，圆为 $x^{2}+(y-1)^{2}=1$，两切线为 $y=0$ 与 $y=2$。按带符号长度 $P'=(p,2)$、$Q'=(q,0)$，其中 $p=PP'=-2a/b$、$q=QQ'=-c/(2b)$。设 $X=(x,0)$，直线 $PX$ 的参数式为 $(tx,\,2-2t)$，与圆的另一交点 $M$ 对应 $t=4/(x^{2}+4)$，即 $M=\bigl(\frac{4x}{x^{2}+4},\,\frac{2x^{2}}{x^{2}+4}\bigr)$。$M$ 在直线 $P'Q'$ 上当且仅当 $(p-q)\cdot\frac{2x^{2}}{x^{2}+4}-2\bigl(\frac{4x}{x^{2}+4}-q\bigr)=0$，化简得 $px^{2}-4x+4q=0$。代入 $p,q$ 并乘以 $-b/2$，得 $ax^{2}+2bx+c=0$。故 $M,N$ 对应的 $QX,QY$（带符号）正是两根。
+
+第二个作图：取 $B=(0,0)$、$A=(0,1)$、$C=(d,0)$、$D=(d,e)$，其中 $d=BC=-2b/a$、$e=CD=c/a$（方向与 $BA$ 相同）。$X=(x,0)$ 在以 $AD$ 为直径的圆上当且仅当 $\angle AXD$ 为直角，即 $(A-X)\cdot(D-X)=0$，亦即 $-x(d-x)+e=0$，$x^{2}-dx+e=0$。代入 $d,e$ 并乘以 $a$ 得 $ax^{2}+2bx+c=0$。故带符号的 $BX,BY$ 是两根。
+
+\solhead{VII}{3}
+设 $ac>0$。$PP'\cdot QQ'=(-2a/b)(-c/2b)=ac/b^{2}>0$，故 $PP'$ 与 $QQ'$ 同向。由第 2 题，$P'Q'$ 与圆的交点对应方程 $px^{2}-4x+4q=0$ 的实根，其判别式为 $16-16pq=16\bigl(1-ac/b^{2}\bigr)$。若 $b^{2}<ac$，判别式为负，无实根，$P'Q'$ 不与圆相交；若 $b^{2}=ac$，判别式为零，只有一个（二重）交点，故 $P'Q'$ 与圆相切。第二个作图中圆与 $BC$ 的交点满足 $x^{2}-dx+e=0$，判别式 $d^{2}-4e=4(b^{2}-ac)/a^{2}$；$b^{2}=ac$ 时为零，交点唯一（二重），圆与 $BC$ 相切。
+
+\solhead{VII}{4}
+证明 $\sqrt{pq}=\sqrt p\times\sqrt q$ 与 $\sqrt{p^{2}q}=p\sqrt q$（实数范围内须 $p,q\ge0$；第二式在 $p<0$ 时应为 $\sqrt{p^{2}q}=|p|\sqrt q$）。非负数的平方根唯一：$u,v\ge0$ 且 $u^{2}=v^{2}$ 蕴于 $u=v$。$\sqrt p\sqrt q\ge0$ 且 $(\sqrt p\sqrt q)^{2}=pq$，故等于 $\sqrt{pq}$；$p\sqrt q\ge0$（$p\ge0$）且 $(p\sqrt q)^{2}=p^{2}q$，故等于 $\sqrt{p^{2}q}$。
+
+\exgroup{VIII}
+
+\solhead{VIII}{1}
+从头证明 $\sqrt2$ 与 $\sqrt3$ 不同类。若同类，则两者是同一无理数的有理倍数，其比 $\sqrt3/\sqrt2$ 为有理数，记为 $r>0$；平方得 $3=2r^{2}$。写 $r=u/v$（$u,v$ 为互素正整数），得 $3v^{2}=2u^{2}$。左端素因数 $3$ 的指数为奇数（$1$ 加 $v^{2}$ 中的偶数次），右端为偶数，矛盾。故 $\sqrt2$ 与 $\sqrt3$ 不同类。
+
+\solhead{VIII}{2}
+证明 $\sqrt a$ 与 $\sqrt{1/a}$ 同类（$a>0$ 为有理数；除非两者皆有理数）。$\frac1a\sqrt a>0$ 且 $\bigl(\frac1a\sqrt a\bigr)^{2}=\frac1{a^{2}}\cdot a=\frac1a$，故 $\sqrt{1/a}=\frac1a\sqrt a$。于是 $\sqrt a=1\cdot\sqrt a$ 与 $\sqrt{1/a}=\frac1a\sqrt a$ 是同一无理数 $\sqrt a$ 的有理倍数，即同类（若 $\sqrt a$ 为有理数，则两者皆有理数，不在纯二次无理数之列）。
+
+\solhead{VIII}{3}
+设 $a,b\ge0$ 为有理数。先看和：设 $s=\sqrt a+\sqrt b$ 为有理数。若 $s=0$，则 $a=b=0$，$\sqrt a,\sqrt b$ 皆有理数。若 $s\ne0$，则 $\sqrt a-\sqrt b=(a-b)/s$ 也是有理数；与 $s$ 相加、相减得 $2\sqrt a$、$2\sqrt b$ 为有理数。再看差：设 $d=\sqrt a-\sqrt b$ 为有理数。若 $d=0$，则 $a=b$，这是题中除外的情形；若 $d\ne0$，则 $\sqrt a+\sqrt b=(a-b)/d$ 为有理数，由前半结论 $\sqrt a,\sqrt b$ 皆有理数。
+
+\solhead{VIII}{4}
+设 $A,B,C,D\ge0$ 为有理数且 $\sqrt A+\sqrt B=\sqrt C+\sqrt D$。平方得
+\[
+(A+B)+\sqrt{4AB}=(C+D)+\sqrt{4CD}.
+\]
+由 §14 定理，或者（I）$A+B=C+D$ 且 $AB=CD$，或者（II）$4AB$ 与 $4CD$ 都是有理数的平方，即 $\sqrt{AB}$、$\sqrt{CD}$ 为有理数。
+
+情形（I）：$\{A,B\}$ 与 $\{C,D\}$ 都是方程 $t^{2}-(A+B)t+AB=0$ 的两根，故或者 $A=C,B=D$，或者 $A=D,B=C$。
+
+情形（II）：若 $A,B,C,D$ 中有一个为 $0$，不妨 $A=0$，则 $\sqrt B=\sqrt C+\sqrt D$；若 $C,D$ 之一为 $0$ 则归入配对情形，否则 $\sqrt{CD}$ 为有理数给出 $\sqrt D=\frac{\sqrt{CD}}{C}\sqrt C$，$\sqrt B$ 也是 $\sqrt C$ 的有理倍数，$\sqrt A=0$ 亦然，四者同类（或皆有理数）。若 $A,B,C,D>0$ 且某个根号为有理数，譬如 $\sqrt A$ 有理，则由 $\sqrt{AB}$ 有理得 $\sqrt B$ 有理，于是 $\sqrt C+\sqrt D$ 有理，由第 3 题 $\sqrt C,\sqrt D$ 皆有理数。若四者皆无理数，则 $\sqrt B=\frac{\sqrt{AB}}{A}\sqrt A$、$\sqrt D=\frac{\sqrt{CD}}{C}\sqrt C$ 表明 $\sqrt B$ 与 $\sqrt A$ 同类、$\sqrt D$ 与 $\sqrt C$ 同类；而等式 $\sqrt A+\sqrt B=\sqrt C+\sqrt D$ 两边分别是 $\sqrt A$、$\sqrt C$ 的正有理倍数，故 $\sqrt C$ 是 $\sqrt A$ 的有理倍数，四者全同类。
+
+\solhead{VIII}{5}
+设 $a,b$ 为有理数、$b\ge0$。展开得
+\[
+(a\pm\sqrt b)^{3}=(a^{3}+3ab)\pm(3a^{2}+b)\sqrt b.
+\]
+若此数为有理数而 $\sqrt b$ 为无理数，则系数 $3a^{2}+b$ 必须为 $0$（否则 $\sqrt b$ 等于两个有理数之商）。但 $b\ge0$ 时 $3a^{2}+b=0$ 蕴于 $a=b=0$，此时 $\sqrt b=0$ 为有理数，矛盾。故 $(a\pm\sqrt b)^{3}$ 为有理数时 $\sqrt b$ 必为有理数。
+
+\solhead{VIII}{6}
+设 $x=p+\sqrt q$（$p,q$ 有理数，$q\ge0$）。$m\ge0$ 时对 $m$ 归纳：$m=0$ 时 $x^{0}=1$；若 $x^{m}=P+Q\sqrt q$，则
+\[
+x^{m+1}=(P+Q\sqrt q)(p+\sqrt q)=(Pp+Qq)+(P+Qp)\sqrt q,
+\]
+仍为所求形式（题中 $m=2,3$ 的例子与此一致）。$m<0$ 时须 $x\ne0$：若 $\sqrt q$ 为有理数则 $x$ 为有理数，结论平凡；否则 $x^{-m}=P+Q\sqrt q\ne0$ 且 $P^{2}-Q^{2}q\ne0$（否则 $q=(P/Q)^{2}$ 为有理数的平方），于是
+\[
+x^{m}=\frac{1}{P+Q\sqrt q}=\frac{P-Q\sqrt q}{P^{2}-Q^{2}q},
+\]
+仍为 $P'+Q'\sqrt q$ 的形式。最后，$x$ 的有理系数多项式是诸 $a_{k}x^{k}$ 之和，每一项都是 $P_{k}+Q_{k}\sqrt q$ 的形式，求和仍为此形式。
+
+\solhead{VIII}{7}
+设 $a,b$ 为有理数，$b\ge0$ 且不是有理数的平方（故 $\sqrt b$ 为无理数），$f$ 为有理系数多项式且 $f(a+\sqrt b)=0$。由第 6 题 $f(a+\sqrt b)=P+Q\sqrt b$；它等于 $0$ 且 $\sqrt b$ 无理，故 $P=Q=0$。另一方面，由二项展开，$(a-\sqrt b)^{m}=P_{m}-Q_{m}\sqrt b$，其中 $P_{m},Q_{m}$ 与 $(a+\sqrt b)^{m}=P_{m}+Q_{m}\sqrt b$ 中的相同（奇次项变号）；对 $f$ 的各项求和得 $f(a-\sqrt b)=P-Q\sqrt b=0$。故 $a-\sqrt b$ 也是 $f$ 的根。
+
+\solhead{VIII}{8}
+把 $1/(p+\sqrt q)$ 化为 $P+Q\sqrt q$ 的形式（设分母不为 $0$）。若 $p^{2}\ne q$，分子分母同乘 $p-\sqrt q$：
+\[
+\frac{1}{p+\sqrt q}=\frac{p-\sqrt q}{p^{2}-q}
+ =\frac{p}{p^{2}-q}-\frac{1}{p^{2}-q}\sqrt q.
+\]
+若 $p^{2}=q$，则 $\sqrt q=|p|$ 为有理数，$1/(p+\sqrt q)$ 本身为有理数，即 $P+0\cdot\sqrt q$ 的形式。
+
+\solhead{VIII}{9}
+设 $x=p+\sqrt q$，$G,H$ 为有理系数多项式且 $H(x)\ne0$。由第 6 题 $G(x)=P_{1}+Q_{1}\sqrt q$、$H(x)=P_{2}+Q_{2}\sqrt q$。若 $\sqrt q$ 为有理数，则 $x$ 与 $G(x)/H(x)$ 皆为有理数。否则 $P_{2}^{2}-Q_{2}^{2}q\ne0$（同第 6 题的理由），分子分母同乘 $P_{2}-Q_{2}\sqrt q$：
+\[
+\frac{G(x)}{H(x)}
+ =\frac{(P_{1}+Q_{1}\sqrt q)(P_{2}-Q_{2}\sqrt q)}{P_{2}^{2}-Q_{2}^{2}q},
+\]
+分子展开仍为 $P+Q\sqrt q$ 的形式，分母为有理数，故商为所求形式。
+
+\solhead{VIII}{10}
+设 $p,q,p^{2}-q>0$，$x=\frac12\{p+\sqrt{p^{2}-q}\}$、$y=\frac12\{p-\sqrt{p^{2}-q}\}$。因 $\sqrt{p^{2}-q}<p$，有 $x>y>0$。并且 $x+y=p$，$xy=\frac14\{p^{2}-(p^{2}-q)\}=q/4$，故
+\[
+(\sqrt x+\sqrt y)^{2}=x+y+2\sqrt{xy}=p+2\cdot\frac{\sqrt q}{2}=p+\sqrt q.
+\]
+两边 $\sqrt x+\sqrt y$ 与 $\sqrt{p+\sqrt q}$ 皆非负、平方相等，故相等。
+
+\solhead{VIII}{11}
+设 $p,q$ 为有理数，求 $\sqrt{p+\sqrt q}=\sqrt x+\sqrt y$（$x,y$ 有理数）可成立的条件。实数范围内须 $q\ge0$、$p+\sqrt q\ge0$、$x,y\ge0$。平方得 $p+\sqrt q=(x+y)+\sqrt{4xy}$。由 §14 定理，或者 $p=x+y$ 且 $q=4xy$，或者 $q$ 与 $4xy$ 都是有理数的平方。
+
+若 $\sqrt q$ 为无理数，第二种不可能，故 $p=x+y\ge0$、$q=4xy$，且 $p^{2}-q=(x-y)^{2}$ 是有理数的平方。反之，若 $p\ge0$、$q\ge0$ 且 $p^{2}-q=d^{2}$（$d\ge0$ 为有理数），取 $x=\frac12(p+d)$、$y=\frac12(p-d)\ge0$（因 $d\le p$），同第 10 题的计算给出 $\sqrt{p+\sqrt q}=\sqrt x+\sqrt y$。
+
+若 $\sqrt q$ 为有理数，则只要 $p+\sqrt q\ge0$，取 $x=p+\sqrt q$、$y=0$ 即可，此时 $p^{2}-q$ 不必是有理数的平方（例如 $p=0,q=1$）。
+
+综上，条件是：$q\ge0$、$p+\sqrt q\ge0$，且或者 $\sqrt q$ 为有理数，或者 $p\ge0$ 且 $p^{2}-q$ 为有理数的平方。
+
+\solhead{VIII}{12}
+设 $a,b$ 为有理数，$b\ge0$、$a-\sqrt b\ge0$（实数范围内），且 $a^{2}-b>0$。记 $S=\sqrt{a+\sqrt b}+\sqrt{a-\sqrt b}$、$d=\sqrt{a^{2}-b}>0$。平方得
+\[
+S^{2}=2a+2\sqrt{a^{2}-b}=2a+2d.
+\]
+必要性：若 $S$ 为有理数，则由 $S^{2}=2a+2d$ 得 $d=S^{2}/2-a$ 为有理数，即 $a^{2}-b=d^{2}$ 是有理数的平方。再由第 10 题，$\sqrt{a+\sqrt b}=\sqrt x+\sqrt y$、$\sqrt{a-\sqrt b}=\sqrt x-\sqrt y$，其中 $x=\frac12(a+d)$、$y=\frac12(a-d)$（$x\ge y\ge0$），故 $S=2\sqrt x$，$x=(S/2)^{2}$ 是有理数的平方。
+
+充分性：若 $a^{2}-b$ 是有理数的平方（即 $d$ 为有理数），且 $\frac12(a+d)=u^{2}$（$u\ge0$ 为有理数），则 $S^{2}=2a+2d=4u^{2}$，而 $S\ge0$，故 $S=2u$ 为有理数。
+
+于是 $S$ 为有理数，当且仅当 $a^{2}-b$ 与 $\frac12\{a+\sqrt{a^{2}-b}\}$ 都是有理数的平方。
+
+
+% ===== ch01-04a.tex =====
+% Hardy《纯数学教程》第一章习题解答（本块：习题 IX 第 1--4 题、第一章杂题第 1--2 题）
+\exgroup{IX}
+
+以下各题均用 §18 中聚点的定义：$\xi$ 是 $S$ 的聚点，当且仅当对每个 $\delta>0$，区间 $[\xi-\delta,\xi+\delta]$ 都含有 $S$ 中异于 $\xi$ 的点；等价地，$\xi$ 不是聚点，当且仅当存在 $\delta>0$，使该区间不含 $S$ 中异于 $\xi$ 的点。
+
+\solhead{IX}{1}
+题意：$S$ 为正整数（或全体整数）对应的点集，证明 $S$ 没有聚点。
+
+任取 $\xi$。若 $\xi$ 是整数，取 $\delta=\frac12$，则 $[\xi-\delta,\xi+\delta]$ 中除 $\xi$ 本身外没有其他整数。若 $\xi$ 不是整数，设 $d>0$ 为 $\xi$ 到最近的整数的距离，取 $0<\delta<d$（例如 $\delta=d/2$），则 $[\xi-\delta,\xi+\delta]$ 中没有任何整数。两种情形下都存在 $\delta>0$ 使区间内无 $S$ 中异于 $\xi$ 的点，故 $\xi$ 不是聚点。$\xi$ 是任意的，所以 $S$ 没有聚点。正整数的情形是全体整数情形的一部分，同一论证适用。$\square$
+
+\solhead{IX}{2}
+题意：$S$ 为全体有理点，证明直线上的每一点都是聚点。
+
+任取 $\xi$ 与任意 $\delta>0$。开区间 $(\xi,\xi+\delta)$ 中必有有理数（有理数的稠密性，见第一章前面关于有理数在任意两数之间存在的讨论）；取这样一个有理数 $\xi_{1}$，则 $\xi_{1}\in S$、$\xi_{1}\neq\xi$，且 $\xi_{1}\in[\xi-\delta,\xi+\delta]$。$\delta$ 是任意小的正数，故 $\xi$ 是 $S$ 的聚点。$\xi$ 任意，即直线上每一点都是聚点。$\square$
+
+\solhead{IX}{3}
+题意：$S=\{1,\frac12,\frac13,\dots\}$，证明它恰有一个聚点，即原点。
+
+先证原点是聚点：任给 $\delta>0$，取正整数 $n>1/\delta$，则 $0<1/n<\delta$，即 $1/n\in[-\delta,\delta]$ 且 $1/n\neq 0$。故 $0$ 是聚点。
+
+再证 $\xi\neq 0$ 不是聚点。若 $\xi<0$，取 $\delta=|\xi|/2$，则 $[\xi-\delta,\xi+\delta]$ 完全位于负半轴上，不含 $S$ 的任何点。若 $\xi>0$，落在 $[\xi/2,3\xi/2]$ 中的 $S$ 的点只有有限多个，因为 $1/n\geq\xi/2$ 蕴含 $n\leq 2/\xi$。在这些有限多个点中，考虑异于 $\xi$ 的那些点到 $\xi$ 的距离；若这样的点存在，其距离的最小值 $d$ 是正数（有限个正数的最小值），取 $0<\delta<\min\{\xi/2,d\}$；若不存在这样的点，取 $\delta=\xi/2$。则 $[\xi-\delta,\xi+\delta]$ 中除至多 $\xi$ 本身外没有 $S$ 的点，故 $\xi$ 不是聚点。
+
+于是 $S$ 恰有一个聚点，即原点。$\square$
+
+\solhead{IX}{4}
+题意：$S$ 为全体正有理点，证明聚点恰为原点与所有正点。
+
+设 $\xi>0$。任给 $\delta>0$，区间 $(\xi,\xi+\delta)$ 中有有理数 $\xi_{1}$；$\xi_{1}>\xi>0$，故 $\xi_{1}\in S$、$\xi_{1}\neq\xi$，且在 $[\xi-\delta,\xi+\delta]$ 内。于是每个正点 $\xi$ 都是聚点。
+
+设 $\xi=0$。任给 $\delta>0$，区间 $(0,\delta)$ 中有（正）有理数，它属于 $S$、异于 $0$，且在 $[-\delta,\delta]$ 内。故原点也是聚点。
+
+设 $\xi<0$。取 $\delta=|\xi|/2$，则 $[\xi-\delta,\xi+\delta]$ 完全位于负半轴上，不含 $S$ 的任何点，故 $\xi$ 不是聚点。
+
+因此聚点恰为原点和所有正点。$\square$
+
+\exgroup{第一章杂题}
+
+\solhead{杂题}{1}
+题意：求 $ax+by+cz=0$ 在三种情形下对一切（满足相应约束的）$x,y,z$ 成立时，系数 $a,b,c$ 应满足的条件。思路是：分别代入特殊的 $x,y,z$ 逼出必要条件，再验证充分性。
+
+(1) 条件是 $a=b=c=0$。事实上，分别取 $(x,y,z)=(1,0,0)$、$(0,1,0)$、$(0,0,1)$，即得 $a=0$、$b=0$、$c=0$；反之若 $a=b=c=0$，则 $ax+by+cz=0$ 对一切 $x,y,z$ 显然成立。
+
+(2) 条件是：存在数 $\lambda$ 使
+\[
+a=\lambda\alpha,\qquad b=\lambda\beta,\qquad c=\lambda\gamma,
+\]
+即 $(a,b,c)$ 与 $(\alpha,\beta,\gamma)$ 成比例。
+
+充分性显然：若此式成立，则 $ax+by+cz=\lambda(\alpha x+\beta y+\gamma z)=0$ 对一切满足 $\alpha x+\beta y+\gamma z=0$ 的 $x,y,z$ 成立。
+
+必要性：若 $\alpha=\beta=\gamma=0$，约束不加任何限制，由 (1) 得 $a=b=c=0$，此时取任意 $\lambda$（例如 $\lambda=0$）即有 $a=\lambda\alpha$ 等式成立。若 $\alpha,\beta,\gamma$ 不全为零，不妨设 $\alpha\neq 0$（其余情形交换变量的角色即可）。点 $(x,y,z)=(-\beta,\alpha,0)$ 与 $(-\gamma,0,\alpha)$ 都满足 $\alpha x+\beta y+\gamma z=0$，代入 $ax+by+cz=0$ 得
+\[
+-a\beta+b\alpha=0,\qquad -a\gamma+c\alpha=0.
+\]
+取 $\lambda=a/\alpha$，则 $a=\lambda\alpha$，且由上两式 $b=a\beta/\alpha=\lambda\beta$、$c=a\gamma/\alpha=\lambda\gamma$。证毕。
+
+(3) 条件是：存在数 $\lambda,\mu$ 使
+\[
+a=\lambda\alpha+\mu A,\qquad
+b=\lambda\beta+\mu B,\qquad
+c=\lambda\gamma+\mu C,
+\]
+即 $(a,b,c)$ 是 $(\alpha,\beta,\gamma)$ 与 $(A,B,C)$ 的线性组合。
+
+充分性显然：若此式成立，则
+\[
+ax+by+cz=\lambda(\alpha x+\beta y+\gamma z)+\mu(Ax+By+Cz)=0
+\]
+对一切同时满足两个约束的 $x,y,z$ 成立。
+
+必要性：记 $\mathbf{u}=(\alpha,\beta,\gamma)$、$\mathbf{v}=(A,B,C)$、$\mathbf{w}=(a,b,c)$。若 $\mathbf{u}$ 与 $\mathbf{v}$ 线性相关，则或者两者都是零向量，此时两个约束都不加限制，由 (1) 得 $\mathbf{w}=\mathbf{0}$，取 $\lambda=\mu=0$ 即可；或者其中一个非零，例如 $\mathbf{u}\neq\mathbf{0}$ 且 $\mathbf{v}$ 是 $\mathbf{u}$ 的倍数，此时两个约束等价于单个约束 $\alpha x+\beta y+\gamma z=0$，由 (2) 得 $\mathbf{w}=\lambda\mathbf{u}$，取 $\mu=0$ 即可（$\mathbf{v}\neq\mathbf{0}$ 的情形类似）。
+
+剩下 $\mathbf{u}$ 与 $\mathbf{v}$ 线性无关的情形。此时 $\mathbf{u},\mathbf{v}$ 的三个二阶子式
+\[
+\beta C-\gamma B,\qquad \gamma A-\alpha C,\qquad \alpha B-\beta A
+\]
+不全为零；不妨设 $\alpha B-\beta A\neq 0$（其余情形交换坐标的角色即可）。我们先用前两个坐标定出 $\lambda,\mu$：方程组
+\[
+\lambda\alpha+\mu A=a,\qquad \lambda\beta+\mu B=b
+\]
+的系数行列式 $\alpha B-\beta A\neq 0$，故有唯一解 $\lambda,\mu$。只需再验证第三个坐标也满足 $\lambda\gamma+\mu C=c$。
+
+为此注意：点
+\[
+\mathbf{p}=(\beta C-\gamma B,\ \gamma A-\alpha C,\ \alpha B-\beta A)
+\]
+同时满足两个约束（直接代入可验证 $\alpha x+\beta y+\gamma z=0$ 与 $Ax+By+Cz=0$，各项两两抵消），故由假设
+\[
+a(\beta C-\gamma B)+b(\gamma A-\alpha C)+c(\alpha B-\beta A)=0. \qquad (*)
+\]
+另一方面，把 $a=\lambda\alpha+\mu A$、$b=\lambda\beta+\mu B$ 代入 $(*)$ 的前两项并整理（$\lambda$ 与 $\mu$ 的系数分别化简），可得
+\[
+(\lambda\gamma+\mu C)(\alpha B-\beta A)=c(\alpha B-\beta A).
+\]
+由于 $\alpha B-\beta A\neq 0$，约去它即得 $\lambda\gamma+\mu C=c$。于是 $\mathbf{w}=\lambda\mathbf{u}+\mu\mathbf{v}$，必要性得证。$\square$
+
+\solhead{杂题}{2}
+题意：证明任何正有理数都有唯一的“阶乘进制”展开
+\begin{align*}
+r&=a_{1}+\frac{a_{2}}{1\cdot 2}+\frac{a_{3}}{1\cdot 2\cdot 3}+\dots+\frac{a_{k}}{1\cdot 2\cdot 3\dots k},\\
+&0\leq a_{1},\ 0\leq a_{2}<2,\ 0\leq a_{3}<3,\ \dots,\ 0<a_{k}<k,
+\end{align*}
+其中 $a_{1},\dots,a_{k}$ 为整数。先说明一处题面的理解：末尾条件 $0<a_{k}<k$ 须理解为适用于 $k\geq 2$；当 $k=1$ 时展开式就是单个正整数 $a_{1}$（字面上的 $0<a_{1}<1$ 无整数解，正整数将无此种表示，见译文末尾的勘误注）。
+
+记 $i!=1\cdot 2\dots i$，展开式即 $r=\sum_{i=1}^{k}a_{i}/i!$。
+
+\emph{存在性。}用贪心算法逐位定出 $a_{i}$：取 $a_{1}$ 为不超过 $r$ 的最大整数（$r>0$ 故 $a_{1}\geq 0$），记余项 $R_{1}=r-a_{1}$，则 $0\leq R_{1}<1=1/1!$。一般地，已定出 $a_{1},\dots,a_{i}$ 且余项 $R_{i}=r-\sum_{j=1}^{i}a_{j}/j!$ 满足 $0\leq R_{i}<1/i!$ 时，取
+\[
+a_{i+1}=\text{不超过 }(i+1)!\,R_{i}\text{ 的最大整数}.
+\]
+由 $R_{i}<1/i!$ 得 $(i+1)!\,R_{i}<i+1$，故 $0\leq a_{i+1}\leq i<i+1$；新余项 $R_{i+1}=R_{i}-a_{i+1}/(i+1)!$ 满足 $0\leq R_{i+1}<1/(i+1)!$。如此继续。
+
+此过程必在有限步内终止：写 $r=p/q$（$p,q$ 为正整数），取 $K\geq q$，则 $q\mid K!$，故 $K!\,r$ 是整数；又 $K!/j!$（$j\leq K$）都是整数，故 $K!\,R_{K}=K!\,r-\sum_{j=1}^{K}(K!/j!)\,a_{j}$ 是整数。但 $0\leq R_{K}<1/K!$ 给出 $0\leq K!\,R_{K}<1$，故 $K!\,R_{K}=0$，即 $R_{K}=0$，展开在第 $K$ 项或更早处已经精确。
+
+取 $k$ 为使 $a_{k}\neq 0$ 的最大下标（这样的下标存在，因为 $r>0$ 且 $r=\sum_{j=1}^{K}a_{j}/j!$、各项非负）。截断到第 $k$ 项即得所求展开：$a_{1}\geq 0$；$i\geq 2$ 时 $0\leq a_{i}<i$；$a_{k}>0$，且 $k\geq 2$ 时 $a_{k}<k$；$k=1$ 时 $r=a_{1}$ 为正整数。例如 $\frac56=0+\frac12+\frac26$，$\frac73=2+\frac02+\frac26$。
+
+\emph{唯一性。}设同一 $r$ 有两种这样的展开。把较短的一种在末尾补上零，使两者项数同为 $K$（补零不改变和；$k=1$ 的正整数情形也如此处理）。若两种展开不同，设 $m$ 为第一个不同的下标，不妨设 $a_{m}<a'_{m}$，于是 $a'_{m}-a_{m}\geq 1$。两式相减得
+\[
+0=\sum_{i=m}^{K}\frac{a'_{i}-a_{i}}{i!}
+\geq\frac{1}{m!}-\sum_{i=m+1}^{K}\frac{i-1}{i!},
+\]
+这里用了 $i\geq 2$ 时 $|a'_{i}-a_{i}|\leq i-1$（两展开的第 $i$ 位都在 $0$ 与 $i-1$ 之间；补的零也满足），而尾部求和中 $i\geq m+1\geq 2$。但
+\[
+\sum_{i=m+1}^{K}\frac{i-1}{i!}
+=\sum_{i=m+1}^{K}\left(\frac{1}{(i-1)!}-\frac{1}{i!}\right)
+=\frac{1}{m!}-\frac{1}{K!}<\frac{1}{m!},
+\]
+故上式右端大于 $0$，与左端为 $0$ 矛盾。因此两种展开完全相同，包括项数 $k$（末项 $a_{k}>0$ 保证补零处不会与真正的末项混淆）。唯一性得证。$\square$
+
+% ERRATA: 第一章杂题第 2 题题面末尾条件 $0<a_k<k$ 字面上排除了 $k=1$，正整数无此种表示；本解答按“该条件适用于 $k\geq 2$，$k=1$ 时 $a_1$ 为正整数”理解，存在性与唯一性在此理解下成立。
+
+
+% ===== ch01-04b.tex =====
+% 第一章杂题解答（接续上一分块，题号自第 3 题起）
+\exgroup{杂题}
+
+\solhead{杂题}{3}
+正有理数的简单连分数表示：存在性由欧几里得算法给出，唯一性须加一个约定（见下）。
+
+设正有理数为 $x$。若 $x$ 是整数，取 $n=1$，$a_1=x$ 即可。若 $x$ 不是整数，令 $a_1$ 为不超过 $x$ 的最大整数（$x<1$ 时 $a_1=0$），则 $0<x-a_1<1$，而 $1/(x-a_1)>1$ 是有理数。对它重复这一步：每一步相当于对分子分母做一次带余除法，余数严格减小，故有限步后终止，得到
+\[
+x=a_1+\cfrac{1}{a_2+\cfrac{1}{\ddots+\cfrac{1}{a_n}}},\qquad a_2,\dots,a_n\ge 1.
+\]
+
+唯一性方面须注意：若末项 $a_n=1$（且 $n>1$），则末尾的 $\dots+\dfrac{1}{a_{n-1}+1}$ 与把 $a_{n-1}$ 换成 $a_{n-1}+1$ 后终止的写法给出同一个数，例如 $\dfrac32=[1;2]=[1;1,1]$。所以原题的唯一性断言须补充约定：当 $n>1$ 时末项 $a_n>1$（欧几里得算法给出的正是这种写法，因为最后一步的商大于 $1$，除非一开始就是整数）。在此约定下唯一性由归纳法得到：若 $x$ 不是整数且表示式不止一项，则 $a_1<x<a_1+1$，故 $a_1$ 是 $x$ 的整数部分，被 $x$ 唯一决定；再对 $1/(x-a_1)$ 用归纳假设，其余各项也唯一决定。若 $x$ 是整数，则 $n>1$ 时 $a_1<x<a_1+1$ 不可能，故只能 $n=1$，$a_1=x$。
+% ERRATA: Ex.3 uniqueness needs last partial quotient >1 when n>1; counterexample 3/2=[1;2]=[1;1,1].
+
+\solhead{杂题}{4}
+求三次方程的有理根。分组分解：
+\[
+9x^3-6x^2+15x-10=3x^2(3x-2)+5(3x-2)=(3x-2)(3x^2+5).
+\]
+$3x^2+5>0$ 对一切实数 $x$ 成立（其根为虚数 $\pm i\sqrt{5/3}$），故唯一实根、也是唯一有理根为 $x=\dfrac23$。验算：$9\cdot\dfrac{8}{27}-6\cdot\dfrac49+15\cdot\dfrac23-10=\dfrac83-\dfrac83+10-10=0$。
+
+\solhead{杂题}{5}
+黄金分割比的无理性。设 $t=AC/AB$。$C$ 在线段 $AB$ 上，故 $BC=AB-AC$，$BC/AB=1-t$。由 $AB\cdot AC=BC^2$ 两边除以 $AB^2$ 得
+\[
+t=(1-t)^2,\qquad\text{即}\qquad t^2-3t+1=0.
+\]
+此方程的判别式为 $9-4=5$，根为 $t=\dfrac{3\pm\sqrt5}{2}$；$\sqrt5$ 是无理数，故 $t$ 是无理数（具体地，$0<t<1$ 给出 $t=\dfrac{3-\sqrt5}{2}$）。也可以用有理根定理：整系数方程 $t^2-3t+1=0$ 的有理根只能是 $\pm1$，代入均不成立。
+
+\solhead{杂题}{6}
+$A$ 无理，问分式何时为有理数（分母不为零是题中隐含的）。设
+\[
+r=\frac{aA+b}{cA+d}\in\mathbb{Q}.
+\]
+则 $aA+b=r(cA+d)$，即 $(a-rc)A=rd-b$。若 $a-rc\ne0$，则 $A=(rd-b)/(a-rc)$ 为有理数，矛盾。故 $a=rc$，$b=rd$，即 $(a,b)$ 是 $(c,d)$ 的有理倍数，特别地 $ad-bc=0$。
+
+反之，若 $ad-bc=0$ 且 $(c,d)\ne(0,0)$，则存在有理数 $r$ 使 $(a,b)=r(c,d)$（$c\ne0$ 时取 $r=a/c$ 并由 $ad=bc$ 得 $b=rd$；$c=0$ 时由 $ad=0$ 及分母不为零知 $d\ne0$、$a=0$，取 $r=b/d$）。此时分式恒等于 $r$，是有理数。注意分母确不为零：$c\ne0$ 时 $cA+d=0$ 会给出 $A=-d/c\in\mathbb{Q}$，不可能。
+
+结论：分式为有理数当且仅当 $ad-bc=0$（且分母有意义）。例如 $c=0$ 时须 $a=0$；$a=b=0$ 时分式为 $0$。
+
+\solhead{杂题}{7}
+初等不等式 (1)--(4) 的证明与推导。$a_1,a_2\ge0$，$p,q$ 为正整数。函数 $t\mapsto t^p$ 在 $t\ge0$ 时单调，故 $a_1^p-a_2^p$ 与 $a_1^q-a_2^q$ 同号或同时为零，乘积非负：
+\[
+0\le(a_1^p-a_2^p)(a_1^q-a_2^q)=a_1^{p+q}+a_2^{p+q}-a_1^pa_2^q-a_1^qa_2^p,
+\]
+这就是 (1)。由 (1)，
+\[
+\left(\frac{a_1^p+a_2^p}{2}\right)\left(\frac{a_1^q+a_2^q}{2}\right)
+=\frac14\bigl[a_1^{p+q}+a_2^{p+q}+a_1^pa_2^q+a_1^qa_2^p\bigr]
+\le\frac14\cdot2\bigl(a_1^{p+q}+a_2^{p+q}\bigr),
+\]
+即 (2)。把 (2) 中的指数逐步合并：先对指数 $p+q$ 与 $r$ 用 (2)，再对右端第一个因子用 (2)，如此归纳即得 (3)（对因子个数归纳）。在 (3) 中取全部指数为 $1$、共 $p$ 个因子，左端为 $(a_1^p+a_2^p)/2$，右端为 $\bigl((a_1+a_2)/2\bigr)^p$，即 (4)；这也说明 $t\mapsto t^p$ 是凸函数。$p=q=1$ 时 (1) 化为 $a_1^2+a_2^2\ge2a_1a_2$，即 $\dfrac{a_1+a_2}{2}\ge\sqrt{a_1a_2}$，算术平均数不小于几何平均数。等号在 $a_1=a_2$ 时成立（(1) 中若 $p\ne q$ 且 $a_1\ne a_2$ 则为严格不等式，除非有一数为零等退化情形）。
+
+\solhead{杂题}{8}
+把第 7 题的不等式推广到 $n$ 个数。记 $\sum a^p=a_1^p+\dots+a_n^p$。对每一对 $i<j$ 写出 (1)：
+\[
+a_i^{p+q}+a_j^{p+q}\ge a_i^pa_j^q+a_i^qa_j^p.
+\]
+对全部 $\frac12n(n-1)$ 对求和：左端每个 $a_i^{p+q}$ 出现 $n-1$ 次，得 $(n-1)\sum a^{p+q}$；右端
+\[
+\sum_{i<j}\bigl(a_i^pa_j^q+a_i^qa_j^p\bigr)=\Bigl(\sum a^p\Bigr)\Bigl(\sum a^q\Bigr)-\sum a^{p+q},
+\]
+因为乘积 $\bigl(\sum a^p\bigr)\bigl(\sum a^q\bigr)$ 展开后对角项为 $\sum a^{p+q}$，非对角项恰为上式。于是 $(n-1)\sum a^{p+q}\ge\sum a^p\sum a^q-\sum a^{p+q}$，即 (5)；两边除以 $n^2$ 得 (6)。与第 7 题一样反复应用 (6) 得 (3) 的 $n$ 个数版本
+\[
+\frac{\sum a^{p+q+r+\dots}}{n}\ge
+\frac{\sum a^p}{n}\cdot\frac{\sum a^q}{n}\cdot\frac{\sum a^r}{n}\cdots,
+\]
+取全部指数为 $1$、共 $p$ 个因子得 (7)：$\dfrac{\sum a^p}{n}\ge\Bigl(\dfrac{\sum a}{n}\Bigr)^p$，即 $p$ 次幂平均不小于算术平均数的 $p$ 次幂。
+
+\solhead{杂题}{9}
+$n$ 个非负数的算术--几何平均不等式。设 $G=(a_1\cdots a_n)^{1/n}$。$G=0$ 时几何平均为 $0$，不超过算术平均，结论成立。设 $G>0$，于是每个 $a_i>0$。取最大者 $a_r$ 与最小者 $a_s$，则 $a_r\ge G\ge a_s$。把它们换成 $a_r'=G$，$a_s'=a_ra_s/G$：乘积 $a_r'a_s'=a_ra_s$ 不变，故几何平均仍为 $G$；而
+\[
+a_r'+a_s'-a_r-a_s=G+\frac{a_ra_s}{G}-a_r-a_s=\frac{(a_r-G)(a_s-G)}{G}\le0,
+\]
+故总和（从而算术平均）不增。若尚未全部相等，则 $a_r>G>a_s$（若最大者或最小者等于 $G$，由乘积为 $G^n$ 可知全部等于 $G$），于是这一步新产生至少一个等于 $G$ 的数，且原先等于 $G$ 的数不是最大者也不是最小者，不会被动到。因此至多 $n-1$ 步后全部变为 $G$，算术平均变为 $G$；它在过程中只减不增，故初始算术平均 $\ge G$。等号成立当且仅当一开始全部相等（否则第一步总和严格减小，最终值 $G$ 小于初始算术平均）。
+
+\solhead{杂题}{10}
+施瓦茨（柯西）不等式。原题恒等式右端第二个因子应为 $\sum b_s^2$，且末项求和应限于 $r<s$；正确的拉格朗日恒等式是
+\[
+\left(\sum a_rb_r\right)^2
+=\left(\sum a_r^2\right)\left(\sum b_r^2\right)
+-\sum_{r<s}(a_rb_s-a_sb_r)^2.
+\]
+证明：展开末项，
+\begin{align*}
+\sum_{r<s}(a_rb_s-a_sb_r)^2
+&=\sum_{r<s}\bigl(a_r^2b_s^2+a_s^2b_r^2\bigr)-2\sum_{r<s}a_rb_ra_sb_s\\
+&=\left[\left(\sum a_r^2\right)\left(\sum b_r^2\right)-\sum a_r^2b_r^2\right]
+-\left[\left(\sum a_rb_r\right)^2-\sum a_r^2b_r^2\right],
+\end{align*}
+移项即得恒等式。末项是非负数之和，故
+\[
+\left(\sum a_rb_r\right)^2\le\left(\sum a_r^2\right)\left(\sum b_r^2\right),
+\]
+等号成立当且仅当一切 $a_rb_s-a_sb_r=0$，即两组数成比例。
+% ERRATA: Ex.10 identity as printed: sum a_s^2 should be sum b_s^2; last sum over r<s.
+
+\solhead{杂题}{11}
+估计 $\prod(1+a_i)$（$a_i>0$）。展开左端得 $1+e_1+e_2+\dots+e_n$，其中 $e_k$ 是 $a_1,\dots,a_n$ 的 $k$ 次初等对称和（一切 $k$ 个不同 $a_i$ 的乘积之和），且 $e_1=s_n$。而
+\[
+s_n^k=(a_1+\dots+a_n)^k
+\]
+展开后，$k$ 个下标互不相同的项恰好把 $e_k$ 的每一项重复 $k!$ 次（$k!$ 种排列），其余项（有重复下标者）也都是正数。故 $s_n^k\ge k!\,e_k$，即 $e_k\le s_n^k/k!$。逐项相加：
+\[
+\prod_{i=1}^n(1+a_i)=\sum_{k=0}^n e_k\le\sum_{k=0}^n\frac{s_n^k}{k!},
+\]
+其中 $e_0=1$。这正是要证的不等式（右端是 $e^{s_n}$ 的级数前 $n+1$ 项）。
+
+\solhead{杂题}{12}
+同序排列的切比雪夫求和不等式。$a_i$ 与 $b_i$ 都递减，故对任意 $i,j$，$a_i-a_j$ 与 $b_i-b_j$ 同号或为零，$(a_i-a_j)(b_i-b_j)\ge0$。对一切 $i,j$ 求和并展开：
+\[
+0\le\sum_{i,j}(a_i-a_j)(b_i-b_j)
+=2n\sum_i a_ib_i-2\left(\sum_i a_i\right)\left(\sum_i b_i\right),
+\]
+因为 $\sum_{i,j}a_ib_i=n\sum a_ib_i$，$\sum_{i,j}a_ib_j=\bigl(\sum a_i\bigr)\bigl(\sum b_j\bigr)$，其余两项与之对应相等。两边除以 $2$ 并移项即得
+\[
+\left(\sum a_i\right)\left(\sum b_i\right)\le n\sum a_ib_i.
+\]
+正数条件其实不需要，只需两组数同序（同为递增或同为递减）。
+
+\solhead{杂题}{13}
+加权平均介于最小值与最大值之间。设 $m$ 与 $M$ 分别是 $A,B,\dots,K$ 中最小与最大者。权重 $a,b,\dots,k$ 全为正，故
+\[
+m(a+b+\dots+k)\le aA+bB+\dots+kK\le M(a+b+\dots+k).
+\]
+除以正数 $a+b+\dots+k$，得 $m\le\dfrac{aA+bB+\dots+kK}{a+b+\dots+k}\le M$，即加权平均介于 $m$ 与 $M$ 之间（含端点；取端点当且仅当一切权重对应的值都等于该端点）。
+
+\solhead{杂题}{14}
+不同类根式 $\sqrt p,\sqrt q$（$p,q$ 为正有理数，$\sqrt p,\sqrt q$ 无理且互不为有理倍数）下 $1,\sqrt p,\sqrt q,\sqrt{pq}$ 的线性无关性。把方程分组：
+\[
+(a+b\sqrt p)+(c+d\sqrt p)\sqrt q=0.
+\]
+若 $c+d\sqrt p\ne0$，则 $\sqrt q=-\dfrac{a+b\sqrt p}{c+d\sqrt p}$；分子分母同乘以 $c-d\sqrt p$ 有理化，得 $\sqrt q=M+N\sqrt p$，$M,N$ 为有理数。平方：$q=M^2+N^2p+2MN\sqrt p$。$\sqrt p$ 无理，故 $MN=0$。若 $N=0$，则 $\sqrt q=M$ 为有理数，矛盾；若 $M=0$，则 $\sqrt q=N\sqrt p$，即 $\sqrt p,\sqrt q$ 同类，矛盾。因此 $c+d\sqrt p=0$，进而 $a+b\sqrt p=0$；由 $\sqrt p$ 无理（§14 的定理），$a=b=0$ 且 $c=d=0$。
+% ERRATA: Ex.14 printed hint cannot hold literally for dissimilar surds; grouping proof used instead.
+
+\solhead{杂题}{15}
+$a\sqrt2+b\sqrt3+c\sqrt5=0$（$a,b,c$ 有理）推出 $a=b=c=0$。把一项移到一边再平方：
+\[
+a\sqrt2+b\sqrt3=-c\sqrt5\ \Longrightarrow\ 2a^2+3b^2+2ab\sqrt6=5c^2.
+\]
+$\sqrt6$ 无理，故 $ab=0$。轮换地同样得到 $bc=0$，$ca=0$。若某个系数不为零，例如 $a\ne0$，则由 $ab=ca=0$ 得 $b=c=0$，原式化为 $a\sqrt2=0$，矛盾。故 $a=b=c=0$。
+
+\solhead{杂题}{16}
+化简 $\sqrt p,\sqrt q$ 的多项式。每一项 $A(\sqrt p)^m(\sqrt q)^n$ 中，$(\sqrt p)^m$ 当 $m$ 为偶数时是有理数 $p^{m/2}$，当 $m$ 为奇数时是 $p^{(m-1)/2}\sqrt p$；对 $(\sqrt q)^n$ 同理。于是每一项都是有理数乘以 $1,\sqrt p,\sqrt q,\sqrt{pq}$ 之一（$\sqrt p\cdot\sqrt q=\sqrt{pq}$，$p,q>0$）。把同类项合并，整个多项式化为 $a+b\sqrt p+c\sqrt q+d\sqrt{pq}$，$a,b,c,d$ 为有理数。
+
+\solhead{杂题}{17}
+把分式化为 $A+B\sqrt p+C\sqrt q+D\sqrt{pq}$ 的形式（分母不为零）。按题中提示，先把分子分母同乘以 $d+e\sqrt p-f\sqrt q$：
+\[
+\frac{a+b\sqrt p+c\sqrt q}{d+e\sqrt p+f\sqrt q}
+=\frac{\alpha+\beta\sqrt p+\gamma\sqrt q+\delta\sqrt{pq}}{\epsilon+\zeta\sqrt p},
+\]
+其中 $\alpha,\beta,\gamma,\delta,\epsilon,\zeta$ 都是有理数（分子用第 16 题化简，分母 $(d+e\sqrt p)^2-f^2q=\epsilon+\zeta\sqrt p$）。再把分子分母同乘以 $\epsilon-\zeta\sqrt p$，分母化为有理数 $\epsilon^2-\zeta^2p$，分子由第 16 题仍是所要求的形式，除以该有理数即得结果。（若某一步的共轭因子为零，改换先消去 $\sqrt p$ 或用下述看法：形如 $a+b\sqrt p+c\sqrt q+d\sqrt{pq}$ 的数全体构成 $\mathbb{Q}$ 上的有限维向量空间且对乘法封闭，乘以一个非零元是单射线性映射、从而是满射，故其逆元仍在该集合中。）
+
+例：$\dfrac{1}{1+\sqrt2+\sqrt3}$。分子分母同乘以 $1+\sqrt2-\sqrt3$，分母为 $(1+\sqrt2)^2-3=2\sqrt2$；再同乘以 $\sqrt2$：
+\[
+\frac{1+\sqrt2-\sqrt3}{2\sqrt2}=\frac{\sqrt2+2-\sqrt6}{4}
+=\frac12+\frac14\sqrt2-\frac14\sqrt6,
+\]
+与题中给出的结果一致。
+
+\solhead{杂题}{18}
+由 $(ay-bx)^2+4(a-x)(b-y)=0$（$a,b,x,y$ 有理）推出结论。设 $X=a-x$，$Y=b-y$。则 $ay-bx=bX-aY$（因为 $ay-bx=a(b-Y)-b(a-X)$），方程化为
+\[
+(bX-aY)^2+4XY=b^2X^2+(4-2ab)XY+a^2Y^2=0.\qquad (*)
+\]
+若 $X=Y=0$，即情形 (i) $x=a$，$y=b$。以下设 $(X,Y)\ne(0,0)$，证 (ii)。
+
+若 $Y=0$，$X\ne0$，由 (*) 得 $b=0$；此时 $y=b=0$，故 $1-ab=1$，$1-xy=1$，都是有理数的平方。若 $X=0$，$Y\ne0$，由 (*) 得 $a=0$；此时 $x=a=0$，同样 $1-ab=1-xy=1$。
+
+若 $X,Y$ 都不为零，令 $t=X/Y\in\mathbb{Q}$，(*) 除以 $Y^2$ 得 $b^2t^2+(4-2ab)t+a^2=0$。对二次式 $At^2+Bt+C=0$ 有 $(2At+B)^2=B^2-4AC$，故判别式
+\[
+(4-2ab)^2-4a^2b^2=16(1-ab)
+\]
+是有理数的平方，于是 $1-ab$ 是有理数的平方。原方程在交换 $(a,b)$ 与 $(x,y)$ 后不变（$ay-bx$ 变号、平方不变，$(a-x)(b-y)$ 不变），同一论证给出 $1-xy$ 是有理数的平方。这就是情形 (ii)。
+
+\solhead{杂题}{19}
+两条二次曲线交点的有理性推出两个判别式型表达式为有理数的平方。须按原意理解：方程组确有解，且“所有值”指全部代数解（包括复解）都是有理数；只要求实解有理、或无解时结论可以不成立。记两式为 $Q_1(x,y)=1$，$Q_2(x,y)=1$。相减得齐次方程
+\[
+D(x,y):=(a-a')x^2+2(h-h')xy+(b-b')y^2=0.\qquad (1)
+\]
+若 $a=a'$，$h=h'$，$b=b'$，两个表达式都为 $0$，结论成立。以下设 $D$ 不恒为零。解 $(x,y)\ne(0,0)$（因 $Q_1=1$），且为有理数。
+
+第一个表达式 $E_1=(h-h')^2-(a-a')(b-b')$。若有解满足 $x=0$，$y\ne0$，由 (1) 得 $b=b'$，于是 $E_1=(h-h')^2$；若 $y=0$，$x\ne0$，得 $a=a'$，$E_1=(h-h')^2$。若 $x,y$ 都不为零，令 $t=y/x\in\mathbb{Q}$，(1) 化为 $(b-b')t^2+2(h-h')t+(a-a')=0$，其判别式 $4E_1$ 等于 $\bigl(2(b-b')t+2(h-h')\bigr)^2$（同第 18 题），故 $E_1$ 是有理数的平方。
+
+第二个表达式 $E_2=(ab'-a'b)^2+4(ah'-a'h)(bh'-b'h)$。先设 $b\ne b'$。记 $D_1(t)=(b-b')t^2+2(h-h')t+(a-a')$，$Q(t)=a+2ht+bt^2$（即 $Q_1(1,t)$）。直接展开可验证结式恒等式
+\[
+E_2=(b-b')^2\,Q(t_1)Q(t_2),
+\]
+其中 $t_1,t_2$ 是 $D_1(t)=0$ 的两根（重根时照算）。对每个 $t_i$：若 $Q(t_i)=0$，则 $E_2=0$，结论成立；若 $Q(t_i)\ne0$，直线 $y=t_ix$ 上满足 $Q_1=1$ 的点由 $x^2Q(t_i)=1$ 给出，确有（复）解，按假设 $x$ 为有理数且 $x\ne0$，故 $Q(t_i)=1/x^2$ 是有理数的平方。于是 $E_2$ 是有理数的平方。
+
+再设 $b=b'$。若还有 $h=h'$，则 $E_2=b^2(a-a')^2$，结论成立。设 $h\ne h'$。此时 (1) 为 $x\bigl[(a-a')x+2(h-h')y\bigr]=0$。若 $b=0$，直接算得 $E_2=0$。设 $b\ne0$：方向 $x=0$ 给出 $by^2=1$，按假设 $y$ 有理，故 $b=1/y^2$ 是有理数的平方；另一方向 $y=t_0x$，$t_0=-\dfrac{a-a'}{2(h-h')}$，同上 $Q(t_0)$ 或为 $0$ 或为有理数的平方。恒等式 $E_2=4(h-h')^2\,b\,Q(t_0)$（直接展开验证）给出 $E_2$ 是有理数的平方。证毕。
+% ERRATA: Ex.19 needs existence of solutions and all (complex) solutions rational.
+
+\solhead{杂题}{20}
+用 $t=\sqrt2+\sqrt3$ 表示 $\sqrt2,\sqrt3$。$t^3=(\sqrt2+\sqrt3)^3=2\sqrt2+6\sqrt3+9\sqrt2+3\sqrt3=11\sqrt2+9\sqrt3$。与 $t=\sqrt2+\sqrt3$ 联立解出
+\[
+\sqrt2=\frac{t^3-9t}{2},\qquad \sqrt3=\frac{11t-t^3}{2},
+\]
+都是 $t$ 的有理系数三次多项式。又
+\[
+(3+\sqrt2-\sqrt6)(1+\sqrt2+\sqrt3)
+=3+3\sqrt2+3\sqrt3+\sqrt2+2+\sqrt6-\sqrt6-2\sqrt3-3\sqrt2
+=5+\sqrt2+\sqrt3,
+\]
+故 $\sqrt2-\sqrt6+3=\dfrac{t+5}{t+1}$，是 $t$ 的两个一次函数之比。
+
+\solhead{杂题}{21}
+化简根式和。设 $u=\sqrt{a-m^2}\ge0$（题设 $a>m^2$）。则
+\[
+a\pm2mu=m^2+u^2\pm2mu=(m\pm u)^2,
+\]
+故所求表达式等于 $|m+u|+|m-u|=2\max(|m|,u)$。若 $m^2>u^2=a-m^2$，即 $m^2<a<2m^2$，它等于 $2|m|$；若 $a>2m^2$，即 $u>|m|$，它等于 $2u=2\sqrt{a-m^2}$。题中写 $2m$ 是假定了 $m>0$；一般情形第一种情况应为 $2|m|$。
+% ERRATA: Ex.21 value 2m assumes m>0; generally 2|m|.
+
+\solhead{杂题}{22}
+化简 $\sqrt[3]{2}$ 及 $\sqrt[m]{p}$ 的多项式。对 $\alpha=\sqrt[3]{2}$，$\alpha^3=2$，故 $\alpha^{3k+r}=2^k\alpha^r$（$r=0,1,2$），多项式中一切高于二次的幂都可降下来，合并同类项得 $a+b\sqrt[3]{2}+c\sqrt[3]{4}$，$a,b,c$ 有理。
+
+一般情形即题中给出的证明：$\alpha=\sqrt[m]{p}$ 的多项式形如 $b_0+b_1\alpha+\dots+b_k\alpha^k$，$b_i$ 有理。$k\le m-1$ 时已是所要求的形式；$k>m-1$ 时，对任一 $r>m-1$ 写 $r=\lambda m+s$，$0\le s\le m-1$，则 $\alpha^r=\alpha^{\lambda m+s}=p^\lambda\alpha^s$（$p$ 有理），于是高于 $m-1$ 次的幂全部消去，得到 $a_0+a_1\alpha+\dots+a_{m-1}\alpha^{m-1}$，诸 $a_i$ 有理。
+
+\solhead{杂题}{23}
+把两式化为 $a+b\sqrt[3]{2}+c\sqrt[3]{4}$。记 $u=\sqrt[3]{2}$，$u^3=2$，$u^4=2u$，$u^5=2u^2$。由二项式定理，
+\[
+(u-1)^5=u^5-5u^4+10u^3-10u^2+5u-1
+=2u^2-10u+20-10u^2+5u-1=19-5u-8u^2,
+\]
+即 $(\sqrt[3]{2}-1)^5=19-5\sqrt[3]{2}-8\sqrt[3]{4}$。
+
+第二个式子分子分母同乘以 $u^2-u+1$（注意 $(u+1)(u^2-u+1)=u^3+1=3$）：
+\[
+\frac{u-1}{u+1}=\frac{(u-1)(u^2-u+1)}{3}
+=\frac{u^3-2u^2+2u-1}{3}=\frac{1+2u-2u^2}{3},
+\]
+即 $\dfrac{\sqrt[3]{2}-1}{\sqrt[3]{2}+1}=\dfrac13+\dfrac23\sqrt[3]{2}-\dfrac23\sqrt[3]{4}$。
+
+\solhead{杂题}{24}
+$1,\sqrt[3]{2},\sqrt[3]{4}$ 在 $\mathbb{Q}$ 上线性无关。按题中提示：设 $y=\sqrt[3]{2}$，$cy^2+by+a=0$。乘以 $y$ 并用 $y^3=2$ 得 $ay^2+2cy+2b=0$。前式乘以 $a$、后式乘以 $c$ 再相减，消去 $y^2$ 项：
+\[
+(ab-2c^2)y+(a^2-2bc)=0.
+\]
+若 $ab-2c^2\ne0$，则 $y$ 为有理数，矛盾；故 $ab-2c^2=0$ 且 $a^2-2bc=0$，即 $ab=2c^2$，$a^4=4b^2c^2$。若 $a,b$ 都不为零，则 $c\ne0$（否则 $ab=0$），两式相除得 $a^3=2b^3$，即 $(a/b)^3=2$，与 $\sqrt[3]{2}$ 无理矛盾。故 $ab=0$，从而 $c=0$，原式化为 $a+by=0$，由 $y$ 无理得 $a=b=0$。于是 $a=b=c=0$。推论（表示的唯一性）由两式相减即得。
+
+须指出：题中方括号里“$p$ 不是完全 $m$ 次幂则 $a_0=\dots=a_{m-1}=0$”的一般断言按字面不成立。例如 $m=4$，$p=4$ 不是完全四次幂，但 $\alpha=\sqrt[4]{4}=\sqrt2$，$-2+\alpha^2=0$ 是非平凡关系。需要更强的条件（如 $p$ 无平方因子等）才有此结论。
+% ERRATA: Ex.24 bracketed generalisation false as stated (m=4,p=4).
+
+\solhead{杂题}{25}
+$A+\sqrt[3]{B}=C+\sqrt[3]{D}$（$A,B,C,D$ 为有理数，题中隐含）时的两种可能。记 $u=\sqrt[3]{B}$，$v=\sqrt[3]{D}$，$r=C-A\in\mathbb{Q}$，则 $u-v=r$。若 $r=0$，则 $u=v$，即 $B=D$，且 $A=C$，为第一种情形。设 $r\ne0$，则 $u=v+r$，立方得
+\[
+B=D+3rv^2+3r^2v+r^3,\qquad\text{即}\qquad
+v^2+rv+k=0,\quad k=\frac{D+r^3-B}{3r}\in\mathbb{Q}.
+\]
+再乘以 $v$ 并用 $v^3=D$ 与 $v^2=-rv-k$ 代入：
+\[
+0=v^3+rv^2+kv=D+r(-rv-k)+kv=(D-rk)+(k-r^2)v.
+\]
+若 $k\ne r^2$，则 $v=-(D-rk)/(k-r^2)$ 为有理数，于是 $u=v+r$ 也有理，$B=u^3$，$D=v^3$ 都是有理数的立方，为第二种情形。若 $k=r^2$，则 $v$ 满足 $v^2+rv+r^2=0$，判别式 $-3r^2<0$，与 $v$ 为实数矛盾。故只能是前两种情形之一。
+
+\solhead{杂题}{26}
+$\sqrt[3]{A}+\sqrt[3]{B}+\sqrt[3]{C}=0$（$A,B,C$ 为有理数，题中隐含）时的两种可能。记 $x=\sqrt[3]{A}$，$y=\sqrt[3]{B}$，$z=\sqrt[3]{C}$。若 $A,B,C$ 中有一个为零，例如 $C=0$，则 $x+y=0$，即 $A=-B$，为第一种情形。以下设三者都不为零，则 $x,y,z$ 都不为零。令 $u=x/z$，$v=y/z$，则 $u+v=-1$，$u^3=A/C$，$v^3=B/C$ 为有理数。由 $(u+v)^3=u^3+v^3+3uv(u+v)$ 得 $-1=u^3+v^3-3uv$，故 $uv=(u^3+v^3+1)/3$ 为有理数，记作 $k$。于是 $u$ 满足 $u^2+u+k=0$（因为 $u,v$ 是 $t^2-(u+v)t+uv=t^2+t+k$ 的两根），即 $u^2=-u-k$；再乘以 $u$：$u^3=-u^2-ku=(1-k)u+k$。若 $k\ne1$，则 $u=(u^3-k)/(1-k)$ 为有理数（$u^3=A/C$ 有理），$v=-1-u$ 也有理。若 $k=1$，则 $u$ 满足 $u^2+u+1=0$，无实根，与 $u$ 为实数矛盾。故 $x=uz$，$y=vz$，$z=1\cdot z$ 都是同一个根式 $\sqrt[3]{C}$ 的有理倍数，为第二种情形。
+
+\solhead{杂题}{27}
+求 $\sqrt[3]{7+5\sqrt2}=\alpha+\beta\sqrt2$（$\alpha,\beta$ 有理）。试 $\alpha=\beta=1$：
+\[
+(1+\sqrt2)^3=1+3\sqrt2+3\cdot2+2\sqrt2=7+5\sqrt2.
+\]
+实立方根唯一，故 $\sqrt[3]{7+5\sqrt2}=1+\sqrt2$，即 $\alpha=1$，$\beta=1$；由 $\sqrt2$ 无理，表示唯一。
+
+\solhead{杂题}{28}
+本题按原书印作系数 $\dfrac{9b^3+a}{3b}$ 是错误的，正确系数应为 $\dfrac{8b^3+a}{3b}$，且须假定 $a,b$ 为有理数。先证改正后的命题。条件 $(a-b^3)b>0$ 给出 $\dfrac{a-b^3}{3b}>0$，记 $t=\sqrt{\dfrac{a-b^3}{3b}}$。则
+\[
+(b+t)^3=b^3+3bt^2+(3b^2+t^2)t
+=b^3+(a-b^3)+\left(3b^2+\frac{a-b^3}{3b}\right)t
+=a+\frac{8b^3+a}{3b}\,t,
+\]
+同理 $(b-t)^3=a-\dfrac{8b^3+a}{3b}t$。取实立方根，两式分别给出 $b+t$ 与 $b-t$，其和为 $2b$，是有理数。这正是提示所说的形式（$\alpha=b$，$\beta=\pm1$）。
+
+原印的 $9b^3+a$ 给出反例：取 $a=4$，$b=1$（满足 $(a-b^3)b=3>0$），表达式为 $s=\sqrt[3]{4+\frac{13}{3}}+\sqrt[3]{4-\frac{13}{3}}$。记两立方根为 $U,V$，则 $U^3+V^3=8$，$U^3V^3=16-\left(\dfrac{13}{3}\right)^2=-\dfrac{25}{9}$，故 $s^3=8+3s\sqrt[3]{-25/9}$。若 $s$ 有理，则 $s\ne0$（否则 $s^3=0\ne8$），于是 $\sqrt[3]{-25/9}=(s^3-8)/(3s)$ 为有理数；但 $-25/9$ 不是有理数的立方，矛盾。故原印命题不成立，$9$ 应为 $8$。
+% ERRATA: Ex.28 coefficient 9b^3+a should be 8b^3+a; a,b rational assumed.
+
+\solhead{杂题}{29}
+$\alpha=\sqrt[n]{p}$ 的多项式满足有理系数 $n$ 次方程。设该多项式的值为 $x$。由第 22 题，$1,x,x^2,\dots,x^n$ 中的每一个都可表示成 $c_0+c_1\alpha+\dots+c_{n-1}\alpha^{n-1}$ 的形式，诸 $c_i$ 为有理数，即对应于 $\mathbb{Q}^n$ 中的一个向量。$n+1$ 个向量必线性相关，故存在不全为零的有理数 $d_0,d_1,\dots,d_n$ 使 $d_0+d_1x+\dots+d_nx^n=0$；这是一个次数至多为 $n$ 的非零有理系数方程，$x$ 是它的根。若其次数 $d<n$，两边乘以 $x^{\,n-d}$ 即得 $x$ 满足的 $n$ 次方程。
+
+题中提示的行列式方法与此相同：把 $x,x^2,\dots,x^n$ 按 $1,\alpha,\dots,\alpha^{n-1}$ 展开（提示中 $x^2,\dots,x^n$ 的展开式里印作 $a$ 处应为 $\alpha$），取第一列的余子式 $L_1,\dots,L_n$ 作系数，则 $L_1x+\dots+L_nx^n$ 中 $\alpha,\dots,\alpha^{n-1}$ 的系数都是有两列相同的行列式、为零，常数项为行列式 $\Delta$，得 $L_nx^n+\dots+L_1x-\Delta=0$。退化情形（诸 $L_i$ 与 $\Delta$ 全为零）由上面 $n+1$ 个数线性相关的论证一并处理。
+% ERRATA: Ex.29 hint prints a for alpha; degenerate case needs supplement.
+
+\solhead{杂题}{30}
+把第 29 题的方法用于 $x=p+\sqrt q$（$p,q$ 有理），推出 §14 的定理。$x$ 是 $\sqrt q$ 的多项式，由第 29 题（$n=2$）满足有理系数二次方程；具体地 $(x-p)^2=q$，即
+\[
+x^2-2px+p^2-q=0.
+\]
+现设 $A+\sqrt B=C+\sqrt D$（$A,B,C,D$ 有理，$B,D\ge0$），记共同值为 $x$。则 $x$ 同时满足
+\[
+x^2-2Ax+A^2-B=0,\qquad x^2-2Cx+C^2-D=0.
+\]
+两式相减：$2(C-A)x+(A^2-B-C^2+D)=0$。若 $A\ne C$，则 $x$ 为有理数，于是 $\sqrt B=x-A$，$\sqrt D=x-C$ 都是有理数，即 $B,D$ 都是有理数的平方。若 $A=C$，由 $A+\sqrt B=C+\sqrt D$ 得 $\sqrt B=\sqrt D$，即 $B=D$。这正是 §14 的定理：或者 $A=C$ 且 $B=D$，或者 $B,D$ 都是有理数的平方。
+
+\solhead{杂题}{31}
+验证 $y=a+bp^{1/3}+cp^{2/3}$ 满足所给三次方程。记 $u=bp^{1/3}$，$v=cp^{2/3}$，则 $u^3=b^3p$，$v^3=c^3p^2$，$uv=bcp$。令 $z=y-a=u+v$，则
+\[
+z^3=u^3+v^3+3uv(u+v)=b^3p+c^3p^2+3bcp\,z.
+\]
+即 $(y-a)^3-3bcp(y-a)-b^3p-c^3p^2=0$。展开：
+\[
+y^3-3ay^2+3a^2y-a^3-3bcpy+3abcp-b^3p-c^3p^2=0,
+\]
+整理即
+\[
+y^{3} - 3ay^{2} + 3y(a^{2} - bcp) - a^{3} - b^{3}p - c^{3}p^{2} + 3abcp = 0,
+\]
+正是所要的方程。
+
+\solhead{杂题}{32}
+代数数在乘以有理数、取有理次幂下封闭。设 $x$ 满足整系数方程 $a_0x^n+a_1x^{n-1}+\dots+a_n=0$（$a_0\ne0$）。（按现代用法，有理数本身也算代数数；原题把代数数定义为满足此类方程的无理数，下面的结论在 $kx$ 或 $x^{m/n}$ 为有理数时应理解为它们满足整系数方程。）
+
+$kx$：$k=0$ 时 $kx=0$ 满足方程 $x=0$。$k\ne0$ 时令 $y=kx$，把 $x=y/k$ 代入并乘以 $k^n$，得 $a_0y^n+a_1ky^{n-1}+\dots+a_nk^n=0$，系数为有理数；再乘以系数的公分母即得整系数方程，$y=kx$ 是它的根。
+
+$x^{m/n}$：设 $y=x^{m/n}$（取实根，并假定它有意义；$m<0$ 时须 $x\ne0$），即 $y^n=x^m$（$n>0$，$m$ 的符号可吸收到指数中讨论；$m=0$ 时 $y=1$）。先看 $x^m$：它是对 $x$ 的方程与 $t^m-z=0$ 消去 $t$ 的结式（关于 $z$ 的非零有理系数多项式，其根为 $x$ 的各共轭的 $m$ 次幂）的根，故 $x^m$ 是代数数，设它满足 $Q(z)=0$；则 $y$ 满足 $Q(y^n)=0$，仍是整系数（清分母后）方程。故 $x^{m/n}$ 是代数数。等价地，$\mathbb{Q}(x,y)$ 是 $\mathbb{Q}$ 的有限维扩域，$1,y,y^2,\dots$ 必线性相关。
+
+\solhead{杂题}{33}
+代数数对四则运算封闭。设 $x,y$ 分别满足 $m$ 次、$n$ 次整系数方程。考虑由一切 $x^iy^j$（$0\le i<m$，$0\le j<n$）张成的 $\mathbb{Q}$ 向量空间 $V$：用 $x,y$ 的方程可把 $x$ 的 $m$ 次及更高次幂、$y$ 的 $n$ 次及更高次幂降下来，故 $V$ 对乘以 $x$ 或 $y$ 封闭，从而对乘以 $x+y$，$x-y$，$xy$ 也封闭；$V$ 是有限维的（维数至多 $mn$）。对 $z=x+y$（或 $x-y$，$xy$），$1,z,z^2,\dots$ 都在 $V$ 中，必在 $\mathbb{Q}$ 上线性相关，即 $z$ 满足非零有理系数方程，清分母得整系数方程，故 $z$ 是代数数。这正是题中提示的消元法的内容：例如 $z=x+y$ 时在 $y$ 的方程中代入 $y=z-x$ 再与 $x$ 的方程消去 $x$（结式），所得关于 $z$ 的多项式不恒为零。
+
+$x/y$（须 $y\ne0$）：先看 $1/y$。$y$ 的方程 $b_0y^n+b_1y^{n-1}+\dots+b_n=0$ 两边除以 $y^n$，得 $b_n(1/y)^n+\dots+b_1(1/y)+b_0=0$；若 $b_n=0$，先从原方程中约去 $y$ 的幂（$y\ne0$）使常数项不为零再做此事。于是 $1/y$ 是代数数，$x/y=x\cdot(1/y)$ 由乘法封闭性也是代数数。
+
+\solhead{杂题}{34}
+系数为代数数的方程的根是代数数。须假定多项式不恒为零（例如 $a_0\ne0$）；否则 $x$ 不受任何限制，可以是超越数。设 $a_0x^n+\dots+a_n=0$，诸 $a_i$ 为代数数且不全为零。把诸 $a_i$ 逐个添入 $\mathbb{Q}$：每个 $a_i$ 满足整系数方程，故每一步都是有限维扩域；再添入 $x$，它满足以已添入元素为系数的 $n$ 次（或更低次）方程，故 $\mathbb{Q}(a_0,\dots,a_n,x)$ 在 $\mathbb{Q}$ 上有限维。于是 $1,x,x^2,\dots$ 在 $\mathbb{Q}$ 上线性相关，$x$ 满足非零有理系数方程，清分母后为整系数方程，即 $x$ 是代数数。题中提示的消元法（在 $x$ 的方程与诸 $a_r$ 的整系数方程之间逐个消去 $a_0,\dots,a_n$）得到的是同一个结论，结式不恒为零保证消元后确有非平凡方程。
+% ERRATA: Ex.34 needs polynomial not identically zero.
+
+\solhead{杂题}{35}
+消去 $\sqrt2,\sqrt3$，求 $x$ 满足的有理系数方程，其中 $x^2-2\sqrt2\,x+\sqrt3=0$。把 $\sqrt2,\sqrt3$ 的符号各取正负，作四个共轭式之积：
+\[
+\prod_{\varepsilon=\pm1}\prod_{\delta=\pm1}\bigl(x^2-2\varepsilon\sqrt2\,x+\delta\sqrt3\bigr).
+\]
+先对 $\delta$ 取积：$(x^2-2\varepsilon\sqrt2\,x)^2-3=x^4-4\varepsilon\sqrt2\,x^3+8x^2-3$。再对 $\varepsilon$ 取积：
+\[
+\bigl(x^4+8x^2-3\bigr)^2-\bigl(4\sqrt2\,x^3\bigr)^2
+=x^8-16x^6+58x^4-48x^2+9.
+\]
+$x$ 使四个因子之一为零，故满足
+\[
+x^{8} - 16x^{6} + 58x^{4} - 48x^{2} + 9 = 0,
+\]
+与题中给出的结果一致。也可以直接消元：由 $(x^2+\sqrt3)=2\sqrt2\,x$ 平方得 $x^4-8x^2+3=-2\sqrt3\,x^2$，再平方得 $(x^4-8x^2+3)^2=12x^4$，展开即同一方程。
+
+\solhead{杂题}{36}
+求四个数满足的有理系数方程，逐个消去根式。
+
+(1) $z=1+\sqrt2+\sqrt3$。$z-1=\sqrt2+\sqrt3$，平方得 $(z-1)^2=5+2\sqrt6$，再平方：$\bigl((z-1)^2-5\bigr)^2=24$。展开：
+\[
+z^4-4z^3-4z^2+16z-8=0.
+\]
+
+(2) $z=\dfrac{\sqrt3+\sqrt2}{\sqrt3-\sqrt2}$。分子分母同乘以 $\sqrt3+\sqrt2$，分母为 $3-2=1$，得 $z=(\sqrt3+\sqrt2)^2=5+2\sqrt6$。故 $(z-5)^2=24$，即
+\[
+z^2-10z+1=0.
+\]
+
+(3) $z=\sqrt{\sqrt3+\sqrt2}+\sqrt{\sqrt3-\sqrt2}$。平方：
+\[
+z^2=2\sqrt3+2\sqrt{(\sqrt3)^2-(\sqrt2)^2}=2\sqrt3+2.
+\]
+故 $(z^2-2)^2=12$，即
+\[
+z^4-4z^2-8=0.
+\]
+
+(4) $z=\sqrt[3]{2}+\sqrt[3]{3}$。记 $u=\sqrt[3]{2}$，$v=\sqrt[3]{3}$，则 $uv=\sqrt[3]{6}$，
+\[
+z^3=u^3+v^3+3uv(u+v)=5+3\sqrt[3]{6}\,z.
+\]
+于是 $z^3-5=3\sqrt[3]{6}\,z$，立方得 $(z^3-5)^3=27\cdot6\,z^3=162z^3$，展开：
+\[
+z^9-15z^6-87z^3-125=0.
+\]
+
+\solhead{杂题}{37}
+由 $x^3=x+1$ 推出 $x^{3n}$ 的表示与递推式。先注意 $x\ne0$（否则 $0=1$），且由 $x^3=x+1$ 除以 $x$ 得 $x^2=1+\dfrac1x$。对 $n$ 归纳：$n=0$ 时 $x^0=1$，取 $a_0=0$，$b_0=1$，$c_0=0$。设 $x^{3n}=a_nx+b_n+c_n/x$，则
+\begin{align*}
+x^{3n+3}&=(x+1)\left(a_nx+b_n+\frac{c_n}{x}\right)
+=a_nx^2+(a_n+b_n)x+(b_n+c_n)+\frac{c_n}{x}\\
+&=a_n\left(1+\frac1x\right)+(a_n+b_n)x+(b_n+c_n)+\frac{c_n}{x}\\
+&=(a_n+b_n)x+(a_n+b_n+c_n)+\frac{a_n+c_n}{x}.
+\end{align*}
+故 $x^{3(n+1)}=a_{n+1}x+b_{n+1}+c_{n+1}/x$，其中
+\[
+a_{n+1}=a_n+b_n,\qquad b_{n+1}=a_n+b_n+c_n,\qquad c_{n+1}=a_n+c_n,
+\]
+正是所要的递推式。
+
+\solhead{杂题}{38}
+由六次方程推出 $y=x^4-x^2+x-1$ 满足二次方程。直接展开可验证恒等式
+\[
+y^2+y+1=(x^2-x+1)\bigl(x^6+x^5-2x^4-x^3+x^2+1\bigr),
+\]
+其中 $y=x^4-x^2+x-1$（把左端展开为 $x$ 的多项式，或用右端因子做多项式除法，即可核对）。由假设，右端第二个因子为零，故 $y^2+y+1=0$，即 $y$ 满足有理系数二次方程 $y^2+y+1=0$，与题中给出的结果一致。
+
+
