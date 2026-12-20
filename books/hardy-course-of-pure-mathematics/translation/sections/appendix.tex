@@ -1,0 +1,499 @@
+% Assembled by assemble.py from sections/chunks/appendix-*.tex
+% Edit the chunk files, then re-run assemble.py.
+
+% ===== appendix-01.tex =====
+\chapter*{附录 I\quad 每一个方程都有根的证明}
+（对应第 III、IV、V 章）
+
+设
+\[
+Z=P(z)=\alpha_{0}z^{n}+\alpha_{1}z^{n-1}+\dots+\alpha_{n}
+\]
+是 $z$ 的一个多项式，系数为实数或复数。我们可以用两个平面上的点来表示 $z$ 与 $Z$ 的值，这两个平面可分别称为 $z$ 平面与 $Z$ 平面。显然，若 $z$ 在 $z$ 平面内描出一条闭路 $\gamma$，则 $Z$ 在 $Z$ 平面内描出一条相应的闭路 $\Gamma$。我们暂时假定路 $\Gamma$ 不经过原点。
+
+对 $Z$ 的每一个值，都有无穷多个 $\operatorname{am}Z$ 的值与之对应，彼此相差 $2\pi$ 的倍数；当 $Z$ 描出 $\Gamma$ 时，这些值中的每一个都连续地变化。\footnote{我们正是在这里假定 $\Gamma$ 不经过原点。}我们可以为 $\Gamma$ 的每一点选定 $\operatorname{am}Z$ 的一个特定值：先为 $Z$ 的初始值选定一个特定值，然后当 $Z$ 沿 $\Gamma$ 移动时，追踪这个值的连续变化。在下文的论证中，我们用「$Z$ 的辐角」这一说法以及公式 $\operatorname{am}Z$ 来表示这样选定的 $Z$ 的辐角的特定值。这样，$\operatorname{am}Z$ 就表示 $X$ 与 $Y$（即 $Z$ 的实部与虚部）的一个单值连续函数。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+\begin{scope}
+\draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$x$};
+\draw[->,gray] (0,-2.0) -- (0,2.2) node[above] {$y$};
+\draw[deepblue,very thick,fill=lightblue,fill opacity=0.45]
+  plot[smooth cycle] coordinates {(-1.5,-0.6) (-0.7,1.2) (0.8,1.5) (1.6,0.3) (0.9,-1.1) (-0.6,-1.4)};
+\draw[->,deepblue,very thick] (0.8,1.5) -- (1.35,1.05);
+\node[deepblue] at (1.75,1.25) {$\gamma$};
+\node at (0,-2.35) {$z$ 平面};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$X$};
+\draw[->,gray] (0,-2.0) -- (0,2.2) node[above] {$Y$};
+\draw[softorange,very thick,fill=lightorange,fill opacity=0.55]
+  plot[smooth cycle] coordinates {(-1.4,-1.0) (-1.7,0.7) (-0.4,1.6) (1.2,1.2) (1.6,-0.4) (0.5,-1.4)};
+\draw[->,softorange,very thick] (1.2,1.2) -- (1.58,0.55);
+\fill[softred] (0,0) circle (2pt);
+\node[softred,below left] at (0,0) {原点};
+\node[softorange] at (1.85,1.3) {$\Gamma$};
+\node at (0,-2.35) {$Z$ 平面};
+\end{scope}
+\draw[->,softpurple,very thick] (2.9,0.4) -- (3.9,0.4) node[midway,above] {$Z=P(z)$};
+\end{tikzpicture}
+\caption{图 A：$z$ 在 $z$ 平面内描出闭路 $\gamma$ 时，$Z=P(z)$ 在 $Z$ 平面内描出相应的闭路 $\Gamma$（示意图）}
+\end{figure}
+
+当 $Z$ 描出 $\Gamma$ 后回到原来的位置时，它的辐角可能与原来相同——若 $\Gamma$ 不包围原点，如图 B 中的路（甲）那样，则必然如此；也可能与原来的值相差 $2\pi$ 的某个倍数。例如，若它的路如图 B 中的（乙）那样，沿正方向绕原点一周，则它的辐角将增加 $2\pi$。这些说法不仅适用于 $\Gamma$，也适用于 $Z$ 平面内任何不经过原点的闭围道。与任何这样一条围道相联系，有一个数，我们可以称之为「$Z$ 描出该围道时 $\operatorname{am}Z$ 的增量」；这个数与最初为 $Z$ 的辐角选定的特定值无关。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+\begin{scope}
+\draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$X$};
+\draw[->,gray] (0,-2.0) -- (0,2.2) node[above] {$Y$};
+\fill[softred] (0,0) circle (2pt);
+\node[softred,below left] at (0,0) {原点};
+\draw[deepblue,very thick,fill=lightblue,fill opacity=0.45]
+  (1.35,0.55) ellipse (0.85 and 0.65);
+\draw[->,deepblue,very thick] (2.2,0.55) -- (2.05,1.05);
+\node[deepblue] at (1.35,0.55) {（甲）};
+\node at (0,-2.35) {不包围原点：增量为 $0$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$X$};
+\draw[->,gray] (0,-2.0) -- (0,2.2) node[above] {$Y$};
+\fill[softred] (0,0) circle (2pt);
+\node[softred,below left] at (0,0) {原点};
+\draw[softgreen,very thick,fill=lightgreen,fill opacity=0.45]
+  (0,0) ellipse (1.55 and 1.25);
+\draw[->,softgreen,very thick] (1.55,0) -- (1.35,0.65);
+\node[softgreen] at (0.85,-0.75) {（乙）};
+\node at (0,-2.35) {正向绕原点一周：增量为 $2\pi$};
+\end{scope}
+\end{tikzpicture}
+\caption{图 B：（甲）不包围原点的闭路，辐角增量为 $0$；（乙）沿正方向绕原点一周的闭路，辐角增量为 $2\pi$（示意图）}
+\end{figure}
+
+我们现在证明：
+\begin{theorem}
+若 $Z$ 回到原来的位置时其辐角与原来不同，则 $z$ 的路的内部或其上至少含有一点，在该点 $Z=0$。
+\end{theorem}
+
+我们可以用间距为 $\delta_{1}$ 的、与坐标轴平行的直线把 $\gamma$ 分成若干条较小的围道，如图 C 所示。\footnote{给出这些平行线的明确作法并无困难：最自然的做法是画出所有直线 $x=k\delta_{1}$、$y=k\delta_{1}$，其中 $k$ 是正的或负的整数。}若在这些围道中任何一条的边界上有一点使 $Z=0$，则我们要证明的结论已经成立。因此我们可以假定情形并非如此。于是，当 $z$ 描出 $\gamma$ 时 $\operatorname{am}Z$ 的增量，等于假定 $z$ 以与 $\gamma$ 相同的方向分别描出每一条较小的围道时所得到的 $\operatorname{am}Z$ 的一切增量之和。因为若 $z$ 以相同的方向依次描出每一条较小的围道，它最终（见图 D）将把 $\gamma$ 的边界描出一次，并把每条分割平行线的每一部分描出两次、方向相反。这样，$PQ$ 将被描出两次，一次从 $P$ 到 $Q$，一次从 $Q$ 到 $P$。当 $z$ 从 $P$ 移到 $Q$ 时，由于 $Z$ 不经过原点，$\operatorname{am}Z$ 连续变化；若此时 $\operatorname{am}Z$ 的增量是 $\theta$，则当 $z$ 从 $Q$ 移到 $P$ 时它的增量是 $-\theta$。因此，把描出各条较小围道的各个部分所引起的 $\operatorname{am}Z$ 的增量加起来时，它们彼此全部抵消，只剩下描出 $\gamma$ 本身的各部分所引起的增量。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\draw[->,gray] (-3.0,0) -- (3.3,0) node[right] {$x$};
+\draw[->,gray] (0,-2.6) -- (0,2.9) node[above] {$y$};
+\foreach \x in {-2.4,-1.6,-0.8,0,0.8,1.6,2.4}
+  \draw[softpurple,thin] (\x,-2.4) -- (\x,2.6);
+\foreach \y in {-2.4,-1.6,-0.8,0,0.8,1.6,2.4}
+  \draw[softpurple,thin] (-2.8,\y) -- (3.0,\y);
+\draw[deepblue,very thick,fill=lightblue,fill opacity=0.30]
+  plot[smooth cycle] coordinates {(-2.2,-1.2) (-1.6,1.4) (-0.2,2.3) (1.8,1.7) (2.5,0.1) (1.5,-1.9) (-0.8,-2.2)};
+\draw[->,deepblue,very thick] (1.8,1.7) -- (2.35,0.95);
+\node[deepblue] at (2.75,1.9) {$\gamma$};
+\draw[<->,softred,thick] (0.8,-2.55) -- (1.6,-2.55) node[midway,below] {$\delta_{1}$};
+\node[softpurple] at (-2.55,2.75) {分割平行线};
+\end{tikzpicture}
+\caption{图 C：用间距为 $\delta_{1}$ 的平行于坐标轴的直线把 $\gamma$ 分成较小的围道（示意图）}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\fill[lightblue,opacity=0.55] (0,0) rectangle (2,2);
+\fill[lightorange,opacity=0.65] (2,0) rectangle (4,2);
+\draw[deepblue,very thick] (0,0) rectangle (2,2);
+\draw[softorange,very thick] (2,0) rectangle (4,2);
+\draw[->,deepblue,very thick] (0.25,2) -- (1.75,2);
+\draw[->,softorange,very thick] (3.75,0) -- (2.25,0);
+\coordinate (P) at (2,0.45);
+\coordinate (Q) at (2,1.55);
+\draw[->,softred,very thick] ([xshift=-4pt]P) -- ([xshift=-4pt]Q);
+\draw[->,softgreen,very thick] ([xshift=4pt]Q) -- ([xshift=4pt]P);
+\fill[softred] (P) circle (2pt); \node[right] at (P) {$P$};
+\fill[softred] (Q) circle (2pt); \node[right] at (Q) {$Q$};
+\node[deepblue] at (1,1) {小围道一};
+\node[softorange] at (3,1) {小围道二};
+\node at (2,-0.45) {公共边 $PQ$ 被描出两次，方向相反};
+\end{tikzpicture}
+\caption{图 D：相邻小围道的公共边 $PQ$ 一次由 $P$ 到 $Q$、一次由 $Q$ 到 $P$，辐角增量彼此抵消（示意图）}
+\end{figure}
+
+因此，若 $z$ 描出 $\gamma$ 时 $\operatorname{am}Z$ 发生了改变，则在这些较小的围道中\emph{至少有一条}，记为 $\gamma_{1}$，使得 $z$ 描出 $\gamma_{1}$ 时 $\operatorname{am}Z$ 发生改变。这条围道可能是一个正方形，其边是辅助平行线的一部分；也可能由这些平行线的一部分与 $\gamma$ 的边界的一部分组成。无论哪种情形，这条围道的每一点都位于一个正方形 $\Delta_{1}$ 的内部或边界上，而 $\Delta_{1}$ 的边是辅助平行线的一部分，边长为 $\delta_{1}$。
+
+我们现在可以用间距更小、为 $\delta_{2}$ 的平行于坐标轴的直线进一步细分 $\gamma_{1}$，并能找到一条围道 $\gamma_{2}$，它完全包含在一个边长为 $\delta_{2}$、且本身包含在 $\Delta_{1}$ 之内的正方形 $\Delta_{2}$ 中，使得 $z$ 描出这条围道时 $\operatorname{am}Z$ 发生改变。
+
+现在取一列递减的数 $\delta_{1}$、$\delta_{2}$、$\dots$、$\delta_{m}$、$\dots$，其极限为零。\footnote{例如，我们可以取 $\delta_{m}=\delta_{1}/2^{m-1}$。}重复上面的论证，我们可以确定一列正方形 $\Delta_{1}$、$\Delta_{2}$、$\dots$、$\Delta_{m}$、$\dots$ 与一列围道 $\gamma_{1}$、$\gamma_{2}$、$\dots$、$\gamma_{m}$、$\dots$，使得 (i) $\Delta_{m+1}$ 完全位于 $\Delta_{m}$ 之内，(ii) $\gamma_{m}$ 完全位于 $\Delta_{m}$ 之内，(iii) $z$ 描出 $\gamma_{m}$ 时 $\operatorname{am}Z$ 发生改变。
+
+若 $(x_{m},y_{m})$ 与 $(x_{m}+\delta_{m},y_{m}+\delta_{m})$ 是 $\Delta_{m}$ 的左下角与右上角，则显然 $x_{1}$、$x_{2}$、$\dots$、$x_{m}$、$\dots$ 是一个递增序列，而 $x_{1}+\delta_{1}$、$x_{2}+\delta_{2}$、$\dots$、$x_{m}+\delta_{m}$、$\dots$ 是一个递减序列，并且它们有公共极限 $x_{0}$。同样，$y_{m}$ 与 $y_{m}+\delta_{m}$ 有公共极限 $y_{0}$，而 $(x_{0},y_{0})$ 是位于每一个正方形 $\Delta_{m}$ 之内的唯一一点。无论 $\delta$ 多么小，我们都能画出一个包含 $(x_{0},y_{0})$、边与坐标轴平行且边长为 $\delta$ 的正方形，并在这个正方形内画出一条闭围道，使得 $z$ 描出这条围道时 $\operatorname{am}Z$ 发生改变。
+
+现在可以证明
+\[
+P(x_{0}+iy_{0})=0.
+\]
+因为，假定 $P(x_{0}+iy_{0})=a$，其中 $|a|=\rho>0$。由于 $P(x+iy)$ 是 $x$ 与 $y$ 的连续函数，我们可以画出一个以 $(x_{0},y_{0})$ 为中心、边与坐标轴平行的正方形，使得在正方形内部或边界上的所有点 $x+iy$ 处都有
+\[
+|P(x+iy)-P(x_{0}+iy_{0})|<\frac{1}{2}\rho.
+\]
+在所有这样的点处，
+\[
+P(x+iy)=a+\phi,
+\]
+其中 $|\phi|<\frac{1}{2}\rho$。现在取任意一条完全位于这个正方形之内的闭围道。当 $z$ 描出这条围道时，$Z=a+\phi$ 也描出一条闭围道。但后一条围道显然位于以 $a$ 为中心、$\frac{1}{2}\rho$ 为半径的圆之内，而这个圆不包含原点。因此 $Z$ 的辐角不变。
+
+但这与上面所证明的结论相矛盾，即在每一个正方形 $\Delta_{m}$ 之内我们都能找到一条闭围道，$z$ 描出它时会改变 $\operatorname{am}Z$。因此 $P(x_{0}+iy_{0})=0$。
+
+剩下的只是证明：我们总能找到\emph{某一条}围道，使得 $z$ 描出 $\gamma$ 时 $\operatorname{am}Z$ 发生改变。现在
+\[
+Z=a_{0}z^{n}\left(1+\frac{a_{1}}{a_{0}z}+\frac{a_{2}}{a_{0}z^{2}}+\dots
++\frac{a_{n}}{a_{0}z^{n}}\right).
+\]
+我们可以选取 $R$，使得
+\[
+\frac{|a_{1}|}{|a_{0}|R}+
+\frac{|a_{2}|}{|a_{0}|R^{2}}+\dots+
+\frac{|a_{n}|}{|a_{0}|R^{n}}<\delta,
+\]
+其中 $\delta$ 是任意小的正数；于是，若 $\gamma$ 是以原点为中心、$R$ 为半径的圆，则在 $\gamma$ 上的所有点处都有
+\[
+Z=a_{0}z^{n}(1+\rho),
+\]
+其中 $|\rho|<\delta$。然后我们可以用与上面类似的论证证明：当 $z$ 沿正方向描出 $\gamma$ 时，$\operatorname{am}(1+\rho)$ 不变，而 $\operatorname{am}z^{n}$ 则增加 $2n\pi$。因此 $\operatorname{am}Z$ 增加 $2n\pi$，$Z=0$ 有一个根的证明就完成了。
+
+在整个论证中，我们假定了 $\Gamma$ 以及它被分解成的任何一条较小的围道都不经过原点。这一假定显然是合理的，因为在论证的任何阶段假定相反的情形，就等于承认定理为真。
+
+我们把下述结论留给读者作为练习：由前面的讨论与 §43 的讨论推出
+\begin{theorem}
+当 $z$ 沿正方向描出任意一条围道 $\gamma$ 时，$\operatorname{am}Z$ 的增量是 $2k\pi$，其中 $k$ 是 $\gamma$ 内部 $Z=0$ 的根的个数，重根按重数计算。
+\end{theorem}
+
+还有一个沿不同路线进行的证明，人们也常给出。不过，它依赖于把 §102 及以下各节的结果推广到两个或更多个变量的函数。
+
+我们完全按照 §102 的路线，定义函数 $f(x,y)$ 的\emph{上界与下界}\index{shangjie@上界}，这里 $x$ 与 $y$ 的一切数值对对应于 $(x,y)$ 平面内由一条闭曲线所界定的任意区域的任意一点。而且我们可以大体如 §102 那样证明：连续函数 $f(x,y)$ 在任何这样的区域内取得它的上界与下界。
+
+现在
+\[
+|Z|=|P(x+iy)|
+\]
+是 $x$ 与 $y$ 的一个正的连续函数。若 $m$ 是它在 $\gamma$ 上及 $\gamma$ 内部各点处的下界，则必有一点 $z_{0}$ 使 $|Z|=m$，而这必是 $|Z|$ 所取的\emph{最小}值。若 $m=0$，则 $P(z_{0})=0$，我们已经证明了所要的结果。因此我们可以假定 $m>0$。
+
+点 $z_{0}$ 必定位于 $\gamma$ 的内部或边界上：但若 $\gamma$ 是以原点为中心、半径 $R$ 足够大的圆，则后一种假定不能成立，因为当 $|z|\to\infty$ 时 $|P(z)|\to\infty$。因此我们可以假定 $z_{0}$ 位于 $\gamma$ 的内部。
+
+若令 $z=z_{0}+\zeta$，并把 $P(z)$ 按 $\zeta$ 的幂重新排列，我们得到（比如说）
+\[
+P(z)=P(z_{0})+A_{1}\zeta+A_{2}\zeta^{2}+\dots+A_{n}\zeta^{n}.
+\]
+设 $A_{k}$ 是这些系数中第一个不为零的，并设 $|A_{k}|=\mu$、$|\zeta|=\rho$。我们可以把 $\rho$ 取得如此之小，使得
+\[
+|A_{k+1}|\rho+|A_{k+2}|\rho^{2}+\dots+|A_{n}|\rho^{n-k}<\frac{1}{2}\mu.
+\]
+于是
+\[
+|P(z)-P(z_{0})-A_{k}\zeta^{k}|<\frac{1}{2}\mu\rho^{k},
+\]
+并且
+\[
+|P(z)|<|P(z_{0})+A_{k}\zeta^{k}|+\frac{1}{2}\mu\rho^{k}.
+\]
+
+现在假定 $z$ 绕以 $z_{0}$ 为中心、$\rho$ 为半径的圆移动。则
+\[
+P(z_{0})+A_{k}\zeta^{k}
+\]
+绕以 $P(z_{0})$ 为中心、$|A_{k}\zeta^{k}|=\mu\rho^{k}$ 为半径的圆移动 $k$ 次，并 $k$ 次经过这个圆与连接 $P(z_{0})$ 和原点的直线的交点。因此，在 $z$ 所描出的圆上有 $k$ 个点，在这些点处 $|P(z_{0})+A_{k}\zeta^{k}|=|P(z_{0})|-\mu\rho^{k}$，从而
+\[
+|P(z)|<|P(z_{0})|-\mu\rho^{k}+\frac{1}{2}\mu\rho^{k}
+=m-\frac{1}{2}\mu\rho^{k}
+<m;
+\]
+这与 $m$ 是 $|P(z)|$ 的下界这一假定相矛盾。
+
+由此可知 $m$ 必为零，并且 $P(z_{0})=0$。
+
+\subsubsection*{附录 I 习题}
+
+\exgroup{附录 I}
+
+\textbf{1.} 证明：$f(z)=0$ 位于一条不经过任何根的闭围道之内的根的个数，等于 $z$ 描出该围道时
+\[
+\{\log f(z)\}/2\pi i
+\]
+的增量。
+
+\textbf{2.} 证明：若 $R$ 是任意一个数，使得
+\[
+\frac{|a_{1}|}{R}+\frac{|a_{2}|}{R^{2}}+\dots+\frac{|a_{n}|}{R^{n}}<1,
+\]
+则 $z^{n}+a_{1}z^{n-1}+\dots+a_{n}=0$ 的一切根的绝对值都小于 $R$。特别地，证明 $z^{5}-13z-7=0$ 的一切根的绝对值都小于 $2\frac{1}{67}$。
+
+\textbf{3.} 确定方程 $z^{2p}+az+b=0$ 的根中实部为正与实部为负的个数，其中 $a$ 与 $b$ 是实数，$p$ 是奇数。证明：若 $a>0$、$b>0$，则这两个个数是 $p-1$ 与 $p+1$；若 $a<0$、$b>0$，则它们是 $p+1$ 与 $p-1$；若 $b<0$，则它们是 $p$ 与 $p$。讨论 $a=0$ 或 $b=0$ 的特殊情形。当 $p=1$ 时验证这些结果。
+
+［追踪 $z$ 描出由一个以原点为中心、半径为 $R$ 的大半圆与被该半圆截下的虚轴部分所组成的围道时，$\operatorname{am}(z^{2p}+az+b)$ 的变化。］
+
+\textbf{4.} 用类似的方法考虑方程
+\[
+z^{4q}+az+b=0,\quad
+z^{4q-1}+az+b=0,\quad
+z^{4q+1}+az+b=0.
+\]
+
+\textbf{5.} 证明：若 $\alpha$ 与 $\beta$ 是实数，则方程 $z^{2n}+\alpha^{2}z^{2n-1}+\beta^{2}=0$ 的根中实部为正与实部为负的个数，当 $n$ 是奇数时是 $n-1$ 与 $n+1$，当 $n$ 是偶数时是 $n$ 与 $n$。（1891 年数学荣誉学位考试）
+
+\textbf{6.} 证明：当 $z$ 沿连接点 $z=z_{1}$ 与 $z=z_{2}$ 的直线，从 $z_{1}$ 附近的一点移动到 $z_{2}$ 附近的一点时，
+\[
+\operatorname{am}\left(\frac{1}{z-z_{1}}+\frac{1}{z-z_{2}}\right)
+\]
+的增量近似等于 $\pi$。
+
+\textbf{7.} 一条包围三点 $z=z_{1}$、$z=z_{2}$、$z=z_{3}$ 的围道，由 $z_{1}$、$z_{2}$、$z_{3}$ 所构成的三角形的各边的部分，以及分别以这三点为中心的小圆位于三角形外部的部分所定义。证明：当 $z$ 描出这条围道时，
+\[
+\operatorname{am}\left(\frac{1}{z-z_{1}}+\frac{1}{z-z_{2}}+\frac{1}{z-z_{3}}\right)
+\]
+的增量等于 $-2\pi$。
+
+\textbf{8.} 证明：一条包围三次方程 $f(z)=0$ 的一切根的闭卵形路，也包围导出方程 $f'(z)=0$ 的根。［利用方程
+\[
+f'(z)=f(z)\left(
+\frac{1}{z-z_{1}}+\frac{1}{z-z_{2}}+\frac{1}{z-z_{3}}
+\right),
+\]
+其中 $z_{1}$、$z_{2}$、$z_{3}$ 是 $f(z)=0$ 的根，以及习题 7 的结果。］
+
+\textbf{9.} 证明：$f'(z)=0$ 的根是与三角形 $(z_{1},z_{2},z_{3})$ 的各边相切于其中点的椭圆的焦点。［证明见切萨罗（Cesàro）的《代数分析基础教程》（\textit{Elementares Lehrbuch der algebraischen Analysis}），第 352 页。］
+
+\textbf{10.} 把习题 8 的结果推广到任意次数的方程。
+
+\textbf{11.} 若 $f(z)$ 与 $\phi(z)$ 是 $z$ 的两个多项式，$\gamma$ 是一条不经过 $f(z)$ 的任何根的围道，并且在 $\gamma$ 上的所有点处都有 $|\phi(z)|<|f(z)|$，则方程
+\[
+f(z)=0,\quad
+f(z)+\phi(z)=0
+\]
+位于 $\gamma$ 内部的根的个数相同。
+
+\textbf{12.} 证明：方程
+\[
+e^{z}=az,\quad
+e^{z}=az^{2},\quad
+e^{z}=az^{3},
+\]
+其中 $a>e$，在圆 $|z|=1$ 之内分别有 (i) 一个正根，(ii) 一个正根与一个负根，(iii) 一个正根与两个复根。（1910 年数学荣誉学位考试）
+
+\chapter*{附录 II\quad 关于二重极限问题的一点说明}
+（对应第 IX、X 章）
+
+在第 IX 章与第 X 章的进程中，我们多次接触到一类问题：它们总是使初学者困惑，而且当以最一般的形式处理时，确实是极其困难的问题，在高等数学中也极有兴味、极其重要。
+
+让我们考虑几个特殊的例子。在 §213 中，我们通过在 $0$ 与 $x$ 之间积分方程
+\[
+1/(1+t)=1-t+t^{2}-\dots
+\]
+证明了
+\[
+\log(1+x)=x-\frac{1}{2}x^{2}+\frac{1}{3}x^{3}-\dots,
+\]
+其中 $-1<x\le 1$。我们所证明的实质上是
+\[
+\int_{0}^{x}\frac{dt}{1+t}
+=\int_{0}^{x}dt-\int_{0}^{x}t\,dt+\int_{0}^{x}t^{2}\,dt-\dots;
+\]
+换句话说，\emph{无穷级数 $1-t+t^{2}-\dots$ 的和在 $0$ 与 $x$ 之间的积分，等于它的各项在同一对限之间的积分之和}。表达这一事实的另一种方式是说：从 $0$ 到 $\infty$ 求和与从 $0$ 到 $x$ 积分这两个运算，作用于函数 $(-1)^{n}t^{n}$ 时是\emph{可交换的}\index{kejiaohuan@可交换}，也就是说，对这个函数施行这两个运算的次序无关紧要。
+
+再者，在 §216 中我们证明了指数函数
+\[
+\exp x=1+x+\frac{x^{2}}{2!}+\dots
+\]
+的导数本身等于 $\exp x$，或者说
+\[
+D_{x}\left(1+x+\frac{x^{2}}{2!}+\dots\right)
+=D_{x}1+D_{x}x+D_{x}\frac{x^{2}}{2!}+\dots;
+\]
+也就是说，\emph{级数之和的导数等于它的各项的导数之和}，或者说，从 $0$ 到 $\infty$ 求和与对 $x$ 求导这两个运算，作用于 $x^{n}/n!$ 时是可交换的。
+
+最后，我们在同一节中附带证明了函数 $\exp x$ 是 $x$ 的连续函数，换句话说，
+\begin{align*}
+\lim_{x\to\xi}\left(1+x+\frac{x^{2}}{2!}+\dots\right)
+&=1+\xi+\frac{\xi^{2}}{2!}+\dots\\
+&=\lim_{x\to\xi}1+\lim_{x\to\xi}x+\lim_{x\to\xi}\frac{x^{2}}{2!}+\dots;
+\end{align*}
+也就是说，级数之和的极限等于各项的极限之和，或者说，该级数之和在 $x=\xi$ 处连续，或者说，从 $0$ 到 $\infty$ 求和与使 $x$ 趋于 $\xi$ 这两个运算，作用于 $x^{n}/n!$ 时是可交换的。
+
+在这些情形的每一种中，我们都给出了结果正确性的一个特殊证明。我们没有证明、而且在本卷中也不会证明任何一般定理，使其中任何一个结果的真理性可以从中立即推出。在习题 XXXVII 第 1 题中我们看到，有限个连续项之和本身是连续的；在 §113 中我们看到，有限项之和的导数等于它们的导数之和；而在 §160 中我们陈述了关于积分的相应定理。这样我们就证明了：在某些情形下，由
+\[
+\lim_{x\to\xi}\dots,\quad
+D_{x}\dots,\quad
+\int\dots\,dx
+\]
+所表示的运算，与对\emph{有限}项求和的运算是可交换的。自然可以设想，在某些应当能够精确界定的情形下，它们与对\emph{无穷}多项求和的运算也应当是可交换的。作这样的设想是自然的：但这就是我们目前有权说的全部了。
+
+再举几个可交换与不可交换运算的例子，也许有助于阐明这些要点。
+
+\textbf{(1)} 乘以 $2$ 与乘以 $3$ 总是可交换的，因为对 $x$ 的一切值都有
+\[
+2\times 3\times x=3\times 2\times x.
+\]
+
+\textbf{(2)} 取 $z$ 的实部的运算与乘以 $i$ 的运算从来不可交换，除非 $z=0$；因为
+\[
+i\times\Re(x+iy)=ix,\quad
+\Re\{i\times(x+iy)\}=-y.
+\]
+
+\textbf{(3)} 使两个变量 $x$ 与 $y$ 各自趋于极限零的运算，作用于函数 $f(x,y)$ 时可能可交换，也可能不可交换。例如
+\[
+\lim_{x\to0}\{\lim_{y\to0}(x+y)\}=\lim_{x\to0}x=0,\quad
+\lim_{y\to0}\{\lim_{x\to0}(x+y)\}=\lim_{y\to0}y=0;
+\]
+但另一方面，
+\begin{alignat*}{2}
+\lim_{x\to0}\left(\lim_{y\to0}\frac{x-y}{x+y}\right)
+&=\lim_{x\to0}\frac{x}{x}&&=\lim_{x\to0}1=1,\\
+\lim_{y\to0}\left(\lim_{x\to0}\frac{x-y}{x+y}\right)
+&=\lim_{y\to0}\frac{-y}{y}&&=\lim_{y\to0}(-1)=-1.
+\end{alignat*}
+
+\textbf{(4)} 运算 $\sum\limits_{1}^{\infty}\dots$ 与 $\lim\limits_{x\to1}\dots$ 可能可交换，也可能不可交换。例如，若 $x$ 通过小于 $1$ 的值趋于 $1$，则
+\begin{align*}
+\lim_{x\to1}\left\{\sum_{1}^{\infty}\frac{(-1)^{n}}{n}x^{n}\right\}
+&=\lim_{x\to1}\log(1+x)=\log2,\\
+\sum_{1}^{\infty}\left\{\lim_{x\to1}\frac{(-1)^{n}}{n}x^{n}\right\}
+&=\sum_{1}^{\infty}\frac{(-1)^{n}}{n}=\log2;
+\end{align*}
+但另一方面，
+\begin{align*}
+\lim_{x\to1}\left\{\sum_{1}^{\infty}(x^{n}-x^{n+1})\right\}
+&=\lim_{x\to1}\{(1-x)+(x-x^{2})+\dots\}
+=\lim_{x\to1}1=1,\\
+\sum_{1}^{\infty}\left\{\lim_{x\to1}(x^{n}-x^{n+1})\right\}
+&=\sum_{1}^{\infty}(1-1)=0+0+0+\dots=0.
+\end{align*}
+
+前面的例子表明，关于两个给定运算的交换，有三种可能性，即：(1) 这两个运算可能\emph{总是}可交换的；(2) 它们可能\emph{从来}不可交换，\emph{除非在非常特殊的情形下}；(3) 它们可能在\emph{实际出现的绝大多数寻常情形中}是可交换的。
+
+真正重要的情形（如第 IX 章给出的例子所提示的）是：每一个运算都是涉及取极限过程的运算，例如求导或无穷级数求和；这类运算称为\emph{极限运算}\index{jixianyunsuan@极限运算}。关于两个给定的极限运算在什么情形下可交换的一般问题，是全部数学中最重要的问题之一。但是，试图用一般定理来处理这类问题，就会远远超出本卷的范围。
+
+不过我们不妨指出：对这个一般问题的回答，其方向正如上面的例子所提示的那样。若 $L$ 与 $L'$ 是两个极限运算，则数 $LL'z$ 与 $L'Lz$ 在「一般」一词的严格理论意义下，并不\emph{一般地}相等。我们总可以稍动脑筋，找到 $z$ 使 $LL'z$ 与 $L'Lz$ 彼此不同。但若我们以一种更实际的意义使用这个词，即意指「在很可能自然出现的大多数情形中」或在\emph{寻常}情形中，则它们\emph{确实}是相等的。
+
+当然，在纯数学这样一门精确的科学中，我们不能满足于这样一个回答；在数学的更高分支中，对这些问题的详细研究是绝对必要的。但就目前而言，读者只要领会我们刚才所作说明的要点，就可以满足了。在实践中，一个通过假定两个极限运算可交换而得到的结果\emph{很可能}是真的：它至少为所考虑问题的答案提供了一个有价值的\emph{提示}。但是，这样得到的一个答案，若没有对一般问题的进一步研究，或对该特殊问题的专门考察（如我们在第 IX 章出现的例子中所作的那样），就必须只看作是提示性的，而不是已经证明了的。
+
+关于大量重要的二重极限问题的详细研究，可见布罗姆维奇（Bromwich）的《无穷级数》（\textit{Infinite Series}）。
+
+% ERRATA: 附录 I 第二个证明中原文作 |P(z)|<|P(z_0+A_k\zeta^k|+\tfrac12\mu\rho^k，
+% 括号错位且缺右括号；译文已改正为 |P(z_0)+A_k\zeta^k|。
+% (In the second proof in Appendix I the source prints |P(z_0+A_k\zeta^k|;
+% the parenthesis is misplaced and unclosed. Corrected to |P(z_0)+A_k\zeta^k|.)
+% ERRATA: 附录 I 大圆论证中系数记号由 \alpha_0,\dots,\alpha_n 突然改作
+% a_0,\dots,a_n，译文照原文保留这一记号转换。
+% (The coefficients switch notation from alpha_i to a_i in the large-circle
+% argument; the translation preserves the switch.)
+% ERRATA: 附录 I 习题 5 未注明 \alpha\beta\ne0；若 \alpha=0 或 \beta=0，
+% 题面所说的个数不成立。解答册中已注明并讨论。
+% (Ex. 5 of Appendix I does not state alpha*beta ne 0; without it the stated
+% counts fail. See the solutions volume.)
+% ERRATA: 附录 II 例 (4) 原文作 \sum_1^\infty (-1)^n x^n/n=\log(1+x)，
+% 符号有误：左端应为 -\log(1+x)，且 \sum_1^\infty (-1)^n/n=-\log2。
+% 译文照原文保留，交换次序后两端仍相等这一论点不受影响。
+% (Example (4) of Appendix II prints sum (-1)^n x^n/n = log(1+x); the sign
+% is wrong: it equals -log(1+x), and sum (-1)^n/n = -log 2. The point that
+% the two orders agree is unaffected.)
+
+
+% ===== appendix-02.tex =====
+\chapter*{附录 III\quad 圆函数}
+（对应 §158 与第 IX 章）
+
+读者不妨把下述推导当作一个富有教益的练习：从定义\index{yuanhanshu@圆函数}
+\begin{align*}
+y=y(x)=\arctan x=\int_{0}^{x}\frac{dt}{1+t^{2}}
+\qquad\text{（定义）}\tag{1}
+\end{align*}
+出发，逐步建立圆函数的理论。\footnote{行末的「定义」字样表明，该行所含的公式是定义。}
+
+方程 (1) 对每一个实数值 $x$ 都确定了唯一的一个 $y$ 值。由于 $y$ 连续且严格递增，它有反函数 $x=x(y)$，这个反函数也连续且持续递增。我们记
+\begin{align*}
+x=x(y)=\tan y.\qquad\text{（定义）}\tag{2}
+\end{align*}
+
+若用方程
+\begin{align*}
+\frac{1}{2}\pi=\int_{0}^{\infty}\frac{dt}{1+t^{2}}
+\qquad\text{（定义）}\tag{3}
+\end{align*}
+来定义 $\pi$，则这个函数在 $-\frac{1}{2}\pi<y<\frac{1}{2}\pi$ 上有定义。
+
+我们再记
+\begin{align*}
+\cos y=\frac{1}{\sqrt{1+x^{2}}},\quad
+\sin y=\frac{x}{\sqrt{1+x^{2}}},
+\qquad\text{（定义）}\tag{4}
+\end{align*}
+其中平方根取正值；当 $y$ 等于 $-\frac{1}{2}\pi$ 或 $\frac{1}{2}\pi$ 时，我们定义 $\cos y$ 与 $\sin y$ 的值，使这两个函数在 $y$ 的这些值处仍保持连续。最后，在区间 $\left[-\frac{1}{2}\pi,\frac{1}{2}\pi\right]$ 之外，我们用
+\begin{align*}
+\begin{aligned}
+\tan(y+\pi)&=\tan y,\\
+\cos(y+\pi)&=-\cos y,\\
+\sin(y+\pi)&=-\sin y
+\end{aligned}
+\qquad\text{（定义）}\tag{5}
+\end{align*}
+来定义 $\cos y$ 与 $\sin y$（以及 $\tan y$）。
+
+这样，我们便对一切 $y$ 值定义了 $\cos y$ 与 $\sin y$，并对除 $\frac{1}{2}\pi$ 的奇数倍以外的其他一切 $y$ 值定义了 $\tan y$。余弦与正弦对一切 $y$ 值都连续；正切则除去定义失效的那些点以外处处连续。
+
+这套理论的进一步发展只依赖于加法公式。记
+\[
+x=\frac{x_{1}+x_{2}}{1-x_{1}x_{2}},
+\]
+并对方程 (1) 作代换
+\[
+t=\frac{x_{1}+u}{1-x_{1}u},\quad
+u=\frac{t-x_{1}}{1+x_{1}t}.
+\]
+
+我们得到
+\begin{align*}
+\arctan\frac{x_{1}+x_{2}}{1-x_{1}x_{2}}
+&=\int_{-x_{1}}^{x_{2}}\frac{du}{1+u^{2}}
+=\int_{0}^{x_{1}}\frac{du}{1+u^{2}}+\int_{0}^{x_{2}}\frac{du}{1+u^{2}}\\
+&=\arctan x_{1}+\arctan x_{2}.
+\end{align*}
+
+由此推出
+\begin{align*}
+\tan(y_{1}+y_{2})=\frac{\tan y_{1}+\tan y_{2}}{1-\tan y_{1}\tan y_{2}},\tag{6}
+\end{align*}
+这个方程起初只在 $y_{1}$、$y_{2}$ 与 $y_{1}+y_{2}$ 都位于 $\left[-\frac{1}{2}\pi,\frac{1}{2}\pi\right]$ 内时得到证明，但借助于方程 (5)，它立刻可以推广到 $y_{1}$ 与 $y_{2}$ 的一切值。
+
+由 (4) 与 (6) 我们推出
+\[
+\cos(y_{1}+y_{2})=\pm(\cos y_{1}\cos y_{2}-\sin y_{1}\sin y_{2}).
+\]
+为确定符号，取 $y_{2}=0$。方程化为 $\cos y_{1}=\pm\cos y_{1}$，这表明至少对 $y_{2}$ 的一个值，即 $y_{2}=0$，必须取正号。由连续性方面的考虑可知，在一切情形下都必须取正号。$\sin(y_{1}+y_{2})$ 的相应公式可以用类似的方法推出。
+
+圆函数的求导公式现在便可按通常的方法推出，其幂级数则可由泰勒定理得到。
+
+圆函数的另一种理论建立在无穷级数理论的基础上。关于这套理论的论述——在其中，例如，$\cos x$ 由方程
+\[
+\cos x=1-\frac{x^{2}}{2!}+\frac{x^{4}}{4!}-\dots
+\]
+来定义——可见惠特克（Whittaker）与沃森（Watson）的《现代分析》（\textit{Modern Analysis}，附录 A）。
+
+\chapter*{附录 IV\quad 分析与几何中的无穷}
+
+有些（但并非全部）解析几何体系含有「无穷」元素，如无穷远直线、无穷远圆点等等。这则简短附注的目的，是指出这些概念决不依赖于分析中的极限学说。
+
+在可称为「普通笛卡儿几何」的体系中，一个\emph{点}就是\emph{一对实数 $(x,y)$}。一条\emph{直线}就是满足线性关系 $ax+by+c=0$ 的那些点的集合，其中 $a$ 与 $b$ 不全为零。这里没有无穷元素，而且两条直线可以没有公共点。
+
+在实齐次几何的体系中，一个点是\emph{一类实数三元组 $(x,y,z)$}，它们不全为零；当两个三元组的各分量成比例时，就把它们归入同一类。\index{qicizuobiao@齐次坐标}一条直线是满足线性关系 $ax+by+cz=0$ 的那些点的集合，其中 $a$、$b$、$c$ 不全为零。在有些体系中，任何一个点或一条直线与其他点或直线的地位完全相同。在另一些体系中，某些「特殊」点和直线被看作格外突出，人们强调的正是其他元素与这些特殊元素之间的关系。于是，在可称为「实齐次笛卡儿几何」的体系中，$z=0$ 的那些点是特殊的，而且有一条特殊的直线，即直线 $z=0$。这条特殊直线称为「无穷远直线」。\index{wujiongyuanzhixian@无穷远直线}
+
+本书不是几何学专著，没有必要详细展开这一课题。重要的是下面这一点。分析中的无穷是「极限的」无穷，而不是「实际的」无穷。符号「$\infty$」在全书中一直被看作一个「不完全符号」，即一个本身没有被赋予独立意义的符号，尽管含有它的某些短语被赋予了意义。但是，\emph{几何中的无穷是实际的无穷，而不是极限的无穷}。「无穷远直线」是一条直线，其意义与别的直线之为直线完全相同。
+
+我们可以在「齐次」笛卡儿几何与「普通」笛卡儿几何之间建立一种对应关系，其中第一个体系的一切元素，\emph{特殊元素除外}，在第二个体系中都有对应元素。例如，直线 $ax+by+cz=0$ 对应于直线 $ax+by+c=0$。第一条直线上的每一点在第二条直线上都有一个对应点，只有一点例外，即 $z=0$ 的那一点。当 $(x,y,z)$ 在第一条直线上变动，并以极限的方式趋于 $z=0$ 的那个特殊点时，第二条直线上的对应点随之变动，使它到原点的距离趋于无穷。这种对应在历史上很重要，因为这一学科的词汇正是从它衍生出来的，而且它常常有助于说明问题。然而，它不过是一种说明而已，关于几何无穷的任何合理论述都不能建立在它上面。学生中普遍存在的关于这些问题的混乱，源于这样一个事实：在通用的解析几何教科书中，人们把说明当成了实在本身。
+
+% ERRATA: 原书 (6) 式先在 y_1、y_2、y_1+y_2 属于闭区间 [-pi/2, pi/2] 时证明，
+% 但端点处 tan 无定义；照原书区间记号（现代化记号）译出，未擅改。
+% ERRATA: The interval in the discussion of (6) is printed as the closed
+% interval [-pi/2, pi/2], although tan is undefined at the endpoints;
+% translated as printed.
+
+

@@ -1,0 +1,272 @@
+% Hardy《纯数学教程》第十章分块 ch10-04 习题解答（习题 XCVI、XCVII）
+\exgroup{XCVI}
+
+\solhead{XCVI}{1}
+题意：用 $\cos z$、$\sin z$ 的幂级数算 $\cos i$、$\sin i$ 到小数点后两位。
+把 $z=i$ 代入 §233 的级数。由 $i^{2}=-1$，每一项都化为正实数（$\sin i$ 则为正实数乘 $i$）：
+\[
+\cos i = 1+\frac{1}{2!}+\frac{1}{4!}+\frac{1}{6!}+\dots
+      =1+\frac12+\frac1{24}+\frac1{720}+\frac1{40320}+\dots,
+\]
+\[
+\sin i = i\left(1+\frac{1}{3!}+\frac{1}{5!}+\frac{1}{7!}+\dots\right)
+      =i\left(1+\frac16+\frac1{120}+\frac1{5040}+\dots\right).
+\]
+（即 $\cos i=\cosh 1$，$\sin i=i\sinh 1$。）取前四项求和并估计余项：$\cos i$ 的前四项和为 $1.543055\dots$，其后各项之比至多为 $1/(7\cdot 8)$，故余项小于 $\frac1{40320}\cdot\frac{1}{1-1/56}<0.000026$，于是 $\cos i=1.54308\dots$。$\sin i/i$ 的前四项和为 $1.175198\dots$，余项小于 $\frac1{362880}\cdot\frac{1}{1-1/72}<0.000003$，于是 $\sin i=1.17520\dots i$。精确到小数点后两位：
+\[
+\cos i\approx 1.54,\qquad \sin i\approx 1.18\,i.
+\]
+
+\solhead{XCVI}{2}
+题意：估计 $|\cos z|$、$|\sin z|$。对 §233 的级数逐项用三角不等式：
+\[
+|\cos z|\leq\sum_{n=0}^{\infty}\frac{|z|^{2n}}{(2n)!}=\cosh|z|,\qquad
+|\sin z|\leq\sum_{n=0}^{\infty}\frac{|z|^{2n+1}}{(2n+1)!}=\sinh|z|,
+\]
+右端正是 $\cosh$、$\sinh$ 在实数 $|z|$ 处的幂级数。证毕。
+
+\solhead{XCVI}{3}
+题意：$|z|<1$ 时给出 $|\cos z|$、$|\sin z|$ 的粗略上界。由第 2 题的估计及 $|z|<1$，
+\[
+|\cos z|\leq 1+\frac{|z|^{2}}{2!}+\frac{|z|^{4}}{4!}+\dots
+<1+\frac12+\frac1{24}+\frac1{720}+\dots<1.544<2,
+\]
+其中尾项 $\frac1{720}+\frac1{40320}+\dots<\frac1{720}\cdot\frac{1}{1-1/56}<0.00142$。又
+\begin{align*}
+|\sin z|&\leq |z|\left(1+\frac{|z|^{2}}{3!}+\frac{|z|^{4}}{5!}+\dots\right)
+<|z|\left(1+\frac16+\frac1{120}+\frac1{5040}+\dots\right)\\
+&<1.176\,|z|<\frac65|z|,
+\end{align*}
+这里用了 $1+\frac16+\frac1{120}+\dots=\sinh 1=1.17520\dots<\frac65$。注意 $z=0$ 时第二式两边同为 $0$，严格不等号应理解为 $z\ne0$（见本文件末尾勘误）。
+
+\solhead{XCVI}{4}
+题意：由 $\sin2z=2\sin z\cos z$ 比较系数得二项式系数恒等式，并由另外两式推出类似恒等式。右边两级数绝对收敛，可按 §195 相乘；$z^{2n+1}$ 的系数来自 $\sin z$ 的奇次项与 $\cos z$ 的偶次项的搭配：
+\[
+2\sum_{j=0}^{n}\frac{(-1)^{j}}{(2j+1)!}\cdot\frac{(-1)^{\,n-j}}{(2n-2j)!}
+=\frac{2(-1)^{n}}{(2n+1)!}\sum_{j=0}^{n}\binom{2n+1}{2j+1}.
+\]
+左边 $z^{2n+1}$ 的系数为 $(-1)^{n}2^{2n+1}/(2n+1)!$。由 §194 系数唯一性，消去公共因子 $2(-1)^{n}/(2n+1)!$，得
+\[
+\binom{2n+1}{1}+\binom{2n+1}{3}+\dots+\binom{2n+1}{2n+1}=2^{2n}.
+\]
+用二项式定理验证：$(1+1)^{2n+1}=2^{2n+1}$ 是全部二项式系数之和，$(1-1)^{2n+1}=0$ 是偶下标系数和减奇下标系数和；两式相减再除以 $2$，即得奇下标系数和为 $2^{2n}$，与上式一致。
+
+类似地，由 $\cos^{2}z+\sin^{2}z=1$ 比较 $z^{2n}$（$n\geq1$）的系数：$\cos^{2}z$ 中该系数为 $\frac{(-1)^{n}}{(2n)!}\sum_{k\ \text{偶}}\binom{2n}{k}$，$\sin^{2}z$ 中为 $\frac{(-1)^{n-1}}{(2n)!}\sum_{k\ \text{奇}}\binom{2n}{k}$，两者之和为 $0$，故
+\[
+\sum_{k\ \text{偶}}\binom{2n}{k}=\sum_{k\ \text{奇}}\binom{2n}{k}.
+\]
+由 $\cos2z=2\cos^{2}z-1$ 比较 $z^{2n}$（$n\geq1$）的系数：左边为 $(-1)^{n}2^{2n}/(2n)!$，右边为 $\frac{2(-1)^{n}}{(2n)!}\sum_{k\ \text{偶}}\binom{2n}{k}$，故偶下标系数和为 $2^{2n-1}$；由 $\cos2z=1-2\sin^{2}z$ 同理得奇下标系数和也为 $2^{2n-1}$。这与 $(1\pm1)^{2n}$ 的展开完全吻合。
+
+\solhead{XCVI}{5}
+题意：把 $\exp\{(1+i)z\}$ 写成带辐角的级数。$1+i=\sqrt2\,(\cos\frac\pi4+i\sin\frac\pi4)=\sqrt2\,e^{i\pi/4}$，故 $(1+i)^{n}=2^{n/2}e^{in\pi/4}$。代入指数级数 $\exp w=\sum w^{n}/n!$（$w=(1+i)z$）即得
+\[
+\exp\{(1+i)z\}=\sum_{n=0}^{\infty}2^{n/2}\exp\!\left(\frac14 n\pi i\right)\frac{z^{n}}{n!}.
+\]
+
+\solhead{XCVI}{6}
+题意：展开 $\cos z\cosh z$。思路是把乘积看成 $\cos\{(1-i)z\}$ 的实部。事实上
+\[
+\cos\{(1-i)z\}=\cos z\cos(iz)+\sin z\sin(iz)=\cos z\cosh z+i\sin z\sinh z,
+\]
+\[
+\cos\{(1+i)z\}=\cos z\cosh z-i\sin z\sinh z.
+\]
+再用 $\cos w=\frac12(e^{iw}+e^{-iw})$ 与第 5 题的展开式：
+\begin{align*}
+\cos z\cosh z+i\sin z\sinh z
+&=\frac12\bigl[\exp\{(1+i)z\}+\exp\{-(1+i)z\}\bigr]\\
+&=\frac12\sum_{n=0}^{\infty}2^{n/2}\{1+(-1)^{n}\}e^{in\pi/4}\frac{z^{n}}{n!},
+\end{align*}
+同理共轭式中 $e^{in\pi/4}$ 换成 $e^{-in\pi/4}$。两式相加除以 $2$，得
+\[
+\cos z\cosh z=\frac12\sum_{n=0}^{\infty}2^{n/2}\{1+(-1)^{n}\}\cos\frac{n\pi}{4}\,\frac{z^{n}}{n!}.
+\]
+其中只有 $n$ 为 $4$ 的倍数时系数非零（$n$ 为奇数时 $\{1+(-1)^n\}=0$，$n\equiv2\pmod 4$ 时 $\cos\frac{n\pi}{4}=0$），于是
+\[
+\cos z\cosh z=1-\frac{2^{2}z^{4}}{4!}+\frac{2^{4}z^{8}}{8!}-\frac{2^{6}z^{12}}{12!}+\dots
+=\sum_{k=0}^{\infty}(-1)^{k}\frac{2^{2k}z^{4k}}{(4k)!},
+\]
+与题面提示给出的结果一致。
+
+\solhead{XCVI}{7}
+题意：展开 $\sin z\sinh z$、$\cos z\sinh z$、$\sin z\cosh z$。沿用第 6 题的两式相减除以 $2i$，得 $\sin z\sinh z$；再考虑 $\sin\{(1+i)z\}=\sin z\cosh z+i\cos z\sinh z$ 并用正弦级数展开 $(1+i)^{2k+1}=2^{k+1/2}e^{i(2k+1)\pi/4}$，分离实部、虚部。结果为
+\begin{align*}
+\sin z\sinh z&=\sum_{\substack{n\geq0\\ n\ \text{偶}}}2^{n/2}\sin\frac{n\pi}{4}\,\frac{z^{n}}{n!}
+=z^{2}-\frac{2^{3}z^{6}}{6!}+\frac{2^{5}z^{10}}{10!}-\dots\\
+&=\sum_{k=0}^{\infty}(-1)^{k}\frac{2^{2k+1}z^{4k+2}}{(4k+2)!},\\
+\sin z\cosh z&=\sum_{k=0}^{\infty}(-1)^{k}2^{k+1/2}\cos\frac{(2k+1)\pi}{4}\,\frac{z^{2k+1}}{(2k+1)!}\\
+&=z+\frac{2z^{3}}{3!}-\frac{2^{2}z^{5}}{5!}-\frac{2^{3}z^{7}}{7!}+\frac{2^{4}z^{9}}{9!}+\dots,\\
+\cos z\sinh z&=\sum_{k=0}^{\infty}(-1)^{k}2^{k+1/2}\sin\frac{(2k+1)\pi}{4}\,\frac{z^{2k+1}}{(2k+1)!}\\
+&=z-\frac{2z^{3}}{3!}-\frac{2^{2}z^{5}}{5!}+\frac{2^{3}z^{7}}{7!}+\frac{2^{4}z^{9}}{9!}-\dots.
+\end{align*}
+即后两式中 $z^{2k+1}/(2k+1)!$ 的系数模为 $2^{k}$，符号分别按 $+,+,-,-$ 与 $+,-,-,+$ 周期重复。前几项可直接用 $\sin z$、$\cos z$、$\sinh z$、$\cosh z$ 的级数相乘验算，如 $\sin z\sinh z=z^{2}-\frac{z^{6}}{90}+\dots$（$z^{4}$ 项恰好抵消）。
+
+\solhead{XCVI}{8}
+题意：展开 $\sin^{2}z$ 与 $\sin^{3}z$。由倍角公式 $\sin^{2}z=\frac12(1-\cos2z)$ 及 $\cos2z$ 的级数，
+\[
+\sin^{2}z=\frac12\sum_{n=1}^{\infty}(-1)^{n-1}\frac{(2z)^{2n}}{(2n)!}
+=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{2^{2n-1}z^{2n}}{(2n)!}
+=z^{2}-\frac{z^{4}}{3}+\frac{2z^{6}}{45}-\dots.
+\]
+由三倍角公式 $\sin^{3}z=\frac14(3\sin z-\sin3z)$ 及正弦级数，
+\[
+\sin^{3}z=\sum_{n=0}^{\infty}(-1)^{n}\,\frac{3-3^{2n+1}}{4}\,\frac{z^{2n+1}}{(2n+1)!}
+=z^{3}-\frac{z^{5}}{2}+\frac{13z^{7}}{120}-\dots
+\]
+（$n=0$ 项系数为 $0$）。一般地，$\cos^{n}z$、$\sin^{n}z$ 先用倍角公式化为 $\cos kz$、$\sin kz$ 的线性组合，再逐项展开即可。
+
+\solhead{XCVI}{9}
+题意：求 $C$、$S$ 的和。级数由 $\sum 1/n!$ 控制而绝对收敛，可以逐项合并：$C+iS=\sum_{n=0}^{\infty}e^{inz}/n!=\exp(e^{iz})$。而 $e^{iz}=\cos z+i\sin z$，故 $\exp(e^{iz})=\exp(\cos z)\{\cos(\sin z)+i\sin(\sin z)\}$；同理 $C-iS=\exp(e^{-iz})=\exp(\cos z)\{\cos(\sin z)-i\sin(\sin z)\}$。两式相加、相减除以 $2$、$2i$，得
+\[
+C=\exp(\cos z)\cos(\sin z),\qquad S=\exp(\cos z)\sin(\sin z),
+\]
+与题面提示一致（对复数 $z$ 作为整函数恒等式同样成立）。
+
+\solhead{XCVI}{10}
+题意：第 9 题的推广（设 $a$ 为实数）。同理
+\[
+C_a+iS_a=\sum_{n=0}^{\infty}\frac{a^{n}e^{inz}}{n!}=\exp\!\bigl(ae^{iz}\bigr)
+=\exp(a\cos z)\bigl\{\cos(a\sin z)+i\sin(a\sin z)\bigr\},
+\]
+故
+\[
+1+\frac{a\cos z}{1!}+\frac{a^{2}\cos2z}{2!}+\dots=\exp(a\cos z)\cos(a\sin z),
+\]
+\[
+\frac{a\sin z}{1!}+\frac{a^{2}\sin2z}{2!}+\dots=\exp(a\cos z)\sin(a\sin z).
+\]
+$a=1$ 时即第 9 题。若 $a$ 为复数，合并式 $C_a+iS_a=\exp(ae^{iz})$ 仍成立，但 $C_a$、$S_a$ 不再是其实部、虚部。
+
+\solhead{XCVI}{11}
+题意：求偶、奇下标带交错符号的余弦、正弦级数之和。记四个级数依次为 $A$、$B$、$A'$、$B'$（$A'$、$B'$ 为相应的正弦级数）。合并为复级数（绝对收敛）：
+\[
+A+iA'=\sum_{k=0}^{\infty}(-1)^{k}\frac{e^{2ikz}}{(2k)!}
+=\sum_{k=0}^{\infty}\frac{(ie^{iz})^{2k}}{(2k)!}=\cosh\!\bigl(ie^{iz}\bigr)
+=\frac12\bigl[\exp(ie^{iz})+\exp(-ie^{iz})\bigr].
+\]
+由 $ie^{iz}=-\sin z+i\cos z$ 得 $\exp(ie^{iz})=e^{-\sin z}\{\cos(\cos z)+i\sin(\cos z)\}$，$\exp(-ie^{iz})=e^{\sin z}\{\cos(\cos z)-i\sin(\cos z)\}$，平均后
+\[
+A=\cos(\cos z)\cosh(\sin z),\qquad A'=-\sin(\cos z)\sinh(\sin z).
+\]
+同理
+\begin{align*}
+B+iB'&=\sum_{k=0}^{\infty}(-1)^{k}\frac{e^{(2k+1)iz}}{(2k+1)!}\\
+&=-i\sinh\!\bigl(ie^{iz}\bigr)\\
+&=\sin(\cos z)\cosh(\sin z)
++i\cos(\cos z)\sinh(\sin z),
+\end{align*}
+即
+\[
+B=\sin(\cos z)\cosh(\sin z),\qquad B'=\cos(\cos z)\sinh(\sin z).
+\]
+验算 $z=0$：$A=\cos1=1-\frac12+\frac1{24}-\dots$，$B=\sin1=1-\frac16+\frac1{120}-\dots$，$A'=B'=0$，均与级数相符。
+
+\solhead{XCVI}{12}
+题意：证明只含 $4$ 的倍数下标的余弦级数之和。思路是用单位根筛选：对 $f(z)=\exp(e^{iz})=\sum e^{inz}/n!$，$f(z)+f(z+\frac\pi2)+f(z+\pi)+f(z+\frac{3\pi}2)$ 中 $e^{inz}/n!$ 的系数为 $1+i^{n}+(-1)^{n}+(-i)^{n}$，仅当 $4\mid n$ 时为 $4$，其余为 $0$。故
+\[
+\sum_{k=0}^{\infty}\frac{e^{4ikz}}{(4k)!}
+=\frac14\bigl[\exp(e^{iz})+\exp(ie^{iz})+\exp(-e^{iz})+\exp(-ie^{iz})\bigr].
+\]
+取实部（$z$ 为实数时）：$\exp(e^{iz})+\exp(-e^{iz})$ 的实部为 $2\cosh(\cos z)\cos(\sin z)$，$\exp(ie^{iz})+\exp(-ie^{iz})$ 的实部由第 11 题为 $2\cos(\cos z)\cosh(\sin z)$。除以 $4$ 即得
+\[
+1+\frac{\cos4z}{4!}+\frac{\cos8z}{8!}+\dots
+=\frac12\bigl\{\cos(\cos z)\cosh(\sin z)+\cos(\sin z)\cosh(\cos z)\bigr\}.
+\]
+两边都是整函数，恒等式对复数 $z$ 也成立。
+
+\solhead{XCVI}{13}
+题意：$\cos(x+h)$、$\sin(x+h)$ 按 $h$ 的幂展开对复数 $x$、$h$ 也成立。由指数定义，加法公式 $\cos(x+h)=\cos x\cos h-\sin x\sin h$、$\sin(x+h)=\sin x\cos h+\cos x\sin h$ 对一切复数 $x$、$h$ 成立。再把 §233 中对一切复数 $h$ 收敛的 $\cos h$、$\sin h$ 级数代入：
+\begin{align*}
+\cos(x+h)&=\cos x\left(1-\frac{h^{2}}{2!}+\frac{h^{4}}{4!}-\dots\right)
+-\sin x\left(h-\frac{h^{3}}{3!}+\dots\right)\\
+&=\cos x-h\sin x-\frac{h^{2}}{2!}\cos x+\frac{h^{3}}{3!}\sin x+\dots,\\
+\sin(x+h)&=\sin x+h\cos x-\frac{h^{2}}{2!}\sin x-\frac{h^{3}}{3!}\cos x+\dots,
+\end{align*}
+正是习题 LVI 第 1 题的展开式，现对一切（实或复）$x$、$h$ 成立。
+
+\exgroup{XCVII}
+
+\solhead{XCVII}{1}
+题意：三角形中 $a>b$ 时把 $\log c$ 展开为级数。由余弦定理 $c^{2}=a^{2}+b^{2}-2ab\cos C$，
+\[
+\log c=\log a+\frac12\log\!\left(1-2\frac{b}{a}\cos C+\frac{b^{2}}{a^{2}}\right).
+\]
+在 §235 的公式 $\frac12\log(1+2r\cos\theta+r^{2})=r\cos\theta-\frac12r^{2}\cos2\theta+\frac13r^{3}\cos3\theta-\dots$ 中取 $r=-b/a$（由 $a>b>0$ 知 $-1<r<0$，公式可用）、$\theta=C$，得
+\[
+\frac12\log\!\left(1-2\frac{b}{a}\cos C+\frac{b^{2}}{a^{2}}\right)
+=-\frac{b}{a}\cos C-\frac{b^{2}}{2a^{2}}\cos2C-\frac{b^{3}}{3a^{3}}\cos3C-\dots,
+\]
+即 $\log c=\log a-\sum_{m=1}^{\infty}\frac{b^{m}}{ma^{m}}\cos mC$，正是所要证的展开式。
+
+\solhead{XCVII}{2}
+题意：求级数 $\sum(-1)^{m-1}r^{m}\sin2m\theta/m$ 的和（$-1<r<1$）。它是 $\log(1+re^{2i\theta})$ 的虚部：由 §234 的对数级数（$|re^{2i\theta}|=|r|<1$），
+\[
+\sum_{m=1}^{\infty}(-1)^{m-1}\frac{r^{m}e^{2im\theta}}{m}=\log\!\bigl(1+re^{2i\theta}\bigr),
+\]
+故所求和等于 $\arg(1+r\cos2\theta+ir\sin2\theta)$ 的主值。因 $1+r\cos2\theta\geq1-|r|>0$，该主值介于 $-\frac\pi2$ 与 $\frac\pi2$ 之间。再分解
+\[
+1+re^{2i\theta}=e^{i\theta}\bigl(e^{-i\theta}+re^{i\theta}\bigr)
+=e^{i\theta}(1+r)\left\{\cos\theta-i\,\frac{1-r}{1+r}\sin\theta\right\},
+\]
+其中 $1+r>0$。当 $-\frac\pi2<\theta<\frac\pi2$ 时 $\cos\theta>0$，花括号内复数的辐角主值为 $-\arctan\!\bigl(\frac{1-r}{1+r}\tan\theta\bigr)$；而 $\theta-\arctan\!\bigl(\frac{1-r}{1+r}\tan\theta\bigr)$ 也介于 $-\frac\pi2$ 与 $\frac\pi2$ 之间（两项同号），故它就是上面的主值：
+\[
+r\sin2\theta-\frac12r^{2}\sin4\theta+\frac13r^{3}\sin6\theta-\dots
+=\theta-\arctan\!\left\{\frac{1-r}{1+r}\tan\theta\right\}.
+\]
+对其他 $\theta$：级数以 $\pi$ 为周期（$\sin2m(\theta+\pi)=\sin2m\theta$）。任取整数 $k$ 使 $\theta-k\pi\in(-\frac\pi2,\frac\pi2)$，则由周期性与 $\tan$ 的周期 $\pi$，
+\[
+\text{级数和}=(\theta-k\pi)-\arctan\!\left\{\frac{1-r}{1+r}\tan\theta\right\}
+\qquad\bigl(\theta\ne(k+\frac12)\pi\bigr).
+\]
+当 $\theta=(k+\frac12)\pi$ 时每一项 $\sin2m\theta=\sin m(2k+1)\pi=0$，级数和为 $0$，这也与上式当 $\theta\to(k+\frac12)\pi$ 时的极限一致。
+
+\solhead{XCVII}{3}
+题意：由 $\log(1\pm iz)$ 的展开式推出四条实级数公式。取 $z=re^{i\theta}$（$|z|=|r|<1$）。由 §234，
+\begin{align*}
+\log(1-iz)&=-iz+\frac12z^{2}+\frac{i}{3}z^{3}-\frac14z^{4}+\dots,\\
+\log(1+iz)&=\phantom{-}iz+\frac12z^{2}-\frac{i}{3}z^{3}-\frac14z^{4}+\dots,
+\end{align*}
+两级数绝对收敛，可逐项取实部、虚部。$\log(1-iz)$ 的实部逐项为 $r\sin\theta+\frac12r^{2}\cos2\theta-\frac13r^{3}\sin3\theta-\frac14r^{4}\cos4\theta+\dots$，而 $1-iz=1+r\sin\theta-ir\cos\theta$，其实部对数为 $\frac12\log\bigl((1+r\sin\theta)^{2}+r^{2}\cos^{2}\theta\bigr)=\frac12\log(1+2r\sin\theta+r^{2})$，得第一式。$\log(1+iz)$ 的虚部逐项为 $r\cos\theta+\frac12r^{2}\sin2\theta-\frac13r^{3}\cos3\theta-\frac14r^{4}\sin4\theta+\dots$，而 $1+iz=1-r\sin\theta+ir\cos\theta$，其实部 $1-r\sin\theta>0$，故其辐角主值为 $\arctan\frac{r\cos\theta}{1-r\sin\theta}$，得第二式。
+
+后两式由前两式取奇、偶部分得到。第一式左端中 $\sin$ 项对 $\theta$ 为奇函数、$\cos$ 项为偶函数，故左端减去以 $-\theta$ 代 $\theta$ 的左端再除以 $2$，只剩 $r\sin\theta-\frac13r^{3}\sin3\theta+\dots$；右端相应地变为
+\[
+\frac14\log\frac{1+2r\sin\theta+r^{2}}{1-2r\sin\theta+r^{2}},
+\]
+得第三式。第二式左端加其 $-\theta$ 版本再除以 $2$，只剩 $r\cos\theta-\frac13r^{3}\cos3\theta+\dots$；右端为 $\frac12(A+B)$，其中 $A=\arctan\frac{r\cos\theta}{1-r\sin\theta}$，$B=\arctan\frac{r\cos\theta}{1+r\sin\theta}$。由正切加法公式
+\[
+\tan(A+B)=\frac{\dfrac{r\cos\theta}{1-r\sin\theta}+\dfrac{r\cos\theta}{1+r\sin\theta}}
+{1-\dfrac{r^{2}\cos^{2}\theta}{1-r^{2}\sin^{2}\theta}}
+=\frac{2r\cos\theta}{1-r^{2}},
+\]
+且 $\cos(A+B)=\cos A\cos B\,(1-\tan A\tan B)$ 中 $1-\tan A\tan B=\frac{1-r^{2}}{1-r^{2}\sin^{2}\theta}>0$，故 $A+B\in(-\frac\pi2,\frac\pi2)$，从而 $A+B=\arctan\frac{2r\cos\theta}{1-r^{2}}$，得第四式。
+
+\solhead{XCVII}{4}
+题意：求以 $\cos\theta$、$\sin\theta$ 为「半径」的对数级数之和，并求两个混合级数的和。取 $w_{1}=\cos\theta\,e^{i\theta}$、$w_{2}=\sin\theta\,e^{i\theta}$。则 $|w_{1}|,|w_{2}|\leq1$ 且 $w_{1},w_{2}\ne-1$（$|w_{1}|=1$ 时 $\theta=0$ 或 $\pi$，$w_{1}=1$；$|w_{2}|=1$ 时 $w_{2}=i$），故 §234 的对数级数对 $w_{1}$、$w_{2}$ 都可用：
+\[
+\log(1+w)=\sum_{m=1}^{\infty}(-1)^{m-1}\frac{w^{m}}{m}\qquad(w=w_{1}\ \text{或}\ w_{2}).
+\]
+取 $w=w_{1}$ 的实部：左端逐项即 $\cos\theta\cos\theta-\frac12\cos2\theta\cos^{2}\theta+\frac13\cos3\theta\cos^{3}\theta-\dots$，右端为 $\frac12\log|1+w_{1}|^{2}=\frac12\log(1+2\cos^{2}\theta+\cos^{2}\theta)=\frac12\log(1+3\cos^{2}\theta)$，得第一式。取 $w=w_{2}$ 的虚部：左端逐项即 $\sin\theta\sin\theta-\frac12\sin2\theta\sin^{2}\theta+\dots$，右端为 $\arg(1+\sin\theta\cos\theta+i\sin^{2}\theta)$。当 $\sin\theta\ne0$ 时它等于
+\[
+\operatorname{arccot}\frac{1+\sin\theta\cos\theta}{\sin^{2}\theta}
+=\operatorname{arccot}\bigl(\csc^{2}\theta+\cot\theta\bigr)
+=\operatorname{arccot}\bigl(1+\cot\theta+\cot^{2}\theta\bigr),
+\]
+其中 $1+\cot\theta+\cot^{2}\theta=(\cot\theta+\frac12)^{2}+\frac34>0$，故按题面取法反余切值在 $(0,\frac\pi2)\subset(-\frac\pi2,\frac\pi2)$ 内，得第二式。（$\sin\theta=0$ 时级数为 $0$，右端 $\cot\theta$ 无定义，应理解为极限 $0$，见末尾勘误。）
+
+两个混合级数分别是 $\log(1+w_{2})$ 的实部与 $\log(1+w_{1})$ 的虚部：
+\begin{align*}
+&\cos\theta\sin\theta-\frac12\cos2\theta\sin^{2}\theta
++\frac13\cos3\theta\sin^{3}\theta-\dots\\
+&\qquad=\frac12\log|1+w_{2}|^{2}
+=\frac12\log\bigl(1+2\sin\theta\cos\theta+\sin^{2}\theta\bigr),
+\end{align*}
+\begin{align*}
+&\sin\theta\cos\theta-\frac12\sin2\theta\cos^{2}\theta
++\frac13\sin3\theta\cos^{3}\theta-\dots\\
+&\qquad=\arg\bigl(1+\cos^{2}\theta+i\sin\theta\cos\theta\bigr)
+=\arctan\frac{\sin\theta\cos\theta}{1+\cos^{2}\theta},
+\end{align*}
+反正切取 $(-\frac\pi2,\frac\pi2)$ 内的值（分母 $1+\cos^{2}\theta>0$）。
+
+% ERRATA: 习题 XCVI 第 3 题原文 $|\sin z|<\frac65|z|$ 在 $z=0$ 时两边同为 0，严格不等号不成立，应加条件 $z\ne0$（或改作 $\leq$）。
+% ERRATA: 习题 XCVII 第 4 题第二式右端含 $\cot\theta$，在 $\sin\theta=0$ 时无定义；此时级数和为 0，右端应理解为极限 0。

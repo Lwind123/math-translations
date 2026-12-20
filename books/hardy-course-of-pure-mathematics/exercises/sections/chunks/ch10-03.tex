@@ -1,0 +1,289 @@
+\exgroup{XCV}
+
+以下各题中 $\zeta=\xi+i\eta$，$\xi$、$\eta$ 为实数，并用 §230 的公式
+\[
+\cos\zeta=\cos\xi\cosh\eta-i\sin\xi\sinh\eta,\qquad
+\sin\zeta=\sin\xi\cosh\eta+i\cos\xi\sinh\eta.
+\]
+
+\solhead{XCV}{1}
+题意：求使 $\cos\zeta$、$\sin\zeta$ 为实数或纯虚数的 $\zeta$。
+
+$\cos\zeta$ 的实部、虚部分别为 $\cos\xi\cosh\eta$、$-\sin\xi\sinh\eta$。
+(i) $\cos\zeta$ 为实数当且仅当 $\sin\xi\sinh\eta=0$，即 $\eta=0$（$\zeta$ 为实数）或 $\xi=k\pi$（$k$ 为整数，$\eta$ 任意）。
+(ii) $\cos\zeta$ 为纯虚数当且仅当实部为零，即 $\cos\xi\cosh\eta=0$；因 $\cosh\eta\geq1$，这当且仅当 $\xi=(k+\frac12)\pi$（$\eta$ 任意）。此时 $\cos\zeta=-i(-1)^{k}\sinh\eta$（特别地 $\eta=0$ 时值为 $0$）。
+
+$\sin\zeta$ 的实部、虚部分别为 $\sin\xi\cosh\eta$、$\cos\xi\sinh\eta$。
+(i) $\sin\zeta$ 为实数当且仅当 $\cos\xi\sinh\eta=0$，即 $\eta=0$ 或 $\xi=(k+\frac12)\pi$（$\eta$ 任意）。
+(ii) $\sin\zeta$ 为纯虚数当且仅当 $\sin\xi\cosh\eta=0$，即 $\xi=k\pi$（$\eta$ 任意）。此时 $\sin\zeta=i(-1)^{k}\sinh\eta$。
+
+\solhead{XCV}{2}
+题意：求 $|\cos(\xi+i\eta)|$ 与 $|\sin(\xi+i\eta)|$。
+
+由 §230 的公式，
+\begin{align*}
+|\cos(\xi+i\eta)|^{2}
+&=\cos^{2}\xi\cosh^{2}\eta+\sin^{2}\xi\sinh^{2}\eta\\
+&=\cos^{2}\xi(1+\sinh^{2}\eta)+\sin^{2}\xi\sinh^{2}\eta\\
+&=\cos^{2}\xi+\sinh^{2}\eta.
+\end{align*}
+又 $\cos^{2}\xi=\frac12(1+\cos2\xi)$，$\sinh^{2}\eta=\frac12(\cosh2\eta-1)$，相加得 $\frac12(\cosh2\eta+\cos2\xi)$。开方即得第一式。原书提示的证法是注意 $\overline{\cos(\xi+i\eta)}=\cos(\xi-i\eta)$，故 $|\cos(\xi+i\eta)|^{2}=\cos(\xi+i\eta)\cos(\xi-i\eta)=\frac12(\cos2\xi+\cos2i\eta)=\frac12(\cos2\xi+\cosh2\eta)$，与上一致。
+
+同理
+\[
+|\sin(\xi+i\eta)|^{2}=\sin^{2}\xi\cosh^{2}\eta+\cos^{2}\xi\sinh^{2}\eta
+=\sin^{2}\xi+\sinh^{2}\eta=\frac12(\cosh2\eta-\cos2\xi),
+\]
+开方即得第二式。
+
+\solhead{XCV}{3}
+题意：把 $\tan(\xi+i\eta)$、$\cot(\xi+i\eta)$ 写成实部加虚部的形式。
+
+按原书提示，分子分母同乘 $\cos(\xi-i\eta)=\overline{\cos(\xi+i\eta)}$，用积化和差公式
+$\sin A\cos B=\frac12[\sin(A+B)+\sin(A-B)]$、$\cos A\cos B=\frac12[\cos(A+B)+\cos(A-B)]$（对复角也成立，§229）：
+\[
+\tan(\xi+i\eta)
+=\frac{\sin(\xi+i\eta)\cos(\xi-i\eta)}{\cos(\xi+i\eta)\cos(\xi-i\eta)}
+=\frac{\frac12(\sin2\xi+\sin2i\eta)}{\frac12(\cos2\xi+\cos2i\eta)}
+=\frac{\sin2\xi+i\sinh2\eta}{\cosh2\eta+\cos2\xi},
+\]
+其中用了 $\sin2i\eta=i\sinh2\eta$、$\cos2i\eta=\cosh2\eta$（§229）。分母 $=\!2|\cos(\xi+i\eta)|^{2}\geq0$（第 2 题），为零时 $\tan$ 无定义。
+
+同理
+\[
+\cot(\xi+i\eta)
+=\frac{\cos(\xi+i\eta)\sin(\xi-i\eta)}{\sin(\xi+i\eta)\sin(\xi-i\eta)}
+=\frac{\frac12(\sin2\xi-\sin2i\eta)}{\frac12(\cos2i\eta-\cos2\xi)}
+=\frac{\sin2\xi-i\sinh2\eta}{\cosh2\eta-\cos2\xi}.
+\]
+
+\solhead{XCV}{4}
+题意：把 $\sec(\xi+i\eta)$、$\operatorname{cosec}(\xi+i\eta)$ 写成实部加虚部的形式。
+
+$\sec(\xi+i\eta)=1/\cos(\xi+i\eta)$，分子分母同乘共轭 $\cos(\xi-i\eta)=\cos\xi\cosh\eta+i\sin\xi\sinh\eta$，分母变为 $|\cos(\xi+i\eta)|^{2}=\frac12(\cosh2\eta+\cos2\xi)$（第 2 题），即得
+\[
+\sec(\xi+i\eta)=\frac{\cos\xi\cosh\eta+i\sin\xi\sinh\eta}{\frac12(\cosh2\eta+\cos2\xi)}.
+\]
+同理 $\operatorname{cosec}(\xi+i\eta)=1/\sin(\xi+i\eta)$，同乘 $\overline{\sin(\xi+i\eta)}=\sin\xi\cosh\eta-i\cos\xi\sinh\eta$，分母为 $|\sin(\xi+i\eta)|^{2}=\frac12(\cosh2\eta-\cos2\xi)$，即得第二式。
+
+\solhead{XCV}{5}
+题意：由 $|\cos(\xi+i\eta)|=1$ 或 $|\sin(\xi+i\eta)|=1$ 推出 $\xi$、$\eta$ 的关系。
+
+由第 2 题，$|\cos(\xi+i\eta)|^{2}=\cos^{2}\xi+\sinh^{2}\eta=1-\sin^{2}\xi+\sinh^{2}\eta$。它等于 $1$ 当且仅当 $\sinh^{2}\eta=\sin^{2}\xi$。
+同理 $|\sin(\xi+i\eta)|^{2}=\sin^{2}\xi+\sinh^{2}\eta=1-\cos^{2}\xi+\sinh^{2}\eta$，等于 $1$ 当且仅当 $\sinh^{2}\eta=\cos^{2}\xi$。
+
+\solhead{XCV}{6}
+题意：当 $|\cos(\xi+i\eta)|=1$ 时求 $\sin\{\operatorname{am}\cos(\xi+i\eta)\}$，其中 $\operatorname{am}$ 表示辐角。
+
+记 $w=\cos(\xi+i\eta)$，$|w|=1$。则 $\sin(\operatorname{am} w)=\operatorname{Im}w/|w|=\operatorname{Im}w=-\sin\xi\sinh\eta$（§230）。由第 5 题 $\sin^{2}\xi=\sinh^{2}\eta$，故 $|\sin\xi\sinh\eta|=\sin^{2}\xi=\sinh^{2}\eta$，于是
+\[
+\sin\{\operatorname{am}\cos(\xi+i\eta)\}=-\sin\xi\sinh\eta=\pm\sin^{2}\xi=\pm\sinh^{2}\eta,
+\]
+符号由 $\sin\xi$ 与 $\sinh\eta$ 的符号决定（同号取负号，异号取正号）。
+
+\solhead{XCV}{7}
+题意：求 $\operatorname{Log}\cos(\xi+i\eta)$ 与 $\operatorname{Log}\sin(\xi+i\eta)$ 的实部和虚部。
+
+设 $\cos(\xi+i\eta)\ne0$。对任一非零复数 $w$，$\operatorname{Log}w=\log|w|+iB$，其中 $B$ 是 $w$ 的任一辐角。由第 2 题
+\[
+\log|\cos(\xi+i\eta)|=\frac12\log\left\{\frac12(\cosh2\eta+\cos2\xi)\right\}=A.
+\]
+而 $B$ 为辐角当且仅当 $\cos B$、$\sin B$ 分别与 $\operatorname{Re}w=\cos\xi\cosh\eta$、$\operatorname{Im}w=-\sin\xi\sinh\eta$ 成比例且比例系数为 $1/|w|$，即
+\[
+\cos B=\frac{\cos\xi\cosh\eta}{\sqrt{\frac12(\cosh2\eta+\cos2\xi)}},\qquad
+\sin B=\frac{-\sin\xi\sinh\eta}{\sqrt{\frac12(\cosh2\eta+\cos2\xi)}},
+\]
+这正是题中连等式（当 $\sin\xi\sinh\eta=0$ 时中间一项应理解为 $\sin B=0$ 这一极限情形）。
+
+对 $\sin(\xi+i\eta)\ne0$ 同理：$\operatorname{Log}\sin(\xi+i\eta)=A'+iB'$，其中
+\[
+A'=\frac12\log\left\{\frac12(\cosh2\eta-\cos2\xi)\right\},
+\]
+$B'$ 是满足
+\[
+\frac{\cos B'}{\sin\xi\cosh\eta}
+=\frac{\sin B'}{\cos\xi\sinh\eta}
+=\frac{1}{\sqrt{\frac12(\cosh2\eta-\cos2\xi)}}
+\]
+的任意角（分母为零时作同样的极限理解）。
+
+\solhead{XCV}{8}
+题意：解 $\cos\zeta=a$（$a$ 为实数）。原书题面已给出解法，以下复述并核对。
+
+令实部、虚部分别相等：$\cos\xi\cosh\eta=a$，$\sin\xi\sinh\eta=0$。故 $\eta=0$ 或 $\xi=m\pi$。
+
+(i) $\eta=0$：$\cos\xi=a$，须 $-1\leq a\leq1$，解为 $\zeta=2k\pi\pm\arccos a$，其中 $\arccos a$ 取 $[0,\pi]$ 中的值。注：原书称 $\arccos a$ 介于 $0$ 与 $\frac12\pi$ 之间，当 $a<0$ 时不成立，应为介于 $0$ 与 $\pi$ 之间（见译文勘误注释）。
+% ERRATA: 原书习题 XCV 第 8 题 arccos a 的范围误作 (0, pi/2)，应为 [0, pi]。
+
+(ii) $\xi=m\pi$：$\cosh\eta=(-1)^{m}a$。因 $\cosh\eta\geq1$，须 $a\geq1$ 且 $m$ 偶，或 $a\leq-1$ 且 $m$ 奇。$a=\pm1$ 时 $\eta=0$，归入 (i)。$|a|>1$ 时 $\cosh\eta=|a|$，即 $|\eta|=\log\{|a|+\sqrt{a^{2}-1}\}$（由 $\cosh\eta=\frac12(e^{\eta}+e^{-\eta})$ 解出 $e^{|\eta|}=|a|+\sqrt{a^{2}-1}$），故
+\[
+\zeta=2k\pi\pm i\log\{a+\sqrt{a^{2}-1}\}\ (a>1),\qquad
+\zeta=(2k+1)\pi\pm i\log\{-a+\sqrt{a^{2}-1}\}\ (a<-1).
+\]
+验算原书例子：$a=-\frac53$ 时 $-a+\sqrt{a^{2}-1}=\frac53+\frac43=3$，$\zeta=(2k+1)\pi\pm i\log3$，与原书一致。注意两种情形在 $|a|=1$ 处衔接，且 (i)(ii) 已穷尽一切可能，故为通解。
+
+\solhead{XCV}{9}
+题意：解 $\sin\zeta=\alpha$（$\alpha$ 为实数），与第 8 题平行。
+
+实部、虚部给出 $\sin\xi\cosh\eta=\alpha$，$\cos\xi\sinh\eta=0$，故 $\eta=0$ 或 $\xi=(m+\frac12)\pi$。
+
+(i) $\eta=0$：$\sin\xi=\alpha$，须 $-1\leq\alpha\leq1$，解为 $\zeta=k\pi+(-1)^{k}\arcsin\alpha$，其中 $\arcsin\alpha\in[-\frac12\pi,\frac12\pi]$。
+
+(ii) $\xi=(m+\frac12)\pi$：$\sin\xi=(-1)^{m}$，方程为 $(-1)^{m}\cosh\eta=\alpha$。须 $\alpha\geq1$ 且 $m$ 偶，或 $\alpha\leq-1$ 且 $m$ 奇。$|\alpha|=1$ 时 $\eta=0$，归入 (i)。$|\alpha|>1$ 时 $\cosh\eta=|\alpha|$，$|\eta|=\log\{|\alpha|+\sqrt{\alpha^{2}-1}\}$，故
+\begin{align*}
+\zeta&=\frac12\pi+2k\pi\pm i\log\{\alpha+\sqrt{\alpha^{2}-1}\}\ (\alpha>1),\\
+\zeta&=-\frac12\pi+2k\pi\pm i\log\{-\alpha+\sqrt{\alpha^{2}-1}\}\ (\alpha<-1).
+\end{align*}
+例如 $\sin\zeta=\frac53$ 的通解为 $\zeta=\frac12\pi+2k\pi\pm i\log3$。
+
+\solhead{XCV}{10}
+题意：解 $\cos\zeta=\alpha+i\beta$（$\beta\ne0$），先设 $\beta>0$、$\alpha>0$。原书题面已给出解法，以下复述并补足关键一步的理由。
+
+实部、虚部给出 $\cos\xi\cosh\eta=\alpha$，$\sin\xi\sinh\eta=-\beta$。两式分别除以 $\cosh\eta$、$\sinh\eta$（$\beta\ne0$ 故 $\sinh\eta\ne0$）再平方相加，用 $\cos^{2}\xi+\sin^{2}\xi=1$ 得 $(\alpha/\cosh\eta)^{2}+(\beta/\sinh\eta)^{2}=1$。令 $x=\cosh^{2}\eta$（则 $\sinh^{2}\eta=x-1$），得
+\[
+\frac{\alpha^{2}}{x}+\frac{\beta^{2}}{x-1}=1,\qquad\text{即}\qquad
+x^{2}-(1+\alpha^{2}+\beta^{2})x+\alpha^{2}=0.
+\]
+此二次方程的判别式为 $(1+\alpha^{2}+\beta^{2})^{2}-4\alpha^{2}=[(\alpha+1)^{2}+\beta^{2}][(\alpha-1)^{2}+\beta^{2}]$（展开可验），故两根为 $x=(A_{1}\pm A_{2})^{2}$，其中 $A_{1}=\frac12\sqrt{(\alpha+1)^{2}+\beta^{2}}$，$A_{2}=\frac12\sqrt{(\alpha-1)^{2}+\beta^{2}}$。
+
+记 $L=A_{1}+A_{2}$，$M=A_{1}-A_{2}$。注意 $LM=A_{1}^{2}-A_{2}^{2}=\alpha$。当 $\alpha>0$ 时 $A_{1}>A_{2}>0$，$0<M<L$；$\cosh\eta$ 只能是 $L$ 或 $M$，而 $\cos\xi=\alpha/\cosh\eta$ 相应为 $M$ 或 $L$。因 $\cosh\eta\geq1\geq\cos\xi$ 且 $M<L$，后一配对不可能（它要求 $\cosh\eta=M<L=\cos\xi$），故 $\cosh\eta=L$，$\cos\xi=M$（且 $L\geq1$、$0<M\leq1$，$\arccos M\in[0,\frac12\pi)$）。于是 $\xi=2k\pi\pm\arccos M$，$\eta=\pm\log\{L+\sqrt{L^{2}-1}\}$。
+
+最后定符号：$\sin\xi$ 的符号与 $\xi$ 式中 $\pm$ 的符号相同（$\arccos M\in(0,\frac12\pi)$ 时 $\sin(\pm\arccos M)=\pm\sin(\arccos M)$），$\sinh\eta$ 的符号与 $\eta$ 式中 $\pm$ 的符号相同。方程 $\sin\xi\sinh\eta=-\beta<0$ 要求两符号相反，故
+\[
+\zeta=2k\pi\pm[\arccos M-i\log\{L+\sqrt{L^{2}-1}\}].
+\]
+反之，这样取的 $\zeta$ 满足 $\cos\xi\cosh\eta=ML=\alpha$ 且 $\sin\xi\sinh\eta=-\sqrt{1-M^{2}}\sqrt{L^{2}-1}$；由 $M=\alpha/L$ 及 $x=L^{2}$ 满足上面的二次方程可算得 $\sqrt{1-M^{2}}\sqrt{L^{2}-1}=|\beta|=\beta$，故确为解，且已穷尽一切可能。
+
+\solhead{XCV}{11}
+题意：续第 10 题，处理 $\alpha<0$ 与 $\alpha=0$（仍设 $\beta>0$），并补 $\beta<0$ 的情形。
+
+沿用 $L=A_{1}+A_{2}$、$M=A_{1}-A_{2}$（$M$ 可为负），仍有 $LM=\alpha$，且 $\cosh\eta\in\{L,|M|\}$、$\cos\xi=\alpha/\cosh\eta$。我们断言恒有 $\cosh\eta=L$、$\cos\xi=M$。事实上 $L\geq1$：因为 $2L=\sqrt{(\alpha+1)^{2}+\beta^{2}}+\sqrt{(\alpha-1)^{2}+\beta^{2}}$ 是点 $(\alpha,\beta)$ 到 $(-1,0)$、$(1,0)$ 的距离之和，不小于两焦点间距离 $2$（$\beta\ne0$ 时严格大于 $2$，即 $L>1$）；而 $|M|=|\alpha|/L<1$（因 $L>|\alpha|$，由 $2L$ 的表达式中每一根号都大于 $|\alpha|$ 的相应估计可得，或由 $|M|$ 是上述两距离之差的一半、不超过 $1$ 且 $\beta\ne0$ 时严格小于 $1$）。$\cosh\eta\geq1$ 排除了 $\cosh\eta=|M|<1$，故 $\cosh\eta=L$，$\cos\xi=\alpha/L=M$。第 10 题中 $\alpha>0$ 的论证是此的特例。
+
+于是对一切实 $\alpha$（$\beta>0$）都有 $\xi=2k\pi\pm\arccos M$（$\arccos M\in(0,\pi)$；$\alpha<0$ 时 $M<0$，$\arccos M\in(\frac12\pi,\pi)$），$\eta=\pm\log\{L+\sqrt{L^{2}-1}\}$，且符号须相反（同第 10 题），即同一公式
+\[
+\zeta=2k\pi\pm[\arccos M-i\log\{L+\sqrt{L^{2}-1}\}]
+\]
+对 $\alpha<0$ 也成立。$\alpha=0$ 时 $A_{1}=A_{2}=\frac12\sqrt{1+\beta^{2}}$，$L=\sqrt{1+\beta^{2}}$，$M=0$，公式给出 $\zeta=2k\pi\pm[\frac12\pi-i\log\{\sqrt{1+\beta^{2}}+\beta\}]$（用了 $\sqrt{L^{2}-1}=\beta$，$\beta>0$）。
+
+若 $\beta<0$，由 $\overline{\cos\zeta}=\cos\bar\zeta$，解是 $\beta>0$ 时解的共轭（$L$、$M$ 只依赖 $\beta^{2}$，不变），即
+\[
+\zeta=2k\pi\pm[\arccos M+i\log\{L+\sqrt{L^{2}-1}\}]\qquad(\beta<0).
+\]
+
+\solhead{XCV}{12}
+题意：验证第 10、11 题的公式在 $\beta=0$ 时与第 8 题一致。
+
+$\beta=0$ 时 $A_{1}=\frac12|\alpha+1|$，$A_{2}=\frac12|\alpha-1|$，故 $L$、$M$ 如题中所给。分三种情形：
+$\alpha>1$：$L=\alpha$，$M=1$，$\arccos M=0$，公式给出 $\zeta=2k\pi\pm[-i\log\{\alpha+\sqrt{\alpha^{2}-1}\}]=2k\pi\mp i\log\{\alpha+\sqrt{\alpha^{2}-1}\}$，与第 8 题 (ii) 一致。
+$\alpha<-1$：$L=-\alpha$，$M=-1$，$\arccos M=\pi$，公式给出 $\zeta=2k\pi\pm[\pi-i\log\{-\alpha+\sqrt{\alpha^{2}-1}\}]=(2k\pm1)\pi\mp i\log\{-\alpha+\sqrt{\alpha^{2}-1}\}$，即 $\zeta=(2k+1)\pi\pm i\log\{-\alpha+\sqrt{\alpha^{2}-1}\}$，与第 8 题一致。
+$-1\leq\alpha\leq1$：$L=1$，$M=\alpha$，对数项为 $\log1=0$，公式给出 $\zeta=2k\pi\pm\arccos\alpha$，与第 8 题 (i) 一致。
+故公式对 $\beta=0$ 也成立（此时 $\beta$ 的符号之分消失）。
+
+\solhead{XCV}{13}
+题意：解 $\sin\zeta=\alpha+i\beta$，先设 $\alpha$、$\beta$ 均为正数，再求其余情形。
+
+实部、虚部给出 $\sin\xi\cosh\eta=\alpha$，$\cos\xi\sinh\eta=\beta$。与第 10 题同样地平方相加得 $(\alpha/\cosh\eta)^{2}+(\beta/\sinh\eta)^{2}=1$，故 $\cosh\eta=L$、$\sin\xi=\alpha/L=M$，其中 $L$、$M$ 同第 10 题（$\alpha>0$ 时 $0<M<1$）。$\sin\xi=M$ 的通解为 $\xi=k\pi+(-1)^{k}\arcsin M$（$\arcsin M\in(0,\frac12\pi)$）。此时 $\cos\xi=(-1)^{k}\cos(\arcsin M)$，符号为 $(-1)^{k}$（$\cos(\arcsin M)>0$）；方程 $\cos\xi\sinh\eta=\beta>0$ 要求 $\sinh\eta$ 与 $\cos\xi$ 同号，即 $\eta=(-1)^{k}\log\{L+\sqrt{L^{2}-1}\}$。于是
+\[
+\zeta=k\pi+(-1)^{k}[\arcsin M+i\log\{L+\sqrt{L^{2}-1}\}],
+\]
+如题所给。反之验算同第 10 题：$\sin\xi\cosh\eta=ML=\alpha$，$\cos\xi\sinh\eta=\sqrt{1-M^{2}}\sqrt{L^{2}-1}=\beta$。
+
+其余情形：取带符号的 $M=A_{1}-A_{2}$（第 11 题），则 $\cosh\eta=L$、$\sin\xi=M$ 对一切实 $\alpha$ 成立。$\beta>0$ 时上式对 $\alpha\leq0$ 也成立（此时 $\arcsin M\in(-\frac12\pi,0]$，$\cos(\arcsin M)>0$ 仍成立，符号论证不变）。$\beta<0$ 时取共轭：
+\[
+\zeta=k\pi+(-1)^{k}[\arcsin M-i\log\{L+\sqrt{L^{2}-1}\}]\qquad(\beta<0).
+\]
+$\beta=0$ 时即第 9 题：$|\alpha|\leq1$ 时 $L=1$、$M=\alpha$，公式给出 $\zeta=k\pi+(-1)^{k}\arcsin\alpha$；$\alpha>1$ 时 $\zeta=\frac12\pi+2k\pi\pm i\log\{\alpha+\sqrt{\alpha^{2}-1}\}$；$\alpha<-1$ 时 $\zeta=-\frac12\pi+2k\pi\pm i\log\{-\alpha+\sqrt{\alpha^{2}-1}\}$。
+
+\solhead{XCV}{14}
+题意：解 $\tan\zeta=\alpha$（$\alpha$ 为实数），证明一切根都是实数。
+
+由第 3 题（$\tan\zeta$ 有定义处分母 $\cosh2\eta+\cos2\xi=2|\cos\zeta|^{2}>0$），
+\[
+\tan(\xi+i\eta)=\frac{\sin2\xi+i\sinh2\eta}{\cosh2\eta+\cos2\xi}.
+\]
+它为实数当且仅当虚部为零，即 $\sinh2\eta=0$，即 $\eta=0$。于是 $\zeta=\xi$ 为实数，方程化为 $\tan\xi=\alpha$，通解 $\zeta=k\pi+\arctan\alpha$（$\arctan\alpha\in(-\frac12\pi,\frac12\pi)$），一切根都是实数。
+
+\solhead{XCV}{15}
+题意：解 $\tan\zeta=\alpha+i\beta$（$\beta\ne0$），求通解公式。
+
+思路：用 $\tan\zeta=-i(e^{2i\zeta}-1)/(e^{2i\zeta}+1)$ 把方程化为关于 $e^{2i\zeta}$ 的一次方程，再取模与辐角。
+
+记 $w=\alpha+i\beta$。由 $\tan\zeta=\sin\zeta/\cos\zeta$ 及 $\sin\zeta=(e^{i\zeta}-e^{-i\zeta})/(2i)$、$\cos\zeta=(e^{i\zeta}+e^{-i\zeta})/2$ 得 $\tan\zeta=-i(e^{2i\zeta}-1)/(e^{2i\zeta}+1)$。方程 $\tan\zeta=w$ 等价于
+\[
+e^{2i\zeta}=\frac{1+iw}{1-iw}=\frac{(1-\beta)+i\alpha}{(1+\beta)-i\alpha},
+\]
+只要右端有定义且不为零，即 $w\ne\pm i$。分子分母同乘 $(1+\beta)+i\alpha$：
+\[
+e^{2i\zeta}=\frac{(1-\alpha^{2}-\beta^{2})+2i\alpha}{\alpha^{2}+(1+\beta)^{2}}.
+\]
+左端 $=e^{-2\eta}e^{2i\xi}$。取模：$e^{-4\eta}=[\alpha^{2}+(1-\beta)^{2}]/[\alpha^{2}+(1+\beta)^{2}]$，即
+\[
+\eta=\frac14\log\left\{\frac{\alpha^{2}+(1+\beta)^{2}}{\alpha^{2}+(1-\beta)^{2}}\right\}.
+\]
+取辐角：$2\xi=\theta+2k\pi$，其中 $\theta$ 是右端分子 $(1-\alpha^{2}-\beta^{2})+2i\alpha$ 的辐角，即满足
+\[
+\cos\theta:\sin\theta:1::1-\alpha^{2}-\beta^{2}:2\alpha:\sqrt{(1-\alpha^{2}-\beta^{2})^{2}+4\alpha^{2}}
+\]
+的角；取绝对值最小者（$\theta\in(-\pi,\pi]$）即题中所给。于是
+\[
+\zeta=k\pi+\frac12\theta+\frac14 i\log\left\{\frac{\alpha^{2}+(1+\beta)^{2}}{\alpha^{2}+(1-\beta)^{2}}\right\}.
+\]
+反之，此 $\zeta$ 使 $e^{2i\zeta}$ 等于上式右端，从而 $\tan\zeta=w$，故为通解。注：例外情形 $w=\pm i$（即 $\alpha=0$、$\beta=\pm1$）时方程无（有限）解——此时题中对数式的分子或分母为零、$\theta$ 亦无定义，公式正以发散的方式反映这一点；$\beta\ne0$ 但 $w\ne\pm i$ 时公式成立。
+
+\solhead{XCV}{16}
+题意：求 $|\cos2\pi z-\cos2\pi c|$，其中 $z=\xi e^{\pi i/4}$，$\xi$、$c$ 为实数。
+
+$z=\xi(1+i)/\sqrt2$，故 $2\pi z=t+it$，其中 $t=\pi\xi\sqrt2$。由 §230，
+$\cos2\pi z=\cos t\cosh t-i\sin t\sinh t$。记 $C=2\pi c$，则
+\begin{align*}
+|\cos2\pi z-\cos2\pi c|^{2}
+&=(\cos t\cosh t-\cos C)^{2}+\sin^{2}t\sinh^{2}t\\
+&=\cos^{2}t\cosh^{2}t+\sin^{2}t\sinh^{2}t-2\cos C\cos t\cosh t+\cos^{2}C\\
+&=\cos^{2}t+\sinh^{2}t-2\cos C\cos t\cosh t+\cos^{2}C,
+\end{align*}
+其中用了 $\cosh^{2}t=1+\sinh^{2}t$ 及 $\cos^{2}t+\sin^{2}t=1$。再用 $\cos^{2}t=\frac12(1+\cos2t)$、$\sinh^{2}t=\frac12(\cosh2t-1)$、$\cos^{2}C=\frac12(1+\cos2C)$，并注意 $2t=2\pi\xi\sqrt2$、$2C=4\pi c$，得
+\begin{align*}
+|\cos2\pi z-\cos2\pi c|^{2}
+&=\frac12\{1+\cos4\pi c+\cos(2\pi\xi\sqrt2)+\cosh(2\pi\xi\sqrt2)\\
+&\qquad-4\cos2\pi c\cos(\pi\xi\sqrt2)\cosh(\pi\xi\sqrt2)\},
+\end{align*}
+开方即题中所给的模。
+
+\solhead{XCV}{17}
+题意：证明三个关于复合函数的公式。
+
+$\exp(\xi+i\eta)=e^{\xi}(\cos\eta+i\sin\eta)$，故 $\exp\exp(\xi+i\eta)=\exp(e^{\xi}\cos\eta+ie^{\xi}\sin\eta)$，其模为 $\exp(e^{\xi}\cos\eta)$（$|\exp(u+iv)|=e^{u}$），第一式得证。
+
+记 $\cos(\xi+i\eta)=u+iv$，其中 $u=\cos\xi\cosh\eta$，$v=-\sin\xi\sinh\eta$（§230）。则 $\cos(u+iv)=\cos u\cosh v-i\sin u\sinh v$，其实部为 $\cos u\cosh v=\cos(\cos\xi\cosh\eta)\cosh(\sin\xi\sinh\eta)$（$\cosh$ 为偶函数），第二式得证。
+
+记 $\sin(\xi+i\eta)=u'+iv'$，其中 $u'=\sin\xi\cosh\eta$，$v'=\cos\xi\sinh\eta$。则 $\sin(u'+iv')=\sin u'\cosh v'+i\cos u'\sinh v'$，其虚部为 $\cos u'\sinh v'=\cos(\sin\xi\cosh\eta)\sinh(\cos\xi\sinh\eta)$，第三式得证。
+
+\solhead{XCV}{18}
+题意：$\zeta$ 沿通过原点的直线远离时 $|\exp\zeta|$ 的极限。
+
+把该直线理解为射线 $\zeta=re^{i\theta}$（$r\to+\infty$，$\theta$ 为运动方向与 $OX$ 的夹角）。则 $|\exp\zeta|=e^{\operatorname{Re}\zeta}=e^{r\cos\theta}$。若 $\theta<\frac12\pi$（即 $\cos\theta>0$），$r\cos\theta\to+\infty$，$|\exp\zeta|\to\infty$；若 $\theta>\frac12\pi$（$\cos\theta<0$），$r\cos\theta\to-\infty$，$|\exp\zeta|\to0$。（$\theta=\frac12\pi$ 时 $|\exp\zeta|\equiv1$。）注：若把「直线」按字面理解为整条直线，则两个方向的结论恰好互换，题意应指沿与 $OX$ 成所述夹角的方向远离。
+
+\solhead{XCV}{19}
+题意：$\zeta$ 沿通过原点但非实轴的直线远离时 $|\cos\zeta|$、$|\sin\zeta|\to\infty$。
+
+设 $\zeta=r(\cos\theta+i\sin\theta)$，$r\to\infty$（沿直线的任一方向）。直线不是实轴意味着 $\sin\theta\ne0$，故 $|\eta|=|r\sin\theta|\to\infty$。由第 2 题
+\[
+|\cos\zeta|^{2}=\cos^{2}\xi+\sinh^{2}\eta\geq\sinh^{2}\eta\to\infty,\qquad
+|\sin\zeta|^{2}=\sin^{2}\xi+\sinh^{2}\eta\geq\sinh^{2}\eta\to\infty,
+\]
+故 $|\cos\zeta|$ 与 $|\sin\zeta|$ 都趋于 $\infty$。实轴的任一半须除外：其上 $\eta=0$，$|\cos\zeta|$、$|\sin\zeta|$ 有界振荡。
+
+\solhead{XCV}{20}
+题意：$\zeta$ 沿第 19 题的直线远离时 $\tan\zeta$ 的极限。注：原书称上方趋于 $-i$、下方趋于 $i$，符号恰好相反，以下给出正确结论。
+% ERRATA: 原书习题 XCV 第 20 题 tan zeta 的极限符号写反：上方应为 +i，下方应为 -i。
+
+由第 3 题，
+\[
+\tan(\xi+i\eta)=\frac{\sin2\xi+i\sinh2\eta}{\cosh2\eta+\cos2\xi}.
+\]
+沿非实轴的直线远离时 $|\eta|\to\infty$（第 19 题）。分子分母同除以 $\cosh2\eta$：$\sin2\xi/\cosh2\eta\to0$，$\cos2\xi/\cosh2\eta\to0$，而 $\sinh2\eta/\cosh2\eta=\tanh2\eta\to\pm1$（$\eta\to\pm\infty$）。故
+\[
+\tan\zeta\to i\quad(\eta\to+\infty,\ \text{实轴上方}),\qquad
+\tan\zeta\to -i\quad(\eta\to-\infty,\ \text{实轴下方}).
+\]
+这也与 $\tan(i\eta)=i\tanh\eta\to i$（$\eta\to+\infty$）一致。原书题面的符号与此相反，应属笔误。

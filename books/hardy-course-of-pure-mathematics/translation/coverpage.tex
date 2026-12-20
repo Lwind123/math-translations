@@ -1,0 +1,66 @@
+
+\setCJKfamilyfont{coverfont}{Noto Serif CJK SC Bold}
+\setCJKfamilyfont{cover-author-font}{Noto Sans CJK SC}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.0cm}
+{\fontsize{20}{24}\selectfont\CJKfamily{cover-author-font} G. H. 哈代\par}
+\vspace{0.5cm}
+{\large\itshape G. H. Hardy\par}
+\vspace{1.0cm}
+{\fontsize{42}{50}\selectfont\CJKfamily{coverfont} 纯数学教程\par}
+\vspace{0.6cm}
+{\fontsize{24}{30}\selectfont\CJKfamily{coverfont} 全译本\par}
+\vspace{0.9cm}
+{\large\itshape A Course of Pure Mathematics\par}
+\vspace{0.25cm}
+{\large Third Edition, 1921\par}
+\vspace{0.9cm}
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \fill[lightblue] plot[domain=0:2.6,samples=80] (\x,{0.35*\x*\x}) -- (2.6,0) -- (0,0) -- cycle;
+  \draw[->,thick] (-0.3,0) -- (3.4,0) node[right] {$x$};
+  \draw[->,thick] (0,-0.3) -- (0,3.0) node[above] {$y$};
+  \draw[deepblue,very thick] plot[domain=0:2.9,samples=80] (\x,{0.35*\x*\x});
+  \node[deepblue] at (2.35,2.75) {$y=f(x)$};
+  \draw[softorange,thick,dashed] (2.6,0) -- (2.6,{0.35*2.6*2.6});
+  \node[below] at (0,0) {$a$}; \node[below] at (2.6,0) {$b$};
+  \node[deepblue] at (1.30,0.55) {$\int_a^b f(x)\,dx$};
+\end{tikzpicture}\par
+\vspace{0.9cm}
+{\Large\CJKfamily{cover-author-font} 英文原著中译本\par}
+\vspace{0.4cm}
+{\large 编译日期：\today\par}
+\end{center}
+\vfill
+\begin{center}\small
+底本：G. H. Hardy, \textit{A Course of Pure Mathematics}, 第三版（1921），\\
+Project Gutenberg \#38769（美国公有领域）
+\end{center}
+\clearpage
+\thispagestyle{empty}
+{\Large\bfseries\CJKfamily{cover-author-font} 说明\par}
+\vspace{0.8em}
+\noindent\textbf{底本与许可。}
+本译本据 G. H. Hardy《纯数学教程》（\textit{A Course of Pure Mathematics}）
+第三版（剑桥大学出版社，1921）译出，所据电子文本为 Project Gutenberg
+第 38769 号（美国公有领域）及其 LaTeX 源码版
+（\url{https://www.gutenberg.org/ebooks/38769}）。
+全书十章、四篇附录，含三版序言与一、二版序言摘录。
+原书小节以 § 编号，习题以罗马数字分组（Examples I--\dots），
+译本保留原编号以便对照。
+\vspace{0.6em}
+\noindent\textbf{排版与署名。}
+本册使用李文威《代数学方法》卷一的 AJbook 文档类及配套设置档排版，
+源出 \href{https://github.com/wenweili/AlJabr-1}{wenweili/AlJabr-1}，
+依知识共享署名 4.0 国际许可协议（CC BY 4.0，
+\url{http://creativecommons.org/licenses/by/4.0/}）使用并在此署名：
+Copyright 李文威 (Wen-Wei Li)。
+本工程改动：封面重写、版面 A4、正文字号放大至约 16\,pt、
+图改用彩色 TikZ 重绘并汉化标注。
+\vspace{0.6em}
+\noindent\textbf{说明。}
+本译本为快速并行逐章翻译加公式与习题抽查复核，非逐字精校定本；
+原书疑似错误不擅自改正，另记入勘误表。引用时请以英文原著为准。
+\cleardoublepage
+\end{titlepage}

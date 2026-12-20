@@ -1,0 +1,2030 @@
+% Assembled by assemble.py from sections/chunks/ch03-*.tex
+% Edit the chunk files, then re-run assemble.py.
+
+% ===== ch03-01.tex =====
+\chapter{复数}
+
+\hpar{34}{直线上的位移与平面上的位移}
+前两章所讨论的“实数”$x$ 可以从许多不同的角度来看。它可以看作一个纯粹的数，不带任何几何意义；也可以赋予它至少三种不同的几何意义。它可以看作\emph{一段长度的度量}，即第 I 章直线 $\Lambda$ 上线段 $A_0P$ 的长度。它可以看作\emph{一个点的标记}，即与 $A_0$ 相距 $x$ 的点 $P$。它也可以看作直线 $\Lambda$ 上一次\emph{位移}或\emph{位置改变}的度量\index{weiyi@位移}。我们现在要集中注意最后这一种观点。
+
+设想一个小质点放在直线 $\Lambda$ 上的 $P$ 处，然后移到 $Q$。我们把将质点从 $P$ 转移到 $Q$ 所需的位移或位置改变称为\emph{位移 $\overrightarrow{PQ}$}。要完全确定一次位移，需要三样东西：它的\emph{大小}、它沿直线向前或向后的\emph{指向}，以及可以称为它的\emph{作用点}的东西，即质点的初始位置 $P$。但是，如果我们只考虑位移所产生的位置改变，自然就可以不计作用点，而把长度与指向都相同的位移一概看作等价的。这样，位移便由长度 $PQ=x$ 完全确定，位移的指向则由 $x$ 的符号确定。因此我们可以毫无歧义地谈论\emph{位移 $[x]$}，\footnote{几乎无须提醒读者，不要把符号 $[x]$ 的这一用法与第 II 章（习题 XVI 及杂题 II）中的用法混淆。}并可写 $\overrightarrow{PQ}=[x]$。
+
+我们用方括号来区别位移 $[x]$ 与长度或数 $x$。\footnote{严格说来，我们也应当用某种类似的记号差别，把实际的长度 $x$ 与度量它的数 $x$ 区别开来。读者也许会觉得这类区别徒劳而迂腐。但随着数学经验的增长，他会发现，清楚地区分那些虽关系密切却并不相同的事物，是何等重要。如果板球是一门数学科学，那么区分击球手在三柱门之间的\emph{运动}、他所得的\emph{分}、以及记分簿上所记的\emph{记号}，就会非常重要。}如果 $P$ 的坐标是 $a$，那么 $Q$ 的坐标便是 $a+x$；因此位移 $[x]$ 把质点从点 $a$ 转移到点 $a+x$。
+
+现在我们来考虑\emph{平面上的位移}。位移 $\overrightarrow{PQ}$ 仍可如前定义。但现在要完全确定它，需要更多的数据。我们需要知道：(i) 位移的\emph{大小}，即直线段 $PQ$ 的长度；(ii) 位移的\emph{方向}，它由 $PQ$ 与平面内某条固定直线所成的角确定；(iii) 位移的\emph{指向}；(iv) 它的\emph{作用点}。在这四项要求中，如果我们把大小、方向、指向都相同的两个位移看作等价的，就可以不计第四项。换言之，如果 $PQ$ 与 $RS$ 等长且平行，并且从 $P$ 到 $Q$ 的运动指向与从 $R$ 到 $S$ 的运动指向相同，我们便把位移 $\overrightarrow{PQ}$ 与 $\overrightarrow{RS}$ 看作等价的，并写
+\[
+\overrightarrow{PQ}=\overrightarrow{RS}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+\draw[->,gray] (-3.4,0) -- (3.8,0) node[right] {$X$};
+\draw[->,gray] (0,-2.5) -- (0,2.6) node[above] {$Y$};
+\coordinate (O) at (0,0);
+\coordinate (A) at (2.2,1.4);
+\coordinate (B) at (-1.1,-0.7);
+\coordinate (P) at (-2.8,0.3);
+\coordinate (Q) at (-0.6,1.7);
+\coordinate (R) at (0.8,-1.8);
+\coordinate (S) at (3.0,-0.4);
+\draw[->,deepblue,very thick] (O) -- (A);
+\draw[->,softred,very thick] (O) -- (B);
+\draw[->,softorange,very thick] (P) -- (Q);
+\draw[->,softgreen,very thick] (R) -- (S);
+\foreach \pt/\lab/\pos in {O/O/below left,A/A/above right,B/B/below left,P/P/left,Q/Q/above,R/R/below,S/S/right}
+  {\fill[deepblue] (\pt) circle (1.6pt); \node[\pos] at (\pt) {$\lab$};}
+\node[deepblue] at (1.25,0.95) {$[x,y]$};
+\node[softred] at (-0.85,-0.25) {$-\frac12[x,y]$};
+\end{tikzpicture}
+\caption{图 19：等价位移 $\overrightarrow{PQ}=\overrightarrow{RS}=\overrightarrow{OA}=[x,y]$，以及 $\overrightarrow{OB}=-\frac12\overrightarrow{OA}$（示意图）}
+\end{figure}
+
+现在在平面内取任意一对坐标轴（例如图 19 中的 $OX$、$OY$）。作直线段 $OA$ 与 $PQ$ 等长且平行，并使从 $O$ 到 $A$ 的运动指向与从 $P$ 到 $Q$ 的相同。于是 $\overrightarrow{PQ}$ 与 $\overrightarrow{OA}$ 是等价的位移。设 $A$ 的坐标为 $x$ 与 $y$。那么显然，只要给定 $x$ 与 $y$，$\overrightarrow{OA}$ 便完全确定。我们称 $\overrightarrow{OA}$ 为\emph{位移 $[x,y]$}，并写
+\[
+\overrightarrow{OA}=\overrightarrow{PQ}=\overrightarrow{RS}=[x,y].
+\]
+
+\hpar{35}{位移的等价。用数乘位移}
+如果 $P$ 的坐标是 $\xi$ 与 $\eta$，$Q$ 的坐标是 $\xi'$ 与 $\eta'$，显然
+\[
+x=\xi'-\xi,\qquad y=\eta'-\eta.
+\]
+因此从 $(\xi,\eta)$ 到 $(\xi',\eta')$ 的位移是
+\[
+[\xi'-\xi,\ \eta'-\eta].
+\]
+
+很清楚，两个位移 $[x,y]$、$[x',y']$ 等价，当且仅当 $x=x'$、$y=y'$。因此 $[x,y]=[x',y']$，当且仅当
+\[
+x=x',\qquad y=y'.\qquad (1)
+\]
+
+反向位移 $\overrightarrow{QP}$ 应是 $[\xi-\xi',\eta-\eta']$，于是自然约定
+\begin{align*}
+[\xi-\xi',\eta-\eta']&=-[\xi'-\xi,\eta'-\eta],\\
+\overrightarrow{QP}&=-\overrightarrow{PQ},
+\end{align*}
+这两个等式其实是符号 $-[\xi'-\xi,\eta'-\eta]$、$-\overrightarrow{PQ}$ 的意义的定义。既已约定
+\[
+-[x,y]=[-x,-y],
+\]
+便自然进一步约定
+\[
+\alpha[x,y]=[\alpha x,\alpha y],\qquad (2)
+\]
+其中 $\alpha$ 是任意实数，正的或负的都可以。例如（图 19），如果 $OB=-\frac12 OA$，那么
+\[
+\overrightarrow{OB}=-\frac12\overrightarrow{OA}=-\frac12[x,y]
+=\left[-\frac12x,-\frac12y\right].
+\]
+
+等式 (1) 与 (2) 定义了与位移有关的头两个重要概念，即位移的\emph{等价}，以及\emph{用数乘位移}。
+
+\hpar{36}{位移的加法}
+我们还没有给出任何定义，使我们能够赋予表达式
+\[
+\overrightarrow{PQ}+\overrightarrow{P'Q'},\qquad [x,y]+[x',y']
+\]
+以任何意义。常识立刻提示我们：应当把两个位移的和定义为相继施行这两个位移所得到的结果。换言之，常识提示：如果作 $QQ_1$ 与 $P'Q'$ 等长且平行，使得相继的位移 $\overrightarrow{PQ}$、$\overrightarrow{P'Q'}$ 作用于 $P$ 处的质点时，先把它转移到 $Q$，再转移到 $Q_1$，那么我们就应当把 $\overrightarrow{PQ}$ 与 $\overrightarrow{P'Q'}$ 的和定义为 $\overrightarrow{PQ_1}$。如果再作 $OA$ 与 $PQ$ 等长且平行，$OB$ 与 $P'Q'$ 等长且平行，并补全平行四边形 $OACB$，我们便有
+\[
+\overrightarrow{PQ}+\overrightarrow{P'Q'}=\overrightarrow{PQ_1}
+=\overrightarrow{OA}+\overrightarrow{OB}=\overrightarrow{OC}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+\coordinate (O) at (0,0);
+\coordinate (A) at (2.6,0.7);
+\coordinate (B) at (0.9,2.0);
+\coordinate (C) at (3.5,2.7);
+\coordinate (P) at (-2.8,-0.2);
+\coordinate (Q) at (-0.2,0.5);
+\coordinate (Q1) at (0.7,2.5);
+\fill[lightblue,opacity=0.55] (O)--(A)--(C)--(B)--cycle;
+\draw[->,deepblue,very thick] (O) -- (A);
+\draw[->,softorange,very thick] (O) -- (B);
+\draw[->,softgreen,very thick] (A) -- (C);
+\draw[->,softpurple,very thick] (B) -- (C);
+\draw[->,deepblue,very thick] (O) -- (C);
+\draw[->,softred,thick] (P) -- (Q);
+\draw[->,softred,thick] (Q) -- (Q1);
+\draw[->,softred,thick,dashed] (P) -- (Q1);
+\foreach \pt/\lab/\pos in {O/O/below left,A/A/below right,B/B/left,C/C/above right,P/P/left,Q/Q/below,Q1/Q_1/above}
+  {\fill[deepblue] (\pt) circle (1.6pt); \node[\pos] at (\pt) {$\lab$};}
+\node[deepblue] at (1.15,0.05) {$[x,y]$};
+\node[softorange] at (0.05,1.25) {$[x',y']$};
+\node[deepblue] at (2.05,1.75) {$[x+x',\,y+y']$};
+\end{tikzpicture}
+\caption{图 20：位移的加法与平行四边形法则（示意图）}
+\end{figure}
+
+让我们考察采用这一定义的后果。如果 $B$ 的坐标是 $x'$、$y'$，那么 $AB$ 中点的坐标是 $\frac12(x+x')$、$\frac12(y+y')$，而 $C$ 的坐标是 $x+x'$、$y+y'$。于是
+\[
+[x,y]+[x',y']=[x+x',y+y'],\qquad (3)
+\]
+这可以看作位移加法的符号定义。我们注意到
+\begin{align*}
+[x',y']+[x,y]&=[x'+x,y'+y]\\
+&=[x+x',y+y']=[x,y]+[x',y'].
+\end{align*}
+换言之，\emph{位移的加法服从交换律}，在普通代数中即等式 $a+b=b+a$ 所表达的规律。这一规律表达了一个明显的几何事实：如果我们从 $P$ 出发，先走一段与 $P'Q'$ 等长且平行的距离 $PQ_2$，再走一段与 $PQ$ 等长且平行的距离，我们将到达与先前相同的点 $Q_1$。
+
+特别地，
+\[
+[x,y]=[x,0]+[0,y].\qquad (4)
+\]
+这里 $[x,0]$ 表示沿平行于 $OX$ 的方向走距离 $x$ 的位移。它其实就是我们先前只考虑直线上的位移时所记的 $[x]$。我们称 $[x,0]$ 与 $[0,y]$ 为 $[x,y]$ 的\emph{分量}\index{fenliang@分量}，称 $[x,y]$ 为它们的\emph{合位移}\index{heweiyi@合位移}。
+
+一旦定义了两个位移的加法，定义任意多个位移的加法便不再有困难。因此按定义，
+\begin{gather*}
+[x,y]+[x',y']+[x'',y'']
+=([x,y]+[x',y'])+[x'',y'']\\
+=[x+x',y+y']+[x'',y'']
+=[x+x'+x'',y+y'+y''].
+\end{gather*}
+
+我们用等式
+\[
+[x,y]-[x',y']=[x,y]+(-[x',y'])\qquad (5)
+\]
+定义位移的\emph{减法}；这与 $[x,y]+[-x',-y']$ 或 $[x-x',y-y']$ 是一回事。特别地，
+\[
+[x,y]-[x,y]=[0,0].
+\]
+
+位移 $[0,0]$ 使质点停留在原处；它是\emph{零位移}\index{lingweiyi@零位移}，我们约定写 $[0,0]=0$。
+
+\exgroup{XX}
+
+\textbf{1.} 证明：
+
+(i) $\alpha[\beta x,\beta y]=\beta[\alpha x,\alpha y]=[\alpha\beta x,\alpha\beta y]$；
+
+(ii) $([x,y]+[x',y'])+[x'',y'']=[x,y]+([x',y']+[x'',y''])$；
+
+(iii) $[x,y]+[x',y']=[x',y']+[x,y]$；
+
+(iv) $(\alpha+\beta)[x,y]=\alpha[x,y]+\beta[x,y]$；
+
+(v) $\alpha\{[x,y]+[x',y']\}=\alpha[x,y]+\alpha[x',y']$。
+
+［我们已经证明了 (iii)。其余等式同样容易由定义推出。读者在每种情形下都应像我们上面处理 (iii) 那样，考虑等式的几何意义。］
+
+\textbf{2.} 如果 $M$ 是 $PQ$ 的中点，那么 $\overrightarrow{OM}=\frac12(\overrightarrow{OP}+\overrightarrow{OQ})$。更一般地，如果 $M$ 分 $PQ$ 的比为 $\mu:\lambda$，那么
+\[
+\overrightarrow{OM}
+=\frac{\lambda}{\lambda+\mu}\,\overrightarrow{OP}
++\frac{\mu}{\lambda+\mu}\,\overrightarrow{OQ}.
+\]
+
+\textbf{3.} 如果 $G$ 是位于 $P_1,P_2,\dots,P_n$ 处的相等质点的质心，那么
+\[
+\overrightarrow{OG}=(\overrightarrow{OP_1}+\overrightarrow{OP_2}+\dots+\overrightarrow{OP_n})/n.
+\]
+
+\textbf{4.} 如果 $P$、$Q$、$R$ 是平面内的共线点，那么可以找到不全为零的实数 $\alpha$、$\beta$、$\gamma$，使得
+\[
+\alpha\cdot\overrightarrow{OP}+\beta\cdot\overrightarrow{OQ}
++\gamma\cdot\overrightarrow{OR}=0;
+\]
+反之亦然。［这其实不过是习题 2 的另一种说法。］
+
+\textbf{5.} 如果 $\overrightarrow{AB}$ 与 $\overrightarrow{AC}$ 是不在同一直线上的两个位移，并且
+\[
+\alpha\cdot\overrightarrow{AB}+\beta\cdot\overrightarrow{AC}
+=\gamma\cdot\overrightarrow{AB}+\delta\cdot\overrightarrow{AC},
+\]
+那么 $\alpha=\gamma$ 且 $\beta=\delta$。
+
+［取 $AB_1=\alpha\cdot AB$、$AC_1=\beta\cdot AC$。补全平行四边形 $AB_1P_1C_1$。于是 $\overrightarrow{AP_1}=\alpha\cdot\overrightarrow{AB}+\beta\cdot\overrightarrow{AC}$。显然 $\overrightarrow{AP_1}$ 只能以一种方式表成这种形式，由此即得所要的定理。］
+
+\textbf{6.} $ABCD$ 是平行四边形。过平行四边形内部一点 $Q$ 作 $RQS$ 与 $TQU$，分别平行于各边。证明 $RU$、$TS$ 相交于 $AC$ 上。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0.6);
+\coordinate (C) at (5,3.2);
+\coordinate (D) at (1,2.6);
+\coordinate (T) at (1.8,0.27);
+\coordinate (U) at (2.8,2.87);
+\coordinate (R) at (0.55,1.43);
+\coordinate (S) at (4.55,2.03);
+\coordinate (Q) at (2.35,1.7);
+\fill[lightblue,opacity=0.45] (A)--(B)--(C)--(D)--cycle;
+\draw[deepblue,very thick] (A)--(B)--(C)--(D)--cycle;
+\draw[deepblue,thick,dashed] (A)--(C);
+\draw[softorange,very thick] (R)--(S);
+\draw[softgreen,very thick] (T)--(U);
+\draw[softred,very thick] (R)--(U);
+\draw[softpurple,very thick] (T)--(S);
+\foreach \pt/\lab/\pos in {A/A/below left,B/B/below right,C/C/above right,D/D/above left,T/T/below,U/U/above,R/R/left,S/S/right,Q/Q/above right}
+  {\fill[deepblue] (\pt) circle (1.6pt); \node[\pos] at (\pt) {$\lab$};}
+\end{tikzpicture}
+\caption{图 21：平行四边形内过 $Q$ 的两条平行线，以及 $RU$、$TS$ 与对角线 $AC$（示意图）}
+\end{figure}
+
+［把比 $AT:AB$、$AR:AD$ 分别记作 $\alpha$、$\beta$。于是
+\begin{gather*}
+\overrightarrow{AT}=\alpha\cdot\overrightarrow{AB},\qquad
+\overrightarrow{AR}=\beta\cdot\overrightarrow{AD},\\
+\overrightarrow{AU}=\alpha\cdot\overrightarrow{AB}+\overrightarrow{AD},\qquad
+\overrightarrow{AS}=\overrightarrow{AB}+\beta\cdot\overrightarrow{AD}.
+\end{gather*}
+
+设 $RU$ 与 $AC$ 交于 $P$。那么，由于 $R$、$U$、$P$ 共线，
+\[
+\overrightarrow{AP}
+=\frac{\lambda}{\lambda+\mu}\,\overrightarrow{AR}
++\frac{\mu}{\lambda+\mu}\,\overrightarrow{AU},
+\]
+其中 $\mu/\lambda$ 是 $P$ 分 $RU$ 的比。也就是说，
+\[
+\overrightarrow{AP}
+=\frac{\alpha\mu}{\lambda+\mu}\,\overrightarrow{AB}
++\frac{\beta\lambda+\mu}{\lambda+\mu}\,\overrightarrow{AD}.
+\]
+
+但由于 $P$ 在 $AC$ 上，$\overrightarrow{AP}$ 是 $\overrightarrow{AC}$ 的一个数值倍数；设
+\[
+\overrightarrow{AP}=k\cdot\overrightarrow{AC}
+=k\cdot\overrightarrow{AB}+k\cdot\overrightarrow{AD}.
+\]
+于是（习题 5）$\alpha\mu=\beta\lambda+\mu=(\lambda+\mu)k$，由此我们推出
+\[
+k=\frac{\alpha\beta}{\alpha+\beta-1}.
+\]
+这一结果的对称性表明，类似的论证也会给出
+\[
+\overrightarrow{AP'}=\frac{\alpha\beta}{\alpha+\beta-1}\,\overrightarrow{AC},
+\]
+其中 $P'$ 是 $TS$ 与 $AC$ 的交点。因此 $P$ 与 $P'$ 是同一点。］
+
+\textbf{7.} $ABCD$ 是平行四边形，$M$ 是 $AB$ 的中点。证明 $DM$ 三等分 $AC$，且被 $AC$ 三等分。\footnote{前两道习题取自威拉德·吉布斯（Willard Gibbs）的《向量分析》（\textit{Vector Analysis}）。}
+
+\hpar{37}{位移的乘法}
+迄今为止，我们还没有试图赋予两个位移的\emph{乘积}这一概念以任何意义。我们所考虑的唯一一种乘法，是位移乘以一个数。表达式
+\[
+[x,y]\times[x',y']
+\]
+至今毫无意义，我们可以自由地把它定义为我们喜欢的任何东西。不过很清楚，如果这种乘积的定义要有任何用处，两个位移的乘积本身必须是一个位移。
+
+例如，我们可以把它定义为等于
+\[
+[x+x',y+y'];
+\]
+换言之，我们可以约定两个位移的乘积永远等于它们的和。但对这样的定义会有两条严重的反对理由。第一，我们的定义将是徒劳的。我们不过是引入一种新的方法，去表达某种不用它也能完美表达的东西。第二，我们的定义将是不方便而且容易误导的，理由如下。如果 $\alpha$ 是实数，我们已经把 $\alpha[x,y]$ 定义为 $[\alpha x,\alpha y]$。而正如我们在 §34 中所见，实数 $\alpha$ 本身从一种观点看也可以看作一个位移，即沿轴 $OX$ 的位移 $[\alpha]$，或用我们后来的记号，位移 $[\alpha,0]$。因此，即使不是绝对必要，至少也是极为可取的：我们的定义应当使得
+\[
+[\alpha,0][x,y]=[\alpha x,\alpha y],
+\]
+而所提议的定义并不能给出这一结果。
+
+一个看似更合理的定义也许是
+\[
+[x,y][x',y']=[xx',yy'].
+\]
+但这将给出
+\[
+[\alpha,0][x,y]=[\alpha x,0];
+\]
+因此这一定义同样会遭到第二条反对。
+
+事实上，究竟应当赋予乘积 $[x,y][x',y']$ 什么意义才最好，远非显而易见。清楚的只有：(1) 如果我们的定义要有任何用处，这一乘积本身必须是一个位移，其坐标依赖于 $x$ 与 $y$，换言之，我们必须有
+\[
+[x,y][x',y']=[X,Y],
+\]
+其中 $X$ 与 $Y$ 是 $x$、$y$、$x'$、$y'$ 的函数；(2) 定义必须与等式
+\[
+[x,0][x',y']=[xx',xy']
+\]
+相符；(3) 定义必须服从乘法的普通交换律、分配律与结合律，使得
+\begin{align*}
+[x,y][x',y']&=[x',y'][x,y],\\
+([x,y]+[x',y'])[x'',y'']&=[x,y][x'',y'']+[x',y'][x'',y''],\\
+[x,y]([x',y']+[x'',y''])&=[x,y][x',y']+[x,y][x'',y''],\\
+\intertext{以及}
+[x,y]([x',y'][x'',y''])&=([x,y][x',y'])[x'',y''].
+\end{align*}
+
+\hpar{38}{}
+正确的定义可由下述考虑引出。我们知道，如果 $OAB$、$OCD$ 是两个相似三角形，对应角按书写顺序对应，那么
+\[
+OB/OA=OD/OC,
+\]
+或 $OB\cdot OC=OA\cdot OD$。这提示我们，不妨试着这样定义位移的乘法与除法，使得
+\[
+\overrightarrow{OB}/\overrightarrow{OA}
+=\overrightarrow{OD}/\overrightarrow{OC},\qquad
+\overrightarrow{OB}\cdot\overrightarrow{OC}
+=\overrightarrow{OA}\cdot\overrightarrow{OD}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\coordinate (O) at (0,0);
+\coordinate (A) at (0.7,0);
+\coordinate (B) at (1.4,0.7);
+\coordinate (C) at (0.7,1.4);
+\coordinate (D) at (0,3.5);
+\coordinate (Dp) at (2.8,2.1);
+\fill[lightblue,opacity=0.55] (O)--(A)--(B)--cycle;
+\fill[lightorange,opacity=0.75] (O)--(C)--(D)--cycle;
+\draw[deepblue,very thick] (O)--(A)--(B)--cycle;
+\draw[softorange,very thick] (O)--(C)--(D)--cycle;
+\draw[softpurple,thick,dashed] (O)--(Dp)--(C);
+\draw[->,deepblue,very thick] (O) -- (B);
+\draw[->,softorange,very thick] (O) -- (C);
+\draw[->,softred,very thick] (O) -- (D);
+\foreach \pt/\lab/\pos in {O/O/below left,A/A/below,B/B/right,C/C/left,D/D/above,Dp/D'/right}
+  {\fill[deepblue] (\pt) circle (1.6pt); \node[\pos] at (\pt) {$\lab$};}
+\node[deepblue] at (0.95,0.18) {$\theta$};
+\node[softorange] at (0.28,1.55) {$\theta$};
+\node[softpurple] at (2.15,1.15) {另一三角形};
+\end{tikzpicture}
+\caption{图 22：由同向相似三角形定义位移乘法，$\triangle OAB$ 与 $\triangle OCD$ 同向相似（示意图）}
+\end{figure}
+
+现在设
+\[
+\overrightarrow{OB}=[x,y],\qquad
+\overrightarrow{OC}=[x',y'],\qquad
+\overrightarrow{OD}=[X,Y],
+\]
+并设 $A$ 是点 $(1,0)$，于是 $\overrightarrow{OA}=[1,0]$。那么
+\[
+\overrightarrow{OA}\cdot\overrightarrow{OD}=[1,0][X,Y]=[X,Y],
+\]
+从而
+\[
+[x,y][x',y']=[X,Y].
+\]
+因此，乘积 $\overrightarrow{OB}\cdot\overrightarrow{OC}$ 要定义为 $\overrightarrow{OD}$，其中 $D$ 是通过在 $OC$ 上作一个与 $OAB$ 相似的三角形而得到的。为了使这一定义不含歧义，应当注意：在 $OC$ 上我们可以作\emph{两个}这样的三角形，$OCD$ 与 $OCD'$。我们选取使角 $COD$ 与 $AOB$ 不仅大小相等、而且符号也相同的那一个。我们说，这时两个三角形\emph{同向相似}\index{tongxiangxiangsi@同向相似}。
+
+如果 $B$ 与 $C$ 的极坐标\index{jizuobiao@极坐标}分别是 $(\rho,\theta)$ 与 $(\sigma,\phi)$，使得
+\[
+x=\rho\cos\theta,\qquad y=\rho\sin\theta,\qquad
+x'=\sigma\cos\phi,\qquad y'=\sigma\sin\phi,
+\]
+那么 $D$ 的极坐标显然是 $\rho\sigma$ 与 $\theta+\phi$。于是
+\begin{alignat*}{2}
+X&=\rho\sigma\cos(\theta+\phi)&&=xx'-yy',\\
+Y&=\rho\sigma\sin(\theta+\phi)&&=xy'+yx'.
+\end{alignat*}
+因此所求的定义是
+\[
+[x,y][x',y']=[xx'-yy',\ xy'+yx'].\qquad (6)
+\]
+
+我们注意到：(1) 如果 $y=0$，那么 $X=xx'$、$Y=xy'$，正如我们所希望的；(2) 如果交换 $x$ 与 $x'$、$y$ 与 $y'$，右端不变，因此
+\[
+[x,y][x',y']=[x',y'][x,y];
+\]
+(3)
+\begin{multline*}
+\{[x,y]+[x',y']\}[x'',y'']=[x+x',y+y'][x'',y'']\\
+\begin{aligned}[t]
+&=[(x+x')x''-(y+y')y'',\ (x+x')y''+(y+y')x'']\\
+&=[xx''-yy'',\ xy''+yx'']+[x'x''-y'y'',\ x'y''+y'x'']\\
+&=[x,y][x'',y'']+[x',y'][x'',y''].
+\end{aligned}
+\end{multline*}
+
+同样，我们可以验证 §37 末尾的全部等式都成立。因此定义 (6) 满足了我们在 §37 中对它提出的全部要求。
+
+\begin{remark}
+\textbf{例。} 直接由上面给出的几何定义证明：位移的乘法服从交换律与分配律。［以交换律为例。乘积 $\overrightarrow{OB}\cdot\overrightarrow{OC}$ 是 $\overrightarrow{OD}$（图 22），其中 $COD$ 与 $AOB$ 相似。要作乘积 $\overrightarrow{OC}\cdot\overrightarrow{OB}$，我们需要在 $OB$ 上作一个与 $AOC$ 相似的三角形 $BOD_1$；因此我们要证明的是 $D$ 与 $D_1$ 重合，或者说 $BOD$ 与 $AOC$ 相似。这是一个容易的初等几何问题。］
+\end{remark}
+
+% ERRATA: Ex. XX.4 as printed omits the condition alpha+beta+gamma=0;
+% without it the converse is false (any three vectors in a plane are
+% linearly dependent). 习题 XX 第 4 题原题漏了条件 α+β+γ=0；无此条件时
+% 逆命题不成立（平面内任意三个向量都线性相关）。译文照原题译出，解答册中
+% 给出反例并证明修正后的命题。
+% ERRATA: Ex. XX.6 / its hint divide by alpha+beta-1 without comment;
+% if alpha+beta=1 the lines RU and TS are parallel to AC and have no
+% finite intersection with it. 习题 XX 第 6 题及其提示未加说明地除以
+% α+β-1；当 α+β=1 时 RU 与 TS 都平行于 AC，与 AC 无有限交点。
+% 译文照原题译出，解答册中补上这一情形。
+
+
+% ===== ch03-02.tex =====
+% Hardy《纯数学教程》第三章分块 ch03-02（§39--§44）
+% 底本：Project Gutenberg #38769
+
+\hpar{39}{复数}
+正如沿 $OX$ 的位移 $[x]$ 对应着一个点 $(x)$ 和一个实数 $x$ 一样，
+平面内的位移 $[x,y]$ 对应着一个点 $(x,y)$ 和\emph{一对实数 $x$、$y$}。
+
+我们将发现，把这对实数 $x$、$y$ 用符号
+\[
+x+yi
+\]
+来表示，是很方便的。选择这一记号的理由将在后面显现出来。
+目前读者必须把 $x+yi$ 看作\emph{仅仅是 $[x,y]$ 的另一种写法}。
+表达式 $x+yi$ 称为一个\emph{复数}\index{fushu@复数}。
+
+接下来我们定义复数的\emph{相等}、\emph{加法}和\emph{乘法}。
+每一个复数都对应着一个位移。两个复数相等，当且仅当
+它们所对应的位移相等。两个复数的和或积，
+是与这两个位移的和或积相对应的那个复数。于是
+\[
+x+yi=x'+y'i \qquad\text{(1)}
+\]
+当且仅当 $x=x'$、$y=y'$；
+\begin{gather*}
+(x+yi)+(x'+y'i)=(x+x')+(y+y')i; \tag{2}\\
+(x+yi)(x'+y'i)=xx'-yy'+(xy'+yx')i. \tag{3}
+\end{gather*}
+
+特别地，作为式 (2) 与式 (3) 的特例，我们有
+\begin{gather*}
+x+yi=(x+0i)+(0+yi),\\
+(x+0i)(x'+y'i)=xx'+xy'i;
+\end{gather*}
+这些等式表明：处理复数时，把 $x+0i$ 写成 $x$、把 $0+yi$ 写成 $yi$，
+不会引起混淆的危险；今后我们就这样写。
+
+复数的正整数次幂与多项式，随后便像在普通代数中那样定义。
+例如，在式 (3) 中取 $x=x'$、$y=y'$，便得到
+\[
+(x+yi)^{2}=(x+yi)(x+yi)=x^{2}-y^{2}+2xyi.
+\]
+
+读者不难自行验证：复数的加法与乘法服从下列等式所表达的代数定律：
+\begin{gather*}
+(x+yi)+(x'+y'i)=(x'+y'i)+(x+yi),\\
+\{(x+yi)+(x'+y'i)\}+(x''+y''i)\\
+\qquad=(x+yi)+\{(x'+y'i)+(x''+y''i)\},\\
+(x+yi)(x'+y'i)=(x'+y'i)(x+yi),\\
+(x+yi)\{(x'+y'i)+(x''+y''i)\}\\
+\qquad=(x+yi)(x'+y'i)+(x+yi)(x''+y''i),\\
+\{(x+yi)+(x'+y'i)\}(x''+y''i)\\
+\qquad=(x+yi)(x''+y''i)+(x'+y'i)(x''+y''i),\\
+(x+yi)\{(x'+y'i)(x''+y''i)\}
+  =\{(x+yi)(x'+y'i)\}(x''+y''i),
+\end{gather*}
+这些等式的证明，与相应位移的对应等式的证明实际上是一样的。
+
+复数的减法与除法也像在普通代数中那样定义。
+例如，我们可以把 $(x+yi)-(x'+y'i)$ 定义为
+\[
+(x+yi)+\{-(x'+y'i)\}=x+yi+(-x'-y'i)=(x-x')+(y-y')i;
+\]
+也可以把它定义为满足
+\[
+(x'+y'i)+(\xi+\eta i)=x+yi
+\]
+的数 $\xi+\eta i$；这样得到的结果相同。
+而 $(x+yi)/(x'+y'i)$ 定义为满足
+\[
+(x'+y'i)(\xi+\eta i)=x+yi
+\]
+的复数 $\xi+\eta i$，也就是满足
+\[
+x'\xi-y'\eta+(x'\eta+y'\xi)i=x+yi,
+\]
+即
+\[
+x'\xi-y'\eta=x,\qquad
+x'\eta+y'\xi=y \qquad\text{(4)}
+\]
+的复数。
+
+从这些方程解出 $\xi$ 与 $\eta$，得到
+\[
+\xi=\frac{xx'+yy'}{x'^{2}+y'^{2}},\qquad
+\eta=\frac{yx'-xy'}{x'^{2}+y'^{2}}.
+\]
+若 $x'$ 与 $y'$ 都是零，即 $x'+y'i=0$，这一解法便失效。
+因此，减法总是可以进行的；除法也总是可以进行的，
+除非除数是零。
+
+\begin{remark}
+\textbf{例。}\textbf{(1)} 从几何观点看，
+用位移 $\overrightarrow{OC}$ 去除位移 $\overrightarrow{OB}$ 的问题，
+就是求 $D$，使三角形 $COB$ 与 $AOD$ 相似；
+这显然是可以做到的（而且解是唯一的），
+除非 $C$ 与 $O$ 重合，即 $\overrightarrow{OC}=0$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth,line join=round]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (3.4,0);
+  \coordinate (D) at (5.20,1.69);
+  \coordinate (C) at (1.15,1.99);
+  \coordinate (B) at (0.77,3.62);
+  \fill[lightblue,opacity=0.75] (O)--(C)--(B)--cycle;
+  \fill[lightorange,opacity=0.85] (O)--(A)--(D)--cycle;
+  \draw[deepblue,thick] (O)--(C)--(B)--cycle;
+  \draw[softorange,thick] (O)--(A)--(D)--cycle;
+  \draw[deepblue,thick,->] ($(O)!0.42!(C)$)--($(O)!0.56!(C)$);
+  \draw[deepblue,thick,->] ($(O)!0.42!(B)$)--($(O)!0.54!(B)$);
+  \draw[softorange,thick,->] ($(O)!0.42!(A)$)--($(O)!0.56!(A)$);
+  \draw[softorange,thick,->] ($(O)!0.42!(D)$)--($(O)!0.54!(D)$);
+  \node[below left] at (O) {$O$};
+  \node[below] at (A) {$A$};
+  \node[above right] at (D) {$D$};
+  \node[right] at (C) {$C$};
+  \node[above] at (B) {$B$};
+  \node[deepblue] at (0.72,2.55) {$\triangle COB$};
+  \node[softorange] at (3.05,0.62) {$\triangle AOD$};
+\end{tikzpicture}
+\caption{图 23：位移的除法。求 $D$ 使 $\triangle AOD$ 与 $\triangle COB$ 相似（同向相似），其中 $A=(1,0)$}
+\end{figure}
+
+\textbf{(2)} 数 $x+yi$ 与 $x-yi$ 称为互为\emph{共轭}\index{gongefushu@共轭复数}。
+试验证
+\[
+(x+yi)(x-yi)=x^{2}+y^{2},
+\]
+因而两个共轭数的乘积是实数；并验证
+\begin{align*}
+\frac{x+yi}{x'+y'i}
+&=\frac{(x+yi)(x'-y'i)}{(x'+y'i)(x'-y'i)}\\
+&=\frac{xx'+yy'+(x'y-xy')i}{x'^{2}+y'^{2}}.
+\end{align*}
+\end{remark}
+
+\hpar{40}{}
+实数的一个极重要的性质，是所谓\emph{因式定理}\index{yinshidingli@因式定理}：
+\emph{两个数的乘积不可能为零，除非这两个数中有一个本身为零}。
+为了证明这对复数也成立，我们在上一节的方程 (4) 中取 $x=0$、$y=0$。
+于是
+\[
+x'\xi-y'\eta=0,\qquad
+x'\eta+y'\xi=0.
+\]
+除非 $x'=0$ 且 $y'=0$，即 $x'+y'i=0$，
+这些方程都给出 $\xi=0$、$\eta=0$，即
+\[
+\xi+\eta i=0.
+\]
+因此，乘积 $x+yi$ 不可能为零，
+除非 $x'+y'i$ 与 $\xi+\eta i$ 两者之中有一个为零。
+
+\hpar{41}{方程 $i^{2}=-1$}
+我们已经约定简化记号：用 $x$ 代替 $x+0i$，用 $yi$ 代替 $0+yi$。
+特殊的复数 $1i$，我们就简单地记作 $i$。
+它是与沿 $OY$ 的单位位移相对应的数。此外，
+\[
+i^{2}=ii=(0+1i)(0+1i)
+=(0\cdot0-1\cdot1)+(0\cdot1+1\cdot0)i=-1.
+\]
+同样，$(-i)^{2}=-1$。因此复数 $i$ 与 $-i$ 都满足方程 $x^{2}=-1$。
+
+读者现在不难确信：复数加法与乘法规则的要旨是，
+\emph{我们对复数进行运算，恰如对实数进行运算一样，
+把符号 $i$ 本身看作一个数，只是在乘积 $ii=i^{2}$ 出现时，
+把它换成 $-1$}。例如，
+\begin{align*}
+(x+yi)(x'+y'i)&=xx'+xy'i+yx'i+yy'i^{2}\\
+&=(xx'-yy')+(xy'+yx')i.
+\end{align*}
+
+\hpar{42}{乘以 $i$ 的几何解释}
+因为
+\[
+(x+yi)i=-y+xi,
+\]
+所以，若 $x+yi$ 对应于 $\overrightarrow{OP}$，
+而 $OQ$ 画得与 $OP$ 等长、且使 $POQ$ 为一个正的直角，
+那么 $(x+yi)i$ 便对应于 $\overrightarrow{OQ}$。换句话说，
+\emph{把一个复数乘以 $i$，就是把相应的位移转过一个直角}。
+
+我们本来也可以从这一观点出发，发展复数的全部理论。
+从把 $x$ 看作沿 $OX$ 的位移、把 $i$ 看作使 $x$ 转过一个直角的运算符号出发，
+我们就会把 $yi$ 看作沿 $OY$ 的、大小为 $y$ 的位移。
+这时，把 $x+yi$ 像 §37 与 §40 中那样定义，便是很自然的；
+而 $(x+yi)i$ 就表示把 $x+yi$ 转过一个直角所得的位移，
+即 $-y+xi$。最后，我们自然会把 $(x+yi)x'$ 定义为 $xx'+yx'i$，
+把 $(x+yi)y'i$ 定义为 $-yy'+xy'i$，
+并把 $(x+yi)(x'+y'i)$ 定义为这两个位移的和，即
+\[
+xx'-yy'+(xy'+yx')i.
+\]
+
+\hpar{43}{方程 $z^{2}+1=0$ 与 $az^{2}+2bz+c=0$}
+没有实数 $z$ 能使 $z^{2}+1=0$；这用说法表达就是：
+该方程\emph{没有实根}。但是，正如我们刚刚看到的，
+两个复数 $i$ 与 $-i$ 都满足这一方程。
+我们把这一点表达为：该方程有\emph{两个复根} $i$ 与 $-i$。
+由于 $i$ 满足 $z^{2}=-1$，它有时写成 $\sqrt{-1}$ 的形式。
+
+复数有时称为\emph{虚数}。\footnote{``实数''这一说法，
+是作为``虚数''的对立面引进的。}
+这个说法绝不是一个选得恰当的说法，
+但它已经牢固地确立下来，不得不接受。
+然而，再怎么向读者强调也不过分：
+一个``虚数''在该词的任何普通意义上，都并不比一个``实''数更``虚幻''；
+而且，它根本不是实数之为数的那种意义上的数，
+而正如从前面的讨论应当看清的，
+它是一个\emph{数对 $(x,y)$}，为了技术上的方便，
+在形式上象征性地结合成 $x+yi$ 的样子。
+这样一个数对，并不比 $\frac12$ 之类的普通数更不``实在''，
+也不比印着这些文字的纸、或太阳系更不实在。因此
+\[
+i=0+1i
+\]
+代表数对 $(0,1)$，在几何上可以用一个点、或位移 $[0,1]$ 来表示。
+而当我们说 $i$ 是方程 $z^{2}+1=0$ 的一个根时，
+我们的意思仅仅是：我们已经定义了一种把这样的数对
+（或位移）结合起来的方法，称之为``乘法''，
+而当我们用这种方法把 $(0,1)$ 与它自身结合时，
+得到的结果是 $(-1,0)$。
+
+现在让我们考虑更一般的方程
+\[
+az^{2}+2bz+c=0,
+\]
+其中 $a$、$b$、$c$ 是实数。若 $b^{2}>ac$，
+通常的解法给出两个实根
+\[
+\{-b\pm\sqrt{b^{2}-ac}\}/a.
+\]
+若 $b^{2}<ac$，方程没有实根。它可以写成
+\[
+\{z+(b/a)\}^{2}=-(ac-b^{2})/a^{2}
+\]
+的形式；显然，若把 $z+(b/a)$ 换成复数
+$\pm i\sqrt{ac-b^{2}}/a$ 中的任何一个，
+这个方程都得到满足。\footnote{为了印刷方便，
+我们有时用 $x+iy$ 代替 $x+yi$。}
+我们把这一点表达为：该方程有\emph{两个复根}
+\[
+\{-b\pm i\sqrt{ac-b^{2}}\}/a.
+\]
+
+若我们约定：当 $b^{2}=ac$ 时
+（在这种情形下，方程只被 $x$ 的\emph{一个}值满足，即 $-b/a$），
+就说该方程有\emph{两个相等的根}，
+那么我们便可以说：
+\emph{实系数的二次方程在一切情形下都有两个根，
+或是两个不同的实根，或是两个相等的实根，
+或是两个不同的复根}。
+
+人们自然会提出这样的问题：
+一旦承认了复根，二次方程会不会有多于两个的根？
+不难看出，这是不可能的。
+事实上，它的不可能性可以用与初等代数中
+证明 $n$ 次方程不可能有多于 $n$ 个实根时
+完全相同的一串推理来证明。
+让我们用单个字母 $z$ 来表示复数 $x+yi$，
+这一约定可以写成 $z=x+yi$。
+设 $f(z)$ 表示 $z$ 的任一多项式，其系数是实数或复数。
+那么我们依次证明：
+
+\textbf{(1)} $f(z)$ 除以 $z-a$ 时的余式是 $f(a)$，
+其中 $a$ 是任一实数或复数；
+
+\textbf{(2)} 若 $a$ 是方程 $f(z)=0$ 的一个根，
+则 $f(z)$ 能被 $z-a$ 整除；
+
+\textbf{(3)} 若 $f(z)$ 是 $n$ 次的，
+而 $f(z)=0$ 有 $n$ 个根 $a_{1}$、$a_{2}$、$\dots$、$a_{n}$，
+则
+\[
+f(z)=A(z-a_{1})(z-a_{2})\dots(z-a_{n}),
+\]
+其中 $A$ 是一个常数，实数或复数，
+事实上就是 $f(z)$ 中 $z^{n}$ 的系数。
+由最后一个结果、以及 §40 的定理可知，
+$f(z)$ 不可能有多于 $n$ 个根。
+
+我们得出结论：实系数的二次方程恰有两个根。
+后面我们将看到，对任意次数的方程、
+无论其系数是实数还是复数，都有一个类似的定理成立：
+\emph{$n$ 次方程恰有 $n$ 个根}。
+证明中唯一有困难的一点是第一点，
+即证明任一方程必定\emph{至少有一个}根。
+这一点我们目前必须推迟。\footnote{见附录 I。}
+不过，我们现在就可以提请注意这一定理的一个非常有趣的结果。
+在数的理论中，我们从正整数、以及加法与乘法的观念
+和与之相反的减法与除法运算出发。
+我们发现，除非承认新的种类的数，
+这些运算并不总是可以进行的。
+只有承认了\emph{负数}，我们才能赋予 $3-7$ 以意义；
+只有承认了\emph{有理分数}，我们才能赋予 $\frac37$ 以意义。
+当我们把算术运算的清单扩大到包括开方与解方程时，
+我们发现，其中有些运算，
+例如对一个不是完全平方数的数（如 $2$）开平方，
+除非我们拓宽数的观念、承认第一章的\emph{无理数}，
+否则是不可能进行的。
+
+另一些运算，例如对 $-1$ 开平方，
+除非我们再进一步、承认本章的\emph{复数}，
+否则也是不可能进行的。
+而设想当我们进而考虑更高次的方程时，
+有些方程即使借助于复数也可能无解，
+从而我们可能被引向考虑越来越高类型的、
+可以说是\emph{超复数}的数，
+这本来并非不自然。
+然而，任何代数方程的根都是普通复数这一事实表明，
+情形并非如此。
+把任何普通代数运算应用于复数，得到的仍只是复数。
+用技术性的语言来说，就是``复数域对代数运算是封闭的''。
+
+在转到其他问题之前，让我们再补充一点：
+初等代数中一切仅仅依靠加法与乘法规则来证明的定理，
+\emph{无论其中出现的数是实数还是复数，都是成立的}，
+因为所说的规则对复数与实数同样适用。
+例如，我们知道，若 $\alpha$ 与 $\beta$ 是
+\[
+az^{2}+2bz+c=0
+\]
+的根，则
+\[
+\alpha+\beta=-(2b/a),\qquad
+\alpha\beta=(c/a).
+\]
+
+同样，若 $\alpha$、$\beta$、$\gamma$ 是
+\[
+az^{3}+3bz^{2}+3cz+d=0
+\]
+的根，则
+\begin{gather*}
+\alpha+\beta+\gamma=-(3b/a),\qquad
+\beta\gamma+\gamma\alpha+\alpha\beta=(3c/a),\\
+\alpha\beta\gamma=-(d/a).
+\end{gather*}
+一切这类定理，无论 $a$、$b$、$\dots$、$\alpha$、$\beta$、$\dots$
+是实数还是复数，都是成立的。
+
+\hpar{44}{阿尔冈图}
+设 $P$（图 24）是点 $(x,y)$，
+$r$ 是长度 $OP$，$\theta$ 是角 $XOP$，于是
+\begin{gather*}
+x=r\cos\theta,\qquad
+y=r\sin\theta,\qquad
+r=\sqrt{x^{2}+y^{2}},\\
+\cos\theta:\sin\theta:1::x:y:r.
+\end{gather*}
+
+我们像 §43 中那样，用 $z$ 表示复数 $x+yi$，
+并称 $z$ 为\emph{复变量}\index{fubianliang@复变量}。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth,line join=round]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (4.6,2.6);
+  \coordinate (H) at (4.6,0);
+  \fill[lightblue,opacity=0.65] (O)--(H)--(P)--cycle;
+  \draw[deepblue,thick,->] (O)--(5.7,0) node[below right] {$X$（实轴）};
+  \draw[softgreen,thick,->] (O)--(0,4.1) node[left] {$Y$（虚轴）};
+  \draw[deepblue,very thick] (O)--(P);
+  \draw[softorange,thick,dashed] (H)--(P);
+  \draw[softpurple,thick] (0.85,0) arc[start angle=0,end angle=29.5,radius=0.85];
+  \fill[softred] (P) circle (2.2pt);
+  \fill[deepblue] (O) circle (1.8pt);
+  \node[below left] at (O) {$O$};
+  \node[above right] at (P) {$P$（点 $z=x+yi$）};
+  \node[deepblue] at (2.05,1.55) {$r=|z|$（模）};
+  \node[softorange,right] at (4.6,1.3) {$y$（虚部）};
+  \node[below] at (2.3,0) {$x$（实部）};
+  \node[softpurple] at (1.12,0.30) {$\theta$（辐角）};
+\end{tikzpicture}
+\caption{图 24：阿尔冈图。点 $P(x,y)$ 表示复数 $z=x+yi$，$r=|z|$ 为模，$\theta$ 为辐角}
+\end{figure}
+
+我们称 $P$ 为\emph{点 $z$}，
+或与 $z$ 对应的点；
+称 $z$ 为 $P$ 的复数表示（原文 \emph{argument}），
+$x$ 为 $z$ 的\emph{实部}\index{shibu@实部}，
+$y$ 为 $z$ 的\emph{虚部}\index{xubu@虚部}，
+$r$ 为 $z$ 的\emph{模}\index{mo@模}，
+$\theta$ 为 $z$ 的\emph{辐角}\index{fujiao@辐角}；
+并写成
+\[
+x=\operatorname{Re}(z),\qquad y=\operatorname{Im}(z),\qquad
+r=|z|,\qquad \theta=\operatorname{am}z.
+\]
+
+当 $y=0$ 时，我们说\emph{$z$ 是实数}；
+当 $x=0$ 时，我们说\emph{$z$ 是纯虚数}\index{chunxushu@纯虚数}。
+仅在虚部的符号上有所不同的两个数 $x+yi$、$x-yi$，
+我们称之为\emph{共轭}数。
+可以注意到，两个共轭数的和 $2x$ 与乘积 $x^{2}+y^{2}$ 都是实数，
+它们有相同的模 $\sqrt{x^{2}+y^{2}}$，
+而且它们的乘积等于其中任一个的模的平方。
+例如，实系数二次方程的根，在不是实数时，是互为共轭的。
+
+必须注意，$\theta$ 或 $\operatorname{am}z$ 是 $x$ 与 $y$ 的一个多值函数，
+它有无穷多个值，这些值是彼此相差 $2\pi$ 的整数倍的角。\footnote{显然，
+$|z|$ 与 $P$ 的极坐标 $r$ 是同一回事，
+而另一个极坐标 $\theta$ 是 $\operatorname{am}z$ 的一个值。
+这个值不一定是下面所定义的\emph{主值}，
+因为 §22 的极坐标介于 $0$ 与 $2\pi$ 之间，
+而主值介于 $-\pi$ 与 $\pi$ 之间。}
+一条起初沿 $OX$ 方向的直线，
+若转过这些角中的任何一个，都会转到沿 $OP$ 的方向。
+我们把这些角中介于 $-\pi$ 与 $\pi$ 之间的那一个，
+称为 $z$ 的辐角的\emph{主值}\index{zhuzhi@主值}。
+这一定义是无歧义的，除非这些值中有一个是 $\pi$，
+在这种情形下 $-\pi$ 也是一个值。
+在这种情形下，我们必须作出某种特别的规定，
+说明哪一个值应看作主值。
+一般来说，当我们谈到 $z$ 的辐角时，
+除非另有说明，我们指的都是辐角的主值。
+
+图 24 通常称为阿尔冈（Argand）图\index{aergangtu@阿尔冈图}。
+
+% ERRATA: §42 原文 "define x+yi as in §§37 and 40"（像 §37 与 §40 中那样定义）：
+%   §40 为因式定理，复数的定义在 §39，疑应作 §§37 and 39；译文照原文保留 §40。
+% ERRATA: §43 原文 "satisfied by one value of x only, viz. -b/a"
+%   （只被 x 的一个值满足，即 -b/a）：此处变量应为 z，疑为原书笔误；译文照原文保留 x。
+% ERRATA: §44 原文 "z the argument of P" 与下文 amplitude（辐角）并用，
+%   argument 在此指表示点 P 的复数 z 本身，与现代 arg z（辐角）含义不同；
+%   译文作“P 的复数表示（原文 argument）”以免与辐角混淆。
+
+
+% ===== ch03-03a.tex =====
+% Hardy《纯数学教程》第三章分块 ch03-03a（§45--§46，习题 XXI）
+\hpar{45}{棣莫弗定理}
+下列命题由加法与乘法的定义直接得出。
+
+\textbf{(1)} 两个复数之和的实部（或虚部）等于它们实部（或虚部）之和。
+
+\textbf{(2)} 两个复数之积的模\index{mo@模}等于它们模的乘积。
+
+\textbf{(3)} 两个复数之积的辐角\index{fujiao@辐角}或者等于它们辐角之和，或者与此和相差 $2\pi$。
+
+\begin{quote}
+\textbf{注.} 应当注意，$\operatorname{am}(zz')$ 的主值并不总是 $\operatorname{am}z$ 与 $\operatorname{am}z'$ 的主值之和。例如，若 $z=z'=-1+i$，则 $z$ 与 $z'$ 的辐角主值各为 $\frac34\pi$。但 $zz'=-2i$，$\operatorname{am}(zz')$ 的主值是 $-\frac12\pi$，而不是 $\frac32\pi$。
+\end{quote}
+
+后两个定理可以表述为等式
+\[
+r(\cos\theta+i\sin\theta)\times\rho(\cos\phi+i\sin\phi)
+=r\rho\{\cos(\theta+\phi)+i\sin(\theta+\phi)\},
+\]
+把左边乘开，并用 $\cos(\theta+\phi)$ 与 $\sin(\theta+\phi)$ 的普通三角公式，即可立即证明。更一般地，
+\begin{gather*}
+r_1(\cos\theta_1+i\sin\theta_1)
+\times r_2(\cos\theta_2+i\sin\theta_2)\times\cdots
+\times r_n(\cos\theta_n+i\sin\theta_n)\\
+=r_1r_2\cdots r_n\{\cos(\theta_1+\theta_2+\cdots+\theta_n)
++i\sin(\theta_1+\theta_2+\cdots+\theta_n)\}.
+\end{gather*}
+
+一个特别有趣的情形是
+\[
+r_1=r_2=\cdots=r_n=1,\quad
+\theta_1=\theta_2=\cdots=\theta_n=\theta.
+\]
+这时得到等式
+\[
+(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta,
+\]
+其中 $n$ 是任意正整数：这一结果称为\emph{棣莫弗定理}\index{dimofo dingli@棣莫弗定理}。\footnote{为简便起见，有时把 $\cos\theta+i\sin\theta$ 记作 $\operatorname{cis}\theta$：在哈克尼斯（Harkness）与莫利（Morley）两位教授建议的这一记号下，棣莫弗定理表述为等式 $(\operatorname{cis}\theta)^n=\operatorname{cis}n\theta$。}
+
+再者，若
+\[
+z=r(\cos\theta+i\sin\theta),
+\]
+则
+\[
+1/z=(\cos\theta-i\sin\theta)/r.
+\]
+因此，$z$ 的倒数的模是 $z$ 的模的倒数，倒数的辐角是 $z$ 的辐角的负数。现在我们可以陈述与 (2)、(3) 相对应的商的定理。
+
+\textbf{(4)} 两个复数之商的模等于它们模的商。
+
+\textbf{(5)} 两个复数之商的辐角或者等于它们辐角之差，或者与此差相差 $2\pi$。
+
+又有
+\begin{align*}
+(\cos\theta+i\sin\theta)^{-n}
+&=(\cos\theta-i\sin\theta)^n\\
+&=\{\cos(-\theta)+i\sin(-\theta)\}^n\\
+&=\cos(-n\theta)+i\sin(-n\theta).
+\end{align*}
+故\emph{棣莫弗定理对 $n$ 的一切整数值都成立，无论正负}。
+
+在定理 (1)--(5) 之外，还可加上下面这个同样极为重要的定理。
+
+\textbf{(6)} 任意多个复数之和的模不大于它们模之和。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (1.7,0.55);
+  \coordinate (Q) at (3.0,1.75);
+  \coordinate (R) at (4.55,1.45);
+  \coordinate (U) at (5.75,2.45);
+  \fill[lightblue,opacity=0.55] (O)--(P)--(Q)--(R)--(U)--cycle;
+  \draw[deepblue,very thick,->] (O)--(P) node[midway,below] {$\overrightarrow{OP}$};
+  \draw[softorange,very thick,->] (P)--(Q) node[midway,right] {$PQ$};
+  \draw[softgreen,very thick,->] (Q)--(R) node[midway,above] {$QR$};
+  \draw[softpurple,very thick,->] (R)--(U) node[midway,right] {$\cdots U$};
+  \draw[softred,very thick,->] (O)--(U) node[midway,above left] {$\overrightarrow{OU}$（和的模）};
+  \foreach \pt/\lab/\pos in {O/O/below left,P/P/below,Q/Q/above,R/R/below,U/U/above right}
+    {\fill[deepblue] (\pt) circle (2pt); \node[\pos] at (\pt) {$\lab$};}
+  \node[softorange] at (2.9,0.35) {折线 $OPQR\cdots U$ 的总长 $\geq OU$};
+\end{tikzpicture}
+\caption{图 25：任意多个复数之和的模不大于它们模之和（示意图）}
+\end{figure}
+
+设 $\overrightarrow{OP}$、$\overrightarrow{OP'}$、$\dots$ 是与各复数相对应的位移。作 $PQ$ 等于且平行于 $OP'$，$QR$ 等于且平行于 $OP''$，如此下去。最后到达一点 $U$，使得
+\[
+\overrightarrow{OU}=\overrightarrow{OP}+\overrightarrow{OP'}+\overrightarrow{OP''}+\cdots.
+\]
+长度 $OU$ 是这些复数之和的模，而它们模之和是折线 $OPQR\cdots U$ 的总长，它不小于 $OU$。
+
+这一定理的一个纯算术证明纲要在习题 XXI 第 1 题中给出。
+
+\hpar{46}{}
+我们再补充一些关于复数的有理函数的定理。复变量 $z$ 的\emph{有理函数}\index{youli hanshu@有理函数}的定义与实变量 $x$ 的有理函数完全一样，即定义为 $z$ 的两个多项式之商。
+
+\begin{theorem}[1]
+任一有理函数 $R(z)$ 都可化为 $X+Yi$ 的形式，其中 $X$ 与 $Y$ 是 $x$ 与 $y$ 的、系数为实数的有理函数。
+\end{theorem}
+
+首先，显然任一多项式 $P(x+yi)$ 凭借加法与乘法的定义都可化为 $A+Bi$ 的形式，其中 $A$ 与 $B$ 是 $x$ 与 $y$ 的、系数为实数的多项式。同样，$Q(x+yi)$ 可化为 $C+Di$ 的形式。因此
+\[
+R(x+yi)=P(x+yi)/Q(x+yi)
+\]
+可以表成
+\begin{align*}
+(A+Bi)/(C+Di)
+&=(A+Bi)(C-Di)/(C+Di)(C-Di)\\
+&=\frac{AC+BD}{C^2+D^2}+\frac{BC-AD}{C^2+D^2}i
+\end{align*}
+的形式，这就证明了定理。
+
+\begin{theorem}[2]
+若 $R(x+yi)=X+Yi$，其中 $R$ 仍表示有理函数，但系数为\emph{实数}，则 $R(x-yi)=X-Yi$。
+\end{theorem}
+
+首先，对幂 $(x+yi)^n$ 实际展开即可容易验证这一点。由加法可知，定理对任一实系数多项式成立。因此，用上面的记号，
+\[
+R(x-yi)=\frac{A-Bi}{C-Di}
+=\frac{AC+BD}{C^2+D^2}-\frac{BC-AD}{C^2+D^2}i,
+\]
+化简过程与前面相同，只是处处把 $i$ 的符号改变。显然，与定理 1、2 类似的结果对任意多个复变量的函数也成立。
+
+\begin{theorem}[3]
+方程
+\[
+a_0z^n+a_1z^{n-1}+\cdots+a_n=0
+\]
+若系数都是实数，则它的根中凡本身不是实数的，都可以排成共轭对\index{gong'e dui@共轭对}。
+\end{theorem}
+
+这是因为，由定理 2 可知，若 $x+yi$ 是根，则 $x-yi$ 也是根。这一定理的一个特例是 §43 的结果：实系数二次方程的根或者都是实数，或者互为共轭。
+
+这一定理有时表述如下：\emph{在实系数方程中，复根成共轭对出现}。应把它与习题 VIII 第 7 题的结果相对照，后者可表述为：\emph{在有理系数方程中，无理根成共轭对出现}。\footnote{数 $a+\sqrt b$ 与 $a-\sqrt b$（其中 $a$、$b$ 为有理数）有时也称为「共轭」的。}
+
+\exgroup{XXI}
+
+\textbf{1.} 直接从定义出发、不用几何考虑，证明 §45 的定理 (6)。
+
+[先要证明 $|z+z'|\leq|z|+|z'|$，即证明
+\[
+(x+x')^2+(y+y')^2
+\leq\{\sqrt{x^2+y^2}+\sqrt{x'^2+y'^2}\}^2.
+\]
+然后定理便容易推广到一般情形。]
+
+\textbf{2.} 等式
+\[
+|z|+|z'|+\cdots=|z+z'+\cdots|
+\]
+成立的唯一情形，是数 $z$、$z'$、$\dots$ 都有相同辐角的情形。用几何方法与解析方法分别证明这一点。
+
+\textbf{3.} 任意多个复数之和的模不小于它们实部（或虚部）之和。
+
+\textbf{4.} 若两个复数的和与积都是实数，则这两个数或者都是实数，或者互为共轭。
+
+\textbf{5.} 若
+\[
+a+b\sqrt2+(c+d\sqrt2)i=A+B\sqrt2+(C+D\sqrt2)i,
+\]
+其中 $a$、$b$、$c$、$d$、$A$、$B$、$C$、$D$ 是实有理数，则
+\[
+a=A,\quad b=B,\quad c=C,\quad d=D.
+\]
+
+\textbf{6.} 把下列各数表成 $A+Bi$ 的形式，其中 $A$ 与 $B$ 是实数：
+\[
+(1+i)^2,\quad
+\left(\frac{1+i}{1-i}\right)^2,\quad
+\left(\frac{1-i}{1+i}\right)^2,\quad
+\frac{\lambda+\mu i}{\lambda-\mu i},\quad
+\left(\frac{\lambda+\mu i}{\lambda-\mu i}\right)^2
+-\left(\frac{\lambda-\mu i}{\lambda+\mu i}\right)^2,
+\]
+其中 $\lambda$ 与 $\mu$ 是实数。
+
+\textbf{7.} 把下列 $z=x+yi$ 的函数表成 $X+Yi$ 的形式，其中 $X$ 与 $Y$ 是 $x$ 与 $y$ 的实函数：$z^2$、$z^3$、$z^n$、$1/z$、$z+(1/z)$、$(\alpha+\beta z)/(\gamma+\delta z)$，其中 $\alpha$、$\beta$、$\gamma$、$\delta$ 是实数。
+
+\textbf{8.} 求前两题中各数与各函数的模。
+
+\textbf{9.} 连接点 $z=a$ 与 $z=b$ 的直线、连接点 $z=c$ 与 $z=d$ 的直线互相垂直，当且仅当
+\[
+\operatorname{am}\left(\frac{a-b}{c-d}\right)=\pm\frac12\pi,
+\]
+即当且仅当 $(a-b)/(c-d)$ 是纯虚数。两直线平行的条件是什么？
+
+\textbf{10.} 一个三角形的三个顶点由 $z=\alpha$、$z=\beta$、$z=\gamma$ 给出，其中 $\alpha$、$\beta$、$\gamma$ 是复数。证明下列命题：
+
+\textbf{(i)} \emph{重心由 $z=\frac13(\alpha+\beta+\gamma)$ 给出}；
+
+\textbf{(ii)} \emph{外心由 $|z-\alpha|=|z-\beta|=|z-\gamma|$ 给出}；
+
+\textbf{(iii)} \emph{从各顶点向对边所作的三条垂线交于一点，该点由}
+\[
+\Re\left(\frac{z-\alpha}{\beta-\gamma}\right)
+=\Re\left(\frac{z-\beta}{\gamma-\alpha}\right)
+=\Re\left(\frac{z-\gamma}{\alpha-\beta}\right)=0
+\]
+\emph{给出}；
+
+\textbf{(iv)} \emph{三角形内部有一点 $P$，使得}
+\[
+\angle CBP=\angle ACP=\angle BAP=\omega,
+\]
+\emph{并且}
+\[
+\cot\omega=\cot A+\cot B+\cot C.
+\]
+
+[为证明 (iii)，注意：若 $A$、$B$、$C$ 是顶点，$P$ 是任一点 $z$，则 $AP$ 垂直于 $BC$ 的条件（第 9 题）是 $(z-\alpha)/(\beta-\gamma)$ 为纯虚数，即
+\[
+\Re(z-\alpha)\Re(\beta-\gamma)+\Im(z-\alpha)\Im(\beta-\gamma)=0.
+\]
+这个方程，以及把 $\alpha$、$\beta$、$\gamma$ 循环置换得到的两个类似方程，被同一个 $z$ 值满足；这是因为三个左端之和为零。
+
+为证明 (iv)，取 $BC$ 平行于 $x$ 轴的正方向。则\footnote{我们假定沿方向 $ABC$ 绕三角形一周时，三角形留在我们的左侧。}
+\[
+\gamma-\beta=a,\quad
+\alpha-\gamma=-b\operatorname{cis}(-C),\quad
+\beta-\alpha=-c\operatorname{cis}B.
+\]
+我们要由方程
+\[
+\frac{(z-\alpha)(\beta_0-\alpha_0)}{(z_0-\alpha_0)(\beta-\alpha)}
+=\frac{(z-\beta)(\gamma_0-\beta_0)}{(z_0-\beta_0)(\gamma-\beta)}
+=\frac{(z-\gamma)(\alpha_0-\gamma_0)}{(z_0-\gamma_0)(\alpha-\gamma)}
+=\operatorname{cis}2\omega
+\]
+确定 $z$ 与 $\omega$，其中 $z_0$、$\alpha_0$、$\beta_0$、$\gamma_0$ 表示 $z$、$\alpha$、$\beta$、$\gamma$ 的共轭数。
+
+把三个相等分数的分子与分母分别相加，并用等式
+\[
+i\cot\omega=(1+\operatorname{cis}2\omega)/(1-\operatorname{cis}2\omega),
+\]
+我们得到
+\[
+i\cot\omega
+=\frac{(\beta-\gamma)(\beta_0-\gamma_0)
++(\gamma-\alpha)(\gamma_0-\alpha_0)
++(\alpha-\beta)(\alpha_0-\beta_0)}
+{\beta\gamma_0-\beta_0\gamma
++\gamma\alpha_0-\gamma_0\alpha
++\alpha\beta_0-\alpha_0\beta}.
+\]
+由此容易推出 $\cot\omega$ 的值是 $(a^2+b^2+c^2)/4\Delta$，其中 $\Delta$ 是三角形的面积；而这与所给结果等价。
+
+为确定 $z$，我们把这些相等分数的分子与分母分别乘以
+$(\gamma_0-\beta_0)/(\beta-\alpha)$、
+$(\alpha_0-\gamma_0)/(\gamma-\beta)$、
+$(\beta_0-\alpha_0)/(\alpha-\gamma)$，
+再相加组成一个新分数。将会发现
+\[
+z=\frac{a\alpha\operatorname{cis}A+b\beta\operatorname{cis}B+c\gamma\operatorname{cis}C}
+{a\operatorname{cis}A+b\operatorname{cis}B+c\operatorname{cis}C}.
+\]
+]
+
+\textbf{11.} 顶点分别为点 $a$、$b$、$c$ 与 $x$、$y$、$z$ 的两个三角形相似，当且仅当
+\[
+\begin{vmatrix}
+1&1&1\\
+a&b&c\\
+x&y&z
+\end{vmatrix}=0.
+\]
+
+[所求条件是 $\overrightarrow{AB}/\overrightarrow{AC}=\overrightarrow{XY}/\overrightarrow{XZ}$（大写字母表示复数坐标为相应小写字母的点），即 $(b-a)/(c-a)=(y-x)/(z-x)$，这与所给条件相同。]
+
+\textbf{12.} 从上一题推出：若点 $x$、$y$、$z$ 共线，则可以找到\emph{实数} $\alpha$、$\beta$、$\gamma$，使得 $\alpha+\beta+\gamma=0$ 且 $\alpha x+\beta y+\gamma z=0$，反之亦然（参看习题 XX 第 4 题）。[利用这一事实：在此情形下，由 $x$、$y$、$z$ 构成的三角形与 $OX$ 轴上的某个直线三角形相似，再应用上一题的结果。]
+
+\textbf{13.} \emph{复系数的一般一次方程。} 方程 $\alpha z+\beta=0$ 有唯一解 $z=-(\beta/\alpha)$，除非 $\alpha=0$。若令
+\[
+\alpha=a+Ai,\quad \beta=b+Bi,\quad z=x+yi,
+\]
+并令实部与虚部分别相等，便得到确定两个实数 $x$ 与 $y$ 的两个方程。方程有实根当且仅当 $y=0$，这给出 $ax+b=0$、$Ax+B=0$，而这两个方程相容的条件是 $aB-bA=0$。
+
+\textbf{14.} \emph{复系数的一般二次方程。} 这方程是
+\[
+(a+Ai)z^2+2(b+Bi)z+(c+Ci)=0.
+\]
+除非 $a$ 与 $A$ 都为零，我们可以除以 $a+iA$。因此可以把
+\[
+z^2+2(b+Bi)z+(c+Ci)=0\qquad (1)
+\]
+看作方程的标准形式。令 $z=x+yi$ 并令实部与虚部分别相等，得到关于 $x$ 与 $y$ 的一对方程，即
+\[
+x^2-y^2+2(bx-By)+c=0,\quad
+2xy+2(by+Bx)+C=0.
+\]
+若令
+\[
+x+b=\xi,\quad y+B=\eta,\quad b^2-B^2-c=h,\quad 2bB-C=k,
+\]
+这些方程变为
+\[
+\xi^2-\eta^2=h,\quad 2\xi\eta=k.
+\]
+平方后相加，得到
+\[
+\xi^2+\eta^2=\sqrt{h^2+k^2},\quad
+\xi=\pm\sqrt{\frac12\{\sqrt{h^2+k^2}+h\}},\quad
+\eta=\pm\sqrt{\frac12\{\sqrt{h^2+k^2}-h\}}.
+\]
+符号必须选得使 $\xi\eta$ 与 $k$ 同号：即 $k$ 为正时取同号，$k$ 为负时取异号。
+
+\emph{重根的条件。} 两根相等只能在上面两个根号都为零时发生，即 $h=0$、$k=0$ 时，或 $c=b^2-B^2$、$C=2bB$ 时。这些条件等价于单一条件 $c+Ci=(b+Bi)^2$，它显然表示 (1) 式的左端是一个完全平方。
+
+\emph{有实根的条件。} 若 $x^2+2(b+Bi)x+(c+Ci)=0$，其中 $x$ 为实数，则 $x^2+2bx+c=0$、$2Bx+C=0$。消去 $x$，便发现所求条件是
+\[
+C^2-4bBC+4cB^2=0.
+\]
+
+\emph{有纯虚根的条件。} 容易发现它是
+\[
+C^2-4bBC-4b^2c=0.
+\]
+
+\emph{有一对共轭复根的条件。} 由于一对共轭复数的和与积都是实数，$b+Bi$ 与 $c+Ci$ 必须都是实数，即 $B=0$、$C=0$。因此，方程 (1) 只有在系数都是实数时才可能有一对共轭复根。读者应当用根的显式表达式验证这一结论。此外，即使在这种情形下，若 $b^2\geq c$，根也将是实数。因此，要有一对共轭根，必须有 $B=0$、$C=0$、$b^2<c$。
+
+% ERRATA: Ex. XXI.2 原文未排除零复数（其辐角无定义）；译文照译，解答中注明非零情形。
+% ERRATA: Ex. XXI.11 "similar" 实指同向（直接）相似且顶点按所给次序对应；镜像相似需取共轭条件。译文照译，解答中说明。
+% ERRATA: Ex. XXI.12 原文未明说 alpha,beta,gamma 不全为零（否则平凡）；解答中补明。
+% ERRATA: Ex. XXI.14 有实根/纯虚根的消元条件在 B=0（resp. b=0）时只是必要条件，还需判别式条件；译文照译，解答中修正说明。
+
+
+% ===== ch03-03b.tex =====
+% 第三章习题 XXI（续）：第 15--31 题（源块自习题组中间开始，题号照原样）
+\textbf{15.} \textbf{三次方程。}\index{sancifangcheng@三次方程}考虑三次方程
+\[
+z^{3}+3Hz+G=0,
+\]
+其中 $G$ 与 $H$ 是复数，并已知方程有 (a) 一个实根，(b) 一个纯虚根，
+(c) 一对共轭根。若 $H=\lambda+\mu i$，$G=\rho+\sigma i$，我们得到以下结论。
+
+\textbf{(a) 有实根的条件。}若 $\mu$ 不为零，则实根是 $-\sigma/3\mu$，且
+$\sigma^{3}+27\lambda\mu^{2}\sigma-27\mu^{3}\rho=0$。另一方面，若 $\mu=0$，则还必须有
+$\sigma=0$，于是方程的系数都是实数。在这种情形下可能有三个实根。
+
+\textbf{(b) 有纯虚根的条件。}若 $\mu$ 不为零，则纯虚根是 $(\rho/3\mu)i$，且
+$\rho^{3}-27\lambda\mu^{2}\rho-27\mu^{3}\sigma=0$。若 $\mu=0$，则也有 $\rho=0$，
+而根是 $yi$，其中 $y$ 由实系数方程 $y^{3}-3\lambda y-\sigma=0$ 给出。
+在这种情形下可能有三个纯虚根。
+
+\textbf{(c) 有一对共轭复根的条件。}设这对根为 $x+yi$ 与 $x-yi$。由于三根之和为零，
+第三根必为 $-2x$。由方程系数与根之间的关系可推出
+\[
+y^{2}-3x^{2}=3H,\qquad 2x(x^{2}+y^{2})=G.
+\]
+因此 $G$ 与 $H$ 都必须是实数。
+
+在每种情形下，我们或者能求出一个根（这时用已知因子去除，方程便化为二次方程），
+或者能把方程的求解化为一个实系数三次方程的求解。
+
+\textbf{16.} 三次方程 $x^{3}+a_{1}x^{2}+a_{2}x+a_{3}=0$，其中
+$a_{1}=A_{1}+A_{1}'i$，$\dots$，有一对共轭复根。证明：除非 $A_{3}'=0$，
+其余一根是 $-A_{1}'a_{3}/A_{3}'$。讨论 $A_{3}'=0$ 的情形。
+
+\textbf{17.} 证明：若 $z^{3}+3Hz+G=0$ 有两个复根，则方程
+\[
+8\alpha^{3}+6\alpha H-G=0
+\]
+有一个实根，它就是原方程复根的实部 $\alpha$；并证明 $\alpha$ 与 $G$ 同号。
+
+\textbf{18.} 系数为复数的任意次方程，一般既没有实根，也没有成对的共轭复根。
+系数必须满足多少个条件，才能使方程有 (a) 一个实根，(b) 一对共轭根？
+
+\textbf{19.} \textbf{共轴圆系。}\index{gongzhouyuanxi@共轴圆系}在图 26 中，设 $a$、$b$、$z$ 分别是表示点
+$A$、$B$、$P$ 的复数。则
+\[
+\operatorname{am}\frac{z-b}{z-a}=\angle APB,
+\]
+这里取辐角的主值。若图中所示的两个圆相等，而 $z'$、$z_{1}$、$z_{1}'$ 分别是表示
+$P'$、$P_{1}$、$P_{1}'$ 的复数，且 $\angle APB=\theta$，则容易看出
+\[
+\operatorname{am}\frac{z'-b}{z'-a}=\pi-\theta,\qquad
+\operatorname{am}\frac{z_{1}-b}{z_{1}-a}=-\theta,
+\]
+以及
+\[
+\operatorname{am}\frac{z_{1}'-b}{z_{1}'-a}=-\pi+\theta.
+\]
+
+方程
+\[
+\operatorname{am}\frac{z-b}{z-a}=\theta
+\]
+（其中 $\theta$ 为常数）所定义的轨迹是弧 $APB$。把 $\theta$ 分别换成
+$\pi-\theta$、$-\theta$、$-\pi+\theta$，便得到图中所示的其余三条弧。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \coordinate (A) at (-1.5,0);
+  \coordinate (B) at (1.5,0);
+  % 两等圆：圆心 (0,+-0.9)，半径 sqrt(1.5^2+0.9^2)=1.749
+  \draw[deepblue,thick] (0,0.9) circle (1.749);
+  \draw[softorange,thick] (0,-0.9) circle (1.749);
+  \draw[softgreen,thick,dashed] (A) -- (B);
+  \coordinate (P) at (0,2.649);
+  \coordinate (Pp) at (0,0.849);
+  \coordinate (P1) at (0,-2.649);
+  \coordinate (P1p) at (0,-0.849);
+  \foreach \pt/\lab/\pos in {A/$A$/left,B/$B$/right,P/$P$/above,Pp/$P'$/right,P1/$P_{1}$/below,P1p/$P_{1}'$/right}{
+    \fill[softred] (\pt) circle (2pt);
+    \node[\pos] at (\pt) {\lab};
+  }
+  \draw[softpurple,thick] (P) -- (A);
+  \draw[softpurple,thick] (P) -- (B);
+  \node[softpurple] at (0,1.85) {$\theta=\angle APB$};
+\end{tikzpicture}
+\caption{图 26：过 $A$、$B$ 的两个等圆被 $A$、$B$ 分成四条弧，
+$\operatorname{am}\dfrac{z-b}{z-a}$ 在四条弧上分别取
+$\theta$、$\pi-\theta$、$-\theta$、$-\pi+\theta$（示意图）}
+\end{figure}
+
+把 $\theta$ 看作从 $-\pi$ 变到 $+\pi$ 的参数，由此得到的方程组表示
+\emph{可以过点 $A$、$B$ 作出的全部圆组成的圆系}。不过应当注意，
+每个圆都要分成两部分，与之对应的是 $\theta$ 的不同值。
+
+\textbf{20.} 现在考虑方程
+\[
+\left|\frac{z-b}{z-a}\right|=\lambda,\qquad (1)
+\]
+其中 $\lambda$ 是常数。
+
+设 $K$ 是圆 $ABP$ 在 $P$ 处的切线与 $AB$ 的交点。则三角形 $KPA$、$KBP$ 相似，
+于是
+\[
+AP/PB=PK/BK=KA/KP=\lambda.
+\]
+因此 $KA/KB=\lambda^{2}$，从而对满足方程 (1) 的 $P$ 的一切位置，$K$ 都是定点。
+又有 $KP^{2}=KA\cdot KB$，故为常数。因此\emph{$P$ 的轨迹是以 $K$ 为圆心的圆}。
+
+让 $\lambda$ 变化所得到的方程组表示一个圆系，这个圆系中的每个圆都与第 19 题
+圆系中的每个圆正交。
+
+第 19 题的圆系称为\emph{公共点型的共轴圆系}。第 20 题的圆系称为
+\emph{极限点型的共轴圆系}，$A$ 与 $B$ 是这个圆系的\emph{极限点}\index{jixiandian@极限点}。
+若 $\lambda$ 很大或很小，则圆是很小的圆，内部含有 $A$ 或 $B$。
+
+\textbf{21.} \textbf{双线性变换。}\index{shuangxianxingbianhuan@双线性变换}考虑方程
+\[
+z=Z+a,\qquad (1)
+\]
+其中 $z=x+yi$ 与 $Z=X+Yi$ 是两个复变量，可以设想它们分别表示在两个平面
+$xoy$、$XOY$ 中。$z$ 的每个值对应 $Z$ 的一个值，反之亦然。若 $a=\alpha+\beta i$，则
+\[
+x=X+\alpha,\qquad y=Y+\beta,
+\]
+点 $(x,y)$ 与点 $(X,Y)$ 相对应。若 $(x,y)$ 在它的平面中描出任意一种曲线，
+$(X,Y)$ 便在它的平面中描出一条曲线。这样，两个平面中的图形一一对应。
+像这样借 $z$ 与 $Z$ 之间的关系（如 (1)）从平面 $xoy$ 中的图形过渡到平面 $XOY$
+中的图形，称为一个\emph{变换}。在本例中，对应图形之间的关系很容易说清：
+$(X,Y)$ 图形与 $(x,y)$ 图形大小、形状和定向都相同，只是向左平移了距离 $\alpha$，
+向下平移了距离 $\beta$。这样的变换称为\emph{平移}\index{pingyi@平移}。
+
+现在考虑方程
+\[
+z=\rho Z,\qquad (2)
+\]
+其中 $\rho$ 是实数。由此得 $x=\rho X$，$y=\rho Y$。两个图形相似，且相对于各自的
+原点位置相似，只是 $(x,y)$ 图形的尺度是 $(X,Y)$ 图形的 $\rho$ 倍。
+这样的变换称为\emph{放大}\index{fangda@放大}（相似变换）。
+
+最后考虑方程
+\[
+z=(\cos\phi+i\sin\phi)Z.\qquad (3)
+\]
+显然 $|z|=|Z|$，而 $\operatorname{am}z$ 的一个值是 $\operatorname{am}Z+\phi$，
+两个图形的差别只在于：$(x,y)$ 图形是 $(X,Y)$ 图形绕原点沿正方向转过角 $\phi$
+得到的。这样的变换称为\emph{旋转}\index{xuanzhuan@旋转}。
+
+一般线性变换
+\[
+z=aZ+b\qquad (4)
+\]
+是变换 (1)、(2)、(3) 的复合。事实上，若 $|a|=\rho$，$\operatorname{am}a=\phi$，
+便可把 (4) 换成三个方程
+\[
+z=z'+b,\qquad z'=\rho Z',\qquad Z'=(\cos\phi+i\sin\phi)Z.
+\]
+因此\emph{一般线性变换等价于一个平移、一个放大和一个旋转的复合}。
+
+其次考虑变换
+\[
+z=1/Z.\qquad (5)
+\]
+若 $|Z|=R$，$\operatorname{am}Z=\Theta$，则 $|z|=1/R$，$\operatorname{am}z=-\Theta$；
+要从 $(x,y)$ 图形过渡到 $(X,Y)$ 图形，先把前者关于 $o$ 作反演\index{fanyan@反演}，
+反演半径为 $1$，再作出新图形关于轴 $ox$ 的镜像（即 $ox$ 另一侧的对称图形）。
+
+最后考虑变换
+\[
+z=\frac{aZ+b}{cZ+d}.\qquad (6)
+\]
+它等价于下列变换的复合：
+\[
+z=(a/c)+(bc-ad)(z'/c),\qquad z'=1/Z',\qquad Z'=cZ+d,
+\]
+即等价于已考虑过的那几类变换的某种复合。
+
+变换 (6) 称为\emph{一般双线性变换}。解出 $Z$，得
+\[
+Z=\frac{dz-b}{cz-a}.
+\]
+
+一般双线性变换是这样一类变换中最一般的：$Z$ 的每个值恰好对应 $z$ 的一个值，
+反之亦然。
+
+\textbf{22.} \textbf{一般双线性变换把圆变成圆。}这可以用多种方法证明。
+我们可以假定纯几何中熟知的定理：反演把圆变成圆（在特殊情形下当然也可以是直线）。
+或者我们可以使用第 19、20 题的结果。例如，若 $(x,y)$ 平面中的圆是
+\[
+|(z-\sigma)/(z-\rho)|=\lambda,
+\]
+把 $z$ 用 $Z$ 表示代入，便得到
+\[
+|(Z-\sigma')/(Z-\rho')|=\lambda',
+\]
+其中
+\[
+\sigma'=-\frac{b-\sigma d}{a-\sigma c},\qquad
+\rho'=-\frac{b-\rho d}{a-\rho c},\qquad
+\lambda'=\left|\frac{a-\rho c}{a-\sigma c}\right|\lambda.
+\]
+
+\textbf{23.} 考虑变换 $z=1/Z$、$z=(1+Z)/(1-Z)$，画出与下列图形对应的
+$(X,Y)$ 曲线：(1) 圆心在原点的圆；(2) 过原点的直线。
+
+\textbf{24.} 变换 $z=(aZ+b)/(cZ+d)$ 使圆 $x^{2}+y^{2}=1$ 与 $(X,Y)$ 平面中的
+一条直线相对应的条件是 $|a|=|c|$。
+
+\textbf{25.} \textbf{交比。}\index{jiaobi@交比}交比 $(z_{1},z_{2};z_{3},z_{4})$ 定义为
+\[
+\frac{(z_{1}-z_{3})(z_{2}-z_{4})}{(z_{1}-z_{4})(z_{2}-z_{3})}.
+\]
+
+若四点 $z_{1}$、$z_{2}$、$z_{3}$、$z_{4}$ 在同一直线上，这个定义与初等几何中
+采用的定义一致。置换下标，由 $z_{1}$、$z_{2}$、$z_{3}$、$z_{4}$
+可以构成 $24$ 个交比。它们由六组相等的交比组成，每组四个。若其中一个交比是
+$\lambda$，则六个不同的交比是 $\lambda$、$1-\lambda$、$1/\lambda$、
+$1/(1-\lambda)$、$(\lambda-1)/\lambda$、$\lambda/(\lambda-1)$。若其中任何一个
+等于 $-1$，四点就称为\emph{调和的}\index{tiaohe@调和}或\emph{成调和关系}。在这种情形下，
+六个交比是 $-1$、$2$、$-1$、$\frac12$、$2$、$\frac12$。
+
+\emph{若任何一个交比是实数，则它们全是实数，且四点共圆}。因为在这种情形下，
+\[
+\operatorname{am}\frac{(z_{1}-z_{3})(z_{2}-z_{4})}{(z_{1}-z_{4})(z_{2}-z_{3})}
+\]
+必须取 $-\pi$、$0$、$\pi$ 三个值之一，于是
+$\operatorname{am}\{(z_{1}-z_{3})/(z_{1}-z_{4})\}$ 与
+$\operatorname{am}\{(z_{2}-z_{3})/(z_{2}-z_{4})\}$ 或者相等，或者相差 $\pi$
+（参看第 19 题）。
+
+若 $(z_{1},z_{2};z_{3},z_{4})=-1$，我们有两条方程
+\[
+\operatorname{am}\frac{z_{1}-z_{3}}{z_{1}-z_{4}}
+=\pm\pi+\operatorname{am}\frac{z_{2}-z_{3}}{z_{2}-z_{4}},\qquad
+\left|\frac{z_{1}-z_{3}}{z_{1}-z_{4}}\right|
+=\left|\frac{z_{2}-z_{3}}{z_{2}-z_{4}}\right|.
+\]
+四点 $A_{1}$、$A_{2}$、$A_{3}$、$A_{4}$ 共圆，$A_{1}$ 与 $A_{2}$ 被 $A_{3}$ 与
+$A_{4}$ 隔开。又有 $A_{1}A_{3}/A_{1}A_{4}=A_{2}A_{3}/A_{2}A_{4}$。设 $O$ 是
+$A_{3}A_{4}$ 的中点。方程
+\[
+\frac{(z_{1}-z_{3})(z_{2}-z_{4})}{(z_{1}-z_{4})(z_{2}-z_{3})}=-1
+\]
+可以写成
+\[
+(z_{1}+z_{2})(z_{3}+z_{4})=2(z_{1}z_{2}+z_{3}z_{4}),
+\]
+或者等价地写成
+\[
+\left\{z_{1}-\frac12(z_{3}+z_{4})\right\}
+\left\{z_{2}-\frac12(z_{3}+z_{4})\right\}
+=\left\{\frac12(z_{3}-z_{4})\right\}^{2}.
+\]
+但这等价于 $\overrightarrow{OA_{1}}\cdot\overrightarrow{OA_{2}}
+=\overrightarrow{OA_{3}}^{2}=\overrightarrow{OA_{4}}^{2}$（有向线段的乘积）。
+因此 $OA_{1}$ 与 $OA_{2}$ 和 $A_{3}A_{4}$ 所成的角相等，且
+$OA_{1}\cdot OA_{2}=OA_{3}^{2}=OA_{4}^{2}$。注意点对 $A_{1}$、$A_{2}$ 与点对
+$A_{3}$、$A_{4}$ 之间的关系是对称的。因此，若 $O'$ 是 $A_{1}A_{2}$ 的中点，
+则 $O'A_{3}$ 与 $O'A_{4}$ 对 $A_{1}A_{2}$ 的倾斜程度相同，且
+$O'A_{3}\cdot O'A_{4}=O'A_{1}^{2}=O'A_{2}^{2}$。
+
+\textbf{26.} 若点 $A_{1}$、$A_{2}$ 由 $az^{2}+2bz+c=0$ 给出，点 $A_{3}$、$A_{4}$
+由 $a'z^{2}+2b'z+c'=0$ 给出，$O$ 是 $A_{3}A_{4}$ 的中点，且
+$ac'+a'c-2bb'=0$，则 $OA_{1}$、$OA_{2}$ 对 $A_{3}A_{4}$ 的倾斜程度相同，且
+$OA_{1}\cdot OA_{2}=OA_{3}^{2}=OA_{4}^{2}$。（剑桥大学数学荣誉学位考试，1901 年。）
+
+\textbf{27.} $AB$、$CD$ 是阿尔冈图\index{aergangtu@阿尔冈图}中的两条相交直线，$P$、$Q$ 是它们的中点。
+证明：若 $AB$ 平分角 $CPD$，且 $PA^{2}=PB^{2}=PC\cdot PD$，则 $CD$ 平分角 $AQB$，
+且 $QC^{2}=QD^{2}=QA\cdot QB$。（剑桥大学数学荣誉学位考试，1909 年。）
+
+\textbf{28.} \textbf{四点共圆的条件。}一个充分条件是：交比中有一个（因而全部）
+是实数（第 25 题）；这个条件也是必要的。条件的另一种形式是：可以选取实数
+$\alpha$、$\beta$、$\gamma$，使得
+\[
+\begin{vmatrix}
+1 & 1 & 1\\
+\alpha & \beta & \gamma\\
+z_{1}z_{4}+z_{2}z_{3} & z_{2}z_{4}+z_{3}z_{1} & z_{3}z_{4}+z_{1}z_{2}
+\end{vmatrix}=0.
+\]
+
+[为证明这一点，我们注意变换 $Z=1/(z-z_{4})$ 等价于关于点 $z_{4}$ 的反演再复合
+某种反射（第 21 题）。若 $z_{1}$、$z_{2}$、$z_{3}$ 在一个过 $z_{4}$ 的圆上，
+则对应点 $Z_{1}=1/(z_{1}-z_{4})$、$Z_{2}=1/(z_{2}-z_{4})$、$Z_{3}=1/(z_{3}-z_{4})$
+在一条直线上。因此（第 12 题）可以求得实数 $\alpha'$、$\beta'$、$\gamma'$，使得
+$\alpha'+\beta'+\gamma'=0$ 且
+$\alpha'/(z_{1}-z_{4})+\beta'/(z_{2}-z_{4})+\gamma'/(z_{3}-z_{4})=0$，
+并且容易证明这等价于所给条件。]
+
+\textbf{29.} 证明下列实数情形的棣莫弗定理\index{dimofudingli@棣莫弗定理}的类似命题：
+若 $\phi_{1}$、$\phi_{2}$、$\phi_{3}$、$\dots$ 是一列正锐角，满足
+\begin{align*}
+\tan\phi_{m+1}&=\tan\phi_{m}\sec\phi_{1}+\sec\phi_{m}\tan\phi_{1},
+\intertext{则}
+\tan\phi_{m+n}&=\tan\phi_{m}\sec\phi_{n}+\sec\phi_{m}\tan\phi_{n},\\
+\sec\phi_{m+n}&=\sec\phi_{m}\sec\phi_{n}+\tan\phi_{m}\tan\phi_{n},
+\end{align*}
+且
+\[
+\tan\phi_{m}+\sec\phi_{m}=(\tan\phi_{1}+\sec\phi_{1})^{m}.
+\]
+
+[用数学归纳法。]
+
+\textbf{30.} \textbf{变换 $z=Z^{m}$。}在这种情形下 $r=R^{m}$，而 $\theta$ 与
+$m\Theta$ 相差 $2\pi$ 的倍数。若 $Z$ 绕原点描出一个圆，则 $z$ 绕原点描出
+一个圆 $m$ 次。
+
+整个 $(x,y)$ 平面与 $(X,Y)$ 平面中 $m$ 个扇形中的任何一个相对应，每个扇形的角
+都是 $2\pi/m$。$(x,y)$ 平面中的每一点对应 $(X,Y)$ 平面中的 $m$ 个点。
+
+\textbf{31.} \textbf{实变量的复函数。}若 $f(t)$、$\phi(t)$ 是实变量 $t$ 的两个
+实函数，定义在 $t$ 的某个取值范围内，我们称
+\[
+z=f(t)+i\phi(t)\qquad (1)
+\]
+为 $t$ 的一个复函数。我们可以画出曲线
+\[
+x=f(t),\qquad y=\phi(t)
+\]
+来把它图示出来；曲线的方程可以由这两条方程消去 $t$ 得到。若 $z$ 是 $t$ 的多项式，
+或 $t$ 的有理函数，系数为复数，我们便可把它表成 (1) 的形式，从而确定该函数
+所表示的曲线。
+
+\textbf{(i)} 设
+\[
+z=a+(b-a)t,
+\]
+其中 $a$、$b$ 是复数。若 $a=\alpha+\alpha'i$，$b=\beta+\beta'i$，则
+\[
+x=\alpha+(\beta-\alpha)t,\qquad y=\alpha'+(\beta'-\alpha')t.
+\]
+曲线是连接点 $z=a$ 与 $z=b$ 的直线。两点之间的线段对应 $t$ 从 $0$ 到 $1$ 的
+取值范围。求与该直线的两条延长线段对应的 $t$ 值。
+
+\textbf{(ii)} 若
+\[
+z=c+\rho\left(\frac{1+ti}{1-ti}\right),
+\]
+其中 $\rho$ 为正数，则曲线是以 $c$ 为圆心、$\rho$ 为半径的圆。当 $t$ 取遍一切
+实数值时，$z$ 把圆描出一次。
+
+\textbf{(iii)} 一般说来，方程 $z=(a+bt)/(c+dt)$ 表示一个圆。这可以通过计算
+$x$ 与 $y$ 并消去 $t$ 来证明，但这个过程相当繁琐。用第 22 题的结果可以得到
+更简单的方法。设 $z=(a+bZ)/(c+dZ)$，$Z=t$。当 $t$ 变化时，$Z$ 描出一条直线，
+即 $X$ 轴。因此 $z$ 描出一个圆。
+
+\textbf{(iv)} 方程
+\[
+z=a+2bt+ct^{2}
+\]
+一般表示一条抛物线\index{paowuxian@抛物线}；若 $b/c$ 是实数，则表示一条直线。
+
+\textbf{(v)} 方程 $z=(a+2bt+ct^{2})/(\alpha+2\beta t+\gamma t^{2})$，其中
+$\alpha$、$\beta$、$\gamma$ 是实数，表示一条圆锥曲线\index{yuanzhuquxian@圆锥曲线}。
+
+[由
+\[
+x=(A+2Bt+Ct^{2})/(\alpha+2\beta t+\gamma t^{2}),\qquad
+y=(A'+2B't+C't^{2})/(\alpha+2\beta t+\gamma t^{2})
+\]
+消去 $t$，其中 $A+A'i=a$，$B+B'i=b$，$C+C'i=c$。]
+
+% ERRATA: 第21题逆变换原书作 Z=(dz-b)/(cz-a)，应为 Z=(b-dz)/(cz-a)=(dz-b)/(a-cz)（符号有误）。
+% ERRATA: 第28题行列式条件须补充 alpha,beta,gamma 两两不同（或至少不全相等且能定出仿射关系）；
+%         否则取三者相等行列式恒为零，条件平凡。译文照原样，解答中按修正版证明。
+% ERRATA: 第31(ii)题 t 取遍实数时漏掉圆上一点 c-rho（对应 t=无穷远）；第31(iv)题 b/c 为实数时
+%         轨迹只是直线上一条射线（c=0 时才是整条直线）。译文照原样，解答中注明。
+
+
+% ===== ch03-04.tex =====
+% Hardy《纯数学教程》第三章末：§47--§49、习题 XXII 与第三章杂题
+\hpar{47}{复数的根}
+到目前为止，我们还没有给 $\sqrt[n]{a}$、$a^{m/n}$ 这类符号赋予任何意义，
+其中 $a$ 是复数，$m$ 与 $n$ 是整数。不过，采用初等代数中对 $a$ 的实数值
+所给的定义，是很自然的。于是我们把 $\sqrt[n]{a}$ 或 $a^{1/n}$（其中 $n$ 是
+正整数）定义为满足方程 $z^{n}=a$ 的一个数 $z$；把 $a^{m/n}$（其中 $m$ 是
+整数）定义为 $(a^{1/n})^{m}$。这些定义并不预先判定：这个方程究竟有没有
+多于一个的根，或者有没有根。
+
+\hpar{48}{方程 $z^{n}=a$ 的解}
+设
+\[
+a=\rho(\cos\phi+i\sin\phi),
+\]
+其中 $\rho$ 为正数，$\phi$ 是满足 $-\pi<\phi\leq\pi$ 的角。若置
+$z=r(\cos\theta+i\sin\theta)$，方程便成为
+\[
+r^{n}(\cos n\theta+i\sin n\theta)=\rho(\cos\phi+i\sin\phi);
+\]
+于是
+\[
+r^{n}=\rho,\quad
+\cos n\theta=\cos\phi,\quad
+\sin n\theta=\sin\phi.
+\qquad (1)
+\]
+
+$r$ 唯一可能的值是 $\sqrt[n]{\rho}$，即 $\rho$ 的通常的算术 $n$ 次根；
+而为了使后两个方程成立，必要且充分的条件是 $n\theta=\phi+2k\pi$，
+其中 $k$ 是整数，即
+\[
+\theta=(\phi+2k\pi)/n.
+\]
+若 $k=pn+q$，其中 $p$ 与 $q$ 是整数且 $0\leq q<n$，则 $\theta$ 的值是
+$2p\pi+(\phi+2q\pi)/n$，其中 $p$ 的值无关紧要。因此，
+\emph{方程
+\[
+z^{n}=a=\rho(\cos\phi+i\sin\phi)
+\]
+恰有 $n$ 个根，由 $z=r(\cos\theta+i\sin\theta)$ 给出，其中}
+\[
+r=\sqrt[n]{\rho},\quad
+\theta=(\phi+2q\pi)/n,\quad
+(q=0,\ 1,\ 2,\ \dots,\ n-1).
+\]
+
+把这 $n$ 个根画在阿尔冈图上，便容易看出它们确实互不相同。那个特殊的根
+\[
+\sqrt[n]{\rho}\{\cos(\phi/n)+i\sin(\phi/n)\}
+\]
+称为 $\sqrt[n]{a}$ 的\emph{主值}。
+
+$a=1$、$\rho=1$、$\phi=0$ 的情形特别重要。方程 $x^{n}=1$ 的 $n$ 个根是
+\[
+\cos(2q\pi/n)+i\sin(2q\pi/n),\quad
+(q=0,\ 1,\ \dots,\ n-1).
+\]
+这些数称为 $n$ 次单位根\index{danweigen@单位根}；其主值就是 $1$ 本身。
+若用 $\omega_{n}$ 表示 $\cos(2\pi/n)+i\sin(2\pi/n)$，便看出 $n$ 次单位根是
+\[
+1,\quad
+\omega_{n},\quad
+\omega_{n}^{2},\ \dots,\quad
+\omega_{n}^{n-1}.
+\]
+
+\exgroup{XXII}
+
+\textbf{1.} $1$ 的两个平方根是 $1$、$-1$；三个立方根是 $1$、
+$\frac{1}{2}(-1+i\sqrt{3})$、$\frac{1}{2}(-1-i\sqrt{3})$；四个四次根是
+$1$、$i$、$-1$、$-i$；五个五次根是
+\begin{align*}
+&1,\quad
+\frac{1}{4}\Bigl[\sqrt{5}-1+i\sqrt{10+2\sqrt{5}}\Bigr],\quad
+\frac{1}{4}\Bigl[-\sqrt{5}-1+i\sqrt{10-2\sqrt{5}}\Bigr],\\
+&\frac{1}{4}\Bigl[-\sqrt{5}-1-i\sqrt{10-2\sqrt{5}}\Bigr],\quad
+\frac{1}{4}\Bigl[\sqrt{5}-1-i\sqrt{10+2\sqrt{5}}\Bigr].
+\end{align*}
+
+\textbf{2.} 证明
+\[
+1+\omega_{n}+\omega_{n}^{2}+\dots+\omega_{n}^{n-1}=0.
+\]
+
+\textbf{3.} 证明
+\[
+(x+y\omega_{3}+z\omega_{3}^{2})
+(x+y\omega_{3}^{2}+z\omega_{3})
+=x^{2}+y^{2}+z^{2}-yz-zx-xy.
+\]
+
+\textbf{4.} $a$ 的 $n$ 次根，就是 $n$ 次单位根与 $\sqrt[n]{a}$ 的主值的乘积。
+
+\textbf{5.} 由习题 XXI 第 14 题可知，方程
+\[
+z^{2}=\alpha+\beta i
+\]
+的根是
+\[
+\pm\sqrt{\frac{1}{2}\bigl\{\sqrt{\alpha^{2}+\beta^{2}}+\alpha\bigr\}}
+\pm i\sqrt{\frac{1}{2}\bigl\{\sqrt{\alpha^{2}+\beta^{2}}-\alpha\bigr\}},
+\]
+其中两个符号同号还是异号，视 $\beta$ 为正还是为负而定。证明这一结果与
+§48 的结果一致。
+
+\textbf{6.} 证明 $(x^{2m}-a^{2m})/(x^{2}-a^{2})$ 等于
+\[
+\Bigl(x^{2}-2ax\cos\frac{\pi}{m}+a^{2}\Bigr)
+\Bigl(x^{2}-2ax\cos\frac{2\pi}{m}+a^{2}\Bigr)\dots
+\Bigl(x^{2}-2ax\cos\frac{(m-1)\pi}{m}+a^{2}\Bigr).
+\]
+
+[$x^{2m}-a^{2m}$ 的因子是
+\[
+(x-a),\quad
+(x-a\omega_{2m}),\quad
+(x-a\omega_{2m}^{2}),\ \dots\quad
+(x-a\omega_{2m}^{2m-1}).
+\]
+因子 $x-a\omega_{2m}^{m}$ 是 $x+a$。把因子 $(x-a\omega_{2m}^{s})$ 与
+$(x-a\omega_{2m}^{2m-s})$ 配在一起，便得到因子
+$x^{2}-2ax\cos(s\pi/m)+a^{2}$。]
+
+\textbf{7.} 用类似的方法把 $x^{2m+1}-a^{2m+1}$、$x^{2m}+a^{2m}$ 与
+$x^{2m+1}+a^{2m+1}$ 分解成因子。
+
+\textbf{8.} 证明 $x^{2n}-2x^{n}a^{n}\cos\theta+a^{2n}$ 等于
+\begin{multline*}
+\left(x^{2}-2xa\cos\frac{\theta}{n}+a^{2}\right)
+\left(x^{2}-2xa\cos\frac{\theta+2\pi}{n}+a^{2}\right)\dots\\
+\dots\left(x^{2}-2xa\cos\frac{\theta+2(n-1)\pi}{n}+a^{2}\right).
+\end{multline*}
+
+[利用公式
+\[
+x^{2n}-2x^{n}a^{n}\cos\theta+a^{2n}
+=\{x^{n}-a^{n}(\cos\theta+i\sin\theta)\}
+\{x^{n}-a^{n}(\cos\theta-i\sin\theta)\},
+\]
+并把最后两个表达式各自分解为 $n$ 个因子。]
+
+\textbf{9.} 求方程 $x^{6}-2x^{3}+2=0$ 的全部根。
+（剑桥大学数学荣誉学位考试，1910 年。）
+
+\textbf{10.} 求 $\omega_{n}$ 的精确值、并把它表示成只含平方根的数值形式
+（如公式 $\omega_{3}=\frac{1}{2}(-1+i\sqrt{3})$ 那样）的问题，在代数上
+等价于这样一个几何问题：用欧几里得方法，即用直尺与圆规，在单位半径的
+圆内作内接正 $n$ 边形。因为这一作图能够实现，当且仅当我们能作出以
+$\cos(2\pi/n)$ 与 $\sin(2\pi/n)$ 为长度的线段；而这能够实现
+（第 II 章，杂题 II 第 22 题），当且仅当这些数能表示成只含平方根的形式。
+
+欧几里得（Euclid）给出了 $n=3$、$4$、$5$、$6$、$8$、$10$、$12$ 与 $15$
+时的作法。显然，对由这些数乘以 $2$ 的任意次幂所得到的任何 $n$ 值，
+作图都是可能的。还有其他一些特殊的 $n$ 值也能作图，其中最有趣的是
+$n=17$。
+
+\hpar{49}{棣莫弗定理的一般形式}
+由上一节的结果可知，若 $q$ 是正整数，则
+$(\cos\theta+i\sin\theta)^{1/q}$ 的值之一是
+\[
+\cos(\theta/q)+i\sin(\theta/q).
+\]
+把这两个表达式各升到 $p$ 次幂（其中 $p$ 是任意正的或负的整数），便得到
+这样一个定理：$(\cos\theta+i\sin\theta)^{p/q}$ 的值之一是
+$\cos(p\theta/q)+i\sin(p\theta/q)$；也就是说，
+\emph{若 $\alpha$ 是任意有理数，则
+$(\cos\theta+i\sin\theta)^{\alpha}$ 的值之一是}
+\[
+\cos\alpha\theta+i\sin\alpha\theta.
+\]
+这是棣莫弗定理（§45）的一个推广形式。
+
+\subsection*{第三章杂题}
+\addcontentsline{toc}{section}{第三章杂题}
+
+\textbf{1.} 三角形 $(xyz)$ 为等边三角形的条件是
+\[
+x^{2}+y^{2}+z^{2}-yz-zx-xy=0.
+\]
+
+[设 $XYZ$ 为该三角形。位移 $\overrightarrow{ZX}$ 是
+$\overrightarrow{YZ}$ 沿正方向或负方向转过角 $\frac{2}{3}\pi$ 所得。
+由于 $\operatorname{cis}\frac{2}{3}\pi=\omega_{3}$，
+$\operatorname{cis}(-\frac{2}{3}\pi)=1/\omega_{3}=\omega_{3}^{2}$，
+我们有 $x-z=(z-y)\omega_{3}$ 或 $x-z=(z-y)\omega_{3}^{2}$。于是
+$x+y\omega_{3}+z\omega_{3}^{2}=0$ 或
+$x+y\omega_{3}^{2}+z\omega_{3}=0$。结果由习题 XXII 第 3 题得出。]
+
+\textbf{2.} 若 $XYZ$、$X'Y'Z'$ 是两个三角形，且
+\[
+\overrightarrow{YZ}\cdot\overrightarrow{Y'Z'}
+=\overrightarrow{ZX}\cdot\overrightarrow{Z'X'}
+=\overrightarrow{XY}\cdot\overrightarrow{X'Y'},
+\]
+则两个三角形都是等边三角形。[由方程
+\[
+(y-z)(y'-z')=(z-x)(z'-x')=(x-y)(x'-y')=\kappa^{2},
+\]
+比如说，我们推出 $\sum 1/(y'-z')=0$，即
+$\sum x'^{2}-\sum y'z'=0$。现在应用上一题的结果。]
+
+\textbf{3.} 在三角形 $ABC$ 的各边上作相似三角形 $BCX$、$CAY$、$ABZ$。
+证明 $ABC$ 与 $XYZ$ 的重心重合。
+
+[我们有 $(x-c)/(b-c)=(y-a)/(c-a)=(z-b)/(a-b)=\lambda$，比如说。
+把 $\frac{1}{3}(x+y+z)$ 用 $a$、$b$、$c$ 表示出来。]
+
+\textbf{4.} 若 $X$、$Y$、$Z$ 是三角形 $ABC$ 各边上的点，使得
+\[
+BX/XC=CY/YA=AZ/ZB=r,
+\]
+且 $ABC$ 与 $XYZ$ 相似，则或者 $r=1$，或者两个三角形都是等边三角形。
+
+\textbf{5.} 若 $A$、$B$、$C$、$D$ 是平面上四点，则
+\[
+AD\cdot BC\leq BD\cdot CA+CD\cdot AB.
+\]
+
+[设 $z_{1}$、$z_{2}$、$z_{3}$、$z_{4}$ 是与 $A$、$B$、$C$、$D$ 相对应的
+复数。则我们恒有
+\[
+(x_{1}-x_{4})(x_{2}-x_{3})+
+(x_{2}-x_{4})(x_{3}-x_{1})+
+(x_{3}-x_{4})(x_{1}-x_{2})=0.
+\]
+于是
+\begin{align*}
+|(x_{1}-x_{4})(x_{2}-x_{3})|
+&=|(x_{2}-x_{4})(x_{3}-x_{1})+(x_{3}-x_{4})(x_{1}-x_{2})|\\
+&\leq |(x_{2}-x_{4})(x_{3}-x_{1})|+|(x_{3}-x_{4})(x_{1}-x_{2})|.]
+\end{align*}
+
+\textbf{6.} 从四共圆点的交比为实数这一事实，推出关于圆内接四边形的
+托勒密（Ptolemy）定理\index{tuolemi@托勒密定理}。
+[使用与上一题相同的恒等式。]
+
+\textbf{7.} 若 $z^{2}+z'^{2}=1$，则点 $z$、$z'$ 是某个椭圆的共轭直径
+\index{gongezhijing@共轭直径}的端点，该椭圆的焦点是点 $1$、$-1$。
+[若 $CP$、$CD$ 是椭圆的共轭半直径，$S$、$H$ 是它的焦点，则 $CD$ 平行于
+角 $SPH$ 的外角平分线，且 $SP\cdot HP=CD^{2}$。]
+
+\textbf{8.} 证明 $|a+b|^{2}+|a-b|^{2}=2\{|a|^{2}+|b|^{2}\}$。
+[这是下述几何定理的解析等价形式：若 $M$ 是 $PQ$ 的中点，则
+$OP^{2}+OQ^{2}=2OM^{2}+2MP^{2}$。]
+
+\textbf{9.} 由第 8 题推出
+\[
+|a+\sqrt{a^{2}-b^{2}}|+|a-\sqrt{a^{2}-b^{2}}|=|a+b|+|a-b|.
+\]
+
+[若 $a+\sqrt{a^{2}-b^{2}}=z_{1}$，$a-\sqrt{a^{2}-b^{2}}=z_{2}$，我们有
+\[
+|z_{1}|^{2}+|z_{2}|^{2}
+=\frac{1}{2}|z_{1}+z_{2}|^{2}
++\frac{1}{2}|z_{1}-z_{2}|^{2}
+=2|a|^{2}+2|a^{2}-b^{2}|,
+\]
+从而
+\[
+(|z_{1}|+|z_{2}|)^{2}
+=2\{|a|^{2}+|a^{2}-b^{2}|+|b|^{2}\}
+=|a+b|^{2}+|a-b|^{2}+2|a^{2}-b^{2}|.
+\]
+
+另一种表述结果的方式是：若 $z_{1}$ 与 $z_{2}$ 是
+$\alpha z^{2}+2\beta z+\gamma=0$ 的根，则
+\[
+|z_{1}|+|z_{2}|=(1/|\alpha|)
+\{(|-\beta+\sqrt{\alpha\gamma}|)
++(|-\beta-\sqrt{\alpha\gamma}|)\}.]
+\]
+
+\textbf{10.} 证明：方程 $z^{2}+az+b=0$ 的两个根的模都是 $1$ 的必要且
+充分条件是
+\[
+|a|\leq 2,\quad
+|b|=1,\quad
+\operatorname{am}b=2\operatorname{am}a.
+\]
+
+[辐角不一定取主值。]
+
+\textbf{11.} 若 $x^{4}+4a_{1}x^{3}+6a_{2}x^{2}+4a_{3}x+a_{4}=0$ 是实系数
+方程，有两个实根与两个复根，且四根在阿尔冈图中共圆，则
+\[
+a_{3}^{2}+a_{1}^{2}a_{4}+a_{2}^{3}-a_{2}a_{4}-2a_{1}a_{2}a_{3}=0.
+\]
+
+\textbf{12.} $a_{0}x^{4}+4a_{1}x^{3}+6a_{2}x^{2}+4a_{3}x+a_{4}=0$ 的四根
+成调和关系，若
+\[
+a_{0}a_{3}^{2}+a_{1}^{2}a_{4}+a_{2}^{3}
+-a_{0}a_{2}a_{4}-2a_{1}a_{2}a_{3}=0.
+\]
+
+[把 $Z_{23,14}Z_{31,24}Z_{12,34}$ 用系数表示出来，其中
+$Z_{23,14}=(z_{1}-z_{2})(z_{3}-z_{4})+(z_{1}-z_{3})(z_{2}-z_{4})$，
+而 $z_{1}$、$z_{2}$、$z_{3}$、$z_{4}$ 是方程的根。]
+
+\textbf{13.} \textbf{虚点与虚直线。}设 $ax+by+c=0$ 是系数为复数
+（当然在特殊情形下也可以是实数）的方程。
+
+若给 $x$ 任意一个特定的实数值或复数值，我们便能求出 $y$ 的相应值。
+满足该方程的 $x$ 与 $y$ 的实数值或复数值的对的集合，称为一条
+\emph{虚直线}\index{xuzhixian@虚直线}；这些数值对称为\emph{虚点}
+\index{xudian@虚点}，并说它们\emph{位于该直线上}。$x$ 与 $y$ 的值称为
+点 $(x,y)$ 的\emph{坐标}。当 $x$ 与 $y$ 是实数时，该点称为\emph{实点}；
+当 $a$、$b$、$c$ 全是实数（或除以一个公因子后能化为全是实数）时，
+该直线称为\emph{实直线}。点 $x=\alpha+\beta i$、$y=\gamma+\delta i$ 与
+$x=\alpha-\beta i$、$y=\gamma-\delta i$ 称为\emph{共轭}的；直线
+\[
+(A+A'i)x+(B+B'i)y+C+C'i=0,\quad
+(A-A'i)x+(B-B'i)y+C-C'i=0
+\]
+也称为共轭的。
+
+验证下列断言：——每条实直线都含有无穷多对共轭虚点；一条虚直线一般
+恰含一个实点；一条虚直线不能含有一对共轭虚点：——并求出下列条件：
+(a) 连接两个给定虚点的直线为实直线的条件，(b) 两条虚直线的交点为
+实点的条件。
+
+\textbf{14.} 证明恒等式
+\begin{gather*}
+(x+y+z)(x+y\omega_{3}+z\omega_{3}^{2})
+(x+y\omega_{3}^{2}+z\omega_{3})
+=x^{3}+y^{3}+z^{3}-3xyz,\\
+(x+y+z)(x+y\omega_{5}+z\omega_{5}^{4})
+(x+y\omega_{5}^{2}+z\omega_{5}^{3})
+(x+y\omega_{5}^{3}+z\omega_{5}^{2})
+(x+y\omega_{5}^{4}+z\omega_{5})\\
+=x^{5}+y^{5}+z^{5}-5x^{3}yz+5xy^{2}z^{2}.
+\end{gather*}
+
+\textbf{15.} 解方程
+\[
+x^{3}-3ax+(a^{3}+1)=0,\quad
+x^{5}-5ax^{3}+5a^{2}x+(a^{5}+1)=0.
+\]
+
+\textbf{16.} 若 $f(x)=a_{0}+a_{1}x+\dots+a_{k}x^{k}$，则
+\[
+\{f(x)+f(\omega x)+\dots+f(\omega^{n-1}x)\}/n
+=a_{0}+a_{n}x^{n}+a_{2n}x^{2n}+\dots+a_{\lambda n}x^{\lambda n},
+\]
+其中 $\omega$ 是 $x^{n}=1$ 的任意一个根（$x=1$ 除外），$\lambda n$ 是
+$k$ 中所含的 $n$ 的最大倍数。求 $a_{\mu}+a_{\mu+n}x^{n}
++a_{\mu+2n}x^{2n}+\dots$ 的类似公式。
+
+\textbf{17.} 若
+\[
+(1+x)^{n}=p_{0}+p_{1}x+p_{2}x^{2}+\dots,
+\]
+其中 $n$ 是正整数，则
+\[
+p_{0}-p_{2}+p_{4}-\dots=2^{\frac{1}{2}n}\cos\frac{1}{4}n\pi,\quad
+p_{1}-p_{3}+p_{5}-\dots=2^{\frac{1}{2}n}\sin\frac{1}{4}n\pi.
+\]
+
+\textbf{18.} 求级数
+\[
+\frac{x}{2!(n-2)!}
++\frac{x^{2}}{5!(n-5)!}
++\frac{x^{3}}{8!(n-8)!}+\dots
++\frac{x^{n/3}}{(n-1)!}
+\]
+的和，其中 $n$ 是 $3$ 的倍数。（剑桥大学数学荣誉学位考试，1899 年。）
+
+\textbf{19.} 若 $t$ 是满足 $|t|=1$ 的复数，则当 $t$ 变化时，点
+$x=(at+b)/(t-c)$ 描出一个圆，除非 $|c|=1$，此时它描出一条直线。
+
+\textbf{20.} 若 $t$ 如上一题那样变化，则点 $x=\frac{1}{2}\{at+(b/t)\}$
+一般描出一个椭圆，其焦点由 $x^{2}=ab$ 给出，其轴长为 $|a|+|b|$ 与
+$|a|-|b|$。但若 $|a|=|b|$，则 $x$ 描出连接点 $-\sqrt{ab}$、$\sqrt{ab}$
+的有限直线段。
+
+\textbf{21.} 证明：若 $t$ 是实数且 $z=t^{2}-1+\sqrt{t^{4}-t^{2}}$，则当
+$t^{2}<1$ 时，$z$ 由位于圆 $x^{2}+y^{2}+x=0$ 上的一点表示。假定当
+$t^{2}>1$ 时，$\sqrt{t^{4}-t^{2}}$ 表示 $t^{4}-t^{2}$ 的正平方根，
+讨论当 $t$ 从一个大的正值减小到一个大的负值时，表示 $z$ 的点的运动。
+（剑桥大学数学荣誉学位考试，1912 年。）
+
+\textbf{22.} 变换 $z=(aZ+b)/(cZ+d)$ 的系数满足条件 $ad-bc=1$。证明：
+若 $c\neq 0$，则有两个\emph{不动点}\index{budongdian@不动点}
+$\alpha$、$\beta$，即在变换下不变的点，除非 $(a+d)^{2}=4$，此时只有
+一个不动点 $\alpha$；并证明在这两种情形下，变换可分别表成形式
+\[
+\frac{z-\alpha}{z-\beta}=K\frac{Z-\alpha}{Z-\beta},\quad
+\frac{1}{z-\alpha}=\frac{1}{Z-\alpha}+K.
+\]
+
+进一步证明：若 $c=0$，则将有一个不动点 $\alpha$，除非 $a=d$；并证明
+在这两种情形下，变换可分别表成形式
+\[
+z-\alpha=K(Z-\alpha),\quad
+z=Z+K.
+\]
+
+最后，若 $a$、$b$、$c$、$d$ 还被限制为正整数值（包括零），证明：
+不动点少于两个的变换只有 $(1/z)=(1/Z)+K$、$z=Z+K$ 这两种形式。
+（剑桥大学数学荣誉学位考试，1911 年。）
+
+\textbf{23.} 证明关系 $z=(1+Zi)/(Z+i)$ 把 $x$ 轴上 $z=1$ 与 $z=-1$
+两点之间的部分，变换成通过点 $Z=1$ 与 $Z=-1$ 的一个半圆。求出对
+最初选定的那部分 $x$ 轴逐次施行这一变换所能得到的一切图形。
+（剑桥大学数学荣誉学位考试，1912 年。）
+
+\textbf{24.} 若 $z=2Z+Z^{2}$，则圆 $|Z|=1$ 对应于 $z$ 平面内的一条
+心脏线\index{xinzangxian@心脏线}。
+
+\textbf{25.} 讨论变换 $z=\frac{1}{2}\{Z+(1/Z)\}$，特别要证明：圆
+$X^{2}+Y^{2}=\alpha^{2}$ 对应于共焦椭圆
+\[
+\frac{x^{2}}{\left\{\dfrac{1}{2}\left(\alpha+\dfrac{1}{\alpha}\right)\right\}^{2}}
++\frac{y^{2}}{\left\{\dfrac{1}{2}\left(\alpha-\dfrac{1}{\alpha}\right)\right\}^{2}}
+=1.
+\]
+
+\textbf{26.} 若 $(z+1)^{2}=4/Z$，则 $z$ 平面内的单位圆对应于 $Z$ 平面内
+的抛物线 $R\cos^{2}\frac{1}{2}\Theta=1$，圆的内部对应于抛物线的外部。
+
+\textbf{27.} 证明：借助于变换 $z=\{(Z-ci)/(Z+ci)\}^{2}$，$z$ 平面的
+上半平面可以与 $Z$ 平面内某个半圆的内部相对应。
+
+\textbf{28.} 若 $z=Z^{2}-1$，则当 $z$ 描出圆 $|z|=\kappa$ 时，$Z$ 的两个
+对应位置各自描出卡西尼卵形线\index{kaxiniluanxingxian@卡西尼卵形线}
+$\rho_{1}\rho_{2}=\kappa$，其中 $\rho_{1}$、$\rho_{2}$ 是 $Z$ 到点
+$-1$、$1$ 的距离。对 $\kappa$ 的不同值画出这些卵形线。
+
+\textbf{29.} 考虑关系 $az^{2}+2hzZ+bZ^{2}+2gz+2fZ+c=0$。证明：
+$Z$ 有两个值，使 $z$ 的对应值相等，反之亦然。我们把它们分别称为
+$Z$ 平面与 $z$ 平面内的\emph{支点}\index{zhidian@支点}。证明：若 $z$
+描出一个以支点为焦点的椭圆，则 $Z$ 也是如此。
+
+[不失一般性，我们可以把给定的关系取成形式
+\[
+z^{2}+2zZ\cos\omega+Z^{2}=1.
+\]
+读者应使自己确信情形确是如此。任一平面内的支点都是
+$\operatorname{cosec}\omega$ 与 $-\operatorname{cosec}\omega$。
+所说形式的一个椭圆由
+\[
+|z+\operatorname{cosec}\omega|+|z-\operatorname{cosec}\omega|=C
+\]
+给出，其中 $C$ 是常数。这等价于（第 9 题）
+\[
+|z+\sqrt{z^{2}-\operatorname{cosec}^{2}\omega}|+
+|z-\sqrt{z^{2}-\operatorname{cosec}^{2}\omega}|=C.
+\]
+把这用 $Z$ 表示出来。]
+
+\textbf{30.} 若 $z=aZ^{m}+bZ^{n}$，其中 $m$、$n$ 是正整数，$a$、$b$ 是
+实数，则当 $Z$ 描出单位圆时，$z$ 描出一条内摆线或外摆线。
+
+\textbf{31.} 证明变换
+\[
+z=\frac{(a+di)Z_{0}+b}{cZ_{0}-(a-di)},
+\]
+其中 $a$、$b$、$c$、$d$ 是实数且 $a^{2}+d^{2}+bc>0$，$Z_{0}$ 表示 $Z$ 的
+共轭数，它等价于关于圆
+\[
+c(x^{2}+y^{2})-2ax-2dy-b=0
+\]
+的反演。当
+\[
+a^{2}+d^{2}+bc<0
+\]
+时，这一变换的几何解释是什么？
+
+\textbf{32.} 变换
+\[
+\frac{1-z}{1+z}=\left(\frac{1-Z}{1+Z}\right)^{c},
+\]
+其中 $c$ 是有理数且 $0<c<1$，把圆 $|z|=1$ 变换成一个角为 $\pi/c$ 的
+圆月形\index{yuanyuexing@圆月形}的边界。
+
+% ERRATA: §48 设 rho>0 即默认 a 非零；a=0 时方程 z^n=a 只有根 0（重根），“恰有 n 个根”须在此理解下成立。原文 "rho is positive" 未明说 a=0 的例外。
+% ERRATA: 杂题 5 提示中先设对应复数为 z_1..z_4，恒等式中却写作 x_1..x_4，记号前后不一致，译文照原样保留。原文 "Let z_1,...,z_4... (x_1-x_4)(x_2-x_3)+..."。
+% ERRATA: 杂题 10 当 a=0 时 am a 无定义，而两根互为相反数的单位模根（如 1 与 -1）满足 |a|<=2、|b|=1 却无法满足第三个条件；原文 "am b = 2 am a" 未排除 a=0。
+% ERRATA: 杂题 13 断言须补充 (a,b) 非零，且“不能含共轭虚点对”只对非实虚直线成立，实直线即为反例；原文 "an imaginary line cannot contain a pair of conjugate imaginary points" 未作此区分。
+% ERRATA: 杂题 16 原文 "except x = 1" 应为 except omega = 1，且 omega 须为本原 n 次单位根：如 n=4、omega=-1 时左端保留 a_2 x^2 项，公式不成立。译文照原样。
+% ERRATA: 杂题 22 c=0、a=d 且 b=0 时变换为恒等变换，处处是不动点，与“除非 a=d 否则一个不动点”的说法须作此例外理解。原文未提此情形。
+% ERRATA: 杂题 27 未注明 c 为实数（且非零）；c 为一般复数时结论不成立。原文 "z = {(Z-ci)/(Z+ci)}^2" 未给 c 的条件。
+% ERRATA: 杂题 29 提示中方程 z^2+2zZ cos omega+Z^2=1 原文以冒号结尾（底本注 [sic]），译文改为句号。
+% ERRATA: 杂题 30 严格说 z=aZ^m+bZ^n（Z 在单位圆上）一般描出的是次摆线型轨迹，只有系数与指数满足特殊比值时才是内摆线或外摆线；原文 "a hypo- or epi-cycloid" 说法过宽。
+% ERRATA: 杂题 32 当 c<1/2 时 pi/c>2pi，所得不是通常意义下的圆月形（像会重叠缠绕），通常圆月形须 c>=1/2 并选定幂的分支；原文只给 0<c<1。
+
+

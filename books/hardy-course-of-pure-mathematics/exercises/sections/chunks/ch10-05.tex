@@ -1,0 +1,455 @@
+% Hardy《纯数学教程》第十章末分块 ch10-05 习题解答（习题 XCVIII、第十章杂题 1--39）
+\exgroup{XCVIII}
+
+\solhead{XCVIII}{1}
+题意：$m$ 为实数时，把 $(1+z)^{m}$（$z=re^{i\theta}$，$|z|<1$）写成模与辐角的形式，并取 $z=ir$ 分开实部、虚部。
+由 §237，二项式级数的和是 $\exp\{m\log(1+z)\}$，对数取主值。$1+z=1+r\cos\theta+ir\sin\theta$，其模的平方是 $1+2r\cos\theta+r^{2}$；因 $|z|<1$，$1+r\cos\theta>0$，故主值辐角是 $\arctan\frac{r\sin\theta}{1+r\cos\theta}\in(-\frac{\pi}{2},\frac{\pi}{2})$。于是
+\[
+\log(1+z)=\frac12\log(1+2r\cos\theta+r^{2})+i\arctan\frac{r\sin\theta}{1+r\cos\theta},
+\]
+乘以实数 $m$ 再取指数，得题中第一组公式，其中 $\operatorname{cis}\phi=\cos\phi+i\sin\phi$。
+取 $\theta=\frac{\pi}{2}$，即 $z=ir$（$|r|<1$）：左边级数按偶、奇次幂分开，
+\begin{align*}
+\sum\binom{m}{n}(ir)^{n}
+&=\Bigl[1-\binom{m}{2}r^{2}+\binom{m}{4}r^{4}-\dots\Bigr]\\
+&\quad+i\Bigl[\binom{m}{1}r-\binom{m}{3}r^{3}+\dots\Bigr],
+\end{align*}
+右边是 $(1+r^{2})^{m/2}\operatorname{cis}(m\arctan r)$。令实部、虚部分别相等，即得题中两式。证毕。
+
+\solhead{XCVIII}{2}
+题意：$m=1,2,3$ 时验证第 1 题的最后两式。此时级数有限，左边就是 $(1+ir)^{m}$ 的实部与虚部；记 $\varphi=\arctan r$，则 $\cos\varphi=1/\sqrt{1+r^{2}}$，$\sin\varphi=r/\sqrt{1+r^{2}}$。
+$m=1$：左边为 $1$ 与 $r$；右边为 $\sqrt{1+r^{2}}\cos\varphi=1$，$\sqrt{1+r^{2}}\sin\varphi=r$。
+$m=2$：$(1+ir)^{2}=1-r^{2}+2ir$；右边 $(1+r^{2})\cos2\varphi=(1+r^{2})(\cos^{2}\varphi-\sin^{2}\varphi)=1-r^{2}$，$(1+r^{2})\sin2\varphi=(1+r^{2})\cdot2\sin\varphi\cos\varphi=2r$。
+$m=3$：$(1+ir)^{3}=1-3r^{2}+i(3r-r^{3})$；由 $\cos3\varphi=4\cos^{3}\varphi-3\cos\varphi=(1-3r^{2})/(1+r^{2})^{3/2}$，$\sin3\varphi=3\sin\varphi-4\sin^{3}\varphi=(3r-r^{3})/(1+r^{2})^{3/2}$，乘以 $(1+r^{2})^{3/2}$ 即得左边。三者都吻合。
+
+\solhead{XCVIII}{3}
+题意：在第 1 题公式中取 $m=-\frac12$，化简右边为根式。
+先看系数：$\binom{-1/2}{2}=\frac{3}{8}=\frac{1\cdot3}{2\cdot4}$，$\binom{-1/2}{4}=\frac{1\cdot3\cdot5\cdot7}{2\cdot4\cdot6\cdot8}$，一般地偶次项系数与题中第一式一致。右边为 $(1+r^{2})^{-1/4}\cos\bigl(\frac12\arctan r\bigr)$。记 $\varphi=\arctan r$，$\cos\varphi=1/\sqrt{1+r^{2}}$，由半角公式
+\[
+\cos\frac{\varphi}{2}=\sqrt{\frac{1+\cos\varphi}{2}}
+=\sqrt{\frac{\sqrt{1+r^{2}}+1}{2\sqrt{1+r^{2}}}},
+\]
+乘以 $(1+r^{2})^{-1/4}$ 得 $\sqrt{\dfrac{\sqrt{1+r^{2}}+1}{2(1+r^{2})}}$，即第一式。
+第二式：虚部级数为 $\binom{-1/2}{1}r-\binom{-1/2}{3}r^{3}+\dots=-\frac12r+\frac{1\cdot3\cdot5}{2\cdot4\cdot6}r^{3}-\dots$，题中级数恰为其相反数；右边虚部为 $(1+r^{2})^{-1/4}\sin\bigl(-\frac12\varphi\bigr)$，故题中级数等于 $(1+r^{2})^{-1/4}\sin\frac{\varphi}{2}$。由 $\sin\frac{\varphi}{2}=\sqrt{(1-\cos\varphi)/2}$ 同理化得 $\sqrt{\dfrac{\sqrt{1+r^{2}}-1}{2(1+r^{2})}}$。证毕。
+
+\solhead{XCVIII}{4}
+题意：$|\theta|<\frac{\pi}{4}$ 时把 $\cos m\theta$、$\sin m\theta$ 展开为 $\tan\theta$ 的级数。
+此时 $|\tan\theta|<1$，可对 $z=i\tan\theta$ 用第 1 题（$r=\tan\theta$，注意 $\arctan(\tan\theta)=\theta$）：
+\[
+(1+i\tan\theta)^{m}=(1+\tan^{2}\theta)^{m/2}\operatorname{cis}m\theta
+=\cos^{-m}\theta\,(\cos m\theta+i\sin m\theta),
+\]
+这里用了 $1+\tan^{2}\theta=\sec^{2}\theta$ 及 $\cos\theta>0$。另一方面二项式级数按偶、奇次幂分开正是题中大括号内的两个级数（实部、虚部）。两边乘以 $\cos^{m}\theta$ 并分开实部、虚部，即得两式。证毕。
+
+\solhead{XCVIII}{5}
+题意：只用函数方程 $f(m,z)f(m',z)=f(m+m',z)$（$|z|<1$）推出 $m$ 为实有理数时 $f(m,z)=\exp\{m\log(1+z)\}$。
+$f(1,z)=1+z$，$f(0,z)=1$。由函数方程归纳得正整数 $n$ 时 $f(n,z)=(1+z)^{n}$；又 $f(n,z)f(-n,z)=f(0,z)=1$ 且 $1+z\ne0$，故 $f(-n,z)=(1+z)^{-n}$。
+设 $m=p/q$，$p$ 为整数，$q$ 为正整数。反复用函数方程，
+\[
+f(m,z)^{q}=f(qm,z)=f(p,z)=(1+z)^{p}.
+\]
+而 $g(z)=\exp\{\frac{p}{q}\log(1+z)\}$ 也满足 $g(z)^{q}=(1+z)^{p}$。于是 $h(z)=f(m,z)/g(z)$ 在圆盘 $|z|<1$ 内连续（幂级数与指数、对数主值都连续），且 $h(z)^{q}\equiv1$，即 $h$ 只取有限个 $q$ 次单位根的值；圆盘连通，故 $h$ 为常数。又 $h(0)=1$，得 $h\equiv1$，即 $f(m,z)=g(z)$。证毕。这正是 §216 对实变量所用论证的复变量版本。
+
+\solhead{XCVIII}{6}
+题意：$z,\mu$ 为实数、$-1<z<1$ 时求 $\sum\binom{i\mu}{n}z^{n}$。
+由 §237（$m=i\mu$），级数和为 $\exp\{i\mu\log(1+z)\}$。$1+z>0$，$\log(1+z)$ 为实数，故 $\exp\{i\mu\log(1+z)\}=\cos\{\mu\log(1+z)\}+i\sin\{\mu\log(1+z)\}$。证毕。
+
+\exgroup{杂题}
+
+\solhead{杂题}{1}
+题意：求 $i^{\log(1+i)}$ 的实部。按幂的定义，取 $\log(1+i)$ 的主值 $\frac12\log2+\frac{i\pi}{4}$，而 $\log i$ 取诸值 $i\bigl(\frac{\pi}{2}+2k\pi\bigr)=\frac{i\pi}{2}(4k+1)$（$k$ 为整数），则
+\begin{align*}
+i^{\log(1+i)}
+&=\exp\Bigl\{\Bigl(\frac12\log2+\frac{i\pi}{4}\Bigr)\cdot\frac{i\pi}{2}(4k+1)\Bigr\}\\
+&=\exp\Bigl\{-\frac{(4k+1)\pi^{2}}{8}+i\,\frac{(4k+1)\pi\log2}{4}\Bigr\},
+\end{align*}
+故实部为
+\[
+e^{-(4k+1)\pi^{2}/8}\cos\Bigl\{\frac14(4k+1)\pi\log2\Bigr\}.
+\]
+注意原书题面指数印作 $e^{+(4k+1)\pi^{2}/8}$，符号有误（见本文件末尾勘误）；上式才是正确结果。例如 $k=0$ 时实部为 $e^{-\pi^{2}/8}\cos\frac{\pi\log2}{4}\approx0.291\times0.857\approx0.250$，可直接数值验算。
+
+\solhead{杂题}{2}
+题意：解方程 $a\cos\theta+b\sin\theta+c=0$（$a,b,c$ 实，$c^{2}>a^{2}+b^{2}$），$\theta$ 可为复数。
+设 $R=\sqrt{a^{2}+b^{2}}$（若 $R=0$ 则方程化为 $c=0$，与 $c^{2}>0$ 矛盾，无解，以下设 $R>0$），$\alpha$ 满足 $\cos\alpha=a/R$，$\sin\alpha=b/R$。则 $a\cos\theta+b\sin\theta=R\cos(\theta-\alpha)$，方程化为 $\cos(\theta-\alpha)=-c/R$，其中 $|c|/R>1$。
+写 $\theta-\alpha=m\pi\pm it$（$m$ 整数，$t$ 实）：$\cos(m\pi\pm it)=(-1)^{m}\cosh t$。要等于 $-c/R$，须 $(-1)^{m}=-\operatorname{sgn}c$，即 $c>0$ 时 $m$ 为奇数、$c<0$ 时 $m$ 为偶数，且 $\cosh t=|c|/R$，即
+\[
+t=\operatorname{arcosh}\frac{|c|}{R}=\log\frac{|c|+\sqrt{c^{2}-R^{2}}}{R}.
+\]
+反之，任一解 $\theta$ 写成 $\theta-\alpha=u+iv$，$\cos(u+iv)=\cos u\cosh v-i\sin u\sinh v$ 为实数且绝对值 $>1$，故 $\sin u\sinh v=0$；若 $v=0$ 则 $|\cos u|\le1$，不可能，故 $\sin u=0$，$u=m\pi$，再由上得 $v=\pm t$。于是全部解为题中公式。证毕。
+
+\solhead{杂题}{3}
+题意：$\theta$ 实、$\sin\theta\sin\phi=1$ 时求 $\phi$。
+$\sin\theta\ne0$ 且 $\sin\phi=1/\sin\theta$，$|\sin\phi|\ge1$。写 $\phi=u+iv$，$\sin\phi=\sin u\cosh v+i\cos u\sinh v$ 为实数，故 $\cos u\sinh v=0$。若 $|\sin\theta|<1$ 则 $|\sin\phi|>1$，$v\ne0$，于是 $\cos u=0$，$u=(k+\frac12)\pi$，$\sin\phi=(-1)^{k}\cosh v$。故 $(-1)^{k}$ 与 $\sin\theta$ 同号：$\sin\theta>0$ 时 $k$ 为偶数，$\sin\theta<0$ 时 $k$ 为奇数；且 $\cosh v=1/|\sin\theta|$，
+\[
+|v|=\operatorname{arcosh}\frac{1}{|\sin\theta|}
+=\log\frac{1+|\cos\theta|}{|\sin\theta|}.
+\]
+另一方面，在 $k$ 的奇偶如上时 $\cot\frac12(k\pi+\theta)>0$（$k$ 偶时等于 $\cot\frac{\theta}{2}$，此时 $\theta\bmod 2\pi\in(0,\pi)$；$k$ 奇时等于 $-\tan\frac{\theta}{2}$，此时 $\theta\bmod2\pi\in(\pi,2\pi)$），并且 $\bigl|\log\cot\frac12(k\pi+\theta)\bigr|=\log\frac{1+|\cos\theta|}{|\sin\theta|}=|v|$（用 $\cot\frac{\theta}{2}=(1+\cos\theta)/\sin\theta$ 等恒等式）。故 $v=\pm\log\cot\frac12(k\pi+\theta)$，即题中公式。若 $|\sin\theta|=1$，则 $\sin\phi=\pm1$，$v=0$，公式仍成立（此时 $\cot\frac12(k\pi+\theta)=1$）。证毕。
+
+\solhead{杂题}{4}
+题意：对复指数 $\exp\{(a+ib)x\}$（$x$ 实，$a,b$ 实）求导与积分，并推出习题 LXXXVII 第 3 题。
+$\exp\{(a+ib)x\}=e^{ax}(\cos bx+i\sin bx)$。对实部、虚部分别求导：
+\begin{align*}
+\frac{d}{dx}e^{ax}\cos bx&=e^{ax}(a\cos bx-b\sin bx),\\
+\frac{d}{dx}e^{ax}\sin bx&=e^{ax}(a\sin bx+b\cos bx),
+\end{align*}
+合起来正是 $(a+ib)e^{ax}(\cos bx+i\sin bx)=(a+ib)\exp\{(a+ib)x\}$。由此（$a+ib\ne0$ 时）$\exp\{(a+ib)x\}/(a+ib)$ 的导数是 $\exp\{(a+ib)x\}$，即题中积分公式（差一常数）。
+分开实部、虚部即得习题 LXXXVII 第 3 题的公式：
+\begin{align*}
+\int e^{ax}\cos bx\,dx&=e^{ax}\frac{a\cos bx+b\sin bx}{a^{2}+b^{2}},\\
+\int e^{ax}\sin bx\,dx&=e^{ax}\frac{a\sin bx-b\cos bx}{a^{2}+b^{2}},
+\end{align*}
+（差常数），求导公式同理。
+
+\solhead{杂题}{5}
+题意：$a>0$ 时计算 $\int_{0}^{\infty}\exp\{-(a+ib)x\}dx$ 并推出习题 LXXXVII 第 5 题。
+由第 4 题，$\int_{0}^{R}\exp\{-(a+ib)x\}dx=\dfrac{1-\exp\{-(a+ib)R\}}{a+ib}$。$a>0$ 时 $|\exp\{-(a+ib)R\}|=e^{-aR}\to0$（$R\to\infty$），故积分等于 $1/(a+ib)$。分开实部、虚部，$1/(a+ib)=(a-ib)/(a^{2}+b^{2})$，得
+\[
+\int_{0}^{\infty}e^{-ax}\cos bx\,dx=\frac{a}{a^{2}+b^{2}},\qquad
+\int_{0}^{\infty}e^{-ax}\sin bx\,dx=\frac{b}{a^{2}+b^{2}},
+\]
+即习题 LXXXVII 第 5 题的结果。
+
+\solhead{杂题}{6}
+题意：椭圆与任意代数曲线交点的离心角之和，用最高次项 $f$ 表示。
+设另一曲线方程为 $F(x,y)=0$，次数为 $n$，最高次齐次部分为 $f$。椭圆上离心角为 $\alpha$ 的点是 $(a\cos\alpha,b\sin\alpha)$（$a,b\ne0$）；交点满足 $F(a\cos\alpha,b\sin\alpha)=0$。令 $u=e^{i\alpha}$，则 $\cos\alpha=\frac12(u+u^{-1})$，$\sin\alpha=-\frac{i}{2}(u-u^{-1})$，代入并乘以 $u^{n}$，得到 $u$ 的 $2n$ 次方程。次数为 $d<n$ 的项乘以 $u^{n}$ 后只给出 $u^{n-d},\dots,u^{n+d}$ 的幂，不影响最高次与常数项；最高次项系数来自 $f\bigl(\frac{a}{2},-\frac{ib}{2}\bigr)=2^{-n}f(a,-ib)$，常数项来自 $f\bigl(\frac{a}{2},\frac{ib}{2}\bigr)=2^{-n}f(a,ib)$。
+设 $f(a,\pm ib)\ne0$（即交点不在无穷远的这两个方向上），方程的 $2n$ 个根 $u_{j}=e^{i\alpha_{j}}$（按重数计，$\alpha_{j}$ 一般为复数）之积为常数项除以首项系数（次数为偶数，符号为正）：
+\[
+\prod u_{j}=\frac{f(a,ib)}{f(a,-ib)},\qquad\text{即}\qquad
+e^{i\sum\alpha_{j}}=\frac{f(a,ib)}{f(a,-ib)}.
+\]
+取对数，$i\sum\alpha_{j}=\operatorname{Log} f(a,ib)-\operatorname{Log} f(a,-ib)+2k\pi i$，故 $\sum\alpha_{j}$ 与 $-i\{\log f(a,ib)-\log f(a,-ib)\}$ 相差 $2\pi$ 的倍数。证毕。
+
+\solhead{杂题}{7}
+题意：方程 $\tan z=az$（$a$ 实）的根的个数与近似位置。
+先证非实根必为纯虚根。设 $z=x+iy$，
+\[
+\tan(x+iy)=\frac{\sin2x+i\sinh2y}{\cos2x+\cosh2y},
+\]
+分母 $D=\cos2x+\cosh2y>0$（$D=0$ 只在 $\tan z$ 的极点处，那里方程无意义）。令实部、虚部分别等于 $ax$、$ay$：
+\[
+\sin2x=axD,\qquad \sinh2y=ayD.
+\]
+若 $x\ne0$ 且 $y\ne0$，两式分别除以 $2x$、$2y$ 得 $\dfrac{\sin2x}{2x}=\dfrac{\sinh2y}{2y}$（都等于 $aD/2$）。但 $|\sin2x|<|2x|$ 使左边绝对值 $<1$，而 $|\sinh2y|>|2y|$ 使右边绝对值 $>1$，不可能。故 $x=0$ 或 $y=0$。
+实根：$z=0$ 恒为根。$x>0$ 时看 $h(x)=\tan x/x$。若 $a>0$：在每个区间 $(n\pi,n\pi+\frac{\pi}{2})$（$n\ge1$）上 $\tan x>0$，$h$ 由 $0$ 严格递增到 $+\infty$（$h'(x)=(x\sec^{2}x-\tan x)/x^{2}>0$，因 $x(1+\tan^{2}x)>\tan x$），故恰有一根；区间 $(0,\frac{\pi}{2})$ 上 $h$ 由 $1$ 增至 $+\infty$，故 $a>1$ 时有一正根（$a$ 接近 $1$ 时约为 $\sqrt{3(a-1)}$），$a\le1$ 时无。在 $\tan x<0$ 的区间上无正根。若 $a=0$，根为 $x=n\pi$。若 $a<0$：正根恰在每个区间 $(n\pi-\frac{\pi}{2},n\pi)$（$n\ge1$）中各一个（$\tan x-ax$ 在该区间严格递增、由 $-\infty$ 变到 $-an\pi>0$）。负根由奇偶性对称得到。总之有无穷多个实根；大根满足 $|\tan x|=|a x|$ 很大，故靠近 $\tan$ 的极点：$x=\bigl(n+\frac12\bigr)\pi-\dfrac{1}{ax}+O(x^{-3})$（$|n|$ 大时）。
+纯虚根：$z=iy$ 时方程为 $\tanh y=ay$。$y=0$ 已计；$\tanh y/y$ 在 $y>0$ 时由 $1$ 严格递减到 $0$，故当且仅当 $0<a<1$ 时有两个非零解 $y=\pm y_{0}$（$a\to1^{-}$ 时 $y_{0}\approx\sqrt{3(1-a)}$；$a\to0^{+}$ 时 $y_{0}\approx1/a$）。结论：$0<a<1$ 时除无穷多个实根外还有两个纯虚根；否则一切根都是实根。证毕。
+
+\solhead{杂题}{8}
+题意：方程 $\tan z=az+b$（$a,b$ 实，$b\ne0$）的非实根。
+仍用 $\tan(x+iy)=(\sin2x+i\sinh2y)/D$，$D=\cos2x+\cosh2y>0$，得
+\[
+\sin2x=(ax+b)D,\qquad \sinh2y=ayD. \qquad (*)
+\]
+非实根指 $y\ne0$；此时由第一式 $x=0$ 将给出 $0=bD$，与 $b\ne0$ 矛盾，故 $x\ne0$ 亦成立。
+由第二式，$D=\sinh2y/(ay)$；$\sinh2y/y>0$ 且 $D>0$，故 $a>0$。于是 $a\le0$ 时没有非实根。
+设 $a>0$。由 $|\sinh2y|>|2y|$ 得 $D>2/a$；由第一式及 $|\sin2x|<2|x|$，
+\[
+|ax+b|=\frac{|\sin2x|}{D}<\frac{2|x|}{D}<a|x|.
+\]
+于是 $|b|=|(ax+b)-ax|\le|ax+b|+a|x|<2a|x|$，即 $|x|>|b/2a|$。证毕。
+
+\solhead{杂题}{9}
+题意：方程 $\tan z=a/z$（$a$ 实）没有既非实又非纯虚的根；$a<0$ 时有两个纯虚根。
+$z=x+iy\ne0$ 时 $\tan z=(\sin2x+i\sinh2y)/D$，$a/z=a(x-iy)/(x^{2}+y^{2})$，故
+\[
+\sin2x=\frac{axD}{x^{2}+y^{2}},\qquad \sinh2y=\frac{-ayD}{x^{2}+y^{2}}.
+\]
+若 $x\ne0$ 且 $y\ne0$，两式分别除以 $2x$、$2y$ 得 $\dfrac{\sin2x}{2x}=-\dfrac{\sinh2y}{2y}$，左边绝对值 $<1$、右边绝对值 $>1$，不可能。故 $x=0$ 或 $y=0$。
+纯虚根 $z=iy$（$y\ne0$）：方程为 $i\tanh y=a/(iy)=-ia/y$，即 $y\tanh y=-a$。$y\tanh y\ge0$，在 $y>0$ 时由 $0$ 严格递增到 $+\infty$，故当且仅当 $a<0$ 时有两个解 $y=\pm y_{0}$。证毕。（实根有无穷多个，$a=0$ 时为 $n\pi$，$n\ne0$；$z=0$ 处右端无定义，不计。）
+
+\solhead{杂题}{10}
+题意：方程 $\tan z=a\tanh cz$（$a,c$ 实）的根。设 $ac\ne0$（退化情形见末尾）。
+$\tan(x+iy)=(\sin2x+i\sinh2y)/D_{1}$，$D_{1}=\cos2x+\cosh2y>0$；$\tanh(c x+icy)=(\sinh2cx+i\sin2cy)/D_{2}$，$D_{2}=\cosh2cx+\cos2cy>0$（极点处除外）。方程给出
+\[
+\frac{\sin2x}{D_{1}}=\frac{a\sinh2cx}{D_{2}},\qquad
+\frac{\sinh2y}{D_{1}}=\frac{a\sin2cy}{D_{2}}. \qquad (*)
+\]
+若 $y\ne0$，由第二式 $\sin2cy\ne0$；若 $x\ne0$，由第一式 $\sinh2cx\ne0$。两式交叉相乘（消去 $a/(D_{1}D_{2})$）得
+\[
+\sin2x\sin2cy=\sinh2y\sinh2cx.
+\]
+但 $x\ne0$、$y\ne0$ 时 $|\sin2x\sin2cy|\le|2x\cdot2cy|=4|cxy|<|\sinh2y\sinh2cx|$（因 $|\sinh t|>|t|$，$t\ne0$），矛盾。故 $x=0$ 或 $y=0$：没有既非实又非纯虚的根。
+实根：$y=0$ 时 $\tan x=a\tanh cx$，右端有界；在 $\tan$ 的每个分支区间 $\bigl(n\pi-\frac{\pi}{2},n\pi+\frac{\pi}{2}\bigr)$ 上左端由 $-\infty$ 变到 $+\infty$，故每区间至少一根，无穷多个。纯虚根：$x=0$ 时 $i\tanh y=ai\tan cy$，即 $\tanh y=a\tan cy$；右端在 $\tan cy$ 的每个分支区间上由 $-\infty$ 变到 $+\infty$（或反之），左端有界，故每区间至少一根，无穷多个。证毕。
+退化情形：$a=0$ 或 $c=0$ 时方程化为 $\tan z=0$，根为 $z=n\pi$，只有实根；原题结论应理解为 $ac\ne0$。
+
+\solhead{杂题}{11}
+题意：把 $e^{ax}\cos bx$、$e^{ax}\sin bx$ 展开为 $x$ 的幂级数。
+$\exp\{(a+ib)x\}=\sum_{n\ge0}(a+ib)^{n}x^{n}/n!$，而由二项式定理
+\begin{align*}
+(a+ib)^{n}
+&=\Bigl[a^{n}-\binom{n}{2}a^{n-2}b^{2}+\binom{n}{4}a^{n-4}b^{4}-\dots\Bigr]\\
+&\quad+i\Bigl[\binom{n}{1}a^{n-1}b-\binom{n}{3}a^{n-3}b^{3}+\dots\Bigr],
+\end{align*}
+实部括号内项数是 $\lfloor n/2\rfloor+1$，即 $n$ 为奇数时 $\frac12(n+1)$、$n$ 为偶数时 $\frac12(n+2)$。左边实部是 $e^{ax}\cos bx$，故得题中级数；虚部给出
+\[
+e^{ax}\sin bx=\sum_{0}^{\infty}\frac{x^{n}}{n!}
+\Bigl\{\binom{n}{1}a^{n-1}b-\binom{n}{3}a^{n-3}b^{3}+\binom{n}{5}a^{n-5}b^{5}-\dots\Bigr\}.
+\]
+证毕。
+
+\solhead{杂题}{12}
+题意：$n\phi(z,n)\to z$ 时证明 $\{1+\phi(z,n)\}^{n}\to\exp z$。
+$n\phi(z,n)$ 有界，故 $\phi(z,n)\to0$。$n$ 大时 $|\phi|<1/2$，可用主值对数：$\{1+\phi\}^{n}=\exp\{n\log(1+\phi)\}$。而 $\log(1+\phi)=\phi+o(\phi)$（$\phi\to0$），故
+\[
+n\log(1+\phi(z,n))=n\phi(z,n)+o\bigl(n\phi(z,n)\bigr)\to z,
+\]
+由 $\exp$ 的连续性得 $\{1+\phi(z,n)\}^{n}\to\exp z$。证毕。
+
+\solhead{杂题}{13}
+题意：$\phi(t)$ 为实变量 $t$ 的可微复函数、$\phi(t)\ne0$ 时，$\frac{d}{dt}\log\phi(t)=\phi'(t)/\phi(t)$（对数取任一可微分支）。
+写 $\phi=\psi+i\chi$（$\psi,\chi$ 实可微），$\log\phi=\frac12\log(\psi^{2}+\chi^{2})+i\Theta(t)$，其中 $\Theta$ 是 $\phi$ 的连续辐角，局部可取 $\Theta=\arctan(\chi/\psi)$（$\psi\ne0$ 处；$\psi=0$ 处换用 $\operatorname{arccot}$ 型公式，结论相同）。求导：
+\[
+\frac{d}{dt}\frac12\log(\psi^{2}+\chi^{2})=\frac{\psi\psi'+\chi\chi'}{\psi^{2}+\chi^{2}},\qquad
+\Theta'(t)=\frac{\psi\chi'-\chi\psi'}{\psi^{2}+\chi^{2}}.
+\]
+合起来
+\begin{align*}
+\frac{d}{dt}\log\phi
+&=\frac{(\psi\psi'+\chi\chi')+i(\psi\chi'-\chi\psi')}{\psi^{2}+\chi^{2}}\\
+&=\frac{(\psi'+i\chi')(\psi-i\chi)}{(\psi+i\chi)(\psi-i\chi)}=\frac{\phi'(t)}{\phi(t)}.
+\end{align*}
+证毕。
+
+\solhead{杂题}{14}
+题意：变换 $z=\exp(\pi Z/a)$（$a>0$）把 $Z$ 平面的带形映到 $z$ 平面。
+$Z=X+iY$ 时 $z=e^{\pi X/a}\bigl(\cos\frac{\pi Y}{a}+i\sin\frac{\pi Y}{a}\bigr)$，故 $x,y$ 的公式成立，且 $r=e^{\pi X/a}$，$\theta=\pi Y/a+2k\pi$，即 $X=\frac{a}{\pi}\log r$，$Y=\frac{a\theta}{\pi}+2ka$。取主值 $-\pi<\theta\le\pi$（$k=0$），则 $-a<Y\le a$：$Z$ 限于宽度 $2a$ 的带形，映射 $Z\mapsto z$ 是带形到 $z$ 平面去掉负实轴（及原点）的一一对应；$Y=\pm a$ 两边都映到负实轴。取 $\operatorname{Log} z$ 的其他分支，得到相邻的带形 $(2k-1)a<Y\le(2k+1)a$ 与 $z$ 平面的同样对应。
+$X$ 为常数 $\iff r=e^{\pi X/a}$ 为常数，是 $z$ 平面中的圆；$Y$ 在带形内变化时 $z$ 绕圆一周，对应 $X$ 为常数直线中长度 $2a$ 的一段；要让 $Z$ 沿整条直线走，$z$ 须绕圆无限圈。$Y$ 为常数 $\iff\theta$ 为常数（模 $2\pi$），是半径向量所在的射线；$X$ 取遍实数时 $r$ 取遍正数，整条射线被覆盖。证毕。
+
+\solhead{杂题}{15}
+题意：$Z$ 平面中的直线在 $z=\exp(\pi Z/a)$ 下映为等角螺线。
+设直线方向角为 $\alpha$，方程为 $-(X-X_{0})\sin\alpha+(Y-Y_{0})\cos\alpha=0$。用 $X=\frac{a}{\pi}\log r$，$Y=\frac{a\theta}{\pi}$（$\theta$ 取连续分支）代入，得
+\[
+\theta\cos\alpha-(\log r)\sin\alpha=\text{常数}.
+\]
+若 $\sin\alpha\ne0$，即 $\log r=\theta\cot\alpha+\text{常数}$，这是等角螺线（半径向量与切线夹角恒定，$\tan$ 该角 $=r\,d\theta/dr=\tan\alpha$）。退化情形：$\alpha=0$（水平线）给出 $\theta$ 为常数的射线；$\alpha=\frac{\pi}{2}$（竖直线）给出 $r$ 为常数的圆，可看作等角螺线的极限情形。证毕。
+
+\solhead{杂题}{16}
+题意：变换 $z=c\cosh(\pi Z/a)$ 的讨论。设 $c>0$（$c<0$ 时图形转过 $\pi$，$c$ 为复数时再旋转缩放），$a>0$。
+记 $u=\pi X/a$，$v=\pi Y/a$。$\cosh(u+iv)=\cosh u\cos v+i\sinh u\sin v$，故
+\[
+x=c\cosh u\cos v,\qquad y=c\sinh u\sin v. \qquad (*)
+\]
+带形对应：$\cosh w$ 以 $2\pi i$ 为周期，故 $z$ 以 $2ia$ 为周期；$w=\pi Z/a$ 在带形 $|\operatorname{Im}w|<\pi$（即 $|Y|<a$）内时，$e^{w}$ 取遍复平面去掉负实轴，$z=\frac{c}{2}(e^{w}+e^{-w})$ 取遍 $z$ 平面去掉射线 $(-\infty,-c]$；添上边界 $Y=a$（或 $Y=-a$）即得整个 $z$ 平面。故每个宽度 $2a$ 的带形 $(2k-1)a<Y\le(2k+1)a$ 都对应整个 $z$ 平面（映射二对一，因 $\cosh(-w)=\cosh w$，除临界点外）。
+$X=X_{0}$（$u=u_{0}$ 为常数，$u_{0}\ne0$）：由 $(*)$ 消去 $v$，
+\[
+\left\{\frac{x}{c\cosh u_{0}}\right\}^{2}+\left\{\frac{y}{c\sinh u_{0}}\right\}^{2}=1,
+\]
+椭圆半轴为 $c\cosh u_{0}$、$c|\sinh u_{0}|$，焦距平方 $c^{2}(\cosh^{2}u_{0}-\sinh^{2}u_{0})=c^{2}$，焦点为 $\pm c$，与 $X_{0}$ 无关：共焦系。
+$Y=Y_{0}$（$v=v_{0}$ 为常数，$\sin v_{0}\cos v_{0}\ne0$）：由 $(*)$ 消去 $u$（用 $\cosh^{2}u-\sinh^{2}u=1$），
+\[
+\left\{\frac{x}{c\cos v_{0}}\right\}^{2}-\left\{\frac{y}{c\sin v_{0}}\right\}^{2}=1,
+\]
+双曲线焦点亦为 $\pm c$：相伴的共焦双曲线系，与椭圆系正交。
+追踪运动：$X=X_{0}>0$，$Y$ 由 $-a$ 增至 $a$（$v$ 由 $-\pi$ 增至 $\pi$）时，$z$ 由 $(-c\cosh u_{0},0)$ 经 $(0,-c\sinh u_{0})$、$(c\cosh u_{0},0)$、$(0,c\sinh u_{0})$ 回到起点，沿椭圆逆时针一周；$X_{0}<0$ 时方向相反（顺时针）。$X_{0}=0$ 时 $z=c\cos v$，沿退化椭圆即线段 $[-c,c]$ 来回：$Y$ 由 $-a$ 到 $0$ 时 $z$ 由 $-c$ 到 $c$，$Y$ 由 $0$ 到 $a$ 时由 $c$ 回到 $-c$。
+$Y=Y_{0}$，$0<Y_{0}<a$ 时，$X$ 由 $-\infty$ 增至 $+\infty$，$z$ 沿双曲线的一支（$\cos v_{0}>0$ 时为右支，$<0$ 时为左支）由无穷远来、经顶点 $(c\cos v_{0},0)$（$X=0$）、再到无穷远，$y$ 单调递增；$-a<Y_{0}<0$ 时同一支反向描出。退化双曲线：$Y_{0}=0$ 时 $z=c\cosh u\ge c$，$X$ 由 $-\infty$ 到 $0$ 再到 $+\infty$ 时 $z$ 沿射线 $[c,\infty)$ 由 $+\infty$ 到 $c$ 再回 $+\infty$；$Y_{0}=\pm a$ 时 $z=-c\cosh u\le-c$，沿射线 $(-\infty,-c]$ 类似来回。反过来，$z$ 描退化椭圆线段 $[-c,c]$ 时 $Z$ 沿 $X=0$ 的线段 $-a\le Y\le a$ 运动；$z$ 描退化双曲线的两条射线时 $Z$ 沿 $Y=0$ 或 $Y=\pm a$ 的直线运动。证毕。
+
+\solhead{杂题}{17}
+题意：验证第 16 题与第 14 题及第三章杂题第 25 题一致。
+$z_{2}=\exp(\pi Z/a)$ 时 $\frac12(z_{2}+1/z_{2})=\cosh(\pi Z/a)$，故变换分解为 $Z\mapsto z_{2}$（第 14 题：带形 $\leftrightarrow$ 平面，$X$ 为常数 $\leftrightarrow$ $|z_{2}|$ 为常数的圆，$Y$ 为常数 $\leftrightarrow$ $\arg z_{2}$ 为常数的射线）再接 $z_{1}=\frac12(z_{2}+1/z_{2})$、$z=cz_{1}$。后者正是第三章杂题第 25 题的变换：$|z_{2}|$ 为常数的圆映为共焦椭圆，$\arg z_{2}$ 为常数的射线映为共焦双曲线，焦点 $\pm1$（经 $z=cz_{1}$ 变为 $\pm c$）。这与第 16 题直接算得的椭圆、双曲线方程一致；带形宽度 $2a$、退化情形（$|z_{2}|=1$ 映为线段 $[-c,c]$，正、负实轴映为两条射线）也一致。证毕。
+
+\solhead{杂题}{18}
+题意：变换 $z=c\tanh(\pi Z/a)$（设 $c>0$，$a>0$）把 $X$、$Y$ 为常数的直线映为正交共轴圆系。
+记 $w=\pi Z/a=u+iv$，$\zeta=z/c=\tanh w=\dfrac{e^{2w}-1}{e^{2w}+1}$，于是 $e^{2w}=\dfrac{1+\zeta}{1-\zeta}$。
+$X=X_{0}$（$u=u_{0}$）：$|e^{2w}|=e^{2u_{0}}$ 为常数，即 $|1+\zeta|=e^{2u_{0}}|1-\zeta|$。这是阿波罗尼奥斯圆；平方展开整理得圆心在实轴上：
+\[
+\bigl(x-c\coth2u_{0}\bigr)^{2}+y^{2}=c^{2}\operatorname{cosech}^{2}2u_{0},
+\]
+即题中公式（$2u_{0}=2\pi X_{0}/a$）。$u_{0}>0$ 时圆在右半平面、围着 $z=c$；$u_{0}<0$ 时围着 $z=-c$；$u_{0}=0$ 时退化为虚轴（$\zeta=i\tan v$）。此圆系的极限点为 $\pm c$。
+$Y=Y_{0}$（$v=v_{0}$）：$\arg e^{2w}=2v_{0}$ 为常数，即 $\arg\dfrac{1+\zeta}{1-\zeta}=2v_{0}$，$\zeta$ 在过 $\pm1$ 的圆上；整理得
+\[
+x^{2}+y^{2}+2cy\cot2v_{0}-c^{2}=0,
+\]
+圆心 $(0,-c\cot2v_{0})$，半径 $|c\csc2v_{0}|$，过 $\pm c$。退化情形：$v_{0}=0$ 时为线段 $(-c,c)$（$\zeta=\tanh u$）；$v_{0}=\pm\frac{\pi}{2}$ 时为射线 $|x|>c$（$\zeta=\coth u$）。
+两族圆一族以 $\pm c$ 为极限点、一族过 $\pm c$，构成正交共轴圆系（交点处半径互相垂直，可由方程直接验算）。证毕。
+
+\solhead{杂题}{19}
+题意：球极投影与墨卡托投影的公式。
+南极 $(0,0,-1)$ 与球面上点 $(\xi,\eta,\zeta)$ 的连线参数式为 $(t\xi,t\eta,-1+t(1+\zeta))$；与切平面（第三坐标 $=1$）相交时 $-1+t(1+\zeta)=1$，$t=2/(1+\zeta)$，故投影坐标 $x=2\xi/(1+\zeta)$，$y=2\eta/(1+\zeta)$（$\zeta=-1$ 即南极本身映为无穷远）。
+用球面坐标 $\xi=\sin\theta\cos\phi$，$\eta=\sin\theta\sin\phi$，$\zeta=\cos\theta$（$\theta$ 为北极距，$\phi$ 为经度），
+\[
+x+iy=\frac{2\sin\theta}{1+\cos\theta}e^{i\phi}=2\tan\frac{\theta}{2}\operatorname{cis}\phi.
+\]
+再令 $Z=-i\log\frac{z}{2}$：$\frac{z}{2}=\tan\frac{\theta}{2}e^{i\phi}$，$\log\frac{z}{2}=\log\tan\frac{\theta}{2}+i\phi$（$\phi$ 取相应分支），故
+\[
+Z=\phi-i\log\tan\frac{\theta}{2}=\phi+i\log\cot\frac{\theta}{2},
+\]
+即 $X=\phi$，$Y=\log\cot\frac{\theta}{2}$。纬线 $\theta$ 为常数给出 $Y$ 为常数，即平行于 $X$ 轴的直线；经线 $\phi$ 为常数给出 $X$ 为常数，即平行于 $Y$ 轴的直线。这就是墨卡托投影。证毕。
+
+\solhead{杂题}{20}
+题意：变换 $z=\operatorname{Log}\dfrac{Z-a}{Z-b}$（$a\ne b$）把 $x$、$y$ 为常数的直线映为正交共轴圆系。
+$x=\log\bigl|\dfrac{Z-a}{Z-b}\bigr|$，$y=\arg(Z-a)-\arg(Z-b)$（模 $2\pi$）。
+$x$ 为常数即 $|Z-a|/|Z-b|=e^{x}$ 为常数：阿波罗尼奥斯圆，极限点为 $a,b$（$x=0$ 时退化为 $ab$ 的垂直平分线）；$x>0$ 时圆围着 $b$，$x<0$ 时围着 $a$。
+$y$ 为常数即 $Z$ 对线段 $ab$ 所张的角（有向角 $\angle aZb$）为常数：$Z$ 在过 $a,b$ 的圆弧上，即过 $a,b$ 的共轴圆系（$y=0$ 时为直线 $ab$ 去掉线段内部，$y=\pi$ 时为线段 $ab$ 内部）。
+两族一以 $a,b$ 为极限点、一过 $a,b$，互相正交。证毕。
+
+\solhead{杂题}{21}
+题意：变换 $z=\operatorname{Log}\dfrac{\sqrt{Z-a}+\sqrt{Z-b}}{\sqrt{b-a}}$（$a\ne b$）把 $x$、$y$ 为常数的直线映为共焦椭圆与双曲线。
+取平方根的分支使下述成立。记 $s=\sqrt{Z-a}$，$t=\sqrt{Z-b}$，则 $(s+t)(s-t)=(Z-a)-(Z-b)=b-a$。若 $s+t=\sqrt{b-a}\,e^{x+iy}$，则 $s-t=\sqrt{b-a}\,e^{-x-iy}$，解得 $s=\sqrt{b-a}\cosh z$，$t=\sqrt{b-a}\sinh z$（$z=x+iy$），于是
+\[
+Z-a=(b-a)\cosh^{2}z,\qquad Z-b=(b-a)\sinh^{2}z.
+\]
+由 $|\cosh(x+iy)|^{2}=\sinh^{2}x+\cos^{2}y$，$|\sinh(x+iy)|^{2}=\sinh^{2}x+\sin^{2}y$，
+\[
+|Z-a|+|Z-b|=|b-a|\bigl(2\sinh^{2}x+1\bigr)=|b-a|\cosh2x,
+\]
+\[
+|Z-a|-|Z-b|=|b-a|\bigl(\cos^{2}y-\sin^{2}y\bigr)=|b-a|\cos2y.
+\]
+$x$ 为常数即到 $a,b$ 距离之和为常数：以 $a,b$ 为焦点的椭圆（$x=0$ 时退化为线段 $ab$）；$y$ 为常数即距离之差为常数：以 $a,b$ 为焦点的双曲线一支（$\cos2y=\pm1$ 时退化为直线 $ab$ 上的射线）。证毕。
+
+\solhead{杂题}{22}
+题意：变换 $z=Z^{i}$（主值）在两个圆环之间的对应。
+$Z=Re^{i\Theta}$（$-\pi<\Theta\le\pi$），$\log Z=\log R+i\Theta$，$z=\exp(i\log Z)=\exp(-\Theta+i\log R)$，故 $r=e^{-\Theta}$，$\theta=\log R$（$\theta$ 取连续值；作为点 $z$ 的辐角模 $2\pi$ 理解）。题中公式 (1) 即此，$k$ 的不同值给出同一点 $z$ 故取 $k=0$。
+$R$ 取遍正数、$\Theta$ 由 $-\pi$ 到 $\pi$ 时，$r$ 由 $e^{\pi}$ 到 $e^{-\pi}$，$\theta=\log R$ 取遍实数：$Z$ 平面（去掉负实轴屏障）对应圆环 $e^{-\pi}\le r\le e^{\pi}$，但 $\theta$ 无界使圆环被绕覆盖无穷多次。若限制 $-\pi<\theta\le\pi$ 使圆环只覆盖一次，则 $e^{-\pi}<R\le e^{\pi}$，$Z$ 也限于同样的圆环；两圆环都须沿负实轴设屏障（辐角不得越过 $\pm\pi$）。逆变换 $Z=z^{-i}$（主值）：$\log z=\log r+i\theta$，$z^{-i}=\exp(\theta-i\log r)$，即 $R=e^{\theta}$，$\Theta=-\log r$，与上互逆。
+$|Z|=R$ 为常数的圆映为 $\theta=\log R$ 为常数的射线（过原点的直线的一部分）；反之 $|z|=r$ 为常数的圆映为 $\Theta=-\log r$ 为常数的射线。故一平面中以原点为圆心的圆对应另一平面中过原点的直线。证毕。
+
+\solhead{杂题}{23}
+题意：追踪 $Z$ 沿圆环边界（大圆正向、屏障、小圆负向、屏障、大圆其余部分）运动时 $z=Z^{i}$（主值）的运动。用第 22 题的 $r=e^{-\Theta}$，$\theta=\log R$（$\theta$ 连续取值）。
+(1) 大圆前半：$R=e^{\pi}$，$\Theta$ 由 $0$ 增至 $\pi$，$Z$ 由 $e^{\pi}$ 到 $-e^{\pi}$。$\theta=\pi$ 为常数，$r=e^{-\Theta}$ 由 $1$ 减至 $e^{-\pi}$：$z$ 沿负实轴由 $-1$ 向内移到 $-e^{-\pi}$。
+(2) 沿屏障向内：$Z$ 沿负实轴由 $-e^{\pi}$ 到 $-e^{-\pi}$，取 $\Theta=\pi$ 一侧，$r=e^{-\pi}$ 为常数，$\theta=\log R$ 由 $\pi$ 减至 $-\pi$：$z$ 沿圆 $|z|=e^{-\pi}$ 顺时针绕整整一周，回到 $-e^{-\pi}$。
+(3) 小圆负向：$R=e^{-\pi}$，$\Theta$ 由 $\pi$ 减至 $-\pi$。$\theta=-\pi$ 为常数，$r=e^{-\Theta}$ 由 $e^{-\pi}$ 增至 $e^{\pi}$：$z$ 沿负实轴由 $-e^{-\pi}$ 向外移到 $-e^{\pi}$。
+(4) 沿屏障向外：$Z$ 沿负实轴由 $-e^{-\pi}$ 回到 $-e^{\pi}$，取 $\Theta=-\pi$ 一侧，$r=e^{\pi}$ 为常数，$\theta=\log R$ 由 $-\pi$ 增至 $\pi$：$z$ 沿圆 $|z|=e^{\pi}$ 逆时针绕整整一周，回到 $-e^{\pi}$。
+(5) 大圆其余部分：$R=e^{\pi}$，$\Theta$ 由 $-\pi$ 增至 $0$，$\theta=\pi$，$r=e^{-\Theta}$ 由 $e^{\pi}$ 减至 $1$：$z$ 沿负实轴由 $-e^{\pi}$ 向内回到 $-1$。
+即 $z$ 的轨迹依次为：负实轴上线段、内圆顺时针一周、负实轴上线段（向外）、外圆逆时针一周、负实轴上线段（向内），恰为 $z$ 圆环边界的对应描画。证毕。
+
+\solhead{杂题}{24}
+题意：用 $z=Z^{i}$、$Z=z^{-i}$ 的不同分支使任意圆环对应任意圆环。
+圆环由 $e^{(2m-1)\pi}<R<e^{(2m+1)\pi}$（$m$ 整数）及负实轴屏障界定，$\Theta\in(-\pi,\pi)$。取 $\operatorname{Log} Z=\log R+i(\Theta+2k\pi)$ 这一分支，则 $z=\exp(i\operatorname{Log} Z)$ 给出
+\[
+r=e^{-(\Theta+2k\pi)},\qquad \theta_{\text{连续}}=\log R.
+\]
+$\Theta\in(-\pi,\pi)$ 时 $r\in\bigl(e^{-(2k+1)\pi},e^{-(2k-1)\pi}\bigr)$，即 $z$ 落在第 $-k$ 个圆环 $e^{(-2k-1)\pi}<r<e^{(-2k+1)\pi}$ 内；取 $k=-n$ 即落入预定的第 $n$ 个圆环。同时 $\log R\in\bigl((2m-1)\pi,(2m+1)\pi\bigr)$，$\theta$ 的主值 $\theta=\log R-2m\pi\in(-\pi,\pi)$，圆环恰被覆盖一次。
+逆变换取分支 $\operatorname{Log} z=\log r+i(\theta+2l\pi)$，$Z=\exp(-i\operatorname{Log} z)$ 给出 $R=e^{\theta+2l\pi}$，$\Theta=-\log r$。取 $l=m$，则 $R=e^{\log R}$ 还原，$\Theta=-\log r=\Theta_{\text{原}}+2k\pi$ 的主值即 $\Theta_{\text{原}}$。故对任意整数 $m,n$，取 $k=-n$、$l=m$，第 $m$ 个 $Z$ 圆环与第 $n$ 个 $z$ 圆环一一对应。证毕。
+
+\solhead{杂题}{25}
+题意：$z=Z^{i}$（任一分支）把等角螺线映为等角螺线。
+$Z$ 平面中以原点为极点的等角螺线方程为 $\log R=\alpha\Theta+\text{常数}$（$\Theta$ 连续取值，$\alpha$ 为实常数；$\alpha=0$ 为圆，$\Theta$ 为常数为射线，是退化情形）。取 $\operatorname{Log} Z=\log R+i(\Theta+2k\pi)$，则 $z=\exp(i\operatorname{Log} Z)$ 给出 $\log r=-(\Theta+2k\pi)$，$\theta_{\text{连续}}=\log R$。于是
+\[
+\theta_{\text{连续}}=-\alpha\log r+\text{常数}',
+\]
+即 $\log r$ 与 $\theta$ 之间是线性关系，$z$ 描等角螺线（$\alpha=0$ 时 $\theta$ 为常数，退化为射线；$\Theta$ 为常数时 $r$ 为常数，退化为圆）。证毕。
+
+\solhead{杂题}{26}
+题意：$z$ 沿实轴趋于原点时 $Z=z^{ai}$（$a$ 实）的行为。
+设 $z=x>0$，$x\to0^{+}$，取主值：$Z=\exp(ai\log x)=\cos(a\log x)+i\sin(a\log x)$，$|Z|=1$。$a\ne0$ 时辐角 $a\log x\to\mp\infty$（符号与 $a$ 相反），$Z$ 沿单位圆无限绕转，实部 $\cos(a\log x)$ 与虚部 $\sin(a\log x)$ 都在 $[-1,1]$ 内有限振荡、无极限。取其他分支时 $|Z|=e^{-2k\pi a}$，在相应圆上绕转。$a=0$ 时 $Z\equiv1$。证毕。
+
+\solhead{杂题}{27}
+题意：$z$ 沿实轴趋于原点时 $Z=z^{a+bi}$（$a,b$ 实）的行为。
+$z=x>0$，取主值：$Z=\exp\{(a+bi)\log x\}=x^{a}\bigl[\cos(b\log x)+i\sin(b\log x)\bigr]$，故 $|Z|=x^{a}$，辐角为 $b\log x$。
+若 $a>0$：$|Z|\to0$，$Z\to0$；$b\ne0$ 时以无限绕转的螺线方式趋于原点，实部、虚部都趋于 $0$（振荡衰减）。
+若 $a<0$：$|Z|\to\infty$；$b\ne0$ 时沿螺线向外无限绕转，实部、虚部作振幅 $x^{a}\to\infty$ 的无界振荡，上下极限为 $\pm\infty$；$b=0$ 时 $Z=x^{a}\to+\infty$（实轴上）。
+若 $a=0$：即第 26 题，$Z$ 在单位圆上绕转（$b\ne0$），实部、虚部有限振荡。
+取其他分支只多乘常数因子 $\exp\{2k\pi i(a+bi)\}=e^{-2k\pi b}e^{2k\pi ia}$，分类不变。证毕。
+
+\solhead{杂题}{28}
+题意：级数 $\sum_{-\infty}^{\infty}a_{n}z^{nai}$（$a$ 实）的收敛区域是角域。
+固定 $\log z=\log r+i\theta$ 的分支。$z^{nai}=\exp\{nai(\log r+i\theta)\}=e^{-na\theta}e^{ina\log r}$，故
+\[
+|a_{n}z^{nai}|=|a_{n}|e^{-na\theta},
+\]
+只依赖 $\theta$，不依赖 $r$（$r$ 只影响相位）。于是绝对收敛性只由 $\theta$ 决定：$n\to+\infty$ 一端由根值判别法，$\limsup|a_{n}|^{1/n}e^{-a\theta}<1$ 时绝对收敛、$>1$ 时发散，给出 $\theta$ 的一个半直线型条件（如 $a>0$ 时 $\theta>\theta_{0}$）；$n\to-\infty$ 一端令 $n=-m$，$|a_{-m}|e^{ma\theta}$，给出相反方向的条件（如 $a>0$ 时 $\theta<\theta_{1}$）。两端交集为 $\theta_{0}<\theta<\theta_{1}$ 型角域（在 $\theta$ 的黎曼面上理解；角域张角超过 $2\pi$ 时覆盖全平面）。$\theta_{0}\ge\theta_{1}$ 时角域退化为一条射线（边界上是否收敛取决于相位 $e^{ina\log r}$，可能条件收敛）甚至为空。$a=0$ 时级数与 $z$ 无关，或处处收敛或处处发散。证毕。
+
+\solhead{杂题}{29}
+题意：画出 $z-a$、$(z-a)(z-b)$、$(z-a)/(z-b)$、$\exp z$ 的等高线 $|f(z)|=k$ 的形状。
+$|z-a|=k$：以 $a$ 为圆心的同心圆。
+$|z-a||z-b|=k$：笛卡尔卵形线。$k$ 小时是分别围着 $a$、$b$ 的两条小卵形线；$k=|a-b|^{2}/4$ 时两条卵形线在 $ab$ 中点相切成“8”字形（该点是 $f'(z)=0$ 的鞍点）；$k$ 大时合并为一条围着 $a,b$ 两点的卵形线，$k\to\infty$ 时近似以 $ab$ 中点为圆心、$\sqrt{k}$ 为半径的圆。
+$|z-a|/|z-b|=k$：阿波罗尼奥斯共轴圆系，极限点 $a,b$；$k<1$ 时圆围着 $a$，$k>1$ 时围着 $b$，$k=1$ 时退化为 $ab$ 的垂直平分线。
+$|\exp z|=e^{x}=k$：竖直线 $x=\log k$。
+以上即题中括注所述形状。证毕。
+
+\solhead{杂题}{30}
+题意：画出 $(z-a)(z-b)(z-c)$ 与 $(1+\sqrt{3}z+z^{2})/z$ 的等高线。
+三次多项式：$k$ 小时是分别围着三个根 $a,b,c$ 的三条小卵形线；$k$ 增大到 $|f(z_{s})|$（$z_{s}$ 为 $f'(z)=0$ 的鞍点）时，相邻卵形线在鞍点相切合并；$k$ 大时是一条围着三根的大卵形线，近似半径 $k^{1/3}$ 的圆。具体合并次序取决于三根的相对位置。
+$f(z)=(z^{2}+\sqrt{3}z+1)/z=z+\sqrt{3}+1/z$：零点为 $z=(-\sqrt{3}\pm i)/2=e^{\pm5\pi i/6}$，极点为 $0$；$f'(z)=1-1/z^{2}=0$ 给出鞍点 $z=\pm1$，$f(1)=2+\sqrt{3}$，$f(-1)=-(2-\sqrt{3})$，模为 $2\pm\sqrt{3}$，正是图 59 中曲线 II 与 VI 的 $k$ 值。$k<2-\sqrt{3}$（曲线 I）时是围着两个零点的两条小闭曲线；$k=2-\sqrt{3}$（II）时两曲线在鞍点 $z=-1$ 相切成“8”字；$2-\sqrt{3}<k<2+\sqrt{3}$（III、IV、V）时合并为一条围着两零点与极点的大闭曲线；$k=2+\sqrt{3}$（VI）时曲线在鞍点 $z=1$ 自切；$k>2+\sqrt{3}$（VII）时分成两支：外支近似半径 $k$ 的大圆（$f\sim z$），内支是围着极点 $0$ 的小圆（$f\sim1/z$，半径约 $1/k$）。图 59（译文）即此形状的示意。
+
+\solhead{杂题}{31}
+题意：画出 $z\exp z$ 与 $\sin z$ 的等高线。
+(i) $|z|e^{x}=k$。$f(z)=z e^{z}$ 的零点为 $0$，鞍点在 $f'(z)=e^{z}(1+z)=0$ 即 $z=-1$ 处，$|f(-1)|=1/e$。$k<1/e$ 时等高线有两支：围着原点的一条小闭曲线，以及左半平面中一条无界曲线（与负实轴交于 $x<-1$ 的一点，两端当 $|y|\to\infty$ 时 $x\sim\log(k/|y|)\to-\infty$）。$k=1/e$ 时两支在 $z=-1$ 相切。$k>1/e$ 时只剩一条无界曲线，与正实轴交于一点，两端伸向 $\pm i\infty$ 并缓慢左移。
+(ii) $|\sin(x+iy)|^{2}=\sin^{2}x+\sinh^{2}y=k^{2}$。$k<1$ 时是分别围着零点 $n\pi$ 的卵形线（以 $2\pi$ 为周期重复）；$k=1$ 时相邻卵形线在鞍点 $z=\frac{\pi}{2}+n\pi$ 相切；$k>1$ 时是上下两条波浪形曲线 $y\approx\pm\operatorname{arsinh}k$（在 $x=n\pi$ 处 $|y|$ 最小、在 $x=\frac{\pi}{2}+n\pi$ 处最大），以 $2\pi$ 为周期。图 60（译文）即 $k=.35$ 至 $4.00$ 的示意。
+
+\solhead{杂题}{32}
+题意：画出 $\exp z-c$（$c$ 实常数）的等高线。
+设 $c>0$（$c<0$ 时图形沿虚轴平移 $\pi$；$c=0$ 时为竖直线 $x=\log k$）。令 $w=e^{z}$，$|w-c|=k$ 是 $w$ 平面中的圆，$z=\log w$。
+$k<c$ 时圆不围原点，其原像是在每条水平带 $(2n-1)\pi<y<(2n+1)\pi$ 内各一条的闭曲线，分别围着零点 $z=\log c+2n\pi i$。
+$k=c$ 时圆过原点，等高线在 $x\to-\infty$ 时渐近于直线 $y=(2n+1)\pi$，相邻闭曲线在无穷远相接。
+$k>c$ 时圆围原点，原像是一条无界波浪曲线，$x$ 在 $\log(k-c)$ 与 $\log(k+c)$ 之间振荡，$y$ 单调增减并以 $2\pi$ 为周期平移不变。图 61（译文）是 $c=1$、$\log k=-1.00$ 至 $1.00$ 的情形，$k=1$（曲线 IV）即临界情形。
+
+\solhead{杂题}{33}
+题意：画出 $\sin z-c$（$c>0$）的等高线，区分 $c<1$ 与 $c>1$。
+$|\sin z-c|^{2}=\sin^{2}x+\sinh^{2}y-2c\sin x\cosh y+c^{2}=k^{2}$，以 $2\pi$ 为周期。鞍点在 $\cos z=0$ 即 $z=\frac{\pi}{2}+n\pi$ 处，$f$ 值 $\pm1-c$，模为 $|1-c|$ 与 $1+c$，是拓扑改变的临界 $k$ 值。
+$c<1$（图 62，$c=.5$）：零点在实轴上，$x=\arcsin c+2n\pi$ 与 $x=\pi-\arcsin c+2n\pi$。$k$ 小时是围着各零点的小卵形线；$k=1-c$ 时相邻卵形线在鞍点 $z=\frac{\pi}{2}+2n\pi$ 相切合并；$1-c<k<1+c$ 时是围着一对零点的大卵形线；$k=1+c$ 时在鞍点 $z=-\frac{\pi}{2}+2n\pi$ 与相邻者相切；$k>1+c$ 时成为上下波浪形曲线。
+$c>1$（图 63，$c=2$）：实轴上无零点，零点为 $z=\frac{\pi}{2}+2n\pi\pm i\operatorname{arcosh}c$。$k$ 小时是围着这些复零点的小卵形线；$k=c-1$ 时上下一对在鞍点 $z=\frac{\pi}{2}+2n\pi$ 相切；其后合并、再在 $k=c+1$ 时与相邻组相切，最终成为波浪形曲线。
+$c=1$ 时零点在 $z=\frac{\pi}{2}+2n\pi$ 为二重零点，等高线与 $|\sin z|$ 的相同，只是原点平移 $\frac{\pi}{2}$、$k$ 的尺度对应改变。图 62、63（译文）即原书所列 $k$ 值的示意。
+
+\solhead{杂题}{34}
+题意：求级数 $\sum_{j\ge0}\frac{\cos(2j+1)\theta}{2j+1}$ 与 $\sum_{j\ge0}\frac{\sin(2j+1)\theta}{2j+1}$ 的和。
+$|z|<1$ 时 $z+\frac{z^{3}}{3}+\frac{z^{5}}{5}+\dots=\frac12\log\frac{1+z}{1-z}$。取 $z=re^{i\theta}$，令 $r\to1^{-}$。$\theta$ 不是 $\pi$ 的倍数时，左端级数由狄利克雷判别法收敛（$e^{i(2j+1)\theta}$ 的部分和有界），由阿贝尔定理和等于右端极限 $\frac12\log\frac{1+e^{i\theta}}{1-e^{i\theta}}$（对数取由 $r\to1^{-}$ 连续延拓的分支）。而
+\[
+\frac{1+e^{i\theta}}{1-e^{i\theta}}=i\cot\frac{\theta}{2}.
+\]
+$0<\theta<\pi$ 时 $\cot\frac{\theta}{2}>0$，$\frac12\log\bigl(i\cot\frac{\theta}{2}\bigr)=\frac14\log\cot^{2}\frac{\theta}{2}+\frac{i\pi}{4}$，分开实部、虚部即题中两式。
+$\theta$ 增加 $\pi$ 时 $\cos(2j+1)(\theta+\pi)=-\cos(2j+1)\theta$，正弦同理，两级数和都变号。$\frac14\log\cot^{2}\frac{\theta}{2}$ 在 $\theta\mapsto\theta+\pi$ 下也变号（$\cot^{2}\frac{\theta+\pi}{2}=\tan^{2}\frac{\theta}{2}$），故第一式对一切 $\theta$（$\pi$ 的倍数除外，此时余弦级数成为 $\sum\frac{\pm1}{2j+1}$ 发散）成立。第二级数的和在 $2k\pi<\theta<(2k+1)\pi$ 时为 $\frac{\pi}{4}$，在 $(2k+1)\pi<\theta<(2k+2)\pi$ 时为 $-\frac{\pi}{4}$，$\theta$ 为 $\pi$ 的倍数时每项为零、和为 $0$。证毕。
+
+\solhead{杂题}{35}
+题意：求级数 $\sum_{j\ge0}(-1)^{j}\frac{\cos(2j+1)\theta}{2j+1}$ 与 $\sum_{j\ge0}(-1)^{j}\frac{\sin(2j+1)\theta}{2j+1}$ 的和。
+$|w|<1$ 时 $w-\frac{w^{3}}{3}+\frac{w^{5}}{5}-\dots=\arctan w=\frac{1}{2i}\log\frac{1+iw}{1-iw}$。取 $w=re^{i\theta}$，$r\to1^{-}$。$\theta\ne\frac{\pi}{2}\bmod\pi$ 时级数由狄利克雷判别法收敛（通项含因子 $(-e^{2i\theta})^{j}$，$-e^{2i\theta}\ne1$），由阿贝尔定理和为 $\arctan(e^{i\theta})$ 的连续延拓值。
+$0<\theta<\frac{\pi}{2}$ 时，$1+ie^{i\theta}=1-\sin\theta+i\cos\theta$，模为 $\sqrt{2-2\sin\theta}$，辐角为 $\frac{\pi}{4}+\frac{\theta}{2}$；$1-ie^{i\theta}=1+\sin\theta-i\cos\theta$，模为 $\sqrt{2+2\sin\theta}$，辐角为 $-\bigl(\frac{\pi}{4}-\frac{\theta}{2}\bigr)$。故 $\dfrac{1+ie^{i\theta}}{1-ie^{i\theta}}$ 的模为 $\sqrt{\dfrac{1-\sin\theta}{1+\sin\theta}}$，辐角为 $\frac{\pi}{2}$，于是
+\[
+\arctan(e^{i\theta})=\frac{1}{2i}\Bigl[\frac12\log\frac{1-\sin\theta}{1+\sin\theta}+\frac{i\pi}{2}\Bigr]
+=\frac{\pi}{4}+\frac{i}{4}\log\frac{1+\sin\theta}{1-\sin\theta}.
+\]
+因 $(\sec\theta+\tan\theta)^{2}=\dfrac{1+\sin\theta}{1-\sin\theta}$，分开实部、虚部即题中两式。
+其他 $\theta$：两级数以 $2\pi$ 为周期，且 $\theta$ 增加 $\pi$ 时和变号（奇次谐波）；余弦级数是 $\theta$ 的偶函数、正弦级数是奇函数。由此，$\theta\ne\frac{\pi}{2}\bmod\pi$ 时余弦级数的和为 $\frac{\pi}{4}$（$\cos\theta>0$ 时）或 $-\frac{\pi}{4}$（$\cos\theta<0$ 时）；正弦级数的和恒为 $\frac14\log\dfrac{1+\sin\theta}{1-\sin\theta}$（$\sin\theta\ne\pm1$ 时）。$\theta=\frac{\pi}{2}\bmod\pi$ 时余弦级数每项为零、和为 $0$，正弦级数成为 $\pm\sum\frac{1}{2j+1}$ 发散。证毕。
+
+\solhead{杂题}{36}
+题意：证明 $\sum_{n\ge1}\frac{\cos n\theta\cos n\alpha}{n}=-\frac14\log\{4(\cos\theta-\cos\alpha)^{2}\}$（$\theta\pm\alpha$ 不是 $2\pi$ 的倍数）。
+$\cos n\theta\cos n\alpha=\frac12[\cos n(\theta-\alpha)+\cos n(\theta+\alpha)]$。而 $\phi$ 不是 $2\pi$ 的倍数时，由 $-\log(1-e^{i\phi})=\sum_{n\ge1}e^{in\phi}/n$（阿贝尔定理取 $r\to1^{-}$，级数由狄利克雷判别法收敛）取实部，
+\[
+\sum_{n\ge1}\frac{\cos n\phi}{n}=-\log\bigl|1-e^{i\phi}\bigr|=-\log\Bigl|2\sin\frac{\phi}{2}\Bigr|.
+\]
+于是所求和为
+\begin{align*}
+&-\frac12\Bigl[\log\Bigl|2\sin\frac{\theta-\alpha}{2}\Bigr|
++\log\Bigl|2\sin\frac{\theta+\alpha}{2}\Bigr|\Bigr]\\
+&\qquad=-\frac12\log\Bigl|4\sin\frac{\theta-\alpha}{2}\sin\frac{\theta+\alpha}{2}\Bigr|.
+\end{align*}
+由 $\sin\frac{\theta-\alpha}{2}\sin\frac{\theta+\alpha}{2}=\frac12(\cos\alpha-\cos\theta)$，右端 $=-\frac12\log\bigl(2|\cos\theta-\cos\alpha|\bigr)=-\frac14\log\{4(\cos\theta-\cos\alpha)^{2}\}$。证毕。
+
+\solhead{杂题}{37}
+题意：$a,b$ 都不是实数时计算 $\int_{0}^{\infty}\frac{dx}{(x-a)(x-b)}$，并讨论 $a$ 或 $b$ 为负实数的情形。
+设 $a\ne b$（$a=b$ 时见下）。部分分式：
+\[
+\frac{1}{(x-a)(x-b)}=\frac{1}{a-b}\Bigl(\frac{1}{x-a}-\frac{1}{x-b}\Bigr).
+\]
+$x\ge0$ 时 $x-a$、$x-b$ 都不是实数（$a,b$ 非实），主值对数 $\log(x-a)$、$\log(x-b)$ 沿积分路径连续且导数分别为 $1/(x-a)$、$1/(x-b)$。故
+\begin{align*}
+\int_{0}^{R}\frac{dx}{(x-a)(x-b)}
+=\frac{1}{a-b}\bigl[&\log(R-a)-\log(-a)\\
+&-\log(R-b)+\log(-b)\bigr].
+\end{align*}
+$R\to\infty$ 时 $\log(R-a)-\log(R-b)=\log\frac{R-a}{R-b}\to0$，得积分 $=-\dfrac{\log(-a)-\log(-b)}{a-b}$，对数取主值。
+验证 $a=ci$，$b=-ci$（$c>0$）：左端 $\int_{0}^{\infty}\frac{dx}{x^{2}+c^{2}}=\frac{\pi}{2c}$；右端 $\log(-ci)=\log c-\frac{i\pi}{2}$，$\log(ci)=\log c+\frac{i\pi}{2}$，差为 $-i\pi$，$-\dfrac{-i\pi}{2ci}=\dfrac{\pi}{2c}$，一致。
+$a=b$（非实）时积分 $\int_{0}^{\infty}\frac{dx}{(x-a)^{2}}=\bigl[-\frac{1}{x-a}\bigr]_{0}^{\infty}=-\frac1a$，正是公式在 $b\to a$ 时的极限 $-\frac{d}{da}\log(-a)=-\frac1a$。
+$a$ 或 $b$ 为负实数时：$x-a>0$ 沿路径恒正，$\log(x-a)$ 为实对数，上述推导照样成立，公式不变（$\log(-a)$ 为实数）；两者都是负实数时积分与公式都是实数；$a=b<0$ 时积分 $=-1/a>0$，与极限一致。若 $a$ 或 $b$ 为正实数，被积函数在积分区间内有不可积的极点，积分发散，公式右端虽给出有限复数值但不再代表积分；$a=0$ 或 $b=0$ 时在下限发散。证毕。
+
+\solhead{杂题}{38}
+题意：$\alpha,\beta$ 实、$\beta>0$ 时计算 $\int_{0}^{\infty}\frac{dx}{x^{2}-(\alpha+i\beta)^{2}}$；$\beta<0$ 时如何？
+记 $w=\alpha+i\beta$。$\dfrac{1}{x^{2}-w^{2}}=\dfrac{1}{2w}\Bigl(\dfrac{1}{x-w}-\dfrac{1}{x+w}\Bigr)$，原函数可取 $\dfrac{1}{2w}\log\dfrac{x-w}{x+w}$，对数沿 $x\ge0$ 连续选取。$x\to\infty$ 时比值 $\to1$，对数 $\to0$。$x=0$ 时比值为 $-1$；$\beta>0$ 时 $x-w$ 在下半平面、$x+w$ 在上半平面，比值的辐角由 $x=0$ 处的 $-\pi$ 连续变到 $0$，故连续对数在 $x=0$ 处取 $-i\pi$。于是
+\[
+\int_{0}^{\infty}\frac{dx}{x^{2}-w^{2}}=0-\frac{1}{2w}(-i\pi)=\frac{\pi i}{2(\alpha+i\beta)}.
+\]
+验算 $\alpha=0$：左端 $\int_{0}^{\infty}\frac{dx}{x^{2}+\beta^{2}}=\frac{\pi}{2\beta}$，右端 $\frac{\pi i}{2i\beta}=\frac{\pi}{2\beta}$，一致。
+$\beta<0$ 时辐角由 $+\pi$ 变到 $0$，连续对数在 $x=0$ 处取 $+i\pi$，积分 $=-\dfrac{\pi i}{2(\alpha+i\beta)}$。证毕。（原书题面分子印作 $d$，应为 $dx$，见勘误。）
+
+\solhead{杂题}{39}
+题意：$Ax^{2}+2Bx+C=0$ 的两根虚部符号相反时计算 $\int_{-\infty}^{\infty}\frac{dx}{Ax^{2}+2Bx+C}$。
+两根记为 $r_{1}$（虚部为正）、$r_{2}$（虚部为负）；$A\ne0$（否则方程至多一根且为实根或无根）。被积函数 $=\dfrac{1}{A(x-r_{1})(x-r_{2})}=\dfrac{1}{A(r_{1}-r_{2})}\Bigl(\dfrac{1}{x-r_{1}}-\dfrac{1}{x-r_{2}}\Bigr)$，原函数取 $\dfrac{1}{A(r_{1}-r_{2})}[\log(x-r_{1})-\log(x-r_{2})]$，对数沿实轴连续。$x\to+\infty$ 时两对数之差 $\to0$。$x\to-\infty$ 时 $x-r_{1}$ 在下半平面、辐角 $\to-\pi$，$x-r_{2}$ 在上半平面、辐角 $\to+\pi$，模之比 $\to1$，故对数之差 $\to-2\pi i$。于是
+\[
+\int_{-\infty}^{\infty}\frac{dx}{Ax^{2}+2Bx+C}=\frac{2\pi i}{A(r_{1}-r_{2})}.
+\]
+两根为 $\dfrac{-B\pm\sqrt{B^{2}-AC}}{A}$。取 $s=\sqrt{B^{2}-AC}$ 的符号使 $\operatorname{Im}(s/A)>0$，即 $\operatorname{Re}\{s/(Ai)\}=\operatorname{Im}(s/A)>0$（题中条件），则 $r_{1}=(-B+s)/A$，$r_{2}=(-B-s)/A$，$r_{1}-r_{2}=2s/A$，代入得积分 $=\dfrac{\pi i}{s}=\dfrac{\pi i}{\sqrt{B^{2}-AC}}$。证毕。
+
+% ERRATA: 杂题 1 原书公式指数符号有误：应为 $e^{-(4k+1)\pi^{2}/8}$ 而非 $e^{+(4k+1)\pi^{2}/8}$；解答中已按正确公式证明。
+% ERRATA: 杂题 38 原书积分分子印作 $d$，应为 $dx$；译文与解答已改正。
+% ERRATA: §237 余项估计（译文照原书）在 $m$ 为复数时分母 $(1-tr)^{n-m}$ 字面上无意义；严格估计应为 $|(1+tz)^{m-n}|\le e^{\pi|\Im m|}(1-tr)^{\Re m-n}$，多出的常数因子可吸收进 $K$，结论 $R_n\to0$ 不变。原书第二个 $\theta$（中值点）与 $z$ 的辐角 $\theta$ 重名。

@@ -1,0 +1,1070 @@
+% 第九章（末）杂题第 1--54 题解答（不写 \chapter）
+\exgroup{第九章杂题}
+
+\solhead{杂题}{1}
+题意：由 $\log_{10}e=0.4343$ 及 $2^{10}$、$3^{21}$ 接近 $10$ 的幂，求 $\log_{10}2$、$\log_{10}3$ 至四位小数。
+
+$2^{10}=1024=10^{3}\times1.024$，故
+\[
+\log_{10}2=\frac{3+\log_{10}1.024}{10}=0.3+\frac1{10}\log_{10}1.024.
+\]
+$\log_{10}(1+u)=(\log_{10}e)\log(1+u)$，而
+$\log1.024=0.024-\frac{0.024^{2}}2+\frac{0.024^{3}}3-\dots\approx0.023717$。
+于是 $\log_{10}1.024\approx0.4343\times0.023717\approx0.010300$，
+\[
+\log_{10}2\approx0.301030\approx0.3010.
+\]
+又 $3^{21}=10460353203=10^{10}\times1.0460353203$，故
+\[
+\log_{10}3=\frac{10}{21}+\frac1{21}\log_{10}1.0460353203.
+\]
+$\log(1.0460353)\approx0.0460353-\frac{0.0460353^{2}}2
++\frac{0.0460353^{3}}3-\frac{0.0460353^{4}}4\approx0.045007$，
+乘以 $0.4343$ 得 $\approx0.019547$，除以 $21$ 得 $\approx0.000931$。
+而 $10/21\approx0.476190$，故
+\[
+\log_{10}3\approx0.477121\approx0.4771.
+\]
+两处级数余项与 $\log_{10}e$ 的舍入误差对第四位小数的影响均小于 $10^{-5}$ 量级，不改变结果。$\square$
+
+\solhead{杂题}{2}
+题意：比较 $(\frac12e)^{\sqrt3}$ 与 $(\sqrt2)^{\pi/2}$。
+
+取对数，两数之对数分别为 $\sqrt3(1-\log2)$ 与 $\frac{\pi}{4}\log2$。
+后者较大当且仅当
+\[
+\sqrt3<\Bigl(\sqrt3+\frac{\pi}{4}\Bigr)\log2,
+\qquad\text{即}\qquad
+\log2>\frac{\sqrt3}{\sqrt3+\pi/4}.
+\]
+因 $\sqrt3+\pi/4\approx1.732+0.785=2.517>5/2$，有
+$\sqrt3/(\sqrt3+\pi/4)<\frac25\sqrt3$；因 $\sqrt3<1.7321$，
+$\frac25\sqrt3<0.6929$；而 $\log2\approx0.6931>0.6929$。
+故不等式成立，$(\sqrt2)^{\pi/2}$ 较大。$\square$
+
+\solhead{杂题}{3}
+题意：$n$ 不是 $10$ 的幂时 $\log_{10}n$ 为无理数。
+
+$n\ge1$ 故 $\log_{10}n\ge0$。先设 $10\nmid n$ 且 $\log_{10}n=p/q$，
+$p\ge0$、$q>0$ 为整数，则 $n^{q}=10^{p}$。若 $p=0$ 则 $n=1=10^{0}$，
+与假设矛盾（$1$ 是 $10$ 的幂）；若 $p>0$，右端以 $0$ 结尾，
+即被 $10$ 整除，从而 $10\mid n^{q}$，于是 $2\mid n$ 且 $5\mid n$，
+$10\mid n$，矛盾。故此时 $\log_{10}n$ 无理。
+
+一般地写 $n=10^{a}N$（$a\ge0$ 整数，$10\nmid N$）。
+$n$ 不是 $10$ 的幂意味着 $N>1$。由上 $\log_{10}N$ 无理，
+而 $\log_{10}n=a+\log_{10}N$，整数加无理数仍无理。$\square$
+
+\solhead{杂题}{4}
+题意：迭代对数 $\log x,\log\log x,\dots$ 与 $lx=\log|x|$ 的迭代，何时为 $0$、$1$、无定义。
+
+记 $f_{1}(x)=\log x$，$f_{k+1}=\log f_{k}$。逐层求解：
+$f_{1}$ 定义于 $x>0$，$=0$ 于 $x=1$，$=1$ 于 $x=e$；
+$f_{2}$ 定义于 $\log x>0$ 即 $x>1$，$=0$ 于 $x=e$，$=1$ 于 $x=e^{e}$；
+$f_{3}$ 定义于 $x>e$，$=0$ 于 $x=e^{e}$，$=1$ 于 $x=e^{e^{e}}$。
+一般地，定义指数塔 $T_{0}=0$、$T_{1}=1$、$T_{2}=e$、$T_{3}=e^{e}$、
+$T_{4}=e^{e^{e}}$、$\dots$（$T_{k+1}=e^{T_{k}}$，$k\ge1$）。则
+$f_{k}$ 定义于 $x>T_{k-1}$，在 $x=T_{k}$ 处为 $0$，在 $x=T_{k+1}$ 处为 $1$，
+在 $x\le T_{k-1}$ 处无定义（归纳即得：$f_{k+1}$ 有定义当且仅当
+$f_{k}>0$ 当且仅当 $x>T_{k}$，余类推）。
+
+再记 $l_{1}x=\log|x|$，$l_{k+1}x=\log|l_{k}x|$。
+$l_{1}x$ 定义于 $x\ne0$，$=0$ 当 $|x|=1$，$=1$ 当 $|x|=e$。
+$l_{2}x$ 定义于 $x\ne0,\pm1$；$=0$ 当 $|l_{1}x|=1$，即 $|x|=e$ 或 $e^{-1}$；
+$=1$ 当 $|l_{1}x|=e$，即 $|x|=e^{e}$ 或 $e^{-e}$。
+$l_{3}x$ 定义于 $x\ne0,\pm1,\pm e,\pm e^{-1}$；
+$=0$ 当 $l_{2}x=\pm1$，即 $|x|\in\{e^{e},e^{-e},e^{1/e},e^{-1/e}\}$；
+$=1$ 当 $|l_{2}x|=e$，即 $|x|\in\{\exp(\pm e^{e}),\exp(\pm e^{-e})\}$
+（每种 $|x|$ 对应 $x$ 的正负两值）。
+一般规律是递推的：$l_{k+1}x$ 有定义当且仅当 $l_{k}x$ 有定义且 $\ne0$；
+$l_{k+1}x=0$ 当且仅当 $l_{k}x=\pm1$；$l_{k+1}x=1$ 当且仅当
+$|l_{k}x|=e$。每迭代一次，解的个数翻倍（正负号与 $e^{\pm\cdot}$ 的分支），
+无定义点集也按同一递推增生。$\square$
+
+\solhead{杂题}{5}
+题意：交错二项式加权的对数和为负且递增趋于 $0$（$x>0$）。
+
+记该函数为 $F(x)$。求导，
+\[
+F'(x)=\sum_{r=0}^{n}(-1)^{r}\binom{n}{r}\frac1{x+r}.
+\]
+右端 $\dfrac{n!}{x(x+1)\dots(x+n)}$ 作部分分式分解时，
+$\dfrac1{x+r}$ 的系数是在 $x=-r$ 处取留数：
+\[
+\frac{n!}{(-r)(-r+1)\dots(-1)\cdot1\cdot2\dots(n-r)}
+=\frac{n!}{(-1)^{r}r!(n-r)!}=(-1)^{r}\binom{n}{r},
+\]
+故恒等式成立，$F'(x)>0$（$x>0$），$F$ 严格递增。
+又 $\log(x+r)=\log x+\log(1+r/x)$，而系数和
+$\sum_{r}(-1)^{r}\binom{n}{r}=(1-1)^{n}=0$（$n\ge1$），故
+$F(x)=\sum_{r}(-1)^{r}\binom{n}{r}\log(1+r/x)\to0$（$x\to\infty$，
+有限和逐项趋于 $0$）。严格递增且极限为 $0$，故 $F(x)<0$ 对一切 $x>0$。
+（$x\to0^{+}$ 时 $F(x)\to-\infty$，因 $\log x$ 项占主导。）$\square$
+
+\solhead{杂题}{6}
+题意：求 $(\log x)/x$ 的 $n$ 阶导数。
+
+用莱布尼茨公式对 $\log x\cdot x^{-1}$ 求导：
+\[
+D^{n}\frac{\log x}{x}
+=\sum_{k=0}^{n}\binom{n}{k}(D^{k}\log x)(D^{\,n-k}x^{-1}).
+\]
+$k=0$ 项为 $\log x\cdot(-1)^{n}n!x^{-n-1}$。$k\ge1$ 时
+$D^{k}\log x=(-1)^{k-1}(k-1)!x^{-k}$，
+$D^{\,n-k}x^{-1}=(-1)^{n-k}(n-k)!x^{-(n-k)-1}$，乘以
+$\binom{n}{k}=n!/(k!(n-k)!)$ 得 $(-1)^{n-1}\dfrac{n!}{k}x^{-n-1}$。
+求和即
+\[
+D^{n}\frac{\log x}{x}
+=\frac{(-1)^{n}n!}{x^{n+1}}
+\left(\log x-\sum_{k=1}^{n}\frac1k\right).\qquad\square
+\]
+
+\solhead{杂题}{7}
+题意：$x>-1$ 时 $x^{2}>(1+x)\{\log(1+x)\}^{2}$。
+
+$x=0$ 时两端同为 $0$，严格不等式应理解为 $x\ne0$
+（见译文勘误）。设 $x\ne0$，令 $1+x=e^{\xi}$（$\xi\ne0$），则
+\[
+\frac{x^{2}}{1+x}=\frac{(e^{\xi}-1)^{2}}{e^{\xi}}
+=\bigl(e^{\xi/2}-e^{-\xi/2}\bigr)^{2}=4\sinh^{2}\frac{\xi}{2}.
+\]
+因 $t\ne0$ 时 $|\sinh t|>|t|$（由 $\sinh t=t+t^{3}/3!+\dots$），
+$4\sinh^{2}(\xi/2)>\xi^{2}=\{\log(1+x)\}^{2}$。
+乘以 $1+x>0$ 即得结论。$\square$
+
+\solhead{杂题}{8}
+题意：$\log(1+x)/x$ 与 $x/\{(1+x)\log(1+x)\}$ 在 $x>0$ 时严格递减。
+
+前者导数为 $\bigl[\frac{x}{1+x}-\log(1+x)\bigr]/x^{2}$。
+$\log(1+x)>\frac{x}{1+x}$（$x>0$；两端在 $0$ 处相等，
+左端导数 $1/(1+x)$ 大于右端导数 $1/(1+x)^{2}$），故导数为负。
+后者记为 $g$，则
+\[
+\frac{g'}{g}=\frac1x-\frac1{1+x}-\frac1{(1+x)\log(1+x)}
+=\frac{\log(1+x)-x}{x(1+x)\log(1+x)}<0,
+\]
+因 $\log(1+x)<x$（$x>0$）。故两者都严格递减。$\square$
+
+\solhead{杂题}{9}
+题意：$(1+x)^{-1/x}$（$x>-1$）恰一次取遍 $(0,1)$ 中每值。
+
+原函数在 $x=0$ 无定义；按连续延拓在 $x=0$ 处赋值 $e^{-1}$ 后结论成立
+（否则 $e^{-1}$ 取不到，见译文勘误）。记 $f(x)=(1+x)^{-1/x}$（$x\ne0$），
+$\log f(x)=-\log(1+x)/x$。求导，
+\[
+\frac{d}{dx}\log f(x)=\frac{\log(1+x)-\frac{x}{1+x}}{x^{2}}.
+\]
+分子 $h(x)=\log(1+x)-\frac{x}{1+x}$ 满足 $h(0)=0$、
+$h'(x)=x/(1+x)^{2}$，故 $h(x)>0$ 对一切 $x>-1$、$x\ne0$，
+于是 $f$ 在 $(-1,0)$ 与 $(0,\infty)$ 上都严格递增。
+极限：$x\to-1^{+}$ 时 $\log(1+x)/x\to+\infty$，故 $f\to0$；
+$x\to0$ 时 $\log(1+x)/x\to1$，$f\to e^{-1}$；
+$x\to\infty$ 时 $\log(1+x)/x\to0$，$f\to1^{-}$。
+延拓后的 $f$ 在 $(-1,\infty)$ 上连续、严格递增，
+值域恰为 $(0,1)$，每值恰取一次。$\square$
+
+\solhead{杂题}{10}
+题意：$1/\log(1+x)-1/x\to1/2$（$x\to0$）。
+
+\[
+\frac1{\log(1+x)}-\frac1x
+=\frac{x-\log(1+x)}{x\log(1+x)}
+=\frac{(x-\log(1+x))/x^{2}}{\log(1+x)/x}.
+\]
+分母 $\to1$；分子由洛必达法则（或展开式
+$\log(1+x)=x-x^{2}/2+o(x^{2})$）$\to1/2$。故极限为 $1/2$。$\square$
+
+\solhead{杂题}{11}
+题意：$1/\log(1+x)-1/x$ 在 $(-1,\infty)$ 上（$x=0$ 处延拓为 $1/2$）
+从 $1$ 严格递减到 $0$。
+
+记此函数为 $F$（$x\ne0$）。求导，
+\[
+F'(x)=-\frac1{(1+x)\{\log(1+x)\}^{2}}+\frac1{x^{2}}
+=\frac{(1+x)\{\log(1+x)\}^{2}-x^{2}}
+{x^{2}(1+x)\{\log(1+x)\}^{2}}<0,
+\]
+由第 7 题分子为负。极限：$x\to-1^{+}$ 时
+$1/\log(1+x)\to0^{-}$、$-1/x\to1$，故 $F\to1$；
+$x\to\infty$ 时两项都趋于 $0$，$F\to0$；
+$x\to0$ 时由第 10 题 $F\to1/2$。延拓后 $F$ 连续、严格递减，
+从 $1$ 降到 $0$。$\square$
+
+\solhead{杂题}{12}
+题意：$(\log\xi-\log x)/(\xi-x)$（$\xi>0$ 固定）随 $x$ 在 $(0,\xi)$ 递减，
+求 $x\to\xi$ 的极限。
+
+求导，
+\[
+\frac{d}{dx}\frac{\log\xi-\log x}{\xi-x}
+=\frac{-\frac{\xi-x}{x}+(\log\xi-\log x)}{(\xi-x)^{2}}
+=\frac{\log(\xi/x)-(\xi/x-1)}{(\xi-x)^{2}}<0,
+\]
+因 $t=\xi/x>1$ 时 $\log t<t-1$。故严格递减。
+$x\to\xi$ 时该商是 $\log$ 在 $\xi$ 处的差商，极限为 $1/\xi$。
+（$x\to0^{+}$ 时它趋于 $+\infty$。）$\square$
+
+\solhead{杂题}{13}
+题意：$x$ 大于 $2\log M$ 与 $16N^{2}$ 中较大者时 $e^{x}>Mx^{N}$。
+
+先证 $\log x<2\sqrt{x}$（$x>0$）：令 $t=\sqrt{x}$，
+$\log x=2\log t<2(t-1)<2t$（$\log t<t-1$ 对 $t\ne1$，
+$t=1$ 时 $0<2$）。要证 $e^{x}>Mx^{N}$（$x>0$），取对数即
+$x>\log M+N\log x$；由上，只需 $x\ge\log M+2N\sqrt{x}$。
+而假设给出 $\frac12x>\log M$ 且 $x>16N^{2}$，
+后者即 $\sqrt{x}>4N$，即 $\frac12x>2N\sqrt{x}$。
+两式相加得 $x>\log M+2N\sqrt{x}$，结论成立。$\square$
+
+\solhead{杂题}{14}
+题意：$f,\phi\to\infty$ 且 $f'/\phi'\to\infty$ 蕴含 $f/\phi\to\infty$；
+由此 $(\log x)/x^{\alpha}\to0$（$\alpha>0$）。
+
+设 $\phi'\ne0$ 于充分大的 $x$（否则 $f'/\phi'$ 无从谈起趋于 $\infty$）。
+任给 $K$，取 $a$ 充分大使 $x>a$ 时 $f'(x)/\phi'(x)>K$，
+且 $\phi$ 在 $[a,\infty)$ 上 $>\phi(a)$ 的下界意义下最终超过 $\phi(a)$
+（因 $\phi\to\infty$，$x$ 充分大时 $\phi(x)>\phi(a)$）。
+对这样的 $x$，由柯西中值定理，存在 $\xi\in(a,x)$ 使
+\[
+\frac{f(x)-f(a)}{\phi(x)-\phi(a)}=\frac{f'(\xi)}{\phi'(\xi)}>K,
+\]
+于是 $f(x)-f(a)>K(\phi(x)-\phi(a))$。除以 $\phi(x)\to\infty$，
+得 $\liminf f(x)/\phi(x)\ge K$。$K$ 任意，故 $f/\phi\to\infty$。
+（这正是第六章杂题第 33 题的洛必达型结论。）
+
+取 $f(x)=x^{\alpha}$、$\phi(x)=\log x$（$\alpha>0$）：
+$f'/\phi'=\alpha x^{\alpha-1}/(1/x)=\alpha x^{\alpha}\to\infty$，
+故 $x^{\alpha}/\log x\to\infty$，取倒数得 $(\log x)/x^{\alpha}\to0$。$\square$
+
+\solhead{杂题}{15}
+题意：$\sum_{k=pn+1}^{qn}1/k\to\log(q/p)$（$p,q$ 正整数）。
+
+设 $p<q$（$p=q$ 时和为空、为 $0=\log1$；$p>q$ 时按带号和理解同理）。
+该和 $=H_{qn}-H_{pn}$，其中 $H_{m}=1+\dots+1/m
+=\log m+\gamma+o(1)$。故
+\[
+H_{qn}-H_{pn}=\log(qn)-\log(pn)+o(1)=\log\frac{q}{p}+o(1).\qquad\square
+\]
+
+\solhead{杂题}{16}
+题意：$n\log\{\frac12(1+x^{1/n})\}$ 的极限（$x>0$）。
+\textbf{原书右端符号有误}：极限应为 $+\frac12\log x$，不是 $-\frac12\log x$
+（$x>1$ 时左端为正即可见；题面提示的计算也给出正号）。
+
+$x^{1/n}=e^{(\log x)/n}=1+\frac{\log x}{n}+o(1/n)$，故
+$\frac12(1+x^{1/n})=1+\frac{\log x}{2n}+o(1/n)$，
+$n\log\{\frac12(1+x^{1/n})\}\to\frac12\log x$。
+按题面提示验算：记 $u=\frac12(1-x^{1/n})$，则左端
+$=\frac12n(1-x^{1/n})\cdot\frac{\log(1-u)}{u}$；
+$\log(1-u)/u\to-1$（§209），$n(x^{1/n}-1)\to\log x$
+（习题 LXXXII 第 4 题），乘积为
+$\frac12(-\log x)(-1)=+\frac12\log x$。$\square$
+% ERRATA: 原书第16题极限作 -\frac12\log x，符号有误，应为 +\frac12\log x。
+
+\solhead{杂题}{17}
+题意：$\{\frac12(a^{1/n}+b^{1/n})\}^{n}\to\sqrt{ab}$（$a,b>0$）。
+
+\[
+\Bigl\{\frac12\bigl(a^{1/n}+b^{1/n}\bigr)\Bigr\}^{n}
+=a^{1/2}\Bigl\{\frac12\bigl(1+(b/a)^{1/n}\bigr)\Bigr\}^{n}.
+\]
+由第 16 题（更正后的正号），第二个因子取对数后
+$n\log\{\frac12(1+(b/a)^{1/n})\}\to\frac12\log(b/a)$，
+故该因子 $\to\sqrt{b/a}$，乘积 $\to\sqrt{a}\cdot\sqrt{b/a}=\sqrt{ab}$。$\square$
+
+\solhead{杂题}{18}
+题意：奇数倒数和的渐近式。
+
+记 $\Sigma_{n}=1+\frac13+\dots+\frac1{2n-1}$。$H_{2n}$ 中偶数项之和为
+$\frac12H_{n}$，故 $\Sigma_{n}=H_{2n}-\frac12H_{n}$。用
+$H_{m}=\log m+\gamma+\epsilon_{m}'$（$\epsilon_{m}'\to0$）：
+\[
+\Sigma_{n}=\bigl(\log2n+\gamma\bigr)-\frac12\bigl(\log n+\gamma\bigr)+o(1)
+=\frac12\log n+\log2+\frac12\gamma+\epsilon_{n},
+\]
+$\epsilon_{n}\to0$。$\square$
+
+\solhead{杂题}{19}
+题意：交错调和级数按“两正一负”重排后和为 $\frac32\log2$。
+
+前 $n$ 组（共 $3n$ 项）中，正项是奇数倒数 $1,\frac13,\dots,\frac1{4n-1}$，
+即 $\Sigma_{2n}$；负项是 $-\frac12,-\frac14,\dots,-\frac1{2n}$，
+和为 $-\frac12H_{n}$。由第 18 题，
+\[
+\Sigma_{2n}-\frac12H_{n}
+=\Bigl[\frac12\log2n+\log2+\frac12\gamma+o(1)\Bigr]
+-\frac12\bigl[\log n+\gamma+o(1)\bigr]
+\to\frac12\log2+\log2=\frac32\log2.
+\]
+组内未满的部分和与组末部分和之差至多是两项、趋于 $0$，
+故整个级数收敛于 $\frac32\log2$。$\square$
+
+\solhead{杂题}{20}
+题意：$1-\frac12-\frac14+\frac13-\frac16-\frac18+\dots=\frac12\log2$。
+
+第 $k$ 组为 $\frac1{2k-1}-\frac1{4k-2}-\frac1{4k}$。
+前 $n$ 组之和
+\[
+\Sigma_{n}-\frac12\Sigma_{n}-\frac14H_{n}
+=\frac12\Sigma_{n}-\frac14H_{n},
+\]
+因 $\sum_{k\le n}\frac1{4k-2}=\frac12\Sigma_{n}$、
+$\sum_{k\le n}\frac1{4k}=\frac14H_{n}$。由第 18 题，
+$\frac12\Sigma_{n}-\frac14H_{n}
+=\frac12\bigl[\frac12\log n+\log2+\frac12\gamma\bigr]
+-\frac14\bigl[\log n+\gamma\bigr]+o(1)
+=\frac12\log2+o(1)$。
+组内差趋于 $0$，故级数和为 $\frac12\log2$。$\square$
+
+\solhead{杂题}{21}
+题意：$\sum_{\nu\ge1}1/\{\nu(36\nu^{2}-1)\}$ 的部分和公式与无穷和。
+
+部分分式：
+\[
+\frac1{\nu(36\nu^{2}-1)}
+=-\frac1\nu+\frac3{6\nu-1}+\frac3{6\nu+1}
+\]
+（通分验证：分子 $-(36\nu^{2}-1)+3\nu(6\nu+1)+3\nu(6\nu-1)=1$）。
+$\nu=1,\dots,n$ 求和：$-\sum1/\nu=-S_{n}$；
+$\sum_{\nu}\bigl[\frac1{6\nu-1}+\frac1{6\nu+1}\bigr]$ 是奇数倒数
+$1,\frac13,\dots,\frac1{6n+1}$（即 $\Sigma_{3n+1}$）去掉 $1$ 与
+$3$ 的奇倍数倒数 $\frac13+\frac19+\dots+\frac1{6n-3}=\frac13\Sigma_{n}$，
+即 $\Sigma_{3n+1}-1-\frac13\Sigma_{n}$。乘以 $3$ 并加 $-S_{n}$，
+得 $-3+3\Sigma_{3n+1}-\Sigma_{n}-S_{n}$，即所求公式。
+
+令 $n\to\infty$，用第 18 题与 $S_{n}=\log n+\gamma+o(1)$：
+$\Sigma_{3n+1}=\frac12\log(3n)+\log2+\frac12\gamma+o(1)$，
+$\Sigma_{n}=\frac12\log n+\log2+\frac12\gamma+o(1)$。代入，
+$\log n$ 与 $\gamma$ 的系数均为 $\frac32-\frac12-1=0$，剩下
+$-3+\frac32\log3+2\log2$。$\square$
+
+\solhead{杂题}{22}
+题意：$\sum1/\{n(4n^{2}-1)\}=2\log2-1$ 与 $\sum1/\{n(9n^{2}-1)\}=\frac32(\log3-1)$。
+
+一般地 $\dfrac1{n(k^{2}n^{2}-1)}=-\dfrac1n
++\dfrac{k}{2}\Bigl(\dfrac1{kn-1}+\dfrac1{kn+1}\Bigr)$（通分验证）。
+
+$k=2$：部分和 $=-H_{N}+\sum_{n\le N}\bigl[\frac1{2n-1}+\frac1{2n+1}\bigr]
+=-H_{N}+\Sigma_{N}+\Sigma_{N+1}-1$。
+由第 18 题 $\Sigma_{N}+\Sigma_{N+1}=\log N+2\log2+\gamma+o(1)$，
+减 $H_{N}=\log N+\gamma+o(1)$ 与 $1$，得 $2\log2-1$。
+
+$k=3$：$\sum_{n\le N}\bigl[\frac1{3n-1}+\frac1{3n+1}\bigr]$ 是
+$1,\dots,3N+1$ 的倒数和去掉 $1$ 与 $3$ 的倍数倒数
+$\frac13H_{N}$，即 $H_{3N+1}-\frac13H_{N}-1$。部分和
+$=-H_{N}+\frac32\bigl[H_{3N+1}-\frac13H_{N}-1\bigr]
+=\frac32H_{3N+1}-\frac32H_{N}-\frac32
+\to\frac32\log3-\frac32$。$\square$
+
+\solhead{杂题}{23}
+题意：四个级数的和。
+
+(i) $\dfrac1{4n^{2}-1}=\frac12\bigl(\dfrac1{2n-1}-\dfrac1{2n+1}\bigr)$，
+望远镜求和得部分和 $\frac12\bigl(1-\frac1{2N+1}\bigr)\to\frac12$。
+
+(ii) 记 $T=1-\frac13+\frac15-\dots=\pi/4$（反正切级数）。
+由同一部分分式，有限部分和
+$\sum_{n\le N}\frac{(-1)^{n-1}}{4n^{2}-1}
+=\frac12\sum_{n\le N}(-1)^{n-1}\bigl(\frac1{2n-1}-\frac1{2n+1}\bigr)$。
+第一部分 $\to\frac12T$；第二部分
+$-\frac12\bigl(\frac13-\frac15+\dots\bigr)\to-\frac12(1-T)$。
+合计 $T-\frac12=\frac\pi4-\frac12$。
+
+(iii) $\dfrac1{(2n+1)^{2}-1}=\dfrac1{4n(n+1)}
+=\frac14\bigl(\frac1n-\frac1{n+1}\bigr)$，和为 $\frac14$。
+
+(iv) 由 (iii) 的分解，
+$\sum_{n}\frac{(-1)^{n-1}}{(2n+1)^{2}-1}
+=\frac14\Bigl[\sum_{n}\frac{(-1)^{n-1}}n
+-\sum_{n}\frac{(-1)^{n-1}}{n+1}\Bigr]$。
+第一和为 $\log2$；第二和 $=\frac12-\frac13+\frac14-\dots=1-\log2$。
+故总和 $=\frac14(2\log2-1)=\frac12\log2-\frac14$。$\square$
+
+\solhead{杂题}{24}
+题意：$n!(a/n)^{n}$ 依 $a<e$ 或 $a>e$ 趋于 $0$ 或 $\infty$（设 $a>0$）。
+
+$u_{n}=n!(a/n)^{n}>0$，
+\[
+\frac{u_{n+1}}{u_{n}}=a\Bigl(\frac{n}{n+1}\Bigr)^{n}
+=\frac{a}{(1+1/n)^{n}}\to\frac{a}{e}.
+\]
+若 $a<e$，比值最终 $<r<1$，$u_{n}$ 被几何级数压住、趋于 $0$；
+若 $a>e$，比值最终 $>r>1$，$u_{n}$ 至少几何增长、趋于 $\infty$。
+（$a=e$ 时 $u_{n}\sim\sqrt{2\pi n}\to\infty$，需斯特林公式，
+超出本章范围，如原书所注。）$\square$
+
+\solhead{杂题}{25}
+题意：$\bigl(\frac{a_{0}+\dots+a_{r}x^{r}}{b_{0}+\dots+b_{r}x^{r}}\bigr)^{\lambda_{0}+\lambda_{1}x}$
+当 $x\to\infty$ 的极限。
+
+设 $a_{r}b_{r}\ne0$（否则先约去实际次数），记 $c=a_{r}/b_{r}$，
+底数 $R(x)\to c$。若 $c<0$，底数最终为负、实幂一般无定义，
+以下设 $c>0$。
+
+若 $c>1$：$\log R(x)\to\log c>0$，指数 $\lambda_{0}+\lambda_{1}x$
+依 $\lambda_{1}>0$、$<0$、$=0$ 而趋于 $+\infty$、$-\infty$、$\lambda_{0}$，
+故极限依次为 $\infty$、$0$、$c^{\lambda_{0}}$。
+若 $0<c<1$：$\log c<0$，极限依次为 $0$、$\infty$、$c^{\lambda_{0}}$。
+
+若 $c=1$（即 $a_{r}=b_{r}$）：展开
+$R(x)=1+\frac{d}{x}+O(1/x^{2})$，其中
+$d=(a_{r-1}-b_{r-1})/a_{r}$（$r=0$ 时 $d=0$）。
+则 $\log R(x)=d/x+O(1/x^{2})$，
+$(\lambda_{0}+\lambda_{1}x)\log R(x)\to\lambda_{1}d$，
+极限为 $e^{\lambda_{1}d}$（$d=0$ 时为 $1$，与公式一致）。$\square$
+
+\solhead{杂题}{26}
+题意：$\sum\log(1+x/n)$（$x>0$）发散；由此 $(1+x)\dots(n+x)/n!\to\infty$。
+
+$\log(1+x/n)\big/(x/n)\to1$（$n\to\infty$），而 $\sum x/n$ 发散，
+由比较判别法 $\sum\log(1+x/n)$ 发散到 $+\infty$（各项为正）。
+（或用 $\log(1+t)\ge t/(1+t)$ 得 $\log(1+x/n)\ge x/(n+x)$ 再比较。）
+乘积 $P_{n}=(1+x)\dots(n+x)/n!$ 的对数
+$\log P_{n}=\sum_{\nu=1}^{n}\log(1+x/\nu)\to\infty$，故 $P_{n}\to\infty$。$\square$
+
+\solhead{杂题}{27}
+题意：$1/(x+1)^{2}$ 的阶乘型级数展开（$x>-1$）。
+
+记 $D_{n}=\dfrac1{(x+1)^{2}}\cdot\dfrac{n!}{(x+2)\dots(x+n+1)}$
+（$D_{0}=1/(x+1)^{2}$）。则
+$D_{n+1}=D_{n}\cdot\frac{n+1}{x+n+2}$，于是
+\[
+D_{n}-D_{n+1}=D_{n}\cdot\frac{x+1}{x+n+2}
+=\frac{n!}{(x+1)(x+2)\dots(x+n+2)},
+\]
+正是级数的第 $n+1$ 项。故前 $n$ 项和 $=D_{0}-D_{n}$。
+而 $\log D_{n}=-2\log(x+1)-\sum_{k=1}^{n}\log\bigl(1+\frac{x+1}{k}\bigr)
+\to-\infty$，由第 26 题（$x+1>0$）。于是 $D_{n}\to0$，
+级数和为 $1/(x+1)^{2}$。$\square$
+
+\solhead{杂题}{28}
+题意：$Ae^{\alpha x}+Be^{\beta x}+\dots=0$（$A,B,\dots$ 多项式，
+$\alpha,\beta,\dots$ 互异实数）不能恒成立。
+
+删去恒为零的多项式项；若剩下的项非空，设 $\alpha$ 为指数中最大者，
+$A\not\equiv0$。方程两端除以 $e^{\alpha x}$：
+\[
+A(x)+\sum B(x)e^{-(\alpha-\beta)x}+\dots=0.
+\]
+每个 $B(x)e^{-(\alpha-\beta)x}\to0$（$x\to\infty$，指数衰减压倒多项式），
+故 $A(x)\to0$（$x\to\infty$），多项式只有恒为零才如此，矛盾。
+故一切系数多项式恒为零。$\square$
+
+\solhead{杂题}{29}
+题意：$a_{1}=e$、$a_{2}=e^{e^{2}}$、$a_{3}=e^{e^{e^{3}}}$、$\dots$
+比指数尺度任一成员 $e_{k}$（$e_{1}(x)=e^{x}$，$e_{k+1}=e^{e_{k}}$）增长更快。
+
+$a_{n}$ 是高为 $n$ 的指数塔、塔顶为 $n$。对它取 $k$ 次对数
+（$k<n$）：$\log^{(k)}a_{n}$ 是高为 $n-k$、塔顶为 $n$ 的塔，
+$>n$（因 $e^{t}>t$ 逐层应用）；而 $\log^{(k)}e_{k}(n)=n$。
+由 $\log$ 的单调性，$a_{n}>e_{k}(n)$（$n>k$）。
+更强地，$n>k+1$ 时 $a_{n}>e_{k+1}(n)=e^{e_{k}(n)}$，故
+$a_{n}/e_{k}(n)>e^{e_{k}(n)}/e_{k}(n)\to\infty$：
+$a_{n}$ 不仅超过、而且以无穷倍数超过指数尺度的每一成员。$\square$
+
+\solhead{杂题}{30}
+题意：$\phi(x)^{\psi(x)}$ 的求导规则及其三重幂推广（设 $\phi,\psi>0$）。
+
+$y=\phi^{\psi}$，$\log y=\psi\log\phi$，
+$y'/y=\psi'\log\phi+\psi\phi'/\phi$，即
+$y'=\psi\phi^{\psi-1}\phi'+\phi^{\psi}\log\phi\cdot\psi'$。
+右端第一项正是 $\frac{d}{dx}\phi^{\alpha}$（$\alpha$ 视为常数）
+在求导后令 $\alpha=\psi(x)$ 的结果；
+第二项正是 $\frac{d}{dx}\beta^{\psi(x)}$（$\beta$ 视为常数）
+在求导后令 $\beta=\phi(x)$ 的结果。
+
+三重幂 $y=\phi^{\theta}$，$\theta=\psi^{\chi}$：
+$\log y=\theta\log\phi$，
+$\theta'/\theta=\chi'\log\psi+\chi\psi'/\psi$，故
+\[
+y'=y\left[\theta\frac{\phi'}{\phi}
++\theta\log\phi\left(\chi'\log\psi+\chi\frac{\psi'}{\psi}\right)\right],
+\]
+即依次把 $\psi,\chi$、把 $\phi,\chi$、把 $\phi,\psi$ 视为常数
+对 $\phi$、对 $\psi$、对 $\chi$ 求导所得三项之和
+（每项求导后代回原值）。$\square$
+
+\solhead{杂题}{31}
+题意：$D^{n}e^{-x^{2}}=e^{-x^{2}}\phi_{n}(x)$ 中 $\phi_{n}$ 的次数、
+递推与根的交错性。
+
+(i)(ii) 对 $e^{-x^{2}}\phi_{n}$ 求导：
+$D\bigl(e^{-x^{2}}\phi_{n}\bigr)=e^{-x^{2}}(\phi_{n}'-2x\phi_{n})$，
+故 $\phi_{n+1}=\phi_{n}'-2x\phi_{n}$。$\phi_{0}=1$；
+归纳地，若 $\phi_{n}$ 为 $n$ 次、首项系数 $(-2)^{n}$，
+则 $-2x\phi_{n}$ 为 $n+1$ 次、首项系数 $(-2)^{n+1}$，
+$\phi_{n}'$ 次数较低，故 $\phi_{n+1}$ 为 $n+1$ 次。
+
+(iii) 归纳证明 $\phi_{n}$ 有 $n$ 个互异实根且与 $\phi_{n-1}$ 的根交错。
+$n=1$：$\phi_{1}=-2x$，根为 $0$。设 $\phi_{n}$ 的根为
+$r_{1}<\dots<r_{n}$（互异实根）。在 $r_{i}$ 处
+$\phi_{n+1}(r_{i})=\phi_{n}'(r_{i})$，而 $\phi_{n}'$ 在相邻单根处符号交替，
+故 $\phi_{n+1}$ 在每对相邻 $r_{i},r_{i+1}$ 之间有一根，共 $n-1$ 根。
+在最大根 $r_{n}$ 处 $\phi_{n}'(r_{n})$ 与 $\phi_{n}$ 的首项系数同号，
+而 $x\to+\infty$ 时 $\phi_{n+1}$ 与之反号（首项系数乘了 $-2$），
+故 $\phi_{n+1}$ 在 $r_{n}$ 右侧有一根；同理在 $r_{1}$ 左侧有一根。
+合计 $n+1$ 个互异实根，且 $\phi_{n}$ 的根逐一分隔它们。$\square$
+
+\solhead{杂题}{32}
+题意：函数方程 $f(xy)=f(x)f(y)$ 与 $f(x+y)+f(x-y)=2f(x)f(y)$ 的可微解。
+
+第一式设定义于 $x>0$。$x=y=1$ 得 $f(1)=0$ 或 $1$；
+若 $f(1)=0$，则 $f(x)=f(x)f(1)\equiv0$。
+否则 $f$ 处处不为零（若 $f(x_{0})=0$，则
+$f(x)=f(x/x_{0})f(x_{0})\equiv0$）。
+对 $y$ 求导并令 $y=1$：$xf'(x)=f(x)f'(1)$。
+记 $a=f'(1)$，则 $(\log|f|)'=a/x$，$f(x)=Cx^{a}$，
+由 $f(1)=1$ 得 $C=1$，即 $f(x)=x^{a}$（外加零解，原书未述）。
+
+第二式设 $f$ 三阶可微。$x=y=0$ 得 $f(0)=0$ 或 $1$；
+若 $f(0)=0$，令 $y=0$ 得 $2f(x)=2f(x)f(0)=0$，$f\equiv0$。
+设 $f(0)=1$。对 $y$ 求导：
+$f'(x+y)-f'(x-y)=2f(x)f'(y)$，令 $y=0$ 得 $f'(0)=0$。
+再求导：$f''(x+y)+f''(x-y)=2f(x)f''(y)$，令 $y=0$ 得
+$f''(x)=f''(0)f(x)$。记 $k=f''(0)$，解 ODE
+$f''=kf$、$f(0)=1$、$f'(0)=0$：
+$k=a^{2}>0$ 时 $f=\cosh ax$；$k=-a^{2}<0$ 时 $f=\cos ax$；
+$k=0$ 时 $f\equiv1$（即 $a=0$ 的两式共同情形）。
+（题面提示的展开式是同一论证的差商版本。）$\square$
+
+\solhead{杂题}{33}
+题意：$x^{\sin(1/x)}$、$x^{\sin^{2}(1/x)}$、$x^{\operatorname{cosec}(1/x)}$
+当 $x\to+0$ 的性态。
+
+写成 $\exp\{(\text{指数})\log x\}$，$\log x\to-\infty$。
+
+$x^{\sin(1/x)}$：沿 $x=1/(2\pi n+\pi/2)$（$\sin(1/x)=1$）值为 $x\to0$；
+沿 $x=1/(2\pi n+3\pi/2)$（$\sin=-1$）值为 $1/x\to\infty$；
+沿 $x=1/(n\pi)$ 值为 $1$。无极限，$\liminf=0$、$\limsup=+\infty$，
+在 $[x,1/x]$ 内无界振荡。
+
+$x^{\sin^{2}(1/x)}$：指数在 $[0,1]$ 内，值在 $[x,1]$ 内；
+$\sin(1/x)=0$ 处值为 $1$，$\sin(1/x)=\pm1$ 处值为 $x\to0$。
+无极限，$\liminf=0$、$\limsup=1$。
+
+$x^{\operatorname{cosec}(1/x)}$：在 $\sin(1/x)=0$ 即 $x=1/(n\pi)$ 处无定义，
+这些点在 $0$ 处聚积；在其定义域上指数 $\operatorname{cosec}(1/x)$
+可取任意大的正、负值。$\sin(1/x)=1$ 处值为 $x\to0$，
+$\sin(1/x)=-1$ 处值为 $1/x\to\infty$，靠近无定义点时更可任意小或任意大。
+无极限，$\liminf=0$、$\limsup=+\infty$。$\square$
+
+\solhead{杂题}{34}
+题意：描绘 $y=\tan x\,e^{\tan x}$ 与 $y=\sin x\log\tan\frac12x$。
+
+前者以 $\pi$ 为周期，定义于 $x\ne\pi/2+k\pi$。
+令 $t=\tan x$，在每一支上 $t$ 从 $-\infty$ 严格递增到 $+\infty$，
+$y=te^{t}$：$t\to-\infty$ 时 $y\to0^{-}$；$y$ 在 $t=-1$
+（$x=-\pi/4+k\pi$）处取极小值 $-1/e$；在 $x=k\pi$ 处为 $0$；
+$t\to+\infty$ 时 $y\to+\infty$。$y'=\sec^{2}x\,e^{t}(1+t)$ 与 $1+t$ 同号。
+竖直渐近线 $x=\pi/2+k\pi$：左侧 $y\to+\infty$，右侧 $y\to0^{-}$。
+
+后者定义于 $\tan(x/2)>0$，即 $x\in(2k\pi,(2k+1)\pi)$，以 $2\pi$ 为周期。
+在 $(0,\pi)$ 上：$\sin x>0$；$\log\tan(x/2)$ 在 $x<\pi/2$ 时为负、
+$x=\pi/2$ 时为零、$x>\pi/2$ 时为正。
+$y(\pi-x)=-y(x)$（因 $\tan\frac{\pi-x}2=\cot\frac{x}2$），
+曲线关于点 $(\pi/2,0)$ 中心对称。
+$x\to0^{+}$ 时 $y\sim x\log(x/2)\to0^{-}$；$x\to\pi^{-}$ 时 $y\to0^{+}$。
+$y'=1+\cos x\log\tan\frac{x}2$
+（因 $\frac{d}{dx}\log\tan\frac{x}2=1/\sin x$）。
+在 $(0,\pi/2)$ 上 $\cos x\log\tan\frac{x}2$ 严格递增
+（导数 $-\sin x\log\tan\frac{x}2+\cos x/\sin x>0$），
+从 $-\infty$ 增至 $0$，故 $y'=0$ 恰有一解 $x\approx0.59$，
+为极小点，$y_{\min}\approx-0.66$；由对称性在
+$x\approx\pi-0.59$ 处有极大值 $\approx0.66$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.25]
+\draw[->,deepblue,thick] (-1.7,0) -- (1.7,0) node[right] {$x$};
+\draw[->,deepblue,thick] (0,-1.1) -- (0,2.3) node[above] {$y$};
+\draw[softred,dashed] (1.571,-1.0) -- (1.571,2.2);
+\draw[softred,dashed] (-1.571,-1.0) -- (-1.571,2.2);
+\draw[very thick,deepblue,domain=-1.45:1.08,samples=120]
+  plot (\x,{0.18*tan(deg(\x))*exp(tan(deg(\x)))});
+\fill[softorange] (-0.785,-0.07) circle (2.2pt);
+\node[deepblue] at (-0.85,1.75) {$y=\tan x\,e^{\tan x}$};
+\node[softorange,below] at (-0.785,-0.15) {极小 $-1/e$};
+\node[softred,right] at (1.62,1.9) {渐近线};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.25]
+\draw[->,deepblue,thick] (-0.3,0) -- (3.6,0) node[right] {$x$};
+\draw[->,deepblue,thick] (0,-1.15) -- (0,1.15) node[above] {$y$};
+\draw[very thick,softgreen,domain=0.06:3.08,samples=160]
+  plot (\x,{sin(deg(\x))*ln(tan(deg(\x/2)))});
+\fill[softorange] (1.571,0) circle (2.2pt);
+\node[softgreen] at (1.57,-1.05) {$y=\sin x\log\tan\frac{x}{2}$};
+\node[softorange,above] at (1.571,0.78) {$(\pi/2,0)$ 对称中心};
+\node[deepblue] at (3.14,-0.28) {$\pi$};
+\end{tikzpicture}
+\caption{第 34 题两条曲线（示意图；左图纵轴经压缩）}
+\end{figure}
+
+\solhead{杂题}{35}
+题意：$e^{x}=ax+b$ 的实根个数。
+
+记 $g(x)=e^{x}-ax-b$。$a<0$ 时 $g'(x)=e^{x}-a>0$，
+$g$ 严格递增，$x\to-\infty$ 时 $g\to-\infty$、$x\to\infty$ 时
+$g\to\infty$，恰一根。$a=0$ 时方程为 $e^{x}=b$：
+$b>0$ 时一根 $x=\log b$，$b\le0$ 时无根。
+$a>0$ 时 $g'$ 在 $x=\log a$ 处为零，$g$ 在该处取极小值
+$g(\log a)=a-a\log a-b$；$g$ 两端都趋于 $+\infty$。
+故极小值 $<0$（即 $a\log a>b-a$）时两根；
+$=0$（即 $a\log a=b-a$，原书遗漏此情形）时一根（切触）；
+$>0$（即 $a\log a<b-a$）时无根。$\square$
+
+\solhead{杂题}{36}
+题意：$e^{x}=ax^{2}+2bx+c$ 的实根个数（图形讨论）。
+
+记 $g(x)=e^{x}-ax^{2}-2bx-c$，$g''(x)=e^{x}-2a$。
+
+$a>0$：$x\to-\infty$ 时 $g\to-\infty$（$-ax^{2}$ 主导），
+$x\to\infty$ 时 $g\to\infty$（指数主导）。
+$g'$ 先减后增（拐点在 $x=\log2a$），
+$g'\to+\infty$ 于两端，极小值
+$g'(\log2a)=2a-2a\log2a-2b$。
+若此值 $\ge0$，$g$ 严格递增，恰一根。
+若 $<0$，$g$ 有局部极大点 $x_{1}$ 与局部极小点 $x_{2}$
+（$x_{1}<\log2a<x_{2}$）：$g(x_{1})g(x_{2})<0$ 时三根；
+$=0$ 时两根（一为二重根，即直线与曲线相切的临界情形，
+由 $e^{x}=ax^{2}+2bx+c$ 与 $e^{x}=2ax+2b$ 联立刻画）；
+$>0$ 时一根。
+
+$a<0$：$g''(x)=e^{x}-2a>0$ 恒成立，$g$ 严格凸；
+$x\to\pm\infty$ 时 $g\to+\infty$；$g'$ 严格递增、恰一零点，
+$g$ 恰一极小点。极小值 $>0$、$=0$、$<0$ 时分别有零个、一个、两个实根。
+（$a=0$ 化为第 35 题。）$\square$
+
+\solhead{杂题}{37}
+题意：曲线 $y=\frac1x\log\frac{e^{x}-1}{x}$ 的对称性、单调性与方程
+$y=\alpha$ 的根。
+
+$x=0$ 处原式无定义，按极限赋值 $y(0)=1/2$ 延拓
+（$\alpha=1/2$ 时的“根”$x=0$ 是延拓意义下的，见译文勘误）。
+\[
+y-\frac12=\frac1x\log\frac{\sinh(x/2)}{x/2},
+\]
+右端为奇函数（$\sinh t/t$ 为偶函数），故曲线关于 $(0,1/2)$ 中心对称。
+求导得
+\[
+y'=\frac1{x^{2}}\Bigl\{\frac12x\coth\frac12x-1
+-\log\frac{\sinh(x/2)}{x/2}\Bigr\}.
+\]
+记大括号内为 $B(x)$：$B$ 为偶函数，$B(0)=0$（取极限），
+\[
+B'(x)=\frac1x\left\{1-\left(\frac{x/2}{\sinh(x/2)}\right)^{2}\right\}
+\]
+与 $x$ 同号（因 $|\sinh t|>|t|$），故 $B(x)>0$（$x\ne0$），
+$y'>0$ 恒成立，$y$ 严格递增。
+$x\to\infty$ 时 $y=1-\frac{\log x}{x}+o(1/x)\to1^{-}$；
+由对称性 $x\to-\infty$ 时 $y\to0^{+}$。
+故值域为 $(0,1)$：方程 $y=\alpha$ 当且仅当 $0<\alpha<1$ 时有唯一
+（延拓意义下）根，且 $y-1/2$ 与 $x$ 同号，
+即根的符号与 $\alpha-1/2$ 相同。$\square$
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=0.55,yscale=2.4]
+\draw[->,deepblue,thick] (-4.4,0) -- (4.4,0) node[right] {$x$};
+\draw[->,deepblue,thick] (0,-0.25) -- (0,1.35) node[above] {$y$};
+\draw[softred,dashed] (-4.3,1) -- (4.3,1) node[right] {$y=1$};
+\draw[softred,dashed] (-4.3,0) -- (4.3,0);
+\draw[very thick,deepblue,domain=-4.2:-0.15,samples=120]
+  plot (\x,{ln((exp(\x)-1)/\x)/\x});
+\draw[very thick,deepblue,domain=0.15:4.2,samples=120]
+  plot (\x,{ln((exp(\x)-1)/\x)/\x});
+\fill[softorange] (0,0.5) circle (2.4pt);
+\node[softorange,below right] at (0.12,0.42) {对称中心 $(0,\frac12)$};
+\node[deepblue] at (2.9,0.78) {$y=\frac1x\log\frac{e^{x}-1}{x}$};
+\end{tikzpicture}
+\caption{第 37 题曲线（示意图）：严格递增，值域 $(0,1)$}
+\end{figure}
+
+\solhead{杂题}{38}
+题意：曲线 $y=e^{1/x}\sqrt{x^{2}+2x}$ 与方程 $y=\alpha$ 的根。
+
+定义域：$x^{2}+2x\ge0$ 且 $x\ne0$，即 $x\le-2$ 或 $x>0$；
+$y\ge0$，$y(-2)=0$，其余处 $y>0$。
+$x<-2$ 或 $x>0$ 时
+\[
+\frac{d}{dx}\log y=-\frac1{x^{2}}+\frac{x+1}{x(x+2)}
+=\frac{x^{2}-2}{x^{2}(x+2)}.
+\]
+$x>0$ 分支：导数符号与 $x^{2}-2$ 相同，$y$ 在 $(0,\sqrt2)$ 递减、
+$(\sqrt2,\infty)$ 递增，极小值
+$a=y(\sqrt2)=e^{1/\sqrt2}\sqrt{2+2\sqrt2}$；
+$x\to0^{+}$ 时 $y\to\infty$（$e^{1/x}$ 压倒 $\sqrt{2x}$），
+$x\to\infty$ 时 $y\sim x+2\to\infty$。
+$x<-2$ 分支：分母 $x+2<0$、$x^{2}-2>0$，导数恒负，
+$y$ 严格递减；$x\to-\infty$ 时 $y\sim|x|\to\infty$，
+$x\to-2^{-}$ 时 $y\to0^{+}$。
+
+于是：$\alpha<0$ 无根；$\alpha=0$ 一根 $x=-2$（原书未述）；
+$0<\alpha<a$ 一负根；$\alpha=a$ 一负根加 $x=\sqrt2$ 处二重正根
+（原书未述）；$\alpha>a$ 一负根加两正根。$\square$
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[->,deepblue,thick] (-5.2,0) -- (5.2,0) node[right] {$x$};
+\draw[->,deepblue,thick] (0,-0.4) -- (0,4.6) node[above] {$y$};
+\draw[very thick,softpurple,domain=-5:-2.02,samples=100]
+  plot (\x,{0.72*exp(1/\x)*sqrt(\x*\x+2*\x)});
+\draw[very thick,deepblue,domain=0.7:5,samples=140]
+  plot (\x,{0.72*exp(1/\x)*sqrt(\x*\x+2*\x)});
+\fill[softorange] (-2,0) circle (2.4pt);
+\fill[softorange] (1.414,3.21) circle (2.4pt);
+\node[softorange,below] at (-2,-0.15) {$x=-2$};
+\node[softorange,right] at (1.5,3.21) {极小值 $a$（$x=\sqrt2$）};
+\node[softpurple] at (-4.1,2.75) {负分支};
+\node[deepblue] at (4.1,4.15) {正分支};
+\end{tikzpicture}
+\caption{第 38 题曲线（示意图；纵轴经压缩）}
+\end{figure}
+
+\solhead{杂题}{39}
+题意：$f_{n}(x)=1+x+\dots+x^{n}/n!=0$ 的实根：$n$ 奇时一根，$n$ 偶时无根。
+
+$f_{n}'=f_{n-1}$。对 $n$ 归纳。$f_{0}\equiv1$ 无根且恒正；
+$f_{1}=1+x$ 一根。设结论对 $n-1$ 成立。
+$n$ 为偶数：$f_{n-1}$（奇次）恰一根 $c$、严格递增，
+故 $f_{n}$ 在 $c$ 处取全局极小值
+$f_{n}(c)=f_{n-1}(c)+c^{n}/n!=c^{n}/n!>0$
+（$c\ne0$，因 $f_{n-1}(0)=1$）。故 $f_{n}>0$ 处处成立，无根。
+$n$ 为奇数：$f_{n-1}$（偶次）无根且 $f_{n-1}(0)=1>0$，
+故 $f_{n}'=f_{n-1}>0$ 处处成立，$f_{n}$ 严格递增，
+两端趋于 $\mp\infty$，恰一根。$\square$
+
+\solhead{杂题}{40}
+题意：$a,b>0$ 近乎相等时 $\log(a/b)\approx\frac12(a-b)(1/a+1/b)$，
+误差约 $\frac16\{(a-b)/a\}^{3}$。
+
+令 $t=(a-b)/(a+b)$，则 $a/b=(1+t)/(1-t)$，$|t|<1$，对数级数给出
+\[
+\log\frac{a}{b}=\log\frac{1+t}{1-t}
+=2\Bigl(t+\frac{t^{3}}3+\frac{t^{5}}5+\dots\Bigr).
+\]
+而 $\frac12(a-b)(1/a+1/b)=\frac12\bigl(\frac{a}{b}-\frac{b}{a}\bigr)
+=\frac{2t}{1-t^{2}}=2(t+t^{3}+t^{5}+\dots)$。
+两式相减，近似式超出真值
+\[
+2\Bigl(\frac23t^{3}+\frac45t^{5}+\dots\Bigr)
+=\frac43t^{3}+O(t^{5}).
+\]
+$a\approx b$ 时 $t=(a-b)/(a+b)\approx(a-b)/(2a)$，
+误差 $\approx\frac43\cdot\frac{(a-b)^{3}}{8a^{3}}
+=\frac16\{(a-b)/a\}^{3}$（带符号；$a>b$ 时近似式偏大）。
+此即纳皮尔计算对数所用的公式。$\square$
+
+\solhead{杂题}{41}
+题意：级数乘法求 $\frac12\{\log(1+x)\}^{2}$ 与 $\frac12(\arctan x)^{2}$
+的展开（$|x|<1$，级数绝对收敛，柯西乘积合法）。
+
+$\log(1+x)=\sum_{k\ge1}(-1)^{k-1}x^{k}/k$。
+$x^{m}$（$m\ge2$）在平方中的系数为
+$\sum_{k=1}^{m-1}\frac{(-1)^{m}}{k(m-k)}$
+（符号 $(-1)^{k-1}(-1)^{m-k-1}=(-1)^{m}$）。
+由 $\frac1{k(m-k)}=\frac1m\bigl(\frac1k+\frac1{m-k}\bigr)$，
+该和 $=(-1)^{m}\frac{2}{m}H_{m-1}$，取半得
+$(-1)^{m}H_{m-1}/m$。$m=2,3,4$ 即
+$\frac12x^{2}-\frac13(1+\frac12)x^{3}
++\frac14(1+\frac12+\frac13)x^{4}-\dots$。
+
+$\arctan x=\sum_{k\ge0}(-1)^{k}x^{2k+1}/(2k+1)$。
+$x^{2m}$（$m\ge1$）在平方中的系数为
+$(-1)^{m-1}\sum_{p=0}^{m-1}\frac1{(2p+1)(2m-2p-1)}$。
+由 $\frac1{(2p+1)(2m-(2p+1))}
+=\frac1{2m}\bigl(\frac1{2p+1}+\frac1{2m-2p-1}\bigr)$，
+求和得 $\frac1m\sum_{\text{奇数 }j<2m}\frac1j$，取半并带符号得
+$\frac{(-1)^{m-1}}{2m}\bigl(1+\frac13+\dots+\frac1{2m-1}\bigr)$。
+$m=1,2,3$ 即题面展开。$\square$
+
+\solhead{杂题}{42}
+题意：$(1+\alpha x)^{1/x}$ 当 $x\to0$ 的展开。
+\textbf{原书右端 $a$ 应为 $\alpha$}（见译文勘误），以下按 $\alpha$ 证明。
+
+\[
+\log(1+\alpha x)^{1/x}=\frac1x\log(1+\alpha x)
+=\alpha-\frac{\alpha^{2}}2x+\frac{\alpha^{3}}3x^{2}+O(x^{3}).
+\]
+故 $(1+\alpha x)^{1/x}
+=e^{\alpha}\exp\bigl(-\frac{\alpha^{2}}2x+\frac{\alpha^{3}}3x^{2}+O(x^{3})\bigr)
+=e^{\alpha}\Bigl[1-\frac{\alpha^{2}}2x
++\Bigl(\frac{\alpha^{3}}3+\frac{\alpha^{4}}8\Bigr)x^{2}+o(x^{2})\Bigr]$，
+而 $\frac{\alpha^{3}}3+\frac{\alpha^{4}}8
+=\frac1{24}(8+3\alpha)\alpha^{3}$，即所求式
+（$\alpha\ne0$ 时 $o(x^{2})$ 可写成该系数乘 $x^{2}\epsilon_{x}$；
+$\alpha=0$ 时两端恒为 $1$）。$\square$
+% ERRATA: 原书第42题右端 a 与 alpha 混用，a 应为 alpha。
+
+\solhead{杂题}{43}
+题意：$\log\bigl(1+x+\dots+x^{n}/n!\bigr)$ 展开的前 $n+2$ 项。
+
+记 $S_{n}=\sum_{k=0}^{n}x^{k}/k!$。泰勒余项的积分形式
+$e^{x}-S_{n}=\int_{0}^{x}\frac{(x-t)^{n}}{n!}e^{t}\,dt$ 给出
+\[
+w:=1-e^{-x}S_{n}=e^{-x}(e^{x}-S_{n})
+=\int_{0}^{x}\frac{u^{n}}{n!}e^{-u}\,du
+=\sum_{j=0}^{\infty}\frac{(-1)^{j}x^{n+1+j}}{n!\,j!\,(n+1+j)}
+\]
+（代换 $u=x-t$ 后逐项积分）。
+于是 $\log S_{n}=x+\log(1-w)=x-w+O(w^{2})$，
+$w=O(x^{n+1})$，$w^{2}=O(x^{2n+2})$。
+取 $w$ 中至 $x^{2n+1}$ 的项（$j=0,\dots,n$）：
+\[
+\log S_{n}=x-\frac{x^{n+1}}{n!}
+\left\{\frac1{n+1}-\frac{x}{1!(n+2)}+\dots
++(-1)^{n}\frac{x^{n}}{n!(2n+1)}\right\}+O(x^{2n+2}),
+\]
+即题面所列前 $n+2$ 个非零项（中间 $x^{2},\dots,x^{n}$ 系数为零）。$\square$
+
+\solhead{杂题}{44}
+题意：$\exp(-x-x^{2}/2-\dots-x^{n}/n)$ 展开的开头几项。
+
+$|x|<1$ 时 $-\log(1-x)=\sum_{k=1}^{n}x^{k}/k+\sum_{k>n}x^{k}/k$，故
+\begin{align*}
+\exp\Bigl(-\sum_{k=1}^{n}\frac{x^{k}}k\Bigr)
+&=(1-x)\exp\Bigl(\sum_{k>n}\frac{x^{k}}k\Bigr)\\
+&=(1-x)\left[1+\frac{x^{n+1}}{n+1}+\dots
++\frac{x^{2n+1}}{2n+1}
++O(x^{2n+2})\right],
+\end{align*}
+因尾和的平方为 $O(x^{2n+2})$。乘以 $(1-x)$：
+$=1-x+\frac{x^{n+1}}{n+1}
++\sum_{j=n+2}^{2n+1}\bigl(\frac1j-\frac1{j-1}\bigr)x^{j}
++O(x^{2n+2})$。
+$\frac1j-\frac1{j-1}=-\frac1{j(j-1)}$，令 $j=n+s+1$（$s=1,\dots,n$）
+即得题面公式（$x^{2},\dots,x^{n}$ 系数为零；$n=1$ 时
+$x^{2}$ 项即 $\frac{x^{2}}2$，公式仍成立）。$\square$
+
+\solhead{杂题}{45}
+题意：二项式级数系数乘 $k^{2}$、$k^{3}$ 后的和（$|x|<1$）。
+
+$(1-x)^{-1/3}=\sum_{k\ge0}c_{k}x^{k}$，其中
+$c_{k}=\frac{1\cdot4\cdots(3k-2)}{3\cdot6\cdots3k}$（$c_{0}=1$）。
+题面两级数分别是 $\sum c_{k}k^{2}x^{k}$ 与 $\sum c_{k}k^{3}x^{k}$。
+记算子 $\theta=x\frac{d}{dx}$，则 $\theta\sum c_{k}x^{k}=\sum kc_{k}x^{k}$，
+$\theta^{2}$、$\theta^{3}$ 给出 $k^{2}$、$k^{3}$ 的版本；
+$|x|\le r<1$ 上一致收敛保证逐项求导合法。
+$f=(1-x)^{-1/3}$，$f'=\frac13(1-x)^{-4/3}$，
+$\theta f=\frac{x}{3(1-x)^{4/3}}$，
+\[
+\theta^{2}f=x\frac{d}{dx}\frac{x}{3(1-x)^{4/3}}
+=\frac{x(x+3)}{9(1-x)^{7/3}},
+\]
+（求导：$\frac{d}{dx}\frac{x}{3(1-x)^{4/3}}
+=(1-x)^{-7/3}\bigl(\frac13+\frac{x}9\bigr)$。）
+再施 $\theta$：
+\[
+\theta^{3}f=x\frac{d}{dx}\frac{x(x+3)}{9(1-x)^{7/3}}
+=\frac{x(x^{2}+18x+9)}{27(1-x)^{10/3}},
+\]
+通分验证分子：
+$\frac{x}{9}(1-x)^{-10/3}\bigl[(2x+3)(1-x)+\frac73x(x+3)\bigr]
+=\frac{x}{9}(1-x)^{-10/3}\cdot\frac13(x^{2}+18x+9)$。$\square$
+
+\solhead{杂题}{46}
+题意：五个反常积分（$a,b>0$，公式设 $a\ne b$；$a=b$ 时取极限）
+及由此推出的四个函数的正性。
+
+(i) 部分分式
+$\frac1{(x+a)(x+b)}=\frac1{b-a}\bigl(\frac1{x+a}-\frac1{x+b}\bigr)$，
+$\int_{0}^{R}=\frac1{b-a}\log\frac{(R+a)b}{(R+b)a}
+\to\frac1{a-b}\log\frac{a}{b}$。
+
+(ii) 对 (i) 关于 $b$ 求导（被积函数对 $b$ 的导数为
+$-1/\{(x+a)(x+b)^{2}\}$，积分号下求导由一致收敛合法）：
+积分 $=-\frac{d}{db}\frac{\log(a/b)}{a-b}
+=\frac{a-b-b\log(a/b)}{b(a-b)^{2}}$。
+
+(iii) $x=(x+b)-b$，故积分 $=$ (i) $-b\times$(ii)
+$=\frac{\log(a/b)}{a-b}-\frac{a-b-b\log(a/b)}{(a-b)^{2}}
+=\frac{a\log(a/b)-a+b}{(a-b)^{2}}$。
+
+(iv) 部分分式
+$\frac1{(x+a)(x^{2}+b^{2})}
+=\frac1{a^{2}+b^{2}}\bigl[\frac1{x+a}+\frac{a-x}{x^{2}+b^{2}}\bigr]$。
+$\int_{0}^{R}$ 中对数项
+$\log\frac{R+a}{a}-\frac12\log\frac{R^{2}+b^{2}}{b^{2}}
+\to-\log\frac{a}{b}$，反正切项 $\frac{a}{b}\arctan\frac{R}{b}
+\to\frac{\pi a}{2b}$，合计即题面公式。
+
+(v) 部分分式
+$\frac{x}{(x+a)(x^{2}+b^{2})}
+=\frac1{a^{2}+b^{2}}\bigl[-\frac{a}{x+a}+\frac{ax+b^{2}}{x^{2}+b^{2}}\bigr]$，
+同理对数项 $\to a\log\frac{a}{b}$、反正切项 $\to\frac{\pi b}{2}$。
+
+正性：在 (ii)--(v) 中取 $b=1$（$a\ne1$），被积函数恒正故积分 $>0$，
+分子分别给出 $a-1-\log a>0$、$a\log a-a+1>0$、
+$\frac12\pi a-\log a>0$、$\frac12\pi+a\log a>0$。
+$a=1$ 时前两个表达式为 $0$（原书“对一切正 $a$ 为正”应改为非负，
+见译文勘误），后两个为 $\frac\pi2>0$。
+独立验证：$\log a\le a-1$ 是熟知不等式；
+$a\log a-a+1$ 导数为 $\log a$，在 $a=1$ 处取极小值 $0$；
+$\frac12\pi a-\log a$ 导数为 $\frac\pi2-\frac1a$，
+极小值在 $a=2/\pi$ 处为 $1-\log\frac2\pi>0$；
+$\frac12\pi+a\log a$ 导数为 $\log a+1$，
+极小值在 $a=1/e$ 处为 $\frac\pi2-\frac1e>0$。$\square$
+
+\solhead{杂题}{47}
+题意：$\int_{0}^{\infty}dx/(\alpha x^{2}+2\beta x+\gamma)$ 的值与收敛情形。
+\textbf{原书第一式少因子 $2$}（见译文勘误），以下给出更正后的值。
+
+设 $\Delta=\beta^{2}-\alpha\gamma>0$，$\alpha,\beta,\gamma>0$。
+原函数
+$\frac1{\sqrt\Delta}\log\frac{\alpha x+\beta-\sqrt\Delta}{\alpha x+\beta+\sqrt\Delta}$
+（求导验证），在 $0$ 与 $\infty$ 处取值：
+积分 $=\frac1{\sqrt\Delta}\log\frac{\beta+\sqrt\Delta}{\beta-\sqrt\Delta}
+=\frac2{\sqrt\Delta}\log\frac{\beta+\sqrt\Delta}{\sqrt{\alpha\gamma}}$，
+末步用 $(\beta-\sqrt\Delta)(\beta+\sqrt\Delta)=\alpha\gamma$。
+原书右端是此值的一半。
+
+设 $D=\alpha\gamma-\beta^{2}>0$，$\alpha>0$。配方：
+分母 $=\alpha\bigl[(x+\beta/\alpha)^{2}+D/\alpha^{2}\bigr]$，
+\[
+\int_{0}^{\infty}=\frac1{\sqrt D}
+\left[\arctan\frac{\alpha x+\beta}{\sqrt D}\right]_{0}^{\infty}
+=\frac1{\sqrt D}\Bigl(\frac\pi2-\arctan\frac{\beta}{\sqrt D}\Bigr)
+=\frac1{\sqrt D}\arctan\frac{\sqrt D}{\beta},
+\]
+末步反正切取 $(0,\pi)$ 内的值（$\beta>0$ 时为通常的余角关系，
+$\beta<0$ 时取钝角值，$\beta=0$ 时为 $\pi/2$，公式以极限理解）。
+
+其他情形：$\alpha,\beta,\gamma>0$ 且 $\beta^{2}=\alpha\gamma$ 时
+分母 $=\alpha(x+\beta/\alpha)^{2}$，积分 $=1/\beta=1/\sqrt{\alpha\gamma}$，
+收敛。$\alpha,\gamma<0$ 的情形是上述情形整体变号
+（$\beta$ 符号相应）：积分取负值，如 $\alpha=\gamma=-1,\beta=0$ 时为 $-\pi/2$；
+$\beta^{2}>\alpha\gamma$ 且两根皆负时值为
+$-\frac2{\sqrt\Delta}\log\frac{|\beta|+\sqrt\Delta}{\sqrt{\alpha\gamma}}$。
+其余情形或分母在 $[0,\infty)$ 上有零点（不可积的极点），
+或 $\alpha=0$ 时被积函数 $\sim1/(2\beta x)$ 在无穷远（或原点）发散，
+积分发散。故真正不同的收敛情形就是：分母在 $[0,\infty)$ 上不变号
+且 $\alpha\ne0$，即上述诸例。$\square$
+% ERRATA: 原书第47题第一式右端少因子2。
+
+\solhead{杂题}{48}
+题意：$\int_{1}^{\infty}dx/\{(x+a)\sqrt{x^{2}-1}\}$（$a>-1$）的变换与值。
+
+$x=\cosh t$（$t\ge0$）：$dx=\sinh t\,dt$，$\sqrt{x^{2}-1}=\sinh t$，
+积分 $=\int_{0}^{\infty}\frac{dt}{\cosh t+a}$。
+再令 $u=e^{t}$，$\cosh t=(u+1/u)/2$，$dt=du/u$，
+积分 $=2\int_{1}^{\infty}\frac{du}{u^{2}+2au+1}$。
+
+$-1<a<1$：分母 $=(u+a)^{2}+1-a^{2}$，
+积分 $=\frac2{\sqrt{1-a^{2}}}
+\bigl[\frac\pi2-\arctan\frac{1+a}{\sqrt{1-a^{2}}}\bigr]
+=\frac2{\sqrt{1-a^{2}}}\arctan\sqrt{\frac{1-a}{1+a}}$
+（余角关系 $\arctan\frac{1+a}{\sqrt{1-a^{2}}}
++\arctan\sqrt{\frac{1-a}{1+a}}=\frac\pi2$）。
+
+$a>1$：部分分式得原函数
+$\frac1{\sqrt{a^{2}-1}}\log\frac{u+a-\sqrt{a^{2}-1}}{u+a+\sqrt{a^{2}-1}}$，
+在 $1$ 与 $\infty$ 处取值并化简
+（用 $(\sqrt{a+1}\pm\sqrt{a-1})^{2}=2a\pm2\sqrt{a^{2}-1}$）
+得题面两式，第二式由
+$2\operatorname{argtanh}z=\log\frac{1+z}{1-z}$。
+
+$a=1$：积分 $=2\int_{1}^{\infty}\frac{du}{(u+1)^{2}}=1$，
+且两端公式当 $a\to1^{\pm}$ 时都趋于 $1$（如
+$\arctan\sqrt{(1-a)/(1+a)}\sim\sqrt{(1-a)/2}$），故值连续地延拓为 $1$。$\square$
+
+\solhead{杂题}{49}
+题意：$\int_{0}^{\infty}dx/\{(x+a)\sqrt{x^{2}+1}\}$（$a>0$）的值。
+
+$x=\sinh t$：$dx=\cosh t\,dt$，$\sqrt{x^{2}+1}=\cosh t$，
+积分 $=\int_{0}^{\infty}\frac{dt}{\sinh t+a}$。
+$u=e^{t}$，$\sinh t=(u-1/u)/2$，积分
+$=2\int_{1}^{\infty}\frac{du}{u^{2}+2au-1}$。
+分母 $=(u+a)^{2}-(a^{2}+1)$，原函数
+$\frac1{\sqrt{a^{2}+1}}\log\frac{u+a-\sqrt{a^{2}+1}}{u+a+\sqrt{a^{2}+1}}$，
+在 $1$ 与 $\infty$ 处取值：
+\[
+\frac1{\sqrt{a^{2}+1}}
+\log\frac{a+1+\sqrt{a^{2}+1}}{a+1-\sqrt{a^{2}+1}}
+=\frac2{\sqrt{a^{2}+1}}\operatorname{argtanh}\frac{\sqrt{a^{2}+1}}{a+1},
+\]
+末步用 $2\operatorname{argtanh}z=\log\frac{1+z}{1-z}$。$\square$
+
+\solhead{杂题}{50}
+题意：$\int_{0}^{1}\arctan x\,dx=\frac\pi4-\frac12\log2$。
+
+分部积分：
+$\int_{0}^{1}\arctan x\,dx
+=[x\arctan x]_{0}^{1}-\int_{0}^{1}\frac{x\,dx}{1+x^{2}}
+=\frac\pi4-\frac12\bigl[\log(1+x^{2})\bigr]_{0}^{1}
+=\frac\pi4-\frac12\log2$。$\square$
+
+\solhead{杂题}{51}
+题意：$\int_{-1}^{1}dx/\sqrt{(1-2\alpha x+\alpha^{2})(1-2\beta x+\beta^{2})}$
+（$0<\alpha,\beta<1$）。
+
+令 $x=2s-1$，则
+$1-2\alpha x+\alpha^{2}=(1+\alpha)^{2}-4\alpha s
+=(1+\alpha)^{2}(1-As)$，其中 $A=\frac{4\alpha}{(1+\alpha)^{2}}$；
+同理另一因子 $=(1+\beta)^{2}(1-Bs)$，$B=\frac{4\beta}{(1+\beta)^{2}}$。
+$dx=2\,ds$，积分
+\[
+=\frac2{(1+\alpha)(1+\beta)}\int_{0}^{1}\frac{ds}{\sqrt{(1-As)(1-Bs)}}.
+\]
+原函数：$\frac{d}{ds}\log\bigl(\sqrt{A(1-Bs)}+\sqrt{B(1-As)}\bigr)
+=-\frac{\sqrt{AB}}{2\sqrt{(1-As)(1-Bs)}}$（直接求导验证），故
+\[
+\int_{0}^{1}\frac{ds}{\sqrt{(1-As)(1-Bs)}}
+=\frac2{\sqrt{AB}}
+\log\frac{\sqrt A+\sqrt B}{\sqrt{A(1-B)}+\sqrt{B(1-A)}}.
+\]
+$\sqrt A=\frac{2\sqrt\alpha}{1+\alpha}$，$1-A=\frac{(1-\alpha)^{2}}{(1+\alpha)^{2}}$，
+代入化简：分子 $\sqrt A+\sqrt B
+=\frac{2(\sqrt\alpha+\sqrt\beta)(1+\sqrt{\alpha\beta})}{(1+\alpha)(1+\beta)}$，
+分母 $\sqrt{A(1-B)}+\sqrt{B(1-A)}
+=\frac{2(\sqrt\alpha+\sqrt\beta)(1-\sqrt{\alpha\beta})}{(1+\alpha)(1+\beta)}$，
+比值为 $\frac{1+\sqrt{\alpha\beta}}{1-\sqrt{\alpha\beta}}$；
+前置因子 $\frac2{(1+\alpha)(1+\beta)}\cdot\frac2{\sqrt{AB}}
+=\frac1{\sqrt{\alpha\beta}}$。即所求式。$\square$
+
+\solhead{杂题}{52}
+题意：$\int_{-\infty}^{\infty}d\theta/(a\cosh\theta+b\sinh\theta)
+=\pi/\sqrt{a^{2}-b^{2}}$（$a>b>0$）。
+
+写 $a\cosh\theta+b\sinh\theta=\sqrt{a^{2}-b^{2}}\cosh(\theta+\delta)$，
+其中 $\tanh\delta=b/a$（即 $\cosh\delta=a/\sqrt{a^{2}-b^{2}}$、
+$\sinh\delta=b/\sqrt{a^{2}-b^{2}}$）。平移积分变量，
+\begin{align*}
+\int_{-\infty}^{\infty}\frac{d\theta}{a\cosh\theta+b\sinh\theta}
+&=\frac1{\sqrt{a^{2}-b^{2}}}\int_{-\infty}^{\infty}\frac{du}{\cosh u}\\
+&=\frac1{\sqrt{a^{2}-b^{2}}}\bigl[2\arctan e^{u}\bigr]_{-\infty}^{\infty}\\
+&=\frac{\pi}{\sqrt{a^{2}-b^{2}}}.\qquad\square
+\end{align*}
+
+\solhead{杂题}{53}
+题意：$\int_{0}^{\infty}\frac{\log x}{1+x^{2}}dx=0$ 及缩放推广。
+
+$x=1/t$ 代入 $\int_{0}^{1}\frac{\log x}{1+x^{2}}dx$：
+$dx=-dt/t^{2}$，$1+x^{2}=(t^{2}+1)/t^{2}$，$\log x=-\log t$，
+积分 $=\int_{\infty}^{1}\frac{\log t}{1+t^{2}}dt
+=-\int_{1}^{\infty}\frac{\log t}{1+t^{2}}dt$。
+两段相加，$\int_{0}^{\infty}\frac{\log x}{1+x^{2}}dx=0$
+（两段反常积分都收敛）。
+$a>0$ 时令 $x=au$：
+\[
+\int_{0}^{\infty}\frac{\log x}{a^{2}+x^{2}}dx
+=\frac1a\int_{0}^{\infty}\frac{\log a+\log u}{1+u^{2}}du
+=\frac1a\Bigl(\log a\cdot\frac\pi2+0\Bigr)
+=\frac{\pi}{2a}\log a.\qquad\square
+\]
+
+\solhead{杂题}{54}
+题意：$\int_{0}^{\infty}\log(1+a^{2}/x^{2})dx=\pi a$（$a>0$）。
+
+在 $[\varepsilon,R]$ 上分部积分：
+$\frac{d}{dx}\log(1+a^{2}/x^{2})
+=\frac{-2a^{2}/x^{3}}{1+a^{2}/x^{2}}=-\frac{2a^{2}}{x(x^{2}+a^{2})}$，故
+\[
+\int_{\varepsilon}^{R}\log\Bigl(1+\frac{a^{2}}{x^{2}}\Bigr)dx
+=\Bigl[x\log\Bigl(1+\frac{a^{2}}{x^{2}}\Bigr)\Bigr]_{\varepsilon}^{R}
++\int_{\varepsilon}^{R}\frac{2a^{2}\,dx}{x^{2}+a^{2}}.
+\]
+边界项：$R\log(1+a^{2}/R^{2})\sim a^{2}/R\to0$（$R\to\infty$），
+$\varepsilon\log(1+a^{2}/\varepsilon^{2})\to0$（$\varepsilon\to0^{+}$）。
+于是积分 $=\int_{0}^{\infty}\frac{2a^{2}dx}{x^{2}+a^{2}}
+=2a^{2}\cdot\frac1a\cdot\frac\pi2=\pi a$。$\square$

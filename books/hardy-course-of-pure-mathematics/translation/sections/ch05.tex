@@ -1,0 +1,1379 @@
+% Assembled by assemble.py from sections/chunks/ch05-*.tex
+% Edit the chunk files, then re-run assemble.py.
+
+% ===== ch05-01.tex =====
+\chapter{连续变量的函数的极限}
+
+\hpar{89}{$x$ 趋于 $\infty$ 时的极限}
+现在我们回到连续实变量的函数。我们将完全限于\emph{单值}函数\index{danzhihanshu@单值函数}，\footnote{因此在本章中，$\sqrt{x}$ 表示单值函数 $+\sqrt{x}$，而不是（如 §26 中那样）表示取值为 $+\sqrt{x}$ 与 $-\sqrt{x}$ 的双值函数。}并用 $\phi(x)$ 记这样一个函数。我们设想 $x$ 依次取遍与我们的基本直线 $\Lambda$ 上的点相对应的全部数值，从直线上的某个确定点出发，始终向右推进。在这种情形下，我们说 \emph{$x$ 趋于无穷大}，或\emph{趋于 $\infty$}，并写作 $x\to\infty$。上一章所讨论的「$n$ 趋于 $\infty$」与这里的「$x$ 趋于 $\infty$」之间的唯一区别在于：$x$ 在趋于 $\infty$ 时取遍一切数值，即与 $x$ 相对应的点 $P$ 依次与 $\Lambda$ 上其初始位置以右的每一点重合；而 $n$ 则是通过一连串跳跃趋于 $\infty$ 的。我们可以把这一区别表述为：$x$ 是\emph{连续地}趋于 $\infty$ 的。
+
+正如我们在上一章开头所说明的，$x$ 的函数与 $n$ 的函数之间有着非常密切的对应关系。$n$ 的每一个函数都可以看作是从 $x$ 的一个函数的数值中选出的一部分。上一章我们讨论了当 $n$ 趋于 $\infty$ 时函数 $\phi(n)$ 的性态可能具有的种种特点。现在我们要对函数 $\phi(x)$ 讨论同样的问题；而我们由此得到的定义和定理，实际上是上一章那些定义和定理的重复。因此，与 §58 的定义 1 相对应，我们有：
+
+\begin{definition}
+（原书定义 1）若任给一个正数 $\delta$，无论它多么小，都能选出一个数 $x_{0}(\delta)$，使得对于一切大于或等于 $x_{0}(\delta)$ 的 $x$ 值，$\phi(x)$ 与 $l$ 之差都小于 $\delta$，即当 $x\geq x_{0}(\delta)$ 时
+\[
+|\phi(x)-l|<\delta,
+\]
+则称函数 $\phi(x)$ 当 $x$ 趋于 $\infty$ 时\emph{趋于极限}\index{jixian@极限} $l$。
+\end{definition}
+
+当情形如此时，我们可以写作
+\[
+\lim_{x\to\infty}\phi(x)=l,
+\]
+或者，在不致引起混淆时，简单地写作 $\lim\phi(x)=l$，或 $\phi(x)\to l$。同样地，我们有：
+
+\begin{definition}
+（原书定义 2）若任给一个数 $\Delta$，无论它多么大，都能选出一个数 $x_{0}(\Delta)$，使得当 $x\geq x_{0}(\Delta)$ 时
+\[
+\phi(x)>\Delta,
+\]
+则称函数 $\phi(x)$ \emph{随 $x$ 一同趋于 $\infty$}。
+\end{definition}
+
+这时我们写作
+\[
+\phi(x)\to\infty.
+\]
+$\phi(x)\to-\infty$ 的定义与此类似。\footnote{有时为了方便，我们会用 $+\infty$、$x\to+\infty$、$\phi(x)\to+\infty$ 来代替 $\infty$、$x\to\infty$、$\phi(x)\to\infty$。}最后，我们有：
+
+\begin{definition}
+（原书定义 3）若前面两个定义的条件都不满足，则称 $\phi(x)$ 当 $x$ 趋于 $\infty$ 时\emph{振荡}\index{zhendang@振荡}。若当 $x\geq x_{0}$ 时 $|\phi(x)|$ 小于某个常数 $K$，\footnote{在 §62 的相应定义中，我们假定对于 $n$ 的\emph{一切}值都有 $|\phi(n)|<K$，而不只是当 $n\geq n_{0}$ 时。但在那里，两个假设是等价的；因为若当 $n\geq n_{0}$ 时 $|\phi(n)|<K$，则对于 $n$ 的一切值都有 $|\phi(n)|<K'$，其中 $K'$ 是 $|\phi(1)|$、$|\phi(2)|$、$\dots$、$|\phi(n_{0}-1)|$ 与 $K$ 中的最大者。而在这里，事情就不那么简单了，因为小于 $x_{0}$ 的 $x$ 值有无穷多个。}则称 $\phi(x)$ \emph{有限振荡}，否则称它\emph{无限振荡}。
+\end{definition}
+
+读者会记得，在上一章中我们曾十分仔细地考虑过用种种不那么形式化的方式来表达 $\phi(n)\to l$、$\phi(n)\to\infty$ 这两个公式所表示的事实。当然，同样的表达方式也可以用于现在的情形。因此，当 $x$ 很大时，我们可以说 $\phi(x)$ 很小、或近乎等于 $l$、或很大，其中「小」「近乎」「大」这些词的用法，与它们在第 IV 章中的用法类似。
+
+\exgroup{XXXIV}
+
+\textbf{1.} 考察下列函数当 $x\to\infty$ 时的性态：$1/x$，$1+(1/x)$，$x^{2}$，$x^{k}$，$[x]$，$x-[x]$，$[x]+\sqrt{x-[x]}$。
+
+前四个函数与第 IV 章中已充分讨论过的 $n$ 的函数恰好相对应。后三个函数的图形已在第 II 章（习题 XVI 第 1、2、4 题）中作过，读者立刻就能看出：$[x]\to\infty$，$x-[x]$ 有限振荡，而 $[x]+\sqrt{x-[x]}\to\infty$。
+
+这里可以插入一条简单的注记。函数 $\phi(x)=x-[x]$ 在 $0$ 与 $1$ 之间振荡，这从它的图形形状一望而知。每当 $x$ 是整数时它都等于零，因此由它导出的函数 $\phi(n)$ 恒为零，从而趋于极限零。若
+\[
+\phi(x)=\sin x\pi,\quad \phi(n)=\sin n\pi=0,
+\]
+情形也一样。显然，$\phi(x)\to l$ 或 $\phi(x)\to\infty$ 或 $\phi(x)\to-\infty$ 都蕴涵 $\phi(n)$ 具有相应的性质，但其逆命题却绝非总是成立的。
+
+\textbf{2.} 以同样的方式考察下列函数：
+\[
+(\sin x\pi)/x,\quad
+x\sin x\pi,\quad
+(x\sin x\pi)^{2},\quad
+\tan x\pi,\quad
+a\cos^{2}x\pi+b\sin^{2}x\pi,
+\]
+并用这些函数的图形来说明你的论述。
+
+\textbf{3.} 给出定义 1 的一个几何解释，类似于第 IV 章 §59 中的几何解释。
+
+\textbf{4.} 若 $\phi(x)\to l$，且 $l$ 不为零，则 $\phi(x)\cos x\pi$ 与 $\phi(x)\sin x\pi$ 都有限振荡。若 $\phi(x)\to\infty$ 或 $\phi(x)\to-\infty$，则它们都无限振荡。这两个函数中任一个的图形，都是一条在曲线 $y=\phi(x)$ 与 $y=-\phi(x)$ 之间振荡的波形曲线。
+
+\textbf{5.} 讨论函数
+\[
+y=f(x)\cos^{2}x\pi+F(x)\sin^{2}x\pi
+\]
+当 $x\to\infty$ 时的性态，其中 $f(x)$ 与 $F(x)$ 是任意一对简单的函数（例如 $x$ 与 $x^{2}$）。[ $y$ 的图形是一条在曲线 $y=f(x)$、$y=F(x)$ 之间振荡的曲线。]
+
+\hpar{90}{$x$ 趋于 $-\infty$ 时的极限}
+读者自己来表述「$x$ 趋于 $-\infty$」或「$x\to-\infty$」以及
+\[
+\lim_{x\to-\infty}\phi(x)=l,\quad
+\phi(x)\to\infty,\quad
+\phi(x)\to-\infty
+\]
+这些断言的含义的定义，是不会有什么困难的。事实上，若 $x=-y$ 且 $\phi(x)=\phi(-y)=\psi(y)$，则当 $x$ 趋于 $-\infty$ 时 $y$ 趋于 $\infty$，而 $\phi(x)$ 当 $x$ 趋于 $-\infty$ 时的性态问题，与 $\psi(y)$ 当 $y$ 趋于 $\infty$ 时的性态问题是同一个问题。
+
+\hpar{91}{与第 IV 章 §§63--67 相对应的定理}
+第 IV 章中证明的关于函数的和、积、商的定理，对于连续变量 $x$ 的函数也全部成立（只需作些明显的措辞改动，读者不难自行补上）。不仅定理的陈述如此，证明也实质上保持不变。
+
+\hpar{92}{稳步递增或稳步递减的函数}
+与 §69 的定义相对应的定义如下：\emph{若每当 $x_{2}>x_{1}$ 时都有 $\phi(x_{2})\geq\phi(x_{1})$，则称函数 $\phi(x)$ 随 $x$ 稳步递增}\index{wenbudizeng@稳步递增}。当然，在许多情形下，这个条件只是从 $x$ 的某个确定值起才满足，即当 $x_{2}>x_{1}\geq x_{0}$ 时。那一节中随后的定理除了把 $n$ 改成 $x$ 之外无需任何改动；证明也一样，只是措辞上有明显的改动。
+
+若每当 $x_{2}>x_{1}$ 时都有 $\phi(x_{2})>\phi(x_{1})$，即排除等号的可能，则称 $\phi(x)$ 为\emph{严格意义下稳步递增}的。我们将看到，这一区别常常是重要的（参看 §§108--109）。
+
+读者应当考虑下列函数是否随 $x$ 稳步递增（或至少从 $x$ 的某个值起稳步递增）：$x^{2}-x$，$x+\sin x$，$x+2\sin x$，$x^{2}+2\sin x$，$[x]$，$[x]+\sin x$，$[x]+\sqrt{x-[x]}$。所有这些函数当 $x\to\infty$ 时都趋于 $\infty$。
+
+\hpar{93}{$x$ 趋于 $0$ 时的极限}
+设 $\phi(x)$ 是 $x$ 的这样一个函数，使得 $\lim\limits_{x\to\infty}\phi(x)=l$，并令 $y=1/x$。则
+\[
+\phi(x)=\phi(1/y)=\psi(y),
+\]
+比如说。当 $x$ 趋于 $\infty$ 时，$y$ 趋于极限 $0$，而 $\psi(y)$ 趋于极限 $l$。
+
+现在让我们抛开 $x$，只把 $\psi(y)$ 看作 $y$ 的函数。我们暂时只关心与 $x$ 的大的正值相对应的那些 $y$ 值，也就是说，只关心 $y$ 的小的正值。而 $\psi(y)$ 具有这样的性质：只要使 $y$ 足够小，我们就能使 $\psi(y)$ 与 $l$ 之差小到任意程度。说得更确切些，$\lim\phi(x)=l$ 这一陈述的意思是：任给一个正数 $\delta$，无论它多么小，我们都能选出 $x_{0}$，使得对于一切大于或等于 $x_{0}$ 的 $x$ 值都有 $|\phi(x)-l|<\delta$。但这与下述说法是同一回事：我们能选出 $y_{0}=1/x_{0}$，使得对于一切小于或等于 $y_{0}$ 的 $y$ 的正值都有 $|\psi(y)-l|<\delta$。
+
+于是我们被引向下列定义：
+
+\begin{definition}
+（原书定义 A）若任给一个正数 $\delta$，无论它多么小，都能选出 $y_{0}(\delta)$，使得当 $0<y\leq y_{0}(\delta)$ 时
+\[
+|\phi(y)-l|<\delta,
+\]
+则我们说 $\phi(y)$ 当 $y$ 由正值趋于 $0$ 时趋于极限 $l$，并写作
+\[
+\lim_{y\to+0}\phi(y)=l.
+\]
+\end{definition}
+
+\begin{definition}
+（原书定义 B）若任给一个数 $\Delta$，无论它多么大，都能选出 $y_{0}(\Delta)$，使得当 $0<y\leq y_{0}(\Delta)$ 时
+\[
+\phi(y)>\Delta,
+\]
+则我们说 $\phi(y)$ 当 $y$ 由正值趋于 $0$ 时趋于 $\infty$，并写作
+\[
+\phi(y)\to\infty.
+\]
+\end{definition}
+
+我们以类似的方式定义「$\phi(y)$ 当 $y$ 由负值趋于 $0$ 时趋于极限 $l$」或「当 $y\to-0$ 时 $\lim\phi(y)=l$」的含义。事实上，我们只需在定义 A 中把 $0<y\leq y_{0}(\delta)$ 改成 $-y_{0}(\delta)\leq y<0$。当然，定义 B 也有相应的对应物；并且还有类似的定义，其中当 $y\to+0$ 或 $y\to-0$ 时
+\[
+\phi(y)\to-\infty.
+\]
+
+若 $\lim\limits_{y\to+0}\phi(y)=l$ \emph{并且} $\lim\limits_{y\to-0}\phi(y)=l$，我们就简单地写作
+\[
+\lim_{y\to0}\phi(y)=l.
+\]
+这种情形是如此重要，以致值得给出一个形式化的定义。
+
+\begin{definition}
+若任给一个正数 $\delta$，无论它多么小，都能选出 $y_{0}(\delta)$，使得对于一切不为零、但绝对值小于或等于 $y_{0}(\delta)$ 的 $y$ 值，$\phi(y)$ 与 $l$ 之差都小于 $\delta$，则我们说 $\phi(y)$ 当 $y$ 趋于 $0$ 时趋于极限 $l$，并写作
+\[
+\lim_{y\to0}\phi(y)=l.
+\]
+\end{definition}
+
+同样，若 $\phi(y)$ 当 $y\to+0$ 时趋于 $\infty$，并且当 $y\to-0$ 时也趋于 $\infty$，我们就说 $\phi(y)$ 当 $y\to0$ 时趋于 $\infty$。$\phi(y)$ 当 $y\to0$ 时趋于 $-\infty$ 这一陈述，我们也以类似的方式定义。
+
+最后，若 $\phi(y)$ 当 $y\to+0$ 时既不趋于一个极限，也不趋于 $\infty$ 或 $-\infty$，我们就说 $\phi(y)$ 当 $y\to+0$ 时振荡，视情形为有限振荡或无限振荡；当 $y\to-0$ 时的振荡，我们也以类似的方式定义。
+
+前面的定义是用一个记作 $y$ 的变量来陈述的：用什么字母当然是无关紧要的，我们可以设想在这些定义中处处都用 $x$ 代替 $y$。
+
+\hpar{94}{$x$ 趋于 $a$ 时的极限}
+设 $\phi(y)$ 当 $y\to0$ 时趋于 $l$，并写作
+\[
+y=x-a,\quad \phi(y)=\phi(x-a)=\psi(x).
+\]
+若 $y\to0$，则 $x\to a$ 且 $\psi(x)\to l$，于是我们自然地被引向写作
+\[
+\lim_{x\to a}\psi(x)=l,
+\]
+或简单地写作 $\lim\psi(x)=l$ 或 $\psi(x)\to l$，并说 \emph{$\psi(x)$ 当 $x$ 趋于 $a$ 时趋于极限 $l$}。这个等式的含义可以形式地、直接地定义如下：
+
+\begin{definition}
+若给定 $\delta$，总能确定 $\epsilon(\delta)$，使得当 $0<|x-a|\leq\epsilon(\delta)$ 时
+\[
+|\phi(x)-l|<\delta,
+\]
+则
+\[
+\lim_{x\to a}\phi(x)=l.
+\]
+\end{definition}
+
+若只限于取大于 $a$ 的 $x$ 值，即把 $0<|x-a|\leq\epsilon(\delta)$ 换成 $a<x\leq a+\epsilon(\delta)$，我们就定义了「$\phi(x)$ 当 $x$ 从右侧趋近 $a$ 时趋于 $l$」，可以写作
+\[
+\lim_{x\to a+0}\phi(x)=l.
+\]
+同样地，我们可以定义
+\[
+\lim_{x\to a-0}\phi(x)=l
+\]
+的含义。因此，$\lim\limits_{x\to a}\phi(x)=l$ 等价于下面两个断言：
+\[
+\lim_{x\to a+0}\phi(x)=l,\quad
+\lim_{x\to a-0}\phi(x)=l.
+\]
+
+我们还可以给出与 $\phi(x)$ 当 $x$ 由大于或小于 $a$ 的值趋于 $a$ 时趋于 $\infty$ 或 $-\infty$ 这些情形有关的类似定义；但大概没有必要再在这些定义上多作停留，因为它们与上面在 $a=0$ 这一特殊情形下陈述的定义恰好类似，而且我们总可以令 $x-a=y$、设想 $y\to0$，来讨论 $\phi(x)$ 当 $x\to a$ 时的性态。
+
+\hpar{95}{稳步递增或稳步递减的函数}
+若存在一个数 $\epsilon$，使得每当 $a-\epsilon<x'<x''<a+\epsilon$ 时都有 $\phi(x')\leq\phi(x'')$，则称 $\phi(x)$ \emph{在 $x=a$ 的邻域内稳步递增}。
+
+先设 $x<a$，并令 $y=1/(a-x)$。则当 $x\to a-0$ 时 $y\to\infty$，而 $\phi(x)=\psi(y)$ 是 $y$ 的一个稳步递增函数，永不大于 $\phi(a)$。由 §92 可知，$\phi(x)$ 趋于一个不大于 $\phi(a)$ 的极限。我们将写作
+\[
+\lim_{x\to a+0}\phi(x)=\phi(a+0).
+\]
+$\phi(a-0)$ 可以以类似的方式定义；并且显然有
+\[
+\phi(a-0)\leq\phi(a)\leq\phi(a+0).
+\]
+显然，类似的考虑也可以应用于\emph{递减}函数。
+
+若每当 $a-\epsilon<x'<x''<a+\epsilon$ 时都有 $\phi(x')<\phi(x'')$，即排除等号的可能，则称 $\phi(x)$ 为\emph{严格意义下稳步递增}的。
+
+\hpar{96}{不定极限与收敛原理}
+§§80--84 的全部论证，都可以应用于趋于极限 $a$ 的连续变量 $x$ 的函数。特别地，若 $\phi(x)$ 在一个包含 $a$ 的区间内\emph{有界}\index{youjie@有界}（即若我们能找到 $\epsilon$、$H$ 与 $K$，使得当 $a-\epsilon\leq x\leq a+\epsilon$ 时 $H<\phi(x)<K$），\footnote{关于\emph{函数在一个区间内有界}这一概念的进一步讨论，见 §102。}则我们可以定义 $\lambda$ 与 $\Lambda$，即 $\phi(x)$ 当 $x\to a$ 时的下、上不定极限\index{budingjixian@不定极限}，并证明：$\phi(x)$ 当 $x\to a$ 时趋于 $l$ 的必要充分条件是 $\lambda=\Lambda=l$。我们还可以建立收敛原理\index{shoulianyuanli@收敛原理}的对应命题，即证明：\emph{$\phi(x)$ 当 $x\to a$ 时趋于一个极限的必要充分条件是：给定 $\delta$，能选出 $\epsilon(\delta)$，使得当 $0<|x_{2}-a|<|x_{1}-a|\leq\epsilon(\delta)$ 时 $|\phi(x_{2})-\phi(x_{1})|<\delta$}。
+
+\exgroup{XXXV}
+
+\textbf{1.} 若当 $x\to a$ 时
+\[
+\phi(x)\to l,\quad \psi(x)\to l',
+\]
+则 $\phi(x)+\psi(x)\to l+l'$，$\phi(x)\psi(x)\to ll'$，且 $\phi(x)/\psi(x)\to l/l'$，除非在最后一种情形下 $l'=0$。
+
+[ 我们在 §91 中已经看到，第 IV 章 §63 以下诸节的定理，对于 $x\to\infty$ 或 $x\to-\infty$ 时 $x$ 的函数也成立。令 $x=1/y$，我们可以把它们推广到 $y\to0$ 时 $y$ 的函数；再令 $y=z-a$，又可推广到 $z\to a$ 时 $z$ 的函数。
+
+不过，读者应当试着直接从上面给出的形式化定义来证明它们。例如，为了得到第一个结果的一个严格的直接证明，他只需取 §63 定理 I 的证明，处处用 $x$ 代替 $n$、用 $a$ 代替 $\infty$、用 $0<|x-a|\leq\epsilon$ 代替 $n\geq n_{0}$ 即可。]
+
+\textbf{2.} 若 $m$ 是正整数，则当 $x\to0$ 时 $x^{m}\to0$。
+
+\textbf{3.} 若 $m$ 是负整数，则当 $x\to+0$ 时 $x^{m}\to+\infty$；而当 $x\to-0$ 时，视 $m$ 为奇数还是偶数，$x^{m}\to-\infty$ 或 $x^{m}\to+\infty$。若 $m=0$，则 $x^{m}=1$，且 $x^{m}\to1$。
+
+\textbf{4.} $\lim\limits_{x\to0}(a+bx+cx^{2}+\dots+kx^{m})=a$。
+
+\textbf{5.} $\lim\limits_{x\to0}\{(a+bx+\dots+kx^{m})/(\alpha+\beta x+\dots+\kappa x^{\mu})\}=a/\alpha$，除非 $\alpha=0$。若 $\alpha=0$ 且 $a\neq0$、$\beta\neq0$，则当 $x\to+0$ 时，该函数视 $a$ 与 $\beta$ 同号还是异号而趋于 $+\infty$ 或 $-\infty$；若 $x\to-0$，情形则相反。$a$ 与 $\alpha$ 都为零的情形在习题 XXXVI 第 5 题中讨论。讨论当 $a\neq0$ 且分母中不止一个首项系数为零时出现的种种情形。
+
+\textbf{6.} 若 $m$ 是任意正整数或负整数，则 $\lim\limits_{x\to a}x^{m}=a^{m}$，除非 $a=0$ 且 $m$ 为负数。[ 若 $m>0$，令 $x=y+a$ 并应用第 4 题。当 $m<0$ 时，结果由上面的第 1 题推出。由此立刻可得：若 $P(x)$ 是任意多项式，则 $\lim P(x)=P(a)$。]
+
+\textbf{7.} 若 $R$ 表示任意有理函数，且 $a$ 不是其分母的根之一，则 $\lim\limits_{x\to a}R(x)=R(a)$。
+
+\textbf{8.} 证明：对于 $m$ 的一切有理数值，都有 $\lim\limits_{x\to a}x^{m}=a^{m}$，除非 $a=0$ 且 $m$ 为负数。[ 当 $a$ 为正数时，这由 §74 的不等式 (9) 或 (10) 立刻推出。因为 $|x^{m}-a^{m}|<H|x-a|$，其中 $H$ 是 $mx^{m-1}$ 与 $ma^{m-1}$ 的绝对值中的较大者（参看习题 XXVIII 第 4 题）。若 $a$ 为负数，我们写作 $x=-y$、$a=-b$。则
+\[
+\lim x^{m}=\lim(-1)^{m}y^{m}=(-1)^{m}b^{m}=a^{m}.]
+\]
+
+% ERRATA: §92 "whether or no" [sic] 应为 "whether or not"（是否），译文照义译作「是否」。
+% ERRATA: §95 先设 x<a 并推出左极限不大于 phi(a)，但原书写作 lim_{x->a+0} phi(x)=phi(a+0)，
+% ERRATA: 随后又说 phi(a-0) 可类似定义；左右记号疑互换，应为 lim_{x->a-0} phi(x)=phi(a-0)。
+% ERRATA: 译文照原书公式排印，未擅改。另：该段由 x<a 推出极限 <= phi(a) 用到 phi 在 a 处有定义，
+% ERRATA: 且稳步递增在含 a 的邻域内成立。
+% ERRATA: 习题 XXXV 第 8 题提示中 (-1)^m 对一般有理数 m 无意义；a<0 时须按 m=p/q（既约）分母奇偶
+% ERRATA: 讨论实值定义域，详见习题解答。原书题面未作此限定。
+
+
+% ===== ch05-02.tex =====
+% Hardy《纯数学教程》第五章分块 ch05-02：§97--§99，习题 XXXVI、XXXVII
+\hpar{97}{}
+读者起初大概看不出，上面习题 4、5、6、7、8 那样的结果为什么还需要证明。他也许会问：「为什么不干脆令 $x=0$，或者 $x=a$？我们当然就得到 $a$、$a/\alpha$、$a^{m}$、$P(a)$、$R(a)$。」他必须确切看清自己错在哪里，这一点非常重要。因此，在转到更多例子之前，我们先仔细讨论这一点。
+
+命题
+\[
+\lim_{x\to 0}\phi(x)=l
+\]
+说的是：当 $x$ 取\emph{异于零、但与零相差很小}的任意值时，$\phi(x)$ 的值如何。\footnote{例如在 §93 的定义 A 中，我们谈的是满足 $0<y\le y_{0}$ 的 $y$ 值；第一个不等式正是特意写来排除 $y=0$ 这一值的。}
+它\emph{不是}关于\emph{$x=0$ 时 $\phi(x)$ 的值}的命题。我们作此断言时，是说当 $x$ \emph{近乎}等于零时，$\phi(x)$ 近乎等于 $l$；至于 $x$ \emph{真正}等于 $0$ 时发生什么，我们什么也没有断言。就我们所知，$\phi(x)$ 在 $x=0$ 处可能根本没有定义，也可能取一个异于 $l$ 的值。例如，考虑对一切 $x$ 由方程 $\phi(x)=0$ 定义的函数。显然
+\[
+\lim\phi(x)=0. \qquad (1)
+\]
+现在考虑函数 $\psi(x)$，它与 $\phi(x)$ 的唯一区别是：当 $x=0$ 时 $\psi(x)=1$。则
+\[
+\lim\psi(x)=0, \qquad (2)
+\]
+因为当 $x$ 近乎等于零时，$\psi(x)$ 不仅近乎、而且恰好等于零。可是 $\psi(0)=1$。这个函数的图形由 $x$ 轴去掉 $x=0$ 的点，再加上一个孤立点，即点 $(0,1)$，所组成。方程 (2) 表达的是：若沿图形从任一侧向 $y$ 轴移动，曲线的纵坐标恒等于零，因而趋于极限零。这一事实丝毫不受孤立点 $(0,1)$ 位置的影响。
+
+读者也许会嫌这个例子太人为而提出异议；但要写出在 $x=0$ 附近行为恰好如此的简单公式并不难。一个例子是
+\[
+\psi(x)=[1-x^{2}],
+\]
+其中 $[1-x^{2}]$ 按通常记号表示不超过 $1-x^{2}$ 的最大整数。因为若 $x=0$，则 $\psi(x)=[1]=1$；而若 $0<x<1$ 或 $-1<x<0$，则 $0<1-x^{2}<1$，于是 $\psi(x)=[1-x^{2}]=0$。
+
+再考虑函数
+\[
+y=x/x,
+\]
+它已在第 II 章 §24 的式 (2) 中讨论过。这个函数对除 $x=0$ 外的一切 $x$ 都等于 $1$。当 $x=0$ 时它\emph{不}等于 $1$：事实上它在 $x=0$ 处根本没有定义。因为我们说 $\phi(x)$ 在 $x=0$ 处有定义时，意思是（如第 II 章该处所解释的）把 $x=0$ 代入 $\phi(x)$ 的实际表达式便能算出它的值。而在当前情形做不到：把 $x=0$ 代入 $\phi(x)$，得到 $0/0$，这是一个无意义的表达式。读者也许会说「分子分母同除以 $x$」；但他必须承认，当 $x=0$ 时这是不可能的。于是 $y=x/x$ 与 $y=1$ 的唯一区别，就是它在 $x=0$ 处没有定义。尽管如此，
+\[
+\lim(x/x)=1,
+\]
+因为只要 $x$ 异于零，无论相差多么小，$x/x$ 都等于 $1$。
+
+同样，$\phi(x)=\{(x+1)^{2}-1\}/x=x+2$ 只要 $x$ 不等于零便成立，但在 $x=0$ 时无定义。尽管如此，$\lim\phi(x)=2$。
+
+另一方面，当然没有什么能阻止 $\phi(x)$ 当 $x$ 趋于零时的极限等于 $\phi(0)$，即 $\phi(x)$ 在 $x=0$ 处的值。例如若 $\phi(x)=x$，则 $\phi(0)=0$ 且 $\lim\phi(x)=0$。事实上，从实际应用的角度、即从应用中最常出现的情形来看，这正是通常的情形。
+
+\exgroup{XXXVI}
+
+\textbf{1.} $\displaystyle\lim_{x\to a}(x^{2}-a^{2})/(x-a)=2a$。
+
+\textbf{2.} $\displaystyle\lim_{x\to a}(x^{m}-a^{m})/(x-a)=ma^{m-1}$，其中 $m$ 是任意整数（包括零）。
+
+\textbf{3.} 证明：当 $m$ 取一切有理数值时，习题 2 的结果仍然成立，只要 $a$ 为正数。［这可由 §74 的不等式 (9) 与 (10) 立即推出。］
+
+\textbf{4.} $\displaystyle\lim_{x\to 1}(x^{7}-2x^{5}+1)/(x^{3}-3x^{2}+2)=1$。［注意 $x-1$ 是分子与分母的公因式。］
+
+\textbf{5.} 讨论
+\[
+\phi(x)=(a_{0}x^{m}+a_{1}x^{m+1}+\dots+a_{k}x^{m+k})/(b_{0}x^{n}+b_{1}x^{n+1}+\dots+b_{l}x^{n+l})
+\]
+当 $x$ 以正值或负值趋于 $0$ 时的行为。
+
+［若 $m>n$，则 $\lim\phi(x)=0$。若 $m=n$，则 $\lim\phi(x)=a_{0}/b_{0}$。若 $m<n$ 且 $n-m$ 为偶数，则依 $a_{0}/b_{0}>0$ 或 $a_{0}/b_{0}<0$，分别有 $\phi(x)\to+\infty$ 或 $\phi(x)\to-\infty$。若 $m<n$ 且 $n-m$ 为奇数，则依 $a_{0}/b_{0}>0$ 或 $a_{0}/b_{0}<0$，分别有：当 $x\to+0$ 时 $\phi(x)\to+\infty$、当 $x\to-0$ 时 $\phi(x)\to-\infty$；或当 $x\to+0$ 时 $\phi(x)\to-\infty$、当 $x\to-0$ 时 $\phi(x)\to+\infty$。］
+
+\textbf{6.} \textbf{小量阶（无穷小的阶）}\index{xiao liang jie@小量阶}。当 $x$ 很小时，$x^{2}$ 要小得多，$x^{3}$ 还要小得多，依此类推；换言之，
+\[
+\lim_{x\to 0}(x^{2}/x)=0,\quad \lim_{x\to 0}(x^{3}/x^{2})=0,\ \dots.
+\]
+
+另一种说法是：当 $x$ 趋于 $0$ 时，$x^{2}$、$x^{3}$、$\dots$ 也都趋于 $0$，但 $x^{2}$ 趋于 $0$ 比 $x$ 快，$x^{3}$ 比 $x^{2}$ 快，依此类推。我们需要一个尺度，来量度一个当 $x$ 趋于 $0$ 时极限为 $0$ 的函数随 $x$ 减小的快慢；自然的做法是取简单函数 $x$、$x^{2}$、$x^{3}$、$\dots$ 作为尺度的量度。
+
+因此我们说：若当 $x$ 趋于 $0$ 时 $\phi(x)/x$ 趋于一个异于 $0$ 的极限，则 \emph{$\phi(x)$ 是第一阶小量}。例如 $2x+3x^{2}+x^{7}$ 是第一阶小量，因为 $\lim(2x+3x^{2}+x^{7})/x=2$。
+
+同样可以定义第二、第三、第四、$\dots$ 阶小量。不要以为这个小量阶的尺度在任何意义上是完备的。若它完备，则每一个随 $x$ 趋于零的函数 $\phi(x)$ 不是第一阶、就是第二阶、或某个更高阶的小量。这显然不然。例如 $\phi(x)=x^{7/5}$ 趋于零比 $x$ 快、比 $x^{2}$ 慢。
+
+读者也许自然会想：把\emph{分数}阶小量也包括进来，尺度不就完备了吗？例如可以说 $x^{7/5}$ 是 $\frac75$ 阶小量。然而我们以后会看到，这样的阶的尺度仍然远远谈不上完备。而且事实上，上面定义的\emph{整数}阶小量在应用中远比其他阶重要，以致几乎没有必要把定义弄得更精细。
+
+\textbf{大量阶（无穷大的阶）}\index{da liang jie@大量阶}。当 $\phi(x)$ 在 $x$ 很小时很大（正的或负的）时，自然有相应的定义。我们说：若当 $x$ 趋于 $0$ 时 $\phi(x)/x^{-k}=x^{k}\phi(x)$ 趋于一个异于 $0$ 的极限，则当 $x$ 很小时 $\phi(x)$ 是第 $k$ 阶大量。
+
+这些定义针对的是 $x\to 0$ 的情形。当然也有对应于 $x\to\infty$ 或 $x\to a$ 的定义。例如，若当 $x\to\infty$ 时 $x^{k}\phi(x)$ 趋于一个异于零的极限，则说当 $x$ 很大时 $\phi(x)$ 是第 $k$ 阶小量；而若当 $x\to a$ 时 $(x-a)^{k}\phi(x)$ 趋于一个异于零的极限，则说当 $x$ 近乎等于 $a$ 时 $\phi(x)$ 是第 $k$ 阶大量。
+
+\textbf{7.}\footnote{以下习题中，除非（如习题 19、22 那样）明确说明相反情形，一律假定所求的是 $x\to 0$ 时的极限。} $\lim\sqrt{1+x}=\lim\sqrt{1-x}=1$。［令 $1+x=y$ 或 $1-x=y$，并用习题 XXXV 第 8 题。］
+
+\textbf{8.} $\lim\{\sqrt{1+x}-\sqrt{1-x}\}/x=1$。［分子分母同乘以 $\sqrt{1+x}+\sqrt{1-x}$。］
+
+\textbf{9.} 讨论 $\{\sqrt{1+x^{m}}-\sqrt{1-x^{m}}\}/x^{n}$ 当 $x\to 0$ 时的行为，其中 $m$、$n$ 为正整数。
+
+\textbf{10.} $\lim\{\sqrt{1+x+x^{2}}-1\}/x=\frac12$。
+
+\textbf{11.} $\displaystyle\lim\frac{\sqrt{1+x}-\sqrt{1+x^{2}}}{\sqrt{1-x^{2}}-\sqrt{1-x}}=1$。
+
+\textbf{12.} 画出函数
+\[
+y=\biggl\{\frac1{x-1}+\frac1{x-\frac12}+\frac1{x-\frac13}+\frac1{x-\frac14}\biggr\}\bigg/\biggl\{\frac1{x-1}+\frac1{x-\frac12}+\frac1{x-\frac13}+\frac1{x-\frac14}\biggr\}
+\]
+的图形。当 $x\to 0$ 时它有极限吗？［这里除 $x=1$、$\frac12$、$\frac13$、$\frac14$ 外 $y=1$，在那几处 $y$ 无定义，并且当 $x\to 0$ 时 $y\to 1$。］
+
+\textbf{13.} $\displaystyle\lim\frac{\sin x}{x}=1$。
+
+［由三角比的定义\footnote{这里所用不等式的证明依赖于圆扇形面积的某些性质，这些性质通常被当作几何上直观的；例如扇形的面积大于内接于扇形的三角形的面积。这些假定的论证必须推迟到第 VII 章。}可以推出：若 $x$ 为正且小于 $\frac12\pi$，则
+\[
+\sin x<x<\tan x,
+\]
+或
+\[
+\cos x<\frac{\sin x}{x}<1,
+\]
+或
+\[
+0<1-\frac{\sin x}{x}<1-\cos x=2\sin^{2}\frac12x.
+\]
+但 $2\sin^{2}\frac12x<2(\frac12x)^{2}=\frac12x^{2}$。于是 $\displaystyle\lim_{x\to+0}\left(1-\frac{\sin x}{x}\right)=0$，$\displaystyle\lim_{x\to+0}\frac{\sin x}{x}=1$。由于 $\dfrac{\sin x}{x}$ 是偶函数，结论随之成立。］
+
+\textbf{14.} $\displaystyle\lim\frac{1-\cos x}{x^{2}}=\frac12$。
+
+\textbf{15.} $\displaystyle\lim\frac{\sin\alpha x}{x}=\alpha$。当 $\alpha=0$ 时这还成立吗？
+
+\textbf{16.} $\displaystyle\lim\frac{\arcsin x}{x}=1$。［令 $x=\sin y$。］
+
+\textbf{17.} $\displaystyle\lim\frac{\tan\alpha x}{x}=\alpha$，\quad $\displaystyle\lim\frac{\arctan\alpha x}{x}=\alpha$。
+
+\textbf{18.} $\displaystyle\lim\frac{\operatorname{cosec}x-\cot x}{x}=\frac12$。
+
+\textbf{19.} $\displaystyle\lim_{x\to 1}\frac{1+\cos\pi x}{\tan^{2}\pi x}=\frac12$。
+
+\textbf{20.} 函数 $\sin(1/x)$、$(1/x)\sin(1/x)$、$x\sin(1/x)$ 当 $x\to 0$ 时行为如何？［第一个有限振荡，第二个无限振荡，第三个趋于极限 $0$。三者在 $x=0$ 时都无定义。见习题 XV 第 6、7、8 题。］
+
+\textbf{21.} 函数
+\[
+y=\biggl(\sin\frac1x\biggr)\bigg/\biggr(\sin\frac1x\biggr)
+\]
+当 $x$ 趋于 $0$ 时趋于一个极限吗？［\emph{不}。除 $\sin(1/x)=0$ 处外函数等于 $1$；即除 $x=1/\pi$、$1/2\pi$、$\dots$、$-1/\pi$、$-1/2\pi$、$\dots$ 外。在这些值处 $y$ 的公式取无意义的形式 $0/0$，因此 $y$ 在 $x=0$ 附近的无穷多个 $x$ 值处无定义。］
+
+\textbf{22.} 证明：若 $m$ 是任意整数，则当 $x\to m+0$ 时 $[x]\to m$ 且 $x-[x]\to 0$；当 $x\to m-0$ 时 $[x]\to m-1$ 且 $x-[x]\to 1$。
+
+
+\hpar{98}{实变量的连续函数}
+读者无疑对什么是\emph{连续曲线}已有些概念。例如他会说图 29 中的曲线 $C$ 是连续的，而曲线 $C'$ 大体连续、但在 $x=\xi'$ 与 $x=\xi''$ 处不连续。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % 左：连续曲线 C
+  \draw[->,deepblue] (-0.3,0) -- (4.6,0) node[right]{$x$};
+  \draw[->,deepblue] (0,-0.3) -- (0,3.4) node[above]{$y$};
+  \draw[deepblue,very thick] plot[domain=0.2:4.2,samples=80] (\x,{0.55+0.32*\x+0.55*sin(\x*75)});
+  \node[deepblue] at (3.9,3.0) {$C$（连续）};
+  \fill[softred] (2.1,{0.55+0.32*2.1+0.55*sin(2.1*75)}) circle (2.2pt);
+  \node[softred,above right] at (2.15,1.95) {$P$};
+  \draw[softorange,dashed,thick] (2.1,0) -- (2.1,{0.55+0.32*2.1+0.55*sin(2.1*75)});
+  \node[below] at (2.1,0) {$\xi$};
+  % 右：有跳跃的曲线 C'
+  \begin{scope}[xshift=6.2cm]
+    \draw[->,deepblue] (-0.3,0) -- (4.9,0) node[right]{$x$};
+    \draw[->,deepblue] (0,-0.3) -- (0,3.4) node[above]{$y$};
+    \draw[softpurple,very thick] plot[domain=0.2:1.55,samples=40] (\x,{0.7+0.45*\x});
+    \draw[softpurple,very thick] plot[domain=1.55:3.05,samples=40] (\x,{2.45-0.28*\x});
+    \draw[softpurple,very thick] plot[domain=3.05:4.5,samples=40] (\x,{0.55+0.42*\x});
+    \fill[softpurple] (1.55,{0.7+0.45*1.55}) circle (2.2pt);
+    \draw[softpurple,fill=white,thick] (1.55,{2.45-0.28*1.55}) circle (2.2pt);
+    \fill[softpurple] (3.05,{2.45-0.28*3.05}) circle (2.2pt);
+    \draw[softpurple,fill=white,thick] (3.05,{0.55+0.42*3.05}) circle (2.2pt);
+    \draw[softorange,dashed,thick] (1.55,0) -- (1.55,2.05);
+    \draw[softorange,dashed,thick] (3.05,0) -- (3.05,1.85);
+    \node[below] at (1.55,0) {$\xi'$};
+    \node[below] at (3.05,0) {$\xi''$};
+    \node[softpurple] at (4.15,3.0) {$C'$（有跳跃）};
+  \end{scope}
+\end{tikzpicture}
+\caption{图 29：连续曲线 $C$ 与在 $x=\xi'$、$x=\xi''$ 处间断的曲线 $C'$（示意图）}
+\end{figure}
+
+这两条曲线都可以看作某个函数 $\phi(x)$ 的图形。自然地，若一个函数的图形是连续曲线，就称它\emph{连续}\index{lian xu@连续}，否则称它不连续。让我们先把这作为临时定义，并试着更确切地区分其中所包含的性质。
+
+首先显然，$y=\phi(x)$ 以 $C$ 为图形这一性质，可以分解为曲线在它的每一点处所具有的某种性质。要定义\emph{对一切 $x$ 值}的连续性，必须先定义\emph{对某个特定 $x$ 值}的连续性。因此固定 $x$ 的一个特定值，例如对应于图形上点 $P$ 的值 $x=\xi$。与这个 $x$ 值相联系的、$\phi(x)$ 的特征性质是什么？
+
+第一，\emph{$\phi(x)$ 在 $x=\xi$ 处有定义}。这显然必不可少。若 $\phi(\xi)$ 无定义，曲线上就会缺一个点。
+
+第二，\emph{$\phi(x)$ 对 $x=\xi$ 附近的一切 $x$ 值都有定义}；即我们可以找到一个区间，$x=\xi$ 在其内部，而 $\phi(x)$ 对该区间的一切点都有定义。
+
+第三，\emph{若 $x$ 从任一侧趋近于值 $\xi$，则 $\phi(x)$ 趋近于极限 $\phi(\xi)$}。
+
+这样定义的性质，远没有穷尽常识的眼睛所看到的那条曲线所具有的性质。我们对曲线的这种图景，是从直线、圆这类特殊曲线概括而来的。但它们是最简单、最基本的性质：任何具有这些性质的函数的图形，就实际能画出的程度而言，都会满足我们对连续曲线应是什么样的几何感觉。因此我们选取这些性质，作为连续性这一数学概念的体现。于是得到下面的
+
+\begin{definition}
+若 $\phi(x)$ 当 $x$ 从任一侧趋于 $\xi$ 时都趋于一个极限，并且这两个极限都等于 $\phi(\xi)$，则称函数 $\phi(x)$ 在 $x=\xi$ 处连续。
+\end{definition}
+
+现在可以定义\emph{在整个区间上连续}。若 $\phi(x)$ 对某个 $x$ 值区间中的一切 $x$ 都连续，则称它在该区间上连续。若它对每一个 $x$ 值都连续，则称它\emph{处处连续}。例如 $[x]$ 在区间 $[\epsilon,1-\epsilon]$ 上连续，其中 $\epsilon$ 是任意小于 $\frac12$ 的正数；而 $1$ 与 $x$ 处处连续。
+
+回到极限的定义可以看到，我们的定义等价于：「\emph{$\phi(x)$ 在 $x=\xi$ 处连续，如果给定 $\Delta$，我们可以选取 $\epsilon(\Delta)$，使得只要 $0\le|x-\xi|\le\epsilon(\Delta)$，就有 $|\phi(x)-\phi(\xi)|<\Delta$}」。
+
+我们常常要考虑只在区间 $[a,b]$ 上有定义的函数。这时对连续性的定义作一点显而易见的小修改是方便的，修改只涉及 $a$、$b$ 这两个特殊点。这时我们说：若 $\phi(a+0)$ 存在且等于 $\phi(a)$，则 $\phi(x)$ 在 $x=a$ 处连续；若 $\phi(b-0)$ 存在且等于 $\phi(b)$，则 $\phi(x)$ 在 $x=b$ 处连续。
+
+\hpar{99}{}
+上一节给出的连续性定义可以作如下几何说明。画两条水平线 $y=\phi(\xi)-\Delta$ 与 $y=\phi(\xi)+\Delta$。则 $|\phi(x)-\phi(\xi)|<\Delta$ 表示曲线上对应于 $x$ 的点位于这两条线之间。同样，$|x-\xi|\le\epsilon$ 表示 $x$ 位于区间 $[\xi-\epsilon,\xi+\epsilon]$ 之中。于是我们的定义断言：若画两条这样的水平线，无论它们彼此多么接近，我们总能用两条竖直线从平面上截出一条竖直带，使得曲线包含在这条带内的那一部分全部位于两条水平线之间。对曲线 $C$（图 29）而言，无论 $\xi$ 取什么值，这显然都成立。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \fill[lightblue,opacity=0.55] (2.4,0.2) rectangle (4.6,4.1);
+  \fill[lightorange,opacity=0.65] (0.2,1.55) rectangle (7.4,3.15);
+  \draw[->,deepblue] (0,0.2) -- (7.8,0.2) node[right]{$x$};
+  \draw[->,deepblue] (0.2,0) -- (0.2,4.5) node[above]{$y$};
+  \draw[softorange,thick,dashed] (0.2,3.15) -- (7.4,3.15) node[right]{$\phi(\xi)+\Delta$};
+  \draw[softorange,thick,dashed] (0.2,1.55) -- (7.4,1.55) node[right]{$\phi(\xi)-\Delta$};
+  \draw[softgreen,thick,dashed] (2.4,0.2) -- (2.4,4.1);
+  \draw[softgreen,thick,dashed] (4.6,0.2) -- (4.6,4.1);
+  \draw[deepblue,very thick] plot[domain=0.5:7.1,samples=100] (\x,{2.35+0.62*sin((\x-3.5)*42)+0.16*(\x-3.5)});
+  \fill[softred] (3.5,2.35) circle (2.4pt);
+  \node[softred,above] at (3.5,2.5) {$(\xi,\phi(\xi))$};
+  \draw[softred,dashed] (3.5,0.2) -- (3.5,2.35);
+  \node[below] at (2.4,0.2) {$\xi-\epsilon$};
+  \node[below] at (3.5,0.2) {$\xi$};
+  \node[below] at (4.6,0.2) {$\xi+\epsilon$};
+  \node[deepblue] at (6.55,3.85) {$y=\phi(x)$};
+  \node[softgreen] at (3.5,4.25) {竖直带};
+\end{tikzpicture}
+\caption{图 30：连续性的几何说明——水平带 $|\phi(x)-\phi(\xi)|<\Delta$ 与竖直带 $|x-\xi|\le\epsilon$（示意图）}
+\end{figure}
+
+现在讨论几类特殊函数的连续性。下面有些结果（如我们当时指出的）曾在第 II 章中被默认使用。
+
+\exgroup{XXXVII}
+
+\textbf{1.} 两个在一点连续的函数的和或积在该点连续。商也连续，除非分母在该点为零。［这可由习题 XXXV 第 1 题立即推出。］
+
+\textbf{2.} 任何多项式对一切 $x$ 值连续。任何有理分式除使分母为零的 $x$ 值外都连续。［这可由习题 XXXV 第 6、7 题推出。］
+
+\textbf{3.} $\sqrt{x}$ 对一切正的 $x$ 值连续（习题 XXXV 第 8 题）。它在 $x<0$ 时无定义，但凭借 §98 末尾的说明，它在 $x=0$ 处连续。对 $x^{m/n}$ 也是如此，其中 $m$、$n$ 是任意正整数且 $n$ 为偶数。
+
+\textbf{4.} 函数 $x^{m/n}$（其中 $n$ 为奇数）对一切 $x$ 值连续。
+
+\textbf{5.} $1/x$ 在 $x=0$ 处不连续。它在 $x=0$ 时没有值，当 $x\to 0$ 时也不趋于一个极限。事实上，依 $x$ 以正值或负值趋于 $0$，分别有 $1/x\to+\infty$ 或 $1/x\to-\infty$。
+
+\textbf{6.} 讨论 $x^{-m/n}$ 在 $x=0$ 处的连续性，其中 $m$、$n$ 为正整数。
+
+\textbf{7.} 标准有理函数 $R(x)=P(x)/Q(x)$ 在 $x=a$ 处不连续，其中 $a$ 是 $Q(x)=0$ 的任意根。例如 $(x^{2}+1)/(x^{2}-3x+2)$ 在 $x=1$ 处不连续。注意到：在有理函数的情形，不连续总伴随着（i）函数对某个 $x$ 值无定义，以及（ii）当 $x$ 从任一侧趋近这个值时，函数趋于 $+\infty$ 或 $-\infty$。这种特殊类型的不连续点通常称为函数的\emph{无穷大点}\index{wu qiong da dian@无穷大点}。「无穷大点」是普通工作中最常出现的一种不连续。
+
+\textbf{8.} 讨论
+\[
+\sqrt{(x-a)(b-x)},\quad \sqrt[3]{(x-a)(b-x)},\quad \sqrt{(x-a)/(b-x)},\quad \sqrt[3]{(x-a)/(b-x)}
+\]
+的连续性。
+
+\textbf{9.} $\sin x$ 与 $\cos x$ 对一切 $x$ 值连续。
+
+［我们有
+\[
+\sin(x+h)-\sin x=2\sin\frac12h\cos\bigl(x+\frac12h\bigr),
+\]
+其数值小于 $h$ 的数值。］
+
+\textbf{10.} $\tan x$、$\cot x$、$\sec x$ 与 $\operatorname{cosec}x$ 对哪些 $x$ 值连续、对哪些不连续？
+
+\textbf{11.} 若 $f(y)$ 在 $y=\eta$ 处连续，而 $\phi(x)$ 是 $x$ 的连续函数且当 $x=\xi$ 时等于 $\eta$，则 $f\{\phi(x)\}$ 在 $x=\xi$ 处连续。
+
+\textbf{12.} 若 $\phi(x)$ 对某个特定的 $x$ 值连续，则 $\phi(x)$ 的任何多项式，如 $a\{\phi(x)\}^{m}+\dots$，也如此。
+
+\textbf{13.} 讨论
+\[
+1/(a\cos^{2}x+b\sin^{2}x),\quad \sqrt{2+\cos x},\quad \sqrt{1+\sin x},\quad 1/\sqrt{1+\sin x}
+\]
+的连续性。
+
+\textbf{14.} $\sin(1/x)$、$x\sin(1/x)$ 与 $x^{2}\sin(1/x)$ 除 $x=0$ 外都连续。
+
+\textbf{15.} 当 $x\ne 0$ 时等于 $x\sin(1/x)$、当 $x=0$ 时等于零的函数，对一切 $x$ 值连续。
+
+\textbf{16.} $[x]$ 与 $x-[x]$ 在一切整数 $x$ 值处不连续。
+
+\textbf{17.} 下列函数对哪些（若有的话）$x$ 值不连续：$[x^{2}]$、$[\sqrt{x}\,]$、$\sqrt{x-[x]}$、$[x]+\sqrt{x-[x]}$、$[2x]$、$[x]+[-x]$？
+
+\textbf{18.} \textbf{不连续点的分类}\index{bu lian xu dian fen lei@不连续点分类}。前面的一些例子提示了对不同类型不连续点的分类。
+
+\textbf{(1)} 设 $\phi(x)$ 当 $x\to a$ 时，无论 $x$ 取小于 $a$ 的值还是大于 $a$ 的值，都趋于一个极限。按 §95 的记号，把这两个极限分别记作 $\phi(a-0)$ 与 $\phi(a+0)$。则连续的必要充分条件是：$\phi(x)$ 在 $x=a$ 处有定义，并且 $\phi(a-0)=\phi(a)=\phi(a+0)$。不连续可以以多种方式发生。
+
+\textbf{($\alpha$)} $\phi(a-0)$ 可以等于 $\phi(a+0)$，但 $\phi(a)$ 可能无定义，或可能异于 $\phi(a-0)$ 与 $\phi(a+0)$。例如若 $\phi(x)=x\sin(1/x)$、$a=0$，则 $\phi(0-0)=\phi(0+0)=0$，但 $\phi(x)$ 在 $x=0$ 处无定义。又如若 $\phi(x)=[1-x^{2}]$、$a=0$，则 $\phi(0-0)=\phi(0+0)=0$，但 $\phi(0)=1$。
+
+\textbf{($\beta$)} $\phi(a-0)$ 与 $\phi(a+0)$ 可以不相等。这时 $\phi(a)$ 可以等于其中之一、两者都不等、或无定义。第一种情形可用 $\phi(x)=[x]$ 说明，此时 $\phi(0-0)=-1$、$\phi(0+0)=\phi(0)=0$；第二种可用 $\phi(x)=[x]-[-x]$ 说明，此时 $\phi(0-0)=-1$、$\phi(0+0)=1$、$\phi(0)=0$；第三种可用 $\phi(x)=[x]+x\sin(1/x)$ 说明，此时 $\phi(0-0)=-1$、$\phi(0+0)=0$，而 $\phi(0)$ 无定义。
+
+在上述任一情形，我们都说 $\phi(x)$ 在 $x=a$ 处有\emph{简单不连续}\index{jian dan bu lian xu@简单不连续}。还可以把下述情形也归入此类：$\phi(x)$ 只在 $x=a$ 的一侧有定义，$\phi(a-0)$ 或 $\phi(a+0)$（视情形而定）存在，但 $\phi(x)$ 或者在 $x=a$ 时无定义，或者在 $x=a$ 时的值异于 $\phi(a-0)$ 或 $\phi(a+0)$。
+
+由 §95 显然可见：\emph{一个在 $x=a$ 附近稳定递增或稳定递减的函数，在 $x=a$ 处至多有简单不连续}。
+
+\textbf{(2)} 可能只有 $\phi(a-0)$ 与 $\phi(a+0)$ 之一存在、或两者都不存在，但——例如设 $\phi(a+0)$ 不存在——当 $x\to a+0$ 时 $\phi(x)\to+\infty$ 或 $\phi(x)\to-\infty$，从而当 $x$ 从任一侧趋近 $a$ 时，$\phi(x)$ 或趋于一个极限、或趋于 $+\infty$、或趋于 $-\infty$。例如 $\phi(x)=1/x$ 或 $\phi(x)=1/x^{2}$、$a=0$ 时便是如此。在这类情形，我们说（参看习题 7）$x=a$ 是 $\phi(x)$ 的一个\emph{无穷大点}。同样还可以把下述情形归入此类：当 $x$ 从一侧趋于 $a$ 时 $\phi(x)\to+\infty$ 或 $\phi(x)\to-\infty$，但 $\phi(x)$ 在 $x=a$ 的另一侧根本无定义。
+
+\textbf{(3)} 任何既不是简单不连续点、也不是无穷大点的不连续点，称为\emph{振荡不连续点}\index{zhen dang bu lian xu@振荡不连续点}。例如函数 $\sin(1/x)$、$(1/x)\sin(1/x)$ 的点 $x=0$ 就是如此。
+
+\textbf{19.} 函数 $(\sin x)/x$、$[x]+[-x]$、$\operatorname{cosec}x$、$\sqrt{1/x}$、$\sqrt[3]{1/x}$、$\operatorname{cosec}(1/x)$、$\sin(1/x)/\sin(1/x)$ 在 $x=0$ 处的不连续是什么性质？
+
+\textbf{20.} 当 $x$ 为有理数时等于 $1$、当 $x$ 为无理数时等于 $0$ 的函数（第 II 章习题 XVI 第 10 题），对一切 $x$ 值都不连续。任何只对有理或只对无理 $x$ 值有定义的函数也是如此。
+
+\textbf{21.} 当 $x$ 为无理数时等于 $x$、当 $x$ 为有理分数 $p/q$ 时等于 $\sqrt{(1+p^{2})/(1+q^{2})}$ 的函数（第 II 章习题 XVI 第 11 题），对一切负的 $x$ 值和正的有理 $x$ 值不连续，但对正的无理值连续。
+
+\textbf{22.} 第 IV 章习题 XXXI 中所考虑的函数在哪些点不连续，其不连续的性质如何？［例如考虑函数 $y=\lim x^{n}$（第 5 题）。这里 $y$ 只在 $-1<x\le 1$ 时有定义：当 $-1<x<1$ 时它等于 $0$，当 $x=1$ 时等于 $1$。点 $x=1$ 与 $x=-1$ 是简单不连续点。］
+
+% ERRATA: §98/§99 原书旧式闭区间记号 (a,b)、(\epsilon,1-\epsilon)、(\xi-\epsilon,\xi+\epsilon)
+%   按现代记号译作 [a,b] 等（Gutenberg 现代化版亦然）；原书大写 Delta 为函数值容差、
+%   小写 epsilon 为自变量范围，与现代习惯相反，译文保留原记号。
+% ERRATA: XXXVI.2 "m any integer (zero included)" 未声明 a\ne 0；m\le 0 且 a=0 时
+%   右端 ma^{m-1} 无意义（见解答）。
+% ERRATA: XXXVII.7 断言有理函数在分母根处必趋于无穷，须假定 P、Q 无公因式
+%   （即 P(a)\ne 0）；有公因式时只是无定义的可去型简单不连续（见解答）。
+% ERRATA: XXXVII.21 中 p/q 须理解为既约分数（否则函数值依赖表示法而非良定）；
+%   且 x=1 处实际连续，与题面"正的有理值皆不连续"的断言不符（见解答）。
+
+
+% ===== ch05-03.tex =====
+% Hardy《纯数学教程》第五章分块 ch05-03：§100--§105
+% 底本记号现代化：原书闭区间记号统一作 [a,b]；容差作 \epsilon、邻域半径作 \delta。
+
+\hpar{100}{连续函数的基本性质}
+\index{lianxuhanshu@连续函数}
+也许有人会觉得，§98 中对连续曲线这一概念所作的分析并不是可能的最简单或最自然的分析。分析连续性概念的另一种方法如下。设 $A$ 与 $B$ 是 $\phi(x)$ 的图象上的两点，其坐标分别为 $x_{0}$、$\phi(x_{0})$ 与 $x_{1}$、$\phi(x_{1})$。任作一条从 $A$ 与 $B$ 之间穿过的直线 $\lambda$。那么常识当然会断定：如果 $\phi(x)$ 的图象是连续的，它必与 $\lambda$ 相交。
+
+如果把这一性质看作连续曲线的内在几何性质，那么显然，假定 $\lambda$ 平行于 $x$ 轴并不会真正损失一般性。在这种情形下，$A$ 与 $B$ 的纵坐标不能相等：为确定起见，设 $\phi(x_{1}) > \phi(x_{0})$。再设 $\lambda$ 是直线 $y = \eta$，其中 $\phi(x_{0}) < \eta < \phi(x_{1})$。那么，说 $\phi(x)$ 的图象必与 $\lambda$ 相交，就等同于说：在 $x_{0}$ 与 $x_{1}$ 之间存在一个 $x$ 值，使得 $\phi(x) = \eta$。
+
+于是我们断定，连续函数 $\phi(x)$ 必具有下述性质：\emph{若
+\[
+\phi(x_{0}) = y_{0},\quad
+\phi(x_{1}) = y_{1},
+\]
+且 $y_{0} < \eta < y_{1}$，则在 $x_{0}$ 与 $x_{1}$ 之间存在一个 $x$ 值，使得 $\phi(x) = \eta$}。换言之，\emph{当 $x$ 从 $x_{0}$ 变到 $x_{1}$ 时，$y$ 必须至少取一次 $y_{0}$ 与 $y_{1}$ 之间的每一个值}。
+\index{jiezhixingzhi@介值性质}
+
+现在我们来证明：如果 $\phi(x)$ 是 §98 所定义意义下的 $x$ 的连续函数，那么它确实具有这一性质。在 $x_{0}$ 的右侧，存在一段 $x$ 值范围，使得 $\phi(x) < \eta$。这是因为 $\phi(x_{0}) < \eta$，所以只要 $\phi(x) - \phi(x_{0})$ 的绝对值小于 $\eta - \phi(x_{0})$，便必有 $\phi(x)$ 小于 $\eta$。而由于 $\phi(x)$ 在 $x = x_{0}$ 处连续，只要 $x$ 足够接近 $x_{0}$，这一条件便必定满足。类似地，在 $x_{1}$ 的左侧存在一段 $x$ 值范围，使得 $\phi(x) > \eta$。
+
+我们把 $x_{0}$ 与 $x_{1}$ 之间的 $x$ 值分成 $L$、$R$ 两类，如下：
+
+\textbf{(1)} 在 $L$ 类中放入 $x$ 的一切值 $\xi$，使得当 $x = \xi$ 时以及对 $x_{0}$ 与 $\xi$ 之间的一切 $x$ 值，都有 $\phi(x) < \eta$；
+
+\textbf{(2)} 在 $R$ 类中放入 $x$ 的其余一切值，即一切这样的数 $\xi$：或者 $\phi(\xi) \geq \eta$，或者在 $x_{0}$ 与 $\xi$ 之间存在一个 $x$ 值，使得 $\phi(x) \geq \eta$。
+
+那么显然，这两类满足 §17 中对 $L$、$R$ 两类所加的全部条件，因而构成实数的一个分割。设 $\xi_{0}$ 是与这一分割相对应的数。
+\index{daidejin fenge@戴德金分割}
+
+先设 $\phi(\xi_{0}) > \eta$，于是 $\xi_{0}$ 属于上类；并设 $\phi(\xi_{0}) = \eta + k$。那么对一切小于 $\xi_{0}$ 的 $\xi'$ 值，都有 $\phi(\xi') < \eta$，从而
+\[
+\phi(\xi_{0}) - \phi(\xi') > k,
+\]
+这与 $x = \xi_{0}$ 处的连续性条件相矛盾。
+
+再设 $\phi(\xi_{0}) = \eta - k < \eta$。那么，若 $\xi'$ 是任一大于 $\xi_{0}$ 的数，则或者 $\phi(\xi') \geq \eta$，或者我们能在 $\xi_{0}$ 与 $\xi'$ 之间找到一个数 $\xi''$，使得 $\phi(\xi'') \geq \eta$。无论哪种情形，我们都能找到一个与 $\xi_{0}$ 要多接近有多接近的数，使得 $\phi(x)$ 的相应值之差大于 $k$。而这同样与 $\phi(x)$ 在 $x = \xi_{0}$ 处连续的假设相矛盾。
+
+因此 $\phi(\xi_{0}) = \eta$，定理得证。应当注意，我们所证明的比定理中明确断言的还要多；事实上我们证明了，$\xi_{0}$ 是使 $\phi(x) = \eta$ 的 $x$ 值中\emph{最小的}一个。一般说来，使函数取给定值的 $x$ 值中存在最小者，这一点既不显然，也并不总是真的，尽管对连续函数而言它是真的。
+
+\begin{remark}
+容易看出，刚刚证明的定理的逆命题并不成立。例如，图象如图 31 所示的那种函数 $\phi(x)$，显然至少取一次 $\phi(x_{0})$ 与 $\phi(x_{1})$ 之间的每一个值；然而 $\phi(x)$ 是不连续的。事实上，即使 $\phi(x)$ 把每个值都取\emph{一次且仅一次}，也并不必有 $\phi(x)$ 连续。例如，$\phi(x)$ 在 $x = 0$ 到 $x = 1$ 之间定义如下：若 $x = 0$，令 $\phi(x) = 0$；若 $0 < x < 1$，令 $\phi(x) = 1 - x$；若 $x = 1$，令 $\phi(x) = 1$。该函数的图象如图 32 所示；它包含点 $O$、$C$，但\emph{不}包含点 $A$、$B$。显然，当 $x$ 从 $0$ 变到 $1$ 时，$\phi(x)$ 把 $\phi(0) = 0$ 与 $\phi(1) = 1$ 之间的每一个值都取一次且仅一次；但 $\phi(x)$ 在 $x = 0$ 与 $x = 1$ 处不连续。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \fill[lightblue,opacity=0.35] (0,1.2) rectangle (3,3.6);
+  \fill[lightorange,opacity=0.45] (3,1.2) rectangle (6,3.6);
+  \draw[->,thick] (-0.4,0) -- (6.6,0) node[right]{$x$};
+  \draw[->,thick] (0,-0.2) -- (0,4.1) node[above]{$y$};
+  \draw[softred,dashed] (-0.3,1.2) -- (6.3,1.2);
+  \draw[softred,dashed] (-0.3,3.6) -- (6.3,3.6);
+  \draw[deepblue,very thick] (0,1.2) .. controls (1.2,2.0) and (2.2,2.45) .. (3,2.9);
+  \draw[softorange,very thick] (3,2.35) .. controls (4.2,2.75) and (5.2,3.15) .. (6,3.6);
+  \draw[softpurple,dashed,thick] (3,0) -- (3,3.9);
+  \fill[deepblue] (0,1.2) circle (2.2pt);
+  \fill[softorange] (6,3.6) circle (2.2pt);
+  \draw[softpurple,thick] (3,2.9) circle (2.6pt);
+  \draw[softpurple,thick] (3,2.35) circle (2.6pt);
+  \node[below] at (0,0) {$x_{0}$};
+  \node[below] at (6,0) {$x_{1}$};
+  \node[left] at (0,1.2) {$\phi(x_{0})$};
+  \node[left] at (0,3.6) {$\phi(x_{1})$};
+  \node[softpurple,above right] at (3,3.55) {跳跃间断点};
+  \node[deepblue] at (1.5,0.55) {左段};
+  \node[softorange!70!black] at (4.6,0.55) {右段};
+\end{tikzpicture}
+\caption{图 31：有跳跃间断却仍取遍中间值的函数（示意图；左右两段的值域相互重叠）}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \fill[lightpurple,opacity=0.35] (0,0) rectangle (4,4);
+  \draw[deepblue,thick] (0,0) rectangle (4,4);
+  \draw[softred,very thick] (0,4) -- (4,0);
+  \fill[softgreen] (0,0) circle (3pt);
+  \fill[softgreen] (4,4) circle (3pt);
+  \fill[white] (0,4) circle (3pt); \draw[softred,thick] (0,4) circle (3pt);
+  \fill[white] (4,0) circle (3pt); \draw[softred,thick] (4,0) circle (3pt);
+  \node[below left] at (0,0) {$O$};
+  \node[above left] at (0,4) {$A$};
+  \node[below right] at (4,0) {$B$};
+  \node[above right] at (4,4) {$C$};
+  \node[softgreen!60!black] at (2,4.45) {实心点 $O$、$C$ 属于图象};
+  \node[softred] at (2,-0.55) {空心点 $A$、$B$ 不属于图象};
+  \node[deepblue,rotate=-45] at (2.35,2.35) {$y=1-x\ (0<x<1)$};
+\end{tikzpicture}
+\caption{图 32：每个中间值恰取一次却不连续的函数（示意图）}
+\end{figure}
+
+事实上，初等数学中通常出现的曲线，是由\emph{有限个片段}组成的，\emph{沿着每一片段 $y$ 总是朝同一方向变化}。容易证明：如果当 $x$ 从 $x_{0}$ 变到 $x_{1}$ 时 $y = \phi(x)$ 总是朝同一方向变化，即稳定地递增或递减，那么连续性的这两种概念实际上是等价的，也就是说，如果 $\phi(x)$ 取遍 $\phi(x_{0})$ 与 $\phi(x_{1})$ 之间的每一个值，那么它必是 §98 意义下的连续函数。因为，设 $\xi$ 是 $x_{0}$ 与 $x_{1}$ 之间的任一 $x$ 值。当 $x$ 通过小于 $\xi$ 的值趋于 $\xi$ 时，$\phi(x)$ 趋于极限 $\phi(\xi - 0)$（§95）。类似地，当 $x$ 通过大于 $\xi$ 的值趋于 $\xi$ 时，$\phi(x)$ 趋于极限 $\phi(\xi + 0)$。函数在 $x = \xi$ 处连续，当且仅当
+\[
+\phi(\xi - 0) = \phi(\xi) = \phi(\xi + 0).
+\]
+但若这两个等式中有一个不成立，例如第一个不成立，那么显然，$\phi(x)$ 永远不取介于 $\phi(\xi - 0)$ 与 $\phi(\xi)$ 之间的任何值，这与我们的假设相矛盾。因此 $\phi(x)$ 必连续。于是，本节与上一节的净结果是表明：我们关于连续性含义的常识观念基本上是准确的，并且能够用数学语言精确地表述出来。
+\end{remark}
+
+\hpar{101}{}
+在本节及以下各节中，我们将陈述并证明一些关于连续函数的一般定理。
+
+\begin{theorem}[原书定理 1]
+设 $\phi(x)$ 在 $x = \xi$ 处连续，且 $\phi(\xi)$ 为正。那么我们可以确定一个正数 $\delta$，使得 $\phi(x)$ 在整个区间 $[\xi - \delta, \xi + \delta]$ 上为正。
+\end{theorem}
+
+因为，在第 175 页的基本不等式中取 $\epsilon = \frac{1}{2}\phi(\xi)$，我们可以选取 $\delta$，使得在整个 $[\xi - \delta, \xi + \delta]$ 上
+\[
+|\phi(x) - \phi(\xi)| < \frac{1}{2}\phi(\xi),
+\]
+于是
+\[
+\phi(x) \geq \phi(\xi) - |\phi(x) - \phi(\xi)| > \frac{1}{2}\phi(\xi) > 0,
+\]
+从而 $\phi(x)$ 为正。显然还有一个关于 $\phi(x)$ 取负值的相应定理。
+
+\begin{theorem}[原书定理 2]
+若 $\phi(x)$ 在 $x = \xi$ 处连续，并且 $\phi(x)$ 在与 $\xi$ 要多接近有多接近的 $x$ 值处为零，或者在与 $\xi$ 要多接近有多接近的 $x$ 值处既取正值又取负值，那么 $\phi(\xi) = 0$。
+\end{theorem}
+
+这是定理 1 的明显推论。若 $\phi(\xi)$ 不为零，它必为正或为负；而若它例如为正，则它对一切足够接近 $\xi$ 的 $x$ 值都为正，这与定理的假设相矛盾。
+
+\hpar{102}{连续函数的值域}
+让我们考察一个函数 $\phi(x)$，目前我们只假定它对区间 $[a, b]$ 中的每一个 $x$ 值都有定义。
+
+$\phi(x)$ 当 $x$ 在 $[a, b]$ 中取值时所取的值构成一个集合 $S$，我们可以对它应用 §80 的论证，正如我们在 §81 中把那些论证应用于一个 $n$ 的函数的值的集合那样。如果存在一个数 $K$，使得对所考虑的一切 $x$ 值都有 $\phi(x) \leq K$，我们就说 $\phi(x)$ 是\emph{有上界的}。在这种情形下，$\phi(x)$ 具有一个\emph{上界} $M$：$\phi(x)$ 的任何值都不超过 $M$，但任何小于 $M$ 的数都被 $\phi(x)$ 的至少一个值所超过。类似地，我们定义应用于连续变量 $x$ 的函数的``\emph{有下界的}''、``\emph{下界}''、``\emph{有界的}''。
+\index{shangjie@上界}\index{xiajie@下界}\index{youjie@有界}
+
+\begin{theorem}[原书定理 1]
+若 $\phi(x)$ 在整个 $[a, b]$ 上连续，则它在 $[a, b]$ 上有界。
+\end{theorem}
+
+我们当然可以确定一个从 $a$ 向右延伸的区间 $[a, \xi]$，使 $\phi(x)$ 在其中有界。因为 $\phi(x)$ 在 $x = a$ 处连续，所以任给一个无论多么小的正数 $\epsilon$，我们都可以确定一个区间 $[a, \xi]$，使得在整个该区间上 $\phi(x)$ 介于 $\phi(a) - \epsilon$ 与 $\phi(a) + \epsilon$ 之间；显然 $\phi(x)$ 在这个区间上有界。
+
+现在把区间 $[a, b]$ 的点 $\xi$ 分成 $L$、$R$ 两类：如果 $\phi(x)$ 在 $[a, \xi]$ 上有界，就把 $\xi$ 放入 $L$；否则放入 $R$。由前文可知，$L$ 肯定存在：我们要证明的是 $R$ 不存在。设 $R$ 存在，并设 $\beta$ 是以下类为 $L$、上类为 $R$ 的分割所对应的数。由于 $\phi(x)$ 在 $x = \beta$ 处连续，所以无论 $\epsilon$ 多么小，我们都可以确定一个区间 $[\beta - \eta, \beta + \eta]$\footnote{若 $\beta = b$，则在下述论证中必须处处把这个区间换成 $[\beta - \eta, \beta]$，并把 $\beta + \eta$ 换成 $\beta$。}，使得在整个该区间上
+\[
+\phi(\beta) - \epsilon < \phi(x) < \phi(\beta) + \epsilon.
+\]
+于是 $\phi(x)$ 在 $[\beta - \eta, \beta + \eta]$ 上有界。而 $\beta - \eta$ 属于 $L$。因此 $\phi(x)$ 在 $[a, \beta - \eta]$ 上有界；从而它在整个区间 $[a, \beta + \eta]$ 上有界。但 $\beta + \eta$ 属于 $R$，所以 $\phi(x)$ 在 $[a, \beta + \eta]$ 上\emph{无}界。这一矛盾表明 $R$ 不存在。于是 $\phi(x)$ 在整个区间 $[a, b]$ 上有界。
+
+\begin{theorem}[原书定理 2]
+若 $\phi(x)$ 在整个 $[a, b]$ 上连续，且 $M$ 与 $m$ 是它的上界与下界，则 $\phi(x)$ 在该区间上至少各取一次值 $M$ 与 $m$。
+\end{theorem}
+
+因为，任给一个正数 $\epsilon$，我们可以找到一个 $x$ 值，使得 $M - \phi(x) < \epsilon$，即 $1/\{M - \phi(x)\} > 1/\epsilon$。因此 $1/\{M - \phi(x)\}$ 无界，从而由定理 1，它不连续。但 $M - \phi(x)$ 是连续函数，所以 $1/\{M - \phi(x)\}$ 在其分母不为零的任一点处连续（习题 XXXVII 第 1 题）。因此必有一点使分母为零：在该点 $\phi(x) = M$。类似地可以证明，存在一点使 $\phi(x) = m$。
+
+刚刚给出的证明多少有些微妙和间接；鉴于这一定理极为重要，指出其他证明途径也许是好的。不过，把它们推迟片刻会比较方便。\footnote{见 §104。}
+
+\exgroup{XXXVIII}
+
+\textbf{1.} 若当 $x \neq 0$ 时 $\phi(x) = 1/x$，而当 $x = 0$ 时 $\phi(x) = 0$，则在任一以 $x = 0$ 为内点的区间上，例如区间 $[-1, +1]$ 上，$\phi(x)$ 既无上界也无下界。
+
+\textbf{2.} 若当 $x \neq 0$ 时 $\phi(x) = 1/x^{2}$，而当 $x = 0$ 时 $\phi(x) = 0$，则在区间 $[-1, +1]$ 上，$\phi(x)$ 有下界 $0$，但无上界。
+
+\textbf{3.} 设当 $x \neq 0$ 时 $\phi(x) = \sin(1/x)$，而当 $x = 0$ 时 $\phi(x) = 0$。则 $\phi(x)$ 在 $x = 0$ 处不连续。在任一区间 $[-\epsilon, +\epsilon]$ 上，下界是 $-1$，上界是 $+1$，并且这两个值中的每一个都被 $\phi(x)$ 取无穷多次。
+
+\textbf{4.} 设 $\phi(x) = x - [x]$。这个函数在 $x$ 的一切整数值处不连续。在区间 $[0, 1]$ 上，它的下界是 $0$，上界是 $1$。它在 $x = 0$ 或 $x = 1$ 时等于 $0$，但永远不等于 $1$。因此 $\phi(x)$ 永远不取等于其上界的值。
+
+\textbf{5.} 设当 $x$ 为无理数时 $\phi(x) = 0$，而当 $x$ 为有理分数 $p/q$ 时 $\phi(x) = q$〔设 $p/q$ 为既约分数且 $q > 0$〕。则在任一区间 $[a, b]$ 上，$\phi(x)$ 有下界 $0$，但无上界。但若当 $x = p/q$ 时 $\phi(x) = (-1)^{p}q$，则 $\phi(x)$ 在任一区间上既无上界也无下界。
+
+\hpar{103}{函数在一个区间上的振荡}
+设 $\phi(x)$ 是在整个 $[a, b]$ 上有界的任一函数，$M$ 与 $m$ 是它的上界与下界。现在我们用记号 $M(a, b)$、$m(a, b)$ 来表示 $M$、$m$，以便明确显示 $M$ 与 $m$ 对 $a$ 与 $b$ 的依赖关系，并记
+\[
+O(a, b) = M(a, b) - m(a, b).
+\]
+\index{zhendang@振荡}
+
+这个数 $O(a, b)$，即 $\phi(x)$ 在 $[a, b]$ 上的上界与下界之差，我们称之为\emph{$\phi(x)$ 在 $[a, b]$ 上的\textbf{振荡}}。函数 $M(a, b)$、$m(a, b)$、$O(a, b)$ 的最简单性质如下。
+
+\begin{proposition}[(1)]
+若 $a \leq c \leq b$，则 $M(a, b)$ 等于 $M(a, c)$ 与 $M(c, b)$ 中较大者，$m(a, b)$ 等于 $m(a, c)$ 与 $m(c, b)$ 中较小者。
+\end{proposition}
+
+\begin{proposition}[(2)]
+$M(a, b)$ 是 $b$ 的递增函数，$m(a, b)$ 是 $b$ 的递减函数，$O(a, b)$ 是 $b$ 的递增函数。
+\end{proposition}
+
+\begin{proposition}[(3)]
+$O(a, b) \leq O(a, c) + O(c, b)$。
+\end{proposition}
+
+前两个定理几乎是我们的定义的直接推论。设 $\mu$ 是 $M(a, c)$ 与 $M(c, b)$ 中较大者，$\epsilon$ 是任一正数。那么在整个 $[a, c]$ 与 $[c, b]$ 上都有 $\phi(x) \leq \mu$，从而在整个 $[a, b]$ 上也有 $\phi(x) \leq \mu$；而在 $[a, c]$ 或 $[c, b]$ 的某处有 $\phi(x) > \mu - \epsilon$，从而在 $[a, b]$ 的某处也有 $\phi(x) > \mu - \epsilon$。因此 $M(a, b) = \mu$。关于 $m$ 的命题可以类似地证明。于是 (1) 得证，而 (2) 是明显的推论。
+
+现在设 $M_{1}$ 是 $M(a, c)$ 与 $M(c, b)$ 中较大者，$M_{2}$ 是其中较小者；$m_{1}$ 是 $m(a, c)$ 与 $m(c, b)$ 中较小者，$m_{2}$ 是其中较大者。那么，由于 $c$ 属于这两个区间，$\phi(c)$ 不大于 $M_{2}$，也不小于 $m_{2}$。因此，无论 $M_{2}$ 与 $m_{2}$ 对应于区间 $[a, c]$ 与 $[c, b]$ 中的同一个还是不同的一个，都有 $M_{2} \geq m_{2}$，并且
+\[
+O(a, b) = M_{1} - m_{1} \leq M_{1} + M_{2} - m_{1} - m_{2}.
+\]
+但
+\[
+O(a, c) + O(c, b) = M_{1} + M_{2} - m_{1} - m_{2};
+\]
+于是 (3) 得证。
+
+\hpar{104}{§102 定理 2 的其他证明}
+\begin{remark}
+§102 定理 2 最直接的证明如下。设 $\xi$ 是区间 $[a, b]$ 的任一数。函数 $M(a, \xi)$ 随 $\xi$ 稳定递增，且永远不超过 $M$。因此我们可以构造 $\xi$ 的一个分割：按照 $M(a, \xi) < M$ 还是 $M(a, \xi) = M$，把 $\xi$ 放入 $L$ 或 $R$。设 $\beta$ 是与这一分割相对应的数。若 $a < \beta < b$，则对一切正的 $\eta$ 值都有
+\[
+M(a, \beta - \eta) < M,\quad
+M(a, \beta + \eta) = M,
+\]
+从而由 §103 的 (1)，
+\[
+M(\beta - \eta, \beta + \eta) = M.
+\]
+因此，对与 $\beta$ 要多接近有多接近的 $x$ 值，$\phi(x)$ 取与 $M$ 要多接近有多接近的值；于是由于 $\phi(x)$ 连续，$\phi(\beta)$ 必等于 $M$。
+
+若 $\beta = a$，则 $M(a, a + \eta) = M$。而若 $\beta = b$，则 $M(a, b - \eta) < M$，从而 $M(b - \eta, b) = M$。无论哪种情形，都可以像前面一样完成论证。
+
+这一定理也可以用 §71 中所用的反复二分法来证明。若 $M$ 是 $\phi(x)$ 在区间 $PQ$ 上的上界，而 $PQ$ 被分成相等的两部分，那么可以找到一个半区间 $P_{1}Q_{1}$，使 $\phi(x)$ 在其上的上界也是 $M$。像 §71 中那样进行下去，我们构造一列区间 $PQ$、$P_{1}Q_{1}$、$P_{2}Q_{2}$、$\dots$，在每一个区间上 $\phi(x)$ 的上界都是 $M$。像 §71 中那样，这些区间收敛到一点 $T$，并且容易证明 $\phi(x)$ 在该点的值是 $M$。
+\end{remark}
+
+\hpar{105}{直线上的区间集。海涅--博雷尔定理}
+我们现在来证明一些关于函数振荡的定理。它们多少带有一点抽象的性质，但却极为重要，特别是在积分理论中，正如我们以后将看到的那样。这些定理依赖于一个关于直线上区间的一般定理。
+
+设给定直线上的一个\emph{区间集}，即一个集合，它的每一个成员都是一个区间 $[\alpha, \beta]$。我们对这些区间的性质不作任何限制；它们可以是有限个，也可以是无穷多个；它们可以相互重叠，也可以不重叠；\footnote{``重叠''一词按其明显的意义使用：如果两个区间有既不是这一个的端点、也不是那一个的端点的公共点，它们就重叠。例如 $[0, \frac{2}{3}]$ 与 $[\frac{1}{3}, 1]$ 相互重叠。像 $[0, \frac{1}{2}]$ 与 $[\frac{1}{2}, 1]$ 这样的一对区间，可以说它们\emph{相接}。}并且其中任意多个都可以包含在别的区间之中。
+\index{qujianji@区间集}
+
+\begin{remark}
+不妨顺便给出区间集的几个例子，以后我们将有机会回到这些例子上来。
+
+\textbf{(i)} 若把区间 $[0, 1]$ 分成 $n$ 等份，则这样形成的 $n$ 个区间定义了一个由互不重叠的区间组成的有限集，它们恰好覆盖这条直线。
+
+\textbf{(ii)} 我们取区间 $[0, 1]$ 的每一点 $\xi$，并给 $\xi$ 配上区间 $[\xi - \delta, \xi + \delta]$，其中 $\delta$ 是小于 $1$ 的正数；但给 $0$ 配上 $[0, \delta]$，给 $1$ 配上 $[1 - \delta, 1]$，并且一般地，舍弃任一区间伸出区间 $[0, 1]$ 之外的任何部分。这样我们定义了一个无穷的区间集，显然其中许多区间彼此重叠。
+
+\textbf{(iii)} 我们取区间 $[0, 1]$ 的有理点 $p/q$，并给 $p/q$ 配上区间
+\[
+\left[\frac{p}{q} - \frac{\delta}{q^{3}},
+             \frac{p}{q} + \frac{\delta}{q^{3}}\right],
+\]
+其中 $\delta$ 为正且小于 $1$。我们把 $0$ 看作 $0/1$，把 $1$ 看作 $1/1$：在这两种情形下，舍弃区间落在 $[0, 1]$ 之外的部分。这样我们得到一个无穷的区间集，它们显然彼此重叠，因为在与 $p/q$ 相配的区间内，有无穷多个不同于 $p/q$ 的有理点。
+\end{remark}
+
+\begin{theorem}[海涅--博雷尔定理（Heine--Borel Theorem）]
+\index{haineiboleierdingli@海涅--博雷尔定理}
+设给定一个区间 $[a, b]$，以及一个区间集 $I$，它的每一个成员都包含在 $[a, b]$ 中。再设 $I$ 具有下述性质：
+
+\textbf{(i)} $[a, b]$ 的每一点，除 $a$ 与 $b$ 外，都位于 $I$ 的至少一个区间的内部\footnote{也就是说，``在其中而不在其端点处''。}；
+
+\textbf{(ii)} $a$ 是 $I$ 的至少一个区间的左端点，$b$ 是 $I$ 的至少一个区间的右端点。
+
+那么可以从集合 $I$ 中选出\emph{有限个}区间，使它们构成一个具有性质 (i) 与 (ii) 的区间集。
+\end{theorem}
+
+我们知道，$a$ 是 $I$ 的至少一个区间的左端点，设为 $[a, a_{1}]$。我们还知道，$a_{1}$ 位于 $I$ 的至少一个区间的内部，设为 $[a_{1}', a_{2}]$。类似地，$a_{2}$ 位于 $I$ 的一个区间 $[a_{2}', a_{3}]$ 的内部。显然，这一论证可以无限地重复下去，除非经过有限步之后 $a_{n}$ 与 $b$ 重合。
+
+若经过有限步之后 $a_{n}$ 确实与 $b$ 重合，那么便没有什么需要再证明的了，因为我们已经得到了一个有限的区间集，它是从 $I$ 的区间中选出的，并且具有所要求的性质。若 $a_{n}$ 永远不与 $b$ 重合，那么点 $a_{1}$、$a_{2}$、$a_{3}$、$\dots$（由于每一点都位于其前一点的右侧）必趋于一个极限位置，但就我们所能断定的而言，这一极限位置可能位于 $[a, b]$ 中的任何地方。
+
+现在设想，把上述从 $a$ 出发的过程以一切可能的方式进行，从而得到 $a_{1}$、$a_{2}$、$a_{3}$、$\dots$ 这种类型的一切可能的序列。那么我们可以证明：\emph{必至少存在一个这样的序列，它在有限步之后到达 $b$}。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+  \draw[->,thick] (-0.3,0) -- (11.3,0);
+  \draw[deepblue,very thick] (0,1.15) -- (2.4,1.15);
+  \draw[softorange,very thick] (1.5,1.55) -- (4.1,1.55);
+  \draw[softgreen,very thick] (3.4,1.15) -- (6.0,1.15);
+  \draw[softpurple,very thick] (5.8,1.55) -- (8.3,1.55);
+  \draw[softred,very thick] (8.6,1.15) -- (10.8,1.15);
+  \draw[softpurple,thick,dashed] (5.8,0) -- (5.8,1.35);
+  \draw[softpurple,thick,dashed] (8.3,0) -- (8.3,1.35);
+  \foreach \x/\lab in {0/$a$,1.5/$a_{1}'$,2.4/$a_{1}$,3.4/$a_{2}'$,4.1/$a_{2}$,5.0/$\xi$,6.0/$a_{3}$,5.8/$\xi'$,7.05/$\xi_{0}$,8.3/$\xi''$,8.6/$b_{1}$,10.8/$b$}
+    {\draw[thick] (\x,0.08) -- (\x,-0.08); \node[below] at (\x,-0.12) {\lab};}
+  \node[deepblue,above] at (1.2,1.18) {$[a,a_{1}]$};
+  \node[softorange!70!black,above] at (2.8,1.58) {$[a_{1}',a_{2}]$};
+  \node[softgreen!60!black,above] at (4.7,1.18) {$[a_{2}',a_{3}]$};
+  \node[softpurple,above] at (7.05,1.58) {$[\xi',\xi'']$};
+  \node[softred,above] at (9.7,1.18) {$[b_{1},b]$};
+  \node[below] at (5.4,-0.85) {彼此重叠的区间链};
+\end{tikzpicture}
+\caption{图 33：海涅--博雷尔定理证明中的重叠区间链（示意图）}
+\end{figure}
+
+对于 $a$ 与 $b$ 之间的任一点 $\xi$，有两种可能。或者 (i) $\xi$ 位于\emph{某个}序列的\emph{某}一点 $a_{n}$ 的左侧；或者 (ii) 并非如此。我们按照 (i) 还是 (ii) 成立，把点 $\xi$ 分成 $L$ 与 $R$ 两类。$L$ 类肯定存在，因为区间 $[a, a_{1}]$ 的一切点都属于 $L$。我们现在来证明 $R$ 不存在，从而每一点 $\xi$ 都属于 $L$。
+
+若 $R$ 存在，则 $L$ 完全位于 $R$ 的左侧，并且 $L$、$R$ 两类构成 $a$ 与 $b$ 之间实数的一个分割，与之对应的是一个数 $\xi_{0}$。点 $\xi_{0}$ 位于 $I$ 的一个区间的内部，设为 $[\xi', \xi'']$，而 $\xi'$ 属于 $L$，因而位于某个序列的某一项 $a_{n}$ 的左侧。但这样一来，我们就可以在构造序列 $a_{1}$、$a_{2}$、$a_{3}$、$\dots$ 时，把 $[\xi', \xi'']$ 取作与 $a_{n}$ 相配的区间 $[a_{n}', a_{n+1}]$；而 $\xi''$ 左侧的一切点都位于 $a_{n+1}$ 的左侧。因此，在 $\xi_{0}$ 的右侧有 $L$ 的点，这与 $R$ 的定义相矛盾。因此 $R$ 不可能存在。
+
+于是每一点 $\xi$ 都属于 $L$。而 $b$ 是 $I$ 的一个区间的右端点，设为 $[b_{1}, b]$，并且 $b_{1}$ 属于 $L$。因此存在序列 $a_{1}$、$a_{2}$、$a_{3}$、$\dots$ 的一项 $a_{n}$，使得 $a_{n} > b_{1}$。但这样一来，我们就可以把与 $a_{n}$ 对应的区间 $[a_{n}', a_{n+1}]$ 取作 $[b_{1}, b]$，从而得到一个序列，其中第 $n$ 项的下一项与 $b$ 重合，因而得到一个具有所要求性质的有限区间集。于是定理得证。
+
+\begin{remark}
+参照这一定理来考察第 186 页的例子，是很有启发性的。
+
+\textbf{(i)} 这里定理的条件并不满足：点 $1/n$、$2/n$、$3/n$、$\dots$ 不位于 $I$ 的任何区间的内部。
+
+\textbf{(ii)} 这里定理的条件得到满足。与点 $\delta$、$2\delta$、$3\delta$、$\dots$、$1 - \delta$ 相配的区间集
+\[
+[0, 2\delta], \quad
+[\delta, 3\delta], \quad
+[2\delta, 4\delta], \ \dots, \quad
+[1 - 2\delta, 1],
+\]
+具有所要求的性质。
+
+\textbf{(iii)} 在这种情形下，我们可以利用这一定理证明：如果 $\delta$ 足够小，那么 $[0, 1]$ 中存在不位于 $I$ 的任何区间之内的点。
+
+若 $[0, 1]$ 的每一点都位于 $I$ 的一个区间的内部（对端点作显然的保留），那么我们就能找到 $I$ 的有限个区间，它们具有同样的性质，因而总长度大于 $1$。而对应于 $q = 1$ 的有两个区间，总长度为 $2\delta$；对应于 $q$ 的其他任一值的有 $q - 1$ 个区间，总长度为 $2\delta(q - 1)/q^{3}$。因此，$I$ 的任意有限个区间的长度之和，不可能大于 $2\delta$ 乘以下述级数之和：
+\[
+1 + \frac{1}{2^{3}} + \frac{2}{3^{3}} + \frac{3}{4^{3}} + \dots,
+\]
+该级数将在第 VIII 章中证明是收敛的。因此可知，如果 $\delta$ 足够小，那么假定 $[0, 1]$ 的每一点都位于 $I$ 的一个区间的内部，就会导出矛盾。
+
+读者也许会忍不住觉得，这个证明是没必要地繁复的，并且区间中不位于 $I$ 的任何区间之内的点的存在性，直接由这些区间的总和小于 $1$ 这一事实便可得出。但他所要诉诸的定理（当区间集为无穷时）远非显然，并且只能通过正文中这种对海涅--博雷尔定理的运用，才能严格地证明。
+\end{remark}
+
+% ERRATA: §101 Theorem 1 statement in source reads "such that phi(xi) is positive
+% throughout the interval", where phi(xi) must be phi(x) (as the proof shows);
+% translated as phi(x). / §101 定理 1 原文作“phi(xi) 在整个区间上为正”，
+% 应为 phi(x)，译文已按证明改正。
+% ERRATA: Examples XXXVIII.5 does not state that p/q is in lowest terms with
+% q>0, without which phi is not well defined; bracketed clarification added.
+% / 习题 XXXVIII 第 5 题未说明 p/q 为既约分数且 q>0，否则 phi 定义不明确；
+% 译文以方括号补明。
+
+
+% ===== ch05-04.tex =====
+% Hardy《纯数学教程》第五章末分块 ch05-04（§106--§109 及第五章杂题）
+\hpar{106}{}
+现在我们把海涅--博雷尔（Heine--Borel）定理\index{haineiboleierdingli@海涅--博雷尔定理}
+用于证明两个关于连续函数振荡\index{zhendang@振荡}的重要定理。
+
+\begin{theorem}[I]
+若 $\phi(x)$ 在整个区间 $[a,b]$ 上连续，则可以把 $[a,b]$ 分成有限个
+子区间 $[a,x_{1}]$、$[x_{1},x_{2}]$、\dots、$[x_{n},b]$，
+使 $\phi(x)$ 在每一个子区间上的振荡都小于预先给定的正数 $\Delta$。
+\end{theorem}
+
+设 $\xi$ 是 $a$ 与 $b$ 之间的任意一个数。由于 $\phi(x)$ 在 $x=\xi$ 处连续，
+我们可以定出一个区间 $[\xi-\epsilon,\xi+\epsilon]$，
+使 $\phi(x)$ 在这个区间上的振荡小于 $\Delta$。事实上，对每一个 $\xi$ 和
+每一个 $\Delta$，这样的区间显然有无穷多个，因为若条件对 $\epsilon$ 的
+某一个值成立，则对任何更小的值自然更成立。$\epsilon$ 的哪些值可用，
+自然要依赖于 $\xi$；我们目前没有理由认为，对一个 $\xi$ 值可用的
+$\epsilon$ 值，对另一个 $\xi$ 值也可用。我们把这样与 $\xi$ 联系起来的
+区间称为 $\xi$ 的 \emph{$\Delta$-区间}。
+
+若 $\xi=a$，则我们可以定出一个区间 $[a,a+\epsilon]$，
+并且有无穷多个这样的区间，具有同样的性质。我们把它们称为 $a$ 的
+$\Delta$-区间，并可用类似的方法定义 $b$ 的 $\Delta$-区间。
+
+现在考虑由 $[a,b]$ 的一切点的全部 $\Delta$-区间所组成的区间集合 $I$。
+显然，这个集合满足海涅--博雷尔定理的条件；区间的每一个内点至少是
+$I$ 中一个区间的内点，而 $a$ 与 $b$ 至少是这样一个区间的端点。
+因此我们可以定出一个集合 $I'$，它由 $I$ 中的有限个区间组成，
+并且具有与 $I$ 本身相同的性质。
+
+组成集合 $I'$ 的区间一般会像图 34 那样互相重叠。但它们的端点显然把
+$[a,b]$ 分成有限个区间 $I''$，其中每一个都包含在 $I'$ 的一个区间之内，
+并且 $\phi(x)$ 在每一个这样的区间上的振荡都小于 $\Delta$。
+这样就证明了定理 I。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  % 数轴与分点
+  \draw[deepblue,very thick,->] (0,0) -- (9.2,0) node[right] {$x$};
+  \foreach \x/\lab in {0.5/$a$,2.2/$x_{1}$,4.0/$x_{2}$,5.8/$x_{3}$,7.6/$x_{n}$,8.8/$b$}{
+    \draw[deepblue,thick] (\x,0.12) -- (\x,-0.12);
+    \node[deepblue,below] at (\x,-0.18) {\lab};
+  }
+  % I' 中互相重叠的区间（横条）
+  \draw[softorange,very thick] (0.5,0.75) -- (3.1,0.75);
+  \draw[softgreen,very thick] (1.7,1.35) -- (4.9,1.35);
+  \draw[softpurple,very thick] (3.6,1.95) -- (6.7,1.95);
+  \draw[softred,very thick] (5.4,2.55) -- (8.8,2.55);
+  \foreach \x/\y/\c in {0.5/0.75/softorange,3.1/0.75/softorange,
+      1.7/1.35/softgreen,4.9/1.35/softgreen,
+      3.6/1.95/softpurple,6.7/1.95/softpurple,
+      5.4/2.55/softred,8.8/2.55/softred}{
+    \fill[\c] (\x,\y) circle (2.2pt);
+    \draw[\c,dashed,thin] (\x,\y) -- (\x,0.08);
+  }
+  \node[softorange] at (1.8,1.02) {$I'$ 的区间};
+  \node[softgreen] at (3.3,1.62) {$I'$ 的区间};
+  \node[softpurple] at (5.15,2.22) {$I'$ 的区间};
+  \node[softred] at (7.1,2.82) {$I'$ 的区间};
+  \node[deepblue] at (4.65,-0.85) {端点把 $[a,b]$ 分成子区间 $I''$，每段振荡 $<\Delta$};
+\end{tikzpicture}
+\caption{图 34：有限个互相重叠的 $\Delta$-区间覆盖 $[a,b]$，其端点给出所需分划（示意图）}
+\end{figure}
+
+\begin{theorem}[II]
+给定任意正数 $\Delta$，我们可以找到一个数 $\eta$，使得若把区间
+$[a,b]$ 以任何方式分成长度小于 $\eta$ 的子区间，则 $\phi(x)$ 在
+每一个这样的子区间上的振荡都小于 $\Delta$。
+\end{theorem}
+
+取 $\Delta_{1}<\frac12\Delta$，并像定理 I 中那样作出有限个子区间 $j$，
+使 $\phi(x)$ 在每一个子区间上的振荡都小于 $\Delta_{1}$。
+设 $\eta$ 是这些子区间 $j$ 中最短者的长度。现在若把 $[a,b]$ 分成
+长度都小于 $\eta$ 的若干部分，则任何这样的一部分至多只能整个地落在
+相继的两个子区间 $j$ 之内。因此，由 §103 的 (3)，
+$\phi(x)$ 在一个长度小于 $\eta$ 的部分上的振荡，
+不可能超过 $\phi(x)$ 在一个子区间 $j$ 上的最大振荡的两倍，
+因而小于 $2\Delta_{1}$，也就小于 $\Delta$。
+
+这个定理在定积分理论中（见第 VII 章）具有根本的重要性。
+若不使用这个定理或某个类似的定理，就不可能证明：
+在一个区间上处处连续的函数，必然在该区间上具有积分。
+
+\hpar{107}{多元连续函数}
+连续与不连续的概念可以推广到多个自变量的函数（见第 II 章，§31 以下）。
+不过，把这些概念应用于这类函数时，会引出比本章所考虑的问题复杂得多、
+困难得多的问题。我们在这里不可能详细讨论这些问题；
+但在后文中，我们需要知道二元连续函数是什么意思，
+因此给出下面的定义。它是 §98 中定义最后一种形式的直接推广。
+
+\begin{definition}
+二元函数 $\phi(x,y)$ 称为在 $x=\xi$、$y=\eta$ 处\emph{连续}，
+如果给定任意小的正数 $\Delta$，我们都能选取 $\epsilon(\Delta)$，使得
+\[
+|\phi(x,y)-\phi(\xi,\eta)|<\Delta
+\]
+只要 $0\le|x-\xi|\le\epsilon(\Delta)$ 且
+$0\le|y-\eta|\le\epsilon(\Delta)$；也就是说，
+我们可以画一个边平行于坐标轴、边长为 $2\epsilon(\Delta)$、
+中心为点 $(\xi,\eta)$ 的正方形，使得 $\phi(x,y)$ 在其内部或边界上
+任一点处的值与 $\phi(\xi,\eta)$ 之差的绝对值小于 $\Delta$。%
+\footnote{读者应当画一幅图来说明这个定义。}
+\end{definition}
+
+这个定义当然预先假定 $\phi(x,y)$ 在所说的正方形的一切点上都有定义，
+特别是在点 $(\xi,\eta)$ 处有定义。陈述这个定义的另一种方法是：
+\emph{若当 $x\to\xi$、$y\to\eta$ 以任何方式进行时，
+$\phi(x,y)\to\phi(\xi,\eta)$，则 $\phi(x,y)$ 在 $x=\xi$、$y=\eta$ 处连续。}
+这种说法表面上更简单；但它含有一些说法，其确切意义尚未说明，
+而且只能借助我们原来陈述中出现的那类不等式来说明。
+
+容易证明，二元连续函数的和、积，以及一般地商，本身也是连续的。
+二元多项式对变量的一切值都连续；而在日常分析中出现的关于 $x$ 与 $y$ 的
+通常函数\emph{一般}是连续的，也就是说，除了 $x$ 与 $y$ 由特殊关系
+联系起来的那些值对外，都是连续的。
+
+\begin{remark}
+读者应当仔细注意：断言 $\phi(x,y)$ 关于两个变量 $x$ 与 $y$ 连续，
+所断言的远多于它关于每一个变量分别连续。显然，若 $\phi(x,y)$ 关于
+$x$ 与 $y$ 连续，则当给 $y$（或 $x$）指定任何固定值时，
+它关于 $x$（或 $y$）当然连续。但逆命题绝不是真的。
+例如，设
+\[
+\phi(x,y)=\frac{2xy}{x^{2}+y^{2}}
+\]
+当 $x$ 与 $y$ 都不为零时成立，而当 $x$ 或 $y$ 为零时 $\phi(x,y)=0$。
+那么，若 $y$ 取任何固定值，无论是否为零，$\phi(x,y)$ 都是 $x$ 的
+连续函数，特别在 $x=0$ 处连续；因为它在 $x=0$ 时的值为零，
+并且当 $x\to0$ 时趋于极限零。用同样的方法可以证明，
+$\phi(x,y)$ 是 $y$ 的连续函数。但 $\phi(x,y)$ 在 $x=0$、$y=0$ 处
+\emph{不是} $x$ 与 $y$ 的连续函数。它在 $x=0$、$y=0$ 时的值为零；
+但若 $x$ 与 $y$ 沿直线 $y=ax$ 趋于零，则
+\[
+\phi(x,y)=\frac{2a}{1+a^{2}},\qquad
+\lim\phi(x,y)=\frac{2a}{1+a^{2}},
+\]
+它可以取 $-1$ 与 $1$ 之间的任何值。
+\end{remark}
+
+\hpar{108}{隐函数}
+我们在第 II 章已经遇到了\emph{隐函数}\index{yinhanshu@隐函数}的思想。
+例如，若 $x$ 与 $y$ 由关系
+\[
+y^{5}-xy-y-x=0 \qquad (1)
+\]
+联系起来，则 $y$ 是 $x$ 的一个``隐函数''。
+
+但像这样的方程是否真的定义了 $x$ 的一个函数 $y$，或几个这样的函数，
+远不是显然的。在第 II 章中，我们满足于把这一点当作理所当然。
+现在我们已经能够考虑：我们当时所作的假定是否有根据。
+
+下面的术语将是有用的。设可以像 §107 那样，用一个正方形把点 $(a,b)$
+围起来，使得某个条件在整个正方形上都满足。我们把这样的正方形称为
+$(a,b)$ 的一个\emph{邻域}\index{linyu@邻域}，并说所说的条件在
+\emph{$(a,b)$ 的邻域内}满足，或在\emph{$(a,b)$ 附近}满足，
+意思仅仅是：可以找到\emph{某一个}正方形，条件在整个正方形上都满足。
+显然，在处理单变量时也可以使用类似的说法，只是把正方形换成直线上的区间。
+
+\begin{theorem}
+若
+\begin{enumerate}[label=(\roman*)]
+\item $f(x,y)$ 在 $(a,b)$ 的邻域内是 $x$ 与 $y$ 的连续函数；
+\item $f(a,b)=0$；
+\item 对 $a$ 的邻域内的一切 $x$ 值，$f(x,y)$ 都是 $y$ 的
+      稳定递增函数，取 §95 中较严格的意义，
+\end{enumerate}
+则
+\begin{enumerate}[label=(\arabic*)]
+\item 存在唯一的函数 $y=\phi(x)$，把它代入方程 $f(x,y)=0$ 后，
+      对 $a$ 的邻域内的一切 $x$ 值，方程都恒等地满足；
+\item $\phi(x)$ 对 $a$ 的邻域内的一切 $x$ 值都连续。
+\end{enumerate}
+\end{theorem}
+
+在图中，正方形表示 $(a,b)$ 的一个``邻域''，条件 (i) 与 (iii) 在整个
+正方形上都满足，$P$ 是点 $(a,b)$。若像图中那样取 $Q$ 与 $R$，
+则由 (iii) 可知，$f(x,y)$ 在 $Q$ 处为正，在 $R$ 处为负。
+既然如此，而 $f(x,y)$ 在 $Q$ 与 $R$ 处又连续，
+我们就可以画平行于 $OX$ 的直线 $QQ'$ 与 $RR'$，
+使得 $R'Q'$ 平行于 $OY$，并且 $f(x,y)$ 在 $QQ'$ 的一切点上为正，
+在 $RR'$ 的一切点上为负。特别地，$f(x,y)$ 在 $Q'$ 处为正，
+在 $R'$ 处为负，因此，由 (iii) 与 §100，
+它在 $R'Q'$ 上的一点 $P'$ 处为零，而且只在该点为零。
+同样的作图在 $RQ$ 与 $R'Q'$ 之间的每一条纵线段上，
+都给出 $f(x,y)=0$ 的唯一一点。此外显然，同样的作图也可以在
+$RQ$ 的左侧进行。像 $P'$ 这样的点的集合，就给出所求函数
+$y=\phi(x)$ 的图形。
+
+还剩下要证明 $\phi(x)$ 连续。用 $\phi(x)$ 当 $x\to a$ 时的
+``不确定极限''这一思想（§96）来证明最为简单。
+设 $x\to a$，并设 $\lambda$ 与 $\Lambda$ 是 $\phi(x)$ 当 $x\to a$ 时的
+不确定极限。显然，点 $(a,\lambda)$ 与 $(a,\Lambda)$ 都在 $QR$ 上。
+此外，我们可以找到一列 $x$ 值，使得当 $x$ 通过这一列的值趋于 $a$ 时，
+$\phi(x)\to\lambda$；而由于 $f\{x,\phi(x)\}=0$，
+且 $f(x,y)$ 是 $x$ 与 $y$ 的连续函数，我们有
+\[
+f(a,\lambda)=0.
+\]
+因此 $\lambda=b$；类似地 $\Lambda=b$。这样，$\phi(x)$ 当 $x\to a$ 时
+趋于极限 $b$，因而 $\phi(x)$ 在 $x=a$ 处连续。显然，
+我们可以用完全相同的方法证明，$\phi(x)$ 在 $a$ 的邻域内的
+任何一个 $x$ 值处都连续。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  % 坐标轴
+  \draw[deepblue,thick,->] (-0.6,0) -- (6.4,0) node[right] {$X$};
+  \draw[deepblue,thick,->] (0,-0.6) -- (0,5.6) node[above] {$Y$};
+  \node[deepblue,below left] at (0,0) {$O$};
+  % 邻域正方形
+  \fill[lightblue,opacity=0.55] (1.2,1.0) rectangle (5.2,5.0);
+  \draw[deepblue,very thick] (1.2,1.0) rectangle (5.2,5.0);
+  \node[deepblue] at (3.2,5.28) {$(a,b)$ 的邻域};
+  % 隐函数曲线 y=phi(x)
+  \draw[softpurple,very thick] plot[smooth] coordinates
+    {(1.35,1.75) (2.0,2.35) (3.2,3.0) (4.35,3.55) (5.05,4.05)};
+  \node[softpurple] at (4.55,4.35) {$y=\phi(x)$};
+  % 点 P(a,b)
+  \fill[softred] (3.2,3.0) circle (2.6pt);
+  \node[softred,below right] at (3.28,2.92) {$P(a,b)$};
+  % RQ 与 R'Q' 及水平线
+  \draw[softorange,very thick] (2.0,1.55) -- (2.0,4.45);
+  \draw[softgreen,very thick] (4.35,1.85) -- (4.35,4.35);
+  \draw[softorange,dashed,thick] (2.0,4.45) -- (4.35,4.35);
+  \draw[softgreen,dashed,thick] (2.0,1.55) -- (4.35,1.85);
+  \fill[softorange] (2.0,4.45) circle (2.4pt);
+  \fill[softorange] (2.0,1.55) circle (2.4pt);
+  \fill[softgreen] (4.35,4.35) circle (2.4pt);
+  \fill[softgreen] (4.35,1.85) circle (2.4pt);
+  \fill[softred] (4.35,3.55) circle (2.6pt);
+  \node[softorange,left] at (1.92,4.45) {$Q$（$f>0$）};
+  \node[softorange,left] at (1.92,1.55) {$R$（$f<0$）};
+  \node[softgreen,right] at (4.43,4.35) {$Q'$（$f>0$）};
+  \node[softgreen,right] at (4.43,1.85) {$R'$（$f<0$）};
+  \node[softred,right] at (4.43,3.55) {$P'$（$f=0$）};
+\end{tikzpicture}
+\caption{图 35：隐函数定理的作图：每条纵线段上 $f(x,y)=0$ 恰有一解（示意图）}
+\end{figure}
+
+显然，若把条件 (iii) 中的``递增''换成``递减''，
+定理的真实性也不会受到影响。
+
+作为例子，考虑方程 (1)，取 $a=0$、$b=0$。
+显然条件 (i) 与 (ii) 满足。此外，
+\[
+f(x,y)-f(x,y')
+=(y-y')\bigl(y^{4}+y^{3}y'+y^{2}y'^{2}+yy'^{3}+y'^{4}-x-1\bigr)
+\]
+当 $x$、$y$ 与 $y'$ 足够小时，其符号与 $y-y'$ 的符号相反。
+因此条件 (iii)（把``递增''换成``递减''）满足。
+由此可知，恰有一个连续函数 $y$ 恒等地满足方程 (1)，
+并且随 $x$ 一起为零。
+
+若方程是
+\[
+y^{2}-xy-y-x=0,
+\]
+也会得到同样的结论。在这种情形下，所说的函数是
+\[
+y=\frac12\bigl\{1+x-\sqrt{1+6x+x^{2}}\bigr\},
+\]
+其中平方根取正值。第二个根，即改变平方根符号所得到的根，
+不满足随 $x$ 一起为零的条件。
+
+证明中有一点，读者应当仔细注意。我们假定定理的假设在
+``$(a,b)$ 的邻域内''满足，也就是说，在某一个正方形
+$\xi-\epsilon\le x\le\xi+\epsilon$、
+$\eta-\epsilon\le y\le\eta+\epsilon$ 上处处满足。
+结论在``$x=a$ 的邻域内''成立，也就是说，在某一个区间
+$\xi-\epsilon_{1}\le x\le\xi+\epsilon_{1}$ 上处处成立。
+没有任何理由表明，结论中的 $\epsilon_{1}$ 就是假设中的 $\epsilon$，
+事实上一般说来这并不成立。
+
+\hpar{109}{反函数}
+特别地，设 $f(x,y)$ 具有 $F(y)-x$ 的形式。我们便得到下面的定理。
+
+\begin{theorem}[原书结论]
+若 $F(y)$ 是 $y$ 的函数，在 $y=b$ 的邻域内连续并且稳定递增
+（或递减），取 §95 中较严格的意义，并且 $F(b)=a$，
+则存在唯一的连续函数 $y=\phi(x)$，它在 $x=a$ 时等于 $b$，
+并且在 $x=a$ 的邻域内恒等地满足方程 $F(y)=x$。
+\end{theorem}
+
+这样定义的函数称为 $F(y)$ 的\emph{反函数}\index{fanhanshu@反函数}。
+
+例如，设 $y^{3}=x$，$a=0$、$b=0$。则定理的一切条件都满足。
+反函数是 $x=\sqrt[3]{y}$。
+
+若我们曾假定 $y^{2}=x$，则定理的条件便不会满足，
+因为在任何包含 $y=0$ 的区间内，$y^{2}$ 都不是 $y$ 的稳定递增函数：
+当 $y$ 为负时它递减，当 $y$ 为正时它递增。
+而在这种情形下，定理的结论也不成立，因为 $y^{2}=x$ 定义了 $x$ 的
+\emph{两个}函数，即 $y=\sqrt{x}$ 与 $y=-\sqrt{x}$，
+两者都在 $x=0$ 时为零，并且每一个都只对 $x$ 的正值有定义，
+所以这个方程有时有两个解，有时没有解。
+读者应当用同样的方法考虑更一般的方程
+\[
+y^{2n}=x,\qquad y^{2n+1}=x.
+\]
+另一个有趣的例子由方程
+\[
+y^{5}-y-x=0
+\]
+给出，它已在习题 XIV 第 7 题中考虑过。
+
+类似地，方程
+\[
+\sin y=x
+\]
+恰有一个随 $x$ 一起为零的解，即 $\arcsin x$ 的那个随 $x$ 一起为零的值。
+当然还有无穷多个解，由 $\arcsin x$ 的其他值给出
+（参看习题 XV 第 10 题），它们不满足这个条件。
+
+到目前为止，我们只考虑了 $x$ 的一个特定值附近所发生的事情。
+现在设 $F(y)$ 在整个区间 $[a,b]$ 上为正并且稳定递增（或递减）。
+给定 $[a,b]$ 的任意一点 $\xi$，我们可以定出一个包含 $\xi$ 的区间 $i$，
+以及一个在整个 $i$ 上有定义的、唯一且连续的反函数 $\phi_{i}(x)$。
+
+由区间 $i$ 组成的集合 $I$ 中，凭借海涅--博雷尔定理，
+我们可以挑出一个有限子集，覆盖整个区间 $[a,b]$；
+而显然，与这样选出的区间 $i$ 的有限集合相对应的有限个函数
+$\phi_{i}(x)$，共同定义了一个在整个 $[a,b]$ 上连续的唯一反函数 $\phi(x)$。
+
+这样我们得到定理：
+\begin{theorem}[原书结论]
+若 $x=F(y)$，其中 $F(y)$ 连续，并且当 $x$ 从 $a$ 递增到 $b$ 时，
+$F(y)$ 稳定且严格地从 $A$ 递增到 $B$，则存在唯一的反函数
+$y=\phi(x)$，它连续，并且当 $x$ 从 $A$ 递增到 $B$ 时，
+稳定且严格地从 $a$ 递增到 $b$。
+\end{theorem}
+
+值得说明的是，这个定理怎样可以直接得到，而不必借助 §108 中
+较困难的定理。设 $A<\xi<B$，考虑 $y$ 的这样一类值：
+(i) $a<y<b$，(ii) $F(y)\le\xi$。
+这一类值有一个上界 $\eta$，并且显然 $F(\eta)\le\xi$。
+若 $F(\eta)$ 小于 $\xi$，我们就可以找到一个 $y$ 值，
+使得 $y>\eta$ 且 $F(y)<\xi$，于是 $\eta$ 就不会是所考虑的那一类值的上界。
+因此 $F(\eta)=\xi$。所以方程 $F(y)=\xi$ 有唯一解 $y=\eta=\phi(\xi)$，
+姑且这样记；而显然 $\eta$ 随 $\xi$ 稳定且连续地递增，
+这就证明了定理。
+
+\subsection*{第五章杂题}
+\exgroup{杂题}
+
+\textbf{1.} 证明：若 $a$ 与 $b$ 都不为零，则
+\[
+ax^{n}+bx^{n-1}+\dots+k=ax^{n}(1+\epsilon_{x}),
+\]
+其中 $\epsilon_{x}$ 当 $x$ 很大时是第一阶小量。
+
+\textbf{2.} 若 $P(x)=ax^{n}+bx^{n-1}+\dots+k$，且 $a$ 不为零，
+则当 $x$ 递增时，$P(x)$ 最终具有 $a$ 的符号；
+$P(x+\lambda)-P(x)$ 也是如此，其中 $\lambda$ 是任意常数。
+
+\textbf{3.} 证明：一般地，
+\[
+(ax^{n}+bx^{n-1}+\dots+k)/(Ax^{n}+Bx^{n-1}+\dots+K)
+=\alpha+(\beta/x)(1+\epsilon_{x}),
+\]
+其中 $\alpha=a/A$，$\beta=(bA-aB)/A^{2}$，而 $\epsilon_{x}$ 当 $x$ 很大时
+是第一阶小量。指出任何例外情形。
+
+\textbf{4.} 把
+\[
+(ax^{2}+bx+c)/(Ax^{2}+Bx+C)
+\]
+表成
+\[
+\alpha+(\beta/x)+(\gamma/x^{2})(1+\epsilon_{x})
+\]
+的形式，其中 $\epsilon_{x}$ 当 $x$ 很大时是第一阶小量。
+
+\textbf{5.} 证明
+\[
+\lim_{x\to\infty}\sqrt{x}\,\{\sqrt{x+a}-\sqrt{x}\}=\frac12a.
+\]
+[用公式 $\sqrt{x+a}-\sqrt{x}=a/\{\sqrt{x+a}+\sqrt{x}\}$。]
+
+\textbf{6.} 证明 $\sqrt{x+a}=\sqrt{x}+\frac12(a/\sqrt{x})(1+\epsilon_{x})$，
+其中 $\epsilon_{x}$ 当 $x$ 很大时是第一阶小量。
+
+\textbf{7.} 求 $\alpha$ 与 $\beta$ 的值，使得
+$\sqrt{ax^{2}+2bx+c}-\alpha x-\beta$ 当 $x\to\infty$ 时极限为零；
+并证明 $\lim x\{\sqrt{ax^{2}+2bx+c}-\alpha x-\beta\}=(ac-b^{2})/2a$。
+
+\textbf{8.} 计算
+\[
+\lim_{x\to\infty}x\left\{\sqrt{x^{2}+\sqrt{x^{4}+1}}-x\sqrt{2}\right\}.
+\]
+
+\textbf{9.} 证明当 $x\to\frac12\pi$ 时 $(\sec x-\tan x)\to0$。
+
+\textbf{10.} 证明 $\phi(x)=1-\cos(1-\cos x)$ 当 $x$ 很小时是第四阶小量；
+并求 $\phi(x)/x^{4}$ 当 $x\to0$ 时的极限。
+
+\textbf{11.} 证明 $\phi(x)=x\sin(\sin x)-\sin^{2}x$ 当 $x$ 很小时是第六阶小量；
+并求 $\phi(x)/x^{6}$ 当 $x\to0$ 时的极限。
+
+\textbf{12.} 从圆的一条半径 $OA$ 延长到圆外的一点 $P$，
+向圆作切线 $PT$，切点为 $T$，并作 $TN$ 垂直于 $OA$。
+证明当 $P$ 移向 $A$ 时 $NA/AP\to1$。
+
+\textbf{13.} 对一段圆弧在其中点与端点处作切线；
+$\Delta$ 是由弧的弦与两端点处的两条切线所形成的三角形的面积，
+$\Delta'$ 是由三条切线所形成的三角形的面积。
+证明当弧长趋于零时 $\Delta/\Delta'\to4$。
+
+\textbf{14.} 对 $a$ 的哪些值，$\{a+\sin(1/x)\}/x$ 当 $x\to0$ 时
+趋于 (1) $\infty$，(2) $-\infty$？
+[若 $a>1$ 则趋于 $\infty$，若 $a<-1$ 则趋于 $-\infty$：
+若 $-1\le a\le1$，函数振荡。]
+
+\textbf{15.} 若当 $x=p/q$ 时 $\phi(x)=1/q$，当 $x$ 为无理数时
+$\phi(x)=0$，则 $\phi(x)$ 对 $x$ 的一切无理数值连续，
+对一切有理数值不连续。
+
+\textbf{16.} 证明：图 32 中所画图形的函数可以用下面两个公式中的
+任何一个表示：
+\[
+1-x+[x]-[1-x],\qquad
+1-x-\lim_{n\to\infty}(\cos^{2n+1}\pi x).
+\]
+
+\textbf{17.} 证明：函数 $\phi(x)$ 当 $x=0$ 时等于 $0$，
+当 $0<x<\frac12$ 时等于 $\frac12-x$，当 $x=\frac12$ 时等于 $\frac12$，
+当 $\frac12<x<1$ 时等于 $\frac32-x$，当 $x=1$ 时等于 $1$；
+当 $x$ 从 $0$ 递增到 $1$ 时，它把 $0$ 与 $1$ 之间的每一个值
+都恰好取一次，但它在 $x=0$、$x=\frac12$ 与 $x=1$ 处不连续。
+又证明：这个函数可以用公式
+\[
+\frac12-x-\frac12[2x]-\frac12[1-2x]
+\]
+表示。
+
+\textbf{18.} 设当 $x$ 为有理数时 $\phi(x)=x$，当 $x$ 为无理数时
+$\phi(x)=1-x$。证明：当 $x$ 从 $0$ 递增到 $1$ 时，
+$\phi(x)$ 把 $0$ 与 $1$ 之间的每一个值都恰好取一次，
+但除 $x=\frac12$ 外，它对 $x$ 的每一个值都不连续。
+
+\textbf{19.} 当 $x$ 从 $-\frac12\pi$ 递增到 $\frac12\pi$ 时，
+$y=\sin x$ 连续，并且以较严格的意义稳定地从 $-1$ 递增到 $1$。
+由此推出：存在一个函数 $x=\arcsin y$，它是 $y$ 的连续且稳定递增的函数，
+当 $y$ 从 $-1$ 变到 $1$ 时如此。
+
+\textbf{20.} 证明：$\arctan y$ 的数值最小的值对 $y$ 的一切值都连续，
+并且当 $y$ 取遍一切实数值时，它稳定地从 $-\frac12\pi$ 递增到 $\frac12\pi$。
+
+\textbf{21.} 按照 §108--§109 的思路，讨论方程
+\[
+y^{2}-y-x=0,\qquad
+y^{4}-y^{2}-x^{2}=0,\qquad
+y^{4}-y^{2}+x^{2}=0
+\]
+在 $x=0$、$y=0$ 附近的解。
+
+\textbf{22.} 若 $ax^{2}+2bxy+cy^{2}+2dx+2ey=0$ 且
+$\Delta=2bde-ae^{2}-cd^{2}$，则 $y$ 的一个值由
+$y=\alpha x+\beta x^{2}+(\gamma+\epsilon_{x})x^{3}$ 给出，其中
+\[
+\alpha=-d/e,\qquad
+\beta=\Delta/2e^{3},\qquad
+\gamma=(cd-be)\Delta/2e^{5},
+\]
+而 $\epsilon_{x}$ 当 $x$ 很小时是第一阶小量。
+
+[若 $y-\alpha x=\eta$，则
+\[
+-2e\eta
+=ax^{2}+2bx(\eta+\alpha x)+c(\eta+\alpha x)^{2}
+=Ax^{2}+2Bx\eta+C\eta^{2},
+\]
+姑且这样记。显然 $\eta$ 是第二阶小量，$x\eta$ 是第三阶小量，
+$\eta^{2}$ 是第四阶小量；而 $-2e\eta=Ax^{2}-(AB/e)x^{3}$，
+误差是第四阶的。]
+
+\textbf{23.} 若 $x=ay+by^{2}+cy^{3}$，则 $y$ 的一个值由
+\[
+y=\alpha x+\beta x^{2}+(\gamma+\epsilon_{x})x^{3}
+\]
+给出，其中 $\alpha=1/a$，$\beta=-b/a^{3}$，
+$\gamma=(2b^{2}-ac)/a^{5}$，而 $\epsilon_{x}$ 当 $x$ 很小时是第一阶小量。
+
+\textbf{24.} 若 $x=ay+by^{n}$，其中 $n$ 是大于 $1$ 的整数，
+则 $y$ 的一个值由 $y=\alpha x+\beta x^{n}+(\gamma+\epsilon_{x})x^{2n-1}$
+给出，其中 $\alpha=1/a$，$\beta=-b/a^{n+1}$，
+$\gamma=nb^{2}/a^{2n+1}$，而 $\epsilon_{x}$ 当 $x$ 很小时是第 $(n-1)$ 阶小量。
+
+\textbf{25.} 证明：方程 $xy=\sin x$ 的最小正根是 $y$ 在整个区间
+$[0,1]$ 上的连续函数，并且当 $y$ 从 $0$ 递增到 $1$ 时，
+它稳定地从 $\pi$ 递减到 $0$。
+[这个函数是 $(\sin x)/x$ 的反函数：应用 §109。]
+
+\textbf{26.} 方程 $xy=\tan x$ 的最小正根是 $y$ 在整个区间
+$[1,\infty)$ 上的连续函数，并且当 $y$ 从 $1$ 向 $\infty$ 递增时，
+它稳定地从 $0$ 递增到 $\frac12\pi$。
+
+% ERRATA: §108 末段原书作正方形 $\xi-\epsilon\le x\le\xi+\epsilon$、
+%   $\eta-\epsilon\le y\le\eta+\epsilon$ 及区间 $\xi-\epsilon_1\le x\le\xi+\epsilon_1$，
+%   其中 $\xi,\eta$ 应为 $a,b$（square/interval centred at $(a,b)$/$a$）。
+% ERRATA: §109 例 $y^3=x$ 的反函数原书作 $x=\sqrt[3]{y}$，应为 $y=\sqrt[3]{x}$。
+% ERRATA: §109 全局情形原书作 “$F(y)$ is positive and steadily increasing”，
+%   “positive” 疑衍（positivity is irrelevant）；其结论中
+%   “as $x$ increases from $a$ to $b$” 的 $x$ 应为 $y$。
+% ERRATA: 底本 Remark 环境自 §107 延续至 §109 末，译文在 §107 后关闭，
+%   §108、§109 按正文排（structural markup error in source）。
+% ERRATA: 杂题 2 中 $P(x+\lambda)-P(x)$ 最终与 $a$ 同号须 $\lambda>0$
+%   （且 $n\ge1$）；$\lambda<0$ 时符号相反，$\lambda=0$ 时差为零。
+% ERRATA: 杂题 7 极限原书作 $(ac-b^2)/2a$，应为 $(ac-b^2)/(2a^{3/2})$
+%   （并须 $a>0$）。
+% ERRATA: 杂题 14 的结论只对 $x\to0^+$ 成立；双侧 $x\to0$ 时左右极限符号相反。
+% ERRATA: 杂题 15 须约定 $p/q$ 为既约分数且 $q>0$，否则 $1/q$ 不唯一。
+% ERRATA: 杂题 17 公式中 $-\frac12[2x]$ 应为 $+\frac12[2x]$。
+% ERRATA: 杂题 25 在 $y=1$ 处、杂题 26 在 $y=1$ 处，所说“最小正根”
+%   实为该分支在端点的连续延拓值 $0$，并非字面上的最小正根（见解答）。
+
+

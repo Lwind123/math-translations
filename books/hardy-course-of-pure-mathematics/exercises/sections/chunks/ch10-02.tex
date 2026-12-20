@@ -1,0 +1,368 @@
+% Hardy《纯数学教程》第十章习题解答分块 ch10-02（习题 XCIV 第 1--16 题）
+% 约定：$\log a$ 表示主值对数，$\operatorname{Log} a=\log a+2m\pi i$（$m$ 为任意整数）表示全部值；
+% 「完全成立」指方程两端作为值的集合相等（习题 XCIII 第 3 题）。
+\exgroup{XCIV}
+
+\solhead{XCIV}{1}
+求 $i^{i}$ 的全部值。按 §225 的定义 $i^{i}=\exp(i\operatorname{Log} i)$。由
+$i=\cos\frac{\pi}{2}+i\sin\frac{\pi}{2}$ 得
+\[
+\operatorname{Log} i=\Bigl(2k+\frac12\Bigr)\pi i\qquad(k\in\mathbb{Z}),
+\]
+故
+\[
+i^{i}=\exp\Bigl\{i\cdot\Bigl(2k+\frac12\Bigr)\pi i\Bigr\}
+     =\exp\Bigl\{-\Bigl(2k+\frac12\Bigr)\pi\Bigr\}
+     =e^{-(2k+\frac12)\pi}.
+\]
+即 $i^{i}$ 的全部值是 $\{\,e^{-(2k+1/2)\pi}:k\in\mathbb{Z}\,\}$，全是正实数；
+主值（$k=0$）为 $e^{-\pi/2}\approx0.2079$。与原书方括号中的解答一致。
+
+\solhead{XCIV}{2}
+求 $(1+i)^{i}$、$i^{1+i}$、$(1+i)^{1+i}$ 的全部值。统一用
+$a^{\zeta}=\exp(\zeta\operatorname{Log} a)$，其中
+\[
+\operatorname{Log}(1+i)=\frac12\log 2+i\Bigl(\frac{\pi}{4}+2k\pi\Bigr),\qquad
+\operatorname{Log} i=i\Bigl(\frac{\pi}{2}+2k\pi\Bigr),\quad k\in\mathbb{Z}.
+\]
+
+(1) $(1+i)^{i}$：
+\[
+i\operatorname{Log}(1+i)=-\Bigl(\frac{\pi}{4}+2k\pi\Bigr)+\frac{i}{2}\log 2,
+\]
+故
+\[
+(1+i)^{i}=e^{-(\frac{\pi}{4}+2k\pi)}
+\Bigl(\cos\frac{\log 2}{2}+i\sin\frac{\log 2}{2}\Bigr),\qquad k\in\mathbb{Z}.
+\]
+各值的模成等比数列（公比 $e^{-2\pi}$），辐角都相同。
+
+(2) $i^{1+i}$：
+\[
+(1+i)\operatorname{Log} i=(1+i)\cdot i\Bigl(\frac{\pi}{2}+2k\pi\Bigr)
+=-\Bigl(\frac{\pi}{2}+2k\pi\Bigr)+i\Bigl(\frac{\pi}{2}+2k\pi\Bigr),
+\]
+故
+\[
+i^{1+i}=e^{-(\frac{\pi}{2}+2k\pi)}
+\Bigl\{\cos\Bigl(\frac{\pi}{2}+2k\pi\Bigr)
++i\sin\Bigl(\frac{\pi}{2}+2k\pi\Bigr)\Bigr\}
+=i\,e^{-(2k+\frac12)\pi},\qquad k\in\mathbb{Z},
+\]
+全是纯虚数（虚部为正实数倍的 $i$）。
+
+(3) $(1+i)^{1+i}$：
+\begin{align*}
+(1+i)\operatorname{Log}(1+i)
+&=(1+i)\Bigl[\frac12\log 2+i\Bigl(\frac{\pi}{4}+2k\pi\Bigr)\Bigr]\\
+&=\Bigl[\frac12\log 2-\frac{\pi}{4}-2k\pi\Bigr]
+ +i\Bigl[\frac12\log 2+\frac{\pi}{4}+2k\pi\Bigr],
+\end{align*}
+故虚部中的 $2k\pi$ 在取 $\exp$ 后消失，
+\[
+(1+i)^{1+i}=\sqrt{2}\,e^{-\frac{\pi}{4}-2k\pi}
+\Bigl\{\cos\Bigl(\frac{\pi}{4}+\frac12\log 2\Bigr)
++i\sin\Bigl(\frac{\pi}{4}+\frac12\log 2\Bigr)\Bigr\},
+\qquad k\in\mathbb{Z}.
+\]
+三式中 $k=0$ 给出主值。
+
+\solhead{XCIV}{3}
+证明 $a^{\zeta}$ 的各值是内接于一条等角螺线的等角多边形的顶点，螺线的角与 $a$ 无关。
+沿用 §226 的记号 $\zeta=\xi+i\eta$，$a=\sigma(\cos\psi+i\sin\psi)$，
+$a^{\zeta}=r(\cos\theta+i\sin\theta)$，则
+\[
+r=e^{\xi\log\sigma-\eta(\psi+2m\pi)},\qquad
+\theta=\eta\log\sigma+\xi(\psi+2m\pi),\qquad m\in\mathbb{Z}. \qquad\text{(*)}
+\]
+
+先设 $\xi\neq0$。由 $(*)$ 消去 $m$：$\log r+\dfrac{\eta}{\xi}\theta
+=\xi\log\sigma-\eta\psi+\dfrac{\eta}{\xi}(\eta\log\sigma+\xi\psi)
+=\dfrac{\xi^{2}+\eta^{2}}{\xi}\log\sigma$，即
+\[
+r=\sigma^{(\xi^{2}+\eta^{2})/\xi}\,e^{-\eta\theta/\xi},
+\]
+这正是原书提示中的螺线。它是等角螺线：由
+$\dfrac{dr}{d\theta}=-\dfrac{\eta}{\xi}r$ 知半径向量与切线夹角 $\phi$ 满足
+$\tan\phi=\dfrac{r}{dr/d\theta}=-\dfrac{\xi}{\eta}$（$\eta\neq0$ 时），
+只依赖于 $\zeta$，与 $a$（即 $\sigma,\psi$）无关；$a$ 只决定螺线的尺度与起始位置。
+
+再看顶点：$m$ 每增加 $1$，由 $(*)$ 知 $\theta$ 增加常数 $2\pi\xi$，
+$r$ 乘以常数因子 $e^{-2\pi\eta}$。故相邻两顶点与原点构成的三角形彼此相似
+（两边之比恒定、夹角恒定），即这些点是等角多边形（等角螺线多边形）的顶点，
+且都落在上述螺线上。
+
+退化情形：$\eta=0$ 时 $r$ 为常数，各值落在圆上，螺线退化为圆
+（$\phi=\pi/2$）；$\xi=0$ 时 $\theta$ 为常数，各值落在同一条射线上，
+$r$ 成等比数列，可看作螺线角趋于 $0$ 的极限情形。原书命题应理解为一般情形
+$\xi\eta\neq0$。
+
+\solhead{XCIV}{4}
+函数 $e^{\zeta}$ 的一般值与主值。在 §226 的一般公式中取 $a=e$，
+即 $\sigma=e$、$\log\sigma=1$、$\psi=0$，得
+\[
+e^{\zeta}=e^{\xi-2m\pi\eta}\{\cos(\eta+2m\pi\xi)+i\sin(\eta+2m\pi\xi)\},
+\qquad m\in\mathbb{Z}.
+\]
+主值取 $m=0$：$e^{\xi}(\cos\eta+i\sin\eta)=\exp\zeta$（§223），
+这说明 $\exp\zeta$ 正是一般幂 $e^{\zeta}$ 的主值，
+也解释了 §225 中保留 $\exp$ 记号的理由。
+若 $\zeta$ 为实数（$\eta=0$，$\xi=\zeta$），一般值化为
+$e^{\zeta}(\cos2m\pi\zeta+i\sin2m\pi\zeta)$，主值为正实数 $e^{\zeta}$，
+与第 IX 章的实指数函数一致。原书陈述无误。
+
+\solhead{XCIV}{5}
+求 $\operatorname{Log} e^{\zeta}$ 并说明 $\operatorname{Log} a^{\zeta}$ 一般有双重无穷多个值。
+由第 4 题，$e^{\zeta}$ 的值是 $\exp\{\zeta(1+2m\pi i)\}$（$m\in\mathbb{Z}$）；
+再取 $\operatorname{Log}$，即在指数上再加 $2n\pi i$（$n\in\mathbb{Z}$），得
+\[
+\operatorname{Log} e^{\zeta}=\zeta(1+2m\pi i)+2n\pi i=(1+2m\pi i)\zeta+2n\pi i,
+\qquad m,n\in\mathbb{Z},
+\]
+$m$ 与 $n$ 独立变化，故是双重无穷多值。
+一般地，$a^{\zeta}=\exp\{\zeta(\log a+2m\pi i)\}$，故
+\[
+\operatorname{Log} a^{\zeta}=\zeta\log a+2m\pi i\zeta+2n\pi i,\qquad m,n\in\mathbb{Z}.
+\]
+当 $\zeta$ 不是实有理数时，$m$ 的变化给出真正不同的方向
+（步长 $2\pi i\zeta$ 与 $2\pi i$ 不可公度或方向不同），
+故一般是双重无穷多个值；$\zeta$ 为实有理数时各值仍有无穷多，
+但落在一个一维格点上（见第 9 题）。
+
+\solhead{XCIV}{6}
+证明 $1/a^{\zeta}=a^{-\zeta}$ 完全成立且对主值成立。
+左端的值集为
+$\{\exp(-\zeta(\log a+2m\pi i)):m\in\mathbb{Z}\}$，
+右端 $a^{-\zeta}$ 的值集为
+$\{\exp(-\zeta(\log a+2n\pi i)):n\in\mathbb{Z}\}$，
+两者显然是同一个集合，故完全成立。
+主值方面：左端主值的倒数是 $1/\exp(\zeta\log a)=\exp(-\zeta\log a)$，
+正是 $a^{-\zeta}$ 的主值，故对主值也成立。
+
+\solhead{XCIV}{7}
+证明 $a^{\zeta}b^{\zeta}=(ab)^{\zeta}$ 完全成立，但对主值未必成立。
+左端的值集为
+\begin{align*}
+&\bigl\{\exp\bigl(\zeta(\log a+2m\pi i)+\zeta(\log b+2n\pi i)\bigr)
+:m,n\in\mathbb{Z}\bigr\}\\
+&\qquad=\bigl\{\exp\bigl(\zeta(\log a+\log b+2k\pi i)\bigr):k\in\mathbb{Z}\bigr\},
+\end{align*}
+因为 $k=m+n$ 取遍一切整数。右端的值集为
+$\{\exp(\zeta\operatorname{Log}(ab)): \operatorname{Log}(ab)=\log(ab)+2k\pi i\}$；
+而 $\log a+\log b$ 是 $\operatorname{Log}(ab)$ 的一个值
+（它与主值 $\log(ab)$ 至多相差 $2\pi i$ 的整数倍），
+故右端值集也等于上式。两端值集相等，即完全成立。
+
+主值未必成立：取 $a=b=-1$、$\zeta=\frac12$。
+左端主值为 $\exp(\frac12\log(-1))\cdot\exp(\frac12\log(-1))=i\cdot i=-1$；
+右端 $ab=1$，主值为 $\exp(\frac12\log 1)=1$。$-1\neq1$，
+故主值等式不成立。根源在于 $\log(ab)\neq\log a+\log b$ 一般只差 $2\pi i$ 的倍数，
+乘以 $\zeta=\frac12$ 后差 $\pi i$，取 $\exp$ 后差一个符号。
+
+\solhead{XCIV}{8}
+证明 $a^{\zeta}a^{\zeta'}=a^{\zeta+\zeta'}$ 并非完全成立，但对主值成立。
+左端的一般值是
+\[
+\exp\{\zeta(\log a+2m\pi i)+\zeta'(\log a+2n\pi i)\},
+\qquad m,n\in\mathbb{Z}\ \text{独立},
+\]
+右端的值是 $\exp\{(\zeta+\zeta')(\log a+2k\pi i)\}$，$k\in\mathbb{Z}$。
+取 $m=n=k$ 知右端的每个值都是左端的值；但 $m\neq n$ 时左端一般多出
+因子 $\exp\{2\pi i(m\zeta+n\zeta'-k(\zeta+\zeta'))\}$，未必是右端的值。
+具体反例：$a=e$，$\zeta=\zeta'=\frac12$。则 $a^{1/2}$ 的值是
+$\pm e^{1/2}$，左端值集为 $\{e,-e\}$；而右端 $a^{1}$ 的值只有
+$\exp(1+2k\pi i)=e$。故 $-e$ 在左端而不在右端，并非完全成立。
+主值方面：$\exp(\zeta\log a)\exp(\zeta'\log a)
+=\exp((\zeta+\zeta')\log a)$，正是右端主值，故对主值成立。
+与原书方括号提示一致。
+
+\solhead{XCIV}{9}
+讨论 $\operatorname{Log} a^{\zeta}=\zeta\operatorname{Log} a$ 与
+$(a^{\zeta})^{\zeta'}=(a^{\zeta'})^{\zeta}=a^{\zeta\zeta'}$。
+由第 5 题，
+\[
+\operatorname{Log} a^{\zeta}=\{\zeta\log a+2m\pi i\zeta+2n\pi i:m,n\in\mathbb{Z}\},
+\qquad
+\zeta\operatorname{Log} a=\{\zeta\log a+2m\pi i\zeta:m\in\mathbb{Z}\}.
+\]
+右端是左端取 $n=0$ 的子集，一般是真子集，故
+$\operatorname{Log} a^{\zeta}=\zeta\operatorname{Log} a$ 并非完全成立，左端一般更大。
+主值也不成立：取 $a=-1$、$\zeta=2$，$a^{\zeta}$ 的主值是
+$\exp(2\log(-1))=\exp(2\pi i)=1$，其主值对数为 $0$；
+而 $\zeta\log a=2\pi i\neq0$。
+
+再看幂的幂。由上式，
+\begin{align*}
+(a^{\zeta})^{\zeta'}
+&=\bigl\{\exp\bigl(\zeta'(\zeta\log a+2m\pi i\zeta+2n\pi i)\bigr)
+:m,n\in\mathbb{Z}\bigr\},\\
+a^{\zeta\zeta'}
+&=\bigl\{\exp\bigl(\zeta\zeta'(\log a+2k\pi i)\bigr):k\in\mathbb{Z}\bigr\}.
+\end{align*}
+取 $n=0$、$k=m$ 知 $a^{\zeta\zeta'}$ 的每个值都是 $(a^{\zeta})^{\zeta'}$ 的值，
+但一般是真子集（$n\neq0$ 给出多余因子 $\exp(2n\pi i\zeta')$），
+故 $(a^{\zeta})^{\zeta'}=a^{\zeta\zeta'}$ 并非完全成立；
+同理 $(a^{\zeta'})^{\zeta}$ 一般也严格大于 $a^{\zeta\zeta'}$，
+且 $(a^{\zeta})^{\zeta'}$ 与 $(a^{\zeta'})^{\zeta}$ 一般互不相等
+（多余因子分别为 $\exp(2n\pi i\zeta')$ 与 $\exp(2n\pi i\zeta)$）。
+主值也不成立：取 $a=-1$、$\zeta=2$、$\zeta'=\frac12$。
+$a^{\zeta}$ 的主值是 $1$，$(a^{\zeta})^{\zeta'}$ 的主值是 $1^{1/2}$ 的主值 $1$；
+而 $a^{\zeta\zeta'}=(-1)^{1}$ 的主值是 $-1$。
+同时 $(a^{\zeta'})^{\zeta}$ 的主值是 $i^{2}$ 的主值
+$\exp(2\log i)=\exp(\pi i)=-1$，与 $(a^{\zeta})^{\zeta'}$ 的主值 $1$ 不同。
+结论：三式一般都不完全成立，主值意义下也不成立；
+成立的只是包含关系 $a^{\zeta\zeta'}\subset(a^{\zeta})^{\zeta'}$ 与
+$a^{\zeta\zeta'}\subset(a^{\zeta'})^{\zeta}$（值集意义下）。
+
+\solhead{XCIV}{10}
+$e^{\zeta}$ 的值何时为实数、纯虚数、模为 $1$。由第 4 题，
+$e^{\zeta}$ 的一般值（$\zeta=\xi+i\eta$）为
+\[
+e^{\xi-2m\pi\eta}\{\cos(\eta+2m\pi\xi)+i\sin(\eta+2m\pi\xi)\},
+\qquad m\in\mathbb{Z},
+\]
+主值对应 $m=0$。指数因子恒为正实数，故：
+
+(a) 某个值（即存在整数 $m$ 使之）：
+\begin{itemize}
+\item 为实数 $\iff$ $\sin(\eta+2m\pi\xi)=0$ 对某个 $m$ 成立，
+即 $\eta+2m\pi\xi=k\pi$ 对某两个整数 $m,k$ 成立；
+\item 为纯虚数 $\iff$ $\cos(\eta+2m\pi\xi)=0$ 对某个 $m$ 成立，
+即 $\eta+2m\pi\xi=\bigl(k+\frac12\bigr)\pi$ 对某两个整数 $m,k$ 成立
+（$\exp$ 永不为 $0$，故纯虚数自动非零）；
+\item 模为 $1$ $\iff$ $\xi-2m\pi\eta=0$ 对某个整数 $m$ 成立。
+\end{itemize}
+特别地，若 $\xi=0$，则各值的辐角都等于 $\eta$，
+实数（纯虚数）条件化为 $\eta=k\pi$（$\eta=(k+\frac12)\pi$）；
+若 $\eta=0$、$\xi\neq0$，模恒为 $e^{\xi}\neq1$，无模为 $1$ 的值。
+
+(b) 主值 $e^{\xi}(\cos\eta+i\sin\eta)$：
+为实数 $\iff$ $\eta=k\pi$；为纯虚数 $\iff$ $\eta=(k+\frac12)\pi$
+（$k\in\mathbb{Z}$）；模为 $1$ $\iff$ $\xi=0$，即 $\zeta$ 为纯虚数，
+此时主值就是 $\cos\eta+i\sin\eta$。
+
+\solhead{XCIV}{11}
+$a^{\zeta}$ 全部值为实数、全部值模为 $1$ 的条件。
+由 §226，$a^{\zeta}$ 的辐角（取 $\psi=\operatorname{am}a$ 的主值）为
+$M_{m}=\eta\log|a|+\xi(\psi+2m\pi)$，模为
+$\exp\{\xi\log|a|-\eta(\psi+2m\pi)\}$，$m\in\mathbb{Z}$。
+
+全部值为实数 $\iff$ $\sin M_{m}=0$ 对一切 $m$，即 $M_{m}/\pi\in\mathbb{Z}$
+对一切 $m$。相邻两式相减得 $(M_{m+1}-M_{m})/\pi=2\xi\in\mathbb{Z}$；
+再取任一 $m$（例如使 $\operatorname{am}a=\psi+2m\pi$ 为辐角的任一值）
+得 $\{\eta\log|a|+\xi\operatorname{am}a\}/\pi\in\mathbb{Z}$。
+反之，若 $2\xi$ 为整数且后一式对辐角的某一个值为整数，
+则换 $\operatorname{am}a$ 为 $\operatorname{am}a+2\pi$ 时该式改变 $2\xi$，
+仍为整数，故对一切 $m$ 成立。于是充要条件正是原书所说的两条：
+$2\xi$ 与 $\{\eta\log|a|+\xi\operatorname{am}a\}/\pi$ 都是整数。
+
+全部值模为 $1$ $\iff$ $\xi\log|a|-\eta(\psi+2m\pi)=0$ 对一切 $m$。
+相邻两式相减得 $2\pi\eta=0$，即 $\eta=0$；代回得 $\xi\log|a|=0$。
+故充要条件是：$\zeta$ 为实数（$\eta=0$），且 $\xi=0$ 或 $|a|=1$。
+（$\zeta=0$ 时 $a^{0}=1$，模为 $1$；$|a|=1$、$\zeta$ 实数时由 §226 注，
+各值模均为 $1$。）
+
+\solhead{XCIV}{12}
+验证 $|x^{i}+x^{-i}|$ 的一般值（$x>0$）。注意 $x^{i}$ 与 $x^{-i}$ 各自多值，
+须分别取分支：设
+\begin{align*}
+x^{i}&=\exp\{i(\log x+2m\pi i)\}=e^{-2m\pi}\operatorname{cis}(\log x),\\
+x^{-i}&=\exp\{-i(\log x+2n\pi i)\}=e^{2n\pi}\operatorname{cis}(-\log x),
+\end{align*}
+$m,n\in\mathbb{Z}$ 独立。于是
+\begin{align*}
+|x^{i}+x^{-i}|^{2}
+&=e^{-4m\pi}+e^{4n\pi}
+ +2\operatorname{Re}\bigl[e^{-2m\pi}\operatorname{cis}(\log x)
+ \cdot\overline{e^{2n\pi}\operatorname{cis}(-\log x)}\bigr]\\
+&=e^{-4m\pi}+e^{4n\pi}+2e^{2(n-m)\pi}\cos(2\log x)\\
+&=e^{2(n-m)\pi}\bigl[e^{-2(m+n)\pi}+e^{2(m+n)\pi}+2\cos(2\log x)\bigr]\\
+&=e^{-2(m-n)\pi}\cdot2\bigl\{\cosh 2(m+n)\pi+\cos(2\log x)\bigr\}.
+\end{align*}
+开平方即得
+\[
+|x^{i}+x^{-i}|=e^{-(m-n)\pi}
+\sqrt{2\{\cosh 2(m+n)\pi+\cos(2\log x)\}},
+\]
+与原书一致。注意此式依赖 $m-n$ 与 $m+n$ 两个独立参数，
+正因为两个幂的分支可以独立选取。
+
+\solhead{XCIV}{13}
+解释「$e^{2m\pi i}=e^{2n\pi i}=1$，两边升 $i$ 次幂得
+$e^{-2m\pi}=e^{-2n\pi}$」的谬误。
+谬误在于：$w\mapsto w^{i}$ 是无穷多值函数，底数相等并不蕴含
+所选的幂值相等。事实上 $1^{i}$ 的全部值是
+$\exp(i\operatorname{Log} 1)=\exp(i\cdot2k\pi i)=e^{-2k\pi}$（$k\in\mathbb{Z}$）；
+论证中左端取的是 $k=m$ 的那个值，右端取的是 $k=n$ 的那个值，
+$m\neq n$ 时二者本就不同。换言之，记号 $e^{2m\pi i}$ 若理解为
+$\exp(2m\pi i)=1$，则 $(e^{2m\pi i})^{i}$ 只能理解为 $1^{i}$ 的全部值；
+若理解为一般幂，则 $e^{2m\pi i}$ 本身已有无穷多值
+（第 4 题），其中一个才是 $1$。两种理解下，
+「升幂」这一步都偷偷选定了分支，故推不出 $e^{-2m\pi}=e^{-2n\pi}$。
+
+\solhead{XCIV}{14}
+实数 $x$ 的 $x^{x}$ 何时有实值（$x\neq0$，因底数不得为零）。
+
+$x>0$ 时 $\operatorname{Log} x=\log x+2m\pi i$，故
+$x^{x}=\exp(x\log x)\operatorname{cis}2m\pi x$，
+第一个因子为正实数。主值（$m=0$）恒为实数 $e^{x\log x}$。
+其余值为实数 $\iff$ $\sin2m\pi x=0$ 且 $\cos2m\pi x=-1$（给出负值），
+即 $2mx$ 为奇整数。若 $x$ 为无理数，$2mx$（$m\neq0$）永不为整数，
+故无其他实值。若 $x=p/q$ 为既约分数：$2mx=2mp/q$ 为整数要求 $q\mid2m$。
+$q$ 为奇数时 $q\mid m$，于是 $2mx$ 是偶整数，$\operatorname{cis}2m\pi x=1$，
+给出的仍是主值本身，故无其他实值；
+$q$ 为偶数（即 $x=p/2q$，$p$ 奇、既约）时取 $m=q$ 得
+$\operatorname{cis}p\pi=-1$，给出另一个实值 $-\exp(x\log x)$，
+且这是唯一的其他实值。
+
+$x=-\xi<0$（$\xi>0$）时
+$\operatorname{Log}(-\xi)=\log\xi+(2m+1)\pi i$，故
+\[
+x^{x}=\exp(-\xi\log\xi)\operatorname{cis}\{-(2m+1)\pi\xi\}.
+\]
+有实值 $\iff$ $(2m+1)\xi$ 为整数对某个 $m$ 成立。
+这要求 $\xi$ 为有理数且既约分母为奇数：$\xi=p/(2q+1)$（既约）时
+取 $m=q$，得实值
+$\exp(-\xi\log\xi)\operatorname{cis}(-p\pi)=(-1)^{p}\xi^{-\xi}$；
+$\xi$ 为无理数或既约分母为偶数时，$(2m+1)\xi$ 永不为整数，无实值
+（特别地主值 $m=0$ 一般也不是实数）。
+
+例子核对：$(1/3)^{1/3}$ 的实值只有主值 $\sqrt[3]{1/3}$；
+$(1/2)^{1/2}=\pm\sqrt{1/2}$；
+$(-2/3)^{-2/3}$：$\xi=2/3$，$p=2$，实值 $(-1)^{2}(2/3)^{-2/3}
+=\sqrt[3]{9/4}$；$(-1/3)^{-1/3}$：$\xi=1/3$，$p=1$，
+实值 $-(1/3)^{-1/3}=-\sqrt[3]{3}$。均与原书一致。
+% ERRATA: 原书 p/(2q+1)、p/2q 须为既约分数，未明言（见译文末尾注释）。
+
+\solhead{XCIV}{15}
+任意底对数的两种定义。定义 (i)：$\zeta=\operatorname{Log}_{a}z$ 指 $a^{\zeta}$ 的
+\emph{主值} $\exp(\zeta\log a)$ 等于 $z$，即
+$\zeta\log a=\operatorname{Log} z$ 的某个值，故
+$\zeta=(\operatorname{Log} z)/(\log a)$，只有单重无穷多值（来自分子的分支）。
+当 $a=e$ 时 $\log a=1$，得 $\operatorname{Log}_{e}z=\operatorname{Log} z$，与通常对数一致。
+
+定义 (ii)：$\zeta=\operatorname{Log}_{a}z$ 指 $a^{\zeta}$ 的\emph{某个}值
+$\exp\{\zeta(\log a+2n\pi i)\}$ 等于 $z$，即
+$\zeta(\log a+2n\pi i)=\operatorname{Log} z$ 的某个值，故
+\[
+\operatorname{Log}_{a}z=\frac{\operatorname{Log} z}{\operatorname{Log} a},
+\]
+分子分母的分支独立选取，一般是双重无穷多值。
+当 $a=e$ 时 $\operatorname{Log} e=1+2n\pi i$，故
+\[
+\operatorname{Log}_{e}z=\frac{\log|z|+(\operatorname{am}z+2m\pi)i}{1+2n\pi i},
+\qquad m,n\in\mathbb{Z},
+\]
+与原书一致。两种定义下 $\operatorname{Log}_{a}z$ 的多值程度不同，
+使用时必须声明采用哪一种。
+
+\solhead{XCIV}{16}
+按定义 (ii) 计算 $\operatorname{Log}_{e}1$ 与 $\operatorname{Log}_{e}(-1)$。
+由第 15 题的公式 $\operatorname{Log}_{e}z=\dfrac{\log|z|+(\operatorname{am}z+2m\pi)i}{1+2n\pi i}$：
+$z=1$ 时 $\log|z|=0$、$\operatorname{am}z=0$，得
+$\operatorname{Log}_{e}1=\dfrac{2m\pi i}{1+2n\pi i}$；
+$z=-1$ 时 $\log|z|=0$、$\operatorname{am}z=\pi$，得
+$\operatorname{Log}_{e}(-1)=\dfrac{(2m+1)\pi i}{1+2n\pi i}$，
+$m,n\in\mathbb{Z}$，与原书一致。
+（对照定义 (i)：$\operatorname{Log}_{e}1=\operatorname{Log}1=2m\pi i$，
+$\operatorname{Log}_{e}(-1)=\operatorname{Log}(-1)=(2m+1)\pi i$，只有单重无穷多值。）

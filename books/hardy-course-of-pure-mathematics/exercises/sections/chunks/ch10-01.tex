@@ -1,0 +1,266 @@
+\chapter{第十章（Chapter X）习题解答}
+
+\exgroup{XCIII}
+
+\solhead{XCIII}{1}
+题意：补上 §221 排除的 $z$ 为负实数的情形，求 $\operatorname{Log} z$ 的全部值并选定主值。
+
+设 $z<0$ 为实数。此时从 $1$ 到 $z$ 的直线段经过原点，而被积函数 $1/z$ 在原点无定义，故直线不能用作 §220 定义中的积分路径；路径必须在原点的上方或下方绕过去。
+
+写 $z=r(\cos\theta+i\sin\theta)$。因 $z$ 在负实轴上，$r=|z|=-z$，而 $\theta$ 可取 $\operatorname{am} z$ 的任一值，即
+\[
+\theta=(2k+1)\pi,\qquad k\in\mathbb{Z}.
+\]
+§221 的推导 $\operatorname{Log} z=[\log r]+i[\theta]$ 对任何不通过原点的路径都成立，其中 $[\log r]=\log r-\log 1=\log(-z)$，而 $[\theta]$ 是沿路径连续变化的辐角的净增量。路径每沿正向多绕原点一周，$[\theta]$ 多 $2\pi$；沿负向绕则少 $2\pi$。故全部值为
+\[
+\operatorname{Log} z=\log|z|+i\operatorname{am} z=\log(-z)+(2k+1)\pi i,\qquad k\in\mathbb{Z},
+\]
+与 §221 的一般公式 $\log\rho+i(2k\pi+\phi)$ 形式相同，只是 $\phi=\pm\pi$。
+
+其中两个最接近实轴的值是 $\log(-z)+\pi i$ 与 $\log(-z)-\pi i$：前者对应于完全位于实轴上方的路径（辐角由 $0$ 连续增至 $\pi$），后者对应于完全位于实轴下方的路径（辐角由 $0$ 连续减至 $-\pi$）。二者任一都可取作主值；按原书约定取
+\[
+\log z=\log(-z)+\pi i\qquad(z<0),
+\]
+即主值的虚部取 $\pi$（这与 §221 中 $-\pi<\phi<\pi$ 的开区间在端点处补上 $\phi=\pi$ 一致）。
+
+\solhead{XCIII}{2}
+题意：讨论 $\operatorname{Log} z$ 的任一值的实部与虚部作为 $x$、$y$ 的函数的连续性。
+
+由 §221，$\operatorname{Log} z$ 的任一值为 $\log r+i(\theta+2k\pi)$，其中 $r=\sqrt{x^{2}+y^{2}}$，$\theta$ 是 $z$ 的一个辐角，$k$ 为固定整数。
+
+实部 $\log r=\frac12\log(x^{2}+y^{2})$ 在 $(x,y)\ne(0,0)$ 的每一点都连续（它是连续函数的复合），在原点处趋于 $-\infty$，无定义。这部分原题断言完全成立。
+
+虚部则须小心。固定 $k$ 后，虚部是 $\theta+2k\pi$，而 $\theta$ 作为 $(x,y)$ 的单值函数必须先选定一个分支。例如取主值分支 $\theta\in(-\pi,\pi]$：当 $z$ 从上方趋于负实轴上一点 $z_{0}<0$ 时 $\theta\to\pi$，从下方趋于时 $\theta\to-\pi$，故虚部在负实轴上不连续（跳跃 $2\pi$）。更一般地，整个去心平面 $\mathbb{C}\setminus\{0\}$ 上不存在单值连续的辐角函数：沿单位圆 $z=e^{it}$（$t$ 由 $0$ 增至 $2\pi$）连续地跟踪辐角，它必然由初值增至初值加 $2\pi$，回到出发点时取值已改变，与单值连续矛盾。
+
+因此原题断言的正确理解是\emph{局部}的：在任一点 $z_{0}\ne0$ 的充分小邻域内（例如不含原点、也不跨过所选分支割线的圆盘内），可以选定 $\theta$ 的一个连续分支，此时虚部 $\theta+2k\pi$ 连续；实部则在整个去心平面上连续。换言之，$\operatorname{Log} z$ 的每一个局部确定的分支在去心平面的每一点附近都是连续的，只有原点是真正的奇点；负实轴上的不连续只是主值分支的人为割线，换一条割线即可移走。
+
+% ERRATA: XCIII.2 原文 "The real and imaginary parts of any value of Log z are both
+%   continuous functions of x and y, except for x=0, y=0" 按字面理解不成立：
+%   主值虚部在负实轴上跳跃 2π，去心平面上无单值连续辐角分支。解答按局部
+%   分支的意义解释并说明理由。
+
+\solhead{XCIII}{3}
+题意：证明 $\operatorname{Log} z_{1}z_{2}=\operatorname{Log} z_{1}+\operatorname{Log} z_{2}$ 完全成立，但主值版本不恒成立，并给出``完全成立''的定义。
+
+设 $z_{j}=r_{j}(\cos\theta_{j}+i\sin\theta_{j})$（$r_{j}>0$，$j=1,2$）。由 §221 的一般公式，
+\[
+\operatorname{Log} z_{j}=\log r_{j}+i(\theta_{j}+2k_{j}\pi),\qquad k_{j}\in\mathbb{Z},
+\]
+右端取遍一切值。于是 $\operatorname{Log} z_{1}+\operatorname{Log} z_{2}$ 的全部值是
+\[
+\log r_{1}+\log r_{2}+i\bigl(\theta_{1}+\theta_{2}+2(k_{1}+k_{2})\pi\bigr).
+\]
+当 $k_{1},k_{2}$ 各自取遍整数时，$k_{1}+k_{2}$ 也取遍一切整数（任一整数 $k$ 可写成 $k+0$）。又 $\log r_{1}+\log r_{2}=\log(r_{1}r_{2})$，且 $z_{1}z_{2}=r_{1}r_{2}\bigl(\cos(\theta_{1}+\theta_{2})+i\sin(\theta_{1}+\theta_{2})\bigr)$，故上式恰好是
+\[
+\log|z_{1}z_{2}|+i\bigl(\operatorname{am}(z_{1}z_{2})\text{ 的任一值}\bigr)=\operatorname{Log} z_{1}z_{2}
+\]
+的全部值。两边的取值集合完全相同，即任一边的值都是另一边的值，方程 (1) 完全成立。
+
+主值则不然。取原书的例子 $z_{1}=z_{2}=\frac12(-1+i\sqrt3)=\cos\frac{2\pi}{3}+i\sin\frac{2\pi}{3}$。其模为 $1$，主辐角为 $\frac{2\pi}{3}$，故 $\log z_{1}=\log z_{2}=\frac{2\pi}{3}i$，和为 $\frac{4\pi}{3}i$。但 $z_{1}z_{2}=\cos\frac{4\pi}{3}+i\sin\frac{4\pi}{3}=\cos\bigl(-\frac{2\pi}{3}\bigr)+i\sin\bigl(-\frac{2\pi}{3}\bigr)$，主辐角为 $-\frac{2\pi}{3}$（须落在 $(-\pi,\pi]$ 内），故 $\log z_{1}z_{2}=-\frac{2\pi}{3}i\ne\frac{4\pi}{3}i$。两者相差 $2\pi i$：$\frac{4\pi}{3}i$ 是 $\operatorname{Log} z_{1}z_{2}$ 的一个值，只是不是主值。失效的原因正是主辐角之和 $\frac{2\pi}{3}+\frac{2\pi}{3}=\frac{4\pi}{3}$ 超出了主值区间 $(-\pi,\pi]$。
+
+像 (1) 这样两边取值集合相同的方程，称为\emph{完全的}方程，或称它\emph{完全成立}。
+
+\solhead{XCIII}{4}
+题意：说明 $\operatorname{Log} z^{m}=m\operatorname{Log} z$（$m$ 为整数）不完全成立：右边的值都在左边之中，反之不然。
+
+设 $z=r(\cos\theta+i\sin\theta)$。则 $z^{m}=r^{m}\bigl(\cos m\theta+i\sin m\theta\bigr)$（棣莫弗公式，对负整数 $m$ 亦成立），于是左边的全部值是
+\[
+\operatorname{Log} z^{m}=m\log r+i(m\theta+2K\pi),\qquad K\in\mathbb{Z},
+\]
+而右边的全部值是
+\[
+m\operatorname{Log} z=m\bigl(\log r+i(\theta+2k\pi)\bigr)=m\log r+i(m\theta+2mk\pi),\qquad k\in\mathbb{Z}.
+\]
+右边的虚部增量只取 $2\pi$ 的 $m$ 的倍数倍，左边的增量取 $2\pi$ 的一切整数倍。故右边每个值都是左边的值（取 $K=mk$），但当 $|m|\ge2$ 时左边有右边没有的值。
+
+具体反例：取 $m=2$、$z=1$。左边 $\operatorname{Log} 1$ 的值是 $2K\pi i$（$K\in\mathbb{Z}$），含 $2\pi i$；右边 $2\operatorname{Log} 1$ 的值是 $4k\pi i$，不含 $2\pi i$。故逆命题不成立，方程不完全成立。
+
+（附注：$m=1$ 时方程平凡地完全成立，$m=-1$ 时即下题，也完全成立；$m=0$ 时左边为 $\operatorname{Log}1$、右边为 $0$，同样不完全成立。原题断言应理解为对一般的整数 $m$（特别是 $|m|\ge2$）而言。）
+
+\solhead{XCIII}{5}
+题意：证明 $\operatorname{Log}(1/z)=-\operatorname{Log} z$ 完全成立，主值版本除 $z$ 为负实数外也成立。
+
+设 $z=r(\cos\theta+i\sin\theta)$，则 $1/z=\frac1r\bigl(\cos(-\theta)+i\sin(-\theta)\bigr)$。于是左边的全部值是
+\[
+\operatorname{Log}(1/z)=-\log r+i(-\theta+2K\pi),\qquad K\in\mathbb{Z},
+\]
+右边的全部值是
+\[
+-\operatorname{Log} z=-\log r-i(\theta+2k\pi)=-\log r+i(-\theta-2k\pi),\qquad k\in\mathbb{Z}.
+\]
+$K$ 取遍整数与 $-k$ 取遍整数给出同一集合，故两边取值集合相同，方程完全成立。
+
+主值情形：设 $z$ 的主辐角为 $\phi\in(-\pi,\pi]$，则 $\log z=\log r+i\phi$。若 $z$ 不是负实数，则 $\phi\in(-\pi,\pi)$，从而 $-\phi\in(-\pi,\pi)$ 正是 $1/z$ 的主辐角，于是 $\log(1/z)=-\log r-i\phi=-\log z$。若 $z$ 为负实数，按习题 1 的约定 $\phi=\pi$，$\log z=\log r+\pi i$；$1/z$ 也是负实数，$\log(1/z)=-\log r+\pi i$，而 $-\log z=-\log r-\pi i$，两者相差 $2\pi i$，不相等。这正是原题所说的例外。
+
+\solhead{XCIII}{6}
+题意：证明当 $z$ 位于由线段 $ab$ 与自 $a$、$b$ 向左（负实方向）的水平射线所围区域之外时，主值等式 $\log\frac{z-a}{z-b}=\log(z-a)-\log(z-b)$ 成立。
+
+思路：两边实部恒相等，虚部之差是 $2\pi$ 的整数倍；再用连续性与连通性说明这个整数在所给区域外恒为 $0$。
+
+设 $R$ 为闭区域：由线段 $ab$ 以及自 $a$、$b$ 出发平行于 $OX$ 向负方向伸展的两条射线所围成（若 $\operatorname{Im}a=\operatorname{Im}b$，区域退化为一条水平射线，下面的论证同样适用）。设 $z\notin R$（特别地 $z\ne a,b$）。
+
+第一步，两边之差是 $2\pi i$ 的整数倍。事实上
+\[
+\operatorname{Re}\log\frac{z-a}{z-b}=\log\left|\frac{z-a}{z-b}\right|
+=\log|z-a|-\log|z-b|=\operatorname{Re}\bigl[\log(z-a)-\log(z-b)\bigr],
+\]
+而两边的虚部都是 $\frac{z-a}{z-b}$ 的辐角（左边取主值，右边是 $z-a$ 与 $z-b$ 的主辐角之差），故相差 $2\pi$ 的整数倍。记差为 $D(z)=2\pi i\,n(z)$，$n(z)\in\mathbb{Z}$。
+
+第二步，$D(z)$ 在 $\mathbb{C}\setminus R$ 上连续。主值 $\log w$ 只在 $w$ 落在负实轴（含 $0$）时不连续。$\log(z-a)$ 的不连续点集是自 $a$ 向左的水平射线，$\log(z-b)$ 的是自 $b$ 向左的水平射线，二者都是 $R$ 的边界部分；$\log\frac{z-a}{z-b}$ 的不连续点集是 $\frac{z-a}{z-b}$ 为负实数或零之处，即 $z$ 落在线段 $ab$ 上（此时 $z-a$ 与 $z-b$ 方向相反），这也是 $R$ 的边界。故在 $\mathbb{C}\setminus R$ 上两边都连续，$D(z)$ 连续，从而整数值函数 $n(z)$ 局部为常数。
+
+第三步，$\mathbb{C}\setminus R$ 是连通的：$R$ 含于条带 $\min(\operatorname{Im}a,\operatorname{Im}b)\le\operatorname{Im}z\le\max(\operatorname{Im}a,\operatorname{Im}b)$ 且 $\operatorname{Re}z\le\max(\operatorname{Re}a,\operatorname{Re}b)$ 之中，任一点都可绕到远右方。故 $n(z)$ 在整个 $\mathbb{C}\setminus R$ 上为同一常数。而当 $z\to+\infty$（沿正实轴）时，$\frac{z-a}{z-b}\to1$，左边 $\to0$；右边 $\log(z-a)-\log(z-b)=\log\frac{z-a}{z-b}$ 的实部 $\to0$、虚部是两个都趋于 $0$ 的主辐角之差，也 $\to0$。于是 $D(z)\to0$，常数 $n(z)$ 只能是 $0$。
+
+因此对一切 $z\notin R$，
+\[
+\log\left(\frac{z-a}{z-b}\right)=\log(z-a)-\log(z-b).
+\]
+证毕。（边界上等式可以失效：例如 $a=0$、$b=i$、$z=-1$ 在自 $a$ 向左的射线上，左边为 $\log\frac{1-i}{2}$，虚部 $-\pi/4$；右边虚部为 $\pi-(-\frac{3\pi}{4})=\frac{7\pi}{4}$，相差 $2\pi$。故原题``区域之外''须理解为不在闭区域 $R$ 之内。）
+
+\solhead{XCIII}{7}
+题意：证明当 $z$ 位于三角形 $Oab$ 之外时，$\log\frac{a-z}{b-z}=\log\bigl(1-\frac{a}{z}\bigr)-\log\bigl(1-\frac{b}{z}\bigr)$ 成立。
+
+方法与上题相同。设 $T$ 为以 $O$、$a$、$b$ 为顶点的闭三角形（退化为线段时论证不变），设 $z\notin T$（特别地 $z\ne0,a,b$）。
+
+先看两边之差。注意 $\frac{a-z}{b-z}=\frac{z-a}{z-b}$，且 $1-\frac{a}{z}=\frac{z-a}{z}$、$1-\frac{b}{z}=\frac{z-b}{z}$，故两边的实部都是 $\log|z-a|-\log|z-b|$，相等；虚部都是 $\frac{z-a}{z-b}$ 的辐角，相差 $2\pi$ 的整数倍。记差为 $D(z)=2\pi i\,n(z)$。
+
+再看连续性。左边 $\log\frac{a-z}{b-z}$ 的不连续点集是 $\frac{a-z}{b-z}$ 为负实数之处，即 $z$ 在开线段 $ab$ 上；右边 $\log\bigl(1-\frac{a}{z}\bigr)$ 的不连续点集是 $1-\frac{a}{z}$ 为负实数或零之处，即 $\frac{a}{z}$ 为大于等于 $1$ 的实数，即 $z$ 在线段 $Oa$ 上（$z=ta$，$0<t\le1$）；同理 $\log\bigl(1-\frac{b}{z}\bigr)$ 的不连续点集是线段 $Ob$。三条线段 $ab$、$Oa$、$Ob$ 正是三角形 $T$ 的边界。故 $D(z)$ 在 $\mathbb{C}\setminus T$ 上连续，$n(z)$ 局部为常数。
+
+$\mathbb{C}\setminus T$ 连通（有界闭集的余集，任一点可绕到无穷远），故 $n(z)$ 为常数。当 $z\to\infty$ 时，$\frac{a-z}{b-z}\to1$，左边 $\to0$；$1-\frac{a}{z}\to1$、$1-\frac{b}{z}\to1$，右边两项都 $\to0$。故 $D(z)\to0$，$n(z)\equiv0$，等式对一切 $z\notin T$ 成立。证毕。
+
+\solhead{XCIII}{8}
+题意：画出实变量 $x$ 的函数 $\operatorname{Im}(\operatorname{Log} x)$ 的图形。
+
+$x$ 为非零实数。由 §221 与习题 1：
+\[
+\operatorname{Log} x=
+\begin{cases}
+\log x+2k\pi i, & x>0,\\[2pt]
+\log(-x)+(2k+1)\pi i, & x<0,
+\end{cases}
+\qquad k\in\mathbb{Z}.
+\]
+故 $\operatorname{Im}(\operatorname{Log} x)$ 的取值集合为：$x>0$ 时是 $\{2k\pi:k\in\mathbb{Z}\}$，$x<0$ 时是 $\{(2k+1)\pi:k\in\mathbb{Z}\}$，与 $|x|$ 无关。图形（$x$ 为横轴、$y=\operatorname{Im}(\operatorname{Log} x)$ 为纵轴）由无穷多条水平半直线组成：右半平面（$x>0$）上有 $y=2k\pi$ 的正半部分，左半平面（$x<0$）上有 $y=(2k+1)\pi$ 的负半部分；$x=0$ 处无定义。这正是原书方括号中所给的答案。下图画出 $|k|\le1$ 的部分。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \draw[deepblue,thick,->] (-3.6,0) -- (3.9,0) node[right] {$x$};
+  \draw[deepblue,thick,->] (0,-3.4) -- (0,3.7) node[above] {$y=\operatorname{Im}(\operatorname{Log} x)$};
+  \foreach \yy/\lab in {-3.14/{$- \pi$},3.14/{$\pi$}}
+    {\draw[softred,very thick] (-3.4,\yy) -- (-0.08,\yy);
+     \node[left] at (-3.45,\yy) {\lab};}
+  \foreach \yy/\lab in {-6.28/{$-2\pi$},0/{$0$},6.28/{$2\pi$}}
+    {\draw[softgreen,very thick] (0.08,\yy/2) -- (3.4,\yy/2);
+     \node[right] at (3.45,\yy/2) {\lab};}
+  \node[softred] at (-1.9,3.45) {$x<0$：$y=(2k+1)\pi$};
+  \node[softgreen] at (1.9,-3.05) {$x>0$：$y=2k\pi$};
+  \fill[softorange] (0,0) circle (2.4pt) node[below left] {$0$（无定义）};
+\end{tikzpicture}
+\caption{习题 XCIII 第 8 题：$\operatorname{Im}(\operatorname{Log} x)$ 的图形（示意图，纵轴按 $\pi$ 的倍数标度）}
+\end{figure}
+
+\solhead{XCIII}{9}
+题意：由 $\pi f(x)=p\pi+(q-p)\operatorname{Im}(\log x)$ 定义的 $f(x)$，在 $x>0$ 时等于 $p$，在 $x<0$ 时等于 $q$。
+
+这里 $\log x$ 取主值。$x>0$ 时 $\log x$ 为实数，$\operatorname{Im}(\log x)=0$，于是 $\pi f(x)=p\pi$，$f(x)=p$。$x<0$ 时按习题 1 的主值约定 $\log x=\log(-x)+\pi i$，$\operatorname{Im}(\log x)=\pi$，于是
+\[
+\pi f(x)=p\pi+(q-p)\pi=q\pi,\qquad f(x)=q.
+\]
+证毕。（$x=0$ 处 $\log x$ 无定义，$f$ 亦无定义。）
+
+\solhead{XCIII}{10}
+题意：由 $\pi f(x)=p\pi+(q-p)\operatorname{Im}\{\log(x-1)\}+(r-q)\operatorname{Im}(\log x)$ 定义的 $f(x)$，在 $x>1$、$0<x<1$、$x<0$ 时分别等于 $p$、$q$、$r$。
+
+仍用主值：对非零实数 $t$，$\operatorname{Im}(\log t)$ 在 $t>0$ 时为 $0$，在 $t<0$ 时为 $\pi$（习题 1、9）。分别代入：
+
+$x>1$ 时 $x-1>0$、$x>0$，两个虚部都是 $0$，$\pi f(x)=p\pi$，$f(x)=p$。
+
+$0<x<1$ 时 $x-1<0$、$x>0$，$\operatorname{Im}\{\log(x-1)\}=\pi$、$\operatorname{Im}(\log x)=0$，于是 $\pi f(x)=p\pi+(q-p)\pi=q\pi$，$f(x)=q$。
+
+$x<0$ 时 $x-1<0$、$x<0$，两个虚部都是 $\pi$，于是 $\pi f(x)=p\pi+(q-p)\pi+(r-q)\pi=r\pi$，$f(x)=r$。
+
+证毕。（$x=0$ 与 $x=1$ 处 $f$ 无定义。）这与上题一样，是用 $\operatorname{Im}(\log x)$ 的跳跃来拼出分段常值函数。
+
+\solhead{XCIII}{11}
+题意：求使 (i) $\log z$、(ii) $\operatorname{Log} z$ 的任一值为 (a) 实数、(b) 纯虚数的 $z$。
+
+设 $z=\rho(\cos\phi+i\sin\phi)$，$\rho>0$，$\phi\in(-\pi,\pi]$ 为主辐角。主值 $\log z=\log\rho+i\phi$；一般值 $\operatorname{Log} z=\log\rho+i(\phi+2k\pi)$，$k\in\mathbb{Z}$。注意实部 $\log\rho$ 对一切值都相同，只有虚部随 $k$ 变化。
+
+(i)(a) $\log z$ 为实数 $\iff\phi=0\iff z$ 为正实数，此时 $\log z=\log\rho$。
+
+(i)(b) $\log z$ 为纯虚数 $\iff\log\rho=0\iff\rho=1$，即 $z$ 在单位圆上，此时 $\log z=i\phi$。（$z=1$ 时 $\log z=0$，按通常约定 $0$ 既是实数也是纯虚数；若要求非零纯虚数，则再除去 $z=1$。）
+
+(ii) 这里``任一值''理解为``某一个值''。(a) $\operatorname{Log} z$ 有实数值 $\iff$ 存在整数 $k$ 使 $\phi+2k\pi=0$。因 $\phi\in(-\pi,\pi]$，这只能是 $\phi=0$、$k=0$，即 $z$ 为正实数，该实数值就是 $\log z$。(b) $\operatorname{Log} z$ 有纯虚数值 $\iff\log\rho=0\iff\rho=1$，即 $z$ 在单位圆上；此时事实上 $\operatorname{Log} z$ 的\emph{一切}值 $i(\phi+2k\pi)$ 都是纯虚数。
+
+（附注：若把 (ii) 理解为``每一个值''，则 (a) 无解，因为各值彼此相差 $2\pi i$ 的非零倍数，不可能同为实数；(b) 的答案不变，仍是单位圆 $|z|=1$。）
+
+\solhead{XCIII}{12}
+题意：导出 $\operatorname{Log}\operatorname{Log} z$ 的公式，并粗略画出 $\operatorname{Log}\operatorname{Log}(1+i\sqrt3)$ 的二重无穷多个值，标明 $\log\operatorname{Log}(1+i\sqrt3)$ 与 $\operatorname{Log}\log(1+i\sqrt3)$ 的值。
+
+先导出公式。设 $z=r(\cos\theta+i\sin\theta)$，则内层
+\[
+\operatorname{Log} z=\log r+i(\theta+2k\pi),\qquad k\in\mathbb{Z}.
+\]
+把这个复数写成极形式 $R(\cos\Theta+i\sin\Theta)$，其中
+\[
+R^{2}=(\log r)^{2}+(\theta+2k\pi)^{2},\qquad
+\cos\Theta=\frac{\log r}{R},\quad \sin\Theta=\frac{\theta+2k\pi}{R},
+\]
+即 $\cos\Theta:\sin\Theta:1::\log r:\theta+2k\pi:\sqrt{(\log r)^{2}+(\theta+2k\pi)^{2}}$。取 $\Theta$ 为满足此式的最小正角（$0<\Theta\le2\pi$；若 $\operatorname{Log} z$ 为正实数，则 $\Theta=2\pi$，与取 $\Theta=0$ 给出的值集合相同）。再对外层取一般对数，由 §221 得
+\[
+\operatorname{Log}\operatorname{Log} z=\log R+i(\Theta+2k'\pi),\qquad k,k'\in\mathbb{Z},
+\]
+这正是题面公式。（例外：$\operatorname{Log} z=0$ 时外层无定义，这只发生在 $z=1$、$k=0$ 时。）
+
+再取 $z=1+i\sqrt3$。此时 $r=2$、$\theta=\pi/3$，内层值为 $\log 2+i\bigl(\frac{\pi}{3}+2k\pi\bigr)$。记
+\[
+R_{k}=\sqrt{(\log 2)^{2}+\Bigl(\frac{\pi}{3}+2k\pi\Bigr)^{2}},\qquad
+\Theta_{k}=\operatorname{atan2}\Bigl(\frac{\pi}{3}+2k\pi,\ \log 2\Bigr)\in(-\pi,\pi)
+\]
+为内层值的模与主辐角，则全部二重无穷多个值是
+\[
+\log R_{k}+i(\Theta_{k}+2k'\pi),\qquad k,k'\in\mathbb{Z}
+\]
+（用题面的最小正角 $\Theta$ 时，$k<0$ 的 $\Theta_{k}$ 换成 $\Theta_{k}+2\pi$，值集合不变）。数值如下（$\log2\approx0.693$）：
+
+\begin{center}
+\begin{tabular}{c|ccccc}
+$k$ & $-2$ & $-1$ & $0$ & $1$ & $2$\\ \hline
+$\log R_{k}$ & $2.446$ & $1.664$ & $0.228$ & $1.997$ & $2.612$\\
+$\Theta_{k}$ & $-1.511$ & $-1.439$ & $0.986$ & $1.477$ & $1.520$
+\end{tabular}
+\end{center}
+
+图形的形状：固定 $k$，$k'$ 变化给出竖直线 $\operatorname{Re}w=\log R_{k}$ 上以 $2\pi$ 为间距的无穷点列；$k$ 变化给出无穷多条这样的竖直点列。$\log R_{k}\sim\log|2k\pi|\to\infty$（$|k|\to\infty$，增长很慢），$\Theta_{k}\to\pi/2$（$k\to+\infty$）、$\Theta_{k}\to-\pi/2$（$k\to-\infty$）。
+
+其中 $\log\operatorname{Log}(1+i\sqrt3)$ 是外层取主值、内层取一般值，即 $k'=0$、$k$ 任意的点 $\log R_{k}+i\Theta_{k}$：它们落在水平带 $|\operatorname{Im}w|<\pi$ 内，$k\ge0$ 时在上半带并趋于直线 $\operatorname{Im}w=\pi/2$，$k<0$ 时在下半带并趋于 $\operatorname{Im}w=-\pi/2$，实部随 $|k|$ 缓慢增大。
+
+$\operatorname{Log}\log(1+i\sqrt3)$ 是内层取主值（$k=0$）、外层取一般值，即竖直线 $\operatorname{Re}w=\log R_{0}\approx0.228$ 上的点列 $0.228+i(0.986+2k'\pi)$，$k'\in\mathbb{Z}$。
+
+下图粗略画出 $k=-2,\dots,2$、$k'=-1,0,1$ 的点：红点为 $\log\operatorname{Log}$ 的值（$k'=0$），蓝点为 $\operatorname{Log}\log$ 的值（$k=0$，与红点在 $k=k'=0$ 处重合，即 $\log\log(1+i\sqrt3)\approx0.228+0.986i$），灰点为其余二重值。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.62]
+  \draw[deepblue,thick,->] (-0.6,0) -- (3.4,0) node[right] {$\operatorname{Re}w$};
+  \draw[deepblue,thick,->] (0,-7.6) -- (0,7.9) node[above] {$\operatorname{Im}w$};
+  \foreach \x/\y in {2.446/-1.511,1.664/-1.439,1.997/1.477,2.612/1.520}
+    {\foreach \s in {-6.283,0,6.283}
+      {\fill[gray] (\x,\y+\s) circle (3pt);}}
+  \foreach \s in {-6.283,6.283}
+    {\fill[deepblue] (0.228,0.986+\s) circle (3.6pt);}
+  \foreach \x/\y in {2.446/-1.511,1.664/-1.439,1.997/1.477,2.612/1.520}
+    {\fill[softred] (\x,\y) circle (3.6pt);}
+  \fill[softpurple] (0.228,0.986) circle (4.2pt)
+    node[right] {$\log\log(1+i\sqrt3)$};
+  \node[softred] at (2.55,-2.15) {$\log\operatorname{Log}$ 的值};
+  \node[deepblue] at (1.15,7.35) {$\operatorname{Log}\log$ 的值};
+  \node[gray] at (2.45,5.55) {其余二重值};
+\end{tikzpicture}
+\caption{习题 XCIII 第 12 题：$\operatorname{Log}\operatorname{Log}(1+i\sqrt3)$ 的值（示意图，只画 $k=-2,\dots,2$、$k'=-1,0,1$）}
+\end{figure}
+
+% ERRATA: XCIII.2 原文断言虚部除原点外处处连续，严格说不成立，见该题解答内注释。
+% ERRATA: XCIII.4 原文未排除 m=±1（此时方程完全成立），见该题解答附注。
+% ERRATA: XCIII.6 原文 "outside the region" 若含区域边界则等式可失效
+%   （反例 a=0, b=i, z=-1），解答按闭区域之外理解并给出反例。
